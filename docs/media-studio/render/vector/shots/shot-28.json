@@ -1,0 +1,91 @@
+{
+  "shot": 28,
+  "template": "T6",
+  "duration": 5.5416,
+  "case_tag": "Case 3: no spin left",
+  "plan_row": "direction-manifest-v4.md table 2, shot 28",
+  "plan_text": [
+    "Case 3: no spin left",
+    "about 27 days"
+  ],
+  "strings": {
+    "case_tag": "Case 3: no spin left",
+    "days": "about 27 days"
+  },
+  "params": {
+    "variant": "moonlap"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "ring",
+      "t_plan": 0.0
+    },
+    {
+      "t": 0.3683,
+      "anchor": "Moon",
+      "action": "moon",
+      "t_plan": 0.4
+    },
+    {
+      "t": 1.0483,
+      "anchor": "race",
+      "action": "race",
+      "t_plan": 1.2
+    },
+    {
+      "t": 2.2883,
+      "anchor": "round",
+      "action": "round",
+      "t_plan": 3.2
+    },
+    {
+      "t": 3.3416,
+      "anchor": "27",
+      "action": "days",
+      "t_plan": 5.6,
+      "text": [
+        "days"
+      ]
+    }
+  ],
+  "notes": "Sky ring with fixed star dots, the Sun marker creeping and the Moon marker leaving it and going once round the sky; the Sun advances 26.9 degrees while the Moon makes its lap (the true ratio of the sidereal month to the year). Markers only: no scale statement. The plan gives the markers no labels.",
+  "duration_plan": 6.4,
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 1,
+        "scale": 1.012,
+        "look": [
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "frames": 133,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 133 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "retime_log": [
+    "cue 4 (days) moved from 4.0083 to 3.3416: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
+}

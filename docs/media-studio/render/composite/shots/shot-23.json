@@ -80,46 +80,35 @@
   "box": [
    96,
    189,
-   980,
-   416
+   372,
+   434
   ],
-  "lat_width": 150,
-  "lat_xy": [
-   500,
-   196
-  ],
-  "polar_label": [
-   "at some",
-   "longitudes,",
-   "depends on how",
-   "Earth stopped"
-  ],
-  "band_label": [
-   "western",
-   "half of the",
-   "horizon"
-  ],
+  "heading": "schematic",
+  "heading_baseline": 232,
+  "globe": {
+   "diameter": 150,
+   "tilt_deg": 24,
+   "xy": [
+    116,
+    258
+   ]
+  },
   "cue": "inset"
  },
  "west": {
   "text": "west",
-  "xy": [
-   1104,
-   296
-  ],
   "cue": "rise",
-  "highlight": "west"
+  "highlight": "west",
+  "baseline": 318
  },
  "sun_arrow": {
-  "tail": [
-   1104,
-   424
-  ],
-  "length": 84,
-  "angle": 90,
-  "cue": "rise"
+  "cue": "rise",
+  "done": "rise",
+  "tail_above": 120,
+  "length": 100,
+  "angle": 90
  },
  "notes": [
-  "Maker's state, not accepted. The viewpoint caption and the credit unit stand from frame 0 (no arrival)."
+  "Maker's state, not accepted. Revision 2 (review of shots 23 and 56): arrow at the Sun, 'west' above it, globe glyph, 'schematic' marking, text-free glyph only on shot 23."
  ]
 }

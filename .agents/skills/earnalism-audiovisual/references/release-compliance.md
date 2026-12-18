@@ -6,15 +6,18 @@ synthetic-content disclosure, and narration verification, and it writes an evide
 closed on material unresolved rights or accuracy issues." "Never substitute my approval for checks that the system
 itself is capable of performing."
 
-This page is the contract of `eav/releasegate.py` (workstream WS-A3). Status of the code: **built and tested offline
-(17 December 2026, `tests/test_releasegate.py`; rules version 2 on 18 December adds origin and ownership, `tests/test_release_origin.py`, and makes every earlier decision stale); no real title has a decision yet**, so nothing has produced a PASS.
+This page documents the existing eleven-gate `eav/releasegate.py` system. Rules version 4 adds a bound,
+independently reviewed open-weights commercial-use assessment and validates actual generation hashes. Earlier
+release decisions are stale. Offline tests establish behavior; actual title clearance requires current, exact-master
+evidence and must not be inferred from test results.
 Command: `eav release-gate --title-root <title root> --film <master>` writes the decision and exits 0 only for PASS;
 with `--verify` it checks the decision on file for that exact master.
 
 A PASS means "every mandatory record exists, is current for this exact master, and has no open material item". It is
 not a publication: publishing still needs the owner's release decision and, for automated publishing, the owner's
-standing authorisation. It is not a legal opinion and gives no worldwide guarantee; it covers only the active regions
-of `contracts/publication-policy.json`.
+standing authorisation. It is not a legal opinion or a worldwide guarantee. Website eligibility uses the active
+regions of `contracts/publication-policy.json`; social destinations separately require rights covering their actual
+reach. Treat social publication as worldwide unless a supported restriction is set and independently verified.
 
 ## 1. The decision document, schema `eav.release-decision/1`
 
@@ -36,7 +39,7 @@ One JSON file per master, at `<title root>/release/decision-<first 12 hex of the
  "disclosure": {"synthetic_voice": true, "synthetic_or_altered_picture": "rendered, not photographed", "platform_label": "required"},
  "attribution": ["Earth imagery rendered by Earnalism from NASA Blue Marble data."],
  "evidence_sha256": {"prove/verdict-v1.json": "<64 hex>", "rights/assets.json": "<64 hex>"},
- "tool": {"module": "eav.releasegate", "rules": 1},
+ "tool": {"module": "eav.releasegate", "rules": 4},
  "decision_sha256": "<64 hex>"
 }
 ```
@@ -284,3 +287,65 @@ published title exists yet; actual per-title activation remains a release prereq
 All copyright, private-reference, owner-release, scientific, frozen-quality and shared-spending rules remain. The
 contract permits no payment, recharge, budget increase or speculative generation. It does not alter the single shared
 Gemini US$8 soft / US$10 hard budget or the US$2 final-review reserve.
+
+
+## Bound commercial-use assessments and joined narration (rules 4)
+
+A quoted, applicable commercial-use clause remains supported. When the exact open-weights terms contain no
+additional output-specific commercial-use restriction, a reviewer may instead record
+`commercial_use_basis: "open_weights_no_extra_output_commercial_restriction_identified"`. This is a bounded
+assessment of those terms, not a statement that Apache licensing clears all outputs, guarantees non-infringement,
+or creates exclusive copyright. Reuse `rights_reviews.commercial_authorization`, `third_party_risk` and
+`exclusive_claims`, with their current asset, licence and rights-scope bindings. The commercial decision additionally
+binds this basis, `generation_record_sha256` and the exact licence URL, issuer, fetched date and version. Full-text
+licence evidence, similarity findings, attribution, restrictions, disclosures and independent review remain required.
+Do not assert exclusive output rights on this route.
+
+Model-made music and sound receipts must identify the model, retained revision, nonempty filename-to-SHA-256
+weight map, integer seed, positive steps, prompt and exact output hash. Empty/zero sentinel hashes and floating
+revision placeholders are refused; retained repository revisions require a 40-hex commit. This checks recorded
+consistency, not whether the weights actually ran. API voice receipts keep their provider/version/output evidence;
+private hosted-model weights are not invented.
+
+For the reviewed open-weight alternative only, the hash-bound generation receipt additionally records the actual
+`operator`, `execution_mode: "self_hosted_open_weights"`, and the existing `run_manifest` file reference. Its
+COMPLETE run manifest must agree on repository, revision, weights and named output hash. The commercial review
+records the same execution mode and must be by someone other than both producer and actual generation operator.
+`licence` and `licence_evidence.spdx_id` must agree on an expressly supported permissive identifier (Apache-2.0,
+MIT, BSD-2-Clause, BSD-3-Clause or ISC); the body URL must point to the same immutable Hugging Face repository
+revision. Later retrieval is allowed at that retained revision; a mutable later card is insufficient. Other licences
+or hosted services need applicable evidence through the existing grant route, or remain HOLD. These fields and
+hashes do not authenticate an author or establish licence truth: independent primary-source review is still required.
+The recovered Earth run metadata at 85919cdd supersedes the earlier missing-pin finding; it does not clear commercial
+use, hearing, originality or the remaining publication records.
+
+A deterministic join of selected model-generated narration takes is an assembly, not one API generation. Each
+concrete selected take keeps its actual generation, entitlement, effective terms and single-output receipt. The join
+uses `origin: "script_synthesised"`, `ai_generated: false`, and a truthful `creation` record; omit inapplicable
+`generation` and `generation_record` fields. This describes the assembly operation, not the origin of its inputs:
+known AI ancestry still requires truthful provenance and synthetic-content disclosure. Deterministic original sounds
+may use the existing `owner_authorised_use` route with the exact owner authority; do not invent a CC0 dedication.
+
+Every heard take in the fixed narration verification must have a typed generator and exactly one matching used
+voice row inside the final audio role's dependency closure. Model provenance requires the corresponding generated
+voice evidence and disclosure; human or deterministic declarations cannot erase known model provenance. More than
+one take, or a final audio root different from the sole take, requires `master_assembly`, even if optional adapter
+fields are removed. All named asset-rights reviews and creation verifications require the existing independent
+reviewer rules; producer-signed, missing or unvalidated reviewers HOLD at the applicable gate. Existing model
+capability and explicit human-only requirements remain in force.
+
+For the current selected-takes adapter, `creation.receipt` pins the existing narration-master record;
+`creation.narration` pins selection, timing and the fixed narration verification record. That fixed verification's
+`master_assembly: {path, sha256}` pins the same existing master receipt and its actual output, independent of asset
+kind labels or optional adapter fields. Its independent creation verification binds all those references and the
+assembly receipt through `narration_sha256`. Selection order, actual
+take bytes, model, sample placement, output bytes and the exact inventory dependency graph must agree. A bare
+hash list, relabelled asset kind, intermediate bridge or an unchanged approval over modified records cannot replace
+this chain. This metadata validation does not prove listening quality or final audiovisual acceptance.
+
+
+The deterministic-sound check requires a bound nonempty generating script and the existing owner authority,
+creation and independent verification records. It does not execute arbitrary scripts or prove deterministic
+reproduction from a hash alone. Record actual reproduction evidence where available and keep any unresolved
+source-to-output truth limitation visible in the title's clearance; these metadata tests are not listening or legal
+acceptance. Likewise, a syntactically valid reviewer identity or run manifest is not authentication of its author.

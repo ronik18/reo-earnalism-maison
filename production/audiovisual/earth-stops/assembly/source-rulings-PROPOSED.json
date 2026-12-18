@@ -1,311 +1,58 @@
 {
  "schema": "earth-stops.source-rulings/1",
  "PROPOSED_NOT_IN_FORCE": true,
- "note": "A proposal only; the plan reads source-rulings.json, not this file. Rule: where one stored build of a shot is the one an independent review accepted (review-state.json), choose it; otherwise no proposal (shots 24 and any other left out). Root rules and copies the rows it agrees with into source-rulings.json with by, at and reason.",
+ "note": "A proposal only, written by the assembly lane on 2026-12-18T12:06Z; the plan reads source-rulings.json, not this file. Rule: where one stored build of a shot is the one an independent review accepted (review-state.json), propose it; otherwise no proposal. Root rules and copies the rows it agrees with into source-rulings.json. Rows already adopted there are not repeated.",
  "shots": {
-  "10": {
-   "sha256": "193d68fdff4fe2098292df80ec8b0bdf4aa7949d3f7f6a7fd16e41f7407866cb",
-   "folder": "diagram-clips-fix3",
-   "by": "PROPOSED",
-   "reason": "the build an independent review accepted as a clip"
-  },
   "17": {
-   "sha256": "1f9426e952e2eb995b2b82a291366cc9e692815367022cd3c8c5535fc14801f0",
-   "folder": "diagram-clips-fix3",
+   "sha256": "7a7674add596c489892b33f44a5861d24d972833bf020a5e803ebeb555dba950",
+   "folder": "diagram-clips-rollout2",
    "by": "PROPOSED",
-   "reason": "the build an independent review accepted as a clip"
-  },
-  "29": {
-   "sha256": "c78dd6145dbacd576cbdf9d34266ce42c77832aa086344f55b9b68713fd1318b",
-   "folder": "composite-proofs-fix4",
-   "by": "PROPOSED",
-   "reason": "the build an independent review accepted as a clip"
-  },
-  "31": {
-   "sha256": "eb3fa5c66afde6493560b4ca7e394364ad1b2a3479d1c379e56e4c015aaeb6ec",
-   "folder": "composite-proofs-fix4",
-   "by": "PROPOSED",
-   "reason": "the build an independent review accepted as a clip"
+   "reason": "the roll-out 2 build that independent re-review C accepted as a clip (review-rollout2-C-rereview-20261218.md); the fix-pass-2, 3 and 4 builds stored beside it are older, and no review accepted the fix-pass-4 builds"
   },
   "35": {
-   "sha256": "15a017dabdd7ca2caa90cd3ad03c14a9461fa99a4de7cc58142bcbf9cec3d5ae",
-   "folder": "diagram-clips-fix3",
+   "sha256": "2ee21bd56454f0fbb3ec25c5fbe0ee9bf404035422c8841fbccdccbe9e277544",
+   "folder": "diagram-clips-rollout2",
    "by": "PROPOSED",
-   "reason": "the build an independent review accepted as a clip"
-  },
-  "39": {
-   "sha256": "e7a0fac9ec0d73d4db8796f82d6e66cdea271b0b21a2fb0c105ed9a45059a7c0",
-   "folder": "diagram-clips-fix2",
-   "by": "PROPOSED",
-   "reason": "the build an independent review accepted as a clip"
-  },
-  "62": {
-   "sha256": "8902d7e48c586f685390f2752ac23dc0e38f478368a9f9dbe9b44de170810b4f",
-   "folder": "diagram-clips-fix3",
-   "by": "PROPOSED",
-   "reason": "the build an independent review accepted as a clip"
+   "reason": "the roll-out 2 build that independent re-review C accepted as a clip (review-rollout2-C-rereview-20261218.md); the fix-pass-2, 3 and 4 builds stored beside it are older, and no review accepted the fix-pass-4 builds"
   }
  },
  "colour": {
-  "9ad0edd11df87cd6c8b058b853239be68b8c36ac308d5cdf3cb543e771802a7c": {
+  "ff305eed236014264d67835e088f5e6a0d6e4b563c2986149cd2b24fa6807e91": {
    "range": "tv",
-   "matrix": "bt601",
+   "matrix": "bt709",
    "primaries": "bt709",
    "transfer": "bt709",
    "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix1/shot-06-finished.mp4"
+   "at": "2026-12-18T12:06Z",
+   "reason": "fix-pass-1 composite proof (ProRes 422 HQ, 10-bit): tagged bt709 matrix, primaries and transfer but no range tag; measured on its first three frames, the 1st-percentile luma is 64 (legal black of 10-bit limited range; full range would put it near 0), and the same lane's fix-pass-4 clips carry the tag 'tv'. Needed only if this file is ever read as a source; shot 29 and 31 use their fix-pass-4 builds by root's rulings",
+   "clip": "composite-proofs-fix1/shot-29.mov"
   },
-  "ef9c187e5938b7597eee7f73ec1b7b7092c25ea549a10c09fbdb5395d5605805": {
+  "b3f087e7eb480ef1ebfffa9673868e8898955f4fb9e654aed42e9214cfbad8ca": {
    "range": "tv",
-   "matrix": "bt601",
+   "matrix": "bt709",
    "primaries": "bt709",
    "transfer": "bt709",
    "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix1/shot-09-finished.mp4"
+   "at": "2026-12-18T12:06Z",
+   "reason": "fix-pass-1 composite proof (ProRes 422 HQ, 10-bit): tagged bt709 matrix, primaries and transfer but no range tag; measured on its first three frames, the 1st-percentile luma is 64 (legal black of 10-bit limited range; full range would put it near 0), and the same lane's fix-pass-4 clips carry the tag 'tv'. Needed only if this file is ever read as a source; shot 29 and 31 use their fix-pass-4 builds by root's rulings",
+   "clip": "composite-proofs-fix1/shot-31.mov"
   },
-  "7c400c5fd23b44f9ea2abeb34934e4366688504dd8205f6310dda41d8b64cb1e": {
+  "81fa6124a24729284e95a4fe6135dee06c7efd42554691aa5902ff25ce3ca6c7": {
    "range": "tv",
-   "matrix": "bt601",
+   "matrix": "bt709",
    "primaries": "bt709",
    "transfer": "bt709",
    "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix2/shot-10-finished.mp4"
-  },
-  "193d68fdff4fe2098292df80ec8b0bdf4aa7949d3f7f6a7fd16e41f7407866cb": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix3/shot-10-finished.mp4"
-  },
-  "2cafe5ea96da4877262e739fb96269f1d238c0a3fb1454dee5bd5eefa7796703": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix2/shot-11-finished.mp4"
-  },
-  "d322f9141d431a4b203863fa04c5160c554f262deafe17a7a347f3f583c52d75": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix2/shot-12-finished.mp4"
-  },
-  "495771096c8c9d09e4f6d0337cb88f105fb3248d15f5d8a9e623d012b258c81a": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix2/shot-14-finished.mp4"
-  },
-  "4a801c3a4864f1da93d1adf86214c97ae4cde8e9a4d96a42e8fba163969bcb83": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix2/shot-17-finished.mp4"
-  },
-  "1f9426e952e2eb995b2b82a291366cc9e692815367022cd3c8c5535fc14801f0": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix3/shot-17-finished.mp4"
-  },
-  "1a8af909fe69001eae7ad63e103379c52855a161b8a66096bf03de3a59d3ab44": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix4/shot-17-finished.mp4"
-  },
-  "ecbdd86fd19394a5c13163614349642c1c218c218675af92cf4e67fd06b0b7a4": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix1/shot-20-finished.mp4"
-  },
-  "ef0038a0f92b810fa3935c736b4136bfb3e32b72dba84d9d4a6113ecbd3a0246": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix2/shot-21-finished.mp4"
-  },
-  "e3fb76896c16f9b725bcf641279a53c159cd1213122a4ad3a822f0f43f96b64a": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix1/shot-25-finished.mp4"
-  },
-  "0a4976cb60dd27928375f57dfa03e49e2634bed7c6de3b51a384e0d9e3b8c355": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix1/shot-30-finished.mp4"
-  },
-  "42f2ffe38681265be628405852fe5d800ad930782852e9d2b25c23a734b5d868": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix1/shot-32-finished.mp4"
-  },
-  "6a971498402737d5a453219c9dfe4cd71b1296a1266f10df59f8d72c2d17c35f": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix2/shot-33-finished.mp4"
-  },
-  "c79d29f5e879d1f9bb2bdecbf7e78085ddc5aa054932eef4ac456f5215e86cd6": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix2/shot-35-finished.mp4"
-  },
-  "15a017dabdd7ca2caa90cd3ad03c14a9461fa99a4de7cc58142bcbf9cec3d5ae": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix3/shot-35-finished.mp4"
-  },
-  "c63313d0e3bd5aeba705c8593baae262e78386a3f2116f1bb433a7fcee854ebf": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix4/shot-35-finished.mp4"
-  },
-  "a11d00299c302f1fc540a34ef01f85ae5ba29faf11eb14bf3de989eef97f1968": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix1/shot-39-finished.mp4"
-  },
-  "e7a0fac9ec0d73d4db8796f82d6e66cdea271b0b21a2fb0c105ed9a45059a7c0": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix2/shot-39-finished.mp4"
-  },
-  "45c95a29f08b5580a4b4a535e1161189209fdd7e9cb21c891d1212a171f41fe2": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix2/shot-51-finished.mp4"
-  },
-  "72356bda8ae1185ec411db3e6b54c1fd285c3bf509b45238c54fdaa4e34c6f73": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix1/shot-60-finished.mp4"
-  },
-  "6a42240eefcce0bcb8af04c6a94d589cb30050231507aca9957016883dd44feb": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix1/shot-62-finished.mp4"
-  },
-  "2e6ed7defdd124ba9868c5a7bd9f4f2f603562a7077e25633d78788f3e211080": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix2/shot-62-finished.mp4"
-  },
-  "8902d7e48c586f685390f2752ac23dc0e38f478368a9f9dbe9b44de170810b4f": {
-   "range": "tv",
-   "matrix": "bt601",
-   "primaries": "bt709",
-   "transfer": "bt709",
-   "by": "PROPOSED (assembly worker)",
-   "at": "2026-12-18T08:49Z",
-   "reason": "measured 18 Dec 2026: encoded background Y matches the designed ground under limited range (19.6 and 25.1 expected, 20 and 25 found; full range would give 4 and 10); matrix BT.601 is the swscale default of the lane's untagged rgb24-to-yuv420p encode (pictures.py) and matches flat token colours (sky blue 658 px exact under BT.601, 1 px under BT.709); primaries and transfer: the lane's colours are display values, taken as bt709",
-   "clip": "diagram-clips-fix3/shot-62-finished.mp4"
+   "at": "2026-12-18T12:06Z",
+   "reason": "fix-pass-1 composite proof (ProRes 422 HQ, 10-bit): tagged bt709 matrix, primaries and transfer but no range tag; measured on its first three frames, the 1st-percentile luma is 64 (legal black of 10-bit limited range; full range would put it near 0), and the same lane's fix-pass-4 clips carry the tag 'tv'. Needed only if this file is ever read as a source; shot 53's only stored file is this stale proof (STALE_PROOF), so the declaration alone does not make it usable",
+   "clip": "composite-proofs-fix1/shot-53.mov"
   }
+ },
+ "for_root": {
+  "23": "two builds stored: the roll-out 1 build 453312b6 (sent back) and revision 2b d2163e07 (with a reviewer). No proposal until the re-review answers.",
+  "56": "two builds stored: the roll-out 1 build 570414cd (sent back) and revision 2b f2e5863b (with a reviewer). No proposal until the re-review answers.",
+  "65": "two builds stored, both without a clip acceptance: the first build a7f11d67 (lacks the 2012 composite's credit, superseded) and revision 2 d4635328 (sent back, M65-1). No proposal; a revision 3 is expected.",
+  "24": "root's ruling of 09:30Z names revision 2 (35f79779); revision 3 (ca95c441) is stored and with a reviewer; a new ruling is needed only if the re-review accepts revision 3.",
+  "34": "one build stored, revision 1 (a967bce3), sent back; no ruling needed (single candidate), revision 2 is in work."
  }
 }

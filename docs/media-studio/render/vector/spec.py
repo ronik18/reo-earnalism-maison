@@ -83,6 +83,19 @@ ACTIONS = {
     "T7:timescale": {"tag", "source", "words", "fill", "marker"},
     "T7:line": {"question", "lead", "energy", "equals", "years", "world", "rate"},
     "T9": {"card", "pulse", "layer", "final_label", "settle"},
+    # roll-out 2 (18 December 2026)
+    "T6:sunstars": {"earth", "stars", "stop", "sun", "circle", "little", "degree", "eastward", "fixed"},
+    "T6:moonlap": {"ring", "moon", "race", "round", "days"},
+    "T5:core": {"section", "liquid", "columns", "axis"},
+    "T6:tideday": {"earth", "carries", "high", "twelve", "minutes"},
+    "T6:moondrift": {"earth", "brakes", "drifts", "rate"},
+    "T6:reverse": {"tag", "run", "moon", "faster", "tides", "drag", "spin"},
+    "T5:fade": {"panel", "faded", "keep", "round", "faster", "send", "poles"},
+    "T4:growth": {"axis", "ancient", "grown", "two", "shorter", "less"},
+    "T9:venusmercury": {"venus", "turnsl", "d243", "nofield", "mercury", "turnsr", "d59", "afield", "weaker"},
+    "T9:swap": {"to", "something", "take", "this", "claim", "make"},
+    "T9:forecast": {"none", "forecast"},
+    "T9:end": {"earnalism", "maps", "views", "courtesy", "composite"},
 }
 COMMON_PARAMS = {"variant", "layout"}
 PARAM_KEYS = {

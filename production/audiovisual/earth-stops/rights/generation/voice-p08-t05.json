@@ -1,0 +1,30 @@
+{
+ "schema": "earth-stops.voice-take-record/1",
+ "what": "One API generation of the narration voice (one selected take). A record of what the title's own files say about this take, written by a records worker for root; nothing here comes from the provider's current account state except plan_read_later.",
+ "take": "p08-t05",
+ "passage": "p08",
+ "provider": "ElevenLabs",
+ "model": "eleven_v4",
+ "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+ "flow_id": "WIUHhYFCUWvvEyVuucFD",
+ "revision": null,
+ "revision_note": "no model version string is recorded in any file of the title; eleven_v4 is the model id as recorded",
+ "output_file": "voice/takes-20261217/p08-t05.mp3",
+ "output_sha256": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a",
+ "output_bytes": 860610,
+ "duration_s": 52.689,
+ "credits": 362,
+ "session_id": "132iRCfKusHksvKFS8ed",
+ "node_id": "MfGI2m4333Wn30UvJTjS",
+ "generation_id": "VkwSg19uxniRYCXJNPLr",
+ "generated_at": null,
+ "logged_at": "2026-12-17T19:41:59Z",
+ "logged_in": "decisions.jsonl line 79 (kind spend); the time the batch was written to the log, not the provider's time for this take",
+ "text": "passages-v5.json p08 (script v7.4: the owner's sentence of 17 December 2026); the prompt carried a comma after 'core' in the last sentence, words unchanged, as for p08-t04",
+ "values_come_from": "takes-v5.json additional_takes (voice/takes-20261217/takes-v5.json sha256 2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0); the digest equals the one listed in voice/narration-verification.json",
+ "not_recorded": [
+  "generated_at",
+  "model version string",
+  "plan in force when the take was generated"
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "shot": 34,
+ "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-34/build/shot-34.mov",
+ "clip_sha256": "a967bce321a555f323c4fc45293919252e6daf2a8f6742715b1a8561d4e03a23",
+ "clip_390": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-34/build/shot-34-390.mp4",
+ "clip_390_sha256": "05b210822ebf8fd0813cf5ac87a222e686ff25d2fc0d92035bc1c7704b4c1232",
+ "frames": 156,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "wall_seconds": 497.4,
+ "frames_dir": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-34/build/frames",
+ "frame_hashes": {
+  "path": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-34/build/shot-34.frames.sha256",
+  "sha256": "a09cc61b828619e54444748be13c494cea6d92f3b99483d83bf1fdf486c50388"
+ },
+ "source": {
+  "path": "/tmp/claude-0/s/225564268549/scratchpad/shot34photos/BlueMarble2012_West_APOD8000/bluemarbleearth_npp_8000.jpg",
+  "sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
+  "size": [
+   8000,
+   8000
+  ],
+  "bytes": 6418120
+ },
+ "crop": {
+  "first": [
+   0.0,
+   936.0,
+   3328.0,
+   2808.0
+  ],
+  "last": [
+   128.0,
+   936.0,
+   3456.0,
+   2808.0
+  ],
+  "law": "x0(i) = x0 + drift_px * i / (frames - 1); y, size fixed",
+  "source_px_per_output_px": 1.733333
+ },
+ "photo_ops": [
+  "crop",
+  "resample"
+ ],
+ "resample": "lanczos",
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots/shot-34.json",
+  "sha256": "fc488dde265f097fe5ba52d7a2362c635d3f5caa70aeab7ce7a0bbf2b7514717"
+ },
+ "timing": {
+  "path": "production/audiovisual/earth-stops/timing/timing-v5.json",
+  "sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
+ },
+ "cues": [
+  {
+   "action": "lower",
+   "t": 0.0,
+   "word_t": null
+  },
+  {
+   "action": "highlight",
+   "t": 1.3733,
+   "word_t": 1.3733
+  },
+  {
+   "action": "strike",
+   "t": 3.8133,
+   "word_t": 3.8133
+  },
+  {
+   "action": "day",
+   "t": 4.75,
+   "word_t": 4.9333
+  }
+ ],
+ "retime_log": [
+  "cue 3 (day) moved from 4.9333 to 4.75: reading tail, a text cue starts at least 1.75 s before the end (entrance 0.25 s + 1.5 s read); its word is at 4.9333"
+ ],
+ "caption": "NASA composite of satellite observations, 4 January 2012 \u2014 today's rotating Earth.",
+ "encoder": {
+  "name": "prores-hq",
+  "ffmpeg_args": [
+   "-c:v",
+   "prores_ks",
+   "-profile:v",
+   "3",
+   "-pix_fmt",
+   "yuv422p10le",
+   "-vendor",
+   "apl0"
+  ],
+  "colour_atom": {
+   "colr": "nclx",
+   "range": "tv",
+   "changed": true
+  },
+  "colour_probe": {
+   "pix_fmt": "yuv422p10le",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "color_primaries": "bt709"
+  }
+ },
+ "code": {
+  "git_head": "356f161f8350964cb49e1fba29a9629edba3f802",
+  "note": "files may be uncommitted: their sha256 is the revision",
+  "files": {
+   "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+   "docs/media-studio/render/composite/credits.py": "bc03a88c0970361c50234917ebe0ed2bb58f99104ad3bec0285d41dca9880601",
+   "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+   "docs/media-studio/render/composite/limb_measure.py": "06c52d63391d2ea705b154fe562fcdab9a3773e83becac184877f2f76e0a41ba",
+   "docs/media-studio/render/composite/limbshots.py": "f95eb4effefe7206ae59de4469b92e382a746f58f680eaea0ccf380755035974",
+   "docs/media-studio/render/composite/measure.py": "f8f24e17989e1704b88726bd251e51d99488ce66fd25ed3f86c83d1a18b291d2",
+   "docs/media-studio/render/composite/photo.py": "6d1350cdcd877ada51ff2f2f9dc12593cc5bf9e3e09ff2171293638286edc6e9",
+   "docs/media-studio/render/composite/photo_measure.py": "122ef91dad5ea49f02233712ceae7c02d859be967d8a84d57360ea6b2842aa69",
+   "docs/media-studio/render/composite/rules.py": "6f99266b3707fe06d0190b66a090576a52efb95bff6fc65a59185df7699864e8",
+   "docs/media-studio/render/vector/pictures.py": "aa106940d8361c4b3c858e533591a609dba05885a4d9c2081315d75b463a33e0",
+   "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+   "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+   "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+   "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808"
+  }
+ },
+ "frame_records": {
+  "count": 156,
+  "all_equal_away_from_overlays": true,
+  "differing_pixels_total": 0,
+  "words_on_screen": 33,
+  "rows": {
+   "baselines": 7,
+   "convention": 5
+  }
+ }
+}

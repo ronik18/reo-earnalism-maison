@@ -486,3 +486,24 @@ Three Low findings only; the photograph, window, drift, caption, tag, box, year 
   6/255) on any sampled frame; no two texts overlap; all text is title-safe and at least the phone minima; 5 text rows by the lane convention
   (caption 1, unit 1, 'west' 1, the inset's two labels 2). The caption and the unit stand from frame 0 (no arrival); frame counts are timing v5's
   (23: 75, 56: 159). Shot 56's push is about the plate centre, not below it: with the centre moved down 0.02 the band rose to within 24 px of the inset.
+
+### Shots 23 and 56, revision 2 (roll-out batch 1)
+
+Revision 2 answers the independent review of revision 1 (the plate and its windows are unchanged; frame counts 75 and 159; the same ProRes 422 HQ
+settings and tags). Changes, all in `limbshots.py` and the two shot specs:
+
+- The Sun arrow starts above the Sun at the Sun's x (the leader starts at a feature) and its tail stays at least 24 px above the glow core
+  (luminance 0.5 and over, grown by 24 px); nothing overlaps the disc or the core. The word 'west' stands centred over the arrow tip, and the tick
+  and the brackets are gone. The arrow grows from its cue and is whole on the word 'rise' of timing v5.
+- Shot 23 (3.1 s) shows only the text-free latitude glyph (`limbparts.lat_globe`, drawn at 2x) with the small marking 'schematic'; the inset with
+  words is on shot 56 only. Inset strings are 35 px cap (3.24 per cent of the height, over the 3.2 per cent label floor).
+- The year clock on 56 completes on the word 'year' (cue 6.125 s, word 6.3133 s); the dial and the clock have no label, as the plan names none.
+- `limb_measure.py` reports pixels below legal black (Y 64, 10-bit tv) in the encoded clip.
+
+Legal black, restated (root's ruling, 18 December 2026). The first form of the check refused every encoded pixel below Y 64, and so refused
+codec ringing beside text, which the independent review graded Low and not visible. The rule is now in two parts: before encoding, any overlay pixel
+below legal black is refused (`pre_encode_black_problems`, run on every frame of the build); in the encoded clip, a frame is refused when more than
+1 per cent of its pixels have luma outside 20 to 984, the EBU R 103 tolerance for 10-bit video range (`legal_black_problems`). The counts below 64
+(total and the per-frame maximum), the minimum luma and the worst frame's share outside 20 to 984 are still reported for every clip
+(`legal_black_report`, in `limb_measure.py`). The two clips are re-encoded from the same pre-encode frames with `-bits_per_mb 8000` on prores_ks
+(encoder `prores-hq-bpm8000`: same profile, pixel format and tags), which lowers the ringing beside text.

@@ -1,0 +1,456 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One production-intelligence ledger entry",
+  "description": "One line of references/intelligence/ledger.jsonl. Keys appear in the order listed in `required`. Rules a schema cannot state (ids unique and rising, validated and default rules, paths that exist, mutual supersede links) are checked by eav/intelligence.py `problems` and `eav intelligence-check`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "stage",
+    "profiles",
+    "learned_on",
+    "statement",
+    "applies_when",
+    "status",
+    "default_eligible",
+    "promotion",
+    "automation",
+    "automation_ref",
+    "evidence",
+    "cheapest_adequate",
+    "cost_note",
+    "supersedes",
+    "superseded_by",
+    "notes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PI-[0-9]{4,}$"
+    },
+    "kind": {
+      "enum": [
+        "technique",
+        "failed_experiment",
+        "creative_decision",
+        "reference_evaluation",
+        "defect_diagnosis",
+        "quality_control",
+        "recovery_method",
+        "research_protocol",
+        "compliance_procedure",
+        "cost_measure",
+        "coordination_rule"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "research",
+        "script",
+        "narration",
+        "picture_render",
+        "picture_generation",
+        "composite",
+        "diagram",
+        "sound",
+        "assembly",
+        "review",
+        "rights",
+        "release",
+        "operations",
+        "spend"
+      ]
+    },
+    "profiles": {
+      "anyOf": [
+        {
+          "const": [
+            "all"
+          ]
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "earth-flagship",
+              "science-of-everything",
+              "what-if",
+              "forgotten-worlds",
+              "stories-that-stay",
+              "mythology"
+            ]
+          }
+        }
+      ],
+      "description": "section profile ids of references/section-profiles.json, or [\"all\"]"
+    },
+    "learned_on": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      }
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "description": "what to do or not do; at most two sentences, imperative"
+    },
+    "applies_when": {
+      "type": "string",
+      "minLength": 1,
+      "description": "the condition, one sentence"
+    },
+    "status": {
+      "enum": [
+        "validated",
+        "failed",
+        "proposed",
+        "superseded"
+      ]
+    },
+    "default_eligible": {
+      "type": "boolean"
+    },
+    "promotion": {
+      "description": "null, or the binding of a default to one independent reviewer's acceptance (README, Promotion). The checker also verifies what JSON Schema cannot: the record is a normalised repository path outside the skill's references, its row or file hashes to the recorded sha256, a .jsonl row's kind is in the module's INDEPENDENT_ROW_KINDS, the quote occurs verbatim in the row's outcome or the file, and the quoted sentence holds no word of non-acceptance.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "record",
+            "row_at",
+            "row_kind",
+            "row_sha256",
+            "file_sha256",
+            "verdict_quote",
+            "scope"
+          ],
+          "properties": {
+            "record": {
+              "type": "string",
+              "minLength": 1
+            },
+            "row_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "row_kind": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "row_sha256": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "file_sha256": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "verdict_quote": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "oneOf": [
+            {
+              "properties": {
+                "record": {
+                  "pattern": "\\.jsonl$"
+                },
+                "row_at": {
+                  "type": "string"
+                },
+                "row_kind": {
+                  "enum": [
+                    "independent_review",
+                    "review_result",
+                    "reference_review",
+                    "attr_review_round11",
+                    "attr_review_round12_pl7_1080",
+                    "attr_review_round12_pl7_4k",
+                    "attr_review_round13_photo",
+                    "diagram_review_fix2",
+                    "diagram_review_fix3",
+                    "composite_review4",
+                    "composite_review5",
+                    "shot24_finished_review",
+                    "shot24_rev2_review",
+                    "plates_4k_reviewed",
+                    "r04_matched_review_and_method_change",
+                    "contract_review"
+                  ]
+                },
+                "row_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "file_sha256": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "record": {
+                  "not": {
+                    "pattern": "\\.jsonl$"
+                  }
+                },
+                "row_at": {
+                  "type": "null"
+                },
+                "row_kind": {
+                  "type": "null"
+                },
+                "row_sha256": {
+                  "type": "null"
+                },
+                "file_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "automation": {
+      "enum": [
+        "none",
+        "script",
+        "eav_command",
+        "contract_row",
+        "skill_reference"
+      ]
+    },
+    "automation_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "kind",
+          "pointer"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "repository-relative POSIX path in normal form, no symlink, that exists"
+          },
+          "kind": {
+            "enum": [
+              "independent_review",
+              "acceptance",
+              "measurement",
+              "decision",
+              "owner_words",
+              "test",
+              "failed_attempt"
+            ]
+          },
+          "pointer": {
+            "type": "string",
+            "minLength": 1,
+            "description": "must resolve: for a .jsonl record a row's exact `at` (or `<at> <kind>`, or `<at> <kind> | <text of its what>` where rows share them), naming exactly one row; for any other file a string that occurs in it verbatim"
+          }
+        }
+      }
+    },
+    "cheapest_adequate": {
+      "enum": [
+        "script",
+        "cheap_model",
+        "mid_model",
+        "premium_model",
+        "unknown"
+      ]
+    },
+    "cost_note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^PI-[0-9]{4,}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "superseded_by": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^PI-[0-9]{4,}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "not": {
+              "const": "validated"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "default_eligible": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "default_eligible": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "promotion": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "promotion": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "automation": {
+            "const": "none"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "automation_ref": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "automation": {
+            "enum": [
+              "script",
+              "eav_command",
+              "contract_row",
+              "skill_reference"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "automation_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "superseded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "superseded_by": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

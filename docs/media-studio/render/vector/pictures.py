@@ -1130,7 +1130,7 @@ def run(n: int, out_dir: Path, stills=None):
     if stills is None:
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r",
                                str(FPS), "-i", "-", "-frames:v", str(nf), "-c:v", enc["codec"], "-preset", enc["preset"],
-                               "-crf", str(enc["crf"]), "-pix_fmt", enc["pix_fmt"], "-r", str(FPS), "-movflags",
+                               "-crf", str(enc["crf"]), *F.ENC_TAGS, "-pix_fmt", enc["pix_fmt"], "-r", str(FPS), "-movflags",
                                "+faststart", str(path)], stdin=subprocess.PIPE)
     want = sorted(stills or range(nf))
     written = []

@@ -1577,6 +1577,9 @@ ENCODERS = {
     "x264-10bit": {"ext": "mov", "args": ["-c:v", "libx264", "-preset", "slow", "-crf", "8", "-x264-params",
                                            "bframes=0:pbratio=1.0:ref=3:keyint=12:scenecut=0", "-pix_fmt", "yuv420p10le"]},
     "prores-hq": {"ext": "mov", "args": ["-c:v", "prores_ks", "-profile:v", "3", "-pix_fmt", "yuv422p10le", "-vendor", "apl0"]},
+    # the same profile, pixel format and tags with a finer quantiser: less ringing beside text (shots 23 and 56, root's ruling 18 December 2026)
+    "prores-hq-bpm8000": {"ext": "mov", "args": ["-c:v", "prores_ks", "-profile:v", "3", "-pix_fmt", "yuv422p10le", "-vendor", "apl0",
+                                                  "-bits_per_mb", "8000"]},
     # what the first three proofs used (the vector lane's finish params: crf 16, preset medium, default B-frames)
     "x264-8bit-crf16": {"ext": "mp4", "args": ["-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "16",
                                                 "-pix_fmt", "yuv420p", "-movflags", "+faststart"], "plain": True},

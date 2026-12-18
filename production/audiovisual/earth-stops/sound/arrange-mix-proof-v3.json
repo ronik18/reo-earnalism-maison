@@ -1,0 +1,907 @@
+{
+ "schema": "earth-stops.arrange-mix-proof/3",
+ "kind": "mix 2 plus one change (a faster ramp in the gap at 414.32 s); measured by scripts, not heard",
+ "run_utc": "2026-12-18T11:30Z",
+ "changes_from_mix2": [
+  "the gap at 414.32 s uses a 19.4 dB/s ramp, up and down in equal parts from the last word's end to 0.05 s before the next word, designed to -25 LUFS momentary (was 15 dB/s, designed -28.1)",
+  "nothing else in the build: same stems, same narration (byte-identical), same effects, same guard"
+ ],
+ "pre_registration_of_r_c1_method": {
+  "written_utc": "2026-12-18T10:21:23Z (the method file; r_c1_forms.py a moment before, in the same minute)",
+  "before": "any mix 3 build or transcription",
+  "sha256": {
+   "r-c1-method-v1.md": "031fd56f1ecc3684c715dd81bbe61011f93d4d1e2c9f33377a568bba6e45a333",
+   "r_c1_forms.py": "02f9455a0351cba0f9e88023dfc52d7e5e6d4cb9b4a667b35ee5b21d9e8fa9a4",
+   "tests/test_r_c1_forms.py": "ef07615febca9c8a48350117dc1709e1620484c81c7d2ca59c57bd9b8fa521eb"
+  },
+  "unchanged_when_applied": true,
+  "status": "root's reading of the contract row, disclosed to the other agent for review; the strict figures stand beside the mapped ones"
+ },
+ "script_sha256": {
+  "arrange_mix3.py": "7db1a6668fc43d676cbeb257893b5e541512aa3090cfed15a961872137ee5603",
+  "arrange_mix2.py": "5fbc9b464da61996ae84900e66466b648dfcb99f4a165b301f02044718fe3f95",
+  "measure_mix2.py": "ad06e76c0870ee3c66852078854efacf3a6c06ecaea6b8ff459c22fd1b3d3e16",
+  "asr_wer.py": "dbc7cae8694ff793ba68d198b803c742d3df320aaed920d52f1fed3e745ca72e",
+  "r_c1_forms.py": "02f9455a0351cba0f9e88023dfc52d7e5e6d4cb9b4a667b35ee5b21d9e8fa9a4",
+  "arrange_mix.py": "cd295b5664e3b915831e12809bb1cf0248662da58086670636a3d9455a195ee6"
+ },
+ "settings": {
+  "bed_reference_rms_dbfs": -32.0,
+  "min_margin_model_lu": 12.9,
+  "target_margin_lu": 16.0,
+  "ramp_db_per_s": 15.0,
+  "follower_db_per_s": 4.0,
+  "notch_over_db": 10.0,
+  "highpass_hz": 25.0,
+  "tail_fade_s": 1.0
+ },
+ "fast_gap": [
+  {
+   "from_s": 414.32,
+   "to_s": 415.32,
+   "length_s": 1.0,
+   "bed_present": true,
+   "level": -10.0,
+   "target_momentary_lufs": -26.0,
+   "peak_designed_lufs": -25.0,
+   "up_s": 0.47,
+   "down_s": 0.47,
+   "ramp_down_ends_s_before_next_word": 0.05,
+   "fast_ramp": true
+  }
+ ],
+ "contract_rows": {
+  "R-C2 integrated": {
+   "measured": -14.0,
+   "verdict": "PASS"
+  },
+  "R-C2 true peak": {
+   "measured": -2.2,
+   "verdict": "PASS"
+  },
+  "R-C2 narration short-term floor": {
+   "measured_min": -18.0,
+   "verdict": "PASS"
+  },
+  "R-C3": {
+   "min_lu": 12.8,
+   "median_lu": 16.4,
+   "p10_lu": 15.1,
+   "p90_lu": 18.3,
+   "share_in_14_to_18_band": 0.847,
+   "windows_below_contract_threshold": 0,
+   "verdict": "PASS"
+  },
+  "R-C1": {
+   "verdict": "NOT PASSED",
+   "mix3": {
+    "whisper-master": {
+     "strict_wer": 0.03511338697878566,
+     "strict_errors": 48,
+     "mapped_wer": 0.008046817849305048,
+     "mapped_errors": 11,
+     "reference_words": 1367
+    },
+    "whisper-narration": {
+     "strict_wer": 0.03950256035113387,
+     "strict_errors": 54,
+     "mapped_wer": 0.008046817849305048,
+     "mapped_errors": 11,
+     "reference_words": 1367
+    },
+    "parakeet-master": {
+     "strict_wer": 0.03145574250182882,
+     "strict_errors": 43,
+     "mapped_wer": 0.006583760058522311,
+     "mapped_errors": 9,
+     "reference_words": 1367
+    },
+    "parakeet-narration": {
+     "strict_wer": 0.027798098024871983,
+     "strict_errors": 38,
+     "mapped_wer": 0.002926115581565472,
+     "mapped_errors": 4,
+     "reference_words": 1367
+    }
+   },
+   "mix3_decision": {
+    "passes": false,
+    "reasons": [
+     "parakeet: difference on the master only, not on the narration alone: 'core sea and air included' heard as '' (script word 453)"
+    ],
+    "seen_by_only_one_recogniser_for_a_listener": [
+     {
+      "script_position": 1084,
+      "script": "times ten to the twenty ninth",
+      "heard_wrong_by_only": [
+       "whisper"
+      ]
+     },
+     {
+      "script_position": null,
+      "script": "",
+      "heard_wrong_by_only": [
+       "whisper"
+      ]
+     },
+     {
+      "script_position": 453,
+      "script": "core sea and air included",
+      "heard_wrong_by_only": [
+       "parakeet"
+      ]
+     }
+    ]
+   },
+   "mix2_for_comparison": {
+    "whisper-master": {
+     "strict_wer": 0.03511338697878566,
+     "strict_errors": 48,
+     "mapped_wer": 0.008046817849305048,
+     "mapped_errors": 11,
+     "reference_words": 1367
+    },
+    "whisper-narration": {
+     "strict_wer": 0.03950256035113387,
+     "strict_errors": 54,
+     "mapped_wer": 0.008046817849305048,
+     "mapped_errors": 11,
+     "reference_words": 1367
+    },
+    "parakeet-master": {
+     "strict_wer": 0.03145574250182882,
+     "strict_errors": 43,
+     "mapped_wer": 0.006583760058522311,
+     "mapped_errors": 9,
+     "reference_words": 1367
+    },
+    "parakeet-narration": {
+     "strict_wer": 0.027798098024871983,
+     "strict_errors": 38,
+     "mapped_wer": 0.002926115581565472,
+     "mapped_errors": 4,
+     "reference_words": 1367
+    }
+   },
+   "mix2_decision": {
+    "passes": false,
+    "reasons": [
+     "parakeet: difference on the master only, not on the narration alone: 'core sea and air included' heard as '' (script word 453)"
+    ],
+    "seen_by_only_one_recogniser_for_a_listener": [
+     {
+      "script_position": 1084,
+      "script": "times ten to the twenty ninth",
+      "heard_wrong_by_only": [
+       "whisper"
+      ]
+     },
+     {
+      "script_position": null,
+      "script": "",
+      "heard_wrong_by_only": [
+       "whisper"
+      ]
+     },
+     {
+      "script_position": 453,
+      "script": "core sea and air included",
+      "heard_wrong_by_only": [
+       "parakeet"
+      ]
+     }
+    ]
+   },
+   "reading": "the mapped method is root's reading of the row, disclosed for the other agent's review; the strict figures (eav audio-check, no form mapping) are the same runs read without it"
+  },
+  "R-C4": {
+   "verdict": "NEEDS A LISTENER"
+  }
+ },
+ "overall": "R-C2 and R-C3 measured PASS; R-C1 is decided by the pre-registered method (see contract_rows); R-C4 and every listening judgement NEEDS A LISTENER; a mix that passes its meters is not an accepted mix",
+ "gap_peaks_bed_momentary_lufs": {
+  "mix2": {
+   "181.09": -23.5,
+   "258.87": -23.4,
+   "283.78": -22.7,
+   "389.49": -23.5,
+   "414.32": -28.1
+  },
+  "mix3": {
+   "181.09": -23.5,
+   "258.87": -23.4,
+   "283.78": -22.7,
+   "389.49": -23.5,
+   "414.32": -25.8
+  },
+  "band": "-26 to -22"
+ },
+ "mix2_vs_mix3_margin": {
+  "mix2": {
+   "min_lu": 12.8,
+   "median_lu": 16.4,
+   "p10_lu": 15.1,
+   "p90_lu": 18.3,
+   "share_in_14_to_18_band": 0.85
+  },
+  "mix3": {
+   "min_lu": 12.8,
+   "median_lu": 16.4,
+   "p10_lu": 15.1,
+   "p90_lu": 18.3,
+   "share_in_14_to_18_band": 0.847
+  }
+ },
+ "margin": {
+  "threshold_lu": 12.0,
+  "windows": 5159,
+  "min_lu": 12.8,
+  "median_lu": 16.4,
+  "p10_lu": 15.1,
+  "p90_lu": 18.3,
+  "max_lu": 56.9,
+  "share_in_14_to_18_band": 0.847,
+  "share_below_14": 0.019,
+  "share_above_18": 0.133,
+  "windows_below_12_5": 0,
+  "windows_below_contract_threshold": 0,
+  "worst_10_moments_3s_window_end_s": [
+   {
+    "t_s": 261.6,
+    "margin_lu": 12.8
+   },
+   {
+    "t_s": 183.7,
+    "margin_lu": 12.9
+   },
+   {
+    "t_s": 285.1,
+    "margin_lu": 12.9
+   },
+   {
+    "t_s": 490.6,
+    "margin_lu": 13.0
+   },
+   {
+    "t_s": 392.1,
+    "margin_lu": 13.1
+   },
+   {
+    "t_s": 504.3,
+    "margin_lu": 13.2
+   },
+   {
+    "t_s": 415.7,
+    "margin_lu": 13.2
+   },
+   {
+    "t_s": 355.4,
+    "margin_lu": 13.9
+   },
+   {
+    "t_s": 519.6,
+    "margin_lu": 14.3
+   },
+   {
+    "t_s": 377.8,
+    "margin_lu": 14.4
+   }
+  ],
+  "music_only_min_lu": 13.0,
+  "music_only_median_lu": 16.6,
+  "effects_only_min_lu": 14.4,
+  "effects_only_windows": 1061,
+  "inside_cues_only": {
+   "windows": 4682,
+   "median_lu": 16.3,
+   "p10_lu": 15.0,
+   "p90_lu": 17.8,
+   "min_lu": 12.8,
+   "max_lu": 46.2,
+   "share_in_14_to_18_band": 0.911,
+   "share_below_14": 0.021,
+   "share_above_18": 0.068
+  }
+ },
+ "gaps_0_8_s_or_more": {
+  "count_total": 11,
+  "count_with_bed": 5,
+  "rows": [
+   {
+    "from_s": 31.89,
+    "to_s": 33.39,
+    "length_s": 1.5,
+    "bed_present": false
+   },
+   {
+    "from_s": 114.75,
+    "to_s": 116.25,
+    "length_s": 1.5,
+    "bed_present": false
+   },
+   {
+    "from_s": 172.07,
+    "to_s": 173.57,
+    "length_s": 1.5,
+    "bed_present": false
+   },
+   {
+    "from_s": 181.09,
+    "to_s": 182.09,
+    "length_s": 1.0,
+    "bed_present": true,
+    "down_ramp_finished_s_before_next_word": 0.04,
+    "bed_momentary_before_gap_lufs": -33.1,
+    "bed_momentary_peak_in_gap_lufs": -23.5,
+    "bed_short_term_at_gap_end_lufs": -30.0,
+    "bed_momentary_after_gap_lufs": -23.7,
+    "gain_rise_db": 4.72,
+    "ramp_up_10_to_90_s": 0.35000000000000003,
+    "ramp_down_10_to_90_s": 0.5
+   },
+   {
+    "from_s": 258.87,
+    "to_s": 259.87,
+    "length_s": 1.0,
+    "bed_present": true,
+    "down_ramp_finished_s_before_next_word": 0.02,
+    "bed_momentary_before_gap_lufs": -32.3,
+    "bed_momentary_peak_in_gap_lufs": -23.4,
+    "bed_short_term_at_gap_end_lufs": -29.8,
+    "bed_momentary_after_gap_lufs": -23.8,
+    "gain_rise_db": 4.46,
+    "ramp_up_10_to_90_s": 0.35000000000000003,
+    "ramp_down_10_to_90_s": 0.5
+   },
+   {
+    "from_s": 283.78,
+    "to_s": 284.78,
+    "length_s": 1.0,
+    "bed_present": true,
+    "down_ramp_finished_s_before_next_word": 0.13,
+    "bed_momentary_before_gap_lufs": -32.8,
+    "bed_momentary_peak_in_gap_lufs": -22.7,
+    "bed_short_term_at_gap_end_lufs": -29.1,
+    "bed_momentary_after_gap_lufs": -23.3,
+    "gain_rise_db": 7.27,
+    "ramp_up_10_to_90_s": 0.35000000000000003,
+    "ramp_down_10_to_90_s": 0.45
+   },
+   {
+    "from_s": 337.37,
+    "to_s": 338.37,
+    "length_s": 1.0,
+    "bed_present": false
+   },
+   {
+    "from_s": 389.49,
+    "to_s": 390.49,
+    "length_s": 1.0,
+    "bed_present": true,
+    "down_ramp_finished_s_before_next_word": 0.09,
+    "bed_momentary_before_gap_lufs": -35.5,
+    "bed_momentary_peak_in_gap_lufs": -23.5,
+    "bed_short_term_at_gap_end_lufs": -30.6,
+    "bed_momentary_after_gap_lufs": -23.7,
+    "gain_rise_db": 5.06,
+    "ramp_up_10_to_90_s": 0.4,
+    "ramp_down_10_to_90_s": 0.45
+   },
+   {
+    "from_s": 414.32,
+    "to_s": 415.32,
+    "length_s": 1.0,
+    "bed_present": true,
+    "down_ramp_finished_s_before_next_word": 0.07,
+    "bed_momentary_before_gap_lufs": -30.8,
+    "bed_momentary_peak_in_gap_lufs": -25.8,
+    "bed_short_term_at_gap_end_lufs": -30.1,
+    "bed_momentary_after_gap_lufs": -33.4,
+    "gain_rise_db": 8.4,
+    "ramp_up_10_to_90_s": 0.45,
+    "ramp_down_10_to_90_s": 0.45
+   },
+   {
+    "from_s": 439.64,
+    "to_s": 441.14,
+    "length_s": 1.5,
+    "bed_present": false
+   },
+   {
+    "from_s": 525.59,
+    "to_s": 535.583,
+    "length_s": 9.993,
+    "bed_present": false
+   }
+  ]
+ },
+ "short_gaps": {
+  "count": 260,
+  "max_gain_rise_db_inside_the_gap_plus_0_1s": 2.06,
+  "p99_db": 1.61,
+  "median_db": 0.03,
+  "count_over_1_5_db": 4,
+  "worst": [
+   {
+    "gap_start_s": 182.57,
+    "rise_db": 2.06
+   },
+   {
+    "gap_start_s": 183.53,
+    "rise_db": 1.82
+   },
+   {
+    "gap_start_s": 391.69,
+    "rise_db": 1.75
+   },
+   {
+    "gap_start_s": 261.23,
+    "rise_db": 1.52
+   },
+   {
+    "gap_start_s": 416.12,
+    "rise_db": 1.46
+   }
+  ],
+  "gain_rise_db_around_mix1_exit_ramp_spots_within_1_5s": {
+   "183.55": 4.11,
+   "261.3": 4.16
+  }
+ },
+ "gain_steps": {
+  "max_db_per_50ms": 0.97,
+  "frames_over_1db": 0,
+  "gain_min_db": -54.1,
+  "gain_max_db": 14.1
+ },
+ "gain_curve_build": {
+  "largest_steps_before_clamp": [
+   {
+    "at_s": 441.5,
+    "db": 1.44,
+    "g_from": 10.3,
+    "g_to": 8.9
+   },
+   {
+    "at_s": 441.45,
+    "db": 1.3,
+    "g_from": 11.6,
+    "g_to": 10.3
+   },
+   {
+    "at_s": 414.65,
+    "db": 1.04,
+    "g_from": 4.0,
+    "g_to": 5.0
+   },
+   {
+    "at_s": 414.7,
+    "db": 1.01,
+    "g_from": 5.0,
+    "g_to": 6.0
+   },
+   {
+    "at_s": 414.6,
+    "db": 0.99,
+    "g_from": 3.0,
+    "g_to": 4.0
+   },
+   {
+    "at_s": 414.55,
+    "db": 0.98,
+    "g_from": 2.0,
+    "g_to": 3.0
+   }
+  ],
+  "max_step_db_per_50ms_before_clamp": 1.443,
+  "frames_over_1db": 4,
+  "clamp_moved_db_max": 0.8,
+  "max_step_db_per_50ms": 0.97
+ },
+ "guard": {
+  "passes": [
+   {
+    "pass": 0,
+    "min_margin_model_lu": 11.04,
+    "windows_below": 109,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 1,
+    "min_margin_model_lu": 12.61,
+    "windows_below": 23,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 2,
+    "min_margin_model_lu": 12.8,
+    "windows_below": 20,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 3,
+    "min_margin_model_lu": 12.85,
+    "windows_below": 17,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 4,
+    "min_margin_model_lu": 12.86,
+    "windows_below": 13,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 5,
+    "min_margin_model_lu": 12.87,
+    "windows_below": 12,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 6,
+    "min_margin_model_lu": 12.87,
+    "windows_below": 12,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 7,
+    "min_margin_model_lu": 12.87,
+    "windows_below": 12,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 8,
+    "min_margin_model_lu": 12.88,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 9,
+    "min_margin_model_lu": 12.88,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 10,
+    "min_margin_model_lu": 12.88,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 11,
+    "min_margin_model_lu": 12.88,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 12,
+    "min_margin_model_lu": 12.88,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 13,
+    "min_margin_model_lu": 12.88,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 14,
+    "min_margin_model_lu": 12.88,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 15,
+    "min_margin_model_lu": 12.88,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 16,
+    "min_margin_model_lu": 12.88,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 17,
+    "min_margin_model_lu": 12.88,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 18,
+    "min_margin_model_lu": 12.89,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 19,
+    "min_margin_model_lu": 12.89,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 20,
+    "min_margin_model_lu": 12.89,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 21,
+    "min_margin_model_lu": 12.89,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 22,
+    "min_margin_model_lu": 12.89,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 23,
+    "min_margin_model_lu": 12.89,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   },
+   {
+    "pass": 24,
+    "min_margin_model_lu": 12.89,
+    "windows_below": 11,
+    "windows_below_effects_limited": 0
+   }
+  ],
+  "guard_db_max": 5.36
+ },
+ "tail": {
+  "master_seconds": 535.5833,
+  "samples": 25708000,
+  "stems": {
+   "master": {
+    "last_sample_abs": 0.0,
+    "abs_at_minus_1_0s": 0.00285,
+    "abs_at_minus_0_5s": 0.00199,
+    "peak_in_last_10ms": 6e-07
+   },
+   "narration": {
+    "last_sample_abs": 0.0,
+    "abs_at_minus_1_0s": 0.00285,
+    "abs_at_minus_0_5s": 0.00199,
+    "peak_in_last_10ms": 6e-07
+   },
+   "bed": {
+    "last_sample_abs": 0.0,
+    "abs_at_minus_1_0s": 0.0,
+    "abs_at_minus_0_5s": 0.0,
+    "peak_in_last_10ms": 0.0
+   },
+   "music": {
+    "last_sample_abs": 0.0
+   },
+   "effects": {
+    "last_sample_abs": 0.0
+   }
+  },
+  "last_second_rms_dbfs_per_second_final_10_s": [
+   -22.6,
+   -51.3,
+   -52.7,
+   -56.1,
+   -56.1,
+   -56.1,
+   -56.2,
+   -56.1,
+   -56.2,
+   -56.5
+  ]
+ },
+ "clipping": {
+  "samples_abs_ge_0.9999": 0,
+  "peak_dbfs": -2.2,
+  "true_peak_dbtp": -2.2
+ },
+ "silence": {
+  "frames_100ms_below_minus70dbfs_runs_of_0.3s_or_more": [
+   {
+    "from_s": 104.1,
+    "to_s": 104.4,
+    "length_s": 0.3,
+    "min_frame_dbfs": -73.4
+   },
+   {
+    "from_s": 233.6,
+    "to_s": 233.9,
+    "length_s": 0.3,
+    "min_frame_dbfs": -74.3
+   }
+  ],
+  "digital_zero_samples_runs_over_0.1s": 0
+ },
+ "masking_2_5khz": {
+  "method": "0.5 s power mean of 2-5 kHz band power, bed (music and effects) minus narration, both at master level, frames where the narration band is within 30 dB of its 95th percentile",
+  "frames_considered": 4512,
+  "median_bed_minus_narration_db": -26.4,
+  "worst_10_moments": [
+   {
+    "t_s": 340.9,
+    "bed_minus_narration_db": 4.1
+   },
+   {
+    "t_s": 436.4,
+    "bed_minus_narration_db": -1.5
+   },
+   {
+    "t_s": 503.4,
+    "bed_minus_narration_db": -1.8
+   },
+   {
+    "t_s": 78.0,
+    "bed_minus_narration_db": -2.6
+   },
+   {
+    "t_s": 182.2,
+    "bed_minus_narration_db": -4.1
+   },
+   {
+    "t_s": 496.9,
+    "bed_minus_narration_db": -4.5
+   },
+   {
+    "t_s": 459.1,
+    "bed_minus_narration_db": -6.0
+   },
+   {
+    "t_s": 375.4,
+    "bed_minus_narration_db": -6.2
+   },
+   {
+    "t_s": 368.6,
+    "bed_minus_narration_db": -6.2
+   },
+   {
+    "t_s": 516.9,
+    "bed_minus_narration_db": -6.5
+   }
+  ],
+  "reading": "no contract threshold; a bed within about 12 dB of the narration in this band at a moment is where consonants may be masked: NEEDS A LISTENER"
+ },
+ "tide_phrase_m09": {
+  "method": "crossfaded continuation of the same stem (option A)",
+  "leave_body_at_s": 28.5,
+  "re_enter_at_s": 13.75,
+  "crossfade_s": 1.5,
+  "measured_at_join": {
+   "level_before_join_db": -12.949999809265137,
+   "level_before_entry_db": -12.960000038146973,
+   "level_step_db": -0.009999999776482582,
+   "chroma_correlation": 0.973,
+   "local_over_before_db": -0.4300000071525574
+  },
+  "length_s": 55.0,
+  "source_music_ends_s": 45.0,
+  "why_not_fade": "a fade of the phrase layer into the drone would leave the layer absent for the last 5.7 s; the join measured a level step under 1 dB and a close chroma match, so the continuation was taken",
+  "stem_rms_dbfs_per_second_from_20s": [
+   -9.9,
+   -9.5,
+   -9.9,
+   -10.9,
+   -10.6,
+   -10.7,
+   -9.7,
+   -9.7,
+   -10.3,
+   -10.1,
+   -8.6,
+   -9.3,
+   -9.4,
+   -10.2,
+   -10.6,
+   -9.6,
+   -9.6,
+   -10.0,
+   -11.4,
+   -10.3,
+   -10.9,
+   -9.1,
+   -10.1,
+   -10.2,
+   -9.5,
+   -9.5,
+   -9.1,
+   -9.2,
+   -8.5,
+   -8.8,
+   -9.0,
+   -8.7,
+   -10.1,
+   -11.9,
+   -12.7
+  ],
+  "min_stem_second_after_10s_dbfs": -12.7,
+  "frames_100ms_range_across_join_db": 6.05
+ },
+ "low_end": {
+  "music_power_below_25hz_db_re_total_mix1": -15.3,
+  "music_power_below_25hz_db_re_total_mix2": -17.7,
+  "music_power_below_30hz_db_re_total_mix1": -11.4,
+  "music_power_below_30hz_db_re_total_mix2": -12.8
+ },
+ "loudness": {
+  "master": {
+   "lufs": -14.0,
+   "true_peak": -2.2,
+   "lra": 2.5
+  },
+  "narration": {
+   "lufs": -14.0,
+   "true_peak": -4.4,
+   "lra": 2.5
+  },
+  "bed_with_effects": {
+   "lufs": -30.6,
+   "true_peak": -8.9,
+   "lra": 3.9
+  },
+  "music_only": {
+   "lufs": -30.8,
+   "true_peak": -15.5,
+   "lra": 4.1
+  },
+  "effects_only": {
+   "lufs": -28.9,
+   "true_peak": -11.5,
+   "lra": 6.1
+  }
+ },
+ "findings": {
+  "core_sea_and_air_included_177_to_180_s": {
+   "what": "parakeet tdt 0.6b v2 does not write 'core, sea and air included' (script words 453 to 457, 176.85 to 179.41 s) on the master; it writes it on the narration alone; whisper small.en writes it in both. Same in mix 2 and mix 3 (the transcripts of the two masters are byte-identical).",
+   "measured_masking": "no masking by the bed: bed 1 to 4 kHz is 25 to 40 dB under the narration in the frames of the phrase, the gain there is about 0 dB, no effect is within 2.7 s (a whoosh at 181.49 s, a tick at 186.65 s); the phrase's own level is -13.9 dBFS rms against -14.8 around it, so it is not quiet.",
+   "experiments_parakeet_16_s_snippet_170_to_186_s": {
+    "narration_alone": "heard",
+    "plus_music_at_0_to_minus_80_dB_relative": "dropped in every case",
+    "plus_effects_only": "dropped",
+    "plus_white_noise_minus_50_and_minus_60_dbfs_rms": "dropped",
+    "plus_white_noise_minus_70_dbfs_rms": "heard",
+    "bed_carved_locally_6_12_20_30_40_dB_over_177_3_to_180_3_s_with_0_3_s_ramps": "dropped in every case",
+    "bed_muted_from_177_3_s_on": "dropped",
+    "phrase_lifted_in_the_master_2_3_4_6_dB_22_s_piece": "dropped in every case"
+   },
+   "piece_cut_sensitivity_parakeet": {
+    "master_pieces": "161.75-183.94 dropped, 166.53-189.26 dropped, 165-187 dropped, 168-189 dropped, 170-186 dropped, 172-186 heard",
+    "narration_alone_pieces": "161.75-183.94 heard, 166.53-189.26 heard, 165-187 dropped, 168-189 heard, 170-186 heard, 172-186 heard"
+   },
+   "reading": "not level masking: the recogniser drops a parenthetical after 'whole planet' as soon as anything but near-digital silence is under it, and the same phrase is also dropped on the narration alone for one of six cuts. A local carve of the bed (even to nothing) does not change it, so no bed change was made and none is claimed to fix it; the R-C3 guard was left as it was.",
+   "decision_under_the_pre_registered_rule": "parakeet's difference is on the master and not on the narration alone, so R-C1 does NOT pass under the pre-registered method for mix 2 or mix 3.",
+   "needs_a_listener": "176 to 180 s: is 'core, sea and air included' audible and clear on the master. If a person hears it, the recogniser's drop is a recogniser fact; if not, the cause is in the narration, not the bed."
+  },
+  "gap_414_32_s": {
+   "mix2": -28.1,
+   "mix3": -25.8,
+   "band": "-26 to -22 LUFS momentary",
+   "change": "the gap's ramp up starts at the last word's end (0.03 s earlier) and both ramps run at 19.4 dB/s (0.97 dB per 50 ms, the clamp) in equal parts, designed to -25; the designed peak is -25.0, the meter reads -25.8 (the design is the bed alone, the meter is the bed with effects over a 400 ms window)",
+   "why_only_this_gap": "the other four gaps with a bed read -23.5, -23.4, -22.7 and -23.5 in mix 2, inside the band, and the bed-with-effects level just after each of them is as high (-23.3 to -23.8), so an effect at or just after the gap sets the peak; a faster ramp there could only have pushed them toward -22",
+   "limit": "19.4 dB/s is the slope the 0.97 dB per 50 ms step limit allows; the 1.0 s gap has 0.94 s from word end to the point 0.05 s before the next word, so the bed cannot rise more than about 9 dB from its level at the last word; the level at the last word is the follower's (about -34)",
+   "cost": "the 3 s margin at 415.7 s went from 14.1 to 13.2 LU (above 12.5); nothing else moved in the margin table"
+  }
+ },
+ "erratum": "stems-intake-v1-erratum.md (the 43.07 Hz claim)",
+ "scratch_audio_sha256": {
+  "mix3-bed-at-master-level.wav": "3e0e9f55f22dd0fb59406191facc903eeecc59baee645ee1c555bc69c1dbfd17",
+  "mix3-fx-at-master-level.wav": "8b68f4e574097c32cc0804ec97e14459595f94e00d2f52ef5eac3df5a440fa4c",
+  "mix3-master-24bit.wav": "5680a3d2440f262f4a63a205d4fb761d68e3de248c626f07a7d9bab3a1c45495",
+  "mix3-music-at-master-level.wav": "8a95d11d73017b01809d8f20e83e9f70e78b12d424a699db81849a13ca7f61a6",
+  "mix3-narration-at-master-level.wav": "8d7930831e40974a6996642676df0c17d35d040c622c9ccf56a885c7aa2867d8"
+ },
+ "listening_copies_sha256": {
+  "mix2-then-mix3-ab-170-185s-and-408-420s-256k.m4a": {
+   "sha256": "65da2630ee188dfe96d410be2070c074574ce34af6d1e4f61414113d439affc2",
+   "bytes": 1840219
+  },
+  "mix3-master-256k.m4a": {
+   "sha256": "2d0a972afe2d49bb987d3f6c18a3b34fef0b4bc7a7fdedfd5368cef52ecd2a8c",
+   "bytes": 18645011
+  }
+ },
+ "wall_s": 212.9
+}

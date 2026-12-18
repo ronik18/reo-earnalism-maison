@@ -769,8 +769,8 @@ def words_in(spec, key, role, xy, colour, t, t0, t1, lead=LEAD, dur=0.22):
 # The Earth from the equator at the true WGS 84 flattening (F-09; R-B1, V105): polar / equatorial = 0.99664718933, no exaggeration and no
 # factor on screen. The arrows are what is 'schematic, not to scale'.
 # Centrifugal arrows leave the equator both ways; a spin arrow turns round the axis; a timeline carries the estimate.
-C17, R17 = (580.0, 540.0), 280.0       # fix pass 1 (V99): larger planet, centred near x 560 (was R 215 at x 540)
-X17 = 1020.0                        # V106: the centrifugal arrows are 60 px long (were 92); the right one ends at x 946, the timeline column starts 74 px clear of its head
+C17, R17 = (559.0, 590.0), 308.0       # package 5 item A (V99/V119): `schematic` moved to the right column, so the planet grows (was R 280)
+X17 = 1027.0                        # V106: the centrifugal arrows are 60 px long (were 92); the right one ends at x 946, the timeline column starts 74 px clear of its head
 
 
 def scene_17(spec, t):
@@ -778,8 +778,7 @@ def scene_17(spec, t):
     ry = float(spec["params"]["oblateness_schematic"])
     pr = [P.tag(spec)]
     a_s = fade(t, c["section"] + 0.1, 0.5)
-    yb = C17[1] + R17 * ry + 82.0
-    pr.append(T(spec, "schematic", "note", (C17[0], yb), INK2, a_s, align="centre"))
+    pr.append(T(spec, "schematic", "note", (X17, 470.0 + 180.0), INK2, a_s))      # package 5 item A: in the right column, not under the planet
     # the axis
     pr.append(L([(C17[0], C17[1] - R17 * ry - 50), (C17[0], C17[1] + R17 * ry + 2)], INK2, 2.2, 0.55 * a_s, dash=(10, 10), caps=False, name="axis"))
     g_c = hs((t - c["arrow_centrifugal"]) / 0.8)
@@ -804,7 +803,7 @@ def scene_17(spec, t):
     pr.append(T(spec, "ago", "label", (xa, yt - 44), INK, a_m))
     pr.append(T(spec, "estimate", "note", (xa, yt + 96), INK2, fade(t, c["tag"] - LEAD, 0.35)))
     a_d = fade(t, c["label"] - LEAD, 0.35)
-    pr.append(T(spec, "day", "hero", (xa, yt + 270), AMBER, a_d, runs=[("about ", "key"), ("22", "hero"), ("-hour day", "unit")]
+    pr.append(T(spec, "day", "hero", (xa, yt + 350), AMBER, a_d, runs=[("about ", "key"), ("22", "hero"), ("-hour day", "unit")]
                 if spec["strings"]["day"] == "about 22-hour day" else None))
     return pr, {"rot": 0.5 * t}
 
@@ -913,7 +912,7 @@ PICTURES[33] = picture_33
 
 # ================================================================== shot 35: today's wind belts, nine bands on a plain disc (planet_side)
 # A plain lit disc with nine equal latitude bands, a turn arrow round its axis; the bands dim at `dim` but stay visible.
-C35, R35 = (520.0, 510.0), 215.0       # fix pass 3 (V107): a little smaller and higher so `schematic` clears the limb by 24 px and the takeaway sits 60 px lower
+C35, R35 = (490.0, 607.0), 315.0       # package 5 item A (V99/V119): the planet grows (was R 215); `schematic` and the takeaway moved to the right column
 
 
 @lru_cache(maxsize=64)
@@ -951,22 +950,31 @@ def banded_img(R: int, dim_q: int):
 def scene_35(spec, t):
     c = P.cues(spec)
     pr = [P.tag(spec), P.eyebrow(spec, "heading", fade(t, c["heading"], 0.4))]
-    pr.append(T(spec, "schematic", "note", (C35[0], C35[1] + R35 + 70.0), INK2, fade(t, c["disc"] - LEAD, 0.4), align="centre"))   # V101: under the disc
+    # package 5 item A (V99/V119): `schematic` and the amber takeaway stand in the right column, so the disc can grow
+    pr.append(T(spec, "schematic", "note", (X35, SCH_Y35), INK2, fade(t, c["disc"] - LEAD, 0.4)))
     pr.append(L([(C35[0], C35[1] - R35 - 34), (C35[0], C35[1] + R35 - 10)], INK2, 2.2, 0.5 * fade(t, c["turn"], 0.5), dash=(10, 10), caps=False, name="axis"))
     g = hs((t - c["turn"]) / 0.9)
     a = ellipse_arrow((C35[0], C35[1] - R35 - 28), 120, 28, 205, 335, DATA, 7, fade(t, c["turn"] - 0.1, 0.3), "turn-arrow", g=g)
     if a:
         pr.append(a)
     a_t = fade(t, c["turn"] - LEAD, 0.4)
-    pr.append(T(spec, "turning", "label", (X35, 580.0), INK, a_t))
-    p0, p1 = (X35 - 20, 568.0), (C35[0] + 128, C35[1] - R35 - 18)
+    pr.append(T(spec, "turning", "label", (X35, TURN_Y35), INK, a_t))
+    p0, p1 = (X35 - 20, TURN_Y35 - 12.0), (C35[0] + 128, C35[1] - R35 - 18)
     pr.append(L([p0, p1], "#0A0F18", 5.0, 0.55 * a_t, caps=False, name="leader-halo-turning"))
     pr.append(L([p0, p1], INK2, 2.5, 0.9 * a_t, name="leader-turning"))
-    pr.append(T(spec, "line", "note", (145.0, 890.0), AMBER, fade(t, c["line"] - LEAD, 0.35)))   # V107: 20 px lower, the disc 20 px higher: 70 px clear of `schematic`
+    pr += lines_text2(spec, "line", "note", X35, LINE_Y35, 76.0, ("change the rotation", "and the pattern changes"), AMBER, fade(t, c["line"] - LEAD, 0.35))
     return pr, {"dim": 1.0 - 0.55 * hs((t - c["dim"]) / 0.9)}
 
 
-X35 = 860.0
+def lines_text2(spec, key, role, x, y0, lead, lines, colour, alpha):
+    """One string set on several lines (the same string, wrapped), each line its own primitive with shown=line."""
+    return [T(spec, key, role, (x, y0 + lead * j), colour, alpha, shown=ln) for j, ln in enumerate(lines)]
+
+
+SCH_Y35, TURN_Y35, LINE_Y35 = 520.0, 400.0, 740.0
+
+
+X35 = 945.0
 
 
 def banded_earth(params, R: int, dim: float, lon: float = 0.4) -> np.ndarray:
@@ -1514,3 +1522,7 @@ def picture_39(spec, st, i, n, params, prev=None):
 
 SCENES[39] = scene_39
 PICTURES[39] = picture_39
+
+
+# roll-out 2 (18 December 2026): shots 22 28 38 44 47 48 55 63 and cards 41 52 58 65 register themselves here
+import rollout2  # noqa: E402,F401

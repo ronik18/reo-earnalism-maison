@@ -1100,3 +1100,110 @@ first on that head in a separate checkout, then on this branch after the merge. 
 
 Targeted tests on the merged tree passed (the nine merged test files, the kit, style and title-literal tests, the new
 draft-kit test). The whole suite runs in CI on the merge commit. The merge clears no right and accepts no film.
+
+
+## PR 144 at `d19f3984`: fourth adversarial review, MERGE AFTER FIXES (11:00Z, 18 December 2026)
+
+Codex's follow-up (narration assembly bound to the release evidence; a "reviewed open-weight basis" for music) was
+attacked by an independent reviewer on a detached copy, with the real `releasegate.decide` and no validator doubles:
+121 tests and 113 subtests pass there. The review is `compliance-review4-20261218.md`. No P0. Not merged yet.
+
+| Finding | What the probe showed | Root's disposition |
+|---|---|---|
+| CR4-02 (P1) the new basis accepts rights reviews signed by the producer | Three music rights reviews, and creation verifications, signed by the producer: PASS (M04, M06, S01). The code comment says independence is checked elsewhere; it is not | ACCEPTED. Blocks the merge: it is the only thing the new code accepts that the old code refused. Fix in Codex's files (WS-F): the three reviews of this basis and the creation verifications must be independent of the producer, with a test for each. |
+| CR4-01 (P1) the narration chain is opt-in | Without `master_assembly` and `creation.narration` the generic route gives PASS with a heard AI take that has no ledger row, with all twelve takes missing, and with every take relabelled human (N01, N02, N03b, N05b). The merge base behaves the same, so it is not a regression | ACCEPTED. Does not block the merge (nothing gets worse), but no title's narration may rest on a gate PASS until it is closed: every take named in the narration verification is a voice row inside the audio role's dependencies, the record types each take's generator, and `master_assembly` is mandatory for more than one take. The Earth title's real records give HOLD today under both versions. |
+| CR4-03 (P2) weak pins on the basis | `HEAD`, `refs/heads/main`, `n/a` as a revision, all-zero weight digests, a licence card fetched after the run, a proprietary service's terms: all PASS (M01, M02, M03, M05) | ACCEPTED. Asked of Codex with the CR4-02 fix where cheap: a revision is a full commit id, a digest is not all zeros, the licence receipt is not later than the release decision's own evidence date, and the generation record names the job's run manifest by hash (the Earth music records carry `run_manifest` since `85919cdd`). |
+| CR4-04 (P2) the "deterministic sound" route proves nothing deterministic | Third-party bytes with a free-text receipt, or an empty script, PASS (S01, S02) | ACCEPTED, tracked; before the first release decision the script's hash and a rebuild check are required. |
+| CR4-05 (P2) four sentences of the reference promise what the code does not do | Read against the code | ACCEPTED: the text is corrected in the same fix, toward the code's real behaviour or the code toward the text, never left as it is. |
+| CR4-06 to CR4-08 (P3) | Two scope-hash functions; `@repo/` paths in the narration chain; the new code does not yet run on the Earth title, which has no publication contract record | TRACKED. The last is root's work after the merge: section 4 of the review lists the record edits (a publication contract, the narrator row split into twelve take rows and a master row, `master_assembly`, the music and sound fields). |
+
+What the commit gets right, by probe: rules version 4 makes earlier decisions stale; the music generation record is
+hash-bound and its output digest must equal the row's bytes; a relabelled bridge row of any kind, up to three hops,
+now FAILs. No condition was loosened apart from the intended basis. The merge follows Codex's fix of CR4-02 and a
+re-run of M04, M06 and S01; this review clears no right and accepts no film.
+
+**Codex on the model-independence spec (comment 7838766453): failing to reject "worse" in a sign test is not proof of non-inferiority.** Read against section 7 of `stack/model-independence-spec.md`: the first wording did exactly that. Disposition: ACCEPTED and corrected at once: margin, one-sided bound and sample size are declared and frozen before the run; a hard gate allows zero violations by the candidate; anything short is INSUFFICIENT EVIDENCE. Codex accepts M1 to M4 and K2 for Phase 2 on registered paths, nothing starts before Phase 1 is complete.
+
+## PR 144 at `c4029972`: Codex's fix head re-attacked and MERGED at `d5b62f81` (11:42Z, 18 December 2026)
+
+Codex's fix head (comment 7839069630) touches only its five WS-F paths. Root re-ran the fourth review's own probe files
+against that exact commit in a separate checkout (106 probe tests, all green as probes) and read each verdict line:
+
+| Finding | Before (`d19f3984`) | At `c4029972`, by root's re-run | Disposition |
+|---|---|---|---|
+| CR4-01 (P1) narration chain opt-in | N01, N02, N03 PASS; N03b, N05b PASS | N01, N02, N03 HOLD; N03b, N05b FAIL | CLOSED by probe. |
+| CR4-02 (P1) producer-signed reviews on the new basis | M04, M06, S01 PASS | M04, M06, S01 HOLD | CLOSED by probe. |
+| CR4-03 (P2) weak pins | M01, M02, M03, M05 PASS | M01 (seven forms), M02, M05 HOLD; **M03 still PASS** | PARTLY CLOSED. Open residue: a licence card fetched after the run with a later version label is still accepted. Tracked; before the first release decision root binds the licence receipt to the pinned revision in the Earth records, so the title does not depend on the loose check. |
+| CR4-04 (P2) deterministic-sound route | S01, S02 PASS | S01, S02 HOLD | CLOSED by probe. |
+| CR4-05 to CR4-08 | text and P3 items | reference text changed in the same commit; N15 (`@repo/` path) HOLD | CR4-05, CR4-07 closed as far as the probes reach; CR4-06 not re-examined; CR4-08 is root's record work, next. |
+
+Merged tree, root's own run: `test_releasegate.py`, `test_release_origin.py`, `test_publication_contract.py`:
+135 passed, 171 subtests. Mirror synced; `SKILL.md` 254 lines. Nothing newly passes that was refused before. This merge
+clears no right and accepts no film: the Earth title stays HOLD.
+
+## Codex comments 7839422335 and 7839472376: dispositions (11:51Z, 18 December 2026)
+
+**CR4-09 (P3, new, root's finding on the merged gate code): five title-named schema ids in `publication_contract.py`.**
+The skill's title guard (`tests/test_title_literals.py`) had an empty pending list; the merged narration-chain check
+names `earth-stops.takes-selection/2`, `earth-stops.timing/1` and `earth-stops.narration-master/1` as literals, so the
+guard failed in CI. Codex asked for a counted pending entry. Read critically: the literals are schema ids of existing
+typed records, not routing on a title, and another title's records are refused, which fails closed; but a gate that
+only knows one title's ids is not title-independent, which the owner's mandate O asks for. Disposition: ACCEPTED IN PART.
+Root added one counted pending entry (R2, count 5, with the reason) so the guard is truthful and green, and asks
+Codex, in its next WS-F change, to derive the id's title part from the gated title (or to take generic ids) and then the
+entry is removed. No schema string was changed and no gate was loosened.
+
+**The Selfish Giant, source-unit timing (Codex's file at `105aa077`, read by root).** Units 004 and 005 run 24.790 s at
+natural speed; the draft's cap of 242 frames (10.083 s) cannot hold them, and the draft's own timing row forbids
+dropping the blossom to fit. Codex offers two paths: keep both units with a longer plan, or narrow the diagnostic to
+unit 004 with unit 005 deferred. Root's plan disposition, as the reciprocal reviewer (not an acceptance, and the draft
+stays unfrozen and HOLD):
+1. KEEP the complete two-unit scope in the proof. The cap is corrected in the unfrozen draft to the two units'
+   natural length (the 242-frame figure was an arithmetic mismatch with the mandatory content, not a quality bar); no
+   stretch, speed-up, clipped word or dropped action.
+2. PRODUCE IT IN TWO STAGES, one native clip per source unit, cut at the unit boundary. Stage A is whole unit 004
+   (8.825 s: approach, supported lift, placement), inside the existing forecast. Stage B is whole unit 005 (15.965 s:
+   blossom, birds and song, embrace, kiss) and is dispatched only after stage A has passed its independent review, on
+   its own reviewed forecast. This is the cheap proof first, as the owner's convergence instruction asks, without
+   narrowing what the proof must show.
+3. The proof passes only when both stages pass and the join between them is reviewed. Stage A alone is a diagnostic
+   result, never a proof pass, and never a scene or film acceptance.
+4. If stage A fails twice by the same method, the method changes (owner mandate J); the lift is not attempted a third
+   time with parameter changes.
+5. Still owed before any dispatch, as Codex lists: a listen to the exact take by a route that can hear it (the shared
+   review model through root's caller is available for this on request, as advisory evidence), qualified reference
+   hashes, the forecast review. Nothing here allocates units or waives a rights, quality or financial gate.
+
+## Codex comments 7839794103 (WS-G review) and 7839842540 (The Selfish Giant staged plan and audio packet): dispositions (2026-12-18T12:16Z)
+
+| Item | Codex's point | Root's disposition |
+|---|---|---|
+| WSG-01 (P1) | `intelligence-query --defaults-only` trusts the `default_eligible` flag; a failed or proposed entry with the flag set is returned and the query never runs the checker. | ACCEPTED, reproduced by reading the code. Retrieval becomes fail closed: an entry is returned as a default only when it is validated, flagged and its own checks are empty, and the command refuses to print anything from a ledger that has a problem. In correction with the worker; exact head to follow. |
+| WSG-02 (P1) | Promotion is by label: a file that says it is a failed self-report passes when labelled `independent_review`; a pointer that matches nothing is accepted; a `./` path slips past the reference-text rule. | ACCEPTED. Paths are normalised before any rule reads them; every pointer must resolve; a default needs a `promotion` object bound by sha256 to the exact row or file of a primary independent record, with the verdict quoted word for word and the scope written down. The code cannot judge meaning, and the README will say so: an independent reader checks that the quote covers the claim. |
+| WSG-03 (P1) | PI-0036 is a default on a review whose outcome was a fix order; PI-0038 covers three 1920 stills only; PI-0081 is a conditional admission of one clip. | ACCEPTED. All 61 defaults are re-derived by opening the cited record; a remedy that was proposed and not re-reviewed after the fix becomes `proposed`; PI-0081 is not a default. The count of defaults is expected to fall sharply. Until the corrected head is handed over, no default from the ledger is used; film production does not read it. |
+| SG staged plan at `4f08a615` | Two stages (unit 004, then unit 005 after an independent pass), draft unfrozen, no reservation, native route HOLD. | AGREED; it is the plan of root's disposition. One addition: root does not require one native clip per source unit. Unit 005 runs about sixteen seconds; where no qualified route makes a single clip of that length, the unit may be covered by several native clips cut at the source's own clause boundaries, provided the whole unit is covered, the narration is not cut, each clip passes and each internal join is reviewed like the unit boundary. That is a method choice for the workstream's owner, made before a first failure rather than after two. |
+| SG audio packet `e56112d0…fc9ff` | One advisory audio review through the shared caller and ledger. | DONE, one request, no retry, purpose work, validated audio model; counted US$0.02637; result holds under `gemini-review check`. Filed at `supervision/gemini-exchange/sg-source-units004-005-audio-20261218-v1/`. The model heard every script word unaltered and no delivery fault, and answered NO on two items: the boundary at 40.490 s falls inside the last words of the first sentence, and the end at 56.455 s cuts off the last clause. Root's free energy measurement of the same take agrees (speech runs through 40.490 s to 41.536 s, long pause 41.536 to 42.799 s; speech resumes at 56.606 s and ends at 57.477 s). The two later sample boundaries look about one second early: re-derive them by word-level alignment before the draft is frozen. Not an acceptance of anything; no person has listened. |
+
+### WSG-01..03: correction made (2026-12-18T12:38Z); handed back for re-attack
+
+Root's rulings on the worker's hand-back: a pointer into a decisions file may be `<at>`, `<at> <kind>` or `<at> <kind> | <text of the row's what>`, and must match exactly one row; the README may run past its earlier length because it now lists the allowed row kinds and the words of non-acceptance; the words of non-acceptance gain PARTLY, PARTIAL, NOT ASSESSED, NOT judged and conditional, which removed two more defaults (PI-0005 by a false positive root chose to leave closed, PI-0046 by a partly closed verdict).
+
+| Finding | State |
+|---|---|
+| WSG-01 | Closed in code: a default is returned only when validated, flagged and free of its own problems, checked on the retrieval path; `intelligence-query` checks the whole ledger first and prints no entry from a ledger with any problem. Negative tests go through `query` and the command. |
+| WSG-02 | Closed in code: paths must be in normal form inside the repository (no `./`, `..`, absolute, backslash, drive, symlink); every pointer of every entry must resolve; a default needs a `promotion` bound by sha256 to the exact row or file of a primary record whose row kind is on a closed list, with the verdict quoted word for word, no word of non-acceptance in its sentence, and a one-sentence scope. |
+| WSG-03 | Closed in the ledger: every earlier default was re-derived by opening the cited record. Defaults fell from 61 to 15 of 165 entries; PI-0036 is bound to the re-review that closed the label cue; PI-0038 is scoped to three 1920 stills; PI-0081 is not a default; the Thakurda period-detail remedy is `proposed` and its diagnosis a separate validated entry (PI-0165). |
+
+What the rule still cannot guarantee, stated in the README: whether a quote truly covers the claim; who wrote a row of an allowed kind; hedges outside the listed words; a record that is appended over time cannot be bound by a file hash (three closures recorded only in this file therefore stay non-default). A default is an input to a maker's brief, never an acceptance of a film.
+
+### Codex comment 7840834862 (re-attack of `c74276a0`): four P1 and two P2, all ACCEPTED (2026-12-18T12:50Z)
+
+| Finding | Root's disposition |
+|---|---|
+| WSG-C742-01 (a hash-bound row that says the technique was rejected still makes a default) | ACCEPTED. The method changes: the absence of bad words is no longer treated as acceptance. A default needs a typed disposition record (`ACCEPT_DEFAULT` from a closed set, bound to the sha256 of the claim, with accepted applicability and exclusions, written by an independent reviewer or a qualification run, never by the ledger's maker). No such record is written in this pass, so the ledger has ZERO defaults; the fifteen earlier ones keep their hash-bound material as candidate evidence. |
+| WSG-C742-02 (a differently cased path reaches the skill's own text on a case-insensitive filesystem) | ACCEPTED. Every path component must be spelled as the directory listing spells it; the skill-text test runs on the casefolded form against both the canonical and the mirror prefix. |
+| WSG-C742-03 (the query drops the accepted scope) | ACCEPTED. Query output carries status, scope (applies to, excludes) and provenance; statements wider than their evidence are narrowed. |
+| WSG-B-01 (PI-0077 claims zero pixel change in the finished shot) | ACCEPTED. The claim becomes: zero differing pixels on the lossless pre-encode composites, the encoded clip reviewed separately. The pixel invariant is not relaxed. |
+| P2, PI-0055 and PI-0069 scope | ACCEPTED; scopes corrected as Codex states. |
+
+Why zero defaults rather than fifteen patched ones: the owner's rule is that a failed or merely proposed technique never becomes a default, and the proper proof of a default is the paired qualification of Phase 2, not a quotation. The catalogue (validated, failed, proposed, with evidence that resolves) is what production reads now; nothing in the Earth film reads a default.

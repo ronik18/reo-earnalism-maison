@@ -44,6 +44,20 @@ def erode(m, k=4):
     return r
 
 
+def legal_black(clip, frees, nf):
+    """Decodes the clip's luma at 10 bits and counts pixels below legal black (Y 64): in areas free of overlays and under overlays;
+    also the refusal text of limbshots.legal_black_problems for the whole clip."""
+    import subprocess
+    raw = subprocess.run(["nice", "-n", "10", "ffmpeg", "-v", "error", "-threads", "2", "-i", str(clip), "-f", "rawvideo", "-pix_fmt", "yuv422p10le", "-"],
+                         capture_output=True, check=True).stdout
+    # the clip's own pixel format, so no range conversion: each frame is Y (1080 x 1920) then Cb and Cr (1080 x 960 each), 16 bit samples
+    y = np.frombuffer(raw, "<u2").reshape(nf, 1080 * 1920 * 2)[:, :1080 * 1920].reshape(nf, 1080, 1920)
+    sub = y < 64
+    free = np.stack(frees)
+    return {"below_64_free_of_overlays": int((sub & free).sum()), "below_64_under_or_near_overlays": int((sub & ~free).sum()),
+            **L.legal_black_report(y), "refusal": L.legal_black_problems(y)}
+
+
 def main():
     shot, clip = int(sys.argv[1]), Path(sys.argv[2])
     spec = L.load(shot)
@@ -90,6 +104,7 @@ def main():
         f = free[440:660]
         ov.append((float(diff[f].max()), float(diff[f].min())))
     out["limb_band_encode_minus_pre_luma_max_min_(frames_0_mid_last)"] = ov
+    out["legal_black_Y64_10bit"] = legal_black(clip, frees, nf)
     print(json.dumps(out, indent=1))
 
 

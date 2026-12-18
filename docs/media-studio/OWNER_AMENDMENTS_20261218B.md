@@ -190,3 +190,140 @@ Acknowledge the previously issued accelerated production mandates in the canonic
 Continue all other unblocked production immediately. Do not lower cinematic quality, scientific accuracy, copyright or legal compliance requirements.
 
 Acknowledgement (root's note, not the owner's words): the mandates of sections J and K are acknowledged here and in `AGENTS.md`. Connectivity as verified: the owner's computer answered again at 07:29Z on 18 December and is attached to the principal's session; the music job's Colab attempts started at 07:29:55Z (decisions.jsonl). Ownership is in `WORKSTREAMS.json`; the estimate is in `P0_CRITICAL_PATH.md` section 4b.
+
+## L. Mac disk space and resuming the interrupted clip render (owner, 18 December 2026, about 10:00 UTC)
+
+Word for word:
+
+Codex has been instructed to safely reclaim sufficient disk space on the Mac. Coordinate directly with Codex, preserve all existing rendered frames and resume the interrupted clip render from its last verified checkpoint once adequate storage is confirmed. Continue all other unblocked P0 activities in parallel.
+
+Root's note (not the owner's words): the interrupted clip render is MV-3 on the owner's computer (two frames made, declared pause since 08:53Z). Free space read there at 10:00Z was below the second host's own 6 GiB guard. "Adequate storage" is recorded by root as at least 8 GiB free read at the time of the restart, with the 6 GiB guard unchanged. The instruction widens no authority: no purchase, no new provider, no changed render setting, and the reclaiming itself is Codex's task under the owner's instruction to Codex.
+
+## M. Shot 34 and R04 ("Approve both."); Mac storage; the single-frame Colab qualification of MV-3 (owner, 18 December 2026, about 10:03 UTC)
+
+Word for word:
+
+Approve both. The latest canonical records still report only 5.2 GiB free on the Mac, below the 6 GiB safety floor.
+
+Complete the previously authorized safe storage cleanup if further demonstrably disposable material exists.
+
+If sufficient stable storage cannot be reclaimed, proceed with Claude's authorized single-frame Colab MV-3 qualification under the existing 1.6 compute-unit reservation. Obtain independent host admission and a separately approved bounded forecast before dispatching the full clip.
+
+Preserve completed frames, maintain exclusive job ownership and avoid duplicate rendering. Continue compliance and all other unblocked P0 work in parallel.
+
+Update the canonical dashboard with verified storage measurements, actual resumed frame counts, measured rendering throughput and the revised ETA.
+
+Root's note (not the owner's words). "Approve both." answers the question root had put a few minutes earlier: "May shot 34 show NASA's 2012 satellite composite, with R04 judged by attributes at the film's own framing?" The option chosen was described to the owner in these words: shot 34's picture, "NASA's 2012 composite, cropped and resized only, captioned as satellite data of 4 January 2012; the "stars invented" credit is dropped for this shot"; how R04 is judged, "Attribute by attribute where the film shows it: cloud detail on shot 34, movement on MV-3; same pass threshold, independent reviewer"; what follows, "Version 4 is redrafted with your words, re-read, then frozen; rights still clear separately". Root had also told the owner that the composite's rim is weaker than the render's and that two attributes pass only narrowly. Section N, received minutes later, states the same approval in full with its conditions, and is the text the contract quotes.
+
+Storage as root read it on the owner's computer (`df -k` on the data volume): 3.0 GiB free at 10:00Z, 2.96 GiB at 10:03:46Z and 2.93 GiB at 10:08:35Z, all below the 6 GiB guard. The cleanup is Codex's task; root deletes nothing there. The reservation the owner names is the row logged at 09:54Z in the title's decisions.jsonl: one MV-3 frame, a ceiling of 1.6 Colab units, no RunPod fallback. Root's earlier condition "only if no restart by 11:00Z" is superseded by this message: if stable storage is not reclaimed, the single frame is dispatched now. The full clip is not dispatched on Colab until the frame has been admitted by an independent comparison and a second, bounded forecast has been approved.
+
+## N. NASA's 2012 satellite composite for shot 34; R04 by named attributes (owner, 18 December 2026, about 10:06 UTC)
+
+Word for word:
+
+Approved. Use NASA's 2012 satellite composite for shot 34 and assess R04 against its named visual attributes at the film's scientifically appropriate cinematic framing, subject to the following mandatory conditions:
+
+* Preserve every existing R04 attribute, quality threshold and hard acceptance gate.
+* Independently assess cloud patterns, planetary staging, cloud layering, morphology, optical depth and movement.
+* Assess movement separately against the actual MV-3 moving footage. Never infer motion quality from a still image.
+* Clearly identify the image as a composite of satellite observations from 4 January 2012, not a single photograph, live observation or visualization of the hypothetical stopped Earth.
+* Verify original source provenance, applicable commercial-use rights, territorial eligibility and all required NASA/NOAA credits. Do not imply institutional endorsement.
+* Preserve photographic and scientific integrity through documented cropping and resampling without misleading alterations.
+* Treat any attribute that cannot be judged at the proposed framing as INSUFFICIENT EVIDENCE, never PASS.
+* Independently review the finished shot, including compression, continuity and mobile-screen presentation.
+
+Record this authorization in the canonical owner amendments and versioned acceptance contract without modifying previously frozen contracts.
+Continue production immediately. No further routine owner approval is required for this creative substitution, provided all outstanding rights and acceptance gates are satisfied.
+Apply the same evidence-backed approach to future equivalent production decisions without reducing cinematic quality, scientific accuracy or legal compliance.
+
+Root's note (not the owner's words). This is a creative decision and a refinement of how R04 is compared, in the same sense as section F for R02 and R03: the row's attributes and its threshold (COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass) are unchanged, and the row does not pass until movement has been judged on real MV-3 footage. It is not a rights clearance: the composite's rights row stays on hold until the source, the published conditions, the regions and the credit wording are on file. Contract v3 stays frozen and untouched; the decision is written into contract v4, which is re-read independently before it is frozen. The last sentence is recorded as a standing rule in `AGENTS.md` and in the skill's `references/autonomy.md`, with the same limits as section I's rule for photographs.
+
+## O. Model-independent autonomous studio: execution order, intelligence transfer, qualification, completion (owner, 18 December 2026, about 10:50 UTC)
+
+Word for word:
+
+Our strategic objective is the permanent transformation of Earnalism into a model-independent, autonomous, commercially sustainable cinematic media production studio.
+
+### Execution order
+
+Phase 1: Complete and lawfully publish Earth flagship, Thakurda V2 and The Selfish Giant V2.
+
+Phase 2: Complete the existing Final Strategic Excellence, Architectural Advancement and Revenue-Driven Optimisation requirements and all applicable open canonical execution-plan packages.
+
+Phase 3: Produce the Bharat at the Crossroads documentary web series and Bicharak Bengali literary adaptation as held-out generalization tests.
+
+Phase 4: Qualify and activate unattended recurring production across all six established profiles.
+
+Do not interrupt the current P0 flagship production with nonessential architectural expansion. Begin capturing reusable production intelligence immediately.
+
+### Permanent intelligence transfer
+
+Systematically extract all validated knowledge acquired throughout the programme, especially from the three benchmark films.
+
+Convert successful approaches, failed experiments, creative decisions, reference evaluations, defect diagnoses, quality controls, recovery methods, research protocols and legal compliance procedures into executable software, machine-readable recipes and reusable production contracts.
+
+Distinguish experimentally validated knowledge from unproven hypotheses. Never promote a failed or merely proposed technique into a default.
+
+### Model independence
+
+Design the architecture so that premium-model intelligence is used predominantly during one-time system improvement, difficult creative decisions and genuine exceptions.
+
+Future productions should be orchestrated by the cheapest adequately qualified models, supported by deterministic software, scoped retrieval, persistent evidence, reusable assets, production templates, structured task packets and validated execution recipes.
+
+Create a task-level model capability registry, cost-aware router and fail-closed fallback mechanism.
+
+Use Fable 5.2 High strategically while allowance is available. Preserve its high-value architectural and creative knowledge through durable repository artifacts.
+
+### Minimum-token production
+
+Eliminate repeated reasoning and unnecessary context consumption.
+
+Use bounded structured outputs, cached research, evidence reuse, exact-hash deduplication and incremental state.
+
+Measure total tokens, compute cost, accepted-media yield and elapsed production time.
+
+Treat major token reduction as an engineering target, never as justification for reduced accuracy or quality.
+
+### Qualification
+
+Build a rigorous paired, blinded qualification suite comparing premium-model and lower-cost production routes on representative and held-out tasks from all six profiles.
+
+Require equivalent mandatory quality, scientific accuracy, literary fidelity, temporal continuity, commercial rights and perceptual performance before selecting a cheaper route.
+
+Escalate genuinely difficult cases or retain HOLD rather than manufacturing acceptance.
+
+### Production scope
+
+Build Bharat at the Crossroads as a research-backed, balanced, cinematic documentary series with persistent season-level continuity.
+
+Build Bicharak as an independently researched, source-faithful Bengali cinematic adaptation using the new literary production capabilities.
+
+Both must demonstrate that the architecture generalizes without requiring excessive premium-model intervention.
+
+### Full studio completion
+
+Reconcile the complete original programme mandate against the canonical traceability matrix and execution plan.
+
+Close all applicable remaining obligations, including model benchmarking, routing, scheduler, durable execution, financial controls, rights, independent acceptance, platform authorization, analytics, revenue optimization, operational failure drills and final handover.
+
+Do not create a duplicate programme or discard previously agreed work.
+
+### Collaboration
+
+Claude owns high-value architectural and creative decisions. Codex owns assigned implementation packages, deterministic automation, tests and operational verification.
+
+Use independent reciprocal review, explicit ownership and durable handoffs.
+
+Continue production and implementation across model allowances without restarting completed tasks.
+
+### Completion
+
+Success requires actual accepted audiovisual content, operational evidence of unattended workflows, tested lower-cost model qualification and a repeatable commercially meaningful production process.
+
+Do not declare the programme complete merely because the code is implemented or the tests pass.
+
+Commit and push verified work through the existing canonical integration protocol.
+
+The ₹9 lakh monthly YouTube revenue goal remains a measurable commercial objective, not a guaranteed result. Optimize continuously using actual channel performance evidence without weakening content quality or legal compliance.
+
+Root's note (not the owner's words). This message sets the order of the whole programme and the properties the finished studio must have. It widens no spending, publishing, rights or acceptance authority: every earlier cap, gate, freeze rule and the owner's release decision stand, and "lawfully publish" in Phase 1 is still publication through the release gate, the owner's release decision and the versioned standing authorisation. It names no new provider and authorises no purchase. How it is carried, with no second programme: the four phases are recorded against the existing packages of `TASK_LEDGER.json` and the rows of `REQUIREMENTS_TRACEABILITY.csv` (a reconciliation, not a new plan); the capture of production intelligence starts now as a machine-readable ledger in the canonical skill in which every entry carries its status (validated, failed, proposed or superseded) and its evidence, and only a validated entry with an independent acceptance may ever be a default; the model capability registry, the cost-aware router with fail-closed fallback, token and cost metering and the paired blinded qualification suite build on the existing model-allocation file and the existing benchmark design (D2) and are Phase 2 work that does not take hands off the Earth flagship; Bharat at the Crossroads and Bicharak are Phase 3 and start after Phase 1's films, as held-out tests that the capture and the router must not have been tuned on. Ownership follows the sentence on collaboration: architecture and creative decisions with the principal, implementation packages, deterministic automation, tests and operational verification with Codex, each registered in `WORKSTREAMS.json` before work starts.

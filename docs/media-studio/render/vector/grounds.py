@@ -196,7 +196,7 @@ def main(argv=None) -> int:
     name, n, out = argv[0], int(argv[1]), argv[2]
     params = load_params()
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "24",
-                           "-i", "-", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+                           "-i", "-", "-c:v", "libx264", "-crf", "18", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     for i in range(n):
         ff.stdin.write((np.clip(view(name, params, i, n), 0, 1) * 255 + 0.5).astype(np.uint8).tobytes())
     ff.stdin.close()

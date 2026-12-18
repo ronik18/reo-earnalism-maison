@@ -1,0 +1,212 @@
+{
+ "schema": "earth-stops.mix3-gemini-review-summary/1",
+ "round": "m3",
+ "status": "usable",
+ "advisory_only": true,
+ "model": "gemini-3.8-flash",
+ "model_version_reported": "3.0",
+ "model_note": "the validated audio review model (policy default; audio capability record of 17 Dec 2026)",
+ "rubric_version": "mix-listen/1",
+ "thinking_level": "medium",
+ "profile": "standard",
+ "purpose": "work",
+ "counted_usd_total": 0.06055,
+ "counted_usd_by_request": {
+  "es-mix3-a01": "0.003681",
+  "es-mix3-a02": "0.003550",
+  "es-mix3-a03": "0.003651",
+  "es-mix3-a04": "0.008469",
+  "es-mix3-b-s1": "0.004059",
+  "es-mix3-b-s2": "0.006121",
+  "es-mix3-b-s3": "0.006820",
+  "es-mix3-b-s4": "0.011288",
+  "es-mix3-b-s5": "0.005892",
+  "es-mix3-b-s6": "0.007019"
+ },
+ "requests": 10,
+ "retries": 0,
+ "ledger_keys": [
+  "gr.es-mix3-a01#1",
+  "gr.es-mix3-a02#1",
+  "gr.es-mix3-a03#1",
+  "gr.es-mix3-a04#1",
+  "gr.es-mix3-b-s1#1",
+  "gr.es-mix3-b-s2#1",
+  "gr.es-mix3-b-s3#1",
+  "gr.es-mix3-b-s4#1",
+  "gr.es-mix3-b-s5#1",
+  "gr.es-mix3-b-s6#1"
+ ],
+ "control": {
+  "id": "es-mix3-a04",
+  "what": "the mix 3 clip with 176.80-179.47 s (the parenthetical) silenced",
+  "caught": true,
+  "heard": "And then it would tend to move toward the poles relative to the land. Case three: Suppose the whole planet has no spin left. First, the sky. Today one turn against the stars takes twenty-three hours"
+ },
+ "part_a": {
+  "clip_s": [
+   168.21,
+   187.69
+  ],
+  "script_text": "and then it would tend to move toward the poles, relative to the land. Case three. Suppose the whole planet, core, sea and air included, has no spin left. First, the sky. Today one turn against the stars takes 23 hours",
+  "hearings": {
+   "es-mix3-a01": "And then it would tend to move toward the poles relative to the land. Case three. Suppose the whole planet, core, sea, and air included, has no spin left. First, the sky. Today, one turn against the stars takes 23 hours",
+   "es-mix3-a02": "And then it would tend to move toward the poles relative to the land. Case three. Suppose the whole planet, core, sea, and air included, has no spin left. First, the sky. Today, one turn against the stars takes 23 hours",
+   "es-mix3-a03": "And then it would tend to move toward the poles relative to the land. Case three. Suppose the whole planet, core, sea, and air included, has no spin left. First, the sky. Today, one turn against the stars takes 23 hours",
+   "es-mix3-a04": "And then it would tend to move toward the poles relative to the land. Case three: Suppose the whole planet has no spin left. First, the sky. Today one turn against the stars takes twenty-three hours"
+  },
+  "phrase_core_sea_and_air_included_heard": {
+   "mix3_master": true,
+   "narration_only": true,
+   "mix2_master": true,
+   "control_silenced": false
+  },
+  "t2_intelligibility_mix3": {
+   "answer": "yes",
+   "id": "t2",
+   "note": "Words heard: core, sea, and air included. None were unclear."
+  }
+ },
+ "part_b": {
+  "s1": {
+   "start_s": 0.0,
+   "end_s": 32.64,
+   "seconds": 32.64,
+   "words": [
+    0,
+    74
+   ],
+   "listed_gaps_in_recording_s": [],
+   "candidate_sha256": "63b60d7a8fd809de25ef68b53b21b091c258ad5479219603aba5e213b884440c",
+   "answers": {
+    "m1": "yes",
+    "m2": "yes",
+    "m3": "yes",
+    "m4": "yes"
+   },
+   "findings": [],
+   "result_sha256": "bc74cb9dc425b075844b7d78128f63727c13ad4122da805d4e37f4ff9f6957f2"
+  },
+  "s2": {
+   "start_s": 32.64,
+   "end_s": 115.5,
+   "seconds": 82.86,
+   "words": [
+    75,
+    299
+   ],
+   "listed_gaps_in_recording_s": [],
+   "candidate_sha256": "a99caecc93475c2b50d54beb4fcf2d797cae73ba3c4931fb7caf9255f2b1312c",
+   "answers": {
+    "m1": "yes",
+    "m2": "yes",
+    "m3": "yes",
+    "m4": "yes"
+   },
+   "findings": [],
+   "result_sha256": "d6da7fdea2a6fbd174f086d55ba7fb169db76552bcc9debf5264ee52b55f1f2a"
+  },
+  "s3": {
+   "start_s": 115.5,
+   "end_s": 172.82,
+   "seconds": 57.32,
+   "words": [
+    300,
+    441
+   ],
+   "listed_gaps_in_recording_s": [],
+   "candidate_sha256": "d8a039b0d6a5ca29dd451b479ba5d18a741126330e40488bdf162f319fceced8",
+   "answers": {
+    "m1": "yes",
+    "m2": "yes",
+    "m3": "yes",
+    "m4": "yes"
+   },
+   "findings": [],
+   "result_sha256": "a287b601428ebdf8b77449aa316809255fd58cdbf19b1cd61c63ce68155e1b0e"
+  },
+  "s4": {
+   "start_s": 172.82,
+   "end_s": 337.87,
+   "seconds": 165.05,
+   "words": [
+    442,
+    873
+   ],
+   "listed_gaps_in_recording_s": [
+    8.3,
+    86.1,
+    111.0
+   ],
+   "candidate_sha256": "a7bccba101aa5d3799e532af8a90a3e7585fd634df5e2815ebb2a689893b2d40",
+   "answers": {
+    "m1": "yes",
+    "m2": "yes",
+    "m3": "yes",
+    "m4": "yes"
+   },
+   "findings": [],
+   "result_sha256": "18fc989ade7fe2c0c2406ae1234866a04c66aed9cff91d1892e7abdcea32e901"
+  },
+  "s5": {
+   "start_s": 337.87,
+   "end_s": 440.4,
+   "seconds": 102.53,
+   "words": [
+    874,
+    1123
+   ],
+   "listed_gaps_in_recording_s": [
+    51.6,
+    76.4
+   ],
+   "candidate_sha256": "caf3012290bfd115c2391df930d33379d3f2b88d5c8e89159af972db3fc3d223",
+   "answers": {
+    "m1": "yes",
+    "m2": "yes",
+    "m3": "yes",
+    "m4": "yes"
+   },
+   "findings": [],
+   "result_sha256": "f2e343e01aed828848088339f9ca48c191e2d464c1eccacd3607cb46f1251c78"
+  },
+  "s6": {
+   "start_s": 440.4,
+   "end_s": 535.583333,
+   "seconds": 95.183,
+   "words": [
+    1124,
+    1358
+   ],
+   "listed_gaps_in_recording_s": [],
+   "candidate_sha256": "18b3390251a0c82e28c72945fd05a7bccb25f3114b3ece62647dcd6e9281f042",
+   "answers": {
+    "m1": "yes",
+    "m2": "yes",
+    "m3": "yes",
+    "m4": "yes"
+   },
+   "findings": [],
+   "result_sha256": "0a695e34cd1dae7d13fa88a4bf71d46a7a7aa469bf8228335134d5a82e80466a"
+  }
+ },
+ "uninspected": [
+  "the whole master was sent in six consecutive cuts (0-535.58 s, no gap left out), but the joins at the cut points 32.64, 115.5, 172.82, 337.87 and 440.4 s were not heard in one piece",
+  "part A inspected only 168.21-187.69 s on three renders; the other passages were not re-heard word-by-word on the narration alone or on mix 2",
+  "emotional delivery, pace and expression (not validated, not asked)",
+  "loudness evenness across the film, stereo image, low-frequency content on real playback systems, and the mp3 (192 kb/s) coding of what was sent: the model heard a lossy copy, not the 24-bit master",
+  "the model's answers in part B are short (one note per question, no findings), so per-moment detail is absent"
+ ],
+ "result_sha256": {
+  "es-mix3-a01": "8e1cab84dfcb479152c8f1983545e13f91daa4eac952ccb57f76fd32a5b6d30a",
+  "es-mix3-a02": "2ff2b9575bc8e842b1ebeb43c0cadad0f39f4ff95d1fae2a397b2938f4f7a28c",
+  "es-mix3-a03": "75c4c67e9bc9a739beec8d2ed9add45a878c3b80014059acb87de18ee6dd10c6",
+  "es-mix3-a04": "070970b85eecd17d2924fb48383122ce5c16ae5e391ba4e18894ec9a9b8c57fa",
+  "es-mix3-b-s1": "bc74cb9dc425b075844b7d78128f63727c13ad4122da805d4e37f4ff9f6957f2",
+  "es-mix3-b-s2": "d6da7fdea2a6fbd174f086d55ba7fb169db76552bcc9debf5264ee52b55f1f2a",
+  "es-mix3-b-s3": "a287b601428ebdf8b77449aa316809255fd58cdbf19b1cd61c63ce68155e1b0e",
+  "es-mix3-b-s4": "18fc989ade7fe2c0c2406ae1234866a04c66aed9cff91d1892e7abdcea32e901",
+  "es-mix3-b-s5": "f2e343e01aed828848088339f9ca48c191e2d464c1eccacd3607cb46f1251c78",
+  "es-mix3-b-s6": "0a695e34cd1dae7d13fa88a4bf71d46a7a7aa469bf8228335134d5a82e80466a"
+ }
+}

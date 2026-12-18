@@ -1,0 +1,94 @@
+{
+  "shot": 44,
+  "template": "T6",
+  "duration": 8.1666,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 44",
+  "plan_text": [
+    "Today",
+    "high tide about",
+    "every 12 h 25 min",
+    "high tide about every 12 h 25 min"
+  ],
+  "strings": {
+    "case_tag": "Today",
+    "high": "high tide about",
+    "every": "every 12 h 25 min"
+  },
+  "params": {
+    "variant": "tideday"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "earth",
+      "t_plan": 0.0
+    },
+    {
+      "t": 1.6517,
+      "anchor": "carries",
+      "action": "carries",
+      "t_plan": 1.6
+    },
+    {
+      "t": 4.0517,
+      "anchor": "high",
+      "action": "high",
+      "t_plan": 4.0,
+      "text": [
+        "high"
+      ]
+    },
+    {
+      "t": 5.7317,
+      "anchor": "12",
+      "action": "twelve",
+      "t_plan": 6.0,
+      "text": [
+        "every"
+      ]
+    },
+    {
+      "t": 7.4117,
+      "anchor": "minutes",
+      "action": "minutes",
+      "t_plan": 7.6
+    }
+  ],
+  "notes": "Top-down turning Earth (counter-clockwise from above), two tide bulges drawn as an ellipse on the Moon axis, a coast marker carried through the near and far bulge every half turn (the marker swells while it is in a bulge). The Earth's turning rate is a drawing choice. The plan row's label 'high tide about every 12 h 25 min' is split at its cues: 'high tide about' at [high], 'every 12 h 25 min' at [12]. The Moon is a marker, no scale claim.",
+  "duration_plan": 8.0,
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 1,
+        "scale": 1.012,
+        "look": [
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "frames": 196,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 196 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take"
+}

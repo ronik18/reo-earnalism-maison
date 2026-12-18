@@ -1,0 +1,20 @@
+{
+ "files": {
+  "mix2-then-mix3-ab-170-185s-and-408-420s-256k.m4a": {
+   "bytes": 1840219,
+   "key": "media/sha256/65/65da2630ee188dfe96d410be2070c074574ce34af6d1e4f61414113d439affc2.m4a",
+   "sha256": "65da2630ee188dfe96d410be2070c074574ce34af6d1e4f61414113d439affc2"
+  },
+  "mix3-master-24bit.wav": {
+   "bytes": 154248044,
+   "key": "media/sha256/56/5680a3d2440f262f4a63a205d4fb761d68e3de248c626f07a7d9bab3a1c45495.wav",
+   "sha256": "5680a3d2440f262f4a63a205d4fb761d68e3de248c626f07a7d9bab3a1c45495"
+  },
+  "mix3-master-256k.m4a": {
+   "bytes": 18645011,
+   "key": "media/sha256/2d/2d0a972afe2d49bb987d3f6c18a3b34fef0b4bc7a7fdedfd5368cef52ecd2a8c.m4a",
+   "sha256": "2d0a972afe2d49bb987d3f6c18a3b34fef0b4bc7a7fdedfd5368cef52ecd2a8c"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

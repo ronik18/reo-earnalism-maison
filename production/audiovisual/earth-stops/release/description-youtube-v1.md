@@ -54,9 +54,10 @@ Credits
 Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).
 Night lights: NASA Earth Observatory, "The Earth at night" (Black Marble 2012, Suomi NPP VIIRS data), copy via Wikimedia Commons.
 Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).
+Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring.
 Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.
 Narration: synthetic voice "Magellan - Deep Documentary Narrator", generated with ElevenLabs.
-NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency whose pages are listed reviewed or endorsed it.
+NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.
 <!-- PASTE-END -->
 
 ## B. Full source list with addresses (does not fit in the description; for the Earnalism page or the first comment, owner's choice)

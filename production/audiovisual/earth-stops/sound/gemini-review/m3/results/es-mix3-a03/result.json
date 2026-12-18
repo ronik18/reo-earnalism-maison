@@ -1,0 +1,79 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "8a9a3a91bfa3ab84ac1590b833ae173679865276c10b644591e3c7a339389883"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-mix3-a03#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "1499ae86e9215f5ad77db4ddaca1c305bbc1c4fd7b38bd01554fbd6d8c4a6abd"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 1,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-mix3-a03#1",
+ "identity": "290da1bba3f9d0e9f4b6112a6e5216878a8d32af6a41dd2ab3bbb30b9c040af4",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "t1",
+    "note": "And then it would tend to move toward the poles relative to the land. Case three. Suppose the whole planet, core, sea, and air included, has no spin left. First, the sky. Today, one turn against the stars takes 23 hours"
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../../../../../../../../../../tmp/claude-0/s/225564268549/scratchpad/sound/mix3/gemini/packets/es-mix3-a03/packet.json",
+  "sha256": "edd86cd8906948633f42869b11663dce5a37189988a47e69ddb8b3711d65f163"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "8a9a3a91bfa3ab84ac1590b833ae173679865276c10b644591e3c7a339389883",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "da73c2717080e5f410d3a37e510adb48bf997131faea0ea8e4501f598efbfa86",
+ "result_sha256": "75c4c67e9bc9a739beec8d2ed9add45a878c3b80014059acb87de18ee6dd10c6",
+ "review_id": "es-mix3-a03",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 488,
+   "text": 565
+  },
+  "output_tokens": 763
+ },
+ "usage_usd": "0.003651",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-18T11:37:35Z"
+}

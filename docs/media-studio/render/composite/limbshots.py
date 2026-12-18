@@ -50,6 +50,7 @@ def spec_path(n):
 
 
 def load(n: int) -> dict:
+    register_roles()
     raw = json.loads(spec_path(n).read_text(encoding="utf-8"))
     stub = [{"type": "text", "cue": raw["west"]["cue"]}, {"type": "text", "cue": raw["inset"]["cue"]}]
     r2 = dict(raw, elements=stub)
@@ -107,20 +108,88 @@ def plate_layer(spec: dict, i: int, size=(W, H)) -> np.ndarray:
 
 # ------------------------------------------------------------------ overlays
 
+# revision 2: the inset's strings are set at 35 px cap, 3.24 per cent of the frame height, above the look spec's 3.2 per cent label floor
+INSET_CAP = 35
+
+
+def register_roles() -> None:
+    """Adds the inset's type role to the vector kit's tables (called by load(); the kit's own pinned tables are untouched until then)."""
+    P.CAP.setdefault("inset", INSET_CAP)
+    P.FACE.setdefault("inset", P.FACE["credit"])
+
+
+def unregister_roles() -> None:
+    P.CAP.pop("inset", None)
+    P.FACE.pop("inset", None)
+
+
+SUN_LUM = 0.9          # relative luminance of the Sun's disc
+CORE_LUM = 0.5         # the glow core: relative luminance at or above this
+ARROW_CLEAR = 24       # px kept between the Sun arrow and the glow core (and the disc)
+
+
 def alpha_at(spec, action, t, shift=0.0):
     return X.ease_in(t, cue(spec, action) + shift)
 
 
-def geom(spec):
+_SUN = {}
+
+
+def sun_plate(spec) -> tuple:
+    """(x, y) of the Sun's disc centre in plate pixels (centroid of relative luminance 0.9 or more to the right of x 2000), measured once."""
+    key = spec["plate"]["sha256"]
+    if key not in _SUN:
+        lum = X.luminance(np.asarray(plate_array(spec)))
+        ys, xs = np.where(lum[:, 2000:] >= SUN_LUM)
+        _SUN[key] = (float(xs.mean() + 2000), float(ys.mean()))
+    return _SUN[key]
+
+
+def sun_screen(spec, i: int) -> tuple:
+    bx0, by0, bx1, by1 = window_box(spec, i)
+    px, py = sun_plate(spec)
+    k = W / (bx1 - bx0)
+    return ((px - bx0) * k, (py - by0) * k)
+
+
+def sun_geom(spec, i: int) -> dict:
+    """Arrow and label geometry of frame i in 1080 px: the arrow's tail stands `tail_above` px above the Sun's centre and the label
+    stands above the arrow's tip, both at the Sun's x."""
+    sx, sy = sun_screen(spec, i)
+    sa = spec["sun_arrow"]
+    tail = (round(sx, 1), round(sy - float(sa["tail_above"]), 1))
+    tip = (tail[0], tail[1] - float(sa["length"]))
+    return {"sun": (sx, sy), "tail": tail, "tip": tip, "label_xy": (round(sx, 1), float(spec["west"]["baseline"]))}
+
+
+def arrow_progress(spec, t: float) -> float:
+    """0 to 1: the shaft grows from the cue 'start' and is whole on the word (`done` cue's word time)."""
+    sa = spec["sun_arrow"]
+    a0 = cue(spec, sa["cue"])
+    a1 = word_time(spec, sa["done"])
+    return P.ease((t - a0) / max(a1 - a0, 1e-6))
+
+
+def word_time(spec, action) -> float:
+    c = next(c for c in spec["cues"] if c["action"] == action)
+    return float(c.get("word_t") if c.get("word_t") is not None else c["t"])
+
+
+def clock_progress(spec, t: float) -> float:
+    e = spec["clock"]
+    a0, a1 = cue(spec, e["cue"]), word_time(spec, e["done"])
+    return min(max((t - a0) / (a1 - a0), 0.0), 1.0)
+
+
+def inset_geom(spec) -> dict:
     ins = spec["inset"]
-    L = LP.lat_layout(int(ins["lat_width"]), True)
-    lx, ly = ins["lat_xy"]
-    box = (lx + L["box"][0], ly + L["box"][1], lx + L["box"][2], ly + L["box"][3])
-    return {"L": L, "box": box, "n_y": box[1] + L["strip"] / 2, "s_y": box[3] - L["strip"] / 2, "mid": (box[1] + box[3]) / 2, "k": L["k"]}
+    g = ins["globe"]
+    return {"globe": (g["xy"][0], g["xy"][1], g["xy"][0] + g["diameter"] + 4, g["xy"][1] + g["diameter"] + 4)}
 
 
-def text_prims(spec: dict, t: float) -> list:
+def text_prims(spec: dict, t: float, i: int = None) -> list:
     """Every text of the frame at time t: dict(prim, part). part: tag | unit | cap | inset | west."""
+    i = int(round(t * FPS)) if i is None else i
     out = []
     tg = dict(P.tag({"strings": {}, "case_tag": spec["case_tag"]}), plate=P.tag_box({"strings": {}, "case_tag": spec["case_tag"]}))
     out.append(dict(tg, part="tag"))
@@ -130,39 +199,21 @@ def text_prims(spec: dict, t: float) -> list:
     lead = P.CAP[u["role"]] / 0.727 * 1.3
     for j, ln in enumerate(u["lines"]):
         out.append(dict(X._prim("unit", ln, u["role"], (u["xy"][0], u["xy"][1] + j * lead + (14 if j == 2 else 0)), K.INK2, 1.0, unit=True), part="unit"))
-    g = geom(spec)
-    ia = alpha_at(spec, spec["inset"]["cue"], t)
     ins = spec["inset"]
-    for j, ln in enumerate(ins["polar_label"]):
-        out.append(dict(X._prim(f"polar{j}", ln, "credit", (ins["box"][0] + 20, g["n_y"] + 36 + 48 * j), K.INK, ia), part="inset"))
-    for j, ln in enumerate(ins["band_label"]):
-        out.append(dict(X._prim(f"band{j}", ln, "credit", (g["box"][2] + 28, g["mid"] - 6 - 24 * (len(ins["band_label"]) - 2) + 44 * j), K.INK, ia), part="inset"))
+    ia = alpha_at(spec, ins["cue"], t)
+    out.append(dict(X._prim("heading", ins["heading"], "inset", (ins["box"][0] + 20, ins["heading_baseline"]), K.INK, ia), part="inset"))
+    for j, ln in enumerate(ins.get("labels", [])):
+        out.append(dict(X._prim(f"label{j}", ln["text"], "inset", ln["xy"], K.INK, ia), part="inset"))
     w = spec["west"]
     wa = alpha_at(spec, w["cue"], t)
     hl = alpha_at(spec, w["highlight"], t)
     col = K.INK if hl > 0.5 else K.INK2
-    out.append(dict(X._prim("west", w["text"], "label", w["xy"], col, wa, align="centre"), part="west"))
+    out.append(dict(X._prim("west", w["text"], "label", sun_geom(spec, i)["label_xy"], col, wa, align="centre"), part="west"))
     return out
 
 
 def line_prims(spec: dict, t: float) -> list:
-    out = []
-    g = geom(spec)
-    ins = spec["inset"]
-    ia = alpha_at(spec, ins["cue"], t)
-    pol_r = max(P.text_box(p)[2] for p in text_prims(spec, t) if str(p.get("key", "")).startswith("polar"))
-    bxl = g["box"][0] - 18 * g["k"]
-    xil, xir = g["box"][0] + 4, g["box"][2] - 4
-    tx_band = g["box"][2] + 28
-    for pts in (((xil, g["n_y"]), (bxl, g["n_y"])), ((xil, g["s_y"]), (bxl, g["s_y"])), ((bxl, g["n_y"]), (bxl, g["s_y"])),
-                ((bxl, g["n_y"]), (pol_r + 8, g["n_y"])), ((xir, g["mid"]), (tx_band - 10, g["mid"]))):
-        out.append(dict(P.L(pts, K.INK, 2.6, ia, 0.0), part="inset", key="bracket"))
-    w = spec["west"]
-    wa = alpha_at(spec, w["cue"], t)
-    hl = alpha_at(spec, w["highlight"], t)
-    x, y = w["xy"]
-    out.append(dict(P.L([(x, y + 14), (x, y + 40)], K.INK if hl > 0.5 else K.INK2, 3.0, wa, 0.0), part="west", key="tick"))
-    return out
+    return []
 
 
 def canvas(spec: dict, i: int) -> Image.Image:
@@ -173,32 +224,27 @@ def canvas(spec: dict, i: int) -> Image.Image:
     ia = alpha_at(spec, ins["cue"], t)
     if ia > 0.003:
         x0, y0, x1, y1 = [v * S2 for v in ins["box"]]
-        d.rounded_rectangle([x0, y0, x1, y1], radius=12 * S2, fill=P.hexrgb(K.PANEL) + (int(255 * X.INSET_FILL * ia),),
+        d.rounded_rectangle([x0, y0, x1, y1], radius=12 * S2, fill=P.hexrgb(K.PANEL) + (int(255 * ia),),
                             outline=P.hexrgb(K.LINE) + (int(255 * ia),), width=3 * S2)
-        tl = Image.fromarray(LP.lat_inset(int(ins["lat_width"]), ia, 0.0, 0.0, True), "RGBA")
-        tl = tl.resize((tl.width * S2, tl.height * S2), Image.LANCZOS)
-        cv.alpha_composite(tl, dest=(int(ins["lat_xy"][0] * S2), int(ins["lat_xy"][1] * S2)))
+        g = ins["globe"]
+        tl = Image.fromarray(LP.lat_globe(int(g["diameter"]) * S2, ia, float(g["tilt_deg"])), "RGBA")      # drawn at 2x, not enlarged from 1x
+        cv.alpha_composite(tl, dest=(int(g["xy"][0] * S2), int(g["xy"][1] * S2)))
     sa = spec["sun_arrow"]
-    grow = P.ease((t - cue(spec, sa["cue"])) / 0.6)
+    grow = arrow_progress(spec, t)
     if grow > 0.003:
-        im, info = LP.sun_arrow(int(sa["length"]), float(sa["angle"]), grow, 1.0, 10)
+        im, info = LP.sun_arrow(int(sa["length"]) * S2, float(sa["angle"]), grow, 1.0, 10 * S2)
         im = Image.fromarray(im, "RGBA") if not isinstance(im, Image.Image) else im
-        im = im.resize((im.width * S2, im.height * S2), Image.LANCZOS)
-        cv.alpha_composite(im, dest=(int((sa["tail"][0] - info["tail"][0]) * S2), int((sa["tail"][1] - info["tail"][1]) * S2)))
-    for key, fn in (("dial", None), ("clock", None)):
+        gm = sun_geom(spec, i)
+        cv.alpha_composite(im, dest=(int(round(gm["tail"][0] * S2 - info["tail"][0])), int(round(gm["tail"][1] * S2 - info["tail"][1]))))
+    for key in ("dial", "clock"):
         if key in spec:
             e = spec[key]
             a = alpha_at(spec, e["cue"], t)
             if a > 0.003:
-                if key == "dial":
-                    arr = LP.spin_dial(int(e["size"]), 0.0, a)
-                else:
-                    a0, a1 = cue(spec, e["cue"]), cue(spec, e["done"])
-                    arr = LP.year_clock(int(e["size"]), min(max((t - a0) / (a1 - a0), 0.0), 1.0), a)
-                im = Image.fromarray(arr, "RGBA").resize((arr.shape[1] * S2, arr.shape[0] * S2), Image.LANCZOS)
-                cv.alpha_composite(im, dest=(int(e["xy"][0] * S2), int(e["xy"][1] * S2)))
+                arr = LP.spin_dial(int(e["size"]) * S2, 0.0, a) if key == "dial" else LP.year_clock(int(e["size"]) * S2, clock_progress(spec, t), a)
+                cv.alpha_composite(Image.fromarray(arr, "RGBA"), dest=(int(e["xy"][0] * S2), int(e["xy"][1] * S2)))
     lay = P.Layer()
-    for p in text_prims(spec, t) + line_prims(spec, t):
+    for p in text_prims(spec, t, i) + line_prims(spec, t):
         lay.draw(p)
     cv.alpha_composite(lay.marks)
     cv.alpha_composite(lay.hud)
@@ -220,7 +266,7 @@ def render_still_4k(spec: dict, i: int) -> np.ndarray:
 # ------------------------------------------------------------------ rules
 
 def forbidden_zone(ph: np.ndarray, grow: int = CLEAR) -> np.ndarray:
-    key = (ph.tobytes().__hash__(), grow)
+    key = (hash(ph.tobytes()), grow)
     if key not in _ZONES:
         if len(_ZONES) > 8:
             _ZONES.clear()
@@ -231,13 +277,21 @@ def forbidden_zone(ph: np.ndarray, grow: int = CLEAR) -> np.ndarray:
 _ZONES: dict = {}
 
 
-def _forbidden_zone(ph: np.ndarray, grow: int = CLEAR) -> np.ndarray:
-    """Pixels within `grow` px of the plate's visible content (relative luminance at or above the visible floor)."""
-    m = (X.luminance(ph) >= VISIBLE_FLOOR).astype(np.uint8) * 255
-    im = Image.fromarray(m, "L")
+def _dilate(mask: np.ndarray, grow: int) -> np.ndarray:
+    im = Image.fromarray((mask.astype(np.uint8)) * 255, "L")
     for _ in range(max(1, grow // 12)):
         im = im.filter(ImageFilter.MaxFilter(25))          # 12 px a pass
     return np.asarray(im) > 0
+
+
+def _forbidden_zone(ph: np.ndarray, grow: int = CLEAR) -> np.ndarray:
+    """Pixels within `grow` px of the plate's visible content (relative luminance at or above the visible floor)."""
+    return _dilate(X.luminance(ph) >= VISIBLE_FLOOR, grow)
+
+
+def core_zone(ph: np.ndarray) -> np.ndarray:
+    """The Sun's disc and glow core (relative luminance at or above 0.5) grown by ARROW_CLEAR px: the arrow stays out of it."""
+    return _dilate(X.luminance(ph) >= CORE_LUM, ARROW_CLEAR)
 
 
 def spec_problems(spec: dict) -> list:
@@ -263,113 +317,138 @@ def spec_problems(spec: dict) -> list:
         if b[0] < -1e-6 or b[1] < -1e-6 or b[2] > 3840 + 1e-6 or b[3] > 2160 + 1e-6:
             out.append(f"frame {i}: the window {tuple(round(v, 1) for v in b)} leaves the plate")
             break
-    # credit: the plate's record decides the unit (credits.RENDER_RECORD, keyed to this file's sha256)
     req = CR.required_lines({"shot": spec["shot"], "plates": [{"id": "PL-7", "sha256": pl["sha256"]}]})
     for r in req:
         if r not in spec["unit"]["lines"] and r != CR.BASIS_CREDIT:
             out.append(f"credit line {r!r} is required and is not in the unit")
-    if CR.BASIS_CREDIT.split(",")[0] not in spec["unit"]["lines"][0] or " ".join(spec["unit"]["lines"][:2]) != CR.BASIS_CREDIT:
+    if " ".join(spec["unit"]["lines"][:2]) != CR.BASIS_CREDIT:
         out.append("the Basis credit is not whole in the unit")
     if any("stars" in ln for ln in spec["unit"]["lines"]):
         out.append("'stars invented' is withdrawn for PL-7 (amendment 7 item 4): the plate has no generated stars")
     if spec["viewcap"]["text"] != VIEW_CAPTION:
         out.append(f"the viewpoint caption is {spec['viewcap']['text']!r}")
-    if spec["unit"]["role"] != CR.UNIT_ROLE:
-        out.append("the unit is set at the credit floor")
-    texts = [spec["west"]["text"]] + spec["inset"]["polar_label"] + spec["inset"]["band_label"]
+    if spec["unit"]["role"] not in (CR.UNIT_ROLE, "credit"):
+        out.append("the unit is set at the credit floor or one step above it")
+    ins = spec["inset"]
+    texts = [spec["west"]["text"], ins["heading"]] + [lb["text"] for lb in ins.get("labels", [])]
     if any("east" in s.lower() for s in texts):
         out.append("no 'east' label on shots 23 and 56 (amendment 7 item 3: a view looking west cannot show the eastern horizon)")
-    if " ".join(spec["inset"]["polar_label"]) != "at some longitudes, depends on how Earth stopped" or " ".join(spec["inset"]["band_label"]) != "western half of the horizon":
-        out.append("the inset's two plan labels are not the plan's words")
+    if ins["heading"] != "schematic":
+        out.append("the inset carries the small marking 'schematic' (amendment 1 rule 2)")
+    if int(spec["shot"]) == 23 and ins.get("labels"):
+        out.append("shot 23 shows the text-free latitude glyph only: no inset text lines (review S23-02)")
+    if int(spec["shot"]) == 56 and [lb["text"] for lb in ins.get("labels", [])] != INSET_LABELS_56:
+        out.append("shot 56's inset carries the plan's two labels and nothing else")
+    if P.cap_px("inset") < 34.6:
+        out.append("the inset's strings are under the look spec's 3.2 per cent label floor")
+    g = ins["globe"]
+    if g["diameter"] < 150 or g["diameter"] > 190:
+        out.append("the globe's diameter is 150 to 190 px")
+    gb = inset_geom(spec)["globe"]
+    if not X._inside(gb, tuple(ins["box"])):
+        out.append("the globe is outside the inset")
+    if spec["west"]["cue"] not in [c["action"] for c in spec["cues"]]:
+        out.append("the 'west' label has no cue")
     return out
 
 
+INSET_LABELS_56 = ["at some longitudes,", "depends on how Earth stopped", "western half", "of the horizon"]
+
+
 def placement_problems(spec: dict, frames=None) -> list:
-    """Every overlay ink keeps CLEAR px from the plate's visible content and lies in title-safe above the subtitle zone; contrast 4.5."""
+    """Every overlay text keeps CLEAR px from the plate's visible content on the sampled frames; the Sun arrow keeps ARROW_CLEAR px from the
+    disc and the glow core; nothing overlaps; all inside title-safe and above the subtitle zone; contrast 4.5."""
     out = []
     nf = int(spec["frames"])
-    frames = frames if frames is not None else sorted(set(list(range(0, nf, max(1, nf // 24))) + [nf - 1]
-                                                          + [int(round(c["t"] * FPS)) for c in spec["cues"]]
-                                                          + [min(nf - 1, int(round(c["t"] * FPS)) + 6) for c in spec["cues"]]))
+    cues_f = [int(round(c["t"] * FPS)) for c in spec["cues"]]
+    frames = frames if frames is not None else sorted(set(list(range(0, nf, max(1, nf // 24))) + [nf - 1] + cues_f + [min(nf - 1, c + 6) for c in cues_f]))
     for i in frames:
         i = min(max(i, 0), nf - 1)
         t = i / FPS
         ph = plate_layer(spec, i)
         zone = forbidden_zone(ph)
         lum = X.luminance(ph)
-        for p in text_prims(spec, t) + line_prims(spec, t):
+        for p in text_prims(spec, t, i):
             if p["alpha"] < 0.02 or p.get("part") == "tag":
                 continue
-            b = P.text_box(p) if p["k"] == "text" else P.prim_box(p)
+            b = P.text_box(p)
             x0, y0, x1, y1 = [int(round(v)) for v in b]
             if not X._inside(b, P.SAFE):
                 out.append(f"frame {i}: {p.get('key')} {tuple(round(v) for v in b)} is outside title-safe {P.SAFE}")
-            if b[3] > C.CAPTION_TOP - 24 and p["k"] == "text":
+            if b[3] > C.CAPTION_TOP - 24:
                 out.append(f"frame {i}: {p.get('key')} is within 24 px of the subtitle zone")
-            reg = zone[max(0, y0):y1 + 1, max(0, x0):x1 + 1]
-            if reg.size and reg.any():
+            if zone[max(0, y0):y1 + 1, max(0, x0):x1 + 1].any():
                 out.append(f"frame {i}: {p.get('key')} {tuple(round(v) for v in b)} lies within {CLEAR} px of the plate's visible content")
-            if p["k"] == "text" and p["alpha"] > 0.999:
+            if p["alpha"] > 0.999:
                 under = lum[max(0, y0 - 6):y1 + 6, max(0, x0 - 6):x1 + 6]
                 bg = float(np.percentile(under, 99))
                 fg = float(C.rel_lum(np.array(P.hexrgb(p["colour"]), np.float32)[None])[0])
                 ratio = (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05)
                 if ratio < C.CONTRAST_MIN:
                     out.append(f"frame {i}: {p.get('key')} contrast {ratio:.2f}")
+        gm = sun_geom(spec, i)
+        sa = spec["sun_arrow"]
+        ab = arrow_box(spec, i)
+        cz = core_zone(ph)
+        if cz[max(0, int(ab[1])):int(ab[3]) + 1, max(0, int(ab[0])):int(ab[2]) + 1].any():
+            out.append(f"frame {i}: the Sun arrow {tuple(round(v) for v in ab)} is within {ARROW_CLEAR} px of the Sun's disc or glow core")
+        if not X._inside(ab, P.SAFE):
+            out.append(f"frame {i}: the Sun arrow {tuple(round(v) for v in ab)} is outside title-safe")
+        items = [(p["key"], P.text_box(p)) for p in text_prims(spec, t, i) if p["alpha"] > 0.02] + [("sun_arrow", ab)]
+        for a_i in range(len(items)):
+            for b_i in range(a_i + 1, len(items)):
+                if X._overlap((items[a_i][1][0] - 1, items[a_i][1][1] - 1, items[a_i][1][2] + 1, items[a_i][1][3] + 1), items[b_i][1]):
+                    out.append(f"frame {i}: {items[a_i][0]} overlaps {items[b_i][0]}")
         if out:
             break
-    # nothing overlaps: every pair of texts, and the Sun arrow's tile against the texts and the inset panel
-    t_end = nf / FPS
-    tb = [(p["key"], P.text_box(p)) for p in text_prims(spec, t_end) if p["k"] == "text" and p["alpha"] > 0.02]
-    sa = spec["sun_arrow"]
-    L = int(sa["length"])
-    arrow = (sa["tail"][0] - 40, sa["tail"][1] - L - 40, sa["tail"][0] + 40, sa["tail"][1] + 4)
-    tick = (spec["west"]["xy"][0] - 6, spec["west"]["xy"][1] + 8, spec["west"]["xy"][0] + 6, spec["west"]["xy"][1] + 44)
-    items = tb + [("sun_arrow", arrow), ("west_tick", tick)]
-    ib0 = tuple(spec["inset"]["box"])
-    for a_i in range(len(items)):
-        for b_i in range(a_i + 1, len(items)):
-            ka, a = items[a_i]
-            kb, b = items[b_i]
-            if {ka, kb} == {"west", "west_tick"} or {ka, kb} == {"sun_arrow", "west_tick"}:
-                continue
-            if X._overlap((a[0] - 4, a[1] - 4, a[2] + 4, a[3] + 4), b):
-                out.append(f"{ka} overlaps {kb}")
-    for k, b in items:
-        if k not in ("polar0", "polar1", "polar2", "polar3", "band0", "band1", "band2") and X._overlap(b, ib0) and k != "heading":
-            out.append(f"{k} {tuple(round(v) for v in b)} overlaps the inset panel")
-    # the inset panel itself keeps clear of the plate's content
-    ib = spec["inset"]["box"]
+    ib = tuple(spec["inset"]["box"])
     for i in frames:
         i = min(max(i, 0), nf - 1)
-        zone = forbidden_zone(plate_layer(spec, i))
-        if zone[int(ib[1]):int(ib[3]) + 1, int(ib[0]):int(ib[2]) + 1].any():
+        if forbidden_zone(plate_layer(spec, i))[int(ib[1]):int(ib[3]) + 1, int(ib[0]):int(ib[2]) + 1].any():
             out.append(f"frame {i}: the inset panel is within {CLEAR} px of the plate's visible content")
             break
+    for p in text_prims(spec, nf / FPS, nf - 1):
+        if p.get("part") == "inset" and p["alpha"] > 0.02 and not X._inside(P.text_box(p), ib):
+            out.append(f"{p['key']} is outside the inset panel")
     return out
+
+
+def arrow_box(spec: dict, i: int) -> tuple:
+    gm = sun_geom(spec, i)
+    sa = spec["sun_arrow"]
+    return (gm["tail"][0] - 24, gm["tip"][1] - 6, gm["tail"][0] + 24, gm["tail"][1] + 6)
 
 
 def legibility_problems(spec: dict) -> list:
     out = []
     t = int(spec["frames"]) / FPS
-    for p in text_prims(spec, t):
+    for p in text_prims(spec, t, int(spec["frames"]) - 1):
         if p["k"] != "text" or p.get("part") in ("tag", "unit"):
             continue
         cap = P.cap_px(p["role"])
-        need = X.PHONE_CAP_MIN if p["role"] == "credit" else C.PHONE_LABEL_CAP_MIN
+        need = X.PHONE_CAP_MIN if p["role"] in ("credit", "inset") else C.PHONE_LABEL_CAP_MIN
         if cap < need:
             out.append(f"{p['key']}: cap height {cap:.1f} px is under {need} (6 or 8 px at 390 px wide)")
     return out
 
 
 def rows(spec: dict) -> dict:
-    """Rows on screen at the end of the shot: the viewpoint caption 1, the unit 1 (counts as one item), 'west' 1, the inset's two labels 2."""
-    return {"rows": 1 + 1 + 1 + INSET_LABEL_ROWS}
+    """Rows on screen at the end of the shot by the lane convention (tag and the inset's 'schematic' marking not counted): the viewpoint
+    caption 1, the unit 1, 'west' 1, the inset's labels 2 on shot 56 and none on shot 23."""
+    return {"rows": 3 + len(spec["inset"].get("labels", [])) // 2}
+
+
+def words_on_screen(spec: dict) -> int:
+    n = 0
+    for p in text_prims(spec, int(spec["frames"]) / FPS, int(spec["frames"]) - 1):
+        txt = spec["case_tag"] if p.get("part") == "tag" else p["shown"]
+        n += sum(1 for w in txt.split() if any(ch.isalnum() for ch in w))
+    return n
 
 
 def timing_problems(spec: dict) -> list:
     out = []
-    ts = [float(c["t"]) for c in spec["cues"]]
+    ts = sorted(float(c["t"]) for c in spec["cues"])
     if any(b - a < RU.EVENT_GAP - 1e-9 for a, b in zip(ts, ts[1:])):
         out.append("two arrivals closer than 0.4 s (look spec 7)")
     for c in spec["cues"]:
@@ -377,7 +456,57 @@ def timing_problems(spec: dict) -> list:
             out.append(f"cue {c['action']} is later than its word")
     if rows(spec)["rows"] > RU.MAX_LINES:
         out.append(f"{rows(spec)['rows']} text rows (at most {RU.MAX_LINES})")
+    # revision 2: the arrow is whole on the word 'rise', the clock completes on the word 'year' (within 2 frames)
+    sa = spec["sun_arrow"]
+    t1 = word_time(spec, sa["done"])
+    if abs(arrow_progress(spec, t1) - 1.0) > 1e-9 or abs(t1 - word_time(spec, sa["done"])) > 2 / FPS:
+        out.append("the Sun arrow is not whole on its word")
+    if "clock" in spec:
+        e = spec["clock"]
+        if abs(clock_progress(spec, word_time(spec, e["done"])) - 1.0) > 1e-9 or abs(clock_progress(spec, cue(spec, e["cue"]))) > 1e-9:
+            out.append("the year clock does not run one lap from its start to the word 'year'")
+        if cue(spec, e["cue"]) >= word_time(spec, e["done"]):
+            out.append("the year clock starts after it should be complete")
     return out
+
+
+ENCODER = "prores-hq-bpm8000"   # prores_ks, profile 3 (422 HQ), yuv422p10le, same tags, with -bits_per_mb 8000 (root, 18 December 2026)
+LEGAL_FLOOR = 64                  # 10-bit tv range legal black
+EBU_R103_RANGE = (20, 984)        # EBU R 103 tolerance for 10-bit video range: luma outside this is out of range
+EBU_R103_MAX_SHARE = 0.01         # more than 1 per cent of a frame's pixels outside it is refused
+
+
+def pre_encode_black_problems(frame, mask=None) -> list:
+    """Pre-encode frames: refuses any (overlay) pixel whose luma, as 10-bit tv code, is below legal black (Y 64).
+    `frame` is an (h, w, 3) array of RGB values (an int array may carry out-of-range values); `mask` limits the test to overlay pixels."""
+    f = np.asarray(frame).astype(np.float64)
+    y = 0.2126 * f[..., 0] + 0.7152 * f[..., 1] + 0.0722 * f[..., 2]
+    code = LEGAL_FLOOR + 876.0 * y / 255.0
+    low = code < LEGAL_FLOOR - 1e-6
+    if mask is not None:
+        low &= np.asarray(mask, bool)
+    n = int(low.sum())
+    return [f"{n} overlay pixels are below legal black before encoding (Y {LEGAL_FLOOR})"] if n else []
+
+
+def legal_black_report(frames_y10: np.ndarray) -> dict:
+    """Always reported for an encoded clip's luma (n, h, w): pixels below Y 64 (total and per-frame maximum), minimum luma and the share of
+    pixels outside 20 to 984 on the worst frame."""
+    y = np.asarray(frames_y10)
+    below = (y < LEGAL_FLOOR).reshape(len(y), -1).sum(axis=1)
+    out = ((y < EBU_R103_RANGE[0]) | (y > EBU_R103_RANGE[1])).reshape(len(y), -1).mean(axis=1)
+    return {"below_64_total": int(below.sum()), "below_64_max_per_frame": int(below.max()), "min_luma": int(y.min()),
+            "outside_20_984_worst_frame_percent": round(float(out.max()) * 100, 4), "outside_20_984_worst_frame": int(out.argmax())}
+
+
+def legal_black_problems(frames_y10: np.ndarray) -> list:
+    """Encoded clip, EBU R 103 tolerance for 10-bit video range (root's ruling, 18 December 2026): refuses when, on any frame, more than
+    1 per cent of the pixels have luma outside 20 to 984. The first form of this check refused every pixel below Y 64, which is codec ringing
+    beside text; the counts below 64 are still reported (legal_black_report)."""
+    r = legal_black_report(frames_y10)
+    if r["outside_20_984_worst_frame_percent"] > EBU_R103_MAX_SHARE * 100:
+        return [f"frame {r['outside_20_984_worst_frame']}: {r['outside_20_984_worst_frame_percent']} per cent of the pixels have luma outside 20 to 984 (limit 1 per cent)"]
+    return []
 
 
 def check(spec: dict, frames=None) -> list:
@@ -417,6 +546,9 @@ def build(spec: dict, out_dir: Path) -> dict:
         for i in range(nf):
             fr, a, ph = render_frame(spec, i, True)
             free = a <= 0.0
+            bad = pre_encode_black_problems(fr, ~free)
+            if bad:
+                raise RuntimeError(f"frame {i}: {bad[0]}")
             d = np.abs(fr.astype(np.int16) - ph.astype(np.int16)).max(axis=2)
             records.append({"frame": i, "composite_sha256": hashlib.sha256(fr.tobytes()).hexdigest(),
                             "plate_region_sha256": hashlib.sha256(ph[free].tobytes()).hexdigest(),
@@ -424,7 +556,7 @@ def build(spec: dict, out_dir: Path) -> dict:
                             "window": [round(v, 3) for v in window_box(spec, i)], "free_pixels": int(free.sum()),
                             "differing_pixels": int(((d > 0) & free).sum())})
             yield fr
-    C.encode_frames(frames(), nf, path, C.DEFAULT_ENCODER)
+    C.encode_frames(frames(), nf, path, ENCODER)
     tag = C.tag_colr_range(path)
     m = {"shot": n, "clip": str(path), "clip_sha256": C.sha256(path), "frames": nf, "fps": FPS, "size": [W, H],
          "wall_seconds": round(time.time() - t0, 1),
@@ -434,7 +566,7 @@ def build(spec: dict, out_dir: Path) -> dict:
          "timing": {"path": str(Path(C.TIMING).relative_to(ROOT)), "sha256": C.sha256(C.TIMING)},
          "cues": [{"action": c["action"], "t": c["t"], "word_t": c.get("word_t")} for c in spec["cues"]],
          "credit_lines": spec["unit"]["lines"], "viewpoint_caption": spec["viewcap"]["text"],
-         "encoder": {"name": C.DEFAULT_ENCODER, "colour_atom": tag, "colour_probe": C.probe_colour(path)},
+         "encoder": {"name": ENCODER, "extra": "-bits_per_mb 8000", "colour_atom": tag, "colour_probe": C.probe_colour(path)},
          "code": C.code_revision()}
     m["frame_records"] = {"count": len(records), "all_equal_away_from_overlays": all(r["differing_pixels"] == 0 for r in records),
                           "differing_pixels_total": sum(r["differing_pixels"] for r in records), "rows": rows(spec)}

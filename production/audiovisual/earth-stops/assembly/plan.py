@@ -258,14 +258,34 @@ def find_candidates(media=MEDIA, moving=None):
     return finished, seqs, unusable
 
 
-def review_of(shot, sha, state):
-    """('ACCEPTED' | 'NOT_ACCEPTED' | 'NOT_REVIEWED', problem code, problem text, evidence) for one build of a shot.
+# What review-state.json can say about one build (a sha256) of a shot, in `builds`:
+#   ACCEPTED_AS_CLIP      an independent review accepted this build as a clip
+#   SENT_BACK             a review (or root's read before a review) found fixes needed; the shot is in a fix pass
+#   SUPERSEDED            a later build replaced it (it may have been accepted or sent back in its day)
+#   REVIEWED_NOT_ACCEPTED a review judged it without a clip verdict (never counts as accepted)
+#   WITH_REVIEWER         built and handed to a review that has not answered
+BUILD_DISPOSITIONS = ("ACCEPTED_AS_CLIP", "SENT_BACK", "SUPERSEDED", "REVIEWED_NOT_ACCEPTED", "WITH_REVIEWER")
 
-    A shot's row in review-state.json names the builds an independent review accepted as clips.  A build that is not among them
-    is not accepted: either it was rebuilt after the review, or the row says why (`problem_code`, `problem`)."""
+
+def review_of(shot, sha, state):
+    """('ACCEPTED' | 'NOT_ACCEPTED' | 'NOT_REVIEWED' | 'REVIEWED_NOT_ACCEPTED' | 'WITH_REVIEWER', problem code, problem text,
+    evidence) for one build of a shot.
+
+    A shot's row in review-state.json names the builds an independent review accepted as clips (`accepted_sha256`) and may give
+    each build's own disposition (`builds`, see BUILD_DISPOSITIONS).  A build that is not among them is not accepted: either it
+    was rebuilt after the review, or the row says why (`problem_code`, `problem`)."""
     e = (state or {}).get("shots", {}).get(str(shot))
     if not e:
         return "NOT_REVIEWED", None, None, None
+    b = (e.get("builds") or {}).get(sha)
+    if b:
+        d, ev = b.get("disposition"), b.get("evidence") or e.get("evidence")
+        if d == "ACCEPTED_AS_CLIP":
+            return "ACCEPTED", None, None, ev
+        if d in ("SENT_BACK", "SUPERSEDED"):
+            return "NOT_ACCEPTED", d, b.get("note", ""), ev
+        if d in ("REVIEWED_NOT_ACCEPTED", "WITH_REVIEWER"):
+            return d, None, b.get("note", ""), ev
     if sha in e.get("accepted_sha256", []):
         return "ACCEPTED", None, None, e.get("evidence")
     if e.get("problem_code"):
@@ -274,6 +294,8 @@ def review_of(shot, sha, state):
         return "NOT_ACCEPTED", "NOT_THE_ACCEPTED_BUILD", (
             "not the build the review accepted (accepted sha256 " + ", ".join(h[:12] for h in e["accepted_sha256"]) +
             "): rebuilt after the review, or an older build"), e.get("evidence")
+    if e.get("builds"):
+        return "NOT_ACCEPTED", "NOT_A_NAMED_BUILD", "a build the review state does not name: rebuilt after the reviews filed for this shot", e.get("evidence")
     return "NOT_ACCEPTED", "REBUILT_NOT_RE_REVIEWED", "rebuilt after a review that judged an earlier build BELOW; not re-reviewed", e.get("evidence")
 
 
@@ -466,7 +488,7 @@ def _source_of(c, ev, ruling):
     return src
 
 
-REBUILT_CODES = ("NOT_THE_ACCEPTED_BUILD", "REBUILT_NOT_RE_REVIEWED")
+REBUILT_CODES = ("NOT_THE_ACCEPTED_BUILD", "REBUILT_NOT_RE_REVIEWED", "NOT_A_NAMED_BUILD")
 
 
 class Cache:
@@ -496,6 +518,118 @@ class Cache:
         self.path.write_text(json.dumps(self.d))
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# The shot board: what the film can be assembled from right now (paper only; nothing is decoded again here)
+
+BOARD_STATES = ("READY-ACCEPTED", "READY-UNREVIEWED", "IN-FIX", "MISSING", "STALE", "AMBIGUOUS")
+
+# How the moving clips are used (direction manifest v4, 'Use of the frames', with amendment 7 items 7 and 8 for the crops of MV-2);
+# the frame spans and sizes come from the timing and the plan, these strings are the plan's own crop and path words.
+MOVING_CLIP_SIZE = {"MV-1": (1920, 1080), "MV-2": (2560, 1440), "MV-3": (2560, 1440)}
+MOVING_PLAN = {
+    1: "full frame, slow push in", 2: "full frame, same push",
+    5: "crop of no more than 1.25 times on the equator band, push toward the equator, placed on the picture as rendered (amendment 7 item 7)",
+    7: "locked full frame",
+    13: "crop of no more than 1.25 times on the upper part, slow push (amendment 7 item 7)",
+    59: "locked full frame", 37: "crop toward the upper left, locked",
+    61: "locked full frame", 64: "reverse push from a 1.08 crop to the full frame"}
+STILL_FROM_MOVING = {3: ("MV-1", 358), 4: ("MV-1", 358), 53: ("MV-1", 358)}   # PL-2: the last frame of shot 02 (amendment 7 item 8)
+
+
+def board_state(row):
+    """One of BOARD_STATES for an EDL row: READY-ACCEPTED (a review accepted this exact build; bytes, hash, frames, colour
+    all in order), READY-UNREVIEWED (in order, no clip acceptance), IN-FIX (the build was sent back), MISSING, STALE (any other
+    problem, including a build rebuilt after its review) or AMBIGUOUS (two or more different builds and no ruling)."""
+    st = row["state"]
+    if st == "READY":
+        return "READY-ACCEPTED" if (row.get("source") or {}).get("review") == "ACCEPTED" else "READY-UNREVIEWED"
+    if st == "STALE" and any(r["code"] == "SENT_BACK" for r in row["reasons"]):
+        return "IN-FIX"
+    return st
+
+
+def packet_count(path):
+    """Packets of the first video stream, read from the container without decoding (one packet is one frame in these files)."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets",
+                        "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    if r.returncode != 0 or not r.stdout.strip().split(",")[0].isdigit():
+        raise ValueError(r.stderr.strip()[-200:] or "no packet count")
+    return int(r.stdout.strip().split(",")[0])
+
+
+def board_of(edl, review_state=None, packets=packet_count, now=None, timing=None):
+    """The 65-row board from an EDL: {schema, built_utc, counts, rows, frame_mismatches, ambiguous, moving, ...}.  Reads only
+    container headers (packets) of READY sources; the decoded counts are the EDL's own."""
+    rs = (review_state or {}).get("shots", {})
+    timing = timing or load_timing(EARTH / "timing" / edl["timing"]["file"])
+    use = {}
+    for clip, d in timing.get("moving_clips", {}).items():
+        for sp in d["shots"]:
+            use[sp["shot"]] = {"clip": clip, "own_or_reuse": sp.get("own_or_reuse"), "file_numbers": [sp["clip_start_frame"] + 1, sp["clip_start_frame"] + sp["frames"]],
+                               "frames": sp["frames"], "clip_size": list(MOVING_CLIP_SIZE[clip]), "plan": MOVING_PLAN.get(sp["shot"])}
+    rows, mism = [], []
+    for r in edl["shots"]:
+        n, src = r["shot"], r.get("source")
+        row = {"shot": n, "start_frame": r["start_frame"], "frames_timing": r["frames"], "mode": r["mode"], "kind": r["kind"],
+               "plan_lane": r["plan_lane"], "state": board_state(r), "edl_state": r["state"],
+               "reasons": [f"{x['code']}: {x['text']}" for x in r["reasons"]]}
+        if src and src["form"] == "video":
+            col = src.get("colour") or {}
+            row["source"] = {"lane": src["lane"], "folder": src["folder"], "file": src["file"], "sha256": src["sha256"],
+                             "frames_decoded": (src.get("probe") or {}).get("frames"),
+                             "colour": "tagged in the file" if col.get("basis") == "tags" else
+                             ("declared by a colour ruling" if col.get("basis") == "ruling" else "undeclared"),
+                             "ruled_by": src.get("ruled_by", {}).get("by"), "review": src["review"],
+                             "review_evidence": src.get("review_evidence")}
+            if row["state"] in ("READY-ACCEPTED", "READY-UNREVIEWED"):
+                pk = packets(src["path"])
+                row["source"]["frames_packets"] = pk
+                if pk != r["frames"] or row["source"]["frames_decoded"] != r["frames"]:
+                    mism.append({"shot": n, "timing": r["frames"], "decoded": row["source"]["frames_decoded"], "packets": pk})
+        elif src:
+            row["source"] = {"lane": src["lane"], "folder": src["folder"], "form": src["form"], "clip": src.get("clip"),
+                             "frames_needed": r["frames"], "in_frame": src["in_frame"], "out_frame": src["out_frame"], "raw_plate": True}
+        else:
+            row["source"] = None
+        cands = []
+        for c in r["candidates"]:
+            d = {"folder": c["folder"], "form": c["form"], "review": c["review"], "problems": [f"{p['code']}: {p['text']}" for p in c["problems"]]}
+            if c["form"] == "video":
+                d.update(file=c["file"], sha256=c["sha256"], frames_decoded=(c.get("probe") or {}).get("frames"), also_in=c.get("also_in", []))
+                if c.get("probe") and c["probe"]["frames"] != r["frames"] and row["state"] not in ("READY-ACCEPTED", "READY-UNREVIEWED"):
+                    mism.append({"shot": n, "timing": r["frames"], "decoded": c["probe"]["frames"], "folder": c["folder"], "sha256": c["sha256"][:12]})
+            else:
+                d.update(pattern=c["pattern"], frames_available=c.get("frames_available"))
+            cands.append(d)
+        row["candidates"] = cands
+        if r["absent_candidates"]:
+            row["absent_from_this_checkout"] = [f"{a['folder']}/{a['file']}" for a in r["absent_candidates"]]
+        if r["notes"]:
+            row["notes"] = r["notes"]
+        e = rs.get(str(n))
+        if e:
+            row["review_row"] = {"status": e.get("status"), "evidence": e.get("evidence")}
+        if n in use:
+            row["moving"] = use[n]
+        if n in STILL_FROM_MOVING:
+            clip, fr = STILL_FROM_MOVING[n]
+            row["still_from_moving"] = {"clip": clip, "frame": fr, "why": "PL-2, the held still of the stopped globe (amendment 7 item 8)"}
+        rows.append(row)
+    return {"schema": "earth-stops.shot-board/1", "built_utc": now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "timing": edl["timing"], "review_state": edl.get("review_state"), "rulings": edl.get("rulings"),
+            "counts": {k: sum(1 for x in rows if x["state"] == k) for k in BOARD_STATES},
+            "shots_by_state": {k: [x["shot"] for x in rows if x["state"] == k] for k in BOARD_STATES},
+            "moving_clips": {c: {"frames_timing_needs": d["frames"], "size": list(MOVING_CLIP_SIZE[c]),
+                                 "shots": [{"shot": sp["shot"], "file_numbers": [sp["clip_start_frame"] + 1, sp["clip_start_frame"] + sp["frames"]],
+                                            "own_or_reuse": sp.get("own_or_reuse")} for sp in d["shots"]]}
+                             for c, d in timing.get("moving_clips", {}).items()},
+            "frame_mismatches": mism,
+            "ambiguous": [{"shot": x["shot"], "candidates": [{"folder": c["folder"], "file": c.get("file"), "sha256": c.get("sha256"),
+                                                                "review": c["review"], "problems": c["problems"]} for c in x["candidates"]]}
+                          for x in rows if x["state"] == "AMBIGUOUS"],
+            "rows": rows}
+
+
 def write_edl(edl, out):
     Path(out).write_text(json.dumps(edl, indent=1) + "\n", encoding="utf-8")
     return sha256(out)
@@ -509,6 +643,7 @@ def main(argv=None):
     ap.add_argument("--media", default=str(MEDIA))
     ap.add_argument("--review-state", default=str(REVIEW_STATE))
     ap.add_argument("--rulings", default=str(RULINGS))
+    ap.add_argument("--board", help="also write the 65-row shot board (json) to this path")
     ap.add_argument("--cache", help="a json file that remembers the hashes and probes of unchanged files between runs")
     a = ap.parse_args(argv)
     cache = Cache(a.cache) if a.cache else None
@@ -522,6 +657,11 @@ def main(argv=None):
         return 1
     h = write_edl(edl, a.edl)
     print(f"EDL {a.edl} sha256 {h}")
+    if a.board:
+        rs = json.loads(Path(a.review_state).read_text(encoding="utf-8")) if Path(a.review_state).is_file() else {}
+        board = board_of(edl, rs)
+        Path(a.board).write_text(json.dumps(board, indent=1) + "\n", encoding="utf-8")
+        print(f"BOARD {a.board} sha256 {sha256(a.board)}: " + ", ".join(f"{k} {v}" for k, v in board["counts"].items()))
     for k, v in edl["shots_by_state"].items():
         print(f"  {k}: {len(v)}  {v}")
     return 0

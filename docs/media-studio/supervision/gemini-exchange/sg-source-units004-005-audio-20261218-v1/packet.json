@@ -1,0 +1,45 @@
+{
+  "schema": "eav.gemini-review-packet/1",
+  "review_id": "sg-source-units004-005-audio-20261218-v1",
+  "kind": "media",
+  "title": "SG units004–005: bounded advisory audio/source review, no AV or release acceptance",
+  "candidate": {
+    "path": "f01s010.mp3",
+    "sha256": "9eeb4785ee7e95aa25c5048d5ff1a06de0881a6dd48179bdbea49fdc85458220",
+    "role": "audio",
+    "mime_type": "audio/mpeg"
+  },
+  "sources": [
+    {
+      "id": "recorded-script",
+      "path": "recorded-script.txt",
+      "sha256": "c002470d49cc334bc61499d5084c85547c3b9dea35a27e58ba0fa06f7c8bc2aa",
+      "tier": "primary"
+    },
+    {
+      "id": "sample-boundaries",
+      "path": "unit-timing.json",
+      "sha256": "345e0a46314eeeb2a87304dea320f4ecc508f986eb2e24a99e324d69e8d7754f",
+      "tier": "secondary"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "complete-source",
+      "ask": "Listen to the actual audio at31.665–56.455s (units004–005), with adjoining context. Does it preserve both complete source sentences in recorded-script without meaning-changing substitutions, unintended omissions, clipped words or duplicates? Identify exact words and approximate audio locator for discrepancies. Do not treat script text or timing metadata as proof of what was heard."
+    },
+    {
+      "id": "delivery",
+      "ask": "In that same25s passage, are pronunciation, intelligibility, emotional gentleness, pacing, breaths and listening experience appropriate? Report any audible problem with location; distinguish heard evidence from inference. No visual action fit can be judged from audio alone."
+    },
+    {
+      "id": "boundary",
+      "ask": "Does the apparent unit boundary around40.490s fall naturally between the complete lift sentence and blossom/birds/embrace/kiss sentence, with no cut word, missing syllable, click or discontinuity? Report uncertainty; sample-exact splice safety requires deterministic alignment/listening and cannot be certified merely from this model review."
+    },
+    {
+      "id": "coverage",
+      "ask": "Were both complete target units actually audible and inspected? Explicitly disclose uninspected portions or modality/time-resolution limitations. This is audio-only advisory review of31.665–56.455s, not whole-scene/film, narration ownership, rights, picture, source legal clearance or release acceptance."
+    }
+  ],
+  "economy_allowed": true
+}

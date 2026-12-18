@@ -1,0 +1,28 @@
+{
+ "body_bytes": 25397,
+ "body_sha256": "73161cedb57aaa1d061125741b4356f43bc77de6bdf0c251ab30df99841cf975",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.sg-source-units004-005-audio-20261218-v1#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"complete-source\",\n      \"severity\": \"high\",\n      \"locator\": \"00:56.455 - 00:57.800\",\n      \"observation\": \"The paper window boundary at 56.455s truncates the final clause 'and kissed him', which is spoken in the recording from approximately 56.4s to 57.8s.\"\n    },\n    {\n      \"check_id\": \"boundary\",\n      \"severity\": \"high\",\n      \"locator\": \"00:40.490\",\n      \"observation\": \"The apparent boundary at ~40.490s falls in the middle of the spoken phrase 'up into the tree' (which finishes at approximately 41.3s) rather than in the natural silence between sentences (~41.3s to 42.2s).\"\n    },\n    {\n      \"check_id\": \"delivery\",\n      \"severity\": \"info\",\n      \"locator\": \"00:32.000 - 00:57.800\",\n      \"observation\": \"Spoken delivery is intelligible, gentle, warmly paced, and free of technical artifacts or speech errors throughout the continuous passage.\"\n    },\n    {\n      \"check_id\": \"coverage\",\n      \"severity\": \"info\",\n      \"locator\": \"00:31.665 - 00:58.000\",\n      \"observation\": \"Advisory review was conducted via audio listening across the target units and immediate adjoining context; visual alignment, video renders, and release rights were not inspected.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"complete-source\",\n      \"answer\": \"no\",\n      \"note\": \"While the full audio recording contains all script words without textual alterations, the bounded 31.665–56.455s interval truncates the end of unit 005, clipping 'and kissed him' (ending at ~57.8s).\"\n    },\n    {\n      \"id\": \"delivery\",\n      \"answer\": \"yes\",\n      \"note\": \"Pronunciation, intelligibility, gentle/warm tone, and pacing are appropriate with no audible vocal or recording defects.\"\n    },\n    {\n      \"id\": \"boundary\",\n      \"answer\": \"no\",\n      \"note\": \"The 40.490s timestamp cuts directly into the spoken words 'up into the tree'. The natural sentence boundary and pause occur between ~41.3s and 42.2s.\"\n    },\n    {\n      \"id\": \"coverage\",\n      \"answer\": \"yes\",\n      \"note\": \"Both target units and their adjoining audio context were fully audible and inspected. Video, picture alignment, and legal clearance are out of scope.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 674,
+  "promptTokenCount": 5539,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3525
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 2014
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 5250,
+  "totalTokenCount": 11463
+ }
+}

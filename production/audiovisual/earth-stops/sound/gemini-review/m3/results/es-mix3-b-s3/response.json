@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6979,
+ "body_sha256": "6a17160d8abf5b578e83a4bcdaab79aac15c0b43c8d086f11500c3708d3da6de",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-mix3-b-s3#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"m1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator speaks the script accurately with no omitted, added, or substituted words.\"\n    },\n    {\n      \"id\": \"m2\",\n      \"answer\": \"yes\",\n      \"note\": \"All spoken words are clearly intelligible over the background music.\"\n    },\n    {\n      \"id\": \"m3\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean and free of clicks, dropouts, clipping, pumping, or other defects.\"\n    },\n    {\n      \"id\": \"m4\",\n      \"answer\": \"yes\",\n      \"note\": \"The background music transitions smoothly and naturally throughout all pauses.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 201,
+  "promptTokenCount": 2603,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1169
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1434
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1097,
+  "totalTokenCount": 3901
+ }
+}

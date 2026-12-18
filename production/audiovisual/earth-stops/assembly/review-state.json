@@ -1,35 +1,47 @@
 {
- "schema": "earth-stops.clip-review-state/1",
- "as_of_utc": "2026-12-18T08:29Z",
- "note": "Which stored clip builds an independent review accepted as a clip, copied from the review files named in each row and from the shot board in docs/media-studio/P0_CRITICAL_PATH.md section 4b (07:45Z). A clip verdict is never film acceptance. A shot with no row has never been independently reviewed. A clip whose sha256 is not in a row's accepted list was rebuilt after its review (or after a BELOW review) and counts as STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
+ "schema": "earth-stops.clip-review-state/2",
+ "as_of_utc": "2026-12-18T12:05Z",
+ "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
+ "statuses": {
+  "ACCEPTED_AS_CLIP": "the listed build(s) were accepted as clips",
+  "SENT_BACK": "fixes were ordered; the stored build is the maker's earlier state and a fix pass is under way",
+  "WITH_REVIEWER": "a build was handed to a review that has not answered; nothing is accepted",
+  "BELOW_REBUILT_NOT_RE_REVIEWED": "(no shot has it now) rebuilt after a BELOW review, not yet re-reviewed",
+  "STALE_PROOF": "the stored file is a proof on a superseded plate"
+ },
  "shots": {
+  "6": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md",
+   "builds": {
+    "9ad0edd11df87cd6c8b058b853239be68b8c36ac308d5cdf3cb543e771802a7c": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md",
+     "note": "re-review C: FIX NEEDED, V84 (Medium) forward drift of the passenger at rest"
+    }
+   }
+  },
+  "9": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "ef9c187e5938b7597eee7f73ec1b7b7092c25ea549a10c09fbdb5395d5605805"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+  },
   "10": {
    "status": "ACCEPTED_AS_CLIP",
    "accepted_sha256": [
     "193d68fdff4fe2098292df80ec8b0bdf4aa7949d3f7f6a7fd16e41f7407866cb"
    ],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md"
-  },
-  "17": {
-   "status": "ACCEPTED_AS_CLIP",
-   "accepted_sha256": [
-    "1f9426e952e2eb995b2b82a291366cc9e692815367022cd3c8c5535fc14801f0"
-   ],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md"
-  },
-  "35": {
-   "status": "ACCEPTED_AS_CLIP",
-   "accepted_sha256": [
-    "15a017dabdd7ca2caa90cd3ad03c14a9461fa99a4de7cc58142bcbf9cec3d5ae"
-   ],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md"
-  },
-  "62": {
-   "status": "ACCEPTED_AS_CLIP",
-   "accepted_sha256": [
-    "8902d7e48c586f685390f2752ac23dc0e38f478368a9f9dbe9b44de170810b4f"
-   ],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md"
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md",
+   "builds": {
+    "7c400c5fd23b44f9ea2abeb34934e4366688504dd8205f6310dda41d8b64cb1e": {
+     "disposition": "SUPERSEDED",
+     "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md",
+     "note": "ACCEPT AFTER FIXES in the fix-pass-2 review; V64 fixed in the fix-pass-3 build"
+    }
+   }
   },
   "11": {
    "status": "ACCEPTED_AS_CLIP",
@@ -52,33 +64,28 @@
    ],
    "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
   },
-  "21": {
+  "17": {
    "status": "ACCEPTED_AS_CLIP",
    "accepted_sha256": [
-    "ef0038a0f92b810fa3935c736b4136bfb3e32b72dba84d9d4a6113ecbd3a0246"
+    "7a7674add596c489892b33f44a5861d24d972833bf020a5e803ebeb555dba950"
    ],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
-  },
-  "33": {
-   "status": "ACCEPTED_AS_CLIP",
-   "accepted_sha256": [
-    "6a971498402737d5a453219c9dfe4cd71b1296a1266f10df59f8d72c2d17c35f"
-   ],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
-  },
-  "39": {
-   "status": "ACCEPTED_AS_CLIP",
-   "accepted_sha256": [
-    "e7a0fac9ec0d73d4db8796f82d6e66cdea271b0b21a2fb0c105ed9a45059a7c0"
-   ],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
-  },
-  "51": {
-   "status": "ACCEPTED_AS_CLIP",
-   "accepted_sha256": [
-    "45c95a29f08b5580a4b4a535e1161189209fdd7e9cb21c891d1212a171f41fe2"
-   ],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md",
+   "builds": {
+    "1f9426e952e2eb995b2b82a291366cc9e692815367022cd3c8c5535fc14801f0": {
+     "disposition": "SUPERSEDED",
+     "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md",
+     "note": "accepted as a clip in the fix-pass-3 review, then rebuilt in roll-out 2; re-review C accepted the roll-out 2 file instead"
+    },
+    "4a801c3a4864f1da93d1adf86214c97ae4cde8e9a4d96a42e8fba163969bcb83": {
+     "disposition": "SUPERSEDED",
+     "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md",
+     "note": "ACCEPT AFTER FIXES in the fix-pass-2 review; fixed in the fix-pass-3 build"
+    },
+    "1a8af909fe69001eae7ad63e103379c52855a161b8a66096bf03de3a59d3ab44": {
+     "disposition": "SUPERSEDED",
+     "note": "a fix-pass-4 build that no review file names; the roll-out 2 build is the one re-review C accepted"
+    }
+   }
   },
   "18": {
    "status": "ACCEPTED_AS_CLIP",
@@ -87,12 +94,103 @@
    ],
    "evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md"
   },
+  "20": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md",
+   "builds": {
+    "ecbdd86fd19394a5c13163614349642c1c218c218675af92cf4e67fd06b0b7a4": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md",
+     "note": "re-review C: FIX NEEDED, V89 (Medium) the card sits on the planet for about 7 s"
+    }
+   }
+  },
+  "21": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "ef0038a0f92b810fa3935c736b4136bfb3e32b72dba84d9d4a6113ecbd3a0246"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+  },
+  "22": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md",
+   "builds": {
+    "cdbb8c6a3afae0b9c0f0fd1c4945e96b04cab12a826ad21de1bc7b0476c95322": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md",
+     "note": "FIX NEEDED: M22-1 Sun time-lapse unlabelled; M22-2 no orbit arrow round the Sun"
+    }
+   }
+  },
+  "23": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/evidence/attr-review-r02-shots-23-56-20261218.md",
+   "builds": {
+    "453312b613149e5613672a99fe97d907186081600b7e9cf55d2d30e4dd05c38c": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/evidence/attr-review-r02-shots-23-56-20261218.md",
+     "note": "R-ref-R02 COMPARABLE on all eight attributes, but four Medium overlay defects; root ordered revision 2 (decisions.jsonl, 09:45Z)"
+    },
+    "d2163e07b1b41abe362eb427f5df2423741c90ecc77bcff24f1db8e0f1e0a63f": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/decisions.jsonl",
+     "note": "revision 2b, maker's state (re-encoded at a higher ProRes bit budget); one independent re-review follows"
+    }
+   }
+  },
+  "24": {
+   "status": "WITH_REVIEWER",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/evidence/shot24-finished-review2-20261218.md",
+   "builds": {
+    "799cff36ce6263a149d9e354abf651691942ad7bfd726d2383eec9e78538eb7a": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/shot24-finished-review-20261218.md",
+     "note": "R-ref-R03 COMPARABLE but R-E7 FAIL on one clause (S24-01, High); redesigned"
+    },
+    "35f79779d08ae6430c69b6e24c2ed6e072d100e02dc413d278b6a7ab8f721e71": {
+     "disposition": "REVIEWED_NOT_ACCEPTED",
+     "evidence": "docs/media-studio/render/composite/evidence/shot24-finished-review2-20261218.md",
+     "note": "re-review: R-ref-R03 COMPARABLE on all seven attributes, every on-screen R-E7 clause PASS, three Low open; the review says it is not an acceptance of the shot; root's source ruling of 09:30Z uses it until revision 3"
+    },
+    "ca95c44188ed49d14d93e42536a85f650f4091b2f1fcd86d770cf5ef1aced954": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/decisions.jsonl",
+     "note": "revision 3, maker's state; one independent re-review of 24 rev 3, 23 and 56 rev 2b follows"
+    }
+   }
+  },
+  "25": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "e3fb76896c16f9b725bcf641279a53c159cd1213122a4ad3a822f0f43f96b64a"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+  },
+  "28": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "ad1c634f80281e127760afadf7cd0a3ec68659e10e152003367080a615e00d0a"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md"
+  },
   "29": {
    "status": "ACCEPTED_AS_CLIP",
    "accepted_sha256": [
     "c78dd6145dbacd576cbdf9d34266ce42c77832aa086344f55b9b68713fd1318b"
    ],
    "evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md"
+  },
+  "30": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "0a4976cb60dd27928375f57dfa03e49e2634bed7c6de3b51a384e0d9e3b8c355"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
   },
   "31": {
    "status": "ACCEPTED_AS_CLIP",
@@ -101,40 +199,135 @@
    ],
    "evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md"
   },
-  "6": {
-   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
-  },
-  "9": {
-   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
-  },
-  "20": {
-   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
-  },
-  "25": {
-   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
-  },
-  "30": {
-   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
-  },
   "32": {
-   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "42f2ffe38681265be628405852fe5d800ad930782852e9d2b25c23a734b5d868"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
   },
-  "60": {
-   "status": "BELOW_REBUILT_NOT_RE_REVIEWED",
+  "33": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "6a971498402737d5a453219c9dfe4cd71b1296a1266f10df59f8d72c2d17c35f"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+  },
+  "34": {
+   "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-look-rollout-B-20261217.md (roll-out review BELOW); rebuilt in diagram-clips-fix1, not re-reviewed (P0_CRITICAL_PATH.md section 4b)"
+   "evidence": "production/audiovisual/earth-stops/decisions.jsonl (maker_handback 11:51:21Z)",
+   "builds": {
+    "a967bce321a555f323c4fc45293919252e6daf2a8f6742715b1a8561d4e03a23": {
+     "disposition": "SENT_BACK",
+     "evidence": "production/audiovisual/earth-stops/decisions.jsonl",
+     "note": "sent back by root before independent review: the caption panel lies across the planet's limb and ocean; revision 2 in work"
+    }
+   }
+  },
+  "35": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "2ee21bd56454f0fbb3ec25c5fbe0ee9bf404035422c8841fbccdccbe9e277544"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md",
+   "builds": {
+    "15a017dabdd7ca2caa90cd3ad03c14a9461fa99a4de7cc58142bcbf9cec3d5ae": {
+     "disposition": "SUPERSEDED",
+     "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md",
+     "note": "accepted as a clip in the fix-pass-3 review, then rebuilt in roll-out 2; re-review C accepted the roll-out 2 file instead"
+    },
+    "c79d29f5e879d1f9bb2bdecbf7e78085ddc5aa054932eef4ac456f5215e86cd6": {
+     "disposition": "SUPERSEDED",
+     "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md",
+     "note": "ACCEPT AFTER FIXES in the fix-pass-2 review; fixed in the fix-pass-3 build"
+    },
+    "c63313d0e3bd5aeba705c8593baae262e78386a3f2116f1bb433a7fcee854ebf": {
+     "disposition": "SUPERSEDED",
+     "note": "a fix-pass-4 build that no review file names; the roll-out 2 build is the one re-review C accepted"
+    }
+   }
+  },
+  "38": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md",
+   "builds": {
+    "37d754e9d02066c75bede341d280a6d62079e77b0558a96f523473ceb85c2219": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md",
+     "note": "FIX NEEDED: H38-1 flat vector section (look spec 11); M38-1 does not read as Earth's interior"
+    }
+   }
+  },
+  "39": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "e7a0fac9ec0d73d4db8796f82d6e66cdea271b0b21a2fb0c105ed9a45059a7c0"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+  },
+  "41": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "20bb5814cb5b83b8aa0ba6fa484bf6777f9e0cdc99ea720e86a86e94edc13177"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md"
+  },
+  "44": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md",
+   "builds": {
+    "82b246f1d3748fd606bf648e81f1c26434cd94cbb836da38526e96889fed0872": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md",
+     "note": "FIX NEEDED: M44-1 tide ellipse exaggerated and unlabelled"
+    }
+   }
+  },
+  "47": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md",
+   "builds": {
+    "7b96ff618da5f78608f6c23c61114bd28e194172d0361ecffc5e1dc9668d6212": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md",
+     "note": "FIX NEEDED: M47-1 Moon drift exaggerated and unlabelled"
+    }
+   }
+  },
+  "48": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md",
+   "builds": {
+    "ed71eea62713e112d974872c5679ad41ef80c9970cd0f739603af41404693db8": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-A-20261218.md",
+     "note": "FIX NEEDED: H48-1 the Moon stops orbiting for the last 5.75 s; M48-1 inward step too small to read"
+    }
+   }
+  },
+  "51": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "45c95a29f08b5580a4b4a535e1161189209fdd7e9cb21c891d1212a171f41fe2"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
+  },
+  "52": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md",
+   "builds": {
+    "c85c53aa035ae1711cef1bcabb1bcdd94cfb10bc51546677a9f062addcd879cc": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md",
+     "note": "FIX NEEDED: M52-1"
+    }
+   }
   },
   "53": {
    "status": "STALE_PROOF",
@@ -142,6 +335,121 @@
    "problem_code": "STALE_PROOF",
    "problem": "the stored fix-pass-1 proof is built on plate frame 355 of an older timing (PL-2 is now MV-1 frame 358, not yet rendered); never reviewed as a finished shot",
    "evidence": "docs/media-studio/P0_CRITICAL_PATH.md section 4b, shot 53 (composite shot 53: spec only; the stale fix-pass-1 proof)"
+  },
+  "55": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md",
+   "builds": {
+    "a4da8073c7b80a1de05d38a8c420d651c1b71012c36502607f2a12a3a29d4586": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md",
+     "note": "FIX NEEDED: H55-1 'only' against script change C30; M55-1"
+    }
+   }
+  },
+  "56": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/evidence/attr-review-r02-shots-23-56-20261218.md",
+   "builds": {
+    "570414cdb64ef4c4608f8cfaf7695cb84e402297815722f50c12cb8df73d85bb": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/evidence/attr-review-r02-shots-23-56-20261218.md",
+     "note": "R-ref-R02 COMPARABLE on all eight attributes, but four Medium overlay defects; root ordered revision 2 (decisions.jsonl, 09:45Z)"
+    },
+    "f2e5863b1b78a5b9825d1b31342d66350a3e1779c7acf742e482d7b2a331970f": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/decisions.jsonl",
+     "note": "revision 2b, maker's state (re-encoded at a higher ProRes bit budget); one independent re-review follows"
+    }
+   }
+  },
+  "58": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "51e9e3c43bf90de6e39e87c264190ae77cb03ce336ba9282086b763f3d6c7179"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md"
+  },
+  "60": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "72356bda8ae1185ec411db3e6b54c1fd285c3bf509b45238c54fdaa4e34c6f73"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
+  },
+  "62": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "8902d7e48c586f685390f2752ac23dc0e38f478368a9f9dbe9b44de170810b4f"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix3-clips-20261218.md",
+   "builds": {
+    "2e6ed7defdd124ba9868c5a7bd9f4f2f603562a7077e25633d78788f3e211080": {
+     "disposition": "SUPERSEDED",
+     "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md",
+     "note": "ACCEPT AFTER FIXES in the fix-pass-2 review; V108 fixed in the fix-pass-3 build"
+    }
+   }
+  },
+  "63": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md",
+   "builds": {
+    "98acecbdeef6ea34cf4622ff21887b7f90057b59b1049073d315541db20224ba": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md",
+     "note": "FIX NEEDED: M63-1, M63-2"
+    }
+   }
+  },
+  "65": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md",
+   "builds": {
+    "d463532883102d80395093c38e0c4d4d2dacda42281108c64579f8d678f720ca": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-B-20261218.md",
+     "note": "revision 2: FIX NEEDED, M65-1 the courtesy line against the records; root's ruling: the end card carries the ISS photograph row's full attribution as R-E7 requires"
+    },
+    "a7f11d6755eb76e46baede0ceb08ba202568dd858d7a619da6a915e38d6010c9": {
+     "disposition": "SUPERSEDED",
+     "evidence": "production/audiovisual/earth-stops/decisions.jsonl",
+     "note": "first build; lacks the 2012 composite's credit that frozen row R-E8 requires on the end card; revision 2 ordered and built; not reviewed itself"
+    }
+   }
   }
- }
+ },
+ "never_reviewed_shots": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  7,
+  8,
+  13,
+  15,
+  16,
+  19,
+  26,
+  27,
+  36,
+  37,
+  40,
+  42,
+  43,
+  45,
+  46,
+  49,
+  50,
+  54,
+  57,
+  59,
+  61,
+  64
+ ]
 }

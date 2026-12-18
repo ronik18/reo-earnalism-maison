@@ -1,0 +1,74 @@
+{
+ "requirement": "R-ref-R02",
+ "reference": {
+  "id": "R02",
+  "sha256": "70c84755d7ffb1d6f9998219a573495ff997ba6377b5239268acfa63783083ed"
+ },
+ "comparison": "attributes",
+ "subject": [
+  {
+   "file": "composite-rollout1-rev2b/shot-23.mov",
+   "sha256": "d2163e07b1b41abe362eb427f5df2423741c90ecc77bcff24f1db8e0f1e0a63f",
+   "shots": [
+    23
+   ]
+  },
+  {
+   "file": "composite-rollout1-rev2b/shot-56.mov",
+   "sha256": "f2e5863b1b78a5b9825d1b31342d66350a3e1779c7acf742e482d7b2a331970f",
+   "shots": [
+    56
+   ]
+  }
+ ],
+ "framing": "Shots 23 and 56 as direction-manifest-v4.md with amendment 7 (revision 4 of 18 December 2026; the words of this framing bind, not a later edit of the amendment) frames them: plate PL-7 full frame, the view from a point 400 km above 5 N 40 E looking west along the horizon at the just-risen Sun, held still, with the plan's slow 2D move; the lens is the plan's; judged on the plate and again on the finished shots.",
+ "reviewer": {
+  "role": "independent visual reviewer (sub-agent; did not make the clips, the plate or the composite)",
+  "independent": true,
+  "maker": false
+ },
+ "attributes": [
+  {
+   "name": "realistic sunrise",
+   "verdict": "COMPARABLE",
+   "evidence": "Revision 2b clips, every frame decoded (23: 75, 56: 159; hashes verified). The Sun disc, core and glow are the plate's: free-area difference from my own PIL Lanczos rebuild of each recorded plate window mean 0.37 to 0.39 of an 8-bit level, 99.9th percentile 1.31 to 1.36, max 2.83 (frame 2 of 23 at (1312,575), frame 97 of 56 at (1344,575), on the band beside the Sun); 2x native crops of the Sun show decode and rebuild indistinguishable, no ringing or stepping. Reads as an orbital sunrise at 1920 and at 390 px. Overlay note, not a plate change: the revision 2 Sun arrow now stands in the glow column directly above the disc with its own yellow aura (up to +48 levels around the head) and a faint dark ring around its tail (down to -7 levels on a glow of about 110 of 255); disc and core untouched (finding R23-02 / R56-03, Low)."
+  },
+  {
+   "name": "atmospheric layering",
+   "verdict": "COMPARABLE",
+   "evidence": "Band layering (dark ground, orange layer, white band, blue fade to black) is the plate's: mean band luma of decode and rebuild agree within 0.05 of a 10-bit code on every frame; slit-scans at column 1700 over all frames of both shots show smooth unbroken layers. Reads at 1920 and 390 px. Placement note: on 56 the opaque latitude inset (y 189 to 434) sits within 24 px of the faint top of the upper atmosphere along its whole width and, by the end of the push, covers the faint outer glow and fade at its lower right (plate luminance up to 21 of 255 under the box; edge at 6/255 up to 61 px above the box bottom at x 1040, frame 158); the main layers are not covered (finding R56-01)."
+  },
+  {
+   "name": "physically accurate light scattering",
+   "verdict": "COMPARABLE",
+   "evidence": "Mean RGB shift over free pixels +0.04 / +0.01 / +0.08 of an 8-bit level on both shots; clips tagged tv range, bt709 matrix, transfer and primaries, and my bt709 limited decode matches the plate to that mean. Reddening toward the horizon and brightening toward the Sun as on the plate."
+  },
+  {
+   "name": "limb thickness",
+   "verdict": "COMPARABLE",
+   "evidence": "Hard edge and band thickness carried: at 4x native the left-limb crops of decode and rebuild cannot be told apart; codec error at most 2.83 levels anywhere free. Thickness judged physically: 23 holds zoom 1.03 with a 2D drift, 56 pushes 1.0 to 1.1 about the plate centre (a lens framing change, not a viewpoint change), so the limb's physical thickness is unchanged."
+  },
+  {
+   "name": "sunrise edge-on at the limb",
+   "verdict": "COMPARABLE",
+   "evidence": "Disc straddles the hard horizon and band on every frame of both moves, as the plate; the drift and the push are framing moves only."
+  },
+  {
+   "name": "light direction agrees with the view",
+   "verdict": "COMPARABLE",
+   "evidence": "Band brightest at the Sun and falling away along the limb on every frame; glow column centred on the Sun; the Sun arrow is vertical and starts above the Sun's disc at the Sun's x. No overlay implies another light direction."
+  },
+  {
+   "name": "limb scale agrees with the view",
+   "verdict": "COMPARABLE",
+   "evidence": "The 4K plate is reduced 1.94x (23) and 2.0x to 1.82x (56) to 1080; no upsampling; caption names the viewpoint the plate was rendered from (400 km above 5 N)."
+  },
+  {
+   "name": "finished shots 23 and 56 as cut and encoded keep the sunrise, layering, scattering and limb of the plate, with no banding, ringing or block artefact at the limb",
+   "verdict": "COMPARABLE",
+   "evidence": "Measured on every frame against my own rebuild of each recorded window (75 + 159 frames) and inspected by eye: first, middle, last and cue frames at 1920 and 390 px, 2x and 4x native crops of the Sun and left limb, 8x to 12x gain crops of dark sky, dark ground and text edges, 390 px contact sheets over time, slit-scans with a temporal high-pass. Block pattern: boundary/in-block horizontal gradient ratio in the band (y 430 to 690, overlays masked) 1.15 to 1.17 on 23 and 1.14 to 1.18 on 56 decoded against 1.00 rebuilt; the absolute boundary rise is about 0.1 of a 10-bit code while the in-block gradient falls about 6 per cent (grain smoothing); the codec error itself has no block period (ratio 0.93 to 0.96 in x, 0.96 to 0.99 in y); not visible at 1x, 2x or 4x; slit-scan temporal high-pass is uniform grain with no block or crawl pattern. Banding: none added (column profiles and gain crops match the rebuild). Ringing: none at the limb or Sun; beside overlay text the off-ink error is at most 1 level (p99 0.4), no light halo or dark ring at 8x gain. Temporal: codec churn in the band 0.55 (23) and 0.48 (56) of a 10-bit code per frame; band detail on 56 rises steadily with the push (0.66 to 0.78) with no oscillation. Levels: 0 pixels outside luma 20 to 984 on any frame; 402 to 1015 pixels per frame below 64, minimum 62, about half in free plate black at 63 (codec noise on plate black 64), none visible; dark sky and ground means within 0.1 of a 10-bit code of the rebuild, noise std equal within 0.1: no lift or crush. Not done: real-time playback at 24 fps by a person; that watch is still owed."
+  }
+ ],
+ "verdict": "COMPARABLE",
+ "at": "2026-12-18T12:10:00Z"
+}

@@ -1,0 +1,139 @@
+{
+ "shot": 56,
+ "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/clips-rollout1-rev2b/shot-56.mov",
+ "clip_sha256": "f2e5863b1b78a5b9825d1b31342d66350a3e1779c7acf742e482d7b2a331970f",
+ "frames": 159,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "wall_seconds": 372.4,
+ "plate": {
+  "id": "PL-7",
+  "path": "production/audiovisual/earth-stops/media/limb-round12-4k/pl07-4k-r12.png",
+  "sha256": "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316",
+  "size": [
+   3840,
+   2160
+  ]
+ },
+ "windows": {
+  "first": [
+   0.0,
+   0.0,
+   3840.0,
+   2160.0
+  ],
+  "last": [
+   173.49885418432905,
+   97.59310547868506,
+   3666.501145815671,
+   2062.406894521315
+  ],
+  "zoom": [
+   1.0,
+   1.0993408189854348
+  ]
+ },
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots/shot-56.json",
+  "sha256": "997e60012ae5bd3d54b7e9dfd8a6c15f615d658f04de6494f86f0013e240a328"
+ },
+ "timing": {
+  "path": "production/audiovisual/earth-stops/timing/timing-v5.json",
+  "sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
+ },
+ "cues": [
+  {
+   "action": "nothing",
+   "t": 0.4733,
+   "word_t": 0.4733
+  },
+  {
+   "action": "left",
+   "t": 1.3133,
+   "word_t": 1.3133
+  },
+  {
+   "action": "sun",
+   "t": 2.4333,
+   "word_t": 2.4333
+  },
+  {
+   "action": "rise",
+   "t": 2.9133,
+   "word_t": 2.9133
+  },
+  {
+   "action": "west",
+   "t": 3.3533,
+   "word_t": 3.3533
+  },
+  {
+   "action": "inset",
+   "t": 3.7533,
+   "word_t": 3.7533
+  },
+  {
+   "action": "day",
+   "t": 5.3933,
+   "word_t": 5.3933
+  },
+  {
+   "action": "year",
+   "t": 6.125,
+   "word_t": 6.3133
+  }
+ ],
+ "credit_lines": [
+  "rendered from satellite data,",
+  "not a live view or a photograph",
+  "today's clouds, for place only"
+ ],
+ "viewpoint_caption": "view from a point 400 km above 5 N, held still",
+ "encoder": {
+  "name": "prores-hq-bpm8000",
+  "extra": "-bits_per_mb 8000",
+  "colour_atom": {
+   "colr": "nclx",
+   "range": "tv",
+   "changed": true
+  },
+  "colour_probe": {
+   "pix_fmt": "yuv422p10le",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "color_primaries": "bt709"
+  }
+ },
+ "code": {
+  "git_head": "e005281a7d6287f37b0e997201e52a1e28053155",
+  "note": "files may be uncommitted: their sha256 is the revision",
+  "files": {
+   "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+   "docs/media-studio/render/composite/credits.py": "bc03a88c0970361c50234917ebe0ed2bb58f99104ad3bec0285d41dca9880601",
+   "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+   "docs/media-studio/render/composite/limb_measure.py": "06c52d63391d2ea705b154fe562fcdab9a3773e83becac184877f2f76e0a41ba",
+   "docs/media-studio/render/composite/limbshots.py": "f95eb4effefe7206ae59de4469b92e382a746f58f680eaea0ccf380755035974",
+   "docs/media-studio/render/composite/measure.py": "f8f24e17989e1704b88726bd251e51d99488ce66fd25ed3f86c83d1a18b291d2",
+   "docs/media-studio/render/composite/photo.py": "6d1350cdcd877ada51ff2f2f9dc12593cc5bf9e3e09ff2171293638286edc6e9",
+   "docs/media-studio/render/composite/photo_measure.py": "245098d868cff7344a8e4c627bebc7f6e3f75a7aa38c7a6176fcc53729164223",
+   "docs/media-studio/render/composite/rules.py": "6f99266b3707fe06d0190b66a090576a52efb95bff6fc65a59185df7699864e8",
+   "docs/media-studio/render/vector/pictures.py": "aa106940d8361c4b3c858e533591a609dba05885a4d9c2081315d75b463a33e0",
+   "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+   "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+   "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+   "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808"
+  }
+ },
+ "frame_records": {
+  "count": 159,
+  "all_equal_away_from_overlays": true,
+  "differing_pixels_total": 0,
+  "rows": {
+   "rows": 5
+  }
+ }
+}

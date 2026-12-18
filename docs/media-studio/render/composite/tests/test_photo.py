@@ -230,3 +230,126 @@ def test_the_inset_sits_in_the_dark_top_right_and_is_opaque(spec):
 def test_every_frame_equals_the_photograph_away_from_overlays(spec):
     r = X.integrity(spec)
     assert r["frames"] == 88 and r["differing_pixels"] == 0 and r["max_diff"] == 0
+
+
+# ================================================================== shot 34: NASA's 2012 composite of satellite observations (contract v4 R-E8)
+
+_S34 = X.load34() if hasattr(X, "load34") else None
+needs34 = pytest.mark.skipif(_S34 is None or not X.source_path34(_S34).exists(), reason="the shot 34 source is not on this host")
+
+
+@pytest.fixture(scope="module")
+def spec34():
+    return X.load34()
+
+
+@needs34
+def test_shot34_spec_is_ok_on_sampled_frames(spec34):
+    assert X.check34(spec34, frames=[0, 77, 155]) == []
+    assert spec34["frames"] == 156 and spec34["case_tag"] == "Today"
+    assert X.C.sha256(X.source_path34(spec34)) == "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2"
+
+
+@needs34
+def test_shot34_window_is_the_amendments_and_never_enlarges(spec34):
+    assert X.window_box(spec34, 0) == (0.0, 936.0, 3328.0, 2808.0)
+    assert X.window_box(spec34, 155) == (128.0, 936.0, 3456.0, 2808.0)
+    for i in range(spec34["frames"]):
+        assert X.reduction34(spec34, i) >= X.MIN_REDUCTION and abs(X.reduction34(spec34, i) - 3328 / 1920) < 1e-9
+    bad = clone(spec34)
+    bad["photo"]["window"]["w"] = 1600
+    assert any("enlarged" in p for p in X.spec_problems34(bad))
+    bad = clone(spec34)
+    bad["photo"]["window"]["law"] = "ease"
+    assert any("law" in p for p in X.spec_problems34(bad))
+    bad = clone(spec34)
+    bad["photo"]["window"]["drift_px"] = 5000
+    assert any("leaves the source" in p for p in X.spec_problems34(bad))
+
+
+@needs34
+def test_shot34_only_crop_and_resample(spec34):
+    for op in ("sharpen", "grade", "denoise", "dither", "glow", "stars"):
+        bad = clone(spec34)
+        bad["photo"]["ops"] = ["crop", "resample", op]
+        assert any("only" in p for p in X.spec_problems34(bad)), op
+    bad = clone(spec34)
+    bad["photo"]["gain"] = 1.1
+    assert any("unknown fields" in p for p in X.spec_problems34(bad))
+    bad = clone(spec34)
+    bad["photo"]["sha256"] = "0" * 64
+    assert any("sha256" in p for p in X.spec_problems34(bad))
+
+
+@needs34
+def test_shot34_caption_is_the_rights_rows_string_on_every_frame(spec34):
+    assert spec34["caption"]["text"] == "NASA composite of satellite observations, 4 January 2012 \u2014 today's rotating Earth."
+    assert spec34["caption"]["text"] in X.rights_on_screen34()
+    for i in range(spec34["frames"]):
+        lines = [p for p in X.frame34_prims(spec34, i) if p.get("part") == "caption"]
+        assert [p["shown"] for p in lines] == spec34["caption"]["lines"] and all(p["alpha"] == 1.0 for p in lines), i
+    assert X.P.cap_px("credit") * 390 / 1920 >= 6.0
+    for s in ("NASA composite of satellite observations, 4 January 2012 \u2014 today\u2019s rotating Earth.",   # one character differs
+              "NASA photograph, 4 January 2012 \u2014 today's rotating Earth."):
+        bad = clone(spec34)
+        bad["caption"]["text"] = s
+        assert X.caption_problems34(bad), s
+    bad = clone(spec34)
+    bad["caption"]["baselines"] = [900, 944]
+    assert X.caption_problems34(bad)
+
+
+@needs34
+def test_shot34_inset_holds_the_struck_statement_and_nothing_names_an_agency(spec34):
+    shown = sorted(p["shown"] for p in X.frame34_prims(spec34, 155) if p["k"] == "text" and p.get("part") == "inset")
+    assert shown == sorted(["textbook picture", "a picture of a planet", "heated as ours is today", "a day that lasts a year:", "not that picture"])
+    assert X.wording_problems34(spec34) == []
+    for i in (0, 60, 100, 155):
+        assert X.inset_problems34(spec34, frames=[i]) == []
+    bad = clone(spec34)
+    bad["inset"]["statements"][0]["x"] = 700                             # over the planet
+    assert any("outside the inset" in p for p in X.inset_problems34(bad, frames=[0]))
+    bad = clone(spec34)
+    bad["inset"]["heading"] = "NASA says: textbook picture"
+    assert X.inset_problems34(bad, frames=[0]) and X.wording_problems34(bad)
+    bad = clone(spec34)
+    bad["case_tag"] = "Case 3: no spin left"
+    assert X.wording_problems34(bad)
+
+
+@needs34
+def test_shot34_strike_highlight_and_second_statement_follow_their_cues(spec34):
+    f0 = X.frame34_prims(spec34, 0)
+    assert not any(p.get("key") == "strike" for p in f0)
+    assert all(p["alpha"] < 0.01 for p in f0 if p.get("key") == "day")
+    assert all(p["alpha"] == 1.0 for p in f0 if p.get("key") in ("lower", "heading", "caption"))
+    last = X.frame34_prims(spec34, 155)
+    assert sum(1 for p in last if p.get("key") == "strike") == 2
+    assert all(p["alpha"] == 1.0 for p in last if p.get("key") == "day")
+    assert [p["colour"] for p in last if p.get("key") == "lower"][1] == X.K.TAKEAWAY
+    assert X.timing_problems34(spec34) == []
+
+
+@needs34
+def test_shot34_inset_sits_on_black_space_beyond_the_glow(spec34):
+    rep = {}
+    assert X.clearance_problems34(spec34, frames=[0, 40, 80, 120, 155], report=rep) == [] and rep["worst_code"] <= spec34["inset"]["black_code_max"]
+    bad = clone(spec34)
+    bad["inset"]["box"] = [96, 189, 900, 481]                            # into the glow
+    assert any("glow" in p for p in X.clearance_problems34(bad, frames=[155]))
+
+
+@needs34
+def test_shot34_picture_is_the_rebuilt_crop_away_from_overlays(spec34):
+    r = X.integrity34(spec34, frames=[0, 77, 155])
+    assert r["differing_pixels"] == 0 and r["max_diff"] == 0 and r["free_pixels"] > 1_500_000 * 3
+    fr, a, _ = X.render_frame34(spec34, 9, True)
+    rebuilt = X.photo_layer34(spec34, 9)
+    from PIL import ImageFilter, Image
+    sharp = np.asarray(Image.fromarray(rebuilt).filter(ImageFilter.UnsharpMask(2, 80, 0)))
+    assert np.array_equal(fr[a <= 0], rebuilt[a <= 0]) and not np.array_equal(fr[a <= 0], sharp[a <= 0])
+
+
+@needs34
+def test_shot34_has_no_4k_still():
+    assert X.main(["34", "--still4k", "/nonexistent"]) == 2
