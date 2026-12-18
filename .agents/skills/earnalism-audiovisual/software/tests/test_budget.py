@@ -856,3 +856,39 @@ def test_another_process_waits_for_the_ledger_lock(tmp_path):
         assert _row(led, "job")["state"] == "reserved"
     assert p.communicate(timeout=20)[0].strip() == "settled" and p.returncode == 0
     assert _row(led, "job")["state"] == "settled"
+
+
+def test_a_forked_child_waits_for_the_ledger_lock_its_parent_holds(tmp_path):
+    """fork without exec: the child inherits the hold table and the thread id, and must still wait on the file lock."""
+    import os, select
+    path = tmp_path / "ledger.json"
+    led = Ledger(path)
+    led.reserve("t", "2026-12", 1.0, "job")
+    r, w = os.pipe()
+    with led.locked():
+        pid = os.fork()
+        if pid == 0:                                   # the child: settle through its own Ledger, then report and leave
+            code = 1
+            try:
+                os.close(r)
+                Ledger(path).settle("job", 0.25)
+                os.write(w, b"settled")
+                code = 0
+            finally:
+                os._exit(code)
+        os.close(w)
+        try:
+            ready, _, _ = select.select([r], [], [], 1.0)
+            assert not ready, "the forked child settled inside its parent's held lock"
+            assert _row(led, "job")["state"] == "reserved"
+        except BaseException:
+            os.kill(pid, 9); os.waitpid(pid, 0); os.close(r)
+            raise
+    ready, _, _ = select.select([r], [], [], 20.0)
+    got = os.read(r, 16) if ready else b""
+    os.close(r)
+    if not ready:
+        os.kill(pid, 9)
+    _, status = os.waitpid(pid, 0)
+    assert got == b"settled" and os.waitstatus_to_exitcode(status) == 0
+    assert _row(led, "job")["state"] == "settled"

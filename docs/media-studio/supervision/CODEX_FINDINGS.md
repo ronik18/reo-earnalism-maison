@@ -1744,3 +1744,16 @@ Unchanged: the interim control. No release decision rests on the gate until re-a
 | Whether a full word-end method must be qualified before the other 14 takes | NARROWED, root's ruling | The film cuts only at unit boundaries, and a boundary is safe only if it falls in a pause. What is needed is therefore not a word end for every word but, for each of the 88 candidate boundaries: the last word before it (recogniser start times identify it), the silence that follows it measured on the 20 ms energy record (onset, length, floor), and a verdict. A boundary with at least 120 ms of silence below the take's own noise floor is a candidate hard cut; a shorter gap is marked not safe for a hard cut and stays joined or is given to a person's listen. Endpoints the energy record cannot place stay null. No forced-alignment model is installed, downloaded or paid for. |
 | Qualification of that narrower method | REQUIRED before the 14 | A known-answer control on the take already measured: boundaries whose gap is known to be long and known to be absent, including at least one that must fail. The measure is unproven until it has been seen to fail a real no-gap boundary. |
 | Listening | UNCHANGED | A person's listen still settles each cut; active cuts stay null until then. |
+
+
+## Shared ledger lock, second path: a forked child inside a held lock (2026-12-18T23:40Z)
+
+Raised in pull request 136 comment 7856349044 after the thread fix at `b9454f97` was re-attacked: the thread correction holds, and one path remained.
+
+| Point | Root's disposition |
+|---|---|
+| A child made by fork without exec inherits the hold table and the same thread id, so its own `Ledger` nested into the parent's hold and settled before the parent let go | REPRODUCED and ADOPTED. A new test forks inside a held lock: on the file at `b9454f97` the child settles within the lock and the test fails; on the new file (sha256 `8ac133a1...e655a8`) the child waits on the file lock, settles after release and exits 0. |
+| Fix | The hold's owner is the pair of process id and thread id. Same-thread nesting, the file lock and every cap, rate and row format are unchanged. |
+| Evidence | `tests/test_budget.py::test_a_forked_child_waits_for_the_ledger_lock_its_parent_holds`; the ledger and budget set passes, 154 tests; mirror byte-identical. |
+| Exposure | No caller in the skill forks while holding the lock; no job or counted figure was affected. |
+| Still not claimed | The lock is advisory and cooperative. A writer that does not use `Ledger`, or a lock file on a file system without working advisory locks, is outside it. One writer stays the rule. |

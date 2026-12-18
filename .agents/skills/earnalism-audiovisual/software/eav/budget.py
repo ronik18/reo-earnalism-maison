@@ -402,7 +402,7 @@ class Ledger:
         thread of this process waits exactly as another process would)."""
         self.path.parent.mkdir(parents=True, exist_ok=True)
         lock = str(self.path.resolve()) + ".lock"
-        me = threading.get_ident()
+        me = (os.getpid(), threading.get_ident())     # a forked child inherits _HELD and the thread id: the pid tells them apart
         held = _HELD.get(lock)
         if held and held[0] == me:
             held[1] += 1
