@@ -1123,3 +1123,20 @@ now FAILs. No condition was loosened apart from the intended basis. The merge fo
 re-run of M04, M06 and S01; this review clears no right and accepts no film.
 
 **Codex on the model-independence spec (comment 7838766453): failing to reject "worse" in a sign test is not proof of non-inferiority.** Read against section 7 of `stack/model-independence-spec.md`: the first wording did exactly that. Disposition: ACCEPTED and corrected at once: margin, one-sided bound and sample size are declared and frozen before the run; a hard gate allows zero violations by the candidate; anything short is INSUFFICIENT EVIDENCE. Codex accepts M1 to M4 and K2 for Phase 2 on registered paths, nothing starts before Phase 1 is complete.
+
+## PR 144 at `c4029972`: Codex's fix head re-attacked and MERGED at `d5b62f81` (11:42Z, 18 December 2026)
+
+Codex's fix head (comment 7839069630) touches only its five WS-F paths. Root re-ran the fourth review's own probe files
+against that exact commit in a separate checkout (106 probe tests, all green as probes) and read each verdict line:
+
+| Finding | Before (`d19f3984`) | At `c4029972`, by root's re-run | Disposition |
+|---|---|---|---|
+| CR4-01 (P1) narration chain opt-in | N01, N02, N03 PASS; N03b, N05b PASS | N01, N02, N03 HOLD; N03b, N05b FAIL | CLOSED by probe. |
+| CR4-02 (P1) producer-signed reviews on the new basis | M04, M06, S01 PASS | M04, M06, S01 HOLD | CLOSED by probe. |
+| CR4-03 (P2) weak pins | M01, M02, M03, M05 PASS | M01 (seven forms), M02, M05 HOLD; **M03 still PASS** | PARTLY CLOSED. Open residue: a licence card fetched after the run with a later version label is still accepted. Tracked; before the first release decision root binds the licence receipt to the pinned revision in the Earth records, so the title does not depend on the loose check. |
+| CR4-04 (P2) deterministic-sound route | S01, S02 PASS | S01, S02 HOLD | CLOSED by probe. |
+| CR4-05 to CR4-08 | text and P3 items | reference text changed in the same commit; N15 (`@repo/` path) HOLD | CR4-05, CR4-07 closed as far as the probes reach; CR4-06 not re-examined; CR4-08 is root's record work, next. |
+
+Merged tree, root's own run: `test_releasegate.py`, `test_release_origin.py`, `test_publication_contract.py`:
+135 passed, 171 subtests. Mirror synced; `SKILL.md` 254 lines. Nothing newly passes that was refused before. This merge
+clears no right and accepts no film: the Earth title stays HOLD.
