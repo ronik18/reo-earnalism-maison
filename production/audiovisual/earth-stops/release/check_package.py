@@ -185,6 +185,24 @@ def check_sources(desc: str, ids: list[str], rows, labels_doc, problems: Problem
                 problems.add("sources", f"{sid}: not in the description: {needle!r}")
 
 
+_UNUSED = re.compile(r"(?i)\b(?:not used|unused|not in the film|working copies and registration checks)\b")
+
+
+def row_is_used(row: dict) -> bool:
+    """A rights row is demanded in the description unless it says it is not in the film: `used` false, an empty
+    `used_in`, or a `used_in` that says so. A row with no `used_in` key (older drafts) counts as used: fail closed."""
+    if row.get("used") is False:
+        return False
+    if "used_in" not in row:
+        return True
+    u = row.get("used_in")
+    if isinstance(u, list):
+        u = " ".join(str(x) for x in u)
+    if not isinstance(u, str) or not u.strip():
+        return False
+    return not _UNUSED.search(u)
+
+
 def check_credits(desc: str, asset_files: list[Path], problems: Problems) -> list[str]:
     """Returns the attribution lines of the rights rows whose source publishes its own conditions of use."""
     nd = norm(desc)
@@ -206,6 +224,25 @@ def check_credits(desc: str, asset_files: list[Path], problems: Problems) -> lis
                     lines.append(att.strip())
                 if norm(att) not in nd:
                     problems.add("credits", f"attribution of rights row {r.get('id')!r} is not in the description, word for word")
+            # required_credits (placement "description") of every row used in the film must be in the description,
+            # word for word; a malformed entry or a missing/altered string is a refusal naming the row.
+            req = r.get("required_credits") if isinstance(r, dict) else None
+            if req is None or not isinstance(r, dict) or not row_is_used(r):
+                continue
+            if not isinstance(req, list):
+                problems.add("credits", f"required_credits of rights row {r.get('id')!r} is not a list")
+                continue
+            for c in req:
+                if not isinstance(c, dict) or not isinstance(c.get("text"), str) or not c["text"].strip() \
+                        or c.get("placement") not in ("description", "on_screen", "end_card"):
+                    problems.add("credits", f"a required credit of rights row {r.get('id')!r} is malformed")
+                    continue
+                if c["placement"] != "description":
+                    continue          # on-screen and end-card credits are read on the master, not in the text
+                if norm(c["text"]) not in nd:
+                    problems.add("credits", f"required description credit of rights row {r.get('id')!r} is not in the description, word for word: {c['text'][:60]!r}")
+                elif r.get("origin") == "third_party_published_conditions":
+                    lines.append(c["text"].strip())
     if seen == 0:
         problems.add("credits", "no rights row asks for attribution: refusing to pass on an empty ledger")
     if not re.search(NON_ENDORSEMENT, desc):
@@ -247,8 +284,9 @@ def check_disclosure(desc: str, problems: Problems, credit_lines: list[str] | No
     if "today's Earth" not in desc.replace("\u2019", "'"):
         problems.add("disclosure", "the description does not say the photograph shows today's Earth")
     # The initials stay refused everywhere (fail-closed fallback of the script clearance, section 7) with one
-    # exemption: a description line that IS, word for word and whole, the attribution line of a rights row whose
-    # source publishes its own conditions (owner, 18 December 2026, section N: "all required NASA/NOAA credits").
+    # exemption: a description line that IS, word for word and whole, the attribution line, or a required credit
+    # placed in the description, of a rights row whose source publishes its own conditions (owner, 18 December
+    # 2026, section N: "all required NASA/NOAA credits").
     # A credit line set inside another sentence, a reworded credit, a source citation, a label or the
     # non-endorsement line gets no exemption.
     exempt = {line for line in (credit_lines or []) if line}

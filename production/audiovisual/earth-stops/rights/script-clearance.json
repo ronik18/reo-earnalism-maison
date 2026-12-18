@@ -29,8 +29,26 @@
    "The 13th changed sentence, S43 (C37), equals the owner's wording of 18 Dec 2026 character for character; no other spoken word differs from v7.4. Editorial approval stays HOLD only for the open C21 punctuation confirmation of v2."
   ],
   "open": [
-   "The punctuation-only edit of change C21 (a colon and \", and\" became full stops around the owner's S35 sentence) was put to the owner for a one-line confirmation and no record shows it confirmed; root may record it under the owner's standing authority of 17 December 2026 (OWNER_AMENDMENTS section D, minor narration refinements), or the owner confirms it.",
    "Record hygiene (does not touch the approved words): production/audiovisual/earth-stops/README.md is stale again (v7.3 called the narration text, contract v2 called not frozen); script-v7.4.md line 3 still says all new words are the proposal's character for character, which is untrue of C33 to C36."
+  ],
+  "standing_authority_records": [
+   {
+    "change": "C21",
+    "script": "@repo/docs/media-studio/flagship/earth-stops/script-v7.5.md line 45",
+    "before": "A real example of a long day is the Moon, which has almost no air: its day lasts about twenty-nine and a half of ours, and NASA gives its equator a range",
+    "after": "A real example of a long day is the Moon, which has almost no air. A lunar solar day lasts about twenty-nine and a half Earth days. NASA gives the Moon's equator a range",
+    "what_changed": "a colon and \", and\" became full stops. The middle sentence is the owner's own approved wording (OWNER_AMENDMENTS_20261217 section A) and \"its equator\" to \"the Moon's equator\" was closed inside S36's owner-approved words.",
+    "no_change_of": [
+     "fact",
+     "figure",
+     "hedging",
+     "attribution",
+     "structure or length"
+    ],
+    "rule": "AGENTS.md, owner amendment of 17 December 2026 (narration wording): \"I authorize similar minor narration refinements autonomously where they improve the viewer's experience without altering scientific meaning, source fidelity, attribution or legal compliance.\"",
+    "recorded_by": "rights worker; accepted by root (integration owner) 2026-12-18T19:14Z",
+    "status": "ACCEPTED_BY_ROOT under the standing authority quoted in `rule`; not an owner confirmation; editorial_approval status unchanged (HOLD) until an independent reader re-reads the record"
+   }
   ]
  },
  "factual_verification": {

@@ -472,6 +472,94 @@ def test_empty_rights_ledger_does_not_pass(pkg):
     assert any("empty ledger" in m for c, m in run(pkg) if c == "credits")
 
 
+# ------------------------------------------------------------------ required_credits (placement description)
+
+NASA_LINE = ("NASA Earth Observatory image, using Suomi NPP VIIRS data provided courtesy of the NOAA "
+             "National Geophysical Data Center.")
+
+
+def _add_required_row(pkg, text=NASA_LINE, used_in="night side of the plates (shots 26, 27, 29)", origin="third_party_published_conditions",
+                      placement="description", **extra):
+    path = pkg.parent / "assets.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    row = {"id": "night", "attribution": None, "origin": origin, "used_in": used_in,
+           "required_credits": [{"text": text, "placement": placement}]}
+    row.update(extra)
+    doc["assets"].append(row)
+    path.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+
+
+def test_required_credit_present_whole_line_passes_and_initials_are_allowed(pkg):
+    _add_required_row(pkg)
+    _add_lines(pkg, NASA_LINE)
+    got = checks(run(pkg))
+    assert "credits" not in got and "noaa" not in got
+
+
+def test_required_credit_missing_names_the_row(pkg):
+    _add_required_row(pkg)
+    msgs = [m for c, m in run(pkg) if c == "credits"]
+    assert any("'night'" in m and "required description credit" in m for m in msgs)
+
+
+def test_required_credit_altered_by_one_word_fails(pkg):
+    _add_required_row(pkg)
+    _add_lines(pkg, NASA_LINE.replace("provided courtesy", "provided with courtesy"))
+    got = run(pkg)
+    assert any(c == "credits" and "'night'" in m for c, m in got)
+    assert "noaa" in checks(got)      # an altered line gets no exemption either
+
+
+def test_required_credit_inside_another_sentence_keeps_the_initials_refused(pkg):
+    _add_required_row(pkg)
+    _add_lines(pkg, "Thanks to NOAA. " + NASA_LINE)
+    got = checks(run(pkg))
+    assert "noaa" in got and "credits" not in got
+
+
+def test_required_credit_of_a_row_without_published_conditions_gets_no_exemption(pkg):
+    _add_required_row(pkg, origin="own_render")
+    _add_lines(pkg, NASA_LINE)
+    got = checks(run(pkg))
+    assert "credits" not in got and "noaa" in got
+
+
+@pytest.mark.parametrize("extra,used_in", [
+    ({}, "not used in the film (working copy)"),
+    ({}, "working copies and registration checks"),
+    ({"used": False}, "shots 26, 27"),
+    ({}, ""),
+])
+def test_unused_row_is_not_demanded(pkg, extra, used_in):
+    _add_required_row(pkg, used_in=used_in, **extra)
+    assert "credits" not in checks(run(pkg))
+
+
+def test_row_without_used_in_is_demanded_fail_closed(pkg):
+    path = pkg.parent / "assets.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc["assets"].append({"id": "old", "attribution": None,
+                          "required_credits": [{"text": NASA_LINE, "placement": "description"}]})
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    assert any(c == "credits" and "'old'" in m for c, m in run(pkg))
+
+
+def test_on_screen_and_end_card_credits_are_not_read_in_the_text(pkg):
+    _add_required_row(pkg, placement="on_screen")
+    _add_required_row(pkg, placement="end_card")
+    assert "credits" not in checks(run(pkg))
+
+
+@pytest.mark.parametrize("bad", ["not a list", [{"text": "", "placement": "description"}],
+                                 [{"text": "x", "placement": "elsewhere"}], ["x"]])
+def test_malformed_required_credits_fail(pkg, bad):
+    path = pkg.parent / "assets.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc["assets"].append({"id": "bad", "attribution": None, "used_in": "x", "required_credits": bad})
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    assert any(c == "credits" and "'bad'" in m for c, m in run(pkg))
+
+
 # ------------------------------------------------------------------ the real draft package
 
 def test_the_real_package_passes():

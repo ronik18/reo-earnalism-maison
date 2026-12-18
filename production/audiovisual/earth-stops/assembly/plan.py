@@ -199,6 +199,10 @@ def _tag(x):
 # ffmpeg's tag names -> the names the converter takes.  Anything else is refused, never guessed.
 MATRIX = {"bt709": "bt709", "bt601": "bt601", "smpte170m": "bt601", "bt470bg": "bt601", "bt2020nc": "bt2020"}
 RANGE = {"tv": "tv", "mpeg": "tv", "limited": "tv", "pc": "pc", "jpeg": "pc", "full": "pc"}
+# The film is SDR bt709.  The decoder converts matrix and range only, so a source is usable only when its declared (or ruled)
+# primaries and transfer already are bt709 SDR: nothing else is converted, and HDR or other gamuts are refused, never guessed.
+SDR_PRIMARIES = ("bt709",)
+SDR_TRANSFER = ("bt709",)
 COLOUR_KEYS = (("range", "color_range"), ("matrix", "color_space"), ("primaries", "color_primaries"), ("transfer", "color_transfer"))
 
 
@@ -222,6 +226,10 @@ def colour_of(info, ruling=None):
             return out
     if use["matrix"] not in MATRIX or use["range"] not in RANGE:
         out["missing_after_ruling"] = [f"unsupported matrix/range {use['matrix']}/{use['range']}"]
+        return out
+    if use["primaries"] not in SDR_PRIMARIES or use["transfer"] not in SDR_TRANSFER:
+        out["missing_after_ruling"] = [f"unsupported primaries/transfer {use['primaries']}/{use['transfer']} "
+                                       "(the film is SDR bt709; no gamut or transfer conversion is made)"]
         return out
     out["missing_after_ruling"] = []
     out["conversion"] = {"in_matrix": MATRIX[use["matrix"]], "in_range": RANGE[use["range"]], "basis": out["basis"]}
@@ -317,8 +325,11 @@ def evaluate_video(cand, shot, want_frames, state, probe=probe_video, hash_file=
     col = colour_of(i, (colour_rulings or {}).get(cand["manifest_sha256"]))
     out["colour"] = col
     if col["missing_after_ruling"]:
-        out["problems"].append(("UNTAGGED_COLOUR", "no colour " + ", ".join(col["missing_after_ruling"]) + " tag in the file and no complete "
-                                f"colour ruling for sha256 {cand['manifest_sha256'][:12]} in source-rulings.json"))
+        if all(x.startswith("unsupported") for x in col["missing_after_ruling"]):
+            out["problems"].append(("UNTAGGED_COLOUR", "colour not usable: " + "; ".join(col["missing_after_ruling"])))
+        else:
+            out["problems"].append(("UNTAGGED_COLOUR", "no colour " + ", ".join(col["missing_after_ruling"]) + " tag in the file and no complete "
+                                    f"colour ruling for sha256 {cand['manifest_sha256'][:12]} in source-rulings.json"))
     if i["frames"] != want_frames:
         out["problems"].append(("FRAMES", f"{i['frames']} frames, timing says {want_frames} ({i['frames'] - want_frames:+d})"))
     if (i["width"], i["height"]) != WANT_SIZE:

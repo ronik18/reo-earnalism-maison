@@ -10,12 +10,12 @@ no endorsement), R-E5 (no agency as speaker; the description may list source pag
 R-E1 and R-E2 (rights and attribution), R-E3 (the synthetic voice; the platform's label is the owner's decision),
 R-F1 (captions) and R-F2 (truthful title and thumbnail), gates C1, C5 and C7.
 
-## A. The text to paste (4913 characters; the limit in `skills/earnalism-audiovisual/software/eav/youtube_release.py` is 5,000, and the same file refuses angle brackets)
+## A. The text to paste (4999 characters; the limit in `skills/earnalism-audiovisual/software/eav/youtube_release.py` is 5,000, and the same file refuses angle brackets)
 
 Chapter times are the plan of timing-v5 and must be redone against the master. No call to action, no promise, no figure about earnings or reach.
 
 <!-- PASTE-BEGIN -->
-What would happen if Earth stopped rotating? This film takes three cases: only the ground stops, the spin fades slowly, or no spin is left anywhere. It separates what is sourced, calculated and not modelled. It makes no forecast and claims no way to do it. On how hot or cold it would get and on the magnetic field, our sources give no answer; the film says so.
+What would happen if Earth stopped rotating? This film takes three cases: only the ground stops, the spin fades slowly, or no spin is left anywhere. It makes no forecast and claims no way to do it. Where our sources give no answer (heat and cold, the magnetic field), the film says so.
 
 Chapters
 0:00 Standing on the equator
@@ -34,7 +34,7 @@ Chapters
 8:39 The ending
 
 How it was made
-The narration is a synthetic voice. The music is AI-generated. The Earth views are computer renders made by Earnalism from NASA satellite maps, not photographs; diagrams are drawn; stars are generated. One shot is a real photograph: "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth." It shows today's Earth, not a stopped one. Clouds: one fixed NASA map (two days of visible imagery, a third of polar infrared); no animated weather. Polar sea ice: a 2002 composite on a 2004 map, not a measured extent. Time-lapse speeds, insets and anything marked schematic are illustrations, not measurements. The script was developed with AI assistance.
+The narration is a synthetic voice. The music is AI-generated. The Earth views are computer renders made by Earnalism from NASA satellite maps, not photographs. One shot is a real photograph: "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth." It shows today's Earth, not a stopped one. Clouds: one fixed NASA map (two days of visible imagery, a third of polar infrared); no animated weather. Polar sea ice: a 2002 composite on a 2004 map, not a measured extent. Time-lapse speeds, insets and anything marked schematic are illustrations, not measurements. The script was developed with AI assistance.
 
 Sources (each listed once)
 Equator: NASA Earth Fact Sheet; Wikipedia: Galilean invariance, Coriolis force.
@@ -53,6 +53,7 @@ Ending: A dynamical study on the habitability of terrestrial exoplanets I (Brass
 Credits
 Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).
 Night lights: NASA Earth Observatory, "The Earth at night" (Black Marble 2012, Suomi NPP VIIRS data), copy via Wikimedia Commons.
+NASA Earth Observatory image, using Suomi NPP VIIRS data provided courtesy of the NOAA National Geophysical Data Center.
 Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).
 Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring.
 Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.

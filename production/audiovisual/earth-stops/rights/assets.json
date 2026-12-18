@@ -664,8 +664,41 @@
     "sha256": "413348e05957e98745ee608ed161650945f8c63f95061a10343df9c08ecc9b88",
     "url": "https://eol.jsc.nasa.gov/FAQ/default.htm",
     "issuer": "NASA Johnson Space Center, Earth Science and Remote Sensing Unit",
-    "full_text_verified": false,
-    "pending": "the principal's saved copy of the archive terms page (135,392 bytes) is not in the private snapshot catalogue and not on this host; fetched_at, version and full_text_verified are recorded when it is stored and re-hashed"
+    "full_text_verified": true,
+    "pending": "the bytes are not in the private snapshot catalogue on this host; a named reviewer's scope and commercial-use decisions are still missing",
+    "fetched_at": "2026-12-18T19:04:16Z",
+    "version": "web page capture, no version number published; fetched directly from eol.jsc.nasa.gov (HTTP 200, 135,392 bytes), sha256 equals the recorded 413348e0",
+    "verified_basis": "rights/nasa-terms-captures-20261218.md: the whole FAQ page fetched on 2026-12-18T19:04:16Z hashes to the recorded value and its \"Conditions of use of astronaut photographs\" section was read in full; the bytes are not stored in the repository because the page carries staff contact details",
+    "captures": [
+     {
+      "url": "https://eol.jsc.nasa.gov/FAQ/default.htm",
+      "retrieved_at": "2026-12-18T19:04:16Z",
+      "http_status": 200,
+      "bytes": 135392,
+      "sha256": "413348e05957e98745ee608ed161650945f8c63f95061a10343df9c08ecc9b88"
+     },
+     {
+      "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS071&roll=E&frame=67117",
+      "retrieved_at": "2026-12-18T19:04:14Z",
+      "http_status": 200,
+      "bytes": 21215,
+      "sha256": "e2ccc68b6a4289fa6880b2cc53d9b9db319d2604f3ef4fa8b1825f5dce760a9e"
+     },
+     {
+      "url": "https://www.nasa.gov/image-detail/iss071e067117/",
+      "retrieved_at": "2026-12-18T19:04:17Z",
+      "http_status": 200,
+      "bytes": 262745,
+      "sha256": "f28e9ed825e5f127102438e6e72fbe4af7b48f2f0508dda86689b5b8d669a0b9"
+     },
+     {
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "retrieved_at": "2026-12-18T19:04:18Z",
+      "http_status": 200,
+      "bytes": 319765,
+      "sha256": "e65ecfe93735f68da147c6299113f4c5bc17387ba7418ace3f07d7fd8a20156d"
+     }
+    ]
    },
    "commercial_use": "yes",
    "regions": [
@@ -7073,7 +7106,31 @@
     "version": "web page capture, no version number published (snapshot sha256 334560d5)",
     "full_text_verified": true,
     "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host",
-    "pending": "Codex's published-conditions record for this image is on its branch codex/earth-support-20261217 at da476267 (nasa-suomi2012-whole-disc-conditions-20261218.json: both NASA pages captured again, the published credit transcribed, assessment 'supports conditional commercial editorial use', the media identity taken from root and not hashed again by Codex). Its private page archive (173,458 bytes, sha256 e0942b7b69968d0ba0595dd7fa957dd9872927b06c426cdf11542cf0d83b7d61) was received and re-hashed here at 10:26Z on 18 December: the five page captures equal the record's hashes (4e53300a..., 41d7a56d..., bd16519c..., 072f3564..., e5081a93...) and are kept in the private snapshot store. Root read two things in them itself: the NASA article prints the credit line this row carries, and the second agency's page says 'Please acknowledge NOAA as the source of any used digital media, if not otherwise noted' and that its materials 'may not be used to state or imply the endorsement by NOAA'. Still missing: the record merged into this branch, and a named reviewer's scope and commercial-use decisions."
+    "pending": "Codex's published-conditions record for this image is on its branch codex/earth-support-20261217 at da476267 (nasa-suomi2012-whole-disc-conditions-20261218.json: both NASA pages captured again, the published credit transcribed, assessment 'supports conditional commercial editorial use', the media identity taken from root and not hashed again by Codex). Its private page archive (173,458 bytes, sha256 e0942b7b69968d0ba0595dd7fa957dd9872927b06c426cdf11542cf0d83b7d61) was received and re-hashed here at 10:26Z on 18 December: the five page captures equal the record's hashes (4e53300a..., 41d7a56d..., bd16519c..., 072f3564..., e5081a93...) and are kept in the private snapshot store. Root read two things in them itself: the NASA article prints the credit line this row carries, and the second agency's page says 'Please acknowledge NOAA as the source of any used digital media, if not otherwise noted' and that its materials 'may not be used to state or imply the endorsement by NOAA'. Still missing: the record merged into this branch, and a named reviewer's scope and commercial-use decisions.",
+    "recaptured": [
+     {
+      "url": "https://science.nasa.gov/image-article/apod-2012-january-30-blue-marble-earth-from-suomi-npp/",
+      "retrieved_at": "2026-12-18T19:04:18Z",
+      "http_status": 200,
+      "bytes": 272460,
+      "sha256": "ff5f3941a5f404dbfbfb8fb89708008f045f6a4aed85ad92db45f00a0df06ace"
+     },
+     {
+      "url": "https://www.nasa.gov/image-article/blue-marble-2012/",
+      "retrieved_at": "2026-12-18T19:04:18Z",
+      "http_status": 200,
+      "bytes": 273286,
+      "sha256": "b9163dc5835ca174349306111c2094fd180309568bff8c072f5d3c74e335654c"
+     },
+     {
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "retrieved_at": "2026-12-18T19:04:18Z",
+      "http_status": 200,
+      "bytes": 319765,
+      "sha256": "e65ecfe93735f68da147c6299113f4c5bc17387ba7418ace3f07d7fd8a20156d"
+     }
+    ],
+    "recapture_note": "2026-12-18T19:04Z: the two image pages hash to the recorded ff5f3941 and b9163dc5; the guidelines page differs in bytes from snapshot 334560d5 (only related-article cards and relative times changed; its use, credit, commercial-use and endorsement text and its Page Last Updated date, Oct 27, 2026, are the same). See rights/nasa-terms-captures-20261218.md."
    },
    "commercial_use": "unverified",
    "regions": [],

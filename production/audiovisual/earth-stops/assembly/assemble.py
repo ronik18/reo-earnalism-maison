@@ -157,10 +157,59 @@ def verify_sources(edl, hash_file=P.sha256):
     return bad
 
 
-def master_refusals(edl, edl_file, edl_sha_given, mix, mix_sha_given, captions, size, crf, preset, allow_unreviewed,
-                    hash_file=P.sha256):
-    """Every reason master mode must not run; [] means it may."""
+def review_pin_drift(edl, review_file=None, rulings_file=None, hash_file=P.sha256):
+    """Reasons the review-state.json or source-rulings.json on disk is not the one the EDL was built from; [] when both agree.
+    A null `review_state` pin (no file when the EDL was built) is a reason; a null `rulings` pin agrees only with an absent file."""
+    review_file = Path(review_file or P.REVIEW_STATE)
+    rulings_file = Path(rulings_file or P.RULINGS)
     bad = []
+    pin = edl.get("review_state")
+    if not pin:
+        bad.append("the EDL pins no review-state.json (none existed when it was built); rebuild the EDL")
+    elif not review_file.is_file():
+        bad.append(f"{review_file.name} is missing; the EDL was built from it")
+    elif hash_file(review_file) != pin["sha256"]:
+        bad.append(f"{review_file.name} has changed since the EDL was written (sha256 differs); rebuild the EDL")
+    pin = edl.get("rulings")
+    if pin:
+        if not rulings_file.is_file():
+            bad.append(f"{rulings_file.name} is missing; the EDL was built from it")
+        elif hash_file(rulings_file) != pin["sha256"]:
+            bad.append(f"{rulings_file.name} has changed since the EDL was written (sha256 differs); rebuild the EDL")
+    elif rulings_file.is_file():
+        bad.append(f"{rulings_file.name} exists now but the EDL was built without it; rebuild the EDL")
+    return bad
+
+
+def current_review_refusals(edl, review_file=None):
+    """Re-read each READY shot's selected build from the CURRENT review-state.json (plan.review_of, the reader the EDL used).
+    A build whose disposition now is not what the EDL recorded, or is a NOT_ACCEPTED one (sent back, superseded, rebuilt), is refused
+    whatever --allow-unreviewed-clips says; the other non-acceptances are left to the EDL-recorded check, which that flag overrides."""
+    review_file = Path(review_file or P.REVIEW_STATE)
+    try:
+        state = json.loads(review_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return [f"{review_file.name} cannot be read, so no shot's current review can be checked"]
+    bad = []
+    for r in edl["shots"]:
+        s = r.get("source")
+        if r["state"] != "READY" or not s or s.get("form") != "video":
+            continue
+        cur, code, text, _ = P.review_of(r["shot"], s["sha256"], state)
+        if cur != s.get("review"):
+            bad.append(f"shot {r['shot']:02d}: build {s['sha256'][:12]} is {cur} in the current {review_file.name}, the EDL recorded "
+                       f"{s.get('review')}; rebuild the EDL")
+        elif cur == "NOT_ACCEPTED":
+            bad.append(f"shot {r['shot']:02d}: build {s['sha256'][:12]} is now {code} in the current {review_file.name}: {text}")
+    return bad
+
+
+def master_refusals(edl, edl_file, edl_sha_given, mix, mix_sha_given, captions, size, crf, preset, allow_unreviewed,
+                    hash_file=P.sha256, review_file=None, rulings_file=None):
+    """Every reason master mode must not run; [] means it may."""
+    bad = review_pin_drift(edl, review_file, rulings_file, hash_file)
+    if not bad:
+        bad += current_review_refusals(edl, review_file)
     states = {k: v for k, v in edl["shots_by_state"].items() if k != "READY" and v}
     if len(edl["shots"]) != FILM_SHOTS:
         bad.append(f"the EDL has {len(edl['shots'])} shots, the film has {FILM_SHOTS}")
@@ -216,9 +265,14 @@ def _scale(size, conv):
 def decoder_cmd(row, size, threads=1):
     """ffmpeg command writing exactly row['frames'] raw yuv420p frames at the film size to stdout."""
     s, n = row["source"], row["frames"]
-    conv = (s.get("colour") or {}).get("conversion")
+    col = s.get("colour") or {}
+    conv = col.get("conversion")
     if not conv:
         raise BuildError(f"shot {row['shot']:02d}: the source has no declared colour conversion (untagged and no colour ruling)")
+    declared = col.get("declared") or col
+    if declared.get("primaries") not in P.SDR_PRIMARIES or declared.get("transfer") not in P.SDR_TRANSFER:
+        raise BuildError(f"shot {row['shot']:02d}: unsupported primaries/transfer {declared.get('primaries')}/{declared.get('transfer')} "
+                         "(the film is SDR bt709; no gamut or transfer conversion is made)")
     base = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-threads", str(threads)]
     if s["form"] == "video":
         vf = f"trim=start_frame={s['in_frame']}:end_frame={s['in_frame'] + n},setpts=PTS-STARTPTS,{_scale(size, conv)}"
@@ -403,6 +457,9 @@ def cmd_rehearsal(a):
         for b in bad:
             print("  -", b)
         return 1
+    drift = review_pin_drift(edl)
+    for d in drift:
+        print("NOTICE (rehearsal only; a master would refuse):", d)
     started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
         res = run_build(edl, "rehearsal", audio, a.out, size, a.preset, a.crf, a.threads, a.captions, a.include_rebuilt_clips)
@@ -413,6 +470,8 @@ def cmd_rehearsal(a):
     print(f"rehearsal {a.out}: {info['frames']} frames, {info['duration']:.3f} s, {len(res['slates'])} slates {res['slates']}, "
           f"{res['wall_seconds']} s, sha256 {P.sha256(a.out)}")
     print("REHEARSAL - not a master, not a release candidate")
+    if drift:
+        print(f"NOTICE: this rehearsal ran on an EDL whose review-state/rulings pin is out of date ({len(drift)} difference(s) above); rebuild the EDL first")
     return 0
 
 

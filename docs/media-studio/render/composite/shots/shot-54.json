@@ -1,0 +1,242 @@
+{
+ "shot": 54,
+ "kind": "pkgc",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 1: the ground stops",
+ "plan_row": "54: a panel over the globe (the corner tag is its title): car, boulder and person glyphs sliding east at '1,674 km/h' over a stopped ground, then arrows for air, sea and core, and an arrow returning some spin to the rock; slow push toward the equator (direction-manifest-v4.md row 54, contract v4 es13).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "panel"
+  },
+  {
+   "t": 1.2,
+   "anchor": "ground",
+   "action": "ground",
+   "text": "ground: stopped"
+  },
+  {
+   "t": 2.0,
+   "anchor": "everything",
+   "action": "everything"
+  },
+  {
+   "t": 4.0,
+   "anchor": "start",
+   "action": "start"
+  },
+  {
+   "t": 6.8,
+   "anchor": "1,674",
+   "action": "speed",
+   "text": "1,674 km/h"
+  },
+  {
+   "t": 9.2,
+   "anchor": "spin",
+   "action": "spin"
+  },
+  {
+   "t": 11.2,
+   "anchor": "air",
+   "action": "air"
+  },
+  {
+   "t": 13.2,
+   "anchor": "pass",
+   "action": "pass"
+  },
+  {
+   "t": 15.2,
+   "anchor": "rock",
+   "action": "rock",
+   "text": "back to the rock"
+  }
+ ],
+ "duration": 14.9167,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-3",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-03.png",
+  "sha256": "aac54e244e4b22d3dd20f2470cdab42e90d2e8c1c32e646cb5c53bf7e8b2fdb2",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-03_0001.png",
+  "sha1080_sha256": "2489d101254c0f7c76064050078c34606af5bebef02caa1f7b5b05d8184f46a0",
+  "max_zoom": 1.1,
+  "geo": "pl-03.json",
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.0,
+     "centre": [
+      0.69792,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.04,
+     "centre": [
+      0.67107,
+      0.53
+     ]
+    }
+   ]
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1820,
+   788
+  ],
+  "align": "right",
+  "lead_k": 1.15,
+  "lines": [
+   "rendered from satellite",
+   "data, not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "card",
+   "type": "card",
+   "box": [
+    1230,
+    150,
+    1810,
+    745
+   ]
+  },
+  {
+   "id": "lbl",
+   "type": "text",
+   "cue": "ground",
+   "text_cue": true,
+   "role": "label",
+   "lines": [
+    "ground: stopped"
+   ],
+   "xy": [
+    1520,
+    205
+   ],
+   "lead_k": 1.2,
+   "align": "centre"
+  },
+  {
+   "id": "gbar",
+   "type": "bar",
+   "cue": "ground",
+   "x0": 1262,
+   "x1": 1780,
+   "y": 382,
+   "with": "lbl"
+  },
+  {
+   "id": "gl",
+   "type": "glyphs",
+   "cue": "everything",
+   "slide": "start",
+   "speed": 12.0,
+   "scale": 0.62,
+   "bottom": 372,
+   "items": [
+    {
+     "k": "person",
+     "x": 1262
+    },
+    {
+     "k": "car",
+     "x": 1330
+    },
+    {
+     "k": "boulder",
+     "x": 1510
+    }
+   ]
+  },
+  {
+   "id": "rd",
+   "type": "text",
+   "cue": "speed",
+   "text_cue": true,
+   "role": "key",
+   "lines": [
+    "1,674 km/h"
+   ],
+   "xy": [
+    1520,
+    560
+   ],
+   "lead_k": 1.2,
+   "align": "centre"
+  },
+  {
+   "id": "layers",
+   "type": "layers",
+   "cue": "spin",
+   "emph": {
+    "idx": 0,
+    "cue": "air"
+   },
+   "arrows": [
+    {
+     "x0": 1270,
+     "x1": 1570,
+     "y": 610,
+     "colour": "#5BB8F0"
+    },
+    {
+     "x0": 1270,
+     "x1": 1570,
+     "y": 650,
+     "colour": "#8FA6BF"
+    },
+    {
+     "x0": 1270,
+     "x1": 1570,
+     "y": 690,
+     "colour": "#F0A830"
+    }
+   ]
+  },
+  {
+   "id": "ret",
+   "type": "harrow",
+   "cue": "pass",
+   "x0": 1262,
+   "x1": 1462,
+   "y": 414,
+   "colour": "#5BB8F0"
+  },
+  {
+   "id": "back",
+   "type": "text",
+   "cue": "rock",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "back to the rock"
+   ],
+   "xy": [
+    1520,
+    478
+   ],
+   "lead_k": 1.2,
+   "align": "centre",
+   "with": "ret"
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ]
+}

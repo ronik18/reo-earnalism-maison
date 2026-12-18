@@ -32,5 +32,32 @@
  "on_screen_credits_note": "PROPOSED lines of direction-manifest-v4-amendment-5.md revision 2 (root, 17 December 2026, after Codex's read E3-01 and E3-04); not adopted until the built end card is viewed at phone size. Amendment 4 (shot 39 citation) is adopted.",
  "note": "Draft. The description lines each asset row's attribution exactly; the source list line is a pointer until the script clearance gives the final list. Update 2026-12-18T07:25:08Z (root): shot 24 now uses NASA astronaut photograph ISS071-E-67117 (owner approval of 18 December 2026, docs/media-studio/OWNER_AMENDMENTS_20261218B.md section I; rights row nasa-iss071e067117): the picture statement, the description credit (the archive's requested courtesy line with photo number and website) and the on-screen caption are added. The shot is not built into a master yet; these lines describe the plan and are checked again against the finished film. Update 2026-12-18 (migration to the merged gate schema): synthetic_music_or_sound added (true); NASA's own night-lights credit line added after the existing one (the existing line is kept); a music and sound disclosure line added to description_credits (proposed wording, root to confirm). platform_label is still null: it is the owner's decision (contract R-E3) and no platform page is recorded as read in this file. Update 2026-12-18T09:55Z (root): shot 34 is planned to show NASA's 2012 whole-disc composite of Suomi NPP satellite data (rights row nasa-bm2012-west-8000, HOLD; contract version 4 drafted, not frozen); its description credit is added in institutional form. The shot is not built; the picture statement and the on-screen caption line are added when it is.",
  "synthetic_music_or_sound": true,
- "synthetic_music_or_sound_detail": "The music is AI-generated: eighteen instrumental stems made by the ACE-Step v1 3.5B model, arranged and mixed by Earnalism; no ownership or human authorship is claimed for it. The two interface sounds are synthesised by Earnalism's own script from a fixed seed (no recording, no model). Rows in rights/assets.json."
+ "synthetic_music_or_sound_detail": "The music is AI-generated: eighteen instrumental stems made by the ACE-Step v1 3.5B model, arranged and mixed by Earnalism; no ownership or human authorship is claimed for it. The two interface sounds are synthesised by Earnalism's own script from a fixed seed (no recording, no model). Rows in rights/assets.json.",
+ "platform_label_prepared": {
+  "status": "prepared_not_decided",
+  "decided_by": null,
+  "decision_rule": "contract R-E3: the label answer is the owner's decision; platform_label stays null until it is made",
+  "source": {
+   "catalogue_entry": "platform-yt-synthetic-disclosure",
+   "url": "https://support.google.com/youtube/answer/14328491?hl=en",
+   "snapshot_sha256": "69d044df0797eb79c7bf6178a7da8333a45fa137ae4c3eef543fada4ee8964c6",
+   "captured_at": "2026-12-18T04:19:08Z",
+   "evidence_status": "ORIGIN_POLICY_TEXT_VERIFIED",
+   "bytes_in_this_checkout": false,
+   "read_by_this_writer": false
+  },
+  "source_paraphrase_by_codex": "Realistic AI-generated or materially altered content requires upload disclosure through AI use, and the examples include AI music. Disclosure alone does not reduce audience or earnings eligibility, while persistent nondisclosure can trigger penalties.",
+  "prepared_answer_text": "Altered or synthetic content: yes. The narration is a synthetic voice (ElevenLabs) speaking the owner-approved script. The Earth pictures are rendered by Earnalism's code from NASA satellite data; the star field is generated; the diagrams are drawn. One shot (24) is a real NASA photograph, unaltered except for crop and resampling. Music: to be stated once the music's provenance record is final.",
+  "covers": [
+   "synthetic voice",
+   "computed pictures of a real place",
+   "generated star field",
+   "music (open until its record is final)"
+  ],
+  "does_not_cover": [
+   "the page's own wording of the question, which was not read here (the bytes are not in this checkout)",
+   "whether the platform's label is required for this film",
+   "any other platform (Instagram)"
+  ]
+ }
 }

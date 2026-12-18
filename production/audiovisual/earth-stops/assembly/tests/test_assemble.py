@@ -89,6 +89,8 @@ def world(tmp_path, monkeypatch):
     cap.write_text("1\n00:00:00,000 --> 00:00:00,400\nFirst words here.\n\n2\n00:00:00,600 --> 00:00:01,000\nThen the second shot.\n")
     rs = tmp_path / "review-state.json"
     rs.write_text(json.dumps({"shots": {}}))
+    monkeypatch.setattr(P, "REVIEW_STATE", rs)                # the master gate re-reads these two files: point it at the fixture's
+    monkeypatch.setattr(P, "RULINGS", tmp_path / "rulings.json")
     return {"media": media, "sound": sound, "timing": tf, "wav": wav, "caps": cap, "review": rs, "rulings": tmp_path / "rulings.json",
             "tmp": tmp_path}
 
@@ -664,3 +666,202 @@ def test_the_master_and_any_delivery_file_must_be_tagged_bt709_limited(world, tm
     assert A.verify_output(tmp_path / "ok.mp4", 4, 4 / 24, False)["frames"] == 4
     with pytest.raises(A.BuildError, match="not tagged bt709 limited"):
         A.verify_output(tmp_path / "bad.mp4", 4, 4 / 24, False)
+
+
+# ---- master gate: the review-state and rulings pins, and the current disposition of each selected build ---------------------
+
+def refusals(world, edl, ef, h, allow=False):
+    return A.master_refusals(edl, ef, h, str(world["wav"]), sha(world["wav"]), str(world["caps"]), (W, H), 18, "fast", allow)
+
+
+def set_dispositions(world, disposition, shots=None, extra=None):
+    """Rewrite review-state.json naming each selected build (or the shots given) with `disposition`."""
+    edl = edl_of(world)
+    rows = {}
+    for n, _ in SHOTS:
+        s = state_of(edl, n)["source"]
+        rows[str(n)] = {"status": "X", "evidence": "e", "accepted_sha256": [s["sha256"]] if disposition == "ACCEPTED_AS_CLIP" else [],
+                        "builds": {s["sha256"]: {"disposition": disposition, "note": "n"}}}
+    world["review"].write_text(json.dumps({"shots": rows, **(extra or {})}))
+
+
+def test_master_gate_accepted_and_unchanged_review_state_passes(world, monkeypatch):
+    full_set(world)
+    edl, ef, h = prepared(world, monkeypatch)
+    assert A.review_pin_drift(edl) == [] and A.current_review_refusals(edl) == []
+    assert refusals(world, edl, ef, h) == []
+
+
+@pytest.mark.parametrize("disposition", ["SENT_BACK", "SUPERSEDED"])
+def test_master_gate_refuses_a_build_sent_back_after_the_edl(world, monkeypatch, disposition):
+    full_set(world)
+    edl, ef, h = prepared(world, monkeypatch)
+    rows = json.loads(world["review"].read_text())
+    sel = state_of(edl, 3)["source"]["sha256"]
+    rows["shots"]["3"] = {"status": "SENT_BACK", "evidence": "e", "accepted_sha256": [], "builds": {sel: {"disposition": disposition, "note": "fix"}}}
+    world["review"].write_text(json.dumps(rows))
+    out = refusals(world, edl, ef, h)
+    assert any("review-state.json has changed since the EDL was written" in x for x in out)
+    # the per-shot re-read names the shot even when the pin check is bypassed, and the override does not admit it
+    cur = A.current_review_refusals(edl)
+    assert len(cur) == 1 and cur[0].startswith("shot 03:") and "is NOT_ACCEPTED in the current review-state.json" in cur[0]
+    assert "recorded ACCEPTED" in cur[0]
+    assert any("changed since the EDL" in x for x in refusals(world, edl, ef, h, allow=True))
+
+
+def test_master_gate_refuses_a_changed_review_state_even_if_the_build_is_still_accepted(world, monkeypatch):
+    full_set(world)
+    edl, ef, h = prepared(world, monkeypatch)
+    rows = json.loads(world["review"].read_text())
+    rows["note"] = "an unrelated edit"
+    world["review"].write_text(json.dumps(rows))
+    assert A.current_review_refusals(edl) == []                  # the build is still accepted ...
+    out = refusals(world, edl, ef, h)
+    assert any("has changed since the EDL was written" in x and "rebuild the EDL" in x for x in out)     # ... but the pin differs
+
+
+def test_master_gate_refuses_a_missing_review_state(world, monkeypatch):
+    full_set(world)
+    edl, ef, h = prepared(world, monkeypatch)
+    world["review"].unlink()
+    assert any("review-state.json is missing" in x for x in refusals(world, edl, ef, h))
+
+
+def test_master_gate_refuses_a_null_review_state_pin(world, monkeypatch):
+    full_set(world)
+    edl, ef, h = prepared(world, monkeypatch)
+    edl["review_state"] = None
+    assert any("pins no review-state.json" in x for x in refusals(world, edl, ef, h))
+    # and an EDL built when the file did not exist carries that null for real
+    world["review"].unlink()
+    built = edl_of(world)
+    assert built["review_state"] is None
+    world["review"].write_text(json.dumps({"shots": {}}))
+    assert any("pins no review-state.json" in x for x in refusals(world, built, ef, h))
+
+
+def test_master_gate_refuses_a_changed_or_missing_rulings_file(world, monkeypatch):
+    full_set(world)                                              # the prores clip's colour ruling makes rulings.json exist
+    edl, ef, h = prepared(world, monkeypatch)
+    assert edl["rulings"] and refusals(world, edl, ef, h) == []
+    rj = json.loads(world["rulings"].read_text())
+    rj["note"] = "changed"
+    world["rulings"].write_text(json.dumps(rj))
+    assert any("rulings.json has changed since the EDL was written" in x for x in refusals(world, edl, ef, h))
+    world["rulings"].unlink()
+    assert any("rulings.json is missing" in x for x in refusals(world, edl, ef, h))
+
+
+def test_master_gate_refuses_a_rulings_file_that_appeared_after_the_edl(world, monkeypatch):
+    put_clip(world, "diagram-clips-x", 1, 12)
+    edl = edl_of(world)
+    assert edl["rulings"] is None
+    world["rulings"].write_text(json.dumps({"shots": {}}))
+    assert any("exists now but the EDL was built without it" in x for x in A.review_pin_drift(edl))
+
+
+def test_master_gate_taken_as_clip_needs_the_explicit_override_and_an_unreviewed_build_is_refused(world, monkeypatch):
+    full_set(world, accepted=False)
+    set_dispositions(world, "TAKEN_AS_CLIP")
+    edl, ef, h = prepared(world, monkeypatch)
+    assert {state_of(edl, n)["source"]["review"] for n, _ in SHOTS} == {"TAKEN_AS_CLIP"}
+    out = refusals(world, edl, ef, h)
+    assert sum("no review has accepted this clip (TAKEN_AS_CLIP)" in x for x in out) == 4
+    assert refusals(world, edl, ef, h, allow=True) == []         # the existing explicit override; main() records it in the sidecar
+    # a build no review has judged: refused the same way
+    world["review"].write_text(json.dumps({"shots": {}}))
+    edl2 = edl_of(world)
+    assert sum("no review has accepted this clip (NOT_REVIEWED)" in x for x in refusals(world, edl2, ef, h)) == 4
+
+
+def test_master_gate_override_never_admits_a_build_the_current_state_has_sent_back(world, monkeypatch):
+    full_set(world, accepted=False)
+    set_dispositions(world, "TAKEN_AS_CLIP")
+    edl, ef, h = prepared(world, monkeypatch)
+    assert refusals(world, edl, ef, h, allow=True) == []
+    # sent back later, with the pin check out of the way (a same-pin forgery of the check's input): the re-read still refuses
+    set_dispositions(world, "SENT_BACK")
+    monkeypatch.setattr(A, "review_pin_drift", lambda *a, **k: [])
+    out = refusals(world, edl, ef, h, allow=True)
+    assert len(out) == 4 and all("is NOT_ACCEPTED in the current" in x and "recorded TAKEN_AS_CLIP" in x for x in out)
+    # an EDL that itself records a not-accepted build as READY is refused by name of the current disposition
+    for r in edl["shots"]:
+        r["source"]["review"] = "NOT_ACCEPTED"
+    out = refusals(world, edl, ef, h, allow=True)
+    assert len(out) == 4 and all("is now SENT_BACK in the current review-state.json" in x for x in out)
+
+
+def test_rehearsal_runs_on_a_changed_review_state_but_says_so(world, monkeypatch, capsys, tmp_path):
+    full_set(world)
+    monkeypatch.setattr(A, "check_inputs", lambda *a, **k: None)
+    edl, ef, h = prepared(world, monkeypatch)
+    world["review"].write_text(json.dumps({"shots": {}, "note": "changed"}))
+    seen = {}
+    monkeypatch.setattr(A, "run_build", lambda *a, **k: seen.setdefault("ran", True) and {"slates": [], "wall_seconds": 0, "command": []})
+    monkeypatch.setattr(A, "verify_output", lambda *a, **k: {"frames": TOTAL, "duration": TOTAL / 24})
+    monkeypatch.setattr(P, "sha256", lambda p: "0" * 64 if str(p).endswith("r.mp4") else sha(p))
+    a = type("a", (), dict(edl=str(ef), out=str(tmp_path / "r.mp4"), captions=None, size=f"{W}x{H}", preset="ultrafast", crf=20, threads=1,
+                           include_rebuilt_clips=False))
+    monkeypatch.setattr(A, "audio_problem", lambda *a, **k: None)
+    monkeypatch.setattr(A, "probe", lambda *a, **k: {})
+    assert A.cmd_rehearsal(a) == 0 and seen.get("ran")
+    out = capsys.readouterr().out
+    assert "NOTICE (rehearsal only; a master would refuse)" in out and "review-state.json has changed" in out
+    assert "REHEARSAL - not a master" in out and "pin is out of date" in out
+
+
+# ---- colour: only SDR bt709 primaries and transfer are used without conversion ---------------------------------------------------
+
+def tags(**kw):
+    t = {"color_range": "tv", "color_space": "bt709", "color_primaries": "bt709", "color_transfer": "bt709"}
+    t.update(kw)
+    return t
+
+
+def test_colour_sdr_bt709_is_usable_and_hdr_or_invented_tags_are_not():
+    ok = P.colour_of(tags())
+    assert ok["conversion"] == {"in_matrix": "bt709", "in_range": "tv", "basis": "tags"} and ok["missing_after_ruling"] == []
+    for bad in (dict(color_space="bt2020nc", color_primaries="bt2020", color_transfer="smpte2084"),      # PQ
+                dict(color_space="bt2020nc", color_primaries="bt2020", color_transfer="arib-std-b67"),   # HLG
+                dict(color_primaries="bt2020"), dict(color_transfer="smpte2084"), dict(color_transfer="arib-std-b67"),
+                dict(color_primaries="invented-gamut"), dict(color_transfer="invented-curve")):
+        c = P.colour_of(tags(**bad))
+        assert c["conversion"] is None and c["missing_after_ruling"] and c["missing_after_ruling"][0].startswith("unsupported primaries/transfer")
+
+
+def test_colour_a_ruling_with_supported_tags_passes_and_one_with_unsupported_tags_is_refused():
+    untagged = {k: None for k in ("color_range", "color_space", "color_primaries", "color_transfer")}
+    assert P.colour_of(untagged, RULING)["conversion"]["basis"] == "ruling"
+    assert P.colour_of(tags(color_primaries=None), dict(RULING))["conversion"]["basis"] == "ruling"      # a missing tag, supplied by ruling
+    for bad in (dict(RULING, primaries="bt2020"), dict(RULING, transfer="smpte2084"), dict(RULING, transfer="arib-std-b67"),
+                dict(RULING, primaries="invented")):
+        c = P.colour_of(untagged, bad)
+        assert c["conversion"] is None and c["missing_after_ruling"][0].startswith("unsupported primaries/transfer")
+
+
+def test_colour_a_refused_source_is_not_usable_and_no_decoder_or_scale_is_built(world, monkeypatch):
+    p = untagged_world(world)
+    world["rulings"].write_text(json.dumps({"colour": {sha(p): dict(RULING, primaries="bt2020", transfer="smpte2084")}}))
+    r = state_of(edl_of(world), 1)
+    assert r["state"] == "STALE" and r["reasons"][0]["code"] == "UNTAGGED_COLOUR"
+    assert "colour not usable: unsupported primaries/transfer bt2020/smpte2084" in r["reasons"][0]["text"]
+    calls = []
+    monkeypatch.setattr(A, "_scale", lambda *a, **k: calls.append(a))
+    with pytest.raises(A.BuildError, match="no declared colour conversion"):
+        A.decoder_cmd(r, (W, H))
+    # an EDL edited by hand to carry a conversion for HDR tags is refused by the decoder too, before _scale
+    r["source"]["colour"] = {"range": "tv", "matrix": "bt2020nc", "primaries": "bt2020", "transfer": "smpte2084",
+                             "conversion": {"in_matrix": "bt2020", "in_range": "tv", "basis": "tags"}}
+    with pytest.raises(A.BuildError, match="unsupported primaries/transfer bt2020/smpte2084"):
+        A.decoder_cmd(r, (W, H))
+    assert calls == []
+
+
+def test_colour_hdr_tagged_file_is_stale_end_to_end(world):
+    d = world["media"] / "diagram-clips-h"
+    d.mkdir()
+    ff("-f", "lavfi", "-i", f"color=c=gray:s={W}x{H}:r=24", "-frames:v", "12", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p",
+       "-colorspace", "bt2020nc", "-color_primaries", "bt2020", "-color_trc", "smpte2084", "-color_range", "tv", str(d / "shot-01-finished.mp4"))
+    write_manifest(d)
+    r = state_of(edl_of(world), 1)
+    assert r["state"] == "STALE" and "bt2020/smpte2084" in r["reasons"][0]["text"]

@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T19:04:11Z",
+ "as_of_utc": "2026-12-18T19:21:51Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -182,9 +182,9 @@
    }
   },
   "23": {
-   "status": "TAKEN_AS_CLIP",
+   "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/evidence/attr-review-r02-r03-finished-rev2b-rev3-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
    "builds": {
     "453312b613149e5613672a99fe97d907186081600b7e9cf55d2d30e4dd05c38c": {
      "disposition": "SENT_BACK",
@@ -192,9 +192,9 @@
      "note": "roll-out 1: four Medium overlay defects"
     },
     "d2163e07b1b41abe362eb427f5df2423741c90ecc77bcff24f1db8e0f1e0a63f": {
-     "disposition": "TAKEN_AS_CLIP",
-     "evidence": "docs/media-studio/render/evidence/attr-review-r02-r03-finished-rev2b-rev3-20261218.md",
-     "note": "revision 2b: R-ref-R02 COMPARABLE, Lows only; root takes it as the clip (decisions.jsonl 12:10Z); panel clearance re-checked in docs/media-studio/render/evidence/recheck-shot56-rev2c-shot23-20261218.md"
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
+     "note": "independent clip review: FIX NEEDED, three Mediums (R23c-01 the disclosure lines are 27 px tall, 5.5 px at 390 px wide, under the lane's 6 px floor and smaller than shot 56's; R23c-02 the label 'west' stands in the sky over the arrow tip, not on the horizon under the rising Sun as contract v4 scene es06 requires; R23c-03 a scene-level question about the labelled latitude inset, ruled by root: met on shots 26 and 27, not required on 23) and Lows. Encoding, levels, captions, register rows and cues pass."
     }
    },
    "open_items": [
@@ -203,9 +203,11 @@
    ]
   },
   "24": {
-   "status": "TAKEN_AS_CLIP",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/evidence/review-shot34-rev2b-shot24-rev4-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "6481dc106ae341c094bc08a7179838b13f93cc00db4e3d89b15c9ef6bee91f32"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
    "builds": {
     "799cff36ce6263a149d9e354abf651691942ad7bfd726d2383eec9e78538eb7a": {
      "disposition": "SENT_BACK",
@@ -223,9 +225,9 @@
      "note": "revision 3: R-ref-R03 COMPARABLE; replaced by revision 4 for R24-01 and R24-02"
     },
     "6481dc106ae341c094bc08a7179838b13f93cc00db4e3d89b15c9ef6bee91f32": {
-     "disposition": "TAKEN_AS_CLIP",
-     "evidence": "docs/media-studio/render/evidence/review-shot34-rev2b-shot24-rev4-20261218.md",
-     "note": "revision 4: R24-01 and R24-02 closed on direction; root takes it as the clip (14:22Z)"
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
+     "note": "independent clip review: ACCEPT AS A CLIP, Lows only. No compression defect (mean difference from the rebuild 0.14 of 255). The owner's caption is on every frame word for word; nothing presents the photograph as a stopped Earth. Not assessed: sound, the reference row, real-time viewing."
     }
    },
    "open_items": [
@@ -243,7 +245,7 @@
   "26": {
    "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
    "builds": {
     "53d0370a84a297d8cf703cbd1c7a965609ab47b0bf144ed04ce8670fd0a6e9d3": {
      "disposition": "SENT_BACK",
@@ -254,13 +256,18 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
      "note": "package B re-review: FIX NEEDED, two Mediums (the year clock lies over the lit limb on frames 0-22 and stays under the 24 px clearance; the Sun arrow runs directly under 'on how Earth stopped' and reads as its pointer) and Lows; first-review findings R26-02 and R26-03 closed."
+    },
+    "f5c80d186be7e46ce82050e4888391c3d24b4ab43509144dba5c4b4d4f4ef616": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
+     "note": "package B round 3: FIX NEEDED, three Mediums (R26-r3-01 the Sun glyph touches 'stopped' and reads as part of statement A; R26-r3-02 the second leader's start dot merges with 'at'; R26-r3-04 statement A has two leaders, so the frame holds six items by the rule's own words from frame 44, and the reviewer finds it overloaded) and one Low. The round 2 clock finding is closed. Root's ruling and fix order are in decisions.jsonl."
     }
    }
   },
   "27": {
    "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
    "builds": {
     "610ca9e862943cc7a0171927bf81d8e6386571c262a08e6481c54ba931758edd": {
      "disposition": "SENT_BACK",
@@ -271,6 +278,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
      "note": "package B re-review: ACCEPT AS A CLIP, Lows only. Root's ruling: rebuilt together with shot 26, because the clock moves on 26 and the two shots must match across their cut; this build is not used beside a rebuilt 26."
+    },
+    "8fb3a5b63dbd2083cdef4f10282957ccbf9df85d9bdb6d52541a6bbed0f1262b": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
+     "note": "package B round 3: FIX NEEDED, one Medium (R27-r3-01 the second leader's start dot merges with 'at', new in round 3) and one Low; the same fix as shot 26 so the cut stays identical."
     }
    }
   },
@@ -317,9 +329,11 @@
    "evidence": "docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md"
   },
   "34": {
-   "status": "TAKEN_AS_CLIP",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/evidence/review-shot34-rev2b-shot24-rev4-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "a689ea0523725cdce2f70d5ebb45a21ca7f474cf37f54766d20bd392d1321579"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
    "builds": {
     "a967bce321a555f323c4fc45293919252e6daf2a8f6742715b1a8561d4e03a23": {
      "disposition": "SENT_BACK",
@@ -327,9 +341,9 @@
      "note": "sent back by root before review: caption panel across the limb and ocean"
     },
     "a689ea0523725cdce2f70d5ebb45a21ca7f474cf37f54766d20bd392d1321579": {
-     "disposition": "TAKEN_AS_CLIP",
-     "evidence": "docs/media-studio/render/evidence/review-shot34-rev2b-shot24-rev4-20261218.md",
-     "note": "revision 2b: every on-screen R-E8 clause met, no High; root takes it as the clip on the picture (14:22Z); not an acceptance"
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
+     "note": "independent clip review: ACCEPT AS A CLIP, Mediums none High: R34c-01 and R34c-02 are limb streaks and a soft glow in NASA's own data (recorded as R-E8 defects; the shot may only crop and resample), R34c-03 heavy reading load (9 lines, 32 words; the last statement fully on screen 1.54 s against 1.5 s) for a person's real-time viewing. Not assessed: sound, R04 movement, the reference row."
     }
    },
    "open_items": [
@@ -437,7 +451,7 @@
   "46": {
    "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
    "builds": {
     "17d9543d47988508f410b851f1396205b7e7552faf9e9e56e38be90837cd62db": {
      "disposition": "SENT_BACK",
@@ -448,6 +462,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
      "note": "package B re-review: FIX NEEDED, one High (frames 96-114: the far-side bulge outline swings into the credit block and runs through a word); first-review findings on the bulges, the drift and the Moon crossing closed; the credit years await a register row."
+    },
+    "e1cf6a2c5395457edfc5bd640fadf8631538b0572363c74f0b1b49fa6758b5e5": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
+     "note": "package B round 3: FIX NEEDED, one Medium (R46-r3-01 a left-over piece of the far-side outline about 12 px long below the knock-out, blinking on alternate frames 95-100). The round 2 High (strokes through the credit) is closed: strokes stay 28 px or more from the credit on every frame."
     }
    }
   },
@@ -569,9 +588,11 @@
    }
   },
   "56": {
-   "status": "TAKEN_AS_CLIP",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/evidence/recheck-shot56-rev2c-shot23-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "2d5220ff2b20c02670b6a464846f26d22c9f3c11481936cfb82373e48f9d6a18"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
    "builds": {
     "570414cdb64ef4c4608f8cfaf7695cb84e402297815722f50c12cb8df73d85bb": {
      "disposition": "SENT_BACK",
@@ -584,9 +605,9 @@
      "note": "revision 2b: two Medium overlay defects (S56-03, R56-01); overlay-only fix ordered"
     },
     "2d5220ff2b20c02670b6a464846f26d22c9f3c11481936cfb82373e48f9d6a18": {
-     "disposition": "TAKEN_AS_CLIP",
-     "evidence": "docs/media-studio/render/evidence/recheck-shot56-rev2c-shot23-20261218.md",
-     "note": "revision 2c: identical to 2b outside the two changed regions, R56-01 and S56-03 closed; root takes it as the clip (13:57Z)"
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
+     "note": "independent clip review: ACCEPT AS A CLIP, Lows only ('west' over the arrow tip, which scene es13 allows; arrow aura; heavy text; the cut to 57 judged on build 99181b51). Not assessed: sound, the reference row, real-time viewing."
     }
    },
    "open_items": [
@@ -596,9 +617,11 @@
    ]
   },
   "57": {
-   "status": "REVIEWED_NOT_ACCEPTED",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "99181b51dc84ece59299bc652a32616bc26384cf2834fc3cd298c0fb4fc03dde"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
    "builds": {
     "fa544245fab4cd6d26496d5944a3c0eff1320c5a28ef1e8780c0c3ca3f7e5a90": {
      "disposition": "SENT_BACK",
@@ -609,6 +632,11 @@
      "disposition": "REVIEWED_NOT_ACCEPTED",
      "evidence": "docs/media-studio/render/composite/evidence/packageB-rereview-20261218.md",
      "note": "package B re-review: no visual defect; FIX NEEDED on records only (the years 2002 and 2004 in the credit line are on-screen numbers without a row in the plan's R-A2 register). Becomes a clip ruling once the register row exists and is verified against the asset's provenance."
+    },
+    "99181b51dc84ece59299bc652a32616bc26384cf2834fc3cd298c0fb4fc03dde": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
+     "note": "package B round 3: ACCEPT AS A CLIP, no defect found. Pixel-equal to the round 2 build outside the credit unit and 'direction only' with its leader; the credit carries no year or digit; the round 2 register finding is closed."
     }
    }
   },

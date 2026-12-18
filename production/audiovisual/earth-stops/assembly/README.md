@@ -99,7 +99,10 @@ Every input declares range, matrix, primaries and transfer (`colour` in the EDL:
 A file missing any tag is a finding (`colour_findings`, code UNTAGGED_COLOUR) and its shot is STALE (so a rehearsal slates it and
 master mode refuses) unless `source-rulings.json` holds a colour ruling for that clip's sha256:
 `{"colour": {"<sha256>": {"range": "tv", "matrix": "bt601", "primaries": "bt709", "transfer": "bt709", "by": ..., "at": ..., "reason": ...}}}`
-(all four values, matrix and range among the supported names). The decoder then states `in_color_matrix` and `in_range` in its scale filter
+(all four values, matrix and range among the supported names). The film is SDR bt709 and the decoder converts matrix and range only,
+so primaries and transfer (tagged or ruled) must both be `bt709` (`plan.SDR_PRIMARIES`, `SDR_TRANSFER`): BT.2020, PQ, HLG, sRGB
+transfer or any other value is not usable (STALE, UNTAGGED_COLOUR, "colour not usable: unsupported primaries/transfer ..."), and the
+decoder refuses to build for it even from a hand-edited EDL. No HDR or gamut conversion is implemented. The decoder then states `in_color_matrix` and `in_range` in its scale filter
 and converts to the film's bt709, limited range; PNG frames are declared RGB full range. The master and the rehearsal are tagged
 bt709/bt709/bt709, limited range, explicitly, and the build stops if ffprobe does not read those tags back.
 Measured on the stored diagram clips (untagged H.264, 18 December 2026): the encoded background Y is 20 at the top edge and 25 at the
@@ -122,7 +125,14 @@ file's record first, and the build stops if they differ). The captions go in as 
 MASTER refuses (builds nothing) unless every shot is READY, none is a raw plate, every clip is review-accepted (or
 `--allow-unreviewed-clips`), the EDL's sha256 is given and equal, the mix file is given with its sha256 and equal, the captions and
 `--size`, `--crf`, `--preset` are given (the contract fixes H.264/AAC/faststart and 1920x1080 or larger, 16:9; the rest is left open
-and is not chosen here), and every source still hashes as the EDL recorded. It writes the master and `master.sidecar.json` (master,
+and is not chosen here), and every source still hashes as the EDL recorded. It also refuses when `review-state.json` or
+`source-rulings.json` is missing or differs (sha256) from the pin in the EDL (`review_state`, `rulings`; a null `review_state` pin
+never passes), and it re-reads the current `review-state.json` for the exact selected build of every READY shot (`plan.review_of`):
+a build that is now sent back, superseded or rebuilt is refused by shot whatever `--allow-unreviewed-clips` says, and a changed
+review-state is refused even when the build is still accepted (rebuild the EDL). A REHEARSAL is a flow check and does not refuse on a
+changed pin: it prints `NOTICE (rehearsal only; a master would refuse)` lines and a closing notice. `--allow-unreviewed-clips`
+(never-reviewed, with-reviewer, reviewed-without-verdict and taken-as-clip builds) is recorded in the sidecar (`allow_unreviewed_clips`, and each
+source's `review`); a master built with it has no clip acceptance behind it and is not a release master. It writes the master and `master.sidecar.json` (master,
 EDL, every source, mix, captions, timing and narration hashes, encoder command and ffmpeg version).
 
 ## Earlier tools (timing v4 era), kept
