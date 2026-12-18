@@ -1706,3 +1706,16 @@ Read: `shot4-ruling-independent-read-20261218.md` (a different independent revie
 If the owner declines the wide size, the routes inside root's authority are, in the read's risk order: restate the plans' framing words for the middle band of the square with fresh approval hashes, plus the per-shot window for the other shots; or the square judged on screen. Both keep a 1328 native size the model has no record at.
 
 Free checks that go ahead now whatever the answer (the workstream owner's, CPU only): glide first and last frames of shots 3, 5, 7 and 9; the timed 3 to 4 to 5 strip with placeholders; the power test of the restated paste check; a 1344 by 768 dummy through importer, adopt, depth, face gate and identity checks to find hidden 1328 assumptions. The 1328 checks are not changed until the owner has answered.
+
+
+## Shared ledger lock: a second thread could act inside a held lock (2026-12-18T23:25Z)
+
+Raised by the workstream owner of WS-B2 in pull request 136 comment 7856090506, as a P1 in root's own file `eav/budget.py`. Checked against the code, not taken on the comment's word.
+
+| Point | Root's disposition |
+|---|---|
+| `Ledger.locked` counted re-entrancy per process and lock path, so any thread of the process that held the lock went straight through it | REPRODUCED and ADOPTED. With the old file (sha256 `9a4f23dd...33b621`) a second thread settled a reservation while the first thread still held the lock and read the row as `settled` under its own lock. With the new file (sha256 `48a1ae01...909f0b`) the second thread waits and the row stays `reserved` until the lock is let go. |
+| Fix | The hold is now recorded as the owning thread and a depth. Only the holding thread nests; every other thread, and every other process, waits on the file lock. No cap, rate, reservation rule or ledger row format is changed. |
+| Evidence | Four known-answer tests added to `tests/test_budget.py`: nesting in the holding thread, another thread kept out of settle and reserve, release when the body raises, another process kept out. The ledger and budget set (`test_budget`, `test_budget_title_overrides`, `test_modal_ledger`, `test_narrbudget`, `test_fix_guard`) passes, 153 tests. The mirror copies are byte-identical. |
+| Exposure before the fix | No job in the ledger was reserved or settled by two threads of one process; the ledger's counted figures are unchanged. The fault mattered for the section S register, which settles from a second thread in its tests, and for any later threaded caller. |
+| Not claimed | The lock is advisory: a writer that does not go through `Ledger` is not stopped by it. That is unchanged and is why the ledger has one writer. |

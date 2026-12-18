@@ -769,3 +769,90 @@ class CostSummaryTests(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             code = cli.main(["cost-report", "--ledger", str(FIXTURE), "--title", "nobody"])
         self.assertEqual(code, 2)
+
+
+# ---- the ledger lock is re-entrant for the thread that holds it, and for no other ----
+
+def _row(led, job_id):
+    return next(e for e in led._load() if e["job_id"] == job_id)
+
+
+def test_ledger_lock_nests_in_the_holding_thread(tmp_path):
+    led = Ledger(tmp_path / "ledger.json")
+    lock = str((tmp_path / "ledger.json").resolve()) + ".lock"
+    with led.locked():
+        with led.locked():
+            led.reserve("t", "2026-12", 1.0, "job")          # a third level, through the decorated method
+            assert budget._HELD[lock][1] == 2
+        assert budget._HELD[lock][1] == 1
+    assert lock not in budget._HELD
+    assert _row(led, "job")["state"] == "reserved"
+
+
+def test_another_thread_cannot_settle_or_reserve_inside_a_held_ledger_lock(tmp_path):
+    """Known answer, failing case first: with the lock held in this thread, a second thread's settle and reserve on
+    the same ledger file must wait. (Before the fix the depth was counted per process, so the second thread went
+    straight through and the row was settled while the lock was still held.)"""
+    import threading
+    path = tmp_path / "ledger.json"
+    led = Ledger(path)
+    led.reserve("t", "2026-12", 1.0, "job")
+    done = {"settle": threading.Event(), "reserve": threading.Event()}
+    errors = []
+
+    def other(name, call):
+        try:
+            call(Ledger(path))
+        except Exception as e:      # noqa: BLE001 - reported below
+            errors.append((name, repr(e)))
+        finally:
+            done[name].set()
+
+    with led.locked():
+        threads = [threading.Thread(target=other, args=("settle", lambda l: l.settle("job", 0.25))),
+                   threading.Thread(target=other, args=("reserve", lambda l: l.reserve("t", "2026-12", 1.0, "job2")))]
+        for t in threads:
+            t.start()
+        assert not done["settle"].wait(0.6), "a second thread settled inside the held lock"
+        assert not done["reserve"].wait(0.2), "a second thread reserved inside the held lock"
+        rows = {e["job_id"]: e for e in led._load()}
+        assert rows["job"]["state"] == "reserved" and "job2" not in rows      # nothing changed under the lock
+    for t in threads:
+        t.join(10)
+    assert done["settle"].is_set() and done["reserve"].is_set() and not errors, errors
+    rows = {e["job_id"]: e for e in led._load()}
+    assert rows["job"]["state"] == "settled" and rows["job2"]["state"] == "reserved"   # passing case: after release
+
+
+def test_ledger_lock_is_released_when_the_body_raises(tmp_path):
+    import threading
+    path = tmp_path / "ledger.json"
+    led = Ledger(path)
+    lock = str(path.resolve()) + ".lock"
+    try:
+        with led.locked():
+            with led.locked():
+                raise RuntimeError("boom")
+    except RuntimeError:
+        pass
+    assert lock not in budget._HELD
+    ok = threading.Event()
+    t = threading.Thread(target=lambda: (Ledger(path).reserve("t", "2026-12", 1.0, "job"), ok.set()))
+    t.start(); t.join(10)
+    assert ok.is_set()
+
+
+def test_another_process_waits_for_the_ledger_lock(tmp_path):
+    import subprocess, sys, time
+    path = tmp_path / "ledger.json"
+    led = Ledger(path)
+    led.reserve("t", "2026-12", 1.0, "job")
+    code = ("import sys; from eav.budget import Ledger; Ledger(sys.argv[1]).settle('job', 0.25); print('settled')")
+    with led.locked():
+        p = subprocess.Popen([sys.executable, "-B", "-c", code, str(path)], stdout=subprocess.PIPE, text=True,
+                             cwd=str(Path(__file__).resolve().parents[1]))
+        time.sleep(1.0)
+        assert p.poll() is None, "another process settled inside the held lock"
+        assert _row(led, "job")["state"] == "reserved"
+    assert p.communicate(timeout=20)[0].strip() == "settled" and p.returncode == 0
+    assert _row(led, "job")["state"] == "settled"

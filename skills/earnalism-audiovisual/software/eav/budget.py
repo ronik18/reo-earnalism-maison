@@ -35,6 +35,7 @@ import math
 import os
 import re
 import tempfile
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -60,11 +61,14 @@ MODAL_STATUSES = ("ok", "failed", "hard_stopped", "restarted", "pending", "settl
 # counted; it is never a job again.
 # calibration: references/calibration/provenance.json "budget.ARCHIVED_SEP"
 ARCHIVED_SEP = "~archived-"
-_HELD = {}   # ledger lock depth per lock path in this process (Ledger.locked is re-entrant)
+# The ledger lock this process holds, per lock path: [owning thread's ident, depth]. Ledger.locked is re-entrant for
+# the thread that holds it and for no other: a second thread of the same process waits on the file lock like any
+# other process does (each acquisition opens the lock file anew, and flock is per open file).
+_HELD = {}
 
 
 def _locked(method):
-    """Run a Ledger read-modify-write under the ledger lock (re-entrant within one process)."""
+    """Run a Ledger read-modify-write under the ledger lock (re-entrant within the holding thread)."""
     import functools
 
     @functools.wraps(method)
@@ -394,19 +398,22 @@ class Ledger:
     @contextlib.contextmanager
     def locked(self):
         """An exclusive lock on the ledger for a read-modify-write: reserve, settle, the Modal marks and the bills all
-        take it (released when the process ends; re-entrant within one process)."""
+        take it (released when the process ends; re-entrant within the thread that holds it, and only there: another
+        thread of this process waits exactly as another process would)."""
         self.path.parent.mkdir(parents=True, exist_ok=True)
         lock = str(self.path.resolve()) + ".lock"
-        if _HELD.get(lock):
-            _HELD[lock] += 1
+        me = threading.get_ident()
+        held = _HELD.get(lock)
+        if held and held[0] == me:
+            held[1] += 1
             try:
                 yield
             finally:
-                _HELD[lock] -= 1
+                held[1] -= 1
             return
         with open(lock, "a") as f:
             fcntl.flock(f, fcntl.LOCK_EX)
-            _HELD[lock] = 1
+            _HELD[lock] = [me, 1]
             try:
                 yield
             finally:
