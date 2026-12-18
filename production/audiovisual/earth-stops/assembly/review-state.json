@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T20:28Z",
+ "as_of_utc": "2026-12-18T21:00Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -1013,6 +1013,22 @@
    "open_items": [
     "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed"
    ]
+  },
+  "64": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/evidence/review-shot64-final-20261218.md",
+   "builds": {
+    "592ac2881ff5539f921ce8572033569a5b7a1a382d2d1513c8af1192d9ae3324": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/review-shot64-final-20261218.md",
+     "note": "final build on MV-3 frames 224 to 419, independent review: SEND BACK for R64-01 Medium (the required sentence is complete at full strength for 1.0 s, under the lane's 1.5 s reading rule, during a six-row stretch over the five-row limit); R64-02 Low (halo touches the top and bottom frame rows at the opening); three more Lows. R04 movement on this moving footage: COMPARABLE. No temporal defect found in 196 frames; the batch join cannot be seen. Root's fix order is in decisions.jsonl."
+    }
+   },
+   "open_items": [
+    "sound, sync, pacing, real-time playback by a person, rights and the whole master were not assessed",
+    "R64-04: no time-lapse line on the film's last picture, on the person's viewing list with shots 37 and 61"
+   ]
   }
  },
  "pending_prove_defects": [
@@ -1061,7 +1077,6 @@
  "never_reviewed_shots": [
   5,
   7,
-  13,
-  64
+  13
  ]
 }
