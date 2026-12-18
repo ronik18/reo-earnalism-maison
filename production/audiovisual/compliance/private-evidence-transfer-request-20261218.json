@@ -1,0 +1,17 @@
+{
+ "schema": "eav.private-transfer-request/1",
+ "name": "compliance-r04-primary-evidence",
+ "sha256": "d48d0aba58decac5d3893768c08a758e1a00168c0d939f3ea2f6dca121e34c71",
+ "bytes": 92436480,
+ "members": 104,
+ "raw_policy_snapshots": 86,
+ "scientific_snapshots": 17,
+ "produced_R04_png": 1,
+ "method": "PUT",
+ "destination": "Existing private store only",
+ "contains_private_benchmark_images": false,
+ "contains_credentials": false,
+ "status": "READY_FOR_PRIVATE_HANDOFF",
+ "certificate": "transfer-recipient-evidence-20261218.crt",
+ "certificate_sha256": "05491d10a2a86727750230b8f50f78cef2e6ef1b94d81c9f59f7302be7ef81df"
+}
