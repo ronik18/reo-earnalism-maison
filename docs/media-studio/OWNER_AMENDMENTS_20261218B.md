@@ -498,3 +498,80 @@ and emotional delivery; rights and compliance evidence in parallel; one smallest
 dispositions on the two literary films, which stay Codex's to implement; and the operating model (delegation, the principal's
 reserve, one writer per file set, checkpoints before allowance limits). At the time of the message, priority 1 had been
 answered in pull request 136 comment 7850235321.
+
+
+## S. Thakurda V2, scene f01s008, shot 4: one additional bounded generation run of two candidates (owner, 18 December 2026, recorded at about 19:50 UTC)
+
+Asked in the session whether Codex may run one more bounded generation run of two candidates for shot 4 beyond the
+contract's three rounds, the owner answered (word for word):
+
+```
+Approved. I authorize exactly one additional bounded generation
+run of two candidates for Thakurda V2, scene f01s008, shot 4,
+as an explicit one-time exception to the exhausted iteration
+limit.
+
+Proceed with the two independently proposed cinematic treatments:
+
+1. The correctly anchored grey-haired neighbour addressing
+   Kailas Babu in a natural, expressive reaction close-up.
+
+2. Kailas Babu's emotionally authentic reaction, preserving
+   his established identity, seated posture, appearance and
+   narrative significance.
+
+Before generation, incorporate all six corrections from the
+latest independent paper-edit review, complete the free reuse
+and continuity checks, regenerate the applicable plan and
+obtain independent review and fresh approval hashes under
+existing delegated authority.
+
+Coordinate with Codex to execute the most cost-efficient
+qualified route within existing authorized budgets. Verify
+and reserve the worst-case expenditure through the canonical
+ledger before dispatch. Do not increase any spending ceiling.
+
+Preserve all frozen references, original narration, literary
+meaning, historical and cultural authenticity, timing,
+character identity, lighting, spatial continuity and
+cinematic quality requirements.
+
+Independently evaluate both candidates against the predefined
+rejection criteria in section 4 of the literary paper-edit
+review. Include the timed shot 3→4→5 continuity assessment,
+native-resolution inspection and emotional storytelling impact.
+
+If both qualify, select the superior cinematic treatment under
+the agreed criteria. If neither qualifies, retain HOLD,
+document the measured root causes and develop a materially
+different recovery strategy without another paid retry.
+
+This authorization does not constitute media acceptance,
+a permanent increase in generation allowances, a waiver of
+the frozen contract or permission to publish.
+
+Capture the validated findings and failure patterns for
+permanent reuse in the EAV skill.
+
+Continue Earth flagship and The Selfish Giant production
+concurrently without resource conflicts or unnecessary
+waiting. Do not interrupt active rendering or duplicate jobs.
+
+Proceed autonomously within these boundaries and report
+the evidence-backed outcome at the next meaningful milestone.
+```
+
+Root's note (not the owner's words). This is a one-time exception for exactly one run of exactly two candidates, for this
+shot only. It is not media acceptance, not a larger generation allowance, not a waiver of the frozen contract and not
+permission to publish. The contract file is not edited: the exception is recorded here, in `AGENTS.md` and in the title's
+decisions log by the workstream's writer. Order of work: the six corrections of
+`docs/media-studio/supervision/literary-paper-edit-review-20261218.md` go into the paper edit; the free reuse and
+continuity checks are done; the plan is regenerated, read by an independent reviewer and approved by root with fresh
+hashes; the worst-case cost is forecast and reserved in the one shared ledger before dispatch, on the standing route
+(Colab first, six attempts 3.5 minutes apart, then RunPod through its workflow), with no ceiling raised. Both candidates
+are then judged by an independent reviewer against section 4 of that review, with the timed 3-4-5 strip, inspection at
+native size and the emotional reading of the shot. If both qualify, the better one under the agreed criteria is chosen
+(the review's tie rule prefers the neighbour close-up because shot 8 already carries the principal's smile). If neither
+qualifies the scene stays on HOLD, the measured causes are written down and a materially different recovery is developed
+with no further paid attempt. Findings and failure patterns go into the skill's intelligence ledger with their true
+status. The Earth film and The Selfish Giant continue; no running render is interrupted and no job is duplicated.
