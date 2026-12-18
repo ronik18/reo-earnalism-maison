@@ -434,7 +434,7 @@ def main(argv):
     rc = 0
     t0 = time.time()
     R, T = retime_rows(a.timing)
-    total_s = T.master_s
+    total_s = round(T.master_s * 24) / 24                   # the timing file rounds master_s to 4 places (535.5833); the master is whole frames at 24 fps = 2000 samples each
     fxdb = a.fx_db
     music, fx, info = build_bed(R, T, plan, a.stems, a.sfx, total_s, a.bed_lufs, fxdb, a.end_card_tone)
     wall["build_bed_s"] = round(time.time() - t0, 1)

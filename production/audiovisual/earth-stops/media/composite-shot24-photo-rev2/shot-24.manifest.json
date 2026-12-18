@@ -1,0 +1,113 @@
+{
+ "shot": 24,
+ "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/clips-shot24-rev2/shot-24.mov",
+ "clip_sha256": "35f79779d08ae6430c69b6e24c2ed6e072d100e02dc413d278b6a7ab8f721e71",
+ "frames": 88,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "wall_seconds": 135.7,
+ "source": {
+  "path": "production/audiovisual/earth-stops/media/shot24-photo-proof/source-iss071e067117.jpg",
+  "sha256": "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd",
+  "size": [
+   8256,
+   5504
+  ]
+ },
+ "crop_boxes": {
+  "first": [
+   1568.0,
+   1524.0,
+   6688.0,
+   4404.0
+  ],
+  "last": [
+   1952.0,
+   1524.0,
+   7072.0,
+   4404.0
+  ]
+ },
+ "photo_ops": [
+  "crop",
+  "resample"
+ ],
+ "resample": "lanczos",
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots/shot-24.json",
+  "sha256": "52eb19d53e3263e6a95faa9cab34eed5b2b40792182f13242c45e12f3ee375da"
+ },
+ "timing": {
+  "path": "production/audiovisual/earth-stops/timing/timing-v5.json",
+  "sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
+ },
+ "cues": [
+  {
+   "action": "set",
+   "t": 0.1883,
+   "word_t": 0.1883
+  },
+  {
+   "action": "come",
+   "t": 1.4683,
+   "word_t": 1.4683
+  },
+  {
+   "action": "year",
+   "t": 3.0683,
+   "word_t": 3.0683
+  }
+ ],
+ "caption": "NASA photograph from the ISS, 8 May 2024 \u2014 an orbital sunset on today\u2019s rotating Earth.",
+ "credit_record": {
+  "id": "ISS071-E-067117",
+  "credits_and_description": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center"
+ },
+ "encoder": {
+  "name": "prores-hq",
+  "colour_atom": {
+   "colr": "nclx",
+   "range": "tv",
+   "changed": true
+  },
+  "colour_probe": {
+   "pix_fmt": "yuv422p10le",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "color_primaries": "bt709"
+  }
+ },
+ "code": {
+  "git_head": "8f5a9e8fb75e3b737c5b047e8b3fc76a6e388b9a",
+  "note": "files may be uncommitted: their sha256 is the revision",
+  "files": {
+   "docs/media-studio/render/composite/composite.py": "85d0281c973b6e2ae59e767fbf9e5f88e895626bb34b67f4bbc7e71a68dfae1f",
+   "docs/media-studio/render/composite/credits.py": "bc03a88c0970361c50234917ebe0ed2bb58f99104ad3bec0285d41dca9880601",
+   "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+   "docs/media-studio/render/composite/limbshots.py": "95fd121a49b4cb1e1eb63b43668bdfa46e051b4dc7a6903bc3de22bc0adc4dab",
+   "docs/media-studio/render/composite/measure.py": "f8f24e17989e1704b88726bd251e51d99488ce66fd25ed3f86c83d1a18b291d2",
+   "docs/media-studio/render/composite/photo.py": "034eff6ea6f11337d9d00871ccd6ecdc42b025587e7fd1e0553f426f666cfff5",
+   "docs/media-studio/render/composite/photo_measure.py": "51038e753337d31f7a2b0aaed6e4074076f7a698b21b9b17cfb214ea34ccfb63",
+   "docs/media-studio/render/composite/rules.py": "6f99266b3707fe06d0190b66a090576a52efb95bff6fc65a59185df7699864e8",
+   "docs/media-studio/render/vector/pictures.py": "a739afa33dcc0ccc4d145cb170b57eacad8b4abcf4c44004aa1728dacc35c902",
+   "docs/media-studio/render/vector/finish.py": "45b349477a66f4f519eb36f6a5f70643b3a6df5a7b352fa6d6485cf65bca2f8b",
+   "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+   "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+   "docs/media-studio/render/vector/grounds.py": "dbe22a4babc6a7e3d55cf704eb1d52e5cae7bb4d69aef9f85c35c28fd367b729"
+  }
+ },
+ "frame_records": {
+  "count": 88,
+  "all_equal_away_from_overlays": true,
+  "differing_pixels_total": 0,
+  "words_on_screen": 26,
+  "rows": {
+   "baselines": 5,
+   "convention": 5
+  }
+ }
+}

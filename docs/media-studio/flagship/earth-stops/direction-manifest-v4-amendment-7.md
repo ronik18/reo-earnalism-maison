@@ -1,6 +1,6 @@
 # Shot plan v4, amendment 7: the sunrise plate PL-7, the photograph of shot 24, and shots 23, 24, 56 (root, 18 December 2026)
 
-Status: DRAFT by root, revision 5 of 18 December 2026, 08:07 UTC (the contents of shot 24's inset after the finished-shot review; section 'Revision 5'). Earlier: revision 4 of 18 December 2026, 07:39 UTC (cue times from timing v5, the credit condition of item 4, the rendered-plate count; section 'Revision 4'). Earlier: revision 3 of 18 December 2026, 07:33 UTC (revision 2: 07:25 UTC; revision 1: 02:46 UTC). Revision 3 adds the corner tag of shot 24 (item 2). Revision 2 replaces the rendered
+Status: DRAFT by root, revision 6 of 18 December 2026, 08:41 UTC (three small changes to shot 24 after the re-review of revision 2 passed; section 'Revision 6'). Earlier: revision 5 of 18 December 2026, 08:07 UTC (the contents of shot 24's inset after the finished-shot review; section 'Revision 5'). Earlier: revision 4 of 18 December 2026, 07:39 UTC (cue times from timing v5, the credit condition of item 4, the rendered-plate count; section 'Revision 4'). Earlier: revision 3 of 18 December 2026, 07:33 UTC (revision 2: 07:25 UTC; revision 1: 02:46 UTC). Revision 3 adds the corner tag of shot 24 (item 2). Revision 2 replaces the rendered
 twilight plate PL-8 by a NASA photograph on the owner's approval (section 'Revision 2' below; each changed item is
 marked). Not adopted: it is adopted only after the finished shots 23, 24 and 56 have been judged by the independent
 reviewer. Plan v4 (`direction-manifest-v4.md`) and amendments 1 to 6 are otherwise unchanged. No
@@ -145,3 +145,30 @@ orbital sunset photograph as evidence of the hypothetical stopped Earth."), so t
 The revised shot is reviewed again by the independent reviewer, and by readers who have not seen the plan, shown only
 the frames and the words heard, who are asked what the picture shows. A person's watch with sound is still owed and is
 part of the owner's consolidated review; no reader here can hear.
+
+## Revision 6 (18 December 2026): shot 24 after the re-review of revision 2
+
+The same independent reviewer re-reviewed the rebuilt shot (clip sha256 `35f79779…1e71`;
+`render/composite/evidence/shot24-finished-review2-20261218.md`; record
+`render/evidence/attr-record-R-ref-R03-shot24-rev2-20261218.json`): R-ref-R03 COMPARABLE on all seven attributes, every
+on-screen clause of R-E7 PASS, the photograph region equal on all 88 lossless frames, finding S24-01 closed on screen
+evidence. Three readers who had seen no plan, shown only frames and the heard words, all read the photograph as
+today's Earth (`render/composite/evidence/shot24-rev2-blind-readings-20261218.md`). Both reviews found the text-free
+band glyph unreadable (a grey rectangle), and the reviewer found the 'schematic' heading dimmer than the label under it.
+Revision 3 of the shot therefore changes only this, inside the frozen contract's words:
+
+- The latitude bands are drawn on a small globe disc with no text (the diagram lane's `lat_globe`, tilted so the
+  north cap shows as a hatched ellipse, the equator dashed), in place of the flat rectangle. The contract's item for
+  shot 24 asks that the inset hold the latitude bands; the globe does.
+- The heading 'schematic: a stopped Earth' is drawn at least as bright as 'sets in the east'.
+- 'sets in the east' is whole from the first frame.
+- The photograph, its window and drift, the owner's caption, the 'Today' tag, the year clock and its cues are unchanged.
+- The word 'schematic' under the labelled latitude inset on shot 26 follows amendment 1 rule 2 (a drawn explanation of
+  the hypothetical is marked as a drawing).
+
+Still open for this shot: the watch with sound that R-E7 asks of a person (the reviewer and the readers cannot hear);
+the cut 23 to 24 (shot 23 is in build); regions other than the US in the rights row. The cut 24 to 25 was judged not
+seen as a defect at a hard cut; its cause (the diagram clip carries no colour range tag, so its black level is a
+decoder's guess) is fixed in the assembly, which declares every input's range and tags the master, never by grading
+the photograph.
+
