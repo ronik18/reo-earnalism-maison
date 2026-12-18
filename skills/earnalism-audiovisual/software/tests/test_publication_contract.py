@@ -84,8 +84,10 @@ def build(root=None, repo=None):
     reader = DiskReader(root, repo)
     evidence = reader.put('fixture-evidence.txt', b'EXPLICIT SYNTHETIC TEST EVIDENCE; NO REAL REVIEW OR LICENCE')
     def decision(**extra):
-        return dict(status='PASS', by='fixture-independent-reviewer', at=AT,
-                    evidence=[dict(evidence)], open=[], **extra)
+        value=dict(status='PASS', by='fixture-independent-reviewer', kind='person', at=AT,
+                   evidence=[dict(evidence)], open=[])
+        value.update(extra)
+        return value
     def scope():
         return {'id':'fixture-scope','basis':'assessment_coverage','scope': 'WORLDWIDE', 'platforms': ['youtube'], 'territories': [], 'review': decision()}
     package = {r: reader.put('fixture/' + r, ('SYNTHETIC role ' + r).encode()) for r in pc.ROLES}
@@ -201,7 +203,12 @@ def build(root=None, repo=None):
     disclosure = {'schema':'eav.disclosure/1','synthetic_voice':True,'synthetic_music_or_sound':False,
                   'synthetic_or_altered_picture':'Explicit synthetic fixture','platform_label':{'required':True},
                   'description_credits':[],'on_screen_credits':[]}
-    state = dict(reader=reader, pub=pub, metadata=metadata, inventory=inventory, assets=assets, script=script, film=film, decision=decision, monitor=monitor, audio_provenance=audio_provenance, disclosure=disclosure)
+    narration={'schema':rg.NARRATION_SCHEMA,'script':dict(script_ref),
+        'recognisers':['fixture-asr-one','fixture-asr-two'],'differences_heard_by_both':0,
+        'generator':{'kind':'model','provider':'fixture-provider','model':'fixture-model'},
+        'takes':[dict(id='fixture-take',path=package['audio']['path'],sha256=package['audio']['sha256'])],
+        'hearing':decision(kind='listener')}
+    state = dict(reader=reader, pub=pub, metadata=metadata, inventory=inventory, assets=assets, script=script, film=film, decision=decision, monitor=monitor, audio_provenance=audio_provenance, disclosure=disclosure,narration=narration)
     add_source_asset(state, script_ref, 'script-source', 'script')
     refresh(state)
     return state
@@ -222,6 +229,7 @@ def refresh(s):
     p['audio_provenance'] = r.put('rights/audio-extraction.json', s['audio_provenance'])
     r.put('rights/disclosure.json', s['disclosure'])
     r.put('rights/publication-contract.json', p)
+    if 'narration' in s:r.put('voice/narration-verification.json',s['narration'])
 
 
 def result(s):
@@ -529,6 +537,7 @@ def install_contract(title, metadata, channel_id, *, film_path=None):
         'description_credits':[], 'on_screen_credits':[]}
     take = state['pub']['package']['audio']
     state['narration'] = {'schema':rg.NARRATION_SCHEMA, 'script':deepcopy(state['script']['script']),
+        'generator':{'kind':'model','provider':'fixture-provider','model':'fixture-model'},
         'recognisers':['fixture-asr-one','fixture-asr-two'], 'differences_heard_by_both':0,
         'takes':[dict(id='fixture-take',path=take['path'],sha256=take['sha256'])],
         'hearing':dict(state['decision'](),kind='listener')}
@@ -964,6 +973,7 @@ class FullPublicationIntegrationTests(unittest.TestCase):
         for row in state['assets']['assets']:
             row.update(ai_generated=False,origin='human_authored')
             row.pop('generation',None);row.pop('generation_record',None)
+        state['narration']['generator']={'kind':'human','performer':'EXPLICIT SYNTHETIC human reader'}
         state['disclosure'].update(synthetic_voice=False,synthetic_music_or_sound=False)
         dest=state['metadata']['destinations'][0]
         dest['checks']['ai_disclosure'].update(uses_ai=False,required=False,selected=True)
@@ -1119,9 +1129,10 @@ class NarrationAssemblyTests(unittest.TestCase):
                     master['creation']=dict(tool=tool['path'],tool_version=tool['sha256'],at=AT,upstream_dependencies=[source['id']],
                         receipt=r.put('fixture/unrelated-creation.json',dict(schema='synthetic.unrelated-processing/1')),
                         verification=s['decision'](asset_sha256=master['sha256'],tool_version=tool['sha256'],upstream_sha256={source['id']:source['sha256']}))
+                    s['narration']['generator']={'kind':'script_synthesised','tool':tool['path'],'tool_version':tool['sha256']}
                 self._assert_script_decision('PASS')
                 master.update(origin='human_authored',ai_generated=False)
-                self._assert_script_decision('FAIL','voice.licence','known AI voice upstream')
+                self._assert_script_decision('FAIL','voice.licence','known model narration' if route=='provider' else 'known AI voice upstream')
 
     def test_kind_relabel_and_transitive_bridge_cannot_drop_known_ai_voice_ancestry(self):
         for route in ('kind_relabel','bridge'):
@@ -1175,8 +1186,135 @@ class NarrationAssemblyTests(unittest.TestCase):
         parent['creation']['verification']['upstream_sha256'][row['id']]=row['sha256']
         self.assertNotIn('generation',row)
         self._assert_script_decision('PASS')
+        independent_by=row['creation']['verification']['by']
+        row['creation']['verification']['by']=s['pub']['producer']
+        self._assert_script_decision('HOLD','sound.licence','independent reviewer distinct from producer')
+        row['creation']['verification']['by']=independent_by
         row['creation'].pop('receipt')
         self._assert_script_decision('HOLD','sound.licence','actual creation receipt')
+
+
+class CR4PublicationTests(unittest.TestCase):
+    setUp=FullPublicationIntegrationTests.setUp
+    _assert_script_decision=FullPublicationIntegrationTests._assert_script_decision
+
+    def fresh_join(self):
+        self.contract=install_contract(self.title,self.meta,'channel_01')
+        return install_narration_assembly(self.contract)
+
+    def generic_join(self,b):
+        s=self.contract;c=b['master']['creation']
+        s['narration'].pop('master_assembly',None);c.pop('narration',None)
+        c['receipt']=s['reader'].put('fixture/generic-join.json',{'schema':'synthetic.generic-creation/1'})
+
+    def remove_take_rows(self,b,removed):
+        s=self.contract
+        s['assets']['assets']=[row for row in s['assets']['assets'] if row['id'] not in removed]
+        s['inventory']['assets']=[item for item in s['inventory']['assets'] if item['id'] not in removed]
+        deps=[x for x in b['master']['dependencies'] if x not in removed]
+        b['master']['dependencies']=deps
+        next(x for x in s['inventory']['assets'] if x['id']==b['master']['id'])['dependencies']=deps[:]
+        c=b['master']['creation'];c['upstream_dependencies']=deps[:]
+        c['verification']['upstream_sha256']={key:next(row['sha256'] for row in s['assets']['assets'] if row['id']==key) for key in deps}
+
+    def test_n01_n02_n03b_n05b_cannot_drop_the_heard_take_chain(self):
+        for probe in ('N01','N02','N03b','N05b'):
+            with self.subTest(probe=probe):
+                b=self.fresh_join();s=self.contract;self.generic_join(b)
+                if probe=='N02':self.remove_take_rows(b,{b['sources'][-1]['id']})
+                elif probe=='N03b':
+                    self.remove_take_rows(b,{row['id'] for row in b['sources']})
+                    s['metadata']['destinations'][0]['checks']['ai_disclosure']['uses_ai']=False
+                elif probe=='N05b':
+                    for row in s['assets']['assets']:
+                        row.update(origin='human_authored',ai_generated=False)
+                        row.pop('generation',None);row.pop('generation_record',None)
+                    s['disclosure']['synthetic_voice']=False
+                    s['metadata']['destinations'][0]['checks']['ai_disclosure']['uses_ai']=False
+                self._assert_script_decision('FAIL' if probe in ('N03b','N05b') else 'HOLD')
+
+    def test_heard_take_must_be_voice_in_actual_audio_closure_with_typed_generator(self):
+        for probe in ('missing_generator','wrong_kind','outside_audio','single_take_distinct_from_final'):
+            with self.subTest(probe=probe):
+                b=self.fresh_join();s=self.contract
+                if probe=='missing_generator':s['narration'].pop('generator')
+                elif probe=='wrong_kind':b['sources'][0]['kind']='data'
+                elif probe=='outside_audio':
+                    self.generic_join(b);self.remove_take_rows(b,{b['sources'][0]['id']})
+                    # Restore a fully licensed used voice row, connected only to video.
+                    row=b['sources'][0];s['assets']['assets'].append(row)
+                    ref=dict(path=s['narration']['takes'][0]['path'],sha256=row['sha256'])
+                    s['inventory']['assets'].append(dict(id=row['id'],file=ref,dependencies=[]))
+                    video=next(x for x in s['assets']['assets'] if x['id']=='video-asset')
+                    video['dependencies']=video['dependencies']+[row['id']]
+                    next(x for x in s['inventory']['assets'] if x['id']=='video-asset')['dependencies']=video['dependencies'][:]
+                    video['creation']['upstream_dependencies']=video['dependencies'][:]
+                    video['creation']['verification']['upstream_sha256'][row['id']]=row['sha256']
+                else:
+                    self.generic_join(b);s['narration']['takes']=s['narration']['takes'][:1]
+                if 'narration' in b['master']['creation']:
+                    repin_narration_assembly(s,b)
+                self._assert_script_decision('HOLD','voice.licence')
+
+    def test_all_rights_reviews_and_all_creation_reviews_require_independence(self):
+        for name in ('commercial_authorization','public_domain_status','third_party_risk','exclusive_claims'):
+            with self.subTest(review=name):
+                self.contract=install_contract(self.title,self.meta,'channel_01')
+                row=next(x for x in self.contract['assets']['assets'] if x['id']=='audio-asset')
+                row['rights_reviews'][name]['by']='  '+self.contract['pub']['producer'].upper()+'  '
+                self._assert_script_decision('HOLD','voice.licence','independent reviewer distinct from producer')
+        for ident,gate in (('video-asset','assets.rights'),('audio-asset','voice.licence')):
+            with self.subTest(creation=ident):
+                b=self.fresh_join()
+                row=next(x for x in self.contract['assets']['assets'] if x['id']==ident)
+                row['creation']['verification']['by']=self.contract['pub']['producer']
+                self._assert_script_decision('HOLD',gate,'independent reviewer distinct from producer')
+
+    def test_missing_producer_or_untyped_rights_reviewer_cannot_establish_independence(self):
+        self.contract['pub'].pop('producer')
+        self._assert_script_decision('HOLD','voice.licence','independent reviewer distinct from producer')
+        self.contract=install_contract(self.title,self.meta,'channel_01')
+        row=next(x for x in self.contract['assets']['assets'] if x['id']=='audio-asset')
+        row['rights_reviews']['commercial_authorization'].pop('kind')
+        self._assert_script_decision('HOLD','voice.licence','reviewer type unvalidated')
+
+    def test_legacy_single_model_output_and_explicit_human_recording_still_pass(self):
+        self._assert_script_decision('PASS')
+        s=self.contract
+        for row in s['assets']['assets']:
+            row.update(ai_generated=False,origin='human_authored')
+            row.pop('generation',None);row.pop('generation_record',None)
+        s['narration']['generator']={'kind':'human','performer':'EXPLICIT SYNTHETIC human performer'}
+        s['disclosure'].update(synthetic_voice=False,synthetic_music_or_sound=False)
+        s['metadata']['destinations'][0]['checks']['ai_disclosure']['uses_ai']=False
+        self._assert_script_decision('PASS')
+
+    def test_m04_producer_signed_music_basis_refuses_both_verifiers_and_export(self):
+        from tests.test_release_origin import ReviewedMusicRealGateTests
+        from eav import social
+        case=ReviewedMusicRealGateTests('test_reviewed_basis_and_legacy_explicit_clause_both_pass_real_eleven_gates')
+        case.setUp()
+        class Frozen(datetime):
+            @classmethod
+            def now(cls,tz=None):return cls.fromtimestamp(NOW.timestamp(),tz or timezone.utc)
+        try:
+            for status in ('PASS','HOLD'):
+                if status=='HOLD':
+                    for name in ('commercial_authorization','third_party_risk','exclusive_claims'):
+                        case.music_row['rights_reviews'][name]['by']=case.fixture['pub']['producer']
+                case.fixture.save()
+                doc=case.decide();self.assertEqual([g['id'] for g in doc['gates']],list(rg.GATES))
+                self.assertEqual(doc['verdict'],status,[g for g in doc['gates'] if g['status']!='PASS'])
+                path=rg.decision_path(case.root,case.sha)
+                self.assertEqual(rg.verify_decision(path,case.film,repo_root=case.root,now=NOW)['ok'],status=='PASS')
+                self.assertEqual(rg.verify_publication(path,case.film,case.meta,channel_id=case.channel,platform='youtube',repo_root=case.root,now=NOW)['ok'],status=='PASS')
+                with patch.object(rg,'datetime',Frozen):
+                    if status=='PASS':
+                        self.assertEqual(social.manual_export(case.root,case.film,decision_path=path,metadata=case.meta,account_id=case.channel,platform='youtube')['status'],'READY_FOR_OWNER_RELEASE')
+                    else:
+                        self.assertEqual(next(g for g in doc['gates'] if g['id']=='music.licence')['status'],'HOLD')
+                        with self.assertRaises(rg.Refused):social.manual_export(case.root,case.film,decision_path=path,metadata=case.meta,account_id=case.channel,platform='youtube')
+        finally:case.doCleanups()
 
 
 if __name__ == '__main__':

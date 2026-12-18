@@ -23,14 +23,17 @@ Input rights/publication-contract.json (eav.publication-contract/1) references:
 - assets_record/script_clearance: hash-bound existing rights/assets.json and
   rights/script-clearance.json, which remain the authoritative licensing records.
   Rights approvals bind current asset/licence/scope hashes; licence_evidence records
-  URL, issuer, fetched_at, full_text_verified and version. Generated material binds
+  URL, issuer, fetched_at, full_text_verified and version. All named rights and all creation verifications are independent of the producer.
+  Generated material binds
   effective terms and actual provider/model/version/plan/date/entitlement. Derived
   non-AI material needs tool/version/upstream creation provenance too. Joined model
   narration uses script_synthesised + creation (generation omitted): receipt pins the
   existing narration-master record; narration refs pin selection/timing/verification.
   Creation verification.narration_sha256 hashes those refs plus assembly=receipt.
-  Fixed voice/narration-verification.json additionally pins master_assembly for this
-  adapter; its output is matched to inventory bytes regardless of kind labels.
+  Every heard take in fixed voice/narration-verification.json has typed generator
+  provenance and exactly one used voice row in the audio-role closure. More than
+  one take, or a final audio artifact distinct from the sole take, requires its
+  hash-bound master_assembly; its output is matched regardless of kind labels.
   This bounded adapter activates on that binding, creation.narration or an Earth
   narration-master receipt. AI voice ancestry is transitive; generic descendants
   retain their truthful generation/creation routes without Earth-specific schemas.
@@ -146,6 +149,7 @@ class _Check:
         self.human_only = False
         self.required_sources = set()
         self.required_ai_sources = set()
+        self.required_ai_voice_sources = set()
         self.cleared_script_sha = None
         self.narration_master_ref = None
         self.narration_master_sha = None
@@ -279,27 +283,27 @@ class _Check:
     def regions(value):
         return isinstance(value, list) and bool(value) and all(isinstance(x, str) and REGION.fullmatch(x) for x in value) and len(value) == len(set(value))
 
-    def independent(self, obj, producer, label, na=False):
-        good = self.decision("prove.verdict", obj, label, na=na)
-        if not isinstance(obj, dict) or not _text(obj.get("by")) or obj.get("by", "").strip().casefold() == str(producer).strip().casefold():
-            self.add("prove.verdict", label + ": independent reviewer distinct from producer required")
+    def independent(self, obj, producer, label, na=False, *, gid="prove.verdict"):
+        good = self.decision(gid, obj, label, na=na)
+        if not _text(producer) or not isinstance(obj, dict) or not _text(obj.get("by")) or obj.get("by", "").strip().casefold() == str(producer).strip().casefold():
+            self.add(gid, label + ": independent reviewer distinct from producer required")
             return False
         if obj.get("kind") == "person":
             return good
         if obj.get("kind") != "multimodal_model" or self.human_only:
-            self.add("prove.verdict", label + ": reviewer type unvalidated or existing contract requires a person")
+            self.add(gid, label + ": reviewer type unvalidated or existing contract requires a person")
             return False
-        cap = self.doc("prove.verdict", obj.get("capability"), "eav.reviewer-capability/1", label + " capability")
-        self.decision("prove.verdict", cap.get("validation"), label + " capability validation")
+        cap = self.doc(gid, obj.get("capability"), "eav.reviewer-capability/1", label + " capability")
+        self.decision(gid, cap.get("validation"), label + " capability validation")
         required = {"video", "audio", "image", "text"}
         modes = cap.get("modalities")
         if cap.get("reviewer_id") != obj["by"] or not isinstance(modes, list) or not required.issubset(modes):
-            self.add("prove.verdict", label + ": capability lacks actual full AV/image/text inputs")
+            self.add(gid, label + ": capability lacks actual full AV/image/text inputs")
         for key in ("provider", "model", "version"):
             if not _text(obj.get(key)) or obj[key] != cap.get(key) or obj[key].casefold() in ("unknown", "latest", "main"):
-                self.add("prove.verdict", label + ": model identity/version not capability-bound")
+                self.add(gid, label + ": model identity/version not capability-bound")
         if cap.get("full_video_input") is not True or cap.get("full_audio_input") is not True:
-            self.add("prove.verdict", label + ": capability supports only sampled or incomplete AV")
+            self.add(gid, label + ": capability supports only sampled or incomplete AV")
         # Reuse the integration owner's existing capability policy; a title-local
         # self-declared model capability is never enough to accept the final film.
         policy, error = self.reader.json("@repo/skills/earnalism-audiovisual/references/provider-spend-policy.json", "eav.provider-spend-policy/1")
@@ -307,19 +311,19 @@ class _Check:
         entry = ((rv or {}).get("models") or {}).get(obj.get("model")) if isinstance(rv, dict) else None
         if (error or not isinstance(rv, dict) or (rv.get("capability_gate") or {}).get("enforced") is not True
                 or not isinstance(entry, dict) or entry.get("ledger_model_version") != obj.get("version")):
-            self.add("prove.verdict", label + ": model/version absent from canonical capability policy")
+            self.add(gid, label + ": model/version absent from canonical capability policy")
         else:
             approved = entry.get("capability")
             for mode in sorted(required):
                 control = approved.get(mode) if isinstance(approved, dict) else None
                 if (not isinstance(control, dict) or control.get("status") != "validated"
                         or not control.get("relied_on_for") or not _text(control.get("record"))):
-                    self.add("prove.verdict", label + ": canonical known-answer capability missing for " + mode)
+                    self.add(gid, label + ": canonical known-answer capability missing for " + mode)
                     continue
                 ref = {"path": "@repo/" + control["record"], "sha256": control.get("record_sha256")}
-                body = self.bytes("prove.verdict", ref, label + " canonical " + mode + " controls")
+                body = self.bytes(gid, ref, label + " canonical " + mode + " controls")
                 if not isinstance(body, bytes) or str(obj.get("model")).encode() not in body:
-                    self.add("prove.verdict", label + ": canonical control evidence does not bind the reviewed model")
+                    self.add(gid, label + ": canonical control evidence does not bind the reviewed model")
         return good
 
     def run(self):
@@ -446,6 +450,8 @@ class _Check:
         self.evidence("disclosure.attribution", "rights/disclosure.json")
         if disclosure_error:
             self.add("disclosure.attribution", "actual synthetic disclosure record missing or malformed")
+        if self.required_ai_voice_sources and (disclosure or {}).get("synthetic_voice") is not True:
+            self.add("disclosure.attribution", "known model narration contradicts synthetic_voice disclosure", "FAIL")
         synthetic = self.ai_present or any((disclosure or {}).get(field) is True for field in ("synthetic_voice", "synthetic_music_or_sound"))
         for d in meta.get("destinations", []) if isinstance(meta.get("destinations"), list) else []:
             check = ((d.get("checks") or {}).get("ai_disclosure") or {}) if isinstance(d, dict) else {}
@@ -1025,6 +1031,79 @@ class _Check:
         if len(asset_ids) != len(dependencies) or set(asset_ids) != set(dependencies):
             self.add(gid, label + ": exact selected take dependency set differs")
 
+    def heard_takes(self, bom, indexed, used, hashes):
+        """Every heard input must be a typed, licensed voice in the actual audio graph."""
+        gid = "voice.licence"
+        narration, _ = self.reader.json("voice/narration-verification.json", "eav.narration-verification/1")
+        takes = narration.get("takes") if isinstance(narration, dict) else None
+        if not isinstance(takes, list) or not takes:
+            self.add(gid, "heard narration takes missing or malformed")
+            return {}, False
+        items = {x.get("id"): x for x in used if isinstance(x, dict) and _text(x.get("id"))}
+        roots = (bom.get("role_assets") or {}).get("audio") if isinstance(bom.get("role_assets"), dict) else None
+        closure = set(x for x in roots if isinstance(x, str)) if isinstance(roots, list) else set()
+        for _ in range(len(items)):
+            more = {dep for key in closure for dep in items.get(key, {}).get("dependencies", [])
+                    if isinstance(dep, str)}
+            if more <= closure:
+                break
+            closure.update(more)
+        seen_ids, seen_hashes, valid_hashes = set(), set(), set()
+        for take in takes:
+            if not isinstance(take, dict) or not _text(take.get("id")):
+                self.add(gid, "heard narration take lacks a typed id")
+                continue
+            digest = self.ref(gid, take, "heard take " + take["id"])
+            if take["id"] in seen_ids or digest in seen_hashes:
+                self.add(gid, "heard narration take ids/bytes are duplicated")
+            seen_ids.add(take["id"])
+            if digest:
+                seen_hashes.add(digest)
+                valid_hashes.add(digest)
+            generator = take.get("generator", narration.get("generator"))
+            mode = generator.get("kind", "model" if generator.get("provider") or generator.get("model") else None) if isinstance(generator, dict) else None
+            if mode == "model":
+                if digest:
+                    self.required_ai_voice_sources.add(digest)
+                self.ai_present = True
+                if not all(_text(generator.get(key)) for key in ("provider", "model")):
+                    self.add(gid, take["id"] + ": typed model generator provider/model missing")
+            elif mode == "human":
+                if not _text(generator.get("performer")):
+                    self.add(gid, take["id"] + ": human recording performer missing")
+            elif mode == "script_synthesised":
+                if not all(_text(generator.get(key)) for key in ("tool", "tool_version")):
+                    self.add(gid, take["id"] + ": deterministic voice generator tool/version missing")
+            else:
+                self.add(gid, take["id"] + ": narration generator provenance missing or untyped")
+            matches = [key for key, item in items.items() if isinstance(item.get("file"), dict)
+                       and item["file"].get("path") == take.get("path") and item["file"].get("sha256") == digest
+                       and indexed.get(key, {}).get("sha256") == digest]
+            if not digest or len(matches) != 1 or matches[0] not in closure or indexed.get(matches[0], {}).get("kind") != "voice":
+                self.add(gid, take["id"] + ": heard take needs exactly one used voice row inside audio-role dependencies")
+                continue
+            row = indexed[matches[0]]
+            if mode == "model":
+                if row.get("ai_generated") is False or row.get("origin") in ("human_authored", "public_domain"):
+                    self.add(gid, take["id"] + ": known model narration falsely labelled human/non-AI", "FAIL")
+                elif row.get("ai_generated") is not True or row.get("origin") not in ("ai_generated", "ai_assisted"):
+                    self.add(gid, take["id"] + ": model narration requires typed AI origin")
+                gen = row.get("generation")
+                if not isinstance(gen, dict) or any(gen.get(key) != generator.get(key) for key in ("provider", "model")):
+                    self.add(gid, take["id"] + ": heard generator differs from concrete take generation")
+            elif mode == "human" and (row.get("ai_generated") is not False or row.get("origin") not in ("human_authored", "third_party_licensed", "public_domain")):
+                self.add(gid, take["id"] + ": human narration generator contradicts asset provenance", "FAIL")
+            elif mode == "script_synthesised":
+                creation = row.get("creation")
+                if row.get("ai_generated") is not False or row.get("origin") != "script_synthesised":
+                    self.add(gid, take["id"] + ": deterministic narration generator contradicts asset provenance", "FAIL")
+                elif not isinstance(creation, dict) or any(creation.get(key) != generator.get(key) for key in ("tool", "tool_version")):
+                    self.add(gid, take["id"] + ": deterministic narration generator differs from creation")
+        needs_master = len(takes) > 1 or hashes.get("audio") not in valid_hashes
+        if needs_master and not isinstance(narration.get("master_assembly"), dict):
+            self.add(gid, "multiple or assembled narration takes require fixed master_assembly")
+        return narration, needs_master
+
     def inventory(self, bom, ledger, hashes, package_sha, producer, distribution):
         if bom.get("film_sha256") != self.film_sha or package_sha is None or bom.get("package_sha256") != package_sha:
             self.add("assets.rights", "inventory does not bind this master/package")
@@ -1047,12 +1126,13 @@ class _Check:
                 self.add("assets.rights", row["id"] + ": unknown asset kind or concrete use locations absent")
         # Follow known AI voice ancestry across kind labels and deterministic bridges.
         # This is provenance taint, not a requirement to use the Earth adapter.
-        narration, _ = self.reader.json("voice/narration-verification.json", "eav.narration-verification/1")
+        narration, needs_narration_master = self.heard_takes(bom, indexed, used, hashes)
         verified_take_hashes = {take.get("sha256") for take in narration.get("takes", [])
                                if isinstance(take, dict) and isinstance(take.get("sha256"), str)} if isinstance(narration, dict) and isinstance(narration.get("takes"), list) else set()
         voice_sources = {key for key, row in indexed.items()
                          if (row.get("kind") == "voice" or isinstance(row.get("sha256"), str) and row["sha256"] in verified_take_hashes)
-                         and (row.get("ai_generated") is True or row.get("origin") in ("ai_generated", "ai_assisted"))}
+                         and (row.get("ai_generated") is True or row.get("origin") in ("ai_generated", "ai_assisted")
+                              or row.get("sha256") in self.required_ai_voice_sources)}
         voice_ancestry = set(voice_sources)
         for _ in range(len(indexed)):
             more = {key for key, row in indexed.items() if isinstance(row.get("dependencies"), list)
@@ -1069,6 +1149,8 @@ class _Check:
                 self.narration_master_sha = digest
             else:
                 self.add("narration.verification", "fixed narration master output hash missing")
+        if needs_narration_master and self.narration_master_sha is None:
+            self.add("voice.licence", "required fixed narration master_assembly is missing or invalid")
         ids, dependencies = set(), {}
         for item in used:
             if not isinstance(item, dict) or not _text(item.get("id")) or item["id"] in ids:
@@ -1102,7 +1184,7 @@ class _Check:
             reviews = row.get("rights_reviews") if isinstance(row.get("rights_reviews"), dict) else {}
             for name in ("commercial_authorization", "public_domain_status", "third_party_risk", "exclusive_claims"):
                 decision = reviews.get(name)
-                self.decision(gid, decision, ident + " " + name, na=name == "public_domain_status")
+                self.independent(decision, producer, ident + " " + name, na=name == "public_domain_status", gid=gid)
                 scope = row.get("rights_scope")
                 scope_sha = _hash({k: v for k, v in scope.items() if k != "review"}) if isinstance(scope, dict) else None
                 licence = row.get("licence_evidence")
@@ -1150,7 +1232,7 @@ class _Check:
                     self.date(gid, creation.get("at"), ident + " creation")
                     self.ref(gid, creation.get("receipt"), ident + " actual creation receipt")
                     verification = creation.get("verification")
-                    self.decision(gid, verification, ident + " creation verification")
+                    self.independent(verification, producer, ident + " creation verification", gid=gid)
                     expected = {key:indexed.get(key, {}).get("sha256") for key in ds}
                     if not isinstance(verification, dict) or verification.get("asset_sha256") != actual or verification.get("upstream_sha256") != expected or verification.get("tool_version") != creation.get("tool_version"):
                         self.add(gid, ident + ": creation approval not bound to output/tool/upstream bytes")
@@ -1160,6 +1242,11 @@ class _Check:
             if type(ai) is not bool:
                 self.add(gid, ident + ": AI provenance not typed")
             self.ai_present = self.ai_present or ai is True
+            if actual in self.required_ai_voice_sources:
+                if ai is False or origin in ("human_authored", "public_domain"):
+                    self.add("voice.licence", ident + ": known model narration falsely labelled human/non-AI", "FAIL")
+                elif ai is not True or origin not in ("ai_generated", "ai_assisted"):
+                    self.add("voice.licence", ident + ": known model narration requires typed AI origin")
             if actual in self.required_ai_sources:
                 if ai is False or origin in ("human_authored", "public_domain"):
                     self.add(gid, ident + ": known AI script source is falsely labelled non-AI/human or public domain", "FAIL")
