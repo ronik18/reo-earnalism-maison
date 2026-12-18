@@ -603,6 +603,78 @@ class PublicationContractTests(unittest.TestCase):
         self.assertTrue(any('canonical capability policy' in x for x in got['open']))
 
 
+class EndCardCreditTests(unittest.TestCase):
+    """Synthetic final-package evidence only; no actual viewing or legal clearance."""
+    def state(self, placement='end_card'):
+        state = build()
+        asset = next(a for a in state['assets']['assets'] if a['id'] == 'video-asset')
+        required = {'text': 'Synthetic end card source credit', 'placement': placement}
+        asset['required_credits'] = [required]
+        observation = {'text': required['text'], 'asset_sha256': asset['sha256'],
+                       'film_sha256': state['film'], 'used_in': deepcopy(asset['used_in']),
+                       'all_required_frames': True, 'placement': placement}
+        state['pub']['independent_review']['credit_observations'] = [observation]
+        return state, asset, observation
+
+    def test_end_card_needs_exact_placement_in_actual_final_package_review(self):
+        state, _, _ = self.state()
+        got = result(state)
+        self.assertTrue(all(g['status'] == 'PASS' for g in got['gates'].values()), got['gates'])
+
+    def test_missing_mismatched_or_partial_observation_holds_end_card(self):
+        mutations = {
+            'missing_placement': lambda o: o.pop('placement'),
+            'caption_only': lambda o: o.update(placement='on_screen'),
+            'description_only': lambda o: o.update(placement='description'),
+            'null_placement': lambda o: o.update(placement=None),
+            'different_text': lambda o: o.update(text='Different credit'),
+            'different_asset': lambda o: o.update(asset_sha256='f' * 64),
+            'different_master': lambda o: o.update(film_sha256='f' * 64),
+            'different_use': lambda o: o.update(used_in=['Different use']),
+            'partial_frames': lambda o: o.update(all_required_frames=False),
+            'truthy_frames': lambda o: o.update(all_required_frames=1),
+        }
+        for label, mutate in mutations.items():
+            with self.subTest(label=label):
+                state, _, observation = self.state()
+                mutate(observation)
+                got = result(state)['gates']['disclosure.attribution']
+                self.assertEqual(got['status'], 'HOLD')
+                self.assertTrue(any('end-card' in message for message in got['open']))
+        for observations in ([], None, {}, ['not an observation']):
+            with self.subTest(observations=observations):
+                state, _, _ = self.state()
+                state['pub']['independent_review']['credit_observations'] = observations
+                self.assertEqual(result(state)['gates']['disclosure.attribution']['status'], 'HOLD')
+
+    def test_one_visual_placement_cannot_discharge_both_obligations(self):
+        for placement in ('on_screen', 'end_card'):
+            with self.subTest(placement=placement):
+                state, asset, observation = self.state(placement)
+                other = 'on_screen' if placement == 'end_card' else 'end_card'
+                asset['required_credits'].append({'text': observation['text'], 'placement': other})
+                self.assertEqual(result(state)['gates']['disclosure.attribution']['status'], 'HOLD')
+                state['pub']['independent_review']['credit_observations'].append(
+                    dict(observation, placement=other))
+                self.assertEqual(result(state)['gates']['disclosure.attribution']['status'], 'PASS')
+
+    def test_legacy_caption_observation_remains_scoped_to_on_screen(self):
+        state, _, observation = self.state('on_screen')
+        observation.pop('placement')
+        self.assertEqual(result(state)['gates']['disclosure.attribution']['status'], 'PASS')
+        observation['placement'] = 'end_card'
+        self.assertEqual(result(state)['gates']['disclosure.attribution']['status'], 'HOLD')
+
+    def test_end_card_is_not_a_substitute_for_final_independent_review(self):
+        for mutate in (
+                lambda s: s['pub']['independent_review'].update(by=s['pub']['producer']),
+                lambda s: s['pub']['independent_review'].update(film_sha256='f' * 64),
+                lambda s: s['pub']['independent_review']['coverage']['video'].update(observed_s=1.0)):
+            state, _, _ = self.state()
+            mutate(state)
+            self.assertNotEqual(result(state)['gates']['prove.verdict']['status'], 'PASS')
+
+
 class FullPublicationIntegrationTests(unittest.TestCase):
     """Real helper+eleven baseline gates+verifier+record+local fake transport."""
     def setUp(self):

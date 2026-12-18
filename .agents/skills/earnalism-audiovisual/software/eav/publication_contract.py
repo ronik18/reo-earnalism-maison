@@ -418,19 +418,23 @@ class _Check:
                 credits = []
             for required in credits:
                 if (not isinstance(required, dict) or not _text(required.get("text"))
-                        or required.get("placement") not in ("description", "on_screen")):
+                        or required.get("placement") not in ("description", "on_screen", "end_card")):
                     self.add("disclosure.attribution", "required credit text/placement malformed")
                     continue
                 if required["placement"] == "description" and required["text"] not in description_text:
                     self.add("disclosure.attribution", "required final-description credit absent")
-                if required["placement"] == "on_screen":
+                if required["placement"] in ("on_screen", "end_card"):
+                    placement = required["placement"]
                     final_review = pub.get("independent_review") or {}
                     observations = final_review.get("credit_observations", []) if isinstance(final_review, dict) else []
                     if not isinstance(observations, list) or not any(isinstance(o, dict)
                             and o.get("text") == required["text"] and o.get("asset_sha256") == asset.get("sha256")
                             and o.get("film_sha256") == self.film_sha and o.get("all_required_frames") is True
-                            and o.get("used_in") == asset.get("used_in") for o in observations):
-                        self.add("disclosure.attribution", "required on-screen credit/caption lacks exact-master all-required-frames review")
+                            and o.get("used_in") == asset.get("used_in")
+                            and (o.get("placement") == placement if placement == "end_card"
+                                 else o.get("placement", "on_screen") == placement) for o in observations):
+                        self.add("disclosure.attribution", "required " + ("end-card credit" if placement == "end_card" else "on-screen credit/caption")
+                                 + " lacks exact-master all-required-frames review")
             url = asset.get("source_url")
             host = urlsplit(url).hostname if isinstance(url, str) else None
             if asset.get("agency") == "NASA" or host == "nasa.gov" or host and host.endswith(".nasa.gov"):
