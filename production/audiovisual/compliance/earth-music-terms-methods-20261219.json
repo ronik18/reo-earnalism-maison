@@ -4,7 +4,7 @@
   "canonical_head": "97a456544394b731692d77287fcf97cf5df1fb1f",
   "assignment_comment": 7850482024,
   "rights_assets_sha256": "847b2e419999d02b3b786128b3b0418b9278d97218ef75a0e5e547d802cda4af",
-  "verdict": "SCOPED_RECORD_AND_TERMS_METHOD_PASS; OUTPUT_CLEARANCE_AND_MONETISATION_HOLD",
+  "verdict": "HOLD_OUTPUT_CLEARANCE_AND_MONETISATION; SCOPED_RECORD_CONSISTENCY_AND_TERMS_FINDINGS_ONLY",
   "scope": "18 used ACE-Step stems. Independent source/terms/method review only; no listening, audio or weight download, similarity scan, account action, paid/model call, shared edit or whole-release clearance.",
   "source_documents": [
     {
@@ -251,7 +251,10 @@
       "http_status": 200,
       "sha256": "58c7ebed0b5ec98aab8f85d7db0822147a2181dccfa42c555df15be0f6817926",
       "bytes": 428779,
-      "content_type": "text/html; charset=\"utf-8\""
+      "content_type": "text/html; charset=\"utf-8\"",
+      "body_status": "NOT_CAPTURED",
+      "response_hash_scope": "HTTP_RESPONSE_ONLY_NOT_VERIFIED_POLICY_BODY",
+      "body_limitation": "Only Facebook was visible in parsed response; HTTP200/hash/bytes do not establish music-policy text. Instagram music-use and monetisation assessment remain HOLD."
     }
   ],
   "reused_provenance": {
@@ -279,22 +282,39 @@
   },
   "scoped_licence_dispositions": {
     "first_party_bytes": {
-      "status": "PASS_SCOPED",
+      "status": "SOURCE_BYTES_CONSISTENT_NOT_CLEARANCE",
       "finding": "Fresh exact-revision card matches retained card SHA; code licence/README match the actual code commit. Apache issuer text matches retained terms SHA. No ACE1.5 substitution.",
-      "code_terms_difference": "Code LICENSE uses the same Apache terms and fills only the appendix copyright template with2025 Timedomain Inc. and stepfun. It is not byte-identical to the issuer template; both hashes are recorded separately."
+      "code_terms_difference": "Code LICENSE uses the same Apache terms and fills only the appendix copyright template with2025 Timedomain Inc. and stepfun. It is not byte-identical to the issuer template; both hashes are recorded separately.",
+      "weights_repository_licence_file": {
+        "repository": "ACE-Music/ACE-Step-v1-3.5B",
+        "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+        "requested_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/LICENSE",
+        "http_status": 404,
+        "fetch_at_utc": "2026-12-18T11:55:41Z",
+        "response_sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+        "response_bytes": 15,
+        "source_record": {
+          "path": "production/audiovisual/earth-stops/rights/licences/ace-step-v1-3.5b-82cd0d7b-fetch-record.json",
+          "sha256": "3b6d36a7a66c4e5c27adb169cde954d716f8e5579e8b0522d00fa1a5a07b47aa",
+          "ref": "9ae8d691dd4867e66e9874567ae96febf5fda4b3"
+        },
+        "finding": "No LICENSE file at the exact weights-repository revision was obtained (404). The weights licence statement read is the model card declaration apache-2.0, alongside generic Apache legal text. The pinned code repository LICENSE covers its licensed Work; it is not a separately retrieved licence file from the weights repository.",
+        "review_limit": "Whether this declaration-only basis suffices for this intended commercial use is left explicitly to the named non-producer commercial reviewer; no output ownership, permission, clearance or required licence invented."
+      }
     },
     "commercial_basis": {
-      "status": "PASS_SCOPED_TERMS_METHOD_ONLY",
+      "status": "TERMS_READ_NO_ADDITIONAL_OUTPUT_RESTRICTION_IDENTIFIED_NOT_CLEARANCE",
       "existing_basis_value": "open_weights_no_extra_output_commercial_restriction_identified",
       "finding": "The actual-revision card declares Apache2.0; the code licence grants permissions over the licensed Work under its conditions. No additional commercial-output prohibition was identified in the read card, pinned code README or licence. No express output-commercial or ownership clause was identified either.",
-      "limit": "Silence neither prohibits output use nor establishes an output grant or blanket clearance. Do not invent a requirement for a nonexistent output clause. Final commercial authorization depends on the actual work, lawful use, bounded third-party assessment and applicable release scope."
+      "limit": "Silence neither prohibits output use nor establishes an output grant or blanket clearance. Do not invent a requirement for a nonexistent output clause. Final commercial authorization depends on the actual work, lawful use, bounded third-party assessment and applicable release scope. The exact-revision weights LICENSE request returned404; card-declaration-only sufficiency must be decided explicitly by the non-producer commercial reviewer, not inferred from this record.",
+      "declaration_only_weights_basis": "WEIGHTS_LICENSE_HTTP404; CARD_DECLARATION_ONLY; NON_PRODUCER_SUFFICIENCY_REVIEW_HOLD"
     },
     "weights_software_vs_outputs": {
-      "status": "PASS_SCOPED_DISTINCTION",
+      "status": "LICENCE_SCOPE_DISTINCTION_RECORDED_NOT_OUTPUT_RIGHTS",
       "finding": "Apache sections1/2/4 concern the licensed Work/covered derivatives and its distribution; section6 limits trademark permission and section7 disclaims warranties. This does not warrant training rights, output originality, copyrightability or ownership. Whether a particular output incorporates protected material is not answered by the model licence."
     },
     "attribution": {
-      "status": "PASS_SCOPED_METHOD",
+      "status": "DUTIES_RECORDED_WITH_SCOPE_LIMITS",
       "finding": "Retain applicable Apache licence/notice duties if distributing code/weights/covered derivatives. No unconditional output attribution clause was identified in the documents read; this is not a finding that every generated recording is free of third-party credits or restrictions."
     },
     "third_party_and_training": {
@@ -307,7 +327,7 @@
     }
   },
   "prompt_review": {
-    "status": "PASS_SCOPED_METADATA_ONLY",
+    "status": "METADATA_REVIEW_RECORDED_NOT_AUDIO_OR_CLEARANCE",
     "count": 18,
     "finding": "Normalized prompts use generic moods, instruments and harmony; no named artist/song imitation target or quoted third-party lyrics observed. All lyrics fields are instrumental. This does not prove the actual audio lacks vocals, a recognizable melody/sample or derivative material."
   },
@@ -356,10 +376,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:56:32Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -385,10 +405,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:57:08Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -414,10 +434,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:57:52Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -443,10 +463,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:58:38Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -472,10 +492,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:59:38Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -501,10 +521,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T08:00:10Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -530,10 +550,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T08:00:43Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -559,10 +579,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:56:42Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -588,10 +608,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:57:42Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -617,10 +637,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:57:25Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -646,10 +666,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:58:03Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -675,10 +695,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:59:28Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -704,10 +724,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:59:49Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -733,10 +753,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T08:00:31Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -762,10 +782,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:58:14Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -791,10 +811,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T07:59:03Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -820,10 +840,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T08:00:55Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -849,10 +869,10 @@
       },
       "rights_scope_sha256": "861af306ed4dd42350a63e1f70fdbbb794c606848254549dfb1fd4b211b16ad1",
       "generation_at_as_recorded": "2026-12-18T08:01:07Z",
-      "record_consistency": "PASS_SCOPED",
-      "terms_method": "PASS_SCOPED; shared terms findings below",
+      "record_consistency": "CONSISTENT",
+      "terms_method": "TERMS_READ_SHARED_SCOPED_FINDINGS_NOT_CLEARANCE",
       "exclusive_claims": {
-        "status": "PASS_SCOPED",
+        "status": "NO_EXCLUSIVE_CLAIM_RECORDED",
         "result": "not_claimed"
       },
       "commercial_authorization": "HOLD",
@@ -884,5 +904,6 @@
     "paid_provider_calls": 0,
     "shared_edits": 0
   },
-  "overall_remaining": "Music publication/monetisation and third-party risk remain HOLD. There is usable first-party terms evidence and no invented explicit-output-clause requirement; actual output evidence is still owed."
+  "overall_remaining": "Music publication/monetisation and third-party risk remain HOLD. There is usable first-party terms evidence and no invented explicit-output-clause requirement; actual output evidence is still owed.",
+  "record_updated_at_utc": "2026-12-18T20:26:19.085664+00:00"
 }

@@ -13,7 +13,8 @@
         "at": "2026-12-18T19:09:24.612194+00:00",
         "status": "HOLD_BODY_UNAVAILABLE",
         "error_type": "HTTPError",
-        "http_status": 403
+        "http_status": 403,
+        "extraction_completeness": "NO_BODY_CAPTURED_NOT_COMPARED"
       },
       {
         "id": "smithsonian",
@@ -30,7 +31,11 @@
         "extraction": "Visible HTML text excluding scripts/styles; navigation may remain. Not a semantic plagiarism verdict or certified exhaustive article extraction.",
         "longest_run_words": 3,
         "script_run": "at the equator",
-        "runs_at_least8": []
+        "runs_at_least8": [],
+        "extraction_completeness": "UNKNOWN",
+        "comparison_scope": "PARTIAL_VISIBLE_EXTRACT_ONLY_NOT_VERIFIED_FULL_ARTICLE",
+        "full_article_end_marker_verified": false,
+        "completeness_limit": "No complete-article or final-paragraph validation was performed. A short token run applies only to the exact extracted body hash and can reflect missing article text. Do not infer whole-source originality."
       },
       {
         "id": "sciencefocus",
@@ -47,7 +52,11 @@
         "extraction": "Visible HTML text excluding scripts/styles; navigation may remain. Not a semantic plagiarism verdict or certified exhaustive article extraction.",
         "longest_run_words": 4,
         "script_run": "what would happen if",
-        "runs_at_least8": []
+        "runs_at_least8": [],
+        "extraction_completeness": "UNKNOWN",
+        "comparison_scope": "PARTIAL_VISIBLE_EXTRACT_ONLY_NOT_VERIFIED_FULL_ARTICLE",
+        "full_article_end_marker_verified": false,
+        "completeness_limit": "No complete-article or final-paragraph validation was performed. A short token run applies only to the exact extracted body hash and can reflect missing article text. Do not infer whole-source originality."
       },
       {
         "id": "livescience",
@@ -64,15 +73,20 @@
         "extraction": "Visible HTML text excluding scripts/styles; navigation may remain. Not a semantic plagiarism verdict or certified exhaustive article extraction.",
         "longest_run_words": 6,
         "script_run": "so what would happen if earth",
-        "runs_at_least8": []
+        "runs_at_least8": [],
+        "extraction_completeness": "UNKNOWN",
+        "comparison_scope": "PARTIAL_VISIBLE_EXTRACT_ONLY_NOT_VERIFIED_FULL_ARTICLE",
+        "full_article_end_marker_verified": false,
+        "completeness_limit": "No complete-article or final-paragraph validation was performed. A short token run applies only to the exact extracted body hash and can reflect missing article text. Do not infer whole-source originality."
       }
     ],
     "decision": "HOLD_PENDING_INDEPENDENT_CONTEXT_AND_UNINSPECTED_CORPUS",
     "limits": [
-      "Four named accessible popular treatments only; unavailable bodies are not counted as compared.",
+      "Four named treatments; three accessible and compared as visible extracts; Esri inaccessible and not compared.",
       "No YouTube transcript/video, competitor visual or full-web comparison performed.",
       "Matching scientific facts, numbers, titles or short common phrases are not infringement determinations.",
-      "No statement of exclusive copyright, worldwide legal clearance or final AV acceptance."
+      "No statement of exclusive copyright, worldwide legal clearance or final AV acceptance.",
+      "Extraction completeness of all three accessible articles is UNKNOWN; these are partial visible-extract measurements, not complete article/corpus or structural originality assessment."
     ],
     "new_paid_calls": 0
   },
@@ -144,5 +158,6 @@
     "limits": "Exact77 tagged sentences; visible HTML corpus may retain navigation; no competitor videos/transcripts/images compared; scientific commonality is not infringement determination; no new release clearance.",
     "new_paid_calls": 0
   },
-  "whole_originality_or_legal_clearance": "HOLD; scoped corpus checks only"
+  "whole_originality_or_legal_clearance": "HOLD; scoped corpus checks only",
+  "record_updated_at_utc": "2026-12-18T20:26:19.085664+00:00"
 }
