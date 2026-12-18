@@ -1,0 +1,130 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "08a3e5d195da7f6e7333d8b1534f7954d9ea4e9cf5c273b4f12906facb2daf62"
+ },
+ "attempts": [
+  {
+   "key": "gr.sg-source-units004-005-audio-20261218-v1#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "f01s010.mp3",
+  "role": "audio",
+  "sha256": "9eeb4785ee7e95aa25c5048d5ff1a06de0881a6dd48179bdbea49fdc85458220"
+ },
+ "counts": {
+  "answer_no": 2,
+  "answer_unclear": 0,
+  "answer_yes": 2,
+  "finding_high": 2,
+  "finding_info": 2,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.sg-source-units004-005-audio-20261218-v1#1",
+ "identity": "465fe7474b0f1d3330428799b8d0224993397c139d8070bc43a6d847cbfad1db",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "complete-source",
+    "note": "While the full audio recording contains all script words without textual alterations, the bounded 31.665–56.455s interval truncates the end of unit 005, clipping 'and kissed him' (ending at ~57.8s)."
+   },
+   {
+    "answer": "yes",
+    "id": "delivery",
+    "note": "Pronunciation, intelligibility, gentle/warm tone, and pacing are appropriate with no audible vocal or recording defects."
+   },
+   {
+    "answer": "no",
+    "id": "boundary",
+    "note": "The 40.490s timestamp cuts directly into the spoken words 'up into the tree'. The natural sentence boundary and pause occur between ~41.3s and 42.2s."
+   },
+   {
+    "answer": "yes",
+    "id": "coverage",
+    "note": "Both target units and their adjoining audio context were fully audible and inspected. Video, picture alignment, and legal clearance are out of scope."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "complete-source",
+    "locator": "00:56.455 - 00:57.800",
+    "observation": "The paper window boundary at 56.455s truncates the final clause 'and kissed him', which is spoken in the recording from approximately 56.4s to 57.8s.",
+    "severity": "high"
+   },
+   {
+    "check_id": "boundary",
+    "locator": "00:40.490",
+    "observation": "The apparent boundary at ~40.490s falls in the middle of the spoken phrase 'up into the tree' (which finishes at approximately 41.3s) rather than in the natural silence between sentences (~41.3s to 42.2s).",
+    "severity": "high"
+   },
+   {
+    "check_id": "delivery",
+    "locator": "00:32.000 - 00:57.800",
+    "observation": "Spoken delivery is intelligible, gentle, warmly paced, and free of technical artifacts or speech errors throughout the continuous passage.",
+    "severity": "info"
+   },
+   {
+    "check_id": "coverage",
+    "locator": "00:31.665 - 00:58.000",
+    "observation": "Advisory review was conducted via audio listening across the target units and immediate adjoining context; visual alignment, video renders, and release rights were not inspected.",
+    "severity": "info"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../../../../../../../tmp/claude-0/s/225564268549/scratchpad/sg-audio-review/packet.json",
+  "sha256": "e56112d028d75599c7867aadf602b9874f5739337d0884549f534da3a73fc9ff"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "08a3e5d195da7f6e7333d8b1534f7954d9ea4e9cf5c273b4f12906facb2daf62",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "70ef11032c81f64de9bea9741f81d5fabdb31b08e99eb761a91f8a66a90bb093",
+ "result_sha256": "22eed119c840964296de0a3fd1ff3f077c10e4f55cadf6f5d83cbdd15e6da810",
+ "review_id": "sg-source-units004-005-audio-20261218-v1",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "recorded-script",
+   "sha256": "c002470d49cc334bc61499d5084c85547c3b9dea35a27e58ba0fa06f7c8bc2aa",
+   "tier": "primary"
+  },
+  {
+   "id": "sample-boundaries",
+   "sha256": "345e0a46314eeeb2a87304dea320f4ecc508f986eb2e24a99e324d69e8d7754f",
+   "tier": "secondary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 2014,
+   "text": 3525
+  },
+  "output_tokens": 5924
+ },
+ "usage_usd": "0.026370",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-18T12:14:25Z"
+}
