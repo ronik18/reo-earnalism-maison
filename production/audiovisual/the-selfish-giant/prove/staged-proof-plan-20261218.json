@@ -1,0 +1,103 @@
+{
+  "schema": "eav.staged-proof-plan/1",
+  "at_utc": "2026-12-18T11:58:22.005992+00:00",
+  "status": "DRAFT_HOLD_NO_FREEZE_RESERVATION_OR_DISPATCH",
+  "source_commit": "105aa077f8a7b66da3b82dac14703e2a563dd076",
+  "principal_disposition": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7839572463",
+  "proof": {
+    "path": "prove/proof-f01s010-4-draft.json",
+    "sha256": "bee2bf725e8a6fa21446d49d3d42cda2169ac3c3e6e79ce522a3c7b07763919f",
+    "frozen": false
+  },
+  "timing_disposition": {
+    "path": "prove/source-unit-timing-disposition-20261218.json",
+    "sha256": "345e0a46314eeeb2a87304dea320f4ecc508f986eb2e24a99e324d69e8d7754f"
+  },
+  "source": {
+    "path": "source.json",
+    "sha256": "1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf",
+    "paragraph": 18,
+    "anchor_id": "cb9f7685-e3b0-4d53-a4b5-6edd144d3ab6",
+    "excerpt": "And the Giant stole up behind him and took him gently in his hand, and put him up into the tree. And the tree broke at once into blossom, and the birds came and sang on it, and the little boy stretched out his two arms and flung them round the Giant’s neck, and kissed him.",
+    "excerpt_sha256": "5f6b3a1f3c68f47eca75513ec826318dd4745db79fb3b0378b7f0b7506daf889",
+    "script_path": "jobs/narration-elevenlabs-db5b38b5/scripts/f01s010.txt",
+    "script_sha256": "c002470d49cc334bc61499d5084c85547c3b9dea35a27e58ba0fa06f7c8bc2aa",
+    "whole_two_sentences_verified_in_source_and_tag_stripped_script": true
+  },
+  "take": {
+    "path": "jobs/narration-elevenlabs-db5b38b5/takes/f01s010.mp3",
+    "sha256": "9eeb4785ee7e95aa25c5048d5ff1a06de0881a6dd48179bdbea49fdc85458220",
+    "sample_rate_hz": 44100,
+    "binary_audio_read_or_modified": false,
+    "listening_status": "HOLD_NOT_PERFORMED"
+  },
+  "stages": [
+    {
+      "stage": "A",
+      "complete_unit": "f01s010-004",
+      "source_text": "And the Giant stole up behind him and took him gently in his hand, and put him up into the tree.",
+      "source_text_sha256": "10b48ce8f03487e2a5c6ad933de09871beecff7c26de81cbe6f7bedfae424a17",
+      "take_start_sample": 1396426,
+      "take_end_sample": 1785609,
+      "samples": 389183,
+      "duration_seconds_exact": "389183/44100",
+      "duration_seconds": 8.825011337868482,
+      "planned_native_clips": 1,
+      "planned_takes": 1,
+      "generation_retries": 0,
+      "native_frame_count": null,
+      "native_route_forecast": "HOLD_UNQUALIFIED",
+      "proposed_reservation_cu": 0,
+      "dispatch_requires": "Qualified references/still, independent listening/natural timing, exact single-native-clip route/frame geometry and reviewed forecast inside aggregate ceilings."
+    },
+    {
+      "stage": "B",
+      "complete_unit": "f01s010-005",
+      "source_text": "And the tree broke at once into blossom, and the birds came and sang on it, and the little boy stretched out his two arms and flung them round the Giant’s neck, and kissed him.",
+      "source_text_sha256": "b6b2b7b1044952e4d90eb6919c58e90d686ce3cb946c82953781c9df91d0a91f",
+      "take_start_sample": 1785609,
+      "take_end_sample": 2489665,
+      "samples": 704056,
+      "duration_seconds_exact": "176014/11025",
+      "duration_seconds": 15.96498866213152,
+      "planned_native_clips": 1,
+      "planned_takes": 1,
+      "generation_retries": 0,
+      "native_frame_count": null,
+      "native_route_forecast": "HOLD_UNQUALIFIED",
+      "proposed_reservation_cu": 0,
+      "dispatch_requires": "Stage A independent full PASS, own qualified route/frame geometry and reviewed forecast, remaining aggregate fit; proposed reservation stays0 until then."
+    }
+  ],
+  "logical_timeline": {
+    "A_start_seconds_exact": "0",
+    "A_end_seconds_exact": "389183/44100",
+    "B_start_seconds_exact": "389183/44100",
+    "B_end_seconds_exact": "2479/100",
+    "total_samples": 1093239,
+    "total_seconds_exact": "2479/100",
+    "total_seconds": 24.79,
+    "internal_action_timestamps": null,
+    "native_or_delivery_frame_geometry": "HOLD_QUALIFY_BEFORE_FREEZE_AND_DISPATCH; no invented native frame counts or forced audio fit"
+  },
+  "acceptance": "Both complete stages independently PASS plus actual joined AV proof and unit-boundary continuity PASS; A alone diagnostic only. Every inherited gate/rejection/score/reference/rights bar retained.",
+  "financial_bounds": {
+    "iterations_max": 1,
+    "colab_cu_max": 14,
+    "modal_usd_max": 0,
+    "hosted_credits_max": 0,
+    "wall_hours_max": 1.8
+  },
+  "reservations_changed": 0,
+  "stage_B_proposed_reservation_cu": 0,
+  "method_failure_rule": "After two same-method failures change method; no third parameter-only attempt. Current one planned take/stage and zero retries do not authorise a second failure/attempt.",
+  "old_estimate": "121frames/clip and13.917CU/6333s not qualified for a single8.825s A clip or15.965s B clip. No validated forecast asserted.",
+  "LR09": "Excerpt/sample binding resolved on paper; listening, natural action, references, route/frame geometry, forecasts and rights readiness remain HOLD.",
+  "operations": {
+    "paid_jobs": 0,
+    "provider_calls": 0,
+    "QA_calls": 0,
+    "source_audio_parent_edits": 0,
+    "frozen_or_accepted": false
+  }
+}
