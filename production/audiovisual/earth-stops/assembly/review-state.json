@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T22:26:38Z",
+ "as_of_utc": "2026-12-18T22:29:32Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -251,9 +251,11 @@
    "evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md"
   },
   "26": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r5-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "a6abef7bcbfb8b5fdd41f198a71cc26c2abe0b8d550a3cc6b4e1ef030b252812"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r6-20261218.md",
    "builds": {
     "53d0370a84a297d8cf703cbd1c7a965609ab47b0bf144ed04ce8670fd0a6e9d3": {
      "disposition": "SENT_BACK",
@@ -281,16 +283,23 @@
      "note": "round 5 (legend key in place of the routed leader), independent review: SEND BACK for one Medium (R26-r5-01). At 1920 wide the key works: both caps carry one hatch, the swatch before the statement reads as its key, the round 4 inner-frame reading is closed and the stepped statement at the credit lines' colour closes the hierarchy Low. At 390 wide the caps are ticks about 2 px tall, their hatch is below resolution and their colour is the equator dashes' near-white, so the north cap cannot be matched to the swatch on a phone. Everything else unchanged and passing: the 26 to 27 cut is pixel-identical, rows never above five, clearances at least 28 px, four credit lines on every frame. Root's order is in decisions.jsonl."
     },
     "a6abef7bcbfb8b5fdd41f198a71cc26c2abe0b8d550a3cc6b4e1ef030b252812": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageB-rev6/.media.json",
-     "note": "round 6 build (caps and key in one shared colour, solid fill), maker's state, stored and with the independent reviewer; not accepted."
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r6-20261218.md",
+     "note": "round 6 (caps and key in one shared colour, solid fill), independent review: ACCEPT AS CLIP. The round 5 Medium is closed: at 390 wide both caps are mint bars that match the swatch (CIE76 9.2) and differ from the equator dashes (45 to 47) and the sphere's edge (52); contrast of the colour 8.9 to 1 on the panel and about 4.1 to 1 on the sphere. Against round 5 only the caps and the swatch differ; the 26 to 27 cut is pixel-identical on the shared elements; rows never above five; clearances, credits, format, frame counts and levels unchanged. Low: under a deutan simulation at 390 the cap-to-equator difference narrows to 12 to 14; the match still holds. A clip verdict, never film acceptance."
     }
-   }
+   },
+   "open_items": [
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed",
+    "person's phone-size viewing: the mint key and caps, including a viewer with a red-green colour-vision deficiency (a simulation is no substitute)",
+    "person's real-time viewing: the two-statement frames; the black-to-navy step at the 27 to 28 cut"
+   ]
   },
   "27": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r5-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "c994938092fad829af0c5e662cc8783755cf862f35c6fe36502aeed27ec287ee"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r6-20261218.md",
    "builds": {
     "610ca9e862943cc7a0171927bf81d8e6386571c262a08e6481c54ba931758edd": {
      "disposition": "SENT_BACK",
@@ -318,11 +327,16 @@
      "note": "round 5 (legend key in place of the routed leader), independent review: SEND BACK for one Medium (R27-r5-01). At 1920 wide the key works: both caps carry one hatch, the swatch before the statement reads as its key, the round 4 inner-frame reading is closed and the stepped statement at the credit lines' colour closes the hierarchy Low. At 390 wide the caps are ticks about 2 px tall, their hatch is below resolution and their colour is the equator dashes' near-white, so the north cap cannot be matched to the swatch on a phone. Everything else unchanged and passing: the 26 to 27 cut is pixel-identical, rows never above five, clearances at least 28 px, four credit lines on every frame. Root's order is in decisions.jsonl."
     },
     "c994938092fad829af0c5e662cc8783755cf862f35c6fe36502aeed27ec287ee": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageB-rev6/.media.json",
-     "note": "round 6 build (caps and key in one shared colour, solid fill), maker's state, stored and with the independent reviewer; not accepted."
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r6-20261218.md",
+     "note": "round 6 (caps and key in one shared colour, solid fill), independent review: ACCEPT AS CLIP. The round 5 Medium is closed: at 390 wide both caps are mint bars that match the swatch (CIE76 9.2) and differ from the equator dashes (45 to 47) and the sphere's edge (52); contrast of the colour 8.9 to 1 on the panel and about 4.1 to 1 on the sphere. Against round 5 only the caps and the swatch differ; the 26 to 27 cut is pixel-identical on the shared elements; rows never above five; clearances, credits, format, frame counts and levels unchanged. Low: under a deutan simulation at 390 the cap-to-equator difference narrows to 12 to 14; the match still holds. A clip verdict, never film acceptance."
     }
-   }
+   },
+   "open_items": [
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed",
+    "person's phone-size viewing: the mint key and caps, including a viewer with a red-green colour-vision deficiency (a simulation is no substitute)",
+    "person's real-time viewing: the two-statement frames; the black-to-navy step at the 27 to 28 cut"
+   ]
   },
   "28": {
    "status": "ACCEPTED_AS_CLIP",
@@ -921,7 +935,7 @@
   "19": {
    "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/review-shot19-r3-20261218.md",
    "builds": {
     "9273744380606fb0924c1608cbbd7a383df340119b9970ba8d3a9ca4e2ef24cd": {
      "disposition": "SENT_BACK",
@@ -929,9 +943,9 @@
      "note": "package C group A review: FIX NEEDED. R19-01 High (science): from the cue 'heaped' the inset's sea deepens at the equator before sliding poleward, which shows water flowing toward the equator while the spin falls; the narration says the spin-down would leave the sea heaped. R19-02, -03, -04 Medium at the cut from 18 (inset drawn two ways; 32 px position jump; dial design, place and reading and the credit's size and place change). R19-05 Low. Root's fix order is in decisions.jsonl."
     },
     "3f8d31fb961ccd7885995aee37dae43a300ac7c88930c8c45cf05ebe46f91778": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageC-r3/.media.json",
-     "note": "package C round 3 build, maker's state, stored and with the independent reviewer; not accepted."
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/review-shot19-r3-20261218.md",
+     "note": "package C round 3, independent review: SEND BACK. The five round 2 findings are fixed (sea depth unchanged at 'heaped', the inset opens on shot 18's last frame and dissolves, the globe registers to 18 at the cut, the dial is 18's open arc, the lower right is clear). New High R3-01: the dial stays at shot 18's last value 0.18 while the round ball dissolves into the flattened section, and at 'faster' it only falls from 0.18 to zero, so the sudden spin-down is barely shown and a dial at zero reads as Case 3. Medium R3-02: the leader of 'less to hold it there' starts on the rock band. Medium R3-03: the caption sits lower-left, about 1,000 px from its inset. Lows R3-04 to R3-06. Rows never above five, contrast, clearances, credits, cue timing and format pass; planet share at least 0.40 on every frame. Root's order is in decisions.jsonl."
     }
    },
    "open_items": [
