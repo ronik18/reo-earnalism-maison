@@ -1,7 +1,9 @@
-# Shot plan v4, amendment 7: the two limb plates (PL-7, PL-8) and shots 23, 24, 56 (root, 18 December 2026)
+# Shot plan v4, amendment 7: the sunrise plate PL-7, the photograph of shot 24, and shots 23, 24, 56 (root, 18 December 2026)
 
-Status: DRAFT by root, 18 December 2026, 02:46 UTC. Not adopted: it is adopted only after the re-authored plates have been judged by
-the independent reviewer. Plan v4 (`direction-manifest-v4.md`) and amendments 1 to 6 are otherwise unchanged. No
+Status: DRAFT by root, revision 2 of 18 December 2026, 07:25 UTC (revision 1: 02:46 UTC). Revision 2 replaces the rendered
+twilight plate PL-8 by a NASA photograph on the owner's approval (section 'Revision 2' below; each changed item is
+marked). Not adopted: it is adopted only after the finished shots 23, 24 and 56 have been judged by the independent
+reviewer. Plan v4 (`direction-manifest-v4.md`) and amendments 1 to 6 are otherwise unchanged. No
 picture is accepted by this file.
 
 ## Why
@@ -25,24 +27,49 @@ faults in the plan itself:
    by the render lane's own Sun layer from the same physical pass as the air. The sentence 'The Sun disc and bloom are
    added in compositing' is withdrawn: nothing is painted on in the edit. 'Sun 3 degrees below the limb on the right'
    is withdrawn. No star points.
-2. **PL-8 (shot 24).** Camera at the same point, 400 km above 5 N 40 E, looking EAST; horizon dip 19.9 degrees, the
-   pitch to match; the roll stays the maker's choice within the row's framing (limb diagonal, planet about 42 per cent
-   of the frame). The Sun has just set: about 2 degrees below the eastern horizon. No star points.
+2. **Shot 24: NASA photograph in place of plate PL-8.** [changed in rev 2] Plate PL-8 is withdrawn: three rounds of
+   rendering did not reach reference R03 and the route is stopped (decisions rows `earth_round12_pl8_stop`,
+   `owner_approval_shot24_photograph`). Shot 24 shows NASA photograph ISS071-E-067117, taken from the International
+   Space Station on 8 May 2024, which NASA's page describes as 'The last rays of an orbital sunset' and credits to
+   NASA. Rules for the picture:
+   - Source file sha256 `cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd` (8256 x 5504). The frame is
+     a 16:9 window 5120 px wide (source box 1568,1524 to 6688,4404), reduced to the film's size. Crop and resampling
+     only: no retouching, sharpening, denoising, regrading, generated pixels or enlargement. The slow 2D drift to the
+     right is cut from a larger window of the same photograph, so no frame is enlarged.
+   - Caption, on screen on every frame of the shot, word for word as the owner gave it: 'NASA photograph from the ISS,
+     8 May 2024 — an orbital sunset on today’s rotating Earth.' It is set at no less than the 'Source and credit'
+     size of the look spec and must read at 480 x 270 and at 390 px wide.
+   - The caption 'view from a point 400 km above 5 N, held still' is NOT shown on shot 24: it is true of the rendered
+     shot 23 and false of the photograph.
+   - Everything that speaks of the stopped Earth sits inside one schematic inset, marked 'schematic: a stopped Earth':
+     the latitude-band inset of shot 23, the label 'sets in the east', and the year clock that completes one lap at
+     'a year'. No label, arrow or leader points into the photograph, and nothing names a compass direction on it.
+   - The narration is unchanged ('set in the east, and come back ...' is the stopped-Earth sentence begun in shot 23,
+     spoken in the conditional). The caption and the inset keep the picture and the hypothesis apart.
+   - Credit: 'NASA' for the photograph, in the shot's caption and in the film's credits and description; no NASA
+     insignia or logotype and no wording that suggests NASA's endorsement.
+   - Cue times are the plan's: 0.0 [set] the label inside the inset; 2.0 [come] year clock appears inside the inset;
+     4.4 [year] year clock completes one lap.
 3. **Shot 23.** 'Labels 'west' and 'east' on the horizon' becomes: the label 'west' on the horizon under the rising
    Sun. A view about 35 degrees wide looking west cannot show the eastern horizon; 'east' is carried by shot 24.
    Shot 56 already names only 'west'.
-4. **Plate credit, shots 23, 24, 56.** 'Plate credit adds 'stars invented'' is withdrawn for the three shots: neither
-   plate has stars. The Basis credit and the caption 'today's clouds, for place only' on shots 23 and 56 are unchanged.
-5. **Both plates** are rendered at 3840 x 2160 for the film (the review: the push of shot 56 aims at a band about 10 px
-   deep at 1080p), after the 1080p plates have passed the independent review.
-6. **Risk note in both plate rows** ('The render lane has not yet reached the reference for this view') is replaced by:
-   the rows R-ref-R02 and R-ref-R03 are judged by named attributes at this framing (contract v3); as of this draft both
-   are BELOW and the plates are being re-authored from the review's root causes.
+4. **Plate credit, shots 23, 24, 56.** 'Plate credit adds 'stars invented'' is withdrawn for the three shots: the
+   plate has no stars and the photograph is not a plate. [changed in rev 2: shot 24 carries the NASA credit of item 2
+   in place of the Basis credit.] The Basis credit and the caption 'today's clouds, for place only' on shots 23 and 56 are unchanged.
+5. **Plate PL-7** [changed in rev 2: was 'Both plates'] is rendered at 3840 x 2160 for the film (the review: the push of shot 56 aims at a band about 10 px
+   deep at 1080p), after the 1080p plate has passed the independent review (done: the 4K plate keeps the verdict; the push of shot 56
+   stays at about 1.1 times at 4K delivery, the reviewer's limit).
+6. **Risk note in the plate rows** ('The render lane has not yet reached the reference for this view') is replaced
+   by: rows R-ref-R02 and R-ref-R03 are judged by named attributes at this framing (contract v3). [changed in rev 2]
+   As of revision 2: PL-7 is COMPARABLE on all seven attributes at 1080 and at 4K by the independent reviewer; the
+   photograph of shot 24 is COMPARABLE on all five as a still; both rows are judged again on the finished shots, and
+   neither counts until contract v3 is frozen.
 
 ## Not changed
 
-The narration, the timing, the cue words of the three shots, the latitude-band inset, the year clock, the caption
-'view from a point 400 km above 5 N, held still', the contract's threshold for a reference row.
+The narration, the timing, the cue words of the three shots, the latitude-band inset and the year clock (on shot 24
+they move inside the schematic inset, item 2), the caption 'view from a point 400 km above 5 N, held still' on shots
+23 and 56, the contract's threshold for a reference row.
 
 ## Also: the crops of MV-2 (shots 05, 13) and the frame of PL-2 (added 18 December after the motion review)
 
@@ -55,3 +82,15 @@ and L3):
    placed on the picture as rendered and neither enlarges a pixel of the 2560 frame.
 8. **PL-2**, the held still of shot 03 (also shots 04 and 53), is frame 358 of MV-1 as timed for timing v4: the last
    frame of shot 02. The plan's '355' was the frame count of an earlier timing.
+
+## Revision 2 (18 December 2026): why a photograph
+
+The owner approved the substitution with conditions on 18 December 2026
+(`docs/media-studio/OWNER_AMENDMENTS_20261218B.md`, section I). Evidence: the stop of the rendered route
+(`docs/media-studio/render/README.md`, 'PL-8 (job B)'), the independent review of the photograph
+(`docs/media-studio/render/evidence/attr-review-r03-round13-photo-20261218.md`) and its provenance note
+(`docs/media-studio/render/evidence/shot24-photo-provenance-20261218.md`). Open before the shot can be accepted: the
+finished shot's independent review against all R03 attributes and scientific accuracy; a full-rate encode checked for
+the block churn the reviewer saw in a low-rate proxy; the rights row in `rights/assets.json` (use outside the United
+States is not established by NASA's page and stays on hold there); NASA's archive original, requested through the
+second agent. Draft contract v3 carries the photograph in row R-ref-R03 and the conditions in the new row R-E7.
