@@ -2,10 +2,15 @@
  "schema": "earth-stops.music-generation-record/1",
  "model": "ACE-Step/ACE-Step-v1-3.5B",
  "resolved_repository": "ACE-Music/ACE-Step-v1-3.5B",
- "revision": null,
- "revision_note": "the job's build manifest records 'resolved-at-run-time' and no value was kept; the candidate revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c is from a later reading and is not the job's",
- "weight_sha256": null,
- "weight_sha256_note": "the weight files were not hashed at generation",
+ "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+ "revision_note": "recorded by the run itself: the job resolved the repository's head at run time and wrote it into its own manifest (run_manifest below); it equals the model-card reading of 2026-12-17T20:56Z. An earlier note here said no value was kept; that was wrong, the hand-back archive had not been read for it.",
+ "weight_sha256": {
+  "ace_step_transformer/diffusion_pytorch_model.safetensors": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad",
+  "music_dcae_f8c8/diffusion_pytorch_model.safetensors": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee",
+  "music_vocoder/diffusion_pytorch_model.safetensors": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0",
+  "umt5-base/model.safetensors": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+ },
+ "weight_sha256_note": "hashed by the run itself after download, before generation, and written into its own manifest (run_manifest below). An earlier note here said the weights were not hashed; that was wrong.",
  "seed": 2026121711,
  "prompt": "dry and matter-of-fact, forward without a pulse, a muted soft pad of bare fifths, one quiet solo instrument, a slow line of a few long notes, never a tune to hum, key of D dorian, instrumental, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
  "steps": 60,
@@ -22,9 +27,27 @@
   "path": "music/music-4285f52d/dry-solo-2026121711_input_params.json",
   "sha256": "e074c90f22fd672e7b8e47ed97cbfa5869410716e794020c3d45f1592b8f8081"
  },
- "code": "ace-step/ACE-Step commit 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68 (configured; Codex receipt)",
+ "code": "ace-step/ACE-Step commit 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68 (the notebook's pinned install; the run's manifest reports package ace-step '0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68')",
  "build_manifest": {
   "path": "jobs/music-4285f52d/build-manifest.json",
   "sha256": "1486978ee3bda3475edf173e81f50cf264aa85b4fea2ed8b05c734e851e9385d"
- }
+ },
+ "run_manifest": {
+  "path": "jobs/music-4285f52d/run-manifest.json",
+  "sha256": "8531e5efa785d509c77e1a56d5e2752989186ea848f775fd9c8abe8a7f1d05ee",
+  "what": "manifest.json written by the run (status COMPLETE, 42 outputs), a byte-exact copy of the member of the hand-back archive",
+  "archive_sha256": "59d169160335a79d78f5e0f77ee601426b57052e4ed20f88b8137cb14eeefe02",
+  "archive": "outputs.tar of job music-4285f52d in the private store (260,874,240 bytes), read back and re-hashed by root on 2026-12-18"
+ },
+ "packages": {
+  "ace-step": "0.2.0 @ 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68",
+  "acestep": null,
+  "diffusers": "0.39.0",
+  "huggingface_hub": "0.36.2",
+  "torch": "2.14.1+cu130",
+  "torchaudio": "2.11.0+cu130",
+  "torchcodec": "0.17.0+cu130",
+  "transformers": "4.50.0"
+ },
+ "gpu": "NVIDIA L4"
 }

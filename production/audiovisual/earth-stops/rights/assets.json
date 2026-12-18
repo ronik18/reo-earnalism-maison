@@ -2318,7 +2318,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -2364,7 +2364,7 @@
    "sha256": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060",
    "generation_record": {
     "path": "rights/generation/music-ace-step-still-drone.json",
-    "sha256": "5ce5edc34ef5b809c192bd2978b07f4f226532c6f17c25220457040e55391605"
+    "sha256": "542f38963cb2f4adf21e6ec2dc09d300f5ca711f4caa15a424c2c9592b84e511"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -2374,7 +2374,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -2425,12 +2425,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 11 of 12 (strongest E); whether it clashes NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 11 of 12 (strongest E); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -2446,7 +2446,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -2499,7 +2499,7 @@
    "sha256": "2d3fc7824b2819d0535663248316e1ceb16778b65b3c57fa3b3331ad611d2fa0",
    "generation_record": {
     "path": "rights/generation/music-ace-step-dry-drone.json",
-    "sha256": "c7db8e41ba297a7de2dc8b8068f008b796a25f03457d15ffe21449b341ad77d9"
+    "sha256": "1a9db08bf30d19f5c767507eb2fc39b537af91be79546043b366e45f2f94da2c"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -2509,7 +2509,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -2560,12 +2560,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: none.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: none.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -2581,7 +2581,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -2633,7 +2633,7 @@
    "sha256": "d0709a27672a20e93676e9e6c529a416f7bbf5c0f15382764a070b94f86a5393",
    "generation_record": {
     "path": "rights/generation/music-ace-step-round-drone.json",
-    "sha256": "42ebddbffe0e5506700aebc264897399f32c881d2d5652b4d3458556755a4256"
+    "sha256": "65a179d749b26a59bad0834aacdbcaa5b9c8c0ed950b2b81df3a285eb4ce652d"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -2643,7 +2643,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -2694,12 +2694,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: leading silence 0.54 s.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: leading silence 0.54 s.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -2715,7 +2715,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -2770,7 +2770,7 @@
    "sha256": "ccf0ff6e0186a874201f8fbe8aba15ca4170edd5ce7b76d5e505fbda78b17d2c",
    "generation_record": {
     "path": "rights/generation/music-ace-step-cold-drone.json",
-    "sha256": "5ba5982eb37c7c523de9b63d7dbd18887b089ad54ed693471478d80d622c102b"
+    "sha256": "eee855bdb5fe647da9f9085de6f01cc646ec001b1fbc0b1ba73970226ea92348"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -2780,7 +2780,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -2831,12 +2831,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.67 at 107.1 BPM (a drone should have little); audibility as a beat NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.67 at 107.1 BPM (a drone should have little); audibility as a beat NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -2852,7 +2852,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -2903,7 +2903,7 @@
    "sha256": "68a33f7794c05769a4f09ed1d8116666811995b36d8052da3bd8e4cf8f416f90",
    "generation_record": {
     "path": "rights/generation/music-ace-step-deep-drone.json",
-    "sha256": "564244b464e7925bc7fb29519673f310fcd79360b9d17566af4ca6684e9463d1"
+    "sha256": "16bb9839a380d867feb7d522c600b441432dbaf9978878170a8e56af17514ee3"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -2913,7 +2913,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -2964,12 +2964,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 8 of 12 (strongest G); whether it clashes NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 8 of 12 (strongest G); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -2985,7 +2985,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -3036,7 +3036,7 @@
    "sha256": "716cbacd42f75af56822c925252697c64962fa29611482e51755d4ab19507969",
    "generation_record": {
     "path": "rights/generation/music-ace-step-tide-drone.json",
-    "sha256": "bfe38419ef2a7a9ba0f4f33c6e9dcb9085bd555d342db6f575b1b39b79d7cdd3"
+    "sha256": "862b180584df71e2f8953b7c49fea2996fbe9d1bee01fa3b55f8087efd9bb1da"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -3046,7 +3046,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -3097,12 +3097,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 7 of 12 (strongest F#); whether it clashes NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 7 of 12 (strongest F#); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -3118,7 +3118,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -3169,7 +3169,7 @@
    "sha256": "3b12ebcd7572f82a6df73e27ec6a2309fb89f7b127b47a046a4f0d2462b5406d",
    "generation_record": {
     "path": "rights/generation/music-ace-step-warm-drone.json",
-    "sha256": "ec0c9514012da234a0f11afceda2652a1e198a33be6a352f04433917bbf5a3d7"
+    "sha256": "1d4203397349f9c724c75ea52b769779cb5eaf6ab6a9987681c41bca68c7e0f9"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -3179,7 +3179,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -3230,12 +3230,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 6 of 12 (strongest B); whether it clashes NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 6 of 12 (strongest B); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -3251,7 +3251,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -3302,7 +3302,7 @@
    "sha256": "5c696dde2ab889b536eb7b2d54da445c9074685a7e34970f15f6c9aba48c7804",
    "generation_record": {
     "path": "rights/generation/music-ace-step-still-solo.json",
-    "sha256": "9bd48c6632e2ed2b7505f83c7167948e5c4cebc1ef05594718d638980aaede94"
+    "sha256": "89c5be17d19694a4ebc38fd04f5612883d45ef73e158f612c63198cd3e79f6bd"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -3312,7 +3312,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -3363,12 +3363,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.79 at 120.0 BPM (a role should have little); audibility as a beat NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.79 at 120.0 BPM (a role should have little); audibility as a beat NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -3384,7 +3384,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -3436,7 +3436,7 @@
    "sha256": "cb70124e08031688910028ae085c5b79e3fc89d7e221773b86ab1c8dbbae555e",
    "generation_record": {
     "path": "rights/generation/music-ace-step-dry-phrase.json",
-    "sha256": "5b85a285f6e51651bf4393d53f90854df9926e86991347090c5e0dd6cd14eff2"
+    "sha256": "f9f3df90f126a9465e5b7eebe9024f0cb9126f571a112dfaea4faa5520c54cfa"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -3446,7 +3446,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -3497,12 +3497,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 5 of 12 (strongest F); whether it clashes NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 5 of 12 (strongest F); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -3518,7 +3518,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -3570,7 +3570,7 @@
    "sha256": "fd77e33b09c1ba9a6c3208ebddec84383427037b4567739f404a6b6067984b0e",
    "generation_record": {
     "path": "rights/generation/music-ace-step-dry-solo.json",
-    "sha256": "f7eae41ef849347e93fb6c9de6de5c06cf77ec8c8d831db5c8eded3b49f57518"
+    "sha256": "d8a74c8753566cbee34a40312e596a7ad42308500f449b412559775539df74d3"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -3580,7 +3580,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -3631,12 +3631,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 7 of 12 (strongest E); whether it clashes NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 7 of 12 (strongest E); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -3652,7 +3652,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -3704,7 +3704,7 @@
    "sha256": "d5306452ced16610039cdbf3c054c260b30f1bb1a911579f29ea6ed084d78e8c",
    "generation_record": {
     "path": "rights/generation/music-ace-step-round-solo.json",
-    "sha256": "c94a52013ca461a245a33304b7c627315d7f16164375659818e102a6b9a03fd3"
+    "sha256": "41107548acf49935b4d6920ccee5dcbc274e6513e0e34f3be1f33357e455cf6e"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -3714,7 +3714,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -3765,12 +3765,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 7 of 12 (strongest F); whether it clashes NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 7 of 12 (strongest F); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -3786,7 +3786,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -3839,7 +3839,7 @@
    "sha256": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc",
    "generation_record": {
     "path": "rights/generation/music-ace-step-cold-phrase.json",
-    "sha256": "3f7ef3e9f5e44ad021f3344d3bb12278e7f47179665a178f8bd583ab735d52eb"
+    "sha256": "6b264ac5dbb17c812b6884a324931d0e91ff18e122fa12bd023f94bad37fc75c"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -3849,7 +3849,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -3900,12 +3900,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 5 of 12 (strongest F); whether it clashes NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 5 of 12 (strongest F); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -3921,7 +3921,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -3972,7 +3972,7 @@
    "sha256": "37e793fb8498e92b7f3d70d61ca095f37fe314ccd49c1725b546feda0bd38725",
    "generation_record": {
     "path": "rights/generation/music-ace-step-deep-solo.json",
-    "sha256": "1627dced0ea8db10782d86b578397372834550846d01b034ad3bfc1eb70c1343"
+    "sha256": "b5ebdd19084e4f3844f3521d744ccde234e0f233f283f8c7ba96e93a1da34764"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -3982,7 +3982,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -4033,12 +4033,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.77 at 42.3 BPM (a role should have little); audibility as a beat NEEDS A LISTENER; tonic D is rank 8 of 12 (strongest F#); whether it clashes NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.77 at 42.3 BPM (a role should have little); audibility as a beat NEEDS A LISTENER; tonic D is rank 8 of 12 (strongest F#); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -4054,7 +4054,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -4105,7 +4105,7 @@
    "sha256": "b300d5799989e173d4f9e3f29b34719c168c43edff15ff4d3e2294667b6a00b0",
    "generation_record": {
     "path": "rights/generation/music-ace-step-tide-phrase.json",
-    "sha256": "bee2dc17350d5b4219917169d62254b93554bdd320a6163318bf3fa147ece251"
+    "sha256": "a8d2a581fd13778c30ffa77bae7df30603eba116e3e4323622e11601354d2ab1"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -4115,7 +4115,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -4166,12 +4166,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: music ends at 46.4 s of 55.0 s (trailing silence 8.6 s): use only 0 to 46.4 s.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: music ends at 46.4 s of 55.0 s (trailing silence 8.6 s): use only 0 to 46.4 s.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -4187,7 +4187,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -4238,7 +4238,7 @@
    "sha256": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236",
    "generation_record": {
     "path": "rights/generation/music-ace-step-round-phrase.json",
-    "sha256": "3d51c9c9054161fb4c4d2c8f15adc49086f9e4fb8b206f84133276419b16c042"
+    "sha256": "668b4c09679da556867b2b741ec96dfe9e0de33ea1739176f4846e0047d4775d"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -4248,7 +4248,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -4299,12 +4299,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.76 at 115.4 BPM (a role should have little); audibility as a beat NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.76 at 115.4 BPM (a role should have little); audibility as a beat NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -4320,7 +4320,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -4371,7 +4371,7 @@
    "sha256": "88233565dd120a73ddec9b1f4c873d46538c52736ffee2e0932b8e3669567d7a",
    "generation_record": {
     "path": "rights/generation/music-ace-step-cold-solo.json",
-    "sha256": "d4da73661df821d30ade2f5549179ab82dbcee6642d3ee8716f8fdf67459563d"
+    "sha256": "c4327d91ba176ce4504ee5dee597e1c910b27b9796de4908ceb379a006c77749"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -4381,7 +4381,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -4432,12 +4432,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 6 of 12 (strongest E); whether it clashes NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: tonic D is rank 6 of 12 (strongest E); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -4453,7 +4453,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -4504,7 +4504,7 @@
    "sha256": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b",
    "generation_record": {
     "path": "rights/generation/music-ace-step-warm-solo.json",
-    "sha256": "0980d5a9d7e96d22be182814242e4460656008fc3b04ff86790807069968e1fb"
+    "sha256": "959f423e05d9b11aad0a08f0db0c31b766ca473ab0dc9888d54ae55fe90b5f81"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -4514,7 +4514,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -4565,12 +4565,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: true peak +0.6 dBTP before scaling (inter-sample over; scaled down in the mix); pulse 0.71 at 76.9 BPM (a role should have little); audibility as a beat NEEDS A LISTENER; tonic D is rank 4 of 12 (strongest B); whether it clashes NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: true peak +0.6 dBTP before scaling (inter-sample over; scaled down in the mix); pulse 0.71 at 76.9 BPM (a role should have little); audibility as a beat NEEDS A LISTENER; tonic D is rank 4 of 12 (strongest B); whether it clashes NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -4586,7 +4586,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
@@ -4637,7 +4637,7 @@
    "sha256": "abf1c4f06874b080a98d0628b51e05271a9e0252421da9d0ba0c0f6688ac372d",
    "generation_record": {
     "path": "rights/generation/music-ace-step-warm-phrase.json",
-    "sha256": "7ff3fafc4348080d094c37c2c850ed896b2303ce133b97c90c078ddfa93b2d85"
+    "sha256": "8bd759fc08abceb876493b28f0be9979b905ce4787bf400748502931d9f3fb8a"
    },
    "licence": "Apache-2.0 on the model and code (see model-ace-step-v1-3.5b). Codex found no wording in the weights card, the code README or the Apache-2.0 text on commercial use, ownership or copyrightability of generated music, and no itemised training corpus or training-rights warranty (sound-licences record: output_commercial_use_clause null, output_ownership_clause null). The Apache-2.0 licence is the receipt for the model and code, not for the outputs. The card asks users to verify originality, disclose AI involvement and respect copyrights.",
    "licence_evidence": {
@@ -4647,7 +4647,7 @@
     "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
     "issuer": "ACE Studio and StepFun (model card)",
     "fetched_at": "2026-12-18T03:30:28Z",
-    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)",
+    "version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "full_text_verified": false,
     "receipts": [
      {
@@ -4698,12 +4698,12 @@
    "generation": {
     "provider": "ACE Studio and StepFun open weights, run by Earnalism",
     "model": "ACE-Step/ACE-Step-v1-3.5B",
-    "version": null,
+    "version": "weights revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (recorded by the run in its own manifest, jobs/music-4285f52d/run-manifest.json)",
     "actual_plan": "not applicable: open weights, no provider plan",
     "at": null,
-    "open": "weights revision and generation time are not recorded"
+    "open": "the time of day of each generation is not recorded by the run (root's log: the session ran from 07:50:35Z to 08:01:23Z on 18 December 2026)"
    },
-   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a new record in the gate's shape: revision and weight_sha256 are null because they were never recorded. Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; revision and weight hash not recorded in the generation record; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.64 at 187.5 BPM (a role should have little); audibility as a beat NEEDS A LISTENER.",
+   "notes": "Migrated from sound/music-rights-draft-v1.json (the sound lane's draft, 18 Dec 08:25Z). Used in the lane's mix, not yet in a final master. Made by a model: origin ai_generated, no ownership claim, not human-authored, not exclusively owned. generation_record is a record in the gate's shape: revision and the four weight hashes are the values the run wrote into its own manifest (jobs/music-4285f52d/run-manifest.json, a byte-exact member of the hand-back archive, re-read by root on 18 December; the earlier statement that they were never recorded was wrong). Open from the draft: no check yet against existing recordings (originality of the generated audio); Content ID risk not assessed (content_id.checked false); commercial_use not established: the model card has no wording on outputs; monetisation notes for YouTube and Instagram not written; no listening verdict on the stem (vocal-like timbre, derivative melody) : NEEDS A LISTENER; the intake measure: pulse 0.64 at 187.5 BPM (a role should have little); audibility as a beat NEEDS A LISTENER.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -4719,7 +4719,7 @@
      "licence_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
      "licence_issuer": "ACE Studio and StepFun (model card)",
      "licence_fetched_at": "2026-12-18T03:30:28Z",
-     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (a candidate revision; the production job resolved its own at run time)"
+     "licence_version": "model card at revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c (the revision the production job resolved and recorded in its own manifest, jobs/music-4285f52d/run-manifest.json)"
     },
     "public_domain_status": {
      "status": "HOLD",
