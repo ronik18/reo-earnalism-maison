@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T19:21:51Z",
+ "as_of_utc": "2026-12-18T19:41Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -738,9 +738,9 @@
   "2": {
    "status": "ACCEPTED_AS_CLIP",
    "accepted_sha256": [
-    "b759d60fd5bd83da1e60f8683782457602213e78afbb0c44eac56ca5f77e62fe"
+    "0fa17223878cc2cf48e46eb5b646f5ae9d0fc56ec29374431db3c2cf9f6b2aad"
    ],
-   "evidence": "docs/media-studio/render/composite/evidence/packageD-review-02-r2-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md",
    "builds": {
     "c80f6150f8d00b4597a777ec9a61a709c3d82eccecfac23c57207362759d3b29": {
      "disposition": "SENT_BACK",
@@ -748,18 +748,23 @@
      "note": "package D review: FIX NEEDED, one Medium (R02-01: the three sea arrows enter head first and swing round on the word 'sea'). The rebuild waits for the rebuilt shot 01, whose carried overlays it continues; root's fix order is in decisions.jsonl."
     },
     "b759d60fd5bd83da1e60f8683782457602213e78afbb0c44eac56ca5f77e62fe": {
-     "disposition": "ACCEPTED_AS_CLIP",
+     "disposition": "SUPERSEDED",
      "evidence": "docs/media-studio/render/composite/evidence/packageD-review-02-r2-20261218.md",
-     "note": "rebuild against the final shot 01: ACCEPT AS A CLIP. R02-01, R02-02, R02-04 closed; R02-03 met by a 'schematic' tag on the sea arrows; R02-05 stands as ruled. Lows: R02-r2-01 (the tag stacks above the inset's own 'schematic'), R02-r2-02 (tag leader up 0.25 s before the arrows), R02-r2-03 (shaft visible through the half-transparent head on one frame). es01 rows for shot 02 met."
+     "note": "rebuild against the final shot 01: ACCEPT AS A CLIP. R02-01, R02-02, R02-04 closed; R02-03 met by a 'schematic' tag on the sea arrows; R02-05 stands as ruled. Lows: R02-r2-01 (the tag stacks above the inset's own 'schematic'), R02-r2-02 (tag leader up 0.25 s before the arrows), R02-r2-03 (shaft visible through the half-transparent head on one frame). es01 rows for shot 02 met. Superseded by the tidy-pass build 0fa17223...2aad after its narrow re-check."
+    },
+    "0fa17223878cc2cf48e46eb5b646f5ae9d0fc56ec29374431db3c2cf9f6b2aad": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md",
+     "note": "tidy pass (package D r4): the narrow independent re-check finds the four ordered Lows closed (R02-r2-01, -02, -03) and nothing changed outside the ordered regions; 67 of 107 frames bit-identical to the earlier accepted build and the cut to 03 unchanged. One new Low, R02-r4-01: the tag 'arrows: schematic' is up for 0.96 s before the cut; root accepts it pending a person's real-time viewing. R02-05 and the record note R02-r2-04 stand."
     }
    }
   },
   "3": {
    "status": "ACCEPTED_AS_CLIP",
    "accepted_sha256": [
-    "eef10ab439f5e4cedbf3adb5856d7babab44458dbd614cd81c1f445b46a121fd"
+    "86c06c1c5e7efaf98dd85a6bf48fc6586a891506f649e963829fb7bd833a13fb"
    ],
-   "evidence": "docs/media-studio/render/composite/evidence/packageD-recheck-03-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md",
    "builds": {
     "c355dcbe636c2252e9be978117319738ddd838d64708d051d45c9812b33c3489": {
      "disposition": "SUPERSEDED",
@@ -767,9 +772,14 @@
      "note": "package D review: ACCEPT AS A CLIP, Lows only (struck Sun stays beside the 'left alone' list for 1.4 s; dial arrowhead swings at entry; dial small on a phone; the plan's push is not built, a declared hold). es02 met. A tidied build (Sun retired at 'gravity', arrowhead fixed) may replace it after a narrow re-check. Superseded by the tidied build eef10ab4...a121fd after its narrow re-check."
     },
     "eef10ab439f5e4cedbf3adb5856d7babab44458dbd614cd81c1f445b46a121fd": {
-     "disposition": "ACCEPTED_AS_CLIP",
+     "disposition": "SUPERSEDED",
      "evidence": "docs/media-studio/render/composite/evidence/packageD-recheck-03-20261218.md",
-     "note": "tidied package D build: ACCEPT AS A CLIP on a narrow re-check. Frames 0-51 and 176-220 bit-identical to the first build; differences confined to the dial area. R03-01 and R03-02 closed; R03-03 and R03-04 stand as ruled. New Low R03r2-01: the dial shaft's end shows through the half-transparent head for about 0.3 s at fade in and out (on the real-time viewing list)."
+     "note": "tidied package D build: ACCEPT AS A CLIP on a narrow re-check. Frames 0-51 and 176-220 bit-identical to the first build; differences confined to the dial area. R03-01 and R03-02 closed; R03-03 and R03-04 stand as ruled. New Low R03r2-01: the dial shaft's end shows through the half-transparent head for about 0.3 s at fade in and out (on the real-time viewing list). Superseded by the tidy-pass build 86c06c1c...13fb after its narrow re-check."
+    },
+    "86c06c1c5e7efaf98dd85a6bf48fc6586a891506f649e963829fb7bd833a13fb": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md",
+     "note": "tidy pass (package D r4): the narrow independent re-check finds R03r2-01 closed (dial arc and head fade as one tone); 207 of 221 frames bit-identical to the earlier accepted build, both cut frames among them. R03-03 and R03-04 stand."
     }
    }
   },
@@ -800,6 +810,58 @@
      "note": "first review: ACCEPT AS A CLIP, Lows only. Contract v4 es14 shot 61: must_show met, every must_not_show met; marks jitter without axis, baseline, ticks or values. R04 movement: COMPARABLE. Lows R61-01 (no time-lapse line), R61-02 (the manifest names the earlier code file; the maker's rebuild with the final file gave equal bytes), R61-03 (green inland water from the plate), R61-04 (same MV-3 frames and framing as shot 37, about 206 s apart)."
     }
    }
+  },
+  "15": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "d803b2aa54479af54fc8625ca9f35cdec4f2ab1d3252996d588a5a2479d2a105"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md",
+   "builds": {
+    "d803b2aa54479af54fc8625ca9f35cdec4f2ab1d3252996d588a5a2479d2a105": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md",
+     "note": "package C group A review: ACCEPT AS A CLIP. One Medium for root's ruling (R15-01: plate PL-4 was admitted by its 4K review only with dither before use, and this build applies none; banding is not visible at 1x on the ProRes, the platform encode was not tested) and Lows (R15-02 credit breaks after 'satellite' not after 'satellite data,'; R15-03 dial small on a phone; R15-04 tile border near-tangent to the limb glow). Root's ruling: a variant with the lane's dither, the film's open-arc dial, the credit break and the tile shift is ordered and replaces this build only if a narrow re-check accepts it."
+    }
+   },
+   "open_items": [
+    "R15-01 Medium: dithered variant ordered",
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed",
+    "X-01 Low (film-wide): the sky changes from the vector kit's navy with stars to the plate's pure black at vector-to-plate cuts; held for the whole-film review"
+   ]
+  },
+  "16": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md",
+   "builds": {
+    "c5d9ce933a9f5ad4f09936e0ef7401a009f55ca593de8f39c5bb1737d975ff7c": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md",
+     "note": "package C group A review: FIX NEEDED. R16-01 Medium ('about 21 km' and 'schematic, not to scale' 26 px apart and reading as one phrase); R16-02 Medium (the globe shrinks about 3.6 per cent at the cut from 15, whose push ends at zoom 1.04 while 16 starts at 1.0); R15-01 applies (same plate); R16-03 and R15-02 Low. Root's fix order is in decisions.jsonl."
+    }
+   },
+   "open_items": [
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed",
+    "X-01 Low (film-wide): the sky changes from the vector kit's navy with stars to the plate's pure black at vector-to-plate cuts; held for the whole-film review",
+    "X-02 Medium (cut 16 to 17): the cloud-free plate globe at 95 per cent of frame height cuts to the accepted vector globe with clouds at 57 per cent; judged at the rehearsal viewing, not fixable in 16 alone"
+   ]
+  },
+  "19": {
+   "status": "SENT_BACK",
+   "accepted_sha256": [],
+   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md",
+   "builds": {
+    "9273744380606fb0924c1608cbbd7a383df340119b9970ba8d3a9ca4e2ef24cd": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md",
+     "note": "package C group A review: FIX NEEDED. R19-01 High (science): from the cue 'heaped' the inset's sea deepens at the equator before sliding poleward, which shows water flowing toward the equator while the spin falls; the narration says the spin-down would leave the sea heaped. R19-02, -03, -04 Medium at the cut from 18 (inset drawn two ways; 32 px position jump; dial design, place and reading and the credit's size and place change). R19-05 Low. Root's fix order is in decisions.jsonl."
+    }
+   },
+   "open_items": [
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed",
+    "X-01 Low (film-wide): the sky changes from the vector kit's navy with stars to the plate's pure black at vector-to-plate cuts; held for the whole-film review"
+   ]
   }
  },
  "pending_prove_defects": [
@@ -850,9 +912,6 @@
   7,
   8,
   13,
-  15,
-  16,
-  19,
   36,
   40,
   42,

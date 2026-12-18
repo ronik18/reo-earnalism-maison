@@ -171,11 +171,11 @@
    "reason": "the round 2 build of shot 59 on the moving plate, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md). A clip ruling, not a shot or film acceptance."
   },
   "3": {
-   "sha256": "eef10ab439f5e4cedbf3adb5856d7babab44458dbd614cd81c1f445b46a121fd",
-   "folder": "composite-packageD-r2",
+   "sha256": "86c06c1c5e7efaf98dd85a6bf48fc6586a891506f649e963829fb7bd833a13fb",
+   "folder": "composite-packageD-r4",
    "by": "root (integration owner)",
-   "at": "2026-12-18T18:45Z",
-   "reason": "the tidied package D build of shot 03, accepted as a clip by the independent narrow re-check with one Low (docs/media-studio/render/composite/evidence/packageD-recheck-03-20261218.md); it replaces the first build c355dcbe...3489. A clip ruling, not a shot or film acceptance."
+   "at": "2026-12-18T19:41Z",
+   "reason": "the tidy-pass build of shot 03, accepted as a clip by the independent narrow re-check (docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md); it replaces eef10ab4...21fd. A clip ruling, not a shot or film acceptance."
   },
   "4": {
    "sha256": "fe711c87464b697de2943010ac82b870173ada0c12b9a9e247c0a2800e25de0f",
@@ -213,11 +213,11 @@
    "reason": "the round 2 build of shot 61 on the moving plate, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md). A clip ruling, not a shot or film acceptance."
   },
   "2": {
-   "sha256": "b759d60fd5bd83da1e60f8683782457602213e78afbb0c44eac56ca5f77e62fe",
-   "folder": "composite-packageD-r3",
+   "sha256": "0fa17223878cc2cf48e46eb5b646f5ae9d0fc56ec29374431db3c2cf9f6b2aad",
+   "folder": "composite-packageD-r4",
    "by": "root (integration owner)",
-   "at": "2026-12-18T19:04Z",
-   "reason": "the rebuild of shot 02 against the final shot 01, accepted as a clip by the independent review with Lows only (docs/media-studio/render/composite/evidence/packageD-review-02-r2-20261218.md). A clip ruling, not a shot or film acceptance."
+   "at": "2026-12-18T19:41Z",
+   "reason": "the tidy-pass build of shot 02, accepted as a clip by the independent narrow re-check with one new Low (docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md); it replaces b759d60f...62fe. A clip ruling, not a shot or film acceptance."
   },
   "57": {
    "sha256": "99181b51dc84ece59299bc652a32616bc26384cf2834fc3cd298c0fb4fc03dde",
@@ -225,6 +225,13 @@
    "by": "root (integration owner)",
    "at": "2026-12-18T19:14Z",
    "reason": "the round 3 build of shot 57, accepted as a clip by the independent review with no defect found (docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md). A clip ruling, not a shot or film acceptance."
+  },
+  "15": {
+   "sha256": "d803b2aa54479af54fc8625ca9f35cdec4f2ab1d3252996d588a5a2479d2a105",
+   "folder": "composite-packageC-r2",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T19:41Z",
+   "reason": "package C build of shot 15, accepted as a clip by the independent group A review (docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md) with one Medium that root ruled by ordering a dithered variant; this build is used until a re-check accepts the variant. A clip ruling, not a shot or film acceptance."
   }
  },
  "colour": {

@@ -1483,3 +1483,43 @@ The Selfish Giant V2:
 | Reference reuse (boy c1, old Giant c2) | HOLD | Neither is clean or frozen; no hand or scale reference. |
 
 Cheapest decisive next steps, in order: a free word alignment of all 15 takes published as a new versioned unit map; one recorded listen by a person (it joins the owner's review package); a one-candidate measurement of still throughput on the intended route, proposed by Codex with its forecast and dispatched by root under the standing GPU rule and the title's caps; then stage A. Nothing here approves an excerpt or a route.
+
+## Codex comment 7851097177 (re-attack of the two assembly P1 corrections at 520bc615): disposition (2026-12-18T19:33Z)
+
+Codex's report, as its own claims: at the exact source 520bc615 its metadata-only reproduction passes 26 review, pin and working-candidate controls and 5 colour controls; changed, missing and null review pins and changed, missing and appeared rulings refuse; re-pinning a cached ACCEPTED cannot admit a build now sent back or superseded; the override does not waive this; bt2020 with PQ, HLG and invented or missing transfer refuse at planning and at the decoder entry. It ran no encoder, media or listening test. Malformed top-level review JSON raises and fails closed (a P2 about diagnostics, not a bypass).
+
+| Item | Disposition | Reason |
+|---|---|---|
+| Two P1 findings | CLOSED on both sides, for the tested preflight gaps only | Root's run (89 tests) and the second host's independent controls agree. Exact-master checks, the mix, captions, credits, rights, a whole watch and listen and publication stay mandatory, as Codex says. |
+| P2, malformed review JSON raises | NOTED, follow-up with the sidecar label | A clearer refusal message is added in the same small pass as the 'not a release master' sidecar stamp; behaviour stays fail closed. |
+
+## Thakurda f01s008 shot 4: Codex's paper edit at 75b2a226 (pull request 142 comment 7850397953): disposition (2026-12-18T19:42Z)
+
+An independent reviewer read the two proposal files at the exact head, applied the guarded patches to a copy in memory, checked every pinned hash, and looked at the six named stills and the three frozen references from files already in this checkout. Its review is `docs/media-studio/supervision/literary-paper-edit-review-20261218.md`. No file of WS-B2 was edited and no paid call was made. Root's dispositions:
+
+| Item | Disposition | Reason |
+|---|---|---|
+| The paper edit as written | MODIFY | It changes only the three intended fields of shot 4 and leaves the other nine shots, timing, camera, sound and the breath grant identical. But 'grinning warmly as he attends to' shows neither the person named nor the naming, and the mandatory row R-VIS-04 needs the act of calling him. |
+| Subject: one neighbour standing for 'the neighbourhood' | ACCEPTED AS A PLAN CHOICE, not as a source requirement | A single face for the collective is legitimate shorthand and an earlier independent review asked for a neighbour close-up here. The source requires neither a 'distinct third neighbour' nor 'three identities'; the proposal's coverage text, acceptance test 3 and stop rule 1 must say these are plan choices. |
+| The reaction on the principal (the reviewer's earlier M1) | ACCEPTED AS THE PAIRED ALTERNATIVE | The reviewer no longer ranks it above the neighbour close-up: it is lower risk on identity, but shot 8 is already his pleased smile, so it would pre-empt that beat. If both candidates pass, the neighbour close-up is preferred. |
+| Rejection criteria for the first visual proof | FIXED BEFORE GENERATION | The measured criteria in section 4 of the review (no high defect; frame lightness; native size and not an upscaled or pasted crop; one face; style; the address readable on the 3-4-5 strip; and the per-method rows, among them scalp hair lighter than the moustache by the stated margin) are the acceptance test. If both candidates fail, the scene stays on HOLD and goes to the owner: no composite and no rewording-only retry. |
+| Plan approval bec22920 | DOES NOT CARRY OVER | The generated plan is regenerated, reviewed independently and re-approved, as the proposal itself says. |
+| Any paid generation | NOT AUTHORISED by this disposition | The contract's three iterations are used. Root asks the owner once for one bounded leg of two candidates. |
+
+Six changes to make the paper edit acceptable: (1) restore the address, he speaks to the principal off screen; (2) state the eyeline as screen-right and slightly up, matching shots 3, 7 and 9; (3) use the bible's wording ('short grey hair') and repair 'about45'; (4) relabel the claimed source requirements as plan choices; (5) rename the validation file's schema so that it reads as the implementer's own self-check, not as root's review; (6) name the paired alternative in the same leg with the criteria above. Continuity defects the reviewer saw in existing stills (a74ed6cf slatted chouki and peach stripes; 669dbc9d every man white-haired or bald; ba407fad the principal standing) are recorded for the scene's canon review; none is accepted by this disposition.
+
+## WS-F evidence in draft pull request 147 (head 9ae8d691) and four WS-E files: adversarial review 5 and root's dispositions (2026-12-18T19:42Z)
+
+An independent reviewer verified hashes of all the records, read them against the title's rights files, and probed the gate on scratch copies with `decide(write=False)`. Its review is `docs/media-studio/supervision/compliance-review5-20261218.md`. Verdict: ACCEPT AFTER CHANGES; no P0. None of the six records claims a clearance, exclusive ownership, human authorship of the music or worldwide legal clearance, and each keeps its HOLD. The serious findings are in the gate: neither layer reads what a cited evidence record says, so a careless link could mark a decision PASS while the evidence it cites says HOLD. No probe reached a PASS verdict for the film; what stopped each one was other missing evidence, not these checks.
+
+| Finding | Severity | Owner | Disposition |
+|---|---|---|---|
+| CR5-01 a decision can be PASS while its cited record says HOLD, FAIL or NOT_SCANNED | P1 | WS-F (its claimed files) | ACCEPTED. For known evidence schemas the gate refuses a PASS that contradicts the cited record's own status; with tests. Root reviews and integrates. |
+| CR5-02 any text counts as a monetisation value, the word HOLD included | P1 | WS-F | ACCEPTED. A closed list plus evidence. |
+| CR5-04 a non-empty commercial-use clause skips the reviewed-basis checks and is never matched to the licence | P1 | WS-F | ACCEPTED. The clause must appear word for word in the hashed licence file, and the three rights reviews must pass for every model-made sound row on either route. |
+| CR5-03 any method text plus no_match passes the Content ID check | P2 | WS-F | ACCEPTED. The method is typed; an offline scan is never no_match. |
+| CR5-05 to CR5-13 labelling and completeness of the records (PASS-like status words beside HOLD; a source pin that looks captured but is not; no licence file in the weights repository not stated; 'four' treatments where three were reachable; extraction completeness; US and GB missing from the regional record; a self-check named independent validation; a local temp path in a public file; an assessment value that leads with 'supports') | P2/P3 | WS-F, WS-E | ACCEPTED as requests to the records' owner. |
+| CR5-14 script-clearance text is stale (argues instead of recomputing; cites v7.4; says PH and TH texts could not be opened) | P2 | root | ACCEPTED. Corrected when the records are linked; statuses stay HOLD. |
+| CR5-15 release-compliance rule 4 does not name weights whose repository has no licence file | P3 | WS-F | ACCEPTED as a one-sentence request. |
+
+Interim control until CR5-01 to CR5-04 are closed: root is the only writer of the title's rights rows and records no PASS in any row or decision that cites these records; per-stem monetisation objects are not copied in; `commercial_use` stays `unverified` and `content_id` stays `checked: false`. The records are linked once, by exact blob, after the owner of the records has made the P2/P3 corrections, so that the rows cite the corrected bytes. Originality stays HOLD: the n-gram method supports only 'no shared run of eight or more words against three named articles'; it cannot see paraphrase or borrowed structure, the best-known earlier treatment was not reachable, and no video treatment was compared. Items only the owner or counsel can decide (whether one licence line in a model card is enough commercial basis; the remaining training-data risk; any regional legal position; the release decision) join the owner's review package; nothing here is a clearance.
