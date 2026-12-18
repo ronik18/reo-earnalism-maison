@@ -279,6 +279,69 @@
    "by": "root (integration owner)",
    "at": "2026-12-18T09:30Z",
    "reason": "untagged clip from the diagram or composite lane's rgb24-to-yuv420p encode, whose converter uses BT.601 coefficients and limited range when none is stated; the assembly worker's measurement of 18 December agrees (designed ground luma 19.6 and 25.1 under limited range, 20 and 25 found; flat sky-blue token exact at 658 pixels under BT.601 against 1 under BT.709). Declared so the assembler converts it to BT.709 once and reproduces the designed colours; the clip's bytes are not changed."
+  },
+  "cdbb8c6a3afae0b9c0f0fd1c4945e96b04cab12a826ad21de1bc7b0476c95322": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T11:06Z",
+   "reason": "shot 22, diagram roll-out 2 (maker's state, not reviewed): untagged clip from the lane's earlier rgb24-to-yuv420p encode (ffprobe on the stored bytes: no range, matrix, primaries or transfer tag), the same converter as the clips ruled on 18 December at 09:30Z; declared so the assembly converts it correctly. A colour declaration is not acceptance of the clip and not a ruling that the shot uses this build."
+  },
+  "ad1c634f80281e127760afadf7cd0a3ec68659e10e152003367080a615e00d0a": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T11:06Z",
+   "reason": "shot 28, diagram roll-out 2 (maker's state, not reviewed): untagged clip from the lane's earlier rgb24-to-yuv420p encode (ffprobe on the stored bytes: no range, matrix, primaries or transfer tag), the same converter as the clips ruled on 18 December at 09:30Z; declared so the assembly converts it correctly. A colour declaration is not acceptance of the clip and not a ruling that the shot uses this build."
+  },
+  "37d754e9d02066c75bede341d280a6d62079e77b0558a96f523473ceb85c2219": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T11:06Z",
+   "reason": "shot 38, diagram roll-out 2 (maker's state, not reviewed): untagged clip from the lane's earlier rgb24-to-yuv420p encode (ffprobe on the stored bytes: no range, matrix, primaries or transfer tag), the same converter as the clips ruled on 18 December at 09:30Z; declared so the assembly converts it correctly. A colour declaration is not acceptance of the clip and not a ruling that the shot uses this build."
+  },
+  "82b246f1d3748fd606bf648e81f1c26434cd94cbb836da38526e96889fed0872": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T11:06Z",
+   "reason": "shot 44, diagram roll-out 2 (maker's state, not reviewed): untagged clip from the lane's earlier rgb24-to-yuv420p encode (ffprobe on the stored bytes: no range, matrix, primaries or transfer tag), the same converter as the clips ruled on 18 December at 09:30Z; declared so the assembly converts it correctly. A colour declaration is not acceptance of the clip and not a ruling that the shot uses this build."
+  },
+  "7b96ff618da5f78608f6c23c61114bd28e194172d0361ecffc5e1dc9668d6212": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T11:06Z",
+   "reason": "shot 47, diagram roll-out 2 (maker's state, not reviewed): untagged clip from the lane's earlier rgb24-to-yuv420p encode (ffprobe on the stored bytes: no range, matrix, primaries or transfer tag), the same converter as the clips ruled on 18 December at 09:30Z; declared so the assembly converts it correctly. A colour declaration is not acceptance of the clip and not a ruling that the shot uses this build."
+  },
+  "ed71eea62713e112d974872c5679ad41ef80c9970cd0f739603af41404693db8": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T11:06Z",
+   "reason": "shot 48, diagram roll-out 2 (maker's state, not reviewed): untagged clip from the lane's earlier rgb24-to-yuv420p encode (ffprobe on the stored bytes: no range, matrix, primaries or transfer tag), the same converter as the clips ruled on 18 December at 09:30Z; declared so the assembly converts it correctly. A colour declaration is not acceptance of the clip and not a ruling that the shot uses this build."
+  },
+  "a4da8073c7b80a1de05d38a8c420d651c1b71012c36502607f2a12a3a29d4586": {
+   "range": "tv",
+   "matrix": "bt601",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T11:06Z",
+   "reason": "shot 55, diagram roll-out 2 (maker's state, not reviewed): untagged clip from the lane's earlier rgb24-to-yuv420p encode (ffprobe on the stored bytes: no range, matrix, primaries or transfer tag), the same converter as the clips ruled on 18 December at 09:30Z; declared so the assembly converts it correctly. A colour declaration is not acceptance of the clip and not a ruling that the shot uses this build."
   }
  }
 }
