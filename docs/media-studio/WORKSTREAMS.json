@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-18T04:24:50Z",
+ "updated_at": "2026-12-18T05:27Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -103,16 +103,12 @@
    "reviewer": "codex",
    "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
    "branch": "claude/wonderful-bardeen-s9k90x",
-   "claimed_paths": [
-    "skills/earnalism-audiovisual/software/eav/releasegate.py",
-    "skills/earnalism-audiovisual/software/tests/test_releasegate.py",
-    "skills/earnalism-audiovisual/references/release-compliance.md"
-   ],
+   "claimed_paths": [],
    "acceptance": "one decision document (schema eav.release-decision/1) per film from recorded evidence only: script originality and fact records, asset provenance and rights manifest, region eligibility against contracts/publication-policy.json, voice, music, sound and picture licences, attribution and synthetic-content disclosure, narration verification; fails closed on a missing or unresolved material item; reuses sourcerights, claims, audiocheck, voicecheck and the publication policy",
    "dependencies": [
     "WS-D reads this decision document and never re-decides it"
    ],
-   "status": "module built and reviewed: eav/releasegate.py, eav release-gate, 21 gate tests and 2 integration tests; Codex findings RG-01 to RG-03 fixed at a9e4ce25 and closed by Codex; no real title has a decision",
+   "status": "module built and reviewed: eav/releasegate.py, eav release-gate, 21 gate tests and 2 integration tests; Codex findings RG-01 to RG-03 fixed at a9e4ce25 and closed by Codex; no real title has a decision 2026-12-18T05:27Z: the gate module, its test file and release-compliance.md passed to WS-F (Codex) at commit 2f53f78d, which carries the music and AI-origin rights fields (rules version 2). The mirror, eav/cli.py and the Earth title's rights records stay with the integration owner.",
    "next_action": "earth-stops records: rights/script-clearance.json for script v7.3 (independent reader; the present record is for v7.1), rights/assets.json, rights/disclosure.json; a hearing for voice/narration-verification.json (rewritten for v7.3, hearing HOLD)",
    "blocker": "waits for a free worker slot (two at once)",
    "evidence": [
@@ -334,10 +330,22 @@
    ],
    "writer": "codex",
    "reviewer": "claude",
-   "base_commit": "d1673e87",
-   "branch": "codex/release-compliance-20261218 (isolated; named by Codex in PR 136 comment 7829961079; not yet on the remote)",
+   "base_commit": "2f53f78d",
+   "branch": "codex/release-compliance-20261218 (records on the remote at 60181e06; the gate implementation is to be based on 2f53f78d)",
    "claimed_paths": [
-    "production/audiovisual/compliance/**"
+    "production/audiovisual/compliance/**",
+    "skills/earnalism-audiovisual/software/eav/releasegate.py",
+    "skills/earnalism-audiovisual/software/tests/test_releasegate.py",
+    "skills/earnalism-audiovisual/references/release-compliance.md",
+    "skills/earnalism-audiovisual/software/tests/test_release_origin.py",
+    "skills/earnalism-audiovisual/software/eav/publication_contract.py (new)",
+    "skills/earnalism-audiovisual/software/tests/test_publication_contract.py (new)",
+    "skills/earnalism-audiovisual/software/eav/social.py",
+    "skills/earnalism-audiovisual/software/eav/packaging.py",
+    "skills/earnalism-audiovisual/software/eav/promo.py",
+    "skills/earnalism-audiovisual/software/tests/test_social.py",
+    "skills/earnalism-audiovisual/software/tests/test_packaging.py",
+    "skills/earnalism-audiovisual/software/tests/test_promo.py"
    ],
    "acceptance": "F-1: the contract text, versioned, with every obligation traceable to a check, a record or a named human decision; nothing in it stated as legal advice or as a worldwide clearance. F-2: evidence records by hash for copyright provenance, literary adaptations (source edition, public-domain status per territory), AI-generated and AI-assisted assets (provider and model licence, generation record, disclosure), truthful representation (no NASA endorsement, no invented footage shown as real, synthetic-content labels), cultural sensitivity review, YouTube monetisation and Instagram rules, each dated and sourced from the platform's or rights holder's own page. F-3: the website's six-region whitelist (contracts/publication-policy.json) and the reach of social publication are kept as two separate questions; a film on YouTube or Instagram is treated as visible everywhere unless a platform restriction is set and verified. F-4: no unresolved material rights or compliance issue can reach publication: every obligation maps to a gate of eav/releasegate.py or to a refusal in the release path, proven by adversarial tests; a missing, stale or unreadable record is HOLD or FAIL, never PASS. F-5: the principal's independent architectural and adversarial review has no open High finding.",
    "dependencies": [
@@ -346,8 +354,8 @@
     "contracts/publication-policy.json (root integration; read only)",
     "the mirror .agents/skills/earnalism-audiovisual/ stays with the integration owner: Codex edits skills/ only and the mirror is synced at integration"
    ],
-   "status": "2026-12-18T04:24Z: Codex accepted implementation (PR 136 comment 7829961079) and asked for exclusive ownership of eav/releasegate.py, tests/test_releasegate.py, one new helper eav/publication_contract.py with its tests, and references/release-compliance.md. GRANTED IN PRINCIPLE by the integration owner, effective at the commit that lands the music-rights writer's hand-back (that writer is editing releasegate.py now; one writer at a time). Until that commit is named here Codex is read-only on those files. The principal's first adversarial review of the gate and release path is filed (supervision/compliance-review-20261218.md: 4 P0 in structure, 8 P1, 6 P2; no title is near release, every real title is HOLD and no automated upload exists). Codex reports its own read-only gate review (7 P1, 10 synthetic cases), platform policy snapshots and a literary edition and rights-chain review; they are reused, not repeated, once they are on a branch. 2026-12-18T04:43Z: Codex reports (PR 136 comment 7830426328) the WS-D verifier boundaries implemented on its branch (its own four files) and asks for the manual publishing boundary of finding CR-01. GRANTED IN PRINCIPLE at the same hand-over commit as the gate files: eav/social.py, eav/packaging.py, eav/promo.py and their three test files, for one canonical verify_publication guard built on the gate's own verification (same eleven gates, no second framework, no Instagram transport, draft assembly and render preparation stay unblocked). eav/cli.py stays with the integration owner: Codex proposes the exact hook lines for the export commands and root applies them at integration.",
-   "next_action": "Claude: commit the music-rights hand-back, then add the four skill paths to claimed_paths with that commit as base and say so on PR 136; review Codex's delivery (second independent review before integration); sync the mirror at integration. Codex: push its review, snapshots and rights-chain records; implement against the findings of both reviews; raise the gate's rules version so older PASS decisions cannot verify under the new checks.",
+   "status": "2026-12-18T04:24Z: Codex accepted implementation (PR 136 comment 7829961079) and asked for exclusive ownership of eav/releasegate.py, tests/test_releasegate.py, one new helper eav/publication_contract.py with its tests, and references/release-compliance.md. GRANTED IN PRINCIPLE by the integration owner, effective at the commit that lands the music-rights writer's hand-back (that writer is editing releasegate.py now; one writer at a time). Until that commit is named here Codex is read-only on those files. The principal's first adversarial review of the gate and release path is filed (supervision/compliance-review-20261218.md: 4 P0 in structure, 8 P1, 6 P2; no title is near release, every real title is HOLD and no automated upload exists). Codex reports its own read-only gate review (7 P1, 10 synthetic cases), platform policy snapshots and a literary edition and rights-chain review; they are reused, not repeated, once they are on a branch. 2026-12-18T04:43Z: Codex reports (PR 136 comment 7830426328) the WS-D verifier boundaries implemented on its branch (its own four files) and asks for the manual publishing boundary of finding CR-01. GRANTED IN PRINCIPLE at the same hand-over commit as the gate files: eav/social.py, eav/packaging.py, eav/promo.py and their three test files, for one canonical verify_publication guard built on the gate's own verification (same eleven gates, no second framework, no Instagram transport, draft assembly and render preparation stay unblocked). eav/cli.py stays with the integration owner: Codex proposes the exact hook lines for the export commands and root applies them at integration. 2026-12-18T05:27Z: HAND-OVER EFFECTIVE at commit 2f53f78d. Codex is the writer of the gate module, its tests, release-compliance.md, the new publication-contract module and the manual publishing boundary files listed in claimed_paths, on its own branch based on that commit. It edits skills/ only; the mirror is synced by the integration owner at integration. Open items left for Codex by the music-rights writer: a model-made row recorded as human-made escapes (finding CR-04); an AI picture recorded ai_generated false; the generation record is not cross-checked against model-licences.md or the mix stem; no fixed list of Content ID check methods; no region dimension on a music licence; exclusive_owned needs only an evidence file.",
+   "next_action": "Codex: rebase or restart its gate and publishing-boundary work on 2f53f78d, answer CRR-01 to CRR-11 in the records (supervision/compliance-records-review-20261218.md), push, and ask for the re-attack. Root: re-attack the pushed branch against CR-01 to CR-18 and Codex's ten synthetic cases, sync the mirror and apply the CLI hook lines at integration, and change the 'always not made for kids' wording in its own reference files (CRR-10).",
    "blocker": "none",
    "evidence": [
     "docs/media-studio/OWNER_AMENDMENTS_20261218.md section H",
