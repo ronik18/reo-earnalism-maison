@@ -207,6 +207,98 @@ Files changed:
 
 Every other shot file is byte-identical. `shots/ref-r04-close.json` is unchanged (sha256 `94bb357f…19d45`). Suite: 404 passed, 17 skipped.
 
+## PL-8 (job B, 06:19 to 06:35 UTC): one different-mechanism proof, NOT converged, stopped after one of two renders
+
+**Mechanism.** Cloud tops with height inside the limb integrator. This is the existing optional key `limb_atmosphere.cloud_tops` (round
+8; `LimbAtmosphere.top_height`, `cloud_hit`, `cloud_radiance`, `integrate_ch`); round 12 added no code for it.
+- Along every view ray, the cover of the lane's cloud map (the 2048 NASA cloud_combined, read by `CloudCover`) at the ray's ground track
+  becomes an opaque heightfield.
+- A ray that meets the heightfield ends there. It carries the air in front of the cloud, plus the cloud's own radiance:
+  - Lambert on the heightfield normal;
+  - lit by the model's refracted, transmitted sunlight, so a top in Earth's shadow gets no direct light;
+  - self-shadowed toward the Sun;
+  - plus the multiple-scattering field.
+- Absent, nothing changes. No shot file sets it; the round 8 tests (`tests/test_limb_structure.py`) cover the absent path. The limb
+  table cache key ignores it.
+- `shots/pl-08.json` is not changed, because the proof did not converge. The proof spec is built in scratch (`r12/tools/mk12.py`).
+  PL-7 is not touched.
+
+**The cover-to-top-height curve is a MODEL, not measured cloud heights.** I name it the cover-power top-height curve:
+top = base + (top_max − base) x ((c − c_min) / (1 − c_min))^power, where c is the lane's cloud cover, with base 1 km, top_max 16 km,
+c_min 0.2 and power 1.5. These values are FROM MEMORY and are not checked against a primary source:
+- tropical deep convection tops reach about 15 to 17 km, near the tropical tropopause;
+- ordinary low cloud tops are 1 to 3 km.
+
+The curve also assumes that the brightest, most opaque cover is the tallest, which is often untrue (bright low stratocumulus).
+Albedo 0.8, step 2 km, normal 10 km, shadow 8 x 10 km, edge 1 km.
+
+**Framing (B2), from geometry.**
+- The round 11 heading (90 deg) looks over a nearly clear Arabian Sea in the cloud map: tangent track 2 to 7 N, 59 to 60 E, mean cover
+  0.05 to 0.17, the tallest model top 5 km.
+- A heading scan from the same camera point (`r12/tools/scan8.py`) finds cloud on the eastern side only at heading 100 to 110. At 110, 83
+  per cent of the lines of sight meet cover above 0.6, over the equatorial Indian Ocean near 2 S 58 E.
+- Heading 110 is still eastward. The Sun stays 1.0 deg below the hard horizon, as reviewed, and is put 10 deg of azimuth to the LEFT of
+  the heading, just outside the frame.
+- The band's brightness then falls along the limb from the Sun's azimuth alone. No gradient is painted.
+
+**Probes before rendering (not renders).** One ray per row on the reviewer's five rotated columns, the reviewer's layering rule, scene
+linear (`r12/tools/probe8.py`). Without cloud tops the probe reproduces round 11 (1 extremum per column). Results with cloud tops:
+
+| probe | extrema per column (x 300 / 400 / 480 / 560 / 660) |
+|---|---|
+| heading 90, 100, 105 or 110; Sun 1.0, 0.5, 0.0 or −0.5 to −1.0 deg (above); azimuth 0, −10 or −14 deg | 1 / 1 / 1 / 1 / 1 in every case |
+| an added single-scattering cloud-top lobe (Henyey-Greenstein g 0.85, from memory) | 1 everywhere; the lobe is zero, because the visible tops are self-shadowed or below their own sunrise |
+| cloud radiance x 10 (diagnostic only, unphysical) | 1 everywhere |
+| cloud radiance x 100 (diagnostic only, unphysical) | heading 105: 4 / 1 / 3 / 1 / 3; heading 110: 1 / 1 / 3 / 1 / 3 |
+
+Why it stays at 1. The rays below the cloud-top line end on tops that lie 0 to 450 km toward the camera from the tangent point. There the
+Sun is 1.6 to 5 deg below the horizon (`r12/tools/hits.py`). Those tops are in Earth's shadow, and the physics correctly makes them dark,
+at 1e-3 to 5e-3 of the band's peak. So each column has the band's maximum, a step down at the silhouette, and a monotonic fall into dark
+cloud: no bright layer below a dark gap.
+
+**Proof 1** (`r12/run/p8_b1`, 960 x 540, full render at nice 19, 06:25:50 to 06:31:07 UTC, 324 s):
+- PNG sha256 `84721155d3fce14c0701b008fea7f6d42f9b9e4821333594383f23a5c44fe787`
+- linear EXR sha256 `7c6785525385b632acdff79dcb4dd7aa202fc7d7599e2fbf2ec771a49bdf3f2b`
+
+| measure (reviewer's rules) | round 11 iteration 1 | round 12 proof 1 | target |
+|---|---|---|---|
+| extrema per column, display (x 300 / 400 / 480 / 560 / 660) | 1 / 1 / 1 / 1 / 1 | 1 / 1 / 1 / 1 / 1 | 2 to 4 on a clear majority |
+| extrema, scene-linear | 1 | 1 / 1 / 1 / 1 / 1 | |
+| top steepness per H | 1.77 to 1.83 | 1.67 to 1.83 | |
+| silhouette contrast along the limb, rotated rows 300 / 304 / 308 (min / max L over x 260 to 740) | none | 40 / 112, 33 / 94, 18 / 71 (2.8 to 3.9x) | dark gap |
+| band peak L along the limb, x 80 / 280 / 480 / 680 / 880 | 161 / 183 / 195 / 183 / 161 | 191 / 171 / 147 / 122 / 96 (2.0x) | 3 to 4x |
+| warm layer (x 480) | orange 2.2 to 14.1 km, sat 0.76 | red 0 to 0.7, orange 1.5 to 9.7 km, sat 0.71 | |
+| exact-black share | 76.2 % | 76.7 % | far lower |
+
+What the proof shows (sheet `evidence/pl08-round12-sheet-20261218.jpg`, lane renders only, sha256 `490c1f05…8d6da`):
+- The cloud tops cut into the bottom of the band as dark brown silhouettes that change along the limb.
+- They are smooth, rounded mounds about 20 to 60 px wide. This is the 2048 map's 20 km texels, interpolated.
+- They read as a mountain range, not as cloud. I judge that an artificial look in its own right.
+- Nothing bright lies below them, so the layer count does not change.
+- The along-limb fall is real, but 2.0x, not 3 to 4x.
+- No outline or neon halo was added; the limb stays thin.
+
+**Stopped after one proof.** The probes show that the second proof (another depression, azimuth or heading) would repeat a failing
+approach. The only change that reaches 2 to 4 extrema is a cloud brightness about 100 times what the physics gives, and that is not a
+correction.
+
+**My honest view on the shot (for the principal and the owner, not decided here).**
+1. **Route I recommend: the NASA photograph.** R03's "sophisticated twilight gradients" come from lit and shadowed real cloud structure
+   at 10 to 17 km and below, seen at a resolution no global 2D cloud map supplies. An astronaut photograph of a twilight limb from NASA's
+   public Earth-observation collection would carry them honestly. Owner section A's checks of bytes, provenance, attribution and usage
+   conditions apply, and the frame would be credited as a photograph, not as a render.
+2. **A procedural route exists, but it is engineering, not a proof:**
+   - volumetric cloud in the integrator, light scattered through and around the tops, not an opaque heightfield;
+   - a cloud field finer than about 5 km (the 8192 composite is the lane's finest; it is a derived composite, not NASA's cloud layer);
+   - a Sun high enough that the tops at the tangent are lit. That makes the shot a sunset seen from beside it, not a twilight, which is a
+     story change for the owner.
+
+   Even then the structure would be modelled, not observed.
+3. **Not recommended:** painting the gap or a gradient, or raising the cloud brightness. Both would lower the honesty bar.
+
+Files: no lane code or shot file changed in job B. Scratch tools in `r12/tools/` (`mk12.py`, `probe8.py`, `track8.py`, `scan8.py`,
+`hits.py`, `prof1.py`, `exp_gain.py`, `exp_dep.py`, `exp_ss.py`, `exp_ss_hits.py`); the sheet; this section.
+
 ---
 
 # Earth scene, round 11: PL-7 and PL-8 after the round 10 attribute review, proofs only (18 December 2026, 05:13 to 05:40 UTC)
