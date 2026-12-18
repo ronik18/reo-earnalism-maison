@@ -1,6 +1,6 @@
 # Shot plan v4, amendment 7: the sunrise plate PL-7, the photograph of shot 24, and shots 23, 24, 56 (root, 18 December 2026)
 
-Status: DRAFT by root, revision 4 of 18 December 2026, 07:39 UTC (cue times from timing v5, the credit condition of item 4, the rendered-plate count; section 'Revision 4'). Earlier: revision 3 of 18 December 2026, 07:33 UTC (revision 2: 07:25 UTC; revision 1: 02:46 UTC). Revision 3 adds the corner tag of shot 24 (item 2). Revision 2 replaces the rendered
+Status: DRAFT by root, revision 5 of 18 December 2026, 08:07 UTC (the contents of shot 24's inset after the finished-shot review; section 'Revision 5'). Earlier: revision 4 of 18 December 2026, 07:39 UTC (cue times from timing v5, the credit condition of item 4, the rendered-plate count; section 'Revision 4'). Earlier: revision 3 of 18 December 2026, 07:33 UTC (revision 2: 07:25 UTC; revision 1: 02:46 UTC). Revision 3 adds the corner tag of shot 24 (item 2). Revision 2 replaces the rendered
 twilight plate PL-8 by a NASA photograph on the owner's approval (section 'Revision 2' below; each changed item is
 marked). Not adopted: it is adopted only after the finished shots 23, 24 and 56 have been judged by the independent
 reviewer. Plan v4 (`direction-manifest-v4.md`) and amendments 1 to 6 are otherwise unchanged. No
@@ -117,3 +117,31 @@ and it is counted again on the master. The plan's credit 'rendered from satellit
 on shot 24. The end card and the description carry NASA's requested courtesy line for the photograph with its photo
 number (the rights row's attribution); amendment 5's end card takes that line when it is revised. Draft contract v3
 frames rows R-ref-R02 and R-ref-R03 by this revision's words.
+
+## Revision 5 (18 December 2026): shot 24's inset after the independent finished-shot review
+
+Contract v3 was frozen with the framings of revision 4; their words bind and are not changed by this revision.
+The independent review of the finished shot (`render/composite/evidence/shot24-finished-review-20261218.md`) found the
+photograph COMPARABLE on all seven attributes of R-ref-R03 and found row R-E7 failing on one clause (S24-01, high):
+with about 38 words on screen in 3.67 s and "set in the east" heard over a real west-north-west sunset, a first-time
+viewer could take the photograph for the stopped Earth. The owner forbids exactly that ("Never represent an actual
+orbital sunset photograph as evidence of the hypothetical stopped Earth."), so the shot's design changes:
+
+- Shot 24's inset, still one inset marked 'schematic: a stopped Earth', holds only: its heading; the latitude bands as
+  a glyph with no text (the shaded band and the two hatched caps); the label 'sets in the east', placed clear of the
+  polar hatch; the year clock completing one lap at 'a year'. It is smaller, opaque, bordered, and sits in the dark
+  top right of the frame, off the photograph's upper glow.
+- The labelled latitude inset (band labelled with the plan's string inside "rises in the western half of the horizon";
+  caps labelled 'at some longitudes, depends on how Earth stopped'; an 'equator' label) leaves shot 24 and is shown on
+  shot 26, under "Almost anywhere you stood…", where the narration itself makes the latitude caveat. The contract's
+  scene item for the labelled inset names no shot; the item for shot 24 asks that its inset hold the latitude bands,
+  which the glyph does. If shot 26 is crowded at 390 px with the inset, the inset gets a beat of its own instead of
+  smaller text.
+- 'Today' and the owner's caption are on from the first frame at full strength; 'sets in the east' begins to appear at
+  the first frame and is fully visible before the word "east" ends.
+- Unchanged: the photograph full frame by crop and resampling only, ungraded (the paler upper band, S24-03, is the
+  photograph's own); the caption word for word at its present size; nothing on or pointing into the photograph.
+
+The revised shot is reviewed again by the independent reviewer, and by readers who have not seen the plan, shown only
+the frames and the words heard, who are asked what the picture shows. A person's watch with sound is still owed and is
+part of the owner's consolidated review; no reader here can hear.

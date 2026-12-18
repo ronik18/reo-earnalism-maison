@@ -1,9 +1,9 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-18T08:01:15Z",
+  "heartbeat_at": "2026-12-18T08:12:23Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "16236f09a2f92d748f77e970664072388e57a25a",
+  "head_when_written": "8f5a9e8fb75e3b737c5b047e8b3fc76a6e388b9a",
   "head_note": "the commit that carries this file is the child of head_when_written",
   "checkpoint_at": "2026-12-18T07:45:00Z",
   "next_package": "Shot board in P0_CRITICAL_PATH.md section 4b (42 shots not started; 18 of them buildable now: diagram shots 22, 28, 38, 44, 47, 48, 55, 63; cards 41, 52, 58, 65; composite shots 23, 56, 26, 27, 46, 57). In order: shot 24 build then its independent review and the contract v3 freeze; composite amendment 6 revision 5 and roll-out; diagram builds and the re-review of the seven rebuilt clips (6, 9, 20, 25, 30, 32, 60); moving clips (store MV-1 runs, shot 53 and shots 3, 4 at MV-1 frame 358, then MV-2, MV-3); 3840 plates and R04 (second agent's answer); music outcome then mix; assembly tool gaps (plan.py reads timing-v4; assemble.py wants H.264 mp4 and the composite clips are ProRes mov); compliance: Codex pushes its gate branch and answers CRR-01 to CRR-25, the principal re-attacks it.",
