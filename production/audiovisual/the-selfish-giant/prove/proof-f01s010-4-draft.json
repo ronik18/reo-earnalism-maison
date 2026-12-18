@@ -74,8 +74,8 @@
       "kind": "objective",
       "mandatory": true,
       "text": "The actual audiovisual proof candidate has genuine source-faithful audio meeting the house checks; silence is not AV acceptance.",
-      "threshold": "-14+/-1LUFS integrated,-1dBTP maximum; music at least12LU below speech; no clipped words or unlicensed sound.",
-      "procedure": "Run the house audio-check on the exact proof master, then listen completely. A silent native-motion diagnostic may be reviewed for picture attributes only and cannot pass this AV requirement."
+      "threshold": "Integrated -16 LUFS +/-1; true peak <= -1.5 dBTP; narration-only short-term >= -18 LUFS; voice >=15 dB over all non-voice sound per scene; cue voice-over-music target 17 dB, permitted range 16-18 dB during speech. No clipped words or unlicensed sound.",
+      "procedure": "Run the house audio-check on the exact proof master, then listen completely. A silent native-motion diagnostic may be reviewed for picture attributes only and cannot pass this AV requirement. Run eav audio-check and eav qc on the exact proof master plus final-level voice and bed stems. Retain per-scene cue records and residual-margin measurements; use 3s short-term windows at least half speech for the additional narration floor. Apply house film R10 and the cue/margin gates, not the science-contract -14 LUFS target. Complete listening remains mandatory."
     },
     {
       "id": "R-delivery",
