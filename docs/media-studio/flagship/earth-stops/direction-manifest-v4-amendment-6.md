@@ -1,6 +1,7 @@
-# Shot plan v4, amendment 6: readings for composited plate shots (root, 17 December 2026; revision 2, 18 December 2026)
+# Shot plan v4, amendment 6: readings for composited plate shots (root, 17 December 2026; revision 3, 18 December 2026)
 
-Status: DRAFT, revision 2, prepared for root to adopt. Not adopted. Revision 2 answers the independent re-review of the
+Status: DRAFT, revision 3, prepared for root to adopt. Not adopted. Revision 3 applies root's rulings on the third independent
+review (`docs/media-studio/render/composite/evidence/review3-fix2-20261218.md`); its changes are marked [rev 3]. Revision 2 answers the independent re-review of the
 fix-pass-1 proofs (`docs/media-studio/render/composite/evidence/review2-fix1-20261218.md`) and root's dispositions of
 18 December 2026 in `production/audiovisual/earth-stops/decisions.jsonl`. Plan v4 (`direction-manifest-v4.md`) and amendments
 1 to 5 are unchanged. No picture is accepted by this file.
@@ -42,6 +43,8 @@ built to one reading.
      with no stars (draft amendment 7 item 4), so the credit no longer applies to shots 23, 24 and 56. The only plate left in
      the record that carries invented stars is PL-11, so the credit applies to shot 34 alone. It is not a dead rule yet, but it
      ends if PL-11 is also re-made without stars; the entry is then removed from the record.
+   - [rev 3] The record is keyed to the plate render used (its sha256), not to the plate id: until a starless PL-7 or PL-8 render
+     is accepted and used, 'stars invented' stays on the shots that show the starred render (23, 24, 56).
    - Revision 1's list "18, 19, 23, 24, 27, 34, 56 plus 26 and 29" is withdrawn: 23, 24, 34 and 56 used plates with invented
      stars, not a lightened night side.
    - The place-only captions follow the record too: 'today's lights, for place only' with PL-9 and PL-10 (shots 26, 27, 29);
@@ -77,11 +80,18 @@ built to one reading.
     counted. The standing disclosure of a plate shot, that is the Basis credit, its additions (reading 4), and the plan's
     composite label and place-only captions, is ONE unit: one block in one place, at the credit floor (the look spec's 2.4
     per cent, 26 px cap; the kit's `credit` role is larger and is not used for it), on every frame of every plate, at full
-    alpha. It counts as one item in the row count. It is never split across corners; two near-identical lines (strings that
-    share four words in a row, for example the composite label and the Basis credit) are never on adjacent lines. It lies in
+    alpha. It counts as one item in the row count. It is never split across corners; [rev 3] the unit never repeats a phrase of
+    four or more words, anywhere in it: where one unit covers a plate with the composite label (shots 26, 27, 29) the Basis
+    credit and the composite label merge into ONE credit that keeps every element of both, 'rendered and composited from
+    satellite data, / not a live view or a photograph' (root's decision of 18 December 2026, nothing is narrowed); the other
+    lines ('today's lights, for place only', 'night side lightened') stay. The unit stands at least 24 px below the case tag. It lies in
     empty sky or beyond the limb, at least 24 px clear of the planet at every frame, so never over the lit face, the city
     lights, the crescent or the limb, and its contrast against what lies under it is at least 4.5. The check measures what
     lies under the unit on every frame, which covers every plate of the shot. Earlier statements dim or leave.
+    [rev 3] For all other text: no glyph of any statement, label or caption lies on the limb or within 24 px of it on any frame;
+    text the plan sets over the planet lies wholly on the night side or dark ocean, more than 24 px from the limb, at contrast
+    4.5 or more; the check measures it on every frame like the unit (words inside a panel's box are exempt, a panel without a
+    box is not). Ink boxes are per glyph.
 
 11. **PL-13 is not used.** [changed: the reason, and what replaces the dissolve] Root dropped PL-13 on 17 December 2026 because
     its two proofs (a January Arctic with sea ice, the only ice data in the lane having no texture) were not fit; it was not
@@ -94,7 +104,8 @@ built to one reading.
       section opens on). The dissolve is a plate-to-plate cross-fade of the two crops, nothing else moving at the same time.
     - N-10's "crop and camera path differ at every reuse" holds for 40, 42, 43, 45, 46 and 57.
 
-No on-screen string is added, removed or reworded by this amendment except the credit form in reading 1, the added credit line
+No on-screen string is added, removed or reworded by this amendment except the credit form in reading 1, the merged credit of reading 10,
+'rock and sea round out together' removed from shot 18 by the paper edit below, the added credit line
 in reading 4 (a string the Basis already contains), the caption dropped from shot 36 by reading 11, and the stars credit
 withdrawn from 23, 24 and 56 by draft amendment 7. No shot length changes; readings 2 and 3 move cues inside their shots.
 
@@ -104,3 +115,8 @@ Shot 18's last cue (`[sea]`, plan 14.8) keeps its action (both bulges round out 
 on-screen text 'rock and sea round out together': the narration says those words at that moment and the picture shows them, and
 two statements cannot both be read for 1.5 s in the 12.0 s shot under the five-row rule. 'slowly enough for the rock to keep
 pace' is no longer retired early and holds to the end of the shot. No shot length changes.
+
+[rev 3] Further, in the same paper edit: the amber takeaway colour leaves shot 18 with the string (the shot has no amber).
+The inset carries the takeaway without words: both layers are drawn bulged from the first frame, and the rock body and its
+cut faces round out together with the sea, visibly at phone size (the cut-away's drawing is the vector lane's; shot 18 is
+rebuilt only after it lands).

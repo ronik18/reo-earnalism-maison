@@ -42,7 +42,7 @@
             "t": 0.0,
             "zoom": 0.96,
             "centre": [
-              0.4635,
+              0.31,
               0.5
             ]
           },
@@ -50,12 +50,13 @@
             "t": "end",
             "zoom": 1.0,
             "centre": [
-              0.4635,
+              0.31,
               0.5
             ]
           }
         ]
-      }
+      },
+      "stale": "replace pl-02_0355.png by frame 358 of MV-1 (the last frame of shot 02) when it is rendered; then remove this key"
     }
   ],
   "elements": [
@@ -89,11 +90,11 @@
       "role": "credit",
       "at": {
         "frame": [
-          0.95,
-          0.7824
+          0.05,
+          0.6
         ]
       },
-      "align": "right",
+      "align": "left",
       "lines": [
         "Earth held still",
         "for the question"
@@ -126,8 +127,9 @@
       ]
     }
   ],
-  "notes": "Plate PL-2 (plates4, the current round, provisionally fit in round 8b; frame 355 of MV-1). Push 0.96 to 1.00 centred on the equator (the planet centre: geo (0, 20) projects to (0.5, 0.5)), constant rate, never above 1.0 native on this 1920 plate. The caption and 'What would happen if' are on screen from frame 0 (the base picture is complete at frame 0); 'Earth stopped rotating?' arrives on the word 'Earth' (2.047 s; the 1.75 s reading tail puts the latest cue at 2.042 s, inside half a frame, so the cue sits on the word). The question is two lines of the label role (4.5 per cent, the kit has no 6 per cent role); it is set to the right of the corner tag and crosses the top of the disc, which the plan's 91 per cent disc leaves no margin to avoid. The caption (left) shares its baselines with the credit (right): five rows at most. STALE PLATE: pl-02_0355.png, to be replaced by frame 358 of MV-1 when rendered (coordinator ruling, motion review L3: 358 is the last frame of shot 02); the final clip of 53 is not built until then.",
+  "notes": "Plate PL-2 (plates4 frame 355 of MV-1; STALE, to be replaced by frame 358 of MV-1 when rendered, coordinator ruling; the final clip of 53 is not built and the check refuses the stale plate). Push 0.96 to 1.00 at constant rate, never above 1.0 native, the plate centre moved to 0.31 (about 295 px of disc shift to the right) so the left of the frame is empty sky and the night side. The question is two label-role lines at the left under the tag, 'What would happen if' on screen from frame 0 and 'Earth stopped rotating?' arriving on 'Earth' (2.047 s; the 1.75 s reading tail puts the latest cue at 2.042 s, inside half a frame); it is a panel without a box (opacity 0), so its glyphs are held to the text-clearance rule: wholly in empty sky, at least 24 px from the limb on every frame (reading 10, revision 3). The caption 'Earth held still for the question' (credit role, INK) is at the left above the disclosure unit (two floor-role lines, bottom left). Rows: five at most. On the real frame 358 re-run the check: it measures that the end of 'rotating?' stays off the lit clouds and the limb.",
   "questions": [
-    "The row asks for question text of 'about 6 per cent' of the frame; the kit's largest non-hero role is the label at 4.5 per cent (hero is 9.6 and is the one figure of a shot). The label role is used."
+    "The row asks for question text of 'about 6 per cent' of the frame; the kit's largest non-hero role is the label at 4.5 per cent (hero is 9.6 and is the one figure of a shot). The label role is used.",
+    "The disc is shifted about 295 px to the right (plate centre 0.31) so the question and the caption can stand in empty sky clear of the limb; the independent review judges whether it still reads as the plan's 91 per cent disc."
   ]
 }

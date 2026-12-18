@@ -479,7 +479,7 @@ def _panel_prims(spec, e, t, alpha):
                 for part in parts:
                     out.append({"k": "text", "key": e["key"], "text": spec["strings"][e["key"]], "shown": part, "role": role,
                                 "xy": (x, base), "colour": COLOURS[e.get("colour", "INK")], "alpha": float(alpha * a),
-                                "align": "left", "panel": True, "piece": True})
+                                "align": "left", "panel": True, "piece": True, "unboxed": float(e.get("opacity", 0.86)) <= 0.0})
                     x += P._advance(part, role)
                 continue
             edge = a * (gw + WIPE_PX)
@@ -491,7 +491,8 @@ def _panel_prims(spec, e, t, alpha):
                     k = min(1.0, max(0.0, (edge - wend) / WIPE_PX)) if a < 1.0 else 1.0
                     out.append({"k": "text", "key": e["key"], "text": spec["strings"][e["key"]], "shown": word, "role": role,
                                 "xy": (x + wx, base), "colour": COLOURS[e.get("colour", "INK")], "alpha": float(alpha * k),
-                                "align": "left", "panel": True, "piece": True, "wipe_end": x + wend})
+                                "align": "left", "panel": True, "piece": True, "wipe_end": x + wend,
+                                "unboxed": float(e.get("opacity", 0.86)) <= 0.0})
                 pos += len(word) + 1
             x += P._advance(text, role)
     return out
@@ -599,7 +600,8 @@ def cutaway_box(e) -> tuple:
 def _cutaway_prims(spec, e, t, alpha):
     cx, cy = e["at"]["frame"][0] * W, e["at"]["frame"][1] * H
     return [{"k": "cutaway", "name": e["id"], "c": (cx, cy), "width": int(e["width"]), "t_plan": cutaway_plan_time(spec, t),
-             "alpha": float(alpha), "box": cutaway_box(e)}]
+             "alpha": float(alpha), "box": cutaway_box(e), "kit": dict(e.get("kit", {})),
+             "rows": 3 if e.get("kit", {}).get("captions", True) else len(e.get("cue_text", {}))}]
 
 
 def leader_prims(spec, e, alpha, view, cam, band_px=0.0):
@@ -672,7 +674,10 @@ def draw_special(lay: P.Layer, p: dict):
         import cutaway as CW
         w = p["width"]
         L = CW.section_layout(w)
-        rgba = CW.section_inset(width=w, t=p["t_plan"])              # straight RGBA, uint8
+        import inspect
+        ok = inspect.signature(CW.section_inset).parameters
+        kw = {k: v for k, v in p.get("kit", {}).items() if k in ok}            # only what the kit offers (captions, dial, ...)
+        rgba = CW.section_inset(width=w, t=p["t_plan"], **kw)              # straight RGBA, uint8
         a = rgba[..., 3:4].astype(np.float32) / 255 * min(p["alpha"], 1.0)
         pm = np.concatenate([rgba[..., :3].astype(np.float32) / 255 * a, a], axis=2)
         pm2 = np.stack([np.array(Image.fromarray(pm[..., c], "F").resize((2 * pm.shape[1], 2 * pm.shape[0]), Image.BICUBIC))
@@ -1015,6 +1020,80 @@ def disclosure_problems(spec: dict, cams=None, frames=None) -> list:
     return out
 
 
+_DESC = set("gjpqy,;()")
+
+
+def glyph_boxes(q) -> list:
+    """Ink boxes of the characters of a text prim: each character's advance wide, cap height above the baseline, and a descender
+    below it for the letters that have one (the line box is generous at its corners, and the limb must clear glyphs, not boxes)."""
+    b = text_box(q)
+    s, role = q["shown"], q["role"]
+    tot = max(P._advance(s, role), 1e-6)
+    sc = (b[2] - b[0]) / tot
+    base, cap = float(q["xy"][1]), P.CAP[role]
+    out = []
+    for j, ch in enumerate(s):
+        if ch == " ":
+            continue
+        x0 = b[0] + P._advance(s[:j], role) * sc
+        x1 = b[0] + P._advance(s[:j + 1], role) * sc
+        out.append((x0, base - cap, x1, base + (0.3 * cap if ch in _DESC else 0.0)))
+    return out
+
+
+def _box_dist(boxes, gx, gy):
+    d = np.full(gx.shape, 1e9, np.float32)
+    for b in boxes:
+        d = np.minimum(d, np.hypot(np.maximum(np.maximum(b[0] - gx, gx - b[2]), 0), np.maximum(np.maximum(b[1] - gy, gy - b[3]), 0)))
+    return d
+
+
+def text_clearance_problems(spec: dict, cams=None, frames=None) -> list:
+    """Reading 10 (revision 3): no glyph of any statement, label or caption (the disclosure unit has its own rule, the case tag
+    and the words inside a panel's box are exempt) lies on the limb or within CLEAR_PX of it on any frame. Text over the planet
+    lies wholly on the planet, more than CLEAR_PX from its edge (night side or dark ocean), at contrast CONTRAST_MIN or more
+    against the brightest 1 per cent of what is under it; text off the planet lies wholly off it. Measured on every frame of
+    every plate, like the unit; a text counts once it is at alpha 0.3 or more."""
+    cams = cams or cameras(spec)
+    out = []
+    flagged: set = set()
+    for i in (frames if frames is not None else range(int(spec["frames"]))):
+        t = i / FPS
+        k = active_plate(spec, t)
+        p = spec["plates"][k]
+        info = plate_info(p, i)
+        view = View(info["w"], info["h"], *move_at(p, spec, t))
+        for q in scene(spec, t, view, cams[k], p, i):
+            if q["k"] != "text" or q.get("unit") or q["key"] == "case_tag" or q["alpha"] < 0.3:
+                continue
+            if q.get("panel") and not q.get("unboxed"):
+                continue
+            b = text_box(q)
+            g = (b[0] - CLEAR_PX, b[1] - CLEAR_PX, b[2] + CLEAR_PX, b[3] + CLEAR_PX)
+            rgb, u, v = plate_under(p, i, view, g)
+            gx, gy = np.meshgrid(np.arange(max(0, int(math.floor(g[0]))), min(W, int(math.ceil(g[2]))) + 1, GRID) + 0.5,
+                                 np.arange(max(0, int(math.floor(g[1]))), min(H, int(math.ceil(g[3]))) + 1, GRID) + 0.5)
+            near = _box_dist(glyph_boxes(q), gx, gy) < CLEAR_PX
+            hit = cams[k].hit(u, v)
+            on, off = int((hit & near).sum()), int((~hit & near).sum())
+            key = (q.get("shown") or q["key"], p["id"])
+            if on and off:
+                if key not in flagged:
+                    flagged.add(key)
+                    out.append(f"t={t:.2f} (frame {i}, {p['id']}) text {q.get('shown')!r} lies on the limb or within {CLEAR_PX} px of it "
+                               f"({on} planet and {off} sky sample points near its box): put it wholly on the night side or "
+                               "dark ocean, or wholly in empty sky")
+            elif on:
+                lt = float(rel_lum(np.array(P.hexrgb(q["colour"]), np.float32) / 255))
+                lb = float(np.percentile(rel_lum(rgb[near]).ravel(), 99))
+                c = (max(lt, lb) + 0.05) / (min(lt, lb) + 0.05)
+                if c < CONTRAST_MIN and (key, "c") not in flagged:
+                    flagged.add((key, "c"))
+                    out.append(f"t={t:.2f} (frame {i}, {p['id']}) text {q.get('shown')!r} over the planet has contrast {c:.2f} "
+                               f"(at least {CONTRAST_MIN})")
+    return out
+
+
 def leader_attach_problems(spec: dict, cams=None, every: int = 6) -> list:
     """R6: the leader ends at its label (within 30 px of one of the label's lines) on the frames where it is visible."""
     cams = cams or cameras(spec)
@@ -1052,6 +1131,9 @@ def check(spec) -> list:
     if spec.get("status") == "HOLD":
         return ["HOLD: " + "; ".join(spec.get("hold_reasons", ["no reason given"])) + " (not built, not rebuilt)"]
     errs = rule_problems(spec)
+    for p in spec["plates"]:
+        if p.get("stale"):
+            errs.append(f"plate {p['id']} is STALE ({p['stale']}): the shot is not built until the final plate is in place")
     missing = []
     for p in spec["plates"]:
         path = plate_frame_path(p, 0)
@@ -1069,7 +1151,7 @@ def check(spec) -> list:
         errs += framing_problems(spec, i / FPS, cams)
     errs += line_problems(spec, cams)
     if not [e for e in errs if "disclosure unit" in e and "exactly one" in e]:
-        errs += disclosure_problems(spec, cams) + leader_attach_problems(spec, cams)
+        errs += disclosure_problems(spec, cams) + leader_attach_problems(spec, cams) + text_clearance_problems(spec, cams)
     return errs
 
 

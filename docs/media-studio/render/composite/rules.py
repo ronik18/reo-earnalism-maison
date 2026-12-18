@@ -231,7 +231,7 @@ def text_rows(prims: list) -> list:
         rows.append(min(unit))
     for p in prims:                                    # the cut-away inset sets three strings under its ball
         if p["k"] == "cutaway" and p["alpha"] >= VISIBLE:
-            rows += [-1000.0 - 100 * j for j in range(3)]
+            rows += [-1000.0 - 100 * j for j in range(int(p.get("rows", 3)))]
     return rows
 
 
@@ -335,6 +335,7 @@ def simultaneous_problems(spec: dict) -> list:
     with it, or the pieces of one statement. Two different elements arriving on one frame are two new elements."""
     bound = bound_cues(spec)
     alias = {e["id"]: e["label"] for e in spec.get("elements", []) if e.get("type") == "leader" and e.get("label")}
+    alias.update({(e.get("id") or e.get("key")): e["with"] for e in spec.get("elements", []) if e.get("with")})   # part of one picture
     by_frame: dict = {}
     for c in spec["cues"]:
         if c["action"] in bound:

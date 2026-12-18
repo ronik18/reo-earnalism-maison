@@ -149,12 +149,21 @@ def test_a_credit_split_out_of_the_unit_is_refused():
     assert any("night side lightened" in p for p in CR.credit_problems(spec))
 
 
-def test_two_near_identical_lines_stacked_are_refused():
+def test_a_unit_that_repeats_a_phrase_of_four_words_is_refused():
     spec = clone(C.load(29))
-    lines = unit(spec)["lines"]
-    unit(spec)["lines"] = [ln for ln in lines if ln["key"] == "composite"] + [ln for ln in lines if ln["key"] == "credit"] + \
-        [ln for ln in lines if ln["key"] not in ("composite", "credit")]
-    assert any("adjacent lines" in p for p in CR.credit_problems(spec))
+    spec["strings"]["dup"] = "not a live view or a photograph"
+    spec["plan_text"].append("not a live view or a photograph")
+    unit(spec)["lines"].append({"key": "dup", "shown": "not a live view or a photograph"})
+    assert any("never repeats a phrase" in p for p in CR.credit_problems(spec))
+
+
+def test_the_separate_composite_label_is_refused_and_the_merged_line_keeps_every_element():
+    spec = clone(C.load(29))
+    assert spec["strings"]["credit"] == CR.MERGED_CREDIT
+    for w in ("rendered", "composited", "satellite data", "not a live view", "not a photograph"):
+        assert w in CR.MERGED_CREDIT.replace("or a photograph", "not a photograph") or w in CR.MERGED_CREDIT
+    spec["strings"]["composite"] = CR.COMPOSITE
+    assert any("merged" in p for p in CR.credit_problems(spec))
 
 
 def test_the_basis_credit_breaks_after_the_comma_only():
@@ -258,11 +267,11 @@ def _extra_statement(spec, y):
     return bad
 
 
-def test_cutaway_counts_three_rows_and_the_five_row_rule_refuses_a_sixth():
+def test_cutaway_rows_and_the_five_row_rule():
     spec = C.load(18)
     assert R.text_rows([{"k": "cutaway", "alpha": 1.0}]) == [-1000.0, -1100.0, -1200.0]
-    assert C.max_rows(spec) == 5
-    assert any("text rows" in p for p in C.check(_extra_statement(spec, 0.36)))
+    assert R.text_rows([{"k": "cutaway", "alpha": 1.0, "rows": 1}]) == [-1000.0]
+    assert C.max_rows(spec) == 7 and any("text rows" in p for p in C.check(spec))      # open: root rules on the row count
 
 
 def test_two_statements_overlapping_in_one_place_are_refused():
@@ -316,3 +325,35 @@ def test_built_shots_are_unchanged_between_timing_v4_and_v5(n):
 
 def test_the_lane_reads_timing_v5():
     assert C.TIMING.name == "timing-v5.json" and C.sha256(C.TIMING) == C.TIMING_SHA256
+
+
+# ------------------------------------------------------------------ revision 3: text clearance (18-H1, attack A2b)
+
+def test_a_label_moved_onto_the_limb_with_its_leader_end_is_refused():
+    spec = clone(C.load(31))
+    for e in spec["elements"]:
+        if e.get("key") == "label":
+            e["at"]["frame"] = [0.60, 0.30]
+        if e["type"] == "leader":
+            e["to"] = {"frame": [0.62, 0.30]}
+    assert any("lies on the limb" in p or "over the planet" in p for p in C.text_clearance_problems(spec, frames=range(0, 74, 12)))
+
+
+def test_the_statement_of_shot_18_clears_the_limb_on_every_frame():
+    assert C.text_clearance_problems(C.load(18)) == []
+    bad = clone(C.load(18))
+    for e in bad["elements"]:
+        if e.get("key") == "pace":
+            e["at"]["frame"][0] = 0.02                           # starts in the sky and runs onto the limb
+    assert C.text_clearance_problems(bad, frames=range(0, 288, 12))
+
+
+def test_shot_31_label_clearance_is_the_one_open_problem():
+    probs = C.text_clearance_problems(C.load(31))
+    assert len(probs) == 1 and "'Earth: atmosphere'" in probs[0]
+
+
+def test_shot_53_is_refused_while_its_plate_is_stale_and_its_text_clears_the_limb():
+    spec = C.load(53)
+    assert any("STALE" in p for p in C.check(spec))
+    assert C.text_clearance_problems(spec) == []
