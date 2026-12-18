@@ -1,0 +1,133 @@
+{
+ "shot": 56,
+ "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/clips-rollout1/shot-56.mov",
+ "clip_sha256": "570414cdb64ef4c4608f8cfaf7695cb84e402297815722f50c12cb8df73d85bb",
+ "frames": 159,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "wall_seconds": 302.4,
+ "plate": {
+  "id": "PL-7",
+  "path": "production/audiovisual/earth-stops/media/limb-round12-4k/pl07-4k-r12.png",
+  "sha256": "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316",
+  "size": [
+   3840,
+   2160
+  ]
+ },
+ "windows": {
+  "first": [
+   0.0,
+   0.0,
+   3840.0,
+   2160.0
+  ],
+  "last": [
+   173.49885418432905,
+   97.59310547868506,
+   3666.501145815671,
+   2062.406894521315
+  ],
+  "zoom": [
+   1.0,
+   1.0993408189854348
+  ]
+ },
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots/shot-56.json",
+  "sha256": "c5b55e7a37d08ae68ff4d3244d08f5f087ead591c57bbe815020498e51f070e9"
+ },
+ "timing": {
+  "path": "production/audiovisual/earth-stops/timing/timing-v5.json",
+  "sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
+ },
+ "cues": [
+  {
+   "action": "nothing",
+   "t": 0.4733,
+   "word_t": 0.4733
+  },
+  {
+   "action": "left",
+   "t": 1.3133,
+   "word_t": 1.3133
+  },
+  {
+   "action": "sun",
+   "t": 2.4333,
+   "word_t": 2.4333
+  },
+  {
+   "action": "west",
+   "t": 3.3533,
+   "word_t": 3.3533
+  },
+  {
+   "action": "inset",
+   "t": 3.7533,
+   "word_t": 3.7533
+  },
+  {
+   "action": "day",
+   "t": 5.3933,
+   "word_t": 5.3933
+  },
+  {
+   "action": "year",
+   "t": 6.125,
+   "word_t": 6.3133
+  }
+ ],
+ "credit_lines": [
+  "rendered from satellite data,",
+  "not a live view or a photograph",
+  "today's clouds, for place only"
+ ],
+ "viewpoint_caption": "view from a point 400 km above 5 N, held still",
+ "encoder": {
+  "name": "prores-hq",
+  "colour_atom": {
+   "colr": "nclx",
+   "range": "tv",
+   "changed": true
+  },
+  "colour_probe": {
+   "pix_fmt": "yuv422p10le",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "color_primaries": "bt709"
+  }
+ },
+ "code": {
+  "git_head": "096e20ad38740ea1d7aecbb5494a69dfb56d292d",
+  "note": "files may be uncommitted: their sha256 is the revision",
+  "files": {
+   "docs/media-studio/render/composite/composite.py": "85d0281c973b6e2ae59e767fbf9e5f88e895626bb34b67f4bbc7e71a68dfae1f",
+   "docs/media-studio/render/composite/credits.py": "bc03a88c0970361c50234917ebe0ed2bb58f99104ad3bec0285d41dca9880601",
+   "docs/media-studio/render/composite/geo.py": "49fba080395626f4273fc815f1ade0d836180eb6717e76ef1b414b07cf5203f3",
+   "docs/media-studio/render/composite/limb_measure.py": "1ff1f6c92bbb610f1b8041c3b3bbe25f606b3c145172d1ffcbc19f05d8bb18ef",
+   "docs/media-studio/render/composite/limbshots.py": "005d41a6a7880275ab8ceca56704c048414f2412632b2d78b7655f78acff4de9",
+   "docs/media-studio/render/composite/measure.py": "f8f24e17989e1704b88726bd251e51d99488ce66fd25ed3f86c83d1a18b291d2",
+   "docs/media-studio/render/composite/photo.py": "56f79d14132b618e188dd059ef090611756ccf4f856546a065d20ba9d3afe560",
+   "docs/media-studio/render/composite/photo_measure.py": "51038e753337d31f7a2b0aaed6e4074076f7a698b21b9b17cfb214ea34ccfb63",
+   "docs/media-studio/render/composite/rules.py": "6f99266b3707fe06d0190b66a090576a52efb95bff6fc65a59185df7699864e8",
+   "docs/media-studio/render/vector/pictures.py": "a739afa33dcc0ccc4d145cb170b57eacad8b4abcf4c44004aa1728dacc35c902",
+   "docs/media-studio/render/vector/finish.py": "45b349477a66f4f519eb36f6a5f70643b3a6df5a7b352fa6d6485cf65bca2f8b",
+   "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+   "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+   "docs/media-studio/render/vector/grounds.py": "dbe22a4babc6a7e3d55cf704eb1d52e5cae7bb4d69aef9f85c35c28fd367b729"
+  }
+ },
+ "frame_records": {
+  "count": 159,
+  "all_equal_away_from_overlays": true,
+  "differing_pixels_total": 0,
+  "rows": {
+   "rows": 5
+  }
+ }
+}

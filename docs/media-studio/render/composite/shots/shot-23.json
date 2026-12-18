@@ -1,0 +1,125 @@
+{
+ "shot": 23,
+ "kind": "limb",
+ "template": "T1 Plate + T8 Inset",
+ "case_tag": "Case 3: no spin left",
+ "ref": "R02",
+ "plan_row": "see direction-manifest-v4.md row 23 and amendment 7 revision 4 item 3",
+ "cues": [
+  {
+   "t": 0.4,
+   "anchor": "almost",
+   "action": "inset"
+  },
+  {
+   "t": 2.0,
+   "anchor": "rise",
+   "action": "rise"
+  },
+  {
+   "t": 3.2,
+   "anchor": "west",
+   "action": "west"
+  }
+ ],
+ "duration": 3.6,
+ "plates": [],
+ "elements": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "path": "production/audiovisual/earth-stops/media/limb-round12-4k/pl07-4k-r12.png",
+  "sha256": "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316",
+  "size": [
+   3840,
+   2160
+  ],
+  "id": "PL-7",
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.03,
+     "centre": [
+      0.512,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.03,
+     "centre": [
+      0.488,
+      0.5
+     ]
+    }
+   ]
+  }
+ },
+ "unit": {
+  "role": "floor",
+  "xy": [
+   110,
+   770
+  ],
+  "lines": [
+   "rendered from satellite data,",
+   "not a live view or a photograph",
+   "today's clouds, for place only"
+  ]
+ },
+ "viewcap": {
+  "text": "view from a point 400 km above 5 N, held still",
+  "role": "credit",
+  "xy": [
+   110,
+   722
+  ]
+ },
+ "inset": {
+  "box": [
+   96,
+   189,
+   980,
+   416
+  ],
+  "lat_width": 150,
+  "lat_xy": [
+   500,
+   196
+  ],
+  "polar_label": [
+   "at some",
+   "longitudes,",
+   "depends on how",
+   "Earth stopped"
+  ],
+  "band_label": [
+   "western",
+   "half of the",
+   "horizon"
+  ],
+  "cue": "inset"
+ },
+ "west": {
+  "text": "west",
+  "xy": [
+   1104,
+   296
+  ],
+  "cue": "rise",
+  "highlight": "west"
+ },
+ "sun_arrow": {
+  "tail": [
+   1104,
+   424
+  ],
+  "length": 84,
+  "angle": 90,
+  "cue": "rise"
+ },
+ "notes": [
+  "Maker's state, not accepted. The viewpoint caption and the credit unit stand from frame 0 (no arrival)."
+ ]
+}
