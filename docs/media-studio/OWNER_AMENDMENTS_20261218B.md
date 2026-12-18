@@ -190,3 +190,11 @@ Acknowledge the previously issued accelerated production mandates in the canonic
 Continue all other unblocked production immediately. Do not lower cinematic quality, scientific accuracy, copyright or legal compliance requirements.
 
 Acknowledgement (root's note, not the owner's words): the mandates of sections J and K are acknowledged here and in `AGENTS.md`. Connectivity as verified: the owner's computer answered again at 07:29Z on 18 December and is attached to the principal's session; the music job's Colab attempts started at 07:29:55Z (decisions.jsonl). Ownership is in `WORKSTREAMS.json`; the estimate is in `P0_CRITICAL_PATH.md` section 4b.
+
+## L. Mac disk space and resuming the interrupted clip render (owner, 18 December 2026, about 10:00 UTC)
+
+Word for word:
+
+Codex has been instructed to safely reclaim sufficient disk space on the Mac. Coordinate directly with Codex, preserve all existing rendered frames and resume the interrupted clip render from its last verified checkpoint once adequate storage is confirmed. Continue all other unblocked P0 activities in parallel.
+
+Root's note (not the owner's words): the interrupted clip render is MV-3 on the owner's computer (two frames made, declared pause since 08:53Z). Free space read there at 10:00Z was below the second host's own 6 GiB guard. "Adequate storage" is recorded by root as at least 8 GiB free read at the time of the restart, with the 6 GiB guard unchanged. The instruction widens no authority: no purchase, no new provider, no changed render setting, and the reclaiming itself is Codex's task under the owner's instruction to Codex.
