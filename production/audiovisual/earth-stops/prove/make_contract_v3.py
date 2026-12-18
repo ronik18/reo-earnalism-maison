@@ -61,17 +61,38 @@ v3['requirements'].insert(j + 1, {
              "in the rights ledger.'"),
     "threshold": ("on the finished shot 24 and on the master, all of: the caption, word for word as the owner gave it, on "
                   "screen on every frame of the shot at no less than the 'Source and credit' size of look-spec-v1.md "
-                  "section 4, readable at 480 x 270 and at 390 px wide, never covered; every label that speaks of the "
+                  "section 4, readable at 480 x 270 and at 390 px wide (cap height at least 6 px at that width), never covered; every label that speaks of the "
                   "stopped Earth ('sets in the east', the year clock, the latitude bands) lies inside the schematic inset, "
-                  "which is marked as a schematic, and no label, arrow or leader points into the photograph; the "
-                  "photograph's pixels equal the declared crop and resampling of the source file (sha256 cd0151a9...a9dd) "
-                  "with no retouching, sharpening, denoising, regrading, generated pixels or enlargement; no NASA insignia, "
-                  "logotype or wording of endorsement anywhere in the film or its description; the rights ledger row for "
-                  "the photograph carries the source URL, the sha256 and the attribution"),
+                  "which is marked as a schematic, and no label, arrow or leader points into the photograph; on the "
+                  "lossless composite frames of shot 24 (before encoding), the photograph region outside the overlay boxes "
+                  "equals, pixel for pixel, the rebuild from the source file (sha256 "
+                  "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd) by the recorded per-frame crop window "
+                  "and resampling filter, with no retouching, sharpening, denoising, regrading, generated pixels or "
+                  "enlargement; on the encoded shot and the master no pixel-identity claim is made (X-EF-H4) and the region "
+                  "is checked for encode defects: the full-rate encode of shot 24 shows no block churn, banding or ringing "
+                  "(X-EF-H3); the cuts 23 to 24 and 24 to 25 are judged by the independent reviewer for continuity of "
+                  "light, colour and motion, with timestamps; while the photograph is on screen the narration contains no "
+                  "word that points at the picture (this, here, look, you can see, in this photograph) and stays in the "
+                  "conditional mood, and the inset shows the label 'sets in the east' from the cue at 0.0 s, so the words "
+                  "'set in the east' are heard while that label is visible inside the marked inset; an independent "
+                  "reviewer watches the finished shot with its sound and records whether a first-time viewer could take "
+                  "the photograph for a view of a stopped Earth, and a 'yes' fails the row; no NASA insignia, logotype or "
+                  "wording of endorsement anywhere in the film or its description; the plan's credit 'rendered from "
+                  "satellite data, not a photograph' does not appear on this shot; the rights ledger row for the "
+                  "photograph carries the source URL, the sha256 and the attribution; the end card and the description "
+                  "carry that row's attribution ('Image courtesy of the Earth Science and Remote Sensing Unit, NASA "
+                  "Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).') and acknowledge NASA "
+                  "as the source; the row's commercial_use and regions are supported by recorded evidence for every "
+                  "active region (IN, US, GB, SG, PH, TH) and for each platform the film is published on, or the release "
+                  "gate holds the film"),
     "procedure": ("Measure the caption's frames and glyph height on the finished shot and on the master; map every label's "
                   "box against the inset's box; rebuild the photograph region from the source file by the recorded crop and "
-                  "resampling and difference it against the shot's frames away from overlays; read the narration of shot "
-                  "24 against the caption; read rights/assets.json for the row.")})
+                  "resampling, frame by frame, and difference it against the shot's lossless composite frames away from "
+                  "overlays; inspect the full-rate encode and the master for encode defects in the photograph region; "
+                  "read the narration of shot 24 against the clause above; an independent reviewer watches the finished "
+                  "shot with its sound, and the cuts into and out of it, and records the answers with timestamps; read "
+                  "rights/assets.json, rights/disclosure.json, the end card and the description for the row and its "
+                  "credit; read the release gate's region and platform rows.")})
 # Owner approval of 18 December 2026 (amendments section F): R02 and R03 by named attributes at the film's own framing.
 sys.path.insert(0, 'skills/earnalism-audiovisual/software')
 from eav import sections as _sections
@@ -95,34 +116,49 @@ ATTR = {
   'text': ("meets or exceeds reference R02, judged at the film's own framing, for the owner's four named attributes: "
            "realistic sunrise; atmospheric layering; physically accurate light scattering; limb thickness; and for three "
            "conditions the version 2 row named, each judged as an attribute of its own: sunrise edge-on at the limb; light "
-           "direction agrees with the view; limb scale agrees with the view. Limb thickness and limb scale are judged "
+           "direction agrees with the view; limb scale agrees with the view; and one condition judged on the finished shots "
+           "only (a record made of stills cannot pass it): finished shots 23 and 56 as cut and encoded keep the sunrise, "
+           "layering, scattering and limb of the plate, with no banding, ringing or block artefact at the limb. Limb "
+           "thickness and limb scale are judged "
            "physically, for this viewpoint through the plan's lens, not as a pixel width."),
   'attributes': ['realistic sunrise', 'atmospheric layering', 'physically accurate light scattering', 'limb thickness',
-                 'sunrise edge-on at the limb', 'light direction agrees with the view', 'limb scale agrees with the view'],
-  'framing': ("Shots 23 and 56 as direction-manifest-v4.md with amendment 7 frames them: plate PL-7 full frame, the view "
+                 'sunrise edge-on at the limb', 'light direction agrees with the view', 'limb scale agrees with the view',
+                 ('finished shots 23 and 56 as cut and encoded keep the sunrise, layering, scattering and limb of the '
+                  'plate, with no banding, ringing or block artefact at the limb', True)],
+  'framing': ("Shots 23 and 56 as direction-manifest-v4.md with amendment 7 (revision 4 of 18 December 2026; the words "
+              "of this framing bind, not a later edit of the amendment) frames them: plate PL-7 full frame, the view "
               "from a point 400 km above 5 N 40 E looking west along the horizon at the just-risen Sun, held still, with "
               "the plan's slow 2D move; the lens is the plan's; judged on the plate and again on the finished shots.")},
  'R-ref-R03': {
   'text': ("meets or exceeds reference R03, judged at the film's own framing, for the owner's three named attributes: "
            "sophisticated twilight gradients; natural atmospheric glow; restrained, realistic limb without artificial "
-           "outlines (version 2's 'no hard outline' is judged here); and for two conditions the version 2 row named, each "
-           "judged as an attribute of its own: physically thin limb; no neon halo. Thin means as thin as the real atmosphere "
-           "is from this viewpoint through the plan's lens, judged physically, not as a pixel width."),
+           "outlines (version 2's 'no hard outline' is judged here); and for three conditions the version 2 row named, each "
+           "judged as an attribute of its own: physically thin limb; no neon halo; no hard outline; and one condition judged "
+           "on the finished shot only (a record made of stills cannot pass it), after the owner's 'Independently review "
+           "the completed shot': finished shot 24 as cut and encoded keeps the photograph's gradients, glow and limb, "
+           "with no banding, ringing, halo or block artefact added by resampling, overlays or encoding. Thin means as thin as the real atmosphere "
+           "is from this viewpoint through the shot's lens, judged physically, not as a pixel width."),
   'attributes': ['sophisticated twilight gradients', 'natural atmospheric glow',
-                 'restrained, realistic limb without artificial outlines', 'physically thin limb', 'no neon halo'],
-  'framing': ("Shot 24 as direction-manifest-v4.md with amendment 7 (revision 2) frames it: NASA photograph "
+                 'restrained, realistic limb without artificial outlines', 'physically thin limb', 'no neon halo',
+                 'no hard outline',
+                 ("finished shot 24 as cut and encoded keeps the photograph's gradients, glow and limb, with no banding, "
+                  "ringing, halo or block artefact added by resampling, overlays or encoding", True)],
+  'framing': ("Shot 24 as direction-manifest-v4.md with amendment 7 (revision 4 of 18 December 2026; the words of "
+              "this framing bind, not a later edit of the amendment) frames it: NASA photograph "
               "ISS071-E-067117 (International Space Station, 8 May 2024, an orbital sunset; source file sha256 "
               "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd), full frame, a 16:9 window 5120 px wide "
               "of the photograph reduced to the film's size by crop and resampling only, never enlarged, with the plan's "
-              "slow 2D drift and the caption of R-E7; the view and the lens are the photograph's own (about 415 km, "
-              "116 mm); judged on the still and again on the finished shot.")}}
+              "slow 2D drift, the corner tag 'Today' and the caption of R-E7; the view and the lens are the photograph's "
+              "own (411 km and 116 mm by NASA's archive record); judged on the still and again on the finished shot, "
+              "and it passes only with the finished shot judged.")}}
 for r in v3['requirements']:
     if r['id'] in ATTR:
         a = ATTR[r['id']]
         assert r['threshold'] == _sections.REFERENCE_THRESHOLD
         r['text'] = a['text']
         r['comparison'] = 'attributes'
-        r['attributes'] = [{'name': n, 'mandatory': True, 'needs_motion': False} for n in a['attributes']]
+        r['attributes'] = [{'name': n if isinstance(n, str) else n[0], 'mandatory': True,
+                            'needs_motion': False if isinstance(n, str) else n[1]} for n in a['attributes']]
         r['framing'] = a['framing']
         r['procedure'] = _sections.REFERENCE_PROCEDURE_ATTRIBUTES
         r['authority'] = OWNER_F + OWNER_F_ROW[r['id']] + OWNER_F_TAIL + (OWNER_I if r['id'] == 'R-ref-R03' else '')
@@ -179,15 +215,34 @@ e7['threshold'] = e7['threshold'].replace(
     "the shot's corner tag is 'Today', and no label, arrow, leader or compass direction lies on or points into the "
     "photograph;")
 assert "corner tag is 'Today'" in e7['threshold']
+b1 = [r for r in v3['requirements'] if r['id'] == 'R-B1'][0]
+assert b1['threshold'] == ("render parameters recorded for every globe shot; measured equatorial to polar ratio matches F-09 "
+                           "or the labelled factor")
+b1['threshold'] = ("render parameters recorded for every rendered globe shot; measured equatorial to polar ratio matches "
+                   "F-09 or the labelled factor; shot 24 is a NASA photograph of today's Earth (owner, 18 December 2026, "
+                   "section I) and is tested by R-E7 and R-ref-R03 instead")
+e5 = [r for r in v3['requirements'] if r['id'] == 'R-E5'][0]
+old5 = "Imagery credits on the end card and in a plate credit are not such strings,"
+assert e5['text'].count(old5) == 1
+e5['text'] = e5['text'].replace(old5, "Imagery credits on the end card and in a plate credit, and the caption of shot 24 "
+                                "that R-E7 requires, are not such strings,")
+es06['must_not_show'][-1] += ("; any credit on shot 24 saying the picture is rendered from satellite data or is not a photograph")
 v3['notes'] = v3['notes'] + [
     ("Shot 24 and the scene items (version 3): the picture is a photograph, so es06 names it as one; the label 'east' "
      "leaves shot 23 (amendment 7 item 3) and 'stars invented' leaves the credit of shots 23, 24 and 56 (amendment 7 "
      "item 4: the plate has no stars and the photograph is not a plate). The corner tag of shot 24 is 'Today' by the "
      "plan's own rule that the tag names the subject of the picture; the case is carried inside the inset by its "
      "marking. R-B1 speaks of rendered globe shots: shot 24 has no render parameters, its picture is tested by R-E7 "
-     "(integrity against the source file) and by R-ref-R03, and nothing in R-B1 is waived for any rendered shot. "
+     "(integrity against the source file) and by R-ref-R03, and nothing in R-B1 is waived for any rendered shot; "
+     "R-B1's threshold says so. Also changed for the photograph and declared here: the production_prompt (it said "
+     "every globe shot is rendered from data; it now excepts shot 24), which the checker does not compare; R-E5 (the "
+     "caption R-E7 requires names NASA as the photograph's source, not as the speaker of a statement); each reference "
+     "row gains an attribute judged on the finished shot only, so a record made of stills cannot pass it, and R-ref-R03 "
+     "gains 'no hard outline' as an attribute of its own. Second independent read, 18 December 2026: FREEZE AFTER "
+     "CHANGES; the changes it asked for are made in this text. R-D4 still holds with shot 24 not counted as a rendered "
+     "plate (242.5 s against 201.7 s needed, by that read). "
      "Must-not-show 'Any generative shot' and 'A ground-level view' apply to shot 24 unchanged.")]
-v3['supersedes'] = {"version": 2, "sha256": hashlib.sha256(raw).hexdigest(),
+v3['supersedes'] = {"version": 2, "sha256": json.loads(raw)["frozen"]["sha256"],  # the frozen content hash, as v2 named v1
                     "reason": ("The owner approved a new wording for one sentence of passage 8 on 17 December 2026 (script v7.4, "
                                "change C36): the two authors' surnames are no longer spoken and are credited on screen and in "
                                "the description instead; on 18 December 2026 the owner approved the qualifier 'partly' in "

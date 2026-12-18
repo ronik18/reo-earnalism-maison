@@ -1,6 +1,6 @@
 # Shot plan v4, amendment 7: the sunrise plate PL-7, the photograph of shot 24, and shots 23, 24, 56 (root, 18 December 2026)
 
-Status: DRAFT by root, revision 3 of 18 December 2026, 07:33 UTC (revision 2: 07:25 UTC; revision 1: 02:46 UTC). Revision 3 adds the corner tag of shot 24 (item 2). Revision 2 replaces the rendered
+Status: DRAFT by root, revision 4 of 18 December 2026, 07:39 UTC (cue times from timing v5, the credit condition of item 4, the rendered-plate count; section 'Revision 4'). Earlier: revision 3 of 18 December 2026, 07:33 UTC (revision 2: 07:25 UTC; revision 1: 02:46 UTC). Revision 3 adds the corner tag of shot 24 (item 2). Revision 2 replaces the rendered
 twilight plate PL-8 by a NASA photograph on the owner's approval (section 'Revision 2' below; each changed item is
 marked). Not adopted: it is adopted only after the finished shots 23, 24 and 56 have been judged by the independent
 reviewer. Plan v4 (`direction-manifest-v4.md`) and amendments 1 to 6 are otherwise unchanged. No
@@ -51,13 +51,16 @@ faults in the plan itself:
      spoken in the conditional). The caption and the inset keep the picture and the hypothesis apart.
    - Credit: 'NASA' for the photograph, in the shot's caption and in the film's credits and description; no NASA
      insignia or logotype and no wording that suggests NASA's endorsement.
-   - Cue times are the plan's: 0.0 [set] the label inside the inset; 2.0 [come] year clock appears inside the inset;
-     4.4 [year] year clock completes one lap.
+   - Cue times [changed in rev 4]: the cue words are the plan's ([set] the label inside the inset, [come] the year
+     clock appears inside the inset, [year] the clock completes one lap); their times come from timing v5, as for every
+     shot: the shot is 88 frames (3.67 s) and the words fall at 0.19 s, 1.47 s and 3.07 s. The label 'sets in the
+     east' is visible inside the inset from the shot's first frame, so the words are never heard without it.
 3. **Shot 23.** 'Labels 'west' and 'east' on the horizon' becomes: the label 'west' on the horizon under the rising
    Sun. A view about 35 degrees wide looking west cannot show the eastern horizon; 'east' is carried by shot 24.
    Shot 56 already names only 'west'.
 4. **Plate credit, shots 23, 24, 56.** 'Plate credit adds 'stars invented'' is withdrawn for the three shots: the
-   plate has no stars and the photograph is not a plate. [changed in rev 2: shot 24 carries the NASA credit of item 2
+   plate has no stars and the photograph is not a plate. [changed in rev 4] The withdrawal holds for a shot only while
+   its picture has no generated stars (PL-7 as reviewed has none); a plate with star points carries the credit again. [changed in rev 2: shot 24 carries the NASA credit of item 2
    in place of the Basis credit.] The Basis credit and the caption 'today's clouds, for place only' on shots 23 and 56 are unchanged.
 5. **Plate PL-7** [changed in rev 2: was 'Both plates'] is rendered at 3840 x 2160 for the film (the review: the push of shot 56 aims at a band about 10 px
    deep at 1080p), after the 1080p plate has passed the independent review (done: the 4K plate keeps the verdict; the push of shot 56
@@ -104,3 +107,13 @@ Shot 24's corner tag is 'Today' (item 2), so that no label outside the schematic
 stopped Earth. Since revision 2: NASA's archive original was fetched and is the same file as the copy held (same
 sha256); the rights row `nasa-iss071e067117` and its evidence note are in `rights/`; use outside the United States
 stays open and on hold in the release gate.
+
+## Revision 4 (18 December 2026): after the second read of the draft contract
+
+Cue times of shot 24 follow timing v5 (item 2). The credit condition of item 4 is stated. Rendered-plate share
+(contract R-D4): shot 24 is no longer a rendered plate, so its seconds leave the plan's count of rendered Earth
+seconds; by the second independent read of the draft contract the count still holds (242.5 s against 201.7 s needed)
+and it is counted again on the master. The plan's credit 'rendered from satellite data, not a photograph' is not used
+on shot 24. The end card and the description carry NASA's requested courtesy line for the photograph with its photo
+number (the rights row's attribution); amendment 5's end card takes that line when it is revised. Draft contract v3
+frames rows R-ref-R02 and R-ref-R03 by this revision's words.
