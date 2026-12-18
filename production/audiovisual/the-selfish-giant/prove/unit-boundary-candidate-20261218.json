@@ -1,0 +1,41 @@
+{
+  "schema": "eav.source-continuous-excerpt-candidate/1",
+  "at": "2026-12-18T12:35:20.479309+00:00",
+  "status": "CANDIDATE_ONLY_NOT_ACCEPTED_CUT_OR_NATURAL_DURATION",
+  "source_take_sha256": "9eeb4785ee7e95aa25c5048d5ff1a06de0881a6dd48179bdbea49fdc85458220",
+  "word_evidence_commit": "1b9e0c139772e9fbc640b05563eebc9cc64c7196",
+  "word_evidence_sha256": "4b056b59ae20ff0b08eb5d6cfad32b689218a04b1fc3146269dea7d94f99a675",
+  "source_PCM_f32le_sha256": "cdf7976c424e0a29e8ca9393ca76145ef39d1e888292aaccb7bedd7bb498e718",
+  "sample_rate_hz": 44100,
+  "sample_start": 1396426,
+  "unit_join_marker_sample": 1859582,
+  "sample_end_exclusive": 2565233,
+  "sample_count": 1168807,
+  "duration_seconds_exact": "1168807/44100",
+  "duration_seconds": 26.503560090702948,
+  "join_offset_seconds_exact": "115789/11025",
+  "candidate_PCM_f32le_sha256": "ca5d149498a40b3d1967b7bc415a203625382c6c84d608bbb7475d591b59c58a",
+  "candidate_WAV_sha256": "351d1edb50e6ebd70e64cba03adf5154488ab1827f0e734e3a1e33502a048df9",
+  "WAV_bytes": 4675286,
+  "codec": "pcm_f32le",
+  "decoded_output_equals_contiguous_original_PCM_slice": true,
+  "boundary_120ms_RMS_dB": {
+    "start": -84.90218095820636,
+    "join": -85.06887574307326,
+    "end": -84.96833620955269
+  },
+  "audio_changes": "Exactcontiguousdecodedsourceonly;noresampling/speed/fade/mix/worddeletion/internalsplice;joinmarkerdoesnotcutaudio",
+  "limits": [
+    "Notforcedalignment;parakeetwordstarts80msgrid/noends;Whispertextonly",
+    "Him57.791ASRstartvsenergy57.46enddisagreementunresolved",
+    "Noindependenthumanlistening/visualfit/scene/film/rights/releaseacceptance",
+    "ActiveproofcutsremainNULL;newspanisdiagnosticarithmeticnotdurationcap"
+  ],
+  "provider_calls": 0,
+  "model_loads": 0,
+  "public_media_bytes": false,
+  "decoder": "FFmpeg9.0.2;mono44100Hzfloat32;source rate unchanged",
+  "recognition_limits": "Two ASR transcripts match162words, only Parakeet starts80msgrid; not forced alignment",
+  "independent_energy_sha256": "d3df082275513ffa7201393d59a6b02c0af4d140aec316596a8eed6176876642",
+  "independent_word_review_sha256": "d1b6ebef65ec6b1792c8991e2ffd1aecb2885d05dca761433cde9bd44b5da193"
+}
