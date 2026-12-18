@@ -1,10 +1,10 @@
 {
  "schema": "eav.asset-rights/1",
  "title": "earth-stops",
- "script": "script-v7.4.md",
+ "script": "script-v7.5.md",
  "drafted_at": "2026-12-17T20:43:00Z",
  "drafted_by": "independent reader (first draft)",
- "note": "First draft, not a clearance and not legal advice. Music and sound are not made: there is deliberately no music or sound row and no none_used entry, so those gates hold. See rights/assets-disclosure-notes.md for what is open and who can close it.",
+ "note": "First draft, not a clearance and not legal advice. Music and sound are not made: there is deliberately no music or sound row and no none_used entry, so those gates hold. See rights/assets-disclosure-notes.md for what is open and who can close it. Reconciled on 18 December 2026 with script v7.5 and the takes selected in takes-v5.json; no status was raised by that.",
  "none_used": {},
  "assets": [
   {
@@ -386,12 +386,12 @@
    "id": "voice-magellan",
    "kind": "voice",
    "used_in": [
-    "whole narration (12 passages, script v7.4)"
+    "whole narration (12 passages, script v7.5, takes selected in takes-v5.json)"
    ],
    "source_url": "https://elevenlabs.io/app/voice-library",
    "generation_record": {
-    "path": "voice/takes-20261217/takes-v4.json",
-    "sha256": "6f82f14f258094f5483b208ebe0271f0b79c3bc4ed1dce6f39e0c89a78c0d79c"
+    "path": "voice/takes-20261217/takes-v5.json",
+    "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
    "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
    "licence_evidence": {
@@ -402,7 +402,9 @@
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm."
+   "notes": "The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified.",
+   "origin": "ai_generated",
+   "ownership_claim": "none_asserted"
   },
   {
    "id": "model-elevenlabs-v4",
@@ -412,8 +414,8 @@
    ],
    "source_url": "https://elevenlabs.io/",
    "generation_record": {
-    "path": "voice/takes-20261217/takes-v4.json",
-    "sha256": "6f82f14f258094f5483b208ebe0271f0b79c3bc4ed1dce6f39e0c89a78c0d79c"
+    "path": "voice/takes-20261217/takes-v5.json",
+    "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
    "licence": "ElevenLabs terms for generated output (model eleven_v4, one flow); not read",
    "licence_evidence": {
@@ -424,7 +426,9 @@
    "regions": [],
    "attribution": null,
    "ai_generated": true,
-   "notes": "The only generative model whose output is in the film. No generative model makes any picture. Takes and credits are in takes-v4.json; verification in voice/takes-20261217/narration-verification-v4.json."
+   "notes": "The only generative model whose output is in the film so far (music stems, when made, get their own rows). No generative model makes any picture. Takes and credits are in takes-v5.json; verification in voice/takes-20261217/narration-verification-v5.json and voice/narration-verification.json (bound to script v7.5).",
+   "origin": "ai_generated",
+   "ownership_claim": "none_asserted"
   }
  ]
 }
