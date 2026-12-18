@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T19:55Z",
+ "as_of_utc": "2026-12-18T20:28Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -638,7 +638,10 @@
      "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r3-20261218.md",
      "note": "package B round 3: ACCEPT AS A CLIP, no defect found. Pixel-equal to the round 2 build outside the credit unit and 'direction only' with its leader; the credit carries no year or digit; the round 2 register finding is closed."
     }
-   }
+   },
+   "open_items": [
+    "Root's ruling after the package E review: a variant with the Moon outside the water outline (the film's one tide geometry) is ordered; the accepted build stands until an independent re-check accepts the variant"
+   ]
   },
   "58": {
    "status": "ACCEPTED_AS_CLIP",
@@ -928,69 +931,88 @@
    ]
   },
   "36": {
-   "status": "WITH_REVIEWER",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/pkge.py",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "cd49a0491024f430227e2837d527b2e5ebda76ed78f711db85c37f7ab3e04a90"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
    "builds": {
     "cd49a0491024f430227e2837d527b2e5ebda76ed78f711db85c37f7ab3e04a90": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageE/.media.json",
-     "note": "package E maker's build, handed to an independent review that has not answered; nothing is accepted"
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
+     "note": "package E review: ACCEPT AS A CLIP. Lows only (R36-01, R36-02, R36-03). The content-motivated brightness step at the cut 36 to 37 is left for a person's real-time viewing."
     }
    },
-   "open_items": []
+   "open_items": [
+    "R36-01 to R36-03 Low open",
+    "cut 36 to 37 brightness step: for a person's real-time viewing",
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed"
+   ]
   },
   "40": {
-   "status": "WITH_REVIEWER",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/pkge.py",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "95050475186686804583c31bae90aa1762813173564dd81cc85c0d1fcd4b4cc2"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
    "builds": {
     "95050475186686804583c31bae90aa1762813173564dd81cc85c0d1fcd4b4cc2": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageE/.media.json",
-     "note": "package E maker's build, handed to an independent review that has not answered; nothing is accepted"
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
+     "note": "package E review: ACCEPT AS A CLIP, no finding of its own. Cross-shot note X-02 (the plan's 'lower third' labels stand upper left; words exact) ruled by root: accepted as built, listed as a plan departure in draft amendment 10."
     }
    },
-   "open_items": []
+   "open_items": [
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed"
+   ]
   },
   "42": {
-   "status": "WITH_REVIEWER",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/pkge.py",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "703ecb239a2a0a7c287649d3970517cfa2e1a3151d71edd2666bae7586371c9d"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
    "builds": {
     "703ecb239a2a0a7c287649d3970517cfa2e1a3151d71edd2666bae7586371c9d": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageE/.media.json",
-     "note": "package E maker's build, handed to an independent review that has not answered; nothing is accepted"
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
+     "note": "package E review: ACCEPT AS A CLIP. Low R42-01 (the move starts without an ease-in). Plan departure: the plan's dissolve is one continuous zoom; listed in draft amendment 10."
     }
    },
-   "open_items": []
+   "open_items": [
+    "R42-01 Low open: move start, for a person's real-time viewing",
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed"
+   ]
   },
   "43": {
-   "status": "WITH_REVIEWER",
+   "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/pkge.py",
+   "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
    "builds": {
     "d16f03585b4b48c295b42ffce460e79ddbd1da2dbb764a3ff95dd4ae24880ebb": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageE/.media.json",
-     "note": "package E maker's build, handed to an independent review that has not answered; nothing is accepted"
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
+     "note": "package E review: FIX NEEDED. R43-01 Medium: the two bulges do not read as water and the Moon marker sits inside the water outline, the opposite of accepted shot 44. R43-02, R43-03 Low. Root's ruling (decisions.jsonl, 18 December): one tide geometry for 43, 45, 46 and a 57 variant; a fix pass is with the maker."
     }
    },
-   "open_items": []
+   "open_items": [
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed"
+   ]
   },
   "45": {
-   "status": "WITH_REVIEWER",
+   "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/pkge.py",
+   "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
    "builds": {
     "f1c160b6b868f810c7614533a9d962edba71dacbf5cd665a2a57834fc3a5766c": {
-     "disposition": "WITH_REVIEWER",
-     "evidence": "production/audiovisual/earth-stops/media/composite-packageE/.media.json",
-     "note": "package E maker's build, handed to an independent review that has not answered; nothing is accepted"
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageE-review-20261218.md",
+     "note": "package E review: FIX NEEDED. R45-01 Medium: the Moon's ring sits about 19 px outside the globe and inside the water outline's tips on the whole lap. R45-02 to R45-05 Low. Root's ruling: a wide orbit view with the Moon outside the outline; the shot then no longer counts toward the R-D4 share; a fix pass is with the maker."
     }
    },
-   "open_items": []
+   "open_items": [
+    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed"
+   ]
   }
  },
  "pending_prove_defects": [

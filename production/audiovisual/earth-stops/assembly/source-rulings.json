@@ -232,6 +232,27 @@
    "by": "root (integration owner)",
    "at": "2026-12-18T19:41Z",
    "reason": "package C build of shot 15, accepted as a clip by the independent group A review (docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md) with one Medium that root ruled by ordering a dithered variant; this build is used until a re-check accepts the variant. A clip ruling, not a shot or film acceptance."
+  },
+  "36": {
+   "sha256": "cd49a0491024f430227e2837d527b2e5ebda76ed78f711db85c37f7ab3e04a90",
+   "folder": "composite-packageE",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T20:28Z",
+   "reason": "package E build, accepted as a clip by the independent package E review (docs/media-studio/render/composite/evidence/packageE-review-20261218.md). A clip ruling, not a shot or film acceptance."
+  },
+  "40": {
+   "sha256": "95050475186686804583c31bae90aa1762813173564dd81cc85c0d1fcd4b4cc2",
+   "folder": "composite-packageE",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T20:28Z",
+   "reason": "package E build, accepted as a clip by the independent package E review (docs/media-studio/render/composite/evidence/packageE-review-20261218.md). A clip ruling, not a shot or film acceptance."
+  },
+  "42": {
+   "sha256": "703ecb239a2a0a7c287649d3970517cfa2e1a3151d71edd2666bae7586371c9d",
+   "folder": "composite-packageE",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T20:28Z",
+   "reason": "package E build, accepted as a clip by the independent package E review (docs/media-studio/render/composite/evidence/packageE-review-20261218.md). A clip ruling, not a shot or film acceptance."
   }
  },
  "colour": {
