@@ -862,9 +862,7 @@ def placement_problems(spec: dict, frames=None) -> list:
             if p["alpha"] > 0.999:
                 x0, y0, x1, y1 = [int(round(v)) for v in b]
                 under = lum[max(0, y0 - 6):y1 + 6, max(0, x0 - 6):x1 + 6]
-                bg = float(np.percentile(under, 99))
-                fg = float(C.rel_lum(np.array(P.hexrgb(p["colour"]), np.float32)[None])[0])
-                if (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05) < C.CONTRAST_MIN:
+                if L.label_contrast(p["colour"], under) < C.CONTRAST_MIN:         # the lane's one helper (colour 0..255 scaled to 0..1 before rel_lum; was passed unscaled, so this gate could never fail)
                     out.append(f"frame {i}: {p['key']} contrast under {C.CONTRAST_MIN}")
             if p.get("part") == "unit" and b[1] < tb[3] + P.TAG_CLEAR - 1e-6 and b[0] < tb[2]:
                 out.append(f"frame {i}: the unit is within {P.TAG_CLEAR} px of the case tag")

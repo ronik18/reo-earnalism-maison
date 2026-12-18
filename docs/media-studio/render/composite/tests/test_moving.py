@@ -505,3 +505,14 @@ def test_the_proof_limit_only_applies_when_asked_and_a_proof_is_marked():
         assert V.proof_limit(s) == 155
     finally:
         os.environ.pop(V.PROOF_ENV, None)
+
+
+def test_the_placement_contrast_gate_uses_the_scaled_helper_and_can_fail(monkeypatch):
+    import numpy as np
+    assert L.label_contrast("#FFFFFF", np.zeros((4, 4), np.float32)) == pytest.approx(21.0, abs=1e-3)           # white on black
+    assert L.label_contrast("#777777", np.full((4, 4), 0.5, np.float32)) == pytest.approx(2.3457, abs=0.01)     # hand-computed: 0.55 / (0.18447 + 0.05)
+    assert L.label_contrast("#777777", np.full((4, 4), 0.5, np.float32)) < V.C.CONTRAST_MIN
+    s = V.load(37)
+    real = V.text_prims
+    monkeypatch.setattr(V, "text_prims", lambda sp, t: [dict(p, colour="#2A2A2A") if p["k"] == "text" else p for p in real(sp, t)])
+    assert any("contrast under" in p for p in V.placement_problems(s, [100]))

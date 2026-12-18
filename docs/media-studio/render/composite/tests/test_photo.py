@@ -395,3 +395,25 @@ def test_photo_encode_and_code_record():
     files = X.code_read([X.SPEC_PATH])["files"]
     assert "docs/media-studio/render/composite/photo.py" in files and "docs/media-studio/render/composite/shots/shot-24.json" in files
     assert all(len(v) == 64 for v in files.values())
+
+
+# ------------------------------------------------------------------ the contrast gates: known answers (colours are 0..255, relative luminance wants 0..1)
+def test_label_contrast_known_answers():
+    black = np.zeros((6, 6), np.float32)
+    assert X.label_contrast("#FFFFFF", black) == pytest.approx(21.0, abs=1e-3)             # white on black
+    assert X.label_contrast("#000000", black) == pytest.approx(1.0, abs=1e-6)
+    # mid-grey #777777: (119/255 + 0.055) / 1.055 = 0.49446; ^2.4 = 0.18447; against a backdrop of luminance 0.5: 0.55 / 0.23447 = 2.346
+    assert X.label_contrast("#777777", np.full((6, 6), 0.5, np.float32)) == pytest.approx(2.3457, abs=0.01)
+    assert X.label_contrast("#777777", np.full((6, 6), 0.5, np.float32)) < X.C.CONTRAST_MIN   # a pair the gate must refuse
+
+
+def test_the_contrast_gates_of_24_and_34_refuse_dark_text_on_a_bright_picture(monkeypatch, spec):
+    def dark(fn):
+        def g(*a, **k):
+            return [dict(p, colour="#2A2A2A") if p["k"] == "text" else p for p in fn(*a, **k)]
+        return g
+    assert X.contrast_problems(spec, (0,)) == []                      # the real inks pass
+    monkeypatch.setattr(X, "frame_prims", dark(X.frame_prims))
+    assert any("contrast" in p for p in X.contrast_problems(spec, (0,)))
+    monkeypatch.setattr(X, "frame34_prims", dark(X.frame34_prims))
+    assert any("contrast" in p for p in X.contrast_problems34(X.load34(), (0,)))

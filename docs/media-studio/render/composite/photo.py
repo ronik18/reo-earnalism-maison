@@ -405,7 +405,7 @@ def inset_problems(spec: dict, frames=None) -> list:
     if f0.get("sets", 0) < 0.999:
         out.append("'sets in the east' is not whole on frame 0 (revision 3: no fade)")
     ink = {p["key"]: p["colour"] for p in frame_prims(spec, 0) if p["k"] == "text"}
-    if C.rel_lum(np.array(P.hexrgb(ink["heading"]), np.float32)[None])[0] < C.rel_lum(np.array(P.hexrgb(ink["sets"]), np.float32)[None])[0] - 1e-9:
+    if C.rel_lum(np.array(P.hexrgb(ink["heading"]), np.float32)[None] / 255.0)[0] < C.rel_lum(np.array(P.hexrgb(ink["sets"]), np.float32)[None] / 255.0)[0] - 1e-9:
         out.append("the heading is dimmer than 'sets in the east'")
     for p in static_prims(spec):
         if p["k"] == "text" and p.get("part") == "inset" and p["role"] != "credit":
@@ -470,6 +470,15 @@ def clearance_problems(spec: dict, frames=None) -> list:
     return out
 
 
+def label_contrast(colour: str, under_lum: np.ndarray) -> float:
+    """WCAG contrast of a label colour (hex, 0..255 channels) against the brightest 1 per cent of the relative luminance (0..1) behind it.
+    The colour is scaled to 0..1 before rel_lum (it was passed unscaled, so the contrast gates of shots 24 and 34 could never fail). Same
+    arithmetic as limbshots.label_contrast, which this module cannot import (limbshots imports this module)."""
+    fg = float(C.rel_lum(np.array(P.hexrgb(colour), np.float32)[None] / 255.0)[0])
+    bg = float(np.percentile(under_lum, 99))
+    return (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05)
+
+
 def contrast_problems(spec: dict, frames=(0, 40, 87)) -> list:
     """WCAG contrast of each text against the brightest 1 per cent of what lies under it (the photograph and the inset's panel,
     without the text), 4.5 or more."""
@@ -486,9 +495,7 @@ def contrast_problems(spec: dict, frames=(0, 40, 87)) -> list:
                 continue
             b = P.text_box(p)
             x0, y0, x1, y1 = [int(v) for v in (b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6)]
-            bg = float(np.percentile(lum[max(0, y0):y1, max(0, x0):x1], 99))
-            fg = float(C.rel_lum(np.array(P.hexrgb(p["colour"]), np.float32)[None])[0])
-            ratio = (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05)
+            ratio = label_contrast(p["colour"], lum[max(0, y0):y1, max(0, x0):x1])
             if ratio < C.CONTRAST_MIN:
                 out.append(f"frame {i}: {p['shown']!r} contrast {ratio:.2f} is under {C.CONTRAST_MIN}")
     return out
@@ -1068,9 +1075,7 @@ def contrast_problems34(spec: dict, frames=(0, 155)) -> list:
                 continue
             b = P.text_box(p)
             x0, y0, x1, y1 = [int(v) for v in (b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6)]
-            bg = float(np.percentile(lum[max(0, y0):y1, max(0, x0):x1], 99))
-            fg = float(C.rel_lum(np.array(P.hexrgb(p["colour"]), np.float32)[None])[0])
-            ratio = (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05)
+            ratio = label_contrast(p["colour"], lum[max(0, y0):y1, max(0, x0):x1])
             if ratio < C.CONTRAST_MIN:
                 out.append(f"frame {i}: {p['shown']!r} contrast {ratio:.2f} is under {C.CONTRAST_MIN}")
     return out

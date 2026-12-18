@@ -409,3 +409,16 @@ def test_the_caps_and_the_swatch_share_one_colour_used_nowhere_else_and_it_clear
     solid = np.asarray(B.cap_hatch(int(e["globe"]["diameter"]) * B.S2, 1.0, col, "solid"))[..., 3] > 200
     hatch = np.asarray(B.cap_hatch(int(e["globe"]["diameter"]) * B.S2, 1.0, col, "hatch"))[..., 3] > 200
     assert solid.sum() > 1.5 * hatch.sum() and (hatch <= solid).all()      # solid fills the same cap regions the hatch strokes lie in
+
+
+def test_the_placement_contrast_gate_uses_the_scaled_helper_and_can_fail(monkeypatch):
+    """Known answers of the helper the gate calls, and a gate-level refusal: dark ink on the lit plate must be reported."""
+    import numpy as np
+    assert L.label_contrast("#FFFFFF", np.zeros((4, 4), np.float32)) == pytest.approx(21.0, abs=1e-3)           # white on black
+    assert L.label_contrast("#777777", np.full((4, 4), 0.5, np.float32)) == pytest.approx(2.3457, abs=0.01)     # hand-computed: 0.55 / (0.18447 + 0.05)
+    assert L.label_contrast("#777777", np.full((4, 4), 0.5, np.float32)) < B.C.CONTRAST_MIN
+    s = B.load(26)
+    assert not any("contrast" in p for p in B.placement_problems(s, [60]))
+    real = B.text_prims
+    monkeypatch.setattr(B, "text_prims", lambda sp, t: [dict(p, colour="#2A2A2A") if p["k"] == "text" else p for p in real(sp, t)])
+    assert any("contrast under" in p for p in B.placement_problems(s, [60]))
