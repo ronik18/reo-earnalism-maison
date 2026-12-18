@@ -52,6 +52,10 @@ Eight items need the finished film or a decision. Two more can be answered at an
 - Evidence: the release decision file written by the release gate and checked by its verify step.
 - Must exist first: all eleven gates PASS, the contract complete and the package sealed. If any gate is HOLD or FAIL, this question is never put.
 
+## 9. Other titles: one more generation leg for Thakurda scene f01s008, shot 4 (asked in session, 18 December)
+
+Not part of the Earth film; listed here so every open owner decision is in one place. The scene's frozen contract allows three generation rounds and they are used; the record says no further round without the owner. After an independent review of the revised paper edit (`docs/media-studio/supervision/literary-paper-edit-review-20261218.md`), root asks for one bounded leg of two candidates (a neighbour close-up and the principal's reaction), judged against measured criteria fixed before generation. If both fail, the scene stays on HOLD. The leg would run under the standing GPU rule and the title's existing caps; no new spend authority is asked. Until the owner answers, nothing is generated.
+
 ## Two answers you can give at any time, in one sentence each
 
 - Item 3 above: API key or personal plan for the script drafting.
