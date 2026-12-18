@@ -1,0 +1,31 @@
+{
+  "source_commit": "9600cb46",
+  "cases": [
+    {
+      "case": "success_exit_without_readable_report",
+      "returncode": 0,
+      "report": null,
+      "observed_verdict": "pass",
+      "expected": "fail"
+    },
+    {
+      "case": "refusal_exit2_with_wer_only_report",
+      "returncode": 2,
+      "observed_verdict": "incomplete",
+      "expected": "fail"
+    }
+  ],
+  "finding": "E3-09c",
+  "severity": "P1 release technical evidence; does not halt unconnected picture rendering",
+  "file": "production/audiovisual/earth-stops/sound/arrange_mix.py",
+  "line": 367,
+  "root_cause": "audio_check_verdict accepts missing report on exit0 and treats WER-not-run before refusing exit2",
+  "expected": "Require readable current report; refuse abnormal returncodes before WER-only special case. Retain legitimate current WER-only incomplete report/exit1 as incomplete, never full AV acceptance.",
+  "required_tests": [
+    "exit0/no report ->fail",
+    "exit2/current WER-only ->fail",
+    "exit1/current complete technical report with only WER notrun ->incomplete",
+    "ordinary complete report/exit0 ->pass"
+  ],
+  "ownership": "Existing Claude sound writer; no overlapping code edit"
+}

@@ -1,0 +1,66 @@
+{
+  "source_commit": "9600cb46",
+  "at": "2026-12-18T04:07:20.946367+00:00",
+  "exact_changed_file_identity": "15 GitHub connector files Git blob SHA1 verified; unchanged support files from5a. Stalled Git export abandoned, render tree unchanged.",
+  "root_tests": {
+    "assembly_caption_sound": {
+      "passed": 80,
+      "failed": 0,
+      "seconds": 11.75
+    },
+    "script_v75": "PASS1359words/53factual/3unknown"
+  },
+  "negative_reexecution": {
+    "head": "9600cb46",
+    "decoder": [
+      {
+        "case": "nonzero",
+        "exit": 1,
+        "all_pass": false,
+        "decode_pass": false,
+        "decoded_frames": 0
+      },
+      {
+        "case": "empty",
+        "exit": 1,
+        "all_pass": false,
+        "decode_pass": false,
+        "decoded_frames": 0
+      },
+      {
+        "case": "partial",
+        "exit": 1,
+        "all_pass": false,
+        "decode_pass": false,
+        "decoded_frames": 0
+      },
+      {
+        "case": "short_whole_frames",
+        "exit": 1,
+        "all_pass": false,
+        "decode_pass": false,
+        "decoded_frames": 1
+      }
+    ],
+    "captions": [
+      {
+        "case": "comma",
+        "checker_exit": 1,
+        "syntax_errors": 132,
+        "parsed_cues": 132,
+        "ffprobe_decodable_cues": 0
+      },
+      {
+        "case": "extra_identifier",
+        "checker_exit": 1,
+        "syntax_errors": 132,
+        "parsed_cues": 132,
+        "ffprobe_decodable_cues": 0
+      }
+    ]
+  },
+  "E3_08b": "CLOSED for actual malformed VTT extra-line case: checker1/132errors, actualdemux0cues",
+  "E3_09b": "CLOSED for prior stale-report+early-refusal case, actual filesystem regression passes; new E3-09c missing/abnormal report helper cases remain",
+  "technical_media_acceptance": false,
+  "paid_calls": 0
+}

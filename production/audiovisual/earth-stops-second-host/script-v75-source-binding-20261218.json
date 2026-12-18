@@ -1,0 +1,15 @@
+{
+  "source_commit": "9600cb46",
+  "at": "2026-12-18T04:07:20.944200+00:00",
+  "script_SHA256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50",
+  "reading_SHA256": "60e0a6105ec9c268b0ff11a76532a97209ddf8a6279001e599baa949a346126c",
+  "bound_sentences": [
+    "For scale, the equator's figure is more than four times the fastest wind speed listed for today's Earth. [F-04.3, A2.1, A2.10, D]",
+    "Today's broad wind belts get their shape partly from the planet's turning, so change the rotation and the pattern changes. [F-17.4, F-17.5, F-17.6, P-04, P]",
+    "Earth's field comes from its fast spin together with a core of molten iron and nickel. [F-18.5, F-18.3, S]",
+    "The energy in Earth's spin, about 2.14 times ten to the twenty-ninth joules, equals roughly 360 million years of the world's total energy supply at the 2024 rate. [F-27, F-28.2, A2.8, D]"
+  ],
+  "S64_disposition": "SUPPORTED for approximate rotational-energy equivalent in years of EI2024 TES, with primary-source method scope and radius convention in primary-science-evidence-20261218.json; not an extractable-energy or useful-energy claim.",
+  "S43_disposition": "Principal owns independent scientific review; exact partly wording observed, no duplicate approval.",
+  "script_audit": "1359spokenwords;77tagged;53factual;3unknown; checker0/problemsnone. Not AV/source-rights clearance."
+}
