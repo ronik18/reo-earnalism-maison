@@ -95,7 +95,7 @@ ACTIONS = {
     "T9:venusmercury": {"venus", "turnsl", "d243", "nofield", "mercury", "turnsr", "d59", "afield", "weaker"},
     "T9:swap": {"to", "something", "take", "this", "claim", "make"},
     "T9:forecast": {"none", "forecast"},
-    "T9:end": {"earnalism", "maps", "views", "courtesy"},
+    "T9:end": {"earnalism", "maps", "views", "courtesy", "composite"},
 }
 COMMON_PARAMS = {"variant", "layout"}
 PARAM_KEYS = {

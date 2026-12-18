@@ -156,4 +156,28 @@ def test_cards_carry_the_script_numbers_and_the_credits_of_the_disclosure_record
     assert s65["courtesy"] == "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center"
     assert "endorsement implied" in s65["views"] and "NASA" in s65["courtesy"] and "logo" not in " ".join(s65.values()).lower()
     # nothing but credits on the end card
-    assert set(s65) == {"case_tag", "earnalism", "maps", "views", "courtesy"}
+    assert set(s65) == {"case_tag", "earnalism", "maps", "views", "courtesy", "composite"}
+
+
+def test_card_65_composite_credit_is_the_rights_row_and_nothing_typed_by_hand():
+    """Contract v4 row R-E8: the end card carries the credit of the 2012 composite exactly as the rights row words it."""
+    import rollout2
+    rows = json.loads((ROOT / "production/audiovisual/earth-stops/rights/assets.json").read_text(encoding="utf-8"))
+    rows = rows if isinstance(rows, list) else rows.get("assets", list(rows.values()))
+    row = [r for r in rows if isinstance(r, dict) and r.get("id") == "nasa-bm2012-west-8000"]
+    assert len(row) == 1
+    want = row[0]["attribution"]
+    d = spec(65)
+    assert d["strings"]["composite"] == want == rollout2.composite_credit()           # fails if the card's line differs from the row
+    assert want in d["plan_text"]
+    # what is drawn is that string, wrapped and nothing else: the lines joined by single spaces
+    c = P.cues(d)
+    t = c["composite"] + 1.0
+    drawn = [p["shown"] for p in P.scene(d, t)[0] if p["k"] == "text" and p.get("key") == "composite"]
+    assert " ".join(drawn) == want and len(drawn) <= 3
+    # one line at a time: it enters after the courtesy line and stays on to the end, with the longest still stretch under 5.6 s
+    assert c["composite"] > c["courtesy"] > c["views"] > c["maps"] > c["earnalism"]
+    assert float(d["duration"]) - c["composite"] >= 2.2
+    assert max(b - a for a, b in zip([0.0] + sorted(x["t"] for x in d["cues"]), sorted(x["t"] for x in d["cues"]) + [float(d["duration"])])) <= 5.6
+    # no logo, no wording that implies endorsement beyond the stated non-endorsement
+    assert "logo" not in want.lower() and "endorse" not in want.lower()

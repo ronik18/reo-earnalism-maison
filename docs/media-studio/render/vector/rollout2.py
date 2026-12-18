@@ -561,13 +561,56 @@ RO.SCENES[58] = scene_58
 RO.PICTURES[58] = picture_card
 
 
+
+# ---- card 65: the credit of the 2012 satellite composite, read from the rights row at build time (never typed here) ------------
+_REPO = __import__("pathlib").Path(__file__).resolve().parents[4]
+COMPOSITE_ROW_ID = "nasa-bm2012-west-8000"
+COMPOSITE_PREFIX = "Satellite composite, 4 January 2012: "           # the wording of rights/disclosure.json on_screen_credits entry 6
+
+
+def composite_credit() -> str:
+    """The end-card credit line: the disclosure prefix plus the `attribution` field of the rights row `nasa-bm2012-west-8000`."""
+    import json
+    rows = json.load(open(_REPO / "production/audiovisual/earth-stops/rights/assets.json"))
+    rows = rows if isinstance(rows, list) else rows.get("assets", list(rows.values()))
+    row = [r for r in rows if isinstance(r, dict) and r.get("id") == COMPOSITE_ROW_ID]
+    if len(row) != 1 or not row[0].get("attribution"):
+        raise ValueError("rights row %s or its attribution is missing" % COMPOSITE_ROW_ID)
+    attr = row[0]["attribution"]
+    text = attr if attr.startswith(COMPOSITE_PREFIX) else COMPOSITE_PREFIX + attr          # the row already carries the prefix: never doubled
+    disc = json.load(open(_REPO / "production/audiovisual/earth-stops/rights/disclosure.json"))["on_screen_credits"]
+    if not any(c.rstrip(".").endswith(text.rstrip(".")) for c in disc):   # the disclosure sentence ends with a full stop of its own
+        raise ValueError("disclosure.json no longer words the composite credit as the rights row does")
+    return text
+
+
+def wrap2(text: str, role: str = "note", max_w: float = 1560.0) -> list:
+    """Break `text` at word boundaries into the fewest lines no wider than max_w, balanced (greedy over the fewest line count)."""
+    words = text.split(" ")
+    for k in range(1, 5):
+        best = None
+        if k == 1:
+            cand = [[" ".join(words)]]
+        else:
+            import itertools
+            cand = []
+            for cuts in itertools.combinations(range(1, len(words)), k - 1):
+                idx = (0,) + cuts + (len(words),)
+                cand.append([" ".join(words[idx[i]:idx[i + 1]]) for i in range(k)])
+        ok = [c for c in cand if max(P._advance(x, role) for x in c) <= max_w]
+        if ok:
+            return min(ok, key=lambda c: max(P._advance(x, role) for x in c))
+    raise ValueError("cannot wrap")
+
+
 def scene_65(spec, t):
     c = P.cues(spec)
     pr = [P.tag(spec)]
-    pr.append(T(spec, "earnalism", "hero", (960.0, 330.0), INK, fadet(t, c["earnalism"]), align="centre"))
-    pr.append(T(spec, "maps", "note", (960.0, 480.0), INK, fadet(t, c["maps"]), align="centre"))
-    pr += lines_text(spec, "views", "note", 960.0, 570.0, 76.0, ("Views rendered by Earnalism. Synthetic narration.", "No NASA endorsement implied."), INK, fadet(t, c["views"]), align="centre")
-    pr += lines_text(spec, "courtesy", "note", 960.0, 760.0, 76.0, ("Image courtesy of the Earth Science and", "Remote Sensing Unit, NASA Johnson Space Center"), INK, fadet(t, c["courtesy"]), align="centre")
+    pr.append(T(spec, "earnalism", "hero", (960.0, 250.0), INK, fadet(t, c["earnalism"]), align="centre"))
+    pr.append(T(spec, "maps", "note", (960.0, 360.0), INK, fadet(t, c["maps"]), align="centre"))
+    pr += lines_text(spec, "views", "note", 960.0, 450.0, 74.0, ("Views rendered by Earnalism. Synthetic narration.", "No NASA endorsement implied."), INK, fadet(t, c["views"]), align="centre")
+    pr += lines_text(spec, "courtesy", "note", 960.0, 620.0, 74.0, ("Image courtesy of the Earth Science and", "Remote Sensing Unit, NASA Johnson Space Center"), INK, fadet(t, c["courtesy"]), align="centre")
+    pr += lines_text(spec, "composite", "note", 960.0, 790.0, 74.0, wrap2(spec["strings"]["composite"]), INK, fadet(t, c["composite"]), align="centre")
     return pr, {}
 
 
