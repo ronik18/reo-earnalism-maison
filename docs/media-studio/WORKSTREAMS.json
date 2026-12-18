@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-18T10:55Z",
+ "updated_at": "2026-12-18T11:01Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -39,7 +39,7 @@
     "a hearing of the corrected narration (owner, or an authorised audio model)",
     "production record for the score"
    ],
-   "status": "contract v2 frozen; contract v3 DRAFTED in a generator, not written or frozen (waits for the skill's attribute form and an independent read); script v7.4 narration machine-verified and heard by two validated models, NOT accepted (hearing HOLD on feeling, which only a person can judge); timing v4 (8:50.75); reference views R01, R05, R06 pass their independent reviews; R02 and R03 judged by named attributes at the film's framing on the owner's approval of 18 Dec: both BELOW, limb plates being re-authored (round 9); R04 has no evidence (needs the cloud composite held on the owner's machine); moving clips rendering (1,038 frames), motion review: no High defect; diagram lane pass 2 and composite fix pass 2 with shot 18 being made; 17 of 65 shots have clips, none accepted; no music, no master",
+   "status": "2026-12-18T11:01Z: contracts v2, v3 and v4 FROZEN (v4 adds the owner's shot 34 and R04 decisions, section N). Script v7.5; narration machine-verified and heard by validated models, NOT accepted (feeling is a person's call); timing v5 (8:55.58), captions v5. Pictures: 65-shot board in P0_CRITICAL_PATH.md section 4b; diagram roll-out 2 filed as maker's state (14 clips, not reviewed); composite shots 23, 56, 24 await one re-review; shot 34 in build; MV-1 rendering here, MV-3 on the second host (admitted on equivalence, six conditions), MV-2 offered to the second host. Sound: mix 3 in work with a pre-registered method. Release gate on the real records: HOLD, no FAIL. No film accepted.",
    "next_action": "act on hand-backs; contract v3 read and freeze; re-review of the re-authored limb plates; roll-out of the plate shots; music job once the owner's ownership statement exists; assembly",
    "blocker": "Earth scene and diagram look have not met their bars; narration unheard; sentence S43 needs an independent SUPPORTED verdict; S64's primary report unopened (the site answers 403); 8192 px cloud file unobtained; moving shots cost about 220 CPU hours as measured",
    "evidence": [
