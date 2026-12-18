@@ -1,0 +1,577 @@
+{
+ "schema": "eav.atmosphere-primary-source-receipt.v1",
+ "status": "SOURCE_RECEIPT_ROOT_HASH_AND_NUMERIC_REVIEW_COMPLETE_WITH_EXPLICIT_GAPS",
+ "observed_at_utc": "2026-12-18T07:04:51.093965+00:00",
+ "authority": {
+  "request_url": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7831831797",
+  "request_snapshot_sha256": "35c8bfb7d8cb8ff706dc9eb0f5da5d5b59b13c664284547b5685f43e51720b96",
+  "readme_branch": "claude/wonderful-bardeen-s9k90x",
+  "readme_source_commit": "6ca2051d63607f1a899bb6e0325eadb5e9fe5434",
+  "readme_path": "docs/media-studio/render/README.md",
+  "readme_snapshot_sha256": "93f5f21fbae6a079c0e31bf6b6192c0021928efd46a752e21030428a34c52ded"
+ },
+ "scope": {
+  "paid_calls": 0,
+  "cloud_granules_acquired": 0,
+  "source_or_model_changes": false,
+  "creative_or_scientific_final_acceptance": false,
+  "raw_pdf_policy": "Raw public-source snapshots retained privately; sanitized receipt contains provenance and derived facts only.",
+  "production_renders": 0,
+  "pdf_source_page_rendering": "Read-only local source-page inspection; no media production rendering."
+ },
+ "aerosol": {
+  "lane_values_under_review": {
+   "peak_km": 20.5,
+   "sigma_below_km": 1.5,
+   "sigma_above_km": 4.5,
+   "aod550": 0.005
+  },
+  "verdict": "PROVISIONAL_MODEL_PARAMETERS; EXACT_LOW_LATITUDE_PROFILE_NOT_VERIFIED",
+  "verified_evidence": [
+   {
+    "source": "junge1961-publisher.html",
+    "location": "Publisher abstract; article81-108",
+    "finding": "Historical impactor measurements of particles with radius0.1-1.0 micrometres show a concentration maximum near20km; smaller-particle counter profiles differ. This is not a universal low-latitude extinction profile or a fitted asymmetric Gaussian."
+   },
+   {
+    "source": "glossac2018.pdf",
+    "location": "Section5.6,p485,Figure16; PDFpage17",
+    "finding": "Tropopause-upward stratospheric AOD at525nm has tropical minimum0.0028 inMay2001. This is a date-specific quiet minimum, not a generic550nm background value."
+   }
+  ],
+  "not_verified": [
+   "Peak20.5km for the selected low-latitude/date population.",
+   "Sigma1.5km below and4.5km above as an observed or fitted profile width.",
+   "550nm AOD0.005 as a universal background climatology.",
+   "A525-to550nm spectral conversion appropriate to this precise scene."
+  ],
+  "recommended_disposition": "Retain these as explicit modeled assumptions pending a selected latitude/time/wavelength extinction dataset and documented fit. Do not label them measured or source-calibrated. GloSSAC v1.0 paper does not directly validate all four lane values."
+ },
+ "ozone_cross_sections": {
+  "verdict": "VERIFIED_ORIGINAL_LAB_NUMERIC_DATA",
+  "source": "ozone-bremen-20130722.zip",
+  "dataset_version": "22July2013,v2.0; vacuum wavelength grid0.01nm",
+  "location": "SerdyuchenkoGorshelevVersionJuly2013.dat headerlines43-58 and exact rows22341,33441,40441,47341",
+  "member": "SerdyuchenkoGorshelevVersionJuly2013.dat",
+  "member_sha256": "9538f33d5ae7634f64bf9e0e33b638abd572f05e070eb542893bb5accbcd7200",
+  "temperature_K": [
+   293,
+   283,
+   273,
+   263,
+   253,
+   243,
+   233,
+   223,
+   213,
+   203,
+   193
+  ],
+  "rows": [
+   {
+    "wavelength_vacuum_nm": 436.0,
+    "line": 22341,
+    "cross_section_cm2_per_molecule": [
+     8.59495406258221e-23,
+     8.46024862167282e-23,
+     8.40936169990105e-23,
+     8.2899289892077e-23,
+     8.20860425726592e-23,
+     8.15902974121537e-23,
+     7.90542876466763e-23,
+     7.82146082366795e-23,
+     7.73265938037757e-23,
+     7.52915543372417e-23,
+     6.99697621481139e-23
+    ],
+    "cross_section_m2_per_molecule": [
+     8.59495406258221e-27,
+     8.46024862167282e-27,
+     8.409361699901051e-27,
+     8.2899289892077e-27,
+     8.20860425726592e-27,
+     8.15902974121537e-27,
+     7.90542876466763e-27,
+     7.82146082366795e-27,
+     7.73265938037757e-27,
+     7.52915543372417e-27,
+     6.99697621481139e-27
+    ]
+   },
+   {
+    "wavelength_vacuum_nm": 547.0,
+    "line": 33441,
+    "cross_section_cm2_per_molecule": [
+     3.22330249380314e-21,
+     3.21596845818653e-21,
+     3.21475038101899e-21,
+     3.20361420156315e-21,
+     3.20192231877364e-21,
+     3.20642825551359e-21,
+     3.19866374746064e-21,
+     3.19429608481623e-21,
+     3.19591661385348e-21,
+     3.19076000421802e-21,
+     3.1884874645098e-21
+    ],
+    "cross_section_m2_per_molecule": [
+     3.22330249380314e-25,
+     3.21596845818653e-25,
+     3.21475038101899e-25,
+     3.2036142015631504e-25,
+     3.20192231877364e-25,
+     3.2064282555135903e-25,
+     3.19866374746064e-25,
+     3.19429608481623e-25,
+     3.19591661385348e-25,
+     3.1907600042180204e-25,
+     3.1884874645098e-25
+    ]
+   },
+   {
+    "wavelength_vacuum_nm": 617.0,
+    "line": 40441,
+    "cross_section_cm2_per_molecule": [
+     4.17474755876221e-21,
+     4.17795318750537e-21,
+     4.17794029891852e-21,
+     4.1696087573946e-21,
+     4.16416344343772e-21,
+     4.15469299800628e-21,
+     4.15889769415225e-21,
+     4.15842220155564e-21,
+     4.15274993747527e-21,
+     4.14563823460533e-21,
+     4.15103981801936e-21
+    ],
+    "cross_section_m2_per_molecule": [
+     4.174747558762211e-25,
+     4.17795318750537e-25,
+     4.17794029891852e-25,
+     4.169608757394601e-25,
+     4.16416344343772e-25,
+     4.15469299800628e-25,
+     4.15889769415225e-25,
+     4.15842220155564e-25,
+     4.15274993747527e-25,
+     4.14563823460533e-25,
+     4.151039818019361e-25
+    ]
+   },
+   {
+    "wavelength_vacuum_nm": 686.0,
+    "line": 47341,
+    "cross_section_cm2_per_molecule": [
+     1.2420229295933e-21,
+     1.23864200166403e-21,
+     1.22883823204422e-21,
+     1.21659847114094e-21,
+     1.20800921298458e-21,
+     1.19858999754302e-21,
+     1.19690654428046e-21,
+     1.1935942965327e-21,
+     1.18357145523752e-21,
+     1.17904968973414e-21,
+     1.17883988788519e-21
+    ],
+    "cross_section_m2_per_molecule": [
+     1.2420229295933e-25,
+     1.23864200166403e-25,
+     1.22883823204422e-25,
+     1.21659847114094e-25,
+     1.20800921298458e-25,
+     1.1985899975430201e-25,
+     1.1969065442804601e-25,
+     1.1935942965327e-25,
+     1.18357145523752e-25,
+     1.17904968973414e-25,
+     1.17883988788519e-25
+    ]
+   }
+  ],
+  "method": "Exact requested wavelength rows; no wavelength or temperature interpolation. Decimal commas parsed as decimal points. m2 cross sections=cm2 cross sections*1e-4.",
+  "limits": [
+   "Values are temperature-resolved; no single temperature is silently selected.",
+   "436nm is a weak-absorption wing and has materially greater temperature dependence than the band maximum; do not apply a blanket strong-band uncertainty.",
+   "A four-wavelength approximation is not a spectrally integrated color-validation result.",
+   "The dataset wavelengths are vacuum; air/vacuum alignment must be declared by the renderer."
+  ]
+ },
+ "tropical_ozone_profile": {
+  "verdict": "VERIFIED_PUBLISHED_STANDARD_MODEL; COLUMN_DERIVED; NOT_OBSERVED_CLIMATOLOGY",
+  "source": "rfm-tropical.atm",
+  "publisher_description_source": "rfm-profile-index.html",
+  "identity": "Oxford RFM-distributed FASCOD Model1 Tropical Atmosphere, transformed23Aug1996; FASCODE/ICRCCM standard model family.",
+  "location": "Raw50-level HGT/PRE/TEM/O3 blocks; index FASCODE/ICRCCM section",
+  "profile_source_sha256": "df8cc2ab8afea84ec8a5789744a9b5c5544b7778934050f736728f018a31bcb1",
+  "levels": 50,
+  "range_km": [
+   0.0,
+   120.0
+  ],
+  "number_density_peak": {
+   "height_km": 25.0,
+   "molecules_m3": 4.5401059088347786e+18
+  },
+  "mixing_ratio_peak": {
+   "height_km": 32.5,
+   "ppmv": 9.85
+  },
+  "trapezoid_column_molecules_m2": 7.618466240173234e+22,
+  "trapezoid_DU": 283.55376782485104,
+  "loglinear_density_column_molecules_m2": 7.571279834260934e+22,
+  "loglinear_density_DU": 281.79752414472665,
+  "derived_DU_definition_molecules_m2": 2.686780111798444e+20,
+  "method": "n=x_ppmv*1e-6*P_mb*100/(k_B*T); integrate over0-120km. Linear-density trapezoid and log-linear-density sensitivity; not observed total column. DU derived using STP101325Pa273.15K and0.01mm.",
+  "limits": [
+   "Number-density peak and mixing-ratio peak differ; do not call32.5km the absorption-density peak.",
+   "Columns are integrations of the published coarse standard-model grid, not quoted measurements or exact AFGL1986 tabulated columns.",
+   "Interpolation sensitivity is not an observational uncertainty bound.",
+   "Original AFGL1986 report could not be independently read; Hamburg401 and DTIC403. Do not claim Oxford data verified identical to that report.",
+   "No scene/date-specific ozone profile, limb slant integration or final rendered color has been verified here."
+  ],
+  "peak_interpretation": "Peak locations refer to maxima at the published model grid points; no fitted continuous peak was inferred."
+ },
+ "clouds": {
+  "verdict": "CONDITIONAL_TROPICAL_MCS_OBSERVATIONS_VERIFIED; COVER_TO_HEIGHT_MAPPING_REMAINS_MODELED",
+  "primary_observation": {
+   "source": "yuan2011-cloudsat.pdf",
+   "doi": "10.1175/2011JAS3687.1",
+   "locations": [
+    "Abstractp1653; data/methodsp1654",
+    "Section4a,p1657",
+    "Figure2,p1658-1659; PDFpages6-7"
+   ],
+   "sampling": "2007,30N-30S,AquaMODIS/AMSR-E plusCloudSat; selected active mesoscale convective systems.",
+   "findings": "Cloud tops primarily exceed10km; secondary layers sometimes have tops6-8km and1-3km. Section4a identifies anvil clouds as high-topped with base above3km. Figure2 shows regional/rain-regime distributions rather than one universal top.",
+   "limits": "Conditional active-MCS population; not an all-cloud global climatology or proof of the lane16km cap. No exact peak extracted by digitizing a plot."
+  },
+  "classification": {
+   "source": "noaa-isccp-variable-list.pdf",
+   "location": "PDFpage2,IR cloud types",
+   "pressure_classes_hPa": {
+    "low": "680<Pc<=1025",
+    "middle": "440<Pc<=680",
+    "high": "10<=Pc<=440"
+   },
+   "limit": "Pressure categories are not universal geometric height bins; conversion requires a stated temperature-pressure profile."
+  },
+  "lane_mapping": {
+   "base_km": 1,
+   "top_max_km": 16,
+   "c_min": 0.2,
+   "power": 1.5,
+   "status": "PROVISIONAL_MODELED_CLOUD_TOP_HEIGHTS_FROM_COVER; NOT_OBSERVED_SATELLITE_HEIGHTS",
+   "unsupported": "Cloud-cover fraction alone has not been shown here to determine geometric cloud top. Base/cap/exponent are not validated by these sources."
+  },
+  "actual_height_product": {
+   "sources": [
+    "modis-cloud-nasa-catalog.html",
+    "modis-cloud-doi.html",
+    "modis-cloud-sds.pdf"
+   ],
+   "collection": "MOD06_L2.061 Terra; MYD06_L2.061 Aqua",
+   "doi": [
+    "10.5067/MODIS/MOD06_L2.061",
+    "10.5067/MODIS/MYD06_L2.061"
+   ],
+   "fields": {
+    "Cloud_Top_Height": "5km native MOD06_L2 source SDS",
+    "cloud_top_height_1km": "1km native MOD06_L2 source SDS"
+   },
+   "field_location": "ATML2_C6_SDS.pdf page2; source-file/SDS/native-resolution columns",
+   "limitation": "Documentation identifies retrieval products; no actual cloud-height granule was acquired, aligned, quality-filtered or used. C6 field inventory is distinguished from C6.1 dataset citation. No claim that BlueMarble cover is a cloud-height product."
+  },
+  "data_terms": {
+   "source": "nasa-data-use.pdf",
+   "locations": [
+    "p1,data use",
+    "p2,citation and imagery credit"
+   ],
+   "summary": "LAADS data products are free and without subsequent-use or redistribution restrictions; NASA requests acknowledgement and dataset citation. Images/photos may have separate restrictions and credits requiring item-specific checking.",
+   "status": "PRODUCT_TERMS_REVIEW_ONLY; NOT_COMPLETE_VIDEO_RIGHTS_CLEARANCE",
+   "action_if_used": "Cite actual collection/product DOI plus NASA LAADS DAAC; preserve granule/version/QA/time/geolocation provenance. Check each separately downloaded image/photo."
+  }
+ },
+ "sources": [
+  {
+   "file": "junge1961-publisher.html",
+   "url": "https://journals.ametsoc.org/doi/10.1175/1520-0469%281961%29018%3C0081%3ASA%3E2.0.CO%3B2",
+   "fetched_at": "2026-12-18T07:03:08.717356+00:00",
+   "status": 200,
+   "final_url": "https://journals.ametsoc.org:443/view/journals/atsc/18/1/1520-0469_1961_018_0081_sa_2_0_co_2.xml",
+   "bytes": 263860,
+   "sha256": "3cf36b6305aeb158fd773b545382aa2836a35edf25d0fd10245b574849b5d22d",
+   "title": "Junge,Chagnon,Manson1961 Stratospheric Aerosols",
+   "evidence_location": "Publisher abstract",
+   "kind": "original study publisher abstract"
+  },
+  {
+   "file": "glossac2018.pdf",
+   "url": "https://essd.copernicus.org/articles/10/469/2018/essd-10-469-2018.pdf",
+   "fetched_at": "2026-12-18T06:53:21.099301+00:00",
+   "status": 200,
+   "final_url": "https://essd.copernicus.org/articles/10/469/2018/essd-10-469-2018.pdf",
+   "content_type": "application/pdf",
+   "bytes": 18619886,
+   "sha256": "b746ccf4291af11c762846e31318ad934f9391fd932433d748ff730c9a2b2638",
+   "title": "Thomason etal2018 GloSSAC1979-2016",
+   "evidence_location": "Section5.6,p485,Figure16",
+   "kind": "original dataset paper"
+  },
+  {
+   "file": "glossac2018.html",
+   "url": "https://essd.copernicus.org/articles/10/469/2018/essd-10-469-2018.html",
+   "fetched_at": "2026-12-18T07:03:08.718000+00:00",
+   "status": 200,
+   "final_url": "https://essd.copernicus.org/articles/10/469/2018/essd-10-469-2018.html",
+   "bytes": 325338,
+   "sha256": "c39a3b0a296f3845fdf16269e1f03b7a57f69fa8df36bcf20e1bc7c9c6bef0c6",
+   "title": "GloSSAC2018 publisher HTML",
+   "evidence_location": "Section5.6",
+   "kind": "original dataset paper"
+  },
+  {
+   "file": "thomason2008.pdf",
+   "url": "https://acp.copernicus.org/articles/8/983/2008/acp-8-983-2008.pdf",
+   "fetched_at": "2026-12-18T06:53:21.098489+00:00",
+   "status": 200,
+   "final_url": "https://acp.copernicus.org/articles/8/983/2008/acp-8-983-2008.pdf",
+   "content_type": "application/pdf",
+   "bytes": 897927,
+   "sha256": "1c3c563fe989c71ba144d6e4da943e55bbc042099adb726e4d3cf8e5fdf3cc81",
+   "title": "Thomason etal2008 SAGEII lower stratospheric aerosol",
+   "evidence_location": "p984-985,Figure2",
+   "kind": "original measurement analysis; context, no exact width extracted"
+  },
+  {
+   "file": "bremen-dataset-index.html",
+   "url": "https://www.iup.uni-bremen.de/gruppen/molspec/databases/referencespectra/o3spectra2011/index.html",
+   "fetched_at": "2026-12-18T07:03:08.718140+00:00",
+   "status": 200,
+   "final_url": "https://www.iup.uni-bremen.de/gruppen/molspec/databases/referencespectra/o3spectra2011/index.html",
+   "bytes": 20714,
+   "sha256": "64e61681c32050135968b6a5f6f5e9d9523da4d649e2d03b6bf38d30bf4ccf92",
+   "title": "Bremen molecular spectroscopy original O3 dataset page",
+   "evidence_location": "DatasetJuly2013 download and citations",
+   "kind": "original laboratory author"
+  },
+  {
+   "file": "ozone-bremen-20130722.zip",
+   "url": "https://www.iup.uni-bremen.de/gruppen/molspec/downloads/serdyuchenkogorshelevversionjuly2013.zip",
+   "fetched_at": "2026-12-18T06:53:23.168804+00:00",
+   "status": 200,
+   "final_url": "https://www.iup.uni-bremen.de/gruppen/molspec/downloads/serdyuchenkogorshelevversionjuly2013.zip",
+   "content_type": "application/zip",
+   "bytes": 8100056,
+   "sha256": "f4f596589a0cf29a80b8f0269755a379e2e5ffa8d3c4aae081452455ef72ee4c",
+   "title": "Serdyuchenko/Gorshelev laboratory O3 cross sections",
+   "evidence_location": "Numeric member/header/exact rows",
+   "kind": "original laboratory numeric data"
+  },
+  {
+   "file": "gorshelev2014.pdf",
+   "url": "https://amt.copernicus.org/articles/7/609/2014/amt-7-609-2014.pdf",
+   "fetched_at": "2026-12-18T06:53:21.099531+00:00",
+   "status": 200,
+   "final_url": "https://amt.copernicus.org/articles/7/609/2014/amt-7-609-2014.pdf",
+   "content_type": "application/pdf",
+   "bytes": 1224482,
+   "sha256": "820dee1b924fd659cfbbbd431918611aa308a104414251af898265a88428bd96",
+   "title": "Gorshelev etal2014 O3 cross sections part1",
+   "evidence_location": "pp609-624",
+   "kind": "original laboratory measurement paper"
+  },
+  {
+   "file": "serdyuchenko2014.pdf",
+   "url": "https://amt.copernicus.org/articles/7/625/2014/amt-7-625-2014.pdf",
+   "fetched_at": "2026-12-18T06:53:21.099707+00:00",
+   "status": 200,
+   "final_url": "https://amt.copernicus.org/articles/7/625/2014/amt-7-625-2014.pdf",
+   "content_type": "application/pdf",
+   "bytes": 515034,
+   "sha256": "1e6d0ef89dd0027a16b200e70e8bbfe928f5d92782fd8c8b67975080fc380e31",
+   "title": "Serdyuchenko etal2014 O3 cross sections part2",
+   "evidence_location": "pp625-627,temperature dependence and measurement methods",
+   "kind": "original laboratory measurement paper"
+  },
+  {
+   "file": "rfm-profile-index.html",
+   "url": "https://eodg.atm.ox.ac.uk/RFM/atm/",
+   "fetched_at": "2026-12-18T06:57:50.263818+00:00",
+   "status": 200,
+   "final_url": "https://eodg.atm.ox.ac.uk/RFM/atm/",
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 7003,
+   "sha256": "0af3ba9de2a0492c851cefd44670e157adfbb6127b486cc7f6dce809770d7ceb",
+   "title": "Oxford RFM atmospheric profiles",
+   "evidence_location": "FASCODE/ICRCCM model atmospheres section",
+   "kind": "scientific model distributor"
+  },
+  {
+   "file": "rfm-tropical.atm",
+   "url": "https://eodg.atm.ox.ac.uk/RFM/atm/tro.atm",
+   "fetched_at": "2026-12-18T06:57:50.263242+00:00",
+   "status": 200,
+   "final_url": "https://eodg.atm.ox.ac.uk/RFM/atm/tro.atm",
+   "content_type": null,
+   "bytes": 8655,
+   "sha256": "df8cc2ab8afea84ec8a5789744a9b5c5544b7778934050f736728f018a31bcb1",
+   "title": "Oxford FASCOD Tropical Model1",
+   "evidence_location": "HGT/PRE/TEM/O3 blocks",
+   "kind": "published standard model data"
+  },
+  {
+   "file": "nasa-dobson-unit.html",
+   "url": "https://ozonewatch.gsfc.nasa.gov/facts/dobson_NH.html",
+   "fetched_at": "2026-12-18T07:03:08.717825+00:00",
+   "status": 200,
+   "final_url": "https://ozonewatch.gsfc.nasa.gov/facts/dobson_NH.html",
+   "bytes": 9718,
+   "sha256": "dbd632634fb627370bc9dddee4514b74dfaad1df734ced6263bd21954852dc61",
+   "title": "NASA Ozone Watch Dobson unit",
+   "evidence_location": "Definitionparagraphs",
+   "kind": "official unit definition"
+  },
+  {
+   "file": "yuan2011-cloudsat.pdf",
+   "url": "https://atmos.uw.edu/MG/PDFs/JAS11_Yuan_etal_StructuresCloudSat.pdf",
+   "fetched_at": "2026-12-18T06:57:50.264050+00:00",
+   "status": 200,
+   "final_url": "https://atmos.uw.edu/MG/PDFs/JAS11_Yuan_etal_StructuresCloudSat.pdf",
+   "content_type": "application/pdf",
+   "bytes": 9120881,
+   "sha256": "45cd0a8e50b2e61d21175b85750089c85d8e89f6ee6366148bd0d1e867982273",
+   "title": "Yuan,Houze,Heymsfield2011 tropical MCS anvils",
+   "evidence_location": "Abstract;section2;section4a;Figure2",
+   "kind": "original satellite observational study, author-hosted copy"
+  },
+  {
+   "file": "noaa-isccp-variable-list.pdf",
+   "url": "https://www.ncei.noaa.gov/sites/default/files/2021-07/ISCCPHGMHGHBasicVariableList.pdf",
+   "fetched_at": "2026-12-18T07:03:09.967031+00:00",
+   "status": 200,
+   "final_url": "https://www.ncei.noaa.gov/sites/default/files/2021-07/ISCCPHGMHGHBasicVariableList.pdf",
+   "bytes": 89144,
+   "sha256": "caace222460d77a2f1bef93312be2a61dd88bb1ee451f730f85bcebaf72b61a8",
+   "title": "NOAA/NCEI ISCCP basic variables",
+   "evidence_location": "p2 IR pressure classes",
+   "kind": "official product definition"
+  },
+  {
+   "file": "modis-cloud-nasa-catalog.html",
+   "url": "https://data.nasa.gov/dataset/modis-terra-clouds-5-min-l2-swath-1km-and-5km-aea85",
+   "fetched_at": "2026-12-18T06:57:57.802409+00:00",
+   "status": 200,
+   "final_url": "https://data.nasa.gov/dataset/modis-terra-clouds-5-min-l2-swath-1km-and-5km-aea85",
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 65567,
+   "sha256": "ec4bf071cf6e2715f13575480b25280ffda2f576cd5b02463e37a74c810a17d6",
+   "title": "NASA Terra MODIS cloud L2 catalog",
+   "evidence_location": "Productdescription/DOI/license fields",
+   "kind": "official product catalog"
+  },
+  {
+   "file": "modis-cloud-doi.html",
+   "url": "https://atmosphere-imager.gsfc.nasa.gov/products/cloud/doi-reference",
+   "fetched_at": "2026-12-18T06:57:52.707054+00:00",
+   "status": 200,
+   "final_url": "https://atmosphere-imager.gsfc.nasa.gov/products/cloud/doi-reference",
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 123095,
+   "sha256": "e1da8fc10b3347318da5a68d0af2e377d42c6869bcf0d154ad07008cb399fa70",
+   "title": "NASA MODIS cloud DOI references",
+   "evidence_location": "Collection6.1 citations",
+   "kind": "official product citation"
+  },
+  {
+   "file": "modis-cloud-sds.pdf",
+   "url": "https://atmosphere-imager.gsfc.nasa.gov/sites/default/files/ModAtmo/ATML2_C6_SDS.pdf",
+   "fetched_at": "2026-12-18T06:57:50.264255+00:00",
+   "status": 200,
+   "final_url": "https://atmosphere-imager.gsfc.nasa.gov/sites/default/files/ModAtmo/ATML2_C6_SDS.pdf",
+   "content_type": "application/pdf",
+   "bytes": 73426,
+   "sha256": "524b4492ed2c8e8fd81c1d165cba099185b63d7495df6a221fe83ac4fc5ce193",
+   "title": "NASA ATML2 Collection6 SDS inventory",
+   "evidence_location": "p2 MOD06 source SDS/native resolution",
+   "kind": "official product field inventory"
+  },
+  {
+   "file": "nasa-data-use.pdf",
+   "url": "https://modaps.modaps.eosdis.nasa.gov/services/faq/LAADS_Data-Use_Citation_Policies.pdf",
+   "fetched_at": "2026-12-18T06:53:29.230159+00:00",
+   "status": 200,
+   "final_url": "https://modaps.modaps.eosdis.nasa.gov/services/faq/LAADS_Data-Use_Citation_Policies.pdf",
+   "content_type": "application/pdf",
+   "bytes": 95422,
+   "sha256": "097978576c4722b47fbe7317b26acf3768f98ce3343b334263aa72319620d181",
+   "title": "NASA LAADS data use and citation guidelines",
+   "evidence_location": "pp1-2",
+   "kind": "official distribution terms"
+  }
+ ],
+ "unavailable_or_insufficient": [
+  {
+   "file": "afgl1986-hamburg.pdf",
+   "url": "https://arts.mi.uni-hamburg.de/publications/externalpapers/anderson86_afgl.pdf",
+   "fetched_at": "2026-12-18T06:53:23.199708+00:00",
+   "error": "HTTPError: HTTP Error 401: Unauthorized"
+  },
+  {
+   "file": "afgl1986-dtic.pdf",
+   "url": "https://apps.dtic.mil/sti/tr/pdf/ADA175173.pdf",
+   "fetched_at": "2026-12-18T06:53:23.525286+00:00",
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "file": "cloudsat-anvil-nasa.html",
+   "url": "https://airbornescience.nasa.gov/ajax/content/Vertical_Structures_of_Anvil_Clouds_of_Tropical_Mesoscale_Convective_Systems_Observed_by",
+   "fetched_at": "2026-12-18T06:53:26.884690+00:00",
+   "error": "URLError: <urlopen error _ssl.c:999: The handshake operation timed out>"
+  },
+  {
+   "file": "modis-cloud-guide-v11.pdf",
+   "url": "https://atmosphere-imager.gsfc.nasa.gov/sites/default/files/ModAtmo/MODISCloudOpticalPropertyUserGuideFinal_v1.1.pdf",
+   "fetched_at": "2026-12-18T06:57:52.332499+00:00",
+   "error": "Download exceeded configured25MB per-source bound; partial bytes not saved. Field evidence instead uses official small SDS inventory."
+  },
+  {
+   "file": "modis-cloud-catalog.html",
+   "url": "https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/MOD06_L2/",
+   "fetched_at": "2026-12-18T06:57:52.712179+00:00",
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  }
+ ],
+ "inspection": {
+  "local_pdf_pages_visually_read": [
+   "GloSSAC2018 PDFpage17(p485),page18(p486),page19(p487)",
+   "Yuan2011 PDFpage6(p1658),Figure2",
+   "NASA ATML2 SDS PDFpage2",
+   "NASA LAADS terms PDFpage2",
+   "NOAA ISCCP variable list PDFpage2"
+  ],
+  "browser_parsed_primary_text_read": [
+   "Bremen dataset header and four exact numeric rows",
+   "Oxford RFM profile/index",
+   "CloudSat abstract/methods/section4a",
+   "LAADS terms p1-p2"
+  ],
+  "not_claimed": "No final AV inspection, selected cloud data extraction, global climatology fit or renderer-science acceptance."
+ },
+ "remaining_actions": [
+  "Principal must select/model-document aerosol latitude/time/wavelength and either fit/validate exact profile or keep widths/AOD expressly provisional.",
+  "Principal must explicitly label cloud heights modeled until actual height retrievals with QA/provenance are substituted.",
+  "If AFGL1986 is mandatory rather than Oxford FASCOD model, obtain accessible primary original and reconcile exact profile/column.",
+  "Root reviews sanitized receipt before repository addition; no renderer or source-code changes authorized by this receipt."
+ ],
+ "root_verification": {
+  "source_files_hashed": 17,
+  "ozone_numeric_values_recomputed": 44,
+  "unit_conversion_verified": true,
+  "tropical_column_recomputed_DU": 283.55376782485104,
+  "profile_peaks_recomputed": true,
+  "pdf_visual_inspection": "Source-collection agent inspected specified pages; root did not repeat full PDF visual review",
+  "scope": "No actual renderer/film scientific or creative acceptance"
+ }
+}

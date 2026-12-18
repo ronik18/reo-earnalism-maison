@@ -1,0 +1,52 @@
+{
+ "schema": "eav.r04-matched-proof/1",
+ "status": "RENDER_COMPLETE",
+ "assigned_by": "PR136 comment7830836734",
+ "code_base": "5a5462bb2e512b68814eb7539640e55deccbd7c3",
+ "code_target": "ac35033f",
+ "changed_runtime_module": "earth_spec.py: clouds_8k data entry and allowed map selection; no other runtime-module changes from the admitted5a snapshot; author_shots.py changed input authoring only",
+ "shot_sha256": "94bb357ff4c13f2165b7d8c91c4c4dd89892004ed6d30e5e9ab39a60e3019d45",
+ "inputs": {
+  "night_soft.png": "b927338e6a3d12fcdc470bd133a7fbc154c7a45dde4ce8079a2bb52bfde41cd5",
+  "water_mask.png": "8b1147a475fccae50a14964c52b73e38ea14ed28526d9c3bdf54bd1d9ea2eeb5",
+  "world.200401.3x21600x10800.jpg": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+  "day_8192.png": "b6141588763e64c2530bfaad732a94ba30100d84f6898391c4d6012a6f79f973",
+  "clouds_composite_8192.png": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09"
+ },
+ "code": {
+  "atmosphere_pass.py": "9ccab199a79e5e61cff9246e821b4a0af3f8df656e76f5d2beb32b2a7bf8db61",
+  "fetch_earth_data.py": "b85e9d17f7480585d6af24de5546267e255396d148fe0287cdccc321cd488caf",
+  "day_length_chart.py": "6479cf3e5d481781e96997e3903d7d2af673ca65b9937a84d5c3874fee73bd3c",
+  "derive_sea_ice.py": "fa0b15737bfaa8305038c17d5479f7dd49d63df04c56b4723cacbd0ba3dbd887",
+  "derive_day_8k.py": "658e4abdedcba01728aab26f398065a83156bf89f90da7ecda93f6a986089e15",
+  "derive_water_mask.py": "0b02442a2363caaaf99632bb4d373758bab7de72735f2982929720482e155c0e",
+  "fetch_earth_map.py": "b9d99eacc53bc5df051ad242d51c54056bc08f90f9599d4bf3173f52e5850c91",
+  "prepare_earth_data.py": "0f74fc1d4817f06a268fbe7e6189b6fbcde4568c63ae32263c3c08a8ba88bfc8",
+  "check_registration.py": "d6e08008244ff918b9f3a5702f655a061010dd9fc6102385ce100ca9867f53cd",
+  "author_shots.py": "c268c9ccbfbc3affeb7806c828ebd54e2105220b70dbc4fee2412fce3d522fb5",
+  "clean_cloud_map.py": "2a1a127171206112caa01a42509710b19be6112f425dddd2554a71cd844d1ccc",
+  "earth_spec.py": "9157575d356edfdcdbe4b48b3e800cbbfd37ca5c61da08f74ab419e0dd060b8c",
+  "derive_night_soft.py": "9bbac5bf27213f81ec7c33b0ffe0e91699c9cb2e8efab38b2d218bd50eba87b9",
+  "limb_spec.py": "a4da1c75f6f8d1cfe8eae427da791aff752153a2d3f982ecbce2757c506f482e",
+  "derive_cloud_map.py": "9be984c978f0580843b36370d1231a88af5834dced55cfef854b737c5418afc9",
+  "limb_atmosphere.py": "4c5b43b6407843014c793cf29c052d727aa5ffa9c8861b321e786260b44d0887",
+  "earth_scene.py": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e",
+  "earth_spin.py": "de8cdf526745be50455f84410d2d9ab312d1a1698cac7385e495b508fbae07ec"
+ },
+ "attempts": 1,
+ "paid_provider_calls": 0,
+ "creative_acceptance": false,
+ "started_at": "2026-12-18T06:57:51.365343+00:00",
+ "return_code": 0,
+ "wall_seconds": 196.68517866684124,
+ "finished_at": "2026-12-18T07:01:08.050436+00:00",
+ "PNG_sha256": "2e288c3e61176767f9996d7da998d7b97e414fa6fbbc359a3923a0058e0ae4a9",
+ "RGB_sha256": "11f13d67541374b541dd332400f85b172674ba4902ec9577f33b632f1abf22f4",
+ "bytes": 1732950,
+ "self_inspection": {
+  "status": "VIEWED_NO_ACCEPTANCE_CLAIM",
+  "images": "produced1920x1080frame and frozenR04 reference viewed side by side",
+  "scope": "staging comparison only; principal independent frozen-row review pending",
+  "retry": "None; one assigned render only"
+ }
+}

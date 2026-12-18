@@ -1,0 +1,13 @@
+{
+ "schema": "eav.private-upload-receipt/1",
+ "name": "earth-nine-4k-plates",
+ "sha256": "68549da769b025c57f7eddb22d582616a6c423b01c8350bfca507e870989ac9c",
+ "bytes": 24565760,
+ "ciphertext_sha256": "e292a16b75f1e32d9a20bddccf13b0769208c53f131876d79c32135a01ad4240",
+ "attempts": 1,
+ "status": "UPLOADED",
+ "at": "2026-12-18T06:42:13.393731+00:00",
+ "principal_hash_verification": "PENDING",
+ "http_status": 200,
+ "one_time_private_key": "Removed; no decrypted list written"
+}
