@@ -3,12 +3,13 @@
 Rules: references/release-compliance.md, "Origin and ownership". Fixtures come from test_releasegate."""
 from copy import deepcopy
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
 
 from eav import adopt, cli, colab_jobs, releasegate as rg, sourcerights
-from tests.test_releasegate import (CLEAN_MUSIC_REF, GENERATION, MODEL_MUSIC, SCORE_LICENCE, Base, clean_music_record, music_record, sha)
+from tests.test_releasegate import (CLEAN_MUSIC_REF, CLEAN_REGION_REF, CLEAN_SCRIPT_REF, GENERATION, MODEL_MUSIC, SCORE_LICENCE, Base, clean_music_record, music_record, sha)
 
 SOFTWARE = Path(__file__).resolve().parents[1]
 LEGACY_CLAUSE = "Subject to the terms and conditions of this License, each Contributor " + rg.GRANT_PASSAGES["Apache-2.0"]
@@ -29,7 +30,15 @@ class OriginTests(Base):
         return r
 
     def music(self):
-        return self.gate(self.decide(write=False), "music.licence")
+        g = self.gate(self.decide(write=False), "music.licence")
+        import os
+        if os.environ.get("EAV_DBG") and g["status"] != "PASS":
+            print("DBG", [o[:230] for o in g["open"][:2]])
+        return g
+
+    def nest(self, item, legacy, sha_value="b" * 64, **over):
+        """CR8-02: a legacy record counts only nested inside a release-review record for the same item."""
+        return self.t.review(item, "asset", sha_value, evidence=[legacy, dict(NOTE_REF)], **over)
 
     def test_a_complete_model_made_row_passes(self):
         self.assertEqual(self.music()["status"], "PASS")
@@ -205,8 +214,8 @@ class OriginTests(Base):
         row["licence_read_at"] = "2026-12-17T11:00Z"
         row["rights_scope"] = {"scope":"WORLDWIDE", "platforms":["youtube", "instagram"]}
         evidence = {"path":"rights/review.md", "sha256":sha(b"review")}
-        row["rights_reviews"] = {name:dict(status="PASS", by="synthetic independent reviewer",
-            at="2026-12-17T12:00Z", evidence=[dict(CLEAN_MUSIC_REF), evidence], open=[], asset_sha256=row["sha256"],
+        row["rights_reviews"] = {name:dict(status="PASS", by="role-reviewer",
+            at="2026-12-17T12:00Z", evidence=[self.nest(name, dict(CLEAN_MUSIC_REF), row["sha256"]), evidence], open=[], asset_sha256=row["sha256"],
             licence_sha256=licence["sha256"], rights_scope_sha256=_hash(row["rights_scope"]))
             for name in ("commercial_authorization", "third_party_risk", "exclusive_claims")}
         row["rights_reviews"]["commercial_authorization"].update(basis=rg.OPEN_WEIGHT_BASIS,execution_mode="self_hosted_open_weights",
@@ -330,7 +339,7 @@ class OriginTests(Base):
         for route in ("clause", "basis"):
             row = self.reviewed_basis() if route == "basis" else self.row()
             for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
-                row["rights_reviews"][name]["evidence"] = [ref]
+                row["rights_reviews"][name]["evidence"] = [self.nest(name, ref)]
             self.t.save()
             self.assertEqual(self.music()["status"], "PASS", route)
         # the same record for different asset bytes or another asset id refuses
@@ -339,15 +348,15 @@ class OriginTests(Base):
             ref = self.put("compliance/music.json", other)
             row = self.row()
             for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
-                row["rights_reviews"][name]["evidence"] = [ref]
+                row["rights_reviews"][name]["evidence"] = [self.nest(name, ref)]
             self.t.save()
             self.assertEqual(self.music()["status"], "HOLD")
 
     # ---------------------------------------------------------------- CR6 (rules 6): the re-attack of the CR5 fixes
     def set_review_evidence(self, evidence):
         row = self.row()
-        for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
-            row["rights_reviews"][name]["evidence"] = evidence
+        for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):      # CR8-01/02: nested, per item
+            row["rights_reviews"][name]["evidence"] = [self.nest(name, e) for e in evidence]
         self.t.save()
 
     def test_cr6_01_unregistered_records_that_say_pending_or_not_clearance_cannot_support_a_pass(self):
@@ -364,14 +373,12 @@ class OriginTests(Base):
             self.assertEqual(gate["status"], "HOLD", body)
             self.assertIn("registered", " ".join(gate["open"]), body)
             self.set_review_evidence([dict(CLEAN_MUSIC_REF), ref])                # beside a clean registered record
-            self.assertEqual(self.music()["status"], "PASS", body)                # context only: the clean record is the support
-            doc = self.decide(write=False)
-            self.assertIn("compliance/unregistered.json", " ".join(map(str, doc["unchecked_evidence"])), body)
+            self.assertEqual(self.music()["status"], "HOLD", body)                # CR8-03: cited evidence that hedges holds, nested or not
         note = self.put("compliance/note.json", {"schema": "eav.some-note/1", "status": "noted"})
         self.set_review_evidence([note])
         self.assertEqual(self.music()["status"], "HOLD")                          # never alone
         self.set_review_evidence([dict(CLEAN_MUSIC_REF), note])
-        self.assertEqual(self.music()["status"], "PASS")
+        self.assertEqual(self.music()["status"], "HOLD")                          # CR8-03: a status that is not PASS in cited evidence
 
     def test_cr6_01_every_listed_negative_word_is_refused_in_any_evidence_shape(self):
         # CR7-01/R5: the tripwire walks REGISTERED records only; a registered record holding a negative token anywhere is refused.
@@ -398,12 +405,12 @@ class OriginTests(Base):
             self.t.write(rel, body)
             ref = {"path": rel, "sha256": sha(body.encode())}
             self.set_review_evidence([ref])                                       # alone: never support
-            self.assertEqual(self.music()["status"], "HOLD", name)
+            self.assertEqual(self.music()["status"], "PASS" if name == "linking note" else "HOLD", name)
             self.set_review_evidence([dict(CLEAN_MUSIC_REF), ref])                # beside a clean registered record
             gate = self.music()
-            if registered_copy:      # a registered record under any extension is read by its content and refused for its HOLD
+            if name != "linking note":     # CR8-03: cited evidence that says HOLD refuses the PASS it sits under, in any disguise
                 self.assertEqual(gate["status"], "HOLD", name)
-            else:                    # context that counts for nothing: the clean record alone supports the PASS
+            else:                          # a note whose own status says PASS is harmless context
                 self.assertEqual(gate["status"], "PASS", name)
         # a duplicate key refuses the file (R5: a JSON-looking file that does not parse refuses) wherever it is cited
         self.t.write("compliance/dup.json", json.dumps(clean_music_record())[:-1] + ', "schema": "eav.other/1"}')
@@ -464,7 +471,7 @@ class OriginTests(Base):
         self.assertEqual(self.music()["status"], "PASS")
         # CR7-09: a not-applicable entry carries a reason code; one that names a platform fact needs a registered record
         na = {"method": "not_applicable", "platform": "instagram", "reason": "platform_has_no_matching_system",
-              "at": "2026-12-18T04:00Z", "evidence": [dict(CLEAN_MUSIC_REF)]}
+              "at": "2026-12-18T04:00Z", "evidence": [self.nest("content_id_not_applicable_instagram", dict(CLEAN_MUSIC_REF))]}
         self.row(content_id=[both[0], na])
         self.assertEqual(self.music()["status"], "PASS")
         for bad in (dict(na, evidence=[{"path": "rights/review.md", "sha256": sha(b"review")}]),      # prose alone
@@ -485,7 +492,7 @@ class OriginTests(Base):
         note = self.put("compliance/note.json", {"schema": "eav.some-note/1", "status": "noted"})
         self.row(monetisation={"youtube": "eligible_assessed", "instagram": "not_requested", "evidence": [note]})
         self.assertEqual(self.music()["status"], "HOLD")
-        record = self.put("compliance/music.json", clean_music_record())
+        record = self.nest("monetisation_youtube", self.put("compliance/music.json", clean_music_record()))
         self.row(monetisation={"youtube": "eligible_assessed", "instagram": "not_requested", "evidence": [note, record]})
         self.assertEqual(self.music()["status"], "PASS")
 
@@ -587,8 +594,16 @@ class ReviewedMusicRealGateTests(unittest.TestCase):
                 "checked": True, "platform_checks": {"youtube": "PASS", "instagram": "PASS"},
                 "not_applicable": {"youtube": "PASS", "instagram": "PASS"}, "master_sha256": state["film"],
                 "upload_identity": {p: "synthetic-private-upload-" + p for p in ("youtube", "instagram")}}))
+        from tests.test_releasegate import review_record
+        note = writer.put("rights/music-note.txt", b"synthetic fixture note")
+
+        def rr(item, **over):                      # CR8-02: the legacy record is nested inside a release-review record per item
+            doc = review_record(item, "asset", ref["sha256"], title_id=writer.root.name, reviewer="fixture-independent-reviewer",
+                                producer="fixture-producer", evidence=[dict(clean), dict(note)], **over)
+            return writer.put("compliance/rv-%s-%s.json" % (item, ref["sha256"][:10]), doc)
         music["content_id"] = [{"checked":True,"method":"platform_checks","platform":p,"upload_identity":"synthetic-private-upload-"+p,
-                                "master_sha256":state["film"],"evidence":[dict(clean)],"result":"no_match",
+                                "master_sha256":state["film"],"evidence":[rr("content_id_"+p, master_sha256=state["film"],
+                                                                              upload_identity="synthetic-private-upload-"+p)],"result":"no_match",
                                 "at":"2026-12-18T04:00:00Z"} for p in ("youtube","instagram")]
         licence_ref = writer.put("rights/music-licence.txt",
             b"Synthetic licence text.\n" + LEGACY_CLAUSE.replace(" ", "  ").encode() + b"\nEnd of the synthetic text.")
@@ -606,10 +621,10 @@ class ReviewedMusicRealGateTests(unittest.TestCase):
         music["licence_evidence"].update(spdx_id="Apache-2.0",
             url="https://huggingface.co/fixture-org/fixture-model/resolve/"+"a"*40+"/LICENSE")
         music["generation_record"] = writer.put("rights/music-generation.json",generation)
-        for review in music["rights_reviews"].values():
+        for name, review in music["rights_reviews"].items():
             review["asset_sha256"] = music["sha256"]
             review["licence_sha256"] = licence_ref["sha256"]
-            review["evidence"] = [dict(clean)] + list(review["evidence"])
+            review["evidence"] = [rr(name)] + [e for e in review["evidence"] if not str(e.get("path", "")).startswith("compliance/rv-")]
         music["rights_reviews"]["commercial_authorization"].update(basis=rg.OPEN_WEIGHT_BASIS,execution_mode="self_hosted_open_weights",
             generation_record_sha256=music["generation_record"]["sha256"],
             **{"licence_"+k:music["licence_evidence"][k] for k in ("url","issuer","fetched_at","version")})
@@ -1021,7 +1036,8 @@ class CR7Tests(Base):
     def registered_script(self, **extra):
         rec = script_record(self.script_sha(), verdict="PASS", nested="PASS")
         rec.update(extra)
-        return self.put("compliance/script-x.json", rec)
+        legacy = self.put("compliance/script-x.json", rec)       # CR8-02: a legacy record counts only nested in a review record
+        return self.t.review("originality", "script", self.script_sha(), evidence=[legacy, dict(NOTE_REF)])
 
     def test_cr7_01_negative_variants_inside_a_registered_record_are_refused(self):
         variants = {"zero-width": "\u200bHOLD", "quoted": "'HOLD'", "fullwidth": "\uff28\uff2f\uff2c\uff24",
@@ -1154,7 +1170,7 @@ class CR7Tests(Base):
             ref = self.put("compliance/m.json", rec)
             row = self.row()
             for e in row["content_id"]:
-                e["evidence"] = [ref]
+                e["evidence"] = [self.t.review("content_id_" + e["platform"], "asset", "b" * 64, evidence=[ref, dict(NOTE_REF)])]
             self.t.save()
             return self.music()
         self.assertEqual(cid(lambda c: None)["status"], "PASS")
@@ -1163,7 +1179,9 @@ class CR7Tests(Base):
         self.assertEqual(cid(lambda c: c.pop("master_sha256"))["status"], "HOLD")
         self.assertEqual(cid(lambda c: c.pop("upload_identity"))["status"], "HOLD")
         rec = clean_music_record(monetisation={"youtube": "PASS", "instagram": "PASS"})
-        self.row(monetisation={"youtube": "eligible_assessed", "instagram": "eligible_assessed", "evidence": [self.put("compliance/m.json", rec)]})
+        legacy = self.put("compliance/m.json", rec)
+        self.row(monetisation={"youtube": "eligible_assessed", "instagram": "eligible_assessed", "evidence": {
+            p: [self.t.review("monetisation_" + p, "asset", "b" * 64, evidence=[legacy, dict(NOTE_REF)])] for p in ("youtube", "instagram")}})
         self.assertEqual(self.music()["status"], "HOLD")
 
     # --- R7: the clause route --------------------------------------------------------------------------------------------
@@ -1262,5 +1280,267 @@ class CR7Tests(Base):
         self.t.save()
         self.assertEqual(self.decide(write=False)["verdict"], "PASS")
 
-    def test_cr7_16_the_rules_number_is_seven(self):
-        self.assertEqual(rg.RULES, 7)
+    def test_cr7_16_the_rules_number_is_eight(self):
+        self.assertEqual(rg.RULES, 8)
+
+
+# ------------------------------------------------------------------------------------------------ CR8 (rules 8)
+class CR8Tests(Base):
+    """Rules 8, one known-answer test per finding of adversarial review 8: each fails at rules 7 and passes here."""
+
+    def script_sha(self):
+        return sha(SCRIPT_BYTES)
+
+    def put(self, rel, body):
+        data = body if isinstance(body, bytes) else (body if isinstance(body, str) else json.dumps(body)).encode()
+        target = Path(self.t.root, rel)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        return {"path": rel, "sha256": sha(data)}
+
+    def gid(self, gid):
+        return self.gate(self.decide(write=False), gid)
+
+    def cite(self, name, evidence):
+        self.t.clearance[name]["evidence"] = evidence
+        self.t.save()
+
+    def row(self, **more):
+        r = self.t.assets["assets"][2]
+        r.update(more)
+        self.t.save()
+        return r
+
+    def test_cr8_00_the_rules_number_is_eight_and_the_controls_pass(self):
+        self.assertEqual(rg.RULES, 8)
+        doc = self.decide(write=False)
+        self.assertEqual(doc["verdict"], "PASS", [g for g in doc["gates"] if g["status"] != "PASS"])
+        self.assertEqual(doc["tool"]["rules"], 8)
+
+    def test_cr8_01_every_registered_item_is_one_decision_and_no_generic_item_exists(self):
+        from eav import publication_contract as pc
+        self.assertNotIn("publication_review", pc.ITEM_KIND)
+        self.assertNotIn("script_review", pc.ITEM_KIND)
+        self.assertEqual(pc.label_item("YouTube advertiser_suitability"), "decision-youtube-advertiser-suitability")
+        self.assertNotEqual(pc.label_item("alpha review"), pc.label_item("beta review"))
+        # a record for one item never supports another
+        self.cite("ownership", [self.t.review("factual_verification", "script", self.script_sha()), dict(NOTE_REF)])
+        self.assertEqual(self.gid("script.ownership")["status"], "HOLD")
+        self.cite("ownership", [self.t.review("ownership", "script", self.script_sha()), dict(NOTE_REF)])
+        self.assertEqual(self.gid("script.ownership")["status"], "PASS")
+
+    def test_cr8_02_a_legacy_record_never_supports_a_pass_alone_only_nested(self):
+        self.cite("originality", [dict(CLEAN_SCRIPT_REF), dict(NOTE_REF)])
+        gate = self.gid("script.originality")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("no registered, hash-bound review record", " ".join(gate["open"]))
+        self.cite("originality", [self.t.review("originality", "script", self.script_sha(), evidence=[dict(CLEAN_SCRIPT_REF), dict(NOTE_REF)])])
+        self.assertEqual(self.gid("script.originality")["status"], "PASS")
+        self.cite("legal_release", [dict(CLEAN_REGION_REF)])
+        self.assertEqual(self.gid("regions.eligibility")["status"], "HOLD")
+
+    def test_cr8_03_cited_evidence_and_the_basis_that_hedge_hold_even_when_unregistered(self):
+        for body in ({"status": "HOLD"}, {"verdict": "PENDING"}, {"note": "NOT_CLEARANCE"}, {"state": {"approved": "no"}}):
+            ref = self.put("compliance/ev.json", dict(body, schema="eav.some-note/1"))
+            self.cite("ownership", [self.t.review("ownership", "script", self.script_sha(), evidence=[ref])])
+            self.assertEqual(self.gid("script.ownership")["status"], "HOLD", body)
+        prose = self.put("compliance/ev.txt", "Review of the script. Status: HOLD until the owner answers.")
+        self.cite("ownership", [self.t.review("ownership", "script", self.script_sha(), evidence=[prose])])
+        self.assertEqual(self.gid("script.ownership")["status"], "HOLD")
+        for basis in ("awaiting the owner", "not yet confirmed", "subject to a later check", "provisional", "pending review",
+                      "to be confirmed", "TBC", "unverified claims", "assumed to be fine", "a draft"):
+            self.cite("ownership", [self.t.review("ownership", "script", self.script_sha(), basis=basis)])
+            self.assertEqual(self.gid("script.ownership")["status"], "HOLD", basis)
+        clean = self.put("compliance/ev.json", {"schema": "eav.some-note/1", "status": "PASS"})
+        self.cite("ownership", [self.t.review("ownership", "script", self.script_sha(), evidence=[clean],
+                                              basis="Read the script against the sources; every claim traced.")])
+        self.assertEqual(self.gid("script.ownership")["status"], "PASS")
+
+    def test_cr8_04_the_records_reviewer_and_producer_must_be_the_decisions_and_the_titles(self):
+        self.cite("ownership", [self.t.review("ownership", "script", self.script_sha(), reviewer="role-someone-else")])
+        gate = self.gid("script.ownership")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("decision's own reviewer", " ".join(gate["open"]))
+        self.cite("ownership", [self.t.review("ownership", "script", self.script_sha(), producer="role-other-producer")])
+        self.assertEqual(self.gid("script.ownership")["status"], "HOLD")
+        self.cite("ownership", [self.t.review("ownership", "script", self.script_sha())])
+        self.assertEqual(self.gid("script.ownership")["status"], "PASS")
+        self.t.assets.pop("producer")                          # the title declares no producer: the binding is unchecked, so HOLD
+        self.t.save()
+        gate = self.gid("script.ownership")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("producer", " ".join(gate["open"]))
+        self.t.assets["producer"] = "role-producer"
+        self.t.save()
+        doc = self.decide(write=False)
+        self.assertTrue(any("does not prove who wrote" in x for x in doc["limits"]), doc["limits"])
+
+    def test_cr8_05_a_used_row_hash_must_be_attested_and_bytes_not_held_is_hash_only_and_holds(self):
+        self.assertEqual(self.gid("assets.rights")["status"], "PASS")
+        self.t.write(".media.json", json.dumps({"files": {"other.bin": {"sha256": "c" * 64, "bytes": 1}}}))
+        gate = self.gid("assets.rights")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("not attested", " ".join(gate["open"]))
+        self.t.write(".media.json", json.dumps({"files": {"fixture.bin": {"sha256": "b" * 64, "bytes": 1}}}))   # attested again
+        self.assertEqual(self.gid("assets.rights")["status"], "PASS")
+        self.t.assets["assets"][0]["bytes_held"] = False
+        self.t.save()
+        doc = self.decide(write=False)
+        self.assertEqual(self.gate(doc, "assets.rights")["status"], "HOLD")
+        self.assertTrue(any("day-map" in str(x) for x in doc["hash_only_evidence"]), doc["hash_only_evidence"])
+        del self.t.assets["assets"][0]["bytes_held"]
+        Path(self.t.root, "rights/own.bin").write_bytes(b"held bytes")                        # a file the row names, hashing to the row's sha256
+        self.t.assets["assets"][0].update(sha256=sha(b"held bytes"), file={"path": "rights/own.bin", "sha256": sha(b"held bytes")})
+        self.t.save()
+        self.assertNotIn("not attested", " ".join(self.gid("assets.rights")["open"]).split("day-map")[-1][:120])
+
+    def test_cr8_06_an_empty_or_blank_script_holds_every_script_gate(self):
+        for body in (b"", b" \n\t\n"):
+            self.t.write("script.md", body.decode())
+            self.t.clearance["script"]["sha256"] = sha(body)
+            self.t.save()
+            doc = self.decide(write=False)
+            for gid in ("script.facts", "script.originality", "script.ownership"):
+                gate = self.gate(doc, gid)
+                self.assertEqual(gate["status"], "HOLD", (body, gid))
+                self.assertIn("empty", " ".join(gate["open"]))
+
+    def test_cr8_07_malformed_input_never_raises_and_never_passes(self):
+        def mutate(doc, path, value):
+            node = getattr(self.t, doc)
+            for key in path[:-1]:
+                node = node[key]
+            node[path[-1]] = value
+            self.t.save()
+        cases = [("clearance", ("ownership", "by"), [1]), ("clearance", ("ownership", "at"), True), ("clearance", ("originality", "by"), {}),
+                 ("clearance", ("factual_verification", "at"), 5), ("disclosure", ("platform_label",), "x"),
+                 ("disclosure", ("platform_label",), True), ("disclosure", ("platform_label", "required"), "x"),
+                 ("disclosure", ("platform_label", "required"), 0), ("disclosure", ("synthetic_or_altered_picture",), ["x"]),
+                 ("narration", ("recognisers",), "x"), ("narration", ("recognisers",), 5), ("narration", ("script",), "x"),
+                 ("narration", ("script", "path"), ["x"]), ("narration", ("takes",), [{"id": [], "path": "voice/test-take.wav"}]),
+                 ("narration", ("hearing", "by"), ["x"]), ("narration", ("hearing", "at"), True),
+                 ("clearance", ("script", "path"), 7)]
+        originals = {}
+        for doc, path, value in cases:
+            with self.subTest((doc, path, str(value))):
+                node = getattr(self.t, doc)
+                for key in path[:-1]:
+                    node = node[key]
+                saved = deepcopy(node[path[-1]])
+                mutate(doc, path, value)
+                got = self.decide(write=False)                                  # must not raise
+                self.assertNotEqual(got["verdict"], "PASS")
+                mutate(doc, path, saved)
+        self.assertEqual(self.decide(write=False)["verdict"], "PASS")           # the control after every restore
+        for bad in ("x", None, 5, [], [1], {"a": 1}):
+            self.t.assets["assets"] = bad
+            self.t.save()
+            self.assertNotEqual(self.decide(write=False)["verdict"], "PASS")
+
+    def test_cr8_08_a_licence_page_that_takes_the_grant_back_does_not_support_the_clause_route(self):
+        clean = self.gid("music.licence")
+        self.assertEqual(clean["status"], "PASS")
+        for tail in ("For non-commercial use only.", "Research purposes only.", "Evaluation use only.", "No commercial use is allowed.",
+                     "Personal use only."):
+            page = SCORE_LICENCE + "\n" + tail
+            self.t.write("rights/pages/score-licence.txt", page)
+            row = self.t.assets["assets"][2]
+            row["licence_evidence"]["sha256"] = sha(page.encode())
+            for review in row["rights_reviews"].values():
+                review["licence_sha256"] = sha(page.encode())
+            self.t.save()
+            gate = self.gid("music.licence")
+            self.assertEqual(gate["status"], "HOLD", tail)
+            self.assertIn("restricting words", " ".join(gate["open"]), tail)
+        self.t.write("rights/pages/score-licence.txt", SCORE_LICENCE)
+        row["licence_evidence"]["sha256"] = sha(SCORE_LICENCE.encode())
+        for review in row["rights_reviews"].values():
+            review["licence_sha256"] = sha(SCORE_LICENCE.encode())
+        self.t.save()
+        self.assertEqual(self.gid("music.licence")["status"], "PASS")
+        self.row(commercial_use_clause=rg.GRANT_PASSAGES["Apache-2.0"][:40])           # a prefix of the grant is not the grant
+        self.assertEqual(self.gid("music.licence")["status"], "HOLD")
+
+    def test_cr8_09_the_free_text_scan_covers_every_string_in_a_used_row_and_a_script_decision(self):
+        row = self.t.assets["assets"][2]
+        for field, value in (("notes", ["not cleared"]), ("licence", "licence still pending"), ("extra_key", "NOT_CLEARANCE"),
+                             ("restrictions", {"x": ["HOLD"]})):
+            saved = row.get(field)
+            self.row(**{field: value})
+            self.assertEqual(self.music_status(), "HOLD", field)
+            if saved is None:
+                row.pop(field)
+            else:
+                row[field] = saved
+            self.t.save()
+        self.assertEqual(self.music_status(), "PASS")
+        self.t.save()
+        self.t.clearance["ownership"]["comment"] = ["status is HOLD"]
+        self.t.save()
+        self.assertEqual(self.gid("script.ownership")["status"], "HOLD")
+        del self.t.clearance["ownership"]["comment"]
+        self.t.clearance["ownership"]["note"] = "all good"
+        self.t.save()
+        self.assertEqual(self.gid("script.ownership")["status"], "PASS")
+
+    def test_cr8_10_a_jsonl_file_is_never_a_registered_record(self):
+        record = review_record("ownership", "script", self.script_sha())
+        ref = self.put("compliance/log.jsonl", json.dumps(record) + "\n")
+        self.cite("ownership", [ref])
+        self.assertEqual(self.gid("script.ownership")["status"], "HOLD")
+        ref = self.put("compliance/log.json", record)
+        self.cite("ownership", [ref])
+        self.assertEqual(self.gid("script.ownership")["status"], "PASS")
+
+    def test_cr8_11_the_scan_folds_combining_marks_small_capitals_and_cherokee(self):
+        from eav import publication_contract as pc
+        for word in ("HO\u0301LD", "H\u0301OLD", "\u029c\u1d0f\u029f\u1d05", "\u13bb\u13be\u13de\u13a0", "P\u0301ENDING", "N\u0307OT_CLEARANCE"):
+            self.assertTrue(pc.tripwire({"x": word}), word.encode("unicode_escape"))
+        self.assertFalse(pc.tripwire({"x": "pass cleared approved"}))
+
+    def test_cr8_12_reviewed_at_is_inside_the_calendar_and_not_in_the_future(self):
+        for when in ("0001-01-01T00:00:00Z", "2025-12-31T23:59:59Z", "2026-12-18T12:00:00Z"):         # the clock is 2026-12-17T12:00
+            self.cite("ownership", [self.t.review("ownership", "script", self.script_sha(), reviewed_at=when)])
+            self.assertEqual(self.gid("script.ownership")["status"], "HOLD", when)
+        for when in ("2026-01-01T00:00:00Z", "2026-12-17T12:04:00Z"):
+            self.cite("ownership", [self.t.review("ownership", "script", self.script_sha(), reviewed_at=when)])
+            self.assertEqual(self.gid("script.ownership")["status"], "PASS", when)
+
+    def test_cr8_13_two_platforms_cannot_share_one_upload_identity(self):
+        row = self.row()
+        self.assertEqual(self.music_status(), "PASS")
+        for e in row["content_id"]:
+            e["upload_identity"] = "private-upload-youtube"
+            e["evidence"] = [self.t.review("content_id_" + e["platform"], "asset", "b" * 64, upload_identity="private-upload-youtube",
+                                           evidence=[dict(CLEAN_MUSIC_REF), dict(NOTE_REF)])]
+        self.t.save()
+        gate = self.gid("music.licence")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("the same upload identity", " ".join(gate["open"]))
+
+    def music_status(self):
+        return self.gid("music.licence")["status"]
+
+    def test_cr8_14_evidence_may_not_sit_under_media_or_be_a_hard_link(self):
+        record = review_record("ownership", "script", self.script_sha())
+        ref = self.put("media/rv.json", record)
+        self.cite("ownership", [ref])
+        self.assertEqual(self.gid("script.ownership")["status"], "HOLD")
+        ref = self.put("compliance/own.json", record)
+        link = Path(self.t.root, "compliance", "linked.json")
+        os.link(Path(self.t.root, ref["path"]), link)
+        self.cite("ownership", [{"path": "compliance/linked.json", "sha256": ref["sha256"]}])
+        self.assertEqual(self.gid("script.ownership")["status"], "HOLD")
+        link.unlink()
+        self.cite("ownership", [ref])
+        self.assertEqual(self.gid("script.ownership")["status"], "PASS")
+
+    def test_cr8_15_wrong_types_in_the_gate_layer_fields_hold(self):
+        for field, value in (("by", ["x"]), ("by", 5), ("at", None), ("at", 12), ("evidence", "x"), ("open", "x")):
+            saved = self.t.clearance["factual_verification"][field]
+            self.t.clearance["factual_verification"][field] = value
+            self.t.save()
+            self.assertNotEqual(self.gid("script.facts")["status"], "PASS", (field, value))
+            self.t.clearance["factual_verification"][field] = saved
+        self.t.save()
+        self.assertEqual(self.gid("script.facts")["status"], "PASS")

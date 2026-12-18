@@ -186,12 +186,19 @@ ITEM_KIND = {"ownership": "script", "factual_verification": "script", "editorial
              "content_id_youtube": "asset", "content_id_instagram": "asset",
              "content_id_not_applicable_youtube": "asset", "content_id_not_applicable_instagram": "asset",
              "monetisation_youtube": "asset", "monetisation_instagram": "asset",
-             "scope": "scope", "publication_review": "master", "script_review": "script", "disclosure": "master", "none_used": "master",
+             "scope": "scope", "disclosure": "master", "none_used": "master",
              "narration_hearing": "narration"}
+# CR8-01: a contract decision that has no fixed item above is judged under an item DERIVED FROM ITS OWN LABEL
+# ("decision-" + the label's slug). No generic item may support more than its own single decision, so there is no catch-all.
+LABEL_PREFIX = "decision-"
+LABEL_KINDS = ("master", "script")
 REVIEW_ITEMS = tuple(ITEM_KIND)
 _REVIEW_KEYS = ("schema", "title_id", "subject", "item", "verdict", "reviewer", "producer", "reviewed_at", "basis", "evidence")
 _ROLE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{1,63}$")
 _STEM_DECISIONS = ("commercial_authorization", "third_party_risk")
+MIN_REVIEW_DATE = datetime(2026, 1, 1, tzinfo=timezone.utc)     # CR8-12: no review is older than the programme
+REVIEW_SKEW = timedelta(minutes=5)                              # CR8-12: nor more than five minutes ahead of the clock
+HEDGES = ("awaiting", "not yet", "subject to", "provisional", "pending", "to be confirmed", "tbc", "unverified", "assumed", "draft")
 MAX_EVIDENCE_BYTES = 8 * 1024 * 1024
 MAX_DEPTH = 64
 REPO_COMPLIANCE = "@repo/production/audiovisual/compliance/"
@@ -207,22 +214,46 @@ _CONFUSABLE = str.maketrans({"\u0410": "a", "\u0412": "b", "\u0415": "e", "\u041
                              "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c", "\u0443": "y", "\u0445": "x",
                              "\u0456": "i", "\u0391": "a", "\u0392": "b", "\u0395": "e", "\u0397": "h", "\u0399": "i",
                              "\u039a": "k", "\u039c": "m", "\u039d": "n", "\u039f": "o", "\u03a1": "p", "\u03a4": "t",
-                             "\u03bf": "o"})
+                             "\u03bf": "o",
+                             # small capitals and Cherokee letters that draw the same capitals (CR8-11)
+                             "\u029c": "h", "\u1d0f": "o", "\u029f": "l", "\u1d05": "d", "\u1d00": "a", "\u0262": "g",
+                             "\u026a": "i", "\u1d18": "p", "\u1d07": "e", "\u0274": "n", "\u1d1b": "t", "\u0280": "r",
+                             "\ua730": "f", "\ua731": "s", "\u1d1c": "u", "\u1d0d": "m", "\u1d0b": "k", "\u1d21": "w",
+                             "\u1d04": "c", "\u1d0a": "j", "\u0299": "b", "\u1d22": "z",
+                             "\u13bb": "h", "\u13be": "o", "\u13de": "l", "\u13a0": "d", "\u13aa": "a", "\u13a2": "r",
+                             "\u13d2": "p", "\u13cb": "s", "\u13a1": "r", "\u13b1": "g", "\u13a5": "i", "\u13ac": "e",
+                             "\u13da": "t", "\u13df": "c", "\u13b3": "w", "\u13d4": "n"})
 
 
 def _tokens(text):
     text = unicodedata.normalize("NFKC", text)
-    text = "".join(c for c in text if unicodedata.category(c) not in ("Cf", "Cc") or c in " \t\n")
+    text = unicodedata.normalize("NFKD", text)                       # CR8-11: and with combining marks stripped
+    text = "".join(c for c in text if unicodedata.category(c) not in ("Cf", "Cc", "Mn", "Me") or c in " \t\n")
     text = text.translate(_CONFUSABLE).casefold()
     return [t for t in re.split(r"[^0-9a-z]+", text) if t]
 
 
 _PHRASES = tuple(tuple(_tokens(w)) for w in NEGATIVE_PREFIXES)
+_HEDGE_PHRASES = tuple(tuple(_tokens(w)) for w in HEDGES)
+
+
+def _phrase_in(text, phrases):
+    toks = _tokens(text)
+    return any(toks[i:i + len(p)] == list(p) for p in phrases for i in range(len(toks) - len(p) + 1))
 
 
 def _negative_in(text):
-    toks = _tokens(text)
-    return any(toks[i:i + len(p)] == list(p) for p in _PHRASES for i in range(len(toks) - len(p) + 1))
+    return _phrase_in(text, _PHRASES)
+
+
+def _hedged(text):
+    """CR8-03: a basis that qualifies its own verdict (awaiting, not yet, subject to, provisional, ...) is not a PASS."""
+    return _phrase_in(text, _PHRASES + _HEDGE_PHRASES)
+
+
+def label_item(label):
+    """The item a contract decision is judged under: derived from its own label, nothing more general."""
+    return LABEL_PREFIX + "-".join(_tokens(label if isinstance(label, str) else "")) if _text(label) else None
 
 
 def _says_pass(value):
@@ -286,6 +317,25 @@ def tripwire(node):
     return out
 
 
+def status_refusals(node):
+    """CR8-03: a status-like key in evidence a PASS vouches for must say exactly PASS (a boolean true is allowed). Iterative."""
+    out, stack = [], [(node, "", 0)]
+    while stack:
+        cur, path, depth = stack.pop()
+        if depth > MAX_DEPTH:
+            out.append((path or "/", f"nested deeper than {MAX_DEPTH}"))
+            continue
+        if isinstance(cur, dict):
+            for key, value in cur.items():
+                where = f"{path}/{key}"
+                if isinstance(key, str) and "_".join(_tokens(key)) in STATUS_KEYS and isinstance(value, str) and not _says_pass(value):
+                    out.append((where, f"{key} says {value!r}, not PASS"))
+                stack.append((value, where, depth + 1))
+        elif isinstance(cur, list):
+            stack.extend((v, f"{path}[{i}]", depth + 1) for i, v in enumerate(cur))
+    return out
+
+
 def _looks_json(text):
     return text.lstrip()[:1] in ("{", "[")
 
@@ -342,12 +392,25 @@ def _located(reader, rel):
         base, parts = getattr(reader, "root", None), Path(rel).parts
     if base is None:
         return "its location cannot be resolved"
+    if parts and parts[0] == "media" and not rel.startswith("@repo/"):
+        return "it lies under the title's media/ folder"
     cur = Path(base)
     for part in parts:
         cur = cur / part
         if cur.is_symlink():
             return "its path contains a symbolic link"
+    try:
+        if cur.is_file() and cur.stat().st_nlink > 1:
+            return "it is a hard link (more than one name for the same bytes)"
+    except OSError:
+        return "its location cannot be read"
     return None
+
+
+def _evidence_problem(reader, rel):
+    """CR8-14: evidence a registered record cites is a plain file inside the title (never under media/, never a hard link)
+    or under the repository's compliance folder. Same rule as for the record itself."""
+    return _located(reader, rel)
 
 
 def _review_time(value):
@@ -378,7 +441,12 @@ def review_refusals(reader, doc, subject, _seen=None):
     out = []
     item = _item_of(subject)
     kind = ITEM_KIND.get(item)
-    want = set(_REVIEW_KEYS) | ({"master_sha256", "upload_identity"} if str(item).startswith("content_id_") else set())
+    if kind is None and subject.get("labelled") and isinstance(item, str) and item.startswith(LABEL_PREFIX) \
+            and subject.get("item_kind") in LABEL_KINDS:
+        kind = subject["item_kind"]                        # CR8-01: the item is the decision's own label, nothing general
+    not_applicable = str(item).startswith("content_id_not_applicable_")      # no upload exists on a platform that is not used
+    want = set(_REVIEW_KEYS) | (({"master_sha256"} if not_applicable else {"master_sha256", "upload_identity"})
+                                if str(item).startswith("content_id_") else set())
     if set(doc) - want:
         out.append("has an unknown key: " + ", ".join(sorted(map(str, set(doc) - want))))
     if want - set(doc):
@@ -407,16 +475,26 @@ def review_refusals(reader, doc, subject, _seen=None):
         out.append("reviewer and producer must be role identifiers (letters, digits, . _ : -), not names")
     elif doc["reviewer"].strip().casefold() == doc["producer"].strip().casefold():
         out.append("reviewer and producer are the same")
+    by = subject.get("by")
+    if "by" in subject and (not _text(by) or doc["reviewer"] != by):          # CR8-04: the record's reviewer IS the decision's by
+        out.append(f"reviewer {doc['reviewer']!r} is not the decision's own reviewer {by!r}")
+    declared = getattr(reader, "producer", None)
+    if not _text(declared):
+        out.append("cannot be bound to a producer: the title declares none (rights/assets.json must carry a top-level producer)")
+    elif doc["producer"] != declared:
+        out.append(f"names producer {doc['producer']!r}, not the producer the title declares")
     at = _review_time(doc["reviewed_at"])
     now = getattr(reader, "now", None) or datetime.now(timezone.utc)
-    if at is None or at > now + timedelta(days=1):
-        out.append("reviewed_at is missing, has no zone or is in the future")
+    if at is None or at < MIN_REVIEW_DATE or at > now + REVIEW_SKEW:
+        out.append("reviewed_at is missing, has no zone, is before 2026-01-01 or is later than the decision clock")
     if not _text(doc["basis"]):
         out.append("has no basis")
+    elif _hedged(doc["basis"]):
+        out.append("its basis qualifies the verdict (awaiting, not yet, subject to, provisional, pending, ...)")
     if item.startswith("content_id_"):
         if doc["master_sha256"] != subject.get("master_sha256"):
             out.append("names another master_sha256")
-        if not _text(doc["upload_identity"]) or doc["upload_identity"] != subject.get("upload_identity"):
+        if not not_applicable and (not _text(doc["upload_identity"]) or doc["upload_identity"] != subject.get("upload_identity")):
             out.append("names another upload_identity")
     seen = set(_seen or ())
     evidence = doc["evidence"]
@@ -434,12 +512,39 @@ def review_refusals(reader, doc, subject, _seen=None):
         if not reader.note(ref["path"]) or reader.seen.get(ref["path"]) != ref["sha256"]:
             out.append(f"cites evidence {ref['path']} that is missing or does not match its hash")
             continue
-        rel, _sha, nested, errors, _like = _read_cited(reader, ref)
+        where = _evidence_problem(reader, ref["path"])
+        if where:
+            out.append(f"cites evidence {ref['path']} but {where}")
+            continue
+        rel, _sha, nested, errors, like = _read_cited(reader, ref)
         out += errors
+        if errors:
+            continue
+        if not like:                                          # CR8-03: prose the record vouches for is read and scanned too
+            text = _plain_text(reader, rel)
+            if text is not None and _negative_in(text):
+                out.append(f"evidence {rel} says something a PASS cannot rest on (a negative status word in its text)")
+            continue
         for d in nested if isinstance(nested, list) else [nested]:
             if isinstance(d, dict) and d.get("schema") in KNOWN_EVIDENCE:       # R4: a registered entry must say PASS too
-                out += [f"evidence {rel} {w}" for w in _registered_refusals(reader, rel, d, subject, seen | {ref["path"]})]
+                if rel.lower().endswith(".jsonl"):
+                    out.append(f"evidence {rel} is a .jsonl file, which is never a registered record")
+                else:
+                    out += [f"evidence {rel} {w}" for w in _registered_refusals(reader, rel, d, subject, seen | {ref["path"]})]
+            else:                                              # CR8-03: every other cited file is scanned as well
+                out += [f"evidence {rel}: {w}: {why}" for w, why in tripwire(d) + status_refusals(d)]
     return out
+
+
+def _plain_text(reader, rel):
+    """The text of a small cited file that is not JSON; None when it cannot be decoded (binary evidence is hash-only)."""
+    try:
+        p = reader.path(rel)
+        if p is None or p.stat().st_size > MAX_EVIDENCE_BYTES:
+            return None
+        return p.read_bytes().decode("utf-8-sig")
+    except (OSError, UnicodeDecodeError):
+        return None
 
 
 def _registered_refusals(reader, rel, doc, subject, seen=None):
@@ -449,6 +554,8 @@ def _registered_refusals(reader, rel, doc, subject, seen=None):
     why = _located(reader, rel)
     if why:
         out.append(why)
+    if isinstance(rel, str) and rel.lower().endswith(".jsonl"):
+        out.append("a .jsonl file is never a registered record")
     if doc.get("schema") == REVIEW_SCHEMA:
         out += review_refusals(reader, doc, subject, seen)
     else:
@@ -559,7 +666,9 @@ def evidence_refusals(reader, refs, subject):
             relied = reader.relied = {}
         except AttributeError:
             relied = {}
-    if item not in ITEM_KIND:
+    labelled = subject.get("labelled") is True and isinstance(item, str) and item.startswith(LABEL_PREFIX) \
+        and subject.get("item_kind") in LABEL_KINDS
+    if item not in ITEM_KIND and not labelled:
         refusals.append(f"no registered review item exists for {subject.get('decision')!r}")
     for ref in refs if isinstance(refs, list) else []:
         try:
@@ -583,6 +692,11 @@ def evidence_refusals(reader, refs, subject):
             continue
         why = _registered_refusals(reader, rel, record, subject)
         refusals += [f"evidence {rel} ({record['schema']}) {w}" for w in why]
+        if record["schema"] != REVIEW_SCHEMA:         # CR8-02: a legacy record names no reviewer; it supports only as nested evidence
+            if not why:                               # context only: listed, counted for nothing
+                unchecked.append(rel)
+                trace.add(rel)
+            continue
         if not why:
             supported += 1
             relied[(rel, item)] = {"path": rel, "sha256": sha, "schema": record["schema"], "item": item,
@@ -607,7 +721,7 @@ class _Check:
         self.required_ai_sources = set()
         self.required_ai_voice_sources = set()
         self.cleared_script_sha = None
-        self.default_item = "publication_review"      # the generic item a decision without its own subject rests on
+        self.default_kind = "master"                  # what a decision with no item of its own is about (its label is its item)
         self.monetisation_requested = set()
         self.narration_master_ref = None
         self.narration_master_sha = None
@@ -691,7 +805,10 @@ class _Check:
             good = False
         if st == "PASS":
             # rules 7: every PASS needs a registered, hash-bound review record that says PASS for this item and subject
-            subject = dict(subject or {"decision": self.default_item}, regions=self.active, master_sha256=self.film_sha)
+            if subject is None:                       # CR8-01: the decision's own label is its item
+                subject = {"decision": label_item(label), "labelled": True, "item_kind": self.default_kind}
+            subject = dict(subject, regions=self.active, master_sha256=self.film_sha)
+            subject.setdefault("by", obj.get("by"))   # CR8-04: the record's reviewer is this decision's reviewer
             if self.cleared_script_sha:
                 subject.setdefault("script_sha256", self.cleared_script_sha)
             refusals, unchecked = evidence_refusals(self.reader, ev if isinstance(ev, list) else [], subject)
@@ -814,6 +931,8 @@ class _Check:
             self.add("regions.eligibility", "active website regions malformed (not social distribution scope)")
         if not _text(pub.get("producer")):
             self.add("prove.verdict", "producer identity missing")
+        elif _text(getattr(self.reader, "producer", None)) and pub["producer"] != self.reader.producer:
+            self.add("prove.verdict", "the contract's producer is not the producer rights/assets.json declares")   # CR8-04
         self.issues(pub.get("issues"))
         if pub.get("automatic_disputes") is not False:
             self.add("assets.rights", "automatic disputes are forbidden", "FAIL" if pub.get("automatic_disputes") is True else "HOLD")
@@ -1288,12 +1407,12 @@ class _Check:
                 self.add(gid, row["kind"] + ": " + row["state"], "FAIL" if row["state"] == "confirmed_violation" else "HOLD")
 
     def script(self, doc, distribution, source_required=False, producer=None):
-        """The script's own decisions: those without a named item rest on a script_review record bound to the script."""
-        before, self.default_item = self.default_item, "script_review"
+        """The script's own decisions: each is judged under its own label, about the script (not the master)."""
+        before, self.default_kind = self.default_kind, "script"
         try:
             return self._script(doc, distribution, source_required, producer)
         finally:
-            self.default_item = before
+            self.default_kind = before
 
     def _script(self, doc, distribution, source_required=False, producer=None):
         # Commission is a creation route, not evidence that the script is non-AI.
@@ -1786,7 +1905,8 @@ class _Check:
                 elif value != "eligible_assessed":
                     self.add(gate, f"{ident}: a destination requests monetisation on {platform} but the asset records it as {value}")
                 else:
-                    why, _ = evidence_refusals(self.reader, note.get("evidence"), {
+                    mev = note.get("evidence")
+                    why, _ = evidence_refusals(self.reader, mev.get(platform) if isinstance(mev, dict) else mev, {
                         "decision": "monetisation", "platform": platform, "asset": ident, "asset_sha256": row.get("sha256"),
                         "platforms": [platform]})
                     for w in why:

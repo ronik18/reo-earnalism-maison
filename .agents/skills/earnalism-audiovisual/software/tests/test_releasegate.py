@@ -94,9 +94,22 @@ def review_record(item, kind, subject_sha, title_id="demo", verdict="PASS", **ov
            "reviewed_at": "2026-12-17T11:00:00Z", "basis": "synthetic test basis, not a real review",
            "evidence": [dict(NOTE_REF)]}
     if item.startswith("content_id_"):
-        doc.update(master_sha256=MASTER_SHA, upload_identity="private-upload-" + item.rsplit("_", 1)[1])
+        doc.update(master_sha256=MASTER_SHA)
+        if not item.startswith("content_id_not_applicable_"):
+            doc.update(upload_identity="private-upload-" + item.rsplit("_", 1)[1])
     doc.update(over)
     return doc
+
+
+_RECORDS = {}          # registered review records the module-level fixtures cite; every Title writes them
+
+
+def module_review(item, kind, subject_sha, **over):
+    """Make a generic review record at import time (so the module's fixture rows can cite it); a Title writes it."""
+    body = json.dumps(review_record(item, kind, subject_sha, **over))
+    rel = f"compliance/rv-{item}-{subject_sha[:10]}-{sha(body.encode())[:6]}.json"
+    _RECORDS[rel] = body
+    return {"path": rel, "sha256": sha(body.encode())}
 
 
 SCRIPT_BYTES = b"The script.\n"
@@ -115,17 +128,18 @@ def clause_hash(clause):
 def passing_reviews(asset_sha="b" * 64, licence_sha=None):
     """Three independent PASS reviews of a model-made music row: a registered record that says PASS, plus a note."""
     licence_sha = licence_sha or sha(SCORE_LICENCE.encode())
-    out = {n: {"status": "PASS", "by": "an independent reader", "at": "2026-12-17T12:00Z",
-               "evidence": [dict(CLEAN_MUSIC_REF), "rights/review.md"], "open": [], "asset_sha256": asset_sha,
-               "licence_sha256": licence_sha} for n in REVIEW_NAMES}
+    held = [dict(CLEAN_MUSIC_REF)] if asset_sha == "b" * 64 else [dict(NOTE_REF)]      # the legacy record is nested, never alone
+    out = {n: {"status": "PASS", "by": "role-reviewer", "at": "2026-12-17T12:00Z",
+               "evidence": [module_review(n, "asset", asset_sha, evidence=held), "rights/review.md"], "open": [],
+               "asset_sha256": asset_sha, "licence_sha256": licence_sha} for n in REVIEW_NAMES}
     out["commercial_authorization"]["clause_sha256"] = clause_hash(CLAUSE)      # CR6-06
     return out
 
 
 def content_id_entry(platform, **more):
     return {"checked": True, "method": "platform_checks", "platform": platform, "upload_identity": "private-upload-" + platform,
-            "master_sha256": sha(b"master bytes"), "evidence": [dict(CLEAN_MUSIC_REF)], "result": "no_match",
-            "at": "2026-12-18T04:00Z", **more}
+            "master_sha256": sha(b"master bytes"), "result": "no_match", "at": "2026-12-18T04:00Z",
+            "evidence": [module_review("content_id_" + platform, "asset", "b" * 64, evidence=[dict(CLEAN_MUSIC_REF)])], **more}
 
 
 MODEL_MUSIC = {"ai_generated": True, "origin": "ai_generated", "ownership_claim": "owner_authorised_use",
@@ -159,17 +173,20 @@ class Title:
         self.write(CLEAN_SCRIPT_REF["path"], CLEAN_SCRIPT_BODY)
         self.write(CLEAN_REGION_REF["path"], CLEAN_REGION_BODY)
         self.write("rights/review.md", "review")
+        self.write(".media.json", json.dumps({"files": {"fixture.bin": {"sha256": "b" * 64, "bytes": 1}}}))   # CR8-05 attestation
+        for rel, body in _RECORDS.items():
+            self.write(rel, body)
         self.write("rights/gen.json", json.dumps(GENERATION))
         self.write("voice/test-take.wav", "synthetic narration take")
         self.clearance = {"schema": rg.CLEARANCE_SCHEMA,
                           "script": {"path": "script.md", "sha256": sha(b"The script.\n")}}
         for name in rg.CLEARANCE_DECISIONS:
-            self.clearance[name] = {"status": "PASS", "by": "an independent reader", "at": "2026-12-17T12:00Z",
+            self.clearance[name] = {"status": "PASS", "by": "role-reviewer", "at": "2026-12-17T12:00Z",
                                     "evidence": [self.review(name, "script", sha(SCRIPT_BYTES)), "rights/review.md"], "open": []}
         # originality and legal release may instead cite the older registered records, which say PASS for the exact script
-        self.clearance["originality"]["evidence"] = [dict(CLEAN_SCRIPT_REF), "rights/review.md"]
-        self.clearance["legal_release"]["evidence"] = [dict(CLEAN_REGION_REF), "rights/review.md"]
-        self.assets = {"schema": rg.ASSETS_SCHEMA, "title": "demo", "none_used": {"sound": "no effects in this film"},
+        self.clearance["originality"]["evidence"] = [self.review("originality", "script", sha(SCRIPT_BYTES), evidence=[dict(CLEAN_SCRIPT_REF)]), "rights/review.md"]
+        self.clearance["legal_release"]["evidence"] = [self.review("legal_release", "script", sha(SCRIPT_BYTES), evidence=[dict(CLEAN_REGION_REF)]), "rights/review.md"]
+        self.assets = {"schema": rg.ASSETS_SCHEMA, "title": "demo", "producer": "role-producer", "none_used": {"sound": "no effects in this film"},
                        "none_used_review": [self.review("none_used", "master", MASTER_SHA)], "assets": [
             self.asset("day-map", "data", attribution="Earth imagery rendered by Earnalism from NASA Blue Marble data."),
             self.asset("narrator", "voice", ai_generated=True, origin="ai_generated", ownership_claim="licensed_use",
@@ -184,7 +201,7 @@ class Title:
         self.narration = {"schema": rg.NARRATION_SCHEMA, "script": {"path": "script.md", "sha256": sha(b"The script.\n")},
                           "recognisers": ["whisper-small.en", "parakeet-tdt-0.6b-v2"], "differences_heard_by_both": 0,
                           "takes": [{"id": "p01", "path": "voice/test-take.wav", "sha256": sha(b"synthetic narration take")}],
-                          "hearing": {"status": "PASS", "kind": "listener", "by": "the owner", "at": "2026-12-17T12:00Z"}}
+                          "hearing": {"status": "PASS", "kind": "listener", "by": "role-reviewer", "at": "2026-12-17T12:00Z"}}
         self.narration["hearing"]["evidence"] = [self.review("narration_hearing", "narration", self.narration_sha())]
         self.save()
 
@@ -194,12 +211,12 @@ class Title:
     def review(self, item, kind, subject_sha, **over):
         """Write a generic review record (rules 7) under compliance/ and return its {path, sha256} reference."""
         body = json.dumps(review_record(item, kind, subject_sha, **over))
-        rel = f"compliance/rv-{item}-{subject_sha[:10]}.json"
+        rel = f"compliance/rv-{item}-{subject_sha[:10]}-{sha(body.encode())[:6]}.json"
         self.write(rel, body)
         return {"path": rel, "sha256": sha(body.encode())}
 
     def three_reviews(self, asset_sha, licence_sha):
-        return {n: {"status": "PASS", "by": "an independent reader", "at": "2026-12-17T12:00Z", "open": [],
+        return {n: {"status": "PASS", "by": "role-reviewer", "at": "2026-12-17T12:00Z", "open": [],
                     "evidence": [self.review(n, "asset", asset_sha), "rights/review.md"], "asset_sha256": asset_sha,
                     "licence_sha256": licence_sha} for n in REVIEW_NAMES}
 
@@ -425,12 +442,16 @@ class EvidenceContentTests(Base):
     def music(self):
         return self.gate(self.decide(write=False), "music.licence")
 
+    def wrapped(self, item, kind, sha_value, legacy, **over):
+        """CR8-02: a legacy record supports a PASS only nested inside a release-review record for the same item."""
+        return self.t.review(item, kind, sha_value, evidence=[legacy, dict(NOTE_REF)], **over)
+
     def originality(self, evidence):
         c = self.t.clearance["originality"]
         c["evidence"] = evidence
         self.t.save()
         reader = rg._Reader(self.t.root, self.t.repo)
-        reader.title_id, reader.now = "demo", datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
+        reader.title_id, reader.producer, reader.now = "demo", "role-producer", datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
         return rg._decision(reader, c, "originality", "rights/script-clearance.json",
                             {"decision": "originality", "script_sha256": sha(b"The script.\n"), "regions": ACTIVE,
                              })
@@ -443,23 +464,26 @@ class EvidenceContentTests(Base):
         self.assertEqual(self.gate(self.decide(write=False), "script.originality")["status"], "HOLD")
 
     def test_originality_pass_citing_a_record_that_says_pass_for_the_exact_script_still_passes(self):
-        ref = self.put("compliance/script.json", script_record(sha(b"The script.\n"), verdict="PASS", nested="PASS"))
-        self.assertEqual(self.originality([ref]), ("PASS", []))
+        h = sha(b"The script.\n")
+        ref = self.put("compliance/script.json", script_record(h, verdict="PASS", nested="PASS"))
+        self.assertEqual(self.originality([ref])[0], "HOLD")              # CR8-02: a legacy record alone names no reviewer
+        self.assertEqual(self.originality([self.wrapped("originality", "script", h, ref)]), ("PASS", []))
         wrong = self.put("compliance/script.json", script_record("f" * 64, verdict="PASS", nested="PASS"))
-        self.assertEqual(self.originality([wrong])[0], "HOLD")           # bound to another script
-        nested = script_record(sha(b"The script.\n"), verdict="PASS", nested="PASS")
+        self.assertEqual(self.originality([self.wrapped("originality", "script", h, wrong)])[0], "HOLD")   # bound to another script
+        nested = script_record(h, verdict="PASS", nested="PASS")
         nested["popular_treatments"]["decision"] = "HOLD_PENDING_CONTEXT"
-        self.assertEqual(self.originality([self.put("compliance/script.json", nested)])[0], "HOLD")
+        self.assertEqual(self.originality([self.wrapped("originality", "script", h, self.put("compliance/script.json", nested))])[0], "HOLD")
 
     # ---------------------------------------------------------------- CR6 (rules 6)
     def test_cr6_04_a_script_record_must_carry_the_cleared_scripts_hash_at_its_top_level(self):
         h = sha(b"The script.\n")
         for label, doc in (("no top-level hash", script_record(h, "PASS", "PASS", bound=False)),
                            ("another hash", dict(script_record(h, "PASS", "PASS"), script_sha256="f" * 64))):
-            status, opens = self.originality([self.put("compliance/script.json", doc)])
+            status, opens = self.originality([self.wrapped("originality", "script", h, self.put("compliance/script.json", doc))])
             self.assertEqual(status, "HOLD", label)
             self.assertTrue(any("script_sha256" in o for o in opens), (label, opens))
-        self.assertEqual(self.originality([self.put("compliance/script.json", script_record(h, "PASS", "PASS"))]), ("PASS", []))
+        good = self.put("compliance/script.json", script_record(h, "PASS", "PASS"))
+        self.assertEqual(self.originality([self.wrapped("originality", "script", h, good)]), ("PASS", []))
 
     def test_cr6_09_the_decision_document_lists_unchecked_evidence_also_on_pass(self):
         doc = self.decide(write=False)
@@ -467,7 +491,7 @@ class EvidenceContentTests(Base):
         self.assertIsInstance(doc["unchecked_evidence"], list)
         note = {"path": "rights/review.md", "sha256": sha(b"review")}
         c = self.t.clearance["originality"]
-        c["evidence"] = [dict(CLEAN_SCRIPT_REF), note]
+        c["evidence"] = [self.wrapped("originality", "script", sha(SCRIPT_BYTES), dict(CLEAN_SCRIPT_REF)), note]
         self.t.save()
         doc = self.decide(write=False)
         self.assertIn("rights/review.md", doc["unchecked_evidence"])
@@ -496,14 +520,14 @@ class EvidenceContentTests(Base):
         decision = self.t.clearance["originality"]
         decision["evidence"] = ["rights/review.md", "rights/note.json"]
         reader = rg._Reader(self.t.root, self.t.repo)
-        reader.title_id, reader.now = "demo", datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
+        reader.title_id, reader.producer, reader.now = "demo", "role-producer", datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
         status, opens = rg._decision(reader, decision, "originality", "x", {"decision": "originality", "script_sha256": sha(SCRIPT_BYTES)})
         self.assertEqual(status, "HOLD")                                        # rules 7: no registered record says PASS
         self.assertTrue(any("no registered, hash-bound review record" in o for o in opens), opens)
         self.assertEqual(sorted(reader.unchecked), ["rights/note.json", "rights/review.md"])
         decision["evidence"] = [self.t.review("originality", "script", sha(SCRIPT_BYTES)), "rights/review.md", "rights/note.json"]
         reader = rg._Reader(self.t.root, self.t.repo)
-        reader.title_id, reader.now = "demo", datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
+        reader.title_id, reader.producer, reader.now = "demo", "role-producer", datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
         self.assertEqual(rg._decision(reader, decision, "originality", "x", {"decision": "originality", "script_sha256": sha(SCRIPT_BYTES)}),
                          ("PASS", []))                                          # beside a registered PASS they are only context
         self.assertEqual(sorted(reader.unchecked), ["rights/note.json", "rights/review.md"])
@@ -535,10 +559,16 @@ class EvidenceContentTests(Base):
         self.assertEqual(gate["status"], "HOLD")
         self.assertTrue(any("monetisation" in o and "does not assess" in o for o in gate["open"]), gate["open"])
         ref = self.put("compliance/music.json", clean_music_record(monetisation={"youtube": "eligible_assessed", "instagram": "not_requested"}))
-        self.score(monetisation={"youtube": "eligible_assessed", "instagram": "not_requested", "evidence": [ref]})
+        yt = self.wrapped("monetisation_youtube", "asset", "b" * 64, ref)
+        ig = self.wrapped("monetisation_instagram", "asset", "b" * 64, ref)
+        self.score(monetisation={"youtube": "eligible_assessed", "instagram": "not_requested", "evidence": [yt]})
         self.assertEqual(self.music()["status"], "PASS")                                      # only youtube is claimed
-        self.score(monetisation={"youtube": "eligible_assessed", "instagram": "eligible_assessed", "evidence": [ref]})
-        self.assertEqual(self.music()["status"], "HOLD")
+        self.score(monetisation={"youtube": "eligible_assessed", "instagram": "eligible_assessed", "evidence": {"youtube": [yt], "instagram": [ig]}})
+        self.assertEqual(self.music()["status"], "HOLD")                                      # the record says not_requested for instagram
+        ref = self.put("compliance/music.json", clean_music_record(monetisation={"youtube": "eligible_assessed", "instagram": "eligible_assessed"}))
+        yt, ig = (self.wrapped("monetisation_" + p, "asset", "b" * 64, ref) for p in ("youtube", "instagram"))
+        self.score(monetisation={"youtube": "eligible_assessed", "instagram": "eligible_assessed", "evidence": {"youtube": [yt], "instagram": [ig]}})
+        self.assertEqual(self.music()["status"], "PASS")
 
     def test_probe_d2_checked_true_with_any_method_text_is_not_a_content_id_result(self):
         for method in ("Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",

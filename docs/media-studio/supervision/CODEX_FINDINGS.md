@@ -1719,3 +1719,16 @@ Raised by the workstream owner of WS-B2 in pull request 136 comment 7856090506, 
 | Evidence | Four known-answer tests added to `tests/test_budget.py`: nesting in the holding thread, another thread kept out of settle and reserve, release when the body raises, another process kept out. The ledger and budget set (`test_budget`, `test_budget_title_overrides`, `test_modal_ledger`, `test_narrbudget`, `test_fix_guard`) passes, 153 tests. The mirror copies are byte-identical. |
 | Exposure before the fix | No job in the ledger was reserved or settled by two threads of one process; the ledger's counted figures are unchanged. The fault mattered for the section S register, which settles from a second thread in its tests, and for any later threaded caller. |
 | Not claimed | The lock is advisory: a writer that does not go through `Ledger` is not stopped by it. That is unchanged and is why the ledger has one writer. |
+
+
+## Release gate rules 8: integrated for re-attack, interim control unchanged (2026-12-18T23:32Z)
+
+The gate worker's changes answering review 8 (CR8-01 to CR8-15) are in the integration tree and the mirror. Root's own runs: the three gate test files with the release integration, record, platform, social, promo and packaging sets, 362 passed with 372 subtests; the title's `release/tests`, 77 passed. The 18 new CR8 tests were run against the rules 7 gate code in a scratch copy and all fail there, so they are not vacuous; that is not proof that each fails for its own finding.
+
+What changed, as reported by the worker and not yet independently attacked: one registered item per decision label and no catch-all item; a legacy-schema record counts only nested in a release-review record; every cited file and the basis text are scanned, with hedging phrases; the record's reviewer must be the decision's `by` and its producer the title's declared producer, and an undeclared producer holds; a used row's hash must be attested by a file or a media manifest entry, and a row whose bytes are not held holds; an empty script holds; `decide` turns malformed input into HOLD; the clause route refuses a grant followed by restricting words; every string of a used row is scanned; `.jsonl` is never a registered record; date bounds; distinct platform upload identities; no evidence under `media/` or by hard link; type checks; wider character folding.
+
+Two departures from root's order, accepted pending the re-attack: a `content_id_not_applicable_*` record carries the master hash only, since a platform not used has no upload; the test fixtures generate each decision's record at evaluation time.
+
+Not done by the worker and still owed: the reviewer's own fuzz script replayed on the new code; open-item counts of the real title at rules 8. Both go to re-attack 9.
+
+Unchanged: the interim control. No release decision rests on the gate until re-attack 9 is filed and disposed of. The gate checks that records are complete, bound and consistent; it does not establish who wrote them, legal clearance, or a person's listening and viewing.
