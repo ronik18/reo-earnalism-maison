@@ -76,23 +76,23 @@ adaptations, titles and thumbnails (P1, made from the accepted master before rel
 for generative lanes; E1 durable runtime; F1 adapter and F2 analytics; H1, I1; the other five sections' pilot
 previews; Thakurda Version 2 (held, section 5).
 
-## 4b. Dashboard for both agents, 2026-12-18T05:38Z (asked for by the owner; replaces 4a where they differ)
+## 4b. Dashboard for both agents, 2026-12-18T06:07Z (asked for by the owner; replaces 4a where they differ)
 
 Sources: `CHECKPOINT.json`, `WORKSTREAMS.json`, `supervision/CODEX_FINDINGS.md`, pull requests 136 and 142, the Earth
-title's `decisions.jsonl`, the provider ledger, `CONTINUATION.md` (the durable checkpoint). Branch head `adc91ae8`.
+title's `decisions.jsonl`, the provider ledger, `CONTINUATION.md` (the durable checkpoint). Remote head `3e6633bf`; the skill commit `f9560246` is local and is pushed with the commit that carries this pass.
 Nothing below is an acceptance unless it says ACCEPTED, and a test count is never an acceptance of footage.
 
 | Workstream | Owner | Branch (head) | Now |
 |---|---|---|---|
-| WS-A1 Earth flagship | Claude | `claude/wonderful-bardeen-s9k90x` (`adc91ae8`) | limb plates round 10 judged BELOW on both, round 11 running (targeted proofs only); composite shots 29 and 31 rebuilt (`e0243258`), shot 18's final clip being built; diagram pass 2 done (`adc91ae8`), not reviewed; moving clips rendering (MV-1 frame 105 of 370, MV-2 and MV-3 queued) |
-| WS-A2 shared state, skill, mirror | Claude | same | gate rules version 2 and the music and AI-origin rights fields committed (`2f53f78d`), no independent review of them yet; music stems job built, not dispatched (blocked on six Colab attempts, the owner's computer is not answering); skill backlog running (prove-freeze must refuse an all-zero budget or open holds; standard attribute procedure check); contract v3 stays a draft |
+| WS-A1 Earth flagship | Claude | `claude/wonderful-bardeen-s9k90x` (`3e6633bf`) | limb round 11 reviewed (PL-7 all seven attributes comparable on a 960x540 proof, not closed; PL-8 BELOW), round 12 running; composite shots 29 and 31 rebuilt (`e0243258`), shot 18 rebuilt (`138e97a5`), review 4 of shots 18, 29, 31 running; diagram pass 2 clips reviewed (7 accepted as clips, 4 after fixes, 1 High), fix pass 3 running; moving clips rendering (MV-1 116 of 370 at about 05:56Z, MV-2 and MV-3 queued) |
+| WS-A2 shared state, skill, mirror | Claude | same | gate rules version 2 and the music and AI-origin rights fields committed (`2f53f78d`), no independent review of them yet; skill backlog finished locally (`f9560246`, not pushed): prove-freeze refuses an all-zero budget or open holds and an attribute row must keep the standard procedure (353 tests passed in five files; closes LR-02 on the skill's side; no independent review yet); music stems job built, not dispatched (blocked on six Colab attempts, the owner's computer has not answered since 04:52Z); contract v3 stays a draft |
 | WS-A3 release gate | Claude, then Codex | same | gate, its tests, `release-compliance.md` and the publishing boundary files passed to WS-F (Codex) at `2f53f78d` (commit `d2374021`); the mirror, `eav/cli.py` and the Earth rights records stay with the integration owner; Earth's read is HOLD, no FAIL |
 | WS-A4 acceptance of literary deliveries | Claude | same | Codex's hand-back `e4b4de7c` re-reviewed: ACCEPT AFTER CHANGES, records only; record corrections LR2-01 to LR2-05 owed by Codex |
 | WS-B1 The Selfish Giant | Codex | `codex/literary-v2-20261217` | hand-back re-reviewed (ACCEPT AFTER CHANGES, records only); contract draft unfrozen; no Version 2 media accepted |
 | WS-B2 Thakurda pilot scene | Codex | same | scene f01s008 HELD (shot 4 high defect); no media accepted |
 | WS-C reference fixes | Codex | integrated at 85a24186 | detector thresholds synthetic: VALIDATION PENDING |
 | WS-D release infrastructure | Codex | integrated at 223ec184 | offline only; nothing activated |
-| WS-E Earth support (second host) | Codex | `codex/earth-support-20261217` | admitted for whole stills; nine finished 4K stills to upload (entry expires 10:56Z), one 1920x1080 proof of the R04 close view owed; PL-7 and PL-8 held; only PL-01 received |
+| WS-E Earth support (second host) | Codex | `codex/earth-support-20261217` (`5868b9c2`; no new comment or push since 05:27Z) | admitted for whole stills; nine finished 4K stills to upload (entry expires 10:56Z), one 1920x1080 proof of the R04 close view owed; PL-7 and PL-8 held; only PL-01 received |
 | WS-F compliance contract and evidence | Codex | `codex/release-compliance-20261218` | records at `60181e06` independently reviewed: ACCEPT AFTER CHANGES, records only (2 P0, 9 P1, 9 P2, 5 P3; CRR-01 to CRR-25); owns the gate module and publishing boundary files since `d2374021`; implementation branch owed, then the principal re-attacks it |
 
 **ACCEPTED (independently verified, in the stated scope):**
@@ -111,14 +111,14 @@ Nothing below is an acceptance unless it says ACCEPTED, and a test count is neve
 
 | Item | State |
 |---|---|
-| Limb plates PL-7 (R02) and PL-8 (R03) | BELOW by named attributes at the film's framing, round 10 included: PL-7 five of seven attributes comparable, fails on the Sun's colour (disc and glare not dimmed and reddened along their own path); PL-8 proof four of five comparable, fails on twilight gradients (exposure and tone curve wash the 15 to 20 km layer to white). Round 11: targeted proofs only (Sun-path extinction; hue-keeping tone curve as a per-shot opt-in), at most two proof iterations per plate, no full render before a proof meets the reviewer's numbers; no threshold changed |
-| Composite shots 29 and 18 | shot 29 rebuilt (reading order, panel clear of the planet) and shot 31's label clears the limb (`e0243258`), not re-reviewed; shot 18's final clip is being built against the new cut-away; shot 53's clip unjudged (waits for MV-1 frame 358) |
-| Diagram shots (18) | fix pass 2 done (`adc91ae8`): shaded cut-away inset for shot 18, limb overlay parts, eleven clips at timing v5; not independently reviewed; open: shot 10 reads 'm/s0', one bright pixel on the limb in shot 51 frames 348 to 381, shot 60 not rebuilt for timing v5, V67, V93, V104, V82 not attempted |
+| Limb plates PL-7 (R02) and PL-8 (R03) | Round 11 independent attribute review: PL-7 proof at 960x540, all seven R02 attributes COMPARABLE (the reviewer withdrew round 10's High defect; the record reads as sound and passing); a proof only, the row is not closed until a 1080 plate is re-reviewed; open M1 (halo colour from the reddest quarter of the disc), M2 (Sun ignores the 9.6 km cloud shell), L1 to L3 low. PL-8 still BELOW: one brightness extremum per column where the reference has two to four (the limb model has no opaque cloud tops and is uniform along the limb). Round 12 running: PL-7 fixes and one 1080 render if every round 11 number holds; one cloud-top proof for PL-8, at most two proof renders at 960x540, redesign if it does not converge; no threshold changed |
+| Composite shots 29, 31 and 18 | shot 29 rebuilt (reading order, panel clear of the planet) and shot 31's label clears the limb (`e0243258`); shot 18 rebuilt with the cut-away inset to the right of the planet and the dial above (`138e97a5`, new rule `inset_planet_problems`, lane tests 166 passed); none re-reviewed yet, review 4 is running; shot 53's clip unjudged (waits for MV-1 frame 358) |
+| Diagram shots (18) | fix pass 2 clips independently reviewed: 7 accepted as clips (shots 11, 12, 14, 21, 33, 39, 51), 4 accept after fixes (10, 17, 35, 62), none rejected; 1 High (V105), 7 Medium, 17 Low; a clip verdict is not film acceptance; V105 ruling: frozen row R-B1 applies as written, shot 17's globe is drawn at the WGS 84 flattening, no factor label invented; the shot 18 inset proof sheet is stale and not evidence; fix pass 3 running (V105, V106, V64, V107, V108, V109, new inset proof sheet, lows); shot 60 not rebuilt for timing v5; V67, V93, V104, V82 not attempted |
 | PL-01 at 3840x2160 and the held R04 proof from the second host | received, NOT reviewed |
 | Contract v3 | draft (untracked on purpose, not frozen); its freeze waits for a passing limb result, amendment 7 and a short independent re-read, then the owner's quotes of amendment sections D, F and G item 1 |
 | Narration master v5, timing v5, captions v5, cue sheet v4 | built and machine-checked; no listen; captions need human review |
-| Moving clips | MV-1 105 of 370 frames at 05:34Z, none accepted as a clip |
-| Plan amendment 6 | DRAFT (revision 2 not adoptable as it stands); amendments 5 and 7 are drafts |
+| Moving clips | MV-1 116 of 370 frames at about 05:56Z, none accepted as a clip |
+| Plan amendment 6 | DRAFT (revision 2 not adoptable as it stands; review 4 is running); amendments 5 and 7 are drafts |
 | Codex's literary hand-back `e4b4de7c` | re-reviewed: ACCEPT AFTER CHANGES, records only; not accepted as media |
 
 **NOT STARTED:** R04 evidence (close-view shot file committed at `d1673e87`, framing matches; the longitude is being chosen
@@ -127,19 +127,19 @@ and not dispatched: six Colab attempts come first and the owner's computer, whic
 only after the sixth answer); the mix; the master; assembly; the whole-film review; any The Selfish Giant or Thakurda Version 2
 media accepted; the release decision.
 
-Technical tests are not media acceptance: the lanes' suites pass (for example Earth 384 passed with 17 skipped at round
-9, composite 155) and say only that the code does what it was written to do.
+Technical tests are not media acceptance: the lanes' suites pass (for example Earth 396 passed with 17 skipped at round
+11, composite 166) and say only that the code does what it was written to do.
 
 Readiness: Earth, not ready (pictures: 17 of 65 shots have clips, none accepted as a film; no music, mix or master);
 The Selfish Giant, not ready (hand-back not reviewed; contract not frozen); Thakurda, not ready (pilot scene held).
 
-P0 blockers, Earth: (1) R02, R03 below their references (round 10 BELOW; round 11 running), (2) R04 without evidence, (3) 48
+P0 blockers, Earth: (1) R02 not closed (PL-7 comparable on a proof, 1080 re-review owed) and R03 below its reference (PL-8 BELOW; round 12 running), (2) R04 without evidence, (3) 48
 shots without a finished clip and none accepted, (4) moving clips still rendering, (5) music not made (job built; waits on the
 six Colab attempts), (6) narration needs a person's listen, (7) release-gate rows on HOLD (music rights, editorial, originality,
 ownership and legal release of the script, the owner's label and voice-use confirmations, tool colour-data licence file), (8)
 compliance: records reviewed (ACCEPT AFTER CHANGES; ten of fifteen obligations map to gates that do not read them, CRR-01; routes
 around the gate open until Codex's implementation is pushed and re-attacked, CRR-02), and the gate rules version 2 not yet
-independently reviewed.
+independently reviewed (nor the prove-freeze refusals of `f9560246`).
 
 Spend counted in the shared ledger this month (counted amounts against caps, not balances; unchanged this stretch): Gemini
 US$1.21 of the US$10 hard limit (US$8 soft; US$2 kept for final-master reviews); managed GPU US$7.47 of US$15; Runway US$0 of
@@ -147,7 +147,7 @@ US$50. The title stands at 8,715 of 11,700 narration credits. The music job rese
 to US$2.97 by the code's worst-case rule. The session's own usage allowance is not observable from inside the session.
 
 ETA, measured where it can be and not a promise: 933 moving frames remain at 05:35Z. Measured under load: 215 s a frame on
-average since 02:30Z, 130 s over the last 40, 89 s over the last 20. Estimate for the three clips about 36 to 53 hours (MV-1 7
+average since 02:30Z, 130 s over the last 40, 89 s over the last 20 (MV-1 had 116 of 370 frames at about 05:56Z). Estimate for the three clips about 36 to 53 hours (MV-1 7
 to 10, MV-2 11 to 16, MV-3 19 to 28, taking 1440p as 1.8 times 1080p); about 50 s per 1080p frame and 90 s per 1440p frame
 when the machine is quiet. A candidate master is not realistic before 20 to 21 December, mainly because of render time, and
 also depends on the limb plates converging, the second host, the music and the owner's decisions. For The Selfish Giant and
@@ -159,7 +159,7 @@ open; S64 as undelivered), the S64 and S43 rows of `CONTINUATION.md` (corrected 
 duplicated work found.
 
 Owner decisions needed now: none that blocks the work in hand. One practical item: the owner's computer, which runs the Colab
-attempts, stopped answering at 04:52Z; the music job waits for it (it needs Claude open there, awake and online). Later, at the
+attempts, has not answered since 04:52Z; the music job waits for it (it needs Claude open there, awake and online). Later, at the
 candidate master: the listen, the YouTube label, the voice-use and sound confirmations, the freeze words for contract v3, the
 release decision. Rule: `OWNER_AMENDMENTS_20261218.md` is bound by hash and is never edited again; a later owner message goes
 into a new file.
