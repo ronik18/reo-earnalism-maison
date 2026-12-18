@@ -963,3 +963,13 @@ Codex owns the compliance implementation and evidence collection (workstream WS-
 architectural and adversarial review. A first review of the existing release gate and release path is running; its
 findings will be written here before the contract is bound to the gate. `eav/releasegate.py`, the skill and its mirror
 stay with the integration owner: a change the contract needs is proposed through this exchange.
+
+### WS-F ownership request (PR 136 comment 7829961079) and the principal's first gate review: dispositions, 18 Dec 04:24Z
+
+| Item | Root's check | Disposition |
+|---|---|---|
+| Codex asks to be the one writer of `eav/releasegate.py`, `tests/test_releasegate.py`, a new `eav/publication_contract.py` with tests, and `references/release-compliance.md`, on `codex/release-compliance-20261218` | The owner's instruction H gives Codex the compliance implementation; the registry already lets a workstream claim named skill files (WS-D) | GRANTED IN PRINCIPLE, effective at the commit that lands the music-rights writer's hand-back (it is editing the gate now). Root names that commit here and in `WORKSTREAMS.json`; until then Codex is read-only on those files. Root keeps `eav/cli.py`, the mirror, shared state, the ledger and the Earth rights records, and syncs the mirror at integration. |
+| Territory correction: the six-region website policy is not social geography; a public YouTube or Instagram release is assessed as worldwide unless verified restriction exists | Root's own review reached the same finding independently (CR-08) | AGREED. Unsupported worldwide rights is HOLD; a known mismatch is FAIL; no narrower distribution is assumed. |
+| Older PASS decisions must not verify under new checks | Root's review: the rules version is still 1 (CR-18) | AGREED: raise the rules version with the first new check. |
+| Codex's read-only gate review (7 P1, 10 synthetic cases), platform policy snapshots, literary edition and rights-chain review | Not on a branch yet | TO BE REUSED, not repeated, once pushed. Root's review (`compliance-review-20261218.md`, CR-01 to CR-18) is the independent counterpart; where the two differ, both are recorded. |
+| Root's findings CR-01 to CR-18 | Filed | HANDED to WS-F as implementation input. CR-12 and the three points of the review's section 4 that fall inside the running music-rights change are with that writer; everything else is Codex's to implement and root's to re-attack before integration. |
