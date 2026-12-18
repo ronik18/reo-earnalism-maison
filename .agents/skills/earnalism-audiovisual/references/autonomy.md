@@ -166,6 +166,11 @@ the cloud container. Root deletes nothing on the owner's computer.
 - Reclaim only what is provably redundant: a scratch file whose sha256 and size equal an object named in a committed
   `.media.json`, with a second readable copy, in a folder no running job reads. Dry run first; then record the list, the bytes
   reclaimed and the free space afterwards in the title's `decisions.jsonl` (kind `storage_reclaim`).
+- A local media-folder copy of a superseded build (its shot has a different accepted build; it is not accepted, not with a
+  reviewer and not read by a maker) may also be released, on three checks made in the same session: its sha256 equals the
+  folder's `.media.json`, `media-check` finds the folder's objects in the private store, and one object has been removed,
+  pulled back with `media-pull` and found equal. The `.media.json` stays, so the file can be restored by name. Accepted,
+  taken and under-review builds keep their local copies until the film is assembled.
 - Never by age or name alone, never recursively over a folder, and never: repositories or worktrees, credentials, models,
   source media, accepted or frozen assets, manifests, logs, checkpoints, a live job's files, or the last copy of anything.
   Rendered frames under a preservation ruling are moved by verified copy, not removed.
