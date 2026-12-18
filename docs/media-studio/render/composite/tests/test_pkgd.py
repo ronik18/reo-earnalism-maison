@@ -59,7 +59,7 @@ def test_the_shot_checks_clean(spec):
 
 def test_strings_on_screen_are_the_contracts_and_the_credit_is_the_basis_alone(spec):
     texts = {" ".join(e["lines"]) for e in V.text_elements(spec)} - {"What Would Happen If Earth Stopped Rotating?"}
-    assert texts - CARRIED | {spec["case_tag"]} == CONTRACT_STRINGS
+    assert texts - CARRIED - {"arrows: schematic"} | {spec["case_tag"]} == CONTRACT_STRINGS     # the sea arrows' own tag is declared, not a contract string
     assert {t for t in texts if t in CARRIED} == CARRIED
     lines = spec["unit"]["lines"]
     assert lines[:4] == ["rendered from", "satellite data,", "not a live view", "or a photograph"]
@@ -412,4 +412,84 @@ def test_shot_02_sets_the_credit_hyphen_plain_and_brings_the_cloud_leader_in_wit
     by = {e["id"]: e for e in spec["elements"]}
     assert by["airleader"]["cue"] == by["air"]["cue"] == "air"
     sea = by["seaschem"]
-    assert sea["lines"] == ["schematic"] and sea["cue"] == "sea" and sea.get("tag_label")
+    assert sea["lines"] == ["arrows: schematic"] and sea.get("tag_label")
+
+
+# ------------------------------------------------------------------ tidy pass: one-layer fade, the tag's arrival with the arrows
+def test_an_arrow_fades_as_one_layer_its_shaft_never_shows_through_its_head(spec):
+    """On a partial-alpha frame the head's pixels equal the shaft-free colour at that alpha: composing shaft and head opaque on a layer and applying
+    the alpha once leaves no darker or lighter overlap where the shaft meets the head."""
+    import numpy as np
+    from PIL import Image
+    e = next(q for q in spec["elements"] if q["id"] == "sea2")
+    cv = Image.new("RGBA", (2 * 1920, 2 * 1080), (0, 0, 0, 0))
+    i = 85
+    st = D.arrow_head_state(spec, e, i)
+    assert st is not None
+    with D.ctx(spec):
+        D.geo_arrow(cv, spec, e, i / 24, i)
+        a = np.asarray(cv)
+    alpha = a[..., 3]
+    assert 0 < alpha.max() < 250                                    # a partial-alpha frame
+    inside = alpha[alpha > 0.9 * alpha.max()]
+    # one layer: every fully covered pixel of the arrow has the same alpha (a double-drawn overlap would be higher)
+    assert inside.max() - inside.min() <= 2
+    # a layer helper that is given the shaft and head drawn twice must not exceed the single alpha either
+    lay = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
+    D.one_layer(lay, 0.5, lambda L_: (L_.paste((91, 184, 240, 255), (10, 10, 100, 100)), L_.paste((91, 184, 240, 255), (50, 50, 150, 150))))
+    al = np.asarray(lay)[..., 3]
+    assert al.max() == 128 and al[al > 0].min() == 128
+
+
+def test_the_dial_arc_and_its_head_are_one_layer():
+    try:
+        D.pl2()
+        s3 = D.load(3)
+    except Exception:
+        pytest.skip("no plate")
+    import numpy as np
+    from PIL import Image
+    e = next(q for q in s3["elements"] if q["type"] == "dial")
+    i = 56
+    cv = Image.new("RGBA", (2 * 1920, 2 * 1080), (0, 0, 0, 0))
+    with D.ctx(s3):
+        a0 = D.V.alpha_of(s3, e, i / 24)
+        assert 0.02 < a0 < 0.98
+        D.draw_dial(cv, s3, e, i / 24)
+    pts, _ = D.dial_arc(e)
+    # sample pixels on the arc's head and its shaft near the head: the arrow colour must have the same alpha on both
+    arr = np.asarray(cv)
+    cx, cy = e["c"]
+    tip = pts[-1]
+    head = arr[int(2 * tip[1]), int(2 * tip[0]), 3]
+    shaft = arr[int(2 * pts[-12][1]), int(2 * pts[-12][0]), 3]
+    ring_free = arr[int(2 * pts[-30][1]), int(2 * pts[-30][0]), 3]
+    assert abs(int(head) - int(shaft)) <= 3 or head == 0
+
+
+def test_the_sea_tag_and_its_leader_arrive_with_the_arrows_first_ink(spec):
+    e = next(q for q in spec["elements"] if q["id"] == "sea1")
+    first_ink = next(i for i in range(107) if D.arrow_head_state(spec, e, i))
+    assert first_ink == 84
+    tag = next(q for q in spec["elements"] if q["id"] == "seaschem")
+    lead = next(q for q in spec["elements"] if q["id"] == "seaschemleader")
+    with D.ctx(spec):
+        for q in (tag, lead):
+            al = [D.V.alpha_of(spec, q, i / 24) for i in range(107)]
+            first = next(i for i, v in enumerate(al) if v > 0.005)
+            assert first_ink - 1 <= first <= first_ink + 1, (q["id"], first)
+            assert al[first_ink - 3] < 0.005                       # not 0.25 s before the arrows
+            assert al[-1] > 0.99
+    # at least 24 px from the inset panel and from every other text box, on every frame
+    stake = next(q for q in spec["elements"] if q["id"] == "stake")
+    for i in (90, 100, 106):
+        for p in D.prims_of(spec, i):
+            if p["key"].startswith("seaschem") and p["alpha"] > 0.5:
+                b = D.P.text_box(p)
+                assert stake["box"][1] - b[3] >= 24
+                for q in D.prims_of(spec, i):
+                    if q["key"] != p["key"] and q["alpha"] > 0.5 and not q["key"].startswith("unit"):
+                        qb = D.P.text_box(q)
+                        gap = max(qb[1] - b[3], b[1] - qb[3], qb[0] - b[2], b[0] - qb[2])
+                        assert gap >= 24 or q["key"].startswith("schem"), (q["key"], gap)
+    assert max(D.v_rows_at(spec, i)["items"] for i in range(107)) <= 5

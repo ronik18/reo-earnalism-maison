@@ -121,6 +121,22 @@ def window_of(spec, i):
     return still_box(spec, i) if spec.get("kind") == "pkgd-still" else V.window_box(spec, i)
 
 
+def one_layer(cv, a, draw):
+    """Draw with `draw(layer)` at full opacity on a clear layer, then apply the alpha once as the layer's own: a half-transparent shape never shows
+    its own shaft through its head."""
+    layer = Image.new("RGBA", cv.size, (0, 0, 0, 0))
+    draw(layer)
+    bb = layer.getbbox()
+    if bb is None or a <= 0.003:
+        return
+    part = layer.crop(bb)
+    if a < 0.999:
+        al = part.getchannel("A").point(lambda v: int(round(v * a)))
+        part.putalpha(al)
+    cv.alpha_composite(part, dest=(bb[0], bb[1]))
+
+
+
 def geo_arrow(cv, spec, e, t, i):
     """moving.geo_arrow with a head that never turns: no head until the shaft is one head long, the head's direction is the chord of the last head-length of the shaft
     (the final direction), and the arrow's alpha ramps up over the next head length so that nothing pops."""
@@ -158,10 +174,12 @@ def geo_arrow(cv, spec, e, t, i):
     wing = hl * 0.62
     pa = (base[0] + wing * math.sin(ang), base[1] - wing * math.cos(ang))
     pb = (base[0] - wing * math.sin(ang), base[1] + wing * math.cos(ang))
-    if len(body) >= 2:
-        B.poly(cv, body, colour, a, w)
-    B.tile(cv, (min(tip[0], pa[0], pb[0]) - 2, min(tip[1], pa[1], pb[1]) - 2, max(tip[0], pa[0], pb[0]) + 2, max(tip[1], pa[1], pb[1]) + 2),
-           lambda d, q: d.polygon([q(tip), q(pa), q(pb)], fill=B.col(colour, a)))
+    def draw(lay):
+        if len(body) >= 2:
+            B.poly(lay, body, colour, 1.0, w)
+        B.tile(lay, (min(tip[0], pa[0], pb[0]) - 2, min(tip[1], pa[1], pb[1]) - 2, max(tip[0], pa[0], pb[0]) + 2, max(tip[1], pa[1], pb[1]) + 2),
+               lambda d, q: d.polygon([q(tip), q(pa), q(pb)], fill=B.col(colour, 1.0)))
+    one_layer(cv, a, draw)
 
 
 def arrow_head_state(spec, e, i):
@@ -203,6 +221,8 @@ def ctx(spec):
         def alpha(sp, e, t):
             if e.get("carry_frames"):
                 return 1.0 - P.ease(t * FPS / float(e["carry_frames"]))
+            if e.get("start_t") is not None:           # arrives at an explicit time (the arrows' first ink), not on a word's cue
+                return X.ease_in(t, float(e["start_t"])) * V.fade_out(sp, e.get("out"), t)
             return orig_alpha(sp, e, t)
         V.alpha_of = alpha
         V.geo_arrow = geo_arrow
@@ -398,10 +418,13 @@ def draw_dial(cv, spec, e, t):
     tip = (pts[-1][0] + tx * 6, pts[-1][1] + ty * 6)
     nx, ny = -ty, tx
     base = (tip[0] - tx * hl, tip[1] - ty * hl)
-    B.poly(cv, pts[:-1] + [base], K.SKY, a, 5)
     tri = [tip, (base[0] + nx * wing, base[1] + ny * wing), (base[0] - nx * wing, base[1] - ny * wing)]
-    B.tile(cv, (min(q[0] for q in tri), min(q[1] for q in tri), max(q[0] for q in tri), max(q[1] for q in tri)),
-           lambda d, q: d.polygon([q(u) for u in tri], fill=B.col(K.SKY, a)))
+
+    def draw(lay):
+        B.poly(lay, pts[:-1] + [base], K.SKY, 1.0, 5)
+        B.tile(lay, (min(q[0] for q in tri), min(q[1] for q in tri), max(q[0] for q in tri), max(q[1] for q in tri)),
+               lambda d, q: d.polygon([q(u) for u in tri], fill=B.col(K.SKY, 1.0)))
+    one_layer(cv, a, draw)
     ad = V.fade_in(spec, e["dots_cue"], t) * a
     if ad > 0.003:
         for ang, rf, rad in e["dots"]:

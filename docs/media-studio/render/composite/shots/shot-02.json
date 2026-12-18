@@ -250,36 +250,37 @@
   {
    "id": "seaschem",
    "type": "text",
-   "cue": "sea",
    "text_cue": false,
    "role": "inset",
    "lines": [
-    "schematic"
+    "arrows: schematic"
    ],
    "xy": [
-    300,
-    690
+    110,
+    680
    ],
    "colour": "#AEB8C6",
-   "tag_label": true
+   "tag_label": true,
+   "start_t": 3.6
   },
   {
    "id": "seaschemleader",
    "type": "leader",
-   "cue": "sea",
    "from": [
-    545,
-    676
+    540,
+    666
    ],
    "to_geo": {
     "lon": -30.0,
     "lat": -19.0
-   }
+   },
+   "start_t": 3.6
   }
  ],
  "notes": [
   "Maker's state, not accepted.",
-  "R02-03: the unit's lower block cannot be widened to cover the sea arrows (every split of 'cloud drift and arrows: time-lapse illustration, not a model' needs a fifth line below title-safe or a line wider than x 1824), so the new sea arrows carry a 'schematic' tag with a leader at 'sea'."
+  "R02-03: the unit's lower block cannot be widened to cover the sea arrows (every split of 'cloud drift and arrows: time-lapse illustration, not a model' needs a fifth line below title-safe or a line wider than x 1824), so the new sea arrows carry a 'schematic' tag with a leader at 'sea'.",
+  "The sea arrows' tag reads 'arrows: schematic' and arrives with the arrows' first ink (start_t 3.6 s, first ink at frame 84)."
  ],
  "plain_hyphen": true
 }

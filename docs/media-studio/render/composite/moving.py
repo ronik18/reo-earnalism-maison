@@ -49,7 +49,7 @@ ROOT = C.ROOT
 W, H, FPS = C.W, C.H, C.FPS
 S2 = 2
 CLEAR = 24
-SHOTS = (1, 37, 59, 61)
+SHOTS = (1, 37, 59, 61, 64)
 OUT_S = 0.2                         # a statement that leaves is gone before the next one begins to arrive
 MV1_DIR_ENV = "EAV_MV1_FRAMES"
 MV1_DIR_DEFAULT = "/tmp/claude-0/s/225564268549/scratchpad/moving/full/mv-1"
@@ -166,6 +166,12 @@ _MV3 = {"tars": {}, "man": {}}
 def _mv3_tar(n: int):
     lo = ((n - 1) // 54) * 54 + 1
     path = MV3_DIR / f"mv-3-frames-{lo:04d}-{lo + 53:04d}.tar"
+    if not path.exists():                    # batches 271-324 were received in two parts (0271-0313, 0314-0324): find the tar that holds n by its name
+        for cand in sorted(MV3_DIR.glob("mv-3-frames-*-*.tar")):
+            a, b = (int(v) for v in cand.stem.rsplit("-", 2)[1:])
+            if a <= n <= b:
+                path = cand
+                break
     if path not in _MV3["tars"]:
         if not path.exists():
             raise SourceError(f"{path.name} is missing")
@@ -219,11 +225,26 @@ def input_frame(spec, i: int):
     return _FRAME[key]
 
 
+PROOF_ENV = "MOVING_PROOF_FRAMES"
+
+
+def proof_limit(spec) -> int:
+    """The number of frames a PROOF covers: all of them unless MOVING_PROOF_FRAMES is set (a shot whose last input files have not arrived). Never set for a clip."""
+    nf = int(spec["frames"])
+    v = os.environ.get(PROOF_ENV)
+    return min(nf, int(v)) if v else nf
+
+
 def window_box(spec, i=0) -> tuple:
     sw, sh = spec["source"]["size"]
     w = spec["source"].get("window") or {"zoom": 1.0, "origin": [0, 0]}
     z = float(w["zoom"])
     x0, y0 = w["origin"]
+    if w.get("zoom_end") is not None:        # a moving window (shot 64's reverse push): the zoom runs from zoom to zoom_end over the shot's frames, eased, the box centred
+        n = max(int(spec.get("frames", 2)) - 1, 1)
+        p = 0.5 - 0.5 * math.cos(math.pi * min(max(i / n, 0.0), 1.0))
+        z = z + (float(w["zoom_end"]) - z) * p
+        x0, y0 = (sw - sw / z) / 2.0, (sh - sh / z) / 2.0
     return (float(x0), float(y0), x0 + sw / z, y0 + sh / z)
 
 
@@ -627,8 +648,10 @@ def frames_to_check(spec):
     mv = []
     for e in morph_elements(spec):
         mv += list(range(int(cue(spec, e["start"]) * FPS), min(nf, int(round(cue(spec, e["end"]) * FPS)) + 2)))
-    return sorted(set(mv + list(range(0, nf, max(1, nf // 24))) + [nf - 1] + [min(nf - 1, c) for c in cf] + [min(nf - 1, c + 6) for c in cf]
+    allf = sorted(set(mv + list(range(0, nf, max(1, nf // 24))) + [nf - 1] + [min(nf - 1, c) for c in cf] + [min(nf - 1, c + 6) for c in cf]
                       + [min(nf - 1, c + 12) for c in cf]))
+    pl = proof_limit(spec)
+    return allf if pl == nf else [i for i in allf if i < pl] + [pl - 1]
 
 
 def norm_words(s: str) -> list:
@@ -644,14 +667,17 @@ def spec_problems(spec: dict) -> list:
     sw, sh = src["size"]
     w = src.get("window") or {"zoom": 1.0, "origin": [0, 0]}
     bx0, by0, bx1, by1 = window_box(spec)
-    if bx0 < -1e-6 or by0 < -1e-6 or bx1 > sw + 1e-6 or by1 > sh + 1e-6:
-        out.append("the window leaves the source frame")
-    if float(w["zoom"]) < 1.0 - 1e-9 or float(w["zoom"]) > (CROP_MAX if src["clip"] == "MV-3" else 1.0 + 1e-9):
-        out.append(f"window zoom {w['zoom']} is outside 1.0 to {CROP_MAX:.2f} (MV-3) or 1.0 (MV-1: the render is used 1:1)")
-    if W / (bx1 - bx0) > 1.0 + 1e-9:
-        out.append("a rendered pixel would be enlarged")
+    for ib in ((0, nf - 1) if w.get("zoom_end") is not None else (0,)):
+        cx0, cy0, cx1, cy1 = window_box(spec, ib)
+        if cx0 < -1e-6 or cy0 < -1e-6 or cx1 > sw + 1e-6 or cy1 > sh + 1e-6:
+            out.append("the window leaves the source frame")
+        if W / (cx1 - cx0) > 1.0 + 1e-9:
+            out.append("a rendered pixel would be enlarged")
+    for zk in ("zoom", "zoom_end"):
+        if w.get(zk) is not None and (float(w[zk]) < 1.0 - 1e-9 or float(w[zk]) > (CROP_MAX if src["clip"] == "MV-3" else 1.0 + 1e-9)):
+            out.append(f"window {zk} {w[zk]} is outside 1.0 to {CROP_MAX:.2f} (MV-3) or 1.0 (MV-1: the render is used 1:1)")
     try:
-        for i in (0, nf - 1):
+        for i in (0, proof_limit(spec) - 1):
             input_frame(spec, i)
     except (SourceError, KeyError, OSError) as ex:
         return out + [f"input frame: {ex}"]
@@ -736,18 +762,30 @@ def timing_problems(spec: dict) -> list:
     for c in spec["cues"]:
         if c.get("word_t") is not None and c["t"] > c["word_t"] + RU.FRAME_TOL:
             out.append(f"cue {c['action']} is later than its word")
+    lim = max(RU.MAX_LINES, int(spec.get("r7_declared_rows") or 0))     # a declared exception awaiting root's ruling (shot 64): reported by declared_exceptions, never silent
     for i in range(int(spec["frames"])):
         r = RU.row_report(text_prims(spec, i / FPS))
-        if r["items"] > RU.MAX_LINES:
+        if r["items"] > lim:
             out.append(f"frame {i}: {r['items']} text items (at most {RU.MAX_LINES}; {r['baselines_plain']} plain baselines, {r['words']} words)")
             break
     return out
 
 
 @plain_hyphen_for
+def declared_exceptions(spec: dict) -> list:
+    """Frames where the text rows pass the R7 limit under the spec's r7_declared_rows (empty for every accepted clip): (first frame, last frame, rows, limit)."""
+    if not spec.get("r7_declared_rows"):
+        return []
+    over = [(i, RU.row_report(text_prims(spec, i / FPS))["items"]) for i in range(int(spec["frames"]))]
+    over = [(i, k) for i, k in over if k > RU.MAX_LINES]
+    return [{"rule": "R7 text rows", "limit": RU.MAX_LINES, "declared": int(spec["r7_declared_rows"]), "max_rows": max(k for _, k in over),
+             "first_frame": over[0][0], "last_frame": over[-1][0], "status": "awaiting root's ruling"}] if over else []
+
+
+@plain_hyphen_for
 def text_distances(spec: dict, frames=None) -> dict:
     nf = int(spec["frames"])
-    frames = frames if frames is not None else range(nf)
+    frames = frames if frames is not None else range(proof_limit(spec))
     worst = {}
 
     def note(k, d, i):
@@ -775,6 +813,7 @@ def shape_distances(spec: dict, frames=None, floor: int = None) -> dict:
     """The drawn ground shapes (markers, arrows, leader ends): the nearest approach of their sampled points to the visible edge."""
     nf = int(spec["frames"])
     frames = frames if frames is not None else sorted(set(range(0, nf, max(1, nf // 12))) | {nf - 1})
+    frames = [i for i in frames if i < proof_limit(spec)] or [proof_limit(spec) - 1]
     res = {}
     for i in frames:
         t = i / FPS
@@ -858,7 +897,7 @@ def placement_problems(spec: dict, frames=None) -> list:
 
 
 def continuity_problems(spec: dict) -> list:
-    nums = [input_file(spec, i) for i in range(int(spec["frames"]))]
+    nums = [input_file(spec, i) for i in range(proof_limit(spec))]
     return [] if nums == list(range(nums[0], nums[0] + len(nums))) else ["input files are not consecutive (a frame is repeated or dropped)"]
 
 
@@ -873,7 +912,7 @@ def check(spec: dict, frames=None) -> list:
 @plain_hyphen_for
 def integrity(spec: dict, frames=None) -> dict:
     bad, mx, n = 0, 0, 0
-    for i in (frames if frames is not None else range(int(spec["frames"]))):
+    for i in (frames if frames is not None else range(proof_limit(spec))):
         fr, a, ph = render_frame(spec, i, True)
         free = a <= 0.0
         d = np.abs(fr.astype(np.int16) - ph.astype(np.int16)).max(axis=2)
@@ -895,8 +934,10 @@ def build(spec: dict, out_dir: Path) -> dict:
     t0 = time.time()
     records = []
 
+    npf = proof_limit(spec)            # a proof covers fewer frames than the shot (inputs not yet received); a clip is always all of them
+
     def frames():
-        for i in range(nf):
+        for i in range(npf):
             fr, a, ph = render_frame(spec, i, True)
             free = a <= 0.0
             bad = L.pre_encode_black_problems(fr, ~free)
@@ -912,23 +953,24 @@ def build(spec: dict, out_dir: Path) -> dict:
                             "window": [round(v, 3) for v in window_box(spec, i)], "free_pixels": int(free.sum()),
                             "differing_pixels": int(((d > 0) & free).sum())})
             yield fr
-    C.encode_frames(frames(), nf, path, L.ENCODER)
+    C.encode_frames(frames(), npf, path, L.ENCODER)
     tag = C.tag_colr_range(path)
     numbers = [r["input_number"] for r in records]
     sfile = ROOT / spec["source"]["shot_file"]
     wb = window_box(spec)
-    m = {"shot": n, "clip": str(path), "clip_sha256": C.sha256(path), "frames": nf, "fps": FPS, "size": [W, H],
+    m = {"shot": n, "clip": str(path), "clip_sha256": C.sha256(path), "frames": npf, "fps": FPS, "size": [W, H],
          "wall_seconds": round(time.time() - t0, 1),
          "source": {"clip": spec["source"]["clip"], "size": spec["source"]["size"], "window": spec["source"].get("window") or {"zoom": 1.0, "origin": [0, 0]},
                     "window_box_source_px": [round(v, 3) for v in wb], "resampling": "none (1:1)" if is_identity(spec) else "Lanczos (PIL), one pass, window box",
                     "scale_source_to_delivery": round(W / (wb[2] - wb[0]), 5),
                     "render_shot_file": {"path": str(sfile.relative_to(ROOT)), "sha256": C.sha256(sfile)},
                     "admission": spec["source"].get("admission"), "first_input": numbers[0], "last_input": numbers[-1],
-                    "input_numbers_consecutive": numbers == list(range(numbers[0], numbers[0] + nf)), "inputs_distinct": len(set(numbers)) == nf,
+                    "input_numbers_consecutive": numbers == list(range(numbers[0], numbers[0] + npf)), "inputs_distinct": len(set(numbers)) == npf,
                     "input_frame_sha256_in": "the frame-records file (one input per output frame)"},
          "spec": {"path": str(spec_path(n).relative_to(ROOT)), "sha256": C.sha256(spec_path(n))},
          "timing": {"path": str(Path(C.TIMING).relative_to(ROOT)), "sha256": C.sha256(C.TIMING)},
          "cues": [{"action": c["action"], "t": c["t"], "word_t": c.get("word_t")} for c in spec["cues"]],
+         **({"declared_exceptions": declared_exceptions(spec)} if spec.get("r7_declared_rows") else {}),
          "forced_moves": spec.get("forced_moves", []), "retime_log": spec.get("retime_log", []),
          "credit_lines": spec["unit"]["lines"], "required_lines": spec["required_lines"],
          "time_lapse": {"label_on_screen": bool(spec.get("time_lapse_label")), "seconds_per_turn_in_clip": spin_seconds_per_turn(spec),
@@ -938,6 +980,8 @@ def build(spec: dict, out_dir: Path) -> dict:
                       "text_worst_distance_px_floor_6": text_distances(spec),
                       "shapes_nearest_px": {f"floor_{f}": shape_distances(spec, None, f) for f in (6, 10, 20)}},
          "code": C.code_revision(), "code_files_read_by_the_build": L.modules_read()}
+    if npf != nf:
+        m["PROOF_NOT_A_CLIP"] = {"frames_in_proof": npf, "frames_in_shot": nf, "reason": "the last input files of the shot had not been received; this file is a proof and is never an input to the assembly"}
     m["frame_records"] = {"count": len(records), "all_equal_away_from_overlays": all(r["differing_pixels"] == 0 for r in records),
                           "differing_pixels_total": sum(r["differing_pixels"] for r in records), "rows": rows(spec), "densest_frame": densest(spec)}
     (out_dir / f"shot-{n:02d}.frame-records.json").write_text(json.dumps(records, indent=1) + "\n", encoding="utf-8")
@@ -961,6 +1005,8 @@ def main(argv=None) -> int:
         errs = check(spec)
         for e in errs:
             print("moving check:", e)
+        for e in declared_exceptions(spec):
+            print("moving check: DECLARED (needs ruling):", json.dumps(e))
         print(f"shot {a.shot}: {'FAILED' if errs else 'ok'}")
         return 1 if errs else 0
     if a.report:

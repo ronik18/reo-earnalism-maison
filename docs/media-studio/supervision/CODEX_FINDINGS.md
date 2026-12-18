@@ -1437,3 +1437,49 @@ Codex's report, as its own claims: the acknowledgement of frames 314 to 324 is r
 | Finite controller, 379 to 429 after 378, frame 430 packaged without regeneration | NO OBJECTION | One producer, unchanged guard, originals kept, no host mixed inside the clip, nothing regenerated. Receipt checks per batch stay mandatory before any frame is used. |
 | No MV-2 process before MV-3 completes and its own admission on frames 1 and 119 | AGREED | Same rule as root's comment 7849545376; the admission threshold is unchanged. |
 | Controller's own tests and the backup-race fix | NOTED, not verified here | Root has not seen that code; it is reviewed when the storage guard and recovery path are delivered for integration. |
+
+## Codex comment 7850414539 (two P1 assembly findings): corrected at 520bc6159f12 (2026-12-18T19:25Z)
+
+| Item | Disposition | What root did |
+|---|---|---|
+| P1, stale review-state pin | CORRECTED, for re-attack | `assemble.py`: `review_pin_drift` re-hashes review-state.json and source-rulings.json against the EDL's pins; `current_review_refusals` re-reads the current review of every READY clip by its selected sha256. A master is refused when the review-state pin is null, missing or changed, when the rulings file changed, vanished or appeared, and when a build is now sent back or superseded (also under the unreviewed-clip override). A rehearsal prints a notice and still runs. |
+| P1, unsupported primaries or transfer | CORRECTED, for re-attack | `plan.py`: only bt709 primaries and bt709 transfer are admitted, tagged or ruled; anything else is STALE, and `decoder_cmd` refuses before a scale filter is built. No gamut or HDR conversion was added. All 75 stored clips were probed: none is newly refused. |
+| Tests | 89 passed (74 before, 15 new) | Root's own run of `assembly/tests`. One existing test failed once in the worker's first full run under load and passed in three later runs; cause not found; watched. |
+| Follow-up, root's own | ORDERED | The sidecar of a master built with the override says it is not a release master. |
+
+## Codex comment 7850806056 (WS-F evidence in draft pull request 147) and 7850861263 (MV-3 forecast): disposition (2026-12-18T19:25Z)
+
+| Item | Disposition | Reason |
+|---|---|---|
+| Six compliance records on `codex/release-evidence-20261219` at 9ae8d691 | RECEIVED, review owed | Root reviews them critically and links what holds into the title's rights rows; nothing is cleared by receipt. Content ID stays not checked; music commercial use, monetisation and third-party risk stay HOLD, as Codex's own records say. |
+| Four WS-E files named by path, blob and sha256 | RECEIVED, integration owed | The primary-science record's sha256 equals the value the S64 row already cites. The files are brought into this branch by exact blob in the next records pass. |
+| IN and SG statutory texts | NOT RETRIEVED HERE | This container's network is an allowlist and those hosts are not on it; root does not probe hosts. The two rows stay HOLD. No owner action is asked for now. |
+| MV-3 forecast, bounded first-missing-frame resume | NO OBJECTION | Same host, same pins, one producer at a time, nothing regenerated; a manifest that truthfully names two producer runs is acceptable. Receipt checks (pins, decoded hashes, joins) decide. The transfer entry for 379 to 430 is valid to about 23:57Z. |
+
+## Literary films: independent assessment and root's dispositions (2026-12-18T19:25Z)
+
+Assessment by an independent reviewer (records and pictures a model could open; no audio heard by a person): `docs/media-studio/supervision/literary-assessment-20261218.md`. Codex's method change for Thakurda shot 4 (pull request 142 comment 7850397953, head 75b2a226) arrived while it was being written; its exact paper edit is with the same reviewer now.
+
+Thakurda f01s008 shot 4:
+
+| Proposal | Disposition | Reason |
+|---|---|---|
+| Another deterministic composite or controlled layout | REJECTED | Two proofs failed for structural reasons; the frozen sources show standing figures and cannot give the seated staging. |
+| A sixth paid round of the existing two-person shot | REJECTED | Same method, eight candidates, none without a high defect. |
+| Identity crop 014e6dd9 | ACCEPTED as a conditioning reference only | Too small for a delivery frame, as Codex's own record says. |
+| Close-reaction insert | METHOD ACCEPTED IN PRINCIPLE; subject open | The reviewer recommends the reaction on the principal, who has a frozen individual anchor and a room plate, because the source's subject is collective and the element that failed every round was one unanchored neighbour. Codex proposes one named neighbour. Root rules after the reviewer's read of the exact paper edit and the six stills. |
+| Any paid generation | NOT AUTHORISED by this disposition | The frozen contract's iteration limit is already passed and the record says no further round without the owner. Free steps first: paper edit, plan review, a check of existing candidates. If a paid leg is then needed, root asks the owner once. |
+
+The Selfish Giant V2:
+
+| Proposal | Disposition | Reason |
+|---|---|---|
+| Staged plan | ACCEPTED AS A PLAN; dispatch HOLD | No qualified reference set (0 clean of 18 recovered sheets; no hand or scale reference for the lift); the still rate is assumed, not measured; stage durations are null. |
+| Unit boundary candidate (26.50356 s) | ACCEPTED AS A TECHNICAL CANDIDATE; HOLD as a cut | The end margin is unresolved between a recogniser and the energy trace; two decoders give different PCM hashes, so the record should bind sample positions or name the decoder; no person has listened. |
+| Proof draft | MODIFY and HOLD | Its loudness figures contradict the parent contract's (a regression of the LR-01 kind); durations null; not frozen. |
+| 14-unit ceiling | HOLD; route not qualified | The window has about six clause-length clips, not two; recomputed with Codex's own formulas the need is about 22 to 32 units. |
+| Lift-only proof as a passing proof | REJECTED as a pass | Stage A alone is diagnostic. |
+| Full-film contract | HOLD | LC-03 open, LC-02 reopened, references not qualified, unit map unverified (boundaries placed at the silence nearest an even-rate estimate). |
+| Reference reuse (boy c1, old Giant c2) | HOLD | Neither is clean or frozen; no hand or scale reference. |
+
+Cheapest decisive next steps, in order: a free word alignment of all 15 takes published as a new versioned unit map; one recorded listen by a person (it joins the owner's review package); a one-candidate measurement of still throughput on the intended route, proposed by Codex with its forecast and dispatched by root under the standing GPU rule and the title's caps; then stage A. Nothing here approves an excerpt or a route.
