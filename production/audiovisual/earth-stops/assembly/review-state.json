@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T19:01:17Z",
+ "as_of_utc": "2026-12-18T19:04:11Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -708,14 +708,21 @@
    }
   },
   "2": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/review-packageD-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "b759d60fd5bd83da1e60f8683782457602213e78afbb0c44eac56ca5f77e62fe"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/packageD-review-02-r2-20261218.md",
    "builds": {
     "c80f6150f8d00b4597a777ec9a61a709c3d82eccecfac23c57207362759d3b29": {
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/review-packageD-20261218.md",
      "note": "package D review: FIX NEEDED, one Medium (R02-01: the three sea arrows enter head first and swing round on the word 'sea'). The rebuild waits for the rebuilt shot 01, whose carried overlays it continues; root's fix order is in decisions.jsonl."
+    },
+    "b759d60fd5bd83da1e60f8683782457602213e78afbb0c44eac56ca5f77e62fe": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageD-review-02-r2-20261218.md",
+     "note": "rebuild against the final shot 01: ACCEPT AS A CLIP. R02-01, R02-02, R02-04 closed; R02-03 met by a 'schematic' tag on the sea arrows; R02-05 stands as ruled. Lows: R02-r2-01 (the tag stacks above the inset's own 'schematic'), R02-r2-02 (tag leader up 0.25 s before the arrows), R02-r2-03 (shaft visible through the half-transparent head on one frame). es01 rows for shot 02 met."
     }
    }
   },
