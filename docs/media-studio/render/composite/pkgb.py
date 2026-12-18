@@ -539,7 +539,7 @@ CAP_HATCH_PITCH_PX = 15.0      # delivery pixels along the row; the shared eleme
 CAP_HATCH_WIDTH_PX = 5.0
 
 
-def cap_hatch(diameter_ss: int, a: float) -> Image.Image:
+def cap_hatch(diameter_ss: int, a: float, colour=None, style: str = "hatch") -> Image.Image:
     """A finer hatch over the two polar caps of the plain side view (tilt 0), drawn here and not in the shared element, whose caps at this
     view are slivers only 0.0825 of the radius tall: the shared element's hatch pitch lets one stroke show, this lets about ten. The caps are the
     masks of limbparts.globe_regions (the same regions the element shades), never widened; strokes run at 45 degrees (x + y modulo the pitch)."""
@@ -549,14 +549,14 @@ def cap_hatch(diameter_ss: int, a: float) -> Image.Image:
     yy, xx = np.mgrid[0:h, 0:w]
     pitch = CAP_HATCH_PITCH_PX * S2
     stroke = ((xx + yy) % pitch) < CAP_HATCH_WIDTH_PX * S2 * 1.414
-    al = (m & stroke).astype(np.float32)
+    al = (m & (stroke if style == "hatch" else True)).astype(np.float32)      # style 'solid' (round 6): the caps filled, no hatch
     out = np.zeros((h, w, 4), np.uint8)
-    out[..., :3] = P.hexrgb(K.INK)
+    out[..., :3] = P.hexrgb(colour or K.INK)
     out[..., 3] = (al * 255 * a).astype(np.uint8)
     return Image.fromarray(out, "RGBA")
 
 
-def hatch_swatch(w: int, h: int, a: float, fill) -> Image.Image:
+def hatch_swatch(w: int, h: int, a: float, fill, colour=None, style: str = "hatch") -> Image.Image:
     """The legend key of the polar-cap statement (round 5): a w x h swatch in the caps' own hatch (same pitch, stroke width, ink and 45 degree
     direction as cap_hatch) on the globe's own shade, with the globe outline's colour as its outline."""
     W_, H_ = w * S2, h * S2
@@ -566,7 +566,7 @@ def hatch_swatch(w: int, h: int, a: float, fill) -> Image.Image:
     out = np.zeros((H_, W_, 4), np.uint8)
     out[..., :3] = fill
     out[..., 3] = 255
-    out[stroke, :3] = P.hexrgb(K.INK)
+    out[(stroke if style == "hatch" else np.ones_like(stroke)), :3] = P.hexrgb(colour or K.INK)
     im = Image.fromarray(out, "RGBA")
     ImageDraw.Draw(im).rectangle([0, 0, W_ - 1, H_ - 1], outline=P.hexrgb(K.LINE) + (255,), width=3 * S2)
     im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
@@ -583,7 +583,7 @@ def draw_latinset(cv, e, a, spec=None, t=0.0):
     tl = Image.fromarray(LP.lat_globe(int(g["diameter"]) * S2, a, float(g["tilt_deg"])), "RGBA")
     cv.alpha_composite(tl, dest=(int(g["xy"][0] * S2), int(g["xy"][1] * S2)))
     if abs(float(g["tilt_deg"])) < 1e-9:
-        cv.alpha_composite(cap_hatch(int(g["diameter"]) * S2, a), dest=(int(g["xy"][0] * S2), int(g["xy"][1] * S2)))
+        cv.alpha_composite(cap_hatch(int(g["diameter"]) * S2, a, e.get("cap_colour"), e.get("cap_style", "hatch")), dest=(int(g["xy"][0] * S2), int(g["xy"][1] * S2)))
     for lb in e.get("labels", []):
         sw = lb.get("swatch")
         if sw:
@@ -591,7 +591,7 @@ def draw_latinset(cv, e, a, spec=None, t=0.0):
             base = LP.lat_globe(int(g_["diameter"]) * S2, 1.0, float(g_["tilt_deg"]))
             fill = tuple(int(v) for v in base[int(g_["diameter"] * S2 * 0.2), int(g_["diameter"] * S2 * 0.5), :3])
             sa = a * (fade(spec, e["stage"][lb["s"]]["cue"], t) if spec is not None and "cue" in (e.get("stage", {}).get(lb["s"]) or {}) else 1.0)
-            cv.alpha_composite(hatch_swatch(int(sw["w"]), int(sw["h"]), sa, fill), dest=(int(sw["x"] * S2), int((lb["xy"][1] - sw["h"]) * S2)))
+            cv.alpha_composite(hatch_swatch(int(sw["w"]), int(sw["h"]), sa, fill, e.get("cap_colour"), e.get("cap_style", "hatch")), dest=(int(sw["x"] * S2), int((lb["xy"][1] - sw["h"]) * S2)))
     for ld in e.get("leaders", []):
         la = a * (inset_level(spec, e, ld.get("s"), t) if spec is not None else 1.0)
         if la <= 0.003:

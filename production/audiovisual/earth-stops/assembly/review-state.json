@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T22:21:02Z",
+ "as_of_utc": "2026-12-18T22:26:38Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -279,6 +279,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r5-20261218.md",
      "note": "round 5 (legend key in place of the routed leader), independent review: SEND BACK for one Medium (R26-r5-01). At 1920 wide the key works: both caps carry one hatch, the swatch before the statement reads as its key, the round 4 inner-frame reading is closed and the stepped statement at the credit lines' colour closes the hierarchy Low. At 390 wide the caps are ticks about 2 px tall, their hatch is below resolution and their colour is the equator dashes' near-white, so the north cap cannot be matched to the swatch on a phone. Everything else unchanged and passing: the 26 to 27 cut is pixel-identical, rows never above five, clearances at least 28 px, four credit lines on every frame. Root's order is in decisions.jsonl."
+    },
+    "a6abef7bcbfb8b5fdd41f198a71cc26c2abe0b8d550a3cc6b4e1ef030b252812": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageB-rev6/.media.json",
+     "note": "round 6 build (caps and key in one shared colour, solid fill), maker's state, stored and with the independent reviewer; not accepted."
     }
    }
   },
@@ -311,6 +316,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageB-review-r5-20261218.md",
      "note": "round 5 (legend key in place of the routed leader), independent review: SEND BACK for one Medium (R27-r5-01). At 1920 wide the key works: both caps carry one hatch, the swatch before the statement reads as its key, the round 4 inner-frame reading is closed and the stepped statement at the credit lines' colour closes the hierarchy Low. At 390 wide the caps are ticks about 2 px tall, their hatch is below resolution and their colour is the equator dashes' near-white, so the north cap cannot be matched to the swatch on a phone. Everything else unchanged and passing: the 26 to 27 cut is pixel-identical, rows never above five, clearances at least 28 px, four credit lines on every frame. Root's order is in decisions.jsonl."
+    },
+    "c994938092fad829af0c5e662cc8783755cf862f35c6fe36502aeed27ec287ee": {
+     "disposition": "WITH_REVIEWER",
+     "evidence": "production/audiovisual/earth-stops/media/composite-packageB-rev6/.media.json",
+     "note": "round 6 build (caps and key in one shared colour, solid fill), maker's state, stored and with the independent reviewer; not accepted."
     }
    }
   },

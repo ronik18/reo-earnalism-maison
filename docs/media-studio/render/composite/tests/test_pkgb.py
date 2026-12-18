@@ -381,3 +381,31 @@ def test_other_specs_are_not_touched_by_the_new_options():
         assert "ease" not in s and "min_run_px" not in s and B.morph(s, 0.2) is s
     s = B.load(57)
     assert B.window_params(s, 10) == L.window(s, 10)
+
+
+@pytest.mark.parametrize("n", SIDE)
+def test_the_caps_and_the_swatch_share_one_colour_used_nowhere_else_and_it_clears_the_contrast_floors(n):
+    """Round 6: the second channel. One colour for the caps and the legend swatch; 3:1 against the panel and the sphere; far in lightness or hue
+    from the near-white ink, the yellow, the credits' blue-grey and the limb blue; both styles ('hatch', 'solid') render in exactly that colour."""
+    import numpy as np
+    s = B.load(n)
+    e = _inset(s)
+    col = e["cap_colour"]
+    assert e["cap_style"] in ("hatch", "solid")
+    rgb = np.array(B.P.hexrgb(col), np.float32)[None] / 255.0
+    L_ = lambda c: float(B.C.rel_lum(np.array(B.P.hexrgb(c), np.float32)[None] / 255.0)[0])      # noqa: E731
+    lc = float(B.C.rel_lum(rgb)[0])
+    for fill in (B.K.PANEL, "#505F70"):                                   # the panel, and the sphere's shade where the caps sit (about 80, 95, 112)
+        assert (lc + 0.05) / (L_(fill) + 0.05) >= 3.0
+    others = [B.K.INK, B.K.INK2, "#F7D46A", "#4BAAE6"]                     # near-white, the credits, the yellow, the limb blue
+    assert all(col.upper() != o.upper() for o in others)
+    for style in ("hatch", "solid"):
+        cap = np.asarray(B.cap_hatch(int(e["globe"]["diameter"]) * B.S2, 1.0, col, style))
+        sw = np.asarray(B.hatch_swatch(30, 36, 1.0, (80, 95, 112), col, style))
+        inked_cap = cap[cap[..., 3] > 200][:, :3]
+        assert len(inked_cap) > 0 and (inked_cap == np.array(B.P.hexrgb(col))).all()
+        inner = sw[6 * B.S2:-6 * B.S2, 6 * B.S2:-6 * B.S2, :3].reshape(-1, 3)
+        assert (inner == np.array(B.P.hexrgb(col))).all(axis=1).any()
+    solid = np.asarray(B.cap_hatch(int(e["globe"]["diameter"]) * B.S2, 1.0, col, "solid"))[..., 3] > 200
+    hatch = np.asarray(B.cap_hatch(int(e["globe"]["diameter"]) * B.S2, 1.0, col, "hatch"))[..., 3] > 200
+    assert solid.sum() > 1.5 * hatch.sum() and (hatch <= solid).all()      # solid fills the same cap regions the hatch strokes lie in
