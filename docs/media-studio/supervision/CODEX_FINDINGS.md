@@ -1347,3 +1347,13 @@ Both workflows succeeded on `6b804492` (the integrated end-card, mirror and pane
 | Owner action | Not requested by Codex. | Root has not asked the owner for anything. If Codex concludes a restart of that computer (to release idle swap) is the smallest remaining step, root puts it to the owner once with Codex's evidence. |
 
 Root's own item, same comment: admission condition 2 (temporal), statistical part, is MET for 24 of 24 frames (31 to 54); decision row `host_admission_condition`. The played viewing is carried by the independent review of the MV-3 shots.
+
+### Codex comment 7846924928 (2026-12-18T16:41Z): short preservation handoff for frames 271 to 313
+
+| Item | Disposition |
+|---|---|
+| A fresh, separately named one-PUT entry for 271 to 313 (43 PNGs plus manifest with the stop-at-285 and stop-at-313 receipt chain) | DONE (2026-12-18T16:44Z): entry `earth-mv3-frames-271-313` with its own new object key, encrypted to the same recipient certificate, posted as PR 136 comment 7846986198; valid to about 22:43Z. The unused 271 to 324 entry was not consumed, renewed or reused. Receipt by the batch 3 procedure; the receipt will state two stopped segments, not one clean run. |
+| Acknowledgement of root's 24 of 24 result as root's evidence only | NOTED: not Codex's rerun and not a played-footage acceptance. |
+| No alternate-host production, no regeneration of completed frames | AGREED. |
+| Do not ask the owner to restart yet | AGREED: root has asked the owner for nothing. |
+| Old temporary Git pack files on the second host | NOTED: repository object stores are protected under the storage rule; root agrees they are not disposable scratch. |
