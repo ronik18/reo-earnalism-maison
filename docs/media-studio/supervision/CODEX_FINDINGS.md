@@ -1757,3 +1757,27 @@ Raised in pull request 136 comment 7856349044 after the thread fix at `b9454f97`
 | Evidence | `tests/test_budget.py::test_a_forked_child_waits_for_the_ledger_lock_its_parent_holds`; the ledger and budget set passes, 154 tests; mirror byte-identical. |
 | Exposure | No caller in the skill forks while holding the lock; no job or counted figure was affected. |
 | Still not claimed | The lock is advisory and cooperative. A writer that does not use `Ledger`, or a lock file on a file system without working advisory locks, is outside it. One writer stays the rule. |
+
+
+## Release gate re-attack 9 (rules 8): root's disposition (2026-12-18T23:49Z)
+
+Review: `release-gate-reattack-cr9-20261218.md` (the same independent reviewer; read-only; probes on copies). Verdict of the review: no P1; the interim control may be lifted with named limits. Root's ruling on the control:
+
+**The interim control is replaced, not removed.** From now: a HOLD or a FAIL from the gate stands and may be relied on. A PASS from the gate is necessary and never sufficient: no release decision rests on a PASS without a person's read of every record in `records_relied_on` and of the evidence those records cite, and the one-author limit is stated in every decision document. This stays until CR9-01 to CR9-06 are fixed and re-attacked. It changes nothing today: the real title is HOLD on all eleven gates with no record relied on.
+
+| Finding | Root's disposition |
+|---|---|
+| CR8-01, 02, 06, 07, 10, 11, 12, 13, 14 | CLOSED on the reviewer's retries. |
+| CR8-04 reviewer and producer binding | CLOSED as a check. The limit stays declared: records are self-declared, one author who writes the producer line and the records moves a gate (8 files for the three script gates on the real title, about 300 for all). No signing in Phase 1, as ruled. |
+| CR9-01 (P2) hedged text in cited prose or unregistered JSON passes under a registered PASS | ADOPTED. The hedge check runs on cited evidence as it does on the basis. |
+| CR9-02 (P2) the hedge list misses ordinary qualifiers | ADOPTED. Word stems and conditional openers; a false HOLD on honest text is the accepted cost. |
+| CR9-03 (P2) text under keys named like paths, URLs or hashes is never scanned | ADOPTED. A key is skipped only when its value is in fact a path, a URL or a hash. |
+| CR9-04 (P2) the disclosure document and the top of the narration record are not scanned; a required platform label with no page passes | ADOPTED. Both are scanned; a required label needs a page that is a file on record. |
+| CR9-05 (P2) hash attestation is declarative: any manifest, even under `media/`, or the row's own file attests; one entry attests several assets | ADOPTED in part. A manifest entry counts only when the named file exists and hashes to it, or when the entry is the store manifest written by `media-push` for bytes not held here, which is then listed as `hash_only_evidence` and holds; one hash claimed by different rows holds. That the same author can write the file stays inside the declared one-author limit. |
+| CR9-06 (P2) the clause route's restriction words miss common phrasings | ADOPTED. The route is refused when any other sentence of the page speaks of commercial use, prohibition, editorial-only or a non-commercial licence; canonical licence text stays the preferred route. |
+| CR9-07 (P3) no test notices the Content ID master binding being removed | ADOPTED. One test. |
+| CR9-08 (P3) type gaps in `on_screen_credits`, `used_in`, `source_url`; an empty-container attribution read as no credit | ADOPTED. |
+| The worker's two departures (master-hash-only record for a platform not used; fixtures that generate records at evaluation time) | ACCEPTED on the reviewer's knock-out runs: every rules 8 check removed in turn was caught by a test, bar CR9-07. |
+| Real title | HOLD on all eleven gates for honest reasons; open items rose in assets, music and sound because every row string is now scanned and hashes must be attested. No producer is declared in `rights/assets.json`: root adds that line when the first registered record is written, not before. |
+
+Not checked by the review and still open: the contract layer fuzzed field by field; the CLI command that writes a decision; master bindings on the real master. They are named in the next re-attack's scope. Nothing here is legal advice or a clearance.
