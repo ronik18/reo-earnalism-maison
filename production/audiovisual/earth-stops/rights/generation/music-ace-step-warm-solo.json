@@ -1,0 +1,30 @@
+{
+ "schema": "earth-stops.music-generation-record/1",
+ "model": "ACE-Step/ACE-Step-v1-3.5B",
+ "resolved_repository": "ACE-Music/ACE-Step-v1-3.5B",
+ "revision": null,
+ "revision_note": "the job's build manifest records 'resolved-at-run-time' and no value was kept; the candidate revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c is from a later reading and is not the job's",
+ "weight_sha256": null,
+ "weight_sha256_note": "the weight files were not hashed at generation",
+ "seed": 2026121761,
+ "prompt": "gentler and warmer, a soft warm pad opening toward a major colour, one quiet solo instrument, a slow line of a few long notes, never a tune to hum, key of D ionian, instrumental, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+ "steps": 60,
+ "output_sha256": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b",
+ "lyrics": "[instrumental]",
+ "audio_duration_s": 54.0,
+ "guidance_scale": 15.0,
+ "scheduler": "euler",
+ "job_id": "music-4285f52d",
+ "date": "2026-12-18",
+ "stem": "warm-solo",
+ "output_file": "music/music-4285f52d/warm-solo-2026121761.wav",
+ "input_params": {
+  "path": "music/music-4285f52d/warm-solo-2026121761_input_params.json",
+  "sha256": "c3c0b55de95789cc95ed6be0ad0390fdaf19c5ca36fd9662d6bed2d9ac3e5f99"
+ },
+ "code": "ace-step/ACE-Step commit 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68 (configured; Codex receipt)",
+ "build_manifest": {
+  "path": "jobs/music-4285f52d/build-manifest.json",
+  "sha256": "1486978ee3bda3475edf173e81f50cf264aa85b4fea2ed8b05c734e851e9385d"
+ }
+}

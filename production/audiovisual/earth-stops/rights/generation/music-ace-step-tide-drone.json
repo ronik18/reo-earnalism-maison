@@ -1,0 +1,30 @@
+{
+ "schema": "earth-stops.music-generation-record/1",
+ "model": "ACE-Step/ACE-Step-v1-3.5B",
+ "resolved_repository": "ACE-Music/ACE-Step-v1-3.5B",
+ "revision": null,
+ "revision_note": "the job's build manifest records 'resolved-at-run-time' and no value was kept; the candidate revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c is from a later reading and is not the job's",
+ "weight_sha256": null,
+ "weight_sha256_note": "the weight files were not hashed at generation",
+ "seed": 2026121750,
+ "prompt": "a slow rise and fall like breathing, a long swelling pad, nothing that sounds like water, a single sustained low drone on the tonic, almost no movement, key of D dorian, instrumental, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+ "steps": 60,
+ "output_sha256": "716cbacd42f75af56822c925252697c64962fa29611482e51755d4ab19507969",
+ "lyrics": "[instrumental]",
+ "audio_duration_s": 55.0,
+ "guidance_scale": 15.0,
+ "scheduler": "euler",
+ "job_id": "music-4285f52d",
+ "date": "2026-12-18",
+ "stem": "tide-drone",
+ "output_file": "music/music-4285f52d/tide-drone-2026121750.wav",
+ "input_params": {
+  "path": "music/music-4285f52d/tide-drone-2026121750_input_params.json",
+  "sha256": "210be2a20f9d3c36dd1c86e668efe73c252fc2565befb908926faa3a3e73da87"
+ },
+ "code": "ace-step/ACE-Step commit 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68 (configured; Codex receipt)",
+ "build_manifest": {
+  "path": "jobs/music-4285f52d/build-manifest.json",
+  "sha256": "1486978ee3bda3475edf173e81f50cf264aa85b4fea2ed8b05c734e851e9385d"
+ }
+}

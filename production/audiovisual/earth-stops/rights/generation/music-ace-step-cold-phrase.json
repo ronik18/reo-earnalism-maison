@@ -1,0 +1,30 @@
+{
+ "schema": "earth-stops.music-generation-record/1",
+ "model": "ACE-Step/ACE-Step-v1-3.5B",
+ "resolved_repository": "ACE-Music/ACE-Step-v1-3.5B",
+ "revision": null,
+ "revision_note": "the job's build manifest records 'resolved-at-run-time' and no value was kept; the candidate revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c is from a later reading and is not the job's",
+ "weight_sha256": null,
+ "weight_sha256_note": "the weight files were not hashed at generation",
+ "seed": 2026121732,
+ "prompt": "cold, empty and steady, a hollow low tone under a wide glassy shimmer, slow orbit-like movement, a slowly evolving harmonic phrase of soft pads, long chords, no pulse, key of D aeolian, instrumental, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+ "steps": 60,
+ "output_sha256": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc",
+ "lyrics": "[instrumental]",
+ "audio_duration_s": 120.0,
+ "guidance_scale": 15.0,
+ "scheduler": "euler",
+ "job_id": "music-4285f52d",
+ "date": "2026-12-18",
+ "stem": "cold-phrase",
+ "output_file": "music/music-4285f52d/cold-phrase-2026121732.wav",
+ "input_params": {
+  "path": "music/music-4285f52d/cold-phrase-2026121732_input_params.json",
+  "sha256": "7ce064bcc0d6af1fae6a56eb452e3d51a87552ec7c667f42b9e165c59f134165"
+ },
+ "code": "ace-step/ACE-Step commit 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68 (configured; Codex receipt)",
+ "build_manifest": {
+  "path": "jobs/music-4285f52d/build-manifest.json",
+  "sha256": "1486978ee3bda3475edf173e81f50cf264aa85b4fea2ed8b05c734e851e9385d"
+ }
+}

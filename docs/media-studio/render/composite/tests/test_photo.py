@@ -168,7 +168,7 @@ def test_the_picture_is_untouched_away_from_overlays(spec):
 def test_timing_cues_and_the_clock_lap(spec):
     assert X.timing_problems(spec) == []
     assert X.clock_state(spec, X.cue(spec, "year"))["progress"] == 1.0 and X.clock_state(spec, X.cue(spec, "come"))["progress"] == 0.0
-    assert X.dynamic_prims(spec, 0.0)[0]["alpha"] < 1.0 and X.dynamic_prims(spec, X.cue(spec, "set") + 0.3)[0]["alpha"] == 1.0
+    assert X.dynamic_prims(spec, 0.0)[0]["alpha"] == 1.0 and X.dynamic_prims(spec, 0.0)[1]["alpha"] < 0.01   # the label is whole from frame 0, 'a year' arrives with the clock
 
 
 def test_4k_still_uses_the_photograph_at_its_own_scale(spec):
@@ -191,14 +191,32 @@ def test_word_ceiling_and_the_inset_text_set(spec):
     assert not any(p["k"] != "text" and p.get("part") == "inset" for p in X.frame_prims(spec, 87))
 
 
-def test_tag_caption_and_heading_are_whole_from_frame_0_and_the_label_fades_from_frame_0(spec):
+def test_tag_caption_heading_and_label_are_whole_from_frame_0(spec):
     f0 = {p["key"]: p["alpha"] for p in X.frame_prims(spec, 0) if p["k"] == "text"}
-    assert f0["case_tag"] >= 0.999 and f0["caption"] >= 0.999 and f0["heading"] >= 0.999 and f0["sets"] == 0.0
-    sets = [{p["key"]: p["alpha"] for p in X.frame_prims(spec, i) if p["k"] == "text"}["sets"] for i in range(0, 14)]
-    assert sets[1] > 0.0 and sets[12] >= 0.999 and all(b >= a for a, b in zip(sets, sets[1:]))
+    assert f0["case_tag"] >= 0.999 and f0["caption"] >= 0.999 and f0["heading"] >= 0.999 and f0["sets"] == 1.0   # revision 3: no fade
     bad = clone(spec)
-    bad["inset"]["sets_fade_s"] = 1.5
-    assert any("'sets in the east'" in p for p in X.inset_problems(bad, frames=[87]))
+    bad["inset"]["heading"] = "schematic: a stopped Earth"
+    ink = {p["key"]: p["colour"] for p in X.frame_prims(spec, 0) if p["k"] == "text"}
+    lum = lambda h: float(X.C.rel_lum(np.array(X.P.hexrgb(h), np.float32)[None])[0])   # noqa: E731
+    assert lum(ink["heading"]) >= lum(ink["sets"])                                        # the heading is never dimmer than the label
+
+
+def test_the_glyph_is_a_disc(spec):
+    g = spec["inset"]["globe"]
+    tile = X.LP.lat_globe(g["diameter"], 1.0, g["tilt_deg"])
+    assert tile.shape[0] == tile.shape[1] == g["diameter"] + 4
+    for y, x in ((0, 0), (0, -1), (-1, 0), (-1, -1)):
+        assert tile[y, x, 3] == 0                                    # the bounding box's corners are ground: nothing is drawn there
+    cv = X.overlay_canvas(spec, 87)
+    x0, y0, x1, y1 = [int(v * X.S2) for v in X.globe_box(spec)]
+    arr = np.asarray(cv)
+    box = tuple(spec["inset"]["box"])
+    ref = arr[int((box[1] + 6) * X.S2), int((box[0] + 6) * X.S2)]                 # the inset's own background
+    for y, x in ((y0 + 2, x0 + 2), (y0 + 2, x1 - 3), (y1 - 3, x0 + 2), (y1 - 3, x1 - 3)):
+        assert tuple(arr[y, x]) == tuple(ref)
+    bad = clone(spec)
+    bad["inset"]["globe"]["diameter"] = 100
+    assert any("diameter" in p for p in X.inset_problems(bad, frames=[87]))
 
 
 def test_the_inset_sits_in_the_dark_top_right_and_is_opaque(spec):

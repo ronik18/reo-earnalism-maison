@@ -456,7 +456,33 @@ rule that nothing labels or points into the photograph are unchanged.
   rebuilt from the source, and the differing-pixel count) so the pre-encode equality can be re-derived on every frame.
 - Draft amendment 6 names shot 24 only for the stars credit, so no line of it changes.
 
+### Shot 24 revision 3 (18 December 2026, after the re-review of revision 2 passed)
+Three Low findings only; the photograph, window, drift, caption, tag, box, year clock and its cue frames are unchanged.
+- S24-11: the grey band rectangle is the diagram lane's text-free globe `limbparts.lat_globe(150, tilt 24)` (imported, not copied), drawn at 2x so it is
+  sharp in the 3840 still; hatched polar cap and dashed equator, no text; its tile is 154 px at (1224, 128), inside the same box.
+- S24-12: the heading is set at the label's own ink (#F3EFE6); `--check` refuses a heading dimmer than 'sets in the east'.
+- S24-05: 'sets in the east' is whole from frame 0 (no fade). S24-09: `--still4k DIR --frame 87` writes the 3840 x 2160 still of the fullest frame.
+- Words on screen: still 26. Photograph region equals the rebuilt crop on all 88 frames (per-frame records as before).
+
 ### From review 5 (18 December 2026)
 - 18-L8: the inset's gaps are to be reported for every frame of shot 18, not frames 36 to 287: frame 0 is the tightest (ball 46 px, caption 35.5 px from the
   visible atmosphere edge), still above the rule.
 - Roll-out condition: record limb-shot gaps over every frame of each shot. Shot 19's lag is judged on its own.
+
+## Shots 23 and 56 on the 4K plate PL-7 (18 December 2026, roll-out batch 1)
+
+`limbshots.py N` (N = 23 or 56; run with `python -I`), `shots/shot-23.json`, `shots/shot-56.json`, `limb_measure.py`, `tests/test_limbshots.py`.
+`limbshots.py N --check | --integrity | --still DIR --frame F | --out DIR`.
+- What is plate: the 3840 x 2160 accepted PL-7 4K render (`limb-round12-4k/pl07-4k-r12.png`, sha256 6e94edf4...e5316), cut by a window and
+  resampled with Lanczos to 1920 x 1080. Nothing else touches it: no finish, shadow, bloom, grain or dither (the composite lane's finish would
+  break pixel equality, so these two shots do not use it). Shot 23 holds zoom 1.03 and drifts the window centre 0.512 to 0.488 (left); shot 56
+  pushes zoom 1.0 to 1.1 about the plate centre. The plate is never enlarged (zoom 1.1 at 1080 delivery is a scale of 0.55).
+- What is overlay (straight-alpha, drawn at 2x and reduced): the corner tag 'Case 3: no spin left', the caption 'view from a point 400 km above
+  5 N, held still', the credit unit (Basis credit and "today's clouds, for place only", no 'stars invented'), the latitude inset with the plan's two
+  labels, the Sun arrow, the label 'west' with its tick (highlighted at its cue), and on shot 56 the spin dial at zero and the year clock (one lap
+  from 'day' to 'year'). Away from overlays every pixel equals the plate window resampled (checked on every frame, and recorded per frame in
+  `shot-NN.frame-records.json`).
+- Placement: no overlay ink lies on or within 24 px of the plate's visible content (visible-atmosphere edge and the Sun's glow, luminance floor
+  6/255) on any sampled frame; no two texts overlap; all text is title-safe and at least the phone minima; 5 text rows by the lane convention
+  (caption 1, unit 1, 'west' 1, the inset's two labels 2). The caption and the unit stand from frame 0 (no arrival); frame counts are timing v5's
+  (23: 75, 56: 159). Shot 56's push is about the plate centre, not below it: with the centre moved down 0.02 the band rose to within 24 px of the inset.

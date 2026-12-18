@@ -1,0 +1,30 @@
+{
+ "schema": "earth-stops.music-generation-record/1",
+ "model": "ACE-Step/ACE-Step-v1-3.5B",
+ "resolved_repository": "ACE-Music/ACE-Step-v1-3.5B",
+ "revision": null,
+ "revision_note": "the job's build manifest records 'resolved-at-run-time' and no value was kept; the candidate revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c is from a later reading and is not the job's",
+ "weight_sha256": null,
+ "weight_sha256_note": "the weight files were not hashed at generation",
+ "seed": 2026121730,
+ "prompt": "cold, empty and steady, a hollow low tone under a wide glassy shimmer, slow orbit-like movement, a single sustained low drone on the tonic, almost no movement, key of D aeolian, instrumental, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+ "steps": 60,
+ "output_sha256": "ccf0ff6e0186a874201f8fbe8aba15ca4170edd5ce7b76d5e505fbda78b17d2c",
+ "lyrics": "[instrumental]",
+ "audio_duration_s": 120.0,
+ "guidance_scale": 15.0,
+ "scheduler": "euler",
+ "job_id": "music-4285f52d",
+ "date": "2026-12-18",
+ "stem": "cold-drone",
+ "output_file": "music/music-4285f52d/cold-drone-2026121730.wav",
+ "input_params": {
+  "path": "music/music-4285f52d/cold-drone-2026121730_input_params.json",
+  "sha256": "6329374a3c155b4272c94ad56a042a1e22b18cf9eb6c73bd38b7b7e50377fd6e"
+ },
+ "code": "ace-step/ACE-Step commit 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68 (configured; Codex receipt)",
+ "build_manifest": {
+  "path": "jobs/music-4285f52d/build-manifest.json",
+  "sha256": "1486978ee3bda3475edf173e81f50cf264aa85b4fea2ed8b05c734e851e9385d"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "requirement": "R-ref-R02",
+ "reference": {
+  "id": "R02",
+  "sha256": "70c84755d7ffb1d6f9998219a573495ff997ba6377b5239268acfa63783083ed"
+ },
+ "comparison": "attributes",
+ "subject": [
+  {
+   "file": "shot-23.mov",
+   "sha256": "453312b613149e5613672a99fe97d907186081600b7e9cf55d2d30e4dd05c38c",
+   "shots": [
+    23
+   ]
+  },
+  {
+   "file": "shot-56.mov",
+   "sha256": "570414cdb64ef4c4608f8cfaf7695cb84e402297815722f50c12cb8df73d85bb",
+   "shots": [
+    56
+   ]
+  }
+ ],
+ "framing": "Shots 23 and 56 as direction-manifest-v4.md with amendment 7 (revision 4 of 18 December 2026; the words of this framing bind, not a later edit of the amendment) frames them: plate PL-7 full frame, the view from a point 400 km above 5 N 40 E looking west along the horizon at the just-risen Sun, held still, with the plan's slow 2D move; the lens is the plan's; judged on the plate and again on the finished shots.",
+ "reviewer": {
+  "role": "independent visual reviewer (sub-agent; did not make the clips or the plate)",
+  "independent": true,
+  "maker": false
+ },
+ "attributes": [
+  {
+   "name": "realistic sunrise",
+   "verdict": "COMPARABLE",
+   "evidence": "Finished shots, every frame decoded (23: 75, 56: 159). The Sun is the plate's: half-maximum core about 53 x 19 px at 1920, a smooth white ellipse with a cream halo and orange horizon lines either side; Sun core decodes to Y 941 (plate 255 -> 940, one code over on 8 to 14 px), no ringing or stepping at 2x native. Free-area difference from my own Lanczos rebuild of each declared plate window: mean 0.39 of an 8-bit level, max 5.0 (on the cloud-shell hairline, not the Sun). Reads as an orbital sunrise at 1920 and at 390 px; overlays do not touch the disc or glow (nearest, the Sun arrow, about 250 px left of the core)."
+  },
+  {
+   "name": "atmospheric layering",
+   "verdict": "COMPARABLE",
+   "evidence": "Band layering (dark ground, orange layer, white band, blue gradient to black) is the plate's: band-luma rms difference from the rebuilt window 0.19 of an 8-bit level, max 2.9 (23) and 3.3 (56). Column profiles through the band show no flat runs the rebuild lacks (longest equal-10-bit-code run in the band is the clipped Sun core, 41 to 47 rows, also in the rebuild). Layers read at 1920 and at 390 px; the 10 per cent push of 56 makes the band about 10 per cent deeper on screen with no upsampling (window 3493 px to 1920)."
+  },
+  {
+   "name": "physically accurate light scattering",
+   "verdict": "COMPARABLE",
+   "evidence": "Colour of the air and disc unchanged by the encode: mean RGB difference from the rebuilt window +0.04 / +0.01 / +0.06 levels over all free pixels; bt709 limited tags on both clips and my bt709 limited decode match the plate to that mean, so matrix and range are right. Reddening toward the horizon and brightening toward the Sun as on the plate. Halo grain: ProRes keeps about 82 per cent of the plate's fine grain (high-pass std 0.75 vs 0.91 10-bit codes in the glow); at 12x gain the glow shows faint 8-bit contour rings slightly stronger than the rebuild (8-bit run p99 45 vs 36 px), not visible at 1x."
+  },
+  {
+   "name": "limb thickness",
+   "verdict": "COMPARABLE",
+   "evidence": "Hard edge and band thickness carried exactly: decoded minus rebuilt in the band at most 2.5 levels, concentrated in short dashes on the plate's own 1 to 2 row cloud-shell hairline (for example 56 f158 x 128 to 250, y 584 to 589); at 4x native decoded and rebuilt are indistinguishable. Thickness judged physically: the push of 56 is a lens framing change (1.0 to 1.1x), not a viewpoint change, so the limb's physical thickness is unchanged."
+  },
+  {
+   "name": "sunrise edge-on at the limb",
+   "verdict": "COMPARABLE",
+   "evidence": "Disc centre about 0.3 degrees above the hard horizon, straddling the band, as the plate; the 2D drift (23: window moves 91 plate px left over 74 frames, about 0.63 output px per frame) and the centred push (56) keep the disc edge-on at the limb on every frame (Sun core x 1355 to 1400 on 23, 1366 to 1407 on 56; y 542 to 584)."
+  },
+  {
+   "name": "light direction agrees with the view",
+   "verdict": "COMPARABLE",
+   "evidence": "Band brightest at the Sun and falling away along the limb on every frame; glow column centred on the Sun; the Sun arrow is vertical (rising) and placed on the western horizon side as labelled. No overlay casts or implies another light direction."
+  },
+  {
+   "name": "limb scale agrees with the view",
+   "verdict": "COMPARABLE",
+   "evidence": "Plate scale 5.36 px per km at 4K is reduced by 1.94x (23) and 2.0x to 1.82x (56) to 1080; the caption names the viewpoint the plate was rendered from (400 km above 5 N). No upsampling anywhere; limb curvature and thickness agree with that view at both framings."
+  },
+  {
+   "name": "finished shots 23 and 56 as cut and encoded keep the sunrise, layering, scattering and limb of the plate, with no banding, ringing or block artefact at the limb",
+   "verdict": "COMPARABLE",
+   "evidence": "Measured on every frame against my own Lanczos rebuild of each declared plate window (75 + 159 frames) and inspected by eye on first, middle and last frames at 1920, native and 2x/4x crops, 6x to 12x gain crops, 480 px contact sheets of every 3rd (23) / 7th (56) frame, and slit-scans across time. Banding: none added; no new flat runs. Ringing at the limb: none visible; codec error at most 2.5 levels on the hairline. Block artefact: the maker's 1.18 ratio is confirmed (mine 1.18 to 1.28) and explained: block-boundary gradient rises by 0.15 to 0.2 of a 10-bit code (0.04 to 0.05 of an 8-bit level) while in-block gradient falls 5 per cent (grain smoothing); the codec error itself has no 8 px period (ratio 0.97 to 0.99 in x, 1.00 to 1.02 in y). Not visible at 1x, 2x or 4x. Temporal: frame-to-frame codec churn in the band 0.14 to 0.17 of a level; slit-scans smooth; detail breathing in 56 (plus or minus 5 per cent of a 0.4-level grain) is identical in the pre-encode rebuild (resampling, not codec) and invisible. Levels: tags tv / bt709 x3, ProRes 422 HQ yuv422p10le; plate black decodes to Y 64 exactly; dark sky and ground means within 0.15 of a 10-bit code of the rebuild, no lift or crush. Not done: real-time playback at 24 fps by a person; that watch is still owed."
+  }
+ ],
+ "verdict": "COMPARABLE",
+ "at": "2026-12-18T09:40:00Z"
+}

@@ -68,32 +68,35 @@
   ],
   "heading": "schematic: a stopped Earth",
   "heading_baseline": 108,
-  "lat_width": 110,
-  "lat_xy": [
-   1228,
-   128
-  ],
   "sets_label": "sets in the east",
   "sets_xy": [
-   1372,
-   218
+   1412,
+   206
   ],
-  "sets_fade_s": 0.4,
   "clock": {
    "size": 80,
    "xy": [
-    1372,
-    240
+    1412,
+    232
    ]
   },
   "year_label": "a year",
   "year_xy": [
-   1472,
-   296
-  ]
+   1512,
+   288
+  ],
+  "globe": {
+   "diameter": 150,
+   "tilt_deg": 24,
+   "xy": [
+    1224,
+    128
+   ]
+  }
  },
  "notes": [
   "Maker's state, not accepted. The photograph layer is crop and Lanczos resample only; everything hypothetical is inside the inset.",
-  "Revision 2 (review S24-01 to S24-10): inset stripped to four things and moved into the dark top-right; 'Today' and the caption from frame 0; 'sets in the east' fades from frame 0 and is whole at 0.4 s."
+  "Revision 2 (review S24-01 to S24-10): inset stripped to four things and moved into the dark top-right; 'Today' and the caption from frame 0; 'sets in the east' fades from frame 0 and is whole at 0.4 s.",
+  "Revision 3 (re-review of revision 2, all Low): the grey band rectangle is replaced by the diagram lane's text-free globe lat_globe(150, tilt 24); the heading is set at the label's own ink; 'sets in the east' is whole from frame 0; a 3840 x 2160 still is written with the globe drawn at 2x."
  ]
 }

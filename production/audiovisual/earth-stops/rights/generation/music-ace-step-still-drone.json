@@ -1,0 +1,30 @@
+{
+ "schema": "earth-stops.music-generation-record/1",
+ "model": "ACE-Step/ACE-Step-v1-3.5B",
+ "resolved_repository": "ACE-Music/ACE-Step-v1-3.5B",
+ "revision": null,
+ "revision_note": "the job's build manifest records 'resolved-at-run-time' and no value was kept; the candidate revision 82cd0d7b6322bd28cd4e830fe675ddb6180ce36c is from a later reading and is not the job's",
+ "weight_sha256": null,
+ "weight_sha256_note": "the weight files were not hashed at generation",
+ "seed": 2026121700,
+ "prompt": "wide, still and a little awed, a very slow soft pad with a distant bowed glass tone, a single sustained low drone on the tonic, almost no movement, key of D dorian, instrumental, sparse and quiet underscore for spoken narration, no drums, no percussion, no vocals, no choir",
+ "steps": 60,
+ "output_sha256": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060",
+ "lyrics": "[instrumental]",
+ "audio_duration_s": 36.0,
+ "guidance_scale": 15.0,
+ "scheduler": "euler",
+ "job_id": "music-4285f52d",
+ "date": "2026-12-18",
+ "stem": "still-drone",
+ "output_file": "music/music-4285f52d/still-drone-2026121700.wav",
+ "input_params": {
+  "path": "music/music-4285f52d/still-drone-2026121700_input_params.json",
+  "sha256": "7e518b9ca6fc7460759c55feca0cd0646af808d6eb666f47d28a398a86607407"
+ },
+ "code": "ace-step/ACE-Step commit 1bee4c9f5b43e30995f8d4d33b3919197ce1bd68 (configured; Codex receipt)",
+ "build_manifest": {
+  "path": "jobs/music-4285f52d/build-manifest.json",
+  "sha256": "1486978ee3bda3475edf173e81f50cf264aa85b4fea2ed8b05c734e851e9385d"
+ }
+}

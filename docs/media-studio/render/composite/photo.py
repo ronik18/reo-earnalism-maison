@@ -124,16 +124,11 @@ def clock_progress(spec: dict, t: float) -> float:
     return min(max((t - a) / (b - a), 0.0), 1.0)
 
 
-def geometry(spec: dict) -> dict:
-    """Every placed thing of the shot, in 1080 px: the text prims of one frame time are made from this."""
-    ins = spec["inset"]
-    lx, ly = ins["lat_xy"]
-    L = LP.lat_layout(int(ins["lat_width"]), True)
-    box = (lx + L["box"][0], ly + L["box"][1], lx + L["box"][2], ly + L["box"][3])
-    n_y = box[1] + L["strip"] / 2
-    s_y = box[3] - L["strip"] / 2
-    return {"layout": L, "latbox": box, "n_y": n_y, "s_y": s_y, "bx": box[2] + 18 * L["k"],
-            "mid": (box[1] + box[3]) / 2}
+def globe_box(spec: dict) -> tuple:
+    """The globe's tile (the disc is centred in a (diameter + 4) square), in 1080 px."""
+    g = spec["inset"]["globe"]
+    x, y = g["xy"]
+    return (x, y, x + g["diameter"] + 4, y + g["diameter"] + 4)
 
 
 def static_prims(spec: dict) -> list:
@@ -146,17 +141,16 @@ def static_prims(spec: dict) -> list:
     out.append(tagp)
     for ln, y in zip(cap["lines"], cap["baselines"]):
         out.append(_prim("caption", ln, cap["role"], (cap["x"], y), K.INK, 1.0, part="caption"))
-    out.append(_prim("heading", ins["heading"], "credit", (ins["box"][0] + 20, ins["heading_baseline"]), K.INK2, 1.0, part="inset"))
+    out.append(_prim("heading", ins["heading"], "credit", (ins["box"][0] + 20, ins["heading_baseline"]), K.INK, 1.0, part="inset"))
     return out
 
 
 def dynamic_prims(spec: dict, t: float) -> list:
-    """'sets in the east' starts its fade at frame 0 and is whole after sets_fade_s (before the word 'east' ends); 'a year' arrives with
+    """'sets in the east' is whole from frame 0 (revision 3: no fade); 'a year' arrives with
     the clock."""
     ins = spec["inset"]
     out = []
-    a = P.ease(t / float(ins["sets_fade_s"]))
-    out.append(_prim("sets", ins["sets_label"], "credit", ins["sets_xy"], K.INK, a, part="inset"))
+    out.append(_prim("sets", ins["sets_label"], "credit", ins["sets_xy"], K.INK, 1.0, part="inset"))
     out.append(_prim("year", ins["year_label"], "credit", ins["year_xy"], K.INK, ease_in(t, cue(spec, "come")), part="inset"))
     return out
 
@@ -190,9 +184,9 @@ def _canvas(spec: dict, prims: list, with_text: bool, tile: bool) -> Image.Image
     d.rounded_rectangle([x0, y0, x1, y1], radius=12 * S2, fill=P.hexrgb(K.PANEL) + (int(255 * INSET_FILL),),
                         outline=P.hexrgb(K.LINE) + (255,), width=3 * S2)
     if tile:
-        tl = Image.fromarray(LP.lat_inset(int(ins["lat_width"]), 1.0, 0.0, 0.0, True), "RGBA")
-        tl = tl.resize((tl.width * S2, tl.height * S2), Image.LANCZOS)
-        cv.alpha_composite(tl, dest=(int(ins["lat_xy"][0] * S2), int(ins["lat_xy"][1] * S2)))
+        g = ins["globe"]
+        tl = Image.fromarray(LP.lat_globe(int(g["diameter"]) * S2, 1.0, float(g["tilt_deg"])), "RGBA")     # drawn at 2x, not enlarged from 1x
+        cv.alpha_composite(tl, dest=(int(g["xy"][0] * S2), int(g["xy"][1] * S2)))
     if prims:
         lay = P.Layer()
         for p in prims:
@@ -365,10 +359,10 @@ def inset_problems(spec: dict, frames=None) -> list:
             out.append(f"frame {i}: the year clock {cb} is outside the inset {box}")
         if out:
             break
-    cb = (ins["lat_xy"][0], ins["lat_xy"][1], ins["lat_xy"][0] + 2 + 0, ins["lat_xy"][1])
-    g = geometry(spec)
-    if not _inside(g["latbox"], box):
-        out.append("the latitude box is outside the inset")
+    if not _inside(globe_box(spec), box):
+        out.append("the globe is outside the inset")
+    if ins["globe"]["diameter"] < 150 or ins["globe"]["diameter"] > 190:
+        out.append("the globe's diameter is 150 to 190 px (it must read at 390 px wide)")
     shown = sorted(p["shown"] for p in frame_prims(spec, int(spec["frames"]) - 1) if p["k"] == "text" and p.get("part") == "inset")
     if shown != sorted([ins["heading"], "sets in the east", "a year"]):
         out.append(f"the inset's text is {shown}: only the heading, 'sets in the east' and 'a year' (revision 2)")
@@ -377,10 +371,11 @@ def inset_problems(spec: dict, frames=None) -> list:
     f0 = {p["key"]: p["alpha"] for p in frame_prims(spec, 0) if p["k"] == "text"}
     if f0.get("case_tag", 1.0) < 0.999 or f0.get("caption", 0) < 0.999 or f0.get("heading", 0) < 0.999:
         out.append("the tag, the caption and the heading are not at full strength on frame 0")
-    if frame_prims(spec, 1) and {p["key"]: p["alpha"] for p in frame_prims(spec, 1) if p["k"] == "text"}["sets"] <= 0.0:
-        out.append("'sets in the east' has not started to fade by frame 1 (it starts at frame 0)")
-    if {p["key"]: p["alpha"] for p in frame_prims(spec, 12) if p["k"] == "text"}["sets"] < 0.999:
-        out.append("'sets in the east' is not whole by frame 12, before the word 'east' ends")
+    if f0.get("sets", 0) < 0.999:
+        out.append("'sets in the east' is not whole on frame 0 (revision 3: no fade)")
+    ink = {p["key"]: p["colour"] for p in frame_prims(spec, 0) if p["k"] == "text"}
+    if C.rel_lum(np.array(P.hexrgb(ink["heading"]), np.float32)[None])[0] < C.rel_lum(np.array(P.hexrgb(ink["sets"]), np.float32)[None])[0] - 1e-9:
+        out.append("the heading is dimmer than 'sets in the east'")
     for p in static_prims(spec):
         if p["k"] == "text" and p.get("part") == "inset" and p["role"] != "credit":
             out.append(f"inset text {p['shown']!r} is not in the credit role")
