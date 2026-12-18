@@ -3105,6 +3105,151 @@ def _section_s_prior_jobs(record):
     return list(found.values())
 
 
+def _section_s_register(record):
+    """The one title-owned run register lives in the existing tracked Record, not a counter file."""
+    register = record.data.get("section_s_run")
+    audit = [e.get("detail") for e in record.data.get("events", [])
+             if e.get("stage") == "job" and e.get("result") == "section_s_run"]
+    if register is None:
+        if audit:
+            raise ValueError("section_s run register is missing despite its durable audit trail")
+        return None
+    if (not isinstance(register, dict) or set(register) != {"schema", "authority_sha256", "title", "runs"}
+            or register.get("schema") != "eav.section-s-run/1"
+            or register.get("authority_sha256") != _SECTION_S_AUTHORITY
+            or register.get("title") != "thakurda" or record.data.get("title_slug") != "thakurda"
+            or not isinstance(register.get("runs"), list) or not 1 <= len(register["runs"]) <= 2):
+        raise ValueError("section_s run register is malformed or belongs to another authority/title")
+    seen = set()
+    for index, run in enumerate(register["runs"]):
+        if (not isinstance(run, dict)
+                or set(run) != {"job_id", "route", "state", "contract_sha256", "packet", "dispatcher", "void_evidence"}
+                or not isinstance(run.get("job_id"), str) or not _SAFE.fullmatch(run["job_id"])
+                or run["job_id"] in seen or run.get("route") != ("colab" if index == 0 else "runpod")
+                or run.get("state") not in ("built", "attempt_started", "void", "spent")
+                or not isinstance(run.get("contract_sha256"), str)
+                or not re.fullmatch(r"[0-9a-f]{64}", run["contract_sha256"])
+                or (run["dispatcher"] is not None and (not isinstance(run["dispatcher"], str) or not run["dispatcher"].strip()))):
+            raise ValueError("section_s run register entry is malformed")
+        seen.add(run["job_id"])
+        packet = run["packet"]
+        if packet is not None:
+            if not isinstance(packet, dict) or set(packet) != {"inputs_zip", "notebook", "manifest"}:
+                raise ValueError("section_s run register packet is malformed")
+            for ref in packet.values():
+                if (not isinstance(ref, dict) or set(ref) != {"path", "sha256"}
+                        or not isinstance(ref["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", ref["sha256"])):
+                    raise ValueError("section_s run register packet hash is malformed")
+                _section_s_root_file(record, ref["path"])
+        if ((run["state"] in ("attempt_started", "void") and (packet is None or run["dispatcher"] is None))
+                or (run["state"] == "void" and (index != 0 or not isinstance(run["void_evidence"], dict)))
+                or (run["state"] != "void" and run["void_evidence"] is not None)):
+            raise ValueError("section_s run register state has missing or incompatible evidence")
+        if index and (not (register["runs"][0]["state"] == "void"
+                           or register["runs"][0]["state"] == run["state"] == "spent")
+                      or run["contract_sha256"] != register["runs"][0]["contract_sha256"]):
+            raise ValueError("section_s fallback register is not the same explicitly voided contract")
+    digest = section_s_item_sha256(register)
+    if not audit or not isinstance(audit[-1], dict) or audit[-1].get("register_sha256") != digest:
+        raise ValueError("section_s run register differs from its recorded transition")
+    return register
+
+
+def _section_s_save_register(record, register, action):
+    record.data["section_s_run"] = register
+    current = register["runs"][-1]
+    record.event("job", "section_s_run", {"authority_sha256": _SECTION_S_AUTHORITY,
+                 "job_id": current["job_id"], "state": current["state"], "action": action,
+                 "register_sha256": section_s_item_sha256(register)})
+
+
+def _section_s_registered_job(record, job_id):
+    register = _section_s_register(record)
+    run = next((r for r in register["runs"] if r["job_id"] == job_id), None) if register else None
+    marked = any((a.get("meta") or {}).get("job_id") == job_id
+                 and (a.get("meta") or {}).get("section_s_authority") == _SECTION_S_AUTHORITY
+                 for a in record.data.get("artifacts", []))
+    marked = marked or any((e.get("detail") or {}).get("job_id") == job_id
+                          and (e.get("detail") or {}).get("authority_sha256",
+                              (e.get("detail") or {}).get("section_s_authority")) == _SECTION_S_AUTHORITY
+                          for e in record.data.get("events", []))
+    if marked and run is None:
+        raise ValueError("section_s job has durable evidence but no canonical run register entry")
+    return register, run
+
+
+def _section_s_packet(record, run):
+    if run["packet"] is None:
+        raise ValueError("section_s build intent has no verified completed packet; outcome requires reconciliation")
+    for ref in run["packet"].values():
+        path = _section_s_root_file(record, ref["path"])
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != ref["sha256"]:
+            raise ValueError("section_s registered packet is missing or changed")
+    prior = next((p for p in _section_s_prior_jobs(record) if p["job_id"] == run["job_id"]), None)
+    if (prior is None or prior["inputs_sha256"] != run["packet"]["inputs_zip"]["sha256"]
+            or prior["manifest_sha256"] != run["packet"]["manifest"]["sha256"]
+            or not any(a.get("kind") == "colab_job" and a.get("path") == run["packet"]["notebook"]["path"]
+                       and a.get("sha256") == run["packet"]["notebook"]["sha256"]
+                       for a in record.data.get("artifacts", []))):
+        raise ValueError("section_s run register differs from the recorded built packet")
+    return prior
+
+
+def mark_section_s_attempt_started(record, job_id, dispatcher):
+    """Dispatcher calls BEFORE runtime/model execution. Unknown outcomes never become a void."""
+    with _section_s_lock(record):
+        register, run = _section_s_registered_job(record, job_id)
+        if run is None:
+            raise ValueError("section_s attempt needs its registered built job")
+        if run["state"] != "built" or not isinstance(dispatcher, str) or not dispatcher.strip():
+            raise ValueError("section_s attempt is already started, void or spent, or dispatcher is missing")
+        _section_s_packet(record, run)
+        register = json.loads(json.dumps(register))
+        register["runs"][-1].update(state="attempt_started", dispatcher=dispatcher)
+        _section_s_save_register(record, register, "attempt_started")
+        return True
+
+
+def mark_section_s_return(record, job_id):
+    """Importer calls at entry, BEFORE any return/manifest validation, even on a held/partial return.
+
+    Ordinary jobs are a no-op. A Section S return permanently spends the exception;
+    idempotence permits reconciliation of the same return, never a new generation.
+    """
+    # Read the actual canonical file, not a possibly stale Record or mutable input
+    # ZIP. Ordinary imports must not acquire/create the Section S lock or save.
+    disk = json.loads(record.path.read_text(encoding="utf-8"))
+    register = disk.get("section_s_run")
+    runs = register.get("runs", []) if isinstance(register, dict) else []
+    hinted = isinstance(runs, list) and any(isinstance(r, dict) and r.get("job_id") == job_id for r in runs)
+    hinted = hinted or any((a.get("meta") or {}).get("job_id") == job_id
+                           and (a.get("meta") or {}).get("section_s_authority") == _SECTION_S_AUTHORITY
+                           for a in disk.get("artifacts", []))
+    hinted = hinted or any((e.get("detail") or {}).get("job_id") == job_id
+                          and (e.get("detail") or {}).get("authority_sha256",
+                              (e.get("detail") or {}).get("section_s_authority")) == _SECTION_S_AUTHORITY
+                          for e in disk.get("events", []))
+    if not hinted:
+        return False
+    with _section_s_lock(record):
+        register, run = _section_s_registered_job(record, job_id)
+        if run is None:
+            return False
+        if run["state"] == "spent":
+            return True
+        if run["state"] == "void" and len(register["runs"]) > 1:
+            # A delayed return contradicts the void. Spend the replacement too;
+            # otherwise an already-dispatched fallback could still be started.
+            register = json.loads(json.dumps(register))
+            register["runs"][-1].update(state="spent", void_evidence=None)
+        else:
+            register = json.loads(json.dumps(register))
+        target = next(r for r in register["runs"] if r["job_id"] == job_id)
+        target.update(state="spent", void_evidence=None)
+        _section_s_save_register(record, register, "return_spent")
+        return True
+
+
 def _section_s_void_evidence(record, prior, dispatcher, ref):
     if not isinstance(dispatcher, str) or not dispatcher.strip() or not isinstance(ref, dict) or set(ref) != {"path", "sha256"}:
         raise ValueError("section_s void requires dispatcher and hash-bound outcome evidence")
@@ -3167,6 +3312,10 @@ def _section_s_void_evidence(record, prior, dispatcher, ref):
 def record_section_s_void(record, job_id, dispatcher, evidence):
     """Explicit dispatcher action, never automatic. Records only a qualified six-no-GPU outcome."""
     with _section_s_lock(record):
+        register, run = _section_s_registered_job(record, job_id)
+        if register is None or len(register["runs"]) != 1 or run is None or run["state"] != "built":
+            raise ValueError("section_s void requires the single built, never started/spent, registered Colab run")
+        _section_s_packet(record, run)
         prior = _section_s_prior_jobs(record)
         if len(prior) != 1 or prior[0]["job_id"] != job_id:
             raise ValueError("section_s void is only for the single original Colab packet")
@@ -3175,23 +3324,62 @@ def record_section_s_void(record, job_id, dispatcher, evidence):
             raise ValueError("section_s void already recorded")
         record.event("job", "section_s_void", {"job_id": job_id, "authority_sha256": _SECTION_S_AUTHORITY,
                                                 "input_zip_sha256": prior[0]["inputs_sha256"], **checked})
+        register = json.loads(json.dumps(register))
+        register["runs"][0].update(state="void", dispatcher=dispatcher, void_evidence=dict(evidence))
+        _section_s_save_register(record, register, "void")
 
 
 def _section_s_build_guard(record, route):
     if route not in ("colab", "runpod"):
         raise ValueError("section_s is Colab first; Modal/unknown routes are refused")
+    register = _section_s_register(record)
     prior = _section_s_prior_jobs(record)
-    if not prior:
+    if register is None:
+        if prior:
+            raise ValueError("section_s prior job has no canonical run register; reconciliation required")
         if route != "colab":
             raise ValueError("section_s RunPod requires the explicit six-no-GPU/no-model void")
         return
-    if len(prior) != 1 or route != "runpod":
+    if len(register["runs"]) != 1 or route != "runpod" or register["runs"][0]["state"] != "void":
         raise ValueError("section_s already has a built run; a new id/settle/import cannot release it")
+    run = register["runs"][0]
+    _section_s_packet(record, run)
+    if len(prior) != 1 or prior[0]["job_id"] != run["job_id"]:
+        raise ValueError("section_s void register lacks exactly one matching built packet")
     voids = [e["detail"] for e in record.data.get("events", []) if e.get("stage") == "job"
              and e.get("result") == "section_s_void" and (e.get("detail") or {}).get("job_id") == prior[0]["job_id"]]
     if len(voids) != 1 or voids[0].get("authority_sha256") != _SECTION_S_AUTHORITY or voids[0].get("input_zip_sha256") != prior[0]["inputs_sha256"]:
         raise ValueError("section_s prior run is not explicitly void")
     _section_s_void_evidence(record, prior[0], voids[0].get("dispatcher"), voids[0].get("evidence"))
+    if run["void_evidence"] != voids[0].get("evidence") or run["dispatcher"] != voids[0].get("dispatcher"):
+        raise ValueError("section_s void register and audit evidence differ")
+
+
+def _section_s_build_intent(record, job_id, route, plan):
+    """Pure pre-reservation validation/preparation; caller persists only after reserve succeeds."""
+    register = _section_s_register(record)
+    contract_hash = section_s_item_sha256({"authority_sha256": _SECTION_S_AUTHORITY, "payload": plan["payload"]})
+    if register is not None:
+        if contract_hash != register["runs"][0]["contract_sha256"]:
+            raise ValueError("section_s fallback cannot change the voided run's exact contract")
+        register = json.loads(json.dumps(register))
+    else:
+        register = {"schema": "eav.section-s-run/1", "authority_sha256": _SECTION_S_AUTHORITY,
+                    "title": "thakurda", "runs": []}
+    register["runs"].append({"job_id": job_id, "route": route, "state": "built", "contract_sha256": contract_hash,
+                             "packet": None, "dispatcher": None, "void_evidence": None})
+    return register
+
+
+def _section_s_finish_build(record, job_id, result):
+    register = json.loads(json.dumps(_section_s_register(record)))
+    run = register["runs"][-1]
+    if run["job_id"] != job_id or run["state"] != "built" or run["packet"] is not None:
+        raise ValueError("section_s build no longer matches its exclusive run intent")
+    run["packet"] = {name: {"path": Path(result[name]).resolve().relative_to(record.root.resolve()).as_posix(),
+                            "sha256": hashlib.sha256(Path(result[name]).read_bytes()).hexdigest()}
+                     for name in ("inputs_zip", "notebook", "manifest")}
+    _section_s_save_register(record, register, "built")
 
 
 def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
@@ -3309,8 +3497,12 @@ def _build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     edition_id = (record.data.get("source") or {}).get("edition_id")
     root = Path(os.path.relpath(record.root.resolve(), ledger.path.parent.resolve())).as_posix()
     # BudgetExceeded: nothing written; the title cap is keyed by edition_id (R26)
+    section_s = plan.get("payload", {}).get("section_s")
+    intent = _section_s_build_intent(record, job_id, spec.get("route", "colab"), plan) if section_s else None
     ledger.reserve(title, month, units, job_id, edition_id=edition_id,
                    root=root if edition_id else None, route=route)   # route "modal": outside the Colab month cap
+    if section_s:
+        _section_s_save_register(record, intent, "build_intent")
     extra = {k: plan[k] for k in ("chunk", "redo") if k in plan}
     section_s = plan.get("payload", {}).get("section_s")
     if section_s:
@@ -3347,6 +3539,8 @@ def _build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
         raise
     basis = {"rate_basis": plan["rate_basis"]} if "rate_basis" in plan else {}
     record.event("job", "built", {"job_id": job_id, "kind": kind, "forecast_units": units, **extra, **basis})
+    if section_s:
+        _section_s_finish_build(record, job_id, result)
     return {"job_id": job_id, "notebook": result["notebook"],
             "inputs_zip": result["inputs_zip"], "manifest": result["manifest"],
             "forecast_units": units, **basis}

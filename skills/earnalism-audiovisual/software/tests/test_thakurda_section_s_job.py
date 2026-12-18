@@ -15,6 +15,7 @@ import textwrap
 import threading
 import fcntl
 import shutil
+import subprocess
 import types
 import unittest
 import zipfile
@@ -710,6 +711,75 @@ class SectionSImportTests(unittest.TestCase):
         self.held(self.outputs(attempt_mutate=lambda a: a.update(input_zip_sha256="0" * 64)))
         self.held(self.outputs(attempt_mutate=lambda a: a.update(outputs=["another.png"])))
 
+    def test_R2_missing_lineage_and_mutable_zip_manifest_pair_do_not_rebind_recorded_notebook(self):
+        notebook = Path(self.job["notebook"]).read_bytes()
+        self.rewrite_job(lambda data: data["items"][0].pop("source_derivative"))
+        self.assertEqual(notebook, Path(self.job["notebook"]).read_bytes())
+        self.held(self.outputs())
+        self.assertEqual(Record.load(self.rec.root).data["section_s_run"]["runs"][0]["state"], "spent")
+
+    def test_R2_missing_or_forged_notebook_and_frozen_conditioning_changes_are_held(self):
+        nb = Path(self.job["notebook"]); raw = nb.read_bytes()
+        for value in (None, raw + b"\n"):
+            with self.subTest(value=value is None):
+                if value is None: nb.unlink()
+                else: nb.write_bytes(value)
+                self.held(self.outputs())
+                nb.write_bytes(raw)
+        for ref in ("anchor-neighbours-default", "plate-kailas-room-day", "anchor-kailas-everyday"):
+            with self.subTest(ref=ref):
+                path = next((self.rec.root / a["path"] for a in self.rec.data["artifacts"]
+                             if Path(a["path"]).name == ref + "--c1.png"))
+                original = path.read_bytes(); path.write_bytes(png(Image.new("RGB", (24, 24), "red")))
+                self.held(self.outputs())
+                path.write_bytes(original)
+
+    def test_R2_receipt_exact_key_sets_refuse_extra_pin_file_and_attempt_fields(self):
+        for kind in ("pin", "file", "attempt"):
+            with self.subTest(kind=kind):
+                kwargs = {"receipt_mutate": lambda r: r.update(extra=True)} if kind == "pin" else (
+                    {"receipt_mutate": lambda r: next(iter(r["files"].values())).update(extra=True)} if kind == "file" else
+                    {"attempt_mutate": lambda a: a.update(extra=True)})
+                self.held(self.outputs(**kwargs))
+
+    def test_R2_nonRGB_or_truncated_header_only_native_PNG_is_held(self):
+        original = self.png
+        for mode in ("L", "RGBA"):
+            with self.subTest(mode=mode):
+                self.png = png(Image.new(mode, (1328, 1328)))
+                self.held(self.outputs())
+        self.png = original
+        def truncate(folder):
+            name = self.data["items"][0]["key"] + ".png"
+            path = folder / name; path.write_bytes(path.read_bytes()[:100])
+            receipt = json.loads((folder / "section-s-attempt.json").read_text())
+            receipt["output_sha256"][name] = digest(path.read_bytes())
+            write_json(folder / "section-s-attempt.json", receipt)
+        self.held(self.outputs(file_mutate=truncate))
+
+    def test_R2_every_partial_failed_or_early_return_is_spent_before_hold_without_settlement(self):
+        for mode in ("partial-complete", "incomplete", "missing-folder", "missing-build", "bad-units"):
+            with self.subTest(mode=mode):
+                other = SectionSImportTests(); other.setUp(); self.addCleanup(other.doCleanups)
+                folder = other.outputs()
+                if mode == "partial-complete":
+                    (folder / (other.data["items"][1]["key"] + ".png")).unlink()
+                elif mode == "incomplete":
+                    manifest = json.loads((folder / "manifest.json").read_text())
+                    manifest["status"] = "INCOMPLETE"; write_json(folder / "manifest.json", manifest)
+                elif mode == "missing-folder": shutil.rmtree(folder)
+                elif mode == "missing-build": Path(other.job["manifest"]).unlink()
+                with self.assertRaises(importer.ImportHeld):
+                    importer.import_job(other.rec, other.job, folder, other.ledger,
+                                        actual_units=-1 if mode == "bad-units" else .1)
+                disk = Record.load(other.rec.root)
+                self.assertEqual(disk.data["section_s_run"]["runs"][0]["state"], "spent")
+                self.assertFalse((other.rec.root / "edit" / other.job_id).exists())
+                self.assertNotEqual(other.ledger._load()[0]["state"], "settled")
+                with self.assertRaises(ValueError):
+                    jobs.build_job("edit", disk, {**other.fixture.spec, "job_id": "section-s-after-failed-return"},
+                                   other.ledger, RATES, disk.root / "jobs", month="2026-12")
+
 
 class SectionSOneRunTests(unittest.TestCase):
     def setUp(self):
@@ -815,7 +885,7 @@ class SectionSOneRunTests(unittest.TestCase):
         other = SectionSImportTests(); other.setUp(); self.addCleanup(other.doCleanups)
         other.import_actual(other.outputs())
         ref = SectionSOneRunTests.outcome(types.SimpleNamespace(rec=other.rec), other.job)
-        with self.assertRaisesRegex(ValueError, "already recorded|prior import"):
+        with self.assertRaisesRegex(ValueError, "already recorded|prior import|started/spent"):
             jobs.record_section_s_void(other.rec, other.job_id, "fixture-dispatcher", ref)
         with self.assertRaisesRegex(ValueError, "already has a built"):
             jobs.build_job("edit", other.rec, {**other.fixture.spec, "job_id": "section-s-another"}, other.ledger,
@@ -884,6 +954,145 @@ class SectionSOneRunTests(unittest.TestCase):
             self.assertEqual(compiled["keep_clause"], "")
             self.assertEqual(compiled["instruction_sha256"], digest(raw["instruction"].encode()))
             self.assertEqual(build["section_s"]["instructions"][compiled["variant"]]["instruction"], compiled["instruction"])
+
+
+class SectionSRegisterTests(unittest.TestCase):
+    """The tracked Record register survives restarts, incomplete builds and all returned outcomes."""
+    def setUp(self):
+        self.case = SectionSOneRunTests(); self.case.setUp(); self.addCleanup(self.case.doCleanups)
+        self.rec, self.root, self.ledger = self.case.rec, self.case.root, self.case.ledger
+
+    def register(self):
+        return Record.load(self.rec.root).data["section_s_run"]
+
+    def test_built_register_exact_authority_contract_and_three_packet_hashes(self):
+        result = self.case.build("section-s-register")
+        reg = self.register()
+        self.assertEqual(reg["authority_sha256"], jobs._SECTION_S_AUTHORITY)
+        self.assertEqual(len(reg["runs"]), 1)
+        run = reg["runs"][0]
+        self.assertEqual((run["job_id"], run["route"], run["state"]), (result["job_id"], "colab", "built"))
+        self.assertRegex(run["contract_sha256"], r"^[0-9a-f]{64}$")
+        for name in ("inputs_zip", "notebook", "manifest"):
+            self.assertEqual(run["packet"][name]["sha256"], digest(Path(result[name]).read_bytes()))
+            self.assertEqual(self.rec.root / run["packet"][name]["path"], Path(result[name]))
+        actions = [e["detail"]["action"] for e in self.rec.data["events"] if e["result"] == "section_s_run"]
+        self.assertEqual(actions, ["build_intent", "built"])
+
+    def test_validation_failure_has_no_intent_and_ordinary_return_is_no_write_no_lock(self):
+        with self.assertRaises(ValueError): self.case.build("section-s-bad", placement="gpu")
+        self.assertNotIn("section_s_run", Record.load(self.rec.root).data)
+        # A fresh title without any lock proves the ordinary early exit does not create it.
+        rec = Record.create(self.root / "ordinary", "ordinary", {})
+        before = rec.path.read_bytes()
+        with patch.object(jobs, "_section_s_lock", side_effect=AssertionError("ordinary must not lock")):
+            self.assertIs(jobs.mark_section_s_return(rec, "ordinary-job"), False)
+        self.assertEqual(before, rec.path.read_bytes())
+        self.assertFalse((rec.root / ".section-s-build.lock").exists())
+
+    def test_start_is_permanent_and_changed_packet_never_starts(self):
+        first = self.case.build("section-s-register")
+        notebook = Path(first["notebook"]); raw = notebook.read_bytes()
+        notebook.write_bytes(raw + b"\n")
+        with self.assertRaises(ValueError): jobs.mark_section_s_attempt_started(self.rec, first["job_id"], "dispatcher")
+        self.assertEqual(self.register()["runs"][0]["state"], "built")
+        notebook.write_bytes(raw)
+        jobs.mark_section_s_attempt_started(self.rec, first["job_id"], "dispatcher")
+        self.assertEqual(self.register()["runs"][0]["state"], "attempt_started")
+        with self.assertRaises(ValueError): jobs.mark_section_s_attempt_started(self.rec, first["job_id"], "dispatcher")
+        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "dispatcher", {})
+        with self.assertRaises(ValueError): self.case.build("section-s-new")
+
+    def test_actual_budget_refusal_creates_no_intent_bundle_or_reservation_then_valid_build_is_allowed(self):
+        caps = self.root / "synthetic-title-caps.json"
+        write_json(caps, {"thakurda": 1e-9})
+        self.ledger.caps = caps
+        with self.assertRaises(jobs.BudgetExceeded):
+            self.case.build("section-s-budget-refused")
+        self.assertNotIn("section_s_run", Record.load(self.rec.root).data)
+        self.assertFalse((self.rec.root / "jobs").exists())
+        self.assertEqual(self.ledger._load(), [])
+        self.assertFalse(any(e["result"] == "section_s_run" for e in Record.load(self.rec.root).data["events"]))
+        write_json(caps, {"thakurda": 100})
+        result = self.case.build("section-s-budget-available")
+        self.assertEqual(self.register()["runs"][0]["job_id"], result["job_id"])
+        self.assertEqual(self.register()["runs"][0]["state"], "built")
+        self.assertEqual(len(self.ledger._load()), 1)
+
+    def test_return_reads_fresh_register_is_idempotent_and_never_checks_mutable_packet_first(self):
+        stale = Record.load(self.rec.root)
+        first = self.case.build("section-s-register")
+        Path(first["inputs_zip"]).write_bytes(b"bad compressed input")
+        self.assertIs(jobs.mark_section_s_return(stale, first["job_id"]), True)
+        self.assertEqual(self.register()["runs"][0]["state"], "spent")
+        count = len(Record.load(self.rec.root).data["events"])
+        self.assertIs(jobs.mark_section_s_return(stale, first["job_id"]), True)
+        self.assertEqual(count, len(Record.load(self.rec.root).data["events"]))
+        with self.assertRaises(ValueError): self.case.build("section-s-new")
+        with self.assertRaises(ValueError): jobs.record_section_s_void(self.rec, first["job_id"], "dispatcher", {})
+
+    def test_void_fallback_register_binds_identical_contract_and_return_spends_it(self):
+        first = self.case.build("section-s-first")
+        ref = self.case.outcome(first)
+        jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref)
+        self.assertEqual(self.register()["runs"][0]["state"], "void")
+        changed = copy.deepcopy(self.case.fixture.spec)
+        changed["items"][0]["seed"] += 1
+        self.case.fixture.approve_variant(changed["items"][0])
+        changed["section_s"]["plan_approvals"] = copy.deepcopy(self.case.fixture.spec["section_s"]["plan_approvals"])
+        ledger_before = self.ledger.path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "exact contract"):
+            jobs.build_job("edit", self.rec, {**changed, "job_id": "section-s-drift"}, self.ledger, RATES,
+                           self.rec.root / "jobs", month="2026-12", route="runpod")
+        self.assertEqual(self.ledger.path.read_bytes(), ledger_before)
+        self.assertEqual(len(self.register()["runs"]), 1)
+        self.assertEqual(self.register()["runs"][0]["state"], "void")
+        # Restore the unchanged approved plan before the valid fallback.
+        for item in self.case.fixture.spec["items"]: self.case.fixture.approve_variant(item)
+        second = self.case.build("section-s-second", route="runpod")
+        reg = self.register()
+        self.assertEqual([r["state"] for r in reg["runs"]], ["void", "built"])
+        self.assertEqual(reg["runs"][0]["contract_sha256"], reg["runs"][1]["contract_sha256"])
+        jobs.mark_section_s_return(self.rec, second["job_id"])
+        self.assertEqual(self.register()["runs"][-1]["state"], "spent")
+        with self.assertRaises(ValueError): self.case.build("section-s-third", route="runpod")
+
+    def test_register_removal_or_malformed_state_cannot_reset_the_exception(self):
+        first = self.case.build("section-s-register")
+        original = json.loads(self.rec.path.read_text())
+        for mutate in (lambda d: d.pop("section_s_run"),
+                       lambda d: d["section_s_run"]["runs"][0].update(state="unused"),
+                       lambda d: d["section_s_run"].update(authority_sha256="0" * 64)):
+            with self.subTest(mutate=mutate):
+                changed = copy.deepcopy(original); mutate(changed); write_json(self.rec.path, changed)
+                with self.assertRaises(ValueError): self.case.build("section-s-reset")
+                with self.assertRaises(ValueError): jobs.mark_section_s_return(self.rec, first["job_id"])
+        write_json(self.rec.path, original)
+
+    def test_actual_process_exit_before_artifact_does_not_allow_second_bundle(self):
+        spec_path = self.root / "crash-spec.json"
+        write_json(spec_path, {**self.case.fixture.spec, "job_id": "section-s-crash"})
+        source = '''import json,os,sys
+from pathlib import Path
+from eav import colab_jobs as jobs
+from eav.record import Record
+from eav.budget import Ledger
+from tests.test_thakurda_section_s_job import RATES
+rec=Record.load(sys.argv[1])
+rec.add_artifact=lambda *args,**kwargs:os._exit(77)
+jobs.build_job("edit",rec,json.loads(Path(sys.argv[2]).read_text()),Ledger(sys.argv[3]),RATES,
+               rec.root/"jobs",month="2026-12")
+'''
+        child = subprocess.run([sys.executable, "-B", "-c", source, str(self.rec.root), str(spec_path), str(self.ledger.path)],
+                               cwd=Path(jobs.__file__).resolve().parent.parent, capture_output=True, text=True, timeout=15)
+        self.assertEqual(child.returncode, 77, child.stderr)
+        self.assertTrue((self.rec.root / "jobs/section-s-crash/inputs.zip").is_file())
+        self.assertEqual(self.register()["runs"][0]["state"], "built")
+        self.assertIsNone(self.register()["runs"][0]["packet"])
+        self.assertFalse(any(a["kind"] == "colab_job" for a in Record.load(self.rec.root).data["artifacts"]))
+        with self.assertRaises(ValueError): self.case.build("section-s-after-crash")
+        with self.assertRaises(ValueError): jobs.mark_section_s_attempt_started(self.rec, "section-s-crash", "dispatcher")
+        self.assertEqual(len(self.ledger._load()), 1)
 
 
 if __name__ == "__main__":

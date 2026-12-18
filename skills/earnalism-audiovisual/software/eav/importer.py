@@ -66,6 +66,11 @@ def import_job(record, job: dict, downloaded_dir, ledger, actual_units: float,
     """`modal`: for a job run on Modal, its dollar estimate ({"usd_estimate", "usd_basis", "usage", ...}), settled on the ledger
     entry beside the CU figure."""
     job_id = job["job_id"]
+    from .colab_jobs import mark_section_s_return
+    try:
+        section_s_expected = mark_section_s_return(record, job_id)
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        raise ImportHeld("section_s return register refused: " + str(error)) from None
     build = _read_json(job["manifest"], "build manifest")
     kind = _kind(job, build)
     if build.get("job_id", job_id) != job_id:
@@ -88,7 +93,7 @@ def import_job(record, job: dict, downloaded_dir, ledger, actual_units: float,
             artifacts, detail = _import_reel(record, job, job_id, dest, archive, archive_sha256)
         else:
             artifacts, detail = _import_notebook(record, job, job_id, kind, build,
-                                                 Path(downloaded_dir), dest)
+                                                 Path(downloaded_dir), dest, section_s_expected=section_s_expected)
         record.event("import", "accepted", {"job_id": job_id, "kind": kind,
                                             "actual_units": actual_units,
                                             "files": [a["path"] for a in artifacts], **detail})
@@ -150,6 +155,124 @@ def _section_s_items(data):
     return rows
 
 
+def _section_s_input_lineage(record, job_id, data, bound_inputs, expected):
+    """Recheck frozen conditioning and the immutable recorded notebook, not a mutable local manifest."""
+    rows = _section_s_items(data)
+    if rows is None and not expected:
+        return
+    if rows is None or not expected:
+        raise ImportHeld("section_s declaration/register identity is missing or unbound")
+    artifacts = [a for a in record.data.get("artifacts", []) if a.get("kind") == "colab_job"
+                 and (a.get("meta") or {}).get("job_id") == job_id]
+    if len(artifacts) != 1:
+        raise ImportHeld("section_s requires one recorded notebook artifact")
+    root = record.root.resolve()
+
+    def file_bytes(rel, digest):
+        if not isinstance(rel, str) or Path(rel).is_absolute() or ".." in Path(rel).parts:
+            raise ImportHeld("section_s recorded file is not title-relative")
+        path = root / rel
+        if (not path.resolve().is_relative_to(root) or not path.is_file()
+                or any(p.is_symlink() for p in [path, *path.parents] if p.is_relative_to(root))):
+            raise ImportHeld("section_s recorded file is missing or aliased")
+        raw = path.read_bytes()
+        if not isinstance(digest, str) or hashlib.sha256(raw).hexdigest() != digest:
+            raise ImportHeld("section_s recorded file hash mismatch")
+        return raw
+
+    notebook = artifacts[0]
+    try:
+        import ast
+        nb = json.loads(file_bytes(notebook["path"], notebook["sha256"]))
+        if not isinstance(nb, dict) or not isinstance(nb.get("cells"), list):
+            raise ImportHeld("section_s recorded notebook is malformed")
+        hashes = []
+        for cell in nb["cells"]:
+            if not isinstance(cell, dict):
+                raise ImportHeld("section_s recorded notebook cell is malformed")
+            source = cell.get("source", [])
+            text = source if isinstance(source, str) else "".join(source)
+            if not re.search(r"(?m)^INPUT_ZIP_SHA256\s*=", text):
+                continue
+            for node in ast.parse(text).body:
+                if (isinstance(node, ast.Assign) and len(node.targets) == 1
+                        and isinstance(node.targets[0], ast.Name) and node.targets[0].id == "INPUT_ZIP_SHA256"):
+                    hashes.append(ast.literal_eval(node.value))
+        if hashes != [hashlib.sha256(bound_inputs).hexdigest()]:
+            raise ImportHeld("section_s input archive differs from the recorded notebook binding")
+    except (OSError, ValueError, KeyError, TypeError, SyntaxError) as error:
+        raise ImportHeld("section_s recorded notebook binding is unreadable") from None
+
+    from . import refsheets
+    from PIL import Image
+    try:
+        frozen = refsheets.load(record.root)
+        with zipfile.ZipFile(io.BytesIO(bound_inputs)) as archive:
+            if len(archive.namelist()) != len(set(archive.namelist())):
+                raise ImportHeld("section_s duplicate input archive member")
+
+            def frozen_bytes(section, name):
+                entry = frozen[section][name]
+                matches = [a for a in record.data.get("artifacts", [])
+                           if (a.get("meta") or {}).get("job_id") == entry["job"]
+                           and Path(a.get("path", "")).name == entry["file"]
+                           and a.get("sha256") == entry["sha256"]]
+                if len(matches) != 1:
+                    raise ImportHeld("section_s frozen conditioning artifact is missing or ambiguous")
+                return entry, file_bytes(matches[0]["path"], entry["sha256"])
+
+            def member(name, digest):
+                if not isinstance(name, str) or name.startswith("/") or ".." in Path(name).parts:
+                    raise ImportHeld("section_s invalid conditioning member")
+                raw = archive.read(name)
+                if hashlib.sha256(raw).hexdigest() != digest:
+                    raise ImportHeld("section_s conditioning member hash mismatch")
+                return raw
+
+            neighbour = next(row for row in rows if row["variant"] == "neighbour")
+            d = neighbour.get("source_derivative")
+            required = {"parent_ref", "parent_sha256", "box", "rgb_sha256", "path", "sha256"}
+            if (not isinstance(d, dict) or set(d) != required or d.get("parent_ref") != "anchor-neighbours-default"
+                    or neighbour.get("refs") != [] or neighbour.get("source_ref") is not None):
+                raise ImportHeld("section_s neighbour requires its exact six-key conditioning lineage")
+            parent, raw = frozen_bytes("anchors", d["parent_ref"])
+            if parent["sha256"] != d["parent_sha256"]:
+                raise ImportHeld("section_s conditioning frozen parent hash mismatch")
+            box = d["box"]
+            if not isinstance(box, list) or len(box) != 4 or any(type(n) is not int for n in box):
+                raise ImportHeld("section_s invalid conditioning crop box")
+            with Image.open(io.BytesIO(raw)) as image:
+                image.load()
+                if not (0 <= box[0] < box[2] <= image.width and 0 <= box[1] < box[3] <= image.height):
+                    raise ImportHeld("section_s conditioning crop outside parent")
+                crop = image.convert("RGB").crop(tuple(box))
+            raw_child = member(neighbour["source"], neighbour["source_sha256"])
+            if hashlib.sha256(raw_child).hexdigest() != d["sha256"]:
+                raise ImportHeld("section_s derivative member differs from its lineage")
+            with Image.open(io.BytesIO(raw_child)) as image:
+                image.load()
+                if (image.format != "PNG" or image.mode != "RGB" or image.size != crop.size
+                        or image.tobytes() != crop.tobytes()
+                        or hashlib.sha256(image.tobytes()).hexdigest() != d["rgb_sha256"]):
+                    raise ImportHeld("section_s derivative is not the exact frozen-parent RGB crop")
+            kailas = next(row for row in rows if row["variant"] == "kailas")
+            refs = kailas.get("refs")
+            if (kailas.get("source_ref") != "plate-kailas-room-day" or "source_derivative" in kailas
+                    or not isinstance(refs, list) or len(refs) != 1 or not isinstance(refs[0], dict)
+                    or refs[0].get("ref") != "anchor-kailas-everyday"):
+                raise ImportHeld("section_s Kailas requires its exact frozen room and anchor")
+            plate, plate_raw = frozen_bytes("plates", "plate-kailas-room-day")
+            anchor, anchor_raw = frozen_bytes("anchors", "anchor-kailas-everyday")
+            for row, entry, raw, source_key, sha_key in [(kailas, plate, plate_raw, "source", "source_sha256"),
+                                                        (refs[0], anchor, anchor_raw, "member", "sha256")]:
+                job_key, file_key = ("source_job", "source_file") if source_key == "source" else ("job", "file")
+                if (row.get(job_key) != entry["job"] or row.get(file_key) != entry["file"]
+                        or row.get(sha_key) != entry["sha256"] or member(row[source_key], row[sha_key]) != raw):
+                    raise ImportHeld("section_s room/anchor member differs from its frozen reference")
+    except (OSError, ValueError, KeyError, TypeError, StopIteration, zipfile.BadZipFile, refsheets.RefStop) as error:
+        raise ImportHeld("section_s conditioning provenance is unreadable or incomplete") from None
+
+
 def _section_s_receipts(data, model, build, outputs, present, zip_sha, job_id):
     """Check returned evidence against the built inputs; this is not visual or rights acceptance."""
     rows = _section_s_items(data)
@@ -197,6 +320,8 @@ def _section_s_receipts(data, model, build, outputs, present, zip_sha, job_id):
             raise ImportHeld("section_s receipt is missing or belongs to another input zip")
         receipts[name] = body
     pin = receipts["model-pin-receipt.json"]
+    if set(pin) != {"files", "resolved_revision", "repo", "input_zip_sha256"}:
+        raise ImportHeld("section_s pin receipt has an unsupported schema")
     if (model.get("pin_receipt_sha256") != outputs["model-pin-receipt.json"]
             or pin.get("repo") != EDIT_REPO or pin.get("resolved_revision") != revision):
         raise ImportHeld("section_s model-pin receipt hash/repo/revision mismatch")
@@ -205,10 +330,12 @@ def _section_s_receipts(data, model, build, outputs, present, zip_sha, job_id):
         raise ImportHeld("section_s receipt does not cover every declared model file")
     for name, want in files.items():
         row = verified[name]
-        if (not isinstance(row, dict) or row.get("sha256") != want
+        if (not isinstance(row, dict) or set(row) != {"sha256", "bytes"} or row.get("sha256") != want
                 or type(row.get("bytes")) is not int or row["bytes"] < 0):
             raise ImportHeld("section_s model file receipt mismatch: " + name)
     attempt = receipts["section-s-attempt.json"]
+    if set(attempt) != {"input_zip_sha256", "outputs", "state", "output_sha256", "output_rgb_sha256"}:
+        raise ImportHeld("section_s attempt receipt has an unsupported schema")
     if attempt.get("outputs") != pngs or attempt.get("state") != "COMPLETE":
         raise ImportHeld("section_s attempt receipt must close the two expected outputs")
     raw_hashes, rgb_hashes = attempt.get("output_sha256"), attempt.get("output_rgb_sha256")
@@ -434,7 +561,7 @@ def _check_composition(manifest, present, kit) -> None:
                 raise ImportHeld(f"{name}: sample {s['file']} is not the verified kit's (sha256 differs)")
 
 
-def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path):
+def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path, *, section_s_expected=False):
     if not folder.is_dir():
         raise ImportHeld(f"downloaded folder not found: {folder}")
     manifest = _read_json(folder / "manifest.json", "manifest.json")
@@ -498,6 +625,7 @@ def _import_notebook(record, job, job_id, kind, build, folder: Path, dest: Path)
                 raise ImportHeld("edit input zip changed during import")
             with zipfile.ZipFile(io.BytesIO(bound_inputs)) as z:
                 data = json.loads(z.read("job.json"))
+            _section_s_input_lineage(record, job_id, data, bound_inputs, section_s_expected)
             section_s = _section_s_receipts(data, model, build, outputs, present, zip_sha, job_id)
             if section_s is not None:
                 input_source = io.BytesIO(bound_inputs)
