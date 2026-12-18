@@ -36,7 +36,7 @@
       "accepted": false
     }
   ],
-  "status": "REQUESTED; no object upload or principal receipt asserted",
+  "status": "ALL_FIVE_PUT_HTTP200; principal independent GET/hash confirmation pending",
   "test": "CMS AES-256-CBC envelope encrypt/decrypt roundtrip of nonsensitive fixture passes locally; private key never displayed.",
   "local_render_state": "PL01 complete388.10s; PL03 active; queue controller paused at safe policy-update boundary; PL07/08 held per latest principal instruction."
 }

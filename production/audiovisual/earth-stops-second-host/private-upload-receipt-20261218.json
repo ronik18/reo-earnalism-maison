@@ -1,0 +1,54 @@
+{
+  "schema": "eav.private-upload-receipt/1",
+  "ciphertext_sha256": "580cb7665b0811457ece354e352705bf7f38a23264b787204f6fd3e1f7d6ff9c",
+  "destination": "Existing private R2 store; exact host checked without disclosure",
+  "entries": [
+    {
+      "name": "cloud-composite-original",
+      "sha256": "1b0dad77f8d88b22e027309d091ea2790767db8da9afd60e973191a49c867f2a",
+      "bytes": 10240470,
+      "at": "2026-12-18T03:43:48.316637+00:00",
+      "attempts": 1,
+      "status": "UPLOADED",
+      "http_status": 200
+    },
+    {
+      "name": "cloud-derived-proof",
+      "sha256": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
+      "bytes": 16539466,
+      "at": "2026-12-18T03:43:50.003139+00:00",
+      "attempts": 1,
+      "status": "UPLOADED",
+      "http_status": 200
+    },
+    {
+      "name": "R04-proof-held",
+      "sha256": "100941b5fad1ccdc072695bc06f96794d07409c4566f7c8ca0dab2df3c57d3c5",
+      "bytes": 1250092,
+      "at": "2026-12-18T03:43:52.121307+00:00",
+      "attempts": 1,
+      "status": "UPLOADED",
+      "http_status": 200
+    },
+    {
+      "name": "R01-numeric-reconstruction",
+      "sha256": "d639eb0199c4c6d320ad58d9db9389ce52bebed12c0e5d6ce2e11fe97f72bade",
+      "bytes": 12450,
+      "at": "2026-12-18T03:43:53.567678+00:00",
+      "attempts": 1,
+      "status": "UPLOADED",
+      "http_status": 200
+    },
+    {
+      "name": "PL01-4K-candidate",
+      "sha256": "dc6f5e3cf47764acf4907602f1af7188cc9864846043be631dd0c154d21e2b4e",
+      "bytes": 4462578,
+      "at": "2026-12-18T03:43:54.488832+00:00",
+      "attempts": 1,
+      "status": "UPLOADED",
+      "http_status": 200
+    }
+  ],
+  "remote_hash_verified": false,
+  "status": "ALL_FIVE_UPLOADED_AWAITING_PRINCIPAL_HASH_VERIFICATION"
+}
