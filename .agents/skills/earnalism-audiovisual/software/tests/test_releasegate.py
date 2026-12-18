@@ -1,6 +1,7 @@
 """The release decision: fail closed, recomputed from the records, bound to the exact master (release-compliance.md).
 
 The contract's own verdict is patched here (eav.prove has its own tests); every other gate reads real files."""
+from copy import deepcopy
 import hashlib
 import json
 import tempfile
@@ -19,12 +20,56 @@ def sha(data: bytes) -> str:
 
 GENERATION = {"model": "org/music-model", "revision": "r" * 40, "weight_sha256": {"w.safetensors": "e" * 64},
               "seed": 7, "prompt": "a low drone", "steps": 60, "output_sha256": "b" * 64}
+CLAUSE = "Apache-2.0 section 2 grants the right to use the model without a field limit."
+SCORE_LICENCE = "Licence as read.\nApache-2.0 section 2 grants the right to use the model\nwithout a field limit.\nEnd."
+REVIEW_NAMES = ("commercial_authorization", "third_party_risk", "exclusive_claims")
+
+
+def passing_reviews(asset_sha="b" * 64, licence_sha=None):
+    """Three independent PASS reviews of a model-made sound row, citing a note of an unknown schema."""
+    licence_sha = licence_sha or sha(SCORE_LICENCE.encode())
+    return {n: {"status": "PASS", "by": "an independent reader", "at": "2026-12-17T12:00Z",
+                "evidence": ["rights/review.md"], "open": [], "asset_sha256": asset_sha, "licence_sha256": licence_sha}
+            for n in REVIEW_NAMES}
+
+
 MODEL_MUSIC = {"ai_generated": True, "origin": "ai_generated", "ownership_claim": "owner_authorised_use",
                "generation_record": {"path": "rights/gen.json", "sha256": sha(json.dumps(GENERATION).encode())},
-               "commercial_use_clause": "Apache-2.0 section 2 grants the right to use the model without a field limit.",
-               "content_id": {"checked": True, "method": "fingerprint search", "result": "no_match", "at": "2026-12-18T04:00Z"},
-               "monetisation": {"youtube": "no claim recorded", "instagram": "no claim recorded"},
+               "licence_evidence": {"path": "rights/pages/score-licence.txt", "sha256": sha(SCORE_LICENCE.encode())},
+               "rights_reviews": passing_reviews(),
+               "commercial_use_clause": CLAUSE,
+               # platform checks on the exact master (CR5-03); the master here is the bytes written by Title
+               "content_id": {"checked": True, "method": "platform_checks", "platform": "youtube",
+                              "upload_identity": "private-upload-1", "master_sha256": sha(b"master bytes"),
+                              "evidence": [{"path": "rights/review.md", "sha256": sha(b"review")}],
+                              "result": "no_match", "at": "2026-12-18T04:00Z"},
+               "monetisation": {"youtube": "not_requested", "instagram": "not_requested"},
                "attribution_reason": "the licence asks for none on audio", "restrictions": "none stated in the licence as read"}
+
+
+def music_record(asset="score", asset_sha="b" * 64, **stem):
+    """A record shaped like the music terms record (schema eav.ws-f-music-evidence/1); its status is HOLD unless changed."""
+    entry = {"id": asset, "asset_sha256": asset_sha, "commercial_authorization": "HOLD", "third_party_risk": "HOLD",
+             "exclusive_claims": {"status": "NO_EXCLUSIVE_CLAIM_RECORDED", "result": "not_claimed"},
+             "content_id": {"checked": False, "result": None, "status": "NOT_SCANNED",
+                            "method": "Offline provenance, prompt and terms review only; no Content ID database or similarity scan."},
+             "monetisation": {"youtube": "HOLD", "instagram": "HOLD"}}
+    entry.update(stem)
+    return {"schema": "eav.ws-f-music-evidence/1", "verdict": "HOLD_OUTPUT_CLEARANCE_AND_MONETISATION", "per_stem": [entry]}
+
+
+def script_record(script_sha, verdict="HOLD; scoped corpus checks only", nested="HOLD_PENDING_INDEPENDENT_CONTEXT_AND_UNINSPECTED_CORPUS"):
+    """A record shaped like the script comparison record (schema eav.script-originality-evidence-handoff/1)."""
+    return {"schema": "eav.script-originality-evidence-handoff/1",
+            "popular_treatments": {"script_sha256": script_sha, "decision": nested},
+            "whole_originality_or_legal_clearance": verdict}
+
+
+def region_record(status="HOLD_BODY_NOT_CAPTURED", clearance="NOT_ESTABLISHED", regions=ACTIVE):
+    """A record shaped like the regional captures record (schema eav.official-regional-copyright-captures/2)."""
+    return {"schema": "eav.official-regional-copyright-captures/2",
+            "records": [{"region": r, "capture_status": status, "title_clearance": clearance,
+                         "worldwide_social_distribution_clearance": clearance} for r in regions]}
 
 
 class Title:
@@ -40,6 +85,7 @@ class Title:
         self.film.write_bytes(b"master bytes")
         self.write("script.md", "The script.\n")
         self.write("rights/pages/nasa.html", "licence page")
+        self.write("rights/pages/score-licence.txt", SCORE_LICENCE)
         self.write("rights/review.md", "review")
         self.write("rights/gen.json", json.dumps(GENERATION))
         self.write("voice/test-take.wav", "synthetic narration take")
@@ -51,7 +97,7 @@ class Title:
         self.assets = {"schema": rg.ASSETS_SCHEMA, "none_used": {"sound": "no effects in this film"}, "assets": [
             self.asset("day-map", "data", attribution="Earth imagery rendered by Earnalism from NASA Blue Marble data."),
             self.asset("narrator", "voice", ai_generated=True, origin="ai_generated", ownership_claim="licensed_use"),
-            self.asset("score", "music", **MODEL_MUSIC)]}
+            self.asset("score", "music", **deepcopy(MODEL_MUSIC))]}
         self.disclosure = {"schema": rg.DISCLOSURE_SCHEMA, "synthetic_voice": True,
                            "synthetic_or_altered_picture": "rendered, not photographed",
                            "platform_label": {"required": True, "page": "rights/pages/nasa.html"},
@@ -202,6 +248,11 @@ class DecideTests(Base):
             self.assertEqual(self.gate(self.decide(write=False), "music.licence")["status"], "HOLD", record)
         self.t.write("rights/gen.json", json.dumps(GENERATION))
         row["generation_record"] = MODEL_MUSIC["generation_record"]
+        # CR5-04: the three rights reviews bind the asset bytes, so a row without any sha256 can no longer reach PASS
+        # (the old test passed a review that bound nothing); restore the bytes the reviews name
+        self.t.save()
+        self.assertEqual(self.gate(self.decide(write=False), "music.licence")["status"], "HOLD")
+        row["sha256"] = "b" * 64
         self.t.save()
         doc = self.decide()
         self.assertEqual(doc["verdict"], "PASS")
@@ -259,6 +310,133 @@ class DecideTests(Base):
         (self.t.repo / "contracts/publication-policy.json").unlink()
         with self.assertRaises(rg.Refused):
             rg.decide(self.t.root, self.t.film)
+
+
+class EvidenceContentTests(Base):
+    """CR5-01 to CR5-03: the gate reads what the cited evidence says, and the typed Content ID and monetisation values."""
+
+    def put(self, rel, doc):
+        body = json.dumps(doc)
+        self.t.write(rel, body)
+        return {"path": rel, "sha256": sha(body.encode())}
+
+    def score(self, **more):
+        row = self.t.assets["assets"][2]
+        row.update(more)
+        self.t.save()
+        return row
+
+    def music(self):
+        return self.gate(self.decide(write=False), "music.licence")
+
+    def originality(self, evidence):
+        c = self.t.clearance["originality"]
+        c["evidence"] = evidence
+        self.t.save()
+        return rg._decision(rg._Reader(self.t.root, self.t.repo), c, "originality", "rights/script-clearance.json",
+                            {"decision": "originality", "script_sha256": sha(b"The script.\n"), "regions": ACTIVE})
+
+    def test_probe_g_originality_pass_citing_a_record_that_says_hold_is_refused(self):
+        ref = self.put("compliance/script.json", script_record(sha(b"The script.\n")))
+        status, opens = self.originality([ref])
+        self.assertEqual(status, "HOLD")
+        self.assertTrue(any("PASS refused" in o and "whole_originality_or_legal_clearance" in o for o in opens), opens)
+        self.assertEqual(self.gate(self.decide(write=False), "script.originality")["status"], "HOLD")
+
+    def test_originality_pass_citing_a_record_that_says_pass_for_the_exact_script_still_passes(self):
+        ref = self.put("compliance/script.json", script_record(sha(b"The script.\n"), verdict="PASS", nested="PASS"))
+        self.assertEqual(self.originality([ref]), ("PASS", []))
+        wrong = self.put("compliance/script.json", script_record("f" * 64, verdict="PASS", nested="PASS"))
+        self.assertEqual(self.originality([wrong])[0], "HOLD")           # bound to another script
+        nested = script_record(sha(b"The script.\n"), verdict="PASS", nested="PASS")
+        nested["popular_treatments"]["decision"] = "HOLD_PENDING_CONTEXT"
+        self.assertEqual(self.originality([self.put("compliance/script.json", nested)])[0], "HOLD")
+
+    def test_a_record_with_no_status_for_the_decision_or_that_cannot_be_parsed_refuses_pass(self):
+        ref = self.put("compliance/music.json", music_record())
+        status, opens = self.originality([ref])                       # a music record says nothing about originality
+        self.assertEqual(status, "HOLD")
+        self.assertTrue(any("has no status for originality" in o for o in opens), opens)
+        self.t.write("compliance/broken.json", "{not json")
+        status, opens = self.originality(["compliance/broken.json"])
+        self.assertEqual(status, "HOLD")
+        self.assertTrue(any("cannot be parsed" in o for o in opens), opens)
+
+    def test_unknown_schema_evidence_keeps_its_behaviour_and_is_named_when_something_else_holds(self):
+        self.t.write("rights/note.json", json.dumps({"schema": "some.other/1", "status": "HOLD"}))
+        self.assertEqual(self.originality(["rights/review.md", "rights/note.json"]), ("PASS", []))
+        self.t.clearance["originality"]["open"] = ["one passage close to its source"]
+        self.t.save()
+        status, opens = rg._decision(rg._Reader(self.t.root, self.t.repo), self.t.clearance["originality"], "originality", "x")
+        self.assertEqual(status, "HOLD")
+        self.assertTrue(any("evidence content not machine-checked" in o for o in opens), opens)
+
+    def test_probe_c_the_word_hold_is_not_a_monetisation_value(self):
+        for bad in ({"youtube": "HOLD", "instagram": "HOLD"}, {"youtube": "unknown", "instagram": "not_requested"},
+                    {"youtube": "no claim recorded", "instagram": "no claim recorded"}, {"youtube": "not_requested"},
+                    {"youtube": "ELIGIBLE_ASSESSED", "instagram": "not_requested"}, None):
+            self.score(monetisation=bad)
+            gate = self.music()
+            self.assertEqual(gate["status"], "HOLD", bad)
+            self.assertTrue(any("monetisation" in o for o in gate["open"]), bad)
+        self.score(monetisation={"youtube": "not_eligible", "instagram": "not_requested"})
+        self.assertEqual(self.music()["status"], "PASS")
+
+    def test_eligible_assessed_needs_hash_bound_evidence_that_does_not_itself_hold(self):
+        self.score(monetisation={"youtube": "eligible_assessed", "instagram": "not_requested"})
+        self.assertEqual(self.music()["status"], "HOLD")                                     # no evidence at all
+        self.score(monetisation={"youtube": "eligible_assessed", "instagram": "not_requested",
+                                 "evidence": [{"path": "rights/review.md", "sha256": "0" * 64}]})
+        self.assertEqual(self.music()["status"], "HOLD")                                     # hash does not match
+        ref = self.put("compliance/music.json", music_record())                              # says HOLD for the stem
+        self.score(monetisation={"youtube": "eligible_assessed", "instagram": "not_requested", "evidence": [ref]})
+        gate = self.music()
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertTrue(any("monetisation" in o and "does not assess" in o for o in gate["open"]), gate["open"])
+        ref = self.put("compliance/music.json", music_record(monetisation={"youtube": "eligible_assessed", "instagram": "HOLD"}))
+        self.score(monetisation={"youtube": "eligible_assessed", "instagram": "not_requested", "evidence": [ref]})
+        self.assertEqual(self.music()["status"], "PASS")                                      # only youtube is claimed
+        self.score(monetisation={"youtube": "eligible_assessed", "instagram": "eligible_assessed", "evidence": [ref]})
+        self.assertEqual(self.music()["status"], "HOLD")
+
+    def test_probe_d2_checked_true_with_any_method_text_is_not_a_content_id_result(self):
+        for method in ("Offline provenance, prompt and terms review only; no Content ID database or similarity scan.",
+                       "fingerprint search", "", "Platform_Checks"):
+            self.score(content_id={"checked": True, "method": method, "result": "no_match", "at": "2026-12-18T19:08Z"})
+            gate = self.music()
+            self.assertEqual(gate["status"], "HOLD", method)
+            self.assertTrue(any("Content ID" in o for o in gate["open"]), method)
+
+    def test_platform_checks_need_the_exact_master_an_upload_identity_and_evidence(self):
+        good = dict(MODEL_MUSIC["content_id"])
+        self.score(content_id=good)
+        self.assertEqual(self.music()["status"], "PASS")
+        for patch, why in (({"master_sha256": "a" * 64}, "exact master"), ({"master_sha256": None}, "exact master"),
+                           ({"upload_identity": " "}, "upload identity"), ({"platform": "vimeo"}, "upload identity"),
+                           ({"evidence": []}, "no evidence"), ({"evidence": [{"path": "rights/review.md", "sha256": "0" * 64}]}, "hash"),
+                           ({"evidence": None}, "no evidence")):
+            self.score(content_id={**good, **patch})
+            gate = self.music()
+            self.assertEqual(gate["status"], "HOLD", patch)
+        # evidence that is a record of a known schema saying NOT_SCANNED cannot support a completed platform check
+        ref = self.put("compliance/music.json", music_record())
+        self.score(content_id={**good, "evidence": [ref]})
+        gate = self.music()
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertTrue(any("no completed Content ID check" in o for o in gate["open"]), gate["open"])
+
+    def test_a_limited_corpus_scan_is_a_risk_note_and_never_satisfies_the_gate(self):
+        scan = {"checked": True, "method": "limited_corpus_scan", "tool": "a fingerprint tool", "version": "1.2",
+                "corpus": "a small local reference set", "evidence": [{"path": "rights/review.md", "sha256": sha(b"review")}],
+                "result": "no_match", "at": "2026-12-18T19:08Z"}
+        self.score(content_id=scan)
+        gate = self.music()
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertTrue(any("risk note" in o for o in gate["open"]), gate["open"])
+        self.score(content_id={**scan, "tool": None})
+        self.assertTrue(any("tool, version and corpus" in o for o in self.music()["open"]))
+        self.score(content_id={**scan, "result": "match"})
+        self.assertEqual(self.music()["status"], "FAIL")
 
 
 class VerifyTests(Base):

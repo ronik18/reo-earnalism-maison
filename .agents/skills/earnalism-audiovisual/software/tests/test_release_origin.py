@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 from eav import adopt, cli, colab_jobs, releasegate as rg, sourcerights
-from tests.test_releasegate import GENERATION, MODEL_MUSIC, Base, sha
+from tests.test_releasegate import GENERATION, MODEL_MUSIC, SCORE_LICENCE, Base, music_record, sha
 
 SOFTWARE = Path(__file__).resolve().parents[1]
 EARTH_RECORDS = ("rights/assets.json", "rights/disclosure.json", "rights/script-clearance.json",
@@ -237,6 +237,94 @@ class OriginTests(Base):
             self.t.save()
             self.assertEqual(self.music()["status"], "FAIL", name)
 
+    def put(self, rel, doc):
+        body = json.dumps(doc)
+        self.t.write(rel, body)
+        return {"path": rel, "sha256": sha(body.encode())}
+
+    def test_probe_e_a_pasted_clause_and_no_reviews_cannot_pass_the_clause_route(self):
+        found = "The code licence grants permissions over the licensed Work; silence neither prohibits nor grants output use."
+        row = self.row(commercial_use_clause=found)
+        row.pop("rights_reviews")
+        self.t.save()
+        gate = self.music()
+        self.assertEqual(gate["status"], "HOLD")
+        text = " ".join(gate["open"])
+        self.assertIn("not a verbatim passage", text)
+        for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
+            self.assertIn(name, text)
+
+    def test_the_clause_must_be_in_the_licence_text_whitespace_runs_aside(self):
+        self.assertEqual(self.music()["status"], "PASS")                  # the fixture clause is in the licence page
+        self.row(commercial_use_clause="Apache-2.0   section 2 grants\nthe right to use the model without a field limit.")
+        self.assertEqual(self.music()["status"], "PASS")                  # only runs of whitespace are normalised
+        self.row(commercial_use_clause="Apache-2.0 section 2 grants the right to use the model")
+        self.assertEqual(self.music()["status"], "PASS")                  # a verbatim part of the licence is a quotation
+        for bad in ("apache-2.0 section 2 grants the right to use the model without a field limit.",   # case differs
+                    "section 2 grants every right to use the model", "a grant", " "):
+            self.row(commercial_use_clause=bad)
+            self.assertEqual(self.music()["status"], "HOLD", bad)
+        self.row(commercial_use_clause=MODEL_MUSIC["commercial_use_clause"])
+        self.t.write("rights/pages/score-licence.txt", SCORE_LICENCE + " edited")      # the page changed after the hash
+        self.assertEqual(self.music()["status"], "HOLD")
+
+    def test_each_of_the_three_reviews_is_needed_on_the_clause_route_too(self):
+        for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
+            for key, bad in (("status", "HOLD"), ("by", None), ("evidence", []), ("open", ["unresolved"]),
+                             ("asset_sha256", "0" * 64), ("licence_sha256", "0" * 64)):
+                with self.subTest(name=name, key=key):
+                    row = self.row()
+                    saved = row["rights_reviews"][name][key]
+                    row["rights_reviews"][name][key] = bad
+                    self.t.save()
+                    self.assertEqual(self.music()["status"], "HOLD")
+                    row["rights_reviews"][name][key] = saved
+            row = self.row()
+            row["rights_reviews"][name]["status"] = "FAIL"
+            self.t.save()
+            self.assertEqual(self.music()["status"], "FAIL", name)
+            row["rights_reviews"][name]["status"] = "PASS"
+        self.row()
+        self.assertEqual(self.music()["status"], "PASS")
+        row = self.row()
+        saved = row.pop("rights_reviews")
+        self.t.save()
+        self.assertEqual(self.music()["status"], "HOLD")
+        row["rights_reviews"] = saved
+
+    def test_probe_f2_three_pass_reviews_citing_a_record_that_says_hold_are_refused_on_both_routes(self):
+        ref = self.put("compliance/music.json", music_record())
+        for route in ("clause", "basis"):
+            row = self.reviewed_basis() if route == "basis" else self.row()
+            for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
+                row["rights_reviews"][name]["evidence"] = [ref]
+            self.t.save()
+            gate = self.music()
+            self.assertEqual(gate["status"], "HOLD", route)
+            text = " ".join(gate["open"])
+            self.assertIn("PASS refused", text, route)
+            self.assertIn("says 'HOLD' for commercial_authorization of score", text, route)
+            self.assertIn("says 'HOLD' for third_party_risk of score", text, route)
+            self.assertNotIn("exclusive_claims of score", text)            # the record says not_claimed for that one
+
+    def test_reviews_citing_a_record_that_itself_says_pass_for_the_asset_still_pass(self):
+        ref = self.put("compliance/music.json", music_record(commercial_authorization="PASS", third_party_risk="PASS"))
+        for route in ("clause", "basis"):
+            row = self.reviewed_basis() if route == "basis" else self.row()
+            for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
+                row["rights_reviews"][name]["evidence"] = [ref]
+            self.t.save()
+            self.assertEqual(self.music()["status"], "PASS", route)
+        # the same record for different asset bytes or another asset id refuses
+        for other in (music_record(asset_sha="a" * 64, commercial_authorization="PASS", third_party_risk="PASS"),
+                      music_record(asset="other", commercial_authorization="PASS", third_party_risk="PASS")):
+            ref = self.put("compliance/music.json", other)
+            row = self.row()
+            for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
+                row["rights_reviews"][name]["evidence"] = [ref]
+            self.t.save()
+            self.assertEqual(self.music()["status"], "HOLD")
+
     def test_basis_assessment_cannot_be_reused_for_another_receipt_or_licence_version(self):
         for key in ("basis","generation_record_sha256","licence_url","licence_issuer","licence_fetched_at","licence_version"):
             row = self.reviewed_basis()
@@ -327,9 +415,13 @@ class ReviewedMusicRealGateTests(unittest.TestCase):
             ownership_claim="none_asserted",exclusive_claim=False,commercial_use_clause=None,
             commercial_use_basis=rg.OPEN_WEIGHT_BASIS,attribution_reason="Synthetic test card asks for no credit",
             restrictions="Synthetic card conduct requirements retained; no exclusive rights asserted",
-            monetisation={"youtube":"Synthetic no claim", "instagram":"Synthetic no claim"},
-            content_id={"checked":True,"method":"Synthetic fingerprint comparison, not global clearance",
+            monetisation={"youtube":"not_requested", "instagram":"not_requested"},
+            content_id={"checked":True,"method":"platform_checks","platform":"youtube","upload_identity":"synthetic-private-upload",
+                        "master_sha256":state["film"],"evidence":[writer.put("rights/music-content-id-note.txt",b"synthetic platform result")],
                         "result":"no_match","at":"2026-12-18T04:00:00Z"})
+        licence_ref = writer.put("rights/music-licence.txt",
+            b"Synthetic licence text.\nExplicit synthetic fixture   commercial-use grant\nEnd of the synthetic text.")
+        music["licence_evidence"] = dict(music["licence_evidence"], **licence_ref)
         music["generation"]["version"]="a"*40
         music["generation"]["entitlement"]["version"]="a"*40
         generation = dict(GENERATION,model=music["generation"]["model"],revision=music["generation"]["version"],
@@ -345,6 +437,7 @@ class ReviewedMusicRealGateTests(unittest.TestCase):
         music["generation_record"] = writer.put("rights/music-generation.json",generation)
         for review in music["rights_reviews"].values():
             review["asset_sha256"] = music["sha256"]
+            review["licence_sha256"] = licence_ref["sha256"]
         music["rights_reviews"]["commercial_authorization"].update(basis=rg.OPEN_WEIGHT_BASIS,execution_mode="self_hosted_open_weights",
             generation_record_sha256=music["generation_record"]["sha256"],
             **{"licence_"+k:music["licence_evidence"][k] for k in ("url","issuer","fetched_at","version")})

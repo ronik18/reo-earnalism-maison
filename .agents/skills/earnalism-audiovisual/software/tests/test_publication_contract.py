@@ -1389,5 +1389,79 @@ class CR4PublicationTests(unittest.TestCase):
         finally:case.doCleanups()
 
 
+class CR5EvidenceContentTests(unittest.TestCase):
+    """CR5-01 in the contract layer: a PASS review is refused when the record it cites says HOLD, or says nothing, about it.
+    Synthetic records only; nothing here is a clearance."""
+    ACTIVE = ["IN", "US", "GB", "SG", "PH", "TH"]
+    DISTRIBUTION = [{"platform": "youtube", "scope": "WORLDWIDE", "territories": []},
+                    {"platform": "instagram", "scope": "WORLDWIDE", "territories": []}]
+
+    def setUp(self):
+        from tests.test_releasegate import Title, music_record, region_record
+        self.tmp = TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.title = Title(self.tmp.name)
+        self.music_record, self.region_record = music_record, region_record
+
+    def put(self, rel, doc):
+        body = json.dumps(doc)
+        self.title.write(rel, body)
+        return {"path": rel, "sha256": hashlib.sha256(body.encode()).hexdigest()}
+
+    def check(self, evidence, scope=None, platforms=("youtube", "instagram")):
+        reader = rg._Reader(self.title.root, self.title.repo)
+        chk = pc._Check(reader, hashlib.sha256(b"master bytes").hexdigest(), self.ACTIVE, NOW)
+        review = {"status": "PASS", "by": "an independent reader", "at": "2026-12-18T01:00:00Z", "open": [],
+                  "evidence": evidence}
+        chk.scope({"scope": "WORLDWIDE", "territories": [], "basis": "assessment_coverage",
+                   "platforms": list(platforms), "review": review, **(scope or {})}, self.DISTRIBUTION, "score")
+        return chk.gates["regions.eligibility"]
+
+    def test_probe_h_worldwide_scope_review_citing_the_music_record_is_refused(self):
+        gate = self.check([self.put("compliance/music.json", self.music_record())])
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertTrue(any("PASS refused" in o and "has no status for scope" in o for o in gate["open"]), gate["open"])
+
+    def test_scope_review_citing_a_regional_record_needs_every_active_region_and_worldwide_clearance_to_say_pass(self):
+        held = self.check([self.put("compliance/regions.json", self.region_record())])
+        self.assertEqual(held["status"], "HOLD")
+        self.assertTrue(any("title_clearance" in o for o in held["open"]), held["open"])
+        title_only = self.check([self.put("compliance/regions.json", self.region_record("CAPTURED", "PASS"))])
+        self.assertEqual(title_only["status"], "PASS")                      # the synthetic record says PASS everywhere
+        record = self.region_record("CAPTURED", "PASS")
+        record["records"][0]["worldwide_social_distribution_clearance"] = "NOT_ESTABLISHED"
+        self.assertEqual(self.check([self.put("compliance/regions.json", record)])["status"], "HOLD")
+        partial = self.region_record("CAPTURED", "PASS", regions=self.ACTIVE[:2])
+        gate = self.check([self.put("compliance/regions.json", partial)])
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertTrue(any("every active region" in o for o in gate["open"]), gate["open"])
+
+    def test_scope_review_with_an_unknown_schema_note_is_unchanged_and_an_unparseable_json_file_refuses(self):
+        self.assertEqual(self.check([{"path": "rights/review.md", "sha256": hashlib.sha256(b"review").hexdigest()}])["status"], "PASS")
+        self.title.write("compliance/broken.json", "{")
+        gate = self.check([{"path": "compliance/broken.json", "sha256": hashlib.sha256(b"{").hexdigest()}])
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertTrue(any("cannot be parsed" in o for o in gate["open"]), gate["open"])
+
+    def test_the_four_rights_reviews_of_an_inventory_asset_are_read_against_the_music_record(self):
+        record = self.music_record()
+        for name in ("commercial_authorization", "third_party_risk"):
+            reader = rg._Reader(self.title.root, self.title.repo)
+            chk = pc._Check(reader, hashlib.sha256(b"master bytes").hexdigest(), self.ACTIVE, NOW)
+            ref = self.put("compliance/music.json", record)
+            review = {"status": "PASS", "by": "an independent reader", "at": "2026-12-18T01:00:00Z", "open": [], "evidence": [ref]}
+            self.assertFalse(chk.decision("music.licence", review, "score " + name,
+                                          subject={"decision": name, "asset": "score", "asset_sha256": "b" * 64}))
+            self.assertEqual(chk.gates["music.licence"]["status"], "HOLD")
+        passing = self.music_record(commercial_authorization="PASS")
+        reader = rg._Reader(self.title.root, self.title.repo)
+        chk = pc._Check(reader, hashlib.sha256(b"master bytes").hexdigest(), self.ACTIVE, NOW)
+        review = {"status": "PASS", "by": "an independent reader", "at": "2026-12-18T01:00:00Z", "open": [],
+                  "evidence": [self.put("compliance/music.json", passing)]}
+        self.assertTrue(chk.decision("music.licence", review, "score commercial_authorization",
+                                     subject={"decision": "commercial_authorization", "asset": "score", "asset_sha256": "b" * 64}))
+        self.assertEqual(chk.gates["music.licence"]["open"], [])
+
+
 if __name__ == '__main__':
     unittest.main()

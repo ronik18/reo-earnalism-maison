@@ -29,7 +29,7 @@ CLEARANCE_SCHEMA = "eav.script-clearance/1"
 ASSETS_SCHEMA = "eav.asset-rights/1"
 DISCLOSURE_SCHEMA = "eav.disclosure/1"
 NARRATION_SCHEMA = "eav.narration-verification/1"
-RULES = 4                       # reviewed open-weight music basis; older decisions are stale
+RULES = 5                       # evidence content read, typed monetisation/Content ID, clause in the licence text; older decisions are stale
 POLICY = "contracts/publication-policy.json"
 REPO = "@repo/"
 GATES = ("prove.verdict", "script.facts", "script.originality", "script.ownership", "assets.rights", "voice.licence",
@@ -46,6 +46,8 @@ OWNERSHIP_CLAIMS = ("none_asserted", "owner_authorised_use", "licensed_use", "de
 MODEL_MADE = ("ai_generated", "ai_assisted")          # origins that need the full model-output evidence below
 SOUND_KINDS = ("music", "sound")
 CONTENT_ID_RESULTS = ("no_match", "match", "inconclusive")
+MONETISATION_VALUES = ("eligible_assessed", "not_requested", "not_eligible")       # CR5-02: a closed set
+CONTENT_ID_METHODS = ("platform_checks", "limited_corpus_scan")                      # CR5-03: a typed method
 PLATFORMS = ("youtube", "instagram")
 GENERATION_KEYS = ("model", "revision", "weight_sha256", "seed", "prompt", "steps", "output_sha256")
 OPEN_WEIGHT_BASIS = "open_weights_no_extra_output_commercial_restriction_identified"
@@ -97,6 +99,7 @@ class _Reader:
     def __init__(self, root: Path, repo):
         self.root, self.repo, self.seen = Path(root).resolve(), Path(repo).resolve() if repo is not None else None, {}
         self.signatures = {}
+        self.film_sha = None          # the exact master's sha256, set by _compute; platform checks bind to it
 
     @staticmethod
     def signature(path):
@@ -227,8 +230,10 @@ def _worst(statuses) -> str:
     return "FAIL" if "FAIL" in statuses else "HOLD" if "HOLD" in statuses else "PASS"
 
 
-def _decision(reader, block, name, src):
-    """One of the five clearance decisions -> (status, open items). PASS needs who, when, evidence on disk, nothing open."""
+def _decision(reader, block, name, src, subject=None):
+    """One of the five clearance decisions -> (status, open items). PASS needs who, when, evidence on disk, nothing open,
+    and (CR5-01) that a cited evidence record of a known schema does not itself say HOLD, FAIL, NOT_SCANNED, UNKNOWN or
+    NOT_ESTABLISHED for the same asset or decision, or say nothing about it. `subject` names that asset/decision."""
     if not isinstance(block, dict) or block.get("status") not in STATUSES:
         return "HOLD", [f"{name}: no decision recorded in {src}"]
     listed = block.get("open")
@@ -246,8 +251,16 @@ def _decision(reader, block, name, src):
             name_or_path = rel.get("path") if isinstance(rel, dict) else rel
             if not reader.note(name_or_path) or (isinstance(rel, dict) and reader.seen.get(name_or_path) != rel.get("sha256")):
                 status, opens = "HOLD", opens + [f"{name}: evidence {rel} does not exist"]
+    unchecked = []
+    if isinstance(evidence, list) and evidence:
+        from . import publication_contract
+        refusals, unchecked = publication_contract.evidence_refusals(reader, evidence, subject or {"decision": name})
+        if status == "PASS" and refusals:
+            status, opens = "HOLD", opens + [f"{name}: PASS refused, {why}" for why in refusals]
     if status == "PASS" and opens:
         status = "HOLD"                       # a PASS with open items is not a PASS
+    if status != "PASS" and unchecked:
+        opens = opens + [f"{name}: evidence content not machine-checked: {', '.join(map(str, unchecked))}"]
     return status, opens
 
 
@@ -412,6 +425,27 @@ def _open_weight_provenance(reader, row, ident, authorization):
     return opens
 
 
+def _three_reviews(reader, row, ident, full=False, scope_sha=None):
+    """The commercial authorization, third-party risk and exclusive-claims reviews of a model-made sound row (CR5-04): each
+    must be a PASS whose cited evidence does not itself say HOLD, FAIL or NOT_SCANNED for this asset, and must bind the
+    asset bytes and the licence page as read (`full`: and, on the reviewed-basis route, the rights scope). Whatever the route."""
+    status, opens = "PASS", []
+    licence = row.get("licence_evidence")
+    reviews = row.get("rights_reviews") if isinstance(row.get("rights_reviews"), dict) else {}
+    for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
+        review = reviews.get(name)
+        result, missing = _decision(reader, review, ident + " " + name, "rights/assets.json",
+                                    {"decision": name, "asset": ident, "asset_sha256": row.get("sha256")})
+        status, opens = _worst([status, result]), opens + missing
+        bound = isinstance(review, dict) and isinstance(licence, dict) and _SHA.fullmatch(str(row.get("sha256"))) is not None \
+            and not any((review.get("asset_sha256") != row.get("sha256"), review.get("licence_sha256") != licence.get("sha256")))
+        if full and (not bound or scope_sha is None or review.get("rights_scope_sha256") != scope_sha):
+            bound = False
+        if not bound:
+            opens.append(f"{ident}: {name} does not bind the current asset/licence" + ("/scope" if full else ""))
+    return _worst([status, "HOLD" if opens else "PASS"]), opens
+
+
 def _reviewed_commercial_basis(reader, row, ident):
     """A bounded terms assessment is not an Apache grant over every output or an ownership claim.
 
@@ -431,15 +465,8 @@ def _reviewed_commercial_basis(reader, row, ident):
     if not isinstance(row.get("sha256"), str) or not _SHA.fullmatch(row["sha256"]):
         opens.append(f"{ident}: reviewed basis needs the actual output asset sha256")
     reviews = row.get("rights_reviews") if isinstance(row.get("rights_reviews"), dict) else {}
-    for name in ("commercial_authorization", "third_party_risk", "exclusive_claims"):
-        review = reviews.get(name)
-        result, missing = _decision(reader, review, ident + " " + name, "rights/assets.json")
-        status, opens = _worst([status, result]), opens + missing
-        if not isinstance(review, dict) or not isinstance(licence, dict) or scope_sha is None or any((
-                review.get("asset_sha256") != row.get("sha256"),
-                review.get("licence_sha256") != licence.get("sha256"),
-                review.get("rights_scope_sha256") != scope_sha)):
-            opens.append(f"{ident}: {name} does not bind the current asset/licence/scope")
+    result, missing = _three_reviews(reader, row, ident, True, scope_sha)
+    status, opens = _worst([status, result]), opens + missing
     authorization = reviews.get("commercial_authorization")
     rec = row.get("generation_record")
     if not isinstance(authorization, dict) or authorization.get("basis") != OPEN_WEIGHT_BASIS or not isinstance(rec, dict) \
@@ -451,6 +478,88 @@ def _reviewed_commercial_basis(reader, row, ident):
     if row.get("exclusive_claim") is not False or not isinstance(exclusive, dict) or exclusive.get("result") != "not_claimed":
         opens.append(f"{ident}: reviewed open-weight use must not assert exclusive output rights")
     return _worst([status, "HOLD" if opens else "PASS"]), opens
+
+
+def _squash(text):
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _clause_problems(reader, row, ident):
+    """CR5-04: an explicit commercial_use_clause must be a verbatim passage (whitespace runs aside) of the hash-bound
+    licence evidence text, not any non-empty words."""
+    clause, licence = row.get("commercial_use_clause"), row.get("licence_evidence")
+    path = licence.get("path") if isinstance(licence, dict) else None
+    p = reader.path(path) if isinstance(path, str) else None
+    try:
+        body = p.read_bytes() if p is not None else None
+        text = body.decode("utf-8") if body is not None and hashlib.sha256(body).hexdigest() == licence.get("sha256") else None
+    except (OSError, UnicodeDecodeError):
+        text = None
+    if text is None:
+        return [f"{ident}: the licence text the commercial_use_clause must be quoted from cannot be read as bound"]
+    if not _text(clause) or _squash(clause) not in _squash(text):
+        return [f"{ident}: the commercial_use_clause is not a verbatim passage of the hash-bound licence evidence"]
+    return []
+
+
+def _bound_evidence(reader, ident, what, refs, subject):
+    """Open items unless `refs` is a non-empty list of hash-bound files whose known-schema records support `subject`."""
+    if not isinstance(refs, list) or not refs:
+        return [f"{ident}: {what} names no evidence file"]
+    opens = []
+    for ref in refs:
+        opens += _bound_file(reader, ident, f"{what} evidence", ref)
+    if opens:
+        return opens
+    from . import publication_contract
+    refusals, _ = publication_contract.evidence_refusals(reader, refs, subject)
+    return [f"{ident}: {what} refused, {why}" for why in refusals]
+
+
+def _content_id_problems(reader, row, ident):
+    """(a match was recorded, open items). CR5-03: only platform checks on the exact master satisfy the gate; an offline
+    corpus scan is a risk note and never a `no_match` for it."""
+    cid = row.get("content_id")
+    if not isinstance(cid, dict) or cid.get("checked") is not True or not _text(cid.get("method")) \
+            or not _text(cid.get("at")) or cid.get("result") not in CONTENT_ID_RESULTS:
+        return False, [f"{ident}: no Content ID check is recorded (checked, method, result, at)"]
+    if cid["result"] == "match":
+        return True, []
+    opens = []
+    if cid["method"] == "platform_checks":
+        if cid.get("platform") not in PLATFORMS or not _text(cid.get("upload_identity")):
+            opens.append(f"{ident}: platform_checks needs the platform and the upload identity it was run on")
+        if reader.film_sha is None or cid.get("master_sha256") != reader.film_sha:
+            opens.append(f"{ident}: platform_checks is not bound to the exact master sha256 of this decision")
+        opens += _bound_evidence(reader, ident, "the platform Content ID check", cid.get("evidence"),
+                                 {"decision": "content_id", "asset": ident, "asset_sha256": row.get("sha256")})
+    elif cid["method"] == "limited_corpus_scan":
+        if not all(_text(cid.get(k)) for k in ("tool", "version", "corpus")):
+            opens.append(f"{ident}: a limited corpus scan needs its tool, version and corpus")
+        opens += _bound_evidence(reader, ident, "the limited corpus scan", cid.get("evidence"),
+                                 {"decision": "content_id", "asset": ident, "asset_sha256": row.get("sha256")})
+        opens.append(f"{ident}: a limited corpus scan is a risk note, not a platform Content ID result; platform_checks on "
+                     "the exact master is needed")
+    else:
+        opens.append(f"{ident}: the Content ID method must be one of {', '.join(CONTENT_ID_METHODS)}")
+    if cid["result"] == "inconclusive":
+        opens.append(f"{ident}: the Content ID check was inconclusive")
+    return False, opens
+
+
+def _monetisation_problems(reader, row, ident):
+    """CR5-02: each platform's note is one of a closed set; `eligible_assessed` needs hash-bound evidence."""
+    mon = row.get("monetisation")
+    if not isinstance(mon, dict):
+        return [f"{ident}: no monetisation note for each of {', '.join(PLATFORMS)}"]
+    opens = [f"{ident}: monetisation for {p} must be one of {', '.join(MONETISATION_VALUES)}"
+             for p in PLATFORMS if mon.get(p) not in MONETISATION_VALUES]
+    eligible = [p for p in PLATFORMS if mon.get(p) == "eligible_assessed"]
+    if eligible:
+        opens += _bound_evidence(reader, ident, "the monetisation assessment", mon.get("evidence"),
+                                 {"decision": "monetisation", "asset": ident, "asset_sha256": row.get("sha256"),
+                                  "platforms": eligible})
+    return opens
 
 
 def _origin_problems(reader, row, ident):
@@ -522,21 +631,21 @@ def _origin_problems(reader, row, ident):
     more += _bound_file(reader, ident, "the generation record", rec)
     if not more:
         more += _generation_problems(reader, ident, rec, row.get("sha256"))
-    if row.get("commercial_use") == "yes" and (row.get("commercial_use_basis") is not None or not _text(row.get("commercial_use_clause"))):
+    clause_route = row.get("commercial_use_basis") is None and _text(row.get("commercial_use_clause"))
+    if row.get("commercial_use") == "yes" and not clause_route:
         basis_status, basis_opens = _reviewed_commercial_basis(reader, row, ident)
         status, more = _worst([status, basis_status]), more + basis_opens
-    cid = row.get("content_id")
-    if not isinstance(cid, dict) or cid.get("checked") is not True or not _text(cid.get("method")) \
-            or not _text(cid.get("at")) or cid.get("result") not in CONTENT_ID_RESULTS:
-        more.append(f"{ident}: no Content ID check is recorded (checked, method, result, at)")
-    elif cid["result"] == "match":
+    else:
+        # CR5-04: the explicit clause is not a way round the three rights reviews, and it must be in the licence text
+        if row.get("commercial_use") == "yes":
+            more += _clause_problems(reader, row, ident)
+        review_status, review_opens = _three_reviews(reader, row, ident)
+        status, more = _worst([status, review_status]), more + review_opens
+    matched, cid_opens = _content_id_problems(reader, row, ident)
+    if matched:
         status = "FAIL"
         opens.append(f"{ident}: the Content ID check recorded a match")
-    elif cid["result"] == "inconclusive":
-        more.append(f"{ident}: the Content ID check was inconclusive")
-    mon = row.get("monetisation")
-    if not isinstance(mon, dict) or not all(_text(mon.get(p)) for p in PLATFORMS):
-        more.append(f"{ident}: no monetisation note for each of {', '.join(PLATFORMS)}")
+    more += cid_opens + _monetisation_problems(reader, row, ident)
     if row.get("attribution") is None and not _text(row.get("attribution_reason")):
         more.append(f"{ident}: attribution is null without a reason (attribution_reason)")
     if not _text(row.get("restrictions")):
@@ -591,6 +700,7 @@ def _compute(title_root, film_path, repo_root=None, now=None) -> dict:
     reader.note(REPO + POLICY)
     reader.note(film_rel)
     film_sha = reader.seen[film_rel]
+    reader.film_sha = film_sha
     gates = [_prove_gate(reader, root, film_sha)]
 
     # the script: five separate decisions; the owner's approval of the wording is editorial_approval only
@@ -608,7 +718,8 @@ def _compute(title_root, film_path, repo_root=None, now=None) -> dict:
             script_open = ["the script file is not the one the clearance record names by hash"]
             script_sha = None
         for name in CLEARANCE_DECISIONS:
-            decisions[name] = _decision(reader, clearance.get(name), name, src)
+            decisions[name] = _decision(reader, clearance.get(name), name, src,
+                                        {"decision": name, "script_sha256": script_sha, "regions": active})
     for gid, name in (("script.facts", "factual_verification"), ("script.originality", "originality"),
                       ("script.ownership", "ownership")):
         status, opens = decisions.get(name, ("HOLD", []))

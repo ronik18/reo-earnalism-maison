@@ -141,6 +141,126 @@ def _number(value):
     return type(value) in (int, float) and math.isfinite(value) and value > 0
 
 
+# Evidence records whose own status the gate reads (CR5-01). A PASS that cites one of these is refused when the record says
+# HOLD, FAIL, NOT_SCANNED, UNKNOWN or NOT_ESTABLISHED for the same asset, row or decision, or says nothing about it.
+MUSIC_EVIDENCE = "eav.ws-f-music-evidence/1"
+SCRIPT_EVIDENCE = "eav.script-originality-evidence-handoff/1"
+REGION_EVIDENCE = "eav.official-regional-copyright-captures/2"
+KNOWN_EVIDENCE = (MUSIC_EVIDENCE, SCRIPT_EVIDENCE, REGION_EVIDENCE)
+_NOT_PASS = re.compile(r"(?<![A-Za-z])(HOLD|FAIL|NOT_SCANNED|NOT_CHECKED|UNKNOWN|NOT_ESTABLISHED)(?![A-Za-z])", re.I)
+_STATUS_KEYS = {"status", "decision", "verdict", "capture_status", "title_clearance"}
+_STEM_DECISIONS = ("commercial_authorization", "third_party_risk")
+
+
+def _says_pass(value):
+    return isinstance(value, str) and value.strip().upper().startswith("PASS") and not _NOT_PASS.search(value)
+
+
+def _bad_statuses(node, path="", out=None):
+    """Every status-like string anywhere in a record that says HOLD, FAIL, NOT_SCANNED, UNKNOWN or NOT_ESTABLISHED."""
+    out = [] if out is None else out
+    if isinstance(node, dict):
+        for key, value in node.items():
+            here = path + "/" + str(key)
+            statusy = key in _STATUS_KEYS or str(key).endswith(("_verdict", "_clearance", "_status"))
+            if isinstance(value, str) and statusy and _NOT_PASS.search(value):
+                out.append(here)
+            elif isinstance(value, (dict, list)):
+                _bad_statuses(value, here, out)
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            _bad_statuses(value, f"{path}[{i}]", out)
+    return out
+
+
+def _record_refusals(doc, subject):
+    """Why a known-schema evidence record cannot support a PASS for `subject` ({asset, asset_sha256, decision, ...})."""
+    schema, decision = doc.get("schema"), subject.get("decision")
+    if schema == MUSIC_EVIDENCE:
+        asset = subject.get("asset")
+        if decision in _STEM_DECISIONS + ("exclusive_claims", "content_id", "monetisation") and _text(asset):
+            stems = doc.get("per_stem")
+            stem = next((s for s in stems if isinstance(s, dict) and s.get("id") == asset), None) if isinstance(stems, list) else None
+            if stem is None:
+                return [f"has no entry for asset {asset}"]
+            if _text(subject.get("asset_sha256")) and stem.get("asset_sha256") != subject["asset_sha256"]:
+                return [f"its entry for {asset} names different asset bytes"]
+            value = stem.get(decision)
+            if decision in _STEM_DECISIONS:
+                return [] if _says_pass(value) else [f"says {value!r} for {decision} of {asset}"]
+            if decision == "exclusive_claims":
+                ok = isinstance(value, dict) and value.get("result") in ("not_claimed", "supported") \
+                    and not _NOT_PASS.search(str(value.get("status")))
+                return [] if ok else [f"says {value!r} for exclusive_claims of {asset}"]
+            if decision == "content_id":
+                ok = isinstance(value, dict) and value.get("checked") is True and value.get("status") is not None \
+                    and not _NOT_PASS.search(str(value.get("status")))
+                return [] if ok else [f"records no completed Content ID check for {asset} ({value!r})"]
+            platforms = subject.get("platforms") or ("youtube", "instagram")
+            ok = isinstance(value, dict) and all(str(value.get(p)).casefold() in ("eligible_assessed", "pass") for p in platforms)
+            return [] if ok else [f"does not assess monetisation as eligible for {asset} ({value!r})"]
+        return [f"has no status for {decision or 'this decision'}" + (f" of {asset}" if asset else "")]
+    if schema == SCRIPT_EVIDENCE:
+        if decision != "originality":
+            return [f"has no status for {decision or 'this decision'}"]
+        out = []
+        if not _says_pass(doc.get("whole_originality_or_legal_clearance")):
+            out.append(f"whole_originality_or_legal_clearance is {doc.get('whole_originality_or_legal_clearance')!r}")
+        out += [f"{where} says HOLD, FAIL, NOT_SCANNED, UNKNOWN or NOT_ESTABLISHED" for where in _bad_statuses(doc)]
+        want = subject.get("script_sha256")
+        found = {v.get("script_sha256") for v in doc.values() if isinstance(v, dict) and "script_sha256" in v}
+        if not _text(want) or (found and found != {want}):
+            out.append("is not bound to the exact cleared script hash")
+        return out
+    if schema == REGION_EVIDENCE:
+        if decision not in ("legal_release", "regions", "scope"):
+            return [f"has no status for {decision or 'this decision'}"]
+        rows = doc.get("records")
+        rows = [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+        out = [f"{w} says HOLD, FAIL, NOT_SCANNED, UNKNOWN or NOT_ESTABLISHED" for w in _bad_statuses(rows)]
+        have = {r.get("region") for r in rows}
+        need = subject.get("regions") or []
+        if not need or not set(need) <= have:
+            out.append("does not cover every active region" if need else "cannot be matched to the active regions")
+        for r in rows:
+            if r.get("region") in need and not _says_pass(r.get("title_clearance")):
+                out.append(f"{r.get('region')}: title_clearance is {r.get('title_clearance')!r}")
+            if decision == "scope" and r.get("region") in need and not _says_pass(r.get("worldwide_social_distribution_clearance")):
+                out.append(f"{r.get('region')}: worldwide_social_distribution_clearance is "
+                           f"{r.get('worldwide_social_distribution_clearance')!r}")
+        return out
+    return []
+
+
+def evidence_refusals(reader, refs, subject):
+    """(refusals, unchecked) for the evidence a PASS cites. A refusal is a reason a known-schema record cannot support it;
+    `unchecked` lists files of unknown schema, whose content is not machine-checked here (a present PASS stays a PASS)."""
+    refusals, unchecked = [], []
+    for ref in refs if isinstance(refs, list) else []:
+        rel = ref.get("path") if isinstance(ref, dict) else ref
+        p = reader.path(rel) if isinstance(rel, str) else None
+        if p is None:
+            continue                       # a missing file is reported by the existence check
+        try:
+            raw = p.read_bytes()
+        except OSError:
+            refusals.append(f"evidence {rel} is unreadable")
+            continue
+        if reader.seen.get(rel) not in (None, hashlib.sha256(raw).hexdigest()):
+            refusals.append(f"evidence {rel} changed while it was being read")
+            continue
+        try:
+            doc = json.loads(raw) if rel.lower().endswith(".json") else None
+        except ValueError:
+            refusals.append(f"evidence {rel} is a JSON file that cannot be parsed, so its status cannot be read")
+            continue
+        if isinstance(doc, dict) and doc.get("schema") in KNOWN_EVIDENCE:
+            refusals += [f"evidence {rel} ({doc['schema']}) {why}" for why in _record_refusals(doc, subject)]
+        else:
+            unchecked.append(rel)
+    return refusals, unchecked
+
+
 class _Check:
     def __init__(self, reader, film_sha, active, now):
         self.reader, self.film_sha, self.active, self.now = reader, film_sha, active, now
@@ -204,7 +324,7 @@ class _Check:
             return {}
         return doc
 
-    def decision(self, gid, obj, label, na=False, current_expiry=True):
+    def decision(self, gid, obj, label, na=False, current_expiry=True, subject=None):
         if not isinstance(obj, dict):
             self.add(gid, label + ": no typed decision")
             return False
@@ -231,6 +351,15 @@ class _Check:
         if obj.get("open") != []:
             self.add(gid, label + ": unresolved items or malformed open list")
             good = False
+        if st == "PASS" and isinstance(ev, list) and ev:
+            # CR5-01: the cited record's own status for this item must not be HOLD, FAIL, NOT_SCANNED or absent
+            subject = dict(subject or {}, regions=self.active)
+            refusals, unchecked = evidence_refusals(self.reader, ev, subject)
+            for why in refusals:
+                self.add(gid, f"{label}: PASS refused, {why}")
+                good = False
+            if unchecked and not good:
+                self.add(gid, f"{label}: evidence content not machine-checked: {', '.join(unchecked)}")
         if current_expiry and "valid_until" in obj:
             self.deadline(gid, obj.get("valid_until"), label)
         return good
@@ -260,7 +389,7 @@ class _Check:
         if not isinstance(obj, dict):
             self.add(gid, label + ": rights distribution scope is unknown")
             return
-        reviewed = self.decision(gid, obj.get("review"), label + " scope")
+        reviewed = self.decision(gid, obj.get("review"), label + " scope", subject={"decision": "scope", "asset": label})
         scope = obj.get("scope")
         if obj.get("basis") not in ("assessment_coverage", "licence_limit"):
             self.add(gid, label + ": scope evidence basis unknown")
@@ -283,8 +412,8 @@ class _Check:
     def regions(value):
         return isinstance(value, list) and bool(value) and all(isinstance(x, str) and REGION.fullmatch(x) for x in value) and len(value) == len(set(value))
 
-    def independent(self, obj, producer, label, na=False, *, gid="prove.verdict"):
-        good = self.decision(gid, obj, label, na=na)
+    def independent(self, obj, producer, label, na=False, *, gid="prove.verdict", subject=None):
+        good = self.decision(gid, obj, label, na=na, subject=subject)
         if not _text(producer) or not isinstance(obj, dict) or not _text(obj.get("by")) or obj.get("by", "").strip().casefold() == str(producer).strip().casefold():
             self.add(gid, label + ": independent reviewer distinct from producer required")
             return False
@@ -1188,7 +1317,8 @@ class _Check:
             reviews = row.get("rights_reviews") if isinstance(row.get("rights_reviews"), dict) else {}
             for name in ("commercial_authorization", "public_domain_status", "third_party_risk", "exclusive_claims"):
                 decision = reviews.get(name)
-                self.independent(decision, producer, ident + " " + name, na=name == "public_domain_status", gid=gid)
+                self.independent(decision, producer, ident + " " + name, na=name == "public_domain_status", gid=gid,
+                                 subject={"decision": name, "asset": ident, "asset_sha256": actual})
                 scope = row.get("rights_scope")
                 scope_sha = _hash({k: v for k, v in scope.items() if k != "review"}) if isinstance(scope, dict) else None
                 licence = row.get("licence_evidence")
