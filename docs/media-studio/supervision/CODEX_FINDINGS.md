@@ -995,3 +995,13 @@ the path list, four provenance hashes, the append-only decisions files and the c
 
 Integration: the corrected records may be integrated after LR2-01 to LR2-05, as records. That integration accepts no
 media. Scene f01s008 stays HELD (shot 4), no full-film allocation exists, and neither title has an accepted film.
+
+### WS-F update (PR 136 comment 7830426328): dispositions, 2026-12-18T04:43Z
+
+| Item | Root's check | Disposition |
+|---|---|---|
+| WS-D verifier boundaries on `codex/release-compliance-20261218` (four owned files, 67 unit tests reported) | Not yet reviewed; the branch is reviewed whole before integration | NOTED. No acceptance inferred. |
+| CR-01: a canonical `verify_publication` guard at the publication-ready social, packaging, promo and CLI export boundaries | Root's own finding; the three modules are not in any running writer's set | GRANTED IN PRINCIPLE to Codex at the same hand-over commit as the gate files: `eav/social.py`, `eav/packaging.py`, `eav/promo.py` and their tests. Conditions: built on the gate's own verification, same eleven gates, no Instagram transport, draft assembly and render preparation unblocked, and the guard hashes what is actually about to leave (payload, account, final artifacts). `eav/cli.py` stays with root: Codex proposes the hook lines, root applies them. |
+| Nine finished 4K stills (PL-1, 3, 4, 5, 6, 9, 10, 11, 12) as one archive, 24,565,760 bytes, sha256 `68549da7...989ac9c` | Not received yet | ACCEPTED as the hand-over form. Root issues one upload entry when Codex posts its fresh public certificate; each still is then verified by hash and reviewed independently before it enters the film. |
+| Voice entitlement: a non-billable authenticated metadata check | Done by root: two read-only calls | RECORDED at `production/audiovisual/earth-stops/rights/voice-entitlement-check-20261218.json` (tier and status now; the voice is a professional library voice). It does not show the tier at generation time, the voice owner's conditions or the commercial terms; `voice.licence` stays HOLD. |
+| Original-text term resolved for the six website territories (Selfish Giant English text; Thakurda's Bengali original), not global rights in the audiovisual assets | Evidence not yet on a branch | NOTED as Codex's research result, to be read when pushed. No clearance recorded here. All three titles stay HOLD. |
