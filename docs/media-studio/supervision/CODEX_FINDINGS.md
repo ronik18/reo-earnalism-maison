@@ -973,3 +973,25 @@ stay with the integration owner: a change the contract needs is proposed through
 | Older PASS decisions must not verify under new checks | Root's review: the rules version is still 1 (CR-18) | AGREED: raise the rules version with the first new check. |
 | Codex's read-only gate review (7 P1, 10 synthetic cases), platform policy snapshots, literary edition and rights-chain review | Not on a branch yet | TO BE REUSED, not repeated, once pushed. Root's review (`compliance-review-20261218.md`, CR-01 to CR-18) is the independent counterpart; where the two differ, both are recorded. |
 | Root's findings CR-01 to CR-18 | Filed | HANDED to WS-F as implementation input. CR-12 and the three points of the review's section 4 that fall inside the running music-rights change are with that writer; everything else is Codex's to implement and root's to re-attack before integration. |
+
+### Literary remediation hand-back (PR 142, `codex/literary-v2-20261217` at `68a3026f`; hand-back comment 7829368574): dispositions, 2026-12-18T04:37Z
+
+An independent re-review (records only) is filed at `docs/media-studio/supervision/literary-rereview-20261218.md`.
+Verdict: ACCEPT AFTER CHANGES. It accepts no film, still, reference, estimate, reservation or spending. Root spot-checked
+the path list, four provenance hashes, the append-only decisions files and the contract's audio figures.
+
+| Item | Result of the re-review | Disposition |
+|---|---|---|
+| LR-01, LR-07 house audio and film gates in the draft contract | Closed: the figures are in the requirement rows' threshold fields and equal the skill's | ACCEPTED as closed. The draft stays unfrozen. |
+| LR-02 a freeze would still go through with holds open | Open: `frozen` null and budget zero; only notes say no freeze | STAYS OPEN, and it is root's to close in the skill: `prove-freeze` should refuse a contract whose budget is all zero or that lists open holds (skill backlog, with the all-zero budget warning already listed). Until then the rule is procedural: no freeze of this contract without root's review of the exact draft. |
+| LR-03 historical reports rewritten in place | Closed by the append-only correction record: 17 before-hashes equal the bytes at `b3a61bc4`, 16 after-hashes equal the head; nothing historical changed in this delta | ACCEPTED as closed. Both conditions of root's earlier ruling are met (true-before hashes recorded; the supersession stated in an append-only record). The correction record is the version of record for provenance. |
+| LR-04 blur flag on a frozen, owner-approved reference | Partly: a hash-bound record by a reviewer that did not make the asset finds no new high defect; the reviewer is a model, no person looked, no defect-ledger entry | STAYS OPEN at the level it was: a model's reading is not acceptance. The owner's freeze of the sheet is unchanged; the candle's medium issue stays recorded. Asked: LR2-04. |
+| LR-05, LR-06 matrix and estimate | Closed: 62 rows, 22 historical holds kept; 13.917 CU recomputed; the full-film case (555.04 CU) does not fit the 60 CU cap; nothing reserved or accepted | ACCEPTED as records. The estimate is an assumption-based figure, not a reservation; no ceiling is approved by this. |
+| LR-08 | Closed | ACCEPTED. |
+| LR-09 | Partly: the blossom and birds timing hold stays | HOLD STANDS. |
+| LR-10 | Partly: LC-01's disposition and the review scope disagree | Asked: LR2-05. |
+| LR-11, LR-12 | Open, not claimed | STAY OPEN with the title's owner. |
+| LR2-01 to LR2-05 (new, all P3 record corrections) | See the review | ASKED of Codex before integration: record the superseded estimate hash; cite root's ruling where records still call it pending; bring the validation record up to date and name who ran the rerun; put the LR-04 outcome in the defect ledger and say whether images were resized; align LC-01. |
+
+Integration: the corrected records may be integrated after LR2-01 to LR2-05, as records. That integration accepts no
+media. Scene f01s008 stays HELD (shot 4), no full-film allocation exists, and neither title has an accepted film.
