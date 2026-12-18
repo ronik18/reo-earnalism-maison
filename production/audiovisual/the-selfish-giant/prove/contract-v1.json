@@ -50,7 +50,7 @@
       "mandatory": true,
       "text": "Preserve identity, age, relationships, props and seasonal continuity.",
       "threshold": "No wrong character, anatomy, location or season.",
-      "procedure": "Native-size review of all 62 slots, 22 holds and three cross-scene substitutions; compare to approved bible."
+      "procedure": "Native-size review of all 62 slots, the 22 historical holds, 24 additional restricted planning inputs (23 HOLD verdicts plus one pose-only reference) and three cross-scene substitutions; compare to approved bible and the dated recovery matrix. Conditional still reuse is not acceptance."
     },
     {
       "id": "R-motion",
@@ -76,8 +76,8 @@
       "kind": "objective",
       "mandatory": true,
       "text": "Use verified licensed score, motivated Foley and ambience with clear narration.",
-      "threshold": "Integrated -14 LUFS +/-1; true peak <= -1 dBTP; narration-only short-term >= -18 LUFS; music/effects >=12 LU below narration while speech is present.",
-      "procedure": "Use eav audio-check on the complete master and narration/music-effects stems at their final mix levels. Use 3s short-term windows that are at least half speech, as in the house Earth contract; complete listening still required."
+      "threshold": "Integrated -16 LUFS +/-1; true peak <= -1.5 dBTP; narration-only short-term >= -18 LUFS; voice >=15 dB over all non-voice sound per scene; cue voice-over-music target 17 dB, permitted range 16-18 dB during speech.",
+      "procedure": "Run eav audio-check and eav qc on the exact complete master plus final-level voice and bed stems. Retain per-scene cue records and residual-margin measurements; use 3s short-term windows at least half speech for the additional narration floor. Apply house film R10 and the cue/margin gates, not the science-contract -14 LUFS target. Complete listening remains mandatory."
     },
     {
       "id": "R-pixels",
@@ -193,8 +193,8 @@
       "kind": "objective",
       "mandatory": true,
       "text": "English SRT/VTT matches the narration and is independently reviewed.",
-      "threshold": "Caption timing within200ms of actual speech; zero unintended text differences or omitted spoken words; mobile legibility reviewed.",
-      "procedure": "Diff the actual caption text against the verified narration, check onset/offset timings and inspect the complete captioned master; ASR-only or a static thumbnail does not pass."
+      "threshold": "Caption timing within 200ms of actual speech; zero unintended text differences or omitted spoken words; <=2 lines, <=42 visible characters per line, 1-7s per cue, English <=20 characters/s; captions on by default and muxed as a track (burned in only on request); mobile legibility reviewed.",
+      "procedure": "Run eav qc on the exact captioned master, retain its captions check of the actual SRT/VTT, and inspect the muxed caption track. Diff caption text against verified narration, check onset/offset timing and view the complete captioned master at mobile size; ASR-only or a static thumbnail does not pass."
     },
     {
       "id": "R-export",
@@ -213,6 +213,15 @@
       "text": "Prepare one or two independently composed60s/120s vertical story reels as a separately planned follow-up, not a second15-scene vertical master.",
       "threshold": "A separate reviewed contract and budget before vertical production or acceptance.",
       "procedure": "Retain the programme’s short-form obligation under WS-D/F3; this first landscape-master contract does not waive it or claim it delivered."
+    },
+    {
+      "id": "R-house-film",
+      "area": "integrity",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "The exact master passes existing house film, narration, temporal, sound and safety gates in addition to the Stories That Stay acceptance bar.",
+      "threshold": "Current exact-cut film-score >=80 and current-take narration score >=80; no stale/missing/not_run QC gate. R1: no >6s without new subject/action/composition (a glide alone adds none). R2: shots >=max(ceil(narration_seconds/6), beats); normally 4-8s, up to12s only for performed action; non-Wan <=6s. R3: one peak per scene at70-85%, planted beforehand, >=4s on screen. R4: every visible sound source heard, matching day/night ambience and J/L-cut at each scene join. R10: <=3 flashes/s and >25% luminance jumps only at deliberate cuts. Music-only peak bus <-80 dBFS for the 0.4s peak silence. No exact digital-zero run >50ms except the existing final1.6s fade-tail exemption; no unintended silence.",
+      "procedure": "Run plan-shots validation, current narration score, film-score and eav qc on the exact master, with current shot plans/cues/captions. Retain new_info, sound_on_picture, captions, margin, peak_silence, digital_zero, flashes and all other QC verdicts; missing evidence is HOLD. Independently inspect the R2 minimum/beat count, motivated peak, visible sound, ambience, J/L-cuts and unintended silence where code is advisory. Do not lower gates or use score overrides to claim unreviewed acceptance. House references: film-recipe.md section4 R1-R5/R10 and section8; SKILL.md QC table. These >=80 technical scores do not replace >=90 Stories That Stay/80 dimension floors or full independent playback."
     }
   ],
   "rejection_criteria": [
@@ -552,7 +561,8 @@
     "PIN source.json SHA256 1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf",
     "PIN source.content_sha256 SHA256 8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
     "PIN plan.json SHA256 bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
-    "LC-03 remains OPEN: provider budgets and wall_hours_max are zero in this unfrozen draft until actual22-held-shot/native-motion review, bounded estimate, title-CU allocation and principal reconciliation. No paid dispatch or freeze is authorised.",
-    "The independently composed short-form obligation remains programme work under WS-D/F3. First-release scope is the landscape master, with unchanged cinematic/source/rights hard gates; this is not a quality waiver."
+    "LC-03 remains OPEN: provider budgets and wall_hours_max are zero in this unfrozen draft until review of the historical22 holds and24additional restricted planning inputs (23HOLD+1pose-only), source-complete native-motion planning, bounded estimate, title-CU allocation and principal reconciliation. No paid dispatch or freeze is authorised.",
+    "The independently composed short-form obligation remains programme work under WS-D/F3. First-release scope is the landscape master, with unchanged cinematic/source/rights hard gates; this is not a quality waiver.",
+    "LC-02 REOPENED by LR-01/LR-07: house film figures and omitted gates corrected in this draft; reciprocal review and exact-master measured/listening evidence remain OPEN. LC-03 remains OPEN. Schema validity and zero allocations are not production acceptance or freeze readiness."
   ]
 }

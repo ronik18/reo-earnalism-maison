@@ -146,3 +146,10 @@ The Frost redo3 archive contains three verified images and a COMPLETE manifest w
 Corrected LC-01/02/04/05/06/07 against b3a61bc4:15checkable scene beats with exact paragraph anchors; frozen source/plan pins and a read-only input validator; house numeric audio, caption and export checks; English-only applicability; explicit L01/L02 comparison without a fictitious approved master baseline; exact-master release-gate procedures. Vertical60s/120sstoryreels stay programme obligations underWS-D/F3 outside first-landscape acceptance. Seven input-mutation checks pass. All corrections await reciprocal review.
 
 LC-03 remains OPEN: actual native-size held-shot review, native-motion planning and a measured bounded reservation estimate are still required. Provider budgets and wall_hours_max remain zero in this UNFROZEN draft. No paid call or production freeze follows from schema validation. The recovery matrix now distinguishes59original-hash slots from3slots covered conditionally by2NEW CPU-replay candidates, preserving every historical selected hash.
+
+
+## Current PR142 remediation (18 December)
+
+`remediation-matrix-20261218.csv` is the current planning view: the historical22holds stay unchanged, while24restricted planning rows (23literal HOLD verdicts plus1pose-only input),14conditional still inputs and2missing originals are carried explicitly. Original native-review labels are retained. The old matrix and hash-bound review receipts remain historical evidence. The resource proposal sensitivity includes46planningHOLDslots; its G4/bf16 CU recalculation is conditional planning, not an accepted production estimate.
+
+LC-02 is **REOPENED**: the draft now uses house film loudness/peak/margin and names film/narration scores,R1-R5/R10,digital-zero and peak-silence gates, pending reciprocal review and exact-master evidence. LC-03 stays **OPEN**; the full-film contract remains **UNFROZEN**, with zero provider/time allocations. No paid call, job, reservation, pick, reference approval or release acceptance follows. The bounded proof still HOLDs on references, exact-route timing and the LR-09 blossom/birds narration-duration mismatch.

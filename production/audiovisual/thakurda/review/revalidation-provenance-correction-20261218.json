@@ -1,0 +1,302 @@
+{
+  "at": "2026-12-17T12:51:49.468083+00:00",
+  "code_commit": "973f765f071bb667b17ae35cd371f6356ef36229",
+  "scope": "CHECK_VERSION 3 rerun; exact original candidate hashes, no pick/freeze/approval/settlement.",
+  "jobs": [
+    {
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "before_sha256": "e3f91daa559a2a93b3b8622bcb1f2312d51df563353840b00d8e8698ea7f9ae0",
+      "old_version": 2,
+      "candidate_count": 12,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "5d23c65801e725d8415958460f6fae84863aac97c3b39ec9db747854eb1d9079",
+      "after_sha256": "a97e608ed305278a9c3e2870d19716a8da674e3efb09bd3a8630458c6235a610",
+      "input_binding": "verified output-manifest input hash + canonical candidate hashes",
+      "patch_rows": 12,
+      "outside_verdicts": {
+        "pass": 12,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-reffix-20261215-l2of2",
+      "before_sha256": "f6a56a33d8c273328990ba1c4dc77f4f81acd20d3bfaea89982f08851258875f",
+      "old_version": 2,
+      "candidate_count": 6,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "559570d60d46d4a10d18892b6cabc39a7d8ea666b1ba81418ac515c0f492642c",
+      "after_sha256": "d02b86cb9563dba350b76de3e1c02365bbe4912a654c5176ed8db36ffcbf2b82",
+      "input_binding": "verified output-manifest input hash + canonical candidate hashes",
+      "patch_rows": 6,
+      "outside_verdicts": {
+        "pass": 6,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "before_sha256": "e08d6f807b7bd5b9d99907a3d5142468682b08be2967e5bb273859d9c4d5b450",
+      "old_version": 2,
+      "candidate_count": 12,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "f99bb832566df7ecdd281c5fe869a656a74d4cf42ce6e775a37a9328f9218662",
+      "after_sha256": "c68a62f89cb2aede1d3334648de02c6e993c77518c15f1904972dd1173189e9a",
+      "input_binding": "verified output-manifest input hash + canonical candidate hashes",
+      "patch_rows": 12,
+      "outside_verdicts": {
+        "pass": 12,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-reffix-bf16-20261215-l2of2",
+      "before_sha256": "d8d18474db9cc45e095547a3ff5220987f34767a7573109d7449b2484078df4d",
+      "old_version": 2,
+      "candidate_count": 6,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "b2b1ef59837afa00f1c448892191637b641e56b02ebade882bde06e5c000beef",
+      "after_sha256": "04d7af1919315c26e2b0f36f3ec6252cd6bd0266077717d446d0ea9b4d0d8cf9",
+      "input_binding": "verified output-manifest input hash + canonical candidate hashes",
+      "patch_rows": 6,
+      "outside_verdicts": {
+        "pass": 6,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-reffix-gpu-20261216",
+      "before_sha256": "d1de8341e7d63338bec17c86f0b4cef3beff558dc03a1acc905ffc46ed5aaff5",
+      "old_version": 2,
+      "candidate_count": 6,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "9e4a86d5f86362079baf02f908ef19dadf02fb773211db0bcffa42a39893645a",
+      "after_sha256": "8fc0b896aa05be85d6ceb9bbb2ecaf17c7627e4c8bc363df7d16736008ea61a4",
+      "input_binding": "verified output-manifest input hash + canonical candidate hashes",
+      "patch_rows": 6,
+      "outside_verdicts": {
+        "pass": 6,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-reffix-release-injob-20261216",
+      "before_sha256": "5398add3d639b6e09d91682c75dd771d9c034149cbf6fe76aaa1996ca6232335",
+      "old_version": 2,
+      "candidate_count": 1,
+      "status": "BLOCKED",
+      "inputs_present": false,
+      "missing_candidate_hashes": [
+        "6a2cc0fc5664691f41d61d8e1d7ebd27d72c4c22a5cadfed8238af8ac80d75bb"
+      ]
+    },
+    {
+      "job": "edit-thakurda-reffix-release2-20261216",
+      "before_sha256": "aa37fae64ec24d489a90ba9c36d56c0f5a9c273dc462e3c87a3fd5aba2447cb4",
+      "old_version": 2,
+      "candidate_count": 2,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "ee7f1df5db322a96e9b5456c527c37235dd0f7f008d6d0ea4cb55ebd0a48bacf",
+      "after_sha256": "f64abf559f08f501b6fc69e0e57a21db30459e76d5ec0a8adc4ae3630491ed8a",
+      "input_binding": "verified output-manifest input hash + canonical candidate hashes",
+      "patch_rows": 2,
+      "outside_verdicts": {
+        "pass": 2,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-reffix-resume-20261216",
+      "before_sha256": "62c5709ad2853c25f18d27427e117307456f8d5dcd7b6aea4651afe056da152f",
+      "old_version": 2,
+      "candidate_count": 6,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "2f1ca34b6020f2fef6fca729b2a19194af79833a971db838f178a89199275fe8",
+      "after_sha256": "7394eedad94e0110da2768c80bab2193b5c3095e1c9ac12b2e63d5c3d1e9013a",
+      "input_binding": "verified output-manifest input hash + canonical candidate hashes",
+      "patch_rows": 6,
+      "outside_verdicts": {
+        "pass": 6,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+      "before_sha256": "ff178d1fd969aca083e4300a2c7fcd00b7a8a4adc90bc3ce70cfc1d5683dba49",
+      "old_version": 2,
+      "candidate_count": 10,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "0965931332573e6d8b85ef471c3d615b888d936f91456d2b4e91168171a88d66",
+      "after_sha256": "119470e7b9597c04eaa47c0a194b78e0ded11c083f4b05a76eaa2d37f62cee58",
+      "input_binding": "canonical .media.json input hash",
+      "patch_rows": 0,
+      "outside_verdicts": {
+        "pass": 0,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+      "before_sha256": "5cfdbaa5a4c44634e0454e170862bd21b094c7e5680178df133631c133e42c59",
+      "old_version": 2,
+      "candidate_count": 10,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "6515619e3320d9918165682af049c96f764bd2988a3b71d18bb217075a1e4372",
+      "after_sha256": "e97ac670f429b2df5b58fe0ef3cff5f9417470edab0ea4ec024c8b92833978e7",
+      "input_binding": "canonical .media.json input hash",
+      "patch_rows": 0,
+      "outside_verdicts": {
+        "pass": 0,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-v2-f01s008-round3a-20261217",
+      "before_sha256": "9f4cd00206153a8dfb826d0bdd390c49629e095c206a7931b6d40297988b9f5c",
+      "old_version": 2,
+      "candidate_count": 6,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "feb6109bbd3e2c849d4e47f8dd0537ee281c38da0e362bfb6862aba49ec2a258",
+      "after_sha256": "1e95056a37e2aba048713a1876698ebd12f8aa15f06d90f6bc376e5b3c88a132",
+      "input_binding": "canonical .media.json input hash",
+      "patch_rows": 0,
+      "outside_verdicts": {
+        "pass": 0,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-v2-f01s008-round3b-20261217",
+      "before_sha256": "bac1aed9e5024d64829ef5d0064eac99c35a43c8c562c4ae977ebaaaf7db0965",
+      "old_version": 2,
+      "candidate_count": 4,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "c7edc03a4e2e7a2b8fd48661450a4cbab186734eb71f0e6831fffe968826f7c5",
+      "after_sha256": "231d278c2fa26ac66dd05a768ddb6885b26c603963504ba9d58fdd5fb2796170",
+      "input_binding": "canonical .media.json input hash",
+      "patch_rows": 0,
+      "outside_verdicts": {
+        "pass": 0,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-v2-f01s008-round3c-20261217",
+      "before_sha256": "79a192acc6ad6c02258f3af930966b80a39b576bde69646e7ee365204f4df950",
+      "old_version": 2,
+      "candidate_count": 4,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "ca3f8ce1e4e414f32d1c6058c696e995aa30c288da2a1dc2b268922576d769a7",
+      "after_sha256": "5b42ec4369b43b1ba14acd03ee5b55e8f0e6535145cf9ba7d9320fb19270a8a2",
+      "input_binding": "canonical .media.json input hash",
+      "patch_rows": 0,
+      "outside_verdicts": {
+        "pass": 0,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-v2-f01s008-round3d-20261217",
+      "before_sha256": "39b3b60d5d96171265b000820b67bcbd7e8558b3e1ac3a8df38338c505bcca66",
+      "old_version": 2,
+      "candidate_count": 2,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "0be37f62acc31f2484057cddc81d31b9844b7c77293c854bedc7158c769c00da",
+      "after_sha256": "77405b20848db22f12add5a4b1c5183be82ffc2024e5ef0146dab09c865de17d",
+      "input_binding": "canonical .media.json input hash",
+      "patch_rows": 0,
+      "outside_verdicts": {
+        "pass": 0,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-v2-f01s008-round4a-20261217",
+      "before_sha256": "6a1aade9ee754eeab6146d13bb8fc0cdba9b8b86a7e279304f61366c7fa0be9c",
+      "old_version": 2,
+      "candidate_count": 2,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "5b547370b4a28268b7d58c7234c3d6242de384c04df8708ea7bc716004cc255d",
+      "after_sha256": "054a8e155dfa2d18307760ee7b0159540712dd7ece31fec220cbddc34659a166",
+      "input_binding": "canonical .media.json input hash",
+      "patch_rows": 0,
+      "outside_verdicts": {
+        "pass": 0,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-v2-f01s008-round4b-20261217",
+      "before_sha256": "cfd67b8fb841980c8e402397363248efc947ed6bace8ec2d174c43573dc35d2f",
+      "old_version": 2,
+      "candidate_count": 1,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "2dc6f54e30bc21482e464cbc3230f909d4735528a38a0e7b47ff2a2b94f99cc8",
+      "after_sha256": "1b06712304451df5b3ad86373d4aff7f3359b92a93f057be94dcded8d2bc7c14",
+      "input_binding": "canonical .media.json input hash",
+      "patch_rows": 0,
+      "outside_verdicts": {
+        "pass": 0,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    },
+    {
+      "job": "edit-thakurda-v2-f01s008-round5-20261217",
+      "before_sha256": "b23e339ddcd7540d34eaad9a65245bc8bde272357ef9a7f74f837156d0d6a8d6",
+      "old_version": 2,
+      "candidate_count": 1,
+      "status": "REVALIDATED",
+      "check_version": 3,
+      "input_sha256": "c647e5695c90cf975b61fa623f4a78ad3d0f5a3b5035232b31597311ff2ba939",
+      "after_sha256": "fc47752e0a435209b8b68b223421cf45d45ec5a5551013a6d00a46f7a9c6d4e6",
+      "input_binding": "canonical .media.json input hash",
+      "patch_rows": 0,
+      "outside_verdicts": {
+        "pass": 0,
+        "fail": 0,
+        "unreviewed": 0
+      }
+    }
+  ],
+  "provenance_correction": {
+    "at": "2026-12-18T03:27:21.490511+00:00",
+    "finding": "LR-03",
+    "reviewed_head": "a0ae406b471cc9a36df05ecc3b65de90b45b7c41",
+    "before_commit": "b3a61bc4e1c17ab08f89ff411fa97adac39b5a6a",
+    "rerun_code_commit": "973f765f071bb667b17ae35cd371f6356ef36229",
+    "corrected_jobs": 9,
+    "reason": "Nine v2 entries accidentally recorded post-rerun bytes/version as before evidence. Corrected from the delivery merge base; original reports and all verdicts are unchanged by this correction.",
+    "historical_report_rewrite_policy": "INTEGRATION OWNER CONFIRMATION PENDING; no claim that in-place historical rewriting is sanctioned."
+  },
+  "supersedes_provenance_only_of": "review/revalidation-20261217.json",
+  "original_revalidation_sha256": "c3fd79f25928e83c574ba53fa8c4b3bbcb476e8b2afa55bddc6849d84c1ae8bb"
+}

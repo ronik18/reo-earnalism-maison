@@ -44,7 +44,7 @@
     {
       "id": "R-motion",
       "area": "animation",
-      "kind": "objective",
+      "kind": "subjective",
       "mandatory": true,
       "text": "The lift is native coherent motion, not a pan or zoom over a still.",
       "threshold": "Two native121frame clips at24fps at most, one take each; no high anatomy, contact, identity or temporal defect.",
@@ -101,8 +101,8 @@
       "kind": "objective",
       "mandatory": true,
       "text": "No operation exceeds the reviewed proposal or duplicates an existing job.",
-      "threshold": "One3candidate still batch, then at most2nativeclips with one take each;zero retries;6CU/1.8activecompute hours,hosted/Modal0.",
-      "procedure": "Principal reserves through the existing edition/title/month/provider ledgers, verifies funding and active jobs before dispatch. Conditional still stage first; no motion without a qualifying still. Missing pricing/funding or a needed extra clip is HOLD; no paid Gemini review."
+      "threshold": "One3candidate G4/bf16 still batch, then at most2nativeclips with one take each; zero generation retries; proposed14CU/1.8activecompute hours, hosted/Modal0. No allocation or dispatch authority.",
+      "procedure": "Principal reviews exact-route timing, reserves through existing edition/title/month/provider ledgers and verifies current funding/active jobs. Conditional still stage first; no motion without a qualifying still. After six failed Colab allocation attempts, HOLD unless a current RunPod quote and worst-case reservation fit the remaining managed-GPU envelope. Missing pricing/funding, timing fit or a needed extra clip is HOLD. Gemini QA only through eav gemini-review and the shared budget; none invoked here."
     },
     {
       "id": "R-rights",
@@ -116,7 +116,7 @@
     {
       "id": "R-independent",
       "area": "integrity",
-      "kind": "objective",
+      "kind": "subjective",
       "mandatory": true,
       "text": "A second reviewer judges the actual proof against the frozen StoriesThatStay bar.",
       "threshold": "No open high defect, score>=90 and every dimension>=80% of its possible score; all mandatory gates retained.",
@@ -138,7 +138,7 @@
       "mandatory": true,
       "text": "Alignment with the source text is exact where the title requires it.",
       "threshold": "Pass with actual evidence; no approved deviation.",
-      "procedure": "For this exact bounded source excerpt and shot only: Apply R-source: run recovery/validate_contract_inputs.py against the three pinned inputs, then compare the complete final-master narration and depicted story with all 32 pinned source paragraphs. Retain the exact-master source comparison and resolve every meaning-changing deviation; input validation alone is not audiovisual acceptance. Full-title obligations are retained in the parent contract; no whole-film acceptance follows."
+      "procedure": "For this exact bounded source excerpt and shot only: verify the source/plan/parent pins, then compare all proof narration and depicted actions with the literal pinned excerpt and paragraph18 context. Resolve every meaning-changing deviation. Complete32paragraph/full-film comparison remains mandatory under the parent contract; this proof cannot pass it or imply whole-film acceptance."
     },
     {
       "id": "R-ST-H3",
@@ -152,7 +152,7 @@
     {
       "id": "R-ST-H4",
       "area": "story",
-      "kind": "objective",
+      "kind": "subjective",
       "mandatory": true,
       "text": "No wrong relationship, location, prop or person; no overacting.",
       "threshold": "Pass with actual evidence; no approved deviation.",
@@ -353,7 +353,7 @@
   ],
   "budget": {
     "iterations_max": 1,
-    "colab_cu_max": 6,
+    "colab_cu_max": 14,
     "modal_usd_max": 0,
     "hosted_credits_max": 0,
     "wall_hours_max": 1.8
@@ -372,13 +372,14 @@
     "PIN source.json SHA256 1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf",
     "PIN source.content_sha256 8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
     "PIN plan.json SHA256 bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
-    "PIN parent.prove.contract-v1.json SHA256 4898021e03188be538059d229212cb3a3828acf87f480580b53e3ae0c907901e",
-    "PIN recovery.resource-estimate-20261217.json SHA256 900fc041705386acc7f62ff3965062cfdb30f571c088142c1e6e4ea7bd1b69f9",
+    "PIN parent.prove.contract-v1.json SHA256 cb90c653c1fa2a9baec2ca3a9807d58272f2757c053a23bcb6fdd55974032838",
+    "PIN recovery.resource-estimate-20261217.json SHA256 eae2033de69be2ef75aa530a7032e51e1a7e29d672619f87c16763fa68081754",
     "Conditional boy review input2e0eae51dc00bcb310780527295f09e2d6358da04f4d89a3c540fe3c6c2b5f0c is NOT an approved/frozen reference; background proof variants are rejected/conditional and must not be promoted.",
     "The inherited scorecard,90threshold,80floor,section profile and every parent gate are unchanged. Missing/unscorable evidence is held, not waived.",
-    "The accepted planning estimate is5.629334CU/6333active seconds;6CU/1.8h is a proposed ceiling, not an allocation. The existing full-film contract remains unfrozen with zero allocations. Principal remains reservation/integration owner.",
-    "Colab-first standing policy applies only after readiness and reservation checks. Runpod fallback has no quote/allocation here and requires exact current price/funding and a reservation inside unchanged15USDmanagedGPU/75USDaggregate; no purchase/cap increase or additional paid Gemini review.",
-    "Only the first still batch may be proposed after reference qualification; if no candidate qualifies, stop before motion. A timing failure or needed additional generation requires a new reviewed proposal, not a sixth retry or a hidden fallback.",
-    "Private raw/native media stay outside public Git. A technical schema check, test pass, still/contact sheet, decode success or model score is not AV acceptance."
+    "The unaccepted planning estimate is13.917CU/6333active seconds;14CU/1.8h is a proposed ceiling, not an allocation. G4 edit throughput and source timing fit remain unmeasured. Full-film contract remains unfrozen with zero allocations; principal remains reservation/integration owner.",
+    "Colab-first standing policy applies only after readiness and reservation checks. Runpod fallback has no quote/allocation here and requires exact current price/funding and a reservation inside unchanged15USDmanagedGPU/75USDaggregate; no purchase/cap increase; Gemini QA only through eav gemini-review and shared budget.",
+    "Only the first still batch may be proposed after reference qualification; if no candidate qualifies, stop before motion. A timing failure or needed additional generation requires a new reviewed proposal, not an automatic generation retry or hidden fallback; the six Colab allocation attempts are separate from generation retries.",
+    "Private raw/native media stay outside public Git. A technical schema check, test pass, still/contact sheet, decode success or model score is not AV acceptance.",
+    "LR-09 TIMING HOLD remains OPEN: the current literal excerpt/two121frame bound covers the lift sentence but does not yet bind narration boundaries for blossom/birds. Do not dispatch or claim this extra action accepted; extend and time the exact source excerpt or revise the bounded proposal under reciprocal review first."
   ]
 }

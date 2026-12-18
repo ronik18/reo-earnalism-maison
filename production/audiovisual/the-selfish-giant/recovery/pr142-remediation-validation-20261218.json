@@ -1,0 +1,73 @@
+{
+  "schema": "eav.literary-remediation-validation/1",
+  "at": "2026-12-18T03:29:51.424291+00:00",
+  "reviewed_head": "a0ae406b471cc9a36df05ecc3b65de90b45b7c41",
+  "before_commit": "b3a61bc4e1c17ab08f89ff411fa97adac39b5a6a",
+  "status": "RECORD_CORRECTIONS_VALIDATED; RECIPROCAL_REVIEW_PENDING; NO_AV_ACCEPTANCE",
+  "personally_executed": {
+    "source_pin_mutation_tests": {
+      "passed": 7,
+      "failed": 0
+    },
+    "production_prove_validate_contract": [
+      "contract-v1.json: no problems",
+      "proof-f01s010-4-draft.json: no problems"
+    ],
+    "true_before_hash_checks": 17,
+    "rerun_before_after_bindings": 16,
+    "corrected_prior_v2_bindings": 9,
+    "unchanged_import_reports": 17,
+    "matrix_historical_columns_preserved": 62,
+    "historical_holds": 22,
+    "new_literal_HOLD_verdicts": 23,
+    "pose_only_held_for_planning": 1,
+    "conditional_still_reuse": 14,
+    "missing_originals": 2,
+    "append_only_decision_histories": 2,
+    "proposal_hash_pins": "PASS",
+    "financial_arithmetic": "PASS",
+    "git_diff_check": "PASS",
+    "owned_path_boundary": "PASS"
+  },
+  "command_environment_limits": [
+    "System python3 is3.9; CLI import fails at existing PEP604 annotation. Python3.12 CLI import lacks numpy. Direct production eav.prove.validate_contract ran under Python3.12 without mocking. No dependencies installed."
+  ],
+  "remaining": [
+    "LR-03 integration-owner sanction/versioning decision pending; original false-provenance file preserved with explicit correction/supersession link.",
+    "LC-02 reciprocal review and exact-master audio/QC/listening evidence OPEN.",
+    "LC-03 exact-route runtime, current ledger/funding, complete film bound and principal approval OPEN.",
+    "LR-09 blossom/birds excerpt/narration timing mismatch OPEN.",
+    "LR-04 frozen patch requires actual native inspection and owner disposition; not inspected in this remediation.",
+    "LR-11 reproducible synthetic tests and LR-12 reciprocal still-reuse review remain outside this record correction."
+  ],
+  "proposed_CU_ceiling_not_allocation": 14,
+  "sensitivity_new_CU_not_dispatch_plan": 555.035323,
+  "provider_calls": 0,
+  "GPU_jobs": 0,
+  "financial_authority_changed": false,
+  "media_or_frozen_assets_changed": false,
+  "changed_owned_paths": [
+    "production/audiovisual/thakurda/decisions.jsonl",
+    "production/audiovisual/thakurda/specs/v2-f01s008/controlled-proof-20261217.md",
+    "production/audiovisual/the-selfish-giant/decisions.jsonl",
+    "production/audiovisual/the-selfish-giant/prove/contract-v1.json",
+    "production/audiovisual/the-selfish-giant/prove/proof-f01s010-4-draft.json",
+    "production/audiovisual/the-selfish-giant/recovery/README.md",
+    "production/audiovisual/the-selfish-giant/recovery/contract-revision-20261217.json",
+    "production/audiovisual/the-selfish-giant/recovery/resource-estimate-20261217.json",
+    "production/audiovisual/the-selfish-giant/recovery/resource-estimate-20261217.md"
+  ],
+  "new_evidence_paths": [
+    "production/audiovisual/thakurda/review/revalidation-provenance-correction-20261218.json",
+    "production/audiovisual/the-selfish-giant/recovery/remediation-matrix-20261218.csv"
+  ],
+  "root_independent_rerun": {
+    "at": "2026-12-18T03:33:21.874850+00:00",
+    "source_pin_mutation_tests_passed": 7,
+    "production_schemas_passed": 2,
+    "true_before_and_current_hash_bindings_passed": 16,
+    "preserved_historical_matrix_rows": 62,
+    "environment": "existing gemini-adapter-audit Python3.12 venv",
+    "scope": "Root reran actual production validators and mutation suite; no AV acceptance. Initial probe used wrong report path and failed before checking; corrected to review/import-check-JOB.json and all16 passed."
+  }
+}
