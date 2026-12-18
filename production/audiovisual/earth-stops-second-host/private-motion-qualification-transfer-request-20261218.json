@@ -1,0 +1,16 @@
+{
+  "schema": "eav.private-transfer-request/1",
+  "name": "earth-mv3-frame430-qualification",
+  "sha256": "3543af4a3d9ca6ff176c3ae06e3aeb455128d2b9f15d7ff30e9928b974df0a8f",
+  "bytes": 2120625,
+  "method": "PUT",
+  "status": "READY_FOR_PRIVATE_HANDOFF",
+  "certificate": {
+    "commit": "3f435bae",
+    "path": "production/audiovisual/compliance/transfer-recipient-evidence-20261218.crt",
+    "sha256": "05491d10a2a86727750230b8f50f78cef2e6ef1b94d81c9f59f7302be7ef81df"
+  },
+  "scope": "Produced single2560x1440frame, not a reference-pack image; compare independently before use",
+  "join_with": "private-evidence-transfer-request-v2-20261218.json may share the same CMS ciphertext with two exact entries, onePUT per object",
+  "no_publication": true
+}
