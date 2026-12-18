@@ -1,0 +1,354 @@
+{
+ "shot": 1,
+ "kind": "moving",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Today",
+ "plan_row": "01: title over the turning globe, then a question bar that stays until the stop; 'you' marker lands on the equator [equator]; east arrow grows from the marker [moving]; readout '1,674 km/h' [1,674]; label 'time-lapse: about 1,400 times real speed' [an]; 'air moves with you' on the cloud layer [calm]; schematic arrows over open ocean tagged 'sea moves with you (schematic)' [sea] (direction-manifest-v4.md row 01; contract v4 es01). MV-1 file numbers 1-251, the render used 1:1 (its own camera does not push in). Root's ruling of 18 December 2026 adds the unit line 'cloud map held fixed: weather not animated'.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "title"
+  },
+  {
+   "t": 0.76,
+   "anchor": "equator",
+   "action": "equator"
+  },
+  {
+   "t": 1.96,
+   "anchor": "moving",
+   "action": "moving"
+  },
+  {
+   "t": 2.36,
+   "anchor": "t",
+   "action": "shrink"
+  },
+  {
+   "t": 2.8,
+   "anchor": "t",
+   "action": "bar"
+  },
+  {
+   "t": 3.2,
+   "anchor": "1,674",
+   "action": "kmh"
+  },
+  {
+   "t": 6.0,
+   "anchor": "an",
+   "action": "lapse"
+  },
+  {
+   "t": 6.96,
+   "anchor": "Calm",
+   "action": "calm"
+  },
+  {
+   "t": 8.56,
+   "anchor": "sea",
+   "action": "sea"
+  }
+ ],
+ "duration": 10.4583,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "time_lapse_label": true,
+ "source": {
+  "clip": "MV-1",
+  "file_first": 1,
+  "size": [
+   1920,
+   1080
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-1.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "admission": "MV-1 frames as rendered (no batch manifest for this range; sha256 computed)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph",
+  "cloud map held fixed: weather not animated"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1490,
+   548
+  ],
+  "lead_k": 1.12,
+  "gap_after": [
+   3
+  ],
+  "gap_px": 22,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph",
+   "cloud map held",
+   "fixed: weather",
+   "not animated"
+  ]
+ },
+ "elements": [
+  {
+   "id": "title",
+   "type": "morph",
+   "cue": "title",
+   "start": "shrink",
+   "end": "bar",
+   "to": "bar",
+   "colour": "#F3EFE6",
+   "from": {
+    "cap": 40,
+    "xy": [
+     110,
+     240
+    ],
+    "lead_k": 1.2,
+    "lines": [
+     "What Would",
+     "Happen If Earth",
+     "Stopped Rotating?"
+    ]
+   }
+  },
+  {
+   "id": "bar",
+   "type": "text",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "What Would Happen If",
+    "Earth Stopped Rotating?"
+   ],
+   "xy": [
+    112,
+    212
+   ],
+   "colour": "#F3EFE6",
+   "attached": "panel",
+   "panel": true,
+   "lead_k": 1.2,
+   "morph_in": "title",
+   "pad": 15
+  },
+  {
+   "id": "youleader",
+   "type": "leader",
+   "cue": "equator",
+   "out": "shrink",
+   "from": [
+    206,
+    504
+   ],
+   "to_geo": {
+    "lon": 8.0,
+    "lat": 0.0
+   }
+  },
+  {
+   "id": "you",
+   "type": "marker",
+   "cue": "equator",
+   "out": "sea",
+   "lon": 8.0,
+   "lat": 0.0,
+   "r": 15
+  },
+  {
+   "id": "youtext",
+   "type": "text",
+   "cue": "equator",
+   "out": "shrink",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "you"
+   ],
+   "xy": [
+    110,
+    510
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "east",
+   "type": "geoarrow",
+   "cue": "moving",
+   "out": "sea",
+   "done": "w:1,674",
+   "lat": 0.0,
+   "lon0": 8.0,
+   "lon1": 26.0,
+   "colour": "#5BB8F0",
+   "width": 9,
+   "head": 34
+  },
+  {
+   "id": "kmhleader",
+   "type": "leader",
+   "cue": "kmh",
+   "out": "lapse",
+   "from": [
+    1534,
+    452
+   ],
+   "to_geo": {
+    "lon": 26.0,
+    "lat": 0.0
+   }
+  },
+  {
+   "id": "kmhtext",
+   "type": "text",
+   "cue": "kmh",
+   "out": "lapse",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "1,674 km/h"
+   ],
+   "xy": [
+    1544,
+    468
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "lapse",
+   "type": "text",
+   "cue": "lapse",
+   "out": "sea",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "time-lapse: about 1,400",
+    "times real speed"
+   ],
+   "xy": [
+    1808,
+    104
+   ],
+   "align": "right",
+   "colour": "#F3EFE6",
+   "attached": "leader",
+   "lead_k": 1.2
+  },
+  {
+   "id": "lapseleader",
+   "type": "leader",
+   "cue": "lapse",
+   "out": "sea",
+   "from": [
+    1472,
+    176
+   ],
+   "to": [
+    1380,
+    300
+   ]
+  },
+  {
+   "id": "airleader",
+   "type": "leader",
+   "cue": "calm",
+   "from": [
+    550,
+    628
+   ],
+   "to_geo": {
+    "lon": -4.0,
+    "lat": 8.0
+   }
+  },
+  {
+   "id": "air",
+   "type": "text",
+   "cue": "calm",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "air moves with you"
+   ],
+   "xy": [
+    110,
+    628
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "sea1",
+   "type": "geoarrow",
+   "cue": "sea",
+   "lat": -12.0,
+   "lon0": -30.0,
+   "lon1": -8.0,
+   "colour": "#5BB8F0",
+   "width": 7,
+   "head": 28
+  },
+  {
+   "id": "sea2",
+   "type": "geoarrow",
+   "cue": "sea",
+   "lat": -19.0,
+   "lon0": -30.0,
+   "lon1": -8.0,
+   "colour": "#5BB8F0",
+   "width": 7,
+   "head": 28
+  },
+  {
+   "id": "sea3",
+   "type": "geoarrow",
+   "cue": "sea",
+   "lat": -26.0,
+   "lon0": -26.0,
+   "lon1": -6.0,
+   "colour": "#5BB8F0",
+   "width": 7,
+   "head": 28
+  },
+  {
+   "id": "sealeader",
+   "type": "leader",
+   "cue": "sea",
+   "from": [
+    550,
+    790
+   ],
+   "to_geo": {
+    "lon": -30.0,
+    "lat": -19.0
+   }
+  },
+  {
+   "id": "sea",
+   "type": "text",
+   "cue": "sea",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "sea moves with you",
+    "(schematic)"
+   ],
+   "xy": [
+    110,
+    780
+   ],
+   "colour": "#F3EFE6"
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ]
+}

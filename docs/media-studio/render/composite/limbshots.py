@@ -405,8 +405,8 @@ def spec_problems(spec: dict) -> list:
 # exemption is bound to that exact identity and to nothing else (root, 18 December 2026): the shot number, the sha256 of the layout-relevant content of
 # the spec as built (LAYOUT_KEYS, canonical JSON), the plate's sha256, the spec file's sha256 as stored in the revision 2b manifest, and the accepted
 # clip's sha256 (the stored clip is reused through its hash-bound source ruling, not rebuilt). A spec that does not reproduce all of them runs the full check.
-LAYOUT_KEYS = ("shot", "case_tag", "frames", "plate", "unit", "viewcap", "inset", "west", "sun_arrow", "dial", "clock")
-ACCEPTED_PANEL = {23: {"layout_sha256": "3f9108ecd9abf177130be11c754848d870efbd2694d8bd9ac4780d918a9c1f96",
+LAYOUT_KEYS = ("shot", "case_tag", "frames", "plate", "unit", "viewcap", "inset", "west", "sun_arrow", "dial", "clock", "cues")
+ACCEPTED_PANEL = {23: {"layout_sha256": "c318b7447050632f692c864c571f82ecef91747f0ca0b8697a8c8122ddc609ba",
                        "plate_sha256": "6e94edf45c8e071c1712315d2ce88ee262f43e8f778ba5eecdaf7b00008e5316",
                        "spec_file_sha256": "7f3e0cb1786b96e39f644b2d6fed0403489681193126e351132199e8dd8a1858",
                        "clip_sha256": "d2163e07b1b41abe362eb427f5df2423741c90ecc77bcff24f1db8e0f1e0a63f"}}

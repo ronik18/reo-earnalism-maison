@@ -654,3 +654,37 @@ only for the accepted revision 2b identity, which is the shot number 23, the sha
 3f9108ec...), the plate sha256 (6e94edf4...), the spec file's sha256 as stored in the revision 2b manifest (7f3e0cb1...; the file on disk still has it, so the identity
 is reproduced) and the accepted clip sha256 (d2163e07...). Any other spec, or another shot number with the same layout, runs the full check and reports the real
 shortfall. The stored clip is reused through its hash-bound source ruling; it is not rebuilt. Tests: tests/test_panel_exempt.py (synthetic plates, no rendering).
+
+Shot 23 panel exemption, two corrections (root, 18 December 2026, after Codex's re-probe): (1) the layout identity now also covers the spec's `cues`
+(`LAYOUT_KEYS` gained `cues`), because changing only the inset's cue from 0.5933 to 0.0 kept the exemption while the panel's alpha on frame 6 changed from 0
+to 1. The recorded `layout_sha256` therefore changed (3f9108ec... to c318b744...) because the identity now covers more, not because the shot changed: the spec file
+on disk is the same (its file sha256 7f3e0cb1... is unchanged), and shot 23 is not re-rendered. Test: tests/test_panel_exempt.py, a changed inset cue loses the exemption.
+(2) The accepted clip sha256 (d2163e07...) in `ACCEPTED_PANEL` is metadata: `panel_exempt` does not consult it. The exemption is an input-and-layout identity (shot
+number, layout including cues, plate sha256, spec-file sha256); the identity of the encoded clip rests on `assembly/source-rulings.json`.
+
+## Moving-clip shots (59, 37, 01) - maker's state
+
+`moving.py N --check | --out DIR | --integrity | --still DIR --frame F`, specs in `shots/shot-NN.json`, measures in `moving_measure.py`. The picture is
+the rendered frames, resampled once with Lanczos (MV-3 2560x1440 to 1920x1080 at 0.75; MV-1 1920x1080 used 1:1) and cropped by a locked window of at
+most 1.15; no grade, no enlargement. Input frames are checked against their tar manifest (MV-3) or hashed (MV-1); every input frame's sha256 and
+file number is in the frame records, and a repeated or dropped input frame is refused. Ranges: shot 59 = MV-3 files 1-69, shot 37 = files 70-209,
+shot 01 = MV-1 files 1-251 (assembly plan and timing v5 agree; the older direction-manifest text with other ranges is superseded).
+MV-3 frames are provisional until the temporal condition of the second-host admission closes.
+
+- Time-lapse label `time-lapse: about 1,400 times real speed` word for word on 01 and 59; the factor is computed from the shot file (86,164.2 s over
+  60 s per turn = 1,436.07, which rounds to 1,400). Where it is up the unit also carries `cloud map held fixed: weather not animated` (one item,
+  exception (a)). Shot 37 has no label and no such line.
+- Shot 59's credit is the contract's `rendered from satellite data, not a photograph`; 01 and 37 carry the Basis credit.
+- Shot 37 (root's ruling of 18 December 2026, contract v4 es09 must_show 1): the plain-text sentence "Earth's field comes from its fast spin together
+  with a core of molten iron and nickel" is on screen whole, word for word, as one block, from the first frame to the last (no quotation marks, no
+  speaker). Rules R7 exception (d) is extended to it by name: "the one plain-text sentence the contract requires for the shot" is one item on the
+  same conditions as a source caption (required string passed by the caller, one block with tight leading, one x, unchanged text, place and alpha 1
+  from the first frame to the last); a changed or second sentence loses the unit and counts per baseline. Every frame of the shot is flagged for an
+  independent reading at 1920, 480 and 390 px and a person's real-time viewing. The block is six short lines at the credit size in the top-right.
+- Shot 59's credit is the contract's literal string (credits.LITERAL_CREDIT, root's ruling of 18 December 2026, es14 must_show 0). It is a per-shot
+  record so that nobody repairs it back to the Basis credit; `moving.py --check` refuses the Basis form on that shot.
+- Shot 01 is built 1:1: the render's camera does not push in and the 2D push of the plan is not built (a push would enlarge 1080 material).
+  The title sits in the dark left margin (text over the lit planet is refused). Root's ruling (es01 must_show 0): it shrinks and travels into the
+  question bar as one continuous eased move (0.44 s, from the 'shrink' cue to the 'bar' cue): its three lines scale from a 40 px cap to the bar's 32 px
+  cap and move to the bar's place; the plan's bar words are the title's words, but the bar sets them in two lines, so over the last 0.125 s of the
+  move the three lines settle into the bar's two (a short cross-over at partial strength, never both whole). The bar then stays until the stop.

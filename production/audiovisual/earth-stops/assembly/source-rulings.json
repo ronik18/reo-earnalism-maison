@@ -136,11 +136,11 @@
    "reason": "the fix-pass-6 build that the independent re-review accepted as a clip with no High or Medium open (docs/media-studio/render/vector/evidence/review-fix6-20261218.md); Lows are tracked and the clip is not re-made for them. A clip ruling, not a shot or film acceptance."
   },
   "22": {
-   "sha256": "117412e545db5e54436979c318dc7ee83a67174c0a30a3d53174fefa920ba996",
-   "folder": "diagram-clips-fix6",
+   "sha256": "ca75859e58763901f3de3efaef6bbcfceaf9a391617838ef10940a3eeafdf808",
+   "folder": "diagram-clips-fix7",
    "by": "root (integration owner)",
-   "at": "2026-12-18T16:02Z",
-   "reason": "the fix-pass-6 build that the independent re-review accepted as a clip with no High or Medium open (docs/media-studio/render/vector/evidence/review-fix6-20261218.md); Lows are tracked and the clip is not re-made for them. A clip ruling, not a shot or film acceptance."
+   "at": "2026-12-18T17:05Z",
+   "reason": "the fix-pass-7 build, which the independent narrow re-review found to replace the accepted fix-pass-6 build (frames 0 to 236 identical; every real difference inside the label's region; the arrow label now reads 'eastward', so the three cue-timed pieces give the frozen es06 label word for word; Lows only) (docs/media-studio/render/vector/evidence/review-fix7-20261218.md). A clip ruling, not a shot or film acceptance."
   },
   "52": {
    "sha256": "8615a92db68e906b93fd28fa36d63cc5bf44f36e456d731dcbbbe38e7067ff45",

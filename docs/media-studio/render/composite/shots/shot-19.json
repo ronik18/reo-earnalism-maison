@@ -1,0 +1,215 @@
+{
+ "shot": 19,
+ "kind": "pkgc",
+ "template": "T1 Plate + T5 Cross-section",
+ "case_tag": "Case 2: a slow fade",
+ "plan_row": "19: same inset disc, caption 'faster than rock can flow (schematic, not to scale, not a prediction)': the rock bulge stays, the sea heaps at the equator with less to hold it there, then slides toward the poles inside the inset only; label 'relative to the land'; the plate has no cloud layer and does not change; the plate pushes slowly toward the equator (direction-manifest-v4.md row 19).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "cap",
+   "text": "faster than rock can flow (schematic, not to scale, not a prediction)"
+  },
+  {
+   "t": 1.2,
+   "anchor": "faster",
+   "action": "faster"
+  },
+  {
+   "t": 2.0,
+   "anchor": "rock",
+   "action": "rock"
+  },
+  {
+   "t": 4.8,
+   "anchor": "heaped",
+   "action": "heap"
+  },
+  {
+   "t": 6.8,
+   "anchor": "less",
+   "action": "less",
+   "text": "less to hold it there"
+  },
+  {
+   "t": 9.2,
+   "anchor": "then",
+   "action": "then"
+  },
+  {
+   "t": 10.4,
+   "anchor": "tend",
+   "action": "tend"
+  },
+  {
+   "t": 12.4,
+   "anchor": "poles",
+   "action": "poles"
+  },
+  {
+   "t": 14.0,
+   "anchor": "land",
+   "action": "land",
+   "text": "relative to the land"
+  }
+ ],
+ "duration": 11.625,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-5",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-05.png",
+  "sha256": "18b3604e3792d15fa102aec7ddd30420a329ba806ee4999594293163ea424ac9",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-05_0001.png",
+  "sha1080_sha256": "25e59fad12a6c9b4192b23a1da2f1fdcba2bc6f0ba6c8c07d0e5aab02e5fc502",
+  "max_zoom": 1.1,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.0,
+     "centre": [
+      0.65625,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.04,
+     "centre": [
+      0.65104,
+      0.5
+     ]
+    }
+   ]
+  }
+ },
+ "inset": {
+  "c": [
+   1532,
+   428
+  ],
+  "a": 175,
+  "b": 150,
+  "h0": 34,
+  "m": 0.8
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1820,
+   790
+  ],
+  "align": "right",
+  "lead_k": 1.15,
+  "lines": [
+   "rendered from satellite data,",
+   "not a live view or a photograph",
+   "night side lightened"
+  ]
+ },
+ "elements": [
+  {
+   "id": "cap",
+   "type": "text",
+   "cue": "cap",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "faster than rock can flow",
+    "(schematic, not to scale,",
+    "not a prediction)"
+   ],
+   "xy": [
+    1532,
+    92
+   ],
+   "lead_k": 1.15,
+   "align": "centre"
+  },
+  {
+   "id": "sea",
+   "type": "seamodel"
+  },
+  {
+   "id": "rockb",
+   "type": "rockbulge",
+   "cue": "rock"
+  },
+  {
+   "id": "dial",
+   "type": "dial",
+   "c": [
+    1766,
+    692
+   ],
+   "r": 42,
+   "fall": "faster",
+   "v0": 1.0,
+   "drop": 0.85,
+   "over": 0.9
+  },
+  {
+   "id": "arrows",
+   "type": "poleward",
+   "cue": "then"
+  },
+  {
+   "id": "less",
+   "type": "text",
+   "cue": "less",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "less to hold it there"
+   ],
+   "xy": [
+    1690,
+    705
+   ],
+   "lead_k": 1.2,
+   "align": "right",
+   "retire": "tend"
+  },
+  {
+   "id": "ldr",
+   "type": "leader",
+   "cue": "less",
+   "label": "less",
+   "retire": "tend",
+   "from": [
+    1752,
+    434
+   ],
+   "to": [
+    1625,
+    662
+   ]
+  },
+  {
+   "id": "land",
+   "type": "text",
+   "cue": "land",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "relative to the land"
+   ],
+   "xy": [
+    1690,
+    705
+   ],
+   "lead_k": 1.2,
+   "align": "right"
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ]
+}

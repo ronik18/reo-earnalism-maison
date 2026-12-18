@@ -81,3 +81,12 @@ def test_the_spec_file_changed_since_the_build_removes_the_exemption(tmp_path, m
     f = tmp_path / "shot-23.json"
     f.write_text(L.spec_path(23).read_text() + " ")
     assert not L.panel_exempt(s, f)
+
+
+def test_a_changed_inset_cue_loses_the_exemption(monkeypatch):
+    s = L.load(23)
+    bad = copy.deepcopy(s)
+    next(c for c in bad["cues"] if c["action"] == "inset")["t"] = 0.0     # the panel would then be on screen from frame 0
+    assert L.layout_identity(bad) != L.layout_identity(s) and not L.panel_exempt(bad)
+    monkeypatch.setattr(L, "plate_layer", plate_with(under_panel(bad)))
+    assert any("inset panel is within" in p for p in L.panel_problems(bad, [6]))

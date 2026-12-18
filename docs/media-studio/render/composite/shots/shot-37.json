@@ -1,0 +1,160 @@
+{
+ "shot": 37,
+ "kind": "moving",
+ "template": "T1 Plate + T5 Cross-section",
+ "case_tag": "Today",
+ "plan_row": "37: today's turning Earth (MV-3 frames, cropped differently from 59 and 61); amendment 2 replaces the quote line 'NASA says ...' by a plain text line carrying the spoken sentence, not set as a quotation and with no speaker; label 'magnetic field' [field]; spin arrow round the axis [spin]; inset disc 'schematic, not to scale' with the liquid core filled [molten] (direction-manifest-v4.md row 37, amendment 2 row 37, contract v4 es09). MV-3 file numbers 70-209.",
+ "cues": [
+  {
+   "t": 0.4,
+   "anchor": "field",
+   "action": "field"
+  },
+  {
+   "t": 1.2,
+   "anchor": "spin",
+   "action": "spin"
+  },
+  {
+   "t": 2.4,
+   "anchor": "molten",
+   "action": "molten"
+  }
+ ],
+ "duration": 5.8333,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "time_lapse_label": false,
+ "source": {
+  "clip": "MV-3",
+  "file_first": 70,
+  "size": [
+   2560,
+   1440
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-3.json",
+  "window": {
+   "zoom": 1.04,
+   "origin": [
+    49,
+    20
+   ]
+  },
+  "admission": "provisional: second-host conditional production admission (temporal condition checked on 11 of 24 reference frames, all within limits)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   730
+  ],
+  "lead_k": 1.12,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "sent",
+   "type": "text",
+   "sentence": true,
+   "role": "credit",
+   "lines": [
+    "Earth's field",
+    "comes from its",
+    "fast spin together",
+    "with a core of",
+    "molten iron",
+    "and nickel"
+   ],
+   "xy": [
+    1808,
+    100
+   ],
+   "align": "right",
+   "colour": "#F3EFE6",
+   "lead_k": 1.2
+  },
+  {
+   "id": "magfield",
+   "type": "text",
+   "cue": "field",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "magnetic field"
+   ],
+   "xy": [
+    110,
+    250
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "magleader",
+   "type": "leader",
+   "cue": "field",
+   "from": [
+    452,
+    238
+   ],
+   "to": [
+    496,
+    238
+   ]
+  },
+  {
+   "id": "spinarrow",
+   "type": "geoarrow",
+   "cue": "spin",
+   "lat": 62.0,
+   "lon0": -50.0,
+   "lon1": 70.0,
+   "locked": true,
+   "colour": "#5BB8F0",
+   "width": 8,
+   "head": 32
+  },
+  {
+   "id": "core",
+   "type": "inset",
+   "cue": "molten",
+   "c": [
+    1650,
+    610
+   ],
+   "r": 100
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "cue": "molten",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "schematic,",
+    "not to scale"
+   ],
+   "xy": [
+    1790,
+    790
+   ],
+   "align": "right",
+   "colour": "#F3EFE6",
+   "attached": "panel",
+   "panel": true,
+   "lead_k": 1.15
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ],
+ "required_sentence": "Earth's field comes from its fast spin together with a core of molten iron and nickel"
+}

@@ -1,0 +1,214 @@
+{
+ "shot": 16,
+ "kind": "pkgc",
+ "template": "T1 Plate + T5 Cross-section",
+ "case_tag": "Case 2: a slow fade",
+ "plan_row": "16: cross-section in an inset disc in the right margin, 'schematic, not to scale': a circle and an exaggerated oblate outline, equatorial radius '6,378 km', polar radius '6,357 km', the bulge shaded, label 'about 21 km'; the plate itself carries the true WGS 84 flattening and has no cloud layer; the plate drifts slowly left so the disc sits in the margin (direction-manifest-v4.md row 16).",
+ "cues": [
+  {
+   "t": 1.6,
+   "anchor": "perfect",
+   "action": "circle",
+   "text": "schematic, not to scale"
+  },
+  {
+   "t": 2.8,
+   "anchor": "equatorial",
+   "action": "eqline"
+  },
+  {
+   "t": 4.0,
+   "anchor": "6,378",
+   "action": "eqlab",
+   "text": "6,378 km"
+  },
+  {
+   "t": 5.6,
+   "anchor": "polar",
+   "action": "polline"
+  },
+  {
+   "t": 6.4,
+   "anchor": "6,357",
+   "action": "pollab",
+   "text": "6,357 km"
+  },
+  {
+   "t": 8.0,
+   "anchor": "bulges",
+   "action": "bulge"
+  },
+  {
+   "t": 9.6,
+   "anchor": "twenty-one",
+   "action": "diff",
+   "text": "about 21 km"
+  }
+ ],
+ "duration": 15.0833,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-4",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-04.png",
+  "sha256": "5228644c75e757bac84b346aac363792629f2c7e3eabfd93a6ee9c48e6dc11ca",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-04_0001.png",
+  "sha1080_sha256": "63e155a0fd4308acf2fa7c9a72f5b277459ee8c609e066def41049752c81487f",
+  "max_zoom": 1.1,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.0,
+     "centre": [
+      0.57031,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.0,
+     "centre": [
+      0.59115,
+      0.5
+     ]
+    }
+   ]
+  }
+ },
+ "inset": {
+  "c": [
+   1560,
+   330
+  ],
+  "a": 240,
+  "b": 206
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1560,
+   745
+  ],
+  "align": "centre",
+  "lead_k": 1.15,
+  "lines": [
+   "rendered from satellite",
+   "data, not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "body",
+   "type": "body2d",
+   "cue": "circle"
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "cue": "circle",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "schematic, not to scale"
+   ],
+   "xy": [
+    1560,
+    650
+   ],
+   "lead_k": 1.2,
+   "align": "centre",
+   "with": "body"
+  },
+  {
+   "id": "eq",
+   "type": "radius",
+   "which": "eq",
+   "cue": "eqline",
+   "done": "eqlab"
+  },
+  {
+   "id": "eql",
+   "type": "text",
+   "cue": "eqlab",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "6,378 km"
+   ],
+   "xy": [
+    1630,
+    382
+   ],
+   "lead_k": 1.2,
+   "align": "centre"
+  },
+  {
+   "id": "pol",
+   "type": "radius",
+   "which": "polar",
+   "cue": "polline",
+   "done": "pollab"
+  },
+  {
+   "id": "poll",
+   "type": "text",
+   "cue": "pollab",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "6,357 km"
+   ],
+   "xy": [
+    1560,
+    100
+   ],
+   "lead_k": 1.2,
+   "align": "centre"
+  },
+  {
+   "id": "cres",
+   "type": "crescent",
+   "cue": "bulge"
+  },
+  {
+   "id": "diff",
+   "type": "text",
+   "cue": "diff",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "about 21 km"
+   ],
+   "xy": [
+    1800,
+    592
+   ],
+   "lead_k": 1.2,
+   "align": "right"
+  },
+  {
+   "id": "ldr",
+   "type": "leader",
+   "cue": "diff",
+   "label": "diff",
+   "from": [
+    1783,
+    336
+   ],
+   "to": [
+    1783,
+    552
+   ]
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ]
+}

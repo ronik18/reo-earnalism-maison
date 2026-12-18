@@ -76,6 +76,10 @@ CLOUDS_CAPTION_SHOTS = {23, 56}        # shot 36 dropped its caption: it uses PL
 MERGED_CREDIT = "rendered and composited from satellite data, not a live view or a photograph"
 MERGED_LINES = ("rendered and composited from satellite data,", "not a live view or a photograph")
 
+# Root's ruling of 18 December 2026 (shot 59, contract v4 es14 must_show 0): the full-disc moving shot carries the contract's literal credit, not the
+# Basis credit. A per-shot record, so nobody repairs it back to the Basis form; moving.spec_problems refuses the Basis credit on these shots.
+LITERAL_CREDIT = {59: "rendered from satellite data, not a photograph"}
+
 UNIT_ROLE = "floor"                    # the look spec's credit floor: 2.4 per cent of the frame height, 26 px cap
 BASIS_LINES = ("rendered from satellite data,", "not a live view or a photograph")   # the one break, after the comma
 SIMILAR_RUN = 4                        # two strings sharing this many words in a row are near-identical

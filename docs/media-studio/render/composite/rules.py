@@ -21,6 +21,11 @@ R7  `--check` refuses more than five ITEMS of text on screen at once. An item is
           block with tight leading, in one place (one x), and unchanged (text, place, alpha 1) from the first frame to the last. A caption
           that changes during the shot, or has a second sentence in the block, is not one unit and counts per baseline.
     (root's rulings of 18 December 2026: the re-check of shot 56 revision 2c, finding R56-06; the source caption of shots 24 and 34.)
+    Root's ruling of 18 December 2026 (shot 37, contract v4 es09 must_show 1) extends (d) to shot 37 by name: "the one plain-text sentence the
+    contract requires for the shot" ('Earth's field comes from its fast spin together with a core of molten iron and nickel', not set as a
+    quotation, no speaker named) is one item on the same conditions: the caller passes the required string, one block with tight leading, one x,
+    unchanged (text, place, alpha 1) from the first frame to the last; a changed or second sentence in the block loses the unit and counts per
+    baseline. Every frame of such a shot is flagged for independent reading at 1920, 480 and 390 px and a person's real-time viewing.
     Every frame that uses (b), or whose caption unit has more than two baselines, is flagged for a person's real-time viewing; the
     report carries the item count, the plain baseline count and the word count beside each other.
 
