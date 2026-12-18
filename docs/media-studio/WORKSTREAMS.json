@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-17T20:35Z",
+ "updated_at": "2026-12-18T03:03Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -39,8 +39,8 @@
     "a hearing of the corrected narration (owner, or an authorised audio model)",
     "production record for the score"
    ],
-   "status": "contract v2 frozen for script v7.3; script v7.4 (owner's passage 8 wording) is the narration text and contract v3 is not drafted; twelve takes machine-verified and heard by two validated models, NOT accepted: hearing HOLD on feeling and storytelling, which only a person can judge; timing v4 (master 8:50.75); plan amendment 4 drafted; Earth round 8 part one reviewed (bar not met), part two being made; diagram look passed its roll-out bar at proof v6, roll-out being made",
-   "next_action": "script clearance second pass with rights/assets.json and rights/disclosure.json; verdicts on Earth round 7 and look round 6; ray-pass cache and timing-v3 lengths for the moving shots; then music, clips, mix, assembly, whole-film review",
+   "status": "contract v2 frozen; contract v3 DRAFTED in a generator, not written or frozen (waits for the skill's attribute form and an independent read); script v7.4 narration machine-verified and heard by two validated models, NOT accepted (hearing HOLD on feeling, which only a person can judge); timing v4 (8:50.75); reference views R01, R05, R06 pass their independent reviews; R02 and R03 judged by named attributes at the film's framing on the owner's approval of 18 Dec: both BELOW, limb plates being re-authored (round 9); R04 has no evidence (needs the cloud composite held on the owner's machine); moving clips rendering (1,038 frames), motion review: no High defect; diagram lane pass 2 and composite fix pass 2 with shot 18 being made; 17 of 65 shots have clips, none accepted; no music, no master",
+   "next_action": "act on hand-backs; contract v3 read and freeze; re-review of the re-authored limb plates; roll-out of the plate shots; music job once the owner's ownership statement exists; assembly",
    "blocker": "Earth scene and diagram look have not met their bars; narration unheard; sentence S43 needs an independent SUPPORTED verdict; S64's primary report unopened (the site answers 403); 8192 px cloud file unobtained; moving shots cost about 220 CPU hours as measured",
    "evidence": [
     "docs/media-studio/render/evidence/earth-ref-stills-review-round4-20261217.md",
@@ -313,7 +313,7 @@
    "dependencies": [
     "WS-A1 pinned inputs (docs/media-studio/render/assets.md) and the private media handoff"
    ],
-   "status": "ACCEPTED by Codex and first hand-back delivered 17 Dec 21:17Z at c35e2391 (records only): E-1 night lights DONE and verified here by hash; E-1 cloud fallback recovered on the owner's machine but its bytes are not yet in this session (Commons host HTTP 429 here); E-2 preflight only; E-3 review delivered and dispositioned; E-4 and E-5 incomplete (hosts refused Codex too)",
+   "status": "ACCEPTED by Codex and first hand-back delivered 17 Dec 21:17Z at c35e2391 (records only): E-1 night lights DONE and verified here by hash; E-1 cloud fallback recovered on the owner's machine but its bytes are not yet in this session (Commons host HTTP 429 here); E-2 preflight only; E-3 review delivered and dispositioned; E-4 and E-5 incomplete (hosts refused Codex too); 18 Dec 02:40Z: admission baseline for the second host and three jobs (R01 pixel report, R04 proof, ten 3840 plates) sent in PR 136 comment 7828297950, no reply yet",
    "next_action": "Claude: hand Codex the pinned render snapshot and one agreed frame for E-2; move the 8192 composite here through the private media mechanism or the attached machine, then one bounded R04 proof. Codex: E-2 runtime (bpy, scipy) on the owner's machine; E-4, E-5 when a route exists",
    "blocker": null,
    "evidence": [

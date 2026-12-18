@@ -76,6 +76,57 @@ adaptations, titles and thumbnails (P1, made from the accepted master before rel
 for generative lanes; E1 durable runtime; F1 adapter and F2 analytics; H1, I1; the other five sections' pilot
 previews; Thakurda Version 2 (held, section 5).
 
+## 4b. Dashboard for both agents, 2026-12-18T03:03Z (asked for by the owner; replaces 4a where they differ)
+
+Sources: `CHECKPOINT.json`, `WORKSTREAMS.json`, `supervision/CODEX_FINDINGS.md`, pull requests 136 and 142, the Earth
+title's `decisions.jsonl`, the provider ledger. Nothing below is an acceptance unless it says so.
+
+| Workstream | Owner | Branch (head) | Now |
+|---|---|---|---|
+| WS-A1 Earth flagship | Claude | `claude/wonderful-bardeen-s9k90x` | limb plates re-authored after the attribute review; moving clips rendering; diagram pass 2; composite fix pass 2 with shot 18 |
+| WS-A2 shared state, skill, mirror | Claude | same | attribute-based reference comparison being added to the skill |
+| WS-A3 release gate | Claude | same | built and reviewed; Earth's dry read is HOLD, no FAIL |
+| WS-A4 acceptance of literary deliveries | Claude | same | review of PR 142 filed (four P1, LC-02 reopened); waiting for Codex |
+| WS-B1 The Selfish Giant | Codex | `codex/literary-v2-20261217` (a0ae406b) | no new commit since 17 Dec; contract draft unfrozen; no Version 2 media |
+| WS-B2 Thakurda pilot scene | Codex | same | scene f01s008 HELD: shot 4 keeps a high defect after five rounds |
+| WS-C reference fixes | Codex | integrated at 85a24186 | detector thresholds synthetic: VALIDATION PENDING |
+| WS-D release infrastructure | Codex | integrated at 223ec184 | offline only; nothing activated |
+| WS-E Earth support (second host) | Codex | `codex/earth-support-20261217` (56a0e176) | no new commit since 17 Dec; three jobs asked for in PR 136 comment 7828297950 |
+
+Verified independently (media): reference views R01, R05, R06 (pass); narration v7.4 by two recognisers, meters and two
+validated models (feeling not judged: a person must listen); moving clip MV-1 motion (FIT on proof and on full-size
+frames 1 to 28). Judged and NOT passing: R02 and R03 at the film's framing (both BELOW, 18 Dec); composite shots 31, 29,
+53 (fit after fixes); shot 18 (not fit); diagram shots after fix pass 1 (not yet re-reviewed). No evidence: R04. Not made:
+music, mix, master. Accepted by the owner: nothing yet.
+
+Technical tests are not media acceptance: the lanes' suites pass (diagram 493, composite 108, Earth 396 with data) and
+say only that the code does what it was written to do.
+
+Readiness: Earth, not ready (pictures: 17 of 65 shots have clips, none accepted); The Selfish Giant, not ready (no
+Version 2 scene; contract not frozen); Thakurda, not ready (pilot scene held).
+
+P0 blockers, Earth: (1) R02, R03 below their references, (2) R04 without evidence, (3) 48 shots without clips and none
+accepted, (4) moving clips still rendering, (5) no music (needs the owner's ownership statement before the job), (6)
+script sentence S43 needs the owner's hedge, then timing v5, (7) narration needs a person's listen, (8) release-gate
+rows on HOLD (music rights, the owner's label and voice-use confirmations, tool colour-data licence file).
+
+Spend counted in the shared ledger this month: Gemini US$1.20 of the US$10 limit; managed GPU US$7.47 of US$15; Runway
+US$0 of US$50. No paid call since 17 December 19:5xZ. The session's own usage allowance is not observable from inside
+the session.
+
+ETA, measured where it can be: the moving clips run at one frame a minute on a quiet machine and three minutes while
+makers share it; 995 frames remain, so 20 to 30 hours. A candidate master is not realistic before 20 to 21 December and
+depends on the limb plates converging, the second host, and the owner's ownership statement for the music. For The
+Selfish Giant and Thakurda there is no measured basis for a date: no Version 2 proof has been dispatched.
+
+Stale or conflicting records found at this read: WS-A1's row in `WORKSTREAMS.json` was a day old (refreshed now);
+`TASK_LEDGER.json` and the table rows of `LIVE_STATUS.md` predate 4a; section 4a's Earth rows are superseded by this
+section. No overlapping ownership (`check_workstreams.py`: no problems) and no duplicated work found; the R01 view
+rendered on both hosts is the intended cross-check, not a duplicate.
+
+Owner decisions needed now: the hedge for sentence S43; the ownership statement for the script and the music. Later, at
+the candidate master: the listen, the YouTube label, the voice-use and sound confirmations, the release decision.
+
 ## 4a. Dashboard for both agents, 2026-12-17T20:11Z (asked for by the owner; replaces the 17:06Z dashboard)
 
 Written by the principal from the files named, the remote branch heads, the pull requests and the shared ledger.
