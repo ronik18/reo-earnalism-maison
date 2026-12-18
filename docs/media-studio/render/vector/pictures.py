@@ -252,6 +252,10 @@ class Layer:
                 dg.ellipse([x - r * 1.6 - ox, y - r * 1.6 - oy, x + r * 1.6 - ox, y + r * 1.6 - oy], fill=g)
             return
         pts = p["pts"]
+        if p.get("fill"):                                    # fix pass 8: a closed polyline may be filled (a translucent wedge); fill_only draws no edge
+            d.polygon([(X(x), Y(y)) for x, y in pts], fill=col + (int(round(a * float(p["fill"]))),))
+            if p.get("fill_only"):
+                return
         segs = visible_segments(p)
         wpx = max(1, int(round(2 * p["width"])))
         for s in segs:

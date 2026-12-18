@@ -53,13 +53,6 @@ def leader(a, b, alpha, name):
             L([a, b], INK2, 2.5, 0.9 * alpha, name="leader-" + name, caps=False)]
 
 
-def leader_path(start, pts, alpha, name):
-    """A leader of several points (start, then pts), drawn as the plain leader is: a dark halo under a thin light line."""
-    q = [start] + list(pts)
-    return [L(q, "#0A0F18", 5.0, 0.55 * alpha, name="leader-halo-" + name, caps=False),
-            L(q, INK2, 2.5, 0.9 * alpha, name="leader-" + name, caps=False)]
-
-
 def lines_text(spec, key, role, x, y0, lead, lines, colour, alpha, align="left"):
     """One string set on several lines (the same string, wrapped): each line is its own primitive with shown=line."""
     return [T(spec, key, role, (x, y0 + lead * j), colour, alpha, shown=ln, align=align) for j, ln in enumerate(lines)]
@@ -497,10 +490,21 @@ RO.PICTURES[47] = picture_47
 E48, R48, RM48 = (1190.0, 585.0), 150.0, 280.0
 MOON48_FINAL = 25.0            # screen angle at which the Moon is held for the lag drawing
 STEP48 = 44.0                 # fix pass 4 (M48-1): the inward step, 9 px at 390 px wide (was 16 px); the tag line already says "direction only, not to scale"
-LAGR48 = 58.0                  # radius of the lag bracket, outside the Earth's limb
 LAG48 = 36.0                   # the bulge trails the Moon by this angle: an exaggeration, labelled
-LEAD_OUT48 = 26.0                   # the leader's bend lies this far outside the Moon's original orbit
-LAGNOTE48 = (1090.0, 262.0)          # fix pass 7: left end and baseline of the word `exaggerated`
+# fix pass 8 (M48-4, M48-5): the lag angle is a translucent amber wedge (no leader); `exaggerated` is its key: a small swatch of the same
+# wedge beside the word, fixed at the left of the orbit
+WEDGE_R0, WEDGE_RB, WEDGE_R1 = 64.0, 186.0, 160.0   # inner radius; outer radius on the bulge axis (the bulge's tip); outer radius on the Earth-Moon line
+MOON_GLOW48 = 28.0                                  # the Moon's disc and glow, from its centre
+KEY48_RIGHT, KEY48_BASE = 836.0, 600.0              # the key's right edge and its baseline (level with the planet's centre)
+KEY48_SW = 70.0                                     # the swatch's length
+
+
+def wedge_pts48(r0, r_b, r_1, a0, a1, n=24):
+    """A sector's outline: along the radius at a0 out to r_b, along an outer edge whose radius eases to r_1 at a1, back along the radius at a1."""
+    out = [ring_pt(E48, r0, a0), ring_pt(E48, r_b, a0)]
+    out += [ring_pt(E48, r_b + (r_1 - r_b) * j / n, a0 + (a1 - a0) * j / n) for j in range(1, n + 1)]
+    out += [ring_pt(E48, r0, a1)]
+    return out
 
 
 def moon_theta48(spec, t):
@@ -531,28 +535,25 @@ def scene_48(spec, t):
     pr += arc_arrow(E48, RM48 - 28.0, th + 8.0, th + 38.0, SKY, 6.0, 0.95 * fade(t, c["faster"] - 0.1, 0.4), "moon-arrow", g=hs((t - c["faster"]) / 0.7), head=26.0)
     g_t = hs((t - c["tides"]) / 0.9)
     a_x = fadet(t, c["tides"])
-    # fix pass 6 (two Mediums): the angle between the bulge axis and the Moon is marked as a bracket (an arc at R48 + 44 with a short radial
-    # tick at each end) and `exaggerated` is led to the middle of that arc, never to the Moon's glow
+    # fix pass 8: the lag is the wedge between the bulge axis and the Earth-Moon line (amber, used once in this shot); the word is its key
     lag = th - LAG48
     if g_t > 0.01:
         pr.append(L(ellipse_pts(E48, R48 + 38.0 * g_t, R48 - 4.0, lag), DATA, 4.0, 0.9 * g_t, caps=False, name="bulges"))
-        pr += arc_arrow(E48, R48 + LAGR48, lag, th - 9.0, INK2, 4.5, 0.95 * a_x, "lag-arc", g=g_t, head=18.0)
-        for nm, a_t in (("lag-tick-bulge", lag), ("lag-tick-moon", th - 9.0)):
-            pr.append(L([ring_pt(E48, R48 + LAGR48 - 14.0, a_t), ring_pt(E48, R48 + LAGR48 + 14.0, a_t)], INK2, 4.5, 0.95 * a_x * g_t, caps=False, name=nm))
-    mid = ring_pt(E48, R48 + LAGR48, lag + (LAG48 - 9.0) * max(g_t, 0.05) / 2)       # the middle of the arc as far as it is drawn
-    # fix pass 7 (M48-3): the Moon circles through the left half while the lag is explained, so the word stands above the orbit, where the
-    # Moon is not when the word is on screen (it has passed the top before the word appears); its leader runs down to the lag arc
-    pr.append(T(spec, "lagnote", "note", LAGNOTE48, INK, a_x))
-    # the leader leaves the foot of the word, follows the Moon's orbit on its outside (never inside it, so it crosses neither the bulge nor
-    # the Earth) as far as the radius of the arc's middle, then runs in along that radius to the arc; the Moon is ahead of the arc, so it
-    # never meets the leader
-    ang_m = math.degrees(math.atan2(-(mid[1] - E48[1]), mid[0] - E48[0])) % 360.0
-    r_o = RM48 + LEAD_OUT48
-    a_s = 100.0                                    # the leader's foot, on the orbit's outside, just under the word
-    n_s = max(2, int(abs(ang_m - a_s) / 4.0))
-    path = [ring_pt(E48, r_o, a_s + (ang_m - a_s) * j / n_s) for j in range(n_s + 1)]
-    path.append(ring_pt(E48, math.dist(mid, E48) + 5.0, ang_m))
-    pr += leader_path(ring_pt(E48, r_o, a_s), path, a_x, "lag")
+        a1 = lag + LAG48 * g_t
+        w_pts = wedge_pts48(WEDGE_R0, WEDGE_RB, WEDGE_R1, lag, a1)
+        pr.append(L(w_pts + [w_pts[0]], AMBER, 0.5, 0.95 * a_x, fill=0.30, fill_only=True, name="lag-wedge"))
+        pr.append(L([w_pts[0], w_pts[1]], AMBER, 4.0, 0.95 * a_x, caps=False, name="lag-edge-bulge"))
+        pr.append(L([ring_pt(E48, WEDGE_R0, a1), ring_pt(E48, WEDGE_R1, a1)], AMBER, 4.0, 0.95 * a_x, caps=False, name="lag-edge-moon"))
+    # the key, fixed at the left of the orbit, level with the planet's centre: a swatch of the same wedge, then the word in the same colour
+    w_l = P._advance(spec["strings"]["lagnote"], "note")
+    xw = KEY48_RIGHT - w_l
+    sv = (xw - 14.0, KEY48_BASE - 15.0)                    # the swatch's vertex (its narrow end points right, to the word, as the wedge's points to the planet)
+    ka = lambda r_, a_: (sv[0] + r_ * math.cos(math.radians(a_)), sv[1] - r_ * math.sin(math.radians(a_)))
+    k_pts = [ka(14.0, 198.0), ka(KEY48_SW, 198.0), ka(KEY48_SW - 6.0, 162.0), ka(14.0, 162.0)]
+    pr.append(L(k_pts + [k_pts[0]], AMBER, 0.5, 0.95 * a_x, fill=0.30, fill_only=True, name="key-wedge"))
+    pr.append(L([k_pts[0], k_pts[1]], AMBER, 4.0, 0.95 * a_x, caps=False, name="key-edge-a"))
+    pr.append(L([k_pts[3], k_pts[2]], AMBER, 4.0, 0.95 * a_x, caps=False, name="key-edge-b"))
+    pr.append(T(spec, "lagnote", "note", (xw, KEY48_BASE), AMBER, a_x))
     g_s = hs((t - c["spin"]) / 4.0)
     pr += arc_arrow(E48, R48 + 14.0, 250.0, 310.0, SKY, 7.0, 0.95, "spin-arrow", g=g_s, head=26.0)
     return pr, {}

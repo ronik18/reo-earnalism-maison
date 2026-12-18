@@ -375,12 +375,10 @@ def test_52_key_line_is_at_full_brightness_for_at_least_1_5_s():
     assert not [p for p in prims(52, c["this"] - 0.02) if p["k"] == "text" and p.get("key") == "s3" and p["alpha"] > 0.02]
 
 
-def test_48_moon_keeps_clear_of_the_tag_line_and_the_leader_ends_on_the_lag_bracket():
-    """Fix pass 6 (two Mediums): the Moon's centre stays at least 75 px from the tag line's box (its disc and glow stay clear) on every frame;
-    `exaggerated`'s leader ends on the lag bracket's arc, at least 75 px from the Moon, from its entry to the last frame."""
+def test_48_moon_keeps_clear_of_the_tag_line():
+    """Fix pass 6: the Moon's centre stays at least 75 px from the tag line's box (its disc and glow stay clear) on every frame."""
     d = spec(48)
     par = P.G.load_params()
-    c = P.cues(d)
     for i in range(int(d["frames"])):
         t = i / 24.0
         pr = prims(48, t)
@@ -390,13 +388,6 @@ def test_48_moon_keeps_clear_of_the_tag_line_and_the_leader_ends_on_the_lag_brac
             b = P.to_screen(P.prim_box([p for p in pr if p.get("key") == "tagline"][0]), cam)
             mc = ((moon["c"][0] - cam[1]) * cam[0] + 960, (moon["c"][1] - cam[2]) * cam[0] + 540)
             assert math.hypot(max(b[0] - mc[0], 0, mc[0] - b[2]), max(b[1] - mc[1], 0, mc[1] - b[3])) >= 75.0, i
-        ld = [p for p in pr if p.get("name") == "leader-lag" and p["alpha"] > 0.5]
-        if ld and t > c["tides"] + 0.3:
-            tip = ld[0]["pts"][-1]
-            arc = [p for p in pr if p.get("name") == "lag-arc"][0]["pts"]
-            assert min(math.dist(tip, q) for q in arc) < 12.0, i
-            assert math.dist(tip, moon["c"]) >= 75.0, i
-    assert line(prims(48, d["duration"] - 0.05), "lag-tick-bulge") and line(prims(48, d["duration"] - 0.05), "lag-tick-moon")
 
 
 def _seg_dist(p, a, b):
@@ -409,28 +400,53 @@ def _seg_dist(p, a, b):
     return math.hypot(p[0] - ax - u * dx, p[1] - ay - u * dy)
 
 
-def test_48_moon_track_keeps_clear_of_the_word_exaggerated_and_its_leader_on_every_frame():
-    """Fix pass 7 (M48-3): walk every frame; the Moon's centre less its glow stays at least 40 px from the word's box and from the leader's
-    foot, and at least 30 px from the leader's whole line; the leader still ends on the lag arc."""
+def _box_gap(a, b):
+    return math.hypot(max(a[0] - b[2], b[0] - a[2], 0.0), max(a[1] - b[3], b[1] - a[3], 0.0))
+
+
+def test_48_the_lag_is_an_amber_wedge_keyed_by_the_word_and_nothing_is_a_leader():
+    """Fix pass 8 (M48-4, M48-5): on every frame the word is visible: the Moon's glow is at least 40 px from the key box (swatch and word), the
+    wedge stays at least 45 px from the Moon's glow, off the key, the tag line and the caption zone; the key is inside title-safe and off the
+    tag line's row; the wedge's two edges are the bulge axis and the Earth-Moon direction; no element is a leader or an elbow."""
     d = spec(48)
-    glow = 28.0
+    glow = R2.MOON_GLOW48
+    tagline_box = None
     seen = 0
     for i in range(int(d["frames"])):
         pr = prims(48, i / 24.0)
+        assert not [p for p in pr if p["k"] == "line" and any(w in str(p.get("name", "")) for w in ("leader", "elbow", "lag-arc", "lag-tick"))], i
         word = [p for p in pr if p["k"] == "text" and p.get("key") == "lagnote"][0]
+        tagline_box = P.prim_box([p for p in pr if p["k"] == "text" and p.get("key") == "tagline"][0])
+        assert word["colour"].upper() == R2.AMBER.upper()
         if word["alpha"] < 0.003:
             continue
         seen += 1
         mo = [p for p in pr if p.get("name") == "moon"][0]["c"]
-        b = P.prim_box(word)
-        dx, dy = max(b[0] - mo[0], 0.0, mo[0] - b[2]), max(b[1] - mo[1], 0.0, mo[1] - b[3])
-        assert math.hypot(dx, dy) - glow >= 40.0, i
-        ld = line(pr, "leader-lag")[0]["pts"]
-        assert math.dist(mo, ld[0]) - glow >= 40.0, i
-        assert min(_seg_dist(mo, ld[j], ld[j + 1]) for j in range(len(ld) - 1)) - glow >= 30.0, i
-        arc = line(pr, "lag-arc")
-        if arc and word["alpha"] > 0.9:
-            assert min(math.dist(ld[-1], q) for q in arc[0]["pts"]) < 25.0, i
+        sw = line(pr, "key-wedge")[0]["pts"]
+        wb = P.prim_box(word)
+        key = (min(wb[0], min(q[0] for q in sw)), min(wb[1], min(q[1] for q in sw)), wb[2], max(wb[3], max(q[1] for q in sw)))
+        assert key[0] >= P.SAFE[0] and key[2] <= P.SAFE[2] and key[1] >= P.SAFE[1] and key[3] <= P.SAFE[3], i
+        assert key[1] > tagline_box[3] + 60.0 and key[1] > P.tag_box(d)[3] + 60.0, i                 # off the tag line's and the tag's rows
+        assert math.hypot(max(key[0] - mo[0], 0.0, mo[0] - key[2]), max(key[1] - mo[1], 0.0, mo[1] - key[3])) - glow >= 40.0, i
+        assert key[2] <= R2.E48[0] - R2.RM48 - 40.0, i                                               # left of the dashed original orbit by 40 px
+        run = [p for p in pr if p["k"] == "text" and p.get("key") == "run"][0]
+        assert _box_gap(key, P.prim_box(run)) >= 40.0, i
+        wedge = line(pr, "lag-wedge")
+        if wedge:
+            wp = wedge[0]["pts"]
+            assert min(math.dist(mo, q) for q in wp) - glow >= 45.0, i
+            assert max(q[1] for q in wp) < P.SAFE[3] and min(q[1] for q in wp) > tagline_box[3] + 40.0, i
+            assert _box_gap(P.prim_box(wedge[0]), key) >= 40.0, i
+            # the edges are the bulge axis and the Earth-Moon direction
+            ang = lambda q: math.degrees(math.atan2(-(q[1] - R2.E48[1]), q[0] - R2.E48[0])) % 360.0
+            eb, em = line(pr, "lag-edge-bulge")[0]["pts"], line(pr, "lag-edge-moon")[0]["pts"]
+            th = R2.moon_theta48(d, i / 24.0) % 360.0
+            lag = (th - R2.LAG48) % 360.0
+            assert abs((ang(eb[-1]) - lag + 180) % 360 - 180) < 0.5, i
+            g = (ang(em[-1]) - lag) % 360.0
+            assert g <= R2.LAG48 + 0.5, i
+            if i / 24.0 > P.cues(d)["tides"] + 1.2:
+                assert abs(g - R2.LAG48) < 0.5 and abs((ang(em[-1]) - th + 180) % 360 - 180) < 0.5, i
     assert seen > 100
 
 

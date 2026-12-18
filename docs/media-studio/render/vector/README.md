@@ -924,6 +924,18 @@ Two small jobs after the fix pass 6 review. New clips are in scratch `look/rollo
 
 Tests added: `test_48_moon_track_keeps_clear_of_the_word_exaggerated_and_its_leader_on_every_frame` (walks every frame) and `test_22_arrow_label_reads_eastward_so_the_three_pieces_give_the_contract_label`.
 
+## Fix pass 8: shot 48, the word `exaggerated` without a leader (18 December 2026; maker's state, nothing here is accepted)
+Change of method after three leader designs failed review (M48-4: the leader round the orbit read as a trail or a second orbit; M48-5: the word stood on the tag line's row). New clip in scratch `look/rollout2/clips-fix8/` (shot 48 only). The Moon's path, speeds, inward step, spin-up arrow, tag line and cues are unchanged.
+
+| id | what changed | maker's measurement |
+|---|---|---|
+| M48-4 | the leader, the elbow, the lag arc and its ticks are gone. The lag is a translucent amber wedge (the only amber in the shot) between the bulge axis and the Earth-Moon line, with an edge line on each radius; it travels with the Moon and grows with the `tides` cue. It runs from 64 px from the Earth's centre to the bulge's tip (186 px) on the bulge axis and to 160 px on the Earth-Moon line | wedge to the Moon's glow at least 46 px on every frame (least at f303; the ruling asked 45); at 390 px the wedge is about 25 px deep and about 19 px across |
+| M48-5 | `exaggerated` is the key of the wedge: a small amber swatch of the same shape with two edge lines, then the word in amber, fixed at the left of the orbit level with the planet's centre (key box x 395 to 836, y 556 to 613) | Moon glow to the key at least 46 px (least at f206; 40 asked); key right edge 74 px left of the dashed orbit's leftmost point; 287 px below the tag line's box and 126 px below `runs backwards`; inside title-safe; nowhere near the caption zone |
+
+Deviation to note: the ruling asked the wedge to start just outside the limb. With the Moon at its inner radius (236 px) and a 45 px margin from its glow, the wedge can reach only 160 px from the centre, which is 10 px beyond the limb, so a wedge starting at the limb would be about 2 px deep at 390 px. It therefore starts inside the planet (64 px from its centre) and is translucent over the surface.
+
+Tests: the two leader tests of passes 6 and 7 are replaced by `test_48_moon_keeps_clear_of_the_tag_line` and `test_48_the_lag_is_an_amber_wedge_keyed_by_the_word_and_nothing_is_a_leader` (every frame: key and wedge clearances, key inside title-safe and off the tag line's row, the wedge's edges are the bulge axis and the Earth-Moon direction, no leader/elbow/arc/tick element). `pictures.py` gained an optional `fill` (and `fill_only`) on a closed line primitive.
+
 ## Built / not built
 Built (18): T3 06, 09, 14, 33, 35, 62 · T4 60 · T5 17 · T6 21 · T7 10, 11, 12, 25, 30, 32, 39, 51 · T9 20. NOT built in this pass (no time after the kit work; no spec exists): T3 54 is a plate shot; T4 63; T5 38, 55; T6 22, 28, 44, 47, 48; T9 41, 52, 58, 65. Shot 58 (1.92 s) was therefore not built and it is not known whether it reads in that time. Plate shots (T1 Plate + overlay), not built here, listed: 54, 16, 18, 19, 37, 43, 45, 46, 49, 50, 57; each needs the Blender plate and a T2/T8 overlay or inset made against the plate camera.
 
