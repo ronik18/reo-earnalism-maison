@@ -1,11 +1,11 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-18T09:23:33Z",
+  "heartbeat_at": "2026-12-18T10:16:19Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "3a9a6b2e69147f6dda68c0ed05cd4333f9168ac6",
+  "head_when_written": "22181dbd7de8f3e57b7c642d38d406c65d21746b",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-18T08:26:00Z",
+  "checkpoint_at": "2026-12-18T10:16:00Z",
   "next_package": "Shot board in P0_CRITICAL_PATH.md section 4b (eighth pass; 29 shots not started, 14 spec only). In order: shot 24 revision 2 and its re-review; composite roll-out (23, 56, 26, 27, 46, 57, then plate shots inside the plate limits) with an independent review of each; diagram builds (22, 28, 38, 44, 47, 48, 55, 63, cards 41, 52, 58, 65) and the re-review of the nine rebuilt clips (6, 9, 17, 20, 25, 30, 32, 35, 60); moving clips (queue mv-1:370 mv-2:238; P5 conditional on the second host; shots 53 and 3, 4 at MV-1 frame 358, then MV-2, MV-3); R04 (evidence archive, cloud map provenance); stems rights rows, the first mix and a listen; assembly tool gaps; compliance: the re-attack verdict on pull request 143 then integration.",
   "next_step": "Read docs/media-studio/CONTINUATION.md (eighth pass) and P0_CRITICAL_PATH.md section 4b (dashboard and the shot board), then CONTINUATION.md section 10. Narration is at script v7.5 / timing v5 / captions v5 / narration master v5 (factual verification PASS 53 of 53; editorial, originality, ownership and legal release HOLD). Contract v3 is FROZEN (sha256 34192c2d2a5b0ec7fc6842b90f77c7732277fcdcf6f28b0e38074fc182b2d96c, 07:58:50Z); contract v2 is also frozen; neither is edited. docs/media-studio/OWNER_AMENDMENTS_20261218.md is bound by hash (sha256 9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0) and must not be edited or appended to; later owner messages are in OWNER_AMENDMENTS_20261218B.md (sections I, J, K). Before any render or assembly: df -h /.",
   "agents_running": [

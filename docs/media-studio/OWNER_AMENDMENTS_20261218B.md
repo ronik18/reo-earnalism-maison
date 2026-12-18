@@ -198,3 +198,42 @@ Word for word:
 Codex has been instructed to safely reclaim sufficient disk space on the Mac. Coordinate directly with Codex, preserve all existing rendered frames and resume the interrupted clip render from its last verified checkpoint once adequate storage is confirmed. Continue all other unblocked P0 activities in parallel.
 
 Root's note (not the owner's words): the interrupted clip render is MV-3 on the owner's computer (two frames made, declared pause since 08:53Z). Free space read there at 10:00Z was below the second host's own 6 GiB guard. "Adequate storage" is recorded by root as at least 8 GiB free read at the time of the restart, with the 6 GiB guard unchanged. The instruction widens no authority: no purchase, no new provider, no changed render setting, and the reclaiming itself is Codex's task under the owner's instruction to Codex.
+
+## M. Shot 34 and R04 ("Approve both."); Mac storage; the single-frame Colab qualification of MV-3 (owner, 18 December 2026, about 10:03 UTC)
+
+Word for word:
+
+Approve both. The latest canonical records still report only 5.2 GiB free on the Mac, below the 6 GiB safety floor.
+
+Complete the previously authorized safe storage cleanup if further demonstrably disposable material exists.
+
+If sufficient stable storage cannot be reclaimed, proceed with Claude's authorized single-frame Colab MV-3 qualification under the existing 1.6 compute-unit reservation. Obtain independent host admission and a separately approved bounded forecast before dispatching the full clip.
+
+Preserve completed frames, maintain exclusive job ownership and avoid duplicate rendering. Continue compliance and all other unblocked P0 work in parallel.
+
+Update the canonical dashboard with verified storage measurements, actual resumed frame counts, measured rendering throughput and the revised ETA.
+
+Root's note (not the owner's words). "Approve both." answers the question root had put a few minutes earlier: "May shot 34 show NASA's 2012 satellite composite, with R04 judged by attributes at the film's own framing?" The option chosen was described to the owner in these words: shot 34's picture, "NASA's 2012 composite, cropped and resized only, captioned as satellite data of 4 January 2012; the "stars invented" credit is dropped for this shot"; how R04 is judged, "Attribute by attribute where the film shows it: cloud detail on shot 34, movement on MV-3; same pass threshold, independent reviewer"; what follows, "Version 4 is redrafted with your words, re-read, then frozen; rights still clear separately". Root had also told the owner that the composite's rim is weaker than the render's and that two attributes pass only narrowly. Section N, received minutes later, states the same approval in full with its conditions, and is the text the contract quotes.
+
+Storage as root read it on the owner's computer (`df -k` on the data volume): 3.0 GiB free at 10:00Z, 2.96 GiB at 10:03:46Z and 2.93 GiB at 10:08:35Z, all below the 6 GiB guard. The cleanup is Codex's task; root deletes nothing there. The reservation the owner names is the row logged at 09:54Z in the title's decisions.jsonl: one MV-3 frame, a ceiling of 1.6 Colab units, no RunPod fallback. Root's earlier condition "only if no restart by 11:00Z" is superseded by this message: if stable storage is not reclaimed, the single frame is dispatched now. The full clip is not dispatched on Colab until the frame has been admitted by an independent comparison and a second, bounded forecast has been approved.
+
+## N. NASA's 2012 satellite composite for shot 34; R04 by named attributes (owner, 18 December 2026, about 10:06 UTC)
+
+Word for word:
+
+Approved. Use NASA's 2012 satellite composite for shot 34 and assess R04 against its named visual attributes at the film's scientifically appropriate cinematic framing, subject to the following mandatory conditions:
+
+* Preserve every existing R04 attribute, quality threshold and hard acceptance gate.
+* Independently assess cloud patterns, planetary staging, cloud layering, morphology, optical depth and movement.
+* Assess movement separately against the actual MV-3 moving footage. Never infer motion quality from a still image.
+* Clearly identify the image as a composite of satellite observations from 4 January 2012, not a single photograph, live observation or visualization of the hypothetical stopped Earth.
+* Verify original source provenance, applicable commercial-use rights, territorial eligibility and all required NASA/NOAA credits. Do not imply institutional endorsement.
+* Preserve photographic and scientific integrity through documented cropping and resampling without misleading alterations.
+* Treat any attribute that cannot be judged at the proposed framing as INSUFFICIENT EVIDENCE, never PASS.
+* Independently review the finished shot, including compression, continuity and mobile-screen presentation.
+
+Record this authorization in the canonical owner amendments and versioned acceptance contract without modifying previously frozen contracts.
+Continue production immediately. No further routine owner approval is required for this creative substitution, provided all outstanding rights and acceptance gates are satisfied.
+Apply the same evidence-backed approach to future equivalent production decisions without reducing cinematic quality, scientific accuracy or legal compliance.
+
+Root's note (not the owner's words). This is a creative decision and a refinement of how R04 is compared, in the same sense as section F for R02 and R03: the row's attributes and its threshold (COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass) are unchanged, and the row does not pass until movement has been judged on real MV-3 footage. It is not a rights clearance: the composite's rights row stays on hold until the source, the published conditions, the regions and the credit wording are on file. Contract v3 stays frozen and untouched; the decision is written into contract v4, which is re-read independently before it is frozen. The last sentence is recorded as a standing rule in `AGENTS.md` and in the skill's `references/autonomy.md`, with the same limits as section I's rule for photographs.
