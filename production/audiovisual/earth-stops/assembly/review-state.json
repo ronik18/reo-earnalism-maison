@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T17:12Z",
+ "as_of_utc": "2026-12-18T17:32:19Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -442,9 +442,11 @@
    }
   },
   "48": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/vector/evidence/review-fix7-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "1866cfe39145a0af1f8e4b71b9822b9005603b13f73b4b6b8c3c4f70dad7d68c"
+   ],
+   "evidence": "docs/media-studio/render/vector/evidence/review-fix8-20261218.md",
    "builds": {
     "ed71eea62713e112d974872c5679ad41ef80c9970cd0f739603af41404693db8": {
      "disposition": "SENT_BACK",
@@ -465,6 +467,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/vector/evidence/review-fix7-20261218.md",
      "note": "fix pass 7: FIX NEEDED; M48-3 closed; new Mediums M48-4 (the leader round the orbit reads as a second path) and M48-5 (the word reads as part of the tag line); root ordered a change of method (no leader; the lag drawn as a filled sector with a matching key beside the word) and a further pass is with the maker"
+    },
+    "1866cfe39145a0af1f8e4b71b9822b9005603b13f73b4b6b8c3c4f70dad7d68c": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/vector/evidence/review-fix8-20261218.md",
+     "note": "fix pass 8 (method changed: no leader; the lag as a translucent wedge with a key): the independent narrow re-review found it REPLACES pass 7; M48-4 and M48-5 closed, earlier closures hold, science unchanged; Lows only (L48-6: at 390 px the angle is inferred rather than seen and the swatch can read as an arrow; the spin arrow points the same way as the Moon's arrow). Not judged: sound, real-time playback, cuts, a real device."
     }
    }
   },

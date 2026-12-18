@@ -155,6 +155,13 @@
    "by": "root (integration owner)",
    "at": "2026-12-18T16:02Z",
    "reason": "the fix-pass-6 build that the independent re-review accepted as a clip with no High or Medium open (docs/media-studio/render/vector/evidence/review-fix6-20261218.md); Lows are tracked and the clip is not re-made for them. A clip ruling, not a shot or film acceptance."
+  },
+  "48": {
+   "sha256": "1866cfe39145a0af1f8e4b71b9822b9005603b13f73b4b6b8c3c4f70dad7d68c",
+   "folder": "diagram-clips-fix8",
+   "by": "root (integration owner)",
+   "at": "2026-12-18T17:32Z",
+   "reason": "the fix-pass-8 build, the first build of shot 48 an independent review accepts as a clip (no leader; the lag drawn as a translucent wedge between the bulge axis and the Earth-Moon line, the word 'exaggerated' beside a matching swatch; Lows only) (docs/media-studio/render/vector/evidence/review-fix8-20261218.md). A clip ruling, not a shot or film acceptance."
   }
  },
  "colour": {
