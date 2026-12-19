@@ -149,8 +149,13 @@ def _number(value):
 #
 # REGISTERED SCHEMAS. Four, no more:
 #   eav.release-review/1  the generic one, defined by `review_refusals` below. Top-level keys, exactly (an unknown key refuses):
-#       schema, title_id, subject {kind, sha256}, item, verdict, reviewer, producer, reviewed_at, basis, evidence
+#       schema, title_id, subject {kind, sha256}, item, verdict, reviewer, producer, reviewed_at, basis, evidence,
+#       conditions, scope, quotations   (rules 10 REQUIRES the last three; a record without them holds)
 #       (content_id_* items also carry master_sha256 and upload_identity, which no other item may carry).
+#       conditions []  exactly empty for a PASS; each listed condition holds the item and is named in the hold.
+#       scope      {territories: "worldwide" | sorted ISO 3166-1 alpha-2 list, uses: sorted subset of USES}; it must cover what
+#                  the decision needs (needed_scope: the destinations' territories, the item's and the asset kind's uses).
+#       quotations [{sha256, text}] text quoted verbatim from a cited file with that sha256; exempt from the hedge list only.
 #       title_id   the title's declared id (rights/assets.json "title"), never the folder name.
 #       subject    kind is one of REVIEW_KINDS and must be the kind the item is about (ITEM_KIND); sha256 is the 64-hex hash of
 #                  the script file, the asset's bytes, the master film, the canonical scope (without its review) or the
@@ -193,7 +198,24 @@ ITEM_KIND = {"ownership": "script", "factual_verification": "script", "editorial
 LABEL_PREFIX = "decision-"
 LABEL_KINDS = ("master", "script")
 REVIEW_ITEMS = tuple(ITEM_KIND)
-_REVIEW_KEYS = ("schema", "title_id", "subject", "item", "verdict", "reviewer", "producer", "reviewed_at", "basis", "evidence")
+# Rules 10 (CR10-02): what a review asserts is structured data. `conditions` (must be [] for a PASS), `scope` (what the review
+# covers: territories and uses, which must cover what the decision needs) and `quotations` (text quoted verbatim from a bound
+# source file, exempt from the hedge list only) are REQUIRED keys; any other key holds, so nothing can be said in a field the
+# gate does not read. No real title had a review record before rules 10, so the schema may gain required fields.
+_REVIEW_KEYS = ("schema", "title_id", "subject", "item", "verdict", "reviewer", "producer", "reviewed_at", "basis", "evidence",
+                "conditions", "scope", "quotations")
+# The closed set of `scope.uses`; each member is a use some gate item needs covered:
+USES = ("commercial",        # every item: the film is published commercially (asset rights, script clearance, disclosure, master)
+        "derivative",        # book and translation assets: the literary adaptation route needs adaptation rights
+        "monetised",         # monetisation_<platform> items: the assessment that a destination may be monetised
+        "redistribution",    # every asset rights item: platforms redistribute the film containing the asset
+        "synchronisation")   # music and sound assets: the asset is synchronised to picture
+SCOPE_KEYS = ("territories", "uses")
+WORLDWIDE = "worldwide"
+# CR10-07: `kind` on a decision block is read where the contract depends on it (independent(): person or multimodal_model; the
+# geoblock capability: the platform's capability kind). Any other value on a block the gate reads holds.
+DECISION_KINDS = ("person", "multimodal_model", "youtube_content_manager", "platform_confirmed_geoblock")
+_ASSET_ITEMS = ("commercial_authorization", "third_party_risk", "exclusive_claims", "public_domain_status", "asset_rights")
 _ROLE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{1,63}$")
 _STEM_DECISIONS = ("commercial_authorization", "third_party_risk")
 MIN_REVIEW_DATE = datetime(2026, 1, 1, tzinfo=timezone.utc)     # CR8-12: no review is older than the programme
@@ -252,13 +274,62 @@ def _negative_in(text):
     return _phrase_in(text, _PHRASES)
 
 
-def _hedged(text):
-    """CR8-03 and CR9-02: text that qualifies its own verdict (awaiting, not yet, subject to, provisional, once, until, if,
-    expected, presumed, in progress, TBA, ...; whole tokens, phrases and word stems) is not a PASS. A false HOLD on honest
+_IDENT = re.compile(r"(?<![A-Za-z0-9_])[a-z][a-z0-9]*(?:_[a-z0-9]+)+(?![A-Za-z0-9_])")
+# field names the gate and the contract read: such an identifier is a name, not prose (CR10-08b)
+FIELD_NAMES = frozenset(_REVIEW_KEYS) | frozenset((
+    "valid_until", "valid_from", "fetched_at", "revalidated_at", "read_at", "licence_read_at", "revalidate_within_days",
+    "next_due", "checked_at", "performed_at", "source_url", "licence_evidence", "master_sha256", "upload_identity",
+    "reviewed_at", "asset_sha256", "licence_sha256", "script_sha256", "rights_scope_sha256", "clause_sha256"))
+
+
+def flat(text):
+    """Text as compared for quotations and licence pages: NFKC, format characters (soft hyphens, zero-width) dropped, runs of
+    white space one space, trimmed."""
+    text = unicodedata.normalize("NFKC", text if isinstance(text, str) else "")
+    text = "".join(c for c in text if unicodedata.category(c) != "Cf")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _strip_for_hedge(text, quotes=(), names=()):
+    """Text with verified quotations and known field-name identifiers taken out (they are not matched by the hedge list)."""
+    text = flat(text) if quotes else text
+    for q in sorted(quotes, key=len, reverse=True):
+        text = text.replace(q, " ")
+    known = set(names) | FIELD_NAMES
+    return _IDENT.sub(lambda m: " " if m.group(0) in known else m.group(0), text)
+
+
+def _hedged(text, quotes=(), names=()):
+    """CR8-03, CR9-02, CR10-08: text that qualifies its own verdict (awaiting, not yet, subject to, provisional, once, until,
+    if, expected, presumed, in progress, TBA, ...; whole tokens, phrases and word stems) is not a PASS. The negative words
+    always apply. The hedge list does not apply to a verbatim quotation the record marks with its source file's hash, nor to
+    a field name. "once" meaning one time is not special-cased: quote it from its source or reword it. A false HOLD on honest
     text is the accepted cost."""
     if not isinstance(text, str):
         return False
-    return _phrase_in(text, _PHRASES + _HEDGE_PHRASES) or any(t.startswith(HEDGE_STEMS) for t in _tokens(text))
+    if _negative_in(text):
+        return True
+    rest = _strip_for_hedge(text, quotes, names)
+    return _phrase_in(rest, _HEDGE_PHRASES) or any(t.startswith(HEDGE_STEMS) for t in _tokens(rest))
+
+
+def negative_in_path(text):
+    """CR10-03: the negative words in a path- or URL-shaped value (everything but DRAFT, which file names often carry)."""
+    return _phrase_in(text, tuple(p for p in _PHRASES if p != ("draft",)))
+
+
+def _key_names(node):
+    names, stack = set(), [(node, 0)]
+    while stack:
+        cur, d = stack.pop()
+        if d > MAX_DEPTH:
+            continue
+        if isinstance(cur, dict):
+            names.update(k for k in cur if isinstance(k, str))
+            stack.extend((v, d + 1) for v in cur.values())
+        elif isinstance(cur, list):
+            stack.extend((v, d + 1) for v in cur)
+    return names
 
 
 def label_item(label):
@@ -300,10 +371,11 @@ def _strict_json(text):
     return doc
 
 
-def tripwire(node, hedge=False):
+def tripwire(node, hedge=False, quotes=()):
     """Why a registered record trips the extra scan: [(key path, why)]. Iterative; over MAX_DEPTH is itself a refusal.
     `hedge` (CR9-01): a string that qualifies itself (see `_hedged`) trips as well, for evidence a PASS vouches for."""
     out, stack = [], [(node, "", 0)]
+    names = _key_names(node) if hedge else ()
     while stack:
         cur, path, depth = stack.pop()
         if depth > MAX_DEPTH:
@@ -325,7 +397,7 @@ def tripwire(node, hedge=False):
                 stack.append((value, f"{path}[{i}]", depth + 1))
         elif isinstance(cur, str) and _negative_in(cur):
             out.append((path or "/", f"says {cur!r}"))
-        elif hedge and isinstance(cur, str) and _hedged(cur):
+        elif hedge and isinstance(cur, str) and _hedged(cur, quotes, names):
             out.append((path or "/", f"qualifies itself ({cur[:60]!r})"))
     return out
 
@@ -444,6 +516,118 @@ def _item_of(subject):
     return item
 
 
+def note_asset_kinds(reader, rows):
+    """Remember each asset row's kind by id and by sha256, so a review's needed scope can name the uses of the asset."""
+    kinds = {}
+    for row in rows if isinstance(rows, list) else []:
+        if isinstance(row, dict) and isinstance(row.get("kind"), str):
+            for key in (row.get("id"), row.get("sha256")):
+                if isinstance(key, str):
+                    kinds[key] = row["kind"]
+    try:
+        reader.asset_kinds = kinds
+    except AttributeError:
+        pass
+
+
+def note_distribution(reader, destinations):
+    """Remember where the film is distributed: "worldwide" when any destination may be worldwide (or when none is known), else
+    the sorted union of the restricted destinations' territories. The six-region website whitelist is NOT this: a social
+    publication is judged by its own destinations."""
+    value = WORLDWIDE
+    if isinstance(destinations, list) and destinations and all(
+            isinstance(d, dict) and d.get("scope") == "RESTRICTED" and isinstance(d.get("territories"), list) for d in destinations):
+        value = sorted({t for d in destinations for t in d["territories"] if isinstance(t, str)})
+    try:
+        reader.distribution_territories = value
+    except AttributeError:
+        pass
+
+
+def needed_scope(reader, subject):
+    """(territories, uses) a review of `subject` has to cover. Territories: the destinations' (worldwide unless every
+    destination is restricted, and worldwide when they are not known). Uses: commercial always; monetised for a monetisation
+    item; redistribution for an asset-rights item (platforms redistribute the film with it); synchronisation for music or
+    sound; derivative for a book or translation (the adaptation route)."""
+    item = _item_of(subject)
+    territories = getattr(reader, "distribution_territories", None)
+    territories = territories if territories == WORLDWIDE or (isinstance(territories, list) and territories) else WORLDWIDE
+    uses = {"commercial"}
+    if isinstance(item, str) and item.startswith("monetisation"):
+        uses.add("monetised")
+    if item in _ASSET_ITEMS:
+        uses.add("redistribution")
+    kinds = getattr(reader, "asset_kinds", None) or {}
+    kind = kinds.get(subject.get("asset")) or kinds.get(subject.get("asset_sha256"))
+    if kind in ("music", "sound"):
+        uses.add("synchronisation")
+    if kind in ("book", "translation"):
+        uses.add("derivative")
+    return territories, sorted(uses)
+
+
+def scope_refusals(scope, need):
+    """Why a record's `scope` is malformed or does not cover `need` ((territories, uses)); [] when it does. A wider scope
+    passes; what is missing is named."""
+    if not isinstance(scope, dict) or set(scope) != set(SCOPE_KEYS):
+        return ["scope must be an object with exactly territories and uses"]
+    out = []
+    terr, uses = scope["territories"], scope["uses"]
+    if terr == WORLDWIDE:
+        pass
+    elif not isinstance(terr, list) or not terr or not all(isinstance(t, str) and REGION.fullmatch(t) for t in terr) \
+            or terr != sorted(set(terr)):
+        out.append('scope.territories must be "worldwide" or a sorted list of distinct ISO 3166-1 alpha-2 codes')
+        terr = None
+    if not isinstance(uses, list) or not uses or not all(isinstance(u, str) and u in USES for u in uses) \
+            or uses != sorted(set(uses)):
+        out.append("scope.uses must be a sorted list of distinct uses from " + ", ".join(USES))
+        uses = None
+    need_terr, need_uses = need
+    if terr is not None and terr != WORLDWIDE:
+        missing = [WORLDWIDE] if need_terr == WORLDWIDE else sorted(set(need_terr) - set(terr))
+        if missing:
+            out.append("scope does not cover the territories the film is distributed to (missing " + ", ".join(missing) + ")")
+    if uses is not None and set(need_uses) - set(uses):
+        out.append("scope does not cover the uses this item needs (missing " + ", ".join(sorted(set(need_uses) - set(uses))) + ")")
+    return out
+
+
+MAX_QUOTES, MAX_QUOTE_CHARS, MIN_QUOTE_CHARS = 20, 400, 8
+
+
+def verified_quotes(reader, doc):
+    """(quotations, problems). A quotation is {sha256, text}: text taken verbatim from a file the record cites by that sha256.
+    Only a quotation found verbatim (white space and format characters aside) in its cited, hash-matching file is returned; a
+    quotation that is not is a problem. It is exempt from the hedge list only; the negative words always apply."""
+    raw = doc.get("quotations") if isinstance(doc, dict) else None
+    if not isinstance(raw, list):
+        return [], ["quotations must be a list ([] when nothing is quoted)"]
+    if len(raw) > MAX_QUOTES:
+        return [], [f"more than {MAX_QUOTES} quotations"]
+    cited = {r.get("sha256"): r.get("path") for r in (doc.get("evidence") or []) if isinstance(r, dict)} \
+        if isinstance(doc.get("evidence"), list) else {}
+    quotes, problems = [], []
+    for q in raw:
+        if not isinstance(q, dict) or set(q) != {"sha256", "text"} or not isinstance(q["text"], str) \
+                or not isinstance(q["sha256"], str):
+            problems.append("a quotation must be {sha256, text}")
+            continue
+        text = flat(q["text"])
+        path = cited.get(q["sha256"])
+        if not MIN_QUOTE_CHARS <= len(text) <= MAX_QUOTE_CHARS:
+            problems.append(f"a quotation must be {MIN_QUOTE_CHARS} to {MAX_QUOTE_CHARS} characters")
+        elif path is None or not reader.note(path) or reader.seen.get(path) != q["sha256"]:
+            problems.append("a quotation's sha256 is not that of a file this record cites")
+        else:
+            source = _plain_text(reader, path)
+            if source is None or text not in flat(source):
+                problems.append("a quotation is not found verbatim in the file its sha256 names")
+            else:
+                quotes.append(text)
+    return quotes, problems
+
+
 def _subject_sha(subject, kind):
     return subject.get({"script": "script_sha256", "asset": "asset_sha256", "master": "master_sha256",
                         "scope": "scope_sha256", "narration": "narration_sha256"}[kind])
@@ -468,6 +652,14 @@ def review_refusals(reader, doc, subject, _seen=None):
         return out
     if kind is None:
         return [f"has no registered item for {subject.get('decision')!r}"]
+    if not isinstance(doc["conditions"], list):
+        out.append("conditions must be a list ([] for a PASS)")
+    elif doc["conditions"]:
+        out.append("has conditions, which a PASS cannot carry: "
+                   + "; ".join(str(c)[:80] for c in doc["conditions"][:8]) + " (resolve each, or the verdict is not PASS)")
+    out += scope_refusals(doc["scope"], needed_scope(reader, subject))
+    quotes, quote_problems = verified_quotes(reader, doc)
+    out += quote_problems
     title = getattr(reader, "title_id", None)
     if not _text(title):
         out.append("cannot be bound to a title: the title declares no id (rights/assets.json must carry a top-level title)")
@@ -502,8 +694,9 @@ def review_refusals(reader, doc, subject, _seen=None):
         out.append("reviewed_at is missing, has no zone, is before 2026-01-01 or is later than the decision clock")
     if not _text(doc["basis"]):
         out.append("has no basis")
-    elif _hedged(doc["basis"]):
-        out.append("its basis qualifies the verdict (awaiting, not yet, subject to, provisional, pending, ...)")
+    elif _hedged(doc["basis"], quotes):
+        out.append("its basis qualifies the verdict (awaiting, not yet, subject to, provisional, pending, ...); a hedging "
+                   "word that is a verbatim quotation must be marked in quotations with its source file's sha256, or reworded")
     if item.startswith("content_id_"):
         if doc["master_sha256"] != subject.get("master_sha256"):
             out.append("names another master_sha256")
@@ -535,7 +728,7 @@ def review_refusals(reader, doc, subject, _seen=None):
             continue
         if not like:                                          # CR8-03: prose the record vouches for is read and scanned too
             text = _plain_text(reader, rel)
-            if text is not None and _hedged(text):        # CR9-01: a hedge in cited prose is as bad as a negative word
+            if text is not None and _hedged(text, quotes):        # CR9-01: a hedge in cited prose is as bad as a negative word
                 out.append(f"evidence {rel} says something a PASS cannot rest on (a negative or hedging word in its text)")
             continue
         for d in nested if isinstance(nested, list) else [nested]:
@@ -545,7 +738,7 @@ def review_refusals(reader, doc, subject, _seen=None):
                 else:
                     out += [f"evidence {rel} {w}" for w in _registered_refusals(reader, rel, d, subject, seen | {ref["path"]})]
             else:                                              # CR8-03: every other cited file is scanned as well
-                out += [f"evidence {rel}: {w}: {why}" for w, why in tripwire(d, hedge=True) + status_refusals(d)]
+                out += [f"evidence {rel}: {w}: {why}" for w, why in tripwire(d, hedge=True, quotes=quotes) + status_refusals(d)]
     return out
 
 
@@ -578,7 +771,8 @@ def _registered_refusals(reader, rel, doc, subject, seen=None):
         elif doc.get("title_id") != title:
             out.append("carries no top-level title_id equal to the id this title declares")
         out += _record_refusals(doc, subject)
-    out += [f"{where}: {why}" for where, why in tripwire(doc, hedge=True)]
+    quotes = verified_quotes(reader, doc)[0] if doc.get("schema") == REVIEW_SCHEMA else ()
+    out += [f"{where}: {why}" for where, why in tripwire(doc, hedge=True, quotes=quotes)]
     return out
 
 
@@ -714,6 +908,10 @@ def evidence_refusals(reader, refs, subject):
             supported += 1
             relied[(rel, item)] = {"path": rel, "sha256": sha, "schema": record["schema"], "item": item,
                                    "reviewer": record.get("reviewer"), "producer": record.get("producer")}
+            cites = getattr(reader, "relied_cites", None)
+            if isinstance(cites, dict):
+                cites[(rel, item)] = sorted({r["path"] for r in record.get("evidence", []) if isinstance(r, dict)
+                                             and isinstance(r.get("path"), str)}) if isinstance(record.get("evidence"), list) else []
     if not supported:
         refusals.append("no registered, hash-bound review record that says PASS for this item, subject and title is cited "
                         "(prose, notes and unregistered files count for nothing)")
@@ -725,6 +923,7 @@ class _Check:
         self.reader, self.film_sha, self.active, self.now = reader, film_sha, active, now
         try:
             reader.now = now                  # the decision's clock, for reviewed_at
+            reader.distribution_territories = None      # rules 10: worldwide until the destinations are read (the strict side)
         except AttributeError:
             pass
         self.ai_present = False
@@ -794,6 +993,8 @@ class _Check:
             self.add(gid, label + ": no typed decision")
             return False
         st = obj.get("status")
+        if "kind" in obj and obj["kind"] not in DECISION_KINDS:
+            self.add(gid, label + ": kind is not one of " + ", ".join(DECISION_KINDS))
         if st == "FAIL":
             self.add(gid, label + ": recorded violation/failure", "FAIL")
         elif st not in ("PASS", "N/A"):
@@ -981,6 +1182,7 @@ class _Check:
             self.add("disclosure.attribution", "caption language/format or thumbnail MIME differs from hashed metadata")
         destinations = self.destinations(meta, package)
         self.publication["distribution"] = destinations
+        note_distribution(self.reader, destinations)
         self.publication["targets"] = [{"platform": d["platform"], "channel_id": d["account_id"], "metadata_sha256": d["metadata_sha256"]} for d in destinations]
         payload_hashes = {d["platform"] + ":" + d["account_id"]: d["metadata_sha256"] for d in destinations}
         self.publication["payload_sha256_by_target"] = payload_hashes
@@ -1118,6 +1320,8 @@ class _Check:
         for field, expected in (("film_sha256", self.film_sha), ("package_sha256", package_sha), ("metadata_record_sha256", meta_sha), ("reviewed_payload_sha256", payload_hashes), ("reviewed_role_sha256", hashes)):
             if expected is None or review.get(field) != expected:
                 self.add("prove.verdict", "final review does not bind " + field)
+        if review.get("metadata_sha256") is not None and review["metadata_sha256"] != meta_sha:   # CR10-07: not read, so it may not mislead
+            self.add("prove.verdict", "final review names a metadata_sha256 that is not the metadata record's")
         coverage = review.get("coverage")
         for role, method in (("video", "full_playback"), ("audio", "full_listen")):
             declared = package.get(role)
@@ -1731,6 +1935,7 @@ class _Check:
         if not isinstance(rows, list) or not rows or not isinstance(used, list) or not used:
             self.add("assets.rights", "authoritative ledger or used-asset inventory absent")
             return
+        note_asset_kinds(self.reader, rows)
         indexed = {}
         for row in rows:
             if not isinstance(row, dict) or not _text(row.get("id")) or row["id"] in indexed:

@@ -49,13 +49,16 @@ ROOT = C.ROOT
 W, H, FPS = C.W, C.H, C.FPS
 S2 = 2
 CLEAR = 24
-SHOTS = (1, 37, 59, 61, 64)
+SHOTS = (1, 5, 7, 13, 37, 59, 61, 64)
 OUT_S = 0.2                         # a statement that leaves is gone before the next one begins to arrive
 MV1_DIR_ENV = "EAV_MV1_FRAMES"
 MV1_DIR_DEFAULT = "/tmp/claude-0/s/225564268549/scratchpad/moving/full/mv-1"
 MV3_DIR = ROOT / "production/audiovisual/earth-stops/media/moving-mv3-second-host-batches"
 SIDEREAL_DAY_S = 86164.2            # F-02.2 (the direction manifest's time-lapse factor)
 CROP_MAX = 1.15 + 1e-9              # the order's limit for MV-3 (no enlargement beyond a 1.15 crop)
+MV2_DIR = ROOT / "production/audiovisual/earth-stops/media/moving-mv2-second-host"
+CROP_MAX_MV2 = 1.25 + 1e-9          # amendment 7 item 7: a crop of no more than 1.25 on MV-2 (rendered at 2560 x 1440, so the delivery frame never enlarges a pixel)
+DRIFT_CLOUD_LINE = "cloud drift: time-lapse illustration, not a model"      # MV-2's cloud shell drifts (6 deg/s): the held-cloud line would be false there (shot 02's credit line)
 TIME_LAPSE_LABEL = "time-lapse: about 1,400 times real speed"
 HELD_CLOUD_LINE = "cloud map held fixed: weather not animated"
 CONTRACT = ROOT / "production/audiovisual/earth-stops/prove/contract-v4.json"      # frozen, read only
@@ -182,6 +185,43 @@ def _mv3_tar(n: int):
     return path, _MV3["tars"][path], _MV3["man"][path]
 
 
+_MV2 = {"idx": None, "tars": {}}
+
+
+def _mv2_index() -> dict:
+    """frame number -> (tar path, MANIFEST.json record) over every MV-2 tar held (the admission tar names frames 1 and 119, the batches the rest)."""
+    if _MV2["idx"] is None:
+        idx = {}
+        for tp in sorted(MV2_DIR.glob("mv-2-*frames-*.tar")):
+            with tarfile.open(tp) as tf:
+                man = json.loads(tf.extractfile("MANIFEST.json").read())
+            for f in man["frames"]:
+                idx.setdefault(int(f["frame"]), (tp, f))
+        _MV2["idx"] = idx
+    return _MV2["idx"]
+
+
+def _mv2_tar(tp: Path):
+    if tp not in _MV2["tars"]:
+        _MV2["tars"][tp] = tarfile.open(tp)
+    return _MV2["tars"][tp]
+
+
+def mv2_missing(spec, frames=None) -> list:
+    """Input file numbers the shot needs that no held MV-2 tar carries, as (first, last) ranges."""
+    a = int(spec["source"]["file_first"])
+    n = int(frames if frames is not None else proof_limit(spec))
+    held = _mv2_index()
+    miss = [k for k in range(a, a + n) if k not in held]
+    out = []
+    for k in miss:
+        if out and out[-1][1] == k - 1:
+            out[-1][1] = k
+        else:
+            out.append([k, k])
+    return [tuple(r) for r in out]
+
+
 def input_file(spec, i: int) -> int:
     return int(spec["source"]["file_first"]) + i
 
@@ -203,6 +243,18 @@ def input_frame(spec, i: int):
         data = p.read_bytes()
         rec = {"file": f"mv-1_{n:04d}.png", "number": n, "png_sha256": hashlib.sha256(data).hexdigest(),
                "verified_against": "computed only (no batch manifest for this range)"}
+    elif clip == "MV-2":
+        ent = _mv2_index().get(n)
+        if ent is None:
+            raise SourceError(f"frames {n} to {n} not held (no MV-2 tar names frame {n})")
+        tp, m = ent
+        name = m["path"]
+        data = _mv2_tar(tp).extractfile(name).read()
+        sha = hashlib.sha256(data).hexdigest()
+        if m["PNG_sha256"] != sha:
+            raise SourceError(f"{name}: sha256 {sha} is not the one in {tp.name} MANIFEST.json")
+        rec = {"file": name, "number": n, "png_sha256": sha, "verified_against": f"{tp.name} MANIFEST.json (PNG_sha256)",
+               "batch_rgb_sha256": m.get("RGB_sha256")}
     else:
         tp, tf, man = _mv3_tar(n)
         name = f"mv-3_{n:04d}.png"
@@ -245,6 +297,10 @@ def window_box(spec, i=0) -> tuple:
         p = 0.5 - 0.5 * math.cos(math.pi * min(max(i / n, 0.0), 1.0))
         z = z + (float(w["zoom_end"]) - z) * p
         x0, y0 = (sw - sw / z) / 2.0, (sh - sh / z) / 2.0
+        if w.get("origin_end") is not None:  # a push toward a place (shot 05: toward the equator, the box's bottom edge kept on the frame's): the origin runs from `origin` to `origin_end` on the same easing
+            ox, oy = w["origin"]
+            ex, ey = w["origin_end"]
+            x0, y0 = float(ox) + (float(ex) - float(ox)) * p, float(oy) + (float(ey) - float(oy)) * p
     return (float(x0), float(y0), x0 + sw / z, y0 + sh / z)
 
 
@@ -275,7 +331,10 @@ def geo(spec):
 
 def spin_seconds_per_turn(spec) -> float:
     v, _, _ = geo(spec)
-    return 360.0 / float(v["spin"]["rate_deg_per_s"][0][1])
+    rate = float(v["spin"]["rate_deg_per_s"][0][1])
+    if rate == 0.0 and spec["source"]["clip"] == "MV-2":      # the ground stands still: the time-lapse is the cloud shell's drift
+        rate = float(v["spin"]["cloud_rate_deg_per_s"][0][1])
+    return 360.0 / rate
 
 
 def time_lapse_factor(spec) -> float:
@@ -334,6 +393,12 @@ def geo_arrow(cv, spec, e, t, i):
             use.append((xy[k - 1][0] + (xy[k][0] - xy[k - 1][0]) * f, xy[k - 1][1] + (xy[k][1] - xy[k - 1][1]) * f))
             break
     if len(use) < 2:
+        return
+    if e.get("headless"):                    # an outline, not an arrow (shot 05: the ground's outline along the equator): the drawn part of the path, no head
+        colour = e.get("colour", K.INK)
+        if e.get("keyline"):
+            B.poly(cv, use, e.get("keyline_colour", K.BG), a * 0.85, e.get("width", 8) + 2 * float(e["keyline"]))
+        B.poly(cv, use, colour, a, e.get("width", 8))
         return
     tip, prev = use[-1], use[-2]
     ang = math.atan2(tip[1] - prev[1], tip[0] - prev[0])
@@ -574,6 +639,11 @@ def element_prims(spec, e, t):
 def text_prims(spec: dict, t: float) -> list:
     out = []
     tg = dict(P.tag({"strings": {}, "case_tag": spec["case_tag"]}), plate=P.tag_box({"strings": {}, "case_tag": spec["case_tag"]}))
+    if spec.get("tag_cue"):                  # shot 05: the title tile shrinks to the corner tag, so the tag arrives at the tile's leaving cue (a cross-fade, not a second copy of the string)
+        tg = dict(tg, alpha=fade_in(spec, spec["tag_cue"], t))
+    tp = tile_progress(spec, t)
+    if tp is not None and tp < 1.0 - 1e-9:   # the tile (one element, the tag's own panel, larger) is drawn by draw_tile until it has settled
+        tg = dict(tg, alpha=0.0)
     out.append(dict(tg, part="tag"))
     u = spec["unit"]
     lead = P.CAP[u["role"]] / 0.727 * u.get("lead_k", 1.15)
@@ -581,27 +651,90 @@ def text_prims(spec: dict, t: float) -> list:
     for j, ln in enumerate(u["lines"]):
         extra = u.get("gap_px", 18) * sum(1 for g in gaps if g < j)
         out.append(dict(X._prim("unit", ln, u["role"], (u["xy"][0], u["xy"][1] + j * lead + extra), K.INK2, 1.0, unit=True), part="unit"))
+    u2 = spec.get("unit2")                   # the second block of the one credit unit (shot 07: the drift line, in the other sky wedge)
+    if u2:
+        lead2 = P.CAP[u2.get("role", u["role"])] / 0.727 * u2.get("lead_k", 1.15)
+        for j, ln in enumerate(u2["lines"]):
+            out.append(dict(X._prim("unit", ln, u2.get("role", u["role"]), (u2["xy"][0], u2["xy"][1] + j * lead2), K.INK2, 1.0, unit=True,
+                                   **({"align": u2["align"]} if u2.get("align") else {})), part="unit"))
     for e in text_elements(spec):
         out.extend(element_prims(spec, e, t))
     return out
+
+
+def _panel_colour(spec, eid):
+    return K.INK2 if eid == "unit" else next((e.get("colour", K.INK) for e in spec["elements"] if e["id"] == eid), K.INK)
 
 
 @plain_hyphen_for
 def panels(spec, t):
     """(element id, box, alpha) of the panels that stand behind a text element."""
     out = []
+    groups = {}
     for e in text_elements(spec):
-        if e.get("panel"):
+        if e.get("panel_group"):             # one panel behind several elements: its box grows with the words that have arrived
+            groups.setdefault(e["panel_group"], []).append(e)
+        elif e.get("panel"):
             a = alpha_of(spec, e, t)
             if a >= 0.003:
                 out.append((e["id"], panel_box(element_prims(spec, e, t), e.get("pad", 16)), a))
+    if spec["unit"].get("panel"):            # the credit unit standing on the planet (shot 13): its own panel, the same standing rule as any other element
+        up = [p for p in text_prims(spec, t) if p.get("part") == "unit" and p["xy"][0] == spec["unit"]["xy"][0]]
+        out.append(("unit", panel_box(up, spec["unit"].get("pad", 16)), 1.0))
+    for g, es in groups.items():
+        live = [(e, alpha_of(spec, e, t)) for e in es]
+        live = [(e, a) for e, a in live if a >= 0.003]
+        if live:
+            out.append((g, panel_box([p for e, _ in live for p in element_prims(spec, e, t)], max(e.get("pad", 16) for e, _ in live)), max(a for _, a in live)))
     return out
+
+
+def tile_progress(spec, t):
+    """0..1 progress of the title tile's shrink into the corner tag (shot 05; the match of shot 15's tile: start scale 1.45, 0.55 s, the kit's ease),
+    finishing at the `end` cue; None for a spec without a tag_tile."""
+    tt = spec.get("tag_tile")
+    if not tt:
+        return None
+    end, d = cue(spec, tt["end"]), float(tt["shrink_s"])
+    return P.ease((t - (end - d)) / d)
+
+
+def tile_box(spec, t):
+    """(box, scale) of the tile at t: the corner tag's own panel, larger, travelling to the tag's place."""
+    tt = spec["tag_tile"]
+    p = tile_progress(spec, t)
+    x0, y0, x1, y1 = P.tag_box({"strings": {}, "case_tag": spec["case_tag"]})
+    wd, ht = x1 - x0, y1 - y0
+    sc = float(tt["s0"]) + (1.0 - float(tt["s0"])) * p
+    c0 = tt["c0"]
+    ce = ((x0 + x1) / 2, (y0 + y1) / 2)
+    cx, cy = c0[0] + (ce[0] - c0[0]) * p, c0[1] + (ce[1] - c0[1]) * p
+    return (cx - wd * sc / 2, cy - ht * sc / 2, cx + wd * sc / 2, cy + ht * sc / 2), sc
+
+
+def draw_tile(cv, spec, t):
+    p = tile_progress(spec, t)
+    if p is None or p >= 1.0 - 1e-9:
+        return
+    (px0, py0, px1, py1), sc = tile_box(spec, t)
+    bx = (int(px0) - 4, int(py0) - 4, int(px1) + 5, int(py1) + 5)
+
+    def fn(d, q):
+        qa, qb = q((px0, py0)), q((px1, py1))
+        d.rounded_rectangle([qa[0], qa[1], qb[0], qb[1]], radius=14 * S2 * sc, fill=P.hexrgb(K.PANEL) + (int(255 * 0.92),),
+                            outline=P.hexrgb(K.LINE) + (255,), width=max(1, int(round(2.5 * S2 * sc))))
+        f0 = P.font("tag", 2)
+        f = f0.font_variant(size=max(4, int(round(f0.size * sc))))
+        bx_, by_ = q((px0 + P.TAG_PAD[0] * sc, py0 + (P.TAG_PAD[1] + P.CAP["tag"]) * sc))
+        d.text((bx_, by_), spec["case_tag"], font=f, fill=P.hexrgb(K.INK) + (255,), anchor="ls", features=["tnum"])
+    B.tile(cv, bx, fn, pad=0)
 
 
 @plain_hyphen_for
 def canvas(spec: dict, i: int) -> Image.Image:
     t = i / FPS
     cv = Image.new("RGBA", (S2 * W, S2 * H), (0, 0, 0, 0))
+    draw_tile(cv, spec, t)
     for _, b, a in panels(spec, t):
         B.tile(cv, b, lambda d, q, b=b, a=a: d.rounded_rectangle([q((b[0], b[1])), q((b[2], b[3]))], radius=10 * S2, fill=B.col(K.PANEL, 0.92 * a),
                                                                   outline=B.col(K.LINE, a), width=2 * S2), pad=4)
@@ -667,21 +800,25 @@ def spec_problems(spec: dict) -> list:
     sw, sh = src["size"]
     w = src.get("window") or {"zoom": 1.0, "origin": [0, 0]}
     bx0, by0, bx1, by1 = window_box(spec)
-    for ib in ((0, nf - 1) if w.get("zoom_end") is not None else (0,)):
+    for ib in ((range(nf) if w.get("origin_end") is not None else (0, nf - 1)) if w.get("zoom_end") is not None else (0,)):
         cx0, cy0, cx1, cy1 = window_box(spec, ib)
         if cx0 < -1e-6 or cy0 < -1e-6 or cx1 > sw + 1e-6 or cy1 > sh + 1e-6:
             out.append("the window leaves the source frame")
         if W / (cx1 - cx0) > 1.0 + 1e-9:
             out.append("a rendered pixel would be enlarged")
     for zk in ("zoom", "zoom_end"):
-        if w.get(zk) is not None and (float(w[zk]) < 1.0 - 1e-9 or float(w[zk]) > (CROP_MAX if src["clip"] == "MV-3" else 1.0 + 1e-9)):
-            out.append(f"window {zk} {w[zk]} is outside 1.0 to {CROP_MAX:.2f} (MV-3) or 1.0 (MV-1: the render is used 1:1)")
+        if w.get(zk) is not None and (float(w[zk]) < 1.0 - 1e-9 or float(w[zk]) > {"MV-3": CROP_MAX, "MV-2": CROP_MAX_MV2}.get(src["clip"], 1.0 + 1e-9)):
+            out.append(f"window {zk} {w[zk]} is outside 1.0 to {CROP_MAX:.2f} (MV-3), {CROP_MAX_MV2:.2f} (MV-2) or 1.0 (MV-1: the render is used 1:1)")
+    if src["clip"] == "MV-2":
+        miss = mv2_missing(spec)
+        if miss:
+            return out + ["input frame: " + "; ".join(f"frames {a} to {b} not held" for a, b in miss)]
     try:
         for i in (0, proof_limit(spec) - 1):
             input_frame(spec, i)
     except (SourceError, KeyError, OSError) as ex:
         return out + [f"input frame: {ex}"]
-    joined = " ".join(norm_words(" ".join(spec["unit"]["lines"])))
+    joined = " ".join(norm_words(" ".join(spec["unit"]["lines"] + list((spec.get("unit2") or {}).get("lines", [])))))
     for r in spec["required_lines"]:
         if " ".join(norm_words(r)) not in joined:
             out.append(f"credit line {r!r} is required and is not in the unit")
@@ -697,8 +834,9 @@ def spec_problems(spec: dict) -> list:
             out.append(f"the time-lapse label must read exactly {TIME_LAPSE_LABEL!r}")
         if round(time_lapse_factor(spec), -2) != 1400:
             out.append(f"the computed time-lapse factor {time_lapse_factor(spec):.1f} does not round to 1,400")
-        if " ".join(norm_words(HELD_CLOUD_LINE)) not in joined:
-            out.append(f"the unit must carry {HELD_CLOUD_LINE!r} while the time-lapse label is on screen")
+        need_ = DRIFT_CLOUD_LINE if src["clip"] == "MV-2" else HELD_CLOUD_LINE
+        if " ".join(norm_words(need_)) not in joined:
+            out.append(f"the unit must carry {need_!r} while the time-lapse label is on screen")
     elif labels:
         out.append("a time-lapse label is on a shot that does not declare one")
     cs = contract_sentence(spec["shot"])
@@ -851,15 +989,19 @@ def placement_problems(spec: dict, frames=None) -> list:
         vis = L.visible_mask(ph)
         lum = X.luminance(ph)
         boxes = []
+        panel_ids = {e["id"] for e in spec["elements"] if e.get("panel") or e.get("panel_group")}
+        tp = tile_progress(spec, t)
+        if tp is not None and tp < 1.0 - 1e-3:
+            out += surface_problems(vis, lum, tile_box(spec, t)[0], K.INK, "tile", i)
         for p in [p for p in text_prims(spec, t) if p["alpha"] >= 0.02]:
             if p.get("part") == "tag":
                 continue
             b = P.text_box(p)
             if not X._inside(b, P.SAFE):
                 out.append(f"frame {i}: {p['key']} {tuple(round(v) for v in b)} is outside title-safe {P.SAFE}")
-            if L.box_distance(vis, b) < CLEAR:
+            if L.box_distance(vis, b) < CLEAR and p.get("eid") not in panel_ids and not (p.get("part") == "unit" and spec["unit"].get("panel")):
                 out.append(f"frame {i}: {p['key']} {tuple(round(v) for v in b)} is within {CLEAR} px of the plate's visible content (8-bit luma {L.VISIBLE_LUMA_8BIT})")
-            if p["alpha"] > 0.999:
+            if p["alpha"] > 0.999 and p.get("eid") not in panel_ids and not (p.get("part") == "unit" and spec["unit"].get("panel")):
                 x0, y0, x1, y1 = [int(round(v)) for v in b]
                 under = lum[max(0, y0 - 6):y1 + 6, max(0, x0 - 6):x1 + 6]
                 if L.label_contrast(p["colour"], under) < C.CONTRAST_MIN:         # the lane's one helper (colour 0..255 scaled to 0..1 before rel_lum; was passed unscaled, so this gate could never fail)
@@ -871,8 +1013,7 @@ def placement_problems(spec: dict, frames=None) -> list:
             if a >= 0.02:
                 if not X._inside(b, P.SAFE):
                     out.append(f"frame {i}: panel {eid} {tuple(round(v) for v in b)} is outside title-safe")
-                if L.box_distance(vis, b) < CLEAR:
-                    out.append(f"frame {i}: panel {eid} is within {CLEAR} px of the visible content")
+                out += surface_problems(vis, lum, b, _panel_colour(spec, eid), f"panel {eid}", i)
         for e in spec["elements"]:
             if e["type"] == "inset" and alpha_of(spec, e, t) >= 0.02:
                 b = inset_geom(e)
@@ -892,6 +1033,56 @@ def placement_problems(spec: dict, frames=None) -> list:
         if out:
             break
     return out
+
+
+def surface_problems(vis, lum, box, colour, name, frame) -> list:
+    """The standing rule for an element that carries its own panel: EITHER wholly in the sky, CLEAR px from the visible planet, OR wholly on the planet,
+    more than CLEAR px inside the limb, at contrast 4.5 or more measured against the panel over the brightest 1 per cent of the plate under it.
+    An element that straddles fails (fail closed)."""
+    if L.box_distance(vis, box) >= CLEAR:
+        return []
+    inside = L.box_distance(~vis, box)
+    if inside <= CLEAR:
+        return [f"frame {frame}: {name} {tuple(round(v) for v in box)} straddles the limb or is not more than {CLEAR} px inside it ({inside:.1f} px)"]
+    x0, y0, x1, y1 = [int(round(v)) for v in box]
+    under = lum[max(0, y0):y1, max(0, x0):x1]
+    pr = float(C.rel_lum(np.array(P.hexrgb(K.PANEL), np.float32)[None] / 255.0)[0])
+    bg = 0.92 * pr + 0.08 * float(np.percentile(under, 99))
+    fg = float(C.rel_lum(np.array(P.hexrgb(colour), np.float32)[None] / 255.0)[0])
+    c = (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05)
+    return [] if c >= C.CONTRAST_MIN else [f"frame {frame}: {name} on the planet has contrast {c:.2f} under {C.CONTRAST_MIN}"]
+
+
+def on_planet_report(spec: dict, frames=None) -> dict:
+    """For each element that stands on the planet (not CLEAR px from it): the least inside-limb distance and the least contrast over the frames."""
+    nf = int(spec["frames"])
+    frames = frames if frames is not None else range(proof_limit(spec))
+    res = {}
+    for i in frames:
+        i = min(max(i, 0), nf - 1)
+        t = i / FPS
+        ph = plate_layer(spec, i)
+        vis = L.visible_mask(ph)
+        lum = X.luminance(ph)
+        items = [(eid, b, _panel_colour(spec, eid)) for eid, b, a in panels(spec, t) if a >= 0.02]
+        tp = tile_progress(spec, t)
+        if tp is not None and tp < 1.0 - 1e-3:
+            items.append(("tile", tile_box(spec, t)[0], K.INK))
+        for eid, b, col in items:
+            if L.box_distance(vis, b) >= CLEAR:
+                continue
+            inside = L.box_distance(~vis, b)
+            x0, y0, x1, y1 = [int(round(v)) for v in b]
+            under = lum[max(0, y0):y1, max(0, x0):x1]
+            pr = float(C.rel_lum(np.array(P.hexrgb(K.PANEL), np.float32)[None] / 255.0)[0])
+            bg = 0.92 * pr + 0.08 * float(np.percentile(under, 99))
+            fg = float(C.rel_lum(np.array(P.hexrgb(col), np.float32)[None] / 255.0)[0])
+            c = (max(fg, bg) + 0.05) / (min(fg, bg) + 0.05)
+            r = res.setdefault(eid, {"min_inside_limb_px": 1e9, "min_contrast": 1e9, "frames": 0})
+            r["min_inside_limb_px"] = round(min(r["min_inside_limb_px"], inside), 1)
+            r["min_contrast"] = round(min(r["min_contrast"], c), 2)
+            r["frames"] += 1
+    return res
 
 
 def continuity_problems(spec: dict) -> list:
@@ -974,6 +1165,7 @@ def build(spec: dict, out_dir: Path) -> dict:
          "time_lapse": {"label_on_screen": bool(spec.get("time_lapse_label")), "seconds_per_turn_in_clip": spin_seconds_per_turn(spec),
                         "sidereal_day_s": SIDEREAL_DAY_S, "factor": round(time_lapse_factor(spec), 2), "rounds_to": int(round(time_lapse_factor(spec), -2))},
          "encoder": {"name": L.ENCODER, "extra": "-bits_per_mb 8000", "colour_atom": tag, "colour_probe": C.probe_colour(path)},
+         "on_planet": on_planet_report(spec),
          "declared": {"rule": "24 px at VISIBLE_LUMA_8BIT applies to opaque panels and text standing in the sky; an element inside the halo or on the planet's ground is measured and declared here (no pass or fail)",
                       "text_worst_distance_px_floor_6": text_distances(spec),
                       "shapes_nearest_px": {f"floor_{f}": shape_distances(spec, None, f) for f in (6, 10, 20)}},

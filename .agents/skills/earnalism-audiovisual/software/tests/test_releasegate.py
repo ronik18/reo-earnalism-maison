@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 from eav import prove, releasegate as rg, publication_contract
+from eav.publication_contract import USES
 
 ACTIVE = ["IN", "US", "GB", "SG", "PH", "TH"]
 
@@ -98,7 +99,8 @@ def review_record(item, kind, subject_sha, title_id="demo", verdict="PASS", **ov
     doc = {"schema": "eav.release-review/1", "title_id": title_id, "subject": {"kind": kind, "sha256": subject_sha},
            "item": item, "verdict": verdict, "reviewer": "role-reviewer", "producer": "role-producer",
            "reviewed_at": "2026-12-17T11:00:00Z", "basis": "synthetic test basis, not a real review",
-           "evidence": [dict(NOTE_REF)]}
+           "evidence": [dict(NOTE_REF)], "conditions": [], "quotations": [],
+           "scope": {"territories": "worldwide", "uses": sorted(USES)}}
     if item.startswith("content_id_"):
         doc.update(master_sha256=MASTER_SHA)
         if not item.startswith("content_id_not_applicable_"):

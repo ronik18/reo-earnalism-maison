@@ -1983,3 +1983,48 @@ Codex delivered the register delta and the opt-in allocation-only Colab client a
 Still owed before any dispatch: the void command (ordered from a worker), one combined independent re-check, the
 integrated observer and its live qualification, the owner's answer on the picture size, the forecast and the tagged
 reservation. Answer posted as 7858367630.
+
+## Release gate rules 10 (the last Phase 1 hardening round) integrated
+
+Re-attack 10's findings are implemented in the five gate files (`RULES = 10`; older decisions are stale):
+
+- **CR10-02** A review record carries `conditions` (exactly `[]` for a PASS), `scope` (`territories`: `"worldwide"` or a
+  sorted list of ISO 3166-1 alpha-2 codes; `uses`: a subset of commercial, derivative, monetised, redistribution,
+  synchronisation) and `quotations`; any other key holds. The gate computes the scope an item needs: worldwide unless
+  every destination of the publication contract is restricted, so the six-region website whitelist is never the scope
+  of a social publication. No word was added to or removed from any list.
+- **CR10-01** `same_asset_as` only to a unique twin of the same hash, kind, source and licence evidence that is not
+  itself a twin; a duplicated row id holds. **CR10-03** negative words in path-like values are scanned.
+  **CR10-04** the clause route normalises the page, reads every cited text file and needs the quoted clause to end at a
+  sentence end. **CR10-05** the platform-label page must be a text file outside the media. **CR10-07** decision kinds are
+  a closed set; a foreign metadata hash holds.
+- **False holds (CR10-06, CR10-08)**: the canonical Apache-2.0 text is recognised by the hash of its normalised form and
+  a look-alike is not; a verbatim quotation bound to a cited file's hash is exempt from the hedge list only; known field
+  names are not token-matched; a null `source_url` only for a pipeline-made row with a hash-bound generation record.
+- **A PASS names what a person must read** (`person_must_read`, derived, so a stale list fails verification).
+
+Declared residuals, kept on record and not papered over: an unlisted restriction wording (re-attack probe r5) and a
+label page that says the label was not applied (l1) still pass the mechanical route; both are listed in
+`person_must_read`, which is why a gate PASS is necessary and never sufficient. The worker's old-versus-new proof used
+the committed rules 8 as baseline (31 of 36 new tests fail there), because the uncommitted rules 9 copy had been
+overwritten. Root's own run: 420 passed, 587 subtests (gate, contract, release and title-literals sets) and the title's
+release tests 77 passed. The real title stays HOLD on all 11 gates with `records_relied_on` 0. One narrow independent
+re-check is ordered; after it the rules are fixed for the first film.
+
+## Section S void command built; two gaps returned to the literary workstream
+
+`eav section-s-void <job_id> --root <title root>` is in `eav/cli.py` with 19 tests (root's run of the section S, client,
+ledger, CLI and title-literals sets: 476 passed, 211 subtests). It refuses, changing nothing, unless one start event
+names the integrated client by hash (read at run time), six ordered `NO_GPU_CONFIRMED` attempts meet the 30 s and 210 s
+rules, the closing event is at least 60 s after the sixth confirmation, the outcome file agrees with the events, the
+dispatcher and identity agree, the run is still `built` on the Colab route, and the reservation in the pinned ledger is
+open and tagged. It calls the delivered `_section_s_void_evidence` and `record_section_s_void` and starts nothing.
+
+Two checks are only partial because the delivered files do not record what they need; both go back to Codex:
+
+1. The outcome file holds no `start_id` and no evidence hashes, and `_section_s_void_evidence` fixes its key set, so the
+   file is compared on job, authority, input hash, dispatcher, attempt numbers and times only.
+2. An attempt event stores when the request began and when the listing was taken, not when the request ended, so the
+   30 s rule is checked from the request's start (a lower bound). A `request_ended_at` field is needed.
+
+Not dispatchable until these, the integrated observer and the combined re-check are done.

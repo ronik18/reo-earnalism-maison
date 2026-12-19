@@ -12,7 +12,7 @@ from eav import adopt, cli, colab_jobs, releasegate as rg, sourcerights
 from tests.test_releasegate import (NOTE_REF, SCRIPT_BYTES, CLEAN_MUSIC_REF, CLEAN_REGION_REF, CLEAN_SCRIPT_REF, GENERATION, MODEL_MUSIC, SCORE_LICENCE, SCORE_SHA, Base, clean_music_record, music_record, sha)
 
 SOFTWARE = Path(__file__).resolve().parents[1]
-LEGACY_CLAUSE = "Subject to the terms and conditions of this License, each Contributor " + rg.GRANT_PASSAGES["Apache-2.0"]
+LEGACY_CLAUSE = "Subject to the terms and conditions of this License, each Contributor " + rg.GRANT_PASSAGES["Apache-2.0"] + " in Source or Object form."
 EARTH_RECORDS = ("rights/assets.json", "rights/disclosure.json", "rights/script-clearance.json",
                  "voice/narration-verification.json")
 
@@ -282,9 +282,9 @@ class OriginTests(Base):
     def test_the_clause_must_be_in_the_licence_text_whitespace_runs_aside(self):
         grant = rg.GRANT_PASSAGES["Apache-2.0"]
         self.assertEqual(self.music()["status"], "PASS")                  # the fixture clause is in the licence page
-        self.clause(grant.replace(", ", ",   ").replace("copyright ", "copyright\n"))
+        self.clause((grant + " in Source or Object form.").replace(", ", ",   ").replace("copyright ", "copyright\n"))
         self.assertEqual(self.music()["status"], "PASS")                  # only runs of whitespace are normalised
-        self.clause("Subject to the terms and conditions of this License, each Contributor " + grant)
+        self.clause("Subject to the terms and conditions of this License, each Contributor " + grant + " in Source or Object form.")
         self.assertEqual(self.music()["status"], "PASS")                  # a verbatim part of the licence is a quotation
         for bad in (grant.upper(),                                        # case differs from the licence page
                     grant.replace("perpetual", "temporary"),              # not in the licence text
@@ -440,7 +440,11 @@ class OriginTests(Base):
             self.clause(clause)
             gate = self.music()
             self.assertEqual(gate["status"], "HOLD", name)
-        self.clause(grant)                                                         # the grant passage, verbatim, hash matches
+        self.clause(grant)                         # CR10-04: the grant stops inside the licence's sentence, which goes on
+        gate = self.music()
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("stops inside a sentence", " ".join(gate["open"]))
+        self.clause(grant + " in Source or Object form.")                          # the whole sentence, verbatim, hash matches
         self.assertEqual(self.music()["status"], "PASS")
         row = self.row()
         row["rights_reviews"]["commercial_authorization"]["clause_sha256"] = "0" * 64
@@ -1281,7 +1285,7 @@ class CR7Tests(Base):
         self.assertEqual(self.decide(write=False)["verdict"], "PASS")
 
     def test_cr7_16_the_rules_number_is_now_nine(self):
-        self.assertEqual(rg.RULES, 9)
+        self.assertEqual(rg.RULES, 10)
 
 
 # ------------------------------------------------------------------------------------------------ CR8 (rules 8)
@@ -1312,10 +1316,10 @@ class CR8Tests(Base):
         return r
 
     def test_cr8_00_the_rules_number_is_nine_and_the_controls_pass(self):
-        self.assertEqual(rg.RULES, 9)
+        self.assertEqual(rg.RULES, 10)
         doc = self.decide(write=False)
         self.assertEqual(doc["verdict"], "PASS", [g for g in doc["gates"] if g["status"] != "PASS"])
-        self.assertEqual(doc["tool"]["rules"], 9)
+        self.assertEqual(doc["tool"]["rules"], 10)
 
     def test_cr8_01_every_registered_item_is_one_decision_and_no_generic_item_exists(self):
         from eav import publication_contract as pc
@@ -1747,9 +1751,9 @@ class CR9Tests(Base):
         self.assertEqual(gate["status"], "HOLD")
         self.assertIn("claimed by different assets", " ".join(gate["open"]))
         self.assertIn("claimed by different assets", " ".join(self.gid("voice.licence")["open"]))
-        self.t.assets["assets"][0]["same_asset_as"] = "narrator"        # one file declared as one asset
+        self.t.assets["assets"][0]["same_asset_as"] = "narrator"        # CR10-01: rows of different kinds are not one asset
         self.t.save()
-        self.assertNotIn("claimed by different assets", " ".join(self.gid("assets.rights")["open"]))
+        self.assertIn("same_asset_as is not accepted", " ".join(self.gid("assets.rights")["open"]))
 
     # --- CR9-06: other sentences of the licence page ----------------------------------------------------------------------
     def test_cr9_06_a_page_with_another_restricting_sentence_does_not_support_the_clause_route(self):
@@ -1842,5 +1846,463 @@ class CR9Tests(Base):
         self.assertEqual(self.decide(write=False)["verdict"], "PASS")
 
     def test_cr9_10_the_rules_number_is_nine(self):
-        self.assertEqual(rg.RULES, 9)
-        self.assertEqual(self.decide(write=False)["tool"]["rules"], 9)
+        self.assertEqual(rg.RULES, 10)
+        self.assertEqual(self.decide(write=False)["tool"]["rules"], 10)
+
+
+# ----------------------------------------------------------------------------------------------- CR10 (rules 10)
+def canonical_apache_text():
+    """The canonical Apache-2.0 text, found in an installed distribution's licence file whose normalised hash is the one the
+    gate binds (the repository holds no copy of it). None when no installed file matches."""
+    import hashlib
+    import sys
+    from eav import publication_contract as pc
+    want = {digest for _, digest in rg.APACHE_2_0}
+    for base in sys.path:
+        folder = Path(base)
+        if not folder.is_dir():
+            continue
+        for found in list(folder.glob("*.dist-info/licenses/LICENSE*"))[:400] + list(folder.glob("*.dist-info/LICENSE*"))[:400]:
+            try:
+                text = found.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError):
+                continue
+            if hashlib.sha256(pc.flat(text).encode("utf-8")).hexdigest() in want:
+                return text
+    return None
+
+
+class CR10Tests(Base):
+    """Rules 10, one known-answer test per finding of adversarial review 10 and an adversarial twin for each exemption."""
+
+    def script_sha(self):
+        return sha(SCRIPT_BYTES)
+
+    def put(self, rel, body):
+        data = body if isinstance(body, bytes) else (body if isinstance(body, str) else json.dumps(body)).encode()
+        target = Path(self.t.root, rel)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        return {"path": rel, "sha256": sha(data)}
+
+    def gid(self, gid):
+        return self.gate(self.decide(write=False), gid)
+
+    def cite(self, name, evidence):
+        self.t.clearance[name]["evidence"] = evidence
+        self.t.save()
+
+    def own(self, **over):
+        self.cite("ownership", [self.t.review("ownership", "script", self.script_sha(), **over)])
+        return self.gid("script.ownership")
+
+    def row(self, index=2, **more):
+        r = self.t.assets["assets"][index]
+        r.update(more)
+        self.t.save()
+        return r
+
+    def music(self):
+        return self.gid("music.licence")
+
+    def text(self, gate):
+        return " ".join(gate["open"])
+
+    # --- CR10-02: structure instead of words -------------------------------------------------------------------------------
+    def test_cr10_02_a_record_with_conditions_holds_and_names_each(self):
+        self.assertEqual(self.own()["status"], "PASS")
+        for conditions in (["Counsel must confirm the chain of title"], ["a", "b"], "none", None, {"a": 1}, [""], ["resolved"]):
+            with self.subTest(conditions=conditions):
+                gate = self.own(conditions=conditions)
+                self.assertEqual(gate["status"], "HOLD", conditions)
+        gate = self.own(conditions=["Counsel must confirm the chain of title", "Second condition"])
+        self.assertIn("Counsel must confirm the chain of title", self.text(gate))
+        self.assertIn("Second condition", self.text(gate))
+
+    def test_cr10_02_a_record_without_the_new_fields_or_with_another_key_holds(self):
+        for key in ("conditions", "scope", "quotations"):
+            with self.subTest(missing=key):
+                body = json.loads(json.dumps(__import__("tests.test_releasegate", fromlist=["x"]).review_record(
+                    "ownership", "script", self.script_sha())))
+                del body[key]
+                self.cite("ownership", [self.put("compliance/rv-own-x.json", body)])
+                gate = self.gid("script.ownership")
+                self.assertEqual(gate["status"], "HOLD", key)
+                self.assertIn("lacks " + key, self.text(gate))
+        for extra in ({"restrictions": "none"}, {"cleared_for": ["IN"]}, {"note": "fine"}):
+            with self.subTest(extra=extra):
+                self.assertEqual(self.own(**extra)["status"], "HOLD")
+        self.assertIn("unknown key", self.text(self.own(restrictions="none")))
+
+    def test_cr10_02_scope_must_be_well_formed_and_cover_what_the_decision_needs(self):
+        every = sorted(__import__("eav.publication_contract", fromlist=["x"]).USES)
+        for scope in ({"territories": ["IN"], "uses": every},                          # narrower than worldwide
+                      {"territories": ["IN", "US", "GB", "SG", "PH", "TH"], "uses": every},   # the website whitelist is not worldwide
+                      {"territories": "worldwide", "uses": ["monetised"]},                    # misses commercial
+                      {"territories": "worldwide", "uses": []}, {"territories": [], "uses": every},
+                      {"territories": "worldwide", "uses": ["commercial", "commercial"]},    # not distinct
+                      {"territories": "worldwide", "uses": ["monetised", "commercial"]},     # not sorted
+                      {"territories": "worldwide", "uses": ["commercial", "teaching"]},      # not in the closed set
+                      {"territories": ["US", "IN"], "uses": every}, {"territories": ["in"], "uses": every},
+                      {"territories": "World", "uses": every}, {"territories": "worldwide"},
+                      {"territories": "worldwide", "uses": every, "extra": 1}, "worldwide", None, [], 5):
+            with self.subTest(scope=scope):
+                gate = self.own(scope=scope)
+                self.assertEqual(gate["status"], "HOLD", scope)
+                self.assertIn("scope", self.text(gate))
+        for scope in ({"territories": "worldwide", "uses": ["commercial"]},                  # exactly what a script item needs
+                      {"territories": "worldwide", "uses": every}):                          # a wider scope passes
+            self.assertEqual(self.own(scope=scope)["status"], "PASS", scope)
+
+    def test_cr10_02_an_asset_rights_record_must_cover_redistribution_and_synchronisation_for_music(self):
+        sha_score = self.t.assets["assets"][2]["sha256"]
+
+        def with_scope(scope):
+            self.row(rights_review_evidence=[self.t.review("asset_rights", "asset", sha_score, scope=scope)])
+            return self.music()
+        gate = with_scope({"territories": "worldwide", "uses": ["commercial"]})
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("missing redistribution, synchronisation", self.text(gate))
+        gate = with_scope({"territories": "worldwide", "uses": ["commercial", "redistribution"]})
+        self.assertIn("missing synchronisation", self.text(gate))
+        self.assertEqual(with_scope({"territories": "worldwide", "uses": ["commercial", "redistribution", "synchronisation"]})["status"], "PASS")
+
+    def test_cr10_02_needed_scope_follows_the_destinations_and_the_item(self):
+        from eav import publication_contract as pc
+        reader = rg._Reader(self.t.root, self.t.repo)
+        self.assertEqual(pc.needed_scope(reader, {"decision": "ownership"}), ("worldwide", ["commercial"]))
+        pc.note_distribution(reader, [{"scope": "RESTRICTED", "territories": ["IN", "US"]}])
+        self.assertEqual(pc.needed_scope(reader, {"decision": "ownership"}), (["IN", "US"], ["commercial"]))
+        pc.note_distribution(reader, [{"scope": "RESTRICTED", "territories": ["IN"]}, {"scope": "WORLDWIDE", "territories": []}])
+        self.assertEqual(pc.needed_scope(reader, {"decision": "ownership"})[0], "worldwide")
+        pc.note_distribution(reader, [])
+        self.assertEqual(pc.needed_scope(reader, {"decision": "ownership"})[0], "worldwide")
+        self.assertEqual(pc.needed_scope(reader, {"decision": "monetisation"})[1], ["commercial", "monetised"])
+        pc.note_asset_kinds(reader, [{"id": "a", "kind": "book", "sha256": "1" * 64}, {"id": "b", "kind": "sound"}])
+        self.assertEqual(pc.needed_scope(reader, {"decision": "asset_rights", "asset": "a"})[1],
+                         ["commercial", "derivative", "redistribution"])
+        self.assertEqual(pc.needed_scope(reader, {"decision": "third_party_risk", "asset": "b"})[1],
+                         ["commercial", "redistribution", "synchronisation"])
+        pc.note_distribution(reader, [{"scope": "RESTRICTED", "territories": ["IN", "US"]}])
+        self.assertEqual(pc.scope_refusals({"territories": ["IN", "US"], "uses": ["commercial"]}, (["IN", "US"], ["commercial"])), [])
+        self.assertEqual(pc.scope_refusals({"territories": ["GB", "IN", "US"], "uses": ["commercial"]}, (["IN", "US"], ["commercial"])), [])
+        self.assertTrue(pc.scope_refusals({"territories": ["IN"], "uses": ["commercial"]}, (["IN", "US"], ["commercial"])))
+        self.assertTrue(pc.scope_refusals({"territories": ["IN", "US"], "uses": ["commercial"]}, ("worldwide", ["commercial"])))
+
+    def test_cr10_02_the_word_lists_are_unchanged(self):
+        from eav import publication_contract as pc
+        self.assertEqual(len(pc.NEGATIVE_PREFIXES), 20)
+        self.assertEqual(len(pc.HEDGES), 24)
+        self.assertEqual(len(pc.HEDGE_STEMS), 16)
+
+    # --- CR10-01: same_asset_as and duplicate ids --------------------------------------------------------------------------
+    def twin_row(self, ident="day-map-copy", **more):
+        base = self.t.assets["assets"][0]
+        row = self.t.asset(ident, "data", sha256=base["sha256"], same_asset_as=base["id"], source_url=base["source_url"],
+                           licence_evidence=dict(base["licence_evidence"]), attribution=base["attribution"])
+        row.update(more)
+        self.t.assets["assets"].append(row)
+        self.t.save()
+        return row
+
+    def test_cr10_01_a_twin_of_the_same_kind_source_and_licence_passes(self):
+        self.twin_row()
+        self.assertEqual(self.gid("assets.rights")["status"], "PASS", self.gid("assets.rights")["open"])
+
+    def test_cr10_01_a_twin_of_another_kind_source_licence_or_a_twin_of_a_twin_holds(self):
+        base = self.t.assets["assets"][0]
+        for name, over in (("kind", {"kind": "image"}), ("source", {"source_url": "https://example.org/other"}),
+                           ("licence", {"licence_evidence": {"path": "rights/pages/nasa.html", "sha256": sha(b"licence page"), "x": 1}})):
+            with self.subTest(name):
+                self.t.assets["assets"] = [r for r in self.t.assets["assets"] if r["id"] != "day-map-copy"]
+                self.twin_row(**over)
+                gate = self.gid("assets.rights")
+                self.assertEqual(gate["status"], "HOLD", name)
+                self.assertIn("same_asset_as is not accepted", self.text(gate))
+        self.t.assets["assets"] = [r for r in self.t.assets["assets"] if r["id"] != "day-map-copy"]
+        self.twin_row("copy-1")
+        self.twin_row("copy-2", same_asset_as="copy-1")
+        gate = self.gid("assets.rights")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("is itself a twin", self.text(gate))
+        self.t.assets["assets"] = [r for r in self.t.assets["assets"] if r["id"] not in ("copy-1", "copy-2")]
+        self.twin_row("copy-3", same_asset_as="no-such-row")
+        self.assertIn("does not exist exactly once", self.text(self.gid("assets.rights")))
+        self.t.assets["assets"] = [r for r in self.t.assets["assets"] if r["id"] != "copy-3"]
+        self.twin_row("copy-4", same_asset_as="copy-4")
+        self.assertIn("names no other row", self.text(self.gid("assets.rights")))
+
+    def test_cr10_01_a_duplicated_row_id_holds_both_rows(self):
+        copy = deepcopy(self.t.assets["assets"][0])
+        copy["same_asset_as"] = "day-map"
+        self.t.assets["assets"].append(copy)
+        self.t.save()
+        gate = self.gid("assets.rights")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("day-map: the id is used by more than one asset row", self.text(gate))
+        self.assertIn("names no other row", self.text(gate))
+
+    # --- CR10-03: path-like values -----------------------------------------------------------------------------------------
+    def test_cr10_03_a_negative_word_shaped_as_a_path_or_url_holds_except_draft(self):
+        for key, value in (("path", "rights/NOT_CLEARED/do-not-publish"), ("file", "HOLD.txt"),
+                           ("url", "https://licensor.example/terms?status=FAIL-non-commercial"),
+                           ("source_url", "https://hold.example/not-cleared"), ("key", "rights-pending/counsel"),
+                           ("path", "rights/unresolved/x.md"),
+                           ("path", "REJECTED-licence.pdf")):
+            with self.subTest(key=key, value=value):
+                self.row(notes={key: value})
+                self.assertEqual(self.music()["status"], "HOLD", (key, value))
+        for key, value in (("path", "rights/draft/notes.md"), ("file", "script-draft.md"), ("url", "https://example.org/draft/a")):
+            with self.subTest(draft=value):
+                self.row(notes={key: value})
+                self.assertEqual(self.music()["status"], "PASS", value)
+        view = rg._scan_view({"path": "a/b-FAIL.json", "file": "a/draft.json", "sha256": "f" * 64})
+        self.assertEqual(sorted(view), ["path"])
+
+    # --- CR10-04: the clause route -----------------------------------------------------------------------------------------
+    def licence(self, tail="", clause=None, middle=""):
+        """Rewrite the licence page of the music row (clause, then `tail`), rebinding its hash everywhere; return the row."""
+        page = "Licence as read.\n" + (middle or "") + __import__("tests.test_releasegate", fromlist=["x"]).CLAUSE + "\nEnd." + tail
+        self.t.write("rights/pages/score-licence.txt", page)
+        row = self.t.assets["assets"][2]
+        row["licence_evidence"]["sha256"] = sha(page.encode())
+        for review in row["rights_reviews"].values():
+            review["licence_sha256"] = sha(page.encode())
+        self.t.save()
+        return row
+
+    def test_cr10_04_markup_entities_and_soft_hyphens_do_not_hide_a_restriction(self):
+        self.assertEqual(self.licence("\nThe weights are not for commercial use.").get("id"), "score")
+        self.assertEqual(self.music()["status"], "HOLD")                 # r0: the plain control already holds
+        for name, tail in (("r2 markup", " Use is com<b></b>mercial only with a fee; resale is pro<b></b>hibited."),
+                           ("r2b markup", " The weights are non<i>-</i>commercial."),
+                           ("r3 entities", " The weights are non&#45;commercial."),
+                           ("r3b entities", " Outputs may&nbsp;not be used commercially."),
+                           ("r4 soft hyphen", " Outputs are pro\u00adhibited from sale and non\u00adcommercial."),
+                           ("r4b zero width", " The weights are non\u200bcommercial.")):
+            with self.subTest(name):
+                self.licence(tail)
+                self.assertEqual(self.music()["status"], "HOLD", name)
+        self.licence("\nThis page is a copy of the licence as published.")
+        self.assertEqual(self.music()["status"], "PASS")                  # the control
+
+    def test_cr10_04_a_restriction_in_a_second_cited_file_holds(self):
+        row = self.licence()
+        self.assertEqual(self.music()["status"], "PASS")
+        card = self.put("rights/pages/model-card.txt",
+                        "Model card. The weights are CC BY-NC and outputs may not be used commercially.")
+        row["rights_reviews"]["third_party_risk"]["evidence"].append(card)          # cited directly by a review
+        self.t.save()
+        gate = self.music()
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("model-card.txt", self.text(gate))
+        row["rights_reviews"]["third_party_risk"]["evidence"].pop()
+        inner = self.t.review("third_party_risk", "asset", row["sha256"], evidence=[dict(NOTE_REF), card])   # or inside its record
+        row["rights_reviews"]["third_party_risk"]["evidence"] = [inner, "rights/review.md"]
+        self.t.save()
+        self.assertIn("model-card.txt", self.text(self.music()))
+        calm = self.put("rights/pages/model-card.txt", "Model card. Trained on licensed audio; weights as published.")
+        inner = self.t.review("third_party_risk", "asset", row["sha256"], evidence=[dict(NOTE_REF), calm])
+        row["rights_reviews"]["third_party_risk"]["evidence"] = [inner, "rights/review.md"]
+        self.t.save()
+        self.assertEqual(self.music()["status"], "PASS")                  # a cited file that restricts nothing is fine
+
+    def test_cr10_04_a_restriction_that_continues_the_grants_own_sentence_holds(self):
+        grant = rg.GRANT_PASSAGES["Apache-2.0"]
+        page = "Licence as read.\n" + grant + " except that monetised use is barred.\nEnd."
+        self.t.write("rights/pages/score-licence.txt", page)
+        row = self.t.assets["assets"][2]
+        row["licence_evidence"]["sha256"] = sha(page.encode())
+        for review in row["rights_reviews"].values():
+            review["licence_sha256"] = sha(page.encode())
+        row["commercial_use_clause"] = grant
+        row["rights_reviews"]["commercial_authorization"]["clause_sha256"] = rg.clause_sha256(grant)
+        self.t.save()
+        gate = self.music()
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("stops inside a sentence", self.text(gate))
+        full = grant + " except that monetised use is barred."
+        row["commercial_use_clause"] = full                                # quoting the whole sentence shows the limit
+        row["rights_reviews"]["commercial_authorization"]["clause_sha256"] = rg.clause_sha256(full)
+        self.t.save()
+        self.assertNotIn("stops inside a sentence", self.text(self.music()))
+
+    def test_cr10_04_wording_outside_the_lists_is_a_declared_limit_that_a_person_must_read(self):
+        self.licence("\nOnly for study and teaching; any sale of outputs is barred.")                 # r5
+        self.assertEqual(self.music()["status"], "PASS")               # no word list sees this; the page is in person_must_read
+        doc = self.decide(write=False)
+        rows = [e for e in doc["person_must_read"] if e["kind"] == "clause_route_row"]
+        self.assertEqual([e["id"] for e in rows], ["score"])
+        self.assertIn("rights/pages/score-licence.txt", rows[0]["files"])
+
+    # --- CR10-05: the platform-label page ----------------------------------------------------------------------------------
+    def test_cr10_05_the_label_page_is_a_non_empty_text_that_is_not_the_master_or_media(self):
+        label = self.t.disclosure["platform_label"]
+        for name, page, body in (("l3 empty", "rights/pages/label-empty.html", ""), ("blank", "rights/pages/label-blank.html", " \n\t "),
+                                 ("l4 master", "film/master.mp4", None), ("media", "media/label.txt", "label applied"),
+                                 ("binary", "rights/pages/label-bin.html", b"\xff\xfe\x00\x01"),
+                                 ("l2 negative", "rights/pages/label-neg.html", "HOLD: the label was NOT applied")):
+            with self.subTest(name):
+                if body is not None:
+                    self.put(page, body)
+                label["page"] = page
+                self.t.save()
+                gate = self.gid("disclosure.attribution")
+                self.assertEqual(gate["status"], "HOLD", name)
+        self.put("rights/pages/label-ok.html", "Altered or synthetic content is switched on for this upload.")
+        label["page"] = "rights/pages/label-ok.html"
+        self.t.save()
+        self.assertEqual(self.gid("disclosure.attribution")["status"], "PASS")
+        # l1: "NOT applied" in plain words is beyond any word list: it passes and is listed for a person to read
+        self.put("rights/pages/label-ok.html", "The label was NOT applied.")
+        self.assertEqual(self.gid("disclosure.attribution")["status"], "PASS")
+        self.assertIn("platform_label_page", [e["kind"] for e in self.decide(write=False)["person_must_read"]])
+
+    # --- CR10-06: the canonical Apache-2.0 text ----------------------------------------------------------------------------
+    def test_cr10_06_the_canonical_apache_text_is_exempt_and_a_lookalike_is_not(self):
+        canonical = canonical_apache_text()
+        if canonical is None:
+            self.skipTest("no installed distribution carries the canonical Apache-2.0 text")
+        self.assertEqual(len(rg.APACHE_2_0), 2)
+        clause = "Subject to the terms and conditions of this License, each Contributor " + rg.GRANT_PASSAGES["Apache-2.0"] + " in Source or Object form."
+        for name, page, want in (("canonical, then the grant quoted", canonical + "\n\n" + clause + "\nEnd.", "PASS"),
+                                 ("canonical with extra text outside it", "Preface.\n" + canonical + "\nThanks.\n" + clause + "\nEnd.", "PASS"),
+                                 ("canonical, then a restriction outside it", canonical + "\n" + clause + "\nOutputs are non-commercial.", "HOLD"),
+                                 ("a word changed in the canonical text", canonical.replace("Licensor", "Licensors", 3) + "\n" + clause + "\nEnd.", "HOLD"),
+                                 ("one sentence dropped", canonical.replace("Unless required by applicable law", "Unless", 1) + "\n" + clause + "\nEnd.", "HOLD"),
+                                 ("the grant alone (no canonical text)", clause + "\nEnd.", "PASS")):
+            with self.subTest(name):
+                self.t.write("rights/pages/score-licence.txt", page)
+                row = self.t.assets["assets"][2]
+                row["licence_evidence"]["sha256"] = sha(page.encode())
+                for review in row["rights_reviews"].values():
+                    review["licence_sha256"] = sha(page.encode())
+                row["commercial_use_clause"] = clause
+                row["rights_reviews"]["commercial_authorization"]["clause_sha256"] = rg.clause_sha256(clause)
+                self.t.save()
+                self.assertEqual(self.music()["status"], want, name)
+
+    # --- CR10-08: honest text ----------------------------------------------------------------------------------------------
+    def quoted(self, text, source="The owner wrote: subject to the final mix being approved, in his own words."):
+        return self.put("compliance/owner-words.txt", source), text
+
+    def test_cr10_08a_a_verbatim_quotation_is_exempt_from_the_hedge_list_only(self):
+        src, quote = self.quoted("subject to the final mix being approved")
+        basis = "The owner's own words, quoted: subject to the final mix being approved."
+        gate = self.own(basis=basis, evidence=[src], quotations=[{"sha256": src["sha256"], "text": quote}])
+        self.assertEqual(gate["status"], "PASS", gate["open"])
+        for name, over in (("no quotation marked", {"basis": basis, "evidence": [src]}),
+                           ("text not in the source file", {"basis": basis, "evidence": [src], "quotations": [
+                               {"sha256": src["sha256"], "text": "subject to nothing at all here"}]}),
+                           ("sha256 of a file not cited", {"basis": basis, "evidence": [src], "quotations": [
+                               {"sha256": "a" * 64, "text": quote}]}),
+                           ("sha256 wrong", {"basis": basis, "evidence": [src], "quotations": [
+                               {"sha256": sha(b"x"), "text": quote}]}),
+                           ("too short", {"basis": "subject to", "evidence": [src], "quotations": [
+                               {"sha256": src["sha256"], "text": "subject"}]}),
+                           ("extra key", {"basis": basis, "evidence": [src], "quotations": [
+                               {"sha256": src["sha256"], "text": quote, "note": "x"}]}),
+                           ("not a list", {"basis": basis, "evidence": [src], "quotations": quote}),
+                           ("hedging outside the quotation", {"basis": basis + " Awaiting counsel.", "evidence": [src],
+                                                              "quotations": [{"sha256": src["sha256"], "text": quote}]})):
+            with self.subTest(name):
+                self.assertEqual(self.own(**over)["status"], "HOLD", name)
+
+    def test_cr10_08a_a_quotation_of_a_negative_statement_still_holds(self):
+        source = "The licensor wrote: the licence is not cleared for commercial use."
+        src = self.put("compliance/licensor.txt", source)
+        quote = "the licence is not cleared for commercial use"
+        gate = self.own(basis="The licensor's words, quoted: " + quote + ".", evidence=[src],
+                        quotations=[{"sha256": src["sha256"], "text": quote}])
+        self.assertEqual(gate["status"], "HOLD")
+
+    def test_cr10_08b_a_field_name_is_not_prose_but_an_identifier_used_as_prose_is(self):
+        from eav import publication_contract as pc
+        self.assertFalse(pc._hedged("the entitlement carries valid_until and revalidated_at"))
+        self.assertFalse(pc.tripwire({"valid_until": "2027-01-01T00:00Z", "note": "see valid_until"}, hedge=True))
+        self.assertEqual(self.own(basis="Checked valid_until against the entitlement record.")["status"], "PASS")
+        for text in ("cleared until_further_notice", "cleared if_approved", "awaiting_review", "see valid_until, once confirmed"):
+            with self.subTest(text):
+                self.assertTrue(pc._hedged(text), text)
+        self.assertEqual(self.own(basis="cleared until_further_notice")["status"], "HOLD")
+        self.assertTrue(pc._hedged("hold_everything valid_until"))        # the negative words always apply
+
+    def test_cr10_08c_once_is_not_special_cased(self):
+        from eav import publication_contract as pc
+        self.assertTrue(pc._hedged("The take was heard once."))
+        gate = self.own(basis="The take was heard once.")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("quotations", self.text(gate))                      # the hold says how to proceed
+
+    def test_cr10_08d_a_null_source_url_needs_a_model_or_pipeline_made_origin_with_its_generator(self):
+        row = self.row(source_url=None)                                    # the score: ai_generated with a generation record
+        self.assertEqual(self.music()["status"], "PASS", self.music()["open"])
+        row["origin"] = "third_party_licensed"
+        self.t.save()
+        gate = self.music()
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("source_url is not", self.text(gate))
+        row["origin"] = "ai_generated"
+        row["generation_record"] = None
+        self.t.save()
+        self.assertIn("source_url is not", self.text(self.music()))
+        row["generation_record"] = {"path": "rights/gen.json", "sha256": sha(json.dumps(GENERATION).encode())}
+        for bad in ("", "not a url", 5, [], {}):
+            row["source_url"] = bad
+            self.t.save()
+            self.assertEqual(self.music()["status"], "HOLD", bad)
+        day = self.t.assets["assets"][0]                                   # a third-party picture: null is never accepted
+        day["source_url"] = None
+        self.t.save()
+        self.assertEqual(self.gid("assets.rights")["status"], "HOLD")
+        day["origin"] = "ai_generated"
+        self.t.save()
+        self.assertNotEqual(self.gid("assets.rights")["status"], "PASS")
+
+    # --- CR10-07 and D -----------------------------------------------------------------------------------------------------
+    def test_cr10_d_a_pass_lists_what_a_person_must_read(self):
+        self.twin_row()
+        doc = self.decide(write=False)
+        self.assertEqual(doc["verdict"], "PASS", [(g["id"], g["open"]) for g in doc["gates"] if g["status"] != "PASS"])
+        kinds = {e["kind"] for e in doc["person_must_read"]}
+        self.assertEqual(kinds, {"review_record", "attested_row", "same_asset_as", "clause_route_row", "platform_label_page"})
+        for e in doc["person_must_read"]:
+            self.assertEqual(set(e), {"kind", "id", "files"})
+            self.assertEqual(e["files"], sorted(e["files"]))
+        records = [e for e in doc["person_must_read"] if e["kind"] == "review_record"]
+        self.assertEqual(len(records), len(doc["records_relied_on"]))
+        self.assertTrue(all(len(e["files"]) >= 2 for e in records))       # the record and every file it cites
+        self.assertTrue(any(e["id"] == "day-map-copy = day-map" for e in doc["person_must_read"]))
+        self.decide()
+        self.assertTrue(self.verify()["ok"])
+
+    def test_cr10_d_the_cli_prints_the_count_and_the_first_lines_on_a_pass(self):
+        import argparse
+        import contextlib
+        import io
+        args = argparse.Namespace(title_root=str(self.t.root), film=str(self.t.film), verify=False)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = rg.cmd(args)
+        text = out.getvalue()
+        self.assertEqual(code, 0, text)
+        self.assertRegex(text, r"A person must read \d+ item\(s\) before relying on this PASS; a PASS is necessary and never sufficient")
+        self.assertIn("review_record:", text)
+        self.t.clearance["ownership"]["status"] = "HOLD"
+        self.t.save()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(rg.cmd(args), 1)
+        self.assertNotIn("A person must read", out.getvalue())
+
+    def test_cr10_00_the_rules_number_is_ten_and_an_old_decision_is_stale(self):
+        self.assertEqual(rg.RULES, 10)
+        self.decide()
+        path = rg.decision_path(self.t.root, sha(b"master bytes"))
+        doc = json.loads(path.read_text())
+        doc["tool"]["rules"] = 9
+        doc["decision_sha256"] = rg.decision_sha256(doc)
+        path.write_text(json.dumps(doc))
+        got = self.verify()
+        self.assertFalse(got["ok"])
+        self.assertIn("other rules", " ".join(got["reasons"]))

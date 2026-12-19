@@ -1840,6 +1840,92 @@ class CR9HedgeTests(unittest.TestCase):
         self.assertFalse(pc.tripwire({"note": "Read the script against the sources."}, hedge=True))
 
 
+def result_raw(s):
+    """CR10-07, a fixture mode WITHOUT rebinding: write the documents exactly as they are (references, evidence and hashes are not
+    refreshed), so a mutated field reaches the contract layer as an attacker or a corrupt file would leave it."""
+    r = s['reader']
+    for rel, key in (('rights/metadata.json', 'metadata'), ('rights/inventory.json', 'inventory'), ('rights/assets.json', 'assets'),
+                     ('rights/script-clearance.json', 'script'), ('rights/disclosure.json', 'disclosure'),
+                     ('rights/monitor-receipt.json', 'monitor'), ('rights/audio-extraction.json', 'audio_provenance'),
+                     ('rights/publication-contract.json', 'pub')):
+        r.put(rel, s[key])
+    r.reset()
+    return pc.evaluate(r, s['film'], ['IN', 'US', 'GB', 'SG', 'PH', 'TH'], now=NOW)
+
+
+class CR10ContractTests(unittest.TestCase):
+    """Rules 10, CR10-07: `kind` and `metadata_sha256` on decision blocks, and a no-rebinding fuzz of the contract layer."""
+
+    def test_cr10_07_a_decision_block_with_an_unknown_kind_holds(self):
+        s = build()
+        self.assertTrue(all(g["status"] == "PASS" for g in result(s)["gates"].values()), "the control reaches PASS")
+        for kind in ("person", "multimodal_model"):
+            s = build()
+            s["script"]["ownership"]["kind"] = kind
+            self.assertEqual(result(s)["gates"]["script.ownership"]["status"], "PASS", kind)
+        for kind in ("robot", "", None, 5, ["person"], {"a": 1}, "Person", "listener"):
+            with self.subTest(kind=kind):
+                s = build()
+                s["script"]["ownership"]["kind"] = kind
+                got = result(s)["gates"]["script.ownership"]
+                self.assertEqual(got["status"], "HOLD")
+                self.assertTrue(any("kind is not one of" in o for o in got["open"]))
+
+    def test_cr10_07_the_final_review_metadata_sha256_is_null_or_the_metadata_records_own(self):
+        s = build()
+        self.assertTrue(all(g["status"] == "PASS" for g in result(s)["gates"].values()))
+        s = build()
+        s["pub"]["independent_review"]["metadata_sha256"] = "f" * 64
+        got = result(s)
+        self.assertTrue(any("metadata_sha256" in o for g in got["gates"].values() for o in g["open"]))
+        s = build()
+        s["pub"]["independent_review"]["metadata_sha256"] = result(s)["publication"]["metadata_record_sha256"]
+        self.assertTrue(all(g["status"] == "PASS" for g in result(s)["gates"].values()))
+
+    def test_cr10_07_the_contract_layer_never_raises_on_mutated_references_and_evidence(self):
+        import random
+        rng = random.Random(10)
+        pool = [None, "", 0, -1, 10 ** 30, True, [], {}, "HOLD", "x" * 5000, 1.5, float('nan'), [None], {"a": {}},
+                "../../etc/passwd", "a" * 64, {"path": "rights/review.md", "sha256": "0" * 64}, [[[[]]]], "\u202eHOLD"]
+        deep = []
+        for _ in range(70):
+            deep = [deep]
+        pool.append(deep)
+        keys = ('metadata', 'inventory', 'assets', 'script', 'disclosure', 'monitor', 'audio_provenance', 'pub')
+
+        def paths(node, here=()):
+            out = [here]
+            if isinstance(node, dict):
+                for k, v in node.items():
+                    out += paths(v, here + (k,))
+            elif isinstance(node, list):
+                for i, v in enumerate(node):
+                    out += paths(v, here + (i,))
+            return out
+
+        failures, runs = [], 0
+        for n in range(200):
+            s = build()
+            top = keys[n % len(keys)]
+            options = [p for p in paths(s[top]) if p]
+            where = options[rng.randrange(len(options))]
+            parent = s[top]
+            for step in where[:-1]:
+                parent = parent[step]
+            if rng.random() < 0.15 and isinstance(parent, dict):
+                del parent[where[-1]]
+            else:
+                parent[where[-1]] = rng.choice(pool)
+            try:
+                got = result_raw(s)
+                runs += 1
+                self.assertEqual(sorted(got["gates"]), sorted(rg.GATES))
+            except Exception as exc:                                    # noqa: BLE001 - this is what the fuzz counts
+                failures.append((top, where, type(exc).__name__, str(exc)[:80]))
+        self.assertEqual(failures, [], failures[:5])
+        self.assertEqual(runs, 200)
+
+
 def load_tests(loader, tests, pattern):
     """CR6ContractTests inherits the helpers of CR5EvidenceContentTests; only its own tests are added to the run."""
     suite = unittest.TestSuite()

@@ -14,6 +14,7 @@ No network, no provider call, no secret; `decide` writes one file under the titl
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import re
 import os
@@ -29,7 +30,7 @@ CLEARANCE_SCHEMA = "eav.script-clearance/1"
 ASSETS_SCHEMA = "eav.asset-rights/1"
 DISCLOSURE_SCHEMA = "eav.disclosure/1"
 NARRATION_SCHEMA = "eav.narration-verification/1"
-RULES = 9                       # allowlist: every PASS needs a registered, hash-bound review record; older decisions are stale
+RULES = 10                      # allowlist: every PASS needs a registered, hash-bound review record (rules 10: with conditions, scope, quotations); older decisions are stale
 POLICY = "contracts/publication-policy.json"
 REPO = "@repo/"
 GATES = ("prove.verdict", "script.facts", "script.originality", "script.ownership", "assets.rights", "voice.licence",
@@ -114,6 +115,14 @@ class _Reader:
         self.manifest_index = {}      # sha256 -> [(file a .media.json entry names, a media-push store manifest?)] (CR8-05, CR9-05)
         self.sha_owners = {}          # sha256 -> the ids of the asset rows that claim it (CR9-05)
         self.hash_only_rows = set()   # rows whose bytes are deliberately not held: recorded, and they hold (CR8-05)
+        self.asset_kinds = {}         # asset id or sha256 -> kind (the uses a review of that asset has to cover, rules 10)
+        self.distribution_territories = None   # "worldwide" or the territories of the destinations (set by the contract layer)
+        self.relied_cites = {}        # (record path, item) -> the files that record cites (person_must_read)
+        self.attested = {}            # row id -> the file its sha256 is attested by (person_must_read)
+        self.twins = {}               # row id -> (declared twin id, why that is not accepted or None) (CR10-01)
+        self.dup_ids = set()          # asset row ids that appear more than once (CR10-01)
+        self.clause_files = {}        # row id -> the licence page and every file its reviews cite (person_must_read)
+        self.label_page = None        # the platform-label page, when one is required (person_must_read)
 
     @staticmethod
     def signature(path):
@@ -289,6 +298,18 @@ def _decision(reader, block, name, src, subject=None, synthetic=False):
     return status, opens
 
 
+def _made_here(row):
+    """CR10-08d: a null source_url is allowed only for a row whose origin says a model or the title's own pipeline made it,
+    and only when it carries the generator identity the schema requires of that origin (a hash-bound generation_record for a
+    model-made row, a hash-bound generating_script for a script-synthesised one). Licence evidence is required of every row."""
+    if "source_url" not in row or row["source_url"] is not None:
+        return False
+    origin = row.get("origin")
+    ref = row.get("generation_record") if origin in MODEL_MADE else row.get("generating_script") if origin == "script_synthesised" \
+        else None
+    return isinstance(ref, dict) and _text(ref.get("path")) and _SHA.match(str(ref.get("sha256"))) is not None
+
+
 def _used_in_ok(value):
     return _text(value) or (isinstance(value, list) and bool(value) and all(_text(x) for x in value))
 
@@ -299,6 +320,22 @@ def _url_ok(value):
     except ValueError:
         return False
     return u is not None and u.scheme in ("http", "https") and bool(u.netloc) and not re.search(r"\s", value)
+
+
+def _twin_problem(row, twin, by_id, counts):
+    """CR10-01: why `row` may not be taken as the same asset as `twin`; None when it may. The twin must exist exactly once,
+    be a different row that is not itself a twin, and have the same bytes, kind, source_url and licence_evidence."""
+    if not isinstance(twin, str) or twin == row.get("id"):
+        return "it names no other row"
+    other = by_id.get(twin)
+    if other is None or counts.get(twin) != 1:
+        return f"{twin} does not exist exactly once"
+    if other.get("same_asset_as") is not None:
+        return f"{twin} is itself a twin"
+    for key in ("sha256", "kind", "source_url", "licence_evidence"):
+        if other.get(key) != row.get(key):
+            return f"{twin} has another {key}"
+    return None
 
 
 def _asset_problems(reader, row):
@@ -336,11 +373,17 @@ def _asset_problems(reader, row):
     if not isinstance(row.get("ai_generated"), bool):
         status, opens = "HOLD", opens + [f"{ident}: ai_generated is not stated"]
     for field, ok, what in (("used_in", _used_in_ok(row.get("used_in")), "a text or a list of texts"),
-                            ("source_url", _url_ok(row.get("source_url")), "an http(s) URL string"),
+                            ("source_url", _url_ok(row.get("source_url")) or _made_here(row),
+                             "an http(s) URL string (null only for a model-made or pipeline-made row that names its generator)"),
                             ("attribution", row.get("attribution") is None or isinstance(row.get("attribution"), str),
                              "a string or null")):                    # CR9-08: a wrong type is a type error, not "no credit"
         if field in row and not ok:
             status, opens = "HOLD", opens + [f"{ident}: {field} is not {what} (type error)"]
+    if ident in reader.dup_ids:
+        status, opens = "HOLD", opens + [f"{ident}: the id is used by more than one asset row"]
+    twin_why = reader.twins.get(ident, (None, None))[1]
+    if twin_why:
+        status, opens = "HOLD", opens + [f"{ident}: same_asset_as is not accepted: {twin_why}"]
     if _SHA.match(str(row.get("sha256"))):         # CR8-05, CR9-05: a hash nothing attests is a declared string
         owners = reader.sha_owners.get(row["sha256"], set())
         if len(owners) > 1:
@@ -391,12 +434,14 @@ def _really_pathlike(key, value):
 
 def _scan_view(node, depth=0):
     """A copy of `node` without path-like keys whose value really is a path, URL or hash, so the free-text scan reads words,
-    not file names; text under such a key is scanned (iterative depth cap)."""
+    not file names; text under such a key is scanned (iterative depth cap). CR10-03: a path-like value that carries a negative
+    word other than DRAFT is kept, and so scanned."""
+    from . import publication_contract
     if depth > 64:
         return "nested too deep"
     if isinstance(node, dict):
         return {k: _scan_view(v, depth + 1) for k, v in node.items()
-                if not (k in _PATHLIKE and _really_pathlike(k, v))}
+                if not (k in _PATHLIKE and _really_pathlike(k, v) and not publication_contract.negative_in_path(v))}
     if isinstance(node, list):
         return [_scan_view(v, depth + 1) for v in node]
     return node
@@ -423,11 +468,13 @@ def _attestation(reader, row):
     named = row.get("file")
     named = named.get("path") if isinstance(named, dict) else named
     if isinstance(named, str) and _file_state(reader, named, sha) == "held":
+        reader.attested[str(row.get("id"))] = named
         return "held"
     listed = False
     for rel, store in reader.manifest_index.get(sha, ()):
         state = _file_state(reader, rel, sha)
         if state == "held":
+            reader.attested[str(row.get("id"))] = rel
             return "held"
         listed = listed or (store and state == "missing")
     return "hash_only" if listed else None
@@ -699,11 +746,83 @@ OTHER_RESTRICTION = re.compile(
     r"editorial|resale|resell|(?<![a-z0-9])nc(?![a-z0-9])|by[\s\-_]*nc|restrict", re.IGNORECASE)
 
 
+# CR10-06: the canonical Apache License, Version 2.0 text (the Apache Software Foundation's LICENSE-2.0, as the standard
+# LICENSE file carries it) is bound by hash, not by words. Each entry is (length, sha256) of the text after `publication_
+# contract.flat` (NFKC, format characters dropped, white space one space): the full file with its appendix, and the terms
+# alone (to END OF TERMS AND CONDITIONS). Its own clauses ("may not", "commercial", "Trademarks") would trip the restriction
+# words on every genuine Apache page, so the canonical text is taken out of a page and only the rest is searched. A page that
+# merely resembles it is not taken out: the hash of the window must equal.
+APACHE_2_0 = ((10221, "0ffddef9e48f8a09aed5caf2d44f7ba1c1be2d9b8e0a6f693b1635b2d5566645"),
+              (9129, "59d8f0ba87ad9a2f1a431123c8d16646e5b89ba53653e818f16d136d77263c99"))
+APACHE_2_0_START = "Apache License Version 2.0, January 2004"
+
+
+def _outside_canonical(text):
+    """`text` (already `flat`) with every window that is the canonical Apache-2.0 text taken out."""
+    for length, digest in APACHE_2_0:
+        start = text.find(APACHE_2_0_START)
+        while start != -1:
+            window = text[start:start + length]
+            if len(window) == length and hashlib.sha256(window.encode("utf-8")).hexdigest() == digest:
+                text = text[:start] + " " + text[start + length:]
+                start = text.find(APACHE_2_0_START, start)
+            else:
+                start = text.find(APACHE_2_0_START, start + 1)
+    return text
+
+
+def _page_variants(raw):
+    """CR10-04: what a person reading a licence page sees, however the markup is split: the text as it is, with tags removed
+    (both without and with a space where a tag was), character references resolved, format characters (soft hyphens) dropped
+    and white space collapsed."""
+    from . import publication_contract
+    flat = publication_contract.flat
+    seen = []
+    for text in (raw, re.sub(r"<[^>]*>", "", raw), re.sub(r"<[^>]*>", " ", raw)):
+        for v in (flat(html.unescape(text)), flat(text)):
+            if v not in seen:
+                seen.append(v)
+    return seen
+
+
 def _other_sentences_restrict(text, clause):
     """CR9-06: with the quoted clause taken out, does any other part of the page speak of commercial use, prohibition,
     editorial-only use, a non-commercial licence or a restriction? (A false HOLD on honest text is the accepted cost.)"""
-    rest = _squash(text).replace(_squash(clause), " ") if _text(clause) else _squash(text)
+    from . import publication_contract
+    rest = publication_contract.flat(text)
+    if _text(clause):
+        rest = rest.replace(publication_contract.flat(clause), " ")
     return OTHER_RESTRICTION.search(rest) is not None
+
+
+def _page_restricts(raw, clause=None):
+    """(restricting, other) for one page: after the normalisations of `_page_variants`, the canonical Apache text taken out and
+    the quoted clause (if any) taken out, the restricting words, and the other restriction words."""
+    from . import publication_contract
+    clause = publication_contract.flat(clause) if _text(clause) else None
+    restricting = other = False
+    for v in _page_variants(raw):
+        rest = _outside_canonical(v)
+        if RESTRICTING.search(rest):
+            restricting = True
+        if OTHER_RESTRICTION.search(rest.replace(clause, " ") if clause else rest):
+            other = True
+    return restricting, other
+
+
+def _clause_at_sentence_end(raw, clause):
+    """CR10-04 (r6): the quoted clause must end where a sentence of the page ends: its own last character is . ! or ?, or the
+    next character on the page is one of those, or the page ends there."""
+    from . import publication_contract
+    c = publication_contract.flat(clause)
+    for v in _page_variants(raw):
+        at = v.find(c)
+        while at != -1:
+            end = at + len(c)
+            if c[-1:] in ".!?" or not v[end:].strip() or v[end:].lstrip()[:1] in ".!?":
+                return True
+            at = v.find(c, at + 1)
+    return False
 
 
 def _grants_commercial_use(row):
@@ -713,10 +832,48 @@ def _grants_commercial_use(row):
     return bool(passage and _text(clause) and _squash(passage).casefold() in _squash(clause).casefold())
 
 
+def _cited_pages(reader, row):
+    """The text files a row's rights reviews cite, one level into the registered review records they cite: what a person has
+    to read to know what the licence and the model card say. A registered record itself is not a page."""
+    from . import publication_contract
+    reviews = row.get("rights_reviews") if isinstance(row.get("rights_reviews"), dict) else {}
+    paths, queue = [], []
+    for review in reviews.values():
+        for ref in (review.get("evidence") if isinstance(review, dict) and isinstance(review.get("evidence"), list) else []):
+            queue.append(ref)
+    def registered(rel):
+        try:
+            doc = json.loads(reader.path(rel).read_bytes())
+        except (OSError, ValueError, RecursionError, AttributeError):
+            return None
+        return doc if isinstance(doc, dict) and doc.get("schema") in publication_contract.KNOWN_EVIDENCE else None
+
+    def bound(ref):
+        path = ref.get("path") if isinstance(ref, dict) else None
+        return path if isinstance(path, str) and reader.note(path) and reader.seen.get(path) == ref.get("sha256") else None
+
+    for ref in queue:
+        path = bound(ref)
+        if path is None:
+            continue
+        doc = registered(path)
+        if doc is None:
+            paths.append(path)
+            continue
+        for inner in doc.get("evidence") if isinstance(doc.get("evidence"), list) else []:
+            ipath = bound(inner)
+            if ipath is not None and registered(ipath) is None:
+                paths.append(ipath)
+    return list(dict.fromkeys(paths))
+
+
 def _clause_problems(reader, row, ident):
-    """CR5-04 and CR6-06: an explicit commercial_use_clause is a verbatim passage of at least CLAUSE_MIN_WORDS words of the
-    hash-bound licence evidence text (matched at word boundaries), and the commercial-authorisation review attests that exact
-    passage by carrying its hash."""
+    """CR5-04, CR6-06, CR10-04: an explicit commercial_use_clause is a verbatim passage of at least CLAUSE_MIN_WORDS words of
+    the hash-bound licence evidence text (matched at word boundaries, after markup, character references and format
+    characters are normalised), it ends at a sentence end of the page, no restricting words stand on that page or on any other
+    text file the row's reviews cite (outside the canonical Apache-2.0 text, CR10-06), and the commercial-authorisation review
+    attests that exact passage by carrying its hash."""
+    from . import publication_contract
     clause, licence = row.get("commercial_use_clause"), row.get("licence_evidence")
     path = licence.get("path") if isinstance(licence, dict) else None
     p = reader.path(path) if isinstance(path, str) else None
@@ -727,17 +884,32 @@ def _clause_problems(reader, row, ident):
         text = None
     if text is None:
         return [f"{ident}: the licence text the commercial_use_clause must be quoted from cannot be read as bound"]
+    cited = _cited_pages(reader, row)
+    reader.clause_files[ident] = sorted({path} | set(cited))
     opens = []
+    squashed = publication_contract.flat(clause) if _text(clause) else ""
     if not _text(clause) or len(re.findall(r"[^\W\d_]+", clause)) < CLAUSE_MIN_WORDS:
         opens.append(f"{ident}: the commercial_use_clause has fewer than {CLAUSE_MIN_WORDS} alphabetic words")
-    elif not re.search(r"(?<!\w)" + re.escape(_squash(clause)) + r"(?!\w)", _squash(text)):
+    elif not any(re.search(r"(?<!\w)" + re.escape(squashed) + r"(?!\w)", v) for v in _page_variants(text)):
         opens.append(f"{ident}: the commercial_use_clause is not a verbatim passage of the hash-bound licence evidence")
-    elif RESTRICTING.search(_squash(text)):          # CR8-08: the page, not only the clause, may not take the grant back
-        opens.append(f"{ident}: the licence page also contains restricting words (non-commercial, research only, evaluation "
-                     "only, no commercial use, personal use only), so a clause quoted from it is not a grant of commercial use")
-    elif _other_sentences_restrict(text, clause):
-        opens.append(f"{ident}: another sentence of the licence page speaks of commercial use, a prohibition, editorial-only use "
-                     "or a non-commercial licence, so a clause quoted from it is not a grant of commercial use")
+    elif not _clause_at_sentence_end(text, clause):
+        opens.append(f"{ident}: the commercial_use_clause stops inside a sentence of the licence page, which may go on to take "
+                     "the grant back; quote the whole sentence")
+    else:
+        restricting, other = _page_restricts(text, clause)
+        if restricting:          # CR8-08: the page, not only the clause, may not take the grant back
+            opens.append(f"{ident}: the licence page also contains restricting words (non-commercial, research only, evaluation "
+                         "only, no commercial use, personal use only), so a clause quoted from it is not a grant of commercial use")
+        elif other:
+            opens.append(f"{ident}: another sentence of the licence page speaks of commercial use, a prohibition, editorial-only use "
+                         "or a non-commercial licence, so a clause quoted from it is not a grant of commercial use")
+    for rel in cited:                      # CR10-04 (r1): every other text file the reviews cite is searched as well
+        if rel == path:
+            continue
+        other_text = publication_contract._plain_text(reader, rel)
+        if other_text is not None and any(_page_restricts(other_text)):
+            opens.append(f"{ident}: {rel}, which a rights review cites, contains restricting words or speaks of commercial use, "
+                         "a prohibition or a non-commercial licence")
     reviews = row.get("rights_reviews") if isinstance(row.get("rights_reviews"), dict) else {}
     authorization = reviews.get("commercial_authorization")
     if _text(clause) and (not isinstance(authorization, dict) or authorization.get("clause_sha256") != clause_sha256(clause)):
@@ -1004,7 +1176,28 @@ def _malformed(title_root, film_path, repo_root, exc):
     return {"schema": SCHEMA, "title": root.name, "film": {"path": film_rel, "sha256": reader.seen[film_rel], "bytes": film.stat().st_size},
             "verdict": "HOLD", "regions": regions, "gates": gates, "disclosure": None, "attribution": [], "publication": {},
             "evidence_sha256": dict(sorted(reader.seen.items())), "records_relied_on": [], "unchecked_evidence": [],
-            "hash_only_evidence": [], "limits": list(DECISION_LIMITS), "tool": {"module": "eav.releasegate", "rules": RULES}}
+            "hash_only_evidence": [], "limits": list(DECISION_LIMITS), "tool": {"module": "eav.releasegate", "rules": RULES},
+            "person_must_read": []}
+
+
+def _must_read(reader):
+    """Rules 10: what a person must read before relying on a PASS, because the gate can check form and binding but not that
+    what the files say is true. Every registered record a PASS rests on, with every file it cites; every row whose bytes are
+    attested by a file; every row declared the same asset as another; every clause-route row with its licence page and the
+    licence or model-card files its reviews cite; the platform-label page. A PASS is necessary and never sufficient."""
+    out = []
+    for rec in reader.relied.values():
+        files = {rec["path"]} | set(reader.relied_cites.get((rec["path"], rec["item"]), ()))
+        out.append({"kind": "review_record", "id": f"{rec['item']} <- {rec['path']}", "files": sorted(files)})
+    for ident, rel in reader.attested.items():
+        out.append({"kind": "attested_row", "id": ident, "files": [rel]})
+    for ident, (twin, why) in reader.twins.items():
+        out.append({"kind": "same_asset_as", "id": f"{ident} = {twin}" + ("" if why is None else " (not accepted)"), "files": []})
+    for ident, files in reader.clause_files.items():
+        out.append({"kind": "clause_route_row", "id": ident, "files": list(files)})
+    if reader.label_page:
+        out.append({"kind": "platform_label_page", "id": reader.label_page, "files": [reader.label_page]})
+    return sorted(out, key=lambda e: (e["kind"], e["id"]))
 
 
 def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
@@ -1074,12 +1267,21 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
     assets, why = reader.json(asrc, ASSETS_SCHEMA)
     rows = assets.get("assets") if assets and isinstance(assets.get("assets"), list) else []
     none_used = assets.get("none_used") if assets and isinstance(assets.get("none_used"), dict) else {}
+    publication_contract.note_asset_kinds(reader, rows)
+    counts, by_id = {}, {}
+    for row in rows:
+        if isinstance(row, dict) and isinstance(row.get("id"), str):
+            counts[row["id"]] = counts.get(row["id"], 0) + 1
+            by_id.setdefault(row["id"], row)
+    reader.dup_ids = {i for i, n in counts.items() if n > 1}          # CR10-01: a duplicated id holds every row that has it
     for row in rows:                                    # CR9-05: one sha256 claimed by different assets
         if isinstance(row, dict) and _SHA.match(str(row.get("sha256"))):
             twin = row.get("same_asset_as")      # a row may declare that it is the same asset as another row with this sha256
-            same = isinstance(twin, str) and any(isinstance(o, dict) and o.get("id") == twin and o.get("sha256") == row["sha256"]
-                                                 for o in rows)
-            reader.sha_owners.setdefault(row["sha256"], set()).add(twin if same else str(row.get("id")))
+            why = _twin_problem(row, twin, by_id, counts) if "same_asset_as" in row else None
+            if "same_asset_as" in row:
+                reader.twins[str(row.get("id"))] = (twin, why)
+            reader.sha_owners.setdefault(row["sha256"], set()).add(
+                twin if "same_asset_as" in row and why is None else str(row.get("id")))
     judged = [(row, *_asset_problems(reader, row)) for row in rows]
 
     def kind_gate(gid, kinds, may_be_absent):
@@ -1193,6 +1395,19 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
                     or not reader.note(page):
                 status, opens = _worst([status, "HOLD"]), opens + [
                     "the platform label is required but platform_label.page is not a text naming a plain file inside the title"]
+            else:                  # CR10-05: a real page of text, not the master or a media file, that the tripwire reads
+                reader.label_page = page
+                body = publication_contract._plain_text(reader, page)
+                if reader.seen.get(page) == film_sha or page.replace("\\", "/").lstrip("./").split("/")[0] == "media":
+                    why = "may not be the master film or a file under media/"
+                elif body is None or not body.strip():
+                    why = "must be a non-empty UTF-8 text file"
+                else:
+                    why = None
+                    for where, bad in publication_contract.tripwire(body)[:3]:
+                        status, opens = _worst([status, "HOLD"]), opens + [f"platform_label.page: {bad}, which cannot sit under a PASS"]
+                if why:
+                    status, opens = _worst([status, "HOLD"]), opens + [f"platform_label.page {why}"]
         if status == "PASS":     # rules 7: a registered review of the master backs the disclosure
             checked, why = _decision(reader, {"status": "PASS", "by": "the disclosure record", "at": "recorded", "open": [],
                                               "evidence": disc.get("review_evidence")}, "disclosure", dsrc,
@@ -1246,7 +1461,7 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
     reader.stable()
     order = {g: i for i, g in enumerate(GATES)}
     gates.sort(key=lambda g: order[g["id"]])
-    return {"schema": SCHEMA, "title": root.name,
+    return {"schema": SCHEMA, "title": root.name, "person_must_read": _must_read(reader),
             "film": {"path": film_rel, "sha256": film_sha, "bytes": film.stat().st_size},
             "verdict": verdict_of(gates, regions), "regions": regions, "gates": gates, "disclosure": disclosure,
             "attribution": attribution, "publication": extra["publication"],
@@ -1794,6 +2009,13 @@ def cmd(args) -> int:
         print(f"  {gate['status']:4} {gate['id']}")
         for item in gate["open"]:
             print("         - " + item)
+    if doc["verdict"] == "PASS":
+        read = doc.get("person_must_read") or []
+        print(f"A person must read {len(read)} item(s) before relying on this PASS; a PASS is necessary and never sufficient:")
+        for entry in read[:10]:
+            print(f"  - {entry['kind']}: {entry['id']}" + (" (" + ", ".join(entry["files"][:3]) + ")" if entry["files"] else ""))
+        if len(read) > 10:
+            print(f"  ... and {len(read) - 10} more in person_must_read")
     print("Website regions are not a social geofence; actual destination scope is checked separately.")
     print("A PASS is not publication consent or a worldwide legal guarantee.")
     return 0 if doc["verdict"] == "PASS" else 1

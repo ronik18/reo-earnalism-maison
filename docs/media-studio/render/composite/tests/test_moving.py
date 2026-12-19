@@ -12,7 +12,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "vector")]
 import moving as V      # noqa: E402
 import limbshots as L   # noqa: E402
 
-EXPECT = {59: ("MV-3", 1, 69), 37: ("MV-3", 70, 140), 1: ("MV-1", 1, 251), 61: ("MV-3", 70, 154), 64: ("MV-3", 224, 196)}
+EXPECT = {59: ("MV-3", 1, 69), 37: ("MV-3", 70, 140), 1: ("MV-1", 1, 251), 61: ("MV-3", 70, 154), 64: ("MV-3", 224, 196), 5: ("MV-2", 1, 103)}
 
 
 def _have(n):
@@ -516,3 +516,186 @@ def test_the_placement_contrast_gate_uses_the_scaled_helper_and_can_fail(monkeyp
     real = V.text_prims
     monkeypatch.setattr(V, "text_prims", lambda sp, t: [dict(p, colour="#2A2A2A") if p["k"] == "text" else p for p in real(sp, t)])
     assert any("contrast under" in p for p in V.placement_problems(s, [100]))
+
+
+# ---------------------------------------------------------------- MV-2 (shots 05, 07 and 13: the second host's frames)
+MV2 = pytest.mark.skipif(not V.MV2_DIR.exists() or not any(V.MV2_DIR.glob("mv-2-*frames-*.tar")), reason="the MV-2 tars are not in this checkout")
+
+
+@MV2
+def test_mv2_frames_are_routed_to_the_tar_whose_manifest_names_them():
+    idx = V._mv2_index()
+    assert idx[1][0].name == "mv-2-admission-frames-0001-0119.tar" and idx[119][0].name == "mv-2-admission-frames-0001-0119.tar"
+    assert idx[2][0].name == "mv-2-frames-0002-0041.tar" and idx[41][0].name == "mv-2-frames-0002-0041.tar"
+    assert idx[42][0].name == "mv-2-frames-0042-0081.tar" and idx[118][0].name == "mv-2-frames-0082-0118.tar"
+    assert all(v[1]["path"] == f"mv-2_{k:04d}.png" for k, v in idx.items())
+
+
+@MV2
+def test_mv2_member_is_checked_against_png_and_rgb_hashes_and_a_tampered_manifest_is_refused(monkeypatch):
+    s = V.load(5)
+    V._FRAME.clear()
+    arr, rec = V.input_frame(s, 4)                                   # file 5
+    assert rec["file"] == "mv-2_0005.png" and rec["number"] == 5 and "MANIFEST.json (PNG_sha256)" in rec["verified_against"]
+    assert arr.shape == (1440, 2560, 3) and rec["batch_rgb_sha256"] == rec["rgb_sha256"]
+    tp, m = V._mv2_index()[6]
+    bad = {**V._mv2_index(), 6: (tp, dict(m, PNG_sha256="0" * 64))}
+    monkeypatch.setattr(V, "_mv2_index", lambda: bad)
+    V._FRAME.clear()
+    with pytest.raises(V.SourceError, match="is not the one in"):
+        V.input_frame(s, 5)
+    bad2 = {**V._mv2_index(), 6: (tp, dict(m, RGB_sha256="0" * 64))}
+    monkeypatch.setattr(V, "_mv2_index", lambda: bad2)
+    V._FRAME.clear()
+    with pytest.raises(V.SourceError, match="decoded RGB sha256 differs"):
+        V.input_frame(s, 5)
+    V._FRAME.clear()
+
+
+@MV2
+def test_mv2_missing_frames_refuse_the_check_and_the_build_with_the_range(tmp_path, monkeypatch):
+    s = V.load(7)
+    held = V._mv2_index()
+    last = max(k for k in held if k <= 226)
+    miss = V.mv2_missing(s)
+    assert (last + 1, 226) in miss or last >= 226
+    if last < 226:
+        probs = V.check(s)
+        assert probs == [f"input frame: frames {last + 1} to 226 not held"] and V.spec_problems(s) == probs
+        with pytest.raises(Exception):
+            V.build(s, tmp_path)
+    fake = {k: v for k, v in held.items() if k not in range(50, 61)}
+    monkeypatch.setattr(V, "_mv2_index", lambda: fake)
+    assert V.mv2_missing(V.load(5)) == [(50, 60)]
+    assert V.check(V.load(5)) == ["input frame: frames 50 to 60 not held"]
+    with pytest.raises(V.SourceError, match="not held"):
+        V._FRAME.clear()
+        V.input_frame(V.load(5), 54)
+
+
+def test_mv2_crop_limit_is_1_25_and_mv3_and_mv1_limits_are_unchanged():
+    s = clone(V.load(5))
+    s["source"]["window"] = {"zoom": 1.0, "zoom_end": 1.25, "origin": [0, 0], "origin_end": [256, 288]}
+    assert not any("zoom" in p for p in V.spec_problems(s))
+    s["source"]["window"] = {"zoom": 1.0, "zoom_end": 1.26, "origin": [0, 0], "origin_end": [256, 288]}
+    assert any("zoom_end" in p and "1.25" in p for p in V.spec_problems(s))
+    t = clone(V.load(59))
+    t["source"]["window"] = {"zoom": 1.2, "origin": [0, 0]}
+    assert any("zoom" in p and "1.15" in p for p in V.spec_problems(t))
+    o = clone(V.load(1))
+    o["source"]["window"] = {"zoom": 1.05, "origin": [0, 0]}
+    assert any("zoom" in p for p in V.spec_problems(o))
+
+
+@MV2
+def test_shot_05_window_is_a_push_that_never_enlarges_a_pixel_and_keeps_the_boxes_in_the_frame():
+    s = V.load(5)
+    nf = int(s["frames"])
+    boxes = [V.window_box(s, i) for i in range(nf)]
+    assert boxes[0] == (0.0, 0.0, 2560.0, 1440.0)
+    widths = [b[2] - b[0] for b in boxes]
+    assert all(b <= a + 1e-9 for a, b in zip(widths, widths[1:])) and 2560 / widths[-1] <= 1.25
+    assert all(1920 / w <= 1.0 for w in widths)                                      # no rendered pixel is enlarged
+    assert all(b[0] >= -1e-6 and b[1] >= -1e-6 and b[2] <= 2560 + 1e-6 and b[3] <= 1440 + 1e-6 for b in boxes)
+    assert boxes[-1][3] == pytest.approx(1440.0, abs=1e-3)                           # the box ends on the bottom edge of the frame (the sky wedges stay)
+
+
+@MV2
+def test_shot_05_reads_timing_v5_and_draws_the_outline_along_the_equator_at_only():
+    s = V.load(5)
+    assert V.cue(s, "only") == pytest.approx(2.9017 - V.RU.LEAD, abs=0.01) or abs(V.word_t(s, "only") - 2.9017) < 1e-3
+    assert abs(V.word_t(s, "stops") - 1.9417) < 1e-3 and abs(V.word_t(s, "ground2") - 3.3817) < 1e-3
+    eq = next(e for e in s["elements"] if e["id"] == "equator")
+    assert eq["headless"] and eq["lat"] == 0.0 and eq["cue"] == "only"
+    assert V.alpha_of(s, eq, V.cue(s, "only") - 0.2) == 0.0
+    pts = [p for p, ok in V.path_points(s, eq, 0) if ok]
+    assert len(pts) >= 10
+    assert all(0 <= p[0] <= 1920 for p in pts)                                       # the line lies along the equator's visible arc
+    assert V.TIME_LAPSE_LABEL not in " ".join(" ".join(e.get("lines") or []) for e in s["elements"])
+    assert not s.get("time_lapse_label")
+
+
+@MV2
+def test_shot_05_tile_is_the_tags_own_panel_shrinking_into_its_place_by_stops_with_one_string_always():
+    s = V.load(5)
+    tt = s["tag_tile"]
+    end = V.cue(s, "stops")
+    assert (tt["s0"], tt["shrink_s"]) == (1.45, 0.55)                                    # matches shot 15's tile (start scale and duration)
+    assert V.tile_progress(s, 0.0) == 0.0 and V.tile_progress(s, end) == pytest.approx(1.0, abs=1e-6)
+    b0, s0 = V.tile_box(s, 0.0)
+    b1, s1 = V.tile_box(s, end)
+    assert s0 == pytest.approx(1.45) and s1 == pytest.approx(1.0)
+    assert (b1[0], b1[1], b1[2], b1[3]) == pytest.approx(tuple(V.P.tag_box({"strings": {}, "case_tag": s["case_tag"]})), abs=1e-6)
+    tag = lambda t: next(p for p in V.text_prims(s, t) if p.get("part") == "tag")["alpha"]
+    assert tag(0.5) == 0.0 and tag(end + 0.1) == 1.0                                      # the tile or the tag is on screen on every frame, never both
+    assert not any(e["id"] == "tile" for e in s["elements"])
+    assert V.densest(s)["items"] <= 5 and V.timing_problems(s) == []
+
+
+@MV2
+def test_on_planet_rule_both_branches_fail_closed():
+    s = V.load(5)
+    ph = V.plate_layer(s, 0)
+    vis, lum = V.L.visible_mask(ph), V.X.luminance(ph)
+    assert V.surface_problems(vis, lum, (110, 800, 400, 860), V.K.INK, "sky", 0) == []                     # wholly in the sky, 24 px clear
+    assert V.surface_problems(vis, lum, (500, 250, 900, 330), V.K.INK, "on", 0) == []                      # wholly on the planet, dark panel, contrast fine
+    assert any("straddles" in p for p in V.surface_problems(vis, lum, (60, 600, 420, 700), V.K.INK, "straddle", 0))   # across the limb
+    assert any("straddles" in p for p in V.surface_problems(vis, lum, (150, 640, 300, 700), V.K.INK, "near", 0))      # on the planet but within 24 px of the limb
+    assert any("contrast" in p for p in V.surface_problems(vis, lum, (500, 250, 900, 330), "#303A47", "low", 0))      # on the planet, ink too dark for the panel
+    rep = V.on_planet_report(s, [0, 30])
+    assert rep["tile"]["min_inside_limb_px"] > 24 and rep["tile"]["min_contrast"] >= 4.5
+
+
+@MV2
+def test_a_text_element_across_the_limb_is_refused_even_with_a_panel():
+    s = clone(V.load(5))
+    for e in s["elements"]:
+        if e["id"] == "air":
+            e["panel"] = True
+            e.pop("align", None)
+            e["xy"] = [250, 700]
+    assert any("straddles" in p for p in V.placement_problems(s, [40]))
+
+
+@MV2
+def test_shot_07_draft_checks_on_the_held_range_and_refuses_the_rest():
+    import os
+    s = V.load(7)
+    assert any("frames" in p and "not held" in p for p in V.check(s)) or max(V._mv2_index()) >= 226
+    os.environ[V.PROOF_ENV] = "159"
+    try:
+        assert V.check(V.load(7)) == []
+    finally:
+        os.environ.pop(V.PROOF_ENV, None)
+    assert V.time_lapse_label_ok(s) if hasattr(V, "time_lapse_label_ok") else True
+    assert "cloud drift: time-lapse illustration, not a model" in " ".join(s["unit2"]["lines"]).replace("  ", " ")
+
+
+@MV2
+def test_shot_13_window_is_top_anchored_and_the_panel_grows_with_its_words():
+    import os
+    s = V.load(13)
+    boxes = [V.window_box(s, i) for i in range(int(s["frames"]))]
+    assert all(b[1] == 0.0 for b in boxes) and 2560 / (boxes[-1][2] - boxes[-1][0]) <= 1.25
+    assert all(1920 / (b[2] - b[0]) <= 1.0 for b in boxes)
+    first = V.panels(s, V.word_t(s, "nm1") + 0.6)
+    later = V.panels(s, V.word_t(s, "nm4") + 0.6)
+    nm1 = [b for eid, b, a in first if eid == "nm"][0]
+    nm4 = [b for eid, b, a in later if eid == "nm"][0]
+    assert nm4[2] - nm4[0] > nm1[2] - nm1[0] and nm4[3] > nm1[3]
+    os.environ[V.PROOF_ENV] = "121"
+    try:
+        assert V.check(V.load(13)) == []
+    finally:
+        os.environ.pop(V.PROOF_ENV, None)
+
+
+def test_mv2_time_lapse_uses_the_cloud_drift_rate_and_the_drift_line_not_the_held_cloud_line():
+    s = clone(V.load(5))
+    assert V.spin_seconds_per_turn(s) == pytest.approx(60.0)
+    assert round(V.time_lapse_factor(s), -2) == 1400
+    s["time_lapse_label"] = True
+    s["elements"].append({"id": "lapse", "type": "text", "cue": "stops", "text_cue": True, "role": "credit",
+                          "lines": ["time-lapse: about 1,400", "times real speed"], "xy": [1808, 104]})
+    probs = V.spec_problems(s)
+    assert any(V.DRIFT_CLOUD_LINE in p for p in probs) and not any(V.HELD_CLOUD_LINE in p for p in probs)

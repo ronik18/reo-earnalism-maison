@@ -153,6 +153,10 @@
   python3 -m eav.cli modal-request <job_id> --root <dir> --abandon --reason "<why>"
                          (a `running` request whose run never reached Modal (no modal_contacted_at): refused,
                           its pending row released and the CU reservation restored)
+  python3 -m eav.cli section-s-void <job_id> --root <dir> [--outcome <file under the root>]
+                         (the one-time section S exception only: records the void after six confirmed no-GPU Colab
+                          attempts (the allocation client's events and outcome file, the pinned ledger's open tagged
+                          reservation); refuses, changing nothing, otherwise; builds, starts and settles nothing)
   python3 -m eav.cli modal-fetch <job_id> --root <dir> [--into <dir>]
                          (a finished request: download its job folder from private R2, sha256-verified; never imports)
   python3 -m eav.cli modal-settle <job_id> --root <dir> --usd <billed> [--run <run_id>]
@@ -6175,6 +6179,182 @@ def _section_s_mark_started(root, job_id):
                    "Hold for the owner: never start section S without its register mark")
 
 
+_VOID_CONFIRMATION = "POST_REQUEST_ASSIGNMENT_LIST_EMPTY"
+_VOID_FLAGS = ("gpu_allocated", "model_loaded", "generation_started", "attempt_marker_possible")
+_VOID_ATTEMPT_GAP_S, _VOID_LISTING_DELAY_S, _VOID_CLOSE_DELAY_S = 210, 30, 60
+
+
+def _void_refuse(why):
+    return Stop(f"section S void refused: {why}. Nothing was recorded, settled or started.",
+                "Hold for the owner: the one run is not released without the six confirmed no-GPU attempts")
+
+
+def _void_time(value, what):
+    from datetime import datetime, timedelta
+    try:
+        at = datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        raise _void_refuse(f"{what} has no readable time") from None
+    if at.utcoffset() != timedelta(0):
+        raise _void_refuse(f"{what} is not a UTC time")
+    return at
+
+
+def _client_sha256() -> str:
+    """The sha256 of the allocation client integrated in this tree, read at run time."""
+    import hashlib
+    path = Path(__file__).resolve().parent.parent / "scripts" / "colab_cli_job.py"
+    try:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    except OSError as e:
+        raise _void_refuse(f"the allocation client {path.name} cannot be read ({e})") from None
+
+
+def _void_events(rec, job_id, result):
+    return [e.get("detail") or {} for e in rec.data.get("events", [])
+            if e.get("stage") == "job" and e.get("result") == result and (e.get("detail") or {}).get("job_id") == job_id]
+
+
+def _section_s_void_proof(rec, job_id, outcome_rel):
+    """Everything the void needs that colab_jobs._section_s_void_evidence does not check: the client's start, six
+    allocation attempts and the closing listing, read from the Record's events, and the outcome file's agreement with
+    them. Read only. Returns (dispatcher, evidence ref). The register state, the ledger entry, the dispatch mark, the
+    outcome file's own fields, the folder and the closed/imported/runtime evidence stay with the register's own check."""
+    from datetime import timedelta
+    from eav import colab_jobs as jobs
+    import hashlib
+    import re
+    authority = jobs._SECTION_S_AUTHORITY
+    if _void_events(rec, job_id, "section_s_void"):
+        raise _void_refuse("this job is already voided")
+    starts = _void_events(rec, job_id, "section_s_colab_start")
+    if len(starts) != 1:
+        raise _void_refuse(f"the job needs exactly one section_s_colab_start event, found {len(starts)}")
+    start = starts[0]
+    if start.get("route") != "colab" or start.get("allocation_only") is not True:
+        raise _void_refuse("the start event is not an allocation-only Colab start")
+    if start.get("client_sha256") != _client_sha256():
+        raise _void_refuse("the start event names an allocation client that is not the one integrated in this tree "
+                           "(client_sha256 differs)")
+    start_id = start.get("start_id")
+    if not isinstance(start_id, str) or not start_id:
+        raise _void_refuse("the start event has no start_id")
+    dispatches = _void_events(rec, job_id, "section_s_dispatch")
+    if len(dispatches) != 1:
+        raise _void_refuse("the job needs exactly one section_s_dispatch mark")
+    dispatcher = dispatches[0].get("dispatcher")
+    identity = {k: start.get(k) for k in ("job_id", "authority_sha256", "input_zip_sha256", "dispatcher", "route",
+                                           "allocation_only", "client_sha256", "start_id")}
+    if identity["authority_sha256"] != authority or not isinstance(dispatcher, str) or not dispatcher.strip():
+        raise _void_refuse("the start event's authority or dispatcher is missing or not this authority's")
+    if any(dispatches[0].get(k) != identity[k] for k in ("job_id", "authority_sha256", "input_zip_sha256",
+                                                          "dispatcher", "route", "allocation_only")):
+        raise _void_refuse("the dispatch mark and the start event disagree on the job, authority, input hash or "
+                           "dispatcher")
+    started = _void_time(start.get("started_at"), "the start event")
+    # every allocation event of the job belongs to this one start, with the same identity
+    raw = [e.get("detail") or {} for e in rec.data.get("events", []) if e.get("stage") == "job"
+           and e.get("result") in ("section_s_allocation_attempt", "section_s_allocation_close")
+           and (e.get("detail") or {}).get("job_id") == job_id]
+    for detail in raw:
+        if any(detail.get(k) != v for k, v in identity.items()):
+            raise _void_refuse("an allocation event does not carry the start event's identity "
+                               "(job, authority, input hash, dispatcher, client or start_id)")
+    attempts = _void_events(rec, job_id, "section_s_allocation_attempt")
+    closes = _void_events(rec, job_id, "section_s_allocation_close")
+    for a in attempts:
+        if a.get("outcome") in ("UNKNOWN", "GPU_ALLOCATED") or a.get("gpu_allocated") is True:
+            raise _void_refuse(f"attempt {a.get('attempt')} is {a.get('outcome')}: a runtime may exist and the job "
+                               "stays on Colab")
+    if len(attempts) != 6:
+        raise _void_refuse(f"six allocation attempts are required, found {len(attempts)}")
+    previous_at, times = None, []
+    for number, a in enumerate(attempts, 1):
+        if a.get("attempt") != number or type(a.get("attempt")) is not int:
+            raise _void_refuse(f"the attempts are not recorded in order 1 to 6 (position {number} holds "
+                               f"{a.get('attempt')!r})")
+        if (a.get("outcome") != "NO_GPU_CONFIRMED" or a.get("evidence_status") != "CONFIRMED"
+                or any(a.get(k) is not False for k in _VOID_FLAGS)):
+            raise _void_refuse(f"attempt {number} is not a confirmed no-GPU, no-model outcome")
+        if a.get("confirmation") != _VOID_CONFIRMATION:
+            raise _void_refuse(f"attempt {number} has the confirmation method {a.get('confirmation')!r}, not "
+                               f"{_VOID_CONFIRMATION}")
+        if not isinstance(a.get("evidence_sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", a["evidence_sha256"]):
+            raise _void_refuse(f"attempt {number} has no listing evidence hash")
+        began, at = _void_time(a.get("started_at"), f"attempt {number}"), _void_time(a.get("at"), f"attempt {number}")
+        if began < started:
+            raise _void_refuse(f"attempt {number} began before the start event")
+        if at - began < timedelta(seconds=_VOID_LISTING_DELAY_S):
+            raise _void_refuse(f"attempt {number}'s listing was taken less than {_VOID_LISTING_DELAY_S} s after its "
+                               "request began (it must be at least 30 s after the request ended)")
+        if previous_at is not None and began - previous_at < timedelta(seconds=_VOID_ATTEMPT_GAP_S):
+            raise _void_refuse(f"attempt {number} began {(began - previous_at).total_seconds():g} s after attempt "
+                               f"{number - 1}'s confirmation; at least {_VOID_ATTEMPT_GAP_S} s are required")
+        previous_at = at
+        times.append((a["at"], a["evidence_sha256"]))
+    if len(closes) != 1:
+        raise _void_refuse("the job needs exactly one section_s_allocation_close event"
+                           + (" (missing)" if not closes else f" (found {len(closes)})"))
+    close = closes[0]
+    if close.get("assignments_empty") is not True or close.get("confirmation") != _VOID_CONFIRMATION \
+            or not isinstance(close.get("evidence_sha256"), str) \
+            or not re.fullmatch(r"[0-9a-f]{64}", close["evidence_sha256"]):
+        raise _void_refuse("the closing listing does not confirm an empty account-wide assignment list")
+    if _void_time(close.get("at"), "the closing listing") - previous_at < timedelta(seconds=_VOID_CLOSE_DELAY_S):
+        raise _void_refuse(f"the closing listing was taken less than {_VOID_CLOSE_DELAY_S} s after the sixth "
+                           "confirmation")
+    # the outcome file agrees with the events (it carries no start_id or evidence hashes; the events bind those)
+    try:
+        path = jobs._section_s_root_file(rec, outcome_rel)
+        data = path.read_bytes()
+        body = json.loads(data)
+    except (ValueError, OSError) as e:
+        raise _void_refuse(f"the outcome file {outcome_rel} cannot be read ({e})") from None
+    if (not isinstance(body, dict) or body.get("job_id") != job_id or body.get("authority_sha256") != authority
+            or body.get("input_zip_sha256") != identity["input_zip_sha256"] or body.get("dispatcher") != dispatcher):
+        raise _void_refuse("the outcome file names another job, authority, input hash or dispatcher than the events")
+    rows = body.get("attempts")
+    if not isinstance(rows, list) or len(rows) != 6 or any(
+            not isinstance(r, dict) or r.get("attempt") != n or r.get("at") is None
+            or _void_time(r["at"], f"outcome attempt {n}") != _void_time(times[n - 1][0], f"attempt {n}")
+            for n, r in enumerate(rows, 1)):
+        raise _void_refuse("the outcome file's six attempts differ from the recorded allocation events (numbers or times)")
+    return dispatcher, {"path": outcome_rel, "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def cmd_section_s_void(args):
+    """Record the one section S void: six confirmed no-GPU Colab attempts, so the RunPod fallback may be built.
+    Read-only checks first (cli.py: the client's events and the outcome file; colab_jobs: the register state, the
+    open authority-tagged reservation in the pinned ledger, the dispatch mark, the outcome file's fields, the folder and
+    the closed/imported/runtime evidence), then one colab_jobs.record_section_s_void with the pinned ledger. It builds,
+    starts, releases and settles nothing."""
+    from eav import colab_jobs as jobs
+    rec = _record(args.root)
+    ledger = _ledger(rec, args)   # the pinned ledger only: a different --ledger or EAV_LEDGER is refused here
+    job_id = args.job_id
+    rel = args.outcome or f"jobs/{job_id}/section-s-allocation-outcome.json"
+    try:
+        _, run = jobs._section_s_registered_job(rec, job_id)
+    except ValueError as e:
+        raise _void_refuse(f"the run register cannot be read ({e})") from None
+    if run is None:
+        raise _void_refuse(f"{job_id} is not a registered section S job")
+    if run["state"] != "built" or run["route"] != "colab":
+        raise _void_refuse(f"the run is in state {run['state']} on route {run['route']}; only the single built Colab "
+                           "run can be voided (a spent, closed, returned or already voided run never)")
+    dispatcher, evidence = _section_s_void_proof(rec, job_id, rel)
+    try:
+        jobs.section_s_reservation(rec, ledger, job_id)
+        jobs.record_section_s_void(rec, job_id, dispatcher, evidence, ledger=ledger)
+    except ValueError as e:
+        raise _void_refuse(str(e)) from None
+    print(f"Section S void recorded for {job_id}: six confirmed no-GPU attempts and an empty closing listing "
+          f"({evidence['path']}, sha256 {evidence['sha256'][:12]}). The Colab run is void; the RunPod replacement "
+          "may now be built. Nothing was started, settled or released.")
+    print(f"Next: build the RunPod replacement (route runpod); commit {rec.path.name} with "
+          f"{jobs._section_s_authority_file(rec).name}")
+
+
 _SECTION_S_RECEIPT_NAMES = ("section-s-attempt.json", "model-pin-receipt.json")
 
 
@@ -11277,6 +11457,10 @@ def cmd_status(args):
                          else "incomplete")
                 print(f"  group {g['job_id']} {g['kind']} {g['target']}: {done} of {g['of']} chunks "
                       f"imported ({state})")
+        if _section_s_ids(rec.data):   # read-only: the register's own status (never repairs or dispatches)
+            ss = colab_jobs.section_s_status(rec, ledger=ledger)
+            if ss["state"] != "unused":
+                print(f"  {ss['message']}")
         _status_redos(rec)
         _status_quality(rec)
         _status_cast(rec)
@@ -14318,7 +14502,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "init-original": lambda a: _grow
             "retouch": cmd_retouch, "retouch-undo": cmd_retouch_undo,
             "supersede": cmd_supersede, "close": cmd_close, "retire": cmd_retire,
             "modal-run": cmd_modal_run, "modal-settle": cmd_modal_settle,
-            "modal-request": cmd_modal_request, "r2-upload": cmd_r2_upload,
+            "modal-request": cmd_modal_request, "section-s-void": cmd_section_s_void, "r2-upload": cmd_r2_upload,
             "modal-fetch": cmd_modal_fetch, "r2-probe": cmd_r2_probe, "modal-replay": cmd_modal_replay,
             "modal-inputs": cmd_modal_inputs,
             "media-push": lambda a: _growth("mediastore", "cmd_media_push", a),
@@ -14631,6 +14815,10 @@ def _parser():
     s.add_argument("--backend", choices=modal_requests.BACKENDS, default="modal",
                    help="the GPU host: modal (the modal-jobs workflow) or runpod (the runpod-jobs workflow; "
                         "references/runpod-route.md); same caps, ledger rows and R2 exchange")
+    s = add("section-s-void")
+    s.add_argument("job_id")
+    s.add_argument("--outcome", help="the allocation outcome file the client wrote, relative to the title root "
+                   "(default jobs/<job_id>/section-s-allocation-outcome.json)")
     s = add("r2-upload")
     s.add_argument("job_id")
     s.add_argument("--from", dest="source", required=True, help="the downloaded job folder")

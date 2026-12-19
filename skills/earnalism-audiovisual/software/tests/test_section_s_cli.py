@@ -530,10 +530,11 @@ class CloseOrderAndVoidLedgerTests(RunFixture):
                 cli._end_job(self.args(job_id=first["job_id"], reason="never ran", group=False), "supersede")
         self.assertEqual(self.states(), ["built"])
 
-    def test_the_cli_has_no_void_caller_and_the_library_void_needs_the_pinned_ledger(self):
+    def test_the_cli_has_one_void_caller_and_the_library_void_needs_the_pinned_ledger(self):
         import inspect
-        self.assertNotRegex(inspect.getsource(cli).replace("colab_jobs.record_section_s_void), then", ""),
-                            r"record_section_s_void\(")
+        source = inspect.getsource(cli)   # the one caller is `section-s-void`, after its read-only proof
+        self.assertEqual(source.count("jobs.record_section_s_void("), 1)
+        self.assertEqual(inspect.getsource(cli.cmd_section_s_void).count("record_section_s_void("), 1)
         first = self.case.build("section-s-first")
         ref = self.case.outcome(first)
         from eav.budget import Ledger
@@ -544,6 +545,315 @@ class CloseOrderAndVoidLedgerTests(RunFixture):
         self.assertEqual(self.states(), ["built"])
         jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", ref, ledger=self.ledger)
         self.assertEqual(self.states(), ["void"])
+
+
+class SectionSVoidCommandTests(RunFixture):
+    """`eav section-s-void`: honest events come from the real allocation client run with an injected clock, runner
+    and observer (no provider, no wall clock); each refusing case alters one fact and checks nothing was changed."""
+
+    def setUp(self):
+        super().setUp()
+        from tests import test_colab_cli_job as client
+        from datetime import datetime, timedelta, timezone
+        self.client, self.timedelta = client, timedelta
+        self.mod = client.load_script()
+        self.now = datetime(2026, 12, 19, tzinfo=timezone.utc)
+        self.first = self.case.build("section-s-first")
+        self.job_id = self.first["job_id"]
+
+    # ---- the honest run
+    def sleep(self, seconds):
+        self.now += self.timedelta(seconds=seconds)
+
+    def snapshot(self, count=0):
+        return {"schema": "eav.colab-assignment-list/1", "observed_at": self.now.isoformat(), "readable": True,
+                "assignment_count": count}
+
+    def allocate(self, rec=None):
+        def runner(argv, *, env_overrides):
+            self.sleep(2)
+            return {"returned_assignment": False, "evidence_sha256": None}
+        return self.mod.allocate_section_s(rec or self.rec, self.ledger, self.job_id, "fixture-dispatcher",
+                                           runner=runner, listing_observer=lambda **kw: self.snapshot(),
+                                           clock=lambda: self.now, sleep=self.sleep)
+
+    def honest(self):
+        self.result = self.allocate()
+        self.assertEqual(self.result["outcome"], "NO_GPU_CONFIRMED")
+        return self.result["outcome_file"]
+
+    def args(self, **kw):
+        return argparse.Namespace(root=self.rec.root, ledger=kw.pop("ledger", None), job_id=self.job_id,
+                                  outcome=kw.pop("outcome", None))
+
+    # ---- helpers for the refusing cases
+    def edit_record(self, fn):
+        data = json.loads(self.rec.path.read_text())
+        fn(data)
+        self.rec.path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+
+    def detail(self, name, n=0):
+        def pick(data):
+            return [e["detail"] for e in data["events"] if e["stage"] == "job" and e["result"] == name][n]
+        return pick
+
+    def change(self, name, n, **fields):
+        self.edit_record(lambda data: self.detail(name, n)(data).update(fields))
+
+    def shift(self, name, n, key, seconds):
+        def run(data):
+            d = self.detail(name, n)(data)
+            from datetime import datetime
+            d[key] = (datetime.fromisoformat(d[key]) + self.timedelta(seconds=seconds)).isoformat()
+        self.edit_record(run)
+
+    def snapshot_bytes(self):
+        authority = self.rec.root / ".section-s-authority.json"
+        return (self.rec.path.read_bytes(), self.ledger.path.read_bytes(),
+                authority.read_bytes() if authority.exists() else None)
+
+    def refused(self, pattern, plain=True, **kw):
+        before = self.snapshot_bytes()
+        with self.assertRaisesRegex(cli.Stop, pattern) as caught:
+            cli.cmd_section_s_void(self.args(**kw))
+        if plain:   # the command's own refusals all say so; the shared pinned-ledger refusal has its own wording
+            self.assertIn("Nothing was recorded", str(caught.exception))
+        self.assertEqual(self.snapshot_bytes(), before)   # record, ledger and authority file are byte-identical
+        self.assertEqual(self.states(), ["built"])
+        return caught.exception
+
+    def test_honest_events_record_the_void_once_and_change_nothing_else(self):
+        rel = self.honest()
+        ledger_before = self.ledger.path.read_bytes()
+        import contextlib
+        import io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.cmd_section_s_void(self.args())
+        self.assertEqual(self.states(), ["void"])
+        self.assertIn("Nothing was started", out.getvalue())
+        self.assertEqual(self.ledger.path.read_bytes(), ledger_before)   # nothing settled or released
+        data = Record.load(self.rec.root).data
+        voids = [e["detail"] for e in data["events"] if e["result"] == "section_s_void"]
+        self.assertEqual(len(voids), 1)
+        self.assertEqual(voids[0]["evidence"]["path"], rel)   # the outcome file's hash is recorded
+        self.assertEqual(voids[0]["evidence"]["sha256"], hashlib.sha256((self.rec.root / rel).read_bytes()).hexdigest())
+        self.assertEqual(voids[0]["dispatcher"], "fixture-dispatcher")
+        before = self.snapshot_bytes()   # a second call on the voided record refuses and changes nothing
+        with self.assertRaisesRegex(cli.Stop, "already voided"):
+            cli.cmd_section_s_void(self.args())
+        self.assertEqual(self.snapshot_bytes(), before)
+
+    # a. the client's start
+    def test_a_client_hash_differing_by_one_byte_is_refused(self):
+        self.honest()
+        sha = self.detail("section_s_colab_start", 0)(json.loads(self.rec.path.read_text()))["client_sha256"]
+        self.change("section_s_colab_start", 0, client_sha256=sha[:-1] + ("0" if sha[-1] != "0" else "1"))
+        self.refused("client_sha256 differs")
+
+    def test_the_client_hash_is_read_from_the_integrated_file_not_a_constant(self):
+        self.honest()
+        with patch.object(cli, "_client_sha256", return_value="0" * 64):
+            self.refused("client_sha256 differs")
+        self.assertEqual(cli._client_sha256(), hashlib.sha256(self.client.SCRIPT.read_bytes()).hexdigest())
+
+    def test_a_missing_or_second_start_event_and_a_non_allocation_only_start_are_refused(self):
+        self.honest()
+
+        def drop(data):
+            data["events"] = [e for e in data["events"] if e["result"] != "section_s_colab_start"]
+        original = self.rec.path.read_text()
+        self.edit_record(drop)
+        self.refused("exactly one section_s_colab_start")
+        self.rec.path.write_text(original)
+
+        def twice(data):
+            start = next(e for e in data["events"] if e["result"] == "section_s_colab_start")
+            data["events"].append(json.loads(json.dumps(start)))
+        self.edit_record(twice)
+        self.refused("exactly one section_s_colab_start")
+        self.rec.path.write_text(original)
+        self.change("section_s_colab_start", 0, allocation_only=False)
+        self.refused("not an allocation-only Colab start")
+
+    # b. the six attempts
+    def test_five_attempts_are_refused(self):
+        self.honest()
+
+        def drop_last(data):
+            rows = [e for e in data["events"] if e["result"] == "section_s_allocation_attempt"]
+            data["events"].remove(rows[-1])
+        self.edit_record(drop_last)
+        self.refused("six allocation attempts are required, found 5")
+
+    def test_an_attempt_out_of_order_is_refused(self):
+        self.honest()
+        self.change("section_s_allocation_attempt", 1, attempt=3)
+        self.change("section_s_allocation_attempt", 2, attempt=2)
+        self.refused("not recorded in order 1 to 6")
+
+    def test_a_gap_of_209_seconds_is_refused_and_210_is_the_honest_value(self):
+        self.honest()
+        attempts = self.detail("section_s_allocation_attempt", 2)(json.loads(self.rec.path.read_text()))
+        previous = self.detail("section_s_allocation_attempt", 1)(json.loads(self.rec.path.read_text()))
+        from datetime import datetime
+        self.assertEqual((datetime.fromisoformat(attempts["started_at"])
+                          - datetime.fromisoformat(previous["at"])).total_seconds(), 210)
+        self.shift("section_s_allocation_attempt", 2, "started_at", -1)
+        self.refused("209 s after attempt 2")
+
+    def test_a_listing_29_seconds_after_the_request_began_is_refused(self):
+        self.honest()
+        data = json.loads(self.rec.path.read_text())
+        a = self.detail("section_s_allocation_attempt", 3)(data)
+        from datetime import datetime
+        self.assertEqual((datetime.fromisoformat(a["at"]) - datetime.fromisoformat(a["started_at"])).total_seconds(), 32)
+        self.shift("section_s_allocation_attempt", 3, "started_at", 3)   # 29 s between request start and listing
+        self.refused("less than 30 s after its request began")
+
+    def test_an_unknown_or_gpu_attempt_anywhere_is_refused(self):
+        self.honest()
+        for n, fields, pattern in ((0, {"outcome": "UNKNOWN", "evidence_status": "UNKNOWN", "confirmation": None,
+                                       "evidence_sha256": None}, "is UNKNOWN"),
+                                  (5, {"outcome": "GPU_ALLOCATED", "gpu_allocated": True}, "is GPU_ALLOCATED")):
+            with self.subTest(attempt=n + 1):
+                original = self.rec.path.read_text()
+                self.change("section_s_allocation_attempt", n, **fields)
+                self.refused(pattern)
+                self.rec.path.write_text(original)
+
+    def test_a_flag_a_wrong_method_or_a_missing_evidence_hash_on_an_attempt_is_refused(self):
+        self.honest()
+        for fields, pattern in (({"model_loaded": True}, "not a confirmed no-GPU"),
+                                ({"attempt_marker_possible": True}, "not a confirmed no-GPU"),
+                                ({"generation_started": True}, "not a confirmed no-GPU"),
+                                ({"confirmation": "EXIT_CODE_ONE"}, "confirmation method"),
+                                ({"evidence_sha256": None}, "no listing evidence hash"),
+                                ({"evidence_sha256": "abc"}, "no listing evidence hash")):
+            with self.subTest(fields=fields):
+                original = self.rec.path.read_text()
+                self.change("section_s_allocation_attempt", 2, **fields)
+                self.refused(pattern)
+                self.rec.path.write_text(original)
+
+    # c. the closing listing
+    def test_a_closing_listing_at_59_seconds_is_refused_and_60_is_the_honest_value(self):
+        self.honest()
+        data = json.loads(self.rec.path.read_text())
+        from datetime import datetime
+        last = self.detail("section_s_allocation_attempt", 5)(data)["at"]
+        close = self.detail("section_s_allocation_close", 0)(data)["at"]
+        self.assertEqual((datetime.fromisoformat(close) - datetime.fromisoformat(last)).total_seconds(), 60)
+        self.shift("section_s_allocation_close", 0, "at", -1)
+        self.refused("less than 60 s after the sixth confirmation")
+
+    def test_a_missing_closing_event_and_a_non_empty_closing_listing_are_refused(self):
+        self.honest()
+        original = self.rec.path.read_text()
+        self.edit_record(lambda data: data.__setitem__(
+            "events", [e for e in data["events"] if e["result"] != "section_s_allocation_close"]))
+        self.refused("section_s_allocation_close event.*missing")
+        self.rec.path.write_text(original)
+        self.change("section_s_allocation_close", 0, assignments_empty=False)
+        self.refused("does not confirm an empty")
+
+    # d. the outcome file
+    def test_an_outcome_file_altered_after_the_events_is_refused(self):
+        rel = self.honest()
+        path = self.rec.root / rel
+        body = json.loads(path.read_text())
+        original = path.read_text()
+        def later(b):
+            b["attempts"][2]["at"] = "2026-12-19T00:00:01+00:00"
+        for mutate, pattern in ((later, "differ from the recorded"),
+                                (lambda b: b.update(job_id="another-job"), "another job"),
+                                (lambda b: b.update(input_zip_sha256="0" * 64), "another job, authority, input hash"),
+                                (lambda b: b.update(dispatcher="someone-else"), "another job, authority, input hash"),
+                                (lambda b: b["attempts"].pop(), "differ from the recorded")):
+            with self.subTest(pattern=pattern):
+                changed = json.loads(original)
+                mutate(changed)
+                path.write_text(json.dumps(changed))
+                self.refused(pattern)
+        path.write_text(original)
+        self.assertEqual(json.loads(path.read_text()), body)
+        self.refused("cannot be read", outcome="jobs/absent.json")   # a missing or foreign outcome file is refused too
+        self.refused("cannot be read", outcome="../escape.json")
+
+    # e. identity
+    def test_a_dispatcher_or_input_hash_that_differs_between_events_is_refused(self):
+        self.honest()
+        for name, n, fields, pattern in (
+                ("section_s_dispatch", 0, {"dispatcher": "someone-else"}, "disagree on the job"),
+                ("section_s_dispatch", 0, {"input_zip_sha256": "0" * 64}, "disagree on the job"),
+                ("section_s_allocation_attempt", 3, {"dispatcher": "someone-else"}, "does not carry the start event's identity"),
+                ("section_s_allocation_attempt", 3, {"input_zip_sha256": "0" * 64}, "does not carry the start event's identity"),
+                ("section_s_allocation_close", 0, {"start_id": "another"}, "does not carry the start event's identity"),
+                ("section_s_allocation_close", 0, {"authority_sha256": "0" * 64}, "does not carry the start event's identity")):
+            with self.subTest(name=name, fields=fields):
+                original = self.rec.path.read_text()
+                self.change(name, n, **fields)
+                self.refused(pattern)
+                self.rec.path.write_text(original)
+
+    # f. no runtime, return, close or earlier void
+    def test_runtime_evidence_a_return_a_close_or_a_void_that_exists_are_refused(self):
+        self.honest()
+        original = self.rec.path.read_text()
+        for result, detail in (("section_s_runtime_started", {"job_id": self.job_id}),
+                               ("section_s_generation_started", {"job_id": self.job_id}),
+                               ("closed", {"job_id": self.job_id, "units": 0, "ran": True, "imported": False,
+                                           "reason": "x"})):
+            with self.subTest(result=result):
+                self.rec.event("job", result, detail)
+                self.refused("cannot be voided|never void|runtime")
+                self.rec.path.write_text(original)
+                self.rec.data = json.loads(original)
+
+    def test_a_returned_run_is_refused_because_its_register_is_spent(self):
+        self.honest()
+        jobs.mark_section_s_return(self.rec, self.job_id)
+        before = self.snapshot_bytes()
+        with self.assertRaisesRegex(cli.Stop, "state spent"):
+            cli.cmd_section_s_void(self.args())
+        self.assertEqual(self.snapshot_bytes(), before)
+
+    # g. the reservation
+    def test_an_untagged_or_settled_reservation_is_refused(self):
+        self.honest()
+        original = self.ledger.path.read_text()
+        ledger = json.loads(original)
+        entries = ledger["entries"] if isinstance(ledger, dict) and "entries" in ledger else ledger
+        entries[0].pop("authority")
+        self.ledger.path.write_text(json.dumps(ledger, indent=2, sort_keys=True))
+        self.refused("untagged|authority|reservation")
+        self.ledger.path.write_text(original)
+        self.ledger.settle(self.job_id, 0.0)   # settled is not open
+        self.refused("open authority-tagged reservation")
+
+    def test_a_ledger_offered_by_the_caller_is_refused_and_the_pinned_one_is_used(self):
+        self.honest()
+        other = self.root / "another-ledger.json"
+        other.write_text("[]")
+        self.refused("differs from the ledger pinned", plain=False, ledger=str(other))
+        with patch.dict("os.environ", {"EAV_LEDGER": str(other)}):
+            self.refused("differs from the ledger pinned", plain=False)
+        cli.cmd_section_s_void(self.args(ledger=str(self.ledger.path)))   # the pinned path itself is the same ledger
+        self.assertEqual(self.states(), ["void"])
+
+    def test_the_command_is_wired_and_the_status_shows_the_register_read_only(self):
+        self.assertIs(cli.COMMANDS["section-s-void"], cli.cmd_section_s_void)
+        parsed = cli._parser().parse_args(["section-s-void", self.job_id, "--root", str(self.root)])
+        self.assertEqual((parsed.job_id, parsed.outcome), (self.job_id, None))
+        import contextlib
+        import io
+        self.edit_record(lambda data: data["source"].update(revision_id="r1", language="en"))
+        before = self.snapshot_bytes()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.cmd_status(argparse.Namespace(root=self.rec.root, ledger=None, rates=None))
+        self.assertIn("Section S: built", out.getvalue())
+        self.assertEqual(self.snapshot_bytes(), before)
 
 
 class AdoptTests(unittest.TestCase):
