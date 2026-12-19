@@ -702,14 +702,65 @@ class SectionSVoidCommandTests(RunFixture):
         self.shift("section_s_allocation_attempt", 2, "started_at", -1)
         self.refused("209 s after attempt 2")
 
-    def test_a_listing_29_seconds_after_the_request_began_is_refused(self):
+    def attempt_event(self, n):
+        return self.detail("section_s_allocation_attempt", n)(json.loads(self.rec.path.read_text()))
+
+    def iso_shift(self, value, seconds):
+        from datetime import datetime
+        return (datetime.fromisoformat(value) + self.timedelta(seconds=seconds)).isoformat()
+
+    def test_a_listing_29_seconds_after_the_request_ended_is_refused(self):
         self.honest()
-        data = json.loads(self.rec.path.read_text())
-        a = self.detail("section_s_allocation_attempt", 3)(data)
+        a = self.attempt_event(3)
         from datetime import datetime
         self.assertEqual((datetime.fromisoformat(a["at"]) - datetime.fromisoformat(a["started_at"])).total_seconds(), 32)
-        self.shift("section_s_allocation_attempt", 3, "started_at", 3)   # 29 s between request start and listing
-        self.refused("less than 30 s after its request began")
+        self.assertEqual((datetime.fromisoformat(a["at"]) - datetime.fromisoformat(a["request_ended_at"])).total_seconds(), 30)
+        # 31 s after the request began, but only 29 s after it ended
+        self.change("section_s_allocation_attempt", 3, started_at=self.iso_shift(a["started_at"], 1),
+                    request_ended_at=self.iso_shift(a["at"], -29))
+        self.refused("less than 30 s after its request ended")
+
+    def test_a_request_of_95_seconds_with_a_listing_30_seconds_after_its_end_is_accepted(self):
+        rel = self.honest()
+        last = self.attempt_event(5)
+        close = self.detail("section_s_allocation_close", 0)(json.loads(self.rec.path.read_text()))
+        from datetime import datetime
+        began = datetime.fromisoformat(last["started_at"])
+        late = (began + self.timedelta(seconds=125)).isoformat()   # request 95 s, listing 30 s after its end
+        ended = (began + self.timedelta(seconds=95)).isoformat()
+        closed = self.iso_shift(close["at"], 125 - 32)
+        self.change("section_s_allocation_attempt", 5, request_ended_at=ended, at=late)
+        self.change("section_s_allocation_close", 0, at=closed)
+        path = self.rec.root / rel
+        body = json.loads(path.read_text())
+        body["attempts"][5].update(request_ended_at=ended, at=late)
+        body["closing_observation"]["at"] = closed
+        path.write_text(json.dumps(body, indent=2) + "\n")
+        cli.cmd_section_s_void(self.args())
+        self.assertEqual(self.states(), ["void"])
+
+    def test_a_missing_or_unreadable_request_end_is_refused(self):
+        self.honest()
+        for value in (None, "not-a-time", "2026-12-19T00:00:00"):
+            with self.subTest(value=value):
+                original = self.rec.path.read_text()
+                self.change("section_s_allocation_attempt", 2, request_ended_at=value)
+                self.refused("request end has no readable time|not a UTC time")
+                self.rec.path.write_text(original)
+        original = self.rec.path.read_text()
+        self.edit_record(lambda data: self.detail("section_s_allocation_attempt", 2)(data).pop("request_ended_at"))
+        self.refused("request end has no readable time")
+        self.rec.path.write_text(original)
+
+    def test_a_request_end_before_the_start_or_after_the_listing_is_refused(self):
+        self.honest()
+        a = self.attempt_event(2)
+        for value in (self.iso_shift(a["started_at"], -1), self.iso_shift(a["at"], 1)):
+            with self.subTest(value=value):
+                original = self.rec.path.read_text()
+                self.change("section_s_allocation_attempt", 2, request_ended_at=value)
+                self.refused("not ordered started_at <= request_ended_at <= at")
+                self.rec.path.write_text(original)
 
     def test_an_unknown_or_gpu_attempt_anywhere_is_refused(self):
         self.honest()
@@ -765,11 +816,11 @@ class SectionSVoidCommandTests(RunFixture):
         original = path.read_text()
         def later(b):
             b["attempts"][2]["at"] = "2026-12-19T00:00:01+00:00"
-        for mutate, pattern in ((later, "differ from the recorded"),
+        for mutate, pattern in ((later, "attempt 3 at differs"),
                                 (lambda b: b.update(job_id="another-job"), "another job"),
                                 (lambda b: b.update(input_zip_sha256="0" * 64), "another job, authority, input hash"),
                                 (lambda b: b.update(dispatcher="someone-else"), "another job, authority, input hash"),
-                                (lambda b: b["attempts"].pop(), "differ from the recorded")):
+                                (lambda b: b["attempts"].pop(), "differ from the recorded allocation events")):
             with self.subTest(pattern=pattern):
                 changed = json.loads(original)
                 mutate(changed)
@@ -779,6 +830,40 @@ class SectionSVoidCommandTests(RunFixture):
         self.assertEqual(json.loads(path.read_text()), body)
         self.refused("cannot be read", outcome="jobs/absent.json")   # a missing or foreign outcome file is refused too
         self.refused("cannot be read", outcome="../escape.json")
+
+    def test_an_outcome_file_that_disagrees_on_binding_closing_or_attempt_fields_is_refused(self):
+        rel = self.honest()
+        path = self.rec.root / rel
+        original = path.read_text()
+        flip = lambda h: h[:-1] + ("0" if h[-1] != "0" else "1")
+        cases = (
+            ("start_id", lambda b: b.update(start_id="another"), "start_id differs"),
+            ("client", lambda b: b.update(client_sha256=flip(b["client_sha256"])), "client_sha256 differs"),
+            ("closing missing", lambda b: b.pop("closing_observation"), "no closing_observation"),
+            ("closing not dict", lambda b: b.update(closing_observation="x"), "no closing_observation"),
+            ("closing time", lambda b: b["closing_observation"].update(
+                at=self.iso_shift(b["closing_observation"]["at"], 1)), "closing observation time differs"),
+            ("closing hash", lambda b: b["closing_observation"].update(
+                evidence_sha256=flip(b["closing_observation"]["evidence_sha256"])), "closing observation evidence_sha256"),
+            ("attempt hash", lambda b: b["attempts"][3].update(
+                evidence_sha256=flip(b["attempts"][3]["evidence_sha256"])), "attempt 4 evidence_sha256 differs"),
+            ("attempt request end", lambda b: b["attempts"][1].update(
+                request_ended_at=self.iso_shift(b["attempts"][1]["request_ended_at"], -1)),
+             "attempt 2 request_ended_at differs"),
+            ("attempt request end missing", lambda b: b["attempts"][1].pop("request_ended_at"),
+             "outcome attempt 2 has no readable time"),
+            ("attempt start", lambda b: b["attempts"][4].update(
+                started_at=self.iso_shift(b["attempts"][4]["started_at"], -1)), "attempt 5 started_at differs"),
+            ("attempt listing", lambda b: b["attempts"][5].update(
+                at=self.iso_shift(b["attempts"][5]["at"], 1)), "attempt 6 at differs"),
+        )
+        for name, mutate, pattern in cases:
+            with self.subTest(name):
+                changed = json.loads(original)
+                mutate(changed)
+                path.write_text(json.dumps(changed))
+                self.refused(pattern)
+        path.write_text(original)
 
     # e. identity
     def test_a_dispatcher_or_input_hash_that_differs_between_events_is_refused(self):

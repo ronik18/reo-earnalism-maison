@@ -6217,8 +6217,11 @@ def _void_events(rec, job_id, result):
 
 def _section_s_void_proof(rec, job_id, outcome_rel):
     """Everything the void needs that colab_jobs._section_s_void_evidence does not check: the client's start, six
-    allocation attempts and the closing listing, read from the Record's events, and the outcome file's agreement with
-    them. Read only. Returns (dispatcher, evidence ref). The register state, the ledger entry, the dispatch mark, the
+    allocation attempts and the closing listing, read from the Record's events (each attempt: started_at <=
+    request_ended_at <= at, the listing at least 30 s after the request ended, 210 s between one confirmation and the
+    next request, the closing listing 60 s after the sixth), and the outcome file's agreement with them (start_id,
+    client_sha256, closing_observation time and hash, and per attempt the three times and the evidence hash). Read
+    only. Returns (dispatcher, evidence ref). The register state, the ledger entry, the dispatch mark, the
     outcome file's own fields, the folder and the closed/imported/runtime evidence stay with the register's own check."""
     from datetime import timedelta
     from eav import colab_jobs as jobs
@@ -6281,17 +6284,21 @@ def _section_s_void_proof(rec, job_id, outcome_rel):
                                f"{_VOID_CONFIRMATION}")
         if not isinstance(a.get("evidence_sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", a["evidence_sha256"]):
             raise _void_refuse(f"attempt {number} has no listing evidence hash")
-        began, at = _void_time(a.get("started_at"), f"attempt {number}"), _void_time(a.get("at"), f"attempt {number}")
+        began = _void_time(a.get("started_at"), f"attempt {number}")
+        ended = _void_time(a.get("request_ended_at"), f"attempt {number}'s request end")
+        at = _void_time(a.get("at"), f"attempt {number}")
         if began < started:
             raise _void_refuse(f"attempt {number} began before the start event")
-        if at - began < timedelta(seconds=_VOID_LISTING_DELAY_S):
+        if not began <= ended <= at:
+            raise _void_refuse(f"attempt {number}'s times are not ordered started_at <= request_ended_at <= at")
+        if at - ended < timedelta(seconds=_VOID_LISTING_DELAY_S):
             raise _void_refuse(f"attempt {number}'s listing was taken less than {_VOID_LISTING_DELAY_S} s after its "
-                               "request began (it must be at least 30 s after the request ended)")
+                               "request ended")
         if previous_at is not None and began - previous_at < timedelta(seconds=_VOID_ATTEMPT_GAP_S):
             raise _void_refuse(f"attempt {number} began {(began - previous_at).total_seconds():g} s after attempt "
                                f"{number - 1}'s confirmation; at least {_VOID_ATTEMPT_GAP_S} s are required")
         previous_at = at
-        times.append((a["at"], a["evidence_sha256"]))
+        times.append((began, ended, at))
     if len(closes) != 1:
         raise _void_refuse("the job needs exactly one section_s_allocation_close event"
                            + (" (missing)" if not closes else f" (found {len(closes)})"))
@@ -6300,10 +6307,12 @@ def _section_s_void_proof(rec, job_id, outcome_rel):
             or not isinstance(close.get("evidence_sha256"), str) \
             or not re.fullmatch(r"[0-9a-f]{64}", close["evidence_sha256"]):
         raise _void_refuse("the closing listing does not confirm an empty account-wide assignment list")
-    if _void_time(close.get("at"), "the closing listing") - previous_at < timedelta(seconds=_VOID_CLOSE_DELAY_S):
+    close_at = _void_time(close.get("at"), "the closing listing")
+    if close_at - previous_at < timedelta(seconds=_VOID_CLOSE_DELAY_S):
         raise _void_refuse(f"the closing listing was taken less than {_VOID_CLOSE_DELAY_S} s after the sixth "
                            "confirmation")
-    # the outcome file agrees with the events (it carries no start_id or evidence hashes; the events bind those)
+    # the outcome file agrees with the events: identity, start_id, client hash, closing observation and, per attempt,
+    # the three times and the evidence hash
     try:
         path = jobs._section_s_root_file(rec, outcome_rel)
         data = path.read_bytes()
@@ -6313,12 +6322,28 @@ def _section_s_void_proof(rec, job_id, outcome_rel):
     if (not isinstance(body, dict) or body.get("job_id") != job_id or body.get("authority_sha256") != authority
             or body.get("input_zip_sha256") != identity["input_zip_sha256"] or body.get("dispatcher") != dispatcher):
         raise _void_refuse("the outcome file names another job, authority, input hash or dispatcher than the events")
+    if body.get("start_id") != start_id:
+        raise _void_refuse("the outcome file's start_id differs from the start event's")
+    if body.get("client_sha256") != start.get("client_sha256"):
+        raise _void_refuse("the outcome file's client_sha256 differs from the start event's")
+    closing = body.get("closing_observation")
+    if not isinstance(closing, dict):
+        raise _void_refuse("the outcome file has no closing_observation")
+    if _void_time(closing.get("at"), "the outcome file's closing observation") != close_at:
+        raise _void_refuse("the outcome file's closing observation time differs from the closing event's")
+    if closing.get("evidence_sha256") != close["evidence_sha256"]:
+        raise _void_refuse("the outcome file's closing observation evidence_sha256 differs from the closing event's")
     rows = body.get("attempts")
-    if not isinstance(rows, list) or len(rows) != 6 or any(
-            not isinstance(r, dict) or r.get("attempt") != n or r.get("at") is None
-            or _void_time(r["at"], f"outcome attempt {n}") != _void_time(times[n - 1][0], f"attempt {n}")
-            for n, r in enumerate(rows, 1)):
-        raise _void_refuse("the outcome file's six attempts differ from the recorded allocation events (numbers or times)")
+    if not isinstance(rows, list) or len(rows) != 6 or any(not isinstance(r, dict) or r.get("attempt") != n
+                                                           for n, r in enumerate(rows, 1)):
+        raise _void_refuse("the outcome file's six attempts differ from the recorded allocation events (numbers)")
+    for n, (row, event) in enumerate(zip(rows, attempts), 1):
+        for key, recorded in zip(("started_at", "request_ended_at", "at"), times[n - 1]):
+            if _void_time(row.get(key), f"outcome attempt {n}") != recorded:
+                raise _void_refuse(f"the outcome file's attempt {n} {key} differs from the recorded allocation event")
+        if row.get("evidence_sha256") != event["evidence_sha256"]:
+            raise _void_refuse(f"the outcome file's attempt {n} evidence_sha256 differs from the recorded "
+                               "allocation event")
     return dispatcher, {"path": outcome_rel, "sha256": hashlib.sha256(data).hexdigest()}
 
 
