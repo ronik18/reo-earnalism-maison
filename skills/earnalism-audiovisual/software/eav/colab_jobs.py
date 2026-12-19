@@ -3451,23 +3451,70 @@ def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None):
              "job_id": prior["job_id"], "input_zip_sha256": prior["inputs_sha256"], "dispatcher": dispatcher,
              "outcome": "NO_GPU_NO_MODEL", "gpu_allocated": False, "model_loaded": False,
              "generation_started": False, "attempt_marker_possible": False}
-    if not isinstance(outcome, dict) or set(outcome) != set(fixed) | {"attempts"} or any(type(outcome.get(k)) is not type(v) or outcome[k] != v for k, v in fixed.items()):
+    if not isinstance(outcome, dict) or set(outcome) != set(fixed) | {"start_id", "client_sha256", "attempts", "closing_observation"} or any(type(outcome.get(k)) is not type(v) or outcome[k] != v for k, v in fixed.items()):
         raise ValueError("section_s void outcome is unknown or generation/model/GPU may exist")
-    attempts = outcome.get("attempts")
-    if not isinstance(attempts, list) or len(attempts) != 6:
+    def events(result):
+        return [e.get("detail") or {} for e in record.data.get("events", [])
+                if e.get("stage") == "job" and e.get("result") == result
+                and isinstance(e.get("detail"), dict) and e["detail"].get("job_id") == prior["job_id"]]
+    def utc(value):
+        try:
+            at = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            if at.utcoffset() is None or at.utcoffset().total_seconds() != 0:
+                raise ValueError()
+            return at
+        except (ValueError, TypeError, AttributeError):
+            raise ValueError("section_s allocation evidence needs UTC timestamps") from None
+    def sha(value):
+        return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+    starts = events("section_s_colab_start")
+    if len(starts) != 1:
+        raise ValueError("section_s void needs exactly one allocation start")
+    start = starts[0]
+    client_sha = hashlib.sha256((Path(__file__).resolve().parent.parent / "scripts/colab_cli_job.py").read_bytes()).hexdigest()
+    if (not isinstance(outcome["start_id"], str) or not outcome["start_id"]
+            or outcome["client_sha256"] != client_sha):
+        raise ValueError("section_s outcome start/client binding is missing or stale")
+    identity = {"job_id": prior["job_id"], "authority_sha256": _SECTION_S_AUTHORITY,
+                "input_zip_sha256": prior["inputs_sha256"], "dispatcher": dispatcher, "route": "colab",
+                "allocation_only": True, "start_id": outcome["start_id"], "client_sha256": client_sha}
+    if any(type(start.get(k)) is not type(v) or start.get(k) != v for k, v in identity.items()):
+        raise ValueError("section_s outcome does not bind its unique allocation start")
+    started = utc(start.get("started_at"))
+    attempts, recorded = outcome["attempts"], events("section_s_allocation_attempt")
+    if not isinstance(attempts, list) or len(attempts) != 6 or len(recorded) != 6:
         raise ValueError("section_s void needs exactly six allocation attempts")
+    flags = ("gpu_allocated", "model_loaded", "generation_started", "attempt_marker_possible")
+    attempt_keys = {"attempt", "started_at", "request_ended_at", "at", "evidence_sha256", *flags}
     last = None
-    for index, attempt in enumerate(attempts, 1):
-        if (not isinstance(attempt, dict) or set(attempt) != {"attempt", "at", "gpu_allocated", "model_loaded", "generation_started", "attempt_marker_possible"}
+    for index, (attempt, event) in enumerate(zip(attempts, recorded), 1):
+        if (not isinstance(attempt, dict) or set(attempt) != attempt_keys
                 or type(attempt.get("attempt")) is not int or attempt["attempt"] != index
-                or any(attempt.get(k) is not False for k in ("gpu_allocated", "model_loaded", "generation_started", "attempt_marker_possible"))):
+                or any(attempt.get(k) is not False for k in flags)
+                or not sha(attempt.get("evidence_sha256"))):
             raise ValueError("section_s void allocation attempt is not a known no-GPU/no-model outcome")
-        if not isinstance(attempt.get("at"), str):
-            raise ValueError("section_s allocation attempt needs a UTC timestamp")
-        at = datetime.fromisoformat(attempt["at"].replace("Z", "+00:00"))
-        if at.utcoffset() is None or at.utcoffset().total_seconds() != 0 or (last is not None and (at - last).total_seconds() < 210):
-            raise ValueError("section_s allocation attempts require UTC and at least3.5minutes apart")
+        if (any(type(event.get(k)) is not type(v) or event.get(k) != v for k, v in identity.items())
+                or any(type(event.get(k)) is not type(v) or event.get(k) != v for k, v in attempt.items())
+                or event.get("outcome") != "NO_GPU_CONFIRMED" or event.get("evidence_status") != "CONFIRMED"
+                or event.get("confirmation") != "POST_REQUEST_ASSIGNMENT_LIST_EMPTY"
+                or event.get("units_accruing_from") != attempt["started_at"]):
+            raise ValueError("section_s outcome attempt/start/evidence differs from recorded observations")
+        began, ended, at = (utc(attempt[k]) for k in ("started_at", "request_ended_at", "at"))
+        if (began < started or ended < began or (at - ended).total_seconds() < 30
+                or (last is not None and (began - last).total_seconds() < 210)):
+            raise ValueError("section_s allocation needs ordered request ends, post-end30s and confirmation gap210s")
         last = at
+    closing, closes = outcome["closing_observation"], events("section_s_allocation_close")
+    if (not isinstance(closing, dict) or set(closing) != {"at", "evidence_sha256"}
+            or not sha(closing.get("evidence_sha256")) or len(closes) != 1):
+        raise ValueError("section_s void needs one hash-bound closing observation")
+    close = closes[0]
+    if (any(type(close.get(k)) is not type(v) or close.get(k) != v for k, v in identity.items())
+            or any(type(close.get(k)) is not type(v) or close.get(k) != v for k, v in closing.items())
+            or close.get("assignments_empty") is not True
+            or close.get("confirmation") != "POST_REQUEST_ASSIGNMENT_LIST_EMPTY"
+            or (utc(closing.get("at")) - last).total_seconds() < 60):
+        raise ValueError("section_s closing observation differs or is less than60s after final confirmation")
     if any(a.get("kind") in ("edit", "model_pin_receipt", "generation_attempt_receipt")
            and (a.get("meta") or {}).get("job_id") == prior["job_id"] for a in record.data.get("artifacts", [])):
         raise ValueError("section_s output/receipt already recorded; never void")

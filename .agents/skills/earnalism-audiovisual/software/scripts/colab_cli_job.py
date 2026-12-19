@@ -576,13 +576,16 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
             if len(starts) != 1 or starts[0].get("start_id") != start_id or len(seen("section_s_allocation_attempt")) != number - 1:
                 raise Refused("allocation sequence changed before request")
         try:
-            request = _request_reading(runner(["colab", "new", "-s", job_id, "--gpu", "A100", "--high-mem"],
-                env_overrides={"COLAB_CLI_ASSIGN_RETRIES": "0"}))
+            returned = runner(["colab", "new", "-s", job_id, "--gpu", "A100", "--high-mem"],
+                env_overrides={"COLAB_CLI_ASSIGN_RETRIES": "0"})
         except (TimeoutError, subprocess.TimeoutExpired):
-            request = {"returned_assignment": False, "evidence_sha256": None}
+            returned = {"returned_assignment": False, "evidence_sha256": None}
         except Exception:
-            request = None
-        ended = utc()
+            returned = None
+        finally:
+            request_ended = utc()  # capture the actual return/exception, before parsing or listing waits
+        request = _request_reading(returned)
+        ended = request_ended
         if ended < began:
             raise Refused("allocation completion precedes start; outcome unknown")
         reading, listing = _unknown_allocation(), None
@@ -591,7 +594,7 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
                            evidence_sha256=request["evidence_sha256"])
         elif request is not None:
             sleep(30)
-            listing = observe("postrequest", ended + timedelta(seconds=30))
+            listing = observe("postrequest", request_ended + timedelta(seconds=30))
             if listing is not None:
                 ended = listing["at"]
                 reading["evidence_sha256"] = listing["evidence_sha256"]
@@ -600,7 +603,8 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
                                    confirmation="POST_REQUEST_ASSIGNMENT_LIST_EMPTY")
             else:
                 ended = utc()
-        event = {**common, "attempt": number, "started_at": began.isoformat(), "at": ended.isoformat(),
+        event = {**common, "attempt": number, "started_at": began.isoformat(),
+                  "request_ended_at": request_ended.isoformat(), "at": ended.isoformat(),
                  **reading, "units_accruing_from": began.isoformat()}
         with jobs._section_s_lock(record):
             preflight()
@@ -612,7 +616,8 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
                     "unattributed_runtime": bool(listing and listing["nonempty"]),
                     "positive_control": "NOT_YET_OBSERVED" if reading["outcome"] != "GPU_ALLOCATED" else "QUALIFICATION_PENDING_ON_FIRST_LEGITIMATE_RETURN",
                     "limit": "Never release an unattributed runtime; no model/exec/void/fallback"}
-        attempts.append({"attempt": number, "at": ended.isoformat(), **dict.fromkeys(_ALLOCATION_FACTS, False)})
+        attempts.append({k: event[k] for k in ("attempt", "started_at", "request_ended_at", "at",
+                                               "evidence_sha256", *_ALLOCATION_FACTS)})
         previous = ended
     sleep(60)
     close = observe("close", previous + timedelta(seconds=60))
@@ -630,7 +635,9 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
                     "unattributed_runtime": bool(close and close["nonempty"]), "positive_control": "NOT_YET_OBSERVED"}
         body = {"schema": "eav.section-s-allocation-outcome/1", "authority_sha256": jobs._SECTION_S_AUTHORITY,
                 "job_id": job_id, "input_zip_sha256": prior["inputs_sha256"], "dispatcher": dispatcher,
-                "outcome": "NO_GPU_NO_MODEL", **dict.fromkeys(_ALLOCATION_FACTS, False), "attempts": attempts}
+                "outcome": "NO_GPU_NO_MODEL", **dict.fromkeys(_ALLOCATION_FACTS, False),
+                "start_id": start_id, "client_sha256": common["client_sha256"], "attempts": attempts,
+                "closing_observation": {"at": closed_at.isoformat(), "evidence_sha256": close["evidence_sha256"]}}
         target = jobs._section_s_root_file(record, rel)
         with target.open("x", encoding="utf-8") as handle:
             json.dump(body, handle, indent=2)
