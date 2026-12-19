@@ -1,0 +1,21 @@
+# Earth owner quality hold
+
+The owner rejected the perceived resolution, visual richness and 3D experience of shots 06–08 on a 14-inch laptop. The reviewed file is identified by SHA-256 `c5600f86748c67dfc07c435779b562b870ac6ac213aa7340346023082d5bad5d`. Treat this as P0 for the sequence, final master and publication. The canonical record still shows 64 of 65 historical clip acceptances. Those dispositions are preserved.
+
+## Evidence so far
+
+The review file is 1920 × 1080 at 24 fps, with true 718-frame timing and BT.709 limited range. Its video bitrate is about 29.38 Mbps. The same framing comparison spans the immutable 2560 × 1440 PNGs, their crop to delivery, the original and repaired ProRes, the reviewed H.264 and a new lossless encoding of the same 4:2:0 delivery pixels. The lossless version carries identical audio and caption packets. Shot 07 delivery luma PSNR is 48.273 dB against the lossless comparison. Some fine edges change with the encode, while cloud softness and the flat appearance are visible before ProRes conversion.
+
+Source inspection shows an 8192 px surface map paired with a 2048 px cloud coverage map, a single thin moving cloud shell, analytic atmospheric scattering, enabled cloud shadows, a locked camera and disabled water-specific specular response. The locked camera serves the script's stopped-ground comparison. The view can gain cinematic depth from true lighting and cloud form without adding moving ground to that explanation.
+
+The first C comparison keeps the same frame number, camera, solar direction, rotation, analytic atmosphere and native resolution. It substitutes the previously documented 8192 px cloud-coverage estimate derived from satellite imagery, with no procedural detail, adjusts cloud optical response, and enables controlled water shading from the pinned mask. The resulting still shows finer cloud structure. Changes in opacity and water response accompany the texture change. This comparison does not isolate their separate effects. The source is an estimate with incomplete global release clearance and supplies no cloud-height measurements. The source aspect and exact full-motion effect still require independent review.
+
+At 320-pixel width, frames 63–64 show a short triangle before the eastward arrow becomes legible. The air label fades as the speed label enters around frames 79–81. Both timing holds pass individually, while the handoff and small disclosure compete for attention. The framing change from the close, textured globe to the smaller framed diagram in shot 08 is visible at the cut. Preserve the mathematical point and test a shared globe pose or matching equator anchor before replacing either shot. Add the arrowhead only after a clear directional shaft has grown. Test captions on and off at normal playback.
+
+The excerpt adds zero measured audio lag at both cuts. The canonical mix remains 717 samples behind dry narration at 48 kHz, or 14.9375 ms, across 263 non-silent windows. The system decoded the audio and checked packet identity. Human listening and actual perceptual sync remain required.
+
+## Action
+
+Audit all 65 historical shot rows by selected source and available recipe evidence. One shot has a confirmed source quality defect. Eight moving-globe shots including 07 share the recorded cloud map and specular setting. Screen the other seven before reopening their historical clip dispositions. The 30 diagrams require transition review where they meet the orbital scenes. The other 27 composites require backing-plate checks where indicated. A 65-row screening register does not establish 65 visual verdicts.
+
+Prioritize a physically plausible multi-layer lighting and shading test after the current short comparative proof. Use observational cloud inputs and label reconstructed height or simulated optical depth expressly. Use a consistent lens and sun model within each scientific explanation. For motion demonstrations retain the fixed ground anchor. Reserve a purposeful camera move for a clearly separate explanatory beat. Hold final output until full-speed review on the four device classes and territorial rights, provenance, attribution, disclosures and publication authority have passed.
