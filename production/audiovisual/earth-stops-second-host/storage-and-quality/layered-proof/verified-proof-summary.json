@@ -1,0 +1,82 @@
+{
+  "acceptance": "OWNER_HOLD",
+  "frames": 96,
+  "seconds": 4,
+  "proof_sha256": {
+    "A-shot07-4s.mp4": "00ec4c537850eb29dae1930063371030638df4823d7c4152802ea3a39e80dc06",
+    "B-shot07-4s.mp4": "91d71f46122d271e45aff1affa763dba4c834bf1bc916a102e7d54543fa5f813",
+    "D-shot07-4s.mp4": "9f482786d427da0ffa9aec77cd54ca7145ff7d5a70d0b7d38e0f0554bf28234f"
+  },
+  "proof_C_sha256": "fb601c91690777d3cb78a6cc402e371b857a1e3515c84cc902fbaabbbbcca4fe",
+  "frame_chain_sha256": "4b1237beb3731775a188735a6e081e51b402be6829b62297970829f1a6e197e9",
+  "audio_and_caption_common_packets_sha256": "ea571335d99d0cb600c3996e22adfcd2de055c10111cd88b51f177ed1568ee7f",
+  "ground_seconds": 140.75,
+  "motion_seconds": 238.786,
+  "new_frames": 93,
+  "median_warm_seconds_per_frame": 0.898,
+  "mean_warm_seconds_per_frame": 0.9273010752688172,
+  "ground_screening": {
+    "early_region_max_apparent_shift_px": 5.0990195135927845,
+    "early_region_qualified_pairs": 88,
+    "desert_region_max_shift_px": 0.0,
+    "desert_region_qualified_pairs": 95,
+    "result": "FIXED_TEXTURE_CONTROL_WITH_MOVING_OCCLUSION_PROXY_WARNING"
+  },
+  "paired_shell_patch_mean_display_rgb_delta": 3.8132169246673584,
+  "playback": {
+    "widths": [
+      390,
+      1100,
+      1920
+    ],
+    "at_rate": 1,
+    "decoded_each": 96,
+    "dropped_each": 0,
+    "same_mac": true,
+    "muted": true
+  },
+  "live_r2_clips": [
+    1,
+    2,
+    3,
+    4,
+    53
+  ],
+  "live_r2_read_bytes": 837031205,
+  "live_r2_bounded_cache_frames": 198,
+  "related_screened": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    13,
+    37,
+    53,
+    59,
+    61,
+    64
+  ],
+  "prioritize_next": [
+    5,
+    13
+  ],
+  "storage": {
+    "available_bytes": 7542980608,
+    "safety_floor_bytes": 6576668672,
+    "adjacent_pair_budget_bytes": 592799560,
+    "master_reservation_bytes": 3221225472,
+    "output_temporary_bytes": 536870912,
+    "bounded_required_bytes": 10927564616,
+    "bounded_deficit_bytes": 3384584008,
+    "approximate_full_staging_required_bytes": 17174257208
+  },
+  "zero_additional_monetary_expenditure": true,
+  "api_review_calls": 0,
+  "paid_gpu_jobs": 0,
+  "candidate_scope": "The four-second interior of shot 07, excluding its two cuts. No final or perceptual acceptance.",
+  "independent_review": "PENDING",
+  "original_maker_records": "MISSING",
+  "release": "HOLD",
+  "authority": "WS-E isolated comparison; no shared skill or publication changes"
+}
