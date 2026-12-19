@@ -1,17 +1,17 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-19T02:16:18Z",
+  "heartbeat_at": "2026-12-19T02:21:27Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "374193b24d65b01fbc87d4753886fa013f04a6ed",
+  "head_when_written": "06a2b25bda1bb6dbd1836fa227edb87e5fbc775c",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-19T00:44Z",
-  "next_package": "(2026-12-19T00:44Z) Earth: shot 16 round 5 then one re-check; MV-2 frames 120-226 (Codex renders, root verifies and stores each batch); then overlay builds of 05, 07, 13; gate re-attack 10; section S owed items by Codex; the two owner questions",
-  "next_step": "(2026-12-19T00:44Z) verify and store MV-2 120-159 on delivery; adopt the re-attack 10 result; re-check 16 after round 5; keep the shot 4 size question and the stray-files question with the owner",
+  "checkpoint_at": "2026-12-19T02:21Z",
+  "next_package": "(2026-12-19T02:21Z) Earth: shot 13 build and review; MV-2 200-226 then shot 07; whole-film rehearsal; rules 11 narrow re-check; section S void-proof tightening and combined re-check",
+  "next_step": "(2026-12-19T02:21Z) verify and store MV-2 200-226 on delivery; review 13; build and review 07; keep the owner questions open",
   "agents_running": [
-    "one maker on round 5 (shot 16 plus optional Low delta builds 19, 54, 08)",
-    "one independent reviewer on gate re-attack 10",
-    "Codex: MV-2 frames 120-159 on the second host (its claim)"
+    "Shot 13 clip build from MV-2 files 39-180 (pass message; not verifiable)",
+    "Rules 11 build for the release gate (pass message)",
+    "Codex: MV-2 frames 200-226 on the second host; section S owed items"
   ],
   "package_status_counts": {
     "VERIFIED": 5,

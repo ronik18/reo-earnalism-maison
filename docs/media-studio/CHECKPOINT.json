@@ -1,7 +1,7 @@
 {
- "at": "2026-12-19T00:44Z",
+ "at": "2026-12-19T02:21Z",
  "branch": "claude/wonderful-bardeen-s9k90x",
- "last_verified_remote_commit_before_this_checkpoint": "933ff25a (records pass 12 update; read with git ls-remote). Older: f3d107dd, 2c2ddfaa, 520bc615, ceb81f13, 5db658d6.",
+ "last_verified_remote_commit_before_this_checkpoint": "06a2b25b (records pass 12 update 2; git ls-remote). Older: 933ff25a, f3d107dd.",
  "pull_request": "ronik18/reo-earnalism-maison#136 (open, draft)",
  "worktrees": [
   "scratch worktree wt-compliance (detached at d176d0a3; read-only checkout, no longer needed; not verified present at the ninth pass)"
@@ -12,13 +12,13 @@
   "other sessions' runners on the owner's Mac"
  ],
  "agents_running": [
-  "one maker on round 5 (shot 16 plus optional Low delta builds 19, 54, 08)",
-  "one independent reviewer on gate re-attack 10",
-  "Codex: MV-2 frames 120-159 on the second host (its claim)"
+  "Shot 13 clip build from MV-2 files 39-180 (pass message; not verifiable)",
+  "Rules 11 build for the release gate (pass message)",
+  "Codex: MV-2 frames 200-226 on the second host; section S owed items"
  ],
  "agents_note": "Contracts v2, v3 and v4 are frozen (v4 d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3, 10:29:19Z). No external paid job is running. File sets do not overlap as far as WORKSTREAMS.json (read, not changed) says; check_workstreams.py was not run in the ninth pass. Commit by path only after each hand-back.",
- "next_package": "(2026-12-19T00:44Z) Earth: shot 16 round 5 then one re-check; MV-2 frames 120-226 (Codex renders, root verifies and stores each batch); then overlay builds of 05, 07, 13; gate re-attack 10; section S owed items by Codex; the two owner questions",
- "next_step": "(2026-12-19T00:44Z) verify and store MV-2 120-159 on delivery; adopt the re-attack 10 result; re-check 16 after round 5; keep the shot 4 size question and the stray-files question with the owner",
+ "next_package": "(2026-12-19T02:21Z) Earth: shot 13 build and review; MV-2 200-226 then shot 07; whole-film rehearsal; rules 11 narrow re-check; section S void-proof tightening and combined re-check",
+ "next_step": "(2026-12-19T02:21Z) verify and store MV-2 200-226 on delivery; review 13; build and review 07; keep the owner questions open",
  "then": "After the candidate master: independent whole-film review, release gate decision, the owner's listening and release decision; publication stays with the owner.",
  "supervisor": "Since 17 Dec Codex is an implementation owner of WS-B1, WS-B2, WS-C and WS-D with reciprocal independent review (WORKSTREAMS.json); findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md; heartbeat in docs/media-studio/HEARTBEAT.json",
  "queued_when_a_slot_is_free": [
@@ -114,13 +114,13 @@
   "18 December, about 07:28Z: accelerated production mandate for the Earth flagship, mandate J (docs/media-studio/OWNER_AMENDMENTS_20261218B.md section J; decisions row owner_mandate_accelerated_production; commit dcb581ce)",
   "18 December, about 07:39Z: release sprint instruction, section K (docs/media-studio/OWNER_AMENDMENTS_20261218B.md; summarised in AGENTS.md, commit 8f5a9e8f); sets priority and pace and widens no authority"
  ],
- "shot_board": "61 of 65 ACCEPTED_AS_CLIP (500.87 s of 535.58 s); SENT_BACK 1 (16, R4-16-01, round 5 with a maker; optional Low delta builds for 19, 54, 08 replace an accepted build only if a delta re-check accepts them); NO CLIP 3 (05, 07, 13); review-state as of 2026-12-19T00:40:25Z; a clip verdict is never shot or film acceptance",
+ "shot_board": "63 of 65 ACCEPTED_AS_CLIP (520.24 s); 0 sent back; NO CLIP 2 (07, 13; never reviewed); review-state as of 2026-12-19T02:14Z; a clip verdict is never shot or film acceptance",
  "addendum": "{'at': '2026-12-18T08:42Z', 'text': \"Addendum after the eighth pass (2026-12-18T08:42Z; newer than every line below where they differ). (a) Moving clips: the second host (the owner's machine, operated by Codex) is ASSIGNED MV-3 whole (430 frames) and then MV-2 whole (238 frames), admission pending; this container renders MV-1 only and no frame of those two (PR 136 comment 7835227819; decision row moving_clip_ownership; WORKSTREAMS.json WS-E). Basis: its one cold MV-3 frame took 58.87 s surface and 107.91 s atmosphere, and the atmosphere figure is a first-frame cost, so a warm frame there is about a minute; here a 1080 frame is at 240 to 290 s under the present load. Admission is the stills rule on MV-3 frame 430 (its PNG 3543af4a against a reference being rendered here in scratch moving/ref-mv3-f430/); MV-2 leaves this queue only when admission passes; 90 minutes without a new frame count returns the clip in work to this container. (b) Two upload entries were issued to Codex as ciphertext (evidence archive v2 11f84a5d, 95,621,120 bytes, with the new matched R04 proof 2e288c3e and the cloud map's provenance record; the frame-430 PNG); nothing has arrived yet (decision row private_transfer). (c) Shot 24 revision 2 (clip 35f79779) PASSED its independent re-review: R-ref-R03 COMPARABLE on all seven attributes, every on-screen R-E7 clause PASS, the photograph equal on all 88 frames, S24-01 closed; three blind readers all read today's Earth (render/composite/evidence/shot24-finished-review2-20261218.md, shot24-rev2-blind-readings-20261218.md, record render/evidence/attr-record-R-ref-R03-shot24-rev2-20261218.json). Not accepted: revision 3 makes three Low fixes (globe glyph, heading brightness, label whole from frame 0; amendment 7 revision 6; ruling sent to the composite worker) and is reviewed once more; a person's watch with sound is still owed. So every 'shot 24 reviewed NOT FIT' line below describes revision 1. (d) The third adversarial review of Codex's gate (supervision/compliance-review3-20261218.md, PR 143 at d176d0a3) IS filed and dispositioned in supervision/CODEX_FINDINGS.md and PR 136 comment 7834871010: ACCEPT AFTER CHANGES, no P0, three P1 (CR3-01, CR3-02, CR3-03) block integration; Codex's newer head 4a697a45 does not yet carry them. Root re-runs probes Q04, P15 and P02 (scratch compliance-review3/probes/) on the fixing commit, then merges, syncs the mirror, runs the suite and fixes CR-01 and CRR-10. Codex's Earth-support head is 1bc49009. (e) The assembly worker was told to declare every input clip's colour range and tag the master (the diagram clips are untagged, which is the cause of the black-level step at the cut 24 to 25).\"} 2026-12-18T09:23Z: PR 143 (4653893e) re-attacked and MERGED at 3a9a6b2e; CR3-01..03, CRR-01, CRR-02 and the release-origin test failure closed; root's CR-01, CR3-04, CRR-10, CR3-09 closed. Second host paused at its disk floor after two MV-3 frames: MV-3 stays its clip (declared pause), MV-2 is back in the container queue, Colab asked as a prepared fallback (no job started). Shot 34: station photographs cannot match R04's view; a second search looks at far-view NASA imagery. One upload entry issued for Codex's NASA source-conditions evidence (d3e343ce).",
  "addendum_2": {
   "at": "2026-12-18T10:16Z",
   "text": "Addendum, ninth reading (2026-12-18T10:16Z; asked for by the owner in section M of OWNER_AMENDMENTS_20261218B.md; newer than every line below where they differ). (a) Storage, verified by root on the owner's computer (df -k, data volume): 3.0 GiB free at 10:00Z, 2.96 GiB at 10:03:46Z, 2.93 GiB at 10:08:35Z, then, after Codex's owner-authorised cleanup, 7.62 GiB at 10:11:59Z and 8.14 GiB at 10:14:44Z (guard 6 GiB; restart figure 8 GiB). Root deleted nothing there. This container: 16 GB free at 10:12Z. (b) Frame counts as they are: MV-3 (430 frames, 2560x1440, the second host's, exclusive): 2 frames made, none since the declared pause of 08:53Z; NOT yet resumed at this reading (restart terms acknowledged by Codex, PR 136 comment 7837106464: df at 8 GiB or more immediately before the start, production-input frame 430 first, then the first missing frame, frames 1 and 2 kept). MV-1 (370 frames, 1920x1080, this container): 241 made at 10:15Z, queue never stopped. MV-2 (238 frames, 2560x1440, this container's queue behind MV-1): 0. (c) Measured throughput: this container, MV-1, from queue.log: frames 223 to 231 took 156 to 281 s each (load 10 to 12, three workers on four cores); frames 232 to 241 took 102 to 123 s each, mean 110 s (load about 7). The second host's only MV-3 measurement is still the cold frame of 08:41Z (58.87 s surface, 107.91 s atmosphere); its warm rate at 2560x1440 is NOT measured and is asked for with the restart. MV-2's rate here is not measured either (1.8 times the 1080 rate is an assumption). (d) Colab: the single-frame qualification of MV-3 (reservation row of 09:54Z, ceiling 1.6 units, no RunPod fallback) is NOT dispatched, because the owner allows it only 'If sufficient stable storage cannot be reclaimed' and storage was reclaimed; the reservation stays reserved and unused until MV-3 is admitted on the second host, then it is released. No full clip goes to Colab without the frame's independent admission and a second forecast with its own ceiling. (e) Hand-offs: nine upload entries (frame 430 and eight batches of 54 frames) issued to Codex's new certificate at 10:15Z (PR 136 comment 7837372902); the NASA conditions archive was received and verified at 09:54Z. (f) Shot 34 and R04 (owner, sections M and N): NASA's 2012 satellite composite is approved for shot 34 and R04 is judged by its named attributes at the film's own framing; movement only on real MV-3 footage; an attribute that cannot be judged is INSUFFICIENT EVIDENCE. Contract v4 revision 2 is drafted (maker's state; prove-check asks for the owner's quote on three changed items, as it should) and is with an independent reader; it is NOT frozen. The composite's rights row stays HOLD. R04 does not pass until MV-3 footage exists, so MV-3 is on the critical path twice. (g) Since the eighth pass (see decisions.jsonl for each): Codex's gate (PR 143) merged and the whole suite is green in CI on 160d784b; rights rows moved to the merged schema (45 rows; every gate HOLD, none FAIL); finished shots 23 and 56 judged COMPARABLE for R-ref-R02 with Medium overlay defects, revision 2 in build; shot 24 revision 3 built and stored, re-review pending; mix 2 handed back in maker's state (loudness and margin rows met by meter; the strict word-error row not met on three of four recogniser runs, mostly number forms; one possible masked phrase at 178.8 s; nobody has listened). (h) Revised estimate (planning figures, not promises): MV-1's remaining 129 frames at 110 to 185 s end between about 14:10Z and 16:50Z on 18 December. MV-3 on the second host, if it restarts by about 10:30Z: 428 frames at 60 to 120 s (assumed until measured) end between about 17:40Z on 18 December and 00:50Z on 19 December. MV-2 in this container after MV-1 at an assumed 200 to 330 s a frame ends between about 03:25Z and 14:40Z on 19 December; if the second host's measured warm rate is 90 s or less, root offers it MV-2 whole after MV-3 (before this container's frame 1 of MV-2, never both), which would end MV-2 hours earlier and free this container's cores for the composite and diagram workers. After the last clip: overlays, review and one fix pass of the moving-frame shots, 3 to 8 h; then assembly, mix 3, the whole-film independent review, timestamped corrections and a second review, 8 to 16 h. Candidate master: between the evening of 19 December and 20 December (UTC), against the earlier 20 to 21 December; the composite and diagram roll-out of the shots that have no clip yet (the board below is of 08:26Z and is refreshed at the workers' next hand-backs) and the review rounds can move it later, and nothing is accepted to meet it. Publication window 22 to 24 December unchanged; it still needs the owner's release decision, a person's listen, the rights rows and the publication authorisation."
  },
- "moving_clips_now": "MV-3 complete; MV-2 frames 1-119 of 226 received, verified and stored; 120-159 rendering on the second host (its exclusive renderer, Codex's claim), transfer entry issued; 160-226 not queued yet",
+ "moving_clips_now": "MV-2 frames 1-199 of 226 held and stored; 200-226 the second host's one remaining batch; shot 13 buildable (files 39-180, stated as building), shot 07 needs 200-226",
  "contract_v4": "FROZEN by root 2026-12-18T10:29:19Z (decision row contract_freeze), frozen.sha256 d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3 (file sha256 2cf38001...c247); supersedes v3; three relaxations recorded with the owner's words (sections M and N); accepts no picture; v2 and v3 frozen and untouched. Every 'contract v4 is a draft' line in older state text is stale.",
  "mv3_host_admission": {
   "at": "2026-12-18T10:36Z",
@@ -232,5 +232,36 @@
   ],
   "estimate": "planning figure unchanged: candidate master between the evening of 19 Dec and 20 Dec (UTC), late end more likely; 05, 07, 13 not before MV-2 completes",
   "disagreements_found": "none material between the records and the coordinator's message; the eight stray files and the 'one maker / one reviewer running' statements cannot be observed from the files (uncommitted pkgc.py and shot specs 08, 16, 19, 54 are consistent with the maker)"
+ },
+ "records_pass_12_update_2": {
+  "at": "2026-12-19T02:21Z",
+  "head": "06a2b25b (local and remote)",
+  "shot_board": "63 of 65 ACCEPTED_AS_CLIP (520.24 s); 0 sent back; NO CLIP 2 (07, 13; never reviewed); review-state as of 2026-12-19T02:14Z; a clip verdict is never shot or film acceptance",
+  "new_since_last": "05 rev 2 (b018d7b6), 16 round 5 (f5375317); round 5 deltas of 19 (b3b5b5f8), 54 (f6bbf56b), 08 (c3a7673e) replace round 4 builds (SUPERSEDED)",
+  "moving_clips": "MV-2 frames 1-199 of 226 held and stored; 200-226 the second host's one remaining batch; shot 13 buildable (files 39-180, stated as building), shot 07 needs 200-226",
+  "release_gate": "rules 10 at 86c6853c; narrow re-check FIX FIRST (RC10-01, RC10-02 P2; RC10-03 P3); rules 11 being built, own narrow re-check to follow; 11 gates HOLD; a PASS necessary, never sufficient",
+  "section_s": "register, client, listing observer, returned-gap delivery (PR 148 f1d8c955) integrated at 7c2a9456; NOT dispatchable; waiting on root's void-proof tightening plus one combined re-check, the owner's Colab sign-in step, the owner's picture-size answer, then forecast and tagged reservation; nothing forecast, reserved or dispatched",
+  "open_lows_for_owner_viewing": [
+   "S05-02",
+   "S05-03",
+   "S05-08",
+   "R5-16-01",
+   "D08-3"
+  ],
+  "remaining_order": "13 review; 07 build and review after 200-226; whole-film rehearsal; candidate master; whole-film review; R-D4 on the master; release gate on exact master hash; one consolidated owner release request",
+  "open_with_owner": [
+   "shot 4 picture size",
+   "Colab sign-in step",
+   "a person's listen and real-time viewing",
+   "release decision",
+   "eight stray files in the container's root folder"
+  ],
+  "storage": "3.1G free at 02:21Z; makers' floor 2.5 GB",
+  "spend": "no paid call, no open reservation; provider ledger file unchanged",
+  "estimate": "unchanged planning figure: evening of 19 Dec to 20 Dec UTC, late end more likely",
+  "not_verified": [
+   "shot 13 clip 'building now' (decisions log says spec written only)",
+   "who is running now"
+  ]
  }
 }

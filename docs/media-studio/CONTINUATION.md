@@ -7,7 +7,17 @@ checked while writing is marked "not verified". No account balance, key, bucket 
 
 ## 1. Where things are
 
-- **Twelfth pass, records update (2026-12-19T00:44Z; newest; read this one first; the twelfth-pass bullet below it, written at 23:00Z at head `f3d107dd`, is older where they differ).** Facts read from the files named; the full account is `P0_CRITICAL_PATH.md` section 4b (records update paragraph).
+- **Twelfth pass, records update 2 (2026-12-19T02:21Z; newest; read this one first; the 00:44Z bullet below it is older where they differ).** Detail: `P0_CRITICAL_PATH.md` section 4b.
+  1. **Head.** `06a2b25b`, local and remote. Disk 3.1G free at 02:21Z; makers' floor 2.5 GB.
+  2. **Board.** 63 of 65 accepted as clips (520.24 s); 07 and 13 no clip and never reviewed. New: 05 rev 2, 16 round 5; round 5 deltas of 19, 54, 08 replace round 4 builds. No film accepted.
+  3. **MV-2.** 1 to 199 held and stored; 200 to 226 the one remaining batch (second host, Codex). 13 is buildable (files 39 to 180); 07 needs 200 to 226.
+  4. **Gate.** Rules 10 at `86c6853c`; narrow re-check FIX FIRST (two P2, one P3); rules 11 being built, then its own narrow re-check. All 11 gates HOLD; a PASS is necessary, never sufficient.
+  5. **Section S.** Integrated at `7c2a9456`, NOT dispatchable. Waiting on root's void-proof tightening and one combined re-check; the owner's Colab sign-in step; the owner's picture-size answer; then forecast and tagged reservation. Nothing forecast, reserved or dispatched; no paid call.
+  6. **Open Lows for the owner's viewing package:** S05-02, S05-03, S05-08, R5-16-01, D08-3, added to the existing list.
+  7. **Open with the owner:** shot 4 picture size; Colab sign-in step; a person's listen and viewing; the release decision; the eight stray files in the container's root folder.
+  8. **Running now (not verifiable from files; from the pass message):** shot 13 build, rules 11 build, Codex on MV-2 200 to 226.
+
+- **Twelfth pass, records update (2026-12-19T00:44Z; OLDER than records update 2 above; the twelfth-pass bullet below it, written at 23:00Z at head `f3d107dd`, is older where they differ).** Facts read from the files named; the full account is `P0_CRITICAL_PATH.md` section 4b (records update paragraph).
   1. **Head.** Local and remote `933ff25a`. Uncommitted: composite `pkgc.py` and shot specs 08, 16, 19, 54 (the maker's round 5 work), this pass's files. Disk 4.1G free on `/` at 00:44Z; makers' floor 2.5 GB.
   2. **Board.** 61 of 65 accepted as clips (500.87 s); 16 sent back (R4-16-01, round 5); 05, 07, 13 no clip. Round 4 accepted 08, 19, 54 and the 15 variant. No film is accepted.
   3. **MV-2.** Frames 1 to 119 of 226 held; 120 to 159 rendering on the second host (Codex's exclusive renderer, its claim), transfer entry issued; 160 to 226 not queued.
@@ -248,20 +258,19 @@ If a worker's session is gone: read its brief, `git status --short` for its fold
 
 **Eligible for Codex now (proposal, the integration owner confirms each):** the 3840 plates (except PL-7, PL-8) and R04 on the second host (already taken, whole stills only); compliance implementation and evidence (WS-F, owner instruction H; taken); deterministic re-timing of the diagram and composite lanes after timing v5 (`retime.py --check`, composite `--check`); the caption checker fixes E3-08b and E3-09b; sound-model licence receipts; documentation and evidence indexes; reproducing the render snapshot and data from recipes; storing finished moving-clip runs in the media store. **Not eligible:** contract v3 decisions and freeze; the release gate module before the hand-over commit named in `WORKSTREAMS.json` (after it, Codex writes it and the principal reviews); any acceptance verdict or independent review of Codex's own output; the single provider ledger and `rates.json`; the owner's decisions; whole-clip moving renders on a second host until root has compared a two-frame proof (package P5 is a conditional offer, not an admission); shared state files, the canonical skill and its mirror.
 
-## 10. Next executable actions (at most 12; brought up to date at 2026-12-19T00:44Z, 19 December, twelfth-pass records update)
+## 10. Next executable actions (at most 12; brought up to date at 2026-12-19T02:21Z, 19 December, records update 2)
 
-1. Shot 16 round 5 (caption and credit read as two things, R4-16-01): the maker builds; one independent re-check follows. Owner of the step: a maker, then a reviewer. The same maker may build the optional Low delta builds for 19, 54 and 08; each replaces an accepted build only if a delta re-check accepts it (reviewer; root records the ruling).
-2. MV-2 frames 120 to 159 (rendering) and 160 to 226 (not queued): Codex renders on the second host as the exclusive renderer; root verifies each batch by hash, decoded pixels and pins, stores it privately and issues the next transfer entry. No host is mixed inside a clip.
-3. Shots 05, 07, 13: once all 226 frames are held, overlay builds as rendered moving plates (R-D4 needs them at a third of the frame or more), then one independent review each. Owner: a maker, then a reviewer.
-4. Release gate: independent re-attack 10 on rules 9 is running (reviewer); root writes the disposition and orders rules 10 if needed. The interim rule stands: a HOLD or FAIL stands, a PASS is necessary and never sufficient.
-5. Section S (Thakurda shot 4): Codex owes the register delta and the opt-in allocation client (ledger tag and Colab-client claim given at `933ff25a`); then root's void command and one combined re-check. The size question (1344 by 768) is the owner's. Nothing is dispatched.
-6. The Selfish Giant: Codex implements the export for root's narration-proof ruling (PR 142); root reviews. No excerpt is approved.
-7. Assembly: the next rehearsal on current inputs, colour declarations, then the master only when every clip is held; register the master as a version so that R-E8's defects can be filed. Owner: root with the assembly worker.
-8. R04 movement on MV-3 footage and R-D4 on the exact master: root with an independent reviewer; the row stays open until then.
-9. Owner (a person): a listen of narration and mix; real-time and phone-size viewing; answers to the shot 4 size question and the eight stray files; rights and clearance; the release decision with the standing publication authorisation.
-10. Whole-master review with the validated reviewer, timestamped corrections, a second review, then the release gate on the exact master hash. Keep this file, `CHECKPOINT.json`, `LIVE_STATUS.md` and section 4b current at each milestone.
+1. Shot 13: build the clip from MV-2 files 39 to 180, then one independent review. Owner: a maker, then a reviewer.
+2. MV-2 frames 200 to 226: Codex renders on the second host; root verifies by hash, decoded pixels and pins, stores privately. Then shot 07 (build, then independent review; a maker, then a reviewer).
+3. Release gate: rules 11 (two P2 and one P3 of the narrow re-check) is being built; it gets its own narrow re-check (reviewer). Root integrates and writes the disposition. A PASS is necessary, never sufficient.
+4. Section S (shot 4): root tightens the void proof and runs one combined independent re-check; the owner gives the Colab sign-in step and the picture-size answer; then forecast and a tagged reservation (root). Nothing is dispatched before then.
+5. The Selfish Giant: Codex implements the narration-proof export (PR 142); root reviews. No excerpt is approved.
+6. Whole-film rehearsal on current inputs once 07 and 13 have clips (assembly worker; a rehearsal is not a master); then the candidate master.
+7. Whole-film independent review, R-D4 on the master, R04 movement on MV-3 footage, then the release gate on the exact master hash (root with reviewers).
+8. Owner (a person): listen and real-time viewing (mix, emotional delivery, the viewing list including S05-02, S05-03, S05-08, R5-16-01, D08-3); the four open questions (picture size, Colab sign-in, the eight stray files, the release decision with the standing publication authorisation).
+9. Keep this file, `CHECKPOINT.json`, `LIVE_STATUS.md` and section 4b current at each milestone.
 
-(The ninth-pass list, brought up to date at 14:59Z, follows and is OLDER; it is superseded where it differs.)
+(The 00:44Z list, which this replaces, is OLDER and is superseded where it differs. The ninth-pass list, brought up to date at 14:59Z, follows and is OLDER; it is superseded where it differs.)
 
 ### 10 (older, ninth pass at 14:59Z). Next executable actions
 
