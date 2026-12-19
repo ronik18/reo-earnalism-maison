@@ -1,0 +1,100 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "760b5d805509b330bbdeafbddca29cb1fe19bc952eab80938e45a7db971b04a3"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-mix3-b-s4#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "a7bccba101aa5d3799e532af8a90a3e7585fd634df5e2815ebb2a689893b2d40"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 4,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-mix3-b-s4#1",
+ "identity": "8bfa26d7f6596040aa0e44a0678089d923c9e236bbe43228f0ab8f1778c035f5",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "m1",
+    "note": "The narration accurately matches the provided script text word for word with no additions, omissions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "m2",
+    "note": "The speech is clearly audible and easily intelligible throughout, with well-balanced music and sound effects."
+   },
+   {
+    "answer": "yes",
+    "id": "m3",
+    "note": "The recording is free of clicks, pops, dropouts, clipping, pumping, hum, or abrupt transitions."
+   },
+   {
+    "answer": "yes",
+    "id": "m4",
+    "note": "Music and sound design rise, fall, and transition naturally during all pauses and section breaks, including those at approximately 8.3 s, 86.1 s, and 111.0 s."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../../../../../../../../../../tmp/claude-0/s/225564268549/scratchpad/sound/mix3/gemini/packets/es-mix3-b-s4/packet.json",
+  "sha256": "6c8b076303341fc86324895c6d4bb0ff027661cb5816be3c030c2e3658b3e233"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "760b5d805509b330bbdeafbddca29cb1fe19bc952eab80938e45a7db971b04a3",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "9f64145008e6f0dfb2da43cd4241c201ab57c685a0332cbcead0fae1de0f6106",
+ "result_sha256": "18fc989ade7fe2c0c2406ae1234866a04c66aed9cff91d1892e7abdcea32e901",
+ "review_id": "es-mix3-b-s4",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "55f1be66f6204fb61cd74ad5e9b8d53ea3b2a9995f1d5003db7bcd81716e2cec",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 4128,
+   "text": 1572
+  },
+  "output_tokens": 1870
+ },
+ "usage_usd": "0.011288",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-18T11:38:29Z"
+}

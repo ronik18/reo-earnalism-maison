@@ -1,0 +1,34 @@
+{
+ "body_bytes": 8949,
+ "body_sha256": "b569e523c7d98aef5ba2eb3266b8a7fbb7a90c780fcf675aecc401e384d1f10f",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r6-a06#1",
+ "modelVersion": "gemini-4-neon",
+ "text": "{\"findings\":[{\"check_id\":\"w5\",\"severity\":\"medium\",\"locator\":\"00:13-00:16\",\"observation\":\"There is an unnatural silence of approximately 3 seconds mid-sentence between the words 'size,' and 'so', exceeding the 1.5-second limit.\"}],\"answers\":[{\"id\":\"w1\",\"answer\":\"yes\",\"note\":\"Every word in the script is spoken in the exact order with no additions, omissions, or replacements.\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"All words, including numbers, names ('Kepler's'), and technical terms, are pronounced clearly and correctly.\"},{\"id\":\"w3\",\"answer\":\"yes\",\"note\":\"The voice sounds natural and is free of metallic timbre, glitches, clicks, warbling, or abrupt loudness changes.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"The speaking pace is steady and comfortable for a documentary listener.\"},{\"id\":\"w5\",\"answer\":\"no\",\"note\":\"There is an unnatural silence of roughly 3 seconds inside a sentence between 'size,' and 'so' (00:13-00:16).\"},{\"id\":\"w6\",\"answer\":\"yes\",\"note\":\"The delivery is engaged, natural, and appropriately emphasized for a science documentary.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"The recording is clean with no audible noise, hiss, hum, distortion, clipping, or echo.\"},{\"id\":\"w8\",\"answer\":\"yes\",\"note\":\"The recording is complete, starting cleanly at 'And' and ending after 'hovering' with nothing cut off.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 352,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 352
+   }
+  ],
+  "promptTokenCount": 2632,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1825
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 807
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1413,
+  "totalTokenCount": 4397
+ }
+}

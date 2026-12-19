@@ -53,6 +53,62 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "9ae47920307e0de5fdf35640d9ec733a06af42d07c025132b3ac67c3cee44394": {
+   "key": "anchor-constables-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Both bamboo staffs are full-height poles reaching from the ground to above the head, not the brief's 'short plain bamboo staff about as long as his forearm'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The constable on the right holds his staff in his left hand (right side of the picture) with his right hand behind his hip, breaking 'each holding in his right hand'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "The belts have large brass buckle plates, not the brief's 'plain brown belt'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "973e9e1fb38e3771ab06a4ba851804bcb270357f5646af919b09275a73581c31": {
+   "key": "anchor-constables-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Both bamboo staffs are long poles reaching the ground, not the brief's 'short plain bamboo staff about as long as his forearm'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "Both men turn their heads to the right of the picture with worried sideways looks instead of 'facing us'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "The belts carry brass buckle plates, not the brief's 'plain brown belt'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "e308517ec2cf8e47b58566ef7a8e2303b61515bb566315d27afa22e1efb6d74e": {
    "key": "anchor-constables-default--c2",
    "kind": "still",
@@ -99,6 +155,34 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "76236232b5bb9e62a5b7ec4a91c3809a12d08bb281fb4da035d6740694f962b5": {
+   "key": "anchor-constables-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Both bamboo staffs are long poles reaching the ground, not the brief's 'short plain bamboo staff about as long as his forearm'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "The tops of both staffs are split and frayed like fresh-cut cane rather than plain staffs.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "The belts carry brass buckle plates, not the brief's 'plain brown belt'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "d627b965f85a7a7a6cb8f6a6e4ae770561593eaa65add62143ce731aeafcd827": {
    "key": "anchor-constables-default--c3",
    "kind": "still",
@@ -143,6 +227,46 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "58a95ab6ef90b232b1d01ed9dafdb3c0d1eec703f9bb44655c65e5c31b5f390a": {
+   "key": "anchor-mini-bride--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A strip of bare midriff shows between the blouse and the sari at her waist, breaking the brief's 'her waist fully covered by the sari'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "She wears a gold necklace and gold stud earrings, breaking the brief's 'thin gold bangles on her wrists as her only jewellery'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The blouse sleeves stop at the elbow, not the brief's 'long-sleeved red blouse'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The sandal-paste dots climb from the brows into the hair parting as a crown shape rather than one curved row just above the eyebrows.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A window frame and a wooden cabinet fill the left edge, against the brief's 'behind her only a plain flat cream wall' and plain uncluttered corners.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:40Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "786191a37d3ec11e20439bce820ae827b1ef43bc5bad2fd60e84eafc4a1e2daf": {
@@ -201,6 +325,46 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "1a1311c34a480d1cb94bb9133694585f7830279371b00ae5fa7207ff7da2d6e7": {
+   "key": "anchor-mini-bride--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The white dots run as a vertical line down the forehead and also sit on both cheeks under the eyes, not the canon's 'curved row of small white sandal-paste dots above the brows'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "She wears a gold necklace and gold earrings, breaking the brief's 'thin gold bangles ... as her only jewellery'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The clasped hands at the waist read as one mitten-like shape with only one hand's fingers visible; no extra fingers, but the second hand is lost.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The blouse sleeves are three-quarter length, not the brief's 'long-sleeved red blouse'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A window frame and sill cut into the right edge, against 'behind her only a plain flat cream wall'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:40Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "475829f7edca32cbd7c1a1619c0ac02b45c6f45083c98a0fb961f17dcb9aca9d": {
@@ -319,6 +483,46 @@
    "at": "2026-12-15T09:14:30Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "95e555d5230673caf5f0411865c015ab5605543dd060703e24c3837d964f7e92": {
+   "key": "anchor-mini-bride--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "There is no curved row of dots above the brows, only three dots in a vertical line on the parting and brow centre, missing the canon's sandal-paste row.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A strip of bare midriff shows at her waist, breaking 'her waist fully covered by the sari'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "She wears a white pearl necklace and gold earrings, breaking 'thin gold bangles ... as her only jewellery'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The clasped hands are soft and partly merged, with the fingers of the lower hand hard to separate.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A window frame, skirting board and floor show at the right and bottom, against 'behind her only a plain flat cream wall'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:40Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "4e8c07b33a51718285f595f506196d6947910da673d1322b38b13d0bfe6e0cf2": {
    "key": "anchor-mini-default--c1",
    "kind": "still",
@@ -377,6 +581,40 @@
    "at": "2026-12-15T09:14:30Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "e569cc55289fa0c52035f39ac24919266ae7cae201d9a53c4bbe45e6d7c3a294": {
+   "key": "anchor-mini-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A red bindi dot sits in the middle of her forehead, breaking the brief's 'a bare forehead'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Each wrist has one thick glossy red bangle, not the canon's 'two thin red glass bangles' on each wrist.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A thin gold necklace shows at her throat; canon and brief give no necklace.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A red sleeveless blouse shows under the sari at the neck and shoulder, beyond the brief's plain marigold sari.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:40Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "3f624dd50c6ae30d439023b4a940df6ce7e5c2d525460217843e8773fd3c4196": {
    "key": "anchor-mini-default--c2",
    "kind": "still",
@@ -421,6 +659,74 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "c6f1b81f79bd2453f4ed7101ddceef296c708f5ae33f89e6de9ef392477fee60": {
+   "key": "anchor-mini-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A red bindi dot sits in the middle of her forehead, breaking the brief's 'a bare forehead'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Each wrist has one thick glossy red bangle, not the canon's 'two thin red glass bangles' on each wrist.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A thin gold necklace shows at her throat; canon and brief give no necklace.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The plaits are tied with red elastic bands rather than red thread.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:40Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "773939c04c449a9640426a955093405637fc0a56846c88e8f0e5e28a91041868": {
+   "key": "anchor-mini-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A red bindi dot sits in the middle of her forehead, breaking the brief's 'a bare forehead'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Each wrist has one thick glossy red bangle, not the canon's 'two thin red glass bangles' on each wrist.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A thin gold necklace shows at her throat; canon and brief give no necklace.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The plaits are tied with red elastic bands rather than red thread.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:40Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "e3b1868463a8b46c150f78853ace4c828cef1427963a87054735d478e7dc7645": {
@@ -481,6 +787,40 @@
    "at": "2026-12-15T09:14:30Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "635d8b1e2cd226d3917cc376403f748395edaed36bbd0baa309fc844fe9cf36e": {
+   "key": "anchor-mother-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "Her head is uncovered and her black hair hangs loose to the shoulders, breaking canon 'black hair in a low bun' and 'its end over her head'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The conch-shell bangles are drawn as bulbous ribbed seashell shapes, not 'one wide plain white conch-shell bangle (shankha)'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "She wears a gold necklace and gold earrings, breaking the brief's 'no other jewellery'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A red bindi sits below the sindoor line and each wrist has two red bangles rather than one.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "7bc87dcd08556cd374aa5f9ef76b775748ff9a3e46c4363168f44a3e77517662": {
    "key": "anchor-mother-default--c1",
    "kind": "still",
@@ -525,6 +865,40 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "3eb0a11dfb0fe9f268cd5eddc400373a104bca7ee060b6cde0fffd2420d64321": {
+   "key": "anchor-mother-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The conch-shell bangles are drawn as bulbous ribbed seashell shapes, not 'one wide plain white conch-shell bangle (shankha)'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "She wears a gold necklace, breaking the brief's 'no other jewellery'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "The face reads younger than 28, close to a teenager, with a small rounded build.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A red bindi dot sits below the sindoor line; canon gives only the sindoor in the parting.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:41Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "ce0b540fe2310e0d6eb1af458af0700a249afe131e63d63006cc5826e12dec6f": {
@@ -625,6 +999,80 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "9950d67e8fe454c2ad166c54281b5a8b05b4d30f812b1032edcbc3acdee016f1": {
+   "key": "anchor-mother-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "Her head is uncovered and her hair falls long and loose behind her shoulders, breaking canon 'black hair in a low bun' and 'its end over her head'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The conch-shell bangles are drawn as bulbous ribbed seashell shapes, not 'one wide plain white conch-shell bangle (shankha)'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A red bindi dot sits below the sindoor line; canon gives only the sindoor in the parting.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "6492d49a180af1f0f44683335bfda672b5afe02e5fe074d8135987ad1f7bcc20": {
+   "key": "anchor-narrator-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The moustache is thick and bushy and runs past the corners of the mouth, not the brief's 'short neat trimmed black moustache ... that ends at the corners of his mouth'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The shirt has a turned-down western shirt collar and button placket, not the brief's panjabi 'with a short band collar'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "He wears black rubber flip-flop thongs, a modern-looking item, not the brief's 'plain black slippers'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "faces",
+     "detail": "The face is lined (forehead creases, eye bags) and reads well over 35, not the brief's 'youthful calm oval face'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The sleeves are rolled up to the elbows rather than a long panjabi sleeve.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A white block object cuts into the left edge, against 'behind him only a plain flat whitewashed wall'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "7eb31df39a4b61e1c5f4574864b4b25bd4a25c2ea514540f7dcac008965f5716": {
    "key": "anchor-narrator-default--c1",
    "kind": "still",
@@ -723,6 +1171,46 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "84d4431e6bb47d7d729c160e63e16ee3ee69f5c534a94d2fb868c8de6b9af541": {
+   "key": "anchor-narrator-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The moustache is thick and bushy and runs past the corners of the mouth, not the brief's 'short neat trimmed black moustache ... that ends at the corners of his mouth'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The shirt has a turned-down western shirt collar and button placket, not the brief's panjabi 'with a short band collar'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "He wears black rubber flip-flop thongs, a modern-looking item, not the brief's 'plain black slippers'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "faces",
+     "detail": "The face is lined with a heavy nose and reads well over 35, not the brief's 'youthful calm oval face'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Dark wooden ceiling beams fill both top corners and a shelf edge shows at the left, against 'only a plain flat whitewashed wall'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "b1bc22adb18a0d104afb83e9839606123319b4460a3792d1b1df3b552d152d3d": {
    "key": "anchor-narrator-default--c3",
    "kind": "still",
@@ -761,6 +1249,86 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "c3a46c00bf2de3179bfaa8925a955f235feb5819e04221c121d7fc7a1d73f144": {
+   "key": "anchor-narrator-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The moustache is thick and bushy and runs past the corners of the mouth, not the brief's 'short neat trimmed black moustache ... that ends at the corners of his mouth'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The shirt has a turned-down western shirt collar and button placket, not the brief's panjabi 'with a short band collar'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "He wears black rubber flip-flop thongs, a modern-looking item, not the brief's 'plain black slippers'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "faces",
+     "detail": "The face has forehead lines and eye bags and reads well over 35, not the brief's 'youthful calm oval face'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The sleeves are rolled up to the elbows.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "41eea74bc3b4baae8da185941390c88728171e01c98d08a6068b34555ffaa918": {
+   "key": "anchor-narrator-later--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The moustache is thick and bushy and runs past the corners of the mouth, not the brief's 'short neat trimmed black moustache ... that ends at the corners of his mouth'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The shirt has a turned-down western shirt collar and button placket, not the brief's panjabi 'with a short band collar'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "He wears black rubber flip-flop thongs, a modern-looking item, not the brief's 'plain black slippers'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The hair is cropped flat with no visible side parting, against 'black hair parted on the side'; the shirt also has a modern patch pocket.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A doorway frame cuts into the right edge, against 'only a plain flat whitewashed wall'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:41Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "4795c931471d1f9fc191b0ff77ce097fff6cdf526bcb178284609693919c2772": {
@@ -837,6 +1405,34 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "80fa3e975dd7b67d1a98fd0a679494119b256b5781b76b3c1ba16fd7ba9d24b5": {
+   "key": "anchor-narrator-later--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The moustache is thick and bushy and runs past the corners of the mouth, not the brief's 'short neat trimmed black moustache ... that ends at the corners of his mouth'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The shirt has a turned-down western shirt collar and button placket, not the brief's panjabi 'with a short band collar'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "He wears black rubber flip-flop thongs, a modern-looking item, not the brief's 'plain black slippers'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "41ff729934b71906bd4438a3b487b861b2d34fb91ee240179c1f9e7e47eefd21": {
    "key": "anchor-narrator-later--c3",
    "kind": "still",
@@ -881,6 +1477,80 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "a8db877afe46a85ba3f8526eb07d22e2ec1d77ed9a4129f25234f387eb9c8317": {
+   "key": "anchor-narrator-later--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The moustache is thick and bushy and runs past the corners of the mouth, not the brief's 'short neat trimmed black moustache ... that ends at the corners of his mouth'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The shirt has a turned-down western shirt collar and button placket, not the brief's panjabi 'with a short band collar'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "He wears black rubber flip-flop thongs, a modern-looking item, not the brief's 'plain black slippers'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The hair is cropped short with no visible side parting, against 'black hair parted on the side'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A barred wooden window sits in the top-left corner, against 'only a plain flat whitewashed wall'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "aca2d95afd5d0e7286349b56abea3f32373cdbd6f698eab12a6b8d93e61b6eab": {
+   "key": "anchor-rahamat-after--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "Overhead wires cross the sky at the left edge, a modern object on the review list ('wires or poles').",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The beard is solid black with no grey streaks, breaking canon 'a short grey-streaked beard' and the brief's 'a few grey streaks'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The turban is large and tall-wound, not the canon's 'small plain off-white turban wound low and close to the head'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "period",
+     "detail": "The shirt has a buttoned placket and a modern patch pocket, and the house wall is pale green rather than cream lime plaster.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:40Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "c4e016f92b34781c69be7b24c77221e8b3cff1dda363589c15da672933fa233c": {
@@ -975,6 +1645,46 @@
    "at": "2026-12-15T09:14:30Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "b7c29d2fdd81111ff256ff23c7df3b69299fc6cd4623e27cbaf5083c72aab761": {
+   "key": "anchor-rahamat-after--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "Overhead wires run across the sky at the upper left, a modern object on the review list ('wires or poles').",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The beard is solid black with no grey streaks, breaking canon 'a short grey-streaked beard'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The turban is large and tall-wound, not the brief's 'small plain off-white turban wound low and close to the head'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "The house has a sloping tiled roof with eaves, not the brief's 'flat roof with a plain parapet'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "period",
+     "detail": "The shirt has a turned-down western collar and button placket, and the wall is pale green rather than cream.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:40Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "aa39566d15f1911f13331f9ba36a8a276c2f11ce6b09c0630a68d68823833145": {
    "key": "anchor-rahamat-after--c3",
    "kind": "still",
@@ -1019,6 +1729,46 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "e3c247921ff17f96119994bad31cd1483d5f48b4b91882003bd2221927bdd512": {
+   "key": "anchor-rahamat-after--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "Overhead wires cross the sky at the left, a modern object on the review list ('wires or poles').",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The beard is solid black with no grey streaks, breaking canon 'a short grey-streaked beard'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The turban is large and tall-wound, not the brief's 'small plain off-white turban wound low and close to the head'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "The house has a sloping tiled roof with eaves, not the brief's 'flat roof with a plain parapet'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "period",
+     "detail": "The shirt has a turned-down western collar, and the wall is pale green rather than cream.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:40Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "0efe31d4c4abb0d28f1ea4afb613002abbedc4374284eb58d762f7ecc47de15a": {
@@ -1073,6 +1823,80 @@
    "at": "2026-12-15T09:14:30Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "2310ae30ad2c5610efd5fdc6fc2eade2e093482ec090aa6a30c359136929a4e4": {
+   "key": "anchor-rahamat-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "The striped bag's strap is over his RIGHT shoulder and the bag hangs on the left side of the picture, the reverse of canon 'over his left shoulder' and the brief's 'bag at his left hip on the right-hand side of the picture'.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "No shoulder-length hair is visible; the turban's hanging end covers his neck, breaking canon 'shoulder-length black hair' (wrong hair).",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "Overhead wires cross the sky at the left edge, a modern object on the review list ('wires or poles').",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "The house has a sloping tiled roof with eaves, not the brief's 'flat roof with a plain parapet', and the wall is pale green rather than cream.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:40Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "6a3da18048f8e7d2b34fdf497a6f2b9f3e3ec24320ea6ec8c695767f473be9a6": {
+   "key": "anchor-rahamat-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "The striped bag's strap is over his RIGHT shoulder and the bag hangs on the left side of the picture, the reverse of canon 'over his left shoulder' and the brief's 'bag at his left hip on the right-hand side of the picture'.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "Only a short curl of hair shows behind the ear, not canon 'shoulder-length black hair' (wrong hair).",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "Overhead wires cross the sky at the left edge, a modern object on the review list ('wires or poles').",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "The house has a sloping tiled roof with eaves, not the brief's 'flat roof with a plain parapet', and the wall is pale green rather than cream.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A separate fringed white scarf hangs from his left shoulder; the brief gives no scarf, only the turban's hanging end.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:40Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "92127aab38c309187a20008c6ce886058857ac125340e208b05348975ed604e5": {
    "key": "anchor-rahamat-default--c2",
    "kind": "still",
@@ -1123,6 +1947,40 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "147c74beb9408c453b779f04adac82b97272f873aad9ca77e50584be59be0a58": {
+   "key": "anchor-rahamat-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "The striped bag's strap is over his RIGHT shoulder and the bag hangs on the left side of the picture, the reverse of canon 'over his left shoulder' and the brief's 'bag at his left hip on the right-hand side of the picture'.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "No shoulder-length hair is visible under the turban and its tail, breaking canon 'shoulder-length black hair' (wrong hair).",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "Overhead wires cross the sky at the left edge, a modern object on the review list ('wires or poles').",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "The house has a sloping tiled roof with eaves, not the brief's 'flat roof with a plain parapet', and the wall is pale green rather than cream.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-anchors-20261216",
+   "at": "2026-12-16T03:34:40Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "1e0bce34aa5874e8742308e2c1cad7b20c74ef2aeb14c385178be4fa3493d231": {
@@ -1301,6 +2159,56 @@
    "at": "2026-12-15T09:14:22Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "8fa02b530b667107e9ef940e79e8a9733a90b04d25e1c12063383e719a9d64d3": {
+   "key": "plate-homeland-vision-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "A wooden utility pole with sagging wires stands in the valley at right behind the houses, against the review list 'wires or poles'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Roofs have projecting log beams and overhanging eaves, against 'each roof a plain flat mud roof with no overhang'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The walls carry lattice windows, not 'blank smooth mud walls'; a wooden cart/bench clutters the lower-left corner.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:43Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "571ad6bd8fb6623440a259850f41cfd107602693eb7fa8862e257e4199bbc787": {
+   "key": "plate-homeland-vision-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Roofs have projecting log beams and overhanging thatch-like eaves, against 'each roof a plain flat mud roof with no overhang'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The walls carry lattice windows, not 'blank smooth mud walls'; loose planks and a wheel lie at lower left.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:43Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "7dcb18a562c91046bf40a1a1a5ae2cb927648ef587d639fd40b861ae4d923b44": {
    "key": "plate-homeland-vision-day--c2",
    "kind": "still",
@@ -1367,6 +2275,74 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "1c493883a0f953184c2c8112549a2d0fe41161623161feae1ce143429ef3dc06": {
+   "key": "plate-homeland-vision-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "A turbaned man looks out of the top-left house doorway and a face peers from the middle house door, against 'empty of people'.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "A utility pole with wires stands at right down the track, against the review list 'wires or poles'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Roofs have projecting log beams and overhanging eaves, against 'a plain flat mud roof with no overhang'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:43Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "bf569c312121ff6f7045f9c9c0034378545225aaef8b6dc623c5449d11a41506": {
+   "key": "plate-inner-courtyard-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "The surrounding walls carry sloping terracotta-tiled roofs with deep timber eaves, against canon 'a two-storey lime-plastered house with a flat roof and parapet'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The brass pot at right is a narrow-necked vase fused into a separate round pot (two vessels merged), not 'a round brass water pot with a narrow neck'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The upper veranda has an ornate turned balustrade, not 'a plain masonry railing'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A small blank brown board/plaque hangs on the wall left of the curtained doorway, unasked.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Dark roof timbers intrude into the top-left corner, against 'plain uncluttered corners'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:42Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "dd840b4cbe12394a5f7f0ee73d1ae7090c40726192e5651c324b8364d4349fc6": {
@@ -1443,6 +2419,80 @@
    "at": "2026-12-15T09:14:05Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "e3624f9ad1e839ce1dffacb392772e1f4b219ee79fe024c9847ce8df45a8848d": {
+   "key": "plate-inner-courtyard-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "A pendant fitting hangs on a cord from the veranda ceiling above the curtained door and reads as an electric bulb fitting, out of 1890s Calcutta.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "The brass pot is a narrow-necked vase fused into a round pot (two merged vessels), not 'a round brass water pot with a narrow neck'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "Sloping tiled roofs with deep eaves instead of the canon flat roof and parapet.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "Two small blank board-like plaques on the ground-floor wall beside the doors, unasked.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A cut-off box/crate pokes in at the left edge, cluttering the frame edge.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:42Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "25aa61c0e72937bd359c730379c5f9ede7af9637b0362d6b699e36577671aeed": {
+   "key": "plate-inner-courtyard-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "The brass pot sits on top of the tulsi platform with the basil growing out of it; there is no pot 'standing on the paving beside it' and the bush does not grow from the pedestal top.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "Sloping tiled roofs with deep eaves instead of the canon flat roof and parapet.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A small unexplained fitting/knob on the orange wall right of the door and a long rain downpipe in the corner, unasked.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Dark roof timbers intrude into both top corners, against 'plain uncluttered corners'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:42Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "d755cb5105d13396330b0fa0390e17792b8cb67d23e6b7f0d8900fe1826130b9": {
    "key": "plate-inner-courtyard-day--c3",
    "kind": "still",
@@ -1481,6 +2531,40 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "0e54a8d1b43a46dff336dd2e9ea9937abbc48269a0ec1db893ececa657311928": {
+   "key": "plate-lane-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "Overhead wires sag across the sky between the houses at the far end of the lane (centre right), against the review list 'wires or poles'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "Every house has a pitched terracotta-tiled roof with eaves; the brief's 'flat roofs edged with plain parapet walls, the roofline of parapets against a strip of sky' is missing.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A modern-looking wall lantern/sconce is fixed beside the arched door on the left house, not a kerosene lamp bracket.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "period",
+     "detail": "The upper-left window appears to be a glazed casement frame rather than shutters over bars.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:42Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "8b1827ef3bc64ee328213e801564c5bde8c956ec5e1167729eed074ed6487ff9": {
@@ -1549,6 +2633,62 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "5435fcaf18ff13cd250037cc72a676714dc4c08ef8e5d4e9ae3054503fbaa871": {
+   "key": "plate-lane-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "Several overhead wires run across the sky down the lane above the far houses (centre), against the review list 'wires or poles'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "Pitched tiled roofs with eaves on both sides; the brief's flat roofs with parapet walls against the sky are missing.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A wall lantern/sconce on the yellow house beside its window, unasked.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:42Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "4a8b669762d51bd64f993a1a9b3e7e6580d1ea76d279835ca708b2ebf3909545": {
+   "key": "plate-lane-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "A bundle of cables runs down and across the wall of the left-hand houses (mid left), against the review list 'wires or poles'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "Pitched tiled roofs with eaves and downpipes on both sides; the brief's flat roofs with parapet walls against the sky are missing.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "period",
+     "detail": "Distant houses at the end of the lane show what read as glazed window panes, against 'iron-barred windows with no glass'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:42Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "a2761c188da5ab128b14608cce3ff4b9beefac74062cddede2600d5732050828": {
@@ -1721,6 +2861,68 @@
    "at": "2026-12-15T09:14:22Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "ab96b8cfdcd1562d4d65aecf3225257d6640b795d0633e0b6163c62f87d24885": {
+   "key": "plate-novel-vision-night--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Half-timbered houses frame both sides with a lit cobbled promenade, an iron fence and a distant house, beyond the brief's single tower, cliff, river and moon.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "The tower window and the right house glow warm yellow lamplight and the walkway is warm-lit, against 'lit only by moonlight'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A pennant flag flies from the tower top, unasked.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:43Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "68c088f1e1dcb094eb4bcadd7d9563ef96ab394e0ca21f81d42a0b8cc9df3d4c": {
+   "key": "plate-novel-vision-night--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "A face peers out of the arched doorway of the house at lower right, against 'empty of people'.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "A wire runs from the tower to the house at right, against the review list 'wires or poles'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "The tower window glows warm yellow lamplight and the path is warm-lit, against 'lit only by moonlight'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A half-timbered house and a cobbled path occupy the right side, beyond the brief's single tower, cliff, river and moon.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:43Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "e925212f973b898b4a87f7d7bc028038e458bad4023966fed3fad2092557fc8a": {
    "key": "plate-novel-vision-night--c2",
    "kind": "still",
@@ -1775,6 +2977,46 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "4ebcc9f748ae87026dc356dd9b79d165b8f0c9f682d73842bdf632d129099031": {
+   "key": "plate-novel-vision-night--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "A face with eyes looks out from the barred tower window, against 'empty of people'.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "A street lamp post with a lantern stands at right and a wire runs from it to the tower, against 'lit only by moonlight' and the review list 'wires or poles'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "The tower window and the doorway at right glow warm lamplight, against 'lit only by moonlight'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Houses frame both sides of the picture, beyond the brief's single tower, cliff, river and moon.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A pennant flag flies from the tower top, unasked.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "8fa9b2b1d7434abe5a4287d4181da39e0831c90d80007bc725c17a5ecd87971d": {
@@ -1885,6 +3127,40 @@
    "at": "2026-12-15T09:14:22Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "61088cf86c6e68fe071c6a20215a2bf19eb12ef507a73e61c483cc3b08ed67ff": {
+   "key": "plate-street-door-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "Overhead wires cross the sky at upper right and in the left side street, and hang off the right-hand houses, against the review list 'wires or poles'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "The house has a pitched tiled roof with deep eaves, not 'a flat roof with a plain parapet against clear blue sky'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The lane in front is bare earth/cement with only a strip of red brick at the wall, and the door has two stone steps, not 'red brick paving of the narrow lane' and 'one low stone doorstep'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "A pale rectangular patch like a removed plaque on the wall left of the window.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:42Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "e459c39ada7bcda95103f2a2faaad15e9f88be4796899e8fb987dddc17631050": {
    "key": "plate-street-door-day--c1",
    "kind": "still",
@@ -1951,6 +3227,80 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "547024096465133f6866fe594a3871285ba36f134ab71aa33a6b6b3ef614d8db": {
+   "key": "plate-street-door-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "Two upper-floor windows (top left and right) are glazed casements with glass panes, against 'iron-barred windows with no glass'.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "Overhead wires cross the sky at right above the neighbouring house, against the review list 'wires or poles'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "lettering",
+     "detail": "A small plaque right of the door frame carries faint line marks that read as text.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "Pitched tiled roof with deep eaves instead of a flat roof with a plain parapet.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Two stone steps instead of 'one low stone doorstep'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:42Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "d8fa5009044ea9214ad7236ea0c0c47a4240a1218e844ab8db805203bd97b739": {
+   "key": "plate-street-door-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "Overhead wires sweep across the sky at top left and drape along the right-hand houses, against the review list 'wires or poles'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "lettering",
+     "detail": "A white nameplate right of the door carries faint line marks that read as text; a second blank board sits left of the door.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "Pitched tiled roof with deep eaves instead of a flat roof with a plain parapet.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Two stone steps instead of 'one low stone doorstep'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:42Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "f08836f03481e3d7347a79e1f99d0c93c1066f4328f14723e3c971c168722b6e": {
@@ -2021,6 +3371,46 @@
    "at": "2026-12-15T09:14:05Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "df4876abf54cf879b784990725d5b7203a0e34e34ade64bfadca8ef419779a95": {
+   "key": "plate-study-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "Through the bars a long receding lane with houses and a tree is seen, not 'only the plain sunlit lime-plastered wall of the house across the narrow lane'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "A barred light patch on the right wall and a paned grid of light on the floor come from a source behind the camera, not from the one window in the back wall.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "The dip pen stands upright in the inkpot instead of 'lying flat beside it'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The shelf is about table height, not 'knee-high'; a bright skylight-like patch sits on the ceiling.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "lettering",
+     "detail": "Book spines carry faint tooled marks that could read as titles on close look.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:42Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "77b56616776744da90b64b2d1d920f226bde40f59f9cc102597c1595f2e94af5": {
    "key": "plate-study-day--c2",
    "kind": "still",
@@ -2053,6 +3443,80 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:05Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "a2fc5aea5005924532d23d2f386c4dd9e92ae98da0fb9c059ada50a0d538da34": {
+   "key": "plate-study-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "A wire crosses the sky seen through the barred window, against the review list 'wires or poles'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "Through the bars a receding lane with a green house is seen, not 'only the plain sunlit lime-plastered wall of the house across the lane'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "A large patch of sunlight on the left wall and the lattice shadow on the floor come from the left, while the only window is on the right wall.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "The dip pen stands upright in the inkpot instead of 'lying flat beside it'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "period",
+     "detail": "The house across the lane shows glazed window panes.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:42Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "dd57a60c1a74c2ffd95158c0265f9f334db553f50a96c0b09388edfffe3253d2": {
+   "key": "plate-study-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "Through the bars a long receding lane is seen, not 'only the plain sunlit lime-plastered wall of the house across the narrow lane'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "Window-shaped light falls on both side walls at once and on the floor from no visible opening; only the back-wall window exists.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "The dip pen stands upright in the inkpot instead of 'lying flat beside it'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "lettering",
+     "detail": "Book spines carry faint tooled marks that could read as titles on close look.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb-plates-20261216",
+   "at": "2026-12-16T03:34:42Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "fc5bc20103ba56d337fcf2177ecb1781d6002d30df071201e1e153d0ee9010ee": {

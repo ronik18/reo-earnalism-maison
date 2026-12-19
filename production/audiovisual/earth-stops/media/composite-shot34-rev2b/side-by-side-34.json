@@ -1,0 +1,186 @@
+{
+ "frames_dir": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-34/build-rev2/frames",
+ "frames_equal_to_render": 156,
+ "zone_beside_caption": [
+  342.0,
+  24.0,
+  858.3125,
+  258.0
+ ],
+ "rev2b": {
+  "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-34/build-rev2b/shot-34.mov",
+  "clip_sha256": "a689ea0523725cdce2f70d5ebb45a21ca7f474cf37f54766d20bd392d1321579",
+  "frames": 156,
+  "picture_away_from_overlays": {
+   "max_diff": 25,
+   "mean_diff": 0.4214
+  },
+  "regions": {
+   "black_space": {
+    "codec_churn_mean": 0.0,
+    "codec_churn_p99.9": 0.0,
+    "codec_churn_max": 0.0,
+    "block_ratio_before": {
+     "8": NaN,
+     "16": NaN
+    },
+    "block_ratio_after": {
+     "8": NaN,
+     "16": NaN
+    }
+   },
+   "disc": {
+    "codec_churn_mean": 0.261,
+    "codec_churn_p99.9": 1.33,
+    "codec_churn_max": 2.7,
+    "block_ratio_before": {
+     "8": 0.998,
+     "16": 0.993
+    },
+    "block_ratio_after": {
+     "8": 0.997,
+     "16": 0.993
+    }
+   },
+   "ocean": {
+    "codec_churn_mean": 0.194,
+    "codec_churn_p99.9": 2.0,
+    "codec_churn_max": 4.0,
+    "block_ratio_before": {
+     "8": 0.919,
+     "16": 1.03
+    },
+    "block_ratio_after": {
+     "8": 0.933,
+     "16": 1.043
+    }
+   }
+  },
+  "text": {
+   "caption": {
+    "block_ratio_8_before": 0.945,
+    "block_ratio_8_after": 0.946,
+    "max_abs_diff_around_glyphs": 5
+   },
+   "inset": {
+    "block_ratio_8_before": 1.129,
+    "block_ratio_8_after": 1.326,
+    "max_abs_diff_around_glyphs": 48
+   }
+  },
+  "black_beside_text": {
+   "zone": [
+    336,
+    24,
+    858,
+    258
+   ],
+   "ground": "no overlay and max code <= 2 before encoding",
+   "block_mean_lift_max": 0.5,
+   "at_frame": 0,
+   "blocks_over_2.5_max_per_frame": 0,
+   "pixel_lift_max": 5.0
+  },
+  "legal_range_10bit": {
+   "below_64_free_of_overlays_and_8px_clear": 0,
+   "below_64_under_or_within_8px_of_overlays": 0,
+   "below_64_in_zone_beside_text": 0,
+   "pre_encode_overlay_pixels_below_legal_black": 0,
+   "below_64_total": 0,
+   "below_64_max_per_frame": 0,
+   "min_luma": 65,
+   "outside_20_984_worst_frame_percent": 0.0,
+   "outside_20_984_worst_frame": 0,
+   "refusal": []
+  },
+  "encoder": "prores-hq-bpm8000"
+ },
+ "rev2": {
+  "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-34/build-rev2/shot-34.mov",
+  "clip_sha256": "83c909efa8aeb45cb812d9568ffc2412499f66d5b5ecff78d2f5b8899620cd9b",
+  "frames": 156,
+  "picture_away_from_overlays": {
+   "max_diff": 45,
+   "mean_diff": 1.3136
+  },
+  "regions": {
+   "black_space": {
+    "codec_churn_mean": 0.0,
+    "codec_churn_p99.9": 0.0,
+    "codec_churn_max": 0.0,
+    "block_ratio_before": {
+     "8": NaN,
+     "16": NaN
+    },
+    "block_ratio_after": {
+     "8": NaN,
+     "16": NaN
+    }
+   },
+   "disc": {
+    "codec_churn_mean": 1.539,
+    "codec_churn_p99.9": 10.0,
+    "codec_churn_max": 25.3,
+    "block_ratio_before": {
+     "8": 0.998,
+     "16": 0.993
+    },
+    "block_ratio_after": {
+     "8": 0.981,
+     "16": 0.977
+    }
+   },
+   "ocean": {
+    "codec_churn_mean": 0.583,
+    "codec_churn_p99.9": 6.33,
+    "codec_churn_max": 14.3,
+    "block_ratio_before": {
+     "8": 0.919,
+     "16": 1.03
+    },
+    "block_ratio_after": {
+     "8": 1.092,
+     "16": 1.194
+    }
+   }
+  },
+  "text": {
+   "caption": {
+    "block_ratio_8_before": 0.945,
+    "block_ratio_8_after": 0.952,
+    "max_abs_diff_around_glyphs": 37
+   },
+   "inset": {
+    "block_ratio_8_before": 1.129,
+    "block_ratio_8_after": 1.337,
+    "max_abs_diff_around_glyphs": 98
+   }
+  },
+  "black_beside_text": {
+   "zone": [
+    336,
+    24,
+    858,
+    258
+   ],
+   "ground": "no overlay and max code <= 2 before encoding",
+   "block_mean_lift_max": 3.62,
+   "at_frame": 0,
+   "blocks_over_2.5_max_per_frame": 18,
+   "pixel_lift_max": 23.0
+  },
+  "legal_range_10bit": {
+   "below_64_free_of_overlays_and_8px_clear": 4524,
+   "below_64_under_or_within_8px_of_overlays": 428064,
+   "below_64_in_zone_beside_text": 431964,
+   "pre_encode_overlay_pixels_below_legal_black": 0,
+   "below_64_total": 432588,
+   "below_64_max_per_frame": 2773,
+   "min_luma": 20,
+   "outside_20_984_worst_frame_percent": 0.0,
+   "outside_20_984_worst_frame": 93,
+   "refusal": []
+  },
+  "encoder": "prores-hq"
+ }
+}

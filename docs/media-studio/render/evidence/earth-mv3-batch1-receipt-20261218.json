@@ -1,0 +1,129 @@
+{
+ "schema": "earth-stops.host-batch-receipt/1",
+ "at": "2026-12-18T11:34:25Z",
+ "clip": "MV-3",
+ "frames": "1-54",
+ "from": "second host (arm64), rendered by Codex",
+ "archive": {
+  "sha256": "c4ea93fa6aaf94f3c08ba0af07df87e09a830017869658d0d957ab61e7c4e4b5",
+  "bytes": 117032960,
+  "members": 55,
+  "note": "54 PNG and MANIFEST.json; only plain files; unpacked by name into a new folder"
+ },
+ "verified_here": {
+  "png_sha256_equal_to_manifest": 54,
+  "decoded_rgb_sha256_equal_to_manifest": 54,
+  "size_2560x1440_rgb": 54,
+  "frame_30_equals_single_upload": true,
+  "spec_sha256_equal_to_root": true,
+  "code_pins_equal_to_root_snapshot": "18 of 18",
+  "input_maps": "cloud map file-equal; day map and night map differ by file hash and are equal when decoded (derived PNGs, as recorded before)",
+  "blender": "5.3.1 on both hosts (the manifest says its value comes from the runtime's package metadata, not from a process attestation)",
+  "samples": 48,
+  "seed": 414
+ },
+ "condition_2_temporal": {
+  "status": "OPEN",
+  "second_form_as_worded": {
+   "pixel_level": {
+    "second_host_mv3_1_54": {
+     "frames": 54,
+     "checked": 52,
+     "flash_pixels_total": 2003580,
+     "flash_pixels_max_in_a_frame": 38851,
+     "step_mean_abs_range": [
+      2.9800114133230453,
+      3.016665862911523
+     ],
+     "step_pixels_over_4_range": [
+      424623,
+      426111
+     ]
+    },
+    "reference_host_mv1_200_253": {
+     "frames": 54,
+     "checked": 52,
+     "flash_pixels_total": 1309933,
+     "flash_pixels_max_in_a_frame": 25979,
+     "step_mean_abs_range": [
+      2.450365708590535,
+      2.4865072016460905
+     ],
+     "step_pixels_over_4_range": [
+      336487,
+      343139
+     ]
+    }
+   },
+   "block_8x8_level": {
+    "second_host_mv3_1_54": {
+     "frames": 54,
+     "checked": 52,
+     "block_flash_over_4_total": 2689,
+     "block_flash_over_2_total": 10688,
+     "largest_block_flash_levels": 19.265625,
+     "block_step_mean_abs_range": [
+      1.2636533975601196,
+      1.2941155433654785
+     ],
+     "block_step_max_range": [
+      42.921875,
+      56.609375
+     ],
+     "frame_mean_step_max_per_channel": [
+      0.02765655517578125,
+      0.02449798583984375,
+      0.0231170654296875
+     ],
+     "frame_mean_first_last": [
+      [
+       39.656089782714844,
+       39.32073211669922,
+       38.06581115722656
+      ],
+      [
+       38.51554870605469,
+       38.250572204589844,
+       36.94231414794922
+      ]
+     ]
+    },
+    "reference_host_mv1_200_253": {
+     "frames": 54,
+     "checked": 52,
+     "block_flash_over_4_total": 3690,
+     "block_flash_over_2_total": 11557,
+     "largest_block_flash_levels": 19.4375,
+     "block_step_mean_abs_range": [
+      1.2205097675323486,
+      1.2472118139266968
+     ],
+     "block_step_max_range": [
+      39.96875,
+      56.796875
+     ],
+     "frame_mean_step_max_per_channel": [
+      0.03349113464355469,
+      0.02416229248046875,
+      0.016355514526367188
+     ],
+     "frame_mean_first_last": [
+      [
+       21.686349868774414,
+       22.331640243530273,
+       22.8442440032959
+      ],
+      [
+       20.340972900390625,
+       21.55788230895996,
+       22.174131393432617
+      ]
+     ]
+    }
+   },
+   "reading": "The clip moves fast enough that ordinary cloud detail crossing a pixel or a block gives 'one-frame departures over 4 levels' on the reference host's own clip as well, in the same order of size. The measure as worded therefore cannot tell a flash from motion and is NOT used to pass the condition. What it does show: the per-frame step statistics are steady to about 1 per cent across the 54 frames and the whole-frame mean moves by at most 0.03 level a frame (no exposure pop)."
+  },
+  "first_form": "in work: reference frames 31 to 54 are being rendered on the reference host (with frame 30: 25 consecutive) so that the second host's same frames are compared directly and the frame-to-frame statistics are compared within the 10 per cent the review asks; about five hours of spare cores"
+ },
+ "result": "batch received and verified as bytes; condition 1 met for frame 30; frame 150 and condition 2 still open; frames stay provisional; nothing accepted"
+}

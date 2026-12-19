@@ -1,0 +1,84 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "f3d61611bd5664a2632c31008fdd813d9cef281f5a0aca7a8e4c9038595a08cb"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-mix3-a04#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "bc03d0ad1a1b860f9b28ab33fd3e18de5307e0c00ab07d0ddd2aceab809a4104"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 1,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-mix3-a04#1",
+ "identity": "5aa66956bc787737fb5fde90c6e749f043507aee4ffe1bd530fa25d5563f377d",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "t1",
+    "note": "And then it would tend to move toward the poles relative to the land. Case three: Suppose the whole planet has no spin left. First, the sky. Today one turn against the stars takes twenty-three hours"
+   },
+   {
+    "answer": "no",
+    "id": "t2",
+    "note": "There is no interrupting clause between about 8.5 s and 11.5 s. The narrator pauses between 'Suppose the whole planet' (ending around 8.8 s) and 'has no spin left' (starting around 11.4 s), with only background ambient audio and music playing during that interval."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../../../../../../../../../../tmp/claude-0/s/225564268549/scratchpad/sound/mix3/gemini/packets/es-mix3-a04/packet.json",
+  "sha256": "2f6af800716817b57b26cda9f0ec49f0b1a2bb187d16834b88085dfa93d54274"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "f3d61611bd5664a2632c31008fdd813d9cef281f5a0aca7a8e4c9038595a08cb",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "12d5e13add6ad204bb9e5edb7ec6ce49392178ac903fb17512354a66e9a82354",
+ "result_sha256": "070970b85eecd17d2924fb48383122ce5c16ae5e391ba4e18894ec9a9b8c57fa",
+ "review_id": "es-mix3-a04",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 488,
+   "text": 708
+  },
+  "output_tokens": 2019
+ },
+ "usage_usd": "0.008469",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-18T11:37:12Z"
+}

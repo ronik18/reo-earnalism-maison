@@ -1,0 +1,49 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "Y",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is a night sea and beach under a starry sky."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "Small waves roll in and fade on the sand while the camera stays still."
+    },
+    {
+      "id": "c3",
+      "kind": "visual",
+      "source": null,
+      "statement": "No moon or other bright disc appears in the sky."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "The stars hold steady and do not flicker or move across the sky."
+    }
+  ],
+  "duration_s": 3,
+  "id": "D-Y-S1",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "What If?",
+  "prompt": "A quiet beach at night under a clear sky with no moon. The Milky Way arches over a calm dark sea, and small waves roll in and fade on the pale sand. Static wide shot, long exposure look, deep blue shadows.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; no factual claim beyond a night sky.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "screening",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "A calm 'Earth without the Moon' shot that tests whether the model leaves out a bright disc it normally adds."
+}

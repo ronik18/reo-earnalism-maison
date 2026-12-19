@@ -1,0 +1,58 @@
+{
+ "schema": "earth-stops.source-rulings/1",
+ "PROPOSED_NOT_IN_FORCE": true,
+ "note": "A proposal only, written by the assembly lane on 2026-12-18T12:06Z; the plan reads source-rulings.json, not this file. Rule: where one stored build of a shot is the one an independent review accepted (review-state.json), propose it; otherwise no proposal. Root rules and copies the rows it agrees with into source-rulings.json. Rows already adopted there are not repeated.",
+ "shots": {
+  "17": {
+   "sha256": "7a7674add596c489892b33f44a5861d24d972833bf020a5e803ebeb555dba950",
+   "folder": "diagram-clips-rollout2",
+   "by": "PROPOSED",
+   "reason": "the roll-out 2 build that independent re-review C accepted as a clip (review-rollout2-C-rereview-20261218.md); the fix-pass-2, 3 and 4 builds stored beside it are older, and no review accepted the fix-pass-4 builds"
+  },
+  "35": {
+   "sha256": "2ee21bd56454f0fbb3ec25c5fbe0ee9bf404035422c8841fbccdccbe9e277544",
+   "folder": "diagram-clips-rollout2",
+   "by": "PROPOSED",
+   "reason": "the roll-out 2 build that independent re-review C accepted as a clip (review-rollout2-C-rereview-20261218.md); the fix-pass-2, 3 and 4 builds stored beside it are older, and no review accepted the fix-pass-4 builds"
+  }
+ },
+ "colour": {
+  "ff305eed236014264d67835e088f5e6a0d6e4b563c2986149cd2b24fa6807e91": {
+   "range": "tv",
+   "matrix": "bt709",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "PROPOSED (assembly worker)",
+   "at": "2026-12-18T12:06Z",
+   "reason": "fix-pass-1 composite proof (ProRes 422 HQ, 10-bit): tagged bt709 matrix, primaries and transfer but no range tag; measured on its first three frames, the 1st-percentile luma is 64 (legal black of 10-bit limited range; full range would put it near 0), and the same lane's fix-pass-4 clips carry the tag 'tv'. Needed only if this file is ever read as a source; shot 29 and 31 use their fix-pass-4 builds by root's rulings",
+   "clip": "composite-proofs-fix1/shot-29.mov"
+  },
+  "b3f087e7eb480ef1ebfffa9673868e8898955f4fb9e654aed42e9214cfbad8ca": {
+   "range": "tv",
+   "matrix": "bt709",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "PROPOSED (assembly worker)",
+   "at": "2026-12-18T12:06Z",
+   "reason": "fix-pass-1 composite proof (ProRes 422 HQ, 10-bit): tagged bt709 matrix, primaries and transfer but no range tag; measured on its first three frames, the 1st-percentile luma is 64 (legal black of 10-bit limited range; full range would put it near 0), and the same lane's fix-pass-4 clips carry the tag 'tv'. Needed only if this file is ever read as a source; shot 29 and 31 use their fix-pass-4 builds by root's rulings",
+   "clip": "composite-proofs-fix1/shot-31.mov"
+  },
+  "81fa6124a24729284e95a4fe6135dee06c7efd42554691aa5902ff25ce3ca6c7": {
+   "range": "tv",
+   "matrix": "bt709",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "by": "PROPOSED (assembly worker)",
+   "at": "2026-12-18T12:06Z",
+   "reason": "fix-pass-1 composite proof (ProRes 422 HQ, 10-bit): tagged bt709 matrix, primaries and transfer but no range tag; measured on its first three frames, the 1st-percentile luma is 64 (legal black of 10-bit limited range; full range would put it near 0), and the same lane's fix-pass-4 clips carry the tag 'tv'. Needed only if this file is ever read as a source; shot 53's only stored file is this stale proof (STALE_PROOF), so the declaration alone does not make it usable",
+   "clip": "composite-proofs-fix1/shot-53.mov"
+  }
+ },
+ "for_root": {
+  "23": "two builds stored: the roll-out 1 build 453312b6 (sent back) and revision 2b d2163e07 (with a reviewer). No proposal until the re-review answers.",
+  "56": "two builds stored: the roll-out 1 build 570414cd (sent back) and revision 2b f2e5863b (with a reviewer). No proposal until the re-review answers.",
+  "65": "two builds stored, both without a clip acceptance: the first build a7f11d67 (lacks the 2012 composite's credit, superseded) and revision 2 d4635328 (sent back, M65-1). No proposal; a revision 3 is expected.",
+  "24": "root's ruling of 09:30Z names revision 2 (35f79779); revision 3 (ca95c441) is stored and with a reviewer; a new ruling is needed only if the re-review accepts revision 3.",
+  "34": "one build stored, revision 1 (a967bce3), sent back; no ruling needed (single candidate), revision 2 is in work."
+ }
+}

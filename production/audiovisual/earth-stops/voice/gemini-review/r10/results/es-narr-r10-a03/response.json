@@ -1,0 +1,34 @@
+{
+ "body_bytes": 10350,
+ "body_sha256": "9152ddf78ec6cbaaf792e18aa2a751cfdf15a5b4bd451dad17f570f0f8a2ec13",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r10-a03#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"high\",\n      \"locator\": \"00:52-00:55\",\n      \"observation\": \"The narrator adds the phrase 'the way Phobos is nearing Mars' after 'begin to spin Earth up', which is not present in the script.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"The narrator adds an extra phrase ('the way Phobos is nearing Mars') at the end (00:52-00:55) that is not in the script.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, numbers, and technical terms are pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice sounds natural with no synthetic artefacts, glitches, clicks, or abrupt loudness changes.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is steady and comfortable for a documentary listener.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are naturally placed at clause and sentence boundaries with no overly long silences.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaged, well-paced, and appropriately emphasised for a science documentary.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean with no noticeable background noise, hiss, hum, clipping, or echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording starts cleanly at the first word and finishes cleanly without cutting off any words.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 505,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 505
+   }
+  ],
+  "promptTokenCount": 3577,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1938
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1639
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1460,
+  "totalTokenCount": 5542
+ }
+}

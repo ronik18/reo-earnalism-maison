@@ -1,0 +1,139 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "6edeef08acaa8cc3baac1a089b32ae4744a8d1764263c0d5f526e9303e05fbab"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r9-a10#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "dac18f3a120a7a20f512af8e267324b0c2f14f263e74303dfea2bcf5f78098e9"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 3
+ },
+ "final_key": "gr.es-narr-r9-a10#1",
+ "identity": "6a07009b7dd831540780dfaab3d89f09654d66779aa5890dfbbb6489b3bc675a",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "Several words were substituted or altered from the script."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "Pronunciation is clear throughout."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "Audio shows no notable synthetic defects."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "Pacing is steady and comfortable."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses align naturally with phrasing."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "Delivery tone fits narrative style well."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "Audio is clear without audible interference."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "Complete take without cutoff."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:33-00:35",
+    "observation": "Narrator says 'NASA's' instead of 'the'.",
+    "severity": "medium"
+   },
+   {
+    "check_id": "w1",
+    "locator": "00:57-01:00",
+    "observation": "Narrator says 'Its day lasts about 29 and a half of ours' instead of 'A lunar solar day lasts about twenty-nine and a half Earth days'.",
+    "severity": "medium"
+   },
+   {
+    "check_id": "w1",
+    "locator": "01:00-01:03",
+    "observation": "Narrator says 'and NASA gives its equator a range' instead of 'The Moon's equator swings'.",
+    "severity": "medium"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r9-a10/packet.json",
+  "sha256": "e408a9bcfb196e20d4b8dd46d6ba6708fd3c6adb16df1a273d3bc5661e56f881"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "6edeef08acaa8cc3baac1a089b32ae4744a8d1764263c0d5f526e9303e05fbab",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "cf6bef58ac937d67266a671421d25d6addb0e8d2d6087cdd9f5e27005ae923c3",
+ "result_sha256": "2e9d1227699b59af760347e5650dab9e61593137eb70119eaad0feee6827acc5",
+ "review_id": "es-narr-r9-a10",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1922,
+   "text": 1489
+  },
+  "output_tokens": 1695
+ },
+ "usage_usd": "0.008915",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-17T18:43:04Z"
+}

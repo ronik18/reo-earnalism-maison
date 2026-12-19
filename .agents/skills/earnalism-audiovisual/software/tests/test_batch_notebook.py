@@ -1,5 +1,5 @@
 """scripts/batch_notebook.py: the generated driver runs several fake job notebooks in one process with a per-job hard stop."""
-import hashlib, json, os, stat, subprocess, sys, tempfile, types, unittest
+import hashlib, json, os, stat, subprocess, sys, tempfile, threading, time, types, unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "batch_notebook.py"
@@ -23,6 +23,15 @@ import json, pathlib, os
 d = pathlib.Path(os.environ['TEST_JOBS']) / JOB_ID
 (d / 'manifest.json').write_text(json.dumps({'job_id': JOB_ID, 'status': 'COMPLETE'}))
 """
+# job-a also runs a heartbeat the way a real job's helper block does: a daemon thread that reads its globals each turn
+HEARTBEAT_BODY = OK_BODY + """import threading
+HEARTBEAT_S = 0.05
+HEARTBEAT_STOP = threading.Event()
+def _heartbeat():
+    while not HEARTBEAT_STOP.wait(HEARTBEAT_S):
+        pass
+threading.Thread(target=_heartbeat, daemon=True, name='eav-test-heartbeat').start()
+"""
 STOP_BODY = """if RUN is not True:
     raise RuntimeError('no')
 import threading, time
@@ -45,7 +54,7 @@ class BatchNotebookTest(unittest.TestCase):
             root = td / "production" / "audiovisual" / "tt"
             (td / "production/audiovisual/codex-prompts").mkdir(parents=True)
             drive = td / "drive"
-            specs = [("job-a", OK_BODY), ("job-b", STOP_BODY), ("job-c", FAIL_BODY), ("job-d", FAIL_BODY), ("job-e", OK_BODY)]
+            specs = [("job-a", HEARTBEAT_BODY), ("job-b", STOP_BODY), ("job-c", FAIL_BODY), ("job-d", FAIL_BODY), ("job-e", OK_BODY)]
             for jid, body in specs:
                 d = root / "jobs" / jid
                 d.mkdir(parents=True)
@@ -87,13 +96,18 @@ class BatchNotebookTest(unittest.TestCase):
             old_path, old_env = os.environ["PATH"], os.environ.get("TEST_JOBS")
             os.environ["PATH"] = f"{smi.parent}:{old_path}"
             os.environ["TEST_JOBS"] = str(drive)
+            thread_errors = []
+            old_hook = threading.excepthook
+            threading.excepthook = lambda a: thread_errors.append("%s: %s" % (a.exc_type.__name__, a.exc_value))
             try:
                 g = {"RUN": True}
                 for i, src in enumerate(cells[1:]):
                     src = src.replace("/content/drive/MyDrive/earnalism-audiovisual/tt", str(drive))
                     src = src.replace('drive.mount("/content/drive")', "drive.mount('/x')")
                     exec(compile(src, f"<batch {i}>", "exec"), g)
+                time.sleep(0.3)   # several heartbeat turns: a thread left behind would have raised by now
             finally:
+                threading.excepthook = old_hook
                 os.environ["PATH"] = old_path
                 if old_env is None:
                     os.environ.pop("TEST_JOBS", None)
@@ -110,6 +124,9 @@ class BatchNotebookTest(unittest.TestCase):
             self.assertTrue((drive / "job-a" / "manifest.json").is_file())
             self.assertFalse((drive / "job-e" / "manifest.json").exists())
             self.assertEqual(real_unassign, [1], "the batch ends the real runtime once, at the end")
+            # a job's heartbeat ends with the job: no thread is left to wake into the cleared namespace
+            self.assertEqual(thread_errors, [])
+            self.assertFalse([t for t in threading.enumerate() if t.name == "eav-test-heartbeat"])
             self.assertEqual(summary["gpu"], "NVIDIA L4")
             # nothing but the driver's own files was written beside the job folders' inputs
             self.assertEqual(sorted(p.name for p in (drive / "job-a").iterdir()), ["film_clips.ipynb", "inputs.zip", "manifest.json"])

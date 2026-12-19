@@ -194,6 +194,35 @@ class RunPodUnitTests(unittest.TestCase):
         self.assertEqual(runpod_run.sweep(api, now=lambda: 5000, run_id="b#1"), ["p2"])
         self.assertNotIn("p3", api.terminated)
 
+    def test_pod_list_is_never_assumed_empty(self):
+        """Only the whole list counts. An error body, another shape, an empty body, a missing paging field or a
+        second page raises: an empty list would tell the duplicate check, the clean-up and the sweep that no pod
+        exists."""
+        def api_for(body):
+            class Opener:
+                def open(self, req, timeout=None):
+                    class R:
+                        status = 200
+                        def read(self_):
+                            return body
+                        def __enter__(self_):
+                            return self_
+                        def __exit__(self_, *a):
+                            return False
+                    return R()
+            return runpod_run.Api("k", opener=Opener(), sleep=lambda s: None)
+        whole = {"pods": [{"id": "p1", "name": "eav-x"}], "pagination": {"hasNextPage": False, "nextCursor": None}}
+        self.assertEqual(api_for(json.dumps(whole).encode()).pods(), whole["pods"])
+        self.assertEqual(api_for(b'{"pods": [], "pagination": {"hasNextPage": false}}').pods(), [])
+        for bad in (b"", b"null", b'{"error": "internal"}', b'{"data": [{"id": "p1"}]}', b'[{"id": "p1"}]',
+                    b'{"pods": null, "pagination": {"hasNextPage": false}}', b'{"pods": ["p1"], "pagination": '
+                    b'{"hasNextPage": false}}', b'{"pods": []}', b'{"pods": [], "pagination": {"hasNextPage": true, '
+                    b'"nextCursor": "c"}}', b'{"pods": [], "pagination": {}}'):
+            with self.assertRaises(runpod_run.RunPodError, msg=bad):
+                api_for(bad).pods()
+        with self.assertRaises(runpod_run.RunPodError):       # the sweep fails loudly instead of reporting nothing
+            runpod_run.sweep(api_for(b'{"error": "internal"}'))
+
     def test_api_errors_never_carry_the_key(self):
         class Opener:
             def open(self, req, timeout=None):
@@ -620,6 +649,11 @@ class RunPodRequestTests(_tmr.ModalRequestTests):
         super().setUp()
         rates = json.loads((self.titles / "rates.json").read_text())
         (self.titles / "rates.json").write_text(json.dumps({**rates, **RATES}))
+        # modal-request --backend runpod counts the pilot envelope on the provider ledger (tests/test_runpod_envelope.py)
+        from tests.test_runpod_envelope import seed_envelope
+        _, patch = seed_envelope(self.d / "provider")
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def test_request_records_the_backend_and_its_worst_case(self):
         code, out = self.request("--backend", "runpod")

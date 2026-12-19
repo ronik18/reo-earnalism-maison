@@ -1,0 +1,15 @@
+{
+  "schema": "eav.provider-readiness/1",
+  "provider": "runway",
+  "runtime": "cloud checkout",
+  "checks": [
+    {
+      "check": "balance_read",
+      "ok": true,
+      "http_status": 200,
+      "date": "2026-12-16T11:26:40Z",
+      "balance": "read; covers the 5,000-credit cap; figure not recorded",
+      "evidence": "docs/media-studio/runway/balance-read-20261216.json"
+    }
+  ]
+}

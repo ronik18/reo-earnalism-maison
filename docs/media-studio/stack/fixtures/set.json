@@ -1,0 +1,27 @@
+{
+  "schema": "eav.benchmark-fixture-set/1",
+  "status": "draft",
+  "aspect_ratio": "16:9",
+  "durations_s": {"screening": 3, "comparison": 6, "confirmation": 6, "video_edit": 3},
+  "audio_seconds": {"min": 5, "max": 30},
+  "pillars": {
+    "P": "Science of Everything",
+    "M": "Science of Everything",
+    "Y": "What If?",
+    "R": "Forgotten Worlds",
+    "L": "Stories That Stay",
+    "X": "all",
+    "E": "all",
+    "A": "all"
+  },
+  "expected": {
+    "screening": {"P": 1, "M": 1, "Y": 1, "R": 1, "L": 1, "X": 1},
+    "comparison": {"P": 2, "M": 2, "Y": 2, "R": 2, "L": 2, "X": 2},
+    "confirmation": {"P": 2, "M": 2, "Y": 2, "R": 2, "L": 2, "X": 2},
+    "editing": {"development": 3, "held_out": 1, "video_edit": 1},
+    "audio": {"development": 3, "held_out": 1}
+  },
+  "negatives": {"development_min": 6, "each_video_category_min": 1, "held_out_min": 4},
+  "defect_ids": ["CD-01", "CD-02", "CD-03", "CD-04", "CD-05", "CD-06", "CD-07", "CD-08", "CD-09", "CD-10", "CD-11", "CD-12"],
+  "forbidden_terms": ["runway", "gen4", "gen-4", "aleph", "kling", "veo", "wan2", "wan 2", "wan3", "happywan", "hailuo", "minimax", "gemini", "omni flash", "seedance", "sora", "midjourney", "pixverse", "nano banana", "gpt image", "flux.2", "qwen", "elevenlabs", "stable diffusion"]
+}

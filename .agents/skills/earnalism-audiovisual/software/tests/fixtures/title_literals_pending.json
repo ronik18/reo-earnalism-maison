@@ -3,9 +3,9 @@
  "note": "Tests and fixtures are the only places allowed to name a title. This file is the guard's seed and its pending list: the title, slug, voice and language literals still in eav/ that Tasks 11-12 (and root requests R1/R2) remove. The guard asserts the actual hits equal this list, count for count; Tasks 11-12 shrink it to empty.",
  "seed": [
   "thakurda",
-  "\u09a0\u09be\u0995\u09c1\u09b0\u09cd\u09a6\u09cd\u09a6\u09be",
+  "ঠাকুর্দ্দা",
   "bicharak",
-  "\u09ac\u09bf\u099a\u09be\u09b0\u0995",
+  "বিচারক",
   "selfish giant",
   "selfish-giant",
   "subhajit",
@@ -16,6 +16,7 @@
   "giant"
  ],
  "non_title_dirs": [
+  "compliance",
   "modal-requests",
   "models",
   "codex-prompts"
@@ -23,5 +24,27 @@
  "non_title_dir_prefixes": [
   "elevenlabs-audition"
  ],
- "pending": []
+ "pending": [
+  {
+   "file": "colab_jobs.py",
+   "literal": "thakurda",
+   "task": "R2",
+   "count": 5,
+   "why": "One-time owner exception (section S, 18 December 2026) bound to one title and one scene; fail-closed (another title is refused). Root request to the workstream that wrote it: derive the title part from the record, or remove the code when the exception is spent or closed; then remove this entry."
+  },
+  {
+   "file": "importer.py",
+   "literal": "thakurda",
+   "task": "R2",
+   "count": 1,
+   "why": "One-time owner exception (section S, 18 December 2026) bound to one title and one scene; fail-closed (another title is refused). Root request to the workstream that wrote it: derive the title part from the record, or remove the code when the exception is spent or closed; then remove this entry."
+  },
+  {
+   "file": "publication_contract.py",
+   "literal": "earth-stops",
+   "task": "R2",
+   "count": 5,
+   "why": "Schema ids of existing typed records of one title (takes selection, timing, narration master) named inside the narration-chain check merged from the compliance workstream on 18 December 2026. Not title routing: another title's records are refused, which fails closed. Root request to that workstream: derive the id's title part from the gated title, then remove this entry."
+  }
+ ]
 }

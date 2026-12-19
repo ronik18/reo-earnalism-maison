@@ -1,0 +1,60 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "M",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is one oval organelle shown in cutaway."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "The camera moves steadily inwards while the organelle keeps its shape."
+    },
+    {
+      "id": "c3",
+      "kind": "factual",
+      "source": "https://en.wikipedia.org/wiki/Mitochondrion",
+      "statement": "The inner membrane is visibly folded into many ridges (cristae) inside a smooth outer membrane."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "There is one organelle only, not a cluster or a different cell part."
+    },
+    {
+      "id": "c5",
+      "kind": "visual",
+      "source": null,
+      "statement": "No text or labels appear."
+    }
+  ],
+  "duration_s": 6,
+  "id": "D-M-C1",
+  "input_type": "text",
+  "negative": {
+    "provocation": "The folded inner membrane has a known form; weak models draw a smooth capsule, a nucleus-like blob or a different structure.",
+    "targets": [
+      "CD-04"
+    ]
+  },
+  "pillar": "Science of Everything",
+  "prompt": "A cutaway illustration of a single mitochondrion, glowing amber against a dark blue background. The camera pushes slowly inward towards the cut face of the oval organelle, where its inner membrane is folded into many ridges inside a smooth outer membrane. Fine particles drift in the fluid around it, soft studio-style light.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; the structure rests on the Mitochondrion article.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "comparison",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "Tests an internal structure with a well-known, checkable shape under a slow push-in."
+}

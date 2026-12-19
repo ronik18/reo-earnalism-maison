@@ -112,6 +112,19 @@ An owner-approved correction of the edition's text is a new revision of the same
 stays on this root (one record per edition; `init` refuses a second one):
 `rebase-source <corrected export.json> --root <dir> --reason "<owner approval>"`.
 
+**The real source text first (owner, 16 Dec 2026).** A manuscript is corrected only after it is compared with the real
+source text, so that a correction neither departs from the cleared printing nor puts a wrong word in front of the
+viewer. A word that sounds wrong to a reviewer or a model is not evidence. Save the page or text of the printed or
+scan-backed source to a file and run
+`source-compare --root <dir> --against <saved source> --against-name "<which printing: title, year, where read>"`:
+it compares letters, marks and digits (not spacing or punctuation), finds the work inside a page that carries more,
+lists every differing reading and keeps the record in `review/source-comparison-<revision>.json` (exit 0 agrees, 1
+differs or not found). A revision that changes a word then needs
+`rebase-source ... --against <saved source> --against-name "<which printing>"`: every changed reading, with six
+letters on each side, must stand in that text, or nothing is changed; the comparison is kept with the rebase. A
+revision that changes no word needs neither. The comparison is about the words; rights and clearance stay with book
+production and the owner, and a later edition's reading is taken only from a later edition that was itself compared.
+
 - It validates the export as `init` does and refuses (start a new root instead) a different
   edition, language, unit count or paragraph count per unit, or a paragraph that changed kind.
   It also refuses while film narration built from the old text ran on Modal without being
@@ -150,6 +163,9 @@ sorted, no clock, so the same files give the same bytes). JSON, text, notebooks 
   manifest. Idempotent; never deletes or untracks a local file. `--tracked` also takes git-tracked media (the
   migration of the media already in git; `software/scripts/migrate_tracked_media.py` drives it folder by folder,
   resumably, with a progress log, and writes the paths root untracks in one commit).
+  A file over 256 MiB is stored as 128 MiB part objects (`<key>.part-0001-of-000N`; the REST path refuses one very
+  large PUT) and its manifest entry gains `parts`; a push that stops midway records nothing and resumes, and
+  `media-pull` verifies each part and the whole file.
 - `eav media-pull --root R [PATH ...]` restores every manifest entry missing locally or with another sha256,
   verified, written to a hidden sibling and renamed into place; a matching local file is never rewritten. A fresh
   checkout runs it before any tool that reads a title's media.

@@ -10,20 +10,24 @@ Three rules, each tested where it is enforced:
 """
 import io
 import json
+import shutil
+import tarfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 from PIL import Image
 
-from eav import checkline, cli, colab_jobs, defects, importcheck, patchgate, refsheets, touchup
+from eav import checkline, cli, colab_jobs, defects, exchange, importcheck, patchgate, refsheets, touchup
 from eav.budget import Ledger
 from eav.record import Record
 from tests.test_reference_fixes import BF16, SHEETS, RefsBase, png_of, run, textured
 from tests.test_refsheets import BY, QUOTE, RATES, check_report, sha
 
 BOX = [66, 36, 94, 64]
+BF16_RUN = {"transformer_precision": "bf16", "gpu": "NVIDIA A100-SXM4-80GB"}   # a run manifest's model block, in part
 
 
 def box_mask(shape, box) -> np.ndarray:
@@ -571,6 +575,85 @@ class PickTests(MaskedEditBase):
         leaks = self.leaks()
         self.assertEqual((len(leaks), leaks[0]["detail"]["stage"], leaks[0]["detail"]["verdict"]), (1, "pick", "unreviewed"))
 
+    def old_report(self, job_id, files, **rows):
+        """An import-check report from before check_version: no version, and no mask row unless `rows` gives one."""
+        doc = {"schema": importcheck.SCHEMA, "job": job_id, "ref_min": importcheck.REF_MIN, "candidates": [
+            {"key": Path(n).stem, "file": n, "sha256": sha(p.read_bytes()), "ref_paste": {"verdict": "pass"},
+             "black_bands": {"verdict": "pass", "sides": {}}, **rows} for n, p in files.items()]}
+        p = importcheck.report_path(self.root, job_id)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(doc))
+        return p
+
+    def picks(self):
+        return sorted(p.name for p in (self.root / "picks").glob("*")) if (self.root / "picks").exists() else []
+
+    def test_without_the_zip_pick_never_accepts_a_leak_on_a_report_from_before_the_exact_check(self):
+        """The audit's probe 2 (16 Dec 2026): a checkout without the job's inputs.zip (it is not kept in git) holding
+        an import-check report older than the exact mask check. Pick took the leaked candidate and wrote the pick."""
+        zip_path = self.built()
+        files = self.imported("edit-refs-1", {"anchor-giant-winter--c2.png": png_of(self.leaked())})
+        for rows in ({}, {"masked": True, "mask_outside": {"verdict": "pass", "pixels": 0, "max_diff": 0}}):
+            with self.subTest(rows=sorted(rows)):
+                report = self.old_report("edit-refs-1", files, **rows)   # an inexact pass is no pass either
+                before = report.read_text()
+                if zip_path.exists():
+                    zip_path.unlink()
+                code, out = self.pick("edit-refs-1", 2)
+                self.assertEqual(code, 2, out)
+                self.assertIn("the import check of edit-refs-1 cannot run", out)
+                self.assertIn("jobs/edit-refs-1/inputs.zip", out)                 # what is missing
+                self.assertIn("is from before the exact mask check", out)        # why the report on disk does not count
+                self.assertIn("not in this checkout", out)
+                self.assertIn("check-candidates --root <title root> --job edit-refs-1", out)   # how to get a current one
+                self.assertIn("review/import-check-edit-refs-1.json", out)
+                self.assertEqual(self.picks(), [])
+                self.assertEqual(report.read_text(), before)   # the older report is left as the record it is
+
+    def test_an_older_report_never_counts_for_any_edit_job_with_the_zip_or_without(self):
+        """Not only a masked job: an edit job's report of another check version is run again where the zip is, and
+        refuses the pick where it is not (masked or not cannot be known from an older report)."""
+        zip_path = self.built("edit-refs-2", mask=None)
+        files = self.imported("edit-refs-2", {"anchor-giant-winter--c1.png": png_of(textured(seed=31))})
+        report = self.old_report("edit-refs-2", files)
+        code, out = self.pick("edit-refs-2", 1)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(json.loads(report.read_text())["check_version"], importcheck.CHECK_VERSION)   # run again
+        self.assertEqual(len(self.picks()), 1)
+        report = self.old_report("edit-refs-2", files)
+        zip_path.unlink()
+        code, out = self.pick("edit-refs-2", 1)
+        self.assertEqual(code, 2, out)
+        self.assertIn("the import check of edit-refs-2 cannot run", out)
+        self.assertEqual(len(self.picks()), 1)   # nothing new
+        wrong = json.loads(report.read_text())
+        wrong["check_version"] = importcheck.CHECK_VERSION + 1   # a later version is not the current one either
+        report.write_text(json.dumps(wrong))
+        self.assertEqual(self.pick("edit-refs-2", 1)[0], 2)
+
+    def test_without_the_zip_a_current_report_still_decides_and_the_record_says_which_items_were_masked(self):
+        zip_path = self.built()
+        files = self.imported("edit-refs-1", {"anchor-giant-winter--c1.png": png_of(self.good()),
+                                              "anchor-giant-winter--c2.png": png_of(self.leaked())},
+                              mask_items={"anchor-giant-winter--c1": dict(self.MASK), "anchor-giant-winter--c2": dict(self.MASK)})
+        doc = importcheck.check_files(self.root, "edit-refs-1", zip_path, {Path(n).stem: p for n, p in files.items()})
+        zip_path.unlink()
+        rec = Record.load(self.root)
+        job = next(j for j in cli._jobs(rec) if j["job_id"] == "edit-refs-1")
+        self.assertEqual(sorted(cli._masked_stems(rec, job)), ["anchor-giant-winter--c1", "anchor-giant-winter--c2"])
+        code, out = self.pick("edit-refs-1", 2)
+        self.assertEqual(code, 2, out)
+        self.assertIn("2 pixel(s) outside its mask", out)
+        code, out = self.pick("edit-refs-1", 1)   # the faithful candidate, checked exactly at import: picked
+        self.assertEqual(code, 0, out)
+        # a current report that lost its mask row: the run's own manifest (on the record) still says the item was masked
+        for c in doc["candidates"]:
+            c.pop("mask_outside"), c.pop("masked")
+        importcheck.report_path(self.root, "edit-refs-1").write_text(json.dumps(doc))
+        code, out = self.pick("edit-refs-1", 1)
+        self.assertEqual(code, 2, out)
+        self.assertIn("no passing mask_outside row", out)
+
 
 class FreezeTests(MaskedEditBase):
     def freeze(self, job_id, name="anchor-giant-winter--c1.png"):
@@ -579,7 +662,7 @@ class FreezeTests(MaskedEditBase):
     def test_a_masked_fix_that_held_is_frozen_with_its_mask_check(self):
         self.built()
         files = {"anchor-giant-winter--c1.png": png_of(self.good())}
-        self.imported("edit-refs-1", files)
+        self.imported("edit-refs-1", files, **BF16_RUN)
         check_report(self.root, "edit-refs-1", files)
         self.freeze("edit-refs-1")
         entry = refsheets.load(self.root)["anchors"]["anchor-giant-winter"]
@@ -618,10 +701,54 @@ class FreezeTests(MaskedEditBase):
         self.freeze("edit-refs-1")
         self.assertEqual(refsheets.load(self.root)["anchors"]["anchor-giant-winter"]["job"], "edit-refs-1")
 
+    def test_a_reference_edit_whose_manifest_records_no_bf16_run_is_never_frozen(self):
+        """The audit's probe 3 (16 Dec 2026): a reference edit whose run manifest holds no transformer_precision (a
+        notebook from before the cell recorded it) froze as canon with no precision judgement. Fail closed."""
+        files = {"anchor-giant-winter--c1.png": png_of(self.good())}
+        self.built()
+        self.imported("edit-refs-1", files)   # clean, the mask held, a model block: but no transformer_precision
+        check_report(self.root, "edit-refs-1", files)
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze("edit-refs-1")
+        said = str(caught.exception)
+        self.assertIn("edit-refs-1/anchor-giant-winter--c1.png", said)
+        self.assertIn("records no transformer precision", said)
+        self.assertIn("frozen only from a bf16 run", said)
+        self.assertIn('"min_vram_gib": 70', said)   # how to get one
+        self.assertFalse(refsheets.path(self.root).exists())
+        for n, odd in enumerate(("BF16", "", 16, None, "fp16", "nf4")):   # nothing but the recorded string "bf16"
+            with self.subTest(precision=odd):
+                job = f"edit-refs-odd-{n}"
+                self.built(job_id=job)
+                self.imported(job, files, transformer_precision=odd, gpu="NVIDIA A100-SXM4-80GB")
+                check_report(self.root, job, files)
+                with self.assertRaises(refsheets.RefStop):
+                    self.freeze(job)
+        # an edit job whose artifacts carry no model block at all (the record holds no run manifest for it)
+        self.job("edit-refs-bare", "edit", "refs", {"anchor-giant-winter--c1.png": png_of(textured(seed=31))})
+        check_report(self.root, "edit-refs-bare", {"anchor-giant-winter--c1.png": png_of(textured(seed=31))})
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze("edit-refs-bare")
+        self.assertIn("records no transformer precision", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+
+    def test_a_sheets_candidate_and_a_touchup_are_frozen_without_any_precision(self):
+        """Only an edit job runs the transformer: a sheets candidate frozen directly, and a healed plate (a touch-up,
+        drawn on the CPU), have no precision to record and are judged as before."""
+        check_report(self.root, SHEETS, self.files)
+        refsheets.freeze(self.root, {"anchor-giant-winter": {"job": SHEETS, "file": "anchor-giant-winter--c1.png"}},
+                         BY, QUOTE)
+        self.assertEqual(refsheets.load(self.root)["anchors"]["anchor-giant-winter"]["job"], SHEETS)
+        self.assertEqual(self.touch([self.heal()])[0], 0)
+        cand = self.root / "touchup" / "touchup-refs-1" / "plate-garden-spring--c1.png"
+        check_report(self.root, "touchup-refs-1", {cand.name: cand.read_bytes()})
+        refsheets.freeze(self.root, {"plate-garden-spring": {"job": "touchup-refs-1", "file": cand.name}}, BY, QUOTE)
+        self.assertEqual(refsheets.load(self.root)["plates"]["plate-garden-spring"]["job"], "touchup-refs-1")
+
     def test_a_leak_is_never_frozen_even_with_a_clean_check_report(self):
         self.built()
         files = {"anchor-giant-winter--c1.png": png_of(self.leaked())}
-        self.imported("edit-refs-1", files)
+        self.imported("edit-refs-1", files, **BF16_RUN)
         check_report(self.root, "edit-refs-1", files)   # a report that calls it clean
         with self.assertRaises(refsheets.RefStop) as caught:
             self.freeze("edit-refs-1")
@@ -636,7 +763,7 @@ class FreezeTests(MaskedEditBase):
     def test_without_the_zip_only_a_current_import_check_row_of_the_same_file_counts(self):
         zip_path = self.built()
         files = {"anchor-giant-winter--c1.png": png_of(self.good()), "anchor-giant-winter--c2.png": png_of(self.leaked())}
-        paths = self.imported("edit-refs-1", files)
+        paths = self.imported("edit-refs-1", files, **BF16_RUN)
         check_report(self.root, "edit-refs-1", files)
         doc = importcheck.check_files(self.root, "edit-refs-1", zip_path, {Path(n).stem: p for n, p in paths.items()})
         zip_path.unlink()   # as in a later checkout: the zip lives in the exchange
@@ -654,10 +781,25 @@ class FreezeTests(MaskedEditBase):
                              BY, QUOTE, replace=True)
         self.assertIn("inputs.zip cannot be read", str(caught.exception))
 
+    def test_without_the_zip_a_masked_row_with_no_comparison_is_not_read_as_no_mask(self):
+        zip_path = self.built()
+        files = {"anchor-giant-winter--c1.png": png_of(self.good())}
+        paths = self.imported("edit-refs-1", files, **BF16_RUN)
+        check_report(self.root, "edit-refs-1", files)
+        doc = importcheck.check_files(self.root, "edit-refs-1", zip_path, {Path(n).stem: p for n, p in paths.items()})
+        zip_path.unlink()
+        for row in doc["candidates"]:      # a report that knows the item is masked and holds no comparison for it
+            row["mask_outside"], row["masked"] = None, True
+        importcheck.report_path(self.root, "edit-refs-1").write_text(json.dumps(doc))
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze("edit-refs-1")
+        self.assertIn("holds no comparison outside the mask", str(caught.exception))
+        self.assertFalse(refsheets.path(self.root).exists())
+
     def test_a_whole_image_edit_has_no_mask_to_hold(self):
         self.built("edit-refs-2", mask=None)
         files = {"anchor-giant-winter--c1.png": png_of(textured(seed=31))}
-        self.imported("edit-refs-2", files)
+        self.imported("edit-refs-2", files, **BF16_RUN)
         check_report(self.root, "edit-refs-2", files)
         self.freeze("edit-refs-2")
         self.assertNotIn("mask_check", refsheets.load(self.root)["anchors"]["anchor-giant-winter"])
@@ -698,6 +840,219 @@ class FreezeTests(MaskedEditBase):
         body = inspect.getsource(cli.cmd_exchange_collect)
         self.assertIn("_print_import_check(rec, job)", body)
         self.assertIn("_print_import_check(rec, job)", inspect.getsource(cli.cmd_import))
+
+
+class CollectAndImportTests(MaskedEditBase):
+    """`exchange-collect` and `import` run for real over a small masked edit job of the title's references (no network:
+    the R2 download is a local tar). Each must leave the import check behind and say what it found (the audit of
+    16 Dec 2026: only a source-text test stood between `exchange-collect` and skipping the check), and each warns,
+    without refusing, when a reference fix did not come from a recorded bf16 run."""
+    JOB = "edit-refs-1"
+
+    def setUp(self):
+        super().setUp()
+        rec = Record.load(self.root)
+        rec.data["ledger"] = "../ledger.json"   # the ledger MaskedEditBase reserves on, pinned as `init` pins it
+        rec._save()
+        env = mock.patch.dict("os.environ", {"CLOUDFLARE_API_TOKEN": "placeholder"})
+        env.start()
+        self.addCleanup(env.stop)
+
+    def run_outputs(self, job_id=None, recorded_target="refs", **model):
+        """The job built and staged, and the folder its notebook would leave: one faithful and one leaked candidate.
+        `recorded_target` is the target the record files the job under (the fixture's items are the title's sheets)."""
+        job_id = job_id or self.JOB
+        zip_path = self.built(job_id=job_id)
+        rec = Record.load(self.root)
+        rec.event("cli", "job_target", {"job_id": job_id, "target": recorded_target, "kind": "edit"})
+        rec.event("job", "exchange_staged", {"job_id": job_id,
+                                             "outputs_key": f"exports/colab-exchange/giant/{job_id}/outputs.tar"})
+        folder = self.tmp / f"out-{job_id}"
+        folder.mkdir()
+        files = {"anchor-giant-winter--c1.png": png_of(self.good()), "anchor-giant-winter--c2.png": png_of(self.leaked())}
+        for name, data in files.items():
+            (folder / name).write_bytes(data)
+        (folder / "manifest.json").write_text(json.dumps({
+            "schema": "earnalism.audiovisual-outputs.v1", "job_id": job_id, "title": "giant", "kind": "edit",
+            "input_zip_sha256": sha(zip_path.read_bytes()), "status": "COMPLETE", "packages": {"diffusers": "0.37.0"},
+            "model": {"repo": "Qwen/Qwen-Image-Edit-2511", "revision": "x", "mask_items": {
+                Path(n).stem: dict(self.MASK) for n in files}, **model},
+            "outputs": {n: sha(d) for n, d in files.items()}}))
+        return folder
+
+    def collect(self, folder, job_id=None):
+        tar_path = self.tmp / f"{folder.name}.tar"
+        with tarfile.open(tar_path, "w") as tar:
+            for p in sorted(folder.iterdir()):
+                tar.add(p, arcname=p.name)
+        with mock.patch.object(exchange, "cloudflare_download",
+                               lambda account, bucket, key, dest, token, max_bytes: shutil.copyfile(tar_path, dest)):
+            return run("exchange-collect", job_id or self.JOB, "--root", self.root, "--units", 0.5,
+                       "--account", "0123456789abcdef0123456789abcdef", "--bucket", "maison-private")
+
+    def imp(self, folder, job_id=None):
+        return run("import", job_id or self.JOB, "--root", self.root, "--from", folder, "--units", 0.5)
+
+    def assert_checked(self, out, job_id=None, ledger=True):
+        """The import check ran on the collected files: its report, its printed line, and the leak's ledger row (one
+        row per leaked picture, whichever job saw it first: `ledger` False where another job of the test had the same)."""
+        job_id = job_id or self.JOB
+        doc = importcheck.load(self.root, job_id)
+        self.assertIsNotNone(doc, out)
+        self.assertEqual(doc["check_version"], importcheck.CHECK_VERSION)
+        for candidate in doc["candidates"]:
+            self.assertIn(candidate["patch_inside"]["verdict"], ("review", "pass"))
+            self.assertEqual(len(candidate["source_sha256"]), 64)
+        got = {c["file"]: c["mask_outside"]["verdict"] for c in doc["candidates"]}
+        self.assertEqual(got, {"anchor-giant-winter--c1.png": "pass", "anchor-giant-winter--c2.png": "fail"})
+        self.assertIn(f"Import check (review/import-check-{job_id}.json)", out)
+        self.assertIn("1 masked edit(s) changed pixels outside the mask or could not be checked", out)
+        self.assertIn("anchor-giant-winter--c2", out.split("1 masked edit(s)")[1])
+        if ledger:
+            self.assertEqual([(r["job"], r["detail"]["stage"], r["detail"]["candidate"]) for r in self.leaks()],
+                             [(job_id, "import", "anchor-giant-winter--c2")])
+
+    def test_exchange_collect_runs_the_import_check_on_what_it_collected(self):
+        code, out = self.collect(self.run_outputs(**BF16_RUN))
+        self.assertEqual(code, 0, out)
+        self.assertIn("Collected exports/colab-exchange/giant/edit-refs-1/outputs.tar", out)
+        self.assert_checked(out)
+        self.assertNotIn("WARNING", out)   # a bf16 run of a reference fix: nothing to warn of
+
+    def test_import_runs_the_import_check_on_what_it_imported(self):
+        code, out = self.imp(self.run_outputs(**BF16_RUN))
+        self.assertEqual(code, 0, out)
+        self.assert_checked(out)
+        self.assertNotIn("WARNING", out)
+
+    def test_a_reference_fix_without_a_recorded_bf16_run_is_imported_with_a_warning(self):
+        """NF4 legs are imported on purpose, to compare (15 Dec 2026): a warning, never a refusal. The freeze refuses."""
+        runs = {"edit-refs-none": ({}, "records no transformer precision"),
+                "edit-refs-nf4": ({"transformer_precision": "nf4", "gpu": "NVIDIA L4"}, "ran the model at nf4 on NVIDIA L4"),
+                "edit-refs-int8": ({"transformer_precision": "int8", "gpu": "NVIDIA A100"}, "ran the model at int8")}
+        for n, (job_id, (model, words)) in enumerate(sorted(runs.items())):
+            for how in (self.collect, self.imp):
+                with self.subTest(job=job_id, how=how.__name__):
+                    jid = f"{job_id}-{how.__name__}"
+                    code, out = how(self.run_outputs(jid, **model), jid)
+                    self.assertEqual(code, 0, out)   # imported all the same
+                    warned = [line for line in out.splitlines() if line.startswith("WARNING")]
+                    self.assertEqual(len(warned), 1, out)
+                    self.assertIn(jid, warned[0])
+                    self.assertIn(words, warned[0])
+                    self.assertIn("refpipe-freeze refuses", warned[0])
+                    self.assertIn("bf16", warned[0])
+                    self.assert_checked(out, jid, ledger=False)   # and checked like any other
+                    self.assertEqual(len(self.leaks()), 1)
+                    self.assertTrue((self.root / "edit" / jid / "anchor-giant-winter--c1.png").is_file())
+
+    def test_an_edit_that_is_not_a_reference_fix_is_not_warned_about(self):
+        film_edit = self.run_outputs("edit-film-1", recorded_target="film-01", transformer_precision="nf4")
+        code, out = self.imp(film_edit, "edit-film-1")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("WARNING", out)
+        self.assertIsNotNone(importcheck.load(self.root, "edit-film-1"))
+
+
+class CheckLineWithoutTheZipTests(MaskedEditBase):
+    """`check-candidates` in a checkout that lacks the job's inputs.zip (it is not kept in git): the audit's probe 1 of
+    16 Dec 2026. The job's own record (the run manifest's mask_items, on every candidate's artifact) says which
+    candidates were masked; a masked candidate without a current import-check row is unreviewed, never passed over."""
+    BOTH = {"anchor-giant-winter--c1": dict(MaskedEditBase.MASK), "anchor-giant-winter--c2": dict(MaskedEditBase.MASK)}
+
+    def rows(self, job_id="edit-refs-1"):
+        code, out = run("check-candidates", "--root", self.root, "--job", job_id)
+        doc = json.loads((self.root / "review" / f"check-{job_id}.json").read_text())
+        return code, out, {c["file"]: c for c in doc["candidates"]}
+
+    def two(self, **model):
+        zip_path = self.built()
+        paths = self.imported("edit-refs-1", {"anchor-giant-winter--c1.png": png_of(self.good()),
+                                              "anchor-giant-winter--c2.png": png_of(self.leaked())}, **model)
+        return zip_path, paths
+
+    def test_a_masked_edit_without_zip_and_without_report_is_unreviewed_never_not_a_masked_edit(self):
+        zip_path, _ = self.two(mask_items=self.BOTH)
+        zip_path.unlink()
+        self.assertIsNone(importcheck.load(self.root, "edit-refs-1"))
+        code, out, rows = self.rows()
+        self.assertEqual(code, 5, out)   # nothing is clean
+        for name, row in rows.items():
+            fix = row["detections"]["fix_outside"]
+            self.assertEqual(fix["verdict"], "unreviewed", (name, fix))
+            self.assertNotIn("not a masked edit", fix["detail"])
+            self.assertIn("masked edit", fix["detail"])
+            self.assertIn("inputs.zip", fix["detail"])       # what is missing
+            self.assertIn("import", fix["detail"])           # and how to get the check
+            self.assertFalse(row["clean"])
+            self.assertIn("unreviewed:fix_outside", row["reasons"])
+        self.assertIn("unreviewed:fix_outside", out)
+
+    def test_when_neither_the_zip_nor_the_record_says_masked_or_not_is_unknown_and_unreviewed(self):
+        zip_path = self.built()
+        rec = Record.load(self.root)
+        rec.event("cli", "job_target", {"job_id": "edit-refs-1", "target": "refs", "kind": "edit"})
+        folder = self.root / "edit" / "edit-refs-1"
+        folder.mkdir(parents=True)
+        (folder / "anchor-giant-winter--c2.png").write_bytes(png_of(self.leaked()))
+        rec.add_artifact("edit", folder / "anchor-giant-winter--c2.png", {"job_id": "edit-refs-1", "job_kind": "edit"})
+        rec.event("import", "accepted", {"job_id": "edit-refs-1", "kind": "edit"})   # no model block on the record
+        zip_path.unlink()
+        rec = Record.load(self.root)
+        job = next(j for j in cli._jobs(rec) if j["job_id"] == "edit-refs-1")
+        self.assertIsNone(cli._masked_stems(rec, job))
+        code, out, rows = self.rows()
+        fix = rows["anchor-giant-winter--c2.png"]["detections"]["fix_outside"]
+        self.assertEqual(fix["verdict"], "unreviewed", fix)
+        self.assertIn("cannot be known", fix["detail"])
+        self.assertEqual(code, 5, out)
+
+    def test_an_older_report_is_no_verdict_on_the_check_line(self):
+        zip_path, paths = self.two(mask_items=self.BOTH)
+        doc = importcheck.check_files(self.root, "edit-refs-1", zip_path, {Path(n).stem: p for n, p in paths.items()})
+        for c in doc["candidates"]:   # as a check before the exact one left it: every masked candidate "passed"
+            c["mask_outside"] = {"verdict": "pass", "pixels": 0, "max_diff": 0}
+        old = {k: v for k, v in doc.items() if k != "check_version"}
+        importcheck.report_path(self.root, "edit-refs-1").write_text(json.dumps(old))
+        zip_path.unlink()
+        _, _, rows = self.rows()
+        self.assertEqual({r["detections"]["fix_outside"]["verdict"] for r in rows.values()}, {"unreviewed"})
+
+    def test_a_current_report_decides_without_the_zip(self):
+        zip_path, paths = self.two(mask_items=self.BOTH)
+        importcheck.check_files(self.root, "edit-refs-1", zip_path, {Path(n).stem: p for n, p in paths.items()})
+        zip_path.unlink()
+        _, _, rows = self.rows()
+        self.assertEqual({n: r["detections"]["fix_outside"]["verdict"] for n, r in rows.items()},
+                         {"anchor-giant-winter--c1.png": "pass", "anchor-giant-winter--c2.png": "fail"})
+        # a file the current import check never saw, in a job with masked items: not judged, so not passed
+        (paths["anchor-giant-winter--c1.png"]).write_bytes(png_of(self.good(seed=22)))
+        _, _, rows = self.rows()
+        fix = rows["anchor-giant-winter--c1.png"]["detections"]["fix_outside"]
+        self.assertEqual(fix["verdict"], "unreviewed", fix)
+
+    def test_an_older_reports_failed_mask_row_is_never_read_as_not_a_masked_edit(self):
+        # final review, 16 Dec 2026: the record's model block lists no mask, the zip is gone, and the only import check
+        # is an older one that failed this very file outside its mask: unreviewed, never "pass: not a masked edit"
+        zip_path = self.built()
+        files = {"anchor-giant-winter--c1.png": png_of(self.leaked())}
+        paths = self.imported("edit-refs-1", files)          # a record whose model block lists no masked item
+        doc = importcheck.check_files(self.root, "edit-refs-1", zip_path, {Path(n).stem: p for n, p in paths.items()})
+        self.assertEqual(doc["candidates"][0]["mask_outside"]["verdict"], "fail")
+        importcheck.report_path(self.root, "edit-refs-1").write_text(
+            json.dumps({k: v for k, v in doc.items() if k != "check_version"}))
+        zip_path.unlink()
+        _, _, rows = self.rows()
+        fix = rows["anchor-giant-winter--c1.png"]["detections"]["fix_outside"]
+        self.assertEqual(fix["verdict"], "unreviewed", fix)
+
+    def test_an_edit_job_whose_record_lists_no_masked_item_is_still_not_a_masked_edit(self):
+        zip_path = self.built("edit-refs-2", mask=None)
+        self.imported("edit-refs-2", {"anchor-giant-winter--c1.png": png_of(textured(seed=31))})
+        zip_path.unlink()
+        _, _, rows = self.rows("edit-refs-2")
+        fix = rows["anchor-giant-winter--c1.png"]["detections"]["fix_outside"]
+        self.assertEqual((fix["verdict"], fix["detail"]), ("pass", "not a masked edit"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,141 @@
+{
+  "shot": 22,
+  "template": "T6",
+  "duration": 12.5833,
+  "case_tag": "Case 3: no spin left",
+  "plan_row": "direction-manifest-v4.md table 2, shot 22",
+  "plan_text": [
+    "Case 3: no spin left",
+    "no turning",
+    "stop the turning",
+    "a little less than one degree a day",
+    "eastward",
+    "against the fixed stars",
+    "a little less than one degree a day, eastward, against the fixed stars",
+    "sped up, not to scale",
+    "Earth circles the Sun",
+    "schematic"
+  ],
+  "strings": {
+    "case_tag": "Case 3: no spin left",
+    "noturn": "no turning",
+    "stop": "stop the turning",
+    "degree": "a little less than one degree a day",
+    "east": "eastward",
+    "fixed": "against the fixed stars",
+    "sped": "sped up, not to scale",
+    "inset": "Earth circles the Sun",
+    "inset_tag": "schematic"
+  },
+  "params": {
+    "variant": "sunstars"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "earth",
+      "t_plan": 0.0,
+      "text": [
+        "noturn"
+      ]
+    },
+    {
+      "t": 1.4967,
+      "anchor": "stars",
+      "action": "stars",
+      "t_plan": 1.6
+    },
+    {
+      "t": 4.0567,
+      "anchor": "Stop",
+      "action": "stop",
+      "t_plan": 4.4,
+      "text": [
+        "stop"
+      ]
+    },
+    {
+      "t": 5.4167,
+      "anchor": "Sun",
+      "action": "sun",
+      "t_plan": 6.4,
+      "text": [
+        "sped"
+      ]
+    },
+    {
+      "t": 7.6567,
+      "anchor": "circle",
+      "action": "circle",
+      "t_plan": 9.2,
+      "text": [
+        "inset",
+        "inset_tag"
+      ]
+    },
+    {
+      "t": 8.6967,
+      "anchor": "little",
+      "action": "little",
+      "t_plan": 10.4
+    },
+    {
+      "t": 9.6567,
+      "anchor": "degree",
+      "action": "degree",
+      "t_plan": 12.0,
+      "text": [
+        "degree"
+      ]
+    },
+    {
+      "t": 10.1367,
+      "anchor": "eastward",
+      "action": "eastward",
+      "t_plan": 12.4,
+      "text": [
+        "east"
+      ]
+    },
+    {
+      "t": 10.3833,
+      "anchor": "fixed",
+      "action": "fixed",
+      "t_plan": 14.4,
+      "text": [
+        "fixed"
+      ]
+    }
+  ],
+  "notes": "Fix pass 7: the arrow label reads `eastward` so the three cue-timed pieces read exactly the label frozen in contract v4 scene es06. Top-down stopped Earth (no turning), the fixed star dots on a dashed ecliptic ring; the Sun marker creeps counter-clockwise from above (eastward) from the 'sun' cue, with a trail from 'little'; the Earth's lit side follows it. Screen speed of the Sun is a drawing choice (about 17 degrees a second, hugely faster than the true rate); the label gives the true rate in words. The plan row's long label 'a little less than one degree a day, eastward, against the fixed stars' is built from its three cue strings. Markers carry no scale claim. Fix pass 4 (review A M22-1, M22-2): the orbit arrow now loops round the Sun marker at the 'circle' cue (Earth's path round the Sun, not an arrow along the Sun's apparent path); the on-screen note 'sped up, not to scale' (root ruling, not a plan string) stands from the 'sun' cue, when the sweep starts. Base picture complete at frame 0; one eased camera push. The scale note (M22-2) is a scale label per amendment 1 rule 2: it says what the drawing is not to scale. Fix pass 6 (review A M22-2, root's ruling): the loop round the Sun marker is gone; at the `circle` cue a small boxed inset (tag 'schematic') shows the Sun fixed at the centre, an orbit ring, Earth as a dot going counter-clockwise with an arrowhead on its path, and the label 'Earth circles the Sun' (root-adopted plan string, from the narration 'because we still circle it'). The Sun marker now hides the star dots under it (Low, frames 96-120).",
+  "duration_plan": 15.2,
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "frames": 302,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 302 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "retime_log": [
+    "cue 8 (fixed) moved from 11.5767 to 10.3833: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
+}

@@ -236,6 +236,14 @@ def _run_job(job, nb):
                 guard = g.get("STOP_GUARD")
                 if guard is not None:
                     guard.cancel()
+                # End this job's heartbeat and wait for its thread before the namespace is cleared below; a thread
+                # left running wakes into an empty namespace and prints a NameError beside a healthy run.
+                beat, hb = g.get("HEARTBEAT_STOP"), g.get("_heartbeat")
+                if beat is not None:
+                    beat.set()
+                    for t in threading.enumerate():
+                        if hb is not None and getattr(t, "_target", None) is hb:
+                            t.join(10)
                 with rt.lock:
                     rt.closed = True
                     stopping = rt.stopped
@@ -316,7 +324,8 @@ Budget {budget_h:g} h; a job starts only if its hard stop plus 900 s of set-up s
 
 GPU: Runtime -> Change runtime type -> {gpu_ask}, before you connect. Keep the tab open and answer any "Are you still there?"
 check. If Colab itself disconnects the runtime, connect again with the same GPU, set `RUN = True` and Run all once more: finished
-jobs are skipped and a partly done job resumes from its Drive progress inside the time it has left.
+jobs are skipped and a partly done job resumes from its Drive progress inside the time it has left (an edit or retouch
+job built before the per-item resume of 15 Dec 2026 starts again at its first item).
 """
 
 
@@ -397,7 +406,7 @@ Jobs in this batch (in this order): {', '.join(e['job_id'] for e in entries)}
 4. Open the resources panel (Runtime → View resources) and write down the **compute units balance**.
 5. In the **first cell** change `RUN = False` to `RUN = True`. Change nothing else.
 6. Runtime → Run all, **once**. Allow the Google Drive mount for the owner's account. If a Secrets prompt offers notebook access to `HF_TOKEN`, allow it.
-7. Keep the tab open until the last cell prints `batch finished`, and answer any "Are you still there?" check Colab shows. The notebook ends the runtime itself. A cell that stops on purpose or fails: copy its message exactly; do not work around it and do not press Run all again. **Only if Colab itself disconnects the runtime** (an unanswered check, a browser crash, or Colab's 24-hour limit): Connect again with the same GPU type, set `RUN = True` and Run all once more. Jobs whose folder already holds a COMPLETE `manifest.json` are skipped, and a partly done job resumes from its Drive progress inside the time it has left. Do this at most twice, and report each disconnect with its time.
+7. Keep the tab open until the last cell prints `batch finished`, and answer any "Are you still there?" check Colab shows. The notebook ends the runtime itself. A cell that stops on purpose or fails: copy its message exactly; do not work around it and do not press Run all again. **Only if Colab itself disconnects the runtime** (an unanswered check, a browser crash, or Colab's 24-hour limit): Connect again with the same GPU type, set `RUN = True` and Run all once more. Jobs whose folder already holds a COMPLETE `manifest.json` are skipped, and a partly done job resumes from its Drive progress inside the time it has left (an edit or retouch job built before the per-item resume of 15 Dec 2026 starts again at its first item). Do this at most twice, and report each disconnect with its time.
 8. Refresh the resources panel and write down the **balance after**.
 
 Report back in exactly this form:

@@ -1,0 +1,127 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r8-a09#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80"
+ },
+ "counts": {
+  "answer_no": 2,
+  "answer_unclear": 0,
+  "answer_yes": 6,
+  "finding_high": 2,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r8-a09#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "Matches script until the final word 'hovering', which is truncated."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All spoken words, numbers, and terms are pronounced clearly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "Voice sounds natural with no synthetic artefacts or glitches."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "Steady, comfortable documentary pacing."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses align naturally with clause and sentence boundaries."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "Engaged, natural documentary tone with appropriate emphasis."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "Clean audio without noticeable noise, hiss, hum, or distortion."
+   },
+   {
+    "answer": "no",
+    "id": "w8",
+    "note": "Incomplete at the end; 'hovering' is cut off."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:22-00:23",
+    "observation": "Final word 'hovering' is cut off mid-word ('hover-').",
+    "severity": "high"
+   },
+   {
+    "check_id": "w8",
+    "locator": "00:22-00:23",
+    "observation": "Recording ends abruptly, cutting off the last word 'hovering'.",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r8-a09/packet.json",
+  "sha256": "60db9f00ba49b50d2cd63beedb1cfc28d0dcbd51d79133bcc7a88c57769bd673"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "aba1e1641c7afe14739babfe2a9b057920d5939b08794c424df5daca082400bb",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "725eb567e93c3ccb1f7397f951ac5a61af5e8cf3f55be62b5b728300e21ce842",
+ "result_sha256": "b7abde2461bbf8ce35156b1848efa29968e9fe89ef110fd9806d68659a303d9f",
+ "review_id": "es-narr-r8-a09",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 706,
+   "text": 1927
+  },
+  "output_tokens": 1410
+ },
+ "usage_usd": "0.014525",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:32:44Z"
+}

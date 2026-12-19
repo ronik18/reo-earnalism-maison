@@ -1,6 +1,7 @@
 """shotlint: soft `L?` advice on an approved-to-be shot plan, from the faults independent reviewers found again and again
-in the first four paper edits of one film (scenes 1-4). Advice only, like `R7?`/`R8?`/`P?`: it never refuses and never
-changes a hard rule. Each line is a measurable proxy; the reviewer still looks at the pictures.
+in the first four paper edits of one film (scenes 1-4). A code that ends in `?` is advice only, like `R7?`/`R8?`/`P?`: it never refuses
+and never changes a hard rule. On reference-v1 the codes without a `?` (V2, V3, V4, a hard learned rule) are refused by
+`plan-shots --approve`, which reads this list. Each line is a measurable proxy; the reviewer still looks at the pictures.
 
   L1  a dissolve belongs between two layers and a layer change needs one (cut on the same layer)
   L2  more layer flips than the scene's length carries (one per 12 s, plus one)
@@ -163,9 +164,9 @@ def _has(text, words) -> bool:
 
 
 def lint(sp, names=(), pipeline=None, learned=()) -> list:
-    """[(code, message)] for a shot plan (the `shots` of plan-shots' output). Codes end in '?': advice only.
+    """[(code, message)] for a shot plan (the `shots` of plan-shots' output). A code that ends in '?' is advice only; a code without one is refused by plan-shots --approve on reference-v1.
     `names` is a tuple of real-person names: a subject holding any whole token of 4+ letters of one gets L12.
-    `pipeline` is the title's record.json `pipeline`: only "reference-v1" adds the V1?-V5? rules and the `learned` rules
+    `pipeline` is the title's record.json `pipeline`: only "reference-v1" adds the V rules (V2, V3, V4 hard; V1?, V3?, V4?, V5? advice) and the `learned` rules
     (rules.json's `lint` list), after every legacy code; any other value (None: the legacy pipeline) changes nothing."""
     tokens = tuple({t for n in names for t in re.findall(r"[a-z]+", str(n).lower()) if len(t) >= MIN_NAME_TOKEN})
     shots = sorted(sp.get("shots") or [], key=lambda s: s["start"])

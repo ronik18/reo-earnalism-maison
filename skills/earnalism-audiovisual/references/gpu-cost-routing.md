@@ -22,7 +22,7 @@ One Qwen-Image-Edit candidate at 40 steps took about 130 s on the RunPod A100 80
    time. Put every edit or stills item that is ready into one job, so the 10-minute model load is paid once.
 2. **Colab (when it is genuinely cheaper).** Use it when the owner has unused Colab units already paid for this month
    and Colab offers a GPU with 80 GB or more (often only on Pro+). It costs the owner's session time, and Colab's
-   standard A100 is the 40 GB card, which the notebook refuses. The notebook resumes after a cut-off session.
+   standard A100 is the 40 GB card, which the notebook refuses. A sheets, stills, edit or retouch notebook resumes after a cut-off session (an edit or retouch notebook built before 15 Dec 2026's per-item resume starts again at its first item).
 3. **Modal (fallback only).** Use it only when RunPod has no 80 GB GPU free and the work cannot wait.
 
 Hosted video (vidIQ, ElevenLabs) stays limited to the shots that need motion, as the reference-v1 design sets out.

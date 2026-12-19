@@ -1,0 +1,20 @@
+{
+ "batch_id": "sheets-sg-frost-redo3-20261216",
+ "title": "the-selfish-giant",
+ "budget_seconds": 7200,
+ "jobs": [
+  {
+   "job_id": "sheets-selfish-giant-redo3-frost-20261216",
+   "kind": "sheets",
+   "notebook": "sheets.ipynb",
+   "notebook_sha256": "86b2ec0b565da093f65ed16a8727d5ec43a03a3d09cb51668e61fd1e41586796",
+   "inputs_sha256": "00cf1e1b06e360a6acbe49ff53beea02398d3376a12dbf30c25210ba02c77059",
+   "deadline_seconds": 3587,
+   "min_vram_gib": 70,
+   "title": "the-selfish-giant",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/the-selfish-giant/sheets-selfish-giant-redo3-frost-20261216",
+   "exchange": true,
+   "rel_root": "production/audiovisual/selfish-giant-ref"
+  }
+ ]
+}

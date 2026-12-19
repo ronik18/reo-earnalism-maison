@@ -1,0 +1,69 @@
+{
+ "schema": "eav.source-comparison/1",
+ "date": "2026-12-16",
+ "edition": {
+  "file": "source.json",
+  "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
+  "revision_id": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+  "letters": 14841
+ },
+ "compared_with": {
+  "what": "Bengali Wikisource, গল্প-দশক/ঠাকুর্দ্দা: a transcription of the scanned book গল্প-দশক - রবীন্দ্রনাথ ঠাকুর.pdf, shown page by page against the scan",
+  "url": "https://bn.wikisource.org/wiki/গল্প-দশক/ঠাকুর্দ্দা",
+  "revision": 1624860,
+  "revision_time": "2021-08-09T08:43:17Z",
+  "fetched_html_sha256": "4e7797731cdb1070268380e521ae13a21de283436bfeccfbbf2dfc6b2c8a75c3",
+  "scan_pages": 18,
+  "page_quality": {
+   "4": 18
+  },
+  "page_quality_meaning": "4 = validated: two contributors checked the transcription against the scan"
+ },
+ "result": {
+  "letters_compared": 14841,
+  "difference_blocks": 0,
+  "differences": []
+ },
+ "phrases": [
+  {
+   "at": "5:30",
+   "edition": "কুশলসংবাদ জিজ্ঞাসা করিয়া হবে",
+   "source": "the same",
+   "scan_page": "১৩২",
+   "page_quality": 4
+  },
+  {
+   "at": "22:18",
+   "edition": "ঘরের মধ্যে গিয়া প্রকাশ করিলাম",
+   "source": "the same",
+   "scan_page": "১৪৩",
+   "page_quality": 4
+  },
+  {
+   "at": "27:22",
+   "edition": "সৌভাগ্য হবে তা আমি জানতুম ভাই",
+   "source": "the same",
+   "scan_page": "১৪৬",
+   "page_quality": 4
+  },
+  {
+   "at": "0:29 (approved deviation D-01)",
+   "edition": "জমিদারের এককালে",
+   "source": "the same",
+   "scan_page": "১২৯",
+   "page_quality": 4
+  },
+  {
+   "at": "5:38 (approved deviation D-02)",
+   "edition": "হয় নি?",
+   "source": "the same",
+   "scan_page": "১৩২",
+   "page_quality": 4
+  }
+ ],
+ "not_done": [
+  "The scan images themselves were not viewed: the image host is not allowed in this session's network settings.",
+  "No later edition (for example Galpaguchchha) was compared: Wikisource holds only this one text of the story, and the other public hosts are not allowed in this session's network settings."
+ ],
+ "reading": "The cleared edition agrees with its source. The three words a reviewer suspected are in the validated transcription of the 1895 book, so they are readings of that printing, not errors made in preparing this edition. Whether a later edition reads differently is not established here."
+}

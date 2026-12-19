@@ -11,7 +11,9 @@ flag for the still reviewer: it is never a pass, and only a review record of the
                 that did not run or a hand that could not be judged is unreviewed
   faces         the same gate.json's face check: a frontal face without two eyes, or more eyes than the shot's cast can
                 have (2 per bible character), is a fail; a face check that did not run or an expected face not found is
-                unreviewed
+                unreviewed. Sheet-aware (16 Dec 2026): a location plate fails on any face or hand found, and an anchor
+                sheet (one character in several views, or a group) has no eye bound. A reference candidate's gate.json
+                is written by `gate-candidates` (eav/sheetgate.py); one that names another picture is unreviewed
   identity      each anchor's face against the still's faces through identitygate's measures (ear jewellery and torso
                 colour relative to the face box); no anchor for a shot with a cast, or no weights, is unreviewed; a shot
                 without a cast passes
@@ -76,7 +78,7 @@ SHEET_DETECTORS = ("hands", "faces", "identity", "extra_figure", "lettering", "b
 SHEET = re.compile(r"(?P<kind>anchor|plate)-[a-z0-9]+(?:-[a-z0-9]+)+")
 DETECTOR_KINDS = {"hands": "hands", "faces": "extra_figure", "identity": "identity", "extra_figure": "extra_figure",
                   "lettering": "lettering", "edges": "edge_tear", "blood_red": "blood_violence", "black_bands": "black_bands"}
-FIX_DETECTORS = ("heal_ground", "fix_outside")   # a touch-up's or an edit's candidates only (fix_detectors)
+FIX_DETECTORS = ("heal_ground", "fix_outside", "fix_patch")   # a touch-up's or an edit's candidates only (fix_detectors)
 # a check-line detector that only reads another stage's finding of the same file: that stage's ledger row is the one row
 SAME_FINDING = {"fix_outside": "mask_outside"}
 DETECTOR_KINDS.update({"heal_ground": "heal_patch", "fix_outside": "mask_leak"})
@@ -99,7 +101,9 @@ BLOOD_WORDS = ("blood", "bloody", "bloodied", "bloodstain", "bloodstained", "blo
 SEVERITIES = ("high", "medium", "low")
 NO_SHOT = "the still's shot was not found in the plan: this check needs it"
 HAND_UNREVIEWED = ("hand check did not run", "a hand could not be judged")
-FACE_UNREVIEWED = ("face check did not run", "a character is expected but no face was detected")
+FACE_UNREVIEWED = ("face check did not run", "a character is expected but no face was detected",
+                   "profile face with")   # the sheet gate's own "could not be judged" for a face in profile
+SHEET_GATE_SCHEMA = "eav.sheet-gate/1"    # sheetgate.SCHEMA: the only gate verdict a reference sheet is read from
 FACE_FAIL = ("frontal face with",)
 AUTHORITY = "standing delegation, owner, 5 Dec 2026"
 
@@ -132,13 +136,49 @@ def _notes(doc, prefixes) -> list:
     return [str(n) for n in doc.get("notes") or [] if str(n).startswith(prefixes)]
 
 
+def _other_picture(path, doc) -> str:
+    """Why a gate verdict that names its picture (`image_sha256`, the sheet gate's) is not this picture's, else ""."""
+    want = doc.get("image_sha256")
+    if want is None or want == _sha(path):
+        return ""
+    return f"{Path(path).stem}.gate.json judged another picture (its image_sha256 is not this file's): gate it again"
+
+
+def _not_the_sheet_gate(path, shot, doc) -> str:
+    """Why this verdict is no gate of a reference sheet, else "". A sheet (shot["sheet"]) is read only from the sheet
+    gate's own verdict of this very file: its schema, and an image_sha256 that is this picture's. A hand-written
+    {"pass": true}, or a verdict that names no picture, is not one (final review, 16 Dec 2026)."""
+    if not (shot or {}).get("sheet"):
+        return ""
+    stem = Path(path).stem
+    if doc.get("schema") != SHEET_GATE_SCHEMA:
+        return f"{stem}.gate.json is not a sheet gate verdict ({SHEET_GATE_SCHEMA}): gate the sheet (gate-candidates)"
+    if doc.get("image_sha256") != _sha(path):
+        return f"{stem}.gate.json names no picture or another one (image_sha256 is not this file's): gate it again"
+    return ""
+
+
+def _could_not_judge(doc, mine, others) -> list:
+    """The notes that leave this check unjudged in a sheet gate verdict that says it could not judge (needs_review). The
+    verdict is one flag for the whole picture, so it stands for this check unless every note it gives is plainly the
+    other check's; with no note at all nothing says which check it was, and both are unreviewed."""
+    if doc.get("schema") != SHEET_GATE_SCHEMA or doc.get("needs_review") is not True:
+        return []
+    notes = [str(n) for n in doc.get("notes") or []]
+    if not notes:
+        return ["the sheet gate could not judge the picture and gave no reason"]
+    return [n for n in notes if n.startswith(mine) or not n.startswith(others)]
+
+
 def detect_hands(path, shot) -> dict:
     doc, why = _gate(path)
     if doc is None:
         return _v("unreviewed", why)
+    if _other_picture(path, doc) or _not_the_sheet_gate(path, shot, doc):
+        return _v("unreviewed", _other_picture(path, doc) or _not_the_sheet_gate(path, shot, doc))
     if doc.get("hands_detached") is True:
         return _v("fail", "the stills gate found a hand with no body or arm near its wrist")
-    n = _notes(doc, HAND_UNREVIEWED)
+    n = _notes(doc, HAND_UNREVIEWED) or _could_not_judge(doc, HAND_UNREVIEWED, FACE_UNREVIEWED + FACE_FAIL)
     if n:
         return _v("unreviewed", "; ".join(n))
     return _v("pass", "the stills gate's hand check ran and found no detached hand")
@@ -150,14 +190,22 @@ def detect_faces(path, shot) -> dict:
     doc, why = _gate(path)
     if doc is None:
         return _v("unreviewed", why)
+    if _other_picture(path, doc) or _not_the_sheet_gate(path, shot, doc):
+        return _v("unreviewed", _other_picture(path, doc) or _not_the_sheet_gate(path, shot, doc))
     bad = _notes(doc, FACE_FAIL)
     if bad:
         return _v("fail", "; ".join(bad))
     cast = len(shot.get("bible_refs") or [])
     eyes = doc.get("eyes")
-    if isinstance(eyes, int) and not isinstance(eyes, bool) and eyes > 2 * cast:
+    if shot.get("sheet") == "plate":   # a location plate shows no person: any face or hand found on it is one
+        found = [f"{doc[k]} {k}" for k in ("faces", "hands", "eyes")
+                 if isinstance(doc.get(k), int) and not isinstance(doc.get(k), bool) and doc[k] > 0]
+        if found:
+            return _v("fail", f"a location plate shows a person: the gate found {', '.join(found)}")
+    # an anchor sheet shows its one bible character once, in several views or as a group: the cast bounds no eye count
+    if shot.get("sheet") != "anchor" and isinstance(eyes, int) and not isinstance(eyes, bool) and eyes > 2 * cast:
         return _v("fail", f"{eyes} eye(s) found where the shot's cast of {cast} has at most {2 * cast}: an extra face")
-    n = _notes(doc, FACE_UNREVIEWED)
+    n = _notes(doc, FACE_UNREVIEWED) or _could_not_judge(doc, FACE_UNREVIEWED, HAND_UNREVIEWED)
     if n:
         return _v("unreviewed", "; ".join(n))
     return _v("pass", f"the stills gate's face check ran: {eyes} eye(s) for a cast of {cast}")
@@ -644,38 +692,69 @@ def _touchup_fix(root, job_id: str):
                 out["heal_ground"] = _v("unreviewed", f"the recorded ops cannot be replayed ({e})")
         if item.get("crop") is not None:
             out["fix_outside"] = _v("pass", "a crop: the whole frame is redrawn by design, there is no outside")
+            out["fix_patch"] = _v("review", "a crop redraws the whole frame: inspect composition and resampling")
             return out
         mask_path = root / str(item.get("mask") or "")
         if not mask_path.is_file() or _sha(mask_path) != item.get("mask_sha256"):
             out["fix_outside"] = _v("unreviewed", "the recorded review mask is not on disk as recorded")
+            out["fix_patch"] = _v("unreviewed", "the recorded review mask is not on disk as recorded")
             return out
         with Image.open(mask_path) as m, Image.open(path) as cand:
             allowed = np.asarray(m.convert("L")) > 0
-            res = patchgate.outside(raw if raw.mode == cand.mode else raw.convert("RGB"), cand, allowed)
+            res = patchgate.outside(raw, cand, allowed)
+            out["fix_patch"] = patchgate.inspect_patch(raw, cand, allowed)
         out["fix_outside"] = {**_v(res["verdict"], _outside_words(res)),
                               **{k: res[k] for k in ("pixels", "share", "max_diff", "bbox", "by_side") if res.get(k) is not None}}
         return out
     return judge
 
 
-def _edit_fix(root, job_id: str, masked: dict):
-    """fix_detectors of an edit job: fix_outside is the import check's mask_outside row of the very file (`masked` is
-    {stem: mask} from the job's inputs.zip, so a masked item without a row is unreviewed, never passed over)."""
+def _edit_fix(root, job_id: str, masked):
+    """fix_detectors of an edit job: fix_outside is the mask_outside row the import check holds for the very file, and
+    only a report of the current check_version counts (an older one may hold no row, or a pass from before the check
+    was exact). `masked` is {stem: mask} of the job's masked items, from its inputs.zip or, in a checkout without the
+    zip, from the job's own record (cli._masked_stems); None when neither says. "Not a masked edit" is a pass only on
+    evidence: a current row of this very file whose item has no mask, or a job with no masked item at all. A masked
+    item without a current row, a file the current check never saw in a job with masked items, and any file when
+    masked or not is unknown are unreviewed, never passed over (audit of 16 Dec 2026)."""
     from . import importcheck
-    rows = importcheck.by_sha(importcheck.load(root, job_id))
+    doc = importcheck.load(root, job_id)
+    rows = importcheck.by_sha(doc) if (doc or {}).get("check_version") == importcheck.CHECK_VERSION else {}
+    # an older report never passes a file, but its word that a file was a masked edit still stands: such a file is not
+    # "not a masked edit" because the job's record lists no mask (final review, 16 Dec 2026)
+    older = importcheck.by_sha(doc) if doc and not rows else {}
+    how = (f"run the import check where jobs/{job_id}/inputs.zip is (check-candidates there writes "
+           f"review/import-check-{job_id}.json), or put the zip back, and check again")
 
     def judge(stem, path, sha):
-        leak = (rows.get(sha) or {}).get("mask_outside")
-        if leak is None and stem not in masked and not (rows.get(sha) or {}).get("masked"):
-            verdict = _v("pass", "not a masked edit")
-        elif leak is None:
-            verdict = _v("unreviewed", "a masked edit with no mask_outside row in the import check of this file")
-        else:
+        row = rows.get(sha)
+        leak = (row or {}).get("mask_outside")
+        if leak is not None:
             verdict = {**_v(leak.get("verdict") if leak.get("verdict") in ("pass", "fail") else "unreviewed",
                             _outside_words(leak)),
                        **{k: leak[k] for k in ("pixels", "share", "max_diff", "bbox", "by_side", "mask")
                           if leak.get(k) is not None}}
-        return {"heal_ground": _v("pass", "an edit: no heal op"), "fix_outside": verdict}
+        elif (row or {}).get("masked") or (masked and stem in masked) \
+                or (older.get(sha) or {}).get("masked") or (older.get(sha) or {}).get("mask_outside") is not None:
+            verdict = _v("unreviewed", "a masked edit with no mask_outside row in a current import check of this "
+                                       f"file: {how}")
+        elif row is not None or (masked is not None and not masked):
+            verdict = _v("pass", "not a masked edit")
+        elif masked is None:
+            verdict = _v("unreviewed", "whether this is a masked edit cannot be known here (no current import check "
+                                       "of this file, the job's inputs.zip cannot be read and its record holds no "
+                                       f"run manifest): {how}")
+        else:
+            verdict = _v("unreviewed", "the file is not in a current import check of this job, which has masked "
+                                       f"edits: {how}")
+        patch = (row or {}).get("patch_inside")
+        if leak is not None or (row or {}).get("masked") or (masked and stem in masked):
+            patch = patch or _v("unreviewed", "the masked patch has no current inside-patch inspection; rerun import check")
+        elif verdict["verdict"] == "pass":
+            patch = _v("pass", "not a masked edit")
+        else:
+            patch = _v("unreviewed", "the patch region cannot be established")
+        return {"heal_ground": _v("pass", "an edit: no heal op"), "fix_outside": verdict, "fix_patch": patch}
     return judge
 
 
@@ -732,6 +811,7 @@ def check_job(root, job_id: str) -> dict:
         try:   # the report is written at import; a job that came in without it (or with an older check) gets it here
             cli._import_check(rec, job)
         except cli.Stop:
-            pass   # it cannot run: every masked candidate then reads unreviewed below, which is never clean
+            pass   # it cannot run here (no inputs.zip in this checkout): _edit_fix then has no current row, takes the
+            # masked items from the job's own record, and reads unreviewed (never clean) for whatever neither covers
         fix = _edit_fix(rec.root, job_id, cli._masked_stems(rec, job))
     return check_files(root, files, plan_resolver(rec.root), job_id, fix)

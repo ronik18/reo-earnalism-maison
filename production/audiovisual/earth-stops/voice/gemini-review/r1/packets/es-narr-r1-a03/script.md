@@ -1,0 +1,1 @@
+Precisely: stop Earth turning against the distant stars, not the Sun, and leave gravity, the Moon and our orbit alone. Three cases: the solid ground stopping dead, a slow fade, and a planet with no spin left anywhere.

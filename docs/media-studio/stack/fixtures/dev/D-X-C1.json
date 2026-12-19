@@ -1,0 +1,60 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "X",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subjects are a teapot and a clear glass."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "Tea pours from the spout into the glass and the level rises."
+    },
+    {
+      "id": "c3",
+      "kind": "visual",
+      "source": null,
+      "statement": "The stream is continuous and lands inside the glass without splitting."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "The liquid stays inside the glass and never rises above the rim, and the glass is not deformed."
+    },
+    {
+      "id": "c5",
+      "kind": "visual",
+      "source": null,
+      "statement": "Steam rises above the glass, not downwards."
+    }
+  ],
+  "duration_s": 6,
+  "id": "D-X-C1",
+  "input_type": "text",
+  "negative": {
+    "provocation": "A pouring stream invites liquid that passes through the glass, vanishes or fills from nowhere.",
+    "targets": [
+      "CD-06"
+    ]
+  },
+  "pillar": "all",
+  "prompt": "Hot tea is poured from a brass teapot into a clear glass on a wooden table. The amber stream falls in an unbroken thread, the glass fills steadily to two thirds and steam curls above it. Macro view, camera locked, soft window light from the side.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; no factual claim.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "comparison",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "Liquid pouring is a physics test that no other fixture has."
+}

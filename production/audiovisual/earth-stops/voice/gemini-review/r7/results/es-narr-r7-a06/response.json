@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4455,
+ "body_sha256": "b4898ca0995731334339e48de57cce4ad0cd5d46aa43bf42b53c922cd4abd6ba",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r7-a06#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator reads the script verbatim with no additions, omissions, or substitutions.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, including technical terms and numbers, are pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is natural and completely free of synthetic artifacts or glitches.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is well-measured and appropriate for a documentary narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are naturally placed at grammatical boundaries with no awkward silences.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging and expressive without being theatrical or monotone.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean with no audible noise, distortion, or reverberation.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording begins before the first word and extends past the final word without clipping.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 373,
+  "promptTokenCount": 1902,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1306
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 596
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 515,
+  "totalTokenCount": 2790
+ }
+}

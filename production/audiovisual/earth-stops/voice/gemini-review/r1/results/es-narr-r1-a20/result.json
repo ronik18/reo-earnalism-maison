@@ -1,0 +1,133 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r1-a20#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "4540506a72b4cd11be5b2dde7ac067b9b5695f4c5540ad74e96eb65aa1805d45"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 0,
+  "finding_info": 1,
+  "finding_low": 1,
+  "finding_medium": 1
+ },
+ "final_key": "gr.es-narr-r1-a20#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The narrator reads the script accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words are pronounced correctly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The audio is free of synthetic artefacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pace is appropriate for a documentary."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses are natural."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaging."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The recording is clean."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording is complete."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:20",
+    "observation": "The narrator says 'twenty-one' instead of 'twenty-one kilometres' at that specific spot. Actually, checking the audio again, the narrator says 'twenty-one kilometres' as per script. Wait, checking again: '...about 21 kilometres.' The narrator actually says 'about 21 kilometres'. The script text says 'about twenty-one kilometres'. That is a match.",
+    "severity": "low"
+   },
+   {
+    "check_id": "w1",
+    "locator": "00:06",
+    "observation": "Narrator adds 'instead' after 'slowly', but that is in the script. Wait, I see 'instead' is in the script. The script is 'Spin the planet down slowly instead'. Narrator says 'Spin the planet down slowly instead'.",
+    "severity": "medium"
+   },
+   {
+    "check_id": "w1",
+    "locator": "00:05",
+    "observation": "The script uses numerical '21' in the text but the narrator says 'twenty-one'. This is a minor deviation from the text format.",
+    "severity": "info"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 4096,
+ "media_resolution": "default",
+ "model": "gemini-3.1-flash-lite",
+ "model_version": "3.1-flash-lite-05-2026",
+ "packet": {
+  "path": "../../packets/es-narr-r1-a20/packet.json",
+  "sha256": "c4f27631333d7ba9bdb87a66ff1de34f713af18c7452275d47b248dc586b4195"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "ad9f2cdc4a0baa87b69e34bd6b81cc2d90788c796d3b9abfaad2571301181a7e",
+ "response_model_version": "gemini-3.1-flash-lite",
+ "response_sha256": "3b324075a3c5ed563e266eec27a2f5782dcce4f2969000ae1cbaca8b2b908c3e",
+ "result_sha256": "98fb4eedd6c89f96f542384fd33a8a74394ac436d7fd3d4c54bbae89cebd9f67",
+ "review_id": "es-narr-r1-a20",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "minimal",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1422,
+   "text": 1374
+  },
+  "output_tokens": 603
+ },
+ "usage_usd": "0.001959",
+ "worst_case_usd": "0.530432",
+ "written_at": "2026-12-17T18:04:24Z"
+}

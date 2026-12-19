@@ -1,0 +1,260 @@
+{
+ "schema": "earth-stops.narration-master/1",
+ "file": "narration-master-v4.wav (private media, outside git)",
+ "sha256": "fc148398e9dc326a3e8906c82f5caa765a3ff65b7607d1cf434458ac769bae18",
+ "bytes": 76428102,
+ "sample_rate_hz": 48000,
+ "bit_depth": 24,
+ "channels": 1,
+ "timing_file": "timing/timing-v4.json",
+ "timing_sha256": "a237a9870a7037cbbc1529f4a285e0e3d80bcc6980e314f4f07de28f8b82f3ad",
+ "takes_file": "voice/takes-20261217/takes-v4.json",
+ "takes_sha256": "6f82f14f258094f5483b208ebe0271f0b79c3bc4ed1dce6f39e0c89a78c0d79c",
+ "script": {
+  "words": 1358,
+  "passages": 12
+ },
+ "method": "decode each selected mp3 once to 48 kHz float; set at timing-v4 start_ms (tail_trim_ms cut as timing did); room tone (skill retime.room_tone) in every other span; 5 ms (at most half the take's own edge silence) equal-power edge crossfades; 24-bit mono wav; narration not normalised",
+ "takes": [
+  {
+   "id": "p01",
+   "take": "p01-t01",
+   "file": "p01-t01.mp3",
+   "mp3_sha256": "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17",
+   "start_sample": 0,
+   "end_sample": 716640,
+   "start_ms_timing": 0,
+   "samples": 716640,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240,
+   "lag_check": {
+    "id": "p01",
+    "best_lag_samples": 0,
+    "best_lag_ms": 0.0,
+    "correlation": 1.0
+   }
+  },
+  {
+   "id": "p02",
+   "take": "p02-t01",
+   "file": "p02-t01.mp3",
+   "mp3_sha256": "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0",
+   "start_sample": 725280,
+   "end_sample": 1530720,
+   "start_ms_timing": 15110,
+   "samples": 805440,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240,
+   "lag_check": {
+    "id": "p02",
+    "best_lag_samples": 0,
+    "best_lag_ms": 0.0,
+    "correlation": 1.0
+   }
+  },
+  {
+   "id": "p03",
+   "take": "p03-t02",
+   "file": "p03-t02.mp3",
+   "mp3_sha256": "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58",
+   "start_sample": 1602720,
+   "end_sample": 5508000,
+   "start_ms_timing": 33390,
+   "samples": 3905280,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240,
+   "lag_check": {
+    "id": "p03",
+    "best_lag_samples": 0,
+    "best_lag_ms": 0.0,
+    "correlation": 1.0
+   }
+  },
+  {
+   "id": "p04",
+   "take": "p04-t02",
+   "file": "p04-t02.mp3",
+   "mp3_sha256": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897",
+   "start_sample": 5580000,
+   "end_sample": 8259360,
+   "start_ms_timing": 116250,
+   "samples": 2679360,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240,
+   "lag_check": {
+    "id": "p04",
+    "best_lag_samples": 0,
+    "best_lag_ms": 0.0,
+    "correlation": 1.0
+   }
+  },
+  {
+   "id": "p05",
+   "take": "p05-t01",
+   "file": "p05-t01.mp3",
+   "mp3_sha256": "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3",
+   "start_sample": 8331360,
+   "end_sample": 8692320,
+   "start_ms_timing": 173570,
+   "samples": 360960,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240,
+   "lag_check": {
+    "id": "p05",
+    "best_lag_samples": 0,
+    "best_lag_ms": 0.0,
+    "correlation": 1.0
+   }
+  },
+  {
+   "id": "p06",
+   "take": "p06-t03",
+   "file": "p06-t03.mp3",
+   "mp3_sha256": "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a",
+   "start_sample": 8740320,
+   "end_sample": 12425760,
+   "start_ms_timing": 182090,
+   "samples": 3685440,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240,
+   "lag_check": {
+    "id": "p06",
+    "best_lag_samples": 0,
+    "best_lag_ms": 0.0,
+    "correlation": 1.0
+   }
+  },
+  {
+   "id": "p07",
+   "take": "p07-t02",
+   "file": "p07-t02.mp3",
+   "mp3_sha256": "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24",
+   "start_sample": 12473760,
+   "end_sample": 13556640,
+   "start_ms_timing": 259870,
+   "samples": 1082880,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240,
+   "lag_check": {
+    "id": "p07",
+    "best_lag_samples": 0,
+    "best_lag_ms": 0.0,
+    "correlation": 1.0
+   }
+  },
+  {
+   "id": "p08",
+   "take": "p08-t05",
+   "file": "p08-t05.mp3",
+   "mp3_sha256": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a",
+   "start_sample": 13604640,
+   "end_sample": 16128960,
+   "start_ms_timing": 283430,
+   "samples": 2524320,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240,
+   "lag_check": {
+    "id": "p08",
+    "best_lag_samples": 0,
+    "best_lag_ms": 0.0,
+    "correlation": 1.0
+   }
+  },
+  {
+   "id": "p09",
+   "take": "p09-t02",
+   "file": "p09-t02.mp3",
+   "mp3_sha256": "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd",
+   "start_sample": 16176960,
+   "end_sample": 18630720,
+   "start_ms_timing": 337020,
+   "samples": 2453760,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240,
+   "lag_check": {
+    "id": "p09",
+    "best_lag_samples": 0,
+    "best_lag_ms": 0.0,
+    "correlation": 1.0
+   }
+  },
+  {
+   "id": "p10",
+   "take": "p10-t01",
+   "file": "p10-t01.mp3",
+   "mp3_sha256": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465",
+   "start_sample": 18678720,
+   "end_sample": 19822560,
+   "start_ms_timing": 389140,
+   "samples": 1143840,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240,
+   "lag_check": {
+    "id": "p10",
+    "best_lag_samples": 0,
+    "best_lag_ms": 0.0,
+    "correlation": 1.0
+   }
+  },
+  {
+   "id": "p11",
+   "take": "p11-t01",
+   "file": "p11-t01.mp3",
+   "mp3_sha256": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad",
+   "start_sample": 19870560,
+   "end_sample": 21037920,
+   "start_ms_timing": 413970,
+   "samples": 1167360,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240,
+   "lag_check": {
+    "id": "p11",
+    "best_lag_samples": 0,
+    "best_lag_ms": 0.0,
+    "correlation": 1.0
+   }
+  },
+  {
+   "id": "p12",
+   "take": "p12-t02",
+   "file": "p12-t02.mp3",
+   "mp3_sha256": "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77",
+   "start_sample": 21109920,
+   "end_sample": 25163520,
+   "start_ms_timing": 439790,
+   "samples": 4053600,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240,
+   "lag_check": {
+    "id": "p12",
+    "best_lag_samples": 0,
+    "best_lag_ms": 0.0,
+    "correlation": 1.0
+   }
+  }
+ ],
+ "checks": {
+  "length_samples": 25476000,
+  "length_s": 530.75,
+  "length_frames_at_24": 12738.0,
+  "master_frames_timing": 12738,
+  "length_within_one_frame": true,
+  "worst_passage_start_error_ms": 0.0,
+  "starts_within_10_ms": true,
+  "samples_at_or_above_0.9999_fs": 0,
+  "no_clipped_sample": true,
+  "sample_peak_dbfs": -1.53,
+  "digital_zero_longest_run_ms": 0.02,
+  "no_digital_zero_over_50_ms": true,
+  "integrated_lufs": -24.7,
+  "true_peak_dbtp": -1.5,
+  "loudness_range_lu": 4.0
+ },
+ "wall_s": {
+  "decode_and_place": 3.3,
+  "write": 1.7,
+  "measure": 3.7,
+  "total": 11.6
+ },
+ "not_shown": "the generator's own word times are the placement basis (not an independent hearing); a listening verdict (X-C5) is the owner's"
+}

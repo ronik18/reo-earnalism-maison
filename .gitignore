@@ -117,6 +117,7 @@ production/audiovisual/thakurda/.downloads/
 production/audiovisual/**/.make.lock
 production/audiovisual/**/.orchestrate.lock
 production/audiovisual/**/.record.lock
+production/audiovisual/**/.section-s-build.lock
 production/audiovisual/**/.downloads/
 
 # eav derived render caches (regenerable from the committed picks, specs and sources; kept on disk, not versioned)

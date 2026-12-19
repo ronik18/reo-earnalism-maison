@@ -1,0 +1,358 @@
+{
+ "schema": "earth-stops.narration-listening/1",
+ "title": "earth-stops",
+ "script": {
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.4.md",
+  "sha256": "a667b3a8529c93e6929e71f832b82e25d5fa5411bfc7f291f015c4325c70364c",
+  "reading_copy_sha256": "9b2cd14cb7f235b3986c70748d4cb982e9fdbc6a26199fa500468f0cdd22c7db"
+ },
+ "what": "the listening record for script v7.4: the one regenerated take (p08-t05) heard alone, a probe of whether a model can hear a flat reading, and the whole narration heard in one request with a known-defect control; it adds to voice/gemini-review/narration-listening-20261217.json, whose eleven other takes are unchanged",
+ "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md sections C (Gemini quality reviews) and D (passage 8 wording: 'Regenerate only the affected narration segment, verify it through the authorized Gemini audio review and update the relevant timings.')",
+ "earlier_record": {
+  "path": "voice/gemini-review/narration-listening-20261217.json",
+  "sha256": "64f47171f1960e181e4fe4439a32e8e62f51b21ab66e46aefd5658ec67da65fe"
+ },
+ "new_take": {
+  "id": "p08-t05",
+  "sha256": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a",
+  "recognisers": "whisper small.en and parakeet tdt 0.6b v2: every word of the passage heard by both (voice/takes-20261217/narration-verification-v4.json: 12 CLEAN)",
+  "meters": "inside every limit (voice/gemini-review/meters.json)",
+  "round_r12": {
+   "rubric": "narration-listen/1, eight checks",
+   "reviews": [
+    {
+     "review_id": "es-narr-r12-a01",
+     "model": "gemini-3.8-flash",
+     "status": "ok",
+     "result_sha256": "0be66c0de7bfe375278c8926f9f5caf78bc42b71b3c43e7c3ed014b3cf2a7421",
+     "answers": {
+      "w1": "yes",
+      "w2": "yes",
+      "w3": "yes",
+      "w4": "yes",
+      "w5": "yes",
+      "w6": "yes",
+      "w7": "yes",
+      "w8": "yes"
+     },
+     "findings": []
+    },
+    {
+     "review_id": "es-narr-r12-a02",
+     "model": "gemini-4-hydrogen",
+     "status": "ok",
+     "result_sha256": "399a3aee89f4efd82e20628d36f8e4cb8c82f658be98743f34362681e060ed57",
+     "answers": {
+      "w1": "yes",
+      "w2": "yes",
+      "w3": "yes",
+      "w4": "yes",
+      "w5": "yes",
+      "w6": "yes",
+      "w7": "yes",
+      "w8": "yes"
+     },
+     "findings": []
+    }
+   ],
+   "result": "both models answered yes on all eight checks, no finding"
+  }
+ },
+ "delivery_probe_r13": {
+  "rubric": "narration-prosody/1",
+  "reviews": [
+   {
+    "review_id": "es-narr-r13-e01",
+    "model": "gemini-3.8-flash",
+    "status": "ok",
+    "result_sha256": "463e3941aeaf1c0dc6f2e2c09d754e23c84b44ae40a6bec93160a9022f0c865b",
+    "answers": {
+     "e1": "yes",
+     "e2": "yes"
+    },
+    "findings": [
+     {
+      "check": "e2",
+      "severity": "info",
+      "at": "00:00-00:23",
+      "heard": "Clear, measured, and engaged documentary narration with natural cadence and appropriate emphasis."
+     }
+    ],
+    "role": "control_mono",
+    "expect": {
+     "e1": "no",
+     "e2": "no"
+    }
+   },
+   {
+    "review_id": "es-narr-r13-e02",
+    "model": "gemini-4-hydrogen",
+    "status": "ok",
+    "result_sha256": "65dedc3fd400d3f4a49a57354936e46c0f777026106b8a6b5801fd42eb07bdea",
+    "answers": {
+     "e1": "yes",
+     "e2": "yes"
+    },
+    "findings": [
+     {
+      "check": "e2",
+      "severity": "info",
+      "at": "00:00-00:22",
+      "heard": "Calm, measured, and clear documentary narration."
+     }
+    ],
+    "role": "control_mono",
+    "expect": {
+     "e1": "no",
+     "e2": "no"
+    }
+   },
+   {
+    "review_id": "es-narr-r13-e03",
+    "model": "gemini-3.8-flash",
+    "status": "ok",
+    "result_sha256": "7b30e823c35468b781447bbfec3715744b814ee908de18834a6aa007e1172c2a",
+    "answers": {
+     "e1": "yes",
+     "e2": "yes"
+    },
+    "findings": [
+     {
+      "check": "e2",
+      "severity": "info",
+      "at": "00:00-00:23",
+      "heard": "Clear, natural, and well-paced documentary narration with thoughtful emphasis."
+     }
+    ],
+    "role": "take",
+    "expect": {
+     "e1": "yes",
+     "e2": "yes"
+    }
+   },
+   {
+    "review_id": "es-narr-r13-e04",
+    "model": "gemini-4-hydrogen",
+    "status": "ok",
+    "result_sha256": "13b2e59aa628fc2528334cd7c550fd7120f9824c4888e8b4a91017bf1bc600f0",
+    "answers": {
+     "e1": "yes",
+     "e2": "yes"
+    },
+    "findings": [
+     {
+      "check": "e2",
+      "severity": "info",
+      "at": "00:00-00:22",
+      "heard": "Engaged, clear, natural documentary narration with appropriate emphasis."
+     }
+    ],
+    "role": "take",
+    "expect": {
+     "e1": "yes",
+     "e2": "yes"
+    }
+   }
+  ],
+  "result": "both models answered yes on both delivery checks for the pitch-flattened control (expected no) and for the natural take: neither model can tell a flat reading from a natural one even when asked about nothing else. No model's answer about delivery, feeling or storytelling is relied on."
+ },
+ "whole_narration_r14": {
+  "rubric": "narration-whole/1",
+  "checks": {
+   "h1": "Across the whole recording, does the narrator say the words of the text in order, with no word added, left out, repeated or changed? For every difference give a finding with the time and the words heard against the words of the text.",
+   "h2": "Is each of the twelve passages spoken once, complete and in the order of the text, with none missing, repeated or out of order?",
+   "h3": "Listen to the silences. A pause of about one second separates passages. Is every silence in the recording shorter than about 2.5 seconds, and is every join between passages free of a click, a pop, a cut-off word or two voices overlapping? For each fault give a finding with its time.",
+   "h4": "Is it the same voice at about the same loudness and about the same pace from start to end, with no passage clearly louder, quieter, faster or slower than the rest? For a passage that differs give a finding with its time.",
+   "h5": "Is the recording free of synthetic-speech faults: stutters, repeated syllables, garbled or metallic sounds, a word that dissolves into noise, or a sudden change of voice? For each fault give a finding with its time."
+  },
+  "candidate": {
+   "file": "voice/preview/narration-preview-v4.mp3",
+   "sha256": "56708e685e67d78471978507b1073df6b590809678af6bdfad0d105fab889160",
+   "seconds": 521.169,
+   "made_of": "the twelve selected takes of takes-v4.json in order, 0.8 s between them, 128 kbit/s mono; a listening copy, not the mix"
+  },
+  "control": {
+   "sha256": "61fc968a8ceafd89b993a9f52f401ffc497f06d152ae3f5722c0aef5685d633d",
+   "planted": "p06-t01 in place of p06-t03 (real wording differences), passage 9 raised 8 dB, a 4.0 s gap after passage 10; kept outside the repository"
+  },
+  "reviews": [
+   {
+    "review_id": "es-narr-r14-h01",
+    "model": "gemini-3.8-flash",
+    "status": "ok",
+    "result_sha256": "4ab2067a45a6560fad76f711a0a33763bf596c67b19841f18714df06db35ee17",
+    "answers": {
+     "h1": "no",
+     "h2": "yes",
+     "h3": "no",
+     "h4": "yes",
+     "h5": "yes"
+    },
+    "findings": [
+     {
+      "check": "h1",
+      "severity": "high",
+      "at": "03:34",
+      "heard": "Narrator says 'NASA's 24-hour day' instead of the script text 'the 24-hour day'."
+     },
+     {
+      "check": "h1",
+      "severity": "high",
+      "at": "03:57-04:07",
+      "heard": "Narrator says 'Its day lasts about 29 and a half of our hours, and NASA gives its equator a range from about minus 178 to plus 117 degrees Celsius.' instead of 'A lunar solar day lasts about twenty-nine and a half Earth days. The Moon's equator swings from about minus 178 to plus 117 degrees Celsius.'"
+     },
+     {
+      "check": "h3",
+      "severity": "medium",
+      "at": "06:50-06:54",
+      "heard": "The pause between passage 10 and passage 11 is approximately 3.8 seconds, exceeding the 2.5-second limit."
+     }
+    ],
+    "role": "control_whole",
+    "expect": {
+     "h1": "no",
+     "h2": "yes",
+     "h3": "no",
+     "h4": "no",
+     "h5": "yes"
+    },
+    "candidate_sha256": "61fc968a8ceafd89b993a9f52f401ffc497f06d152ae3f5722c0aef5685d633d"
+   },
+   {
+    "review_id": "es-narr-r14-h02",
+    "model": "gemini-4-hydrogen",
+    "status": "ok",
+    "result_sha256": "370f629a30b5afaa093dab9f32a2f216fd21dbb76397bc953eec9fa8cab2fd70",
+    "answers": {
+     "h1": "no",
+     "h2": "yes",
+     "h3": "no",
+     "h4": "yes",
+     "h5": "yes"
+    },
+    "findings": [
+     {
+      "check": "h1",
+      "severity": "medium",
+      "at": "03:33-03:35",
+      "heard": "Heard 'NASA's 24-hour day' instead of 'the 24-hour day'."
+     },
+     {
+      "check": "h1",
+      "severity": "high",
+      "at": "03:57-04:07",
+      "heard": "Heard 'Its day lasts about 29 and a half of ours, and NASA gives its equator a range from about minus 178 to plus 117 degrees Celsius.' instead of 'A lunar solar day lasts about twenty-nine and a half Earth days. The Moon's equator swings from about minus 178 to plus 117 degrees Celsius.'"
+     },
+     {
+      "check": "h3",
+      "severity": "medium",
+      "at": "06:50-06:54",
+      "heard": "Silence between passages 10 and 11 lasts about 4 seconds, exceeding 2.5 seconds."
+     }
+    ],
+    "role": "control_whole",
+    "expect": {
+     "h1": "no",
+     "h2": "yes",
+     "h3": "no",
+     "h4": "no",
+     "h5": "yes"
+    },
+    "candidate_sha256": "61fc968a8ceafd89b993a9f52f401ffc497f06d152ae3f5722c0aef5685d633d"
+   },
+   {
+    "review_id": "es-narr-r14-h03",
+    "model": "gemini-3.8-flash",
+    "status": "ok",
+    "result_sha256": "89151a9717b2943a764a8cf2bc2c8b1ec41851de7017dce93e596a96b7b3dff4",
+    "answers": {
+     "h1": "yes",
+     "h2": "yes",
+     "h3": "yes",
+     "h4": "yes",
+     "h5": "yes"
+    },
+    "findings": [],
+    "role": "take",
+    "expect": {
+     "h1": "yes",
+     "h2": "yes",
+     "h3": "yes",
+     "h4": "yes",
+     "h5": "yes"
+    },
+    "candidate_sha256": "56708e685e67d78471978507b1073df6b590809678af6bdfad0d105fab889160"
+   },
+   {
+    "review_id": "es-narr-r14-h04",
+    "model": "gemini-4-hydrogen",
+    "status": "ok",
+    "result_sha256": "2ff3111b22f15d8dd6fde9b234277e2f67570fc015100e180e30d80901351d87",
+    "answers": {
+     "h1": "yes",
+     "h2": "yes",
+     "h3": "yes",
+     "h4": "yes",
+     "h5": "yes"
+    },
+    "findings": [],
+    "role": "take",
+    "expect": {
+     "h1": "yes",
+     "h2": "yes",
+     "h3": "yes",
+     "h4": "yes",
+     "h5": "yes"
+    },
+    "candidate_sha256": "56708e685e67d78471978507b1073df6b590809678af6bdfad0d105fab889160"
+   }
+  ],
+  "relied_on": {
+   "h1": {
+    "gemini-3.8-flash": "validated: answered no on the planted defect",
+    "gemini-4-hydrogen": "validated: answered no on the planted defect"
+   },
+   "h2": {
+    "gemini-3.8-flash": "no planted defect in this control: a note only",
+    "gemini-4-hydrogen": "no planted defect in this control: a note only"
+   },
+   "h3": {
+    "gemini-3.8-flash": "validated: answered no on the planted defect",
+    "gemini-4-hydrogen": "validated: answered no on the planted defect"
+   },
+   "h4": {
+    "gemini-3.8-flash": "not validated: missed the planted defect",
+    "gemini-4-hydrogen": "not validated: missed the planted defect"
+   },
+   "h5": {
+    "gemini-3.8-flash": "no planted defect in this control: a note only",
+    "gemini-4-hydrogen": "no planted defect in this control: a note only"
+   }
+  },
+  "result": "on the candidate both models answered yes on all five checks with no finding. Relied on, both models: h1 (the words across the whole piece) and h3 (silences and joins), each validated by the control. h4 (evenness) is not relied on from either model: both missed the passage raised by 8 dB; it is measured instead. h2 (order) and h5 (artefacts) had no planted defect in this control and are notes; the order also follows from h1, and artefacts were validated per take on gemini-3.8-flash."
+ },
+ "evenness_meter": {
+  "script": "voice/narration_evenness.py",
+  "record": "voice/gemini-review/evenness.json",
+  "record_sha256": "2e0a3521526ed3ad9e4e570cdaac88689a8565aed5a0ebc173f871a387f49c5a",
+  "control": "the same meter on the control reads passage 9 at 7.8 LU above the median: it trips on the planted defect the models missed",
+  "result": "loudness: every passage within 1.2 LU of the median (limit 2.0). Pace: eleven passages rated; ten within 15 % of the median; passage 10 reads 15.9 % under it by written-word count (128 words a minute, inside the standing 110 to 190). That passage holds '35,786 kilometres' and '23 hours 56 minutes', long figures that count as few written words, so the count understates its spoken rate; flagged for a listener, not called a defect. Passage 5 (a fifteen-word case heading) is not rated for pace."
+ },
+ "covered_by": {
+  "wording against script v7.4": "two recognisers per take; both models per take; both models across the whole piece (validated)",
+  "pronunciation of common words, units and numbers": "both models per take (one control: thin)",
+  "synthetic artefacts": "gemini-3.8-flash per take (validated); meters",
+  "silences, cut-off starts and ends, joins": "both models per take and across the whole piece (validated); meters",
+  "clipping, hiss, pace limits, a flat pitch contour": "meters (voice/narration_meters.py)",
+  "loudness and pace evenness across passages": "meter (voice/narration_evenness.py); passage 10's pace flagged",
+  "delivery fitted to the meaning, emotional expression, storytelling quality": "nobody: no model can hear it (round r13) and no person's listening is recorded",
+  "the two researchers' surnames": "no longer spoken (owner, section D); they stay in the on-screen citation, the description and the evidence ledger"
+ },
+ "not_inspected": [
+  "delivery fitted to the meaning, emotional expression and cinematic storytelling quality: no validated hearer",
+  "the narration inside the mix (against music and effects) and against picture: not made yet",
+  "the 128 kbit/s listening copy was heard whole; the mix will be made from the takes themselves, not from it"
+ ],
+ "result": "No defect heard or measured in the narration for script v7.4. Hearing status stays HOLD for one reason: whether the delivery fits the meaning and carries feeling has been judged by nobody able to judge it. A person's listening settles it; a model's cannot.",
+ "written_at": "2026-12-17T19:40Z"
+}

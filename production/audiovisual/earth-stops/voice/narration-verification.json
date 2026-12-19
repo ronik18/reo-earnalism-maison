@@ -1,0 +1,149 @@
+{
+ "schema": "eav.narration-verification/1",
+ "script": {
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.5.md",
+  "sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
+ },
+ "reading_copy": {
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.5-reading.md",
+  "sha256": "60e0a6105ec9c268b0ff11a76532a97209ddf8a6279001e599baa949a346126c",
+  "note": "the script record without its source tags; the takes were checked against this text"
+ },
+ "master_assembly": {
+  "path": "sound/narration-master-v5.json",
+  "sha256": "341aeda81339a520d32ddfac4c262b3bc9293846e16683b5968717e7eeebbffa"
+ },
+ "recognisers": [
+  "whisper small.en (sherpa-onnx, local)",
+  "parakeet tdt 0.6b v2 (sherpa-onnx, local)"
+ ],
+ "differences_heard_by_both": 0,
+ "summary": {
+  "passages": 12,
+  "verdicts": {
+   "CLEAN": 12,
+   "NAME-CHECK": 0,
+   "ONE-RECOGNISER": 0,
+   "DEFECT": 0,
+   "NOT-RECORDED": 0
+  },
+  "overall_wpm": 158.4,
+  "lufs_i_min": -25.7,
+  "lufs_i_max": -23.6
+ },
+ "open": [
+  "delivery fitted to the meaning, emotional expression and storytelling quality are judged by nobody able to judge them: no recogniser, meter or model can (round r13), and no person's listening is recorded",
+  "passage 10 reads 15.9 % under the median pace by written-word count (128 words a minute, inside the 110 to 190 limit); the passage holds two long figures, so the count understates its spoken rate; for a listener",
+  "the v7.5 joined narration has not been heard whole by a validated model (p07-t03 alone was, round r16); optional, one request",
+  "the narration inside the mix and against picture is not made yet; it goes to the mix and the final-master review"
+ ],
+ "takes": [
+  {
+   "id": "p01-t01",
+   "file": "voice/takes-20261217/p01-t01.mp3",
+   "sha256": "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17",
+   "path": "voice/takes-20261217/p01-t01.mp3"
+  },
+  {
+   "id": "p02-t01",
+   "file": "voice/takes-20261217/p02-t01.mp3",
+   "sha256": "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0",
+   "path": "voice/takes-20261217/p02-t01.mp3"
+  },
+  {
+   "id": "p03-t02",
+   "file": "voice/takes-20261217/p03-t02.mp3",
+   "sha256": "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58",
+   "path": "voice/takes-20261217/p03-t02.mp3"
+  },
+  {
+   "id": "p04-t02",
+   "file": "voice/takes-20261217/p04-t02.mp3",
+   "sha256": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897",
+   "path": "voice/takes-20261217/p04-t02.mp3"
+  },
+  {
+   "id": "p05-t01",
+   "file": "voice/takes-20261217/p05-t01.mp3",
+   "sha256": "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3",
+   "path": "voice/takes-20261217/p05-t01.mp3"
+  },
+  {
+   "id": "p06-t03",
+   "file": "voice/takes-20261217/p06-t03.mp3",
+   "sha256": "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a",
+   "path": "voice/takes-20261217/p06-t03.mp3"
+  },
+  {
+   "id": "p07-t03",
+   "file": "voice/takes-20261217/p07-t03.mp3",
+   "sha256": "445d15407b1f4f3a34724c831b94ab24120500a83f52fb809ba1a91ee0d12e56",
+   "path": "voice/takes-20261217/p07-t03.mp3"
+  },
+  {
+   "id": "p08-t05",
+   "file": "voice/takes-20261217/p08-t05.mp3",
+   "sha256": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a",
+   "path": "voice/takes-20261217/p08-t05.mp3"
+  },
+  {
+   "id": "p09-t02",
+   "file": "voice/takes-20261217/p09-t02.mp3",
+   "sha256": "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd",
+   "path": "voice/takes-20261217/p09-t02.mp3"
+  },
+  {
+   "id": "p10-t01",
+   "file": "voice/takes-20261217/p10-t01.mp3",
+   "sha256": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465",
+   "path": "voice/takes-20261217/p10-t01.mp3"
+  },
+  {
+   "id": "p11-t01",
+   "file": "voice/takes-20261217/p11-t01.mp3",
+   "sha256": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad",
+   "path": "voice/takes-20261217/p11-t01.mp3"
+  },
+  {
+   "id": "p12-t02",
+   "file": "voice/takes-20261217/p12-t02.mp3",
+   "sha256": "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77",
+   "path": "voice/takes-20261217/p12-t02.mp3"
+  }
+ ],
+ "derived_from": [
+  "voice/takes-20261217/takes-v5.json",
+  "voice/takes-20261217/narration-verification-v5.json",
+  "voice/takes-20261217/.media.json",
+  "voice/gemini-review/narration-listening-20261217.json",
+  "voice/gemini-review/narration-listening-v7.4-20261217.json",
+  "voice/gemini-review/meters-v5.json",
+  "voice/gemini-review/evenness-v5.json",
+  "voice/gemini-review/r15/manifest.json",
+  "voice/gemini-review/r16/manifest.json"
+ ],
+ "hearing": {
+  "status": "HOLD",
+  "kind": "audio_model",
+  "by": "gemini-3.8-flash (validated panel model, thinking medium) for the new take p07-t03; the 17 December panel verdict for the unchanged takes and joined narration; the meters and two local recognisers",
+  "at": "2026-12-18T04:10Z",
+  "record": "voice/gemini-review/r16/manifest.json",
+  "record_sha256": "b073f64bee46401d8f6e8f9833c713cef5b797b50e868385cce0ae4f40259ee4",
+  "heard": "p07-t03 (the new take of passage 7, S43 with 'partly') was heard once, whole, by gemini-3.8-flash on 18 December (round r16, result sha256 8b9bb3eb38de8f27c78987a5d0a534b3b70733a9296430db71804fdf42ff6593, US$0.004305): yes on all eight checks (wording matches the script, pronunciation clear, no synthetic artefacts, pace steady, pauses at clause boundaries, delivery engaged, recording clean, recording complete), no finding. Relied on for wording, pronunciation, artefacts, silences and cut-offs, as validated on 17 December; not for pace, noise or delivery (the meters measure those). The unchanged takes and the joined narration of v7.4 were heard whole on 17 December (narration-listening-v7.4-20261217.json); the v7.5 joined narration (p07-t03 inside the whole) has not been heard whole by a model, and the join into the neighbours is measured only (evenness, level).",
+  "note": "HOLD stays: delivery fitted to the meaning, emotional expression and storytelling quality are judged by nobody able to judge them (a model answers yes even to a flattened reading, round r13); only a person's listening settles it. A model's listening is not the owner's listening and not a release sign-off.",
+  "unrelied": {
+   "round": "r15",
+   "model": "gemini-3.1-flash-lite",
+   "reason": "run by mistake on the policy default; that model failed the 17 December known-answer controls, so its answers are not relied on",
+   "answers_on_file": "w1 no ('simple' added at 0:06), w7 no (slight hiss); both contradicted by both recognisers and the meters",
+   "record": "voice/gemini-review/r15/manifest.json",
+   "cost_usd": "0.001282"
+  }
+ },
+ "written_at": "2026-12-18T04:10Z",
+ "generator": {
+  "kind": "model",
+  "provider": "ElevenLabs",
+  "model": "eleven_v4"
+ }
+}

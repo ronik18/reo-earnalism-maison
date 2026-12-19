@@ -1,0 +1,121 @@
+{
+  "schema": "v2-f01s008-prep-notes/1",
+  "plan_check": {
+    "how": "plan-shots always writes (shotplan.write) even without --approve, so it was not run. The same library calls it makes before writing (shotplan.plan, shotlint.lint, motionplan.check, shotplan.check, unheard_splits) were called read-only on the current f01s008.input.json and timing file; nothing was written.",
+    "current_input": {
+      "hard_codes": [
+        "V2 shot 5: 4 faces (at most 3): draw a crowd as silhouettes or backs",
+        "L102 shot 1: learned rule (hands, 4 hits): hand in the subject; the paper edit must reframe"
+      ],
+      "advice": [
+        "V1? shot 1 and shot 7: hands in action without a close framing",
+        "L103?/L104?/L106? shot 1; L103? shots 6 and 7",
+        "L12? shots 2, 3, 7: asks for a face (documentary craft)"
+      ],
+      "V3": "pass (no animals)",
+      "V4": "pass (no lettering, pointed weapon, wound or blood stain in a subject)",
+      "M1": "pass (no hosted motion shot in this scene; the film-wide cap is floor(0.1 x shots))",
+      "R_rules": "no R1-R3/R12 code; Wan limit 1 (the default) and the scene has 1 Wan shot",
+      "unheard_splits": "none listed for the current 9 shots"
+    },
+    "with_replan_fixes_for_shots_1_and_5": "V2 clears with 'two men from behind standing against the wall' (the 14 Dec replan wording). Shot 1: the replan's close-up framing alone does NOT clear L102 (the learned rule keys on the word hand in the subject, learned after the replan); rewording the subject to 'chin raised, eyebrows high as he speaks grandly' with close-up framing clears every code on shot 1. Both are in rows.json; the input file itself is not changed.",
+    "wan_shot_7": "Shot 7 is motion wan, 1280x704, with two gesture actions. plan-shots does not refuse it (R rules pass at limit 1; M1 counts hosted shots only); the refusal is where the job loads: references/model-policy.json refused_loads 'Wan 2.2' (a film_clips job with clips), design anti-goal A1. The guide's text (reference-pipeline.md sections 1 and 8) gives the way out: motion is the camera glide, plus hosted image-to-video for at most 1 shot in 10 per film (Kling 4 for hands, props and two people), from the picked still. The title's own 14 Dec audit (specs/replan-reference-v1/replan.md and final-replan.json) records for this shot: Wan -> glide, camera drift zoom 0.03 pan_x -0.04, bundle 'tucked under his arm' (no hand holding), the final replan also rejects and splits it at 34.524 s into shot 7 (neighbour with the bundle) and a new Kailas close shot. Neither has been applied to f01s008.input.json. Hosted motion would spend vidIQ credits (a separate authority).",
+    "approval": "not given; nothing approved"
+  },
+  "compose": {
+    "command_run": "refpipe-compose --root T --shots rows.json --guards T/learning/rules.json --candidates 3 --out compose.json",
+    "why_guards_flag": "without --guards the command first rewrites learning/rules.json from the defects ledger (outside the --out file); naming the stored rules file reads it only. The stored rules file was last written 16 Dec 18:12 and was not refreshed from learning/defects.jsonl (written 05:23), so it is the stored set, not a fresh derivation.",
+    "refusals": "none",
+    "no_cast_treatment": "A shot with an empty cast is a reframe of the plate: 'Reframe this empty location plate as the shot: <framing>. <subject>. Keep the place, its light and time of day exactly as in the plate; add no people, animals or lettering.' with no refs, and only the guard kinds without people (blood_violence, extra_figure, lettering, face_in_object, edge_tear, off_canon, prop_object).",
+    "dropped_guards": "for length (900 characters), per shot: 1 prop_object; 3 off_canon; 4 off_canon, prop_object; 5 edge_tear, off_canon, prop_object; 7 face_in_object, edge_tear, off_canon, prop_object; 8 prop_object; none on 2, 6, 9 (full list in compose.json guards)",
+    "row_changes_from_shot_file": [
+      "shot 1: framing medium shot -> close-up and subject reworded (hard learned rule L102)",
+      "shot 5: 'two men standing against the wall' -> 'two men from behind standing against the wall' (hard rule V2)",
+      "shot 7 unchanged (the Wan question is a plan decision, not a compose rule); its instruction therefore still reads 'held at chest height' beside the standing 'Hands rest or stay out of frame'"
+    ]
+  },
+  "numbers": {
+    "forecast_cu": {
+      "formula": "seconds = (steps x s_per_step x images + decode_s + export_s) x 1.15 ; units = seconds / 3600 x units_per_hour_a100 (4.5, the film_clips A100 figure, because the edit row has none); rates.json edit: s_per_step 10.0, steps 40, decode_s 1500, export_s 120; spec min_vram_gib 70 so gpu a100, gpu_fallback none. Computed with cli._job_forecast on the compose output.",
+      "1_candidate": {
+        "images": 9,
+        "seconds": 6003.0,
+        "cu": 7.504
+      },
+      "2_candidates": {
+        "images": 18,
+        "seconds": 10143.0,
+        "cu": 12.679
+      },
+      "3_candidates": {
+        "images": 27,
+        "seconds": 14283.0,
+        "cu": 17.854
+      },
+      "pilot_rule": "an edit batch of more than 20 candidates needs a pilot first (reference-pipeline.md section 4): 27 candidates (3 per shot) would be refused until a pilot of at most 6 shots is imported and reviewed; 18 and 9 are not above 20.",
+      "measured_for_comparison": "the bf16 runs of 15-16 Dec on an RTX PRO 6000 took 69-70 s per image: 12 candidates 3.09 CU and 6 candidates 1.03 CU, about 0.26 and 0.17 CU per candidate, so the forecast is a worst-case reservation several times above what the last runs used."
+    },
+    "contract_usage": {
+      "budget": "contract-v1.json budget.colab_cu_max = 60 (frozen 2026-12-16T04:41:34Z)",
+      "recorded_by_the_toolkit": "nothing: prove/versions.json v1 has spend {} and prove/report-v1.md line 268 says 'spend colab_cu is not recorded for v1'. The toolkit does not count contract usage by itself; prose rows only.",
+      "my_count_from_allowance_ledger": "jobs run after the freeze (settled CU): edit-thakurda-reffix-resume-20261216 1.87, edit-thakurda-reffix-gpu-20261216 2.06, edit-thakurda-reffix-release-20261216 1.04, edit-thakurda-reffix-release2-20261216 1.47 = 6.44 CU. Ledger rows carry a month, not a time, so which jobs ran after 04:41 on 16 Dec is taken from decisions.jsonl compute rows (all four ran after 05:00 UTC). Jobs of 14-15 Dec predate the contract and are not counted (Version 1 predates it). Whether the reffix tooling tests count against the film's 60 is a judgement the records do not settle (decisions row of 16 Dec 07:12 counted the two sheets jobs' forecast 'of the contract's 60').",
+      "reserved_not_spent_since_freeze": "sheets-thakurda-redo2-20261216-l1of2 8.7975, -l2of2 6.64125, edit-thakurda-reffix-release3-20261216 3.47875 = 18.918 CU",
+      "headroom": "60 - 6.44 = 53.56 CU if only settled counts; 34.64 CU if the three reservations stand"
+    },
+    "reserved_rows_still_open_in_ledger": [
+      {
+        "job": "film-clips-c4d46833",
+        "units": 2.128
+      },
+      {
+        "job": "film-clips-199d1815",
+        "units": 2.128
+      },
+      {
+        "job": "film-clips-3a2e93d3",
+        "units": 2.128
+      },
+      {
+        "job": "film-clips-5a7097aa",
+        "units": 2.128
+      },
+      {
+        "job": "film-clips-c2cc3e2f",
+        "units": 2.128
+      },
+      {
+        "job": "film-clips-74436ceb",
+        "units": 5.18625
+      },
+      {
+        "job": "film-clips-42d3aae6",
+        "units": 4.553125
+      },
+      {
+        "job": "edit-slice-f01s021",
+        "units": 0.0,
+        "reserved_units": 7.50375,
+        "note": "moved to Modal; import and pick are recorded"
+      },
+      {
+        "job": "film-clips-thakurda-ownerfix-20261213k",
+        "units": 5.174375,
+        "note": "one Modal run released"
+      },
+      {
+        "job": "sheets-thakurda-redo2-20261216-l1of2",
+        "units": 8.7975
+      },
+      {
+        "job": "sheets-thakurda-redo2-20261216-l2of2",
+        "units": 6.64125
+      },
+      {
+        "job": "edit-thakurda-reffix-release3-20261216",
+        "units": 3.47875
+      }
+    ],
+    "reserved_units_total": 44.471,
+    "reserved_note": "the first seven film-clips rows and ownerfix-20261213k are Wan film_clips jobs built and never run (Wan is refused for this title now); the two sheets jobs and release3 were built 16 Dec and not run (release3: no Colab session allocated)"
+  }
+}

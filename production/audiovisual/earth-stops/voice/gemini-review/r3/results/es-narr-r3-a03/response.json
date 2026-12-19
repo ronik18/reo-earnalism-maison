@@ -1,0 +1,28 @@
+{
+ "body_bytes": 8517,
+ "body_sha256": "8d401d41be8e16d224648ebe7723d8acb8ad2e440559b051cec07c171d0f912f",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r3-a03#1",
+ "modelVersion": "gemini-3.5-flash-lite",
+ "text": "{\"findings\":[],\"answers\":[{\"id\":\"w1\",\"answer\":\"yes\",\"note\":\"The narrator reads the script word for word accurately.\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"All words, numbers, and technical terms are pronounced correctly and clearly.\"},{\"id\":\"w3\",\"answer\":\"yes\",\"note\":\"The voice is free of synthetic artifacts, glitches, or unnatural timbre.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"The pace is comfortable and well-suited for a documentary.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"Pauses are natural at sentence and clause boundaries.\"},{\"id\":\"w6\",\"answer\":\"yes\",\"note\":\"Delivery is engaged, with proper inflection on questions and emphasis.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"The recording is clean with no audible noise or distortion.\"},{\"id\":\"w8\",\"answer\":\"yes\",\"note\":\"The recording is complete, starting and ending precisely with the script.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 206,
+  "promptTokenCount": 1674,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 420
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1254
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1376,
+  "totalTokenCount": 3256
+ }
+}

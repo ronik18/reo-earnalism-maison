@@ -1,0 +1,1 @@
+Could anything really do this? The energy in Earth's spin, about 2.14 times ten to the twenty-ninth joules, equals roughly 360 million years of the world's total energy supply at the 2024 rate. To stop the whole planet, something outside Earth would have to take that spin away. This film does not claim any way to make it happen.

@@ -1,0 +1,102 @@
+{
+  "shot": 17,
+  "template": "T5",
+  "duration": 11.5833,
+  "case_tag": "Case 2: a slow fade",
+  "plan_row": "direction-manifest-v4.md table 2, shot 17 (T5 Cross-section); table 1 duration 11.2 s (S19-S20, 28 words)",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 278 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "plan_text": [
+    "Case 2: a slow fade",
+    "schematic, not to scale",
+    "600 million years ago",
+    "one estimate",
+    "about a 22-hour day",
+    "about 22-hour day",
+    "600 million years ago: about 22-hour day (one estimate)"
+  ],
+  "strings": {
+    "case_tag": "Case 2: a slow fade",
+    "schematic": "schematic, not to scale",
+    "ago": "600 million years ago",
+    "estimate": "one estimate",
+    "day": "about 22-hour day"
+  },
+  "params": {
+    "oblateness_schematic": 0.99664718933,
+    "layout": "two_column"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "section",
+      "text": "schematic",
+      "t_plan": 0.0
+    },
+    {
+      "t": 1.6033,
+      "anchor": "centrifugal",
+      "action": "arrow_centrifugal",
+      "t_plan": 2.4
+    },
+    {
+      "t": 3.6033,
+      "anchor": "rotation",
+      "action": "arrow_spin",
+      "t_plan": 4.0
+    },
+    {
+      "t": 4.5633,
+      "anchor": "some",
+      "action": "timeline",
+      "t_plan": 4.4
+    },
+    {
+      "t": 5.5233,
+      "anchor": "million",
+      "action": "marker",
+      "text": "ago",
+      "t_plan": 5.6
+    },
+    {
+      "t": 7.2033,
+      "anchor": "estimate",
+      "action": "tag",
+      "text": "estimate",
+      "t_plan": 7.6
+    },
+    {
+      "t": 9.3633,
+      "anchor": "twenty-two",
+      "action": "label",
+      "text": "day",
+      "t_plan": 9.6
+    }
+  ],
+  "notes": "Plan cue 9.6 says label 'about a 22-hour day'; contract es04 says the marker reads '600 million years ago: about 22-hour day (one estimate)'. Contract followed: the label reads 'about 22-hour day'. The ellipse is exaggerated and carries the caption; the exaggeration is never shown as a number. The centrifugal and spin arrows are unlabelled because the plan gives them no text.",
+  "duration_plan": 11.2,
+  "frames": 278,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0.0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": 11.5,
+        "scale": 1.03,
+        "look": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

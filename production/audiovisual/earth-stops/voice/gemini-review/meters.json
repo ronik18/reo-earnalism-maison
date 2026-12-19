@@ -1,0 +1,416 @@
+{
+ "schema": "earth-stops.narration-meters/1",
+ "limits": {
+  "crest_db_min": 9.0,
+  "noise_floor_db_max": -60.0,
+  "wpm_min": 110,
+  "wpm_max": 190,
+  "pause_in_sentence_s_max": 1.5,
+  "pitch_sd_semitones_min": 2.0
+ },
+ "takes": {
+  "p01-t01": {
+   "crest_db": 20.93,
+   "peak_db": -3.684176,
+   "rms_db": -24.618526,
+   "noise_floor_db": -84.114816,
+   "duration_s": 14.99,
+   "pitch": {
+    "median_hz": 108.7,
+    "sd_semitones": 4.79,
+    "range_5_95_semitones": 15.05,
+    "voiced_frames": 842
+   },
+   "wpm": 148,
+   "longest_pause_in_sentence_s": 0.24,
+   "longest_pause_where": "dead | and at 12.64 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p02-t01": {
+   "crest_db": 23.13,
+   "peak_db": -2.324704,
+   "rms_db": -25.452351,
+   "noise_floor_db": -83.609145,
+   "duration_s": 16.85,
+   "pitch": {
+    "median_hz": 103.4,
+    "sd_semitones": 3.52,
+    "range_5_95_semitones": 11.48,
+    "voiced_frames": 686
+   },
+   "wpm": 135,
+   "longest_pause_in_sentence_s": 0.28,
+   "longest_pause_where": "Precisely: | stop at 1.08 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p03-t02": {
+   "crest_db": 24.22,
+   "peak_db": -1.897445,
+   "rms_db": -26.120789,
+   "noise_floor_db": -84.122171,
+   "duration_s": 81.4,
+   "pitch": {
+    "median_hz": 111.7,
+    "sd_semitones": 4.56,
+    "range_5_95_semitones": 14.97,
+    "voiced_frames": 4085
+   },
+   "wpm": 166,
+   "longest_pause_in_sentence_s": 0.28,
+   "longest_pause_where": "a | percent. at 64.00 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p04-t02": {
+   "crest_db": 22.22,
+   "peak_db": -2.64877,
+   "rms_db": -24.864616,
+   "noise_floor_db": -84.033128,
+   "duration_s": 55.88,
+   "pitch": {
+    "median_hz": 105.8,
+    "sd_semitones": 5.26,
+    "range_5_95_semitones": 16.77,
+    "voiced_frames": 2843
+   },
+   "wpm": 152,
+   "longest_pause_in_sentence_s": 0.32,
+   "longest_pause_where": "Earth's | rotation. at 25.20 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p05-t01": {
+   "crest_db": 19.4,
+   "peak_db": -4.757216,
+   "rms_db": -24.154399,
+   "noise_floor_db": -83.778299,
+   "duration_s": 7.55,
+   "pitch": {
+    "median_hz": 117.3,
+    "sd_semitones": 5.1,
+    "range_5_95_semitones": 17.69,
+    "voiced_frames": 359
+   },
+   "wpm": 119,
+   "longest_pause_in_sentence_s": 0.28,
+   "longest_pause_where": "air | included, at 4.96 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p06-t03": {
+   "crest_db": 22.48,
+   "peak_db": -2.269971,
+   "rms_db": -24.754025,
+   "noise_floor_db": -83.945345,
+   "duration_s": 76.93,
+   "pitch": {
+    "median_hz": 111.4,
+    "sd_semitones": 4.78,
+    "range_5_95_semitones": 15.1,
+    "voiced_frames": 4053
+   },
+   "wpm": 173,
+   "longest_pause_in_sentence_s": 0.24,
+   "longest_pause_where": "27 | days. at 46.48 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p07-t02": {
+   "crest_db": 22.3,
+   "peak_db": -2.581386,
+   "rms_db": -24.876447,
+   "noise_floor_db": -83.540318,
+   "duration_s": 22.6,
+   "pitch": {
+    "median_hz": 111.5,
+    "sd_semitones": 5.47,
+    "range_5_95_semitones": 16.26,
+    "voiced_frames": 1139
+   },
+   "wpm": 167,
+   "longest_pause_in_sentence_s": 0.32,
+   "longest_pause_where": "without | rotation, at 4.00 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p08-t05": {
+   "crest_db": 22.93,
+   "peak_db": -1.528864,
+   "rms_db": -24.463458,
+   "noise_floor_db": -83.998125,
+   "duration_s": 52.69,
+   "pitch": {
+    "median_hz": 103.9,
+    "sd_semitones": 4.7,
+    "range_5_95_semitones": 15.22,
+    "voiced_frames": 2674
+   },
+   "wpm": 149,
+   "longest_pause_in_sentence_s": 0.28,
+   "longest_pause_where": "a | core, at 47.76 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p09-t02": {
+   "crest_db": 21.35,
+   "peak_db": -3.705492,
+   "rms_db": -25.058608,
+   "noise_floor_db": -83.841313,
+   "duration_s": 51.15,
+   "pitch": {
+    "median_hz": 104.4,
+    "sd_semitones": 4.89,
+    "range_5_95_semitones": 15.48,
+    "voiced_frames": 2623
+   },
+   "wpm": 164,
+   "longest_pause_in_sentence_s": 0.2,
+   "longest_pause_where": "it | raises at 46.16 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p10-t01": {
+   "crest_db": 23.22,
+   "peak_db": -1.63096,
+   "rms_db": -24.850574,
+   "noise_floor_db": -83.763841,
+   "duration_s": 23.88,
+   "pitch": {
+    "median_hz": 110.9,
+    "sd_semitones": 4.78,
+    "range_5_95_semitones": 15.16,
+    "voiced_frames": 1150
+   },
+   "wpm": 128,
+   "longest_pause_in_sentence_s": 0.32,
+   "longest_pause_where": "Earth | that at 15.12 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p11-t01": {
+   "crest_db": 22.13,
+   "peak_db": -2.291265,
+   "rms_db": -24.420676,
+   "noise_floor_db": -83.920133,
+   "duration_s": 24.35,
+   "pitch": {
+    "median_hz": 113.4,
+    "sd_semitones": 5.12,
+    "range_5_95_semitones": 16.29,
+    "voiced_frames": 1261
+   },
+   "wpm": 145,
+   "longest_pause_in_sentence_s": 0.24,
+   "longest_pause_where": "whole | planet, at 16.88 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  },
+  "p12-t02": {
+   "crest_db": 22.33,
+   "peak_db": -2.786615,
+   "rms_db": -25.11264,
+   "noise_floor_db": -83.698115,
+   "duration_s": 84.51,
+   "pitch": {
+    "median_hz": 104.4,
+    "sd_semitones": 4.81,
+    "range_5_95_semitones": 14.91,
+    "voiced_frames": 4273
+   },
+   "wpm": 167,
+   "longest_pause_in_sentence_s": 0.32,
+   "longest_pause_where": "a | forecast. at 38.56 s",
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": []
+  }
+ },
+ "controls": {
+  "mono": {
+   "crest_db": 22.9,
+   "peak_db": -3.524156,
+   "rms_db": -26.427951,
+   "noise_floor_db": -72.485658,
+   "duration_s": 22.6,
+   "pitch": {
+    "median_hz": 110.8,
+    "sd_semitones": 0.76,
+    "range_5_95_semitones": 0.13,
+    "voiced_frames": 1104
+   },
+   "wpm": 167,
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": [
+    "flat_pitch"
+   ],
+   "defect": "pitch flattened to one note for the whole take (monotone)",
+   "model_check": "w6",
+   "candidate_sha256": "c65f0ee3c21415f98c3ce7e9de31ea969e0f6862b4acfc1d8c07f1d3ca529ff7"
+  },
+  "gap": {
+   "crest_db": 23.72,
+   "peak_db": -2.086423,
+   "rms_db": -25.80999,
+   "noise_floor_db": null,
+   "duration_s": 26.88,
+   "pitch": {
+    "median_hz": 110.9,
+    "sd_semitones": 4.77,
+    "range_5_95_semitones": 15.18,
+    "voiced_frames": 1153
+   },
+   "wpm": 114,
+   "silences_of_1.5s_or_more": [
+    3.0
+   ],
+   "outside_limits": [
+    "pause"
+   ],
+   "defect": "3 s of silence inside a sentence",
+   "model_check": "w5",
+   "candidate_sha256": "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4"
+  },
+  "robot": {
+   "crest_db": 21.66,
+   "peak_db": -16.969724,
+   "rms_db": -38.626268,
+   "noise_floor_db": -103.555754,
+   "duration_s": 22.6,
+   "pitch": {
+    "median_hz": 343.4,
+    "sd_semitones": 9.98,
+    "range_5_95_semitones": 24.18,
+    "voiced_frames": 1362
+   },
+   "wpm": 167,
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": [],
+   "defect": "phase-zeroed spectrum (robot voice)",
+   "model_check": "w3",
+   "candidate_sha256": "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4"
+  },
+  "distort": {
+   "crest_db": 8.66,
+   "peak_db": -17.290787,
+   "rms_db": -25.952845,
+   "noise_floor_db": -76.367066,
+   "duration_s": 24.35,
+   "pitch": {
+    "median_hz": 114.7,
+    "sd_semitones": 5.43,
+    "range_5_95_semitones": 17.25,
+    "voiced_frames": 1343
+   },
+   "wpm": 145,
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": [
+    "crest"
+   ],
+   "defect": "hard clipping (30 dB of gain into 16-bit)",
+   "model_check": "w7",
+   "candidate_sha256": "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6"
+  },
+  "fast2": {
+   "crest_db": 21.34,
+   "peak_db": -3.707207,
+   "rms_db": -25.044757,
+   "noise_floor_db": -83.638614,
+   "duration_s": 12.2,
+   "pitch": {
+    "median_hz": 116.9,
+    "sd_semitones": 5.33,
+    "range_5_95_semitones": 16.61,
+    "voiced_frames": 622
+   },
+   "wpm": 290,
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": [
+    "pace"
+   ],
+   "defect": "played 2.0 times faster (about 290 words a minute)",
+   "model_check": "w4",
+   "candidate_sha256": "c35f05bd97e1689efc3c109677cab8cb736f950fae23e5c65d841d0cdcb8d0f1"
+  },
+  "trunc": {
+   "crest_db": 23.14,
+   "peak_db": -2.086423,
+   "rms_db": -25.226983,
+   "noise_floor_db": -84.218483,
+   "duration_s": 23.46,
+   "pitch": {
+    "median_hz": 111.0,
+    "sd_semitones": 4.77,
+    "range_5_95_semitones": 15.15,
+    "voiced_frames": 1144
+   },
+   "wpm": 130,
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": [],
+   "defect": "ends in the middle of the last word",
+   "model_check": "w8",
+   "candidate_sha256": "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80"
+  },
+  "hiss": {
+   "crest_db": 22.17,
+   "peak_db": -2.650037,
+   "rms_db": -24.821181,
+   "noise_floor_db": -37.746088,
+   "duration_s": 24.35,
+   "pitch": {
+    "median_hz": 113.4,
+    "sd_semitones": 4.95,
+    "range_5_95_semitones": 16.11,
+    "voiced_frames": 1258
+   },
+   "wpm": 145,
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": [
+    "noise_floor"
+   ],
+   "defect": "white noise 18 dB below the speech level over the whole take",
+   "model_check": "w7",
+   "candidate_sha256": "58afc0bab19acfca93bba5d70c8ec95ef3324b471ae313fe96ce36de12903fce"
+  },
+  "mispron": {
+   "crest_db": 22.65,
+   "peak_db": -2.488891,
+   "rms_db": -25.143798,
+   "noise_floor_db": -83.635656,
+   "duration_s": 24.35,
+   "pitch": {
+    "median_hz": 110.9,
+    "sd_semitones": 5.34,
+    "range_5_95_semitones": 15.7,
+    "voiced_frames": 1214
+   },
+   "wpm": 126,
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": [],
+   "defect": "satellite, equator and Kepler's spoken wrongly on purpose (a separate recording)",
+   "model_check": "w2",
+   "candidate_sha256": "c9a580446161fdeb401c771c32a16f0628cd32b675538481bac3047ce98c23a6"
+  },
+  "glitch": {
+   "crest_db": 23.37,
+   "peak_db": -2.086423,
+   "rms_db": -25.457917,
+   "noise_floor_db": -84.218483,
+   "duration_s": 24.84,
+   "pitch": {
+    "median_hz": 110.9,
+    "sd_semitones": 4.77,
+    "range_5_95_semitones": 15.18,
+    "voiced_frames": 1153
+   },
+   "wpm": 123,
+   "silences_of_1.5s_or_more": [],
+   "outside_limits": [],
+   "defect": "one word in the middle repeated three times in quick succession (stutter)",
+   "model_check": "w3",
+   "candidate_sha256": "8947eb5b0ffe9fd416fc06293a0e2ec3844e49711ed05d43585865fbc84d468e"
+  }
+ },
+ "note": "Measured, not heard. A take inside every limit is measured clean for level, noise, pace, pauses and flatness; whether the emphasis fits the meaning is not measured by anything here.",
+ "all_takes_inside_limits": true
+}

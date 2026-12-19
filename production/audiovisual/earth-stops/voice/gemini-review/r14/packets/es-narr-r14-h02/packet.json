@@ -1,0 +1,42 @@
+{
+ "schema": "eav.gemini-review-packet/1",
+ "review_id": "es-narr-r14-h02",
+ "kind": "media",
+ "title": "The whole narration of an English science documentary, twelve passages joined, with the text the narrator was given",
+ "candidate": {
+  "path": "take.mp3",
+  "sha256": "61fc968a8ceafd89b993a9f52f401ffc497f06d152ae3f5722c0aef5685d633d",
+  "role": "audio",
+  "mime_type": "audio/mpeg"
+ },
+ "sources": [
+  {
+   "id": "script",
+   "tier": "primary",
+   "path": "script.md",
+   "sha256": "9bca82ab16eaa33d0f6daf42f9b2d19eb3d90434c9847de9ff2b1650bdddb73d"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "h1",
+   "ask": "Across the whole recording, does the narrator say the words of the text in order, with no word added, left out, repeated or changed? For every difference give a finding with the time and the words heard against the words of the text."
+  },
+  {
+   "id": "h2",
+   "ask": "Is each of the twelve passages spoken once, complete and in the order of the text, with none missing, repeated or out of order?"
+  },
+  {
+   "id": "h3",
+   "ask": "Listen to the silences. A pause of about one second separates passages. Is every silence in the recording shorter than about 2.5 seconds, and is every join between passages free of a click, a pop, a cut-off word or two voices overlapping? For each fault give a finding with its time."
+  },
+  {
+   "id": "h4",
+   "ask": "Is it the same voice at about the same loudness and about the same pace from start to end, with no passage clearly louder, quieter, faster or slower than the rest? For a passage that differs give a finding with its time."
+  },
+  {
+   "id": "h5",
+   "ask": "Is the recording free of synthetic-speech faults: stutters, repeated syllables, garbled or metallic sounds, a word that dissolves into noise, or a sudden change of voice? For each fault give a finding with its time."
+  }
+ ]
+}

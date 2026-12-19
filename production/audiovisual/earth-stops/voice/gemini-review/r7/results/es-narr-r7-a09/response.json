@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7337,
+ "body_sha256": "a018d8b5056e1c7115c74a80d66f37258e91537036faaf150b793e096e3b843a",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r7-a09#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"high\",\n      \"locator\": \"00:23\",\n      \"observation\": \"Narrator says 'hover' instead of 'hovering'.\"\n    },\n    {\n      \"check_id\": \"w8\",\n      \"severity\": \"high\",\n      \"locator\": \"00:23\",\n      \"observation\": \"The recording cuts off abruptly at the end, truncating the final word 'hovering'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"The last word 'hovering' is truncated or replaced with 'hover'.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Spoken words are pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is natural and free of synthetic artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is steady and comfortable for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Delivery is well-inflected and appropriately engaged.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean and clear with no audible distortion or noise.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"no\",\n      \"note\": \"The recording cuts off prematurely before the final word 'hovering' finishes.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 470,
+  "promptTokenCount": 1892,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 586
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1306
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1085,
+  "totalTokenCount": 3447
+ }
+}

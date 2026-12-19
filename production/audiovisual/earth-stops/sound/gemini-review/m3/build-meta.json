@@ -1,0 +1,109 @@
+{
+ "rubric_version": "mix-listen/1",
+ "part_a": {
+  "clip": {
+   "start_s": 168.21,
+   "end_s": 187.69,
+   "words": [
+    428,
+    468
+   ],
+   "script_text": "and then it would tend to move toward the poles, relative to the land. Case three. Suppose the whole planet, core, sea and air included, has no spin left. First, the sky. Today one turn against the stars takes 23 hours"
+  },
+  "es-mix3-a01": {
+   "role": "mix3_master",
+   "candidate_sha256": "1499ae86e9215f5ad77db4ddaca1c305bbc1c4fd7b38bd01554fbd6d8c4a6abd",
+   "seconds": 19.47999999999999
+  },
+  "es-mix3-a02": {
+   "role": "narration_only",
+   "candidate_sha256": "b0928805be745dea311612716ce8730178919a41e9d9ca0d36aa0addda430e1a",
+   "seconds": 19.47999999999999
+  },
+  "es-mix3-a03": {
+   "role": "mix2_master",
+   "candidate_sha256": "1499ae86e9215f5ad77db4ddaca1c305bbc1c4fd7b38bd01554fbd6d8c4a6abd",
+   "seconds": 19.47999999999999
+  },
+  "es-mix3-a04": {
+   "role": "control_phrase_silenced",
+   "candidate_sha256": "bc03d0ad1a1b860f9b28ab33fd3e18de5307e0c00ab07d0ddd2aceab809a4104",
+   "seconds": 19.47999999999999
+  }
+ },
+ "part_b": {
+  "s1": {
+   "start_s": 0.0,
+   "end_s": 32.64,
+   "seconds": 32.64,
+   "words": [
+    0,
+    74
+   ],
+   "listed_gaps_in_recording_s": [],
+   "candidate_sha256": "63b60d7a8fd809de25ef68b53b21b091c258ad5479219603aba5e213b884440c"
+  },
+  "s2": {
+   "start_s": 32.64,
+   "end_s": 115.5,
+   "seconds": 82.86,
+   "words": [
+    75,
+    299
+   ],
+   "listed_gaps_in_recording_s": [],
+   "candidate_sha256": "a99caecc93475c2b50d54beb4fcf2d797cae73ba3c4931fb7caf9255f2b1312c"
+  },
+  "s3": {
+   "start_s": 115.5,
+   "end_s": 172.82,
+   "seconds": 57.32,
+   "words": [
+    300,
+    441
+   ],
+   "listed_gaps_in_recording_s": [],
+   "candidate_sha256": "d8a039b0d6a5ca29dd451b479ba5d18a741126330e40488bdf162f319fceced8"
+  },
+  "s4": {
+   "start_s": 172.82,
+   "end_s": 337.87,
+   "seconds": 165.05,
+   "words": [
+    442,
+    873
+   ],
+   "listed_gaps_in_recording_s": [
+    8.3,
+    86.1,
+    111.0
+   ],
+   "candidate_sha256": "a7bccba101aa5d3799e532af8a90a3e7585fd634df5e2815ebb2a689893b2d40"
+  },
+  "s5": {
+   "start_s": 337.87,
+   "end_s": 440.4,
+   "seconds": 102.53,
+   "words": [
+    874,
+    1123
+   ],
+   "listed_gaps_in_recording_s": [
+    51.6,
+    76.4
+   ],
+   "candidate_sha256": "caf3012290bfd115c2391df930d33379d3f2b88d5c8e89159af972db3fc3d223"
+  },
+  "s6": {
+   "start_s": 440.4,
+   "end_s": 535.583333,
+   "seconds": 95.183,
+   "words": [
+    1124,
+    1358
+   ],
+   "listed_gaps_in_recording_s": [],
+   "candidate_sha256": "18b3390251a0c82e28c72945fd05a7bccb25f3114b3ece62647dcd6e9281f042"
+  }
+ }
+}

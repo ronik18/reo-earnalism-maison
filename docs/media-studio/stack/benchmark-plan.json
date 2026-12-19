@@ -1,0 +1,392 @@
+{
+ "schema": "eav.benchmark-plan/1",
+ "status": "draft",
+ "pools": {
+  "runway": 50.0,
+  "gemini": 10.0,
+  "gpu": 15.0
+ },
+ "total_cap": 75.0,
+ "rules": {
+  "plan_share": 0.85,
+  "hard_stop_share": 0.95,
+  "max_unit_quote": 2.5,
+  "alpha": 0.05,
+  "min_pairs_clear": 8
+ },
+ "offers": [
+  {
+   "id": "gen4.5@720p/3s",
+   "candidate": "gen4.5",
+   "pool": "runway",
+   "usd": 0.36,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:78; stack/runway-durations-firsthand.md; 12 cr/s x 3 s; duration 2-10 s and ratio 1280:720 documented"
+  },
+  {
+   "id": "gen4_turbo@720p/3s",
+   "candidate": "gen4_turbo",
+   "pool": "runway",
+   "usd": 0.15,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:79; stack/runway-durations-firsthand.md; 5 cr/s x 3 s; older control; duration 2-10 s and ratio 1280:720 documented"
+  },
+  {
+   "id": "kling_4@720p/3s",
+   "candidate": "kling_4",
+   "pool": "runway",
+   "usd": 0.48,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:33; stack/runway-durations-firsthand.md; list price 15.7 cr/s x 3 s = 47.1, rounded up to 48 cr; duration 3-30 s documented"
+  },
+  {
+   "id": "wan3@720p/3s",
+   "candidate": "wan3",
+   "pool": "runway",
+   "usd": 0.3,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:48; stack/runway-durations-firsthand.md; 10 cr/s x 3 s; duration 2-30 s documented"
+  },
+  {
+   "id": "happywan@720p/3s",
+   "candidate": "happywan",
+   "pool": "runway",
+   "usd": 0.3,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:42; stack/runway-durations-firsthand.md; 10 cr/s x 3 s, text or image input (input video is charged extra and is not used); duration 2-45 s documented"
+  },
+  {
+   "id": "hailuo3@768p/5s",
+   "candidate": "hailuo3",
+   "pool": "runway",
+   "usd": 0.52,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:75; stack/runway-durations-firsthand.md; 10 cr/s x 5 s + 2 cr for one start frame; 768p, not 720p; 5 s is the documented minimum (3 s is not offered); not yet in the ledger policy"
+  },
+  {
+   "id": "veo3.1_fast-noaudio@720p/4s",
+   "candidate": "veo3.1_fast",
+   "pool": "runway",
+   "usd": 0.4,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:84; stack/runway-durations-firsthand.md; 10 cr/s x 4 s with audio set to false (audio defaults to true and costs more); durations offered are 4, 6 and 8 s only"
+  },
+  {
+   "id": "gemini_omni_flash_1.2@720p/3s",
+   "candidate": "gemini_omni_flash_1.2",
+   "pool": "runway",
+   "usd": 0.22,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:91; stack/runway-durations-firsthand.md; 7 cr/s x 3 s + 1 cr for one reference; duration 3-15 s documented; not yet in the ledger policy"
+  },
+  {
+   "id": "gen4.5@720p/6s",
+   "candidate": "gen4.5",
+   "pool": "runway",
+   "usd": 0.72,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:78; stack/runway-durations-firsthand.md; 12 cr/s x 6 s"
+  },
+  {
+   "id": "gen4_turbo@720p/6s",
+   "candidate": "gen4_turbo",
+   "pool": "runway",
+   "usd": 0.3,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:79; stack/runway-durations-firsthand.md; 5 cr/s x 6 s; older control"
+  },
+  {
+   "id": "kling_4@720p/6s",
+   "candidate": "kling_4",
+   "pool": "runway",
+   "usd": 0.95,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:33; stack/runway-durations-firsthand.md; list price 15.7 cr/s x 6 s = 94.2, rounded up to 95 cr"
+  },
+  {
+   "id": "wan3@720p/6s",
+   "candidate": "wan3",
+   "pool": "runway",
+   "usd": 0.6,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:48; stack/runway-durations-firsthand.md; 10 cr/s x 6 s"
+  },
+  {
+   "id": "happywan@720p/6s",
+   "candidate": "happywan",
+   "pool": "runway",
+   "usd": 0.6,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:42; stack/runway-durations-firsthand.md; 10 cr/s x 6 s, no input video"
+  },
+  {
+   "id": "hailuo3@768p/6s",
+   "candidate": "hailuo3",
+   "pool": "runway",
+   "usd": 0.62,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:75; stack/runway-durations-firsthand.md; 10 cr/s x 6 s + 2 cr for one start frame; 768p, not 720p; not yet in the ledger policy"
+  },
+  {
+   "id": "veo3.1_fast-noaudio@720p/6s",
+   "candidate": "veo3.1_fast",
+   "pool": "runway",
+   "usd": 0.6,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:84; stack/runway-durations-firsthand.md; 10 cr/s x 6 s with audio set to false"
+  },
+  {
+   "id": "gemini_omni_flash_1.2@720p/6s",
+   "candidate": "gemini_omni_flash_1.2",
+   "pool": "runway",
+   "usd": 0.43,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:91; stack/runway-durations-firsthand.md; 7 cr/s x 6 s + 1 cr for one reference; not yet in the ledger policy"
+  },
+  {
+   "id": "gen4_image@1080p",
+   "candidate": "gen4_image",
+   "pool": "runway",
+   "usd": 0.08,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:114; 8 cr per 1080p image"
+  },
+  {
+   "id": "nano_banana_2.1@2K",
+   "candidate": "nano_banana_2.1",
+   "pool": "runway",
+   "usd": 0.06,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:130; 6 cr per 2K image; not yet in the ledger policy"
+  },
+  {
+   "id": "nano_banana_3@2K",
+   "candidate": "nano_banana_3",
+   "pool": "runway",
+   "usd": 0.06,
+   "basis": "first-hand",
+   "supported": "yes",
+   "source": "stack/runway-prices-firsthand.md:128; 6 cr per 2K image; not yet in the ledger policy"
+  },
+  {
+   "id": "gpt_image_2_6_flare@max",
+   "candidate": "gpt_image_2_6_flare",
+   "pool": "runway",
+   "usd": 0.2,
+   "basis": "first-hand",
+   "supported": "unknown",
+   "source": "stack/runway-prices-firsthand.md:135; top of the stated 2-19 cr range + 1 cr for one reference; exact tier not chosen; not yet in the ledger policy"
+  },
+  {
+   "id": "aleph2@3s",
+   "candidate": "aleph2",
+   "pool": "runway",
+   "usd": 0.84,
+   "basis": "first-hand",
+   "supported": "unknown",
+   "source": "stack/runway-prices-firsthand.md:77; 28 cr/s x 3 s = 84 cr (the 56-credit minimum is 2 s); the request has no duration field, so the billed length follows the input clip, whose length limits were not read"
+  },
+  {
+   "id": "wan2.2-ti2v-5b@720p/5s",
+   "candidate": "wan2.2-ti2v-5b",
+   "pool": "gpu",
+   "usd": 0.35,
+   "basis": "draft",
+   "supported": "unknown",
+   "source": "per clip: one batch of 12 clips at the review's upper figure (R-14, US$4.16) divided by 12 and rounded up; the batch carries fixed start and decode time, so fewer clips cost more each; computed at another provider's public hourly rate, no Runpod price read"
+  },
+  {
+   "id": "wan2.2-i2v-a14b@pilot",
+   "candidate": "wan2.2-i2v-a14b",
+   "pool": "gpu",
+   "usd": 0.75,
+   "basis": "unknown",
+   "supported": "unknown",
+   "source": "a cap of US$3.00 for four clips, not a price: speed unmeasured"
+  }
+ ],
+ "stages": [
+  {
+   "id": "stage1",
+   "purpose": "screening",
+   "caps": {
+    "runway": 22.0,
+    "gemini": 0.0,
+    "gpu": 0.0
+   },
+   "arms": [
+    {
+     "id": "video",
+     "kind": "fixed",
+     "fixtures": 6,
+     "offers": [
+      "gen4.5@720p/3s",
+      "gen4_turbo@720p/3s",
+      "kling_4@720p/3s",
+      "wan3@720p/3s",
+      "happywan@720p/3s",
+      "hailuo3@768p/5s",
+      "veo3.1_fast-noaudio@720p/4s",
+      "gemini_omni_flash_1.2@720p/3s"
+     ],
+     "rerolls": 0
+    },
+    {
+     "id": "image-edit",
+     "kind": "fixed",
+     "fixtures": 3,
+     "offers": [
+      "gen4_image@1080p",
+      "nano_banana_2.1@2K",
+      "nano_banana_3@2K",
+      "gpt_image_2_6_flare@max"
+     ],
+     "rerolls": 0
+    },
+    {
+     "id": "video-edit",
+     "kind": "fixed",
+     "fixtures": 1,
+     "offers": [
+      "aleph2@3s"
+     ],
+     "rerolls": 0
+    }
+   ]
+  },
+  {
+   "id": "stage2",
+   "purpose": "selection",
+   "caps": {
+    "runway": 9.9,
+    "gemini": 0.0,
+    "gpu": 9.0
+   },
+   "arms": [
+    {
+     "id": "video",
+     "kind": "paired",
+     "fixtures_available": 12,
+     "min_paired_fixtures": 6,
+     "compare": 3,
+     "compare_min": 2,
+     "eligible": [
+      "gen4.5@720p/6s",
+      "gen4_turbo@720p/6s",
+      "kling_4@720p/6s",
+      "wan3@720p/6s",
+      "happywan@720p/6s",
+      "hailuo3@768p/6s",
+      "veo3.1_fast-noaudio@720p/6s",
+      "gemini_omni_flash_1.2@720p/6s"
+     ],
+     "rerolls": 0,
+     "held_out": false
+    },
+    {
+     "id": "open-weights",
+     "kind": "fixed",
+     "fixtures": 12,
+     "offers": [
+      "wan2.2-ti2v-5b@720p/5s"
+     ],
+     "rerolls": 0
+    },
+    {
+     "id": "open-weights-pilot",
+     "kind": "fixed",
+     "fixtures": 4,
+     "offers": [
+      "wan2.2-i2v-a14b@pilot"
+     ],
+     "rerolls": 0
+    }
+   ]
+  },
+  {
+   "id": "stage3",
+   "purpose": "confirmation",
+   "caps": {
+    "runway": 13.0,
+    "gemini": 0.0,
+    "gpu": 0.0
+   },
+   "arms": [
+    {
+     "id": "video",
+     "kind": "paired",
+     "fixtures_available": 12,
+     "min_paired_fixtures": 6,
+     "compare": 2,
+     "compare_min": 2,
+     "eligible": [
+      "gen4.5@720p/6s",
+      "gen4_turbo@720p/6s",
+      "kling_4@720p/6s",
+      "wan3@720p/6s",
+      "happywan@720p/6s",
+      "hailuo3@768p/6s",
+      "veo3.1_fast-noaudio@720p/6s",
+      "gemini_omni_flash_1.2@720p/6s"
+     ],
+     "rerolls": 0,
+     "held_out": true
+    }
+   ]
+  },
+  {
+   "id": "stage4",
+   "purpose": "integration",
+   "caps": {
+    "runway": 5.1,
+    "gemini": 0.0,
+    "gpu": 2.0
+   },
+   "arms": [
+    {
+     "id": "shots",
+     "kind": "paired",
+     "fixtures_available": 4,
+     "min_paired_fixtures": 3,
+     "compare": 1,
+     "compare_min": 1,
+     "eligible": [
+      "gen4.5@720p/6s",
+      "gen4_turbo@720p/6s",
+      "kling_4@720p/6s",
+      "wan3@720p/6s",
+      "happywan@720p/6s",
+      "hailuo3@768p/6s",
+      "veo3.1_fast-noaudio@720p/6s",
+      "gemini_omni_flash_1.2@720p/6s"
+     ],
+     "rerolls": 1,
+     "held_out": false
+    }
+   ]
+  }
+ ],
+ "model_assisted": {
+  "enabled": false,
+  "authorised_by": null,
+  "note": "Owner, 16 Dec 2026: no additional paid Gemini calls. The benchmark must stand without this arm."
+ }
+}

@@ -1,0 +1,365 @@
+{
+ "master": "/tmp/claude-0/s/225564268549/scratchpad/assembly/dryrun-1080.mp4",
+ "sha256": "b4f8b4d5f00fb27dfa18f5faa90417c319b104c825ca1132a5e34256b7fa4ffb",
+ "R-F4": [
+  {
+   "check": "size >= 1920x1080",
+   "pass": true,
+   "detail": "1920x1080"
+  },
+  {
+   "check": "16:9",
+   "pass": true,
+   "detail": "1920:1080"
+  },
+  {
+   "check": "video H.264",
+   "pass": true,
+   "detail": "h264 High"
+  },
+  {
+   "check": "pixel format yuv420p",
+   "pass": true,
+   "detail": "yuv420p"
+  },
+  {
+   "check": "24 fps",
+   "pass": true,
+   "detail": "24/1"
+  },
+  {
+   "check": "audio AAC",
+   "pass": true,
+   "detail": "aac"
+  },
+  {
+   "check": "audio 48 kHz",
+   "pass": true,
+   "detail": "48000"
+  },
+  {
+   "check": "faststart (moov before mdat)",
+   "pass": true,
+   "detail": "ftyp moov free mdat"
+  }
+ ],
+ "R-D3": {
+  "duration_s": 530.75,
+  "pass": true
+ },
+ "frames": {
+  "found": 12738,
+  "expected": 12738,
+  "pass": true
+ },
+ "boundaries": {
+  "checked": 64,
+  "no_visible_change": [
+   {
+    "shot": 2,
+    "frame": 251,
+    "diff": 0.0563
+   },
+   {
+    "shot": 3,
+    "frame": 358,
+    "diff": 0.054
+   },
+   {
+    "shot": 4,
+    "frame": 579,
+    "diff": 0.0544
+   },
+   {
+    "shot": 5,
+    "frame": 797,
+    "diff": 0.0509
+   },
+   {
+    "shot": 16,
+    "frame": 2954,
+    "diff": 0.0546
+   },
+   {
+    "shot": 19,
+    "frame": 3882,
+    "diff": 0.0526
+   },
+   {
+    "shot": 46,
+    "frame": 8758,
+    "diff": 0.0533
+   },
+   {
+    "shot": 50,
+    "frame": 9569,
+    "diff": 0.0028
+   }
+  ],
+  "min_diff": 0.0028
+ },
+ "R-D1": {
+  "step_tau": 0.1,
+  "win_tau": 0.5,
+  "win": 12,
+  "intervals_over_6s": [
+   {
+    "start_s": 0.042,
+    "end_s": 37.5,
+    "seconds": 37.46,
+    "start_tc": "0:00.04",
+    "end_tc": "0:37.50",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "start_s": 48.75,
+    "end_s": 57.667,
+    "seconds": 8.92,
+    "start_tc": "0:48.75",
+    "end_tc": "0:57.67",
+    "shots": [
+     7
+    ]
+   },
+   {
+    "start_s": 58.167,
+    "end_s": 67.417,
+    "seconds": 9.25,
+    "start_tc": "0:58.17",
+    "end_tc": "1:07.42",
+    "shots": [
+     8
+    ]
+   },
+   {
+    "start_s": 85.375,
+    "end_s": 91.417,
+    "seconds": 6.04,
+    "start_tc": "1:25.38",
+    "end_tc": "1:31.42",
+    "shots": [
+     11
+    ]
+   },
+   {
+    "start_s": 116.542,
+    "end_s": 138.167,
+    "seconds": 21.62,
+    "start_tc": "1:56.54",
+    "end_tc": "2:18.17",
+    "shots": [
+     15,
+     16
+    ]
+   },
+   {
+    "start_s": 150.25,
+    "end_s": 173.375,
+    "seconds": 23.12,
+    "start_tc": "2:30.25",
+    "end_tc": "2:53.38",
+    "shots": [
+     18,
+     19
+    ]
+   },
+   {
+    "start_s": 193.333,
+    "end_s": 205.417,
+    "seconds": 12.08,
+    "start_tc": "3:13.33",
+    "end_tc": "3:25.42",
+    "shots": [
+     22
+    ]
+   },
+   {
+    "start_s": 283.75,
+    "end_s": 289.875,
+    "seconds": 6.12,
+    "start_tc": "4:43.75",
+    "end_tc": "4:49.88",
+    "shots": [
+     36
+    ]
+   },
+   {
+    "start_s": 318.917,
+    "end_s": 330.75,
+    "seconds": 11.83,
+    "start_tc": "5:18.92",
+    "end_tc": "5:30.75",
+    "shots": [
+     41
+    ]
+   },
+   {
+    "start_s": 337.333,
+    "end_s": 345.625,
+    "seconds": 8.29,
+    "start_tc": "5:37.33",
+    "end_tc": "5:45.62",
+    "shots": [
+     43
+    ]
+   },
+   {
+    "start_s": 346.125,
+    "end_s": 353.792,
+    "seconds": 7.67,
+    "start_tc": "5:46.12",
+    "end_tc": "5:53.79",
+    "shots": [
+     44
+    ]
+   },
+   {
+    "start_s": 354.292,
+    "end_s": 369.708,
+    "seconds": 15.42,
+    "start_tc": "5:54.29",
+    "end_tc": "6:09.71",
+    "shots": [
+     45,
+     46
+    ]
+   },
+   {
+    "start_s": 376.667,
+    "end_s": 388.958,
+    "seconds": 12.29,
+    "start_tc": "6:16.67",
+    "end_tc": "6:28.96",
+    "shots": [
+     48
+    ]
+   },
+   {
+    "start_s": 389.458,
+    "end_s": 413.75,
+    "seconds": 24.29,
+    "start_tc": "6:29.46",
+    "end_tc": "6:53.75",
+    "shots": [
+     49,
+     50
+    ]
+   },
+   {
+    "start_s": 430.208,
+    "end_s": 439.583,
+    "seconds": 9.38,
+    "start_tc": "7:10.21",
+    "end_tc": "7:19.58",
+    "shots": [
+     52
+    ]
+   },
+   {
+    "start_s": 443.875,
+    "end_s": 458.292,
+    "seconds": 14.42,
+    "start_tc": "7:23.88",
+    "end_tc": "7:38.29",
+    "shots": [
+     54
+    ]
+   },
+   {
+    "start_s": 458.792,
+    "end_s": 467.292,
+    "seconds": 8.5,
+    "start_tc": "7:38.79",
+    "end_tc": "7:47.29",
+    "shots": [
+     55
+    ]
+   },
+   {
+    "start_s": 467.792,
+    "end_s": 473.958,
+    "seconds": 6.17,
+    "start_tc": "7:47.79",
+    "end_tc": "7:53.96",
+    "shots": [
+     56
+    ]
+   },
+   {
+    "start_s": 508.667,
+    "end_s": 518.083,
+    "seconds": 9.42,
+    "start_tc": "8:28.67",
+    "end_tc": "8:38.08",
+    "shots": [
+     63
+    ]
+   },
+   {
+    "start_s": 518.583,
+    "end_s": 526.25,
+    "seconds": 7.67,
+    "start_tc": "8:38.58",
+    "end_tc": "8:46.25",
+    "shots": [
+     64
+    ]
+   }
+  ],
+  "count": 20,
+  "longest_s": 37.46,
+  "note": "frame-difference aid; the independent reviewer on the master is the judge"
+ },
+ "R-D4": {
+  "counted_frames": 5511,
+  "master_frames": 12738,
+  "counted_seconds": 229.625,
+  "master_seconds": 530.75,
+  "share": 0.4326,
+  "minimum": 0.35,
+  "pass": true,
+  "shots_counted": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   13,
+   15,
+   16,
+   18,
+   19,
+   23,
+   24,
+   26,
+   27,
+   29,
+   31,
+   34,
+   36,
+   37,
+   40,
+   42,
+   43,
+   45,
+   46,
+   53,
+   54,
+   56,
+   57,
+   59,
+   61,
+   64
+  ],
+  "excluded": []
+ },
+ "all_pass": false
+}

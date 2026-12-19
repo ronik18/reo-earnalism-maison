@@ -1,0 +1,24 @@
+{
+ "body_bytes": 5400,
+ "body_sha256": "6042c88240ffc099ee9da56c5a9e132d5413b714359a1ca1cbcde303c0de2e28",
+ "error_status": null,
+ "finishReason": "MAX_TOKENS",
+ "http_status": 200,
+ "key": "gr.cal-claims-20261217-1#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": null,
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 153,
+  "promptTokenCount": 879,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 879
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 856,
+  "totalTokenCount": 1888
+ }
+}

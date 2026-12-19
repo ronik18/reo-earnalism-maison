@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5347,
+ "body_sha256": "57a49110acaa2dfd75f1fa95863a9f61c6f18c79f30e552a7fd295763cb94f11",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r7-a02#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration matches the text in the script word for word with nothing added, omitted, or altered.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words are clearly and accurately pronounced.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is free of synthetic artifacts, glitches, clicks, or unnatural transitions.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is steady and comfortable for a documentary narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries without awkward or excessive silences.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaged, natural, and appropriately emphasized according to the meaning.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean, with no audible hiss, hum, distortion, clipping, or echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete from the first word to the last without clipping at the start or end.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 383,
+  "promptTokenCount": 1853,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1289
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 564
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 589,
+  "totalTokenCount": 2825
+ }
+}

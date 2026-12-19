@@ -1,0 +1,246 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "edit-thakurda-v2-f01s008-round3c-20261217",
+ "candidates": [
+  {
+   "key": "f01s008-10",
+   "file": "f01s008-10--c1.png",
+   "sha256": "bd1f141af13510fd8761ab6835b03c09daf88e229f59970217d09a199029cdb1",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no f01s008-10--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no f01s008-10--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "no character in the shot: nothing to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "edges": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: edges not measured"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "not a masked edit"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:edges",
+    "unreviewed:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "f01s008-10",
+   "file": "f01s008-10--c2.png",
+   "sha256": "7957d84a678cbfff0a7aa0e3e98e8891862ba89adcb69272a4c3c3fe901eee36",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no f01s008-10--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no f01s008-10--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "no character in the shot: nothing to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "edges": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: edges not measured"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "not a masked edit"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:edges",
+    "unreviewed:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "f01s008-6",
+   "file": "f01s008-6--c1.png",
+   "sha256": "87075583a0711024852fe54737992ef46d50b67082836e75d0d6a9df50cb36fa",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no f01s008-6--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no f01s008-6--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "no character in the shot: nothing to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "edges": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: edges not measured"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "not a masked edit"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:edges",
+    "unreviewed:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "f01s008-6",
+   "file": "f01s008-6--c2.png",
+   "sha256": "288a4859899f81f9d22bca08eff81e91aff92eb46567ac83ad13a0b0a2f230bc",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no f01s008-6--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no f01s008-6--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "no character in the shot: nothing to compare"
+    },
+    "extra_figure": {
+     "verdict": "unreviewed",
+     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "edges": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: edges not measured"
+    },
+    "blood_red": {
+     "verdict": "unreviewed",
+     "detail": "OpenCV is not installed: red regions not measured"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "an edit: no heal op"
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "not a masked edit"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:edges",
+    "unreviewed:blood_red",
+    "unreviewed:review"
+   ]
+  }
+ ]
+}

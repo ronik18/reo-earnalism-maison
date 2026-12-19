@@ -1,0 +1,306 @@
+{
+ "shot": 24,
+ "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-24/build-rev4/shot-24.mov",
+ "clip_sha256": "6481dc106ae341c094bc08a7179838b13f93cc00db4e3d89b15c9ef6bee91f32",
+ "frames": 88,
+ "lossless_frames": {
+  "dir": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-24/build-rev4/frames",
+  "frames_equal_to_this_code_render": 88,
+  "of": 88,
+  "frame_hashes_file_sha256": "06165817bfc926792d17db6a508573334a31e4a4388f7eb5ae0ee8398b91269b",
+  "picture_rebuilt_from_source_differing_pixels": 0,
+  "crop_first": [
+   1952.0,
+   1524.0,
+   7072.0,
+   4404.0
+  ],
+  "crop_last": [
+   1568.0,
+   1524.0,
+   6688.0,
+   4404.0
+  ]
+ },
+ "integrity_after_encoding": {
+  "max_diff_code_values": 14,
+  "mean_diff_code_values": 0.1316
+ },
+ "frame_to_frame": {
+  "dark_ground_below": {
+   "mean_change_before_encode": 0.104,
+   "mean_change_after_encode": 0.104,
+   "codec_churn_mean": 0.003,
+   "codec_churn_p99.9": 1.0,
+   "codec_churn_max": 2.0,
+   "per_frame_churn_mean_max": 0.004,
+   "static_second_difference_before": 0.208,
+   "static_second_difference_after": 0.208
+  },
+  "dark_sky_left": {
+   "mean_change_before_encode": 0.205,
+   "mean_change_after_encode": 0.206,
+   "codec_churn_mean": 0.035,
+   "codec_churn_p99.9": 1.0,
+   "codec_churn_max": 2.0,
+   "per_frame_churn_mean_max": 0.037,
+   "static_second_difference_before": 0.386,
+   "static_second_difference_after": 0.383
+  },
+  "band": {
+   "mean_change_before_encode": 1.978,
+   "mean_change_after_encode": 1.945,
+   "codec_churn_mean": 0.313,
+   "codec_churn_p99.9": 2.33,
+   "codec_churn_max": 5.3,
+   "per_frame_churn_mean_max": 0.316,
+   "static_second_difference_before": 3.355,
+   "static_second_difference_after": 3.295
+  }
+ },
+ "block_boundary_ratio": {
+  "dark_ground_below": {
+   "before_encode": {
+    "8": 1.0,
+    "16": 0.994
+   },
+   "after_encode": {
+    "8": 1.138,
+    "16": 1.122
+   }
+  },
+  "dark_sky_left": {
+   "before_encode": {
+    "8": 1.004,
+    "16": 1.009
+   },
+   "after_encode": {
+    "8": 1.066,
+    "16": 1.071
+   }
+  },
+  "band": {
+   "before_encode": {
+    "8": 1.001,
+    "16": 1.001
+   },
+   "after_encode": {
+    "8": 1.018,
+    "16": 1.018
+   }
+  }
+ },
+ "clearance": {
+  "required_px": 24,
+  "inset_gap_min": 129,
+  "inset_gap_min_frame": 1,
+  "caption_gap_min": 194,
+  "caption_gap_min_frame": 39
+ },
+ "drift": {
+  "window_x_first": 1952.0,
+  "window_x_last": 1568.0,
+  "screen_px_per_frame": 1.655,
+  "measured_screen_px_per_frame_mean": 1.625,
+  "sign": "positive = the picture moves right on screen",
+  "shot_23_screen_px_per_frame": 0.633
+ },
+ "encode_side_by_side": {
+  "this_clip": {
+   "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-24/build-rev4/shot-24.mov",
+   "clip_sha256": "6481dc106ae341c094bc08a7179838b13f93cc00db4e3d89b15c9ef6bee91f32",
+   "frames": 88,
+   "picture_away_from_overlays": {
+    "max_diff": 14,
+    "mean_diff": 0.1316
+   },
+   "regions": {
+    "dark_ground_below": {
+     "codec_churn_mean": 0.003,
+     "codec_churn_p99.9": 1.0,
+     "codec_churn_max": 2.0,
+     "block_ratio_before": {
+      "8": 1.0,
+      "16": 0.994
+     },
+     "block_ratio_after": {
+      "8": 1.138,
+      "16": 1.122
+     }
+    },
+    "dark_sky_left": {
+     "codec_churn_mean": 0.035,
+     "codec_churn_p99.9": 1.0,
+     "codec_churn_max": 2.0,
+     "block_ratio_before": {
+      "8": 1.004,
+      "16": 1.009
+     },
+     "block_ratio_after": {
+      "8": 1.066,
+      "16": 1.071
+     }
+    },
+    "band": {
+     "codec_churn_mean": 0.313,
+     "codec_churn_p99.9": 2.33,
+     "codec_churn_max": 5.3,
+     "block_ratio_before": {
+      "8": 1.001,
+      "16": 1.001
+     },
+     "block_ratio_after": {
+      "8": 1.018,
+      "16": 1.018
+     }
+    }
+   },
+   "text": {
+    "caption": {
+     "block_ratio_8_before": 0.974,
+     "block_ratio_8_after": 0.976,
+     "max_abs_diff_around_glyphs": 5
+    },
+    "inset": {
+     "block_ratio_8_before": NaN,
+     "block_ratio_8_after": NaN,
+     "max_abs_diff_around_glyphs": 9
+    }
+   },
+   "black_beside_text": {
+    "zone": [
+     96,
+     784,
+     1100,
+     912
+    ],
+    "ground": "no overlay and max code <= 2 before encoding",
+    "block_mean_lift_max": 1.0,
+    "at_frame": 2,
+    "blocks_over_2.5_max_per_frame": 0,
+    "pixel_lift_max": 3.0
+   },
+   "legal_range_10bit": {
+    "below_64_free_of_overlays_and_8px_clear": 233571,
+    "below_64_under_or_within_8px_of_overlays": 171803,
+    "below_64_in_zone_beside_text": 178419,
+    "pre_encode_overlay_pixels_below_legal_black": 0,
+    "below_64_total": 405374,
+    "below_64_max_per_frame": 4700,
+    "min_luma": 62,
+    "outside_20_984_worst_frame_percent": 0.0,
+    "outside_20_984_worst_frame": 0,
+    "refusal": []
+   },
+   "encoder": "prores-hq-bpm8000"
+  },
+  "compare_clip": {
+   "clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/shot-24/compare-prores-hq.mov",
+   "clip_sha256": "1b5c012bcfe7087d6dd8166630258e713403c271811d63d08e48cd6f5276ecde",
+   "frames": 88,
+   "picture_away_from_overlays": {
+    "max_diff": 28,
+    "mean_diff": 0.276
+   },
+   "regions": {
+    "dark_ground_below": {
+     "codec_churn_mean": 0.003,
+     "codec_churn_p99.9": 1.0,
+     "codec_churn_max": 2.0,
+     "block_ratio_before": {
+      "8": 1.0,
+      "16": 0.994
+     },
+     "block_ratio_after": {
+      "8": 1.138,
+      "16": 1.122
+     }
+    },
+    "dark_sky_left": {
+     "codec_churn_mean": 0.047,
+     "codec_churn_p99.9": 1.33,
+     "codec_churn_max": 3.3,
+     "block_ratio_before": {
+      "8": 1.004,
+      "16": 1.009
+     },
+     "block_ratio_after": {
+      "8": 1.09,
+      "16": 1.094
+     }
+    },
+    "band": {
+     "codec_churn_mean": 0.839,
+     "codec_churn_p99.9": 5.67,
+     "codec_churn_max": 14.0,
+     "block_ratio_before": {
+      "8": 1.001,
+      "16": 1.001
+     },
+     "block_ratio_after": {
+      "8": 1.205,
+      "16": 1.193
+     }
+    }
+   },
+   "text": {
+    "caption": {
+     "block_ratio_8_before": 0.974,
+     "block_ratio_8_after": 1.029,
+     "max_abs_diff_around_glyphs": 44
+    },
+    "inset": {
+     "block_ratio_8_before": NaN,
+     "block_ratio_8_after": NaN,
+     "max_abs_diff_around_glyphs": 37
+    }
+   },
+   "black_beside_text": {
+    "zone": [
+     96,
+     784,
+     1100,
+     912
+    ],
+    "ground": "no overlay and max code <= 2 before encoding",
+    "block_mean_lift_max": 4.56,
+    "at_frame": 19,
+    "blocks_over_2.5_max_per_frame": 129,
+    "pixel_lift_max": 29.0
+   },
+   "legal_range_10bit": {
+    "below_64_free_of_overlays_and_8px_clear": 240449,
+    "below_64_under_or_within_8px_of_overlays": 764273,
+    "below_64_in_zone_beside_text": 777942,
+    "pre_encode_overlay_pixels_below_legal_black": 0,
+    "below_64_total": 1004722,
+    "below_64_max_per_frame": 11544,
+    "min_luma": 13,
+    "outside_20_984_worst_frame_percent": 0.0002,
+    "outside_20_984_worst_frame": 3,
+    "refusal": []
+   },
+   "encoder": "prores-hq, same frames"
+  }
+ },
+ "evidence": {
+  "390": "/home/user/reo-earnalism-maison/docs/media-studio/render/composite/evidence/shot-24-rev4-390.png",
+  "caption_black_gain8": "/home/user/reo-earnalism-maison/docs/media-studio/render/composite/evidence/shot-24-rev4-caption-black-gain8.png",
+  "cut_23-24": {
+   "picture": "/home/user/reo-earnalism-maison/docs/media-studio/render/composite/evidence/shot-24-rev4-cut-23-24.jpg",
+   "neighbour_clip": "/tmp/claude-0/s/225564268549/scratchpad/composite/clips-rollout1-rev2b/shot-23.mov",
+   "neighbour_sha256": "d2163e07b1b41abe362eb427f5df2423741c90ecc77bcff24f1db8e0f1e0a63f"
+  },
+  "cut_24-25": {
+   "picture": "/home/user/reo-earnalism-maison/docs/media-studio/render/composite/evidence/shot-24-rev4-cut-24-25.jpg",
+   "neighbour_clip": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/diagram-clips-fix1/shot-25-finished.mp4",
+   "neighbour_sha256": "e3fb76896c16f9b725bcf641279a53c159cd1213122a4ad3a822f0f43f96b64a"
+  },
+  "sizes": {
+   "shot-24-rev4-390.png": 72446,
+   "shot-24-rev4-caption-black-gain8.png": 59637,
+   "shot-24-rev4-cut-23-24.jpg": 132451,
+   "shot-24-rev4-cut-24-25.jpg": 134199
+  }
+ }
+}

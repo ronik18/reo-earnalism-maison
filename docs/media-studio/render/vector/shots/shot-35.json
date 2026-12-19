@@ -1,0 +1,91 @@
+{
+  "shot": 35,
+  "template": "T3",
+  "duration": 8.6666,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 35; table 1 duration 12.6 s (S41, 29 words)",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 208 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "plan_text": [
+    "Today",
+    "Today's wind belts",
+    "schematic",
+    "the planet's turning",
+    "change the rotation and the pattern changes"
+  ],
+  "strings": {
+    "case_tag": "Today",
+    "heading": "Today's wind belts",
+    "schematic": "schematic",
+    "turning": "the planet's turning",
+    "line": "change the rotation and the pattern changes"
+  },
+  "params": {
+    "variant": "belts",
+    "n_bands": 9
+  },
+  "cues": [
+    {
+      "t": 0.1933,
+      "anchor": "today's",
+      "action": "heading",
+      "text": "heading",
+      "t_plan": 0.0
+    },
+    {
+      "t": 1.3933,
+      "anchor": "belts",
+      "action": "disc",
+      "text": "schematic",
+      "t_plan": 1.2
+    },
+    {
+      "t": 3.9133,
+      "anchor": "turning",
+      "action": "turn",
+      "text": "turning",
+      "t_plan": 4.0
+    },
+    {
+      "t": 5.2333,
+      "anchor": "change",
+      "action": "dim",
+      "t_plan": 4.8
+    },
+    {
+      "t": 6.4666,
+      "anchor": "pattern",
+      "action": "line",
+      "text": "line",
+      "t_plan": 6.8
+    }
+  ],
+  "notes": "Plan v4 amendment 2, a new drawing. A plain disc with nine evenly spaced, unlabelled latitude bands (equal height, no edge at 30 or 60 degrees: the three-cell layout is not in an opened row), tagged 'schematic'; a turn arrow round the axis labelled 'the planet's turning'; then the bands dim but stay visible, the arrow stays and the line 'change the rotation and the pattern changes' appears. No wind arrows, no cells, no band names, no number, no second pattern. Cue offsets t_plan are 0.4 s a word within the sentence; the measured word times replace them.",
+  "duration_plan": 12.6,
+  "frames": 208,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "retime_log": [
+    "cue 4 (line) moved from 6.7533 to 6.4666: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ],
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0.0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": 7.6,
+        "scale": 1.03,
+        "look": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

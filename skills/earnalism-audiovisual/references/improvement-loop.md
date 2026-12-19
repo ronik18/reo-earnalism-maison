@@ -104,7 +104,8 @@ The ladder. Each rung needs the one below it, and nothing skips a rung.
 | 7 | A rule of the skill for every title: a shotlint code with a test, a brief line, a SKILL.md gate | yes | recurrence across the evidence, a test, and, where it changes the approved design, spend or rights, the owner | `eav/shotlint.py`, `references/briefs/`, `lessons.md`, SKILL.md |
 
 Every promotion carries four things, or it is not made. This is root's procedure: the code records the fields named
-below, and it does not refuse a promotion that lacks one (section 8 lists the fields that do not exist yet).
+below, and it does not refuse a promotion that lacks one (section 8 lists the registry's optional fields, section 9 what
+does not exist yet).
 
 - **Scope.** Title, series or global, stated. `learn --root R` learns from one title's ledger;
   `learn --root R --global-root G` merges a shared ledger. A kind seen only on reference sheets has not been seen in a
@@ -152,12 +153,24 @@ A rule that is wrong, superseded or no longer needed is retired on the record, n
 7. `decide.py --kind outcome` and `retro` record what came of it. A rule that stops paying its way is retired on the
    record.
 
-## 8. PROPOSED (not implemented)
+## 8. Reach, attribution and retirement of a registry entry
+
+A lessons-registry entry may carry these fields (`eav/lessons_registry.py`, 15 Dec 2026). All are optional and are
+checked when given; the 29 entries written before them carry none, and nobody's name was filled in afterwards.
+
+| Field | Meaning | Rule |
+|---|---|---|
+| `scope` | Where the lesson holds: `title`, `series` or `global` | An entry without one is read as `global` (the registry ships with the skill). `title` and `series` name which one in `scope_ref`; `global` names none |
+| `reviewed_by` | Who reviewed the evidence | A name, never empty |
+| `promoted_by` | Who made it a lesson | A name, never empty |
+| `status: "retired"` with `retired: {date, reason, by}` | The lesson is withdrawn | The entry stays in the file as the record. A retired lesson covers no critique expectation and pays no hold. `retired` on a lesson that is not retired is a fault; the day is `YYYY-MM-DD` and not before the lesson's own date |
+
+Reach is recorded, not yet enforced: no check reads `scope` to skip a title-only lesson on another title. PROPOSED (not
+implemented).
+
+## 9. PROPOSED (not implemented)
 
 | Proposal | What is missing |
 |---|---|
-| A `scope` field (title, series, global) on a lessons-registry entry. PROPOSED (not implemented) | Today scope is carried by which ledger was read and by the rules' `basis` scopes; the registry entry has no field for it |
-| A recorded reviewer and promoter on a registry entry. PROPOSED (not implemented) | Attribution is in the ledger rows and the decisions log, not on the entry |
-| A retirement date and reason on a registry entry. PROPOSED (not implemented) | A lesson is reopened by editing the entry; the reason is in the decisions log only |
 | A promotion from published performance. PROPOSED (not implemented) | No route reads `analytics`; it would need many more videos than exist and the owner's decision |
 | A series-level or global ledger that is written automatically. PROPOSED (not implemented) | `--global-root` reads one if root maintains it; nothing fills it |

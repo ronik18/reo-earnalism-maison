@@ -1,0 +1,167 @@
+{
+ "shot": 42,
+ "kind": "pkge",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "42: panel 'Not answered' with 'a core with no spin' (contract: lower third 'Not answered: a core with no spin'), then 'no answer'; in the pause the picture eases to the cloud-free pole-on framing of the next section (direction-manifest-v4.md row 42).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "For",
+   "action": "for"
+  },
+  {
+   "t": 0.8,
+   "anchor": "core",
+   "action": "core"
+  },
+  {
+   "t": 4.4,
+   "anchor": "answer",
+   "action": "answer"
+  }
+ ],
+ "duration": 6.0833,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-6",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-06.png",
+  "sha256": "6e173c0c3a40cafe81c881d2d0c2a1c7abef8e616ecb67856a8ab9ca07426e9c",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-06_0001.png",
+  "sha1080_sha256": "0b91ff3288f0f074890583b15e65771a6ce3ddbe1728bf75de44daa987ac0976",
+  "max_zoom": 1.2,
+  "move": {
+   "keys": [
+    {
+     "t": 4.0,
+     "zoom": 1.0,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.05,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  "offset_px": [
+   260.0,
+   0.0
+  ],
+  "extend": {
+   "sky_rgb": [
+    0,
+    0,
+    0
+   ],
+   "declared": "the window runs past the plate's left edge: that part of the frame is constant black, as the plate's own sky is exactly constant along that edge (measured on PL-9 and PL-10, every pixel equal); no blending, no invented sky"
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   776
+  ],
+  "lead_k": 1.05,
+  "lines": []
+ },
+ "elements": [
+  {
+   "id": "panel",
+   "type": "panel",
+   "cue": "for",
+   "box": [
+    96,
+    225,
+    660,
+    352
+   ]
+  },
+  {
+   "id": "stmt",
+   "type": "etext",
+   "cue": "for",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Not answered:",
+    "a core with no spin"
+   ],
+   "xy": [
+    130,
+    282
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.05,
+   "statement": 1,
+   "attached": "panel",
+   "line_cues": [
+    null,
+    "core"
+   ]
+  },
+  {
+   "id": "na",
+   "type": "etext",
+   "cue": "answer",
+   "text_cue": true,
+   "role": "label",
+   "lines": [
+    "no answer"
+   ],
+   "xy": [
+    110,
+    470
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "unit",
+   "type": "unitx",
+   "role": "credit",
+   "xy": [
+    110,
+    776
+   ],
+   "lead_k": 1.05,
+   "lines": [
+    {
+     "text": "sea ice added from a",
+     "slot": 0,
+     "seg": null
+    },
+    {
+     "text": "separate composite",
+     "slot": 1,
+     "seg": null
+    },
+    {
+     "text": "rendered from satellite data,",
+     "slot": 2,
+     "seg": null
+    },
+    {
+     "text": "not a live view or a photograph",
+     "slot": 3,
+     "seg": null
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ]
+}

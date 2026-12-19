@@ -13,9 +13,18 @@
                     review: review/check-<job>.json, gate fails into learning/defects.jsonl
   fix-next          the next fix recipe action for a still's defect kind, round by round (at most 2, then the fallback),
                     each round logged in decisions.jsonl
+  viewer-coverage   which rows of the viewer rubric (references/viewer-rubric.json) have left a record for this title,
+                    which have none and which this report cannot see; coverage only, never a viewer score; reads only
+                    (eav/viewer_coverage.py)
   mask-preview      before a masked edit job is staged: each masked source with the region the model may repaint left
                     bright and outlined and everything else dimmed (review/mask-preview-<job>/), to be opened before
                     any GPU time is spent (15 Dec 2026: a mask that sat on a wall beside the chin it was written for)
+  sheet-lint        a sheets spec against the brief rules (references/sheet-brief-rules.json, eav/sheetlint.py): wording
+                    the still reviews show is drawn as a defect, one line per finding with what to write instead; exit
+                    1 on a hard finding; reads only (a sheets build prints the same as advisory brief-lint: lines)
+  yield-report      per reviewed job and job kind: candidates made, reviewed, with a high defect, clean and picked, the
+                    settled units per usable candidate, and how often a later seed has no high defect when the first
+                    has one; advice only from 30 reviewed subjects up; reads only (eav/yieldreport.py)
 
 `register(add, commands)` is called by eav/cli.py's LANE_MODULES hook: `add(name, **kw)` makes a subparser that already has
 --root and --ledger; each command function goes into `commands[name]`. A name another command holds already is refused:
@@ -25,7 +34,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import checkline, defectmap, defects, learnrules
+from . import checkline, defectmap, defects, learnrules, sheetlint, viewer_coverage, yieldreport
 
 
 def cmd_learn(args) -> int:
@@ -104,6 +113,19 @@ def cmd_learn_backfill(args) -> int:
     if not got["applied"] and any(st[s] for s in ("learned", "resolved", "reclassified", "unclassified")):
         print(f"Next: read the counts, then learn-backfill --root {args.root} --apply (it appends to learning/defects.jsonl "
               "and learning/unclassified.jsonl; nothing is rewritten), then learn")
+    return 0
+
+
+def cmd_viewer_coverage(args) -> int:
+    try:
+        report = viewer_coverage.coverage(args.root, args.category)
+    except ValueError as e:
+        print(f"Refused: {e}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(report, indent=1, ensure_ascii=False))
+    else:
+        print("\n".join(viewer_coverage.lines(report)))
     return 0
 
 
@@ -206,6 +228,50 @@ def cmd_mask_preview(args) -> int:
     return 0
 
 
+def cmd_sheet_lint(args) -> int:
+    """A sheets spec (either form) against the brief rules, with the title's style line when the root has a confirmed
+    style pack. Reads only. 0 with no hard finding, 1 with one, 2 when the spec or the rule file cannot be read."""
+    try:
+        doc = sheetlint.load_rules(args.rules)
+        spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+        said = []
+        if isinstance(spec, dict) and "style" not in spec:
+            style, why = sheetlint.style_of(args.root)
+            if why:
+                said.append(f"the style line was not read ({why}): only the prompts were checked")
+            elif style:
+                spec = {**spec, "style": style}
+        found, keys = sheetlint.lint_spec(spec, doc), [s["key"] for s in sheetlint.subjects(spec)]
+    except (OSError, ValueError) as e:
+        print(f"Refused: {e}", file=sys.stderr)
+        return 2
+    for line in sheetlint.lines(found) + said:
+        print(line)
+    hard = sum(1 for f in found if f["level"] == "hard")
+    print(f"sheet-lint {args.spec}: {len(keys)} subject(s), {len(found)} finding(s), {hard} hard, "
+          f"{len(set(keys) - {f['key'] for f in found})} subject(s) with no finding ({sheetlint.version_of(doc)})")
+    if hard:
+        print("Next: rewrite the briefs with a HARD finding as their lines say, then sheet-lint again; advice is the "
+              "writer's call")
+    return 1 if hard else 0
+
+
+def cmd_yield_report(args) -> int:
+    """Counts and costs of the title's reviewed candidates (eav/yieldreport.py). Reads only; always 0 on a title root."""
+    try:
+        rows = yieldreport.read_ledger(args.ledger) if args.ledger else None
+        report = yieldreport.title_yield(args.root, ledger_rows=rows)
+    except (OSError, ValueError) as e:
+        print(f"Refused: {e}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps({**report, "advice": yieldreport.advice(report)}, ensure_ascii=False, indent=1))
+        return 0
+    for line in yieldreport.lines(report):
+        print(line)
+    return 0
+
+
 def register(add, commands) -> None:
     class _Skipped:   # absorbs add_argument calls for a refused name
         def add_argument(self, *a, **kw):
@@ -251,6 +317,12 @@ def register(add, commands) -> None:
     s.add_argument("--source", choices=list(defects.CAUSE_SOURCES), default="review",
                    help="who records it: review (default) or owner; never a gate")
     s.add_argument("--at", help="the time it was verified (ISO; default now)")
+    s = put("viewer-coverage", cmd_viewer_coverage,
+            help="which rows of the viewer rubric have left a record for this title (evidence), which have none, and "
+                 "which this report has no probe for; coverage only, never a viewer score and never a pass; reads only")
+    s.add_argument("--category", help="a category of references/viewer-rubric.json (literary_film, fable, "
+                                      "history_episode, short_reel): the other categories' rows are left out")
+    s.add_argument("--json", action="store_true", help="print the whole report as JSON")
     s = put("check-candidates", cmd_check_candidates,
             help="run the reference-v1 detectors and the still review over every candidate of an imported job; a detector "
                  "that cannot run is unreviewed, never a pass; writes review/check-<job>.json")
@@ -259,6 +331,15 @@ def register(add, commands) -> None:
             help="each masked source of a built edit job with the region the model may repaint left bright and the rest "
                  "dimmed (review/mask-preview-<job>/): open them before the job is staged or run")
     s.add_argument("job", help="the built edit job's id")
+    s = put("sheet-lint", cmd_sheet_lint,
+            help="a sheets spec against the brief rules (references/sheet-brief-rules.json): one line per finding with "
+                 "what to write instead; exit 1 on a hard finding; reads only")
+    s.add_argument("--spec", required=True, help="the sheets spec (anchors/plates, or the built items form)")
+    s.add_argument("--rules", help="another rule file (default: references/sheet-brief-rules.json)")
+    s = put("yield-report", cmd_yield_report,
+            help="per reviewed job and job kind: candidates made, reviewed, with a high defect, clean, picked, settled "
+                 "units per usable candidate, and whether a later seed helps when the first fails; reads only")
+    s.add_argument("--json", action="store_true", help="print the whole report as JSON")
     s = put("fix-next", cmd_fix_next, help="the next fix recipe action for a still's defect kind (2 rounds, then the "
                                            "fallback); logged in decisions.jsonl")
     s.add_argument("--key", required=True, help="the still or shot key")

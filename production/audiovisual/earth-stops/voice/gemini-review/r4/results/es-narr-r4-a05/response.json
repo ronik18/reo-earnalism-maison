@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7570,
+ "body_sha256": "e86db19445e25eaa4aaa2719f249499ef100e7341cf51befe0eaeca4a3bb408a",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r4-a05#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w3\",\n      \"severity\": \"high\",\n      \"locator\": \"00:00-00:23\",\n      \"observation\": \"The vocal track has an unnatural, robotic and metallic timbre throughout the recording.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration matches the text verbatim with no added, omitted, or replaced words.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Every word is articulated clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"no\",\n      \"note\": \"A persistent metallic/robotic acoustic artifact is present on the voice throughout.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The reading pace is well-measured and comfortable.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries without excessive silence.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Inflection and emphasis appropriately convey the meaning of the script.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean without audible background noise, hum, clipping, or echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording begins before the first word and finishes after the last word without cutoffs.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 433,
+  "promptTokenCount": 1875,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 564
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1311
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 968,
+  "totalTokenCount": 3276
+ }
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "v2-f01s008-appearance-drafts/1",
+  "note": "Drafts only. specs/world-bible.json is not edited. Each proposed text describes the frozen image as looked at on 16 Dec 2026 (the image file and sha256 are given); where the image departs from the story's canon the departure is listed, not hidden. Drafts keep to the words the bible already uses unless the image shows otherwise, and avoid the listed lexical hazard word (crown).",
+  "scene": "f01s008",
+  "state_needed": {
+    "kailas": "everyday. The scene is a habit of the neighbourhood in his own room (the shot texts show him seated on the chouki in everyday dress, before the day of the false Lieutenant-Governor); the bible's formal state is only for scenes f01s020 to f01s024 and the f01s007 inventory of saved finery.",
+    "neighbours": "default (the only state)"
+  },
+  "characters": {
+    "kailas": {
+      "anchor": "anchor-kailas-everyday",
+      "image": {
+        "path": "sheets/sheets-thakurda-20261214-l1of5/anchor-kailas-everyday--c2.png",
+        "sha256": "0b7f0e29b716ea34855473ec46955267c9512de8a7aab232cc6bcecb63bf5fbe",
+        "looked_at": "one man, three-quarter view, to the chest and hips, on a night lane with a lit candle at a window (not part of what the sheet is for)"
+      },
+      "current_text": "Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, kind smiling lined face, smooth clean-shaven chin, a bald head, the top smooth bare skin, with a fringe of short white hair at the sides and back, white eyebrows and a full white moustache, a spotless pleated white dhoti, a crisp white cotton mirzai jacket and a neatly folded white chadar over one shoulder",
+      "proposed_text": "Kailas babu, a gentle 70-year-old Bengali gentleman, thin and upright, a kind smiling lined face with warm brown skin, his chin and jaw bare skin, the same colour as his cheeks, the top of his head smooth bare skin with a tuft of short white hair above each ear, thick white eyebrows and a full white moustache curled up at the ends, a plain white cotton kurta with a standing collar and two round buttons at the front, a pleated white dhoti, and a white chadar with two grey stripes near its end draped over his left shoulder and hanging down his chest",
+      "changes": [
+        {
+          "from": "a bald head, the top smooth bare skin, with a fringe of short white hair at the sides and back",
+          "to": "the top of his head smooth bare skin with a tuft of short white hair above each ear",
+          "rests_on": "the head is smooth and bare on top; white hair shows only as a thick tuft above the ear on the left of the picture and a smaller one at the right temple; nothing shows at the back from this angle. The word bald stays out of the draft text because the bible's head rule (lexical hazards, head_words) makes any head change carry crown, king's crown, tiara in the negative; refpipe-compose adds that itself."
+        },
+        {
+          "from": "white eyebrows and a full white moustache",
+          "to": "thick white eyebrows and a full white moustache curled up at the ends",
+          "rests_on": "bushy white eyebrows; a broad white moustache with both ends turned upward over the smile"
+        },
+        {
+          "from": "smooth clean-shaven chin",
+          "to": "his chin and jaw bare skin, the same colour as his cheeks",
+          "rests_on": "chin and jaw are smooth and the same brown as the cheeks. Wording is the belief recorded in the pipeline guide (section 6, clean chins), to be measured on this batch."
+        },
+        {
+          "from": "a spotless pleated white dhoti, a crisp white cotton mirzai jacket and a neatly folded white chadar over one shoulder",
+          "to": "a plain white cotton kurta with a standing collar and two round buttons at the front, a pleated white dhoti, and a white chadar with two grey stripes near its end draped over his left shoulder and hanging down his chest",
+          "rests_on": "the garment is a long-sleeved collarless-looking kurta with a standing collar and a two-button placket, not a jacket; the chadar hangs from his left shoulder (right of the picture) with two grey stripes at the hem; the dhoti is pleated at the bottom edge. Skin: warm medium brown."
+        }
+      ],
+      "departures_from_canon": [
+        "The garment is a kurta, not the bible's mirzai jacket. The bible text asks for a jacket; the frozen image shows none. Shots composed from this anchor will draw the kurta. Either the bible's word changes (owner or root decision: the anchor is the owner's frozen pick) or the compose instruction names it; I did not choose.",
+        "No hand is visible (the right arm hangs down out of view, the left is hidden): the sheet's check line carries unreviewed:hands. Shot 1's raised hand and shot 7's seated figure have no hand reference.",
+        "The sheet background is a night lane with a lit candle; a daylight room shot takes only face, hair and costume from it, but the candle and the dark light sit in the reference picture.",
+        "Recorded low defect: thin overhead wires across the lane, upper left (signed off).",
+        "Seen at about 70 as intended; the face is a little round and the skin warmer than a thin ascetic old man might be; no recorded defect."
+      ]
+    },
+    "neighbours": {
+      "anchor": "anchor-neighbours-default",
+      "image": {
+        "path": "sheets/sheets-thakurda-redo-20261215-l1of4/anchor-neighbours-default--c1.png",
+        "sha256": "97fe41471f64bb60e68c4999e46598edccf78b5af5f7d7499c1f8028e5af4ba2",
+        "looked_at": "three men standing in a row at a whitewashed wall and an open wooden doorway, dusk-warm light, a wax candle on a wall bracket behind them"
+      },
+      "current_text": "three Bengali neighbourhood men of 30 to 60, moustached, in white dhotis, white cotton shirts and chadars, one with a paper-wrapped packet of tobacco",
+      "proposed_text": "three Bengali neighbourhood men in white dhotis and white cotton shirts with collars and a chest pocket, sleeves rolled to the forearm, all moustached: on the left a man of about 30 with short black hair and a thick black moustache, a plain brown cloth tied round his waist, no chadar; in the middle a man of about 60 with short grey hair and a large grey-white moustache, a cream chadar over his left shoulder, holding a small brown-paper packet tied with twine; on the right a man of about 45 with short grey hair and a curled black moustache, a beige chadar with a maroon border over his left shoulder",
+      "changes": [
+        {
+          "from": "three Bengali neighbourhood men of 30 to 60, moustached",
+          "to": "ages and hair of each man as in the image (about 30 black hair, about 60 grey, about 45 grey)",
+          "rests_on": "the left man is clearly young with black hair; the middle man is the oldest with grey-white hair; the right man is middle-aged with grey hair and a black moustache"
+        },
+        {
+          "from": "white cotton shirts and chadars",
+          "to": "white cotton shirts with collars and a chest pocket, sleeves rolled to the forearm; chadars on the middle and right men only",
+          "rests_on": "the left man wears a brown waist cloth and no chadar"
+        },
+        {
+          "from": "one with a paper-wrapped packet of tobacco",
+          "to": "the middle man holds a small brown-paper packet tied with twine in both hands at chest height",
+          "rests_on": "a flat folded paper packet with a twine bow, not a thick bundle"
+        }
+      ],
+      "departures_from_canon": [
+        "Recorded medium defect: the left man wears no chadar (the bible asks for chadars). Kept as frozen by the owner's sign-off; it means a composed shot may or may not give every neighbour a chadar.",
+        "Recorded low defect: collared shirts with breast pockets and rolled sleeves read as later twentieth-century wear (period).",
+        "Recorded low defect: a wax candle on a bracket (the canon uses clay oil or kerosene lamps), and a dusk-warm light in a plate that is daylight in this scene.",
+        "The packet is a small flat packet; shot 7 asks for a thick plain brown-paper-wrapped bundle of tobacco (a sher or two of tobacco): the image does not show a thick bundle.",
+        "It is a group sheet of three different men, with no single face anchored by the bible. Shots 4 and 8 ask for one neighbour of about forty and shot 3 for two: nothing in the compose instruction says which of the three men, so the model may paste all three or pick any. The man of about 45 on the right is the nearest to 'about forty' but the instruction does not say so; I did not add it.",
+        "No hand is reviewed (check line: none, but only the packet hands are visible); the middle man's hands on the packet are the only hands in the image."
+      ]
+    }
+  },
+  "plate_notes_for_this_scene": {
+    "plate": "plate-kailas-room-day",
+    "image": "sheets/sheets-thakurda-20261214-l4of5/plate-kailas-room-day--c1.png",
+    "looked_at": "a whitewashed room, wooden chouki with a white sheet at left, a wall shelf with folded white cloth and a hanging shirt, a barred window, two dark doorways, a red-oxide floor, a brass hookah standing at right with a coiled hose; the light is warm and low from the right",
+    "recorded_defects": [
+      "medium: the hookah is topped with a lit candle instead of a chillum (shots 2, 5, 9 may show it)",
+      "low: a thin wire across the upper wall near the ceiling; wall shelf with a hanger rather than an alna rack"
+    ],
+    "other_departures": [
+      "no arched doorway is seen (shot 5 is composed from the arched doorway); the doorways are rectangular",
+      "no woven mat is on the floor (shots 3, 4, 5, 6, 7 ask for one)",
+      "the window is dark (night-like black behind the grille), not daylight; the shots ask for warm daylight and a bar of daylight on the portrait (shot 2)"
+    ]
+  }
+}

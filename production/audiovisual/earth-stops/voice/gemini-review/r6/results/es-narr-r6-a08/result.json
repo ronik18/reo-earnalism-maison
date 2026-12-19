@@ -1,0 +1,127 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r6-a08#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80"
+ },
+ "counts": {
+  "answer_no": 2,
+  "answer_unclear": 0,
+  "answer_yes": 6,
+  "finding_high": 2,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r6-a08#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "All words match the script in order until the final word 'hovering' at 00:23, which is cut off after 'hov-'."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "Every spoken word, including '35,786 kilometres', 'equator', 'Kepler's', and '23 hours 56 minutes', is pronounced clearly and accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice sounds natural and consistent with no metallic timbre, glitches, clicks, warbling, or abrupt loudness changes."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pacing is steady and comfortable for a science documentary listener, neither rushed nor dragging."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at sentence and clause boundaries with no overly long silences inside sentences."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaged and well-suited to documentary narration, with natural emphasis on key phrases."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean with no audible background noise, hiss, hum, distortion, clipping, or echo."
+   },
+   {
+    "answer": "no",
+    "id": "w8",
+    "note": "The recording starts cleanly at the first word but ends abruptly at 00:23, cutting off the final word 'hovering' after 'hov-'."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:23",
+    "observation": "The final word 'hovering' is incomplete; only 'hov-' is heard before the audio ends.",
+    "severity": "high"
+   },
+   {
+    "check_id": "w8",
+    "locator": "00:23",
+    "observation": "The recording cuts off abruptly in the middle of the last word 'hovering', leaving it truncated as 'hov-'.",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-neon",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r6-a08/packet.json",
+  "sha256": "44cf92743da5312e2b99feb99f80fdeafc00f54a151c1eecd4e0d588e0e192c7"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "97b2205a57d11a431e4071121c70babea0c7628a45b2de2bdf9ca4799ed8f43f",
+ "response_model_version": "gemini-4-neon",
+ "response_sha256": "f7d1bae61fccd9e3108cd94f0ea8f40fe09a1e58b3425384a0293ae23d36638c",
+ "result_sha256": "7856f6d18a2d180da62d8274c210aceb0837c1c3a029442cfb9b95a147a7cdf5",
+ "review_id": "es-narr-r6-a08",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 706,
+   "text": 1775
+  },
+  "output_tokens": 1918
+ },
+ "usage_usd": "0.036213",
+ "worst_case_usd": "3.268608",
+ "written_at": "2026-12-17T18:19:25Z"
+}

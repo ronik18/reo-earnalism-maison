@@ -1,0 +1,133 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r8-a12#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4"
+ },
+ "counts": {
+  "answer_no": 3,
+  "answer_unclear": 0,
+  "answer_yes": 5,
+  "finding_high": 2,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 1
+ },
+ "final_key": "gr.es-narr-r8-a12#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "At 00:13 a cut-off 's-' is heard before 'so' at 00:16; all other words match the script."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words, numbers, and technical terms are pronounced clearly and accurately."
+   },
+   {
+    "answer": "no",
+    "id": "w3",
+    "note": "There is an abrupt cut-off glitch on 's-' at 00:13."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The speaking pace is comfortable and appropriate for a science documentary."
+   },
+   {
+    "answer": "no",
+    "id": "w5",
+    "note": "There is an unnatural silence of nearly three seconds from 00:13 to 00:16 inside a sentence."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaged and appropriately emphasized."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The recording is clean without background noise, hiss, hum, distortion, clipping, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording starts at the first word and ends cleanly after the last word."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:13-00:16",
+    "observation": "A cut-off partial word 's-' is heard at 00:13 before a long silence, followed by 'so' at 00:16.",
+    "severity": "medium"
+   },
+   {
+    "check_id": "w3",
+    "locator": "00:13",
+    "observation": "Abrupt audio cut-off/glitch on the syllable 's-' before 'so', leaving an unintended partial syllable.",
+    "severity": "high"
+   },
+   {
+    "check_id": "w5",
+    "locator": "00:13-00:16",
+    "observation": "Unnatural silence of nearly three seconds inside the sentence between 'to its size, s-' and 'so over a stopped Earth'.",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r8-a12/packet.json",
+  "sha256": "6048016fa54cf2e69c3e1711e70e34456e677956b5311e1a5a0ea3e7d6f21ae7"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "fd51c0e2c6a8258dc2c36be934692729832733811bac160a203d147577e4efbf",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "92d7c4560fcbe070ec3dba299283ea05e446d70abf562e2ff1ebfa2bc3fb1865",
+ "result_sha256": "478936bb1b276f64e7bd2206eb70abddf5ea8b51b712b529f3abe2814f0786d1",
+ "review_id": "es-narr-r8-a12",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 807,
+   "text": 1825
+  },
+  "output_tokens": 1986
+ },
+ "usage_usd": "0.018843",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:33:33Z"
+}

@@ -114,9 +114,11 @@ class RefsBase(unittest.TestCase):
                       "anchor-child-spring--c1.png": png_of(textured(seed=6))}
         self.job(SHEETS, "sheets", "refs", self.files)
 
-    def job(self, job_id, kind, target, files):
+    def job(self, job_id, kind, target, files, model=None):
         """An imported job exactly as `_jobs` and `_imported_images` see one (a colab_job row, target, artifacts). An
-        edit job's inputs.zip is a real one, of whole-image items (no mask): the freeze reads it (refsheets._mask_holds)."""
+        edit job's inputs.zip is a real one, of whole-image items (no mask): the freeze reads it (refsheets._mask_holds).
+        `model` is the run manifest's model block as the importer copies it onto every candidate (none by default: a
+        reference edit without a recorded bf16 run is never frozen, refsheets._full_precision)."""
         rec = Record.load(self.root)
         job_dir = self.root / "jobs" / job_id
         job_dir.mkdir(parents=True)
@@ -136,7 +138,8 @@ class RefsBase(unittest.TestCase):
         folder.mkdir(parents=True)
         for name, data in files.items():
             (folder / name).write_bytes(data)
-            rec.add_artifact(kind, folder / name, {"job_id": job_id, "job_kind": kind})
+            rec.add_artifact(kind, folder / name, {"job_id": job_id, "job_kind": kind,
+                                                   **({"model": dict(model)} if model else {})})
         rec.event("import", "accepted", {"job_id": job_id, "kind": kind})
 
     def spec(self, items, name="fix.json", **extra):
@@ -344,7 +347,7 @@ class FreezeFixTests(RefsBase):
         refsheets.freeze(self.root, {"plate-garden-spring": {"job": "touchup-refs-1", "file": cand.name}}, BY, QUOTE)
         self.assertEqual(refsheets.load(self.root)["plates"]["plate-garden-spring"]["sha256"], sha(cand.read_bytes()))
         fixed = {"anchor-giant-winter--c2.png": png_of(textured(seed=11))}
-        self.job("edit-refs-1", "edit", "refs", fixed)
+        self.job("edit-refs-1", "edit", "refs", fixed, model={"transformer_precision": "bf16"})
         check_report(self.root, "edit-refs-1", fixed)
         refsheets.freeze(self.root, {"anchor-giant-winter": {"job": "edit-refs-1",
                                                              "file": "anchor-giant-winter--c2.png"}}, BY, QUOTE)

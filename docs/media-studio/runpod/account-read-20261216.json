@@ -1,0 +1,200 @@
+{
+ "schema": "earnalism.media-studio.runpod-account-read/1",
+ "requests": [
+  "POST https://api.runpod.io/graphql  query myself (account, balance, spend rate, pods, endpoints, volumes)",
+  "POST https://api.runpod.io/graphql  query gpuTypes (public prices and stock)"
+ ],
+ "at": "2026-12-16T17:11:52Z",
+ "http_status": [
+  200,
+  200
+ ],
+ "requests_made": 2,
+ "retries": 0,
+ "queries_only": true,
+ "runtime": "cloud checkout /home/user/reo-earnalism-maison",
+ "authentication": "key stored by the owner as a network secret for api.runpod.io on 16 Dec 2026 and added by the network proxy; not read, not printed",
+ "account_returned": true,
+ "balance": "read; not recorded here (owner, 16 Dec 2026: keep figures out of the public repository)",
+ "covers_cap": false,
+ "cap": "US$15 (managed-GPU part of the pilot envelope)",
+ "what_covers_cap_false_means": "the funded balance is lower than the US$15 cap, so the balance, not the cap, is the upper limit of what can be spent; any job's reservation must fit inside the balance as read just before it",
+ "current_spend_per_hour_is_zero": true,
+ "pods": 0,
+ "pods_running": 0,
+ "serverless_endpoints": 0,
+ "network_volumes": 0,
+ "gpu_types_listed": 48,
+ "gpu_types_24gb_and_more_in_stock_at_read_time": [
+  {
+   "name": "L4",
+   "memory_gb": 24,
+   "secure_usd_per_hour": 0.69,
+   "community_usd_per_hour": 0.44,
+   "lowest_on_demand_usd_per_hour": 0.44,
+   "stock": "Low"
+  },
+  {
+   "name": "PRO 6000 MIG 24GB",
+   "memory_gb": 24,
+   "secure_usd_per_hour": 0.69,
+   "community_usd_per_hour": 0.5,
+   "lowest_on_demand_usd_per_hour": 0.5,
+   "stock": "Low"
+  },
+  {
+   "name": "RTX 3090",
+   "memory_gb": 24,
+   "secure_usd_per_hour": 0.5,
+   "community_usd_per_hour": 0.22,
+   "lowest_on_demand_usd_per_hour": 0.22,
+   "stock": "Low"
+  },
+  {
+   "name": "RTX 4090",
+   "memory_gb": 24,
+   "secure_usd_per_hour": 0.89,
+   "community_usd_per_hour": 0.34,
+   "lowest_on_demand_usd_per_hour": 0.34,
+   "stock": "Low"
+  },
+  {
+   "name": "RTX PRO 4000",
+   "memory_gb": 24,
+   "secure_usd_per_hour": 0.57,
+   "community_usd_per_hour": 0.5,
+   "lowest_on_demand_usd_per_hour": 0.5,
+   "stock": "Low"
+  },
+  {
+   "name": "RTX 5090",
+   "memory_gb": 32,
+   "secure_usd_per_hour": 1.39,
+   "community_usd_per_hour": 0.69,
+   "lowest_on_demand_usd_per_hour": 0.69,
+   "stock": "Low"
+  },
+  {
+   "name": "RTX PRO 4500",
+   "memory_gb": 32,
+   "secure_usd_per_hour": 0.72,
+   "community_usd_per_hour": 0.34,
+   "lowest_on_demand_usd_per_hour": 0.34,
+   "stock": "Low"
+  },
+  {
+   "name": "RTX PRO 4500 SE",
+   "memory_gb": 32,
+   "secure_usd_per_hour": 0.72,
+   "community_usd_per_hour": 0.5,
+   "lowest_on_demand_usd_per_hour": 0.5,
+   "stock": "Low"
+  },
+  {
+   "name": "A40",
+   "memory_gb": 48,
+   "secure_usd_per_hour": 0.59,
+   "community_usd_per_hour": 0.35,
+   "lowest_on_demand_usd_per_hour": 0.35,
+   "stock": "Low"
+  },
+  {
+   "name": "L40",
+   "memory_gb": 48,
+   "secure_usd_per_hour": 0.82,
+   "community_usd_per_hour": 0.69,
+   "lowest_on_demand_usd_per_hour": 0.69,
+   "stock": "Low"
+  },
+  {
+   "name": "L40S",
+   "memory_gb": 48,
+   "secure_usd_per_hour": 1.09,
+   "community_usd_per_hour": 0.79,
+   "lowest_on_demand_usd_per_hour": 0.79,
+   "stock": "Low"
+  },
+  {
+   "name": "RTX A6000",
+   "memory_gb": 48,
+   "secure_usd_per_hour": 0.69,
+   "community_usd_per_hour": 0.33,
+   "lowest_on_demand_usd_per_hour": 0.33,
+   "stock": "Low"
+  },
+  {
+   "name": "A100 PCIe",
+   "memory_gb": 80,
+   "secure_usd_per_hour": 2.09,
+   "community_usd_per_hour": 1.19,
+   "lowest_on_demand_usd_per_hour": 1.19,
+   "stock": "Low"
+  },
+  {
+   "name": "A100 SXM",
+   "memory_gb": 80,
+   "secure_usd_per_hour": 2.19,
+   "community_usd_per_hour": 1.39,
+   "lowest_on_demand_usd_per_hour": 1.39,
+   "stock": "Low"
+  },
+  {
+   "name": "H100 SXM",
+   "memory_gb": 80,
+   "secure_usd_per_hour": 4.39,
+   "community_usd_per_hour": 2.69,
+   "lowest_on_demand_usd_per_hour": 2.69,
+   "stock": "Medium"
+  },
+  {
+   "name": "H100 NVL",
+   "memory_gb": 94,
+   "secure_usd_per_hour": 3.19,
+   "community_usd_per_hour": 2.59,
+   "lowest_on_demand_usd_per_hour": 2.59,
+   "stock": "Low"
+  },
+  {
+   "name": "RTX PRO 6000",
+   "memory_gb": 96,
+   "secure_usd_per_hour": 2.69,
+   "community_usd_per_hour": 1.69,
+   "lowest_on_demand_usd_per_hour": 1.69,
+   "stock": "Low"
+  },
+  {
+   "name": "H200 SXM",
+   "memory_gb": 141,
+   "secure_usd_per_hour": 5.29,
+   "community_usd_per_hour": 3.59,
+   "lowest_on_demand_usd_per_hour": 3.59,
+   "stock": "High"
+  },
+  {
+   "name": "B200",
+   "memory_gb": 180,
+   "secure_usd_per_hour": 8.99,
+   "community_usd_per_hour": 5.98,
+   "lowest_on_demand_usd_per_hour": 5.98,
+   "stock": "Low"
+  },
+  {
+   "name": "B300",
+   "memory_gb": 288,
+   "secure_usd_per_hour": 9.29,
+   "community_usd_per_hour": 6.94,
+   "lowest_on_demand_usd_per_hour": 6.94,
+   "stock": "Medium"
+  },
+  {
+   "name": "B300 PC",
+   "memory_gb": 288,
+   "secure_usd_per_hour": 9.29,
+   "community_usd_per_hour": 6.94,
+   "lowest_on_demand_usd_per_hour": 6.94,
+   "stock": "Low"
+  }
+ ],
+ "prices_note": "public list prices in US dollars per hour as returned at the read time; stock changes by the minute and is not a reservation",
+ "what_this_is_not": "no pod, endpoint, volume or job was created; this proves sign-in, an idle account and a funded balance below the cap, not that a job runs, not GPU availability at a later time, not a price per job"
+}

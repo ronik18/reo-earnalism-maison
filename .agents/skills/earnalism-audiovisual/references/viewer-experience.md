@@ -82,7 +82,7 @@ below, grouped by what the viewer would have met.
    broken captions, a missing translation label.
 6. **Not cleared, not labelled, not for this audience.** No rights evidence, a missing licence record, no AI disclosure
    in the metadata, a shot design the reference pipeline refuses, a face in a political-history film, no owner
-   clearance, an upload not set to "not made for kids" (the `audience_fit.*` hard gates).
+   clearance, an upload whose audience class is not recorded for that video (the `audience_fit.*` hard gates).
 7. **Nobody looked.** The anomaly review, the owner's sheet picks, the owner's listen and the owner's watch are hard
    gates that no command passes for a person (`visual.anomaly_review`, `visual.reference_picks`, `audio.owner_listen`,
    `audience_fit.owner_watch`). A gate that did not run, and anything nobody saw or heard, is unassessed, never a pass.
@@ -176,7 +176,7 @@ Is the piece cleared, labelled and designed for the adult audience and the activ
 | `audience_fit.shot_design` | hard_gate | film, fable, history | On reference-v1 a shot plan with more than 3 faces, an animal group over 2, lettering, a pointed weapon, a wound or a blood-coloured stain is refused at approval (V2, V3, V4). | `plan-shots` (`eav.shotlint.lint`: V2, V3, V4) | – |
 | `audience_fit.faceless_history` | hard_gate | history | A political-history film shows no face: the faceless gate and the shot-plan lint hold the release pack. | `facegate`, `series-pack` (`eav.seriespack.SCHEMA`: faceless gate, L12) | – |
 | `audience_fit.clearance` | hard_gate | all | The per-title clearance (audio, video, series sensitivity) and the active-region publication scope are the owner's records; nothing is staged or published without them. | human: `owner_clearance` | – |
-| `audience_fit.adults_only_upload` | hard_gate | all | Every upload is set to not made for kids, with the AI toggle on and the specific how-it-was-made line. social writes the checklist; the upload is the owner's. | human: `owner_upload` | – |
+| `audience_fit.adults_only_upload` | hard_gate | all | Every upload carries the audience class recorded for that video with its reason (the adults-only rule is about website accounts, not a video's audience); a video classed as made for kids is held for the owner's audience-policy decision. The AI toggle is on and the specific how-it-was-made line is present. social writes the draft checklist; the upload is the owner's. | human: `owner_upload` | – |
 | `audience_fit.packaging` | scored | film, fable, history | Title length, one subject, legibility at small size, Bengali conjuncts, no logo. Advice only; the pick is the owner's. | `packaging` (`eav.packaging.SCHEMA`: packaging checks (advisory)) | `picture.packaging` |
 | `audience_fit.reference_benchmark` | scored | film, fable, history | The observed targets of the owner's reference videos: observed, not proven to cause retention. Advice only. | `benchmark` (`eav.benchmark.SCHEMA`: reference benchmark (advisory)) | `story.benchmark` |
 | `audience_fit.shorts_plan` | scored | Short | Two native vertical Shorts per episode on the reel route, each ending on an open loop or the next episode. A plan only. | `season` (`eav.season.SCHEMA`: season plan (advisory)) | – |
@@ -212,9 +212,10 @@ Two rows rest on code added on 15 Dec 2026 (`eav/patchgate.py`):
 - **Exact out-of-mask pixel equality** for masked edits, checked at import, pick and reference freeze (the
   `mask_outside` part of `visual.import_check`).
 
-GPU validation of masked editing ran once that day, on an L4 at NF4: the out-of-mask guarantee held on 18 of 18
-candidates and the picture inside the mask was unusable on all 18. The route is **PARTIALLY VALIDATED**; a bf16 run is
-owed ([Colab profiles](colab-profiles.md), section 5).
+GPU validation of masked editing ran twice that day on the same 18 candidates. On an L4 at NF4 the out-of-mask
+guarantee held on 18 of 18 and none was usable. On an RTX PRO 6000 Blackwell at bf16 the guarantee held on 18 of 18 and
+an independent review accepted 2 of 18 (a plate with two small figures removed; no character anchor). The pixel
+guarantee is validated on a GPU; the route's picture quality is not ([Colab profiles](colab-profiles.md), section 5).
 
 ## PROPOSED (not implemented)
 
@@ -229,8 +230,25 @@ quoted as a result.
 | `educational.learning_outcome` | A way to ask viewers what they understood (outside the toolkit), and the owner's decision that it is in scope. |
 | `audience_fit.satisfaction_forecast` | Published-performance history across at least the 10 videos `analytics` needs before it reads a difference as more than noise, and even then a comparison, not a forecast. |
 
-Also PROPOSED (not implemented): a command that reads this file and prints, for one title, which rows have evidence and
-which are unassessed. It would report coverage only, never a viewer score.
+## Coverage for one title
+
+`python3 -m eav.cli viewer-coverage --root <title root> [--category literary_film|fable|history_episode|short_reel]
+[--json]` reads `viewer-rubric.json` and the title's `record.json` and prints, for each row, one of:
+
+| Status | Meaning |
+|---|---|
+| evidence | The command or sitting that enforces the row left a record for this title (which, how many, the last day) |
+| no evidence | Every command of the row is one the report can see, and none left a record: the row is unassessed |
+| not tracked | The report has no probe for the row's command or sitting, so it cannot say. Never read it as missing |
+| proposed | The rubric says nothing enforces the row yet |
+| not applicable | The row is not for the category asked for |
+
+It reports coverage only. Evidence means a record exists, not that the check passed (seventeen failed `qc` runs are
+evidence), and no row is a viewer score. It writes nothing. The probes are in `eav/viewer_coverage.py`. Seven sittings have
+none yet (`owner_clearance`, `owner_upload`, `owner_watch`, `owner_script_approval`, `plan_review`, `anomaly_review`,
+`reel_review`) and twelve commands (`analytics`, `benchmark`, `claims`, `edgegate`, `facegate`, `heard`,
+`lookbook-check`, `packaging`, `retention`, `score`, `season`, `series-pack`): a row enforced only by those is
+`not tracked`.
 
 ## Changing this file
 

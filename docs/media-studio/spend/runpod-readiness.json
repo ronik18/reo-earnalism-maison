@@ -1,0 +1,15 @@
+{
+  "schema": "eav.provider-readiness/1",
+  "provider": "runpod",
+  "runtime": "cloud checkout",
+  "checks": [
+    {
+      "check": "balance_read",
+      "ok": true,
+      "http_status": 200,
+      "date": "2026-12-16T18:11:37Z",
+      "balance": "read; covers this job's worst-case reservation; below the managed-GPU cap of the pilot envelope; figure not recorded",
+      "evidence": "docs/media-studio/runpod/balance-read-20261216-1811.json"
+    }
+  ]
+}

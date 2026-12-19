@@ -1,0 +1,27 @@
+{
+ "body_bytes": 2334,
+ "body_sha256": "640942380659de84ac7426e1e6bc9857ad8494fc5d84af1605aa12248bdc2ad7",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r1-a17#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"0:00:19\",\n      \"observation\": \"Narrator says 'lecture notes by Deguen and Lasbleis' as 'lecture notes by Degren and Lasbleice'. The source text reads 'Deguen and Lasbleis'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"There is a mispronunciation of proper names 'Deguen' and 'Lasbleis'.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"no\",\n      \"note\": \"The names 'Deguen' and 'Lasbleis' were not pronounced clearly enough to match the script.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is free of synthetic artefacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is appropriate for a science documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are appropriately placed.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 424,
+  "promptTokenCount": 2681,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1379
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1302
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 3105
+ }
+}

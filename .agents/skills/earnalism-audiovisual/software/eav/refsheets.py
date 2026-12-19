@@ -106,8 +106,79 @@ def check_report(root, job: str) -> Path:
     return Path(root) / "review" / f"check-{job}.json"
 
 
-def _clean_check(root, job: str, fname: str, digest: str) -> Path:
-    """The check line report that calls this very candidate (file and sha256) clean; RefStop otherwise."""
+SIGNED_OFF_SEVERITIES = ("medium", "low")   # what the owner's sign-off may carry; anything else is never frozen
+NEVER_SIGNED_OFF = ("heal_ground", "fix_outside")   # checkline.FIX_DETECTORS: the mask and heal rules take no sign-off
+
+
+def _signed_off(root, job: str, fname: str, digest: str, rows: list) -> dict:
+    """What the owner's sign-off by name carries for a candidate the check line does not call clean (owner, 16 Dec 2026:
+    "No high defect, you sign off"). A reviewer must have looked at this very picture (review/still-review.json holds a
+    record of its sha256) and recorded no defect above medium; a picture nobody reviewed is never frozen. Returns
+    {"defects": the reviewer's medium and low defects, "machine": the check line's own rows that did not pass
+    (fail:<detector>, unreviewed:<detector>)}, listed at the freeze and kept in refs.json. RefStop on a high, critical
+    or unknown severity, on a mask or heal row (those take no sign-off), and when the check report and the review
+    record disagree."""
+    from . import stillreview
+    again = f"run the check line again (check-candidates --job {job})"
+    try:
+        rec = stillreview.load(root)["records"].get(digest)
+    except (OSError, ValueError) as e:
+        raise RefStop(f"{job}/{fname}: the still review cannot be read ({e}); a sign-off needs a reviewer's record") from None
+    if not isinstance(rec, dict):
+        raise RefStop(f"{job}/{fname} was not reviewed (no record of {digest[:12]} in review/still-review.json); a "
+                      "picture nobody looked at is never frozen, with or without a sign-off")
+    found = [d for d in (rec.get("defects") or []) if isinstance(d, dict)]
+    if len(found) != len(rec.get("defects") or []):
+        raise RefStop(f"{job}/{fname}: its review record holds a defect that is not an object; a sign-off needs a "
+                      "readable record")
+    worst = sorted({str(d.get("severity")) for d in found if d.get("severity") not in SIGNED_OFF_SEVERITIES})
+    if worst:
+        raise RefStop(f"{job}/{fname}: the reviewer recorded {', '.join(worst)} defect(s) ("
+                      + "; ".join(f"{d.get('severity')} {d.get('kind')}" for d in found
+                                  if d.get("severity") not in SIGNED_OFF_SEVERITIES)
+                      + "); the owner's sign-off covers medium and low defects only: fix the sheet or pick another")
+    machine = []
+    for r in sorted({str(r) for c in rows for r in (c.get("reasons") or [])}):
+        parts = r.split(":")
+        if parts[0] in ("fail", "unreviewed") and len(parts) == 2 and parts[1] not in NEVER_SIGNED_OFF + ("review",):
+            machine.append(r)
+        elif parts[0] == "review" and len(parts) >= 3 and parts[1] in SIGNED_OFF_SEVERITIES:
+            continue   # the reviewer's own defect: listed from the review record
+        elif len(parts) == 2 and parts[1] in NEVER_SIGNED_OFF:
+            raise RefStop(f"{job}/{fname}: {r} on the check line; the mask and heal rules take no sign-off")
+        else:
+            raise RefStop(f"{job}/{fname}: the check line report says {r}, which its review record does not bear out; "
+                          f"{again}")
+    if not found and not machine:
+        raise RefStop(f"{job}/{fname} is not clean on the check line and neither its report nor its review record "
+                      f"says why; {again}")
+    return {"defects": [{k: d[k] for k in ("severity", "kind", "detail") if d.get(k) is not None} for d in found],
+            "machine": machine, "reviewer": rec.get("reviewer"), "reviewed_at": rec.get("at")}
+
+
+def _not_reviewed_worse_since(root, job: str, fname: str, digest: str) -> None:
+    """The check report is a stored file: a defect a reviewer recorded on this very picture after it was written is not
+    in it. A candidate the report calls clean is frozen only while its review record, read now, holds no defect above
+    low (the check line's own rule); RefStop otherwise, and when the review cannot be read (final review, 16 Dec 2026)."""
+    from . import stillreview
+    try:
+        rec = stillreview.load(root)["records"].get(digest)
+    except (OSError, ValueError) as e:
+        raise RefStop(f"{job}/{fname}: the still review cannot be read ({e}); nothing is frozen on an unreadable "
+                      "review") from None
+    worse = [d for d in ((rec or {}).get("defects") or []) if not isinstance(d, dict) or d.get("severity") != "low"]
+    if worse:
+        raise RefStop(f"{job}/{fname}: a reviewer recorded "
+                      + ", ".join(f"{d.get('severity')} {d.get('kind')}" if isinstance(d, dict) else "an unreadable defect"
+                                  for d in worse)
+                      + f" on this picture after the check line report was written; run the check line again "
+                        f"(check-candidates --job {job})")
+
+
+def _clean_check(root, job: str, fname: str, digest: str, signoff: bool = False) -> tuple:
+    """(report, signed_off). The check line report that calls this very candidate (file and sha256) clean, with None;
+    or, with `signoff` (the owner named this sheet for sign-off), the report and what the sign-off carries
+    (`_signed_off`). RefStop otherwise."""
     p = check_report(root, job)
     how = f"run the check line on it first (check-candidates --job {job}) and freeze a clean candidate"
     if not p.is_file():
@@ -126,11 +197,15 @@ def _clean_check(root, job: str, fname: str, digest: str) -> Path:
     if not same:
         raise RefStop(f"{job}/{fname}: the check line report saw another picture (its sha256 differs from the "
                       f"record's {digest[:12]}); {how}")
-    if not any(c.get("clean") is True for c in same):
+    if any(c.get("clean") is True for c in same):
+        _not_reviewed_worse_since(root, job, fname, digest)
+        return p, None
+    if not signoff:
         why = ", ".join(str(r) for c in same for r in (c.get("reasons") or [])) or "not clean"
         raise RefStop(f"{job}/{fname} is not clean on the check line ({why}); a reference is frozen only from a "
-                      "clean candidate")
-    return p
+                      "clean candidate, or, when a reviewer looked and recorded no high or critical defect, with the "
+                      "owner's sign-off of this sheet by name (refpipe-freeze --signoff NAME)")
+    return p, _signed_off(root, job, fname, digest, same)
 
 
 def _mask_holds(root, record, job: str, fname: str, file: Path, digest: str):
@@ -164,6 +239,10 @@ def _mask_holds(root, record, job: str, fname: str, file: Path, digest: str):
                           "frozen only when its mask was checked: put the job's inputs.zip back (it is in the exchange) "
                           "and run the import check again") from None
         if row.get("mask_outside") is None:
+            if row.get("masked"):   # a masked edit whose comparison was never made is not "no mask"
+                raise RefStop(f"{job}/{fname}: review/import-check-{job}.json says this is a masked edit and holds no "
+                              "comparison outside the mask for it; put the job's inputs.zip back (it is in the "
+                              "exchange) and run the import check again")
             return None
         leak, source_sha, how = row["mask_outside"], row.get("source_sha256"), f"review/import-check-{job}.json"
     else:
@@ -194,18 +273,34 @@ def _mask_holds(root, record, job: str, fname: str, file: Path, digest: str):
             "check_version": importcheck.CHECK_VERSION, "how": how}
 
 
-def _full_precision(record, job: str, fname: str) -> None:
-    """Refuse a reference fix whose edit job ran the transformer quantized (its manifest's transformer_precision is
-    recorded and is not bf16). Measured 15 Dec 2026: a masked reference-fix batch run 4-bit on an L4 kept every pixel
-    outside its masks and came out grainy inside them on 12 of 12 candidates; a frozen reference is canon for every shot
-    made from it. A job whose manifest records no precision (made before the cell recorded it) is not judged here."""
+def precision_problem(record, job: str):
+    """Why an edit job's candidates are not frozen as references, or None when its manifest records a bf16 run of the
+    transformer (the model block's transformer_precision, which the importer copies onto every candidate). Measured
+    15 Dec 2026: a masked reference-fix batch run 4-bit on an L4 kept every pixel outside its masks and came out grainy
+    inside them on 18 of 18 candidates; a frozen reference is canon for every shot made from it. Fail closed (audit of
+    16 Dec 2026): a manifest that records no precision (a notebook from before the cell recorded it, or a job the
+    record holds no manifest for) cannot be shown to be a bf16 run and is judged like a quantized one. For edit jobs
+    only: a sheets candidate frozen directly and a touch-up have no transformer precision to record. The freeze
+    refuses on it (`_full_precision`); import and exchange-collect print it as a warning and import all the same."""
     model = next((a["meta"].get("model") for a in record.data["artifacts"]
                   if a["meta"].get("job_id") == job and isinstance(a["meta"].get("model"), dict)), None)
     precision = (model or {}).get("transformer_precision")
-    if precision is not None and precision != "bf16":
-        raise RefStop(f"{job}/{fname}: the edit job ran the model at {precision} on {(model or {}).get('gpu')}, not "
-                      "bf16; a reference is frozen only from a bf16 run (a quantized run came out grainy inside the "
-                      "mask): build the fix again with \"min_vram_gib\": 70 and run it on a GPU with at least 70 GiB")
+    again = "build the fix again with \"min_vram_gib\": 70 and run it on a GPU with at least 70 GiB"
+    if precision is None:
+        return ("the edit job's manifest records no transformer precision (it ran on a notebook from before the cell "
+                "recorded it, or the record holds no manifest of the run), so it cannot be shown to be a bf16 run; a "
+                f"reference is frozen only from a bf16 run: {again}")
+    if precision != "bf16":
+        return (f"the edit job ran the model at {precision} on {(model or {}).get('gpu')}, not bf16; a reference is "
+                f"frozen only from a bf16 run (a quantized run came out grainy inside the mask): {again}")
+    return None
+
+
+def _full_precision(record, job: str, fname: str) -> None:
+    """Refuse a reference fix unless its edit job's manifest records a bf16 run (`precision_problem`)."""
+    problem = precision_problem(record, job)
+    if problem:
+        raise RefStop(f"{job}/{fname}: {problem}")
 
 
 def _attestation(by, quote) -> tuple:
@@ -217,7 +312,7 @@ def _attestation(by, quote) -> tuple:
     return by.strip(), quote.strip()
 
 
-def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) -> Path:
+def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, signoff=()) -> Path:
     """Freeze the owner's picks: {name: {"job", "file"}} -> refs/refs.json {name: {job, file, sha256, by, quote,
     check}}.
 
@@ -227,11 +322,21 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
     edit of an anchor; owner 15 Dec 2026), unchanged since import, that the check line (Lane L2's
     review/check-<job>.json) found clean with the same sha256; a masked edit is also compared with its source once more
     (`_mask_holds`: exact outside the mask, or no freeze). A frozen name keeps its pick unless `replace` is True (or names it); freezing the same pick again
-    keeps the pick and records the new attestation. All or nothing: on any refusal refs.json is left as it was."""
+    keeps the pick and records the new attestation. All or nothing: on any refusal refs.json is left as it was.
+
+    `signoff` names the picks the owner signs off although the check line does not call them clean (owner, 16 Dec
+    2026): a reviewed candidate with no defect above medium (`_signed_off`). What the sign-off carries is kept in the
+    entry ("signed_off") and in the refs/frozen event. A name not in `signoff` still needs a clean candidate; the mask
+    and precision checks of an edit are the same with and without it."""
     root = Path(root)
     by, quote = _attestation(by, quote)
     if not isinstance(picks, dict) or not picks:
         raise RefStop("picks must be a non-empty {name: {job, file}}")
+    signoff = set(signoff or ())
+    if signoff - set(picks):
+        raise RefStop(f"--signoff names {', '.join(sorted(signoff - set(picks)))}, which the picks do not hold; a "
+                      "sign-off is of a pick, by its name")
+    carried = {}
     record = Record.load(root)
     jobs, _ = colab_jobs._imported_images(record)
     doc = load(root)
@@ -248,7 +353,9 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
                           f"{' or '.join(FIX_KINDS)} jobs of {colab_jobs.SHEETS_TARGET} (reference fixes) only")
         if colab_jobs.CANDIDATE_SUFFIX.sub("", Path(fname).stem) != name:
             raise RefStop(f"{name}: {fname} is another sheet's or plate's file")
-        report = _clean_check(root, job, fname, digest)
+        report, signed = _clean_check(root, job, fname, digest, signoff=name in signoff)
+        if signed is not None:
+            carried[name] = signed
         _full_precision(record, job, fname) if kind == "edit" else None
         held = _mask_holds(root, record, job, fname, file, digest) if kind == "edit" else None
         entry = {"job": job, "file": fname, "sha256": digest}
@@ -257,10 +364,12 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
             raise RefStop(f"{name} is frozen to {old['job']}/{old['file']} ({old['sha256'][:12]}); a new pick "
                           "replaces it only with replace (refpipe-freeze --replace NAME)")
         doc[sec][name] = {**entry, "by": by, "quote": quote, "check": report.relative_to(root).as_posix(),
-                          **({} if held is None else {"mask_check": held})}
+                          **({} if held is None else {"mask_check": held}),
+                          **({} if signed is None else {"signed_off": signed})}
     out = _write(root, doc)
     record.event("refs", "frozen", {"names": sorted(picks), "by": by, "quote": quote,
-                                    "sha256": hashlib.sha256(out.read_bytes()).hexdigest()})
+                                    "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
+                                    **({"signed_off": carried} if carried else {})})
     return out
 
 
@@ -461,6 +570,67 @@ def _text(shot: dict, field: str, key) -> str:
     return v.strip().rstrip(".")
 
 
+_LIGHT = {"day": ", by plain bright daylight"}
+MAX_TRAITS = 120
+
+
+def _bible(root) -> dict:
+    """<root>/specs/world-bible.json as a dict, or {} when it is missing or unreadable (the place name then falls back
+    to the plate's location; two placed sheets then refuse, since no character has shot_traits)."""
+    try:
+        doc = json.loads((Path(root) / BIBLE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return doc if isinstance(doc, dict) else {}
+
+
+def _place_name(bible: dict, loc: str) -> str:
+    """The place's own name for the opening of a composed shot: the words before the first colon of the bible's
+    places[<location with underscores>] ("Kailas babu's small rented front room"), else "the <location>"."""
+    places = bible.get("places") if isinstance(bible.get("places"), dict) else {}
+    desc = places.get(loc.replace("-", "_"))
+    head = desc.split(":", 1)[0].strip() if isinstance(desc, str) and ":" in desc else ""
+    return head if 0 < len(head) <= 80 else "the " + loc.replace("-", " ")
+
+
+def _traits(bible: dict, anchor: str, need: bool) -> tuple:
+    """(traits, noun) of one placed anchor from characters[<who>].shot_traits (one phrase of at most MAX_TRAITS
+    characters) and the optional shot_noun (default "person"). `need` makes a missing shot_traits a RefStop;
+    otherwise ("", "person")."""
+    who = _who(anchor)
+    chars = bible.get("characters")
+    cid = bible_id(who, chars)
+    entry = chars[cid] if cid is not None and isinstance(chars[cid], dict) else {}
+    traits = entry.get("shot_traits")
+    # Normalised before the required check: "." or " ... " is no trait, and must not pass as one.
+    traits = traits.strip(" \t\r\n.") if isinstance(traits, str) else ""
+    if not any(ch.isalnum() for ch in traits):
+        if need:
+            raise RefStop(f"two reference sheets are placed together, and {who} has no shot_traits in "
+                          f"{BIBLE.as_posix()} (characters.{cid or who}.shot_traits: one phrase of visible traits, "
+                          "e.g. \"white side hair, a full white moustache, a white kurta\"); naming a character "
+                          "by name alone drew the wrong person in 4 of 4 measured candidates")
+        return "", "person"
+    if len(traits) > MAX_TRAITS:
+        raise RefStop(f"characters.{cid}.shot_traits is {len(traits)} characters; at most {MAX_TRAITS}")
+    noun = entry.get("shot_noun")
+    return traits, (noun.strip() if isinstance(noun, str) and noun.strip() else "person")
+
+
+def _sheets_sentence(placed: list, bible: dict) -> str:
+    """The sentence naming the placed sheets, each character by visible traits ("Kailas, the old man of picture 2
+    with ..."): required when two sheets are placed, used when present with one."""
+    rows = [(n, _who(a), *_traits(bible, a, need=len(placed) > 1)) for n, a in enumerate(placed, start=2)]
+    if len(rows) == 1:
+        head = f"Picture 2 is {rows[0][1]}'s reference sheet"
+    else:
+        head = f"Pictures 2 and 3 are the reference sheets of {rows[0][1]} and {rows[1][1]}, in that order"
+    if not all(r[2] for r in rows):
+        return head + "."
+    who = "; ".join(f"{w[:1].upper() + w[1:]}, the {noun} of picture {n} with {t}" for n, w, t, noun in rows)
+    return f"{head}: {who}."
+
+
 def compose(root, shots: list, guards=None, candidates: int = DEFAULT_CANDIDATES) -> dict:
     """{"pass1": edit spec, "pass2": [pending items], "guards": manifest} for shot rows {key, subject, framing,
     location, tod, cast}.
@@ -480,6 +650,7 @@ def compose(root, shots: list, guards=None, candidates: int = DEFAULT_CANDIDATES
     if not isinstance(shots, list) or not shots:
         raise RefStop("compose needs a non-empty list of shots")
     record = Record.load(root)
+    bible = _bible(root)
     keys = [s.get("key") if isinstance(s, dict) else None for s in shots]
     if len(set(map(str, keys))) != len(keys):
         raise RefStop("a shot key appears twice; one item per shot")
@@ -511,11 +682,10 @@ def compose(root, shots: list, guards=None, candidates: int = DEFAULT_CANDIDATES
             text = (f"Reframe this empty location plate as the shot: {framing}. {subject}. Keep the place, its light "
                     "and time of day exactly as in the plate; add no people, animals or lettering.")
         else:
-            who = [_who(a) for a in placed]
-            sheets = ("picture 2 is " + who[0] + "'s reference sheet" if len(who) == 1 else
-                      f"pictures 2 and 3 are the reference sheets of {who[0]} and {who[1]}, in that order")
-            text = (f"Compose the shot in this location plate (picture 1): {subject}. Framing: {framing}. "
-                    f"{sheets[0].upper() + sheets[1:]}; keep each face, hair and costume exactly as on the sheet. "
+            sheets = _sheets_sentence(placed, bible)
+            text = (f"Picture 1 is {_place_name(bible, loc)}; this shot is inside it{_LIGHT.get(tod, '')}. "
+                    f"{subject[:1].upper() + subject[1:]}. Framing: {framing}. {sheets} "
+                    "Keep each face, hair and costume exactly as on the sheet. "
                     + (f"Leave room for {_who(anchors[2])}, who is added next. " if len(anchors) > 2 else "")
                     + HANDS)
         instruction, negative, manifest["pass1"][key] = _guarded(text, kinds, fetch, key)

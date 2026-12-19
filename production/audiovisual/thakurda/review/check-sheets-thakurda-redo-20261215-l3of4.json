@@ -1,0 +1,578 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "sheets-thakurda-redo-20261215-l3of4",
+ "candidates": [
+  {
+   "key": "plate-inner-room-night",
+   "file": "plate-inner-room-night--c1.png",
+   "sha256": "1cd318ba2b1e7dc19a0aa40247d405f0669ed1bf7686ab2390b643c28ba5fece",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.05% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-inner-room-night",
+   "file": "plate-inner-room-night--c2.png",
+   "sha256": "27d16de31d247fa1cf096838a38e88f3722fda3294efe6ae99cb9643df52c50e",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.95% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "fail:extra_figure",
+    "review:high:extra_figure",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-inner-room-night",
+   "file": "plate-inner-room-night--c3.png",
+   "sha256": "86f1c7adce6a476e6246a220a9be19cdd93cb05d7400790f56eb67fb8ab0e92d",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "fail",
+     "detail": "a location plate shows a person: the gate found 1 faces, 2 eyes"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.18% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "fail:faces",
+    "fail:extra_figure",
+    "review:high:extra_figure",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-kailas-roof-day",
+   "file": "plate-kailas-roof-day--c1.png",
+   "sha256": "0dfa6e5d57d48fed6e7acedfcaabf1391f1fc68927640e90a23981f5981a5142",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.10% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:extra_figure",
+    "review:high:object",
+    "review:high:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-kailas-roof-day",
+   "file": "plate-kailas-roof-day--c2.png",
+   "sha256": "ae992eb5b9229e8bf3b9ec1130d730eadc1ea284b899a28a34c0e7b615601b5e",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.15% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:object",
+    "review:high:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-kailas-roof-day",
+   "file": "plate-kailas-roof-day--c3.png",
+   "sha256": "5362a7c04bda04e3f9a8313b512083a732dfec1b7fbbdd63526f8406403c82a6",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.20% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:extra_figure",
+    "review:high:object",
+    "review:high:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-kailas-room-day",
+   "file": "plate-kailas-room-day--c1.png",
+   "sha256": "ef7fb3186bdadc8277de516447c94dbfd6fb392727c751d87c09cfda59bbf66d",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 11.47% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:object",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-kailas-room-day",
+   "file": "plate-kailas-room-day--c2.png",
+   "sha256": "1f7525fa28ca32c30038efc44385388f6e0d6c3567cc57893443eb8bd9b31fd1",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 15.12% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:text",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-kailas-room-day",
+   "file": "plate-kailas-room-day--c3.png",
+   "sha256": "67e7c22f9f5e2e2052668717a70971e4a56dfacfe57b2ded5b109b3e45c88740",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 12.19% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:text",
+    "review:high:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-lane-day",
+   "file": "plate-lane-day--c1.png",
+   "sha256": "016bbb85f9eb982367319ac7a09f9e80c1a6e866389c886e3a4f1780f9da5370",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "fail",
+     "detail": "a location plate shows a person: the gate found 1 hands"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 2 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.36% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "fail:faces",
+    "fail:extra_figure",
+    "review:high:extra_figure",
+    "review:high:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-lane-day",
+   "file": "plate-lane-day--c2.png",
+   "sha256": "f459a6aa340a74e3e4d617e6d40e50a8846edf16c78f1d05bf89aef77335be10",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "fail",
+     "detail": "OCR read 8 letter(s): 'Ya )) TU\\nNe \\\\ \\\\ i\\n\\na'"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.21% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "fail:lettering",
+    "review:high:object",
+    "review:medium:extra_figure",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  },
+  {
+   "key": "plate-lane-day",
+   "file": "plate-lane-day--c3.png",
+   "sha256": "112995123c1b2d61858d54a0f94abd182893be131696dfac9c9c3aa651d345f8",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "fail",
+     "detail": "OCR read 10 letter(s): 'INA Ant\\n\\n1 Vm Ah'"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.25% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "fail:lettering",
+    "review:medium:object",
+    "review:medium:object",
+    "review:medium:object"
+   ]
+  }
+ ]
+}

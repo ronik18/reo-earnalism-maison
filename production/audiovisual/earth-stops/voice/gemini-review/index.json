@@ -1,0 +1,617 @@
+{
+ "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd|aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "8eeac1ad3b7fd0f10006f7025ca971d849abb96f07ed85fd628350ba97af430f",
+  "review_id": "es-narr-r1-a02",
+  "round": "r1"
+ },
+ "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd|aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "1f98f6d7d2373182073b9d42b79b402a1317257195230b631ab98ff16d231db0",
+  "review_id": "es-narr-r2-a03",
+  "round": "r2"
+ },
+ "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd|aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "8eeac1ad3b7fd0f10006f7025ca971d849abb96f07ed85fd628350ba97af430f",
+  "review_id": "es-narr-r1-a02",
+  "round": "r1"
+ },
+ "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd|aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "215592bbd2a31257bf69c46d8ad2373b94b7848fd01c76e8bd02ce0576efed64",
+  "review_id": "es-narr-r9-a01",
+  "round": "r9"
+ },
+ "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd|aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "c7260ca0c23421f52c7dd868cf7642f4d7789f993bff97e0e96f107e58095eeb",
+  "review_id": "es-narr-r10-a12",
+  "round": "r10"
+ },
+ "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3|febc46d6d343e9f8d1038564d6d0bb9930c3e448e56e4ea5f8d2204c01e765a6|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "1de9fe7b6674995aaf57698dad2b3a7c8be45daf8d39d19e15b0b2247a4d1e07",
+  "review_id": "es-narr-r1-a21",
+  "round": "r1"
+ },
+ "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3|febc46d6d343e9f8d1038564d6d0bb9930c3e448e56e4ea5f8d2204c01e765a6|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "1de9fe7b6674995aaf57698dad2b3a7c8be45daf8d39d19e15b0b2247a4d1e07",
+  "review_id": "es-narr-r1-a21",
+  "round": "r1"
+ },
+ "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3|febc46d6d343e9f8d1038564d6d0bb9930c3e448e56e4ea5f8d2204c01e765a6|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "a8fc9b63e94f3fdf3bb84e0c1bf0e6c6192977e40e49049995307026d0595532",
+  "review_id": "es-narr-r9-a08",
+  "round": "r9"
+ },
+ "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3|febc46d6d343e9f8d1038564d6d0bb9930c3e448e56e4ea5f8d2204c01e765a6|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "c137b617e021e2a9e7fdac271ca5c90553d3c1367ec297f2c6b6a27c47e84e29",
+  "review_id": "es-narr-r10-a02",
+  "round": "r10"
+ },
+ "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a|ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "6055abad4d092abe03046176170f3278a0410332dee2de2118f455eac30c1503",
+  "review_id": "es-narr-r1-a09",
+  "round": "r1"
+ },
+ "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a|ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "0e5c17a6cb542325335cf968d1d5f41aa69c876c890ecb129905a9b8b6152db9",
+  "review_id": "es-narr-r2-a05",
+  "round": "r2"
+ },
+ "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a|ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "6055abad4d092abe03046176170f3278a0410332dee2de2118f455eac30c1503",
+  "review_id": "es-narr-r1-a09",
+  "round": "r1"
+ },
+ "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a|ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "da932ef02c3744d809dba799f61be9eff923a555c8d0e3344784a98487dedd11",
+  "review_id": "es-narr-r9-a06",
+  "round": "r9"
+ },
+ "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a|ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "992a55030bdc97da899b741a8a390a72f0643ff71c7e350e837bb66522bce4f6",
+  "review_id": "es-narr-r10-a01",
+  "round": "r10"
+ },
+ "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897|a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "aac7659fa81965dc10c93109a96443279d570189a613192be0741f21224ee6ca",
+  "review_id": "es-narr-r1-a13",
+  "round": "r1"
+ },
+ "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897|a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "be1700e57bf1e734fac2e1fe26a0da06339056deb88a38935434ab6e2721070a",
+  "review_id": "es-narr-r2-a06",
+  "round": "r2"
+ },
+ "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897|a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "aac7659fa81965dc10c93109a96443279d570189a613192be0741f21224ee6ca",
+  "review_id": "es-narr-r1-a13",
+  "round": "r1"
+ },
+ "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897|a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "b8afebb90f5ae58abd485ef9c687a3e737bb4625ec2def14a0eeb28a65f4806c",
+  "review_id": "es-narr-r9-a09",
+  "round": "r9"
+ },
+ "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897|a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "8c8d7a99783c54e66d66bf4c357d97ff555fc10ecd6c0d52ca780cfc6ff2ee37",
+  "review_id": "es-narr-r10-a09",
+  "round": "r10"
+ },
+ "4499735a589e452d987bc6b9f8c86d35d658fbbb31dd4db91f717fe220f70c1a|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "0127f579c6ab665d96269f028f29a953306b320665bdb1c492a22153f2d6a447",
+  "review_id": "es-narr-r8-a08",
+  "round": "r8"
+ },
+ "4540506a72b4cd11be5b2dde7ac067b9b5695f4c5540ad74e96eb65aa1805d45|a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "98fb4eedd6c89f96f542384fd33a8a74394ac436d7fd3d4c54bbae89cebd9f67",
+  "review_id": "es-narr-r1-a20",
+  "round": "r1"
+ },
+ "4540506a72b4cd11be5b2dde7ac067b9b5695f4c5540ad74e96eb65aa1805d45|a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "deb404adca623898a42b77e72b0a68c5409b58f481fe514129df09cb91e95873",
+  "review_id": "es-narr-r2-a09",
+  "round": "r2"
+ },
+ "4540506a72b4cd11be5b2dde7ac067b9b5695f4c5540ad74e96eb65aa1805d45|a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "98fb4eedd6c89f96f542384fd33a8a74394ac436d7fd3d4c54bbae89cebd9f67",
+  "review_id": "es-narr-r1-a20",
+  "round": "r1"
+ },
+ "4540506a72b4cd11be5b2dde7ac067b9b5695f4c5540ad74e96eb65aa1805d45|a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "d2fc005c852683cb3d2f0a54a85f039f09ca8fcb7388c795db028ec36b013321",
+  "review_id": "es-narr-r9-a07",
+  "round": "r9"
+ },
+ "4540506a72b4cd11be5b2dde7ac067b9b5695f4c5540ad74e96eb65aa1805d45|a229b22b1db1fb207caa26069a388e72a89ff49cadb708eaed00592d7512a112|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "620675ad7be2dcd0cc9981d943c42b44b35b6a166daee6f915531e9b5bbe03fe",
+  "review_id": "es-narr-r10-a08",
+  "round": "r10"
+ },
+ "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "4b5be1721843978eb613b888e66e9269206b81ed8989928a3ce08ac9e421e242",
+  "review_id": "es-narr-r1-a04",
+  "round": "r1"
+ },
+ "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "339e20d942561a29dc9ccbbcd8ea1cc8bf351ec478b297f4a5f9de93571163e2",
+  "review_id": "es-narr-r2-a13",
+  "round": "r2"
+ },
+ "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "4b5be1721843978eb613b888e66e9269206b81ed8989928a3ce08ac9e421e242",
+  "review_id": "es-narr-r1-a04",
+  "round": "r1"
+ },
+ "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.5-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "733124504121d017fd503c7dfd182d2a031fa08e096ad455b73dc7403bc67f37",
+  "review_id": "es-narr-r3-a10",
+  "round": "r3"
+ },
+ "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "b9cb42429c91df39cb1de8effc7e02ec04720a0c4c7df08310064a794d537e29",
+  "review_id": "es-narr-r4-a11",
+  "round": "r4"
+ },
+ "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "b2f402ded4c8237c278982f8e0b2f53e3ce0e3192687b23d81205cd7395378fa",
+  "review_id": "es-narr-r7-a03",
+  "round": "r7"
+ },
+ "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "478936bb1b276f64e7bd2206eb70abddf5ea8b51b712b529f3abe2814f0786d1",
+  "review_id": "es-narr-r8-a12",
+  "round": "r8"
+ },
+ "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-4-neon|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "a053f5f668cff8a393a0105d717203d0347700eb85ff3e568af940471ac0cd82",
+  "review_id": "es-narr-r6-a06",
+  "round": "r6"
+ },
+ "58afc0bab19acfca93bba5d70c8ec95ef3324b471ae313fe96ce36de12903fce|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "67de5c6c7c94fbbbc6aa90eb6cc10327df3df1d61c79abef6c044251fd604a34",
+  "review_id": "es-narr-r7-a10",
+  "round": "r7"
+ },
+ "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17|b7ac528785afd8fb0e2cc7a0c8bae144f0046f4f3c833752db14acb23e4862af|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "a64e2d3273efd2ba45cb7b46f47f79b73c7a3c030093c90de639f86fab9b118e",
+  "review_id": "es-narr-r1-a18",
+  "round": "r1"
+ },
+ "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17|b7ac528785afd8fb0e2cc7a0c8bae144f0046f4f3c833752db14acb23e4862af|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "a64e2d3273efd2ba45cb7b46f47f79b73c7a3c030093c90de639f86fab9b118e",
+  "review_id": "es-narr-r1-a18",
+  "round": "r1"
+ },
+ "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17|b7ac528785afd8fb0e2cc7a0c8bae144f0046f4f3c833752db14acb23e4862af|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "6d7bf0f9ab434213113161f93f56e3100e3486182efc558015df74030047f81e",
+  "review_id": "es-narr-r9-a13",
+  "round": "r9"
+ },
+ "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17|b7ac528785afd8fb0e2cc7a0c8bae144f0046f4f3c833752db14acb23e4862af|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "d68426805fc54dd3899186a75304f525ea7d9a74ba450f15749adc1b429bbb10",
+  "review_id": "es-narr-r10-a06",
+  "round": "r10"
+ },
+ "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "ede27dee9c458e14c093968e4aa4426fa78da276491a04c114819591ccd48eab",
+  "review_id": "es-narr-r1-a06",
+  "round": "r1"
+ },
+ "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "8847dff41c706b370b8c0f7783e2d1d0f97fe3758cb83c826ea896dba64a6d68",
+  "review_id": "es-narr-r2-a11",
+  "round": "r2"
+ },
+ "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "ede27dee9c458e14c093968e4aa4426fa78da276491a04c114819591ccd48eab",
+  "review_id": "es-narr-r1-a06",
+  "round": "r1"
+ },
+ "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.5-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "1839d739e40b73d2e0525da452d1de7519f5bedd89abc3a35a7e135a95aecc22",
+  "review_id": "es-narr-r3-a16",
+  "round": "r3"
+ },
+ "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "f73bd97d9c76b473fcd242e3290401b19e52c203cd5f0ac1e8eaefa5974adb4f",
+  "review_id": "es-narr-r4-a15",
+  "round": "r4"
+ },
+ "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "df0f745781ff4033dff94089faa9adb51a1a4b4a43e232115bbd5e70bc29097b",
+  "review_id": "es-narr-r7-a07",
+  "round": "r7"
+ },
+ "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "8b1d7d9fc95a4b463222d1a8b1048b62a9bb1b2a252fc3f8f444c33670a56cc5",
+  "review_id": "es-narr-r8-a01",
+  "round": "r8"
+ },
+ "72f83bcf2211a657d0df1bca0a62b3d78fa5476a6049298ae5b6165e104b2ec6|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-4-neon|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "ee4d9377674a9db5b734a1830ad5941d6c1bab86dd85192cba03a5405f06aa94",
+  "review_id": "es-narr-r6-a05",
+  "round": "r6"
+ },
+ "8947eb5b0ffe9fd416fc06293a0e2ec3844e49711ed05d43585865fbc84d468e|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "bbeeaa8a6a0bedf52496a7f1e7aa0146fff58ab1421dc7e0de23390de1850e29",
+  "review_id": "es-narr-r7-a12",
+  "round": "r7"
+ },
+ "8947eb5b0ffe9fd416fc06293a0e2ec3844e49711ed05d43585865fbc84d468e|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "bb62e4b8e7ed94d9f6c8696c5657b7a05197a361cd54996d4ad916902a0541a3",
+  "review_id": "es-narr-r8-a10",
+  "round": "r8"
+ },
+ "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58|cff008944ebd1b18fcafcc406ce498db01e2b4fcc1235bb05785f1fd97a303ba|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "565aba553d245edb4c3c80ce6cafcc20a76b617d91b2fda0d0aa299d105e4a20",
+  "review_id": "es-narr-r1-a08",
+  "round": "r1"
+ },
+ "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58|cff008944ebd1b18fcafcc406ce498db01e2b4fcc1235bb05785f1fd97a303ba|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "ebdb51c383c5672223f85be50c162bd94535aef4a2b240782d6cf9e6bb8f1085",
+  "review_id": "es-narr-r2-a07",
+  "round": "r2"
+ },
+ "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58|cff008944ebd1b18fcafcc406ce498db01e2b4fcc1235bb05785f1fd97a303ba|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "565aba553d245edb4c3c80ce6cafcc20a76b617d91b2fda0d0aa299d105e4a20",
+  "review_id": "es-narr-r1-a08",
+  "round": "r1"
+ },
+ "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58|cff008944ebd1b18fcafcc406ce498db01e2b4fcc1235bb05785f1fd97a303ba|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "fb7a5006155bb4237816262314400b488765a7f17bf317a6a4dd5b57f6a618d1",
+  "review_id": "es-narr-r9-a05",
+  "round": "r9"
+ },
+ "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58|cff008944ebd1b18fcafcc406ce498db01e2b4fcc1235bb05785f1fd97a303ba|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "7986c87b4d568c20ce9e841f1c6a3be19c3ea42fd7627f8ec090370600528134",
+  "review_id": "es-narr-r10-a10",
+  "round": "r10"
+ },
+ "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "9e88cc19b804dcff03add315f556e3c289567c9b82b962f0648af20a34db7d3c",
+  "review_id": "es-narr-r1-a16",
+  "round": "r1"
+ },
+ "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "34c37672f38ab7c2a28fa681ca501b7039b7e948a6e44445741e230c7499be7c",
+  "review_id": "es-narr-r2-a04",
+  "round": "r2"
+ },
+ "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "9e88cc19b804dcff03add315f556e3c289567c9b82b962f0648af20a34db7d3c",
+  "review_id": "es-narr-r1-a16",
+  "round": "r1"
+ },
+ "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.5-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "412c0b5c626adf017f69f1c1311ea9d33f99587a34d8121666e7e1d53ad8e06c",
+  "review_id": "es-narr-r3-a02",
+  "round": "r3"
+ },
+ "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "561a92f70417c578adf12566e17c9aec16610fbc9a2cbecfb77be9e73c4ae134",
+  "review_id": "es-narr-r7-a09",
+  "round": "r7"
+ },
+ "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "b7abde2461bbf8ce35156b1848efa29968e9fe89ef110fd9806d68659a303d9f",
+  "review_id": "es-narr-r8-a09",
+  "round": "r8"
+ },
+ "a3d0f7481b58fac432628abc9abce5eb4c75a4ecb2b6202bb4fc1b1a33b51c80|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-4-neon|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "7856f6d18a2d180da62d8274c210aceb0837c1c3a029442cfb9b95a147a7cdf5",
+  "review_id": "es-narr-r6-a08",
+  "round": "r6"
+ },
+ "b6d48995792774201bb62d7cf27278becd2b4fc3ad95f68faf20becd641dca34|cff008944ebd1b18fcafcc406ce498db01e2b4fcc1235bb05785f1fd97a303ba|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "71f035c4c896fd430e99d95598356088d45685baffb6e8a22a9a89580e729592",
+  "review_id": "es-narr-r1-a15",
+  "round": "r1"
+ },
+ "b6d48995792774201bb62d7cf27278becd2b4fc3ad95f68faf20becd641dca34|cff008944ebd1b18fcafcc406ce498db01e2b4fcc1235bb05785f1fd97a303ba|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "1c74ad9a60d42518956666b60041735ffd95641de7cf86a2d68043d8c6cecf9d",
+  "review_id": "es-narr-r2-a14",
+  "round": "r2"
+ },
+ "b6d48995792774201bb62d7cf27278becd2b4fc3ad95f68faf20becd641dca34|cff008944ebd1b18fcafcc406ce498db01e2b4fcc1235bb05785f1fd97a303ba|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "71f035c4c896fd430e99d95598356088d45685baffb6e8a22a9a89580e729592",
+  "review_id": "es-narr-r1-a15",
+  "round": "r1"
+ },
+ "b6d48995792774201bb62d7cf27278becd2b4fc3ad95f68faf20becd641dca34|cff008944ebd1b18fcafcc406ce498db01e2b4fcc1235bb05785f1fd97a303ba|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "716328a147418000ad97a0dd05dfd6a81216fd458e9e32ee8e4ab50ba3ba2d3c",
+  "review_id": "es-narr-r9-a03",
+  "round": "r9"
+ },
+ "b6d48995792774201bb62d7cf27278becd2b4fc3ad95f68faf20becd641dca34|cff008944ebd1b18fcafcc406ce498db01e2b4fcc1235bb05785f1fd97a303ba|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "f181490469c57b616e6bcd3a7fc574946b67b38dd3a412dd16a12ad76ec350df",
+  "review_id": "es-narr-r10-a04",
+  "round": "r10"
+ },
+ "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "3a33f78a342af3be40250c67ed8281224b1e9394e3221c221083198ab166a104",
+  "review_id": "es-narr-r1-a19",
+  "round": "r1"
+ },
+ "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "f93a0e1fdb4c4266adbca2695e264df66bbcefdbf9939be72e397b081fac9ad3",
+  "review_id": "es-narr-r2-a12",
+  "round": "r2"
+ },
+ "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "3a33f78a342af3be40250c67ed8281224b1e9394e3221c221083198ab166a104",
+  "review_id": "es-narr-r1-a19",
+  "round": "r1"
+ },
+ "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "1344db38a6edb9a1e65234d87c7040adea81cbea944f5b90441e6c75bedba01c",
+  "review_id": "es-narr-r7-a06",
+  "round": "r7"
+ },
+ "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "7a1fe58cc417895f9abe9b828400bfedee60841635dc91b504e91fe71266e73a",
+  "review_id": "es-narr-r8-a04",
+  "round": "r8"
+ },
+ "c35f05bd97e1689efc3c109677cab8cb736f950fae23e5c65d841d0cdcb8d0f1|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "aa0193d983b3a55c4cd9d25b0446f2d1928f4490dbfb4832cb4d2f12d7bbaf03",
+  "review_id": "es-narr-r7-a08",
+  "round": "r7"
+ },
+ "c35f05bd97e1689efc3c109677cab8cb736f950fae23e5c65d841d0cdcb8d0f1|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "98d7f8b357f7d4b756e0c730a2a9026b13c696384f5a68554f0e5824fb228d5c",
+  "review_id": "es-narr-r8-a07",
+  "round": "r8"
+ },
+ "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77|7c5eb23c36e823c7adb1a127518a4d35befa1c99c347cef4e019ea3cc683d9b4|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "33eb183874364a43353bcba6f1bceef847b3f92f1d8f268e62319c2d23d70a95",
+  "review_id": "es-narr-r1-a01",
+  "round": "r1"
+ },
+ "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77|7c5eb23c36e823c7adb1a127518a4d35befa1c99c347cef4e019ea3cc683d9b4|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "33eb183874364a43353bcba6f1bceef847b3f92f1d8f268e62319c2d23d70a95",
+  "review_id": "es-narr-r1-a01",
+  "round": "r1"
+ },
+ "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77|7c5eb23c36e823c7adb1a127518a4d35befa1c99c347cef4e019ea3cc683d9b4|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "bec0f8f24b182017055e6b904d2c570e441ca04a06abaef7ce9793304eccba2a",
+  "review_id": "es-narr-r9-a11",
+  "round": "r9"
+ },
+ "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77|7c5eb23c36e823c7adb1a127518a4d35befa1c99c347cef4e019ea3cc683d9b4|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "3be5e836dd5f099b1590396b42064214ecae0836aa30e7962e70fe91be75cba3",
+  "review_id": "es-narr-r10-a11",
+  "round": "r10"
+ },
+ "c65f0ee3c21415f98c3ce7e9de31ea969e0f6862b4acfc1d8c07f1d3ca529ff7|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "ae55713836c8a14338306f14566897358bb62d61f35f6fcc8022a086f3551732",
+  "review_id": "es-narr-r7-a02",
+  "round": "r7"
+ },
+ "c65f0ee3c21415f98c3ce7e9de31ea969e0f6862b4acfc1d8c07f1d3ca529ff7|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "61d86d94c7e65ea0962c62f937c2f2c391b318eb7346d115410762ff2af70619",
+  "review_id": "es-narr-r8-a03",
+  "round": "r8"
+ },
+ "c7e0d18876af2425f4e26b84118120722ff965c1449c7b9445823e2802914114|fd03eedf32a83564812c8d00de9f37df38facd495a50acf559a6b12a51f26884|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "4634d55dfe7cf617923fe54ea0ef3bef53f0ceff7a2422392d0450fe22ed1529",
+  "review_id": "es-narr-r1-a17",
+  "round": "r1"
+ },
+ "c7e0d18876af2425f4e26b84118120722ff965c1449c7b9445823e2802914114|fd03eedf32a83564812c8d00de9f37df38facd495a50acf559a6b12a51f26884|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "4634d55dfe7cf617923fe54ea0ef3bef53f0ceff7a2422392d0450fe22ed1529",
+  "review_id": "es-narr-r1-a17",
+  "round": "r1"
+ },
+ "c7e0d18876af2425f4e26b84118120722ff965c1449c7b9445823e2802914114|fd03eedf32a83564812c8d00de9f37df38facd495a50acf559a6b12a51f26884|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "41fa9d9400ad5f7827686fa6401c40a5e34e5591845e9e5d4e672af8509097ae",
+  "review_id": "es-narr-r9-a04",
+  "round": "r9"
+ },
+ "c7e0d18876af2425f4e26b84118120722ff965c1449c7b9445823e2802914114|fd03eedf32a83564812c8d00de9f37df38facd495a50acf559a6b12a51f26884|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "16de5ff1e97ce23be73ab1d4453144c469fe74e53f72cc5f8255dc19e0ba13b8",
+  "review_id": "es-narr-r10-a05",
+  "round": "r10"
+ },
+ "c9a580446161fdeb401c771c32a16f0628cd32b675538481bac3047ce98c23a6|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "caf832ac33f047fa83ba6b6f884fb207d0e4b591be05101d8e13b4267409cc8d",
+  "review_id": "es-narr-r7-a11",
+  "round": "r7"
+ },
+ "c9a580446161fdeb401c771c32a16f0628cd32b675538481bac3047ce98c23a6|c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "29f501738f3608fa9241218b14be80f24676604e499590daa5d5f0d6c01c6336",
+  "review_id": "es-narr-r8-a06",
+  "round": "r8"
+ },
+ "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0|e3214cbb24e0121f126dfb3cac7ecec13898287d1bb5ce10821414733c215d8b|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "e3eefe5d1e7f4d29e5e7f948da65a06fcafe956a01151b6e9b79822662879a28",
+  "review_id": "es-narr-r1-a03",
+  "round": "r1"
+ },
+ "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0|e3214cbb24e0121f126dfb3cac7ecec13898287d1bb5ce10821414733c215d8b|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "e3eefe5d1e7f4d29e5e7f948da65a06fcafe956a01151b6e9b79822662879a28",
+  "review_id": "es-narr-r1-a03",
+  "round": "r1"
+ },
+ "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0|e3214cbb24e0121f126dfb3cac7ecec13898287d1bb5ce10821414733c215d8b|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "aac74c41d9dcb147e4e43e9c12b98540074c3b905216bff1bdce17954454eea8",
+  "review_id": "es-narr-r9-a02",
+  "round": "r9"
+ },
+ "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0|e3214cbb24e0121f126dfb3cac7ecec13898287d1bb5ce10821414733c215d8b|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "ad35228236ad3ffe4d8e2e57889433285ab02be837120fbdedaec196a16c80a5",
+  "review_id": "es-narr-r10-a13",
+  "round": "r10"
+ },
+ "dac18f3a120a7a20f512af8e267324b0c2f14f263e74303dfea2bcf5f78098e9|ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "f08710c0fabedfa2d53c1eccccc6c415e4f5c6fb713a32db9e993b025f44ed2e",
+  "review_id": "es-narr-r1-a07",
+  "round": "r1"
+ },
+ "dac18f3a120a7a20f512af8e267324b0c2f14f263e74303dfea2bcf5f78098e9|ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "eb8391bff26e788afe35254f013cefa8731ea7a79715f890386a8f384c345fff",
+  "review_id": "es-narr-r2-a10",
+  "round": "r2"
+ },
+ "dac18f3a120a7a20f512af8e267324b0c2f14f263e74303dfea2bcf5f78098e9|ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "f08710c0fabedfa2d53c1eccccc6c415e4f5c6fb713a32db9e993b025f44ed2e",
+  "review_id": "es-narr-r1-a07",
+  "round": "r1"
+ },
+ "dac18f3a120a7a20f512af8e267324b0c2f14f263e74303dfea2bcf5f78098e9|ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "2e9d1227699b59af760347e5650dab9e61593137eb70119eaad0feee6827acc5",
+  "review_id": "es-narr-r9-a10",
+  "round": "r9"
+ },
+ "dac18f3a120a7a20f512af8e267324b0c2f14f263e74303dfea2bcf5f78098e9|ebe2762ac28e531cdb3870138aac91b39362aeac1c29b42feadd2c7f9a8b52e4|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "d3e2718e338ae01ecec06c46dd21414647e915e119d7b379ded8cff2d50613fa",
+  "review_id": "es-narr-r10-a07",
+  "round": "r10"
+ },
+ "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "1786a16bf17cb50227f778c2aeac595891f66ce855c9ae55509939665610d82d",
+  "review_id": "es-narr-r1-a11",
+  "round": "r1"
+ },
+ "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "03bf55141f132b86964f564dc2a639ecec072203754d9be0d615272fc11b0538",
+  "review_id": "es-narr-r2-a08",
+  "round": "r2"
+ },
+ "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "1786a16bf17cb50227f778c2aeac595891f66ce855c9ae55509939665610d82d",
+  "review_id": "es-narr-r1-a11",
+  "round": "r1"
+ },
+ "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.5-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "cc8e929fba6ac5f648ca25298b89b6c90747531a07f7efd36fff723f3f4e83c5",
+  "review_id": "es-narr-r3-a08",
+  "round": "r3"
+ },
+ "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "2c700803486534e7a6bcad36cc91ce7c7da26e09914c6e3dfb08fe033d9e2472",
+  "review_id": "es-narr-r4-a05",
+  "round": "r4"
+ },
+ "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "bdca52b189f91b11249824bf4fa558fad72076ada948a2236d33bf9f502b1d75",
+  "review_id": "es-narr-r7-a04",
+  "round": "r7"
+ },
+ "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "4d51c0b2f5553d211995284c467802dbd719a7e8ecaa4e109c8180402aa60593",
+  "review_id": "es-narr-r8-a11",
+  "round": "r8"
+ },
+ "ebf1e4782c21276a665c180bc6629626b501aafcab73906f19840f23aca20fb4|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-4-neon|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "2eaabcf3736e1efb5d832b77d32f429ef0be642cf28abf591a8ed488ea75b918",
+  "review_id": "es-narr-r6-a11",
+  "round": "r6"
+ },
+ "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "40945129a618386419210acbc6144ca3592fa227312455d4007a79dbc8190e8a",
+  "review_id": "es-narr-r1-a10",
+  "round": "r1"
+ },
+ "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "dfbe0dfd899b92772a81126ec88bc73b2a4cf8252415a0f9adfe2965b7bd3d00",
+  "review_id": "es-narr-r2-a01",
+  "round": "r2"
+ },
+ "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "40945129a618386419210acbc6144ca3592fa227312455d4007a79dbc8190e8a",
+  "review_id": "es-narr-r1-a10",
+  "round": "r1"
+ },
+ "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "4103e492462b994d37781bc95be6ac06685aa26c5d63db8dc700729c12e01aad",
+  "review_id": "es-narr-r7-a05",
+  "round": "r7"
+ },
+ "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "ddefbd86f3a9825b5fa6ce64ce6e3ba2c9b57a53e0824f68b9c7b2d7eab3ae48",
+  "review_id": "es-narr-r8-a02",
+  "round": "r8"
+ },
+ "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "4da3244363726dabc9ddc7427201d594d8fa2e4c726de5ec91503cccc841d709",
+  "review_id": "es-narr-r1-a05",
+  "round": "r1"
+ },
+ "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "cb17889d1a7015ce3e823e3960f08e37ce2e3dbc81d1eefdf4cc31e0d0f81831",
+  "review_id": "es-narr-r2-a15",
+  "round": "r2"
+ },
+ "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "4da3244363726dabc9ddc7427201d594d8fa2e4c726de5ec91503cccc841d709",
+  "review_id": "es-narr-r1-a05",
+  "round": "r1"
+ },
+ "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "fc30b60915756a79901eb058b59a7c2b306d17f36bc5c411558f4b982ec120b5",
+  "review_id": "es-narr-r7-a01",
+  "round": "r7"
+ },
+ "f39dcdda680fd45d99b38f395df0c7bd3f15b363196255c00cae89b33f5faf24|35a16205549a3c4c95493a13aaa51abf0c810287ba4f2453c68a17b59168ddee|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "388210870dba8ed994287653a1e54102d1d47a571432f49ee7b91c49e8c2c006",
+  "review_id": "es-narr-r8-a05",
+  "round": "r8"
+ },
+ "f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb|aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "ef18dde2076075080e3a790710b48d7837f4ae3f5f1889040472e49d0df0cd6c",
+  "review_id": "es-narr-r1-a14",
+  "round": "r1"
+ },
+ "f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb|aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "4b2a61a697c57c0eedffca6f3987025629f319421d3658f9005d6f004b88cbb5",
+  "review_id": "es-narr-r2-a16",
+  "round": "r2"
+ },
+ "f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb|aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "ef18dde2076075080e3a790710b48d7837f4ae3f5f1889040472e49d0df0cd6c",
+  "review_id": "es-narr-r1-a14",
+  "round": "r1"
+ },
+ "f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb|aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85|gemini-3.8-flash|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "d7a1093e6a03b93418541c82d7159d8534c8130bbde6d29cbb865d9ac5489c63",
+  "review_id": "es-narr-r9-a12",
+  "round": "r9"
+ },
+ "f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb|aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "19263579ba8c30482d6edebe720533186bacc954d89014fc3886564c25490276",
+  "review_id": "es-narr-r10-a03",
+  "round": "r10"
+ },
+ "ffce4060d9c8b32437896aead904c7e4425f78d2dd87208034c5a871bd4e9596|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.1-flash-lite|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "0e47d1cae2f8b2bac77967c5399969aa1a17daf2015a033aa07c5d164c631b55",
+  "review_id": "es-narr-r1-a12",
+  "round": "r1"
+ },
+ "ffce4060d9c8b32437896aead904c7e4425f78d2dd87208034c5a871bd4e9596|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.1-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "30a4c2f7d1a2bbc805656aa8cecedc5113ff4565a1e24084c4a312e931ede5a0",
+  "review_id": "es-narr-r2-a02",
+  "round": "r2"
+ },
+ "ffce4060d9c8b32437896aead904c7e4425f78d2dd87208034c5a871bd4e9596|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.1-flash-lite|thinking=minimal|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "0e47d1cae2f8b2bac77967c5399969aa1a17daf2015a033aa07c5d164c631b55",
+  "review_id": "es-narr-r1-a12",
+  "round": "r1"
+ },
+ "ffce4060d9c8b32437896aead904c7e4425f78d2dd87208034c5a871bd4e9596|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.5-flash-lite|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "1dd261fdd30a1512c7d5f212c111dcdd5fbaf6fc5bb80288eafc97a1ba9b2f29",
+  "review_id": "es-narr-r3-a03",
+  "round": "r3"
+ },
+ "ffce4060d9c8b32437896aead904c7e4425f78d2dd87208034c5a871bd4e9596|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-3.8-flash|thinking=high|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "5adc93dae3d81cb3486a020aaffdf98f6ed160f8de61bac03b0fd32605538c47",
+  "review_id": "es-narr-r4-a12",
+  "round": "r4"
+ },
+ "ffce4060d9c8b32437896aead904c7e4425f78d2dd87208034c5a871bd4e9596|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-4-hydrogen|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "745c6a68b4fee3662bd21ab0345f01d36d13fe0e70900bd1d69b689f7e62f1c1",
+  "review_id": "es-narr-r5-a02",
+  "round": "r5"
+ },
+ "ffce4060d9c8b32437896aead904c7e4425f78d2dd87208034c5a871bd4e9596|9056f29ab267b30b4ddee482b2b463f99c273a12115493ab5489590e039ad9d0|gemini-4-neon|thinking=medium|narration-listen/1|4e752e72d72ec5f1": {
+  "result_sha256": "da0598dc414f2254dd6013a8f71e6f9f0f0ec53e770fae2c5901009e7b5bf2c1",
+  "review_id": "es-narr-r6-a09",
+  "round": "r6"
+ }
+}

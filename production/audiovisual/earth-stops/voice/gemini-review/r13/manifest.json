@@ -1,0 +1,53 @@
+{
+ "schema": "earth-stops.narration-listening-manifest/1",
+ "round": "r13",
+ "rubric_version": "narration-prosody/1",
+ "thinking_level": "medium",
+ "note": "a focused probe: can either panel model hear a reading on one note when asked about the delivery alone? Control: the pitch-flattened copy of p07-t02 from round r7; the untouched take is the comparison",
+ "checks": {
+  "e1": "Listen only to the melody of the voice, not to the words. Does the pitch rise and fall the way a person's voice does when telling a story (higher on stressed words, falling at the ends of statements)? Answer no if the voice stays on one note, or nearly one note, throughout.",
+  "e2": "Does the delivery sound like an engaged human narrator who understands the text, rather than bored, mechanical or droning, or exaggerated and theatrical? In a finding for this check, describe the delivery in a few words."
+ },
+ "items": [
+  {
+   "review_id": "es-narr-r13-e01",
+   "role": "control_mono",
+   "model": "gemini-3.8-flash",
+   "take": "p07-t02",
+   "expect": {
+    "e1": "no",
+    "e2": "no"
+   }
+  },
+  {
+   "review_id": "es-narr-r13-e02",
+   "role": "control_mono",
+   "model": "gemini-4-hydrogen",
+   "take": "p07-t02",
+   "expect": {
+    "e1": "no",
+    "e2": "no"
+   }
+  },
+  {
+   "review_id": "es-narr-r13-e03",
+   "role": "take",
+   "model": "gemini-3.8-flash",
+   "take": "p07-t02",
+   "expect": {
+    "e1": "yes",
+    "e2": "yes"
+   }
+  },
+  {
+   "review_id": "es-narr-r13-e04",
+   "role": "take",
+   "model": "gemini-4-hydrogen",
+   "take": "p07-t02",
+   "expect": {
+    "e1": "yes",
+    "e2": "yes"
+   }
+  }
+ ]
+}

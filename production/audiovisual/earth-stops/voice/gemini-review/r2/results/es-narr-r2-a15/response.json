@@ -1,0 +1,28 @@
+{
+ "body_bytes": 9168,
+ "body_sha256": "cd9cd7ca87c7804ed718043fa3854d3fd5219efe18da3a0f7c290af63bda3c7e",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r2-a15#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\"findings\":[],\"answers\":[{\"id\":\"w1\",\"answer\":\"yes\",\"note\":\"The narrator says exactly the words in the provided script.\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"All words are pronounced correctly and clearly.\"},{\"id\":\"w3\",\"answer\":\"yes\",\"note\":\"The voice sounds natural with no synthetic artifacts.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"The pace is comfortable.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"The pauses are natural.\"},{\"id\":\"w6\",\"answer\":\"yes\",\"note\":\"The delivery is engaging and appropriate.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"The recording is clean.\"},{\"id\":\"w8\",\"answer\":\"yes\",\"note\":\"The recording is complete.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 165,
+  "promptTokenCount": 1831,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1267
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 564
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1488,
+  "totalTokenCount": 3484
+ }
+}

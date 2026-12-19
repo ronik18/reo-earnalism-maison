@@ -1,0 +1,158 @@
+{
+  "schema": "eav.import-check/1",
+  "check_version": 2,
+  "job": "edit-thakurda-v2-f01s008-20261216b-l1of2",
+  "ref_min": 0.4,
+  "candidates": [
+    {
+      "key": "f01s008-1--c1",
+      "file": "f01s008-1--c1.png",
+      "sha256": "88e168cda67066ad8239b47fed3a1113efd86ec09c4f1f85f939483f59c17cdb",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": -0.216,
+        "ref_corr": 0.1677,
+        "ref": "refs/sheets-thakurda-20261214-l1of5--anchor-kailas-everyday--c2.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-1--c2",
+      "file": "f01s008-1--c2.png",
+      "sha256": "25ba7a6f36f5c22e7c7658c8ceef2a1fc07323993a1a76311caf8715bc314a9a",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.1349,
+        "ref_corr": -0.3948,
+        "ref": "refs/sheets-thakurda-20261214-l1of5--anchor-kailas-everyday--c2.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-2--c1",
+      "file": "f01s008-2--c1.png",
+      "sha256": "dd3e72cf2c248b0a2ef62aa97e9dcb5e71815f089195f196215cbd67aed0ca74",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.4104,
+        "ref_corr": null,
+        "ref": null
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-2--c2",
+      "file": "f01s008-2--c2.png",
+      "sha256": "60d8d8df758e87e24070b6e45af3b5bc870a6e410d7844db675d2ea181e48fb1",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.7624,
+        "ref_corr": null,
+        "ref": null
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-3--c1",
+      "file": "f01s008-3--c1.png",
+      "sha256": "83c33741c17b726e6aceb2ebe1a6f6d04c3c7bcc6f0e533fe5851e081843f674",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": -0.0796,
+        "ref_corr": -0.0767,
+        "ref": "refs/sheets-thakurda-redo-20261215-l1of4--anchor-neighbours-default--c1.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-3--c2",
+      "file": "f01s008-3--c2.png",
+      "sha256": "b912b4e24f55cc2b12d2f411471b6269386930d426163cdf8b79e4e200647c6c",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": -0.1912,
+        "ref_corr": -0.2347,
+        "ref": "refs/sheets-thakurda-redo-20261215-l1of4--anchor-neighbours-default--c1.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-4--c1",
+      "file": "f01s008-4--c1.png",
+      "sha256": "e8f3d7bb26a943fc28a6c43c3040a55c7c4d51a1d8e11db4e46294d80ae8ac6d",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": -0.1356,
+        "ref_corr": -0.1819,
+        "ref": "refs/sheets-thakurda-20261214-l1of5--anchor-kailas-everyday--c2.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-4--c2",
+      "file": "f01s008-4--c2.png",
+      "sha256": "c9c0069de8cc8a103655012e9c6f5edb39cd11529ae86efff06b65c305cf81fe",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": -0.3609,
+        "ref_corr": 0.2116,
+        "ref": "refs/sheets-thakurda-20261214-l1of5--anchor-kailas-everyday--c2.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-5--c1",
+      "file": "f01s008-5--c1.png",
+      "sha256": "886924c4f699e0e93b816846d04aa24b17e1f0963258b81a7567b21767c6512c",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.1057,
+        "ref_corr": 0.0661,
+        "ref": "refs/sheets-thakurda-redo-20261215-l1of4--anchor-neighbours-default--c1.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-5--c2",
+      "file": "f01s008-5--c2.png",
+      "sha256": "c82208f329f6baadc417ac2a89a70283052f027333dd892478a833b675a7ae22",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.2031,
+        "ref_corr": 0.2296,
+        "ref": "refs/sheets-thakurda-redo-20261215-l1of4--anchor-neighbours-default--c1.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    }
+  ]
+}

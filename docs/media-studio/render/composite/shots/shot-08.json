@@ -1,0 +1,269 @@
+{
+ "shot": 8,
+ "kind": "pkgc",
+ "template": "T1 Plate + T2 Overlay + T5 Cross-section",
+ "case_tag": "Case 1: the ground stops",
+ "plan_row": "08: latitude lines on the cloud-free globe at 0, 45 degrees and the pole; east arrows whose lengths follow the cosine; a side inset in the right margin with the cosine curve (y from zero, km/h), markers '1,674 km/h' at the equator, '1,184 km/h' at 45 degrees, 0 at the pole, label 'cosine of latitude'; the plate drifts from south to north along the 20 E meridian; the curve draws left to right (direction-manifest-v4.md row 08, contract v4 es03).",
+ "cues": [
+  {
+   "t": 0.4,
+   "anchor": "speed",
+   "action": "eq",
+   "text": "1,674 km/h"
+  },
+  {
+   "t": 0.8,
+   "anchor": "shrinks",
+   "action": "curve"
+  },
+  {
+   "t": 2.0,
+   "anchor": "cosine",
+   "action": "cos",
+   "text": "cosine of latitude"
+  },
+  {
+   "t": 4.0,
+   "anchor": "1,184",
+   "action": "mid",
+   "text": "1,184 km/h"
+  },
+  {
+   "t": 6.0,
+   "anchor": "forty-five",
+   "action": "hi"
+  },
+  {
+   "t": 7.2,
+   "anchor": "nothing",
+   "action": "pole",
+   "text": "0"
+  }
+ ],
+ "duration": 9.75,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-3",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-03.png",
+  "sha256": "aac54e244e4b22d3dd20f2470cdab42e90d2e8c1c32e646cb5c53bf7e8b2fdb2",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-03_0001.png",
+  "sha1080_sha256": "2489d101254c0f7c76064050078c34606af5bebef02caa1f7b5b05d8184f46a0",
+  "max_zoom": 1.1,
+  "geo": "pl-03.json",
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.0,
+     "centre": [
+      0.65625,
+      0.5302
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.0,
+     "centre": [
+      0.65625,
+      0.5052
+     ]
+    }
+   ]
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1820,
+   788
+  ],
+  "align": "right",
+  "lead_k": 1.15,
+  "lines": [
+   "rendered from satellite",
+   "data, not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "lat",
+   "type": "latlines",
+   "lats": [
+    0,
+    45
+   ],
+   "lon": 20
+  },
+  {
+   "id": "eqa",
+   "type": "eastarrow",
+   "cue": "eq",
+   "lat": 0,
+   "lon": 20,
+   "len": 190
+  },
+  {
+   "id": "chart",
+   "type": "chart",
+   "cue": "eq",
+   "plot": {
+    "x0": 1270,
+    "x1": 1770,
+    "base": 600,
+    "top": 260
+   },
+   "curve": "curve",
+   "curve_done": "cos",
+   "markers": [
+    {
+     "lat": 0,
+     "cue": "eq"
+    },
+    {
+     "lat": 45,
+     "cue": "mid"
+    },
+    {
+     "lat": 90,
+     "cue": "pole"
+    }
+   ],
+   "guide": {
+    "lat": 45,
+    "cue": "hi"
+   },
+   "with": "eqa"
+  },
+  {
+   "id": "t0",
+   "type": "text",
+   "cue": "eq",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "1,674 km/h"
+   ],
+   "xy": [
+    1296,
+    235
+   ],
+   "lead_k": 1.2,
+   "with": "eqa"
+  },
+  {
+   "id": "tcos",
+   "type": "text",
+   "cue": "cos",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "cosine of latitude"
+   ],
+   "xy": [
+    1520,
+    724
+   ],
+   "lead_k": 1.2,
+   "align": "centre"
+  },
+  {
+   "id": "hl",
+   "type": "hilite",
+   "cue": "hi",
+   "lat": 45,
+   "lon": 20
+  },
+  {
+   "id": "mida",
+   "type": "eastarrow",
+   "cue": "mid",
+   "lat": 45,
+   "lon": 20,
+   "len": 190
+  },
+  {
+   "id": "t45",
+   "type": "text",
+   "cue": "mid",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "1,184 km/h"
+   ],
+   "xy": [
+    1546,
+    322
+   ],
+   "lead_k": 1.2,
+   "with": "mida"
+  },
+  {
+   "id": "pm",
+   "type": "polemark",
+   "cue": "pole",
+   "lon": 20
+  },
+  {
+   "id": "te",
+   "type": "text",
+   "cue": "eq",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "equator"
+   ],
+   "xy": [
+    1262,
+    653
+   ],
+   "lead_k": 1.2,
+   "with": "eqa"
+  },
+  {
+   "id": "tz",
+   "type": "text",
+   "cue": "pole",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "0"
+   ],
+   "xy": [
+    1770,
+    653
+   ],
+   "lead_k": 1.2,
+   "align": "centre",
+   "with": "pm"
+  },
+  {
+   "id": "tp",
+   "type": "text",
+   "cue": "pole",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "pole"
+   ],
+   "xy": [
+    1745,
+    653
+   ],
+   "lead_k": 1.2,
+   "align": "right",
+   "with": "pm"
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted.",
+  "Round 4 (R08-01 to R08-03): the 45 degree highlight is drawn beneath the 45 degree arrow; the pole marker stands 24 px clear of the corner tag because the drift's keys moved up by 0.0302 of the frame height (centre y 0.5302 to 0.5052 instead of 0.5 to 0.475, the same 27 px drift north along the 20 E meridian); 'equator' stands at the chart's left end and 'pole' beside the '0', both on the baseline row of the '0' (one row); 'cosine of latitude' moved to y 712 to clear 'equator'.",
+  "Round 5 (R08-04): 'cosine of latitude' stands at y 724, 25 px below the axis row (the curve's own region has no room for the string on one row); nothing else changes."
+ ]
+}

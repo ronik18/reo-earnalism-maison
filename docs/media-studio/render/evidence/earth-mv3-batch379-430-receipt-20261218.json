@@ -1,0 +1,46 @@
+{
+ "schema": "earth-stops.host-batch-receipt/1",
+ "at": "2026-12-18T20:35:00Z",
+ "clip": "MV-3",
+ "frames": "379-430",
+ "from": "second host (arm64), three producers",
+ "archive": {
+  "sha256": "6644a5cd2a8bec99d4f75b3b54ad8ac76bbddbba78e57c63c8ef66c4026cfcb8",
+  "bytes": 110366720,
+  "members": 53,
+  "note": "52 PNG and MANIFEST.json; only regular plain files; unpacked by name into a new folder; read with python -I"
+ },
+ "stored_as": {
+  "folder": "production/audiovisual/earth-stops/media/moving-mv3-second-host-batches",
+  "entry": "mv-3-frames-0379-0430.tar",
+  "store_key": "media/sha256/66/6644a5cd2a8bec99d4f75b3b54ad8ac76bbddbba78e57c63c8ef66c4026cfcb8.tar",
+  "media_check": "10 manifest entries present, ok",
+  "read_back_sha256_equal": true
+ },
+ "verified_here": {
+  "png_sha256_equal_to_manifest": 52,
+  "decoded_rgb_sha256_equal_to_manifest": 52,
+  "size_2560x1440_rgb_8bit": 52,
+  "distinct_decoded_hashes_frames_1_to_430": 430,
+  "frame_430_file_sha256_equals_stored_production_430": true,
+  "colour_tags_equal_to_frame_378": true,
+  "pins_equal_to_frames_1_to_378": {
+   "producer_379_to_424": "pid 7126, all ten per-frame pin keys and the top-level spec, code, input and runtime pins equal",
+   "producer_425_to_429": "pid 11276, same",
+   "producer_430": "pid 78640 (earlier production proof, not regenerated), same",
+   "note": "seed 414, 48 samples, 2560x1440; the manifest carries no separate CPU-device key, so the CPU claim is read from the manifest and the producers' own receipts, not checked here"
+  },
+  "joins_mean_abs_step": {
+   "377_378": 3.31910, "378_379": 3.31930, "379_380": 3.32009,
+   "423_424": 3.33764, "424_425": 3.33854, "425_426": 3.33900,
+   "428_429": 3.34075, "429_430": 3.34022
+  },
+  "joins_note": "statistical check on the rising step ramp, not a played viewing; no step at any of the three joins"
+ },
+ "producer_receipts_as_named_in_manifest": {
+  "379_to_424": "86688a972f61f327f41421fd755ab25c6612a63a483656bd32f5b92ce6a9afc1",
+  "425_to_429": "c1d260797bb57c7c12949778572af08b51386a1cae16f0379fa74e0c12771294",
+  "430": "e50d1b9bf8fcdd08667a6e45967220c2f3b568e13e196f00c7059dddce5ae3f6"
+ },
+ "status": "RECEIVED_AND_VERIFIED; admission, timing and independent review remain pending"
+}

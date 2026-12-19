@@ -1,0 +1,51 @@
+{
+  "target": "refs",
+  "min_vram_gib": 70,
+  "items": [
+    {
+      "key": "anchor-giant-prime",
+      "prompt": "the Giant in his prime, an enormous man three times a grown man's height, broad shoulders and a sturdy, well-proportioned body, his head, arms and hands in natural proportion to his body, a ruddy weathered face, heavy dark brown brows, thick dark brown hair and a bushy dark brown beard, a coarse brown woollen tunic to the knee with long sleeves and a wide plain leather belt, brown woollen breeches, great brown leather boots, standing upright facing the viewer with both arms held behind his back and both hands clasped out of sight behind him, so no hand shows in front of his body, standing alone on a plain pale ground, full figure from head to boots",
+      "seed": 95201,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "hands in front of the body, visible hands, hands at the sides, open hands, fists, clenched fists, curled hands, claws, paddle hands, oversized hands, oversized forearms, huge bulging arms, muscle-bound arms, tiny head, small head, red beard, ginger beard, auburn beard, red hair, ginger hair, auburn hair, grey beard, white beard, neck clasp, brooch, buckle at the neckline, armour, crown, cape, frame, border, vignette border, icicles in the corners, background scenery, window, branches, furniture, crop marks, guide lines, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, extra fingers, fused fingers, missing fingers, mitten hands, deformed hands, extra limbs, extra people, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "anchor-children-default",
+      "prompt": "a small group of five Victorian village schoolchildren aged six to ten standing in one row side by side on a plain pale ground, every child in front view facing straight towards the viewer with both arms hanging straight down at the sides and both hands showing; from left to right: first girl with long chestnut-brown hair in two plaits over her shoulders; second girl with long fair blonde hair tied back with a ribbon; third girl with shoulder-length dark brown hair worn loose; every girl has a full head of hair and nothing on her head, and each girl wears a white pinafore over a plain long-sleeved dress and boots; fourth child a boy with short brown hair under a grey flat cap; fifth child a boy with short fair hair under a grey flat cap; each boy wears a short buttoned jacket, knee breeches, long socks and boots; full figures",
+      "seed": 95204,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "bald girl, bald head, bald scalp, shaved head, hairless head, skinhead, hair only behind the ears, girl wearing a cap, girl wearing a hat, bonnet, flat cap on a girl, hats on every child, headscarf, side view, three-quarter view, profile, arm hidden behind the body, hand hidden behind the back, arms behind the back, missing arm, sixth child, adult, grass tufts, ground clutter, frame, border, vignette border, icicles in the corners, background scenery, window, branches, furniture, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, extra fingers, fused fingers, missing fingers, mitten hands, deformed hands, extra limbs, merged children, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-garden-spring-day",
+      "prompt": "a large lovely walled garden in early spring, empty, silent and uninhabited, seen from a slightly raised viewpoint inside the garden so the whole garden is in view: soft green grass dotted with small pale star-shaped flowers, exactly twelve separate peach trees, six standing in a straight row along the left wall and six standing in a straight row along the right wall, evenly spaced with an open lawn down the middle, each of the twelve trees whole and fully inside the frame with its trunk visible, every tree covered only in delicate soft pink and pale pearly-white flower petals, no fruit and no leaves yet; a high grey stone wall encloses the whole garden; some distance beyond the far wall, its lower part hidden behind that wall, stands a massive old castle of rough grey stone blocks with two round towers topped by square-notched battlements, narrow plain arched slit windows and a tall square grey stone keep, the only building in view; the battlements and the top of the keep are bare stone and the clear sky above the castle is completely empty; the foreground corners are plain grass; honey-gold morning sunlight",
+      "seed": 95301,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "giant, giant's head peering over the castle, head above the battlements, head between the towers, face above the keep, old man, moustache, person, people, man, woman, child, human figure, face, human head, face in a tree, face on a building, eyes, mouth, figure looking over the wall, silhouette, statue, animal, bird, fox, squirrel, dog, cat, peaches, fruit, ripe fruit, fruit in the corners, leaves in the corners, pearls, beads, extra trees, trees cut off by the frame edge, house, manor house, cottage, chimneys, village, church, second building, church window, hedge instead of a wall, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, ghost lettering on the grass, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-garden-winter-day",
+      "prompt": "the same walled garden in deep winter, empty, silent and uninhabited: deep white snow covering all the grass, exactly twelve bare leafless trees, six in a straight row along the left wall and six in a straight row along the right wall, every tree completely bare: bare dark brown branches and thin bare twigs with nothing growing on them, no leaves, no buds, no blossom and no fruit, only a thin coat of white frost and snow lying along the top of each branch, painted silver by the frost; the high grey stone wall capped with snow; beyond the far wall stands a massive old castle of rough grey stone blocks with exactly two round towers topped by square-notched battlements, narrow plain arched slit windows and a tall square grey stone keep, the only building in view, its battlements capped with snow and the pale grey sky above it empty; slate-blue winter light",
+      "seed": 95302,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "peaches, fruit, pink fruit, round fruit, pink buds, red buds, swollen buds, berries, baubles, pink dots on the branches, coloured dots on the branches, leaves, green leaves, blossom, flowers, green grass, third tower, extra tower, second building, giant, giant's head peering over the castle, head above the battlements, old man, person, people, man, woman, child, human figure, face, human head, face in a tree, face on a building, face at a window, eyes, mouth, figure looking over the wall, figure at a gate, silhouette, statue, animal, bird, fox, squirrel, dog, cat, snowman, house, manor house, cottage, farmhouse, dormer windows, chimneys, village, church, Gothic tracery window, church window, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, photograph, photorealistic, 3d render, blurry, low quality"
+    },
+    {
+      "key": "plate-castle-day",
+      "prompt": "a massive old castle seen from the country road, empty and uninhabited: rough grey stone blocks, two round towers topped by square-notched battlements, narrow plain arched slit windows, a tall square grey stone keep and a heavy arched wooden door, the only building in view; beside it the long high grey stone wall of the garden, and just above the top of that wall, far off and small, the rounded green leafy tops of the garden's trees growing inside the wall, leaves only with no fruit showing; outside the wall a plain unmarked dusty dirt road scattered with hard stones runs along the foot of the wall, with a plain grassy verge between the road and the wall and nothing planted on it; soft diffused overcast daylight with soft shadows",
+      "seed": 95304,
+      "candidates": 3,
+      "width": 1328,
+      "height": 1328,
+      "negative": "peaches, fruit, oversized fruit, giant peaches, saplings standing on top of the wall, trees on top of the wall, hedge, vine panel, trellis, flower beds outside the wall, garden gate, road markings, lane line, paving, hard cast shadows, church window, giant, giant's head peering over the castle, head above the battlements, person, people, man, woman, child, human figure, face, human head, face in a tree, face on a building, eyes, mouth, figure looking over the wall, silhouette, statue, animal, bird, fox, squirrel, dog, cat, house, manor house, cottage, chimneys, village, church, second building, text, letters, writing, words, numbers, signboard, notice board, watermark, logo, caption, photograph, photorealistic, 3d render, blurry, low quality"
+    }
+  ]
+}

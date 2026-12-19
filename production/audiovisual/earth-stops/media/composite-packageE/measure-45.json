@@ -1,0 +1,62 @@
+{
+ "shot": 45,
+ "frames": 267,
+ "frames_expected": 267,
+ "limb_band_columns": {
+  "left": [
+   734,
+   914
+  ],
+  "right": [
+   1525,
+   1705
+  ]
+ },
+ "integrity_after_encoding": {
+  "max_diff_code_values": 21,
+  "mean_diff_code_values": 0.285,
+  "p99.9_worst_frame": 8.0
+ },
+ "block_boundary_ratio": {
+  "limb_left_band": {
+   "before_encode": {
+    "8": 0.976,
+    "16": 1.015
+   },
+   "after_encode": {
+    "8": 0.974,
+    "16": 1.013
+   }
+  },
+  "limb_right_band": {
+   "before_encode": {
+    "8": 1.039,
+    "16": 1.094
+   },
+   "after_encode": {
+    "8": 1.036,
+    "16": 1.092
+   }
+  },
+  "dark_sky_left": {
+   "before_encode": {
+    "8": NaN,
+    "16": NaN
+   },
+   "after_encode": {
+    "8": NaN,
+    "16": NaN
+   }
+  }
+ },
+ "legal_black_Y64_10bit": {
+  "below_64_free_of_overlays": 1466632,
+  "below_64_under_or_near_overlays": 521,
+  "below_64_total": 1467153,
+  "below_64_max_per_frame": 6296,
+  "min_luma": 62,
+  "outside_20_984_worst_frame_percent": 0.0,
+  "outside_20_984_worst_frame": 0,
+  "refusal": []
+ }
+}

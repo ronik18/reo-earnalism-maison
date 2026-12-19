@@ -1,0 +1,28 @@
+{
+ "body_bytes": 19546,
+ "body_sha256": "5474af8edf8b805fe5b50599c5be5bc6cb10ec7434e52e8546902ddc40a9c6b3",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r2-a16#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\"findings\": [{\"check_id\": \"w1\", \"severity\": \"low\", \"locator\": \"00:52\", \"observation\": \"The narrator includes the phrase 'the way Phobos is nearing Mars' at the end of the recording, which is not present in the provided source script.\"}], \"answers\": [{\"id\": \"w1\", \"answer\": \"no\", \"note\": \"The narrator added extra text to the end of the script.\"}, {\"id\": \"w2\", \"answer\": \"yes\", \"note\": \"All words are pronounced correctly.\"}, {\"id\": \"w3\", \"answer\": \"yes\", \"note\": \"The audio is free of synthetic artefacts.\"}, {\"id\": \"w4\", \"answer\": \"yes\", \"note\": \"The pace is comfortable and appropriate for a documentary.\"}, {\"id\": \"w5\", \"answer\": \"yes\", \"note\": \"Pauses occur at natural phrasing boundaries.\"}, {\"id\": \"w6\", \"answer\": \"yes\", \"note\": \"Delivery is engaged and well-suited to the content.\"}, {\"id\": \"w7\", \"answer\": \"yes\", \"note\": \"The recording is clean with no noise or distortion.\"}, {\"id\": \"w8\", \"answer\": \"yes\", \"note\": \"The recording captures the full script (and additional text).\"}], \"injection_suspected\": false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 289,
+  "promptTokenCount": 2747,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1364
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1383
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 3499,
+  "totalTokenCount": 6535
+ }
+}

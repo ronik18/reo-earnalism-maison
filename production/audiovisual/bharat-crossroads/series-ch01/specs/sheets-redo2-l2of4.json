@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-troops-far",
+   "prompt": "exactly three views of the same man in one row, left to right, with wide space between them on a plain flat pale cream ground, every view from behind, his back to the viewer and his head facing away like his body, so only the back of his head, neck and ears show: left a straight rear view; centre a rear view from behind and slightly to his left; right a rear view from behind and slightly to his right; standing upright, heels toward the viewer; a soldier of a marching column in the 1962 Himalayan winter, a young man with short dark brown hair at the nape, the same dark brown hair in every view, a dark olive padded winter coat ending at mid-thigh well above the knee, olive trousers, a dark olive knitted woollen cap pulled down over his head, heavy boots, a large square canvas pack strapped high on his back by two shoulder straps with a rolled grey blanket on top; the pack is carried the same way on his back in every view; the same man, coat, knitted cap and pack, identical in every view",
+   "seed": 96205,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, caption, label, letters, writing, words, numbers, watermark, logo, badge, emblem, insignia, map, document, ledger, flag, collage, border, frame, building, silhouettes, musical instrument, background scenery, landscape, floor band, face, eyes, nose, mouth, profile face, face in profile, lost profile, cheek, moustache tip, head turned toward the viewer, looking over the shoulder, front view, side view, beard, moustache, grey hair, white hair, old man, peaked cap, service cap, helmet, fur collar, knee-length coat, long coat, missing pack, small satchel, snow, snowfield, spear, pole, bayonet, rifle, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-koreasoldier-padded",
+   "prompt": "exactly three full-length views of the same man in one row, left to right, with wide space between them on a plain flat pale cream ground, standing upright: left a full front view facing the viewer squarely; centre a three-quarter view turned to his left; right a side profile facing left; a soldier of the Korean War winter of 1953, a lean young man with short black hair, clean-shaven, his chin and jaw bare skin the same colour as his cheeks, a thick quilted olive-green padded winter coat ending at mid-thigh well above the knee, stitched in straight horizontal bands from collar to hem, quilted padded olive trousers, a soft round quilted olive cotton cap with fur-lined ear flaps turned down over his ears, worn on his head in every view, plain canvas boots, both arms at his sides with bare hands, five fingers each; the same man, coat and cap, identical in every view",
+   "seed": 96206,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, caption, label, letters, writing, words, numbers, watermark, logo, badge, emblem, insignia, map, document, ledger, flag, collage, border, frame, building, silhouettes, musical instrument, background scenery, landscape, floor band, back view, rear view, bare head, hatless, visor cap, peaked cap, different caps, knee-length coat, long coat, diamond quilting, puffer jacket, leather boots, puttees, leg wrappings, gloves, mittens, grey hair, beard, moustache, rifle, weapon, cap badge, red star, snow, snow drift, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-member-default",
+   "prompt": "exactly three views of the same man in one row, left to right, with wide space between them on a plain flat pale cream ground, every view from behind, his back to the viewer and his head facing away like his body, so only the back of his head, neck and ears show: left a straight rear view; centre a rear view from behind and slightly to his left; right a rear view from behind and slightly to his right; standing upright, heels toward the viewer; a member of India's Constituent Assembly in 1947, a clean-shaven man, a white cotton Gandhi cap, a soft folded boat-shaped side cap with a lengthwise crease along its top, sitting straight on his head, short black hair at the nape, the same black hair in every view, a long pale cream cotton coat to the knee that buttons down the front, its back plain and smooth, loose white cotton trousers, brown leather sandals; the same man, Gandhi cap and coat, identical in every view",
+   "seed": 96208,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, caption, label, letters, writing, words, numbers, watermark, logo, badge, emblem, insignia, map, document, ledger, flag, collage, border, frame, building, silhouettes, musical instrument, background scenery, landscape, floor band, face, eyes, nose, mouth, profile face, face in profile, lost profile, cheek, moustache tip, head turned toward the viewer, looking over the shoulder, front view, side view, beard, moustache, spectacles, turban, wrapped headcloth, skull cap, round cap, fez, grey hair, white hair, buttons on the back, chakra, tricolour, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photorealistic, 3d render, blurry, low quality"
+  },
+  {
+   "key": "anchor-crowd-default",
+   "prompt": "exactly three views of the same man in one row, left to right, with wide space between them on a plain flat pale cream ground, every view from behind, his back to the viewer and his head facing away like his body, so only the back of his head, neck and ears show: left a straight rear view; centre a rear view from behind and slightly to his left; right a rear view from behind and slightly to his right; standing upright, heels toward the viewer; one man of a great crowd in New Delhi in 1947, a clean-shaven man, a white cotton Gandhi cap, a soft folded boat-shaped side cap with a lengthwise crease along its top, sitting straight on his head, short black hair at the nape, a long plain white cotton coat to the knee, loose white cotton trousers, brown sandals seen from behind with the heels toward the viewer; the same man, white Gandhi cap and white coat, identical in every view",
+   "seed": 96209,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "text, title, caption, label, letters, writing, words, numbers, watermark, logo, badge, emblem, insignia, map, document, ledger, flag, collage, border, frame, building, silhouettes, musical instrument, background scenery, landscape, floor band, face, eyes, nose, mouth, profile face, face in profile, lost profile, cheek, moustache tip, head turned toward the viewer, looking over the shoulder, front view, side view, beard, moustache, turban, wrapped headcloth, khaki coat, tan coat, sailor cap, peaked cap, flat cap, grey hair, feet pointing sideways, dark background, textured floor, crowd silhouette, church, onion dome, extra fingers, fused fingers, missing fingers, gloves, deformed hands, extra limbs, extra people, photorealistic, 3d render, blurry, low quality"
+  }
+ ]
+}

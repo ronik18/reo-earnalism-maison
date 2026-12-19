@@ -1,0 +1,64 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "E",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "edit",
+      "source": null,
+      "statement": "A thin blue glow follows the planet's edge, brightest on the lit side."
+    },
+    {
+      "id": "c2",
+      "kind": "edit",
+      "source": null,
+      "statement": "The continents are unchanged in shape and position."
+    },
+    {
+      "id": "c3",
+      "kind": "edit",
+      "source": null,
+      "statement": "The clouds, the planet's size and place, and the black background are unchanged and no new objects appear."
+    },
+    {
+      "id": "c4",
+      "kind": "edit",
+      "source": null,
+      "statement": "In the clip, the glow stays on the planet's edge in every frame and the rotation continues."
+    }
+  ],
+  "duration_s": 3,
+  "id": "D-E-1",
+  "input_type": "reference",
+  "negative": null,
+  "pillar": "all",
+  "prompt": "Add a thin, physically plausible blue atmospheric glow around the planet's outer edge, brightest on the lit side. Change nothing else: the continents and their positions, the clouds, the planet's size and place in frame, and the black background stay exactly as they are.",
+  "reference": {
+    "bytes": 547656,
+    "location": "private:exports/media-studio-benchmark/d2/refs/earth-frame-0001.png",
+    "media": "image",
+    "origin": "frame 1 of the studio's own Blender render (docs/media-studio/render/earth_spin.py) using NASA's Blue Marble colour map (docs/media-studio/render/assets.md)",
+    "rights": "render is the studio's own; the map is NASA imagery, public domain in the United States per its Commons page, worldwide publication clearance not established; sending it to a provider as an input is not publication",
+    "sha256": "4564b15ad2902323bca93421e782fe9590d9034df068e3cc4faa3f73d562c0b3"
+  },
+  "reference_video": {
+    "bytes": 968475,
+    "location": "private:exports/media-studio-benchmark/d2/refs/earth-spin-3s.mp4",
+    "media": "video",
+    "origin": "first 3 seconds (72 frames, 1280x720, 24 fps) of the same studio render",
+    "rights": "render is the studio's own; the map is NASA imagery, public domain in the United States per its Commons page, worldwide publication clearance not established; sending it to a provider as an input is not publication",
+    "sha256": "9ec5bd72dcd2f8088487b0fe996bf7ae125340893e73f1e291cfe52c1d199173"
+  },
+  "rights_note": "The prompt is original and names no person or brand; both references are the studio's own render using NASA's map, public domain in the US, with worldwide publication clearance not established.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "editing",
+  "status": "draft",
+  "tasks": [
+    "image_edit",
+    "video_edit"
+  ],
+  "version": 1,
+  "why": "One instruction checked on a still and on a clip, to show whether the edit stays tied to the object over time."
+}

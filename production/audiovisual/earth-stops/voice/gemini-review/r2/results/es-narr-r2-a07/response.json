@@ -1,0 +1,28 @@
+{
+ "body_bytes": 15126,
+ "body_sha256": "3b173a1042c3267e98490fbe71ea15220f3ff7cdaca33fa942437cddc15e000e",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r2-a07#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\"findings\": [], \"answers\": [{\"id\": \"w1\", \"answer\": \"yes\", \"note\": \"The audio is a verbatim reading of the provided source script.\"}, {\"id\": \"w2\", \"answer\": \"yes\", \"note\": \"All words were pronounced clearly and correctly.\"}, {\"id\": \"w3\", \"answer\": \"yes\", \"note\": \"The audio is free of synthetic artifacts.\"}, {\"id\": \"w4\", \"answer\": \"yes\", \"note\": \"The pace of the delivery is appropriate for a documentary.\"}, {\"id\": \"w5\", \"answer\": \"yes\", \"note\": \"Pauses are well-placed at clause and sentence boundaries.\"}, {\"id\": \"w6\", \"answer\": \"yes\", \"note\": \"The delivery is engaging and well-suited to the content.\"}, {\"id\": \"w7\", \"answer\": \"yes\", \"note\": \"The recording is clean and free of noise or distortion.\"}, {\"id\": \"w8\", \"answer\": \"yes\", \"note\": \"The recording includes the entire text from start to finish.\"}], \"injection_suspected\": false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 238,
+  "promptTokenCount": 3546,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1512
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 2034
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 2648,
+  "totalTokenCount": 6432
+ }
+}

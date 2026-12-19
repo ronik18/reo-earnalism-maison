@@ -8,16 +8,20 @@ picks, composing shot edits, batching, and the spend preflight. eav/cli.py regis
     refpipe-batches     --root R --items ITEMS.json [--lo 40] [--hi 60] [--out BATCHES.json]
     preflight-spend     --root R [--runpod-usd X | --runpod-requests] [--elevenlabs-credits N] [--vidiq-credits N]
                         [--vidiq-balance N] [--require runpod,elevenlabs,vidiq] (default: every provider with a need)
+    gate-candidates     --root R --job J [--models DIR] [--dry-run]
 
-Every command writes only the file it names (never over an existing one) and refs/refs.json (freeze); none builds
-or runs a job, and only preflight-spend reads a provider (two balance reads, no mutation)."""
+Every command writes only the file it names (never over an existing one) and refs/refs.json (freeze); gate-candidates
+writes each reference candidate's <stem>.gate.json beside it (eav/sheetgate.py; its own earlier verdict is replaced,
+another gate's is kept). None builds or runs a job, and only preflight-spend reads a provider (two balance reads, no
+mutation)."""
 import json
 from pathlib import Path
 
 from . import refsheets
 
 COMPOSE_SCHEMA = "eav.refpipe-compose/1"   # the file refpipe-compose writes: {schema, pass1 (an edit spec), pass2}
-NAMES = ("refpipe-sheets-spec", "refpipe-freeze", "refpipe-compose", "refpipe-batches", "preflight-spend")
+NAMES = ("refpipe-sheets-spec", "refpipe-freeze", "refpipe-compose", "refpipe-batches", "preflight-spend",
+         "gate-candidates")
 
 
 def _read(path, what):
@@ -47,8 +51,23 @@ def cmd_freeze(args):
     if not (args.by or "").strip() or not (args.quote or "").strip():
         raise ValueError("pass --by <who picked> and --quote <the owner's own words choosing these picks>; a frozen "
                          "pick is the owner's and the record shows it")
-    out = refsheets.freeze(args.root, picks, by=args.by, quote=args.quote, replace=list(args.replace or ()))
+    out = refsheets.freeze(args.root, picks, by=args.by, quote=args.quote, replace=list(args.replace or ()),
+                           signoff=list(args.signoff or ()))
     print(f"Froze {len(picks)} reference(s) in {out}, picked by {args.by.strip()}: {', '.join(sorted(picks))}.")
+    frozen = refsheets.load(args.root)
+    for name in sorted(args.signoff or ()):   # what the owner's sign-off carries, said at the freeze
+        entry = next((sec[name] for sec in frozen.values() if isinstance(sec, dict) and name in sec), {})
+        carried = entry.get("signed_off")
+        if not carried:
+            print(f"  {name}: clean on the check line; the sign-off carries nothing.")
+            continue
+        print(f"  {name}: frozen on the owner's sign-off, reviewed by {carried.get('reviewer') or 'a reviewer'}, with "
+              f"{len(carried['defects'])} recorded defect(s) and {len(carried['machine'])} check line row(s) that did "
+              "not pass:")
+        for d in carried["defects"]:
+            print(f"    - {d.get('severity')} {d.get('kind')}: {d.get('detail') or ''}".rstrip(": "))
+        for m in carried["machine"]:
+            print(f"    - check line {m}")
     from .cli import REPO
     bound = refsheets.bind_bible(args.root, REPO)   # the bible names the frozen refs; the check line reads them there
     if bound:
@@ -121,13 +140,38 @@ def cmd_preflight_spend(args):
     return 0 if result["covered"] else 1   # exit 0 only when every given need was read and covered
 
 
+def cmd_gate_candidates(args):
+    """The local hands and faces gate of a reference job's candidates. Exit 0 when both checks judged every
+    reference candidate (whatever they found), 1 when a check did not run on one or another gate's verdict was kept."""
+    from . import sheetgate
+    rows = sheetgate.gate_job(args.root, args.job, models=args.models, dry_run=args.dry_run)
+    for r in rows:
+        did = "kept" if r["state"] == "kept" else ("nothing written" if r["verdict"] is None else
+                                                   ("would write" if args.dry_run else "wrote")
+                                                   + f" {sheetgate.gate_path(r['file']).name}")
+        print(f"  {r['file']}: {r['state']} ({did})" + (f": {r['why']}" if r["why"] and r["state"] != "NOT RUN" else ""))
+    for why in sorted({r["why"] for r in rows if r["state"] == "NOT RUN" and r["why"]}):   # said once, not per file
+        print(f"  not run: {why}")
+    judged = [r for r in rows if r["verdict"] is not None]
+    whole = [r for r in judged if all(v == "ran" for v in r["verdict"]["checks"].values())]
+    count = {s_: sum(1 for r in rows if r["state"] == s_) for s_ in ("pass", "REVIEW", "FAIL", "NOT RUN", "kept")}
+    print(f"gate-candidates {args.job}: {len(whole)} of {len(rows)} candidate(s) judged by both checks"
+          + (" (dry run: nothing written)" if args.dry_run else "") + ": "
+          + ", ".join(f"{n} {s_}" for s_, n in count.items() if n) + ".")
+    if len(whole) < len(rows):
+        print("A check that did not run leaves its row unreviewed on the check line, as before; see each reason above.")
+    print(f"Then: check-candidates --root {args.root} --job {args.job} reads these verdicts.")
+    return 0 if rows and len(whole) == len(rows) else 1
+
+
 def register(add, commands) -> None:
     """Add the lane's subcommands (add(name, **kw) gives a parser with --root) and their functions to commands.
 
     A name another command already holds is refused. cli._parser() runs on every main() and registers the lanes
     each time into the module-level COMMANDS, so a name that already maps to this lane's own function is not a
     clash."""
-    fns = dict(zip(NAMES, (cmd_sheets_spec, cmd_freeze, cmd_compose, cmd_batches, cmd_preflight_spend)))
+    fns = dict(zip(NAMES, (cmd_sheets_spec, cmd_freeze, cmd_compose, cmd_batches, cmd_preflight_spend,
+                           cmd_gate_candidates)))
     taken = [n for n in NAMES if n in commands and commands[n] is not fns[n]]
     if taken:
         raise ValueError(f"command name(s) already registered: {', '.join(taken)}")
@@ -140,6 +184,10 @@ def register(add, commands) -> None:
     s.add_argument("--by", help="who picked (required; recorded in refs.json and the record)")
     s.add_argument("--quote", help="the owner's own words choosing these picks (required; recorded)")
     s.add_argument("--replace", action="append", metavar="NAME", help="a frozen name the new pick may replace")
+    s.add_argument("--signoff", action="append", metavar="NAME",
+                   help="a pick the owner signs off by name although the check line does not call it clean: only a "
+                        "reviewed candidate with no defect above medium; its defects are listed and kept (owner, 16 "
+                        "Dec 2026). The mask and precision checks take no sign-off")
     s = add("refpipe-compose", help="reference-v1: shot rows to a Qwen-Image-Edit spec (plate source, anchor refs); "
                                     "with --pending and --after-job, the pass-2 spec of three-character shots")
     s.add_argument("--shots", help="[{key, subject, framing, location, tod, cast: [names]}]")
@@ -168,4 +216,11 @@ def register(add, commands) -> None:
                         "modal-requests); none open leaves it unknown, never 0")
     s.add_argument("--require", help="providers whose balance must be read, comma-separated (runpod,elevenlabs,vidiq); "
                                      "default: every provider with a need")
+    s = add("gate-candidates", help="reference-v1: the hands and faces checks of a sheets job's (or a reference fix's) "
+                                    "candidates, on the CPU, written as <stem>.gate.json for check-candidates; a check "
+                                    "that cannot run writes nothing and says why")
+    s.add_argument("--job", required=True, help="an imported sheets job, or an edit or touch-up job of the references")
+    s.add_argument("--models", help="the folder holding face_landmarker.task and hand_landmarker.task (verified by "
+                                    "sha256; default: the folder named by EAV_SHEETGATE_MODELS; never downloaded)")
+    s.add_argument("--dry-run", action="store_true", help="judge and print; write no gate file")
     commands.update(fns)

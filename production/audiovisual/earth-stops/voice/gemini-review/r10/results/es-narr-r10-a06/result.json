@@ -1,0 +1,120 @@
+{
+ "asked": {
+  "model": "gemini-4-hydrogen",
+  "request_sha256": "7a0e0f3a8f6c4433c74b3cb94cb7f821aad4bd5a46eed11076e6d51a8977bc02"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r10-a06#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r10-a06#1",
+ "identity": "546216dcf7a4cac470943b696f3de48b07d0f87317e823017bdb948c56b91b74",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "All words match the script in exact order, with 1,674 read as one thousand six hundred seventy-four."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "Every word and number is pronounced clearly and accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice sounds natural with no synthetic artefacts, glitches, clicks, or abrupt changes."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pacing is steady and comfortable for a documentary listener."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at clause and sentence boundaries with no overly long silences."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The delivery is engaged with appropriate emphasis and neither flat nor overacted."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean with no background noise, hiss, hum, distortion, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording starts cleanly at the first word and ends after the last word without clipping."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-4-hydrogen",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r10-a06/packet.json",
+  "sha256": "0e7dbeed79499d6fb66537af3150014807a97ad8ccfc60cfe7869e6c88d359e7"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "7a0e0f3a8f6c4433c74b3cb94cb7f821aad4bd5a46eed11076e6d51a8977bc02",
+ "response_model_version": "gemini-4-hydrogen",
+ "response_sha256": "5aa5f28976e3440f73ed4024fb2f37a1d1ce0def69c42aab8b45b19f69f1ed5e",
+ "result_sha256": "d68426805fc54dd3899186a75304f525ea7d9a74ba450f15749adc1b429bbb10",
+ "review_id": "es-narr-r10-a06",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "b7ac528785afd8fb0e2cc7a0c8bae144f0046f4f3c833752db14acb23e4862af",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 449,
+   "text": 1711
+  },
+  "output_tokens": 1418
+ },
+ "usage_usd": "0.013875",
+ "worst_case_usd": "1.634304",
+ "written_at": "2026-12-17T18:44:57Z"
+}

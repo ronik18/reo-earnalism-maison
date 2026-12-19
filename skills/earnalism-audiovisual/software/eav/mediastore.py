@@ -25,6 +25,16 @@ session the egress proxy authenticates, in GitHub Actions the CLOUDFLARE_R2_TOKE
 read from disk or printed. A PUT is verified before it is recorded: by reading the object back and
 comparing sha256 (the default), or, with `--verify etag`, by the MD5 etag R2 returns for a single-part
 PUT (falling back to the read-back when the etag is not an MD5).
+
+Large files: the Cloudflare REST path has no multipart and refuses a very large single PUT (a 420 MB file
+was reset mid-transfer). A file larger than PART_THRESHOLD is therefore stored as several part objects of
+PART_BYTES each (the last one shorter), at the whole file's key plus `.part-<n>-of-<total>` (four digits
+each, so the parts sort), for example media/sha256/ab/<sha256>.mp4.part-0001-of-0003. Each part is verified
+like a whole object. The manifest entry keeps the whole file's `sha256`, `bytes` and `key` and gains
+`"parts": [{"sha256", "bytes"}, ...]` in order; an entry without `parts` is a single object, as before.
+The whole object is not stored for a split file. Push streams one part at a time and skips a part already
+listed with its size, so a failed push resumes; nothing is recorded until every part is stored. Pull
+verifies each part as it arrives and the whole file's sha256 before renaming it into place.
 """
 import fnmatch
 import hashlib
@@ -44,6 +54,11 @@ MANIFEST = ".media.json"
 KEY_PREFIX = "media/sha256/"
 KEY_RE = re.compile(r"^media/sha256/([0-9a-f]{2})/([0-9a-f]{64})(\.[a-z0-9]+)?$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
+PART_KEY_RE = re.compile(r"^(media/sha256/[0-9a-f]{2}/[0-9a-f]{64}(?:\.[a-z0-9]+)?)\.part-(\d{4})-of-(\d{4})$")
+# A file larger than PART_THRESHOLD is stored as parts of PART_BYTES (module attributes: tests change them).
+PART_THRESHOLD = 256 * 2**20
+PART_BYTES = 128 * 2**20
+MAX_PARTS = 9999
 # What the toolkit writes (wav mp3 flac m4a ogg; mp4 mov webm mkv; png jpg webp gif exr tif; zip tar;
 # npy npz safetensors pt pth). JSON, text, notebooks and subtitles stay in git.
 MEDIA_EXT = frozenset((".wav", ".mp3", ".flac", ".m4a", ".aac", ".ogg", ".opus",
@@ -83,10 +98,18 @@ def key_for(sha256, suffix) -> str:
 
 def key_prefix(key) -> str:
     """media/sha256/ab/ of a key (the unit one list call covers)."""
-    m = KEY_RE.fullmatch(key or "")
+    pm = PART_KEY_RE.fullmatch(key or "")
+    m = KEY_RE.fullmatch(pm.group(1) if pm else key or "")
     if not m:
         raise MediaError(f"not a media key: {key!r}")
     return f"{KEY_PREFIX}{m.group(1)}/"
+
+
+def part_key(key, index, total) -> str:
+    """The object key of part index (1-based) of total for the whole file's key."""
+    if not KEY_RE.fullmatch(key or "") or not 1 <= index <= total <= MAX_PARTS:
+        raise MediaError(f"no part {index} of {total} for key {key!r}")
+    return f"{key}.part-{index:04d}-of-{total:04d}"
 
 
 def sha256_file(path):
@@ -100,7 +123,7 @@ def sha256_file(path):
 
 
 def read_manifest(folder) -> dict:
-    """{name: {sha256, bytes, key}} of folder/.media.json ({} when there is none)."""
+    """{name: {sha256, bytes, key[, parts]}} of folder/.media.json ({} when there is none)."""
     path = Path(folder) / MANIFEST
     if not path.is_file():
         return {}
@@ -126,6 +149,24 @@ def _check_entry(path, name, entry):
     m = KEY_RE.fullmatch(str(entry.get("key")))
     if not m or m.group(2) != entry["sha256"]:
         raise MediaError(f"{path}: entry {name!r} has key {entry.get('key')!r}, not its sha256's")
+    if "parts" in entry:
+        parts = entry["parts"]
+        if not isinstance(parts, list) or not parts or len(parts) > MAX_PARTS:
+            raise MediaError(f"{path}: entry {name!r} has an empty or invalid parts list")
+        for i, part in enumerate(parts, 1):
+            if not isinstance(part, dict) or not SHA_RE.fullmatch(str(part.get("sha256"))) \
+                    or not isinstance(part.get("bytes"), int) or isinstance(part.get("bytes"), bool) \
+                    or part["bytes"] <= 0:
+                raise MediaError(f"{path}: entry {name!r} part {i} needs sha256 and positive bytes")
+        if sum(part["bytes"] for part in parts) != entry["bytes"]:
+            raise MediaError(f"{path}: entry {name!r}: the parts' bytes do not add up to {entry['bytes']}")
+
+
+def entry_parts(entry) -> list:
+    """[(object key, sha256, bytes)] of a split entry's parts, in order ([] for a single object)."""
+    parts = entry.get("parts") or []
+    return [(part_key(entry["key"], i, len(parts)), p["sha256"], p["bytes"])
+            for i, p in enumerate(parts, 1)]
 
 
 def manifest_bytes(files) -> bytes:
@@ -275,11 +316,46 @@ def _size(v):
 
 
 # ---------------------------------------------------------------- push, pull, check
+def _plan_parts(path):
+    """(whole sha256, bytes, [{"sha256", "bytes"}, ...]) of a file, read one part at a time."""
+    whole, total, parts = hashlib.sha256(), 0, []
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(PART_BYTES), b""):
+            whole.update(chunk)
+            total += len(chunk)
+            parts.append({"bytes": len(chunk), "sha256": hashlib.sha256(chunk).hexdigest()})
+    if len(parts) > MAX_PARTS:
+        raise MediaError(f"{path}: {len(parts)} parts is more than {MAX_PARTS}; raise PART_BYTES")
+    return whole.hexdigest(), total, parts
+
+
+def _push_parts(path, bucket, verify):
+    """Store a large file as part objects. Returns (manifest entry, parts uploaded, bytes uploaded).
+    A part already listed with its size is not uploaded again; nothing is recorded here."""
+    sha, total, parts = _plan_parts(path)
+    record = {"bytes": total, "key": key_for(sha, path.suffix), "parts": parts, "sha256": sha}
+    sent = sent_bytes = 0
+    with open(path, "rb") as f:
+        for key, part_sha, size in entry_parts(record):
+            body = f.read(size)
+            if bucket.has(key, size):
+                del body
+                continue
+            if len(body) != size or hashlib.sha256(body).hexdigest() != part_sha:
+                raise MediaError(f"{path} changed while it was being stored")
+            bucket.put(key, body, part_sha, verify)
+            sent += 1
+            sent_bytes += size
+            del body
+    return record, sent, sent_bytes
+
+
 def push(repo, rels, bucket, verify="readback", log=print) -> dict:
     """Upload each file (unless its key is already listed with its size) and record it in its
     directory's manifest; one manifest write per directory. Never deletes anything."""
     repo = Path(repo).resolve()
-    stats = {"files": 0, "uploaded": 0, "present": 0, "bytes": 0, "uploaded_bytes": 0, "manifests": 0}
+    stats = {"files": 0, "uploaded": 0, "present": 0, "bytes": 0, "uploaded_bytes": 0, "manifests": 0,
+             "split_files": 0, "parts_uploaded": 0}
     by_dir = {}
     for rel in rels:
         by_dir.setdefault(str(Path(rel).parent), []).append(rel)
@@ -289,6 +365,19 @@ def push(repo, rels, bucket, verify="readback", log=print) -> dict:
         before = dict(files)
         for rel in by_dir[folder_rel]:
             p = repo / rel
+            if p.stat().st_size > PART_THRESHOLD:
+                record, sent, sent_bytes = _push_parts(p, bucket, verify)
+                if sent:
+                    stats["uploaded"] += 1
+                    stats["uploaded_bytes"] += sent_bytes
+                else:
+                    stats["present"] += 1
+                stats["split_files"] += 1
+                stats["parts_uploaded"] += sent
+                files[p.name] = record
+                stats["files"] += 1
+                stats["bytes"] += record["bytes"]
+                continue
             body = p.read_bytes()
             sha = hashlib.sha256(body).hexdigest()
             key = key_for(sha, p.suffix)
@@ -324,6 +413,20 @@ def manifests(repo, paths) -> list:
     return sorted(out)
 
 
+def _pull_parts(entry, man, name, tmp, bucket):
+    """Fetch a split entry's parts in order into tmp, each verified, then the whole file."""
+    whole = hashlib.sha256()
+    with open(tmp, "wb") as out:
+        for key, part_sha, size in entry_parts(entry):
+            body = bucket.get(key)
+            if len(body) != size or hashlib.sha256(body).hexdigest() != part_sha:
+                raise MediaError(f"{key}: the part does not match {man} entry {name!r}")
+            whole.update(body)
+            out.write(body)
+    if whole.hexdigest() != entry["sha256"] or tmp.stat().st_size != entry["bytes"]:
+        raise MediaError(f"{entry['key']}: the parts do not add up to {man} entry {name!r}")
+
+
 def pull(repo, paths, bucket, log=print) -> dict:
     """Restore every manifest entry missing locally or with another sha256 (verified, written to a
     hidden sibling and renamed into place); a local file whose sha256 matches is never rewritten."""
@@ -337,14 +440,22 @@ def pull(repo, paths, bucket, log=print) -> dict:
                     and sha256_file(target)[0] == entry["sha256"]:
                 stats["kept"] += 1
                 continue
-            body = bucket.get(entry["key"])
-            if len(body) != entry["bytes"] or hashlib.sha256(body).hexdigest() != entry["sha256"]:
-                raise MediaError(f"{entry['key']}: the object does not match {man} entry {name!r}")
             tmp = folder / f".{name}.eav-part"
-            tmp.write_bytes(body)
-            os.replace(tmp, target)
+            try:
+                if entry.get("parts"):
+                    _pull_parts(entry, man, name, tmp, bucket)
+                else:
+                    body = bucket.get(entry["key"])
+                    if len(body) != entry["bytes"] or hashlib.sha256(body).hexdigest() != entry["sha256"]:
+                        raise MediaError(f"{entry['key']}: the object does not match {man} entry {name!r}")
+                    tmp.write_bytes(body)
+                    body = None
+                os.replace(tmp, target)
+            finally:
+                if tmp.exists():
+                    tmp.unlink()
             stats["restored"] += 1
-            stats["bytes"] += len(body)
+            stats["bytes"] += entry["bytes"]
             if log:
                 log(f"  restored {target.relative_to(Path(repo).resolve()) if repo else target}")
     return stats
@@ -353,7 +464,9 @@ def pull(repo, paths, bucket, log=print) -> dict:
 def check(repo, paths, bucket, verify_sha=False) -> dict:
     """{"unrecorded": [rel], "changed": [rel], "missing": [key (manifest:name)]}: untracked media in scope
     with no manifest entry, entries whose local file differs (size; sha256 with verify_sha), and entries
-    whose object is not listed in R2 (list calls only, nothing is downloaded)."""
+    whose object is not listed in R2 (list calls only, nothing is downloaded). A split entry needs every
+    part listed with its size (and, with verify_sha, read back with its sha256); the whole object is not
+    expected."""
     repo = Path(repo).resolve()
     out = {"unrecorded": [], "changed": [], "missing": [], "entries": 0}
     cache = {}
@@ -370,8 +483,15 @@ def check(repo, paths, bucket, verify_sha=False) -> dict:
     for man in manifests(repo, paths):
         for name, entry in sorted(read_manifest(man.parent).items()):
             out["entries"] += 1
-            if not bucket.has(entry["key"], entry["bytes"]):
-                out["missing"].append(f"{entry['key']} ({man.parent.relative_to(repo).as_posix()}/{name})")
+            where = f"({man.parent.relative_to(repo).as_posix()}/{name})"
+            if entry.get("parts"):
+                for key, part_sha, size in entry_parts(entry):
+                    if not bucket.has(key, size):
+                        out["missing"].append(f"{key} {where}")
+                    elif verify_sha and hashlib.sha256(bucket.get(key)).hexdigest() != part_sha:
+                        out["missing"].append(f"{key} {where} (read back with another sha256)")
+            elif not bucket.has(entry["key"], entry["bytes"]):
+                out["missing"].append(f"{entry['key']} {where}")
     return out
 
 
@@ -453,9 +573,11 @@ def cmd_media_push(args):
     except (MediaError, modal_requests.R2Error, OSError) as e:
         raise _stop(f"media-push stopped: {e}", "Fix the cause and rerun; finished files are kept "
                     "in R2 and are not uploaded again")
+    split = (f"; {stats['split_files']} file(s) stored in parts, {stats['parts_uploaded']} part(s) uploaded"
+             if stats["split_files"] else "")
     print(f"media-push: {stats['files']} file(s), {_mb(stats['bytes'])}: {stats['uploaded']} uploaded "
           f"({_mb(stats['uploaded_bytes'])}), {stats['present']} already in R2; {stats['manifests']} "
-          f"manifest(s) written; {time.time() - t0:.0f} s. r2://{modal_requests.R2_BUCKET}/{KEY_PREFIX}")
+          f"manifest(s) written{split}; {time.time() - t0:.0f} s. r2://{modal_requests.R2_BUCKET}/{KEY_PREFIX}")
 
 
 def cmd_media_pull(args):

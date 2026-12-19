@@ -1,0 +1,28 @@
+{
+ "body_bytes": 8094,
+ "body_sha256": "d14a6ed01fab4f8ab3322d134f97b6e9611beb43530e32e245c57d7f7062ceaf",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r9-a06#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration matches the text verbatim.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words and values are clearly pronounced.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"No audible synthetic glitches or distortion.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"Pacing is steady and appropriate for documentary style.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses align naturally with sentence boundaries.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Tone and inflection suit the factual material well.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"Clean recording free of background noise or clipping.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"Complete take without cutoffs.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 323,
+  "promptTokenCount": 3389,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1467
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1922
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1206,
+  "totalTokenCount": 4918
+ }
+}

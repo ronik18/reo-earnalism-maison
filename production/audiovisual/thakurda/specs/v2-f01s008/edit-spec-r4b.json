@@ -1,0 +1,21 @@
+{
+ "target": "film-01",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "f01s008-5",
+   "source": {
+    "ref": "plate-kailas-room-day"
+   },
+   "refs": [
+    {
+     "ref": "anchor-kailas-everyday"
+    }
+   ],
+   "instruction": "Picture 1 is Kailas babu's room; keep it as drawn there, with whitewashed walls, red-oxide floor, iron-barred window and low wooden chouki with a white sheet, by plain bright daylight with blue sky in the window. Wide shot from the doorway. Five men in white shirts and white dhotis are seen from behind, backs to the camera. At the left, by the side wall, two of them stand upright at full height. In the middle of the floor the other three sit cross-legged in a row on a woven mat. Beyond them, facing the camera, Kailas babu, the old man of picture 2, small, with a full white moustache and a striped white chadar, sits on the chouki, empty hands in his lap. His is the only face in the picture. Keep his face, hair and costume exactly as in picture 2. Skin, cloth and floors are clean and unmarked; every surface is plain and unlettered.",
+   "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, crown, king's crown, tiara, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object, lit candle, flame, lamp, electric wire, sofa, cushion, outdoors, sky overhead, rooftop, terrace, blank background, empty white background, night, dark window, pillow, tiled floor, parcel, packet, scarf, checked cloth, beard, everyone seated, hookah, candle, trousers, profile face",
+   "seed": 1498950260,
+   "candidates": 1
+  }
+ ]
+}

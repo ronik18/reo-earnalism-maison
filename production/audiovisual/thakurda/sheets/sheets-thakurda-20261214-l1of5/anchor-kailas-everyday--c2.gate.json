@@ -1,0 +1,45 @@
+{
+ "anachronisms": [],
+ "anchor_similarity": null,
+ "checks": {
+  "faces": "ran",
+  "hands": "ran"
+ },
+ "detection": {
+  "eye_open_ear": 0.15,
+  "figure": {
+   "down": 9.0,
+   "half_width": 4.0,
+   "up": 2.0
+  },
+  "frontal": [
+   0.38,
+   0.62
+  ],
+  "max_found": 6,
+  "merge_iou": 0.3,
+  "tile_grids": [
+   1,
+   2,
+   3
+  ],
+  "tile_overlap": 0.25,
+  "tile_upscale": 2.0
+ },
+ "eyes": 2,
+ "faces": 1,
+ "hands": 0,
+ "hands_detached": false,
+ "image_sha256": "0b7f0e29b716ea34855473ec46955267c9512de8a7aab232cc6bcecb63bf5fbe",
+ "models": {
+  "face_landmarker": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "hand_landmarker": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+ },
+ "needs_review": true,
+ "notes": [
+  "a hand could not be judged attached or detached: no hand was found on the character sheet"
+ ],
+ "pass": false,
+ "schema": "eav.sheet-gate/1",
+ "subject": "anchor"
+}

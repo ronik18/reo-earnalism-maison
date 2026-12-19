@@ -1,0 +1,34 @@
+{
+ "body_bytes": 9473,
+ "body_sha256": "76f28d4eb325da9ba7c246b5aee1bf598efdbe7b1e4024bedd241f7a8032cf08",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r5-a02#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\"findings\":[],\"answers\":[{\"id\":\"w1\",\"answer\":\"yes\",\"note\":\"The narrator reads the entire script word for word in the exact order with no additions, omissions, or replacements.\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"All words, including numbers and technical terms such as 2.14, twenty-ninth, joules, 360 million, and 2024, are pronounced clearly and accurately.\"},{\"id\":\"w3\",\"answer\":\"yes\",\"note\":\"The voice sounds natural and is free of metallic timbre, glitches, clicks, warbling, swallowed syllables, or abrupt loudness changes.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"The pacing is steady and comfortable for a general documentary listener, neither rushed nor dragging.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"Pauses occur naturally at sentence and clause boundaries with no excessive silences.\"},{\"id\":\"w6\",\"answer\":\"yes\",\"note\":\"The delivery is engaged and well-suited to the meaning, with natural question intonation at the start and appropriate emphasis.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"The audio is clean with no audible background noise, hiss, hum, distortion, clipping, or echo.\"},{\"id\":\"w8\",\"answer\":\"yes\",\"note\":\"The recording is complete, beginning cleanly at the first word and ending cleanly after the last word.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 306,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 306
+   }
+  ],
+  "promptTokenCount": 2324,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1819
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 505
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1392,
+  "totalTokenCount": 4022
+ }
+}

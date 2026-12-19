@@ -1,6 +1,27 @@
 {
  "schema": "eav.still-review/1",
  "records": {
+  "2e0eae51dc00bcb310780527295f09e2d6358da04f4d89a3c540fe3c6c2b5f0c": {
+   "key": "anchor-boy-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "background is a dim interior (dark wooden post/door frame top left, grey wall) rather than the plain pale ground asked for; top-left corner cluttered",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "smock hem stops at the ankle bone; a short band of bare ankle shows above both feet instead of the hem covering the legs completely",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
   "43b8643ebf6bd5bb5ed834994443b8369781aa8b5d6042014bfb1c6447a25625": {
    "key": "anchor-boy-default--c1",
    "kind": "still",
@@ -42,6 +63,48 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
+  },
+  "e633e2624c5a8c5722e36a3eaf94e515b4152c6a031ae64b34dffbbf857ca6ec": {
+   "key": "anchor-boy-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "background is an interior room (door frame left, skirting board) rather than a plain pale ground",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "smock hem ends above the ankles; a band of bare lower shin shows on both legs, most on the figure's right leg (viewer left)",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
+  "01dff41288107a71f5f2aa352ce9c3410ecf000cd4194a2bc63b474eb68ece8d": {
+   "key": "anchor-boy-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "background is an interior room corner (wall, skirting, side pillars) rather than a plain pale ground",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "hem ends just at the ankles; a sliver of bare ankle shows above each foot",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
   },
   "d5915fd96d18e52a6a42a6c27964203cfdb956d71f820b6b9a8b0e4a80757e50": {
    "key": "anchor-boy-default--c3",
@@ -85,6 +148,27 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
   },
+  "feceefc6c5d8dfe7b77b9fbe9840127bc34795058a3cfabea851ffff2b073546": {
+   "key": "anchor-children-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "girls 1 and 2 (far left) are completely bald; the subject asks for bare heads with plaited or loosely tied hair",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "each girl's far arm is hidden behind her body, so not all hands are visible (only one hand per girl)",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
   "5eeb1ecee817d8229ba714f90609571be4175f66aa905ad872f7fe394006e06c": {
    "key": "anchor-children-default--c2",
    "kind": "still",
@@ -106,6 +190,27 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
   },
+  "a5ff28d5d999aca90b25ee4ede37f811a86f54ef637c257f64ef20b8a6862761": {
+   "key": "anchor-children-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "girl 1 (far left) is completely bald; girl 2 has a bald scalp with two plaits sprouting from behind her ears",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "the girls' far arms are hidden behind their bodies, so not all hands are visible",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
   "117c3859252c3acc4ee249302ec79ec0542147dd7aa60d50d5909bc76b03f146": {
    "key": "anchor-children-default--c3",
    "kind": "still",
@@ -126,6 +231,27 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
+  },
+  "1dd7e8d65aa5c16ab851f04f8341dcc00b7c6b3573a73e74044ccda64d615b96": {
+   "key": "anchor-children-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "girl 1 (far left) is completely bald",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "the girls' far arms are hidden behind their bodies, so not all hands are visible",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
   },
   "1fadc7d1626439192d0d95141abbf5d554dba77c9d305174c09310e74249e9c0": {
    "key": "anchor-frost-default--c1",
@@ -154,6 +280,138 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
   },
+  "33bcdb2d14cf4c4599660b473f73535118ba7914623fc07fb02870ee970aecfa": {
+   "key": "anchor-frost-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "the brush is staff-length (taller than the sprite) with a broad bristle head, not a slender brush with a tiny tip; handle ends in a dark spike at the ground",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "tunic hem is ragged and torn and tied with a thick rope rather than a plain soft tunic with a thin cord",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "pointed elf ears, not asked for; skin reads lilac rather than silver",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
+  "dc7acc16b2aef69da21401199a38f0ee712323297a787e2946b0ab78248c5d00": {
+   "key": "anchor-frost-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The free left hand (viewer's right, about x 850-985, y 770-900) has six digits: a thumb on the left, four downward fingers, and a sixth finger splayed out horizontally to the right.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The brush has a plump round mop-shaped head on a shiny metal ferrule, not the fine brush with a tiny pointed tip the brief asks for (the negative list excluded a round fat brush and a metal ferrule).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Large pointed pink elf ears and a pink button nose are added; neither the brief nor the world bible names them, so they become canon only if root accepts them as the Frost's design.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The free left arm is held out about 30 degrees from the body with the fingers spread, not hanging loosely at the side with the fingers close together as briefed.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Faint grey scuff and streak marks on the ground run into both bottom corners, so the lower corners are not fully plain.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-frost-redo2-20261216",
+   "at": "2026-12-16T04:45:19Z"
+  },
+  "35a7a2ed9ddfa92a4bbdec27ab826460900b1949138b1d9d85601fa1c861e220": {
+   "key": "anchor-frost-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "the brush is staff-length with a broad bristle head, not a slender brush with a tiny tip",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "upper half of the background is a dark slate gradient rather than a plain pale ground",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "pointed elf ears, not asked for; skin reads lilac-grey",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
+  "8a7e7c2903e85561f3058b54178a57e073ab08bd42ca0721b0fa9b914b35b77c": {
+   "key": "anchor-frost-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The free left hand (viewer's right, about x 880-1000, y 790-870) shows only four digits, a thumb, two fingers and a grey-mauve shadowed finger stub under the palm, so a finger is missing or hidden and the hand is not the open five-fingered hand the brief asks for.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The brush has a plump round mop-shaped head on a shiny metal ferrule, not the fine brush with a tiny pointed tip the brief asks for (the negative list excluded a round fat brush and a metal ferrule).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Large pointed pink elf ears and a pink button nose are added; neither the brief nor the world bible names them, so they become canon only if root accepts them as the Frost's design.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The free left arm is held out about 30 degrees from the body with the fingers spread, not hanging loosely at the side with the fingers close together as briefed.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Faint grey scuff and streak marks on the ground run into both bottom corners, so the lower corners are not fully plain.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-frost-redo2-20261216",
+   "at": "2026-12-16T04:45:19Z"
+  },
   "e50d64dc38175cd4859a0ef4a943381fcb760c48467f3d6ded8aab3b5c842a15": {
    "key": "anchor-frost-default--c2",
    "kind": "still",
@@ -180,6 +438,27 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
+  },
+  "0caed3b24046b7514dbe281d6e7726af2d0a10649dc155619db1c26f4635ab46": {
+   "key": "anchor-frost-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "the brush is staff-length with a broad bristle head, not a slender brush with a tiny tip",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "pointed elf ears, not asked for; skin reads lilac rather than silver",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
   },
   "2f010f71ddfc922255099964030c7d5e9ae0fa71ddb9f5952233403b939312f0": {
    "key": "anchor-frost-default--c3",
@@ -214,6 +493,51 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
   },
+  "ce60f71a351e714e7938a54583e9649db739f21cd6fefbf3603900074fc1873a": {
+   "key": "anchor-frost-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "anatomy",
+     "detail": "The front bare foot (the figure's left foot, about x 730-840, y 1235-1280) has only four toes, a big toe and three square toes with no little toe, so the foot is not anatomically right.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "Faint hatched lines on the nose bridge and under the figure's left eye read as small creases or bags, a slight age cue on a child-sized sprite.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The brush has a plump round mop-shaped head on a shiny metal ferrule, not the fine brush with a tiny pointed tip the brief asks for (the negative list excluded a round fat brush and a metal ferrule).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Large pointed pink elf ears and a pink button nose are added; neither the brief nor the world bible names them, so they become canon only if root accepts them as the Frost's design.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The free left arm is held out about 30 degrees from the body with the fingers spread, not hanging loosely at the side with the fingers close together as briefed.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Faint grey scuff and streak marks on the ground run into both bottom corners, so the lower corners are not fully plain.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-frost-redo2-20261216",
+   "at": "2026-12-16T04:45:19Z"
+  },
   "6b71d3c77fe92c3b6a46d0062a06f394bc38d86322367aba3adfe406dc438e7e": {
    "key": "anchor-giant-old--c1",
    "kind": "still",
@@ -228,6 +552,54 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
+  },
+  "73aa0dcd72167cd7d89bb7254210fb816ad4367ec97fd46e7bd71b62c8122c50": {
+   "key": "anchor-giant-old--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "tunic sleeves are olive-khaki while the tunic body is brown, so the tunic reads as two garments",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "arms are spread wide to the sides rather than hands held in front of him; five fingers on each hand, correct",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "face design (large bulbous nose, heavy-lidded sour eyes) does not obviously match the prime Giant's face design; continuity between the two anchors is weak",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
+  "2f50051b6dd4d937115f50cf6eda55b95496974b5a81d34d860075e1833a1127": {
+   "key": "anchor-giant-old--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "arms spread to the sides rather than in front; five fingers on each hand, correct",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "heavy-lidded, slightly sour eyes rather than clearly gentle; big bulbous nose differs from the prime Giant's face design",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
   },
   "a846ddb34c6b5c580d79594c82c83c779f55e31e13b5e76a451d4d29aa00a459": {
    "key": "anchor-giant-old--c2",
@@ -250,6 +622,33 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
   },
+  "20f81872690174c52cdc1ec6228f5ce5fcdc186d6cfc49978b7794ec7a97867b": {
+   "key": "anchor-giant-old--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "left hand (viewer left) and right hand (viewer right): the ring finger is a flat shaded shape with no line art, partly behind its neighbours; count is five per hand but the drawing is inconsistent",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "tunic sleeves olive-khaki against a brown tunic body",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "big bulbous nose differs from the prime Giant's face design",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
   "d6475c345e13389743eca994d5b0d33d428429fb8fb401b6a516196ea74e5c6e": {
    "key": "anchor-giant-old--c3",
    "kind": "still",
@@ -264,6 +663,27 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
+  },
+  "d369f083ff9c1af4d0434b8a3c5ceacca64288bff415d02f376b2207b408b6cd": {
+   "key": "anchor-giant-prime--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "both hands, mid-frame left and right: fingers fused into a curled mitten; only the thumb, one nail-tipped finger and a small pink stub are readable, five fingers cannot be counted, and the hands are curled claws instead of open and relaxed",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "anatomy",
+     "detail": "hands and forearms grossly oversized against a very small head",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
   },
   "f3fdc2ee155fd78cd0d3bf919e056b94cd047bf101b5afe29853b6ee7d182c9d": {
    "key": "anchor-giant-prime--c1",
@@ -313,6 +733,27 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
   },
+  "d9e0a4cc4da8fce7b3a0f3f86cb4ab8a08dbaa78a275ff5191da444326304248": {
+   "key": "anchor-giant-prime--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "both hands: fingers merged into a curled paddle; thumb plus one nail-tipped finger and a stub visible, the rest are only lines on the back of the hand; not the open five-fingered hands asked for",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "anatomy",
+     "detail": "hands and forearms grossly oversized against a small head",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
   "2b8c84823a7795e022c93bb95eb97886fc1a874681452b9c14584e931c5d049f": {
    "key": "anchor-giant-prime--c3",
    "kind": "still",
@@ -339,6 +780,60 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
+  },
+  "9d8a4e3054be36b6a1b7dd3d9156d5e55ed536be2aa9a4476d8b774f47b71899": {
+   "key": "anchor-giant-prime--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "both hands, left and right mid-frame: fingers fused into a curled mitten with a darker stub tucked under; five fingers not countable and hands not open and relaxed",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "anatomy",
+     "detail": "hands and forearms grossly oversized against a small head",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
+  "92e114d2d226adff6c4a0060905ac83ff734f96c292ce864e16c19d89e7ee08d": {
+   "key": "plate-castle-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "peaches on the small trees above the wall, upper right, are drawn oversized (each about half a wall block), not natural size",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "a hedge-framed vine panel and a clipped hedge bed against the foot of the wall, lower right, instead of a plain grassy verge",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "two pale dashed rectangles run down the centre of the dirt road (lower middle), reading as a painted lane line",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Gothic two-light window on the keep instead of narrow arched slits; keep is lower than the towers rather than high",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:48:00Z"
   },
   "e569b4c202a8f90f17861ff9d4428ebdf13d511bcc405d8959412e32eb89fa8d": {
    "key": "plate-castle-day--c1",
@@ -382,6 +877,33 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:23Z"
   },
+  "c73000bf430aa4b12aeb94374eba692c090a092aaee1cf36c7b8b7d560d0ee1a": {
+   "key": "plate-castle-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "peaches on the trees above the wall, upper right, are giant: each fruit is larger than a wall stone; impossible scale",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "the peach 'trees' are small saplings standing on top of the wall rather than tree tops showing above it from the garden",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Gothic tracery window on the keep instead of narrow slits; keep lower than the towers",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:48:00Z"
+  },
   "83ba4b0093e95624d5964b4feb1febb7b0b420036c0d6810ee37e90e6be77404": {
    "key": "plate-castle-day--c3",
    "kind": "still",
@@ -402,6 +924,54 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:23Z"
+  },
+  "c278fdfd48735806d14f02f25e20e1e4876d3540824580f861582c27250c0855": {
+   "key": "plate-castle-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "peaches on the trees beyond the wall, upper right, are oversized cartoon spheres, each a large share of the crown, not natural size",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "hard cast shadow from the wall across the verge, lower right, rather than soft diffused daylight",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Gothic tracery window on the keep instead of narrow slits; keep lower than the towers",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:48:00Z"
+  },
+  "0c4b38a1e6a0c39898b01b9d4a63686fad7cdcbc2f45b375a00904b6c83914da": {
+   "key": "plate-garden-autumn-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "foreground peaches (left and right trees) are slightly large for their leaves; fallen leaves are maple-shaped rather than peach leaves",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Gothic tracery window on the keep and keep lower than the towers; two small dark holes near the top of the keep",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:48:00Z"
   },
   "a987ea63dd56758f5f2b9e5c852c1b822934647ac2dad1c429ef4e971985afe9": {
    "key": "plate-garden-autumn-day--c1",
@@ -430,6 +1000,27 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
   },
+  "28ec79484dcf6fba2687185980a62eea3da7a770d0daaf6cc7b1528f6d92c442": {
+   "key": "plate-garden-autumn-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "two grey-haired old men peer over the far wall on either side of the castle door, centre; the plate must be empty",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "foreground peaches slightly large; maple-shaped fallen leaves",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:48:00Z"
+  },
   "3aed526a0330c42f82c7bc40e1fdf5c296ba3858ab59657139893ac3b4b3b745": {
    "key": "plate-garden-autumn-day--c2",
    "kind": "still",
@@ -450,6 +1041,27 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
+  },
+  "170a011057ae6852a76cde4745ddb6e322024b8272bf3ec48edcd260b47cd00d": {
+   "key": "plate-garden-autumn-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "foreground peaches slightly large for their leaves; fallen leaves maple-shaped",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Gothic tracery windows and a tracery-filled arch where the door is; keep lower than the towers",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:48:00Z"
   },
   "a4322e3d4ef870adc5e76a1220f3d7e2c70e1970c0d82068b85e2c42637f5b66": {
    "key": "plate-garden-autumn-day--c3",
@@ -499,6 +1111,66 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
   },
+  "b8a2a12afd4b16f5faaa01ce059c72a8d78f16f279feaf20933a32a946d08606": {
+   "key": "plate-garden-spring-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "ripe pink peaches with leaves fill the bottom-left and bottom-right corners: fruit in a spring blossom plate, and clutter at the image edges",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "eleven trees, not twelve: five on the left row, six on the right",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "'pearl-white' blossom drawn literally as glossy pearl beads scattered through the tree crowns",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "castle stands in the line of the far wall rather than beyond it; Gothic tracery windows instead of narrow arched slits",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
+  "361133656809fbfd38756a0790073dba8a2679bb02728bab93e04b33a58f170d": {
+   "key": "plate-garden-spring-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "a grey-haired, moustached giant's head and shoulders peer over the keep between the towers, top centre; the plate must be empty, and the face is off canon (no beard)",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "ten trees, not twelve: five per row",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "glossy pearl beads in the blossom",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
   "e933a06bda59e0c294a671c7a18898d7cf811b0d9e1b6e8233e10fc0067841f5": {
    "key": "plate-garden-spring-day--c2",
    "kind": "still",
@@ -526,6 +1198,33 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
   },
+  "df1c886c1e94ac3e0589aefb6d0c2c82e49da20f6d519d679041913a3ee61471": {
+   "key": "plate-garden-spring-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "a grey-haired, moustached giant's head and shoulders peer over the keep between the towers, top centre; the plate must be empty",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "eight trees, not twelve: four per row",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "glossy pearl beads in the blossom",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:47:59Z"
+  },
   "f5440ff23dabc84d5826d38db4854ba229ba6bc93d1974a635b694d29838bc02": {
    "key": "plate-garden-spring-day--c3",
    "kind": "still",
@@ -546,6 +1245,27 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
+  },
+  "0cf3927341e53c0b8dd3c57c9ddabcb78c3b7924de9318e0a56338fc299af1fe": {
+   "key": "plate-garden-winter-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "pink peaches/buds hang on the bare branches of the front trees left and right; the subject asks for no leaves, no blossom and no fruit at all",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "garden wall has no crenellations here (inconsistent with the other plates) and the keep shows a Gothic tracery window; small orange dot on the keep battlement",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:48:00Z"
   },
   "b15e312f0bde43154f0729a09e407ac0ed722ac3fd705a1139213f5570d8efc6": {
    "key": "plate-garden-winter-day--c1",
@@ -600,6 +1320,54 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:22Z"
+  },
+  "b64488bdba935deac20f8571e1e8efed0858aa4a8a3bd3adc5cff194713e3fd6": {
+   "key": "plate-garden-winter-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "many pink peaches/buds on the branches of the front trees left and right; the subject asks for no fruit and no blossom at all",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Gothic tracery windows instead of narrow slits",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:48:00Z"
+  },
+  "9dc021cd07104df52126fe01791e43611b3004c9de4ac663224e3e1c0a1cc3a0": {
+   "key": "plate-garden-winter-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "pink peaches on the branches of the front trees left and right; the subject asks for no fruit at all",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "extra_figure",
+     "detail": "a second small crenellated tower stands behind the right tower, right of centre, so the castle is not the only building in view",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Gothic tracery windows instead of narrow slits",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-sg-20261216",
+   "at": "2026-12-16T02:48:00Z"
   },
   "f10015d9660874355868cde368c8a2aa0fc3ec0bfd987502237c3065f0962e4c": {
    "key": "plate-garden-winter-day--c3",

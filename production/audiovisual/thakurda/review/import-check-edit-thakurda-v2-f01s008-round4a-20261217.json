@@ -1,0 +1,38 @@
+{
+  "schema": "eav.import-check/1",
+  "check_version": 2,
+  "job": "edit-thakurda-v2-f01s008-round4a-20261217",
+  "ref_min": 0.4,
+  "candidates": [
+    {
+      "key": "f01s008-4--c1",
+      "file": "f01s008-4--c1.png",
+      "sha256": "be1f8d39574a64a18d09205ce3fefe5876c2d8c89c0ad1d5b1be45c87e461e66",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.2496,
+        "ref_corr": 0.013,
+        "ref": "refs/sheets-thakurda-redo-20261215-l1of4--anchor-neighbours-default--c1.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    },
+    {
+      "key": "f01s008-7--c1",
+      "file": "f01s008-7--c1.png",
+      "sha256": "85995263faed3c62a3547bed859c7c7da5de9266bd32f5ec5ac4da50339068b9",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.1015,
+        "ref_corr": -0.0059,
+        "ref": "refs/sheets-thakurda-redo-20261215-l1of4--anchor-neighbours-default--c1.png"
+      },
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    }
+  ]
+}

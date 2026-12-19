@@ -1,0 +1,940 @@
+{
+ "schema": "earth-stops.arrange-mix-proof/1",
+ "kind": "REAL stems (job music-4285f52d, ACE-Step v1 3.5B); measured by scripts, not heard",
+ "run_utc": "2026-12-18T08:25Z",
+ "command": "arrange_mix.py --stems music/music-4285f52d --timing timing-v5.json --contract contract-v3.json --bed-lufs -32 --tag mix1- (other options default); then measure_mix.py",
+ "inputs": {
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "plan_sha256": "04a7a6ed829e0bc7d0ba2d0610909a777fac0393c164d9daa3ca869a41f37b22",
+  "narration_sha256": "1f70007f2c85265ffa0ba50d75e052e3d7e54b88952d530b9142bc79548a5ed0",
+  "contract": "prove/contract-v3.json",
+  "cue_sheet": "cue-sheet-v4.md",
+  "stems": {
+   "still-drone": {
+    "file": "still-drone-2026121700.wav",
+    "sha256": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060"
+   },
+   "dry-drone": {
+    "file": "dry-drone-2026121710.wav",
+    "sha256": "2d3fc7824b2819d0535663248316e1ceb16778b65b3c57fa3b3331ad611d2fa0"
+   },
+   "round-drone": {
+    "file": "round-drone-2026121720.wav",
+    "sha256": "d0709a27672a20e93676e9e6c529a416f7bbf5c0f15382764a070b94f86a5393"
+   },
+   "cold-drone": {
+    "file": "cold-drone-2026121730.wav",
+    "sha256": "ccf0ff6e0186a874201f8fbe8aba15ca4170edd5ce7b76d5e505fbda78b17d2c"
+   },
+   "deep-drone": {
+    "file": "deep-drone-2026121740.wav",
+    "sha256": "68a33f7794c05769a4f09ed1d8116666811995b36d8052da3bd8e4cf8f416f90"
+   },
+   "tide-drone": {
+    "file": "tide-drone-2026121750.wav",
+    "sha256": "716cbacd42f75af56822c925252697c64962fa29611482e51755d4ab19507969"
+   },
+   "warm-drone": {
+    "file": "warm-drone-2026121760.wav",
+    "sha256": "3b12ebcd7572f82a6df73e27ec6a2309fb89f7b127b47a046a4f0d2462b5406d"
+   },
+   "still-solo": {
+    "file": "still-solo-2026121701.wav",
+    "sha256": "5c696dde2ab889b536eb7b2d54da445c9074685a7e34970f15f6c9aba48c7804"
+   },
+   "dry-phrase": {
+    "file": "dry-phrase-2026121712.wav",
+    "sha256": "cb70124e08031688910028ae085c5b79e3fc89d7e221773b86ab1c8dbbae555e"
+   },
+   "dry-solo": {
+    "file": "dry-solo-2026121711.wav",
+    "sha256": "fd77e33b09c1ba9a6c3208ebddec84383427037b4567739f404a6b6067984b0e"
+   },
+   "round-solo": {
+    "file": "round-solo-2026121721.wav",
+    "sha256": "d5306452ced16610039cdbf3c054c260b30f1bb1a911579f29ea6ed084d78e8c"
+   },
+   "cold-phrase": {
+    "file": "cold-phrase-2026121732.wav",
+    "sha256": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc"
+   },
+   "deep-solo": {
+    "file": "deep-solo-2026121741.wav",
+    "sha256": "37e793fb8498e92b7f3d70d61ca095f37fe314ccd49c1725b546feda0bd38725"
+   },
+   "tide-phrase": {
+    "file": "tide-phrase-2026121752.wav",
+    "sha256": "b300d5799989e173d4f9e3f29b34719c168c43edff15ff4d3e2294667b6a00b0"
+   },
+   "round-phrase": {
+    "file": "round-phrase-2026121722.wav",
+    "sha256": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236"
+   },
+   "cold-solo": {
+    "file": "cold-solo-2026121731.wav",
+    "sha256": "88233565dd120a73ddec9b1f4c873d46538c52736ffee2e0932b8e3669567d7a"
+   },
+   "warm-solo": {
+    "file": "warm-solo-2026121761.wav",
+    "sha256": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b"
+   },
+   "warm-phrase": {
+    "file": "warm-phrase-2026121762.wav",
+    "sha256": "abf1c4f06874b080a98d0628b51e05271a9e0252421da9d0ba0c0f6688ac372d"
+   }
+  },
+  "stems_not_used": [
+   "deep-phrase",
+   "still-phrase",
+   "tide-solo"
+  ]
+ },
+ "settings": {
+  "fx_mode": "after-duck",
+  "fx_db": -14.0,
+  "duck_db": 19.0,
+  "target_lufs": -14.0,
+  "bed_reference_rms_dbfs": -32.0,
+  "substitutions": "none: no stem was NOT USABLE (stems-intake-v1.md)",
+  "length_fix": "arrange_mix.py snaps master_s (4 decimals in the timing file) to whole 24 fps frames: 12,854 frames = 25,708,000 samples"
+ },
+ "contract_rows": {
+  "R-C2 integrated": {
+   "threshold": "-14.0 LUFS +/- 1.0",
+   "measured": -14.0,
+   "verdict": "PASS"
+  },
+  "R-C2 true peak": {
+   "threshold": "no higher than -1.0 dBTP",
+   "measured": -2.4,
+   "verdict": "PASS"
+  },
+  "R-C2 narration short-term floor": {
+   "threshold": "no lower than -18.0 LUFS over windows at least half speech",
+   "measured_min": -18.0,
+   "windows": 5159,
+   "verdict": "PASS",
+   "note": "the minimum sits exactly on the floor: four local lifts of the narration levelling put it there; a different take moves it"
+  },
+  "R-C3 music and effects under narration": {
+   "threshold": "at least 12.0 LU below while speech is present",
+   "measured_min_lu": 13.8,
+   "windows": 5159,
+   "windows_below": 0,
+   "verdict": "PASS"
+  },
+  "R-C1 word error rate": {
+   "verdict": "NOT RUN",
+   "reason": "no transcript made or supplied in this run; the narration is unchanged from v5, whose own verification is elsewhere"
+  },
+  "R-C4 pronunciation": {
+   "verdict": "NEEDS A LISTENER",
+   "reason": "subjective row; nothing here can hear"
+  }
+ },
+ "overall": "all measured rows PASS; R-C1 not run; R-C4 and every listening judgement NEEDS A LISTENER; a mix that passes its meters is not an accepted mix",
+ "narration_levelling": {
+  "rider": {
+   "reference_local_level_db": -24.52,
+   "gain_db_min": -2.54,
+   "gain_db_max": 5.92,
+   "frames_raised_over_1db": 1284,
+   "frames_lowered_over_1db": 822,
+   "frames": 5355
+  },
+  "before": {
+   "lufs": -24.7,
+   "true_peak": -1.3,
+   "lra": 4.0
+  },
+  "after": {
+   "lufs": -29.0,
+   "true_peak": -16.4,
+   "lra": 2.5
+  },
+  "local_lifts_db": [
+   {
+    "from_s": 32.0,
+    "to_s": 35.0,
+    "db": 1.5
+   },
+   {
+    "from_s": 170.4,
+    "to_s": 173.4,
+    "db": 1.7
+   },
+   {
+    "from_s": 282.0,
+    "to_s": 285.4,
+    "db": 4.4
+   },
+   {
+    "from_s": 437.9,
+    "to_s": 441.0,
+    "db": 2.5
+   }
+  ],
+  "limiter_loudest_peak_reduced_db": 17.6,
+  "frames_100ms_peak_reduced_over_1db": 3379,
+  "frames_100ms_peak_reduced_over_3db": 2669,
+  "frames_100ms_peak_reduced_over_6db": 1637,
+  "frames_100ms": 5355,
+  "narration_peak_to_loudness_db_before": 23.4,
+  "narration_peak_to_loudness_db_after": 12.6,
+  "leveled_file": "mix1-narration-leveled.wav",
+  "leveled_sha256": "3b60ce5f335a2f2052499bfc8176c369a160cd041754eea0b59f4169cb9b4748"
+ },
+ "master_gain": {
+  "linear_gain_db": 15.0,
+  "relative_residual_rms": 7e-05,
+  "reading": "a residual near 0 means the mastering was one linear gain, so narration and bed stems at master level are exact"
+ },
+ "duck_and_master": {
+  "ok": true,
+  "lufs": -14.0,
+  "true_peak": -4.4,
+  "lra": 2.5,
+  "duck_db": 19.0,
+  "target_lufs": -14.0
+ },
+ "linear_gain_gated": {
+  "ok": true,
+  "lufs": -14.0,
+  "true_peak": -2.4,
+  "lra": 2.5
+ },
+ "audio_check": {
+  "exit_code": 1,
+  "overall": "incomplete",
+  "checks": {
+   "master_loudness": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 2.5,
+    "status": "pass",
+    "threshold_integrated_target": -14.0,
+    "threshold_integrated_tolerance": 1.0,
+    "threshold_max_true_peak": -1.0,
+    "true_peak_dbtp": -2.4
+   },
+   "music_under_speech": {
+    "below_margin_at_s": [],
+    "min_margin_lu": 13.8,
+    "min_speech_fraction": 0.5,
+    "speech_source": "silence_threshold_-45.0dBFS",
+    "speech_windows": 5159,
+    "status": "pass",
+    "threshold_min_margin_lu": 12.0
+   },
+   "narration_short_term": {
+    "below_floor_at_s": [],
+    "min_lufs": -18.0,
+    "min_speech_fraction": 0.5,
+    "speech_source": "silence_threshold_-45.0dBFS",
+    "speech_windows": 5159,
+    "status": "pass",
+    "threshold_min_lufs": -18.0,
+    "windows_total": 5326
+   },
+   "word_error_rate": {
+    "reason": "no input given for script, transcript",
+    "status": "not_run"
+   }
+  },
+  "thresholds": {
+   "integrated_target": -14.0,
+   "integrated_tolerance": 1.0,
+   "max_true_peak": -1.0,
+   "max_wer": 0.03,
+   "min_margin": 12.0,
+   "min_short_term": -18.0
+  }
+ },
+ "measure": {
+  "loudness": {
+   "master": {
+    "lufs": -14.0,
+    "true_peak": -2.4,
+    "lra": 2.5
+   },
+   "master_16bit_gated": {
+    "lufs": -14.0,
+    "true_peak": -2.4,
+    "lra": 2.5
+   },
+   "narration": {
+    "lufs": -14.0,
+    "true_peak": -4.4,
+    "lra": 2.5
+   },
+   "bed_with_effects": {
+    "lufs": -38.3,
+    "true_peak": -11.3,
+    "lra": 17.6
+   },
+   "music_only": {
+    "lufs": -43.9,
+    "true_peak": -13.3,
+    "lra": 17.5
+   },
+   "effects_only": {
+    "lufs": -28.9,
+    "true_peak": -11.5,
+    "lra": 6.1
+   }
+  },
+  "narration_short_term": {
+   "floor": -18.0,
+   "windows": 5159,
+   "min_lufs": -18.0,
+   "quietest_moments": [
+    {
+     "window_end_s": 35.0,
+     "lufs": -18.0
+    },
+    {
+     "window_end_s": 173.4,
+     "lufs": -18.0
+    },
+    {
+     "window_end_s": 183.7,
+     "lufs": -18.0
+    },
+    {
+     "window_end_s": 261.6,
+     "lufs": -18.0
+    },
+    {
+     "window_end_s": 441.0,
+     "lufs": -18.0
+    }
+   ]
+  },
+  "margin": {
+   "threshold_lu": 12.0,
+   "windows": 5159,
+   "min_lu": 13.8,
+   "windows_below": 0,
+   "worst_10_moments_3s_window_end_s": [
+    {
+     "t_s": 392.1,
+     "margin_lu": 13.8
+    },
+    {
+     "t_s": 183.8,
+     "margin_lu": 13.9
+    },
+    {
+     "t_s": 261.6,
+     "margin_lu": 14.3
+    },
+    {
+     "t_s": 285.1,
+     "margin_lu": 15.6
+    },
+    {
+     "t_s": 355.4,
+     "margin_lu": 19.1
+    },
+    {
+     "t_s": 497.4,
+     "margin_lu": 19.3
+    },
+    {
+     "t_s": 511.1,
+     "margin_lu": 19.7
+    },
+    {
+     "t_s": 377.8,
+     "margin_lu": 20.0
+    },
+    {
+     "t_s": 366.4,
+     "margin_lu": 20.3
+    },
+    {
+     "t_s": 138.6,
+     "margin_lu": 21.1
+    }
+   ],
+   "music_only_min_lu": 20.5,
+   "worst_10s_windows_mean_lu": [
+    {
+     "from_s": 183.0,
+     "to_s": 193.0,
+     "mean_margin_lu": 23.69
+    },
+    {
+     "from_s": 503.0,
+     "to_s": 513.0,
+     "mean_margin_lu": 24.55
+    },
+    {
+     "from_s": 348.0,
+     "to_s": 358.0,
+     "mean_margin_lu": 25.34
+    },
+    {
+     "from_s": 363.0,
+     "to_s": 373.0,
+     "mean_margin_lu": 25.45
+    },
+    {
+     "from_s": 388.0,
+     "to_s": 398.0,
+     "mean_margin_lu": 25.54
+    },
+    {
+     "from_s": 373.0,
+     "to_s": 383.0,
+     "mean_margin_lu": 26.63
+    },
+    {
+     "from_s": 493.0,
+     "to_s": 503.0,
+     "mean_margin_lu": 27.78
+    },
+    {
+     "from_s": 133.0,
+     "to_s": 143.0,
+     "mean_margin_lu": 27.93
+    },
+    {
+     "from_s": 213.0,
+     "to_s": 223.0,
+     "mean_margin_lu": 28.05
+    },
+    {
+     "from_s": 283.0,
+     "to_s": 293.0,
+     "mean_margin_lu": 28.65
+    }
+   ]
+  },
+  "ducking": {
+   "method": "ducking gain of mix.duck_and_master = ducked score over the bed given to it, plus 12 dB (its fixed score gain), 50 ms RMS frames, only where the bed is above -85 dBFS; entry = gain falling through -10 dB, exit = rising through -10 dB",
+   "design": "19 dB, 150 ms ramps, 300 ms bridge, 150 ms hold",
+   "frames_with_bed": 9925,
+   "frames_ducked_over_10db": 9199,
+   "share_of_bed_time_ducked": 0.927,
+   "steady_depth_db_median_of_ducked_frames": -19.0,
+   "deepest_db": -19.0,
+   "entries": 99,
+   "exits": 99,
+   "entry_depth_db_deepest_within_3s": {
+    "n": 99,
+    "min": -19.0,
+    "median": -19.0,
+    "max": -19.0
+   },
+   "entry_ramp_s_10_to_90_percent": {
+    "n": 99,
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.3
+   },
+   "exit_depth_db_before": {
+    "n": 99,
+    "min": -19.0,
+    "median": -19.0,
+    "max": -19.0
+   },
+   "exit_ramp_s_90_to_10_percent": {
+    "n": 99,
+    "min": 0.0,
+    "median": 0.1,
+    "max": 1.55
+   },
+   "shallowest_entries": [
+    {
+     "t_s": 332.2,
+     "depth_db": -19.0
+    },
+    {
+     "t_s": 436.6,
+     "depth_db": -19.0
+    },
+    {
+     "t_s": 155.9,
+     "depth_db": -19.0
+    },
+    {
+     "t_s": 229.5,
+     "depth_db": -19.0
+    },
+    {
+     "t_s": 29.25,
+     "depth_db": -19.0
+    }
+   ],
+   "slowest_exit_ramps": [
+    {
+     "t_s": 183.55,
+     "ramp_s": 1.55
+    },
+    {
+     "t_s": 261.3,
+     "ramp_s": 1.55
+    },
+    {
+     "t_s": 10.1,
+     "ramp_s": 0.1
+    },
+    {
+     "t_s": 14.85,
+     "ramp_s": 0.1
+    },
+    {
+     "t_s": 16.0,
+     "ramp_s": 0.1
+    }
+   ],
+   "narration_speech_spans_by_audiocheck": 80
+  },
+  "masking_2_5khz": {
+   "method": "0.5 s power mean of 2-5 kHz band power, bed (music and effects) minus narration, both at master level, frames where the narration band is within 30 dB of its 95th percentile",
+   "frames_considered": 4512,
+   "median_bed_minus_narration_db": -48.7,
+   "worst_10_moments": [
+    {
+     "t_s": 340.9,
+     "bed_minus_narration_db": 1.4,
+     "narration_band_dbfs": -52.2,
+     "bed_band_dbfs": -50.9
+    },
+    {
+     "t_s": 503.4,
+     "bed_minus_narration_db": -3.5,
+     "narration_band_dbfs": -47.3,
+     "bed_band_dbfs": -50.9
+    },
+    {
+     "t_s": 78.0,
+     "bed_minus_narration_db": -3.6,
+     "narration_band_dbfs": -43.5,
+     "bed_band_dbfs": -47.1
+    },
+    {
+     "t_s": 182.2,
+     "bed_minus_narration_db": -4.1,
+     "narration_band_dbfs": -38.9,
+     "bed_band_dbfs": -43.0
+    },
+    {
+     "t_s": 375.4,
+     "bed_minus_narration_db": -6.7,
+     "narration_band_dbfs": -37.3,
+     "bed_band_dbfs": -43.9
+    },
+    {
+     "t_s": 496.9,
+     "bed_minus_narration_db": -7.9,
+     "narration_band_dbfs": -43.9,
+     "bed_band_dbfs": -51.8
+    },
+    {
+     "t_s": 88.7,
+     "bed_minus_narration_db": -8.9,
+     "narration_band_dbfs": -39.2,
+     "bed_band_dbfs": -48.1
+    },
+    {
+     "t_s": 311.9,
+     "bed_minus_narration_db": -9.2,
+     "narration_band_dbfs": -35.4,
+     "bed_band_dbfs": -44.6
+    },
+    {
+     "t_s": 240.6,
+     "bed_minus_narration_db": -10.1,
+     "narration_band_dbfs": -38.0,
+     "bed_band_dbfs": -48.1
+    },
+    {
+     "t_s": 436.4,
+     "bed_minus_narration_db": -10.4,
+     "narration_band_dbfs": -54.0,
+     "bed_band_dbfs": -64.4
+    }
+   ],
+   "reading": "no contract threshold; a bed within about 12 dB of the narration in this band at a moment is where consonants may be masked: NEEDS A LISTENER"
+  },
+  "silence": {
+   "frames_100ms_below_minus70dbfs_runs_of_0.3s_or_more": [
+    {
+     "from_s": 104.1,
+     "to_s": 104.4,
+     "length_s": 0.3,
+     "min_frame_dbfs": -73.4
+    },
+    {
+     "from_s": 233.6,
+     "to_s": 233.9,
+     "length_s": 0.3,
+     "min_frame_dbfs": -74.3
+    }
+   ],
+   "digital_zero_samples_runs_over_0.1s": 0
+  },
+  "clipping": {
+   "samples_abs_ge_0.9999": 0,
+   "peak_dbfs": -2.44,
+   "true_peak_dbtp": -2.4
+  },
+  "tail": {
+   "master_seconds": 535.5833,
+   "last_sample_above_minus70dbfs_s": 535.583,
+   "last_narration_sample_above_minus60dbfs_s": 535.583,
+   "last_music_sample_above_minus70dbfs_s": 522.859,
+   "last_second_rms_dbfs_per_second_final_10_s": [
+    -22.6,
+    -51.3,
+    -52.7,
+    -56.1,
+    -56.1,
+    -56.1,
+    -56.2,
+    -56.1,
+    -56.2,
+    -56.0
+   ],
+   "last_sample_abs": 0.0019595916382968426,
+   "first_sample_abs": 0.0
+  },
+  "moments": {
+   "three_loudest_music_only_3s_windows": [
+    {
+     "window_end_s": 509.6,
+     "lufs": -36.5
+    },
+    {
+     "window_end_s": 371.2,
+     "lufs": -38.2
+    },
+    {
+     "window_end_s": 392.2,
+     "lufs": -38.2
+    }
+   ],
+   "quietest_narration_window_end_s": 35.0
+  },
+  "master_24bit_vs_16bit_difference_rms_dbfs": -101.1
+ },
+ "bed_build": {
+  "floor_pauses": [
+   "P4",
+   "P5",
+   "P6",
+   "P8",
+   "P9"
+  ],
+  "floor_pauses_skipped_too_short": [
+   "P11"
+  ],
+  "effects": {
+   "E1_ticks": 31,
+   "E2_whooshes": 4,
+   "fx_db_added": -14.0,
+   "E3_used": false
+  },
+  "cues": {
+   "M01": {
+    "in_s": 0.0,
+    "out_s": 11.76,
+    "in_sample": 0,
+    "out_sample": 564480,
+    "segments": [
+     {
+      "mood": "still",
+      "from_s": 0.0,
+      "to_s": 11.76,
+      "window_start_s": 0.0
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0,
+     "solo": -9.0
+    },
+    "min_db": -5.0,
+    "max_db": -5.0
+   },
+   "M02": {
+    "in_s": 12.16,
+    "out_s": 31.89,
+    "in_sample": 583680,
+    "out_sample": 1530720,
+    "segments": [
+     {
+      "mood": "still",
+      "from_s": 12.16,
+      "to_s": 31.89,
+      "window_start_s": 12.76
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0
+    },
+    "min_db": -10.0,
+    "max_db": -10.0
+   },
+   "M03": {
+    "in_s": 33.39,
+    "out_s": 98.55,
+    "in_sample": 1602720,
+    "out_sample": 4730400,
+    "segments": [
+     {
+      "mood": "dry",
+      "from_s": 33.39,
+      "to_s": 98.55,
+      "window_start_s": 0.0
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0,
+     "phrase": -4.0
+    },
+    "min_db": -10.0,
+    "max_db": -5.0
+   },
+   "M04": {
+    "in_s": 104.43,
+    "out_s": 114.75,
+    "in_sample": 5012640,
+    "out_sample": 5508000,
+    "segments": [
+     {
+      "mood": "dry",
+      "from_s": 104.43,
+      "to_s": 114.75,
+      "window_start_s": 66.16
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0,
+     "solo": -6.0
+    },
+    "min_db": -10.0,
+    "max_db": -5.0
+   },
+   "M05": {
+    "in_s": 116.25,
+    "out_s": 172.07,
+    "in_sample": 5580000,
+    "out_sample": 8259360,
+    "segments": [
+     {
+      "mood": "round",
+      "from_s": 116.25,
+      "to_s": 172.07,
+      "window_start_s": 0.0
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0,
+     "solo": -6.0
+    },
+    "min_db": -10.0,
+    "max_db": -5.0
+   },
+   "M06": {
+    "in_s": 173.57,
+    "out_s": 229.77,
+    "in_sample": 8331360,
+    "out_sample": 11028960,
+    "segments": [
+     {
+      "mood": "cold",
+      "from_s": 173.57,
+      "to_s": 229.77,
+      "window_start_s": 0.0
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0,
+     "phrase": -4.0
+    },
+    "min_db": -10.0,
+    "max_db": -5.0
+   },
+   "M07": {
+    "in_s": 234.01,
+    "out_s": 284.78,
+    "in_sample": 11232480,
+    "out_sample": 13669440,
+    "segments": [
+     {
+      "mood": "cold",
+      "from_s": 234.01,
+      "to_s": 284.78,
+      "window_start_s": 57.2
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0
+    },
+    "min_db": -10.0,
+    "max_db": -10.0
+   },
+   "M08": {
+    "in_s": 284.78,
+    "out_s": 332.3,
+    "in_sample": 13669440,
+    "out_sample": 15950400,
+    "segments": [
+     {
+      "mood": "deep",
+      "from_s": 284.78,
+      "to_s": 332.3,
+      "window_start_s": 0.0
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0,
+     "solo": -6.0
+    },
+    "min_db": -10.0,
+    "max_db": -5.0
+   },
+   "M09": {
+    "in_s": 338.37,
+    "out_s": 390.49,
+    "in_sample": 16241760,
+    "out_sample": 18743520,
+    "segments": [
+     {
+      "mood": "tide",
+      "from_s": 338.37,
+      "to_s": 390.49,
+      "window_start_s": 0.0
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0,
+     "phrase": -4.0
+    },
+    "min_db": -10.0,
+    "max_db": -5.0
+   },
+   "M10": {
+    "in_s": 390.49,
+    "out_s": 415.32,
+    "in_sample": 18743520,
+    "out_sample": 19935360,
+    "segments": [
+     {
+      "mood": "cold",
+      "from_s": 390.49,
+      "to_s": 415.32,
+      "window_start_s": 108.97
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0,
+     "phrase": -4.0
+    },
+    "min_db": -10.0,
+    "max_db": -5.0
+   },
+   "M11": {
+    "in_s": 415.32,
+    "out_s": 436.72,
+    "in_sample": 19935360,
+    "out_sample": 20962560,
+    "segments": [
+     {
+      "mood": "cold",
+      "from_s": 415.32,
+      "to_s": 436.72,
+      "window_start_s": 134.8
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0
+    },
+    "min_db": -10.0,
+    "max_db": -10.0
+   },
+   "M12": {
+    "in_s": 441.14,
+    "out_s": 478.9,
+    "in_sample": 21174720,
+    "out_sample": 22987200,
+    "segments": [
+     {
+      "mood": "dry",
+      "from_s": 441.14,
+      "to_s": 459.86,
+      "window_start_s": 77.48
+     },
+     {
+      "mood": "round",
+      "from_s": 459.86,
+      "to_s": 468.86,
+      "window_start_s": 56.82
+     },
+     {
+      "mood": "cold",
+      "from_s": 468.86,
+      "to_s": 478.9,
+      "window_start_s": 157.2
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0,
+     "solo": -6.0,
+     "phrase": -4.0
+    },
+    "min_db": -5.0,
+    "max_db": -5.0
+   },
+   "M13": {
+    "in_s": 480.74,
+    "out_s": 525.59,
+    "in_sample": 23075520,
+    "out_sample": 25228320,
+    "segments": [
+     {
+      "mood": "warm",
+      "from_s": 480.74,
+      "to_s": 525.59,
+      "window_start_s": 0.0
+     }
+    ],
+    "roles_db": {
+     "drone": 0.0,
+     "solo": -6.0,
+     "phrase": -4.0
+    },
+    "min_db": -60.0,
+    "max_db": 0.0
+   }
+  }
+ },
+ "scratch_audio_sha256": {
+  "mix1-master.wav": "d89ae08212df1a954340fff87a0d2e6dc3038a12dcefb41e0efea5046fe22ac5",
+  "mix1-master-24bit.wav": "36bf0e3854934b1a4cb0ccfd5f8a8df930e8ace416a1029c4930a3259bb4c0ea",
+  "mix1-narration-at-master-level.wav": "59d37fef43f8e6711ca6c37f0dfbace5faf7e1a827e4805d5eb20a78ebb35143",
+  "mix1-bed-at-master-level.wav": "84c7ce18f9ba923dc7b3bed2de48e24f4e8a1fbb6091d18f0c212b9701c2e849",
+  "mix1-fx-at-master-level.wav": "ef9d58eb586ad8aaf83909f2a245b7b3b2b633b4d468752e48de5e2a2026435e",
+  "mix1-music-at-master-level.wav": "9e372cd7c6236b46f43408f55aafb07c413b70eae2d949b75a028bbe91ed5c25"
+ },
+ "listening_copies_sha256": {
+  "mix1-excerpt-120s-256k.m4a": {
+   "sha256": "faf5f36686ea7fcdf8a4756c67579d2fc1aaadaa08932fd0d2590b9a6a7e52ce",
+   "bytes": 3990466
+  },
+  "mix1-master-256k.m4a": {
+   "sha256": "da78cfef40513ee0e90bc9e59114168582659a4cd3f1cdec0a71119b5629a9cf",
+   "bytes": 17702521
+  }
+ },
+ "wall_s": {
+  "build_bed_s": 7.8,
+  "write_bed_s": 1.2,
+  "narration_levelling_s": 98.1,
+  "duck_and_master_s": 45.9,
+  "stems_at_master_level_s": 25.0,
+  "audio_check_s": 19.9,
+  "total_s": 198.8
+ }
+}

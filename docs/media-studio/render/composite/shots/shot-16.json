@@ -1,0 +1,228 @@
+{
+ "shot": 16,
+ "kind": "pkgc",
+ "template": "T1 Plate + T5 Cross-section",
+ "case_tag": "Case 2: a slow fade",
+ "plan_row": "16: cross-section in an inset disc in the right margin, 'schematic, not to scale': a circle and an exaggerated oblate outline, equatorial radius '6,378 km', polar radius '6,357 km', the bulge shaded, label 'about 21 km'; the plate itself carries the true WGS 84 flattening and has no cloud layer; the plate drifts slowly left so the disc sits in the margin (direction-manifest-v4.md row 16).",
+ "cues": [
+  {
+   "t": 1.6,
+   "anchor": "perfect",
+   "action": "circle",
+   "text": "schematic, not to scale"
+  },
+  {
+   "t": 2.8,
+   "anchor": "equatorial",
+   "action": "eqline"
+  },
+  {
+   "t": 4.0,
+   "anchor": "6,378",
+   "action": "eqlab",
+   "text": "6,378 km"
+  },
+  {
+   "t": 5.6,
+   "anchor": "polar",
+   "action": "polline"
+  },
+  {
+   "t": 6.4,
+   "anchor": "6,357",
+   "action": "pollab",
+   "text": "6,357 km"
+  },
+  {
+   "t": 8.0,
+   "anchor": "bulges",
+   "action": "bulge"
+  },
+  {
+   "t": 9.6,
+   "anchor": "twenty-one",
+   "action": "diff",
+   "text": "about 21 km"
+  }
+ ],
+ "duration": 15.0833,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-4",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-04.png",
+  "sha256": "5228644c75e757bac84b346aac363792629f2c7e3eabfd93a6ee9c48e6dc11ca",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-04_0001.png",
+  "sha1080_sha256": "63e155a0fd4308acf2fa7c9a72f5b277459ee8c609e066def41049752c81487f",
+  "max_zoom": 1.1,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.0397586697696777,
+     "centre": [
+      0.5558674556213018,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.0,
+     "centre": [
+      0.59115,
+      0.5
+     ]
+    }
+   ]
+  },
+  "dither": "tpdf-1-level"
+ },
+ "inset": {
+  "c": [
+   1584,
+   316
+  ],
+  "a": 215.8,
+  "b": 185.4
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1820,
+   742
+  ],
+  "align": "right",
+  "lead_k": 1.15,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "body",
+   "type": "body2d",
+   "cue": "circle"
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "cue": "circle",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "schematic, not to scale"
+   ],
+   "xy": [
+    1584,
+    635
+   ],
+   "lead_k": 1.2,
+   "align": "centre",
+   "with": "body",
+   "colour": "#AEB8C6"
+  },
+  {
+   "id": "rule",
+   "type": "rule",
+   "cue": "circle",
+   "x0": 1488,
+   "x1": 1820,
+   "y": 690,
+   "with": "body"
+  },
+  {
+   "id": "eq",
+   "type": "radius",
+   "which": "eq",
+   "cue": "eqline",
+   "done": "eqlab"
+  },
+  {
+   "id": "eql",
+   "type": "text",
+   "cue": "eqlab",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "6,378 km"
+   ],
+   "xy": [
+    1630,
+    370
+   ],
+   "lead_k": 1.2,
+   "align": "centre"
+  },
+  {
+   "id": "pol",
+   "type": "radius",
+   "which": "polar",
+   "cue": "polline",
+   "done": "pollab"
+  },
+  {
+   "id": "poll",
+   "type": "text",
+   "cue": "pollab",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "6,357 km"
+   ],
+   "xy": [
+    1584,
+    100
+   ],
+   "lead_k": 1.2,
+   "align": "centre"
+  },
+  {
+   "id": "cres",
+   "type": "crescent",
+   "cue": "bulge"
+  },
+  {
+   "id": "diff",
+   "type": "text",
+   "cue": "diff",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "about 21 km"
+   ],
+   "xy": [
+    1804,
+    562
+   ],
+   "lead_k": 1.2,
+   "align": "right"
+  },
+  {
+   "id": "ldr",
+   "type": "leader",
+   "cue": "diff",
+   "label": "diff",
+   "from": [
+    1785,
+    316
+   ],
+   "to": [
+    1785,
+    522
+   ]
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted.",
+  "Round 5 (R4-16-01): the inset is 7 per cent smaller (a 215.8, b 185.4) with its top where it was (centre y 316), so 'about 21 km' and the caption stand 28 px higher, the caption centred on the inset's own axis (x 1584) and 66 px clear of the credit; a hairline in the credit grey stands 18 px above the credit and arrives with the caption; the credit does not change; the leader starts on the equatorial line (R16-03).",
+  "Round 3 (R16-01, R16-02, R15-01): the caption stands 22 px lower in the caption grey (48 px from 'about 21 km'); the first window is shot 15's last-frame window exactly (zoom 1.0397586697696777, centre 0.5558674556213018, 0.5); plate dither declared. The first window is shot 15's last frame's, so the planet's night side reaches 30 px further right early on: the inset (centre 1588, a 232, b 199.4, same ratio) and its labels moved 28 px right and the caption is right-aligned at x 1820, to keep 24 px from the plate's content."
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "shot": 2,
+ "frames": 107,
+ "frames_expected": 107,
+ "integrity_after_encoding": {
+  "max_diff_code_values": 13,
+  "mean_diff_code_values": 0.1983,
+  "p99.9_worst_frame": 5.0
+ },
+ "block_boundary_ratio": {
+  "limb_left_band": {
+   "before_encode": {
+    "8": NaN,
+    "16": NaN
+   },
+   "after_encode": {
+    "8": NaN,
+    "16": NaN
+   }
+  },
+  "limb_right_band": {
+   "before_encode": {
+    "8": 0.899,
+    "16": 1.008
+   },
+   "after_encode": {
+    "8": 0.9,
+    "16": 1.009
+   }
+  },
+  "dark_sky_left": {
+   "before_encode": {
+    "8": NaN,
+    "16": NaN
+   },
+   "after_encode": {
+    "8": NaN,
+    "16": NaN
+   }
+  }
+ },
+ "legal_black_Y64_10bit": {
+  "below_64_free_of_overlays": 371888,
+  "below_64_under_or_near_overlays": 351,
+  "below_64_total": 372239,
+  "below_64_max_per_frame": 4215,
+  "min_luma": 62,
+  "outside_20_984_worst_frame_percent": 0.0,
+  "outside_20_984_worst_frame": 0,
+  "refusal": []
+ },
+ "densest_frame": {
+  "frame": 0,
+  "items": 5,
+  "words": 39,
+  "words_include_tag": true,
+  "baselines_plain": 6,
+  "exception_b": [
+   "bar"
+  ],
+  "needs_real_time_viewing": true
+ },
+ "text_clearance_floor_6": {
+  "unit:rendered from": {
+   "worst_distance_px": 33.0,
+   "frame": 0
+  },
+  "unit:satellite data,": {
+   "worst_distance_px": 33.0,
+   "frame": 0
+  },
+  "unit:not a live view": {
+   "worst_distance_px": 37.5,
+   "frame": 106
+  },
+  "unit:or a photograph": {
+   "worst_distance_px": 46.6,
+   "frame": 106
+  },
+  "unit:cloud drift:": {
+   "worst_distance_px": 66.9,
+   "frame": 106
+  },
+  "unit:time-lapse": {
+   "worst_distance_px": 85.8,
+   "frame": 106
+  },
+  "unit:illustration,": {
+   "worst_distance_px": 96.0,
+   "frame": 0
+  },
+  "unit:not a model": {
+   "worst_distance_px": 96.0,
+   "frame": 0
+  },
+  "bar": {
+   "worst_distance_px": 44.7,
+   "frame": 20
+  },
+  "c01_air": {
+   "worst_distance_px": 54.0,
+   "frame": 2
+  },
+  "c01_sea": {
+   "worst_distance_px": 45.2,
+   "frame": 4
+  },
+  "panel:bar": {
+   "worst_distance_px": 25.0,
+   "frame": 19
+  },
+  "schem": {
+   "worst_distance_px": 96.0,
+   "frame": 19
+  },
+  "ground": {
+   "worst_distance_px": 96.0,
+   "frame": 29
+  },
+  "air": {
+   "worst_distance_px": 96.0,
+   "frame": 63
+  },
+  "seaschem": {
+   "worst_distance_px": 56.0,
+   "frame": 78
+  }
+ },
+ "clearance_minimum_px": 25.0,
+ "cue_frames": {
+  "now": 4,
+  "ground": 22,
+  "stops": 31,
+  "air": 65,
+  "sea": 79,
+  "not": 95
+ },
+ "input_continuity": {
+  "first": 252,
+  "last": 358,
+  "count": 107,
+  "consecutive": true,
+  "distinct": true
+ }
+}

@@ -9,28 +9,28 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-deputy-default--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-deputy-default--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
      "detail": "canon: compare deputy with the world bible's words (the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, smooth clean-shaven chin, grey bushy side-whiskers, a bald head, small round steel-rimmed spectacles, a black alpaca chapka); a person looks"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.31% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
@@ -80,17 +80,14 @@
     }
    },
    "flags": [
-    "identity"
+    "identity",
+    "extra_figure"
    ],
    "review": null,
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
     "review:identity",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "review:extra_figure",
     "unreviewed:review"
    ]
   },
@@ -101,28 +98,28 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-deputy-default--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-deputy-default--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
      "detail": "canon: compare deputy with the world bible's words (the deputy babu, a portly 62-year-old Bengali gentleman, a round jowly face, smooth clean-shaven chin, grey bushy side-whiskers, a bald head, small round steel-rimmed spectacles, a black alpaca chapka); a person looks"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.31% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
@@ -172,17 +169,14 @@
     }
    },
    "flags": [
-    "identity"
+    "identity",
+    "extra_figure"
    ],
    "review": null,
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
     "review:identity",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "review:extra_figure",
     "unreviewed:review"
    ]
   },
@@ -193,28 +187,28 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-father-default--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-father-default--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
      "detail": "canon: compare father with the world bible's words (the narrator's father, a lean 55-year-old Bengali man of business, a sharp shrewd clean-shaven face, grey hair cropped short, a short coarse white dhoti worn above the knee, a plain white vest, a ledg); a person looks"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.96% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
     },
     "black_bands": {
      "verdict": "pass",
@@ -264,17 +258,16 @@
     }
    },
    "flags": [
-    "identity"
+    "identity",
+    "extra_figure",
+    "blood_red"
    ],
    "review": null,
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
     "review:identity",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "review:extra_figure",
+    "review:blood_red",
     "unreviewed:review"
    ]
   },
@@ -285,28 +278,28 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-father-default--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-father-default--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
      "detail": "canon: compare father with the world bible's words (the narrator's father, a lean 55-year-old Bengali man of business, a sharp shrewd clean-shaven face, grey hair cropped short, a short coarse white dhoti worn above the knee, a plain white vest, a ledg); a person looks"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.86% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
     },
     "black_bands": {
      "verdict": "pass",
@@ -356,17 +349,16 @@
     }
    },
    "flags": [
-    "identity"
+    "identity",
+    "extra_figure",
+    "blood_red"
    ],
    "review": null,
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
     "review:identity",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "review:extra_figure",
+    "review:blood_red",
     "unreviewed:review"
    ]
   },
@@ -377,28 +369,28 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-narrator-default--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-narrator-default--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
      "detail": "canon: compare narrator with the world bible's words (the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a crea); a person looks"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.04% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
@@ -454,17 +446,14 @@
     }
    },
    "flags": [
-    "identity"
+    "identity",
+    "extra_figure"
    ],
    "review": null,
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
     "review:identity",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "review:extra_figure",
     "unreviewed:review"
    ]
   },
@@ -475,28 +464,28 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-narrator-default--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-narrator-default--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
      "detail": "canon: compare narrator with the world bible's words (the narrator, a handsome 25-year-old Bengali man, a fair oval face, clean-shaven with a thin black moustache, black hair neatly side-parted, a fine white dhoti, a long cream silk panjabi shirt, a crea); a person looks"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.02% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
@@ -552,17 +541,14 @@
     }
    },
    "flags": [
-    "identity"
+    "identity",
+    "extra_figure"
    ],
    "review": null,
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
     "review:identity",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "review:extra_figure",
     "unreviewed:review"
    ]
   },
@@ -574,27 +560,27 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-nayanjorbabus-default--c1.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: 1 of 1 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-nayanjorbabus-default--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
      "detail": "canon: compare nayanjor_babus with the world bible's words (the Nayanjor babus of old, plump Bengali zamindars with curled moustaches, borderless sheer white Dhaka muslin dhotis and chadars, heavy gold rings, gold-embroidered velvet slippers); a person looks"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "fail",
+     "detail": "2 face(s) found for a cast of 1"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.14% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
     },
     "black_bands": {
      "verdict": "pass",
@@ -638,17 +624,16 @@
     }
    },
    "flags": [
-    "identity"
+    "identity",
+    "blood_red"
    ],
    "review": null,
    "clean": false,
    "reasons": [
     "unreviewed:hands",
-    "unreviewed:faces",
     "review:identity",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "fail:extra_figure",
+    "review:blood_red",
     "unreviewed:review"
    ]
   },
@@ -660,27 +645,27 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-nayanjorbabus-default--c2.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: 1 of 1 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-nayanjorbabus-default--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
      "detail": "canon: compare nayanjor_babus with the world bible's words (the Nayanjor babus of old, plump Bengali zamindars with curled moustaches, borderless sheer white Dhaka muslin dhotis and chadars, heavy gold rings, gold-embroidered velvet slippers); a person looks"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.14% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
     },
     "black_bands": {
      "verdict": "pass",
@@ -724,17 +709,17 @@
     }
    },
    "flags": [
-    "identity"
+    "identity",
+    "extra_figure",
+    "blood_red"
    ],
    "review": null,
    "clean": false,
    "reasons": [
     "unreviewed:hands",
-    "unreviewed:faces",
     "review:identity",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "review:extra_figure",
+    "review:blood_red",
     "unreviewed:review"
    ]
   },
@@ -745,28 +730,28 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-neighbours-default--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-neighbours-default--c1.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 4 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
      "detail": "canon: compare neighbours with the world bible's words (three Bengali neighbourhood men of 30 to 60, moustached, in white dhotis, white cotton shirts and chadars, one with a paper-wrapped packet of tobacco); a person looks"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "fail",
+     "detail": "OCR read 5 letter(s): 'ax\"\\n\\ntr 5 S'"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.07% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
@@ -804,17 +789,15 @@
     }
    },
    "flags": [
-    "identity"
+    "identity",
+    "extra_figure"
    ],
    "review": null,
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
     "review:identity",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "review:extra_figure",
+    "fail:lettering",
     "unreviewed:review"
    ]
   },
@@ -825,28 +808,28 @@
    "shot_found": true,
    "detections": {
     "hands": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-neighbours-default--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
     },
     "faces": {
-     "verdict": "unreviewed",
-     "detail": "no anchor-neighbours-default--c2.gate.json beside the image: the stills gate never judged it"
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 4 eye(s) for a cast of 1"
     },
     "identity": {
      "verdict": "review",
      "detail": "canon: compare neighbours with the world bible's words (three Bengali neighbourhood men of 30 to 60, moustached, in white dhotis, white cotton shirts and chadars, one with a paper-wrapped packet of tobacco); a person looks"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "fail",
+     "detail": "OCR read 7 letter(s): 'a-\\n\\n2\\n. 2a\\nlS\\n\\n_ a\\n\\noe'"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.07% of the frame"
     },
     "black_bands": {
      "verdict": "pass",
@@ -884,17 +867,15 @@
     }
    },
    "flags": [
-    "identity"
+    "identity",
+    "extra_figure"
    ],
    "review": null,
    "clean": false,
    "reasons": [
-    "unreviewed:hands",
-    "unreviewed:faces",
     "review:identity",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "review:extra_figure",
+    "fail:lettering",
     "unreviewed:review"
    ]
   },
@@ -906,27 +887,27 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-suppliants-default--c1.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: 1 of 1 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
     },
     "faces": {
      "verdict": "unreviewed",
-     "detail": "no anchor-suppliants-default--c1.gate.json beside the image: the stills gate never judged it"
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
     },
     "identity": {
      "verdict": "review",
      "detail": "canon: compare suppliants with the world bible's words (two Bengali gentlemen of about 50 and 58, eager and respectful, grey-flecked moustaches, clean white dhotis, white cotton coats, folded white chadars, thin gold rings); a person looks"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.65% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
     },
     "black_bands": {
      "verdict": "pass",
@@ -964,7 +945,9 @@
     }
    },
    "flags": [
-    "identity"
+    "identity",
+    "extra_figure",
+    "blood_red"
    ],
    "review": null,
    "clean": false,
@@ -972,9 +955,8 @@
     "unreviewed:hands",
     "unreviewed:faces",
     "review:identity",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "review:extra_figure",
+    "review:blood_red",
     "unreviewed:review"
    ]
   },
@@ -986,27 +968,27 @@
    "detections": {
     "hands": {
      "verdict": "unreviewed",
-     "detail": "no anchor-suppliants-default--c2.gate.json beside the image: the stills gate never judged it"
+     "detail": "a hand could not be judged attached or detached: 1 of 1 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
     },
     "faces": {
      "verdict": "unreviewed",
-     "detail": "no anchor-suppliants-default--c2.gate.json beside the image: the stills gate never judged it"
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
     },
     "identity": {
      "verdict": "review",
      "detail": "canon: compare suppliants with the world bible's words (two Bengali gentlemen of about 50 and 58, eager and respectful, grey-flecked moustaches, clean white dhotis, white cotton coats, folded white chadars, thin gold rings); a person looks"
     },
     "extra_figure": {
-     "verdict": "unreviewed",
-     "detail": "the identity detector cannot run: OpenCV with FaceDetectorYN is not importable: the identity gate cannot run"
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
-     "verdict": "unreviewed",
-     "detail": "pytesseract is not installed: lettering not read"
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
     },
     "blood_red": {
-     "verdict": "unreviewed",
-     "detail": "OpenCV is not installed: red regions not measured"
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.65% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
     },
     "black_bands": {
      "verdict": "pass",
@@ -1044,7 +1026,9 @@
     }
    },
    "flags": [
-    "identity"
+    "identity",
+    "extra_figure",
+    "blood_red"
    ],
    "review": null,
    "clean": false,
@@ -1052,9 +1036,8 @@
     "unreviewed:hands",
     "unreviewed:faces",
     "review:identity",
-    "unreviewed:extra_figure",
-    "unreviewed:lettering",
-    "unreviewed:blood_red",
+    "review:extra_figure",
+    "review:blood_red",
     "unreviewed:review"
    ]
   }

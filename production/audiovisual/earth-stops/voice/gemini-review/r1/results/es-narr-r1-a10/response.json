@@ -1,0 +1,27 @@
+{
+ "body_bytes": 2347,
+ "body_sha256": "0741c9042f401cc66a70987af1f9cadc0f80de0b68c7aac55ec243e43a5b5e45",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r1-a10#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"0:06-0:07\",\n      \"observation\": \"Narrator says 'ten to the twenty-ninth' instead of 'ten to the 29th' as written.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"There is a minor discrepancy between written '29th' and spoken 'twenty-ninth'.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words were pronounced correctly and clearly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is clean and free of synthetic artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is well-suited for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"The pauses are natural and appropriately placed.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaged and appropriate for the context.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording quality is high, free of noise or interference.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording covers the full text provided.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 421,
+  "promptTokenCount": 1862,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 608
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1254
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 2283
+ }
+}

@@ -1,0 +1,162 @@
+# Script v7 (APPROVED by the owner on 17 December 2026 as the narration text): What Would Happen If Earth Stopped Rotating?
+
+Working title: What Would Happen If Earth Stopped Rotating? Pillar: What If? Audience: adults, international. Narration: English. Proposed by the freeze-readiness audit as `script-v7-proposed.md`, independently reviewed (`review-v7.md`: accept with fixes, 0 high, 3 medium, 6 low) and corrected by the principal (`review-v7-response.md`) on 17 December 2026; this file is the corrected text, read a second time by an independent reviewer (`review-manifest-v2.md`, part 1: 0 high, 3 medium, 6 low; rows C17 to C20 answer it). The audit is `freeze-readiness-v6.md` (17 December 2026); `script-v6.md` is untouched and stays the reviewed text. This file is a copy of v6 with only the changes listed below. It is not approved by the owner.
+Tags: every sentence ends with its tag in square brackets. `[F-nn]` and `[P-nn]` are rows of `sources.md` (all `opened`; F-36, F-37 and F-38 and items A2.19 and A2.20 are in the section "PASS 8 ADDITIONS (PROPOSED)" at the end of that file); `A2.n` is a numbered calculation in the arithmetic section of `sources.md`. The last item is the class, defined in the "Principal decision, 16 December 2026" section of `acceptance-contract-draft.md`: S sourced, D derived (arithmetic or geometry from opened constants), P principle (qualitative step from an opened principle page, no magnitude beyond what class D computes), M a named model (named in the narration, with what it leaves out). `[meta]` is a framing sentence with no claim about the world. `[unknown]` marks a sentence that says what no opened source models; the checker allows at most three of them in the whole film. Where a sentence mixes a principle with a computed number it is class D and lists the P row it relies on. No class X sentence and no `UNVERIFIED` tag remain. Tags and headings are not spoken words.
+The thought experiment is stated once, in "The question, exactly". The three cases are consistent with it and with conservation of angular momentum (P-03): case one stops only the solid ground; case two is a slowdown whose answer depends on its speed; case three is the planet with no spin left anywhere, and only there does the day stay a year long.
+
+## Change list against script-v6.md (rows C12 to C16 are the fixes from the review of the proposed text, rows C17 to C20 those from the second read, both on 17 December; every change is argued in `freeze-readiness-v6.md`)
+
+| # | v6 line | change | why (short) |
+|---|---|---|---|
+| C1 | 38 | "would have eased" to "could have eased" | No opened page gives a timescale for rock to follow the spin; "can flow" supports "could", not "would". |
+| C2 | 39 | "So if the spin faded slowly, the rock would keep pace and round out along with the sea." to "If the spin faded slowly enough for rock to flow, the rock would round out along with the sea." | Decision 1. The condition is now in the sentence; the sentence no longer asserts that Earth's real rock is fast enough. |
+| C3 | 107 | same condition added to the answer sentence for case two | Keeps line 107 equal to line 39. |
+| C4 | 52 | "So it would rise" to "So almost everywhere it would rise"; tag adds A2.20 | New derivation A2.20: poleward of 66.56 degrees the Sun rises in the east at some longitudes. |
+| C5 | 108 | "the Sun would rise in the west almost everywhere"; the tide clause re-tagged to F-36, A2.19, P-03 (P-07 dropped) | Same geometry; Decision 3. The tide clause keeps its words. |
+| C6 | 88 | Decision 2: "slightly", "slowly" and "nudge" removed; "Earth back into a spin" to "spin Earth up"; "as Mars does with its moon Phobos" to "the way Phobos is nearing Mars"; tag F-36, A2.19, P-03, F-15.3, F-22.5 | Direction now rests on an opened review chapter and a written derivation; no magnitude; Phobos kept only for what NASA says (it is nearing Mars). |
+| C7 | 57 | "The closest real example to us is the Moon" to "A real example of a long day is the Moon" | No source says the Moon is the closest example; Mercury's and Venus's days are closer to a year in length. |
+| C8 | 58 | "Unlike the Moon, Earth would still have its air, since we leave gravity alone." to "Unlike the Moon, Earth has an atmosphere today, and our question leaves its gravity alone."; tag F-38, F-15.2, S | No opened page says why a planet keeps its air, and none models a year-long day; the old sentence predicted it. |
+| C9 | 76 | clause "though whether slow spin is the reason is not settled" cut; tag F-20.2, S | The clause rests on Wikipedia alone (F-20.4), which says the opposite lean, and "not settled" is not on any page. |
+| C10 | 99 | "everything humanity used in 2024" to "the world's total energy supply in 2024" | The source table is labelled total energy supply; "everything" is wider. |
+| C11 | 87 | tag only: adds F-22.6 | F-22.6 is the opened primary statement that ocean tides brake the spin; the tag lacked it. |
+| C12 | 85 | "would stay lined up with the Moon" to "would follow the Moon" | Review M1: "lined up" contradicted the trailing tide three sentences later. |
+| C13 | 88 | "so the tides it raises, trailing behind it, would pull it inward" to "so the tides it raises would trail behind it, drag it inward"; tag F-22.5 replaced by F-37 and P-07 | Review M1, M3, L2: the lag is now stated as a consequence; the defective row F-22.5 is no longer cited; NASA (F-37) carries "nearing Mars" and P-07 carries that Phobos is an instance of the rule. |
+| C14 | 58 | second clause "and our question leaves its gravity alone" cut; next sentence opens "And" instead of "But" | Review M2: after "almost no air" the clause still implied that Earth keeps its air, which no opened page says. |
+| C15 | 39, 107 | "slowly enough for rock to flow, the rock would" to "slowly enough for the rock to keep pace, it would" | Review L1: "for rock to flow" sat badly beside "rock can flow" in the sentence before. |
+| C16 | 99 | "equals the world's total energy supply in 2024 for roughly 360 million years" to "equals roughly 360 million years of the world's total energy supply at the 2024 rate" | Review L6: plainer; same figure, same rows. |
+| C17 | 32 | "twenty-four times the speed of the spin" to "twenty-four times the speed of the ground at the equator" | Second read P1-8: "the speed of the spin" did not say which speed. Same figure, same rows. |
+| C18 | 41 | "would strip the water of part of what holds it at the equator, and then the sea" to "would leave the sea heaped at the equator with less to hold it there, and then it" | Second read P1-3: the case's one consequence was opaque on a single hearing. Same claim, same rows. |
+| C19 | 56 | "Do the same sum for today's spinning Earth, and it gives" to "Combine that same drift with today's spin, and you get" | Second read P1-1: no sum had been spoken. The drift is the sentence two before; the calculation is A2.18. |
+| C20 | 63 | new framing sentence after NOAA's picture: "That is a picture of a planet heated as ours is today, not of a planet whose day lasts a year." | Second read P1-2 and the earlier L6: a listener could take NOAA's picture as the answer for case three. Scope label only, tagged [meta]; it asserts nothing beyond the year-long day already stated. |
+
+Words: 1,374 in v6; the count block at the end gives the figure for this file. Checker: `check-script-v7.py` (copy of `check-script-v6.py` with the file name changed, nothing else).
+
+## HOOK (0:00-0:15)
+
+Stand on the equator and you are moving east at about 1,674 kilometres an hour. [F-01.3, A2.1, D]
+Calm air and calm sea are moving with you. [P-02, P]
+Now imagine the ground stops dead and the air and sea do not. [meta]
+
+## THE QUESTION, EXACTLY (0:15-0:30)
+
+Precisely: stop Earth turning against the distant stars, not the Sun, and leave gravity, the Moon and our orbit alone. [meta]
+Three cases: the solid ground stopping dead, a slow fade, and a planet with no spin left anywhere. [meta]
+
+## CASE ONE: THE GROUND STOPS
+
+Case one. The ground stops, and only the ground. [meta]
+Newton's first law says a body keeps moving as it was unless a force acts, so the air and the sea carry on east, like passengers when a bus brakes. [P-01, P]
+Over the stopped ground they start out moving east at the ground's old speed: up to 1,674 kilometres an hour at the equator. [P-01, A2.1, D]
+That speed shrinks with the cosine of latitude, to about 1,184 kilometres an hour at forty-five degrees and nothing at the poles. [F-03, A2.1, D]
+Anything not fastened down, a car, a boulder, a person, would start out moving east over the ground at that speed. [P-01, A2.1, D]
+For scale, the equator's figure is more than four times the fastest wind speed NASA lists for today's Earth. [F-04.3, A2.1, A2.10, D]
+That is a starting speed, not a forecast. [meta]
+Nothing would be flung into space, because escape speed is twenty-four times the speed of the ground at the equator. [F-07.2, A2.10, D]
+For anything held still on the stopped ground, weight at the equator would rise by only about a third of a percent. [F-06.2, A2.2, D]
+No model we could open says what friction and coastlines would then do to that moving air and sea. [unknown]
+And the stop would not be final, because spin cannot simply vanish: the air, the sea and the core would still carry theirs, and would hand some of it back to the ground. [P-03, P]
+
+## CASE TWO: THE SLOW FADE
+
+Case two. Spin the planet down slowly instead, and the answer depends on how slowly. [meta]
+Earth is not a perfect sphere: its equatorial radius is 6,378 kilometres and its polar radius 6,357, so the equator bulges out by about twenty-one kilometres. [F-08.3, A2.3, D]
+That bulge is due to the centrifugal force of Earth's rotation. [F-10.2, F-10.4, S]
+Some six hundred million years ago, by one estimate, a day lasted about twenty-two of today's hours. [F-10.7, F-10.8, S]
+Rock in Earth's mantle can flow, so as the spin eased, the bulge could have eased with it. [F-10.4, F-10.6, F-10.3, P]
+If the spin faded slowly enough for the rock to keep pace, it would round out along with the sea. [F-10.3, F-10.4, F-10.6, P-06, P]
+Only a spin-down faster than rock can flow would leave the sea heaped at the equator with less to hold it there, and then it would tend to move toward the poles, relative to the land. [F-10.2, P-06, P]
+
+## CASE THREE: NO SPIN LEFT
+
+Case three. Suppose the whole planet, core, sea and air included, has no spin left. [meta]
+
+### The sky
+
+First, the sky. [meta]
+Today one turn against the stars takes 23 hours 56 minutes, yet the Sun needs 24 hours to come back round. [F-02.2, F-02.3, S]
+With no turning, the stars would stand still in the sky. [F-32, A2.14, D]
+Stop the turning, and the Sun would still move, because we still circle it: a little less than one degree eastward a day against the fixed stars. [F-32, A2.14, D]
+So almost everywhere it would rise in the west, set in the east, and come back round only once a year. [F-13.2, F-31, F-32, A2.4, A2.14, A2.20, D]
+Combine that same drift with today's spin, and you get NASA's 24-hour day almost to the second. [F-02.2, F-02.3, F-31, A2.4, A2.18, D]
+Almost anywhere you stood, the Sun would be up for about half the year and down for the other half. [F-13.2, A2.12, D]
+The Moon would race ahead of the Sun, round the sky once in about 27 days. [F-15.3, A2.15, D]
+Nothing we could open tells us how hot and how cold that world would get. [unknown]
+A real example of a long day is the Moon, which has almost no air: its day lasts about twenty-nine and a half of ours, and NASA gives its equator a range from about minus 178 to plus 117 degrees Celsius. [F-15.2, F-15.3, A2.11, D]
+Unlike the Moon, Earth has an atmosphere today. [F-38, F-15.2, S]
+And its day would be about twelve times as long as the Moon's. [F-13.2, F-15.3, A2.13, D]
+So take the Moon only as a sense of scale. [meta]
+
+### The weather
+
+Next, the weather. [meta]
+NOAA's textbook picture, with the equator heated as today, is that without rotation the atmosphere would only circulate between the poles and the equator in a simple back-and-forth pattern. [F-17.4, S]
+That is a picture of a planet heated as ours is today, not of a planet whose day lasts a year. [meta]
+Today's broad pattern of winds is fundamentally a property of Earth's size, rotation rate, heating and the depth of the air, so change the rotation and the pattern changes. [F-17.2, F-17.3, P-04, P]
+
+### The magnetic field
+
+Then the magnetic field. [meta]
+You may have heard that without spin the magnetic field vanishes. [meta]
+NASA says Earth's rapid rotation and molten nickel-iron core give rise to the field. [F-18.5, F-18.3, S]
+Rotation also helps organise the liquid iron into columns along the axis. [F-18.3, F-18.4, F-34, S]
+One calculation, in lecture notes by Deguen and Lasbleis, says that with no motion in the core at all, the field would fade away by diffusion over about 30,000 years. [F-19.2, F-19.3, M]
+That is a limiting case with no flow, not a forecast for a planet without spin. [F-19.2, M]
+Venus turns once in 243 Earth days and has no field of its own. [F-20.2, S]
+Mercury turns once in 59 Earth days and still has a magnetic field, weaker than ours. [F-20.5, S]
+For a core with no spin, the pages we read give no answer about the field. [unknown]
+
+### The sea and the Moon
+
+Then the sea and the Moon. [meta]
+The Moon would still raise two bulges of water, one on the near side and one on the far. [F-21.2, P-05, P]
+Today the spinning Earth carries most coasts through them, so high tide arrives about every 12 hours and 25 minutes. [F-21.2, F-21.4, S]
+On a stopped Earth the bulges would follow the Moon, and a coast would meet one only as the Moon moves round the sky: a high tide about every 13.7 days. [P-05, F-15.3, A2.6, D]
+That assumes the water follows the Moon, and it ignores the Sun's tides. [meta]
+Today the Moon also brakes our spin and drifts away by about 3.8 centimetres a year. [F-22.2, F-22.3, F-22.6, S]
+On a stopped Earth that would run backwards: the Moon would circle faster than the ground turns, so the tides it raises would trail behind it, drag it inward and begin to spin Earth up, the way Phobos is nearing Mars. [F-36, A2.19, P-03, F-15.3, F-37, P-07, P]
+
+### The satellites
+
+And the satellites. [meta]
+Today a satellite 35,786 kilometres above the equator hovers over one spot. [F-33, F-25.2, F-30.2, A2.5, D]
+Kepler's third law ties an orbit's period to its size, so over a stopped Earth that satellite would still circle once in 23 hours 56 minutes, sweeping past every place on the equator instead of hovering. [F-30, F-30.2, A2.5, D]
+
+### Could anything do this?
+
+Could anything really do this? [meta]
+The energy in Earth's spin, about 2.14 times ten to the twenty-ninth joules, equals roughly 360 million years of the world's total energy supply at the 2024 rate. [F-27, F-28.2, A2.8, D]
+To stop the whole planet, something outside Earth would have to take that spin away. [P-03, P]
+This film does not claim any way to make it happen. [meta]
+
+## THE ANSWER
+
+So, what would happen if Earth stopped rotating? [meta]
+If only the ground stopped, everything not fastened down would start out moving east at up to 1,674 kilometres an hour, and the spin still held by the air, sea and core would pass some back to the rock. [P-01, P-03, A2.1, D]
+If the spin faded slowly enough for the rock to keep pace, it would round out along with the sea, and only a faster collapse would send water toward the poles. [F-10.3, F-10.4, F-10.6, P-06, P]
+If nothing at all were left spinning, the Sun would rise in the west almost everywhere, a day would last a year, and the Moon's tides would begin to spin Earth back up. [F-32, F-31, A2.4, A2.20, F-36, A2.19, P-03, D]
+None of this is a forecast. [meta]
+The real Earth is doing something much gentler. [meta]
+NASA reported in 2015 that the average day was about two milliseconds longer than 86,400 seconds, and said scientists estimate it has not been exactly 86,400 seconds since around 1820. [F-23, S]
+NASA adds that, although Earth's spin is slowing on average, each individual day varies in an unpredictable way. [F-23, S]
+Tidal flows in the oceans are the main brake, and the Moon is the biggest influence on those tides. [F-22.6, F-21.5, S]
+In records reaching back to ancient eclipses, the day has grown longer by a little under two thousandths of a second a century, though a shorter modern record gives less. [F-35, F-23.8, F-23.7, S]
+Left alone, that braking would end only when a day matched a lengthened month, not at a standstill. [F-22.7, F-22.2, F-22.3, F-30.2, P]
+
+## Count block (produced by `check-script-v7.py --block`; rerun it from this folder after any edit)
+
+- Spoken words: 1,393 (required 1,300 to 1,400; 9.3 min at 150 words per minute, 9:17). Hook: 37 words. The stop begins after 75 words (about 30 s).
+- Tagged sentences: 75; factual: 51; [meta] framing: 21; [unknown] not-modelled statements: 3 (cap 3).
+- Factual sentences by class: S sourced 15; D derived 22; P principle 12; M named model 2; X unsupported 0 (an X sentence is cut, never kept).
+- Checks passed by the script: every sentence ends in a tag; every `F-`/`P-` id in a tag is a row of `sources.md` with `read = opened`; every `A2.n` exists in `sources.md`; no `UNVERIFIED`; every factual sentence carries at least one id and a class letter; `[meta]` and `[unknown]` sentences carry no id; word range; at most three `[unknown]`; no "we have not worked out / computed" family; stop within 75 words; kilometres an hour only; every spoken digit group is a whole number token in `sources.md` and in the rows and A2 items its own sentence cites (not part of a longer number, URL or date), and every spoken number word is covered by the audited list in the script.
+
+Checker output (`python3 -I check-script-v7.py`, run from this folder, exit code 0):
+
+```text
+spoken words: 1393
+tagged sentences: 75; factual: 51; meta: 21; unknown: 3
+factual by class: S 15, D 22, P 12, M 2
+words before case one begins: 75 (limit 75, about 30 s)
+hook words (first 15 s, at 150 wpm = 37 words): 37
+minutes at 150 wpm: 9.3
+problems: none
+```

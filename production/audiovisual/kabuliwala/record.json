@@ -13778,6 +13778,2028 @@
       },
       "path": "jobs/sheets-kabuliwala-redo-20261215-l5of5/sheets.ipynb",
       "sha256": "db7145ee7c83f56ef4aed13719744de28ca6ee42c829313600fcb55a7f42a3f6"
+    },
+    {
+      "bytes": 1374348,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-bride--c1.png",
+      "sha256": "58a95ab6ef90b232b1d01ed9dafdb3c0d1eec703f9bb44655c65e5c31b5f390a"
+    },
+    {
+      "bytes": 1394346,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-bride--c2.png",
+      "sha256": "1a1311c34a480d1cb94bb9133694585f7830279371b00ae5fa7207ff7da2d6e7"
+    },
+    {
+      "bytes": 1354489,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-bride--c3.png",
+      "sha256": "95e555d5230673caf5f0411865c015ab5605543dd060703e24c3837d964f7e92"
+    },
+    {
+      "bytes": 1212584,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-default--c1.png",
+      "sha256": "e569cc55289fa0c52035f39ac24919266ae7cae201d9a53c4bbe45e6d7c3a294"
+    },
+    {
+      "bytes": 1262937,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-default--c2.png",
+      "sha256": "c6f1b81f79bd2453f4ed7101ddceef296c708f5ae33f89e6de9ef392477fee60"
+    },
+    {
+      "bytes": 1286010,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-default--c3.png",
+      "sha256": "773939c04c449a9640426a955093405637fc0a56846c88e8f0e5e28a91041868"
+    },
+    {
+      "bytes": 1466946,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-after--c1.png",
+      "sha256": "aca2d95afd5d0e7286349b56abea3f32373cdbd6f698eab12a6b8d93e61b6eab"
+    },
+    {
+      "bytes": 1469137,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-after--c2.png",
+      "sha256": "b7c29d2fdd81111ff256ff23c7df3b69299fc6cd4623e27cbaf5083c72aab761"
+    },
+    {
+      "bytes": 1462095,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-after--c3.png",
+      "sha256": "e3c247921ff17f96119994bad31cd1483d5f48b4b91882003bd2221927bdd512"
+    },
+    {
+      "bytes": 1466570,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-default--c1.png",
+      "sha256": "2310ae30ad2c5610efd5fdc6fc2eade2e093482ec090aa6a30c359136929a4e4"
+    },
+    {
+      "bytes": 1510015,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-default--c2.png",
+      "sha256": "6a3da18048f8e7d2b34fdf497a6f2b9f3e3ec24320ea6ec8c695767f473be9a6"
+    },
+    {
+      "bytes": 1507065,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-default--c3.png",
+      "sha256": "147c74beb9408c453b779f04adac82b97272f873aad9ca77e50584be59be0a58"
+    },
+    {
+      "bytes": 1347086,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c1.png",
+      "sha256": "9ae47920307e0de5fdf35640d9ec733a06af42d07c025132b3ac67c3cee44394"
+    },
+    {
+      "bytes": 1379925,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c2.png",
+      "sha256": "973e9e1fb38e3771ab06a4ba851804bcb270357f5646af919b09275a73581c31"
+    },
+    {
+      "bytes": 1373817,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c3.png",
+      "sha256": "76236232b5bb9e62a5b7ec4a91c3809a12d08bb281fb4da035d6740694f962b5"
+    },
+    {
+      "bytes": 1207543,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-mother-default--c1.png",
+      "sha256": "635d8b1e2cd226d3917cc376403f748395edaed36bbd0baa309fc844fe9cf36e"
+    },
+    {
+      "bytes": 1186871,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-mother-default--c2.png",
+      "sha256": "3eb0a11dfb0fe9f268cd5eddc400373a104bca7ee060b6cde0fffd2420d64321"
+    },
+    {
+      "bytes": 1192370,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-mother-default--c3.png",
+      "sha256": "9950d67e8fe454c2ad166c54281b5a8b05b4d30f812b1032edcbc3acdee016f1"
+    },
+    {
+      "bytes": 1092822,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-narrator-default--c1.png",
+      "sha256": "6492d49a180af1f0f44683335bfda672b5afe02e5fe074d8135987ad1f7bcc20"
+    },
+    {
+      "bytes": 1156431,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-narrator-default--c2.png",
+      "sha256": "84d4431e6bb47d7d729c160e63e16ee3ee69f5c534a94d2fb868c8de6b9af541"
+    },
+    {
+      "bytes": 1170327,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-narrator-default--c3.png",
+      "sha256": "c3a46c00bf2de3179bfaa8925a955f235feb5819e04221c121d7fc7a1d73f144"
+    },
+    {
+      "bytes": 1143570,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-narrator-later--c1.png",
+      "sha256": "41eea74bc3b4baae8da185941390c88728171e01c98d08a6068b34555ffaa918"
+    },
+    {
+      "bytes": 1127050,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-narrator-later--c2.png",
+      "sha256": "80fa3e975dd7b67d1a98fd0a679494119b256b5781b76b3c1ba16fd7ba9d24b5"
+    },
+    {
+      "bytes": 1134758,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-narrator-later--c3.png",
+      "sha256": "a8db877afe46a85ba3f8526eb07d22e2ec1d77ed9a4129f25234f387eb9c8317"
+    },
+    {
+      "bytes": 1785994,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-inner-courtyard-day--c1.png",
+      "sha256": "bf569c312121ff6f7045f9c9c0034378545225aaef8b6dc623c5449d11a41506"
+    },
+    {
+      "bytes": 1766941,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-inner-courtyard-day--c2.png",
+      "sha256": "e3624f9ad1e839ce1dffacb392772e1f4b219ee79fe024c9847ce8df45a8848d"
+    },
+    {
+      "bytes": 1753350,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-inner-courtyard-day--c3.png",
+      "sha256": "25aa61c0e72937bd359c730379c5f9ede7af9637b0362d6b699e36577671aeed"
+    },
+    {
+      "bytes": 1779774,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-lane-day--c1.png",
+      "sha256": "0e54a8d1b43a46dff336dd2e9ea9937abbc48269a0ec1db893ececa657311928"
+    },
+    {
+      "bytes": 1797907,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-lane-day--c2.png",
+      "sha256": "5435fcaf18ff13cd250037cc72a676714dc4c08ef8e5d4e9ae3054503fbaa871"
+    },
+    {
+      "bytes": 1796363,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-lane-day--c3.png",
+      "sha256": "4a8b669762d51bd64f993a1a9b3e7e6580d1ea76d279835ca708b2ebf3909545"
+    },
+    {
+      "bytes": 1724088,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-street-door-day--c1.png",
+      "sha256": "61088cf86c6e68fe071c6a20215a2bf19eb12ef507a73e61c483cc3b08ed67ff"
+    },
+    {
+      "bytes": 1778620,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-street-door-day--c2.png",
+      "sha256": "547024096465133f6866fe594a3871285ba36f134ab71aa33a6b6b3ef614d8db"
+    },
+    {
+      "bytes": 1687224,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-street-door-day--c3.png",
+      "sha256": "d8fa5009044ea9214ad7236ea0c0c47a4240a1218e844ab8db805203bd97b739"
+    },
+    {
+      "bytes": 1532368,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-study-day--c1.png",
+      "sha256": "df4876abf54cf879b784990725d5b7203a0e34e34ade64bfadca8ef419779a95"
+    },
+    {
+      "bytes": 1572092,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-study-day--c2.png",
+      "sha256": "a2fc5aea5005924532d23d2f386c4dd9e92ae98da0fb9c059ada50a0d538da34"
+    },
+    {
+      "bytes": 1518312,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-study-day--c3.png",
+      "sha256": "dd57a60c1a74c2ffd95158c0265f9f334db553f50a96c0b09388edfffe3253d2"
+    },
+    {
+      "bytes": 1840432,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "10ee6e7134fca845ac2b206e45c4de4826d97185d98b3426650a7ef64c31e052",
+        "job_id": "sheets-kabuliwala-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 49.5,
+            "plate-homeland-vision-day--c2": 49.5,
+            "plate-homeland-vision-day--c3": 49.6,
+            "plate-novel-vision-night--c1": 49.6,
+            "plate-novel-vision-night--c2": 49.5,
+            "plate-novel-vision-night--c3": 49.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l5of5/plate-homeland-vision-day--c1.png",
+      "sha256": "8fa02b530b667107e9ef940e79e8a9733a90b04d25e1c12063383e719a9d64d3"
+    },
+    {
+      "bytes": 1753940,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "10ee6e7134fca845ac2b206e45c4de4826d97185d98b3426650a7ef64c31e052",
+        "job_id": "sheets-kabuliwala-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 49.5,
+            "plate-homeland-vision-day--c2": 49.5,
+            "plate-homeland-vision-day--c3": 49.6,
+            "plate-novel-vision-night--c1": 49.6,
+            "plate-novel-vision-night--c2": 49.5,
+            "plate-novel-vision-night--c3": 49.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l5of5/plate-homeland-vision-day--c2.png",
+      "sha256": "571ad6bd8fb6623440a259850f41cfd107602693eb7fa8862e257e4199bbc787"
+    },
+    {
+      "bytes": 1818504,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "10ee6e7134fca845ac2b206e45c4de4826d97185d98b3426650a7ef64c31e052",
+        "job_id": "sheets-kabuliwala-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 49.5,
+            "plate-homeland-vision-day--c2": 49.5,
+            "plate-homeland-vision-day--c3": 49.6,
+            "plate-novel-vision-night--c1": 49.6,
+            "plate-novel-vision-night--c2": 49.5,
+            "plate-novel-vision-night--c3": 49.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l5of5/plate-homeland-vision-day--c3.png",
+      "sha256": "1c493883a0f953184c2c8112549a2d0fe41161623161feae1ce143429ef3dc06"
+    },
+    {
+      "bytes": 1710521,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "10ee6e7134fca845ac2b206e45c4de4826d97185d98b3426650a7ef64c31e052",
+        "job_id": "sheets-kabuliwala-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 49.5,
+            "plate-homeland-vision-day--c2": 49.5,
+            "plate-homeland-vision-day--c3": 49.6,
+            "plate-novel-vision-night--c1": 49.6,
+            "plate-novel-vision-night--c2": 49.5,
+            "plate-novel-vision-night--c3": 49.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l5of5/plate-novel-vision-night--c1.png",
+      "sha256": "ab96b8cfdcd1562d4d65aecf3225257d6640b795d0633e0b6163c62f87d24885"
+    },
+    {
+      "bytes": 1683802,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "10ee6e7134fca845ac2b206e45c4de4826d97185d98b3426650a7ef64c31e052",
+        "job_id": "sheets-kabuliwala-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 49.5,
+            "plate-homeland-vision-day--c2": 49.5,
+            "plate-homeland-vision-day--c3": 49.6,
+            "plate-novel-vision-night--c1": 49.6,
+            "plate-novel-vision-night--c2": 49.5,
+            "plate-novel-vision-night--c3": 49.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l5of5/plate-novel-vision-night--c2.png",
+      "sha256": "68c088f1e1dcb094eb4bcadd7d9563ef96ab394e0ca21f81d42a0b8cc9df3d4c"
+    },
+    {
+      "bytes": 1773685,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "10ee6e7134fca845ac2b206e45c4de4826d97185d98b3426650a7ef64c31e052",
+        "job_id": "sheets-kabuliwala-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 49.5,
+            "plate-homeland-vision-day--c2": 49.5,
+            "plate-homeland-vision-day--c3": 49.6,
+            "plate-novel-vision-night--c1": 49.6,
+            "plate-novel-vision-night--c2": 49.5,
+            "plate-novel-vision-night--c3": 49.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/sheets-kabuliwala-redo-20261215-l5of5/plate-novel-vision-night--c3.png",
+      "sha256": "4ebcc9f748ae87026dc356dd9b79d165b8f0c9f682d73842bdf632d129099031"
+    },
+    {
+      "bytes": 32570,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/sheets-kabuliwala-redo2-20261216-l1of4/inputs.zip",
+        "job_id": "sheets-kabuliwala-redo2-20261216-l1of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-kabuliwala-redo2-20261216-l1of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-kabuliwala-redo2-20261216-l1of4/sheets.ipynb",
+      "sha256": "9e072f10387a5b657a3b0ff073412c89cb86f8d511161565744de82a13ef104e"
+    },
+    {
+      "bytes": 32570,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/sheets-kabuliwala-redo2-20261216-l2of4/inputs.zip",
+        "job_id": "sheets-kabuliwala-redo2-20261216-l2of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-kabuliwala-redo2-20261216-l2of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-kabuliwala-redo2-20261216-l2of4/sheets.ipynb",
+      "sha256": "bc32f259ac28f0ed7eb45d9fcc9f49d9f51c050e306d821e59028d99090552ba"
+    },
+    {
+      "bytes": 32570,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 6.64125,
+        "inputs_zip": "jobs/sheets-kabuliwala-redo2-20261216-l4of4/inputs.zip",
+        "job_id": "sheets-kabuliwala-redo2-20261216-l4of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-kabuliwala-redo2-20261216-l4of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-kabuliwala-redo2-20261216-l4of4/sheets.ipynb",
+      "sha256": "3f0d9fb58f3b55f0c0ace804604cf4e2eeafaac6b90c40afaa624991304cbd81"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -18822,6 +20844,624 @@
         "sha256": "10ee6e7134fca845ac2b206e45c4de4826d97185d98b3426650a7ef64c31e052"
       },
       "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T18:18:02.280428+00:00",
+      "detail": {
+        "expires_at": "2026-12-16T09:50:42+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l1of5/inputs.zip",
+        "inputs_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l1of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T18:18:02.589834+00:00",
+      "detail": {
+        "expires_at": "2026-12-16T09:48:43+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l2of5/inputs.zip",
+        "inputs_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l2of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T18:18:02.862940+00:00",
+      "detail": {
+        "expires_at": "2026-12-16T09:48:44.749333+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l3of5/inputs.zip",
+        "inputs_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l3of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-15T18:18:03.497003+00:00",
+      "detail": {
+        "expires_at": "2026-12-16T09:50:43+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l5of5/inputs.zip",
+        "inputs_sha256": "10ee6e7134fca845ac2b206e45c4de4826d97185d98b3426650a7ef64c31e052",
+        "job_id": "sheets-kabuliwala-redo-20261215-l5of5",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l5of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:31:02.130165+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T02:29:37.792290+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l1of5/inputs.zip",
+        "inputs_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l1of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:31:02.771012+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T02:29:46+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l2of5/inputs.zip",
+        "inputs_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l2of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:31:03.095227+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T02:28:55+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l3of5/inputs.zip",
+        "inputs_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l3of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:31:03.422318+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T02:29:54+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l5of5/inputs.zip",
+        "inputs_sha256": "10ee6e7134fca845ac2b206e45c4de4826d97185d98b3426650a7ef64c31e052",
+        "job_id": "sheets-kabuliwala-redo-20261215-l5of5",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l5of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:29:41.079972+00:00",
+      "detail": {
+        "actual_units": 3.8,
+        "files": [
+          "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-bride--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-bride--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-bride--c3.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-default--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-default--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-default--c3.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-after--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-after--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-after--c3.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-default--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-default--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-default--c3.png"
+        ],
+        "input_zip_sha256": "68832a7aa6d0f11af10a4ff464571540b7d3cce87c2d2e4dde2236c7c7096fe3",
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mini-bride--c1": 49.6,
+            "anchor-mini-bride--c2": 49.6,
+            "anchor-mini-bride--c3": 49.6,
+            "anchor-mini-default--c1": 46.1,
+            "anchor-mini-default--c2": 44.4,
+            "anchor-mini-default--c3": 44.5,
+            "anchor-rahamat-after--c1": 44.6,
+            "anchor-rahamat-after--c2": 44.6,
+            "anchor-rahamat-after--c3": 44.6,
+            "anchor-rahamat-default--c1": 44.6,
+            "anchor-rahamat-default--c2": 44.6,
+            "anchor-rahamat-default--c3": 44.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T03:29:41.115693+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-redo-20261215-l1of5",
+        "members": [
+          "anchor-mini-bride--c1.png",
+          "anchor-mini-bride--c2.png",
+          "anchor-mini-bride--c3.png",
+          "anchor-mini-default--c1.png",
+          "anchor-mini-default--c2.png",
+          "anchor-mini-default--c3.png",
+          "anchor-rahamat-after--c1.png",
+          "anchor-rahamat-after--c2.png",
+          "anchor-rahamat-after--c3.png",
+          "anchor-rahamat-default--c1.png",
+          "anchor-rahamat-default--c2.png",
+          "anchor-rahamat-default--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l1of5/outputs.tar",
+        "outputs_tar_sha256": "e320ee0d6b0ebe86043902d8cb8cce1134c88888266a14261911a8cb5c4c92e4"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:29:43.126755+00:00",
+      "detail": {
+        "actual_units": 2.77,
+        "files": [
+          "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c3.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-mother-default--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-mother-default--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-mother-default--c3.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-narrator-default--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-narrator-default--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-narrator-default--c3.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-narrator-later--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-narrator-later--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-narrator-later--c3.png"
+        ],
+        "input_zip_sha256": "72bb5fd840c1cf7ab7ad05e73e1b65761e73608b717113a50b6811057bfaf1eb",
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-constables-default--c1": 46.8,
+            "anchor-constables-default--c2": 46.8,
+            "anchor-constables-default--c3": 46.8,
+            "anchor-mother-default--c1": 44.3,
+            "anchor-mother-default--c2": 44.3,
+            "anchor-mother-default--c3": 44.3,
+            "anchor-narrator-default--c1": 44.3,
+            "anchor-narrator-default--c2": 44.4,
+            "anchor-narrator-default--c3": 44.4,
+            "anchor-narrator-later--c1": 44.4,
+            "anchor-narrator-later--c2": 44.4,
+            "anchor-narrator-later--c3": 44.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T03:29:43.163251+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-redo-20261215-l2of5",
+        "members": [
+          "anchor-constables-default--c1.png",
+          "anchor-constables-default--c2.png",
+          "anchor-constables-default--c3.png",
+          "anchor-mother-default--c1.png",
+          "anchor-mother-default--c2.png",
+          "anchor-mother-default--c3.png",
+          "anchor-narrator-default--c1.png",
+          "anchor-narrator-default--c2.png",
+          "anchor-narrator-default--c3.png",
+          "anchor-narrator-later--c1.png",
+          "anchor-narrator-later--c2.png",
+          "anchor-narrator-later--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l2of5/outputs.tar",
+        "outputs_tar_sha256": "83807d3ca1f159d49725efbfbb7d948fbcc594d9116ff326eb71caa0b2372c99"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:29:45.632123+00:00",
+      "detail": {
+        "actual_units": 3.06,
+        "files": [
+          "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-inner-courtyard-day--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-inner-courtyard-day--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-inner-courtyard-day--c3.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-lane-day--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-lane-day--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-lane-day--c3.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-street-door-day--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-street-door-day--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-street-door-day--c3.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-study-day--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-study-day--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-study-day--c3.png"
+        ],
+        "input_zip_sha256": "89a2950a6d48b1170f54932f5e1bc0249a62bb4a4299fa71c79c463edc46cabe",
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-inner-courtyard-day--c1": 49.9,
+            "plate-inner-courtyard-day--c2": 49.9,
+            "plate-inner-courtyard-day--c3": 49.9,
+            "plate-lane-day--c1": 50.0,
+            "plate-lane-day--c2": 50.0,
+            "plate-lane-day--c3": 50.0,
+            "plate-street-door-day--c1": 50.1,
+            "plate-street-door-day--c2": 50.1,
+            "plate-street-door-day--c3": 50.1,
+            "plate-study-day--c1": 49.7,
+            "plate-study-day--c2": 49.8,
+            "plate-study-day--c3": 49.9
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T03:29:45.670701+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-redo-20261215-l3of5",
+        "members": [
+          "manifest.json",
+          "plate-inner-courtyard-day--c1.png",
+          "plate-inner-courtyard-day--c2.png",
+          "plate-inner-courtyard-day--c3.png",
+          "plate-lane-day--c1.png",
+          "plate-lane-day--c2.png",
+          "plate-lane-day--c3.png",
+          "plate-street-door-day--c1.png",
+          "plate-street-door-day--c2.png",
+          "plate-street-door-day--c3.png",
+          "plate-study-day--c1.png",
+          "plate-study-day--c2.png",
+          "plate-study-day--c3.png"
+        ],
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l3of5/outputs.tar",
+        "outputs_tar_sha256": "5654261e2ce5fd3457015dfefa70106c15acbd24d5e14e95db52504245c03fe3"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:29:47.304937+00:00",
+      "detail": {
+        "actual_units": 1.54,
+        "files": [
+          "sheets/sheets-kabuliwala-redo-20261215-l5of5/plate-homeland-vision-day--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l5of5/plate-homeland-vision-day--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l5of5/plate-homeland-vision-day--c3.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l5of5/plate-novel-vision-night--c1.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l5of5/plate-novel-vision-night--c2.png",
+          "sheets/sheets-kabuliwala-redo-20261215-l5of5/plate-novel-vision-night--c3.png"
+        ],
+        "input_zip_sha256": "10ee6e7134fca845ac2b206e45c4de4826d97185d98b3426650a7ef64c31e052",
+        "job_id": "sheets-kabuliwala-redo-20261215-l5of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "plate-homeland-vision-day--c1": 49.5,
+            "plate-homeland-vision-day--c2": 49.5,
+            "plate-homeland-vision-day--c3": 49.6,
+            "plate-novel-vision-night--c1": 49.6,
+            "plate-novel-vision-night--c2": 49.5,
+            "plate-novel-vision-night--c3": 49.6
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T03:29:47.352509+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-redo-20261215-l5of5",
+        "members": [
+          "manifest.json",
+          "plate-homeland-vision-day--c1.png",
+          "plate-homeland-vision-day--c2.png",
+          "plate-homeland-vision-day--c3.png",
+          "plate-novel-vision-night--c1.png",
+          "plate-novel-vision-night--c2.png",
+          "plate-novel-vision-night--c3.png"
+        ],
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo-20261215-l5of5/outputs.tar",
+        "outputs_tar_sha256": "0d8e252a7cfd55ffb6f7eff62ced2fbafe0e8e87437631ac52864f94bc450c21"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:34:41.371094+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "a9d1c13003c83fc442e2f4e8e2456bb80febfe7cc772d9a460594a69ecfe4a2f",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kb-anchors-20261216",
+        "target": "sheets-kabuliwala-redo-20261215-l1of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T03:34:42.290378+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "02bf4e7d2d5d57b0121503a416d50c64033e96ce6abd50d5cbb0b3523a19ca24",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kb-anchors-20261216",
+        "target": "sheets-kabuliwala-redo-20261215-l2of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T03:34:43.161977+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "1de5418ebc79319ec8050ce11cec3f65c214fc1ce54cb35e5c1161e41b948605",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kb-plates-20261216",
+        "target": "sheets-kabuliwala-redo-20261215-l3of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T03:34:43.890569+00:00",
+      "detail": {
+        "items": 6,
+        "json_sha256": "f52d2b61e84a7cb1ff1b4cfadd8da54db2fad75f39a8a78a0d950560408b2e08",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kb-plates-20261216",
+        "target": "sheets-kabuliwala-redo-20261215-l5of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T03:39:06.889716+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "sheets-kabuliwala-redo2-20261216-l1of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:39:06.915497+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-redo2-20261216-l1of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T03:39:07.413018+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "sheets-kabuliwala-redo2-20261216-l2of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:39:07.439735+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-redo2-20261216-l2of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T03:39:08.181901+00:00",
+      "detail": {
+        "forecast_units": 6.64125,
+        "job_id": "sheets-kabuliwala-redo2-20261216-l4of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:39:08.203853+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-redo2-20261216-l4of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T03:40:50.579763+00:00",
+      "detail": {
+        "bytes": 19119,
+        "job_id": "sheets-kabuliwala-redo2-20261216-l1of4",
+        "key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l1of4/inputs.zip",
+        "sha256": "8f22f42843ead67ce4650e577001841dc601e04d907fa0a3d7cd6c6a0ac2495f"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:40:51.568840+00:00",
+      "detail": {
+        "bytes": 18672,
+        "job_id": "sheets-kabuliwala-redo2-20261216-l2of4",
+        "key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l2of4/inputs.zip",
+        "sha256": "5515b527c98fb02e526bc5559c76736719fc0cf63ecdb3dcb07f1eacf329aacf"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:40:52.642482+00:00",
+      "detail": {
+        "bytes": 9543,
+        "job_id": "sheets-kabuliwala-redo2-20261216-l4of4",
+        "key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l4of4/inputs.zip",
+        "sha256": "07acebb98a79eb8081d9ca7cd6307fd377b9382e58163d58ae9c3b9aeab14966"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:43:19.285908+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T03:41:58.431920+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l1of4/inputs.zip",
+        "inputs_sha256": "8f22f42843ead67ce4650e577001841dc601e04d907fa0a3d7cd6c6a0ac2495f",
+        "job_id": "sheets-kabuliwala-redo2-20261216-l1of4",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l1of4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:43:19.591354+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T03:41:09.900993+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l2of4/inputs.zip",
+        "inputs_sha256": "5515b527c98fb02e526bc5559c76736719fc0cf63ecdb3dcb07f1eacf329aacf",
+        "job_id": "sheets-kabuliwala-redo2-20261216-l2of4",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l2of4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T03:43:19.900884+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T03:42:08.626303+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l4of4/inputs.zip",
+        "inputs_sha256": "07acebb98a79eb8081d9ca7cd6307fd377b9382e58163d58ae9c3b9aeab14966",
+        "job_id": "sheets-kabuliwala-redo2-20261216-l4of4",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo2-20261216-l4of4/outputs.tar"
+      },
+      "result": "exchange_staged",
       "stage": "job"
     }
   ],

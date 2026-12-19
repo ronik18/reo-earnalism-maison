@@ -1,0 +1,35 @@
+{
+ "files": {
+  "mix3-bed-at-master-level.wav": {
+   "bytes": 154248044,
+   "key": "media/sha256/3e/3e0e9f55f22dd0fb59406191facc903eeecc59baee645ee1c555bc69c1dbfd17.wav",
+   "sha256": "3e0e9f55f22dd0fb59406191facc903eeecc59baee645ee1c555bc69c1dbfd17"
+  },
+  "mix3-fx-at-master-level.wav": {
+   "bytes": 154248044,
+   "key": "media/sha256/8b/8b68f4e574097c32cc0804ec97e14459595f94e00d2f52ef5eac3df5a440fa4c.wav",
+   "sha256": "8b68f4e574097c32cc0804ec97e14459595f94e00d2f52ef5eac3df5a440fa4c"
+  },
+  "mix3-gain-curve-db.npy": {
+   "bytes": 42976,
+   "key": "media/sha256/2e/2e39b6ca900c898cdf0edacf28a7af20348e2c9ecd661ac0c921f975c1aa5409.npy",
+   "sha256": "2e39b6ca900c898cdf0edacf28a7af20348e2c9ecd661ac0c921f975c1aa5409"
+  },
+  "mix3-margin-model.npy": {
+   "bytes": 85824,
+   "key": "media/sha256/1f/1fc0fe172ddc70235bfd674b7f55979ced2c7570e2f03b63c691760632263218.npy",
+   "sha256": "1fc0fe172ddc70235bfd674b7f55979ced2c7570e2f03b63c691760632263218"
+  },
+  "mix3-music-at-master-level.wav": {
+   "bytes": 154248044,
+   "key": "media/sha256/8a/8a95d11d73017b01809d8f20e83e9f70e78b12d424a699db81849a13ca7f61a6.wav",
+   "sha256": "8a95d11d73017b01809d8f20e83e9f70e78b12d424a699db81849a13ca7f61a6"
+  },
+  "mix3-narration-at-master-level.wav": {
+   "bytes": 154248044,
+   "key": "media/sha256/8d/8d7930831e40974a6996642676df0c17d35d040c622c9ccf56a885c7aa2867d8.wav",
+   "sha256": "8d7930831e40974a6996642676df0c17d35d040c622c9ccf56a885c7aa2867d8"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

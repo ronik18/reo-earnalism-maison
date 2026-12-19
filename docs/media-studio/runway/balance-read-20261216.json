@@ -1,0 +1,20 @@
+{
+ "schema": "earnalism.media-studio.runway-balance-read/1",
+ "request": "GET https://api.dev.runwayml.com/v1/organization",
+ "at": "2026-12-16T11:26:40Z",
+ "http_status": 200,
+ "requests_made": 1,
+ "retries": 0,
+ "runtime": "cloud checkout /home/user/reo-earnalism-maison",
+ "authentication": "key added by the network proxy; not read, not printed",
+ "fields_returned": [
+  "creditBalance",
+  "tier",
+  "usage"
+ ],
+ "covers_cap": true,
+ "cap": "5,000 credits (US$50 at US$0.01 a credit, AD-15)",
+ "balance": "read; not recorded here (owner, 16 Dec 2026: keep figures out of the public repository)",
+ "generations_today_reported": "zero for every model listed in the usage block",
+ "what_this_is_not": "no generation task was created; this proves sign-in and a funded balance, not output quality or price per job"
+}

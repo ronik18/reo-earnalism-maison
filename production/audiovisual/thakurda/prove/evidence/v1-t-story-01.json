@@ -1,0 +1,18 @@
+{
+  "edition": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/source.json",
+  "spoken": "/home/user/reo-earnalism-maison/production/audiovisual/thakurda/film/film-01/film-01-live-1080p-full.srt",
+  "from_s": 29.0,
+  "to_s": 1690.0,
+  "requirement": "R-STORY-01",
+  "contract": 1,
+  "negative": false,
+  "result": "PASS",
+  "edition_letters": 14841,
+  "spoken_letters": 14844,
+  "approved_found": [
+    "D-01",
+    "D-02"
+  ],
+  "approved_missing": [],
+  "other_differences": []
+}

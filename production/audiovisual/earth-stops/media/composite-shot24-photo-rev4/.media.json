@@ -1,0 +1,25 @@
+{
+ "files": {
+  "shot-24-390.mp4": {
+   "bytes": 20360,
+   "key": "media/sha256/a9/a9132e7eac9de252e73d08d4c10c9976ecb357c052cf826b0f850652b9f52628.mp4",
+   "sha256": "a9132e7eac9de252e73d08d4c10c9976ecb357c052cf826b0f850652b9f52628"
+  },
+  "shot-24-f0087-3840.png": {
+   "bytes": 2070919,
+   "key": "media/sha256/d5/d5cb8872a67f0b91d3133d0e85048b167c03a109770637f5a334d55db8ed5a0e.png",
+   "sha256": "d5cb8872a67f0b91d3133d0e85048b167c03a109770637f5a334d55db8ed5a0e"
+  },
+  "shot-24-lossless-frames.tar": {
+   "bytes": 60149760,
+   "key": "media/sha256/40/402bb52e68b0b63f641f550171172848349f60156cde8d8aafd78ea4ac3347e5.tar",
+   "sha256": "402bb52e68b0b63f641f550171172848349f60156cde8d8aafd78ea4ac3347e5"
+  },
+  "shot-24.mov": {
+   "bytes": 69949820,
+   "key": "media/sha256/64/6481dc106ae341c094bc08a7179838b13f93cc00db4e3d89b15c9ef6bee91f32.mov",
+   "sha256": "6481dc106ae341c094bc08a7179838b13f93cc00db4e3d89b15c9ef6bee91f32"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

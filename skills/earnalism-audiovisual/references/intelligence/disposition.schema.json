@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A typed disposition of one production-intelligence entry",
+  "description": "references/intelligence/dispositions/<entry id>.json, written by an independent reviewer or a qualification run, never by the ledger's maker. Only verdict ACCEPT_DEFAULT can make a default. The checker also verifies what JSON Schema cannot: claim_sha256 is the sha256 of the entry's statement, a newline and its applies_when; each source resolves, hashes to its sha256, is a primary record among the entry's evidence and quotes it verbatim with no refusal word; keys appear in the order listed. Metadata cannot authenticate who wrote it (README, Defaults).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "entry_id",
+    "claim_sha256",
+    "verdict",
+    "scope",
+    "sources",
+    "reviewer",
+    "at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "eav.intelligence-disposition/1"
+    },
+    "entry_id": {
+      "type": "string",
+      "pattern": "^PI-[0-9]{4,}$"
+    },
+    "claim_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "verdict": {
+      "enum": [
+        "ACCEPT_DEFAULT",
+        "HOLD",
+        "REJECT"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applies_to",
+        "excludes",
+        "excludes_none_stated"
+      ],
+      "properties": {
+        "applies_to": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "excludes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "excludes_none_stated": {
+          "type": "boolean"
+        }
+      },
+      "if": {
+        "properties": {
+          "excludes": {
+            "maxItems": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "excludes_none_stated": {
+            "const": true
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "excludes_none_stated": {
+            "const": false
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record",
+          "row_at",
+          "row_kind",
+          "row_sha256",
+          "file_sha256",
+          "quote"
+        ],
+        "properties": {
+          "record": {
+            "type": "string",
+            "minLength": 1
+          },
+          "row_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "row_kind": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "enum": [
+                  "independent_review",
+                  "review_result",
+                  "reference_review",
+                  "attr_review_round11",
+                  "attr_review_round12_pl7_1080",
+                  "attr_review_round12_pl7_4k",
+                  "attr_review_round13_photo",
+                  "diagram_review_fix2",
+                  "diagram_review_fix3",
+                  "composite_review4",
+                  "composite_review5",
+                  "shot24_finished_review",
+                  "shot24_rev2_review",
+                  "plates_4k_reviewed",
+                  "r04_matched_review_and_method_change",
+                  "contract_review"
+                ]
+              }
+            ]
+          },
+          "row_sha256": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            ]
+          },
+          "file_sha256": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            ]
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "label",
+        "independent_of_ledger_maker"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "independent_reviewer",
+            "person"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "a role label, no personal name"
+        },
+        "independent_of_ledger_maker": {
+          "const": true
+        }
+      }
+    },
+    "at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2})?Z$"
+    }
+  }
+}

@@ -24,8 +24,8 @@ decide, an open entry (LR-027, LR-029) and a checklist line below.
 | 2 | `refpipe-sheets-spec --input SHEETS_IN.json` then `job sheets --spec` (3 candidates per anchor or plate) | root |
 | 3 | `check-candidates --job <sheets job>` and `still-review sheet --job <sheets job>` (independent reviewer) | root |
 | 4 | The owner's one sitting: sheet picks, voice, pronunciation list, quote; root records it with `owner-sitting --quote "..." --by <owner>` | **owner** |
-| 5 | `refpipe-freeze --picks PICKS.json --by <owner> --quote "<the owner's words>"` (needs a clean check line); it binds each anchor into the world bible; rewrite each character's appearance text to describe the frozen image | owner's words, root runs it |
-| 6 | `plan-shots --approve` per scene (V-rules hard, unheard splits listed), then `heard` for each split | root and a listener |
+| 5 | `refpipe-freeze --picks PICKS.json --by <owner> --quote "<the owner's words>"` (needs a clean check line, or the owner's `--signoff NAME` of a reviewed candidate with no defect above medium, see "The owner's sign-off"); it binds each anchor into the world bible; rewrite each character's appearance text to describe the frozen image | owner's words, root runs it |
+| 6 | `plan-shots --approve` per scene (V2, V3, V4 hard; V1?, V3?, V4?, V5? advice; unheard splits listed), then `heard` for each split | root and a listener |
 | 7 | `refpipe-compose --shots` (learned guards applied), `refpipe-batches`; for any item edited from an existing still, the source canon pass first (`still-review sheet`/`record` over each source, section 6, S10); then the **pilot** edit job (section 4) | root and an independent reviewer |
 | 8 | `preflight-spend --runpod-requests`, then `modal-request --backend runpod` (spend facts printed) | spend: **owner's** authority |
 | 9 | `import`, the import check (ref_paste, black_bands), `check-candidates`, the canon review per leg, `pick` (root picks the clean candidate with the best `shot-score`), `adopt` per scene | root |
@@ -137,6 +137,15 @@ The builder lints every edit spec against the world bible before it reserves (`S
   `approved_on`. The builders apply it to every use of the prefix and record its sha256 as `style_pack.override_sha256`
   in the job. A changed pack, a phrase the prefix does not hold exactly once, or a file without the owner's approval
   is refused. Root proposes the wording; the owner approves each override (a design choice, not a paper edit).
+- **Composed shots: name the place first, and each character by visible traits (17 Dec 2026).** `refpipe-compose`
+  opens a shot with `Picture 1 is <the place's name>; this shot is inside it, by plain bright daylight.` (a day plate
+  only; the name is the words before the first colon of the bible's `places` entry, else "the <location>"). Where
+  two sheets are placed it names each character as `<Name>, the <shot_noun> of picture N with <shot_traits>`; the
+  bible character carries `shot_traits` (one phrase of visible traits, at most 120 characters, e.g. "white side
+  hair, a full white moustache, a white kurta and a striped white chadar") and optionally `shot_noun` (default
+  "person", e.g. "old man"). Two placed sheets with a missing `shot_traits` refuse, naming the character and the
+  field; one sheet uses the field when present. Also in the instruction text: name the sky in a window ("with bright
+  blue daytime sky between its bars"); avoid "over his shoulder" and "smiles down" (see lessons, 17 Dec 2026). The wording is measured only in the hand edits of one scene; the template itself has not been run on a GPU.
 - **Clean chins (belief, measure on the next batch).** Beards crept back in 4 of 16 pilot candidates despite the
   negative. For a clean chin say "his chin and jaw bare skin, the same colour as his cheeks", not only "no beard" in
   the negative; record the beard rate of the next batch against this wording.
@@ -145,9 +154,10 @@ The builder lints every edit spec against the world bible before it reserves (`S
 
 - `plan-shots` stops when the embedded `timing` of `<scene>.input.json` differs from `<scene>.timing.json` (rows, words,
   or start/end by more than 1 ms): refresh the input first.
-- On reference-v1 the V-rules (hands in action without a close framing, more than 3 faces, animal groups over 2,
-  lettering, pointed weapons, wounds or blood-coloured stains, a horse and carriage without side view and horse count)
-  and the hosted cap refuse approval.
+- On reference-v1 the hard V-rules (V2 more than 3 faces, V3 animal groups over 2, V4 lettering, pointed weapons,
+  wounds or blood-coloured stains) and the hosted cap (M1) refuse approval. The codes that end in `?` are advice only:
+  V1? (hands in action without a close framing), V3?, V4? and V5? (a horse and carriage without side view and horse
+  count).
 - Approval lists each cut that falls between words with less than `breath_min` of silence as an unheard split. `qc`
   fails `heard_splits` until each is marked: `heard --film N --scene S --shot K --by <listener>` after listening, or the
   cut is moved.
@@ -269,14 +279,30 @@ What the code holds:
   source, so a heal made before the gate is caught too) and `fix_outside` (the candidate equals its source outside the
   touch-up's review mask or the edit's mask). A `<key>--mask.png`, an overlay or a temporary file is never listed as
   a candidate, by the check line, the still review, the import check or `pick`.
-- **GPU status: PARTIALLY VALIDATED (15 Dec 2026).** The batch `edit-thakurda-reffix-20261215` ran once, on an L4 at
-  NF4: 18 of 18 candidates are exactly the source outside their masks, and 0 of 18 are usable inside them (mottled).
-  A bf16 run is still owed; the figures and what remains are in [colab profiles](colab-profiles.md), section 5.
+- **GPU status (15 Dec 2026): the pixel guarantee is validated at bf16; picture acceptance is low.** The 18-candidate
+  batch ran on an L4 at NF4 (18 of 18 exact outside the mask, 0 usable) and, rebuilt as
+  `edit-thakurda-reffix-bf16-20261215`, on an RTX PRO 6000 Blackwell at bf16 (18 of 18 exact outside the mask; an
+  independent review accepted 2 of 18, both the same plate with two small figures removed; 0 of 12 anchors). Use a
+  masked edit to remove a small object from a simple ground; regenerate a character from a corrected brief instead of
+  editing a face. Figures and what remains: [colab profiles](colab-profiles.md), section 5.
 - **A reference fix runs bf16 only.** `job edit` with target `refs` refuses a spec whose `min_vram_gib` is below 70,
   and `refpipe-freeze` refuses a candidate of an edit job that ran quantized (`transformer_precision` not bf16).
 - **Look at the masks before the run.** `mask-preview <job> --root <title>` writes each masked source with the region
   the model may repaint left bright (`review/mask-preview-<job>/`); a box is pixel coordinates typed by hand.
 - `refpipe-freeze` accepts a clean candidate of a sheets job, or of a touchup or edit job whose target is `refs`.
+- **The owner's sign-off (owner, 16 Dec 2026: "No high defect, you sign off").** A candidate the check line does not
+  call clean is frozen only when all of these hold: the owner names that sheet (`--signoff NAME`, once per name, with
+  the usual `--by` and `--quote`); a reviewer looked at that very picture (`review/still-review.json` holds a record
+  of its sha256); and the record holds no defect above medium (a high, critical or unknown severity is never signed
+  off). The freeze prints, and keeps in `refs.json` (`signed_off`) and in the record, the reviewer's medium and low
+  defects and the check line's own rows that did not pass (`fail:<detector>`, `unreviewed:<detector>`), so the owner
+  sees what the sign-off carries. A picture nobody reviewed is never frozen; a check report older than the review is
+  run again first; the mask, heal and precision rules take no sign-off. A name not signed off still needs a clean
+  candidate, and a clean candidate on which a reviewer has since recorded a medium or high defect is refused until the
+  check line is run again. `clean` itself is unchanged: a signed-off sheet is not called clean anywhere.
+- A reference sheet's hands and faces rows are read only from the sheet gate's own verdict of that very file
+  (`gate-candidates`: schema `eav.sheet-gate/1` and the file's sha256). A hand-written or notebook verdict is no gate
+  of a sheet, and a verdict that says it could not judge (`needs_review`) is unreviewed, never a pass.
 
 Review steps, as for a sheets candidate: open every `<key>--c1.png` (and a touchup's `<key>--mask.png`) at full size,
 `check-candidates --job <fix job>`, the independent canon review (`still-review sheet --job <fix job>`, then `record`),

@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5320,
+ "body_sha256": "65ee9e8dbecf73b4a029d3a201193014abfeb88efd8911358e2208f0368a188d",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r4-a03#2",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator reads the script verbatim without any additions, omissions, or substitutions.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, technical terms, and numbers are pronounced clearly and accurately.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is natural and free from synthetic artifacts, clicks, or glitches.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is well-measured and comfortable for documentary narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries without awkward delays.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration is engaged and expressive, appropriately fitted to the content.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio recording is clean, with no audible noise, distortion, or reverberation.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete from the first word to the last word without clipping.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 373,
+  "promptTokenCount": 1804,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 586
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1218
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 660,
+  "totalTokenCount": 2837
+ }
+}

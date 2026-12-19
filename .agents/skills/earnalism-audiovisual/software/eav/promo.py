@@ -810,3 +810,13 @@ def cmd_promo(args) -> int:
     print("Next: " + (f"the owner reviews the drafts: {makereview.owner_command(root, 'promo', lang=lang, sha=sha)}"
                       if doc["status"] == "draft" else "root fixes each problem above, then cuts the drafts again"))
     return 0
+
+
+def manual_export(root, film_path, *, decision_path=None, metadata=None, account_id=None, platform="youtube"):
+    """Final manual release package for this exact candidate; drafts remain preparatory.
+
+    A parent film's review does not clear a different thumbnail, title or promo cut.
+    """
+    from . import social
+    return social.manual_export(root, film_path, decision_path=decision_path, metadata=metadata,
+                                account_id=account_id, platform=platform)

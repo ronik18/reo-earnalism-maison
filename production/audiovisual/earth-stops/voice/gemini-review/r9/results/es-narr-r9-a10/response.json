@@ -1,0 +1,28 @@
+{
+ "body_bytes": 8080,
+ "body_sha256": "9710af6dbf481fd248d77c2a9e2c7152b30f1756433a5242524264c1f3c2adfe",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r9-a10#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:33-00:35\",\n      \"observation\": \"Narrator says 'NASA's' instead of 'the'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:57-01:00\",\n      \"observation\": \"Narrator says 'Its day lasts about 29 and a half of ours' instead of 'A lunar solar day lasts about twenty-nine and a half Earth days'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"01:00-01:03\",\n      \"observation\": \"Narrator says 'and NASA gives its equator a range' instead of 'The Moon's equator swings'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"Several words were substituted or altered from the script.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Pronunciation is clear throughout.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio shows no notable synthetic defects.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"Pacing is steady and comfortable.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses align naturally with phrasing.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Delivery tone fits narrative style well.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"Audio is clear without audible interference.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"Complete take without cutoff.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 535,
+  "promptTokenCount": 3411,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1922
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1489
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1160,
+  "totalTokenCount": 5106
+ }
+}

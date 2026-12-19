@@ -1,0 +1,156 @@
+{
+ "schema": "eav.prove-evidence/1",
+ "version": "v1",
+ "measured_at": "2026-12-16",
+ "film": {
+  "file": "film-01-live-1080p-full.mp4",
+  "store": "private R2 deliverables/thakurda/2026-12-14j (6 parts)",
+  "sha256": "8df59ffcf3938860779edfe84318a3464957388fff0588d5410fc930c00cdbbb",
+  "bytes": 598418831,
+  "duration_s": 1707.652,
+  "video": "h264 1920x1080 24 fps",
+  "audio": "aac 48 kHz stereo",
+  "sidecars": {
+   "srt_sha256": "48467e38dbb4d39aec7e0114fbde39bd9a0b34204169f489c7d33689f4294058",
+   "vtt_sha256": "8a965adb908f48a3f9977dd3185d563bd63923f3bcb964a09c66cbe6978ab6bd"
+  }
+ },
+ "measurements": [
+  {
+   "id": "M-01",
+   "requirement": "R-STORY-01",
+   "what": "story caption cues (29 s to 1690 s, 507 cues) against source.json paragraphs (57), Bengali letters and digits only",
+   "result": {
+    "edition_chars": 14841,
+    "caption_chars": 14844,
+    "differences": 2,
+    "found": [
+     {
+      "edition": "জমিদারের এককালে",
+      "captions": "জমিদারেরা এককালে",
+      "deviation": "D-01"
+     },
+     {
+      "edition": "হয় নি?",
+      "captions": "হয়নি তো?",
+      "deviation": "D-02"
+     }
+    ],
+    "other_differences": 0
+   }
+  },
+  {
+   "id": "M-02",
+   "requirement": "R-SND-01",
+   "what": "ffmpeg ebur128 (true peak) over the whole master",
+   "result": {
+    "integrated_lufs": -16.0,
+    "lra_lu": 5.0,
+    "true_peak_dbfs": -1.7
+   }
+  },
+  {
+   "id": "M-03",
+   "requirement": "R-SND-01",
+   "what": "ffmpeg silencedetect, then astats on each quiet stretch",
+   "result": {
+    "quiet_stretches_s": [
+     [
+      0,
+      3.85
+     ],
+     [
+      24.6,
+      28.9
+     ],
+     [
+      1687.8,
+      1692.9
+     ]
+    ],
+    "rms_db": [
+     -78.6,
+     -65.3,
+     -65.2
+    ],
+    "digital_zero": false,
+    "note": "the first 3.85 s of the film are near-silent (peak -55 dB)"
+   }
+  },
+  {
+   "id": "M-04",
+   "requirement": "R-SND-02",
+   "what": "mono 8 kHz, 300-3400 Hz band; mean level inside the 507 story cues against the 67 gaps longer than 0.8 s (95.6 s)",
+   "result": {
+    "during_cues_db": -22.9,
+    "between_cues_db": -32.1,
+    "margin_db": 9.2,
+    "threshold_db": 10.0,
+    "loudest_gaps_at_s": [
+     551.7,
+     1544.0,
+     1615.7,
+     1158.0,
+     983.2
+    ]
+   },
+   "limits": "a level comparison, not a listening test; gaps hold music that rises on purpose when the voice stops"
+  },
+  {
+   "id": "M-05",
+   "requirement": "R-SND-02",
+   "what": "quality/film-01.json mix.intelligibility of the story master (film sha256 aa9734a7...)",
+   "result": {
+    "windows": 1531,
+    "masked": 80,
+    "min_speech_over_music_db": -2.3,
+    "remix_findings": 78,
+    "points": "2.39 of 5",
+    "film_score": 94.5,
+    "passed_gate": true
+   }
+  },
+  {
+   "id": "M-06",
+   "requirement": "R-PLAT-01",
+   "what": "ffprobe; ffmpeg full decode to null; cropdetect at 700 s",
+   "result": {
+    "decode_errors": 0,
+    "decode_exit": 0,
+    "crop": "1920:1080:0:0",
+    "blackdetect_events": 0
+   }
+  },
+  {
+   "id": "M-07",
+   "requirement": "R-CAP-02",
+   "what": "last cue end against the master duration; sidecar hashes in the R2 manifest",
+   "result": {
+    "last_cue_end_s": 1707.08,
+    "duration_s": 1707.652,
+    "cues": 518
+   }
+  },
+  {
+   "id": "M-08",
+   "requirement": "R-CAP-01",
+   "what": "caption shape",
+   "result": {
+    "max_cue_chars": 82,
+    "max_cue_s": 6.8,
+    "median_cue_s": 2.51,
+    "gaps_over_3s_at": [
+     24.3,
+     1685.1
+    ],
+    "first_story_cue_s": 29.683,
+    "first_story_cue": "প্রথম পরিচ্ছেদ।"
+   },
+   "limits": "cue-to-speech offset not measured here; quality/film-01.json sync.cues reports 0 of 507 off on the story master"
+  }
+ ],
+ "not_inspected": [
+  "audio by ear (no listener; levels only)",
+  "every frame (pictures sampled at 1 frame per 8 s and 12 short motion sequences)"
+ ]
+}

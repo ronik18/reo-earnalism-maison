@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5751,
+ "body_sha256": "dbf09db98a666047dd9b8b9cf269b962d5e91f86e240400fb4d481fe89956ef0",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r7-a12#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"high\",\n      \"locator\": \"00:12-00:14\",\n      \"observation\": \"The word 'size' is repeated multiple times ('to its size, size, size').\"\n    },\n    {\n      \"check_id\": \"w3\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:12-00:14\",\n      \"observation\": \"Repeated word/glitch artefact on 'size'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"The narrator repeats the word 'size' multiple times at around 00:13.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, names, and numbers are pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"no\",\n      \"note\": \"There is a stuttered/repeated word artefact ('size') at 00:13.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is comfortable and appropriate for a documentary.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries without excessive pauses.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaged and well-suited to the text.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean without background noise, clipping, or hum.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording begins at the first word and finishes cleanly after the final word.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 505,
+  "promptTokenCount": 1904,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 620
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1284
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 766,
+  "totalTokenCount": 3175
+ }
+}

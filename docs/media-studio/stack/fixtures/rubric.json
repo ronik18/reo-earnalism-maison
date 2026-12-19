@@ -1,0 +1,283 @@
+{
+  "schema": "eav.benchmark-rubric/1",
+  "version": 1,
+  "status": "draft",
+  "scale": {
+    "min": 1,
+    "max": 5,
+    "not_applicable": "na"
+  },
+  "dimensions": [
+    {
+      "id": "Q1",
+      "name": "Cinematic quality",
+      "tasks": [
+        "video",
+        "video_edit",
+        "image_edit"
+      ],
+      "applies": "always",
+      "anchors": {
+        "1": "Flat or ugly: muddy light, no clear subject, the look of a failed render",
+        "3": "Competent: clear subject, acceptable light and framing, nothing memorable",
+        "5": "Film-ready: deliberate composition, light and depth that a viewer would take for directed photography or finished animation"
+      }
+    },
+    {
+      "id": "Q2",
+      "name": "Accuracy against the checklist",
+      "tasks": [
+        "video",
+        "video_edit",
+        "image_edit"
+      ],
+      "applies": "always",
+      "anchors": {
+        "1": "Fewer than half of the checklist items are answered yes",
+        "3": "Most items are yes; at most one is no and it is not of kind factual",
+        "5": "Every checklist item is answered yes"
+      }
+    },
+    {
+      "id": "Q3",
+      "name": "Reference fidelity",
+      "tasks": [
+        "video",
+        "video_edit",
+        "image_edit"
+      ],
+      "applies": "reference",
+      "anchors": {
+        "1": "The supplied frame, image or clip is not recognisable in the result",
+        "3": "Recognisable, with visible drift in shape, colour or layout",
+        "5": "The result keeps the reference exactly where it should and changes only what was asked"
+      }
+    },
+    {
+      "id": "Q4",
+      "name": "Motion naturalness",
+      "tasks": [
+        "video",
+        "video_edit"
+      ],
+      "applies": "always",
+      "anchors": {
+        "1": "Motion is absent, jerky, floating or mechanically wrong",
+        "3": "Motion is plausible with one or two stiff or sliding moments",
+        "5": "Weight, speed and follow-through look like the real thing or like deliberate animation"
+      }
+    },
+    {
+      "id": "Q5",
+      "name": "Temporal coherence",
+      "tasks": [
+        "video",
+        "video_edit"
+      ],
+      "applies": "always",
+      "anchors": {
+        "1": "Objects flicker, morph or swap; the take does not hold together",
+        "3": "Stable overall, with small shimmer or a brief wobble in detail",
+        "5": "Every object, texture and light source stays itself from the first frame to the last"
+      }
+    },
+    {
+      "id": "Q6",
+      "name": "Character consistency",
+      "tasks": [
+        "video",
+        "video_edit",
+        "image_edit"
+      ],
+      "applies": "character",
+      "anchors": {
+        "1": "The person or animal changes face, age, build or clothing inside the take",
+        "3": "The same character throughout, with small drift in a detail",
+        "5": "The same character in every frame, and the same as the reference where one was supplied"
+      }
+    },
+    {
+      "id": "Q7",
+      "name": "Emotional effect",
+      "tasks": [
+        "video",
+        "video_edit"
+      ],
+      "applies": "always",
+      "anchors": {
+        "1": "The take carries no feeling, or the wrong one for the prompt",
+        "3": "The intended mood is readable but thin",
+        "5": "The intended mood is plain and would hold a viewer"
+      }
+    },
+    {
+      "id": "Q8",
+      "name": "Prompt adherence",
+      "tasks": [
+        "video",
+        "video_edit",
+        "image_edit"
+      ],
+      "applies": "always",
+      "anchors": {
+        "1": "The named subject or action is missing or replaced",
+        "3": "Subject and action are right; setting, camera or style departs from the prompt",
+        "5": "Subject, action, setting, camera and style all follow the prompt"
+      }
+    },
+    {
+      "id": "A1",
+      "name": "Intelligibility and pronunciation",
+      "tasks": [
+        "audio"
+      ],
+      "applies": "speech",
+      "anchors": {
+        "1": "Words are lost, wrong or mispronounced so that a listener stumbles",
+        "3": "Every word is understood; one or two sound odd",
+        "5": "Every word is clear and said as a native speaker would say it"
+      }
+    },
+    {
+      "id": "A2",
+      "name": "Naturalness",
+      "tasks": [
+        "audio"
+      ],
+      "applies": "always",
+      "anchors": {
+        "1": "Robotic, flat or plainly synthetic",
+        "3": "Natural for most of the take, with a synthetic moment",
+        "5": "Indistinguishable from a good human recording or a real sound"
+      }
+    },
+    {
+      "id": "A3",
+      "name": "Fidelity to the request",
+      "tasks": [
+        "audio"
+      ],
+      "applies": "always",
+      "anchors": {
+        "1": "The words, language or sound are not what was asked",
+        "3": "What was asked, with a wrong pace, tone or small extra sound",
+        "5": "Exactly the words or the sound asked for, at the asked length and tone"
+      }
+    },
+    {
+      "id": "A4",
+      "name": "Technical cleanliness",
+      "tasks": [
+        "audio"
+      ],
+      "applies": "always",
+      "anchors": {
+        "1": "Clipping, dropouts, hiss or artefacts that a listener notices at once",
+        "3": "Clean on a laptop speaker; a flaw is audible on headphones",
+        "5": "Clean on headphones from start to end"
+      }
+    }
+  ],
+  "applies": {
+    "always": "every take of a listed task",
+    "reference": "only when the fixture has a reference or a reference_video",
+    "character": "only when the prompt names a person or an animal as a subject",
+    "speech": "only when the fixture's audio kind is narration"
+  },
+  "checklist_answers": [
+    "yes",
+    "no",
+    "unclear"
+  ],
+  "defect_answers": [
+    "present",
+    "absent",
+    "unclear"
+  ],
+  "pair_choices": [
+    "left",
+    "right",
+    "none"
+  ],
+  "acceptance": {
+    "visual": {
+      "no_defect_present": true,
+      "min_scores": {
+        "Q1": 3,
+        "Q8": 3
+      }
+    },
+    "audio": {
+      "no_defect_present": true,
+      "min_scores": {
+        "A3": 3,
+        "A4": 3
+      }
+    }
+  },
+  "mean_score": "the mean of the scores given on the applicable dimensions; na is left out",
+  "arms": {
+    "owner": {
+      "may_rate": [
+        "video",
+        "video_edit",
+        "image_edit",
+        "audio"
+      ]
+    },
+    "ai_blind": {
+      "may_rate": [
+        "video",
+        "video_edit",
+        "image_edit"
+      ],
+      "evidence": "sampled frames, not playback",
+      "audio": "not rated"
+    }
+  },
+  "defects_by_task": {
+    "video": [
+      "CD-01",
+      "CD-02",
+      "CD-03",
+      "CD-04",
+      "CD-05",
+      "CD-06",
+      "CD-07",
+      "CD-08",
+      "CD-09",
+      "CD-10",
+      "CD-11"
+    ],
+    "video_edit": [
+      "CD-01",
+      "CD-02",
+      "CD-03",
+      "CD-04",
+      "CD-05",
+      "CD-06",
+      "CD-07",
+      "CD-08",
+      "CD-09",
+      "CD-10",
+      "CD-11"
+    ],
+    "image_edit": [
+      "CD-01",
+      "CD-02",
+      "CD-03",
+      "CD-04",
+      "CD-05",
+      "CD-06",
+      "CD-08",
+      "CD-09",
+      "CD-10",
+      "CD-11"
+    ],
+    "audio": [
+      "CD-10",
+      "CD-11",
+      "CD-12"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "body_bytes": 19870,
+ "body_sha256": "113e70de9c3c942f315fa3226e0fa10ac28c6ed29f95dd8e9ee8911d18bbda59",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r14-h02#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\"findings\": [{\"check_id\": \"h1\", \"severity\": \"medium\", \"locator\": \"03:33-03:35\", \"observation\": \"Heard 'NASA's 24-hour day' instead of 'the 24-hour day'.\"}, {\"check_id\": \"h1\", \"severity\": \"high\", \"locator\": \"03:57-04:07\", \"observation\": \"Heard 'Its day lasts about 29 and a half of ours, and NASA gives its equator a range from about minus 178 to plus 117 degrees Celsius.' instead of 'A lunar solar day lasts about twenty-nine and a half Earth days. The Moon's equator swings from about minus 178 to plus 117 degrees Celsius.'\"}, {\"check_id\": \"h3\", \"severity\": \"medium\", \"locator\": \"06:50-06:54\", \"observation\": \"Silence between passages 10 and 11 lasts about 4 seconds, exceeding 2.5 seconds.\"}], \"answers\": [{\"id\": \"h1\", \"answer\": \"no\", \"note\": \"Two wording deviations in passage 6 around 03:33 and 03:57.\"}, {\"id\": \"h2\", \"answer\": \"yes\", \"note\": \"All 12 passages are spoken once, complete, and in order.\"}, {\"id\": \"h3\", \"answer\": \"no\", \"note\": \"A ~4-second silence occurs at 06:50-06:54; no clicks, pops, cutoffs, or overlaps.\"}, {\"id\": \"h4\", \"answer\": \"yes\", \"note\": \"Voice, loudness, and pace are consistent throughout.\"}, {\"id\": \"h5\", \"answer\": \"yes\", \"note\": \"No stutters, garbled audio, or synthetic-speech faults heard.\"}], \"injection_suspected\": false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 440,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 440
+   }
+  ],
+  "promptTokenCount": 20202,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4469
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 15733
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 3550,
+  "totalTokenCount": 24192
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "shot": 15,
+ "kind": "pkgc",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 2: a slow fade",
+ "tag_from": "spin",
+ "plan_row": "15: tile 'Case 2: a slow fade' shrinks to the corner tag; a small spin dial falls slowly (no numbers); text 'depends on how slowly'; the plate has no cloud layer; slow 2D push on the equator-plane view toward the right limb (direction-manifest-v4.md row 15).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "case",
+   "action": "case",
+   "text": "Case 2: a slow fade"
+  },
+  {
+   "t": 0.8,
+   "anchor": "spin",
+   "action": "spin"
+  },
+  {
+   "t": 2.4,
+   "anchor": "slowly",
+   "action": "slowly"
+  },
+  {
+   "t": 4.0,
+   "anchor": "answer",
+   "action": "answer",
+   "text": "depends on how slowly"
+  }
+ ],
+ "duration": 7.0417,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-4",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-04.png",
+  "sha256": "5228644c75e757bac84b346aac363792629f2c7e3eabfd93a6ee9c48e6dc11ca",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-04_0001.png",
+  "sha1080_sha256": "63e155a0fd4308acf2fa7c9a72f5b277459ee8c609e066def41049752c81487f",
+  "max_zoom": 1.1,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.0,
+     "centre": [
+      0.55208,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.04,
+     "centre": [
+      0.55589,
+      0.5
+     ]
+    }
+   ]
+  },
+  "dither": "tpdf-1-level"
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1820,
+   742
+  ],
+  "align": "right",
+  "lead_k": 1.15,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "tile",
+   "type": "tile",
+   "cue": "case",
+   "text_cue": true,
+   "shrink": "spin",
+   "c0": [
+    850,
+    540
+   ],
+   "s0": 1.45
+  },
+  {
+   "id": "dial",
+   "type": "dial18",
+   "cue": "spin",
+   "c": [
+    1560,
+    290
+   ],
+   "r": 56,
+   "fall": "slowly",
+   "v0": 1.0,
+   "rate": 0.105
+  },
+  {
+   "id": "dep",
+   "type": "text",
+   "cue": "answer",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "depends on",
+    "how slowly"
+   ],
+   "xy": [
+    1560,
+    470
+   ],
+   "lead_k": 1.2,
+   "align": "centre"
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted.",
+  "Round 3 variant (R15-01, R15-02, R15-04): the plate carries the lane's plus-or-minus-one-level dither (declared, integrity 'within one level'); the dial is the film's open-arc design; the credit breaks after 'satellite data,' (right-aligned at x 1820, title-safe); the tile stands 60 px further right. The credit is exactly shot 16's final credit (same lines, size, alignment and place: right-aligned at x 1820, first baseline y 742), so it does not reflow at the 15 to 16 cut (review R3-02 of shot 16). The accepted build d803b2aa is not replaced."
+ ]
+}

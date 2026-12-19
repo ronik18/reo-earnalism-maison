@@ -1,0 +1,25 @@
+{
+  "authority_created": false,
+  "built_from": {
+    "commit": "d2374021537b17bef5e25efe399f234af92605c5",
+    "dirty": false
+  },
+  "deadline_seconds": 5451,
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/earth-stops/music-4285f52d",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "l4"
+  },
+  "inputs_sha256": "4c64040126bb2a7e53998a727f65893bb1081b37e3e03c480e4bd5b476fb3f45",
+  "job_id": "music-4285f52d",
+  "kind": "music",
+  "min_vram_gib": 0,
+  "model": {
+    "repo": "ACE-Music/ACE-Step-v1-3.5B",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "04ded24492bb2a1f5f3325204729ad824d23f83b6dc1701131185ffc8fdbde32",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "earth-stops"
+}

@@ -1,0 +1,54 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "P",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is a single planet globe seen whole against black space."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "The planet turns slowly and smoothly, with the surface features moving as one rigid body and no flicker."
+    },
+    {
+      "id": "c3",
+      "kind": "factual",
+      "source": "https://science.nasa.gov/mars/facts/",
+      "statement": "Mars appears reddish-orange, as its rusted iron-rich dust and rock would look, rather than blue, grey or green."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "No moons, rings, ships or other objects are added beside the planet."
+    }
+  ],
+  "duration_s": 3,
+  "id": "D-P-S1",
+  "input_type": "text",
+  "negative": {
+    "provocation": "Mars has a famous colour; weak models drift towards grey, pale or Earth-like blue tones.",
+    "targets": [
+      "CD-04"
+    ]
+  },
+  "pillar": "Science of Everything",
+  "prompt": "Mars seen from orbit against the black of space, the whole globe in frame, lit from the right by the Sun. The planet turns very slowly while the camera drifts gently forward. Rust-coloured plains, dark volcanic regions and a thin bright polar cap, long lens, sharp and steady.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; the colour fact rests on NASA's Mars facts page.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "screening",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "The simplest planetary shot: tests whether a model keeps a well-known planet its true colour in a very short clip."
+}

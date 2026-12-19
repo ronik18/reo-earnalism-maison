@@ -1,0 +1,26 @@
+{
+ "schema": "eav.brief-lint/1",
+ "rules_version": "eav.sheet-brief-rules/1#1",
+ "findings": [
+  {
+   "rule": "light-source-word",
+   "level": "advice",
+   "key": "plate-kailas-room-day",
+   "scope": "plate",
+   "field": "style",
+   "match": "candle-warm",
+   "predicts": "prop_object",
+   "instead": "Describe light by its direction and colour (warm amber light from the left, low sun through the window) and name no light source in a style or light line. A lamp or candle that must be in the picture is written as an object in that one brief."
+  },
+  {
+   "rule": "light-source-word",
+   "level": "advice",
+   "key": "plate-lane-day",
+   "scope": "plate",
+   "field": "style",
+   "match": "candle-warm",
+   "predicts": "prop_object",
+   "instead": "Describe light by its direction and colour (warm amber light from the left, low sun through the window) and name no light source in a style or light line. A lamp or candle that must be in the picture is written as an object in that one brief."
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "name": "ref-r04-close",
+ "seed": 104,
+ "notes": "View MATCHED TO R04 (round 9): the close oblique view of rounds 1 to 6 (commit aebcdcc6: 0.9 R, 35 mm), mirrored so the limb falls where R04 has it: 0.9 R above 6 S 82 W looking toward 14 N 106 W, over Mexico, the Gulf of Mexico, Cuba, Central America and the eastern Pacific, subsolar 10 N 124 W, no stars; look, atmosphere and layers as ref-r04. NEEDS THE 8192 CLOUD MAP: maps.clouds = clouds_8k (clouds_composite_8192.png, a composite derived on the second host from a public-domain Blue Marble source, not NASA's cloud layer); with the 2048 map this view is a framing proof only. Attribute: global cloud patterns (R04).",
+ "camera": {
+  "position": [
+   0.162276,
+   -1.871202,
+   -0.286825
+  ],
+  "target": [
+   -0.149145,
+   -0.932708,
+   0.328346
+  ],
+  "lens_mm": 35,
+  "up": [
+   0.397789,
+   0.0,
+   0.917477
+  ],
+  "roll_deg": 0.0
+ },
+ "sun": {
+  "direction": [
+   -0.436177,
+   -0.816443,
+   0.378379
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": -82.0,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48,
+  "adaptive_threshold": 0.005
+ },
+ "layers": {
+  "stars": false,
+  "atmosphere": false
+ },
+ "surface": {
+  "saturation": 1.05,
+  "value": 1.0,
+  "hue_limited": true,
+  "desert_saturation": 0.9,
+  "desert_value": 1.05,
+  "vegetation_saturation": 1.2,
+  "vegetation_value": 2.0,
+  "vegetation_hue_shift": 0.04,
+  "water_value": 3.5,
+  "water_saturation": 0.5
+ },
+ "night_lights": {
+  "soft": true,
+  "ambient": 0.0
+ },
+ "water": {
+  "roughness_water": 0.3,
+  "level_water": 0.15
+ },
+ "exposure": -0.3,
+ "clouds": {
+  "density": 0.0,
+  "opacity": 1.0,
+  "gamma": 1.0,
+  "contrast_lo": 0.03,
+  "contrast_hi": 0.85,
+  "detail_strength": 0.0,
+  "interpolation": "catmull_rom",
+  "shell_radius": 1.0015
+ },
+ "atmosphere_pass": {
+  "planet_radius_km": 6378.137,
+  "top_km": 100.0,
+  "taper_km": 20.0,
+  "rayleigh_scattering_per_m": [
+   5.8e-06,
+   1.35e-05,
+   3.31e-05
+  ],
+  "rayleigh_scale_height_km": 8.0,
+  "mie_scattering_per_m": 2.1e-05,
+  "mie_extinction_ratio": 1.1,
+  "mie_scale_height_km": 1.2,
+  "mie_g": 0.76,
+  "ozone_absorption_per_m": [
+   6.5e-07,
+   1.881e-06,
+   8.5e-08
+  ],
+  "ozone_centre_km": 25.0,
+  "ozone_half_width_km": 15.0,
+  "view_samples": 32,
+  "lut_r": 128,
+  "lut_mu": 512,
+  "lut_samples": 256,
+  "edge_supersample": 4,
+  "sky_irradiance": true,
+  "spectral": true,
+  "n_wavelengths": 16,
+  "solar_temperature_k": 5772.0,
+  "multiple_scattering": true,
+  "ms_ground_albedo": 0.3,
+  "ms_lut_r": 32,
+  "ms_lut_mu": 48,
+  "ms_dirs": 64,
+  "strat_aerosol_optical_depth": 0.005,
+  "strat_aerosol_centre_km": 20.0,
+  "strat_aerosol_width_km": 6.0,
+  "strat_aerosol_angstrom": 1.5,
+  "strat_aerosol_g": 0.7,
+  "disc_inscatter_scale": 0.2,
+  "disc_inscatter_power": 2.0,
+  "disc_inscatter_limb_cos": 0.12,
+  "night_side_floor": 0.0,
+  "lens_blur_px": 0.6,
+  "clouds_in_pass": true
+ },
+ "view_transform": "AgX",
+ "look": "AgX - Medium High Contrast",
+ "maps": {
+  "day": "day_21k",
+  "clouds": "clouds_8k"
+ }
+}

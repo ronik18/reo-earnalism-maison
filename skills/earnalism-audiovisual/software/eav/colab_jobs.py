@@ -4,6 +4,8 @@ Building a bundle spends nothing: it reserves the forecast on the ledger,
 writes a notebook (nbformat 4, plain JSON) and an input zip, and records both.
 The owner runs the notebook by hand; every notebook starts with RUN = False.
 """
+import contextlib
+import functools
 import hashlib
 import importlib.util
 import io
@@ -12,6 +14,7 @@ import math
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 import uuid
 import zipfile
@@ -30,7 +33,7 @@ NARRATION_REVISION = "7b527af5ee8ed1f9a28d80b19703ed9bb8ba10ca"
 STILLS_REPO = "black-forest-labs/FLUX.1-schnell"
 STILLS_STEPS = 4
 # Resolved to an exact commit (plus weight hashes) by the notebook at run time.
-MUSIC_REPO = "ACE-Step/ACE-Step-v1-3.5B"
+MUSIC_REPO = "ACE-Music/ACE-Step-v1-3.5B"   # the Hub moved it from the ACE-Step/ namespace (read 18 Dec 2026)
 MUSIC_STEPS = 60
 # Retouch (owner 2026-11-25): redraw only small masked regions of an already-chosen still with an
 # open inpainting model; the masks come from text-prompted segmentation. Both exact revisions are
@@ -80,6 +83,16 @@ EDIT_DEFAULT_CFG = 4.0
 EDIT_BF16_FROM_GIB = 70
 EDIT_INT8_FROM_GIB = 30
 EDIT_SKIP_MODULES = ("img_in", "txt_in", "time_text_embed", "norm_out", "proj_out")
+# Optional top-level spec "placement" of an edit job: "offload" (default: model CPU offload, one large part on the GPU at
+# a time) or "gpu" (the whole pipeline on the GPU). "gpu" is a BENCHMARK-FIRST trial (references/speed-cost-benchmarks.md,
+# candidate 2): it needs min_vram_gib EDIT_BF16_FROM_GIB or more and is used only when the transformer loads bf16.
+EDIT_PLACEMENTS = ("offload", "gpu")
+# Optional top-level spec "release_check" of an edit job: {"stop_after_steps": N}. The job then stops ITSELF after N denoising
+# steps of its first candidate (its own per-step hook raises a private exception that only the job catches), runs the
+# GPU cell's release step, and makes every candidate in a second pass, recording the memory readings in the manifest
+# (templates/edit_release_check_cell.py.txt). It replaces an outside runner that interrupted a notebook, which a RunPod
+# pod cannot be given. Default: 10 of the usual 40 steps.
+EDIT_RELEASE_CHECK_STOP_STEPS = 10
 # Sheets (reference-v1, spec 2026-12-14 3.2): character anchor sheets and empty location plates from Qwen-Image, the
 # text-to-image sibling of the edit model (Apache-2.0), bf16 on an 80 GB GPU, 3 candidates each (<key>--c<N>.png).
 # The owner picks once and the picks are frozen by sha256 (refsheets.freeze); an edit then reads them as its plate
@@ -377,6 +390,54 @@ if _prev.get("job_id") == JOB_ID and _prev.get("status") == "COMPLETE":
                        "run is billed again; nothing was started)")
 '''
 
+# A run that was stopped (the Stop button, a dropped cell, an error) leaves its model on the card. A second Run all in
+# the same session then loads a second copy beside it (measured on Colab, 16 Dec 2026: 77.67 GiB at the peak where an
+# uninterrupted run takes 39.16, and a whole-pipeline job after it ran out of memory on a 95 GiB card). _RELEASE runs
+# in the GPU cell, before anything loads, in two steps.
+# 1. It empties the frames of every saved traceback and collects. That frees a model only frames' locals hold.
+# 2. If the card still holds 1 GiB or more, it empties every tensor that is on the card. The second GPU check of
+#    16 Dec showed step 1 is not enough on a real session (38.33 GiB still held, second pass at 77.46 GiB): a cell's
+#    frame keeps its globals, where the pipeline is a plain name, and the kernel keeps the traceback in places that are
+#    not ours to clear. Step 2 does not need to know the holder: nothing of THIS run is loaded yet, so a tensor on the
+#    card belongs to a run that was stopped. The emptied objects stay with whoever holds them; using one afterwards
+#    fails loudly (wrong shape), it cannot give a wrong picture.
+_RELEASE = '''import gc as _gc, sys as _sys, traceback as _traceback, types as _types
+for _saved in [_o for _o in _gc.get_objects() if type(_o) is _types.TracebackType]:   # type(), not isinstance: isinstance wakes lazy objects
+    _traceback.clear_frames(_saved)   # frames still running are left alone
+for _saved in ("last_traceback", "last_value", "last_type", "last_exc"):
+    if getattr(_sys, _saved, None) is not None:
+        setattr(_sys, _saved, None)
+_saved = None
+_gc.collect()
+_torch = _sys.modules.get("torch")   # loaded only if something ran in this session before
+try:   # letting go is a courtesy to the job that follows: it must never stop that job
+    if _torch is not None and _torch.cuda.is_available():
+        _torch.cuda.empty_cache()
+        _held = _torch.cuda.memory_allocated() / 2 ** 30
+        if _held >= 1:
+            _emptied = 0
+            for _o in _gc.get_objects():
+                if issubclass(type(_o), _torch.Tensor):   # type(), as above
+                    try:
+                        if _o.is_cuda:
+                            _o.data = _torch.empty(0, dtype=_o.dtype)
+                            _emptied += 1
+                    except Exception:   # a tensor that cannot be emptied keeps its memory; the line below says so
+                        pass
+            _o = None
+            _gc.collect()
+            _torch.cuda.empty_cache()
+            print("An earlier run in this session was stopped with %.2f GiB on the card; emptied %d of its tensors"
+                  % (_held, _emptied))
+            _held = _torch.cuda.memory_allocated() / 2 ** 30
+        print("GPU memory this session still holds from an earlier run: %.2f GiB" % _held)
+        if _held >= 1:
+            print("An earlier run in this session did not let go of its model. If this job runs out of memory: "
+                  "Runtime -> Restart session, then Run all (the finished pictures are kept)")
+except Exception as _e:
+    print("GPU memory held from an earlier run could not be read (%s); the job goes on" % type(_e).__name__)
+'''
+
 _GPU = _GUARD + '''import shutil, subprocess
 # A GPU first: a CPU-only runtime would install, download and then fail with a confusing CUDA error.
 _smi = shutil.which("nvidia-smi")
@@ -384,7 +445,7 @@ if not _smi or subprocess.run([_smi, "-L"], capture_output=True).returncode != 0
     raise RuntimeError("No GPU attached: Runtime -> Disconnect and delete runtime, then Runtime -> "
                        "Change runtime type -> A100 GPU (or L4), Save, Connect, and Run all again")
 print(subprocess.run([_smi, "-L"], capture_output=True, text=True).stdout.strip())
-_min_gib = globals().get("MIN_VRAM_GIB", 0)
+''' + _RELEASE + '''_min_gib = globals().get("MIN_VRAM_GIB", 0)
 _fb_gib = globals().get("FALLBACK_MIN_VRAM_GIB", 0)   # the L4 fallback's floor (0: the job has no fallback)
 GPU_SETTINGS = "preferred"
 if _min_gib:  # the job's spec min_vram_gib: refuse a smaller GPU before any install or download
@@ -579,17 +640,30 @@ def resume_done(names):
     return done
 
 
-def record_item(key, name, item_s=None, segments_s=None):
+def record_item(key, name, item_s=None, segments_s=None, facts=None):
     # item_s: the seconds this item (or its batch) took; a resumed session starts from it.
     # segments_s: a joined multi-voice unit's seconds per segment (the manifest reports them)
+    # facts: what the manifest says of this item (how it was made, its measurements); a resumed session reads
+    # them back with journal_facts, in the same line as the file's sha256
     digest = hashlib.sha256((OUT_DIR / name).read_bytes()).hexdigest()
     row = {"key": key, "file": name, "sha256": digest, "zip": INPUT_ZIP_SHA256}
     if isinstance(item_s, (int, float)) and not isinstance(item_s, bool) and item_s >= 0:
         row["item_s"] = round(item_s, 1)
     if segments_s is not None:
         row["segments_s"] = [round(float(x), 3) for x in segments_s]
+    if isinstance(facts, dict) and facts:
+        row["facts"] = facts
     _append("progress.jsonl", row)
     note_session()
+
+
+def journal_facts(names):
+    # file -> the facts of its latest progress line written for THIS inputs.zip ({} for a line without any)
+    found = {}
+    for row in _rows("progress.jsonl"):
+        if row.get("zip") == INPUT_ZIP_SHA256 and row.get("file") in names:
+            found[row["file"]] = row["facts"] if isinstance(row.get("facts"), dict) else {}
+    return found
 
 
 def last_item_seconds():
@@ -753,8 +827,258 @@ PACKAGES = {"film_clips": ("diffusers", "transformers", "accelerate", "safetenso
 MANIFEST_RESERVE_S = 60
 
 
-def _cell_source(template: Path) -> str:
+# Only the named opt-in job gets these cell changes. The checked-in default template stays byte-identical.
+# Refuse drift rather than silently patching a different upstream cell.
+_SECTION_S_CELL_EDITS = (
+    (r'''def edit_size(width, height, area=1024 * 1024, multiple=32):
+''', r'''def section_s_size(item):
+    size = item.get("native_size")
+    if (not isinstance(size, dict) or set(size) != {"width", "height"}
+            or any(type(size[k]) is not int or size[k] != 1328 for k in size)):
+        raise RuntimeError("section_s requires exact native1328, never rounded")
+    return size["width"], size["height"]
+
+
+def section_s_items(items):
+    if (not isinstance(items, list) or len(items) != 2 or not all(isinstance(i, dict) for i in items)
+            or {i.get("variant") for i in items if isinstance(i.get("variant"), str)} != {"neighbour", "kailas"}
+            or any(i.get("base") != "f01s008-4" or type(i.get("candidate")) is not int
+                   or i["candidate"] != 1 or i.get("canvas") or i.get("mask") for i in items)):
+        raise RuntimeError("section_s runtime cardinality/variant mismatch")
+    expected = []
+    for item in items:
+        section_s_size(item)
+        key = "f01s008-4--v-" + item["variant"] + "--c1"
+        if item.get("key") != key:
+            raise RuntimeError("section_s unexpected variant output key")
+        instruction = item.get("instruction")
+        if (not isinstance(instruction, str) or item.get("keep_clause") != ""
+                or hashlib.sha256(instruction.encode("utf-8")).hexdigest() != item.get("instruction_sha256")):
+            raise RuntimeError("section_s final instruction differs from its reviewed packet hash")
+        expected.append(key + ".png")
+    return expected
+
+
+def section_s_output(image, size):
+    if image.size != tuple(size):
+        raise RuntimeError("section_s decoded size mismatch; no resizing allowed")
+    return image.convert("RGB")
+
+
+def verify_section_s_files(root, expected, declared_revision, resolved_revision, repository_files):
+    """Read back EVERY pinned repository file, not just selected shards/configs."""
+    from pathlib import Path
+    import json
+    if declared_revision != resolved_revision:
+        raise RuntimeError("section_s resolved model revision mismatch")
+    if not isinstance(expected, dict) or not expected or set(expected) != set(repository_files):
+        raise RuntimeError("section_s model file manifest must cover the entire pinned repository")
+    root = Path(root).resolve()
+    actual = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+    if actual != set(expected):
+        raise RuntimeError("section_s downloaded model file set mismatch")
+    verified = {}
+    for name, want in sorted(expected.items()):
+        if (not isinstance(name, str) or name.startswith("/") or "\\" in name
+                or any(p in ("", ".", "..") for p in name.split("/"))):
+            raise RuntimeError("section_s invalid model file path")
+        path = root / name
+        if path.is_symlink():
+            blobs = root.parent.parent / "blobs"
+            if (root.name != declared_revision or root.parent.name != "snapshots" or blobs.is_symlink()
+                    or not blobs.is_dir() or not path.resolve().is_relative_to(blobs.resolve())):
+                raise RuntimeError("section_s snapshot symlink escapes pinned repository blobs")
+        elif not path.resolve().is_relative_to(root):
+            raise RuntimeError("section_s model file escapes pinned snapshot")
+        h = hashlib.sha256()
+        with path.open("rb") as f:
+            for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                h.update(chunk)
+        if h.hexdigest() != want:
+            raise RuntimeError("section_s model file sha256 mismatch: " + name)
+        verified[name] = {"sha256": h.hexdigest(), "bytes": path.stat().st_size}
+        if name.endswith(".safetensors.index.json"):
+            index = json.loads(path.read_text())
+            weights = index.get("weight_map")
+            if not isinstance(weights, dict) or not weights:
+                raise RuntimeError("section_s model shard index missing weight_map")
+            parent = path.relative_to(root).parent
+            if any((parent / shard).as_posix() not in expected for shard in weights.values()):
+                raise RuntimeError("section_s model shard index contains unverified file")
+    return {"resolved_revision": resolved_revision, "files": verified}
+
+
+def claim_section_s_attempt(path, input_sha256, keys):
+    """An existing/unknown attempt never becomes an automatic retry."""
+    import json
+    with path.open("x") as f:
+        f.write(json.dumps({"input_zip_sha256": input_sha256, "outputs": keys,
+                            "state": "STARTED_OUTCOME_REQUIRES_RECONCILIATION"}, sort_keys=True) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def write_section_s_pin_receipt(path, text):
+    with path.open("x") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def close_section_s_attempt(path, input_sha256, keys):
+    import json
+    from PIL import Image
+    prior = json.loads(path.read_text())
+    if (prior.get("state") != "STARTED_OUTCOME_REQUIRES_RECONCILIATION"
+            or prior.get("input_zip_sha256") != input_sha256 or prior.get("outputs") != keys
+            or len(keys) != 2 or len(set(keys)) != 2):
+        raise RuntimeError("section_s cannot close an unknown or mismatching attempt")
+    file_hashes, rgb_hashes = {}, {}
+    for name in keys:
+        file = path.parent / name
+        raw = file.read_bytes()
+        with Image.open(file) as image:
+            if image.format != "PNG" or image.mode != "RGB" or image.size != (1328, 1328):
+                raise RuntimeError("section_s cannot close a non-native PNG")
+            rgb_hashes[name] = hashlib.sha256(image.tobytes()).hexdigest()
+        file_hashes[name] = hashlib.sha256(raw).hexdigest()
+    final = {**prior, "state": "COMPLETE", "output_sha256": file_hashes, "output_rgb_sha256": rgb_hashes}
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        with tmp.open("x") as f:
+            f.write(json.dumps(final, sort_keys=True) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+    return final
+
+
+def edit_size(width, height, area=1024 * 1024, multiple=32):
+'''),
+    (r'''revision = HfApi().model_info(MODEL_REPO).sha
+''', r'''from huggingface_hub import snapshot_download
+import json
+contract = JOB["section_s"]
+section_s_items(JOB["items"])
+if ((OUT_DIR / "section-s-attempt.json").exists() or (OUT_DIR / "model-pin-receipt.json").exists()
+        or any(OUT_DIR.glob("*.png"))):
+    raise RuntimeError("section_s existing/unknown outcome; reconcile, never automatically retry")
+if contract["revision"] != MODEL_REVISION:
+    raise RuntimeError("section_s job/notebook revision mismatch")
+_info = HfApi().model_info(MODEL_REPO, revision=MODEL_REVISION, files_metadata=True)
+revision = _info.sha
+if revision != MODEL_REVISION:
+    raise RuntimeError("section_s resolved model revision mismatch")
+_expected_files = contract["model_files_sha256"]
+_repo_files = [f.rfilename for f in _info.siblings]
+if set(_expected_files) != set(_repo_files):
+    raise RuntimeError("section_s expected hashes do not cover every pinned repository file")
+MODEL_SOURCE = snapshot_download(MODEL_REPO, revision=revision, allow_patterns=list(_expected_files))
+PIN_RECEIPT = verify_section_s_files(MODEL_SOURCE, _expected_files, MODEL_REVISION, revision, _repo_files)
+PIN_RECEIPT.update(repo=MODEL_REPO, input_zip_sha256=INPUT_ZIP_SHA256)
+_receipt = json.dumps(PIN_RECEIPT, sort_keys=True, indent=2) + "\n"
+PIN_RECEIPT_SHA256 = hashlib.sha256(_receipt.encode()).hexdigest()
+'''),
+    (r'''MADE_WITH = {"revision": revision, "transformer_precision": PRECISION}
+''', r'''MADE_WITH = {"revision": revision, "transformer_precision": PRECISION,
+             "pin_receipt_sha256": PIN_RECEIPT_SHA256}
+if PRECISION != "bf16":
+    raise RuntimeError("section_s only runs bf16")
+'''),
+    (r'''EXPECTED = [i["key"] + ".png" for i in JOB["items"]]
+''', r'''EXPECTED = section_s_items(JOB["items"])
+'''),
+    (r'''    kw = {"revision": revision, "torch_dtype": torch.bfloat16}
+''', r'''    SECTION_S_MODEL_LOAD_BEGAN = True
+    kw = {"revision": revision, "torch_dtype": torch.bfloat16, "local_files_only": True}
+'''),
+    (r'''    transformer = QwenImageTransformer2DModel.from_pretrained(MODEL_REPO, subfolder="transformer", **kw)
+''', r'''    transformer = QwenImageTransformer2DModel.from_pretrained(MODEL_SOURCE, subfolder="transformer", **kw)
+'''),
+    (r'''    pipe = QwenImageEditPlusPipeline.from_pretrained(MODEL_REPO, revision=revision, transformer=transformer,
+                                                     torch_dtype=torch.bfloat16)
+''', r'''    pipe = QwenImageEditPlusPipeline.from_pretrained(MODEL_SOURCE, revision=revision, transformer=transformer,
+                                                     torch_dtype=torch.bfloat16, local_files_only=True)
+'''),
+    (r'''MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELINE,
+''', r'''MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELINE,
+              "pin_receipt_sha256": PIN_RECEIPT_SHA256, "native_size": {"width": 1328, "height": 1328},
+'''),
+    (r'''              "output_size": "source size (LANCZOS)",
+''', r'''              "output_size": "native1328; no resizing",
+'''),
+    (r'''        width, height = edit_size(*src.size)
+    gen = torch.Generator("cpu").manual_seed(item["seed"])
+''', r'''        width, height = section_s_size(item)
+    gen = torch.Generator("cpu").manual_seed(item["seed"])
+'''),
+    (r'''        final = fit_back(out, src.size)
+''', r'''        final = section_s_output(out, (width, height))
+'''),
+    (r'''if SECONDS:
+''', r'''_actual_png = {p.name for p in OUT_DIR.glob("*.png")}
+if not _actual_png.issubset(set(EXPECTED)) or (not INCOMPLETE and _actual_png != set(EXPECTED)):
+    raise RuntimeError("section_s output cardinality mismatch")
+if not INCOMPLETE:
+    close_section_s_attempt(OUT_DIR / "section-s-attempt.json", INPUT_ZIP_SHA256, EXPECTED)
+if SECONDS:
+'''),
+    (r'''            latents = pipe(image=[first] + [IMAGES[r["member"]] for r in item["refs"]],
+                           prompt=item["instruction"], negative_prompt=item["negative"],
+                           true_cfg_scale=item["true_cfg_scale"], guidance_scale=1.0,
+                           num_inference_steps=item["steps"], width=width, height=height,
+                           num_images_per_prompt=1, generator=gen, output_type="latent", **STEP_HOOK).images
+''', r'''            call_args = dict(image=[first] + [IMAGES[r["member"]] for r in item["refs"]],
+                             prompt=item["instruction"], negative_prompt=item["negative"],
+                             true_cfg_scale=item["true_cfg_scale"], guidance_scale=1.0,
+                             num_inference_steps=item["steps"], width=width, height=height,
+                             num_images_per_prompt=1, generator=gen, output_type="latent", **STEP_HOOK)
+            if item is todo[0]:
+                write_section_s_pin_receipt(OUT_DIR / "model-pin-receipt.json", _receipt)
+                claim_section_s_attempt(OUT_DIR / "section-s-attempt.json", INPUT_ZIP_SHA256, EXPECTED)
+                SECTION_S_GENERATION_BEGAN = True
+            latents = pipe(**call_args).images
+'''),
+)
+
+
+def _section_s_cell(text):
+    if hashlib.sha256(text.encode("utf-8")).hexdigest() != "c3769cbc4aa7d960e28be037e128c8c83827ccf21d6e2a2be4c28f003227a375":
+        raise ValueError("section_s edit template sha256 changed; re-qualify the exact source")
+    for old, new in _SECTION_S_CELL_EDITS:
+        if text.count(old) != 1:
+            raise ValueError("section_s edit template changed; re-review its exact replacement")
+        text = text.replace(old, new, 1)
+    import ast
+    import textwrap
+    marker = "# --- end helpers"
+    head, body = text.split(marker, 1)
+    prefix = (
+        "\nSECTION_S_GENERATION_BEGAN = False\nSECTION_S_MODEL_LOAD_BEGAN = False\n"
+        "SECTION_S_PREEXISTING = ((OUT_DIR / 'section-s-attempt.json').exists() or "
+        "(OUT_DIR / 'model-pin-receipt.json').exists() or any(OUT_DIR.glob('*.png')))\ntry:\n")
+    refusal = (
+        "except BaseException as _section_s_error:\n"
+        "    if not SECTION_S_PREEXISTING and not SECTION_S_GENERATION_BEGAN and not (OUT_DIR / 'section-s-attempt.json').exists():\n"
+        "        _append('progress.jsonl', {'event': 'section_s_no_generation', 'state': 'NO_GENERATION_STARTED', "
+        "'zip': INPUT_ZIP_SHA256, 'generation_started': False, "
+        "'model_loaded': None if SECTION_S_MODEL_LOAD_BEGAN else False, "
+        "'reason_type': type(_section_s_error).__name__})\n"
+        "    raise\n")
+    text = head + marker + prefix + textwrap.indent(body, "    ") + refusal
+    ast.parse(text)  # inspect the complete generated control flow before any reservation
+    return text
+
+
+def _cell_source(template: Path, section_s: bool = False) -> str:
     text = template.read_text(encoding="utf-8")
+    if section_s:
+        if template.name != "edit_cell.py.txt":
+            raise ValueError("section_s only changes the edit cell")
+        text = _section_s_cell(text)
     if _JOIN_MARK in text:
         text = text.replace(_JOIN_MARK, _JOIN_SOURCE.read_text(encoding="utf-8") + "\n")
     return text
@@ -768,6 +1092,42 @@ def min_vram_gib(spec: dict) -> int:
         raise ValueError(f"min_vram_gib must be an integer from {lo} to {hi} (GiB of GPU memory; "
                          f"30 needs an A100 40 GB, 70 an A100 80 GB), not {v!r}")
     return v
+
+
+def edit_placement(spec: dict) -> str:
+    """An edit job's optional top-level placement (EDIT_PLACEMENTS; default "offload"). "gpu" keeps the whole pipeline
+    on the GPU, so it is built only for a GPU that loads the transformer bf16 (min_vram_gib EDIT_BF16_FROM_GIB or more)."""
+    v = spec.get("placement", EDIT_PLACEMENTS[0])
+    if v not in EDIT_PLACEMENTS:
+        raise ValueError(f"edit placement must be one of {', '.join(EDIT_PLACEMENTS)}, not {v!r}")
+    if v == "gpu" and min_vram_gib(spec) < EDIT_BF16_FROM_GIB:
+        raise ValueError(f"edit placement \"gpu\" keeps the whole bf16 pipeline on the GPU: set \"min_vram_gib\": "
+                         f"{EDIT_BF16_FROM_GIB} or more in the spec, not {min_vram_gib(spec)}")
+    return v
+
+
+def edit_release_check(spec: dict):
+    """An edit job's optional top-level release_check ({"stop_after_steps": N}; None when the spec has none).
+    The check measures memory after a stopped run, so it is built only for a card that loads the transformer bf16
+    (min_vram_gib EDIT_BF16_FROM_GIB or more), with no L4 fallback, and N must be below every item's steps (a stop the
+    pipeline never reaches would test nothing)."""
+    if "release_check" not in spec:
+        return None
+    raw = spec["release_check"]
+    if not isinstance(raw, dict) or set(raw) - {"stop_after_steps"}:
+        raise ValueError("edit release_check must be an object with the one optional key stop_after_steps, "
+                         f"not {raw!r}")
+    n = raw.get("stop_after_steps", EDIT_RELEASE_CHECK_STOP_STEPS)
+    lowest = min((_edit_steps(i) for i in spec.get("items") or []), default=EDIT_DEFAULT_STEPS)
+    if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n < lowest:
+        raise ValueError(f"edit release_check stop_after_steps must be an integer from 1 to {lowest - 1} (below the "
+                         f"fewest steps of any item), not {n!r}")
+    if min_vram_gib(spec) < EDIT_BF16_FROM_GIB:
+        raise ValueError(f"an edit release_check measures a bf16 run: set \"min_vram_gib\": {EDIT_BF16_FROM_GIB} or "
+                         f"more in the spec, not {min_vram_gib(spec)}")
+    if gpu_fallback("edit", spec) != "none":
+        raise ValueError("an edit release_check has no L4 fallback: its memory result would not be comparable")
+    return {"stop_after_steps": n}
 
 
 def gpu_fallback(kind: str, spec: dict) -> str:
@@ -875,8 +1235,17 @@ def _template_cells(kind, template: Path) -> list:
     return [stills.rstrip("\n") + "\n", gate.replace("GATE_CONFIG_HERE", config, 1)]
 
 
+def _release_check_cells(template: Path) -> list:
+    """The edit job's generation cell for a release-check job: the wrapper cell that runs the ordinary edit cell
+    twice (templates/edit_release_check_cell.py.txt), with the edit cell's text and the GPU cell's release step
+    carried in as string literals, so both are the very text an ordinary edit job runs."""
+    wrapper = (_TEMPLATES / "edit_release_check_cell.py.txt").read_text(encoding="utf-8")
+    edit = _cell_source(template)
+    return [wrapper.replace("EDIT_SOURCE_HERE", repr(edit), 1).replace("RELEASE_SOURCE_HERE", repr(_RELEASE), 1)]
+
+
 def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, deadline_s,
-              min_vram=0, clip_s=None, sfx=False, fallback=None) -> bytes:
+              min_vram=0, clip_s=None, sfx=False, fallback=None, release_check=None, section_s=None) -> bytes:
     retouch, edit, film, sheets = kind == "retouch", kind == "edit", kind == "film_clips", kind == "sheets"
     cpu = kind == "sfx"   # a CPU-only runtime: no GPU cell, no model access, no accelerator
     config = (_GUARD +
@@ -933,6 +1302,11 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
              f"cannot be imported.\n\n**Disconnected?** Run all again: finished items are kept "
              f"(`progress.jsonl`, checked by sha256) and the run continues where it stopped, "
              f"within the same reserved time (`sessions.jsonl` counts what earlier runs used).\n")
+    if section_s:
+        intro = intro.split("**Disconnected?**", 1)[0] + (
+            "**Section S, one attempt only:** exactly two named images; no automatic resume or retry. "
+            "An existing receipt, image or attempt marker requires reconciliation by the job owner. "
+            "First image or an unknown outcome cannot authorize another run, seed or resend.\n")
     if cpu:
         intro = (f"# Earnalism {kind} job `{job_id}`\n\n**Prepared, not run. CPU runtime only (no GPU).** Input zip "
                  f"SHA256 `{zip_sha}`. Before running: Runtime -> Change runtime type -> CPU (the standard runtime), "
@@ -948,16 +1322,24 @@ def _notebook(kind, job_id, title, zip_sha, repo, revision, steps, template, dea
                   f"runs in CU. A job longer than that stop finishes the clips that fit, writes an INCOMPLETE manifest "
                   f"and is continued with `job film_clips --resume`. A smaller GPU is refused before any "
                   f"download.\n")
+    if release_check:
+        intro += (f"\n**Release check inside the job:** this job stops ITSELF after {release_check['stop_after_steps']} "
+                  f"denoising steps of its first candidate (its own per-step hook raises a private exception), runs the "
+                  f"GPU cell's release step, reads the GPU memory, then makes every candidate in a second pass and "
+                  f"reads the peak. Nobody interrupts it. The readings are in `manifest.json` under "
+                  f"`model.release_check_in_job` and in `progress.jsonl`.\n")
     # The generation cell may call setup that sets OUT_DIR; the verify cell sets JOB/OUT_DIR.
     parts = [("markdown", intro), ("code", "RUN = False"), ("code", config), ("code", _RERUN),
              *([] if cpu else [("code", _GPU), ("code", _ACCESS)]),
-             *([("code", _LICENCE)] if retouch or edit or film or sheets else []),
+             *([("code", _LICENCE.replace("model_info(_repo, token=", "model_info(_repo, revision=MODEL_REVISION, token=")
+                        if section_s else _LICENCE)] if retouch or edit or film or sheets else []),
              *([("code", _EDIT_PREFLIGHT)] if edit else []),
              *([("code", _SHEETS_PREFLIGHT)] if sheets else []),
              *([("code", _FILM_PREFLIGHT)] if film else []), ("code", _CLOCK),
              ("code", _VERIFY),
              *([("code", (_TEMPLATES / "sfx_cell.py.txt").read_text(encoding="utf-8"))] if film and sfx else []),
-             *[("code", t) for t in _template_cells(kind, template)],
+             *[("code", t) for t in (_release_check_cells(template) if release_check and edit
+                                     else [_cell_source(template, section_s=True)] if section_s else _template_cells(kind, template))],
              ("code", _MANIFEST)]
     nb = {"nbformat": 4, "nbformat_minor": 5,
           "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3"},
@@ -1081,8 +1463,10 @@ def derive_compute(kind: str, spec: dict, rates: dict, items: int) -> dict:
     if isinstance(items, bool) or not isinstance(items, int) or items <= 0:
         raise ValueError(f"a {kind} job needs at least one item")
     if kind == "edit":  # steps x images is never below the job's real step total
-        steps = math.ceil(sum(_edit_steps(s) * _candidates(s, kind) for s in spec.get("items") or [])
-                          / items)
+        total = sum(_edit_steps(s) * _candidates(s, kind) for s in spec.get("items") or [])
+        if edit_release_check(spec):   # pass one runs part of one more image; reserve a whole one (never lower)
+            total += _edit_steps((spec.get("items") or [{}])[0])
+        steps = math.ceil(total / items)
     compute = {"kind": kind, "steps": steps, "items": items, "takes": 1}
     if kind != "reel_clips":
         compute.update(decode_s=rate["decode_s"], export_s=rate["export_s"])
@@ -1544,6 +1928,156 @@ class _PlannedShots:
         return True
 
 
+def _section_s_contract(record, spec: dict):
+    """Opt-in plumbing for the named two-image exception, never spending or media approval."""
+    contract = spec.get("section_s")
+    rows = spec.get("items") or []
+    if contract is None:
+        if any(isinstance(i, dict) and ("variant" in i or "native_size" in i) for i in rows):
+            raise ValueError("variant/native_size requires the section_s contract")
+        return None
+    if (not isinstance(contract, dict) or set(contract) != {"revision", "model_files_sha256", "plan_approvals"}
+            or not isinstance(contract.get("revision"), str)
+            or not re.fullmatch(r"[0-9a-f]{40}", contract["revision"])):
+        raise ValueError("section_s needs an exact revision and complete model_files_sha256")
+    files = contract["model_files_sha256"]
+    if not isinstance(files, dict) or not files:
+        raise ValueError("section_s needs complete model_files_sha256")
+    for name, digest in files.items():
+        if (not isinstance(name, str) or not name or "\\" in name or name.startswith("/")
+                or any(p in ("", ".", "..") for p in name.split("/"))
+                or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)):
+            raise ValueError("section_s model file paths/hashes invalid")
+    if (record.data.get("title_slug") != "thakurda" or spec.get("target") != "film-01"
+            or min_vram_gib(spec) < EDIT_BF16_FROM_GIB or spec.get("gpu_fallback") != "none"
+            or spec.get("release_check") is not None or spec.get("pilot") is not None
+            or spec.get("placement", "offload") != "offload"):
+        raise ValueError("section_s is thakurda film-01, bf16 without fallback/pilot/release_check")
+    if not isinstance(rows, list) or len(rows) != 2 or not all(isinstance(i, dict) for i in rows):
+        raise ValueError("section_s requires exactly two named items")
+    if {i.get("variant") for i in rows if isinstance(i.get("variant"), str)} != {"neighbour", "kailas"}:
+        raise ValueError("section_s requires neighbour and kailas variants")
+    for item in rows:
+        size = item.get("native_size")
+        if (item.get("key") != "f01s008-4" or not {"steps", "true_cfg_scale", "seed"}.issubset(item)
+                or type(item.get("candidates")) is not int
+                or item["candidates"] != 1 or item.get("mask") is not None or item.get("canvas") is not None
+                or not isinstance(size, dict) or set(size) != {"width", "height"}
+                or any(type(size[k]) is not int or size[k] != 1328 for k in size)):
+            raise ValueError("section_s each variant needs one image, native1328, no mask/canvas")
+        if item["variant"] == "neighbour":
+            if (not isinstance(item.get("source"), dict) or set(item["source"]) != {"derivative"}
+                    or item.get("refs") != []):
+                raise ValueError("section_s neighbour conditions only on the verified derivative")
+        elif item.get("source") != {"ref": "plate-kailas-room-day"} or item.get("refs") != [{"ref": "anchor-kailas-everyday"}]:
+            raise ValueError("section_s kailas conditions only on the frozen room and Kailas anchor")
+    try:
+        _section_s_plans(record, rows, contract["plan_approvals"])
+    except (OSError, KeyError, TypeError) as exc:
+        raise ValueError("section_s plan evidence missing or malformed") from exc
+    return {"revision": contract["revision"], "model_files_sha256": dict(files),
+            "plan_approvals": dict(contract["plan_approvals"])}
+
+
+def section_s_item_sha256(item: dict) -> str:
+    """Exact prompt, refs/lineage, native size, seed and settings reviewed for this variant."""
+    return hashlib.sha256(json.dumps(item, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _section_s_film_dir(root: Path, rel):
+    if not isinstance(rel, str) or Path(rel).is_absolute() or ".." in Path(rel).parts:
+        raise ValueError("section_s plan directory must be within the title")
+    directory = root / rel
+    for path in (directory, directory / "shots/f01s008.json", directory / "shots/f01s008.input.json",
+                 directory / "shots/f01s008.timing.json"):
+        if not path.resolve().is_relative_to(root):
+            raise ValueError("section_s plan path escapes title root")
+        if any(p.is_symlink() for p in [path, *path.parents] if p != root and p.is_relative_to(root)):
+            raise ValueError("section_s plan paths must not contain symlinks")
+    return directory
+
+
+# Exact delegated paper-edit ruling, PR142 comment7852639719 (18 Dec2026); not a generic drift waiver.
+_SECTION_S_RULING = "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719"
+_SECTION_S_FIDELITY_APPEND = {
+    "neighbour": 'Section S paper edit: shot 4 shows one neighbour naming him as a plan choice that stands for "পাড়ার লোকে"; the source names no individual.',
+    "kailas": 'Section S paper edit: shot 4 shows the person named, receiving the neighbourhood\'s address, as a plan choice; this alternative supersedes the 16 December "neighbour close-up on the quoted line".',
+}
+
+
+def _section_s_fidelity(before, after, variant, ruling):
+    if before == after:
+        return True
+    if ruling != _SECTION_S_RULING or not isinstance(before, str):
+        return False
+    prefix = before
+    if variant == "kailas":
+        prefix = prefix.replace("neighbours in shots 3, 4, 7 and 9", "neighbours in shots 3, 7 and 9", 1)
+    return after == prefix + " " + _SECTION_S_FIDELITY_APPEND[variant]
+
+
+def _section_s_plans(record, rows, approvals):
+    from . import shotplan
+    if not isinstance(approvals, dict) or set(approvals) != {"neighbour", "kailas"}:
+        raise ValueError("section_s needs both fresh plan_approvals")
+    root = record.root.resolve()
+    baseline_dir = _section_s_film_dir(root, "film/film-01")
+    baseline = shotplan.require_approved(baseline_dir, "f01s008")
+    baseline_input = json.loads((baseline_dir / "shots/f01s008.input.json").read_text())
+    if (len(baseline_input.get("shots", [])) != 10 or len(baseline.get("shots", [])) != 10
+            or [shot.get("n") for shot in baseline["shots"]] != list(range(1, 11))):
+        raise ValueError("section_s requires the actual ten-shot baseline/input/plan")
+    timing_sha = hashlib.sha256((baseline_dir / "shots/f01s008.timing.json").read_bytes()).hexdigest()
+    for item in rows:
+        variant = item["variant"]
+        ref = approvals[variant]
+        if not isinstance(ref, dict) or set(ref) != {"film_dir", "plan_file_sha256"}:
+            raise ValueError("section_s invalid plan approval ref")
+        directory = _section_s_film_dir(root, ref["film_dir"])
+        plan_path = directory / "shots/f01s008.json"
+        plan_bytes = plan_path.read_bytes()
+        if hashlib.sha256(plan_bytes).hexdigest() != ref["plan_file_sha256"]:
+            raise ValueError("section_s approved plan file sha256 mismatch")
+        plan = shotplan.require_approved(directory, "f01s008")
+        if plan != json.loads(plan_bytes) or plan_path.read_bytes() != plan_bytes:
+            raise ValueError("section_s approved plan changed during compilation")
+        binding = plan["approved"].get("section_s")
+        expected_binding = {"variant": variant, "item_sha256": section_s_item_sha256(item),
+                            "baseline_timing_sha256": timing_sha}
+        if binding not in (expected_binding, {**expected_binding, "principal_ruling": _SECTION_S_RULING}):
+            raise ValueError("section_s plan approval does not bind this variant/prompt/refs/timing")
+        if plan["approved"].get("timing_sha256") != timing_sha:
+            raise ValueError("section_s candidate timing differs from the baseline")
+        candidate_input = json.loads((directory / "shots/f01s008.input.json").read_text())
+        if len(candidate_input.get("shots", [])) != len(baseline_input.get("shots", [])):
+            raise ValueError("section_s candidate shot count changed")
+        if candidate_input.get("fidelity") != plan.get("fidelity"):
+            raise ValueError("section_s input/plan fidelity differs")
+        # Shot4 treatment plus exact A3/B4/G1 ruling only; no baseline rewrite or generic editorial waiver.
+        permitted = {"subject", "framing", "bible_refs"}
+        for source in ("input", "plan"):
+            before = baseline_input if source == "input" else baseline
+            after = candidate_input if source == "input" else plan
+            if not _section_s_fidelity(before.get("fidelity"), after.get("fidelity"), variant,
+                                       binding.get("principal_ruling")):
+                raise ValueError("section_s fidelity changed outside principal ruling7852639719")
+            a = {k: v for k, v in before.items() if k not in ("shots", "approved", "fidelity")}
+            b = {k: v for k, v in after.items() if k not in ("shots", "approved", "fidelity")}
+            if a != b or len(before["shots"]) != len(after["shots"]):
+                raise ValueError("section_s non-shot plan/input fields changed")
+            for index, (old, new) in enumerate(zip(before["shots"], after["shots"])):
+                if index == 3:
+                    old = {k: v for k, v in old.items() if k not in permitted}
+                    new = {k: v for k, v in new.items() if k not in permitted}
+                if index == 7 and old != new and binding.get("principal_ruling") == _SECTION_S_RULING:
+                    subject = old.get("subject")
+                    if isinstance(subject, str) and subject.count("eyebrows lifted") == 1:
+                        old = {**old, "subject": subject.replace("eyebrows lifted", "eyebrows raised", 1)}
+                if old != new:
+                    raise ValueError("section_s baseline timing/shot preservation failed")
+
+
 def _edit_items(record, spec: dict) -> tuple:
     """Validate an edit spec against the record; returns (job items, zip members).
 
@@ -1564,13 +2098,14 @@ def _edit_items(record, spec: dict) -> tuple:
     (refpipe-freeze --replace), not edited. Its refs are frozen anchors or its own source, as above.
 
     Any item may carry "mask" (_edit_mask): the cell repaints only those boxes and keeps the source elsewhere."""
+    section_s = _section_s_contract(record, spec)
     target = spec.get("target")
     jobs, files = _imported_images(record)
     reference = refpolicy.pipeline_of(getattr(record, "root", None)) == refpolicy.PIPELINE
     refs_fix = reference and target == SHEETS_TARGET
     if refs_fix and min_vram_gib(spec) < EDIT_BF16_FROM_GIB:
         # measured 15 Dec 2026: a reference-fix batch run with the transformer 4-bit (an L4) kept every pixel outside
-        # its masks and came out grainy inside them on 12 of 12 candidates; a reference is frozen canon, so it is never
+        # its masks and came out grainy inside them on 18 of 18 candidates; a reference is frozen canon, so it is never
         # built for a GPU that would quantize the model (owner, 14 Dec 2026: editing runs bf16, never 8-bit or NF4)
         raise ValueError(f"a reference fix (target {SHEETS_TARGET!r}) runs the edit model in bf16 only: set "
                          f"\"min_vram_gib\": {EDIT_BF16_FROM_GIB} in the spec (a smaller GPU loads it 8-bit or 4-bit, "
@@ -1632,9 +2167,10 @@ def _edit_items(record, spec: dict) -> tuple:
         key = s.get("key") if isinstance(s, dict) else None
         if not isinstance(key, str) or CANDIDATE_SUFFIX.search(key) or key.endswith("--mask"):
             raise ValueError(f"edit key {key!r} must be a still key (no --cN or --mask)")
-        if key in seen:
-            raise ValueError(f"edit key {key!r} appears twice; one item per still")
-        seen.add(key)
+        identity = (key, s["variant"]) if section_s else key
+        if identity in seen:
+            raise ValueError(f"edit key {key!r} appears twice; one item per still/variant")
+        seen.add(identity)
         if key not in film_keys:
             raise ValueError(f"edit key {key!r} is not a still of {target}")
         source_ref = {}
@@ -1643,7 +2179,40 @@ def _edit_items(record, spec: dict) -> tuple:
             raise ValueError(f"edit {key!r}: a reference fix starts from a recorded candidate {{job, file}} of an "
                              f"imported {', '.join(REFS_FIX_KINDS)} job of {target} (a frozen reference is replaced "
                              "by a new pick, never edited)")
-        if is_ref(s.get("source")):   # reference-v1: the frozen location plate is the picture to compose on
+        if section_s and s["variant"] == "neighbour":
+            from PIL import Image
+            d = s["source"]["derivative"]
+            required = {"parent_ref", "parent_sha256", "box", "rgb_sha256", "path", "sha256"}
+            if not isinstance(d, dict) or set(d) != required or d.get("parent_ref") != "anchor-neighbours-default":
+                raise ValueError("section_s derivative needs verified frozen-parent lineage")
+            _, job, name, parent, parent_sha = frozen(key, "derivative parent", {"ref": d["parent_ref"]}, "anchors")
+            if parent_sha != d["parent_sha256"]:
+                raise ValueError("section_s derivative parent sha256 mismatch")
+            box = d["box"]
+            if not isinstance(box, list) or len(box) != 4 or any(type(v) is not int for v in box):
+                raise ValueError("section_s derivative box must contain four integers")
+            with Image.open(io.BytesIO(parent)) as im:
+                if not (0 <= box[0] < box[2] <= im.width and 0 <= box[1] < box[3] <= im.height):
+                    raise ValueError("section_s derivative box outside frozen parent")
+                crop = im.convert("RGB").crop(tuple(box))
+            if hashlib.sha256(crop.tobytes()).hexdigest() != d["rgb_sha256"]:
+                raise ValueError("section_s derivative decoded-pixel hash mismatch")
+            rel = d["path"]
+            if not isinstance(rel, str) or Path(rel).is_absolute() or ".." in Path(rel).parts:
+                raise ValueError("section_s derivative path must be inside the title root")
+            path = (record.root / rel).resolve()
+            if not path.is_relative_to(record.root.resolve()) or not path.is_file():
+                raise ValueError("section_s derivative path is not a file inside the title root")
+            data = path.read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            if digest != d["sha256"]:
+                raise ValueError("section_s derivative file sha256 mismatch")
+            with Image.open(io.BytesIO(data)) as child:
+                if child.format != "PNG" or child.mode != "RGB" or child.size != crop.size or child.tobytes() != crop.tobytes():
+                    raise ValueError("section_s derivative is not the exact RGB frozen-parent crop")
+            name = "section-s-neighbour.png"
+            source_ref = {"source_derivative": dict(d)}
+        elif is_ref(s.get("source")):   # reference-v1: the frozen location plate is the picture to compose on
             plate, job, name, data, digest = frozen(key, "source", s["source"], "plates")
             source_ref = {"source_ref": plate}
         else:
@@ -1700,15 +2269,19 @@ def _edit_items(record, spec: dict) -> tuple:
         if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
             raise ValueError(f"edit {key!r} seed must be a non-negative integer, not {seed!r}")
         n, steps = _candidates(s, "edit"), _edit_steps(s)
-        keep = EDIT_OUTPAINT_KEEP if canvas else EDIT_COMPOSE_KEEP if source_ref else EDIT_KEEP
+        keep = "" if section_s else EDIT_OUTPAINT_KEEP if canvas else EDIT_COMPOSE_KEEP if source_ref else EDIT_KEEP
         extra = {"canvas": {**canvas, "feather_px": EDIT_CANVAS_FEATHER_PX, "overlap_px": EDIT_CANVAS_OVERLAP_PX,
                             "blur_px": EDIT_CANVAS_BLUR_PX, "strength": EDIT_CANVAS_STRENGTH,
                             "trim": dict(EDIT_CANVAS_TRIM)}} if canvas else {}
         if mask:
             extra = {"mask": {**mask, "strength": EDIT_MASK_STRENGTH}}
-        items += [{"key": f"{key}--c{c}", "base": key, "candidate": c, "seed": seed + c - 1,
+        variant = {"variant": s["variant"], "native_size": dict(s["native_size"]),
+                   "instruction_sha256": hashlib.sha256(instruction.encode("utf-8")).hexdigest(),
+                   "keep_clause": ""} if section_s else {}
+        output_key = f"{key}--v-{s['variant']}" if section_s else key
+        items += [{"key": f"{output_key}--c{c}", "base": key, "candidate": c, "seed": seed + c - 1, **variant,
                    "source": source, "source_job": job, "source_file": name, "source_sha256": digest, **source_ref,
-                   "refs": refs, "instruction": instruction + " " + keep, "negative": negative,
+                   "refs": refs, "instruction": instruction if section_s else instruction + " " + keep, "negative": negative,
                    "steps": steps, "true_cfg_scale": float(cfg), **extra} for c in range(1, n + 1)]
     if not items:
         raise ValueError("no stills to edit")
@@ -2137,6 +2710,10 @@ def chunk_forecasts(compute: dict, rates: dict) -> list:
 def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
     """Validate the spec; return everything needed to write, without touching disk."""
     # reference-v1 (references/model-policy.json): refused kinds and models stop before anything else is checked
+    if kind == "edit" and isinstance(spec, dict) and spec.get("section_s") is not None:
+        rows = spec.get("items")
+        if not isinstance(rows, list) or len(rows) != 2 or not all(isinstance(row, dict) for row in rows):
+            raise ValueError("section_s items must be exactly two objects")
     refpolicy.check_job(getattr(record, "root", None), kind, spec)
     compute = derive_compute(kind, spec, rates, job_items(kind, spec))
     if kind == "narration":
@@ -2277,11 +2854,22 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
                 "licences": {"recorded": dict(SHEETS_LICENCES), "allowlist": list(SHEETS_LICENCE_ALLOWLIST)}}
     if kind == "edit":
         _check_model(kind, spec, EDIT_REPO)
+        section_s = _section_s_contract(record, spec)
+        if section_s:
+            _cell_source(_TEMPLATES / "edit_cell.py.txt", section_s=True)  # validate source/AST before reserving
+        if section_s and (rates.get("edit", {}).get("native_size") != {"width": 1328, "height": 1328}
+                          or rates.get("edit", {}).get("model_revision") != section_s["revision"]):
+            raise ValueError("section_s forecast rate must explicitly bind native1328 and model revision")
         items, members = _edit_items(record, spec)
         pilot = spec.get("pilot") if isinstance(spec.get("pilot"), dict) else {}
+        placement = edit_placement(spec)   # in job.json only when it is not the default: older jobs build unchanged
+        release_check = edit_release_check(spec)   # likewise: only a job that asks for the in-job release check
         return {"payload": {"items": items, "target": spec["target"], "pipeline": EDIT_PIPELINE,
+                            **({"section_s": section_s} if section_s else {}),
+                            **({"placement": placement} if placement != EDIT_PLACEMENTS[0] else {}),
+                            **({"release_check": release_check} if release_check else {}),
                             **({"pilot": pilot["job"]} if pilot.get("job") else {})},   # lesson 2: the batch's pilot
-                "files": members, "repo": EDIT_REPO, "revision": "resolved-at-run-time",
+                "files": members, "repo": EDIT_REPO, "revision": section_s["revision"] if section_s else "resolved-at-run-time",
                 "steps": compute["steps"], "compute": compute, "diffusers": EDIT_DIFFUSERS,
                 "licences": {"recorded": dict(EDIT_LICENCES), "allowlist": list(EDIT_LICENCE_ALLOWLIST)}}
     raise ValueError(f"unknown job kind: {kind!r}")
@@ -2450,7 +3038,659 @@ def _redo_plan(old: dict, build: dict, unit_keys: list, rates: dict) -> dict:
             "redo": {"source_job_id": old["job_id"], "unit_keys": [u["unit_key"] for u in rows]}}
 
 
+_SECTION_S_AUTHORITY = "0344361dfc7feaf4b5022276bbc14753d73baac3e93465686308fc17fa169c31"
+
+# SR5-01: the allocation client keeps the eight account-wide listing readings (the one before the start, the six after
+# the requests, the closing one) verbatim beside the outcome file, and the void recomputes every evidence hash from them
+# with THIS one serialisation (the client and the void both call section_s_reading_hash; nothing else hashes a reading).
+SECTION_S_READINGS_NAME = "section-s-allocation-readings.json"
+SECTION_S_READINGS_SCHEMA = "eav.section-s-allocation-readings/1"
+SECTION_S_LISTING_SCHEMA = "eav.colab-assignment-list/1"
+
+
+def section_s_reading_hash(reading):
+    """sha256 of one listing reading in the canonical serialisation (sorted keys, compact separators, no ASCII
+    escaping, no NaN). The evidence_sha256 of an allocation event is this hash of the reading it names."""
+    return hashlib.sha256(json.dumps(reading, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+
+
+def section_s_readings_rel(outcome_rel):
+    """The readings file's title-relative path: beside the outcome file, in the same directory."""
+    if not isinstance(outcome_rel, str) or not outcome_rel:
+        raise ValueError("section_s readings path needs the outcome file's path")
+    return (Path(outcome_rel).parent / SECTION_S_READINGS_NAME).as_posix()
+
+
+def _section_s_root_file(record, rel):
+    root = record.root.resolve()
+    if not isinstance(rel, str) or not rel or Path(rel).is_absolute() or ".." in Path(rel).parts:
+        raise ValueError("section_s evidence path must be title-relative")
+    path = root / rel
+    if not path.resolve().is_relative_to(root) or any(p.is_symlink() for p in [path, *path.parents] if p.is_relative_to(root)):
+        raise ValueError("section_s evidence path escapes or aliases the title")
+    return path
+
+
+def _section_s_lock(record):
+    from contextlib import contextmanager
+    import fcntl
+    @contextmanager
+    def lock():
+        path = record.root.resolve() / ".section-s-build.lock"
+        fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "a") as stream:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            try:
+                record._save()  # merge current appends and refresh the existing authoritative Record
+                yield
+            finally:
+                fcntl.flock(stream, fcntl.LOCK_UN)
+    return lock()
+
+
+def _section_s_prior_jobs(record):
+    """Successful built evidence survives folder deletion, settle, import and a new process/job id."""
+    found = {}
+    register = record.data.get("section_s_run") or {}
+    marked_ids = {r.get("job_id") for r in register.get("runs", []) if isinstance(r, dict)}
+    marked_ids.update((e.get("detail") or {}).get("job_id") for e in record.data.get("events", [])
+                      if (e.get("detail") or {}).get("section_s_authority",
+                         (e.get("detail") or {}).get("authority_sha256")) == _SECTION_S_AUTHORITY)
+    for artifact in record.data.get("artifacts", []):
+        meta = artifact.get("meta") or {}
+        if artifact.get("kind") != "colab_job" or meta.get("job_kind") != "edit":
+            continue
+        marked = meta.get("section_s_authority") == _SECTION_S_AUTHORITY or meta.get("job_id") in marked_ids
+        if not marked:
+            continue  # Ordinary cloud archives are not required to identify this named exception.
+        path = _section_s_root_file(record, meta.get("inputs_zip"))
+        if not path.is_file():
+            raise ValueError("section_s ambiguous prior edit inputs missing; cannot forget a possible built run")
+        raw = path.read_bytes()
+        try:
+            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                job = json.loads(archive.read("job.json"))
+        except (OSError, KeyError, ValueError, zipfile.BadZipFile) as exc:
+            raise ValueError("section_s prior edit inputs are unreadable") from exc
+        if marked or job.get("section_s") is not None:
+            digest = hashlib.sha256(raw).hexdigest()
+            if meta.get("section_s_inputs_sha256", digest) != digest:
+                raise ValueError("section_s prior built inputs hash changed")
+            manifest_path = _section_s_root_file(record, meta.get("manifest"))
+            if not manifest_path.is_file():
+                raise ValueError("section_s prior built manifest missing")
+            manifest_hash = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+            if meta.get("section_s_manifest_sha256", manifest_hash) != manifest_hash:
+                raise ValueError("section_s prior built manifest changed")
+            found[meta["job_id"]] = {"job_id": meta["job_id"], "inputs_sha256": digest,
+                                    "manifest_sha256": manifest_hash, "inputs_zip": meta["inputs_zip"],
+                                    "manifest": meta["manifest"], "route": meta.get("section_s_route", "colab")}
+    for event in record.data.get("events", []):
+        d = event.get("detail") or {}
+        if event.get("stage") == "job" and event.get("result") == "built" and d.get("section_s_authority") == _SECTION_S_AUTHORITY:
+            if d.get("job_id") not in found:
+                raise ValueError("section_s durable built event has missing/ambiguous packet evidence")
+    return list(found.values())
+
+
+def _section_s_authority_file(record):
+    return _section_s_root_file(record, ".section-s-authority.json")
+
+
+def _section_s_write_authority(record, register):
+    # Under the existing title flock. Persist before Record: interrupted transitions HOLD.
+    path = _section_s_authority_file(record)
+    fd, name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    tmp = Path(name)
+    try:
+        with os.fdopen(fd, "w") as stream:
+            stream.write(json.dumps(register, sort_keys=True) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp, path)
+        directory = os.open(path.parent, os.O_RDONLY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
+    finally:
+        tmp.unlink(missing_ok=True)  # only this invocation's unique temporary file
+
+
+def _section_s_register(record):
+    """The tracked Record register is corroborated by the independent title authority marker."""
+    register = record.data.get("section_s_run")
+    authority = _section_s_authority_file(record)
+    if authority.exists():
+        if json.loads(authority.read_text()) != register:
+            raise ValueError("section_s independent authority differs from Record; reconciliation required")
+    elif register is not None:
+        raise ValueError("section_s independent authority is missing; reconciliation required")
+    audit = [e.get("detail") for e in record.data.get("events", [])
+             if e.get("stage") == "job" and e.get("result") == "section_s_run"]
+    if register is None:
+        if audit:
+            raise ValueError("section_s run register is missing despite its durable audit trail")
+        return None
+    if (not isinstance(register, dict) or set(register) != {"schema", "authority_sha256", "title", "runs"}
+            or register.get("schema") != "eav.section-s-run/1"
+            or register.get("authority_sha256") != _SECTION_S_AUTHORITY
+            or register.get("title") != "thakurda" or record.data.get("title_slug") != "thakurda"
+            or not isinstance(register.get("runs"), list) or not 1 <= len(register["runs"]) <= 2):
+        raise ValueError("section_s run register is malformed or belongs to another authority/title")
+    seen = set()
+    for index, run in enumerate(register["runs"]):
+        if (not isinstance(run, dict)
+                or set(run) != {"job_id", "route", "state", "contract_sha256", "packet", "dispatcher", "void_evidence"}
+                or not isinstance(run.get("job_id"), str) or not _SAFE.fullmatch(run["job_id"])
+                or run["job_id"] in seen or run.get("route") != ("colab" if index == 0 else "runpod")
+                or run.get("state") not in ("built", "attempt_started", "void", "spent")
+                or not isinstance(run.get("contract_sha256"), str)
+                or not re.fullmatch(r"[0-9a-f]{64}", run["contract_sha256"])
+                or (run["dispatcher"] is not None and (not isinstance(run["dispatcher"], str) or not run["dispatcher"].strip()))):
+            raise ValueError("section_s run register entry is malformed")
+        seen.add(run["job_id"])
+        packet = run["packet"]
+        if packet is not None:
+            if not isinstance(packet, dict) or set(packet) != {"inputs_zip", "notebook", "manifest"}:
+                raise ValueError("section_s run register packet is malformed")
+            for ref in packet.values():
+                if (not isinstance(ref, dict) or set(ref) != {"path", "sha256"}
+                        or not isinstance(ref["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", ref["sha256"])):
+                    raise ValueError("section_s run register packet hash is malformed")
+                _section_s_root_file(record, ref["path"])
+        if ((run["state"] in ("attempt_started", "void") and (packet is None or run["dispatcher"] is None))
+                or (run["state"] == "void" and (index != 0 or not isinstance(run["void_evidence"], dict)))
+                or (run["state"] != "void" and run["void_evidence"] is not None)):
+            raise ValueError("section_s run register state has missing or incompatible evidence")
+        if index and (not (register["runs"][0]["state"] == "void"
+                           or register["runs"][0]["state"] == run["state"] == "spent")
+                      or run["contract_sha256"] != register["runs"][0]["contract_sha256"]):
+            raise ValueError("section_s fallback register is not the same explicitly voided contract")
+    digest = section_s_item_sha256(register)
+    if not audit or not isinstance(audit[-1], dict) or audit[-1].get("register_sha256") != digest:
+        raise ValueError("section_s run register differs from its recorded transition")
+    return register
+
+
+def _section_s_save_register(record, register, action):
+    _section_s_write_authority(record, register)
+    record.data["section_s_run"] = register
+    current = register["runs"][-1]
+    record.event("job", "section_s_run", {"authority_sha256": _SECTION_S_AUTHORITY,
+                 "job_id": current["job_id"], "state": current["state"], "action": action,
+                 "register_sha256": section_s_item_sha256(register)})
+
+
+def _section_s_registered_job(record, job_id):
+    register = _section_s_register(record)
+    run = next((r for r in register["runs"] if r["job_id"] == job_id), None) if register else None
+    marked = any((a.get("meta") or {}).get("job_id") == job_id
+                 and (a.get("meta") or {}).get("section_s_authority") == _SECTION_S_AUTHORITY
+                 for a in record.data.get("artifacts", []))
+    marked = marked or any((e.get("detail") or {}).get("job_id") == job_id
+                          and (e.get("detail") or {}).get("authority_sha256",
+                              (e.get("detail") or {}).get("section_s_authority")) == _SECTION_S_AUTHORITY
+                          for e in record.data.get("events", []))
+    if marked and run is None:
+        raise ValueError("section_s job has durable evidence but no canonical run register entry")
+    return register, run
+
+
+def _section_s_packet(record, run):
+    if run["packet"] is None:
+        raise ValueError("section_s build intent has no verified completed packet; outcome requires reconciliation")
+    for ref in run["packet"].values():
+        path = _section_s_root_file(record, ref["path"])
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != ref["sha256"]:
+            raise ValueError("section_s registered packet is missing or changed")
+    prior = next((p for p in _section_s_prior_jobs(record) if p["job_id"] == run["job_id"]), None)
+    if (prior is None or prior["inputs_sha256"] != run["packet"]["inputs_zip"]["sha256"]
+            or prior["manifest_sha256"] != run["packet"]["manifest"]["sha256"]
+            or not any(a.get("kind") == "colab_job" and a.get("path") == run["packet"]["notebook"]["path"]
+                       and a.get("sha256") == run["packet"]["notebook"]["sha256"]
+                       for a in record.data.get("artifacts", []))):
+        raise ValueError("section_s run register differs from the recorded built packet")
+    return prior
+
+
+def _section_s_ledger_check(record, ledger):
+    """Read only under the actual ledger lock; tags survive deletion of both local authority copies."""
+    from .budget import Ledger
+    if not isinstance(ledger, Ledger):
+        raise ValueError("section_s requires its actual canonical ledger")
+    pinned = record.data.get("ledger")
+    if pinned is not None and (not isinstance(pinned, str) or Path(pinned).is_absolute()
+                               or ledger.path.resolve() != (record.root / pinned).resolve()):
+        raise ValueError("section_s ledger differs from the pinned ledger")
+    register = _section_s_register(record)
+    rows = [row for row in ledger.authority_entries("section_s") if row.get("title") == record.data["title_slug"]]
+    runs = {run["job_id"]: run for run in register["runs"]} if register else {}
+    if rows and register is None:
+        raise ValueError("section_s ledger reservation has no matching Record/authority; reconciliation required")
+    known_ids = {(a.get("meta") or {}).get("job_id") for a in record.data.get("artifacts", [])
+                 if (a.get("meta") or {}).get("section_s_authority") == _SECTION_S_AUTHORITY}
+    known_ids.update((e.get("detail") or {}).get("job_id") for e in record.data.get("events", [])
+                     if (e.get("detail") or {}).get("authority_sha256",
+                        (e.get("detail") or {}).get("section_s_authority")) == _SECTION_S_AUTHORITY)
+    if known_ids - set(runs):
+        raise ValueError("section_s known job lacks its canonical register and tagged reservation")
+    if len(rows) != len(runs) or {row["job_id"] for row in rows} != set(runs):
+        raise ValueError("section_s known run has missing, extra or untagged ledger reservations")
+    edition = (record.data.get("source") or {}).get("edition_id")
+    expected_root = Path(os.path.relpath(record.root.resolve(), ledger.path.parent.resolve())).as_posix() if edition else None
+    for row in rows:
+        if (type(row.get("edition_id")) is not type(edition) or row.get("edition_id") != edition
+                or row.get("root") != expected_root):
+            raise ValueError("section_s ledger edition/root differs from the actual title Record")
+        tag = {"kind": "section_s", "authority_sha256": _SECTION_S_AUTHORITY,
+               "contract_sha256": runs[row["job_id"]]["contract_sha256"]}
+        if row["authority"] != tag:
+            raise ValueError("section_s ledger authority/contract differs from the canonical run")
+        if (row.get("state") not in ("reserved", "settled") or type(row.get("units")) not in (int, float)
+                or not math.isfinite(row["units"]) or row["units"] < 0):
+            raise ValueError("section_s ledger reservation outcome is unknown")
+    return rows
+
+
+def section_s_reservation(record, ledger, job_id):
+    """Read the matching open reservation before allocation; never reserves, starts or repairs a run."""
+    ledger = _section_s_void_ledger(record, ledger)
+    with ledger.locked():
+        rows = _section_s_ledger_check(record, ledger)
+        row = next((row for row in rows if row["job_id"] == job_id), None)
+        if row is None or row["state"] != "reserved":
+            raise ValueError("section_s start requires its open authority-tagged reservation")
+        return json.loads(json.dumps(row))
+
+
+def mark_section_s_attempt_started(record, job_id, dispatcher):
+    """Dispatcher calls BEFORE runtime/model execution. Unknown outcomes never become a void."""
+    with _section_s_lock(record):
+        register, run = _section_s_registered_job(record, job_id)
+        if run is None:
+            raise ValueError("section_s attempt needs its registered built job")
+        if run["state"] != "built" or not isinstance(dispatcher, str) or not dispatcher.strip():
+            raise ValueError("section_s attempt is already started, void or spent, or dispatcher is missing")
+        _section_s_packet(record, run)
+        from .budget import Ledger
+        pinned = record.data.get("ledger")
+        if not isinstance(pinned, str) or not pinned:
+            raise ValueError("section_s start requires the pinned ledger")
+        section_s_reservation(record, Ledger((record.root / pinned).resolve()), job_id)
+        register = json.loads(json.dumps(register))
+        register["runs"][-1].update(state="attempt_started", dispatcher=dispatcher)
+        _section_s_save_register(record, register, "attempt_started")
+        return True
+
+
+def _section_s_has_job(record, job_id):
+    """Read durable hints before taking a lock; ordinary jobs remain a no-write no-op."""
+    # Read the actual canonical file, not a possibly stale Record or mutable input
+    # ZIP. Ordinary imports must not acquire/create the Section S lock or save.
+    disk = json.loads(record.path.read_text(encoding="utf-8"))
+    register = disk.get("section_s_run")
+    runs = register.get("runs", []) if isinstance(register, dict) else []
+    hinted = isinstance(runs, list) and any(isinstance(r, dict) and r.get("job_id") == job_id for r in runs)
+    hinted = hinted or any((a.get("meta") or {}).get("job_id") == job_id
+                           and (a.get("meta") or {}).get("section_s_authority") == _SECTION_S_AUTHORITY
+                           for a in disk.get("artifacts", []))
+    hinted = hinted or any((e.get("detail") or {}).get("job_id") == job_id
+                          and (e.get("detail") or {}).get("authority_sha256",
+                              (e.get("detail") or {}).get("section_s_authority")) == _SECTION_S_AUTHORITY
+                          for e in disk.get("events", []))
+    authority = _section_s_authority_file(record)
+    if authority.exists():
+        independent = json.loads(authority.read_text())
+        if not isinstance(independent, dict):
+            raise ValueError("section_s independent authority is malformed")
+        hinted = hinted or any(r.get("job_id") == job_id for r in independent.get("runs", []) if isinstance(r, dict))
+    return hinted
+
+
+def mark_section_s_return(record, job_id):
+    """Importer calls at entry, BEFORE any return/manifest validation, even on a held/partial return.
+
+    Ordinary jobs are a no-op. A Section S return permanently spends the exception;
+    idempotence permits reconciliation of the same return, never a new generation.
+    """
+    if not _section_s_has_job(record, job_id):
+        return False
+    with _section_s_lock(record):
+        register, run = _section_s_registered_job(record, job_id)
+        if run is None:
+            return False
+        if run["state"] == "spent":
+            return True
+        if run["state"] == "void" and len(register["runs"]) > 1:
+            # A delayed return contradicts the void. Spend the replacement too;
+            # otherwise an already-dispatched fallback could still be started.
+            register = json.loads(json.dumps(register))
+            register["runs"][-1].update(state="spent", void_evidence=None)
+        else:
+            register = json.loads(json.dumps(register))
+        target = next(r for r in register["runs"] if r["job_id"] == job_id)
+        target.update(state="spent", void_evidence=None)
+        _section_s_save_register(record, register, "return_spent")
+        return True
+
+
+def mark_section_s_closed(record, job_id):
+    """Close caller spends a non-void run before settlement; supersede is never permitted."""
+    if not _section_s_has_job(record, job_id):
+        return False
+    with _section_s_lock(record):
+        register, run = _section_s_registered_job(record, job_id)
+        if run is None:
+            return False
+        if run["state"] == "void":
+            raise ValueError("section_s close marker refuses a void run; use the return marker for contradictory evidence")
+        if run["state"] == "spent":
+            return True
+        register = json.loads(json.dumps(register))
+        next(r for r in register["runs"] if r["job_id"] == job_id).update(state="spent", void_evidence=None)
+        _section_s_save_register(record, register, "closed_spent")
+        return True
+
+
+def _section_s_allocation_hold(record, register):
+    """SR5-03: one line saying why an unfinished or uncertain Colab allocation holds the run, or None. Read only; looks
+    only at the Colab run while it is still "built" (a started, spent or void run is the register's own state)."""
+    run = register["runs"][0]
+    if run.get("route") != "colab" or run.get("state") != "built":
+        return None
+    def events(result):
+        return [e.get("detail") or {} for e in record.data.get("events", [])
+                if e.get("stage") == "job" and e.get("result") == result
+                and isinstance(e.get("detail"), dict) and e["detail"].get("job_id") == run["job_id"]]
+    starts, attempts, closes = (events(r) for r in ("section_s_colab_start", "section_s_allocation_attempt",
+                                                    "section_s_allocation_close"))
+    if not starts and not attempts and not closes:
+        return None
+    for a in attempts:
+        if a.get("outcome") != "NO_GPU_CONFIRMED" or a.get("gpu_allocated") is not False:
+            return (f"allocation attempt {a.get('attempt')} is {a.get('outcome')}: a Colab runtime may exist; "
+                    "reconcile on Colab, never void or fall back")
+    if not closes:
+        return (f"the allocation started ({len(attempts)} of 6 attempts recorded) with no close event: reconcile "
+                "on Colab before anything else")
+    if any(c.get("assignments_empty") is not True for c in closes):
+        return "the closing listing was not empty: a Colab runtime may exist; reconcile on Colab, never void"
+    return None
+
+
+def section_s_status(record, *, ledger=None):
+    """Read-only status for the existing CLI; never repairs, resets or dispatches anything."""
+    from .record import Record
+    paths = ["record.json"]
+    marker = record.root / ".section-s-authority.json"
+    if marker.is_file() and not marker.is_symlink():
+        paths.append(marker.name)
+    try:
+        fresh = Record.load(record.root)
+        register = _section_s_register(fresh)
+        pinned = fresh.data.get("ledger")
+        if ledger is None and isinstance(pinned, str) and pinned:
+            from .budget import Ledger
+            ledger = Ledger((fresh.root / pinned).resolve())
+        if ledger is not None:
+            # SR5-03: a status read creates no file. Ledger writes replace the file atomically, so a read without the
+            # lock sees a whole ledger; the lock is taken only where its file already exists (writers' locking is
+            # unchanged).
+            lock = Path(str(ledger.path.resolve()) + ".lock")
+            with (ledger.locked() if lock.exists() else contextlib.nullcontext()):
+                _section_s_ledger_check(fresh, ledger)
+        elif register is not None:
+            raise ValueError("section_s status requires its canonical ledger")
+        if register is None:
+            return {"state": "unused", "message": "Section S: no registered run", "commit_paths": paths}
+        for run in register["runs"]:
+            _section_s_packet(fresh, run)
+        states = [run["state"] for run in register["runs"]]
+        held = _section_s_allocation_hold(fresh, register)
+        if held:
+            return {"state": "HOLD", "message": "Section S HOLD: " + held, "commit_paths": paths}
+        return {"state": states[-1], "message": "Section S: " + ", ".join(states), "commit_paths": paths}
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return {"state": "HOLD", "message": "Section S HOLD: " + str(error), "commit_paths": paths}
+
+
+def _section_s_void_ledger(record, ledger):
+    from .budget import Ledger
+    pinned = record.data.get("ledger")
+    if not isinstance(ledger, Ledger):
+        raise ValueError("section_s void requires the actual pinned ledger")
+    if (not isinstance(pinned, str) or not pinned or Path(pinned).is_absolute()
+            or ledger.path.resolve() != (record.root / pinned).resolve()):
+        raise ValueError("section_s void ledger differs from the pinned ledger")
+    return ledger
+
+
+def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None):
+    ledger = _section_s_void_ledger(record, ledger)
+    _section_s_ledger_check(record, ledger)
+    try:
+        rows = ledger._load()
+    except (OSError, ValueError, TypeError) as error:
+        raise ValueError("section_s void ledger evidence is unreadable") from error
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        raise ValueError("section_s void ledger evidence is malformed")
+    entries = [e for e in rows if e.get("job_id") == prior["job_id"]]
+    if (len(entries) != 1 or entries[0].get("state") not in ("reserved", "settled")
+            or type(entries[0].get("units")) not in (int, float) or not math.isfinite(entries[0]["units"])
+            or entries[0]["units"] < 0
+            or (entries[0]["state"] == "settled" and entries[0]["units"] > 0)):
+        raise ValueError("section_s void has missing ledger evidence or positive settlement")
+    if any(e.get("stage") == "job" and e.get("result") in ("closing", "closed", "superseding", "superseded")
+           and (e.get("detail") or {}).get("job_id") == prior["job_id"] for e in record.data.get("events", [])):
+        raise ValueError("section_s closed/superseded job cannot be voided")
+    if not isinstance(dispatcher, str) or not dispatcher.strip() or not isinstance(ref, dict) or set(ref) != {"path", "sha256"}:
+        raise ValueError("section_s void requires dispatcher and hash-bound outcome evidence")
+    dispatches = [e["detail"] for e in record.data.get("events", [])
+                  if e.get("stage") == "job" and e.get("result") == "section_s_dispatch"
+                  and (e.get("detail") or {}).get("job_id") == prior["job_id"]]
+    if len(dispatches) != 1:
+        raise ValueError("section_s void requires one recorded actual dispatcher")
+    dispatch = dispatches[0]
+    if (dispatch.get("dispatcher") != dispatcher or dispatch.get("route") != "colab"
+            or dispatch.get("allocation_only") is not True or dispatch.get("authority_sha256") != _SECTION_S_AUTHORITY
+            or dispatch.get("input_zip_sha256") != prior["inputs_sha256"] or prior["route"] != "colab"):
+        raise ValueError("section_s void dispatcher/route/input binding mismatch")
+    path = _section_s_root_file(record, ref["path"])
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ref["sha256"]:
+        raise ValueError("section_s void outcome evidence hash mismatch")
+    outcome = json.loads(raw)
+    fixed = {"schema": "eav.section-s-allocation-outcome/1", "authority_sha256": _SECTION_S_AUTHORITY,
+             "job_id": prior["job_id"], "input_zip_sha256": prior["inputs_sha256"], "dispatcher": dispatcher,
+             "outcome": "NO_GPU_NO_MODEL", "gpu_allocated": False, "model_loaded": False,
+             "generation_started": False, "attempt_marker_possible": False}
+    if not isinstance(outcome, dict) or set(outcome) != set(fixed) | {"start_id", "client_sha256", "sdk_version", "sdk_sha256", "precondition_observation", "attempts", "closing_observation"} or any(type(outcome.get(k)) is not type(v) or outcome[k] != v for k, v in fixed.items()):
+        raise ValueError("section_s void outcome is unknown or generation/model/GPU may exist")
+    def events(result):
+        return [e.get("detail") or {} for e in record.data.get("events", [])
+                if e.get("stage") == "job" and e.get("result") == result
+                and isinstance(e.get("detail"), dict) and e["detail"].get("job_id") == prior["job_id"]]
+    def utc(value):
+        try:
+            at = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            if at.utcoffset() is None or at.utcoffset().total_seconds() != 0:
+                raise ValueError()
+            return at
+        except (ValueError, TypeError, AttributeError):
+            raise ValueError("section_s allocation evidence needs UTC timestamps") from None
+    def sha(value):
+        return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+    starts = events("section_s_colab_start")
+    if len(starts) != 1:
+        raise ValueError("section_s void needs exactly one allocation start")
+    start = starts[0]
+    client_sha = hashlib.sha256((Path(__file__).resolve().parent.parent / "scripts/colab_cli_job.py").read_bytes()).hexdigest()
+    if (not isinstance(outcome["start_id"], str) or not outcome["start_id"]
+            or outcome["client_sha256"] != client_sha):
+        raise ValueError("section_s outcome start/client binding is missing or stale")
+    identity = {"job_id": prior["job_id"], "authority_sha256": _SECTION_S_AUTHORITY,
+                "input_zip_sha256": prior["inputs_sha256"], "dispatcher": dispatcher, "route": "colab",
+                "allocation_only": True, "start_id": outcome["start_id"], "client_sha256": client_sha}
+    if any(type(start.get(k)) is not type(v) or start.get(k) != v for k, v in identity.items()):
+        raise ValueError("section_s outcome does not bind its unique allocation start")
+    started = utc(start.get("started_at"))
+    attempts, recorded = outcome["attempts"], events("section_s_allocation_attempt")
+    if not isinstance(attempts, list) or len(attempts) != 6 or len(recorded) != 6:
+        raise ValueError("section_s void needs exactly six allocation attempts")
+    flags = ("gpu_allocated", "model_loaded", "generation_started", "attempt_marker_possible")
+    attempt_keys = {"attempt", "started_at", "request_ended_at", "at", "evidence_sha256", *flags}
+    last = None
+    for index, (attempt, event) in enumerate(zip(attempts, recorded), 1):
+        if (not isinstance(attempt, dict) or set(attempt) != attempt_keys
+                or type(attempt.get("attempt")) is not int or attempt["attempt"] != index
+                or any(attempt.get(k) is not False for k in flags)
+                or not sha(attempt.get("evidence_sha256"))):
+            raise ValueError("section_s void allocation attempt is not a known no-GPU/no-model outcome")
+        if (any(type(event.get(k)) is not type(v) or event.get(k) != v for k, v in identity.items())
+                or any(type(event.get(k)) is not type(v) or event.get(k) != v for k, v in attempt.items())
+                or event.get("outcome") != "NO_GPU_CONFIRMED" or event.get("evidence_status") != "CONFIRMED"
+                or event.get("confirmation") != "POST_REQUEST_ASSIGNMENT_LIST_EMPTY"
+                or event.get("units_accruing_from") != attempt["started_at"]):
+            raise ValueError("section_s outcome attempt/start/evidence differs from recorded observations")
+        began, ended, at = (utc(attempt[k]) for k in ("started_at", "request_ended_at", "at"))
+        if (began < started or ended < began or (at - ended).total_seconds() < 30
+                or (last is not None and (began - last).total_seconds() < 210)):
+            raise ValueError("section_s allocation needs ordered request ends, post-end30s and confirmation gap210s")
+        last = at
+    closing, closes = outcome["closing_observation"], events("section_s_allocation_close")
+    if (not isinstance(closing, dict) or set(closing) != {"at", "evidence_sha256"}
+            or not sha(closing.get("evidence_sha256")) or len(closes) != 1):
+        raise ValueError("section_s void needs one hash-bound closing observation")
+    close = closes[0]
+    if (any(type(close.get(k)) is not type(v) or close.get(k) != v for k, v in identity.items())
+            or any(type(close.get(k)) is not type(v) or close.get(k) != v for k, v in closing.items())
+            or close.get("assignments_empty") is not True
+            or close.get("confirmation") != "POST_REQUEST_ASSIGNMENT_LIST_EMPTY"
+            or (utc(closing.get("at")) - last).total_seconds() < 60):
+        raise ValueError("section_s closing observation differs or is less than60s after final confirmation")
+    if any(a.get("kind") in ("edit", "model_pin_receipt", "generation_attempt_receipt")
+           and (a.get("meta") or {}).get("job_id") == prior["job_id"] for a in record.data.get("artifacts", [])):
+        raise ValueError("section_s output/receipt already recorded; never void")
+    if any(e.get("stage") == "import" and (e.get("detail") or {}).get("job_id") == prior["job_id"]
+           for e in record.data.get("events", [])):
+        raise ValueError("section_s prior import is runtime evidence; never void")
+    folder = _section_s_root_file(record, prior["inputs_zip"]).parent
+    if any((folder / name).exists() for name in ("section-s-attempt.json", "model-pin-receipt.json", "manifest.json")) or any(folder.glob("*.png")):
+        raise ValueError("section_s prior attempt/model/output may exist; never void")
+    progress = folder / "progress.jsonl"
+    if progress.exists():
+        for line in progress.read_text().splitlines():
+            row = json.loads(line)
+            if row.get("facts") or row.get("file") or row.get("model_loaded") is not False or row.get("generation_started") is not False:
+                raise ValueError("section_s prior progress is ambiguous or may include model/generation")
+    if any(e.get("stage") == "job" and e.get("result") in ("section_s_runtime_started", "section_s_generation_started")
+           and (e.get("detail") or {}).get("job_id") == prior["job_id"] for e in record.data.get("events", [])):
+        raise ValueError("section_s runtime/attempt may exist; never void")
+    return {"dispatcher": dispatcher, "evidence": dict(ref)}
+
+
+def record_section_s_void(record, job_id, dispatcher, evidence, *, ledger=None):
+    """Explicit dispatcher action, never automatic. Records only a qualified six-no-GPU outcome."""
+    with _section_s_lock(record):
+        register, run = _section_s_registered_job(record, job_id)
+        if register is None or len(register["runs"]) != 1 or run is None or run["state"] != "built":
+            raise ValueError("section_s void requires the single built, never started/spent, registered Colab run")
+        _section_s_packet(record, run)
+        prior = _section_s_prior_jobs(record)
+        if len(prior) != 1 or prior[0]["job_id"] != job_id:
+            raise ValueError("section_s void is only for the single original Colab packet")
+        with _section_s_void_ledger(record, ledger).locked():
+            checked = _section_s_void_evidence(record, prior[0], dispatcher, evidence, ledger)
+            if any(e.get("result") == "section_s_void" for e in record.data.get("events", [])):
+                raise ValueError("section_s void already recorded")
+            record.event("job", "section_s_void", {"job_id": job_id, "authority_sha256": _SECTION_S_AUTHORITY,
+                                                    "input_zip_sha256": prior[0]["inputs_sha256"], **checked})
+            register = json.loads(json.dumps(register))
+            register["runs"][0].update(state="void", dispatcher=dispatcher, void_evidence=dict(evidence))
+            _section_s_save_register(record, register, "void")
+
+
+def _section_s_build_guard(record, route, ledger=None):
+    if route not in ("colab", "runpod"):
+        raise ValueError("section_s is Colab first; Modal/unknown routes are refused")
+    register = _section_s_register(record)
+    from .budget import Ledger
+    if not isinstance(ledger, Ledger):
+        raise ValueError("section_s build requires its actual canonical ledger")
+    with ledger.locked():
+        _section_s_ledger_check(record, ledger)
+    prior = _section_s_prior_jobs(record)
+    if register is None:
+        if prior:
+            raise ValueError("section_s prior job has no canonical run register; reconciliation required")
+        if route != "colab":
+            raise ValueError("section_s RunPod requires the explicit six-no-GPU/no-model void")
+        return
+    if len(register["runs"]) != 1 or route != "runpod" or register["runs"][0]["state"] != "void":
+        raise ValueError("section_s already has a built run; a new id/settle/import cannot release it")
+    run = register["runs"][0]
+    _section_s_packet(record, run)
+    if len(prior) != 1 or prior[0]["job_id"] != run["job_id"]:
+        raise ValueError("section_s void register lacks exactly one matching built packet")
+    voids = [e["detail"] for e in record.data.get("events", []) if e.get("stage") == "job"
+             and e.get("result") == "section_s_void" and (e.get("detail") or {}).get("job_id") == prior[0]["job_id"]]
+    if len(voids) != 1 or voids[0].get("authority_sha256") != _SECTION_S_AUTHORITY or voids[0].get("input_zip_sha256") != prior[0]["inputs_sha256"]:
+        raise ValueError("section_s prior run is not explicitly void")
+    with _section_s_void_ledger(record, ledger).locked():
+        _section_s_void_evidence(record, prior[0], voids[0].get("dispatcher"), voids[0].get("evidence"), ledger)
+    if run["void_evidence"] != voids[0].get("evidence") or run["dispatcher"] != voids[0].get("dispatcher"):
+        raise ValueError("section_s void register and audit evidence differ")
+
+
+def _section_s_build_intent(record, job_id, route, plan):
+    """Pure pre-reservation validation/preparation; caller persists only after reserve succeeds."""
+    register = _section_s_register(record)
+    contract_hash = section_s_item_sha256({"authority_sha256": _SECTION_S_AUTHORITY, "payload": plan["payload"]})
+    if register is not None:
+        if contract_hash != register["runs"][0]["contract_sha256"]:
+            raise ValueError("section_s fallback cannot change the voided run's exact contract")
+        register = json.loads(json.dumps(register))
+    else:
+        register = {"schema": "eav.section-s-run/1", "authority_sha256": _SECTION_S_AUTHORITY,
+                    "title": "thakurda", "runs": []}
+    register["runs"].append({"job_id": job_id, "route": route, "state": "built", "contract_sha256": contract_hash,
+                             "packet": None, "dispatcher": None, "void_evidence": None})
+    return register
+
+
+def _section_s_finish_build(record, job_id, result):
+    register = json.loads(json.dumps(_section_s_register(record)))
+    run = register["runs"][-1]
+    if run["job_id"] != job_id or run["state"] != "built" or run["packet"] is not None:
+        raise ValueError("section_s build no longer matches its exclusive run intent")
+    run["packet"] = {name: {"path": Path(result[name]).resolve().relative_to(record.root.resolve()).as_posix(),
+                            "sha256": hashlib.sha256(Path(result[name]).read_bytes()).hexdigest()}
+                     for name in ("inputs_zip", "notebook", "manifest")}
+    _section_s_save_register(record, register, "built")
+
+
 def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
+              month: str = None, route: str = None, chunk: dict = None, replace: dict = None,
+              redo: dict = None) -> dict:
+    section_s = kind == "edit" and isinstance(spec, dict) and spec.get("section_s") is not None
+    if not section_s:
+        return _build_job(kind, record, spec, ledger, rates, out, month, route, chunk, replace, redo)
+    rows = spec.get("items")
+    if not isinstance(rows, list) or len(rows) != 2 or not all(isinstance(row, dict) for row in rows):
+        raise ValueError("section_s items must be exactly two objects")
+    declared_route = spec.get("route")
+    effective_route = route or declared_route or "colab"
+    if declared_route is not None and declared_route != effective_route:
+        raise ValueError("section_s route arguments disagree")
+    with _section_s_lock(record):
+        _section_s_build_guard(record, effective_route, ledger)
+        return _build_job(kind, record, {**spec, "route": effective_route}, ledger, rates, out,
+                          month, effective_route, chunk, replace, redo)
+
+
+def _build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
               month: str = None, route: str = None, chunk: dict = None, replace: dict = None,
               redo: dict = None) -> dict:
     """Build an inert bundle under out/<job_id>/.
@@ -2546,9 +3786,24 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     edition_id = (record.data.get("source") or {}).get("edition_id")
     root = Path(os.path.relpath(record.root.resolve(), ledger.path.parent.resolve())).as_posix()
     # BudgetExceeded: nothing written; the title cap is keyed by edition_id (R26)
-    ledger.reserve(title, month, units, job_id, edition_id=edition_id,
-                   root=root if edition_id else None, route=route)   # route "modal": outside the Colab month cap
+    section_s = plan.get("payload", {}).get("section_s")
+    intent = _section_s_build_intent(record, job_id, spec.get("route", "colab"), plan) if section_s else None
+    if section_s:
+        with ledger.locked():
+            _section_s_ledger_check(record, ledger)
+            ledger.reserve(title, month, units, job_id, edition_id=edition_id,
+                           root=root if edition_id else None, route=route,
+                           authority={"kind": "section_s", "authority_sha256": _SECTION_S_AUTHORITY,
+                                      "contract_sha256": intent["runs"][-1]["contract_sha256"]})
+    else:
+        ledger.reserve(title, month, units, job_id, edition_id=edition_id,
+                       root=root if edition_id else None, route=route)   # ordinary bytes/call unchanged
+    if section_s:
+        _section_s_save_register(record, intent, "build_intent")
     extra = {k: plan[k] for k in ("chunk", "redo") if k in plan}
+    section_s = plan.get("payload", {}).get("section_s")
+    if section_s:
+        extra.update(section_s_authority=_SECTION_S_AUTHORITY, section_s_route=spec.get("route", "colab"))
     artifacts = list(record.data["artifacts"])
     try:  # the bundle and its record artifact are written together, or neither stays
         if kind == "reel_clips":
@@ -2557,6 +3812,9 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
             result = _write_notebook_bundle(kind, plan, job_id, title, job_dir,
                                             gpu["deadline_seconds"], min_vram, gpu)
         result.update(job_id=job_id, forecast_units=units)
+        if section_s:
+            extra.update(section_s_inputs_sha256=hashlib.sha256(Path(result["inputs_zip"]).read_bytes()).hexdigest(),
+                         section_s_manifest_sha256=hashlib.sha256(Path(result["manifest"]).read_bytes()).hexdigest())
         record.add_artifact("colab_job", Path(result["notebook"]), {
             **extra, "job_id": job_id, "job_kind": kind, "forecast_units": units, "month": month,
             "inputs_zip": Path(result["inputs_zip"]).resolve().relative_to(
@@ -2578,6 +3836,8 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
         raise
     basis = {"rate_basis": plan["rate_basis"]} if "rate_basis" in plan else {}
     record.event("job", "built", {"job_id": job_id, "kind": kind, "forecast_units": units, **extra, **basis})
+    if section_s:
+        _section_s_finish_build(record, job_id, result)
     return {"job_id": job_id, "notebook": result["notebook"],
             "inputs_zip": result["inputs_zip"], "manifest": result["manifest"],
             "forecast_units": units, **basis}
@@ -2614,6 +3874,8 @@ def _build_local_music(record, spec: dict, out: Path) -> dict:
     manifest = {"schema": "earnalism.audiovisual-build.v1", "job_id": job_id, "kind": "music", "title": title,
                 "inputs_sha256": zip_sha, "model": {"repo": compose.COMPOSER, "revision": f"kit:{kit_sha}"},
                 "route": "local", "runner": "local", "compute": compute, "authority_created": False}
+    if built_from():
+        manifest["built_from"] = dict(built_from())
     job_dir.mkdir(parents=True)
     paths = {"inputs_zip": job_dir / "inputs.zip", "manifest": job_dir / "build-manifest.json"}
     paths["inputs_zip"].write_bytes(archive)
@@ -2632,6 +3894,24 @@ def _build_local_music(record, spec: dict, out: Path) -> dict:
     record.event("job", "built", {"job_id": job_id, "kind": "music", "forecast_units": 0.0, "route": "local"})
     return {"job_id": job_id, "notebook": str(paths["manifest"]), "inputs_zip": str(paths["inputs_zip"]),
             "manifest": str(paths["manifest"]), "forecast_units": 0.0}
+
+
+@functools.lru_cache(maxsize=1)
+def built_from():
+    """The toolkit code a job was built with: {"commit": the git commit of this checkout, "dirty": whether any file
+    under the toolkit's software folder differs from that commit}. None outside a git checkout or without git, so a
+    build never fails for it. It names the builder's code only: a title's own files change with every build."""
+    here = Path(__file__).resolve().parents[1]
+    try:
+        commit = subprocess.run(["git", "-C", str(here), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10)
+        status = subprocess.run(["git", "-C", str(here), "status", "--porcelain", "--", "."], capture_output=True,
+                                text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    sha = commit.stdout.strip()
+    if commit.returncode != 0 or status.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40,64}", sha):
+        return None
+    return {"commit": sha, "dirty": bool(status.stdout.strip())}
 
 
 def resume_notebook(notebook: Path, out: Path, deadline_s: float, resume_id: str, keys: list,
@@ -2673,7 +3953,8 @@ def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s:
     zip_sha = hashlib.sha256(archive).hexdigest()
     nb = _notebook(kind, job_id, title, zip_sha, plan["repo"], plan["revision"],
                    plan["steps"], _TEMPLATES / f"{kind}_cell.py.txt", deadline_s, min_vram, plan.get("clip_s"),
-                   sfx=bool(plan["payload"].get("sfx")), fallback=(gpu or {}).get("l4_settings"))
+                   sfx=bool(plan["payload"].get("sfx")), fallback=(gpu or {}).get("l4_settings"),
+                   release_check=plan["payload"].get("release_check"), section_s=plan["payload"].get("section_s"))
     manifest = {"schema": "earnalism.audiovisual-build.v1", "job_id": job_id, "kind": kind,
                 "title": title, "inputs_sha256": zip_sha,
                 "notebook_sha256": hashlib.sha256(nb).hexdigest(),
@@ -2681,6 +3962,11 @@ def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s:
                 "drive_dir": f"{DRIVE_ROOT}/{title}/{job_id}",
                 "deadline_seconds": int(deadline_s), "min_vram_gib": min_vram,
                 "authority_created": False}
+    if plan["payload"].get("section_s"):
+        manifest["section_s"] = {"authority_sha256": _SECTION_S_AUTHORITY,
+                                 "instructions": {item["variant"]: {"instruction": item["instruction"],
+                                     "sha256": item["instruction_sha256"], "keep_clause": item["keep_clause"]}
+                                                  for item in plan["payload"]["items"]}}
     if gpu:
         manifest["gpu"] = {"preferred": gpu["preferred"], "fallback": gpu["fallback"],
                            "l4_settings": gpu["l4_settings"]}
@@ -2703,6 +3989,8 @@ def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s:
     for k in ("chunk", "redo"):
         if k in plan:
             manifest[k] = plan[k]
+    if built_from():   # the commit of the toolkit code that built this notebook, and whether that code was changed
+        manifest["built_from"] = dict(built_from())
     job_dir.mkdir(parents=True)
     paths = {"notebook": job_dir / f"{kind}.ipynb", "inputs_zip": job_dir / "inputs.zip",
              "manifest": job_dir / "build-manifest.json"}

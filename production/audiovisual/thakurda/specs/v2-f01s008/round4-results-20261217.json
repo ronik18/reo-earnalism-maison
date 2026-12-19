@@ -1,0 +1,103 @@
+{
+ "schema": "v2-f01s008-round-results/1",
+ "scene": "f01s008",
+ "written_at": "2026-12-17",
+ "addendum_to": "production/audiovisual/thakurda/specs/v2-f01s008/round-results-20261217.json",
+ "basis": "The three round 4 candidates on disk (edit/<job>/, not committed), hashed here and matched by sha256 to their rows in review/still-review.json. Severity counts are the independent reviewer's, recorded as rated; the principal changed none. Pictures are generated stills, not clips and not a master.",
+ "authority": "Owner's decision of 17 Dec 2026, in their words: \"One more shot for 4,5,7\". This is a fourth iteration for those three shots, outside the frozen contract's budget (iterations_max 3): a deviation on the owner's decision, not a pass under the contract. Contract and standards are unchanged.",
+ "shots": {
+  "4": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round4a-20261217",
+     "iteration": "round 4 (owner's decision, outside the contract's budget)",
+     "candidate": "c1",
+     "sha256": "be1f8d39574a64a18d09205ce3fefe5876c2d8c89c0ad1d5b1be45c87e461e66",
+     "verdict": "defect",
+     "high": 1,
+     "medium": 2,
+     "low": 3,
+     "high_defects": [
+      {
+       "kind": "identity",
+       "detail": "The foreground neighbour has thick black hair, but he should have short grey hair."
+      }
+     ]
+    }
+   ]
+  },
+  "7": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round4a-20261217",
+     "iteration": "round 4 (owner's decision, outside the contract's budget)",
+     "candidate": "c1",
+     "sha256": "85995263faed3c62a3547bed859c7c7da5de9266bd32f5ec5ac4da50339068b9",
+     "verdict": "defect",
+     "high": 0,
+     "medium": 2,
+     "low": 3,
+     "high_defects": []
+    }
+   ]
+  },
+  "5": {
+   "candidates": [
+    {
+     "job": "edit-thakurda-v2-f01s008-round4b-20261217",
+     "iteration": "round 4 (owner's decision, outside the contract's budget)",
+     "candidate": "c1",
+     "sha256": "669dbc9d28dea10456f3b871ef0eac5d0f339a7859369a0dd358ca5fe5b23dc4",
+     "verdict": "defect",
+     "high": 0,
+     "medium": 4,
+     "low": 2,
+     "high_defects": []
+    }
+   ]
+  }
+ },
+ "summary": {
+  "candidates_reviewed": 3,
+  "clean_candidates": 0,
+  "after_round_4": {
+   "shots_with_a_candidate_without_high_defect": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "shots_whose_best_candidate_has_a_high_defect": [
+    4
+   ]
+  },
+  "shot_4": "one high identity defect: the foreground neighbour has black hair where the canon gives short grey hair; round 3's high defect (Kailas babu on the floor) is gone",
+  "shot_5": "no high defect; four medium (blank white heads of the five men seen from behind; the two standing men in straight trousers, not dhotis; the room simplified against the plate; a flatter style than the plate), two low",
+  "shot_7": "no high defect; two medium, three low",
+  "standing": "No pick, adopt, sign-off, clip or master. One candidate per shot was made because the RunPod balance check refused the six-candidate request; nothing was topped up."
+ },
+ "spend": {
+  "runpod_usd_estimates": {
+   "round 4 leg a (shots 4, 7)": 0.5716,
+   "round 4 leg b (shot 5)": 0.2568
+  },
+  "runpod_usd_counted_on_the_provider_ledger_for_round_4": 0.84,
+  "runpod_part_of_the_pilot_envelope_counted_usd": 7.07,
+  "runpod_part_cap_usd": 15,
+  "colab_units_used": 0,
+  "colab_attempts": "six answered attempts 3.5 minutes apart, all refused (HTTP 503), before RunPod was used",
+  "refused_before_any_pod": [
+   "edit-thakurda-v2-f01s008-round4-20261217 (6 candidates; balance preflight, workflow run 49966176591)"
+  ],
+  "workflow_runs": [
+   49966766115,
+   49969564023
+  ],
+  "note": "Figures are the workflow's estimates, settled on the provider ledger at those estimates; the console bill has not been read."
+ }
+}

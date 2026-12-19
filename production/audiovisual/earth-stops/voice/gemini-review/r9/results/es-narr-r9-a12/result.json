@@ -1,0 +1,127 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "95ebbec8fa16c51edcda00fb18721bfea7515e62a2f6d519fbfb294940e4dff0"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r9-a12#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 1,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r9-a12#1",
+ "identity": "2d7b34116e2e2907e5fe2ac980cfe09d85d0e4b014db89e91b8ea1bc37facb6c",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "An extra clause was spoken at the end that is not in the script."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words and numbers are pronounced clearly and accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice is clear and free from synthetic artefacts, glitches, or clicks."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pacing is steady and comfortable for a documentary."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses are naturally placed at clause and sentence boundaries."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "Delivery is engaging and appropriately inflected."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean without audible background noise, distortion, or echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The entire script text is spoken from start to finish without cutoffs."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "00:52 - 00:54",
+    "observation": "Narrator adds words not present in the script at the end: 'the way Phobos is nearing Mars.'",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r9-a12/packet.json",
+  "sha256": "b34333f5e8f7b5b27925018efe9e4e6227a2d74b0f7863613521213c01481e75"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "95ebbec8fa16c51edcda00fb18721bfea7515e62a2f6d519fbfb294940e4dff0",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "b0cbff1104a7ed089ee82eff310d0f2f8ab6711e8525ab16e50faf299fc722d8",
+ "result_sha256": "d7a1093e6a03b93418541c82d7159d8534c8130bbde6d29cbb865d9ac5489c63",
+ "review_id": "es-narr-r9-a12",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "aeb4c161e8ff3cfae55b0b830f8b00a468269c28b2d0f19d66269a98e060ac85",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1364,
+   "text": 1427
+  },
+  "output_tokens": 1252
+ },
+ "usage_usd": "0.006789",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-17T18:43:22Z"
+}

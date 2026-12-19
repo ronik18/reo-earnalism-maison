@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "anchor-mini-default",
+   "prompt": "Mini, a cheerful five-year-old Bengali girl, a round face with bright dark eyes, laughing, facing us, a plain unmarked forehead with nothing on it, black hair in two short braided plaits tied with red thread, a small marigold-yellow cotton sari of one even colour with a narrow red border, its end over one shoulder, two thin red glass bangles on each wrist, bare feet, her whole body from head to feet in frame, behind her only a plain flat whitewashed wall and a plain red-oxide floor, nothing else, bright even daylight",
+   "seed": 97210,
+   "candidates": 3,
+   "width": 928,
+   "height": 1664,
+   "negative": "bindi, red dot on forehead, forehead mark, tilak, thick bangle, wide bangle, necklace, earrings, makeup, loose hair, ponytail, frock, pattern on the sari, red stains, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "key": "anchor-mini-bride",
+   "prompt": "Mini as a shy Bengali bride of thirteen, a gentle slim oval face with lowered eyes, a single curved row of tiny white sandal-paste dots arching across her forehead just above her eyebrows and nowhere else on her face, a red silk sari with a gold border covering her from neck to ankles, its end drawn over her head, a long-sleeved red blouse reaching down to the sari so no skin shows at her waist, thin gold bangles on her wrists and no other jewellery at all, bare earlobes, bare neck, both hands together in front of her, standing alone, her whole body in frame, behind her only a plain flat cream wall, soft morning daylight",
+   "seed": 97220,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "necklace, choker, earrings, nose ring, maang tikka, forehead chain, bare midriff, bare waist, exposed stomach, dots on cheeks, bindi, groom, other people, glamour makeup, furniture, window, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "key": "anchor-rahamat-default",
+   "prompt": "Rahamat, a tall broad-shouldered 40-year-old Afghan man with a kind sun-browned face, deep laugh lines and a warm smile, a full black beard, long thick black hair hanging down from under his turban to his shoulders on both sides of his neck, a large off-white turban with a hanging end, a long loose off-white shirt to the knees, wide off-white trousers, a brown wool waistcoat, brown leather sandals, a large striped brown-and-ochre woven cloth bag whose strap runs over his left shoulder and across his chest, the bag resting at his right hip, standing alone facing us, his whole body in frame, behind him only a plain flat whitewashed wall and a plain red-oxide floor, nothing else, bright even daylight",
+   "seed": 97230,
+   "candidates": 3,
+   "width": 928,
+   "height": 1664,
+   "negative": "short hair, hair hidden under the turban, cropped hair, strap over the right shoulder, menacing expression, caricature, weapon, knife, sash, street, lane, house, roof, sky, window, electric wire, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "prompt": "Rahamat eight years later, a gaunt Afghan man of forty-eight with hollow sun-browned cheeks, a gentle tired smile, a short trimmed black beard clearly streaked with grey, short cropped hair, a small plain off-white turban wound low and tight on his head, much smaller than a large turban, a faded loose off-white shirt and loose trousers, a thin light grey cotton shawl over his shoulders, leather sandals, empty-handed, standing alone facing us, his whole body in frame, behind him only a plain flat whitewashed wall and a plain red-oxide floor, nothing else, bright even daylight",
+   "seed": 97240,
+   "candidates": 3,
+   "width": 928,
+   "height": 1664,
+   "negative": "large turban, tall turban, all-black beard, long hair, white beard, long beard, elderly, bag, menacing expression, caricature, street, lane, house, roof, sky, window, electric wire, extra fingers, fused fingers, deformed hands, extra limbs, extra person, text, letters, watermark, photorealistic, 3d render, blurry, cropped feet, half figure, close-up, candle, flame"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-study-day",
+   "prompt": "the narrator's small front study in bright clear daylight, four plain whitewashed walls with nothing hung on them, a smooth red-oxide cement floor, a plain teak writing table with a small round glass inkpot and, lying flat on the table beside the inkpot, a slim wooden dip pen, a neat stack of blank cream pages, an empty cane-backed chair, a knee-high two-tier wooden shelf on the floor holding plain dark cloth-bound books, one small iron-barred window seen straight on with its wooden shutter folded open, the window filled entirely by the blank sunlit cream wall of the house a few feet across the lane, one patch of bar-shaped sunlight on the floor falling straight from that window, empty of people",
+   "seed": 97310,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "view down a lane, street view, sky through the window, pen standing in the inkpot, electric wire, glass window, fountain pen, wall shelf, wooden floorboards, picture frame, calendar, lamp, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame"
+  },
+  {
+   "key": "plate-street-door-day",
+   "prompt": "the front of the narrator's two-storey lime-plastered house in a North Calcutta lane in bright clear daylight, seen straight on from across the lane: an arched street door of plain dark teak planks with both leaves shut, a plain empty wooden bench against the wall beside it, upper and lower windows that are open iron bars with ochre louvred wooden shutters folded back and no glass at all, cream and pale ochre lime-plastered walls with no plaque, sign or number, one low stone doorstep on the red brick paving, the top of every house a straight level parapet wall, flat terrace roofs hidden behind the parapets, no roof tiles anywhere, a strip of clear blue sky, empty of people",
+   "seed": 97320,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "electric wire, overhead cable, telegraph pole, power line, pitched roof, roof tiles, eaves, glass window panes, plaque, nameplate, house number, sign, open door, kerb, pavement, cobblestones, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame"
+  },
+  {
+   "key": "plate-lane-day",
+   "prompt": "a narrow North Calcutta lane at clear midday seen at eye level, paved with red bricks in a herringbone pattern, two-storey lime-plastered houses close on both sides in cream and pale ochre, louvred wooden shutters in muted ochre and brown, iron-barred windows with no glass, arched wooden doors shut, the top of every house a straight level parapet wall, flat terrace roofs hidden behind the parapets, no roof tiles anywhere, a clean empty strip of clear blue sky between the parapets with nothing crossing it, deserted, empty of people",
+   "seed": 97330,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "electric wire, overhead cable, telegraph pole, power line, wires across the sky, pitched roof, roof tiles, eaves, wall lamp, wall lantern, glass window panes, kerb, pavement, cobblestones, shop sign, cart, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame"
+  },
+  {
+   "key": "plate-inner-courtyard-day",
+   "prompt": "the inner courtyard of a Calcutta house in soft bright daylight: a small square paved courtyard open to the sky, in its centre a waist-high square whitewashed brick tulsi platform with a small green holy basil bush growing from its top, a single round brass water pot with a narrow neck standing alone on the paving a step away from the platform, two-storey cream and pale ochre lime-plastered walls all round, an upper veranda behind a plain masonry railing on slim round white pillars, brown louvred wooden shutters, one doorway hung with a plain white cotton curtain, plain closed wooden doors, the top of every house a straight level parapet wall, flat terrace roofs hidden behind the parapets, no roof tiles anywhere, a square of clear sky overhead, empty of people",
+   "seed": 97340,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "pot on the platform, two pots joined, vase, hanging lamp, light bulb, electric fitting, electric wire, pitched roof, roof tiles, eaves, timber gallery, carved brackets, potted plant, kettle, chair, table, dusk, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame"
+  }
+ ]
+}

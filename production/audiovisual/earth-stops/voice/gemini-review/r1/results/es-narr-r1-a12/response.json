@@ -1,0 +1,27 @@
+{
+ "body_bytes": 2330,
+ "body_sha256": "b52bfa78d2d4c43f420289f2db36ba02731edf61aa77daca668f1f39eb17068e",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r1-a12#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"0:04\",\n      \"observation\": \"Narrator says 'ten to the twenty-ninth' while text reads 'ten to the 29th'\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"The narrator says 'ten to the twenty-ninth' instead of 'ten to the 29th' as written.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words were pronounced clearly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean and free of synthetic artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is appropriate for a documentary narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"The pauses are natural and well-placed.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The tone is appropriately engaged and matched to the script.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clear with no noise or distortion.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording includes all text and is not cut off.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 420,
+  "promptTokenCount": 1718,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1298
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 420
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 2138
+ }
+}

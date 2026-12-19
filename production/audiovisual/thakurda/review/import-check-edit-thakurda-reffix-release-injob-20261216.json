@@ -1,0 +1,59 @@
+{
+  "schema": "eav.import-check/1",
+  "check_version": 2,
+  "job": "edit-thakurda-reffix-release-injob-20261216",
+  "ref_min": 0.4,
+  "candidates": [
+    {
+      "key": "plate-nayanjor-ruin-day--c1",
+      "file": "plate-nayanjor-ruin-day--c1.png",
+      "sha256": "6a2cc0fc5664691f41d61d8e1d7ebd27d72c4c22a5cadfed8238af8ac80d75bb",
+      "ref_paste": {
+        "verdict": "pass",
+        "source_corr": 0.9891,
+        "ref_corr": null,
+        "ref": null
+      },
+      "masked": true,
+      "mask_outside": {
+        "verdict": "pass",
+        "max_diff": 0,
+        "pixels": 0,
+        "share": 0.0,
+        "bbox": null,
+        "by_side": null,
+        "tolerance": 0,
+        "mask": {
+          "boxes": [
+            [
+              712,
+              830,
+              790,
+              1030
+            ],
+            [
+              900,
+              815,
+              1005,
+              1110
+            ]
+          ],
+          "grow": 16,
+          "feather": 12,
+          "size": [
+            1328,
+            1328
+          ],
+          "helpers_sha256": "789b99a9a45952d85dca0a7db2bfab5128482e60c97e0022eceec91a296eb101",
+          "allowed_px": 90815,
+          "sha256": "3006290bc122432e64632557fe0f5fe31a9eff47cfa95ae61c34dd30fe4ad7fc"
+        }
+      },
+      "source_sha256": "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6",
+      "black_bands": {
+        "verdict": "pass",
+        "sides": {}
+      }
+    }
+  ]
+}

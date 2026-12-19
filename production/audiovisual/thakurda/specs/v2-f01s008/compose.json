@@ -1,0 +1,506 @@
+{
+  "schema": "eav.refpipe-compose/1",
+  "pass1": {
+    "target": "film-01",
+    "min_vram_gib": 70,
+    "items": [
+      {
+        "key": "f01s008-1",
+        "source": {
+          "ref": "plate-kailas-room-day"
+        },
+        "refs": [
+          {
+            "ref": "anchor-kailas-everyday"
+          }
+        ],
+        "instruction": "Compose the shot in this location plate (picture 1): Kailas babu seated on the white-sheeted chouki, a gentle proud smile, chin raised, eyebrows high as he speaks grandly, in plain bright daylight. Framing: close-up. Picture 2 is kailas's reference sheet; keep each face, hair and costume exactly as on the sheet. Hands rest or stay out of frame; every visible hand has five fingers. Each character matches the anchor's face, age, hair and marks; each hand has five fingers and joins its arm at the wrist; skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every arm and leg joins its own body, two arms per person; every surface is plain and unlettered; no faces or figures on coins, windows or fabric; every outline is continuous and sharp; costume, props, buildings and lights only as the canon and the subject state.",
+        "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object",
+        "seed": 1332191082,
+        "candidates": 2
+      },
+      {
+        "key": "f01s008-2",
+        "source": {
+          "ref": "plate-kailas-room-day"
+        },
+        "refs": [],
+        "instruction": "Reframe this empty location plate as the shot: medium shot. a large faded painted portrait of a plump moustached zamindar in a plain wooden frame, hung high on the plain wall beside the window, in plain bright daylight. Keep the place, its light and time of day exactly as in the plate; add no people, animals or lettering. Skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every surface is plain and unlettered; no faces or figures on coins, windows or fabric; every outline is continuous and sharp; costume, props, buildings and lights only as the canon and the subject state; each object as the subject names it, whole and in its usual form.",
+        "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, blood, red stain, wound, extra person, extra animal, duplicate figure, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object",
+        "seed": 159957193,
+        "candidates": 2
+      },
+      {
+        "key": "f01s008-3",
+        "source": {
+          "ref": "plate-kailas-room-day"
+        },
+        "refs": [
+          {
+            "ref": "anchor-neighbours-default"
+          }
+        ],
+        "instruction": "Compose the shot in this location plate (picture 1): the young neighbour with short black hair, a thick black moustache and a brown cloth tied round his waist and the elder neighbour with the grey-white moustache and cream chadar, seated on a woven mat in white cotton shirts, chuckling warmly with twinkling eyes, faces turned toward the chouki, in plain bright daylight. Framing: medium shot. Picture 2 is neighbours's reference sheet; keep each face, hair and costume exactly as on the sheet. Hands rest or stay out of frame; every visible hand has five fingers. Each character matches the anchor's face, age, hair and marks; each hand has five fingers and joins its arm at the wrist; skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every arm and leg joins its own body, two arms per person; every surface is plain and unlettered.",
+        "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object",
+        "seed": 2051176055,
+        "candidates": 2
+      },
+      {
+        "key": "f01s008-4",
+        "source": {
+          "ref": "plate-kailas-room-day"
+        },
+        "refs": [
+          {
+            "ref": "anchor-kailas-everyday"
+          },
+          {
+            "ref": "anchor-neighbours-default"
+          }
+        ],
+        "instruction": "Compose the shot in this location plate (picture 1): the grey-haired neighbour with the curled black moustache and beige chadar, grinning warmly, mouth open mid-greeting, over his shoulder Kailas babu, who smiles down kindly from his chouki, in plain bright daylight. Framing: medium shot. Pictures 2 and 3 are the reference sheets of kailas and neighbours, in that order; keep each face, hair and costume exactly as on the sheet. Hands rest or stay out of frame; every visible hand has five fingers. Each character matches the anchor's face, age, hair and marks; each hand has five fingers and joins its arm at the wrist; skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every arm and leg joins its own body, two arms per person; every surface is plain and unlettered; no faces or figures on coins, windows or fabric.",
+        "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object",
+        "seed": 1788442679,
+        "candidates": 2
+      },
+      {
+        "key": "f01s008-5",
+        "source": {
+          "ref": "plate-kailas-room-day"
+        },
+        "refs": [
+          {
+            "ref": "anchor-kailas-everyday"
+          },
+          {
+            "ref": "anchor-neighbours-default"
+          }
+        ],
+        "instruction": "Compose the shot in this location plate (picture 1): seen from the doorway, five white-clad men seen only from behind, three seated on the woven mat and two standing along the side wall, all facing the white-sheeted chouki where a small bald figure with a white moustache sits, in plain bright daylight. Framing: wide. Pictures 2 and 3 are the reference sheets of kailas and neighbours, in that order; keep each face, hair and costume exactly as on the sheet. Hands rest or stay out of frame; every visible hand has five fingers. Each character matches the anchor's face, age, hair and marks; each hand has five fingers and joins its arm at the wrist; skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every arm and leg joins its own body, two arms per person; every surface is plain and unlettered; every outline is continuous and sharp.",
+        "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, crown, king's crown, tiara, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object",
+        "seed": 1498950260,
+        "candidates": 2
+      },
+      {
+        "key": "f01s008-6",
+        "source": {
+          "ref": "plate-kailas-room-day"
+        },
+        "refs": [],
+        "instruction": "Reframe this empty location plate as the shot: close-up. a small round brass tobacco box standing open on the red-oxide floor beside a woven mat, holding a little dry brown tobacco, in plain bright daylight. Keep the place, its light and time of day exactly as in the plate; add no people, animals or lettering. Skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every surface is plain and unlettered; no faces or figures on coins, windows or fabric; every outline is continuous and sharp; costume, props, buildings and lights only as the canon and the subject state; each object as the subject names it, whole and in its usual form.",
+        "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, blood, red stain, wound, extra person, extra animal, duplicate figure, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object",
+        "seed": 427187291,
+        "candidates": 2
+      },
+      {
+        "key": "f01s008-7",
+        "source": {
+          "ref": "plate-kailas-room-day"
+        },
+        "refs": [
+          {
+            "ref": "anchor-kailas-everyday"
+          },
+          {
+            "ref": "anchor-neighbours-default"
+          }
+        ],
+        "instruction": "Compose the shot in this location plate (picture 1): the elder neighbour with the grey-white moustache and cream chadar standing at left in profile, a thick plain brown-paper-wrapped bundle of tobacco tucked under his arm, Kailas babu seated at right on the white-sheeted chouki facing him, a clear gap between them, both smiling, in plain bright daylight. Framing: medium shot. Pictures 2 and 3 are the reference sheets of kailas and neighbours, in that order; keep each face, hair and costume exactly as on the sheet. Hands rest or stay out of frame; every visible hand has five fingers. Each character matches the anchor's face, age, hair and marks; each hand has five fingers and joins its arm at the wrist; skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every arm and leg joins its own body, two arms per person.",
+        "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object",
+        "seed": 184563751,
+        "candidates": 2
+      },
+      {
+        "key": "f01s008-8",
+        "source": {
+          "ref": "plate-kailas-room-day"
+        },
+        "refs": [
+          {
+            "ref": "anchor-kailas-everyday"
+          }
+        ],
+        "instruction": "Compose the shot in this location plate (picture 1): Kailas babu seated on the white-sheeted chouki, drawing himself up, eyebrows lifted, breaking into a pleased smile, in plain bright daylight. Framing: medium shot. Picture 2 is kailas's reference sheet; keep each face, hair and costume exactly as on the sheet. Hands rest or stay out of frame; every visible hand has five fingers. Each character matches the anchor's face, age, hair and marks; each hand has five fingers and joins its arm at the wrist; skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every arm and leg joins its own body, two arms per person; every surface is plain and unlettered; no faces or figures on coins, windows or fabric; every outline is continuous and sharp; costume, props, buildings and lights only as the canon and the subject state.",
+        "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object",
+        "seed": 703574076,
+        "candidates": 2
+      },
+      {
+        "key": "f01s008-9",
+        "source": {
+          "ref": "plate-kailas-room-day"
+        },
+        "refs": [
+          {
+            "ref": "anchor-neighbours-default"
+          }
+        ],
+        "instruction": "Compose the shot in this location plate (picture 1): the elder neighbour with the grey-white moustache and cream chadar in close-up, speaking encouragingly, a warm coaxing smile, in plain bright daylight. Framing: close-up. Picture 2 is neighbours's reference sheet; keep each face, hair and costume exactly as on the sheet. Hands rest or stay out of frame; every visible hand has five fingers. Each character matches the anchor's face, age, hair and marks; each hand has five fingers and joins its arm at the wrist; skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every arm and leg joins its own body, two arms per person; every surface is plain and unlettered; no faces or figures on coins, windows or fabric; every outline is continuous and sharp; costume, props, buildings and lights only as the canon and the subject state.",
+        "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, different face, changed age, changed features, fused fingers, missing hand, blood, red stain, wound, extra person, extra animal, duplicate figure, extra arm, missing limb, detached limb, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object",
+        "seed": 1528862316,
+        "candidates": 2
+      },
+      {
+        "key": "f01s008-10",
+        "source": {
+          "ref": "plate-kailas-room-day"
+        },
+        "refs": [],
+        "instruction": "Reframe this empty location plate as the shot: medium shot. a brass hookah on its stand, a small open clay tobacco bowl sitting on its top, its coiled pipe laid ready on the floor, the barred window showing bright white daylight, in plain bright daylight. Keep the place, its light and time of day exactly as in the plate; add no people, animals or lettering. Skin, cloth and floors are clean and unmarked; only the named characters and the stated animals appear; every surface is plain and unlettered; no faces or figures on coins, windows or fabric; every outline is continuous and sharp; costume, props, buildings and lights only as the canon and the subject state; each object as the subject names it, whole and in its usual form.",
+        "negative": "extra fingers, fused hands, extra limbs, extra people, text, lettering, watermark, blood, red stain, wound, extra person, extra animal, duplicate figure, letters, writing, signage, faces on coins, faces in windows, figures in fabric, torn edges, smeared outline, warped background, anachronism, modern object, added ornament, extra object, malformed object",
+        "seed": 186014326,
+        "candidates": 2
+      }
+    ]
+  },
+  "pass2": [],
+  "guards": {
+    "pass1": {
+      "f01s008-1": {
+        "kinds": [
+          "identity",
+          "hands",
+          "fingers",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "costume",
+          "lettering",
+          "floating_part",
+          "legs",
+          "ghosting",
+          "face_in_object",
+          "gesture",
+          "edge_tear",
+          "hair_edge",
+          "off_canon",
+          "prop_object"
+        ],
+        "applied": [
+          "identity",
+          "hands",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "lettering",
+          "face_in_object",
+          "edge_tear",
+          "off_canon"
+        ],
+        "dropped": [
+          "prop_object"
+        ],
+        "negative_dropped": [],
+        "chars": 873,
+        "limit": 900
+      },
+      "f01s008-2": {
+        "kinds": [
+          "blood_violence",
+          "extra_figure",
+          "lettering",
+          "floating_part",
+          "ghosting",
+          "face_in_object",
+          "edge_tear",
+          "off_canon",
+          "prop_object"
+        ],
+        "applied": [
+          "blood_violence",
+          "extra_figure",
+          "lettering",
+          "face_in_object",
+          "edge_tear",
+          "off_canon",
+          "prop_object"
+        ],
+        "dropped": [],
+        "negative_dropped": [],
+        "chars": 698,
+        "limit": 900
+      },
+      "f01s008-3": {
+        "kinds": [
+          "identity",
+          "hands",
+          "fingers",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "costume",
+          "lettering",
+          "floating_part",
+          "legs",
+          "ghosting",
+          "face_in_object",
+          "gesture",
+          "edge_tear",
+          "hair_edge",
+          "off_canon",
+          "prop_object"
+        ],
+        "applied": [
+          "identity",
+          "hands",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "lettering"
+        ],
+        "dropped": [
+          "face_in_object",
+          "edge_tear",
+          "off_canon",
+          "prop_object"
+        ],
+        "negative_dropped": [],
+        "chars": 889,
+        "limit": 900
+      },
+      "f01s008-4": {
+        "kinds": [
+          "identity",
+          "hands",
+          "fingers",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "costume",
+          "lettering",
+          "floating_part",
+          "legs",
+          "ghosting",
+          "face_in_object",
+          "gesture",
+          "edge_tear",
+          "hair_edge",
+          "off_canon",
+          "prop_object"
+        ],
+        "applied": [
+          "identity",
+          "hands",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "lettering",
+          "face_in_object"
+        ],
+        "dropped": [
+          "edge_tear",
+          "off_canon",
+          "prop_object"
+        ],
+        "negative_dropped": [],
+        "chars": 873,
+        "limit": 900
+      },
+      "f01s008-5": {
+        "kinds": [
+          "identity",
+          "hands",
+          "fingers",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "costume",
+          "lettering",
+          "floating_part",
+          "legs",
+          "ghosting",
+          "face_in_object",
+          "gesture",
+          "edge_tear",
+          "hair_edge",
+          "off_canon",
+          "prop_object"
+        ],
+        "applied": [
+          "identity",
+          "hands",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "lettering",
+          "edge_tear"
+        ],
+        "dropped": [
+          "face_in_object",
+          "off_canon",
+          "prop_object"
+        ],
+        "negative_dropped": [],
+        "chars": 892,
+        "limit": 900
+      },
+      "f01s008-6": {
+        "kinds": [
+          "blood_violence",
+          "extra_figure",
+          "lettering",
+          "floating_part",
+          "ghosting",
+          "face_in_object",
+          "edge_tear",
+          "off_canon",
+          "prop_object"
+        ],
+        "applied": [
+          "blood_violence",
+          "extra_figure",
+          "lettering",
+          "face_in_object",
+          "edge_tear",
+          "off_canon",
+          "prop_object"
+        ],
+        "dropped": [],
+        "negative_dropped": [],
+        "chars": 686,
+        "limit": 900
+      },
+      "f01s008-7": {
+        "kinds": [
+          "identity",
+          "hands",
+          "fingers",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "costume",
+          "lettering",
+          "floating_part",
+          "legs",
+          "ghosting",
+          "face_in_object",
+          "gesture",
+          "edge_tear",
+          "hair_edge",
+          "off_canon",
+          "prop_object"
+        ],
+        "applied": [
+          "identity",
+          "hands",
+          "blood_violence",
+          "extra_figure",
+          "limbs"
+        ],
+        "dropped": [
+          "lettering",
+          "face_in_object",
+          "edge_tear",
+          "off_canon",
+          "prop_object"
+        ],
+        "negative_dropped": [],
+        "chars": 874,
+        "limit": 900
+      },
+      "f01s008-8": {
+        "kinds": [
+          "identity",
+          "hands",
+          "fingers",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "costume",
+          "lettering",
+          "floating_part",
+          "legs",
+          "ghosting",
+          "face_in_object",
+          "gesture",
+          "edge_tear",
+          "hair_edge",
+          "off_canon",
+          "prop_object"
+        ],
+        "applied": [
+          "identity",
+          "hands",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "lettering",
+          "face_in_object",
+          "edge_tear",
+          "off_canon"
+        ],
+        "dropped": [
+          "prop_object"
+        ],
+        "negative_dropped": [],
+        "chars": 873,
+        "limit": 900
+      },
+      "f01s008-9": {
+        "kinds": [
+          "identity",
+          "hands",
+          "fingers",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "costume",
+          "lettering",
+          "floating_part",
+          "legs",
+          "ghosting",
+          "face_in_object",
+          "gesture",
+          "edge_tear",
+          "hair_edge",
+          "off_canon",
+          "prop_object"
+        ],
+        "applied": [
+          "identity",
+          "hands",
+          "blood_violence",
+          "extra_figure",
+          "limbs",
+          "lettering",
+          "face_in_object",
+          "edge_tear",
+          "off_canon"
+        ],
+        "dropped": [
+          "prop_object"
+        ],
+        "negative_dropped": [],
+        "chars": 884,
+        "limit": 900
+      },
+      "f01s008-10": {
+        "kinds": [
+          "blood_violence",
+          "extra_figure",
+          "lettering",
+          "floating_part",
+          "ghosting",
+          "face_in_object",
+          "edge_tear",
+          "off_canon",
+          "prop_object"
+        ],
+        "applied": [
+          "blood_violence",
+          "extra_figure",
+          "lettering",
+          "face_in_object",
+          "edge_tear",
+          "off_canon",
+          "prop_object"
+        ],
+        "dropped": [],
+        "negative_dropped": [],
+        "chars": 734,
+        "limit": 900
+      }
+    },
+    "pass2": {}
+  }
+}

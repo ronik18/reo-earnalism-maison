@@ -1,0 +1,2 @@
+{"frame": 1, "t_s": 0.0, "seconds": 996.46, "w": 2560, "h": 1440, "samples": 48, "engine": "CYCLES-CPU", "layers": ["surface", "clouds", "cloud_shadows", "lighting"], "surface_seconds": 996.46, "atmosphere_seconds": 744.32, "pipeline": "surface EXR + analytic atmosphere + AgX"}
+{"frame": 119, "t_s": 4.9167, "seconds": 696.28, "w": 2560, "h": 1440, "samples": 48, "engine": "CYCLES-CPU", "layers": ["surface", "clouds", "cloud_shadows", "lighting"], "surface_seconds": 696.28, "atmosphere_seconds": 382.57, "pipeline": "surface EXR + analytic atmosphere + AgX"}

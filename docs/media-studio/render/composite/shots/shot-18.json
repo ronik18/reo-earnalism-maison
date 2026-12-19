@@ -1,0 +1,265 @@
+{
+ "shot": 18,
+ "template": "T1 Plate + T5 Cross-section",
+ "case_tag": "Case 2: a slow fade",
+ "ref": "-",
+ "plan_row": "Cross-section in an inset disc in the right margin of the plate, 'slow spin-down (schematic, not to scale)': rock layer labelled 'rock can flow', sea layer on top, a spin dial falling slowly; text 'slowly enough for the rock to keep pace'; both bulges shrink together. The plate has no cloud layer; the dark half is lightened (credit says so). | 0.0 [t] cross-section appears with caption 'schematic, not to scale'; 1.2 [mantle] rock layer labelled 'rock can flow'; 3.6 [spin] spin dial starts to fall; 4.8 [bulge] both bulges drawn; 6.0 [eased] bulges shrink a little; 7.2 [if] text 'slow spin-down'; 8.8 [slowly] dial falls slowly; 11.2 [keep] text 'slowly enough for the rock to keep pace'; 12.8 [round] both bulges shrink together; 14.8 [sea] label 'rock and sea round out together' | Both bulges shrink in step as the dial falls; the plate drifts slowly from right to left. | PL-5 (cloud layer off)",
+ "plan_text": [
+  "schematic, not to scale",
+  "rock can flow",
+  "slow spin-down",
+  "slowly enough for the rock to keep pace",
+  "rock and sea round out together",
+  "rendered from satellite data, not a live view or a photograph",
+  "night side lightened"
+ ],
+ "strings": {
+  "scale": "schematic, not to scale",
+  "rock": "rock can flow",
+  "pace": "slowly enough for the rock to keep pace",
+  "credit": "rendered from satellite data, not a live view or a photograph",
+  "lightened": "night side lightened"
+ },
+ "duration": 15.2,
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "section",
+   "text": "schematic, not to scale"
+  },
+  {
+   "t": 1.2,
+   "anchor": "mantle",
+   "action": "rock",
+   "text": "rock can flow"
+  },
+  {
+   "t": 3.6,
+   "anchor": "spin",
+   "action": "dial"
+  },
+  {
+   "t": 4.8,
+   "anchor": "bulge",
+   "action": "bulge"
+  },
+  {
+   "t": 6.0,
+   "anchor": "eased",
+   "action": "shrink"
+  },
+  {
+   "t": 7.2,
+   "anchor": "if",
+   "action": "slow"
+  },
+  {
+   "t": 8.8,
+   "anchor": "slowly",
+   "action": "fall"
+  },
+  {
+   "t": 8.8,
+   "anchor": "slowly",
+   "action": "pace",
+   "text": "slowly enough for the rock to keep pace"
+  },
+  {
+   "t": 12.8,
+   "anchor": "round",
+   "action": "round"
+  },
+  {
+   "t": 14.8,
+   "anchor": "sea",
+   "action": "together"
+  }
+ ],
+ "plates": [
+  {
+   "id": "PL-5",
+   "source": "plates6/pl-05_0001.png",
+   "sha256": "25e59fad12a6c9b4192b23a1da2f1fdcba2bc6f0ba6c8c07d0e5aab02e5fc502",
+   "shot_file": "pl-05.json",
+   "from": null,
+   "move": {
+    "ease": "none",
+    "keys": [
+     {
+      "t": 0.0,
+      "zoom": 1.0,
+      "centre": [
+       0.585,
+       0.5
+      ]
+     },
+     {
+      "t": "end",
+      "zoom": 1.0,
+      "centre": [
+       0.64,
+       0.5
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "elements": [
+  {
+   "type": "cutaway",
+   "id": "inset",
+   "at": {
+    "frame": [
+     0.8125,
+     0.36
+    ]
+   },
+   "width": 440,
+   "cue": "section",
+   "kit": {
+    "captions": false,
+    "dial": false
+   },
+   "spin": {
+    "from": "dial",
+    "to": "together",
+    "start": 1.0,
+    "end": 0.18,
+    "f0": 0.28
+   }
+  },
+  {
+   "type": "dial",
+   "id": "dial",
+   "with": "inset",
+   "at": {
+    "frame": [
+     0.8125,
+     0.1
+    ]
+   },
+   "r": 0.045,
+   "cue": "section",
+   "spin_of": "inset"
+  },
+  {
+   "type": "text",
+   "key": "pace",
+   "role": "note",
+   "at": {
+    "frame": [
+     0.1771,
+     0.45
+    ]
+   },
+   "align": "left",
+   "lines": [
+    "slowly enough",
+    "for the rock",
+    "to keep pace"
+   ],
+   "leading": 1.3,
+   "colour": "INK",
+   "cue": "pace"
+  },
+  {
+   "type": "disclosure",
+   "id": "disclosure",
+   "role": "floor",
+   "colour": "INK2",
+   "align": "centre",
+   "at": {
+    "frame": [
+     0.8125,
+     0.745
+    ]
+   },
+   "leading": 1.3,
+   "lines": [
+    {
+     "key": "credit",
+     "shown": "rendered from satellite data,"
+    },
+    {
+     "key": "credit",
+     "shown": "not a live view or a photograph"
+    },
+    {
+     "key": "lightened",
+     "shown": "night side lightened"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "key": "rock",
+   "role": "note",
+   "at": {
+    "frame": [
+     0.8125,
+     0.5954
+    ]
+   },
+   "align": "centre",
+   "colour": "INK",
+   "cue": "rock",
+   "out": "pace",
+   "out_offset": -0.35,
+   "with": "inset",
+   "inset_label": true
+  },
+  {
+   "type": "leader",
+   "id": "rock_leader",
+   "from": {
+    "frame": [
+     0.7874,
+     0.4058
+    ]
+   },
+   "to": {
+    "frame": [
+     0.7874,
+     0.5454
+    ]
+   },
+   "colour": "INK",
+   "width": 3,
+   "cue": "rock",
+   "out": "pace",
+   "out_offset": -0.35,
+   "label": "rock",
+   "with": "inset",
+   "inset": "inset"
+  },
+  {
+   "type": "text",
+   "key": "scale",
+   "role": "credit",
+   "at": {
+    "frame": [
+     0.8125,
+     0.664
+    ]
+   },
+   "align": "centre",
+   "colour": "INK2",
+   "cue": "section",
+   "with": "inset"
+  }
+ ],
+ "notes": "Shot 18 (fix pass 4, maker's state, NOT ACCEPTED): PL-5 plates6 crop unchanged (centre 0.585 to 0.64). The cut-away inset is the vector lane's `section_inset` (captions, dial and label off), width 440 at (0.8125, 0.36). One schedule drives the dial and the shape: spin s falls at one steady rate from the cue 'dial' to the cue 'together' (1.0 to 0.18), the drawn flattening is 0.28*s^2 on every frame (passed through `schedule=`), the dial shows the same s; the ball is present from frame 0 and its caption and dial fade in with it. The composite lane sets 'rock can flow' (note role, 44 px cap, 8.9 px at 390 px wide; the kit's own label is 7.6 px and is refused) with a leader from a point in the rock down to it, and 'schematic, not to scale' 40 px or more under it; both leave/stay as before: the label and its leader leave 0.35 s before the statement. The statement 'slowly enough / for the rock / to keep pace' (three lines on the night side) is on the spoken word 'slowly' by the paper edit of amendment 6 revision 4 (plan row cue [keep] re-anchored); with the label gone, 'schematic' and the unit it is five rows on every frame. The right column (dial, ball, label, caption, unit) is centred on x 0.8125. The last cue 'sea' keeps its action and has no text. Real gaps to the visible atmosphere edge, frames 36 to 287: ball, outline and leader column 48 px or more; 'rock can flow' 72 px; 'schematic' 42 px; unit 74 px.",
+ "questions": [
+  "PL-5 (plates6) has no recorded fitness verdict.",
+  "18-L6: the 'bulge' cue should tint the equatorial bulge of both layers (the vector lane's cutaway.py), not the whole ball."
+ ],
+ "status": "REBUILT with the final inset, NOT ACCEPTED",
+ "hold_reasons": [
+  "remaining reason 1 of the original HOLD: the independent review of 17 December 2026 judged the first proof NOT FIT; this is a redesign (cut-away inset, plates6 plate, one disclosure unit, one statement at a time) and no independent re-review of it exists yet, so it is the maker's state only"
+ ],
+ "waits_for": [
+  "independent re-review of the rebuilt shot 18"
+ ]
+}

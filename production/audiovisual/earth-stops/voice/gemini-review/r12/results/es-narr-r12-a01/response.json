@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6305,
+ "body_sha256": "1618c699c10ee4ee5d716f08f6e6ca3a424aee6bf3fc53fa71f38c5d03b5299e",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r12-a01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration follows the script exactly with no missing, added, or substituted words.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, numbers, and technical terms are pronounced clearly and accurately.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is clean and natural, free of synthetic glitches or artefacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration pace is well measured and appropriate for documentary content.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries without unnatural gaps.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging and fits the explanatory tone of the script.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean with no audible noise, hiss, distortion, or room echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete from the opening to the closing word.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 370,
+  "promptTokenCount": 2558,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1242
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1316
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 753,
+  "totalTokenCount": 3681
+ }
+}

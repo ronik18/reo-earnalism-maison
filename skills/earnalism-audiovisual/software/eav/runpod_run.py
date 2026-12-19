@@ -254,7 +254,19 @@ class Api:
         return (self._call("GET", "/v2/catalog/gpus") or {}).get("gpus") or []
 
     def pods(self) -> list:
-        return (self._call("GET", "/v2/pods") or {}).get("pods") or []
+        """Every pod of the account. Only {"pods": [...], "pagination": {"hasNextPage": false}} is a list of pods (the
+        shape read from the live API on 16 Dec 2026). Anything else is an error, never an empty list: an empty list
+        means "no pod exists" to the duplicate check, to the clean-up after an unknown create and to the sweep. A
+        second page is refused rather than guessed at (the paging parameter has not been verified)."""
+        ans = self._call("GET", "/v2/pods")
+        page = ans.get("pods") if isinstance(ans, dict) else None
+        if not isinstance(page, list) or not all(isinstance(x, dict) for x in page):
+            raise RunPodError("RunPod GET /v2/pods: the answer is not a list of pods; nothing is assumed about them")
+        paging = ans.get("pagination")
+        if not isinstance(paging, dict) or paging.get("hasNextPage") is not False:
+            raise RunPodError("RunPod GET /v2/pods: the answer does not say it is the whole list (more than one "
+                              "page, or no paging field); nothing is assumed about the pods not shown")
+        return page
 
     def pod(self, pod_id):
         try:

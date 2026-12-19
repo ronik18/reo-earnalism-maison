@@ -1,0 +1,49 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "P",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is a banded planet with a ring system."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "The camera glides smoothly sideways while the planet and rings keep their shape without morphing."
+    },
+    {
+      "id": "c3",
+      "kind": "factual",
+      "source": "https://en.wikipedia.org/wiki/Rings_of_Saturn",
+      "statement": "The rings form a thin flat disc lying in the planet's equatorial plane, centred on the planet, not tilted off at an angle or tied to a single side."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "The ring system has several distinct bands with gaps, not a solid plate or a single hoop."
+    }
+  ],
+  "duration_s": 6,
+  "id": "D-P-C2",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "Science of Everything",
+  "prompt": "Saturn and its rings in low, oblique light, seen from just above the ring plane. The rings form a thin flat disc around the planet's equator, striped in tan and cream bands, and cast a soft shadow on the cloud tops. The camera glides slowly sideways at a steady speed, long lens, deep black background.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; the ring geometry rests on the Rings of Saturn article.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "comparison",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "The rings give a geometry check on a parallax camera move that no other planetary fixture has."
+}

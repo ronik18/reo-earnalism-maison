@@ -371195,6 +371195,2771 @@
       },
       "path": "jobs/bharat-ch01-sheets-redo-20261215-l5of5/sheets.ipynb",
       "sha256": "5340f0fd015a7d196042597439c44aada179defcb9d1b4fbd83366f0f7df9935"
+    },
+    {
+      "bytes": 1228561,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-fighter-y1947--c1.png",
+      "sha256": "96fef5c4b1c3f138b6e4a3068b6a183e59f8e1cfe733ee4dac80ab115990701d"
+    },
+    {
+      "bytes": 1328195,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-fighter-y1947--c2.png",
+      "sha256": "3f46d3b9d1fb50d005c7f937a7aa3e9b8a920066d562ef89d02a0b8639bb416e"
+    },
+    {
+      "bytes": 1349924,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-fighter-y1947--c3.png",
+      "sha256": "abc85409dee5e0e5ccb3c6cb13db703c72e46ebd1632b826f9e2412aeb4383ef"
+    },
+    {
+      "bytes": 1346057,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-unhelmet--c1.png",
+      "sha256": "519e7faab3a9ba5ae3885ed2d78ba5daa77a55f00ba44d676112438f478c4917"
+    },
+    {
+      "bytes": 1272857,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-unhelmet--c2.png",
+      "sha256": "da4d6506182b6e85a3c66473879864748cf36fd74896d159e926cada00e984aa"
+    },
+    {
+      "bytes": 1227870,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-unhelmet--c3.png",
+      "sha256": "4325bb62be59919c4cef8ba7baf209bbbb628f8febd1bf41987e31bbd6184792"
+    },
+    {
+      "bytes": 1245578,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1948--c1.png",
+      "sha256": "bd73742fbea2ea1aa307ed197dbeb5fd62f4bf15253c063b82d1b268ecfe9726"
+    },
+    {
+      "bytes": 1286390,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1948--c2.png",
+      "sha256": "b27e71263bff453d710da85d9072e367645371f5f68f9747bd66fb1a6622e8ef"
+    },
+    {
+      "bytes": 1218329,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1948--c3.png",
+      "sha256": "480b37b52d7fa69f7978138ee7bb75506f192084c6be922f36b25c77968602fc"
+    },
+    {
+      "bytes": 1240011,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1962--c1.png",
+      "sha256": "7a3c401993cded810bb458333c0262b2e9e56f8ac279bbc22c80b72108d36255"
+    },
+    {
+      "bytes": 1169902,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1962--c2.png",
+      "sha256": "c4fbd2a99804816a5ccf384c8271cb68fe3818a18057235805964ec11e645585"
+    },
+    {
+      "bytes": 1343836,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1962--c3.png",
+      "sha256": "a843c55be8d9724469959c5b100d40262d851bc9514669e97b3584b44be953f2"
+    },
+    {
+      "bytes": 1211192,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-delegate-default--c1.png",
+      "sha256": "eeb21fbd4e208cd872ef1b23522a70e279dd230179415d57b26bf2e3d499ae73"
+    },
+    {
+      "bytes": 1158364,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-delegate-default--c2.png",
+      "sha256": "27d0cf159e9c8c8e82a3410d0896d51b145b4e37a81de013e6219492e5361431"
+    },
+    {
+      "bytes": 1179397,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-delegate-default--c3.png",
+      "sha256": "4cdd71b3cd6448d272faa7c08f20cdda117da679d120e4dde302212ad0bbb28b"
+    },
+    {
+      "bytes": 1284271,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-koreasoldier-padded--c1.png",
+      "sha256": "a1ea51e48caaf53e517e90f657ccb2da7120e411d6dab09f193977f5e62c485d"
+    },
+    {
+      "bytes": 1304009,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-koreasoldier-padded--c2.png",
+      "sha256": "204451e1e6b5e6c0a1276d1219b7f3ae74f6b9432bbe5fc867d9e9875f081cd8"
+    },
+    {
+      "bytes": 1132751,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-koreasoldier-padded--c3.png",
+      "sha256": "f6d5f88b41f7486e9925bbfbdb66e11e0efeac12fcf460f7b0207fc0304732ee"
+    },
+    {
+      "bytes": 1156345,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-member-default--c1.png",
+      "sha256": "5814df165a099225e89d4bb8bb955060720771382928afcecb363e1436dca014"
+    },
+    {
+      "bytes": 1229790,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-member-default--c2.png",
+      "sha256": "6447388be431e892a0eb7136e034e45ef89df8da781f881c4ec6c989bd62cafa"
+    },
+    {
+      "bytes": 1184395,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-member-default--c3.png",
+      "sha256": "207f14ea96af9db2feb1387fd2760a62a23b1f2d9df8ffae3d3370d42d875aad"
+    },
+    {
+      "bytes": 1152781,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-troops-far--c1.png",
+      "sha256": "6c33cbe864dcd85bd1fca2268897ee1b176c69bd2f7800a9715e2c026b2f0903"
+    },
+    {
+      "bytes": 1267752,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-troops-far--c2.png",
+      "sha256": "a1e007acc16685929374249c6f418af7fc5453e4f9f5f964e83e49dd46f086ff"
+    },
+    {
+      "bytes": 1165522,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-troops-far--c3.png",
+      "sha256": "5635c5031fbfd84e6c6777c43ddda3426f0d5858b46008972474d61f2ca3eba2"
+    },
+    {
+      "bytes": 1280523,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-crowd-default--c1.png",
+      "sha256": "93247d3c0fc3b66e4e4ac2c94b4b54dff454c6c005bc96992cde0d5a1613579e"
+    },
+    {
+      "bytes": 1241627,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-crowd-default--c2.png",
+      "sha256": "102fb53f7ae386c6317a0c706ccde97d8bc5a216a1fe31d84fb6c47114f90fcd"
+    },
+    {
+      "bytes": 1166167,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-crowd-default--c3.png",
+      "sha256": "a7956f5830ccf2be267dae63bfdec6405c325d5210a2b3da901a9290ce9350ab"
+    },
+    {
+      "bytes": 1108853,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-guard-ceremonial--c1.png",
+      "sha256": "edd512b7240662b484e2d03299fd869c23a6c135ed8958826772828e0bf4c616"
+    },
+    {
+      "bytes": 1287426,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-guard-ceremonial--c2.png",
+      "sha256": "b568d99534e3581047ca0678a441e4d5a484d578d402cb128594c2ca3e4c8979"
+    },
+    {
+      "bytes": 1248479,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-guard-ceremonial--c3.png",
+      "sha256": "2279e042cc9d34f88e540f11a6124d82cb461238e82a57f459e0a13393a26488"
+    },
+    {
+      "bytes": 1325532,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-refugee-y1947--c1.png",
+      "sha256": "2c968adf486877802a2545da873d5479e03573ab7e9c285e86418f9be6777171"
+    },
+    {
+      "bytes": 1375997,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-refugee-y1947--c2.png",
+      "sha256": "b941eb1650c951695b40cf88e21dac150efa11d7b327a5507885cbf2b277a7d1"
+    },
+    {
+      "bytes": 1453201,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-refugee-y1947--c3.png",
+      "sha256": "1f3013922e47cefbbda17efd1696ba98a0e42b5e0dbe3709d1dbe44d143b339c"
+    },
+    {
+      "bytes": 1179230,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-trader-wool--c1.png",
+      "sha256": "be24f720076faacfc2bf120bfd82f85ddb550fe2fbf43d2ba46b9f69ef07eb25"
+    },
+    {
+      "bytes": 1145355,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-trader-wool--c2.png",
+      "sha256": "a5560024e591b83bdd25352c99bb992bc551e1984e1f174bf88e86780af5b7b9"
+    },
+    {
+      "bytes": 1218046,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-trader-wool--c3.png",
+      "sha256": "98dc73270fdc9e6117cc3f19685a631217dc2e26a6edbe7751bfda82175f9e20"
+    },
+    {
+      "bytes": 1265149,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-bullock-cart--c1.png",
+      "sha256": "b546f2bb9aa239c1ecd8f3669bf15a83a36a6fc4d09848f0e314b7822259d0a3"
+    },
+    {
+      "bytes": 1314278,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-bullock-cart--c2.png",
+      "sha256": "4be9d5efe111bab6753f25f6088f5a14a734ba4e4b8c1408da5ab299cbf56724"
+    },
+    {
+      "bytes": 1330934,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-bullock-cart--c3.png",
+      "sha256": "7a2f431fd1ba46d4b2ec33cd73ba29619598c867f9ba3782e2d9110079b851ef"
+    },
+    {
+      "bytes": 1237166,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-rider-wool--c1.png",
+      "sha256": "ec4c2e9f2ecb2c2e2b5ff1d91ac995997ab5bf6a0a794614a527d0e1f1b300c6"
+    },
+    {
+      "bytes": 1283612,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-rider-wool--c2.png",
+      "sha256": "2427efc8d6d244f48a7c27f049aade84fbb5dd176268206b995e4981ec916053"
+    },
+    {
+      "bytes": 1265149,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-rider-wool--c3.png",
+      "sha256": "669a5782cf1daf02ebf09337bd562f9e2fbe2dbad9fa6b67d0df71229bd184ab"
+    },
+    {
+      "bytes": 1219757,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-storyteller-default--c1.png",
+      "sha256": "a687e51b05507c680e1e4d53e9004f55dd3df805c57f125a7ca47a5e5396868b"
+    },
+    {
+      "bytes": 1232066,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-storyteller-default--c2.png",
+      "sha256": "6aa0b14bf1c364c27b1816a967ae9236c1c3d79812ab125b7c7ed711450a0615"
+    },
+    {
+      "bytes": 1254316,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-storyteller-default--c3.png",
+      "sha256": "e6aec321cb0a58b39a333c7f0b60252fc33ba35936de8b8a4d12dd5b147478b9"
+    },
+    {
+      "bytes": 1224626,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-villager-default--c1.png",
+      "sha256": "a43e25f92d427ac703003b0a6956bb8d0fc139412098809765ba4a15396a9452"
+    },
+    {
+      "bytes": 1237706,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-villager-default--c2.png",
+      "sha256": "1443aeb8fb12b1041676e68b989e17d6dcd97c764162136ff8c7c58bc83e9597"
+    },
+    {
+      "bytes": 1303917,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-villager-default--c3.png",
+      "sha256": "9c139bb81331dee9008ffa89a2e175f97eac5043d974ea03c720a09583a1f186"
+    },
+    {
+      "bytes": 1306115,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2bc6796100ef3d4c20f3da777d2b18d0d39dc14634f88336150ec7726ac8fa60",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 49.3,
+            "anchor-mule-pack--c2": 49.3,
+            "anchor-mule-pack--c3": 49.2,
+            "anchor-pigeon-default--c1": 49.1,
+            "anchor-pigeon-default--c2": 49.1,
+            "anchor-pigeon-default--c3": 49.0,
+            "anchor-yak-pack--c1": 49.3,
+            "anchor-yak-pack--c2": 49.3,
+            "anchor-yak-pack--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-mule-pack--c1.png",
+      "sha256": "cc25c26eb72352eea526d714cfed80544c6956d26c1d03d8881365162bfa5f0b"
+    },
+    {
+      "bytes": 1326502,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2bc6796100ef3d4c20f3da777d2b18d0d39dc14634f88336150ec7726ac8fa60",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 49.3,
+            "anchor-mule-pack--c2": 49.3,
+            "anchor-mule-pack--c3": 49.2,
+            "anchor-pigeon-default--c1": 49.1,
+            "anchor-pigeon-default--c2": 49.1,
+            "anchor-pigeon-default--c3": 49.0,
+            "anchor-yak-pack--c1": 49.3,
+            "anchor-yak-pack--c2": 49.3,
+            "anchor-yak-pack--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-mule-pack--c2.png",
+      "sha256": "53268018001d42ff4084be50b916a4667d2c9285da9ee59114bb96e19b9a947d"
+    },
+    {
+      "bytes": 1226658,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2bc6796100ef3d4c20f3da777d2b18d0d39dc14634f88336150ec7726ac8fa60",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 49.3,
+            "anchor-mule-pack--c2": 49.3,
+            "anchor-mule-pack--c3": 49.2,
+            "anchor-pigeon-default--c1": 49.1,
+            "anchor-pigeon-default--c2": 49.1,
+            "anchor-pigeon-default--c3": 49.0,
+            "anchor-yak-pack--c1": 49.3,
+            "anchor-yak-pack--c2": 49.3,
+            "anchor-yak-pack--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-mule-pack--c3.png",
+      "sha256": "1c0f77b0c632d1dc671d5975d0466ea0318fe272b8e3e64bd46e3a01441f049b"
+    },
+    {
+      "bytes": 1346683,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2bc6796100ef3d4c20f3da777d2b18d0d39dc14634f88336150ec7726ac8fa60",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 49.3,
+            "anchor-mule-pack--c2": 49.3,
+            "anchor-mule-pack--c3": 49.2,
+            "anchor-pigeon-default--c1": 49.1,
+            "anchor-pigeon-default--c2": 49.1,
+            "anchor-pigeon-default--c3": 49.0,
+            "anchor-yak-pack--c1": 49.3,
+            "anchor-yak-pack--c2": 49.3,
+            "anchor-yak-pack--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-pigeon-default--c1.png",
+      "sha256": "e100c8b2c8e248fde91289bfc17722a32beb71a6eaac972bfedd699f118ca6c1"
+    },
+    {
+      "bytes": 1280404,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2bc6796100ef3d4c20f3da777d2b18d0d39dc14634f88336150ec7726ac8fa60",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 49.3,
+            "anchor-mule-pack--c2": 49.3,
+            "anchor-mule-pack--c3": 49.2,
+            "anchor-pigeon-default--c1": 49.1,
+            "anchor-pigeon-default--c2": 49.1,
+            "anchor-pigeon-default--c3": 49.0,
+            "anchor-yak-pack--c1": 49.3,
+            "anchor-yak-pack--c2": 49.3,
+            "anchor-yak-pack--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-pigeon-default--c2.png",
+      "sha256": "abe94d1be6af12bef599fa1284c3a17a4d19e6cdae39051465ba1d2a27f0c560"
+    },
+    {
+      "bytes": 1192137,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2bc6796100ef3d4c20f3da777d2b18d0d39dc14634f88336150ec7726ac8fa60",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 49.3,
+            "anchor-mule-pack--c2": 49.3,
+            "anchor-mule-pack--c3": 49.2,
+            "anchor-pigeon-default--c1": 49.1,
+            "anchor-pigeon-default--c2": 49.1,
+            "anchor-pigeon-default--c3": 49.0,
+            "anchor-yak-pack--c1": 49.3,
+            "anchor-yak-pack--c2": 49.3,
+            "anchor-yak-pack--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-pigeon-default--c3.png",
+      "sha256": "02cbcacd6a062895451730f442d8c538c51e824fa9c5f3c11c77b672fff9c230"
+    },
+    {
+      "bytes": 1269864,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2bc6796100ef3d4c20f3da777d2b18d0d39dc14634f88336150ec7726ac8fa60",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 49.3,
+            "anchor-mule-pack--c2": 49.3,
+            "anchor-mule-pack--c3": 49.2,
+            "anchor-pigeon-default--c1": 49.1,
+            "anchor-pigeon-default--c2": 49.1,
+            "anchor-pigeon-default--c3": 49.0,
+            "anchor-yak-pack--c1": 49.3,
+            "anchor-yak-pack--c2": 49.3,
+            "anchor-yak-pack--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-yak-pack--c1.png",
+      "sha256": "27d6ec0619e4b96b3f457bb9522126fd3b80eea6f1db9d4937908418f4abea57"
+    },
+    {
+      "bytes": 1276044,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2bc6796100ef3d4c20f3da777d2b18d0d39dc14634f88336150ec7726ac8fa60",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 49.3,
+            "anchor-mule-pack--c2": 49.3,
+            "anchor-mule-pack--c3": 49.2,
+            "anchor-pigeon-default--c1": 49.1,
+            "anchor-pigeon-default--c2": 49.1,
+            "anchor-pigeon-default--c3": 49.0,
+            "anchor-yak-pack--c1": 49.3,
+            "anchor-yak-pack--c2": 49.3,
+            "anchor-yak-pack--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-yak-pack--c2.png",
+      "sha256": "ce179a10e927b542315a01ad5208462874cafa7939424b4b4292e5c45242e5d0"
+    },
+    {
+      "bytes": 1295234,
+      "kind": "sheets",
+      "meta": {
+        "input_zip_sha256": "2bc6796100ef3d4c20f3da777d2b18d0d39dc14634f88336150ec7726ac8fa60",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
+        "job_kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 49.3,
+            "anchor-mule-pack--c2": 49.3,
+            "anchor-mule-pack--c3": 49.2,
+            "anchor-pigeon-default--c1": 49.1,
+            "anchor-pigeon-default--c2": 49.1,
+            "anchor-pigeon-default--c3": 49.0,
+            "anchor-yak-pack--c1": 49.3,
+            "anchor-yak-pack--c2": 49.3,
+            "anchor-yak-pack--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-yak-pack--c3.png",
+      "sha256": "374e06213a18e368d29da6fcdbba9fc82699e32cec172180d4958c9c7277447f"
+    },
+    {
+      "bytes": 32611,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/bharat-ch01-sheets-redo2-20261216-l1of4/inputs.zip",
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l1of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/bharat-ch01-sheets-redo2-20261216-l1of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-sheets-redo2-20261216-l1of4/sheets.ipynb",
+      "sha256": "ae35f48c0b6ddc563ebcce34801f66cb73cef55f788e003ccc724668c3dd38df"
+    },
+    {
+      "bytes": 32611,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/bharat-ch01-sheets-redo2-20261216-l2of4/inputs.zip",
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l2of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/bharat-ch01-sheets-redo2-20261216-l2of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-sheets-redo2-20261216-l2of4/sheets.ipynb",
+      "sha256": "9f2c951c6199dbe3497fdfefe010c335baea34347fa7b3edab6b72e02f87db8c"
+    },
+    {
+      "bytes": 32611,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/bharat-ch01-sheets-redo2-20261216-l3of4/inputs.zip",
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l3of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/bharat-ch01-sheets-redo2-20261216-l3of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-sheets-redo2-20261216-l3of4/sheets.ipynb",
+      "sha256": "475d6efeb190fc27a512ca6624faf8081a3626026164ef656d67c11c51c04f82"
+    },
+    {
+      "bytes": 32611,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 10.95375,
+        "inputs_zip": "jobs/bharat-ch01-sheets-redo2-20261216-l4of4/inputs.zip",
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l4of4",
+        "job_kind": "sheets",
+        "manifest": "jobs/bharat-ch01-sheets-redo2-20261216-l4of4/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/bharat-ch01-sheets-redo2-20261216-l4of4/sheets.ipynb",
+      "sha256": "9bcb34217b001b9bda530a8f893b7edf33eae2e56296fff3819569e879fd82fd"
     }
   ],
   "created_at": "2026-12-07T17:20:10.250639+00:00",
@@ -435508,6 +438273,684 @@
         "inputs_sha256": "2bc6796100ef3d4c20f3da777d2b18d0d39dc14634f88336150ec7726ac8fa60",
         "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
         "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo-20261215-l5of5/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:35:47.970579+00:00",
+      "detail": {
+        "actual_units": 2.2,
+        "files": [
+          "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-fighter-y1947--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-fighter-y1947--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-fighter-y1947--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-unhelmet--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-unhelmet--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-unhelmet--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1948--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1948--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1948--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1962--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1962--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l1of5/anchor-soldier-y1962--c3.png"
+        ],
+        "input_zip_sha256": "ae49a1dc050240b63f4a26650f0e3a45c4679314378d5acd3dbc94b716eb3df7",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-fighter-y1947--c1": 49.5,
+            "anchor-fighter-y1947--c2": 49.5,
+            "anchor-fighter-y1947--c3": 49.5,
+            "anchor-soldier-unhelmet--c1": 49.4,
+            "anchor-soldier-unhelmet--c2": 49.3,
+            "anchor-soldier-unhelmet--c3": 49.3,
+            "anchor-soldier-y1948--c1": 49.3,
+            "anchor-soldier-y1948--c2": 49.3,
+            "anchor-soldier-y1948--c3": 49.2,
+            "anchor-soldier-y1962--c1": 49.2,
+            "anchor-soldier-y1962--c2": 49.2,
+            "anchor-soldier-y1962--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T02:35:48.861133+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo-20261215-l1of5",
+        "members": [
+          "anchor-fighter-y1947--c1.png",
+          "anchor-fighter-y1947--c2.png",
+          "anchor-fighter-y1947--c3.png",
+          "anchor-soldier-unhelmet--c1.png",
+          "anchor-soldier-unhelmet--c2.png",
+          "anchor-soldier-unhelmet--c3.png",
+          "anchor-soldier-y1948--c1.png",
+          "anchor-soldier-y1948--c2.png",
+          "anchor-soldier-y1948--c3.png",
+          "anchor-soldier-y1962--c1.png",
+          "anchor-soldier-y1962--c2.png",
+          "anchor-soldier-y1962--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo-20261215-l1of5/outputs.tar",
+        "outputs_tar_sha256": "8f2e7d5bc183dd26c03ed436c274b06e27460f3e730c37f7e5047d9b4d60356e"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:35:55.886109+00:00",
+      "detail": {
+        "actual_units": 2.19,
+        "files": [
+          "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-delegate-default--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-delegate-default--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-delegate-default--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-koreasoldier-padded--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-koreasoldier-padded--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-koreasoldier-padded--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-member-default--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-member-default--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-member-default--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-troops-far--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-troops-far--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l2of5/anchor-troops-far--c3.png"
+        ],
+        "input_zip_sha256": "8e4755fa14edb80612931bd949a10769454242e03a545d6549dd4a6ec50bdec1",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-delegate-default--c1": 49.1,
+            "anchor-delegate-default--c2": 49.0,
+            "anchor-delegate-default--c3": 49.0,
+            "anchor-koreasoldier-padded--c1": 49.1,
+            "anchor-koreasoldier-padded--c2": 49.1,
+            "anchor-koreasoldier-padded--c3": 49.1,
+            "anchor-member-default--c1": 49.2,
+            "anchor-member-default--c2": 49.2,
+            "anchor-member-default--c3": 49.2,
+            "anchor-troops-far--c1": 49.2,
+            "anchor-troops-far--c2": 49.3,
+            "anchor-troops-far--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T02:35:56.336437+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo-20261215-l2of5",
+        "members": [
+          "anchor-delegate-default--c1.png",
+          "anchor-delegate-default--c2.png",
+          "anchor-delegate-default--c3.png",
+          "anchor-koreasoldier-padded--c1.png",
+          "anchor-koreasoldier-padded--c2.png",
+          "anchor-koreasoldier-padded--c3.png",
+          "anchor-member-default--c1.png",
+          "anchor-member-default--c2.png",
+          "anchor-member-default--c3.png",
+          "anchor-troops-far--c1.png",
+          "anchor-troops-far--c2.png",
+          "anchor-troops-far--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo-20261215-l2of5/outputs.tar",
+        "outputs_tar_sha256": "f0cb4f2c10e4e8391fede155cbe36502cbb7e39f5a56b46d74fabec832af3658"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:36:03.389655+00:00",
+      "detail": {
+        "actual_units": 2.19,
+        "files": [
+          "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-crowd-default--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-crowd-default--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-crowd-default--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-guard-ceremonial--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-guard-ceremonial--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-guard-ceremonial--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-refugee-y1947--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-refugee-y1947--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-refugee-y1947--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-trader-wool--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-trader-wool--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l3of5/anchor-trader-wool--c3.png"
+        ],
+        "input_zip_sha256": "17c786cb5f52fe8a98710b070c7244bf117378a02360ab81c8bd89b6582e6d44",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-crowd-default--c1": 49.3,
+            "anchor-crowd-default--c2": 49.3,
+            "anchor-crowd-default--c3": 49.3,
+            "anchor-guard-ceremonial--c1": 49.2,
+            "anchor-guard-ceremonial--c2": 49.3,
+            "anchor-guard-ceremonial--c3": 49.3,
+            "anchor-refugee-y1947--c1": 49.3,
+            "anchor-refugee-y1947--c2": 49.3,
+            "anchor-refugee-y1947--c3": 49.4,
+            "anchor-trader-wool--c1": 49.2,
+            "anchor-trader-wool--c2": 49.2,
+            "anchor-trader-wool--c3": 49.2
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T02:36:03.856372+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo-20261215-l3of5",
+        "members": [
+          "anchor-crowd-default--c1.png",
+          "anchor-crowd-default--c2.png",
+          "anchor-crowd-default--c3.png",
+          "anchor-guard-ceremonial--c1.png",
+          "anchor-guard-ceremonial--c2.png",
+          "anchor-guard-ceremonial--c3.png",
+          "anchor-refugee-y1947--c1.png",
+          "anchor-refugee-y1947--c2.png",
+          "anchor-refugee-y1947--c3.png",
+          "anchor-trader-wool--c1.png",
+          "anchor-trader-wool--c2.png",
+          "anchor-trader-wool--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo-20261215-l3of5/outputs.tar",
+        "outputs_tar_sha256": "133006576a978f3a1fc017363a51086d1971922eb6ca53a4192c9a6308b39e07"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:36:10.769753+00:00",
+      "detail": {
+        "actual_units": 2.2,
+        "files": [
+          "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-bullock-cart--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-bullock-cart--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-bullock-cart--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-rider-wool--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-rider-wool--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-rider-wool--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-storyteller-default--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-storyteller-default--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-storyteller-default--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-villager-default--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-villager-default--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l4of5/anchor-villager-default--c3.png"
+        ],
+        "input_zip_sha256": "1230bea2b303337c32ecfd0bdf66728dd7bfd51f588482c3a28e5992097a4481",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-bullock-cart--c1": 49.4,
+            "anchor-bullock-cart--c2": 49.4,
+            "anchor-bullock-cart--c3": 49.4,
+            "anchor-rider-wool--c1": 49.3,
+            "anchor-rider-wool--c2": 49.4,
+            "anchor-rider-wool--c3": 49.4,
+            "anchor-storyteller-default--c1": 49.4,
+            "anchor-storyteller-default--c2": 49.4,
+            "anchor-storyteller-default--c3": 49.4,
+            "anchor-villager-default--c1": 49.3,
+            "anchor-villager-default--c2": 49.3,
+            "anchor-villager-default--c3": 49.4
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T02:36:11.243750+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo-20261215-l4of5",
+        "members": [
+          "anchor-bullock-cart--c1.png",
+          "anchor-bullock-cart--c2.png",
+          "anchor-bullock-cart--c3.png",
+          "anchor-rider-wool--c1.png",
+          "anchor-rider-wool--c2.png",
+          "anchor-rider-wool--c3.png",
+          "anchor-storyteller-default--c1.png",
+          "anchor-storyteller-default--c2.png",
+          "anchor-storyteller-default--c3.png",
+          "anchor-villager-default--c1.png",
+          "anchor-villager-default--c2.png",
+          "anchor-villager-default--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo-20261215-l4of5/outputs.tar",
+        "outputs_tar_sha256": "996b3f63cd9b73428d776f7f8954a7967346a83ca92dfa9ea8e4e25aab7b6146"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:36:16.874935+00:00",
+      "detail": {
+        "actual_units": 1.65,
+        "files": [
+          "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-mule-pack--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-mule-pack--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-mule-pack--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-pigeon-default--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-pigeon-default--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-pigeon-default--c3.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-yak-pack--c1.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-yak-pack--c2.png",
+          "sheets/bharat-ch01-sheets-redo-20261215-l5of5/anchor-yak-pack--c3.png"
+        ],
+        "input_zip_sha256": "2bc6796100ef3d4c20f3da777d2b18d0d39dc14634f88336150ec7726ac8fa60",
+        "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
+        "kind": "sheets",
+        "model": {
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "licences": {
+            "Qwen/Qwen-Image": "apache-2.0"
+          },
+          "pipeline": "QwenImagePipeline",
+          "precision": "bf16",
+          "repo": "Qwen/Qwen-Image",
+          "revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+          "seconds_per_image": {
+            "anchor-mule-pack--c1": 49.3,
+            "anchor-mule-pack--c2": 49.3,
+            "anchor-mule-pack--c3": 49.2,
+            "anchor-pigeon-default--c1": 49.1,
+            "anchor-pigeon-default--c2": 49.1,
+            "anchor-pigeon-default--c3": 49.0,
+            "anchor-yak-pack--c1": 49.3,
+            "anchor-yak-pack--c2": 49.3,
+            "anchor-yak-pack--c3": 49.3
+          },
+          "steps": 50,
+          "true_cfg_scale": 4.0,
+          "vram_gib": 95.0
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.14.1+cu130",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-16T02:36:17.312116+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo-20261215-l5of5",
+        "members": [
+          "anchor-mule-pack--c1.png",
+          "anchor-mule-pack--c2.png",
+          "anchor-mule-pack--c3.png",
+          "anchor-pigeon-default--c1.png",
+          "anchor-pigeon-default--c2.png",
+          "anchor-pigeon-default--c3.png",
+          "anchor-yak-pack--c1.png",
+          "anchor-yak-pack--c2.png",
+          "anchor-yak-pack--c3.png",
+          "manifest.json"
+        ],
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo-20261215-l5of5/outputs.tar",
+        "outputs_tar_sha256": "d9b41dd052e8345e796c35f1c235e8f906178875ea28e2861ea1eaa4af20bcc5"
+      },
+      "result": "exchange_collected",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:48:00.989779+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "483c9b277f974894da840bbaf68325660deae6bb0c74cb65859919180d1add2b",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-bh-a-20261216",
+        "target": "bharat-ch01-sheets-redo-20261215-l1of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:48:02.493259+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "867001b788202da3103c9f500718d76de2515002094e9dd81c4fbda0c7ed1a67",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-bh-a-20261216",
+        "target": "bharat-ch01-sheets-redo-20261215-l2of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:48:03.961442+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "c9c70224f5d0e26861c88f9631129a7b7f6c6e6e0ddeb8b214d8852d3508121f",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-bh-b-20261216",
+        "target": "bharat-ch01-sheets-redo-20261215-l3of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:48:05.881424+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "fcc21f9704c1e773ec26619e58447ea038ff27f3231f5d76db1214e57f2d66f8",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-bh-b-20261216",
+        "target": "bharat-ch01-sheets-redo-20261215-l4of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:48:07.459145+00:00",
+      "detail": {
+        "items": 9,
+        "json_sha256": "9a27f0697d63b83628274df3399e7f1de0be17848eb773da9b17eaecd83390db",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-bh-b-20261216",
+        "target": "bharat-ch01-sheets-redo-20261215-l5of5"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-16T02:54:42.154585+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l1of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:54:42.795509+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l1of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T02:54:44.924619+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l2of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:54:45.548231+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l2of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T02:54:47.427011+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l3of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:54:48.063732+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l3of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T02:54:50.155784+00:00",
+      "detail": {
+        "forecast_units": 10.95375,
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l4of4",
+        "kind": "sheets",
+        "rate_basis": {
+          "basis": "forecast",
+          "note": "unmeasured; edit rate as forecast (14 Dec 2026)",
+          "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run"
+        }
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:54:50.794054+00:00",
+      "detail": {
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l4of4",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-16T02:56:55.810517+00:00",
+      "detail": {
+        "bytes": 30897,
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l1of4",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l1of4/inputs.zip",
+        "sha256": "df1f3cf9a09750b58a0870b96148e940bcaad2869c8ae13bb90ff99748426252"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:56:57.560751+00:00",
+      "detail": {
+        "bytes": 26970,
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l2of4",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l2of4/inputs.zip",
+        "sha256": "30a20d4a26fb543f5ad93ed8e7f1bb37dba14c714d529eefd5babf2d7e091e60"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:56:59.442378+00:00",
+      "detail": {
+        "bytes": 29127,
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l3of4",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l3of4/inputs.zip",
+        "sha256": "db661af52368aaa161d73c41d659073652ae41909e57c5122f0d37308cbcc28a"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:57:01.240410+00:00",
+      "detail": {
+        "bytes": 24618,
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l4of4",
+        "key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l4of4/inputs.zip",
+        "sha256": "6e38e5b9e40d94b8dff2a7f189868ff8b209a56bb85d3e2c19362603493635c9"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:59:05.923264+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T02:58:24+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l1of4/inputs.zip",
+        "inputs_sha256": "df1f3cf9a09750b58a0870b96148e940bcaad2869c8ae13bb90ff99748426252",
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l1of4",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l1of4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:59:06.942423+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T02:58:27+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l2of4/inputs.zip",
+        "inputs_sha256": "30a20d4a26fb543f5ad93ed8e7f1bb37dba14c714d529eefd5babf2d7e091e60",
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l2of4",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l2of4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:59:07.977182+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T02:58:19+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l3of4/inputs.zip",
+        "inputs_sha256": "db661af52368aaa161d73c41d659073652ae41909e57c5122f0d37308cbcc28a",
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l3of4",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l3of4/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-16T02:59:09.054082+00:00",
+      "detail": {
+        "expires_at": "2026-12-17T02:58:30.856611+00:00",
+        "inputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l4of4/inputs.zip",
+        "inputs_sha256": "6e38e5b9e40d94b8dff2a7f189868ff8b209a56bb85d3e2c19362603493635c9",
+        "job_id": "bharat-ch01-sheets-redo2-20261216-l4of4",
+        "outputs_key": "exports/colab-exchange/bharat-crossroads-ch01/bharat-ch01-sheets-redo2-20261216-l4of4/outputs.tar"
       },
       "result": "exchange_staged",
       "stage": "job"

@@ -1,0 +1,27 @@
+{
+ "schema": "earth-stops.narration-control/1",
+ "id": "p10-mispron",
+ "file": "voice/gemini-review/controls/p10-mispron.mp3",
+ "sha256": "c9a580446161fdeb401c771c32a16f0628cd32b675538481bac3047ce98c23a6",
+ "duration_s": 24.35,
+ "made_from": "passage p10 of voice/passages-v4.json, recorded once more with three words respelled so that the voice says them wrongly: 'satellite' twice and \"Kepler's\" once; the rest of the text is unchanged",
+ "voice": {
+  "provider": "ElevenLabs",
+  "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+  "model": "eleven_v4",
+  "flow": "WIUHhYFCUWvvEyVuucFD",
+  "session": "akZZZu8a2mj4RnLHVWNa",
+  "generation": "nvimfog3vQO9TXOcCKYO",
+  "generations": 1,
+  "credits": 154,
+  "overage": false,
+  "authority": "owner, 17 December 2026: narration credits allowed inside the plan's included credits, spent with care; the account's usage was read before the generation"
+ },
+ "expect": {
+  "w2": "no"
+ },
+ "verified_by": "gemini-3.8-flash and gemini-4-hydrogen each named the same respelled words at the same times (rounds r7 and r8) without being told which words were changed",
+ "limit": "the two local recognisers wrote all three words in their correct spelling, so no deterministic check confirms that the control sounds wrong; its standing as a known-answer control rests on what was asked of the voice and on the two models agreeing. It is the only control for check w2.",
+ "use": "a known-answer control for the pronunciation check; never part of the film",
+ "written_at": "2026-12-17T18:54Z"
+}

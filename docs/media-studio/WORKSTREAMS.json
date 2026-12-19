@@ -1,0 +1,398 @@
+{
+ "schema": "media-studio.workstreams/1",
+ "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
+ "updated_at": "2026-12-19T02:52Z",
+ "integration_owner": "claude",
+ "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
+ "rules": [
+  "One writer per claimed path while a workstream is ACTIVE. The other party reads, reviews and sends findings; it does not edit.",
+  "The integration owner alone writes shared state (docs/media-studio/*.json|.md|.jsonl|.yaml at the top level, AGENTS.md, CLAUDE.md), the canonical skill outside paths claimed below, the mirror .agents/skills/earnalism-audiovisual/, eav/cli.py, .github/workflows/, production/audiovisual/rates.json and every spend ledger.",
+  "Codex delivers on its own branches; a hand-back names the commit, the files, the tests run and their counts. The integration owner reviews, then merges and mirrors; nothing is integrated on a report alone.",
+  "Findings and dispositions go in docs/media-studio/supervision/CODEX_FINDINGS.md (existing mechanism). This file is the only registry; LIVE_STATUS.md stays the only dashboard.",
+  "A GPU or paid job of any workstream goes through the existing workflows (runpod-jobs, modal-jobs, the Colab runner) and is reserved in the existing ledgers by the integration owner before it starts; a writer asks for one in its hand-back with the job spec and the forecast. No second ledger.",
+  "Independent work runs in parallel (owner, 17 Dec 2026, amendments section E; this replaces the two-workers-at-once rule), one writer per file set; Gemini quality reviews are authorised for both parties inside ONE shared budget (owner, 17 Dec 2026: US$8 soft, US$10 hard a month) and are sent only by the integration owner through eav gemini-review and the one ledger, the other party filing hash-bound packets through the exchange (skills/earnalism-audiovisual/references/gemini-review.md); caps, freeze invariants and private media storage are unchanged.",
+  "Media is exchanged by sha256: .media.json manifests in git name the objects; bytes are handed over privately (never a signed link in git, chat, tickets or logs).",
+  "Literary work is accepted on the media itself (watched and listened to where accessible), not on documents."
+ ],
+ "workstreams": [
+  {
+   "id": "WS-A1",
+   "title": "Earth flagship, P0-01 to P0-13",
+   "requirements": [
+    "P0-01..P0-13 (P0_CRITICAL_PATH.md)",
+    "ledger:G1",
+    "ledger:G2",
+    "trace:unseen"
+   ],
+   "writer": "claude",
+   "reviewer": "codex (audit); independent reviewers on other models for picture; a listener for sound",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "claude/wonderful-bardeen-s9k90x",
+   "claimed_paths": [
+    "docs/media-studio/flagship/earth-stops/**",
+    "docs/media-studio/render/**",
+    "production/audiovisual/earth-stops/**"
+   ],
+   "acceptance": "frozen contract production/audiovisual/earth-stops/prove/contract-v2.json (script v7.3; frozen 17 Dec 2026 17:40Z on the owner's words; v1 is historical); independent whole-film review of the actual master (P0-11); rights ledger (P0-12); owner's release decision (P0-13)",
+   "dependencies": [
+    "8192 px NASA cloud file (host resets the connection)",
+    "a hearing of the corrected narration (owner, or an authorised audio model)",
+    "production record for the score",
+    "[2026-12-18T19:37Z, records pass 11] MV-3 frames 379 to 429 and MV-2 from the second host (WS-E); the media store parts feature for shot 54's 420 MB clip (store refused a single upload; in work)"
+   ],
+   "status": "[2026-12-18T19:37Z, records pass 11] Shot board of 19:21:51Z (review-state.json as_of, source-rulings.json): 45 of 65 shots are READY as clips, all by independent review (1, 2, 3, 4, 6, 9, 10, 11, 12, 14, 17, 18, 20, 21, 22, 24, 25, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 41, 44, 47, 48, 51, 52, 53, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65); none is taken by ruling any more; 4 sent back (23, 26, 27, 46); 16 never reviewed (5, 7, 8, 13, 15, 16, 19, 36, 40, 42, 43, 45, 49, 50, 54, 64). A clip verdict is never shot or film acceptance, and no film is accepted. MV-1 done; MV-3 frames 1 to 378 and production frame 430 stored, 379 to 429 rendering on the second host (Codex's claim); MV-2 follows MV-3 on that host. Assembly: two P1 gaps found by Codex corrected at 520bc615 (89 tests); a rehearsal on current inputs is a rehearsal, not a master. Release gate: HOLD on all gates, none FAIL (as the pass brief states; no decisions row records the dry run itself, row 382 records that no rights row was cleared). Details: P0_CRITICAL_PATH.md section 4b. OLDER TEXT (kept as history; superseded where it differs): 2026-12-18T11:01Z: contracts v2, v3 and v4 FROZEN (v4 adds the owner's shot 34 and R04 decisions, section N). Script v7.5; narration machine-verified and heard by validated models, NOT accepted (feeling is a person's call); timing v5 (8:55.58), captions v5. Pictures: 65-shot board in P0_CRITICAL_PATH.md section 4b; diagram roll-out 2 filed as maker's state (14 clips, not reviewed); composite shots 23, 56, 24 await one re-review; shot 34 in build; MV-1 rendering here, MV-3 on the second host (admitted on equivalence, six conditions), MV-2 offered to the second host. Sound: mix 3 in work with a pre-registered method. Release gate on the real records: HOLD, no FAIL. No film accepted.",
+   "next_action": "[2026-12-18T19:44Z, delta] link the WS-F records into the rights rows once, after WS-F's corrected head (CR5-14); 46 of 65 shots ready as clips at 19:41Z; the 15 variant, 16 and 19 are in fix order (decisions row 395). || [2026-12-18T19:37Z, records pass 11] act on hand-backs: independent reviews of package C (8, 15, 16, 19, 49, 50, 54), narrow re-check of the tidy builds of 02 and 03, fix round 4 for 26, 27 and 46 after the package E hand-back, package E (36, 40, 42, 43, 45), the variant of 56 and the rebuild of 23, shot 64's final build after MV-3 frames 379 to 419, shots 05, 07 and 13 after MV-2; then the assembly rehearsal, mix, whole-film review, rights rows and the owner's single review package. The 11:01Z line about contract v3 read and freeze is done (v4 frozen 10:29:19Z). OLDER TEXT (kept as history; superseded where it differs): act on hand-backs; contract v3 read and freeze; re-review of the re-authored limb plates; roll-out of the plate shots; music job once the owner's ownership statement exists; assembly | 2026-12-18T23:00Z: board 58 of 65 accepted as clips, 4 sent back (08, 16, 19, 54), 3 no clip.",
+   "blocker": "[2026-12-18T19:37Z, records pass 11] no film accepted. Open: 20 shots not ready (4 sent back, 7 built and never reviewed, 9 with no clip); MV-3 frames 379 to 429 and the whole of MV-2 (second host); music heard by nobody and no mix; the listen, the viewing and the release decision are the owner's; the release gate is HOLD. The lines about S43 and S64 and about a narration 'unheard' are superseded for the facts: the factual check is 53 of 53 SUPPORTED (S43 by an independent read, S64 by Codex's primary-source receipt and root's arithmetic) and the narration was machine-verified and heard by validated models; its feeling still needs a person. Whether the 8192 px cloud file is still wanted is NOT established here (shot 34 now uses NASA's 2012 composite, owner section N); see the unclear-records list of pass 11. OLDER TEXT (kept as history; superseded where it differs): Earth scene and diagram look have not met their bars; narration unheard; sentence S43 needs an independent SUPPORTED verdict; S64's primary report unopened (the site answers 403); 8192 px cloud file unobtained; moving shots cost about 220 CPU hours as measured",
+   "evidence": [
+    "docs/media-studio/render/evidence/earth-ref-stills-review-round4-20261217.md",
+    "docs/media-studio/render/vector/evidence/review-look-proof-v1-20261217.md",
+    "production/audiovisual/earth-stops/decisions.jsonl",
+    "production/audiovisual/earth-stops/voice/narration-evaluation-v2.md",
+    "production/audiovisual/earth-stops/timing/timing-v2.json"
+   ],
+   "gpu": {
+    "job_id": null,
+    "reservation_authority": "provider ledger, managed-GPU part of the pilot envelope; none reserved now"
+   },
+   "handoff": "none",
+   "integration": "on the work branch"
+  },
+  {
+   "id": "WS-A2",
+   "title": "Shared state, canonical skill and mirror: integration",
+   "requirements": [
+    "owner amendment B items 2 and 4",
+    "S-1..S-13"
+   ],
+   "writer": "claude",
+   "reviewer": "codex (audit)",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "claude/wonderful-bardeen-s9k90x",
+   "claimed_paths": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/media-studio/*",
+    "docs/media-studio/supervision/**",
+    "docs/media-studio/spend/**",
+    "skills/earnalism-audiovisual/** except the paths claimed by WS-C and WS-D while ACTIVE",
+    ".agents/skills/earnalism-audiovisual/**",
+    "production/audiovisual/rates.json",
+    "production/audiovisual/thakurda/prove/traceability-20261216.json",
+    ".github/workflows/**"
+   ],
+   "acceptance": "skill tests pass; mirror byte-identical; state files agree with the branch head",
+   "dependencies": [],
+   "status": "ACTIVE",
+   "next_action": "review and integrate hand-backs as they arrive",
+   "blocker": null,
+   "evidence": [
+    "docs/media-studio/VALIDATION_EVIDENCE.md"
+   ],
+   "gpu": null,
+   "handoff": "none",
+   "integration": "on the work branch"
+  },
+  {
+   "id": "WS-A3",
+   "title": "Permanent compliance and release gate in the skill (PASS, HOLD or FAIL)",
+   "requirements": [
+    "owner amendment A item 4",
+    "P0-12",
+    "U21"
+   ],
+   "writer": "claude",
+   "reviewer": "codex",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "claude/wonderful-bardeen-s9k90x",
+   "claimed_paths": [],
+   "acceptance": "one decision document (schema eav.release-decision/1) per film from recorded evidence only: script originality and fact records, asset provenance and rights manifest, region eligibility against contracts/publication-policy.json, voice, music, sound and picture licences, attribution and synthetic-content disclosure, narration verification; fails closed on a missing or unresolved material item; reuses sourcerights, claims, audiocheck, voicecheck and the publication policy",
+   "dependencies": [
+    "WS-D reads this decision document and never re-decides it"
+   ],
+   "status": "module built and reviewed: eav/releasegate.py, eav release-gate, 21 gate tests and 2 integration tests; Codex findings RG-01 to RG-03 fixed at a9e4ce25 and closed by Codex; no real title has a decision 2026-12-18T05:27Z: the gate module, its test file and release-compliance.md passed to WS-F (Codex) at commit 2f53f78d, which carries the music and AI-origin rights fields (rules version 2). The mirror, eav/cli.py and the Earth title's rights records stay with the integration owner.",
+   "next_action": "earth-stops records: rights/script-clearance.json for script v7.3 (independent reader; the present record is for v7.1), rights/assets.json, rights/disclosure.json; a hearing for voice/narration-verification.json (rewritten for v7.3, hearing HOLD)",
+   "blocker": "[2026-12-18T19:37Z, records pass 11] none now: the old 'waits for a free worker slot (two at once)' is superseded. The gate was merged through PR 143 (3a9a6b2e) and PR 144 (d5b62f81) and its files are WS-F's (Codex) since 2f53f78d. Open on the Earth title: the rights rows stay HOLD until their evidence is complete; the gate dry run is HOLD on all gates, none FAIL. OLDER TEXT (kept as history; superseded where it differs): waits for a free worker slot (two at once)",
+   "evidence": [
+    "skills/earnalism-audiovisual/references/release-compliance.md"
+   ],
+   "gpu": null,
+   "handoff": "interface delivered to WS-D: verify_decision(decision_path, film_path, repo_root=None)",
+   "integration": "[2026-12-18T19:37Z, records pass 11] gate merged to the work branch (PR 143, PR 144), mirror synced; the Earth title's rights rows are filled by the integration owner as evidence arrives (WS-F records on PR 147 are received, review owed) OLDER TEXT (kept as history; superseded where it differs): not started"
+  },
+  {
+   "id": "WS-A4",
+   "title": "Independent acceptance of the literary productions",
+   "requirements": [
+    "owner amendment B item 3"
+   ],
+   "writer": "claude (verdicts only)",
+   "reviewer": "n/a",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "claude/wonderful-bardeen-s9k90x",
+   "claimed_paths": [
+    "docs/media-studio/supervision/acceptance/**"
+   ],
+   "acceptance": "the media watched and heard where accessible: source correctness, character and place continuity, emotional effect, motion, narration, music, timing, technical quality, rights; a frozen contract per title; no verdict from documents alone",
+   "dependencies": [
+    "WS-B1 or WS-B2 hand-back with media by sha256"
+   ],
+   "status": "[2026-12-18T19:37Z, records pass 11] WAITING is no longer complete: Codex's literary hand-back e4b4de7c was re-reviewed (ACCEPT AFTER CHANGES, records only; no media accepted) and an independent assessment of both literary proposals is filed at docs/media-studio/supervision/literary-assessment-20261218.md with root's dispositions in the last section of supervision/CODEX_FINDINGS.md. No media of either film has been delivered for acceptance; a verdict from documents alone is not given. OLDER TEXT (kept as history; superseded where it differs): WAITING",
+   "next_action": "[2026-12-18T19:37Z, records pass 11] root's independent read of Codex's exact Thakurda shot 4 paper edit and six native stills (PR 142 comment 7850397953; the same reviewer is reading them), then a ruling on the subject of the close-reaction insert; none for The Selfish Giant until its stage steps return evidence OLDER TEXT (kept as history; superseded where it differs): none until a hand-back",
+   "blocker": null,
+   "evidence": [],
+   "gpu": null,
+   "handoff": "none",
+   "integration": "n/a"
+  },
+  {
+   "id": "WS-B1",
+   "title": "The Selfish Giant: recovery of the existing AV and premium Version 2",
+   "requirements": [
+    "owner amendment B, B1",
+    "trace:V2 (method)",
+    "ledger:G3"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "codex/literary-v2-20261217",
+   "claimed_paths": [
+    "production/audiovisual/the-selfish-giant/**",
+    "production/audiovisual/selfish-giant-ref/**"
+   ],
+   "acceptance": "contract frozen before production; frozen assets untouched; WS-A4 acceptance on the media",
+   "dependencies": [
+    "private hand-over of the bytes named in the manifests"
+   ],
+   "status": "[2026-12-18T19:37Z, records pass 11] ACTIVE on draft PR 142 (branch head 75b2a226, shared with WS-B2). Root's dispositions (supervision/CODEX_FINDINGS.md, last section; PR 142 comment 7851052598): staged plan accepted as a PLAN, dispatch HOLD; the 14-unit ceiling HOLD because the recomputed need is about 22 to 32 units; boundary candidate 26.50356 s accepted as a technical candidate only, HOLD as a cut; proof draft MODIFY and HOLD (its loudness figures contradict the parent contract); lift-only proof is diagnostic, not a pass; full-film contract HOLD (LC-03 open, LC-02 reopened, references not qualified); reference reuse HOLD. The old '6 Colab units, zero retries' proposal is superseded by that disposition. Nothing is dispatched and no media is accepted. OLDER TEXT (kept as history; superseded where it differs): ACTIVE: draft PR 142 at a0ae406b; 60 of 62 historical still slots observed, 22 holds kept; contract draft unfrozen with zero allocations; LC-03 open for the full film; a bounded proof for one shot (6 Colab units, zero retries) is proposed, not dispatched",
+   "next_action": "[2026-12-18T19:37Z, records pass 11] in order: (1) free word alignment of all 15 takes published as a new versioned unit map; (2) one recorded listen by a person (joins the owner's review package); (3) a one-candidate still-throughput measurement on the intended route, proposed by Codex with its forecast and dispatched by root under the standing GPU rule and the title's caps; (4) then stage A. Open questions to Codex: which candidate is intended for shot 1 (a74ed6cf or ba407fad), why the proof draft's loudness figures were chosen, and bind the boundary by sample positions or name the decoder. OLDER TEXT (kept as history; superseded where it differs): writer: bounded proof contract draft for f01s010-4 with qualifying references; integration owner: one independent review, then the freeze and the reservation",
+   "blocker": "no accepted shot, scene or master; the two historical masters are in no readable store (any assembly carries a new hash); a full-film remake at the sensitivity case does not fit the 60-unit cap",
+   "evidence": [
+    "production/audiovisual/the-selfish-giant/**/.media.json: 28 objects, 62.7 MB",
+    "production/audiovisual/selfish-giant-ref/**/.media.json: 30 objects, 41.0 MB, recorded 2026-12-17 (last principal write in this root)",
+    "Frost round 3 (sheets-selfish-giant-redo3-frost-20261216): queued 2026-12-16T04:51Z with 4.48 Colab units reserved; no run and no output is recorded; its staged links have expired; treat as NOT RUN  [2026-12-18T19:37Z, records pass 11] SUPERSEDED: root reconciled this from the run evidence (supervision/CODEX_FINDINGS.md, 'Frost redo3 and two more jobs: RECONCILED'): the job completed, its outputs were collected with the toolkit's exchange-collect and settled with the other two jobs; the title stands at 37.57 of its 60 Colab units on an estimate of session time. Not run again. The principal's earlier 'not run' was wrong."
+   ],
+   "gpu": {
+    "job_id": "sheets-selfish-giant-redo3-frost-20261216 (COMPLETED, collected and settled; see the evidence line; the earlier 'not run' is superseded)",
+    "reservation_authority": "Colab unit ledger production/audiovisual/allowance-ledger.json; the reservation is to be released or re-used by the integration owner on the writer's request"
+   },
+   "handoff": "[2026-12-18T19:37Z, records pass 11] branch head 75b2a226 (draft PR 142): recovery documents, unfrozen Selfish Giant contract draft, native observations of 26 of 62 mapped stills, the staged plan and the proof draft (both HOLD); no new media. The head 5718cd9cdf named before is older. OLDER TEXT (kept as history; superseded where it differs): branch head 5718cd9cdf (draft PR 142): recovery documents, unfrozen Selfish Giant contract draft, bounded proof estimate, native observations of 26 of 62 mapped stills; no new media",
+   "integration": "not started"
+  },
+  {
+   "id": "WS-B2",
+   "title": "Thakurda Version 2: pilot scene remediation and production readiness",
+   "requirements": [
+    "owner amendment B, B2",
+    "trace:V2",
+    "trace:B4-freeze",
+    "ledger:G3"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "codex/literary-v2-20261217",
+   "claimed_paths": [
+    "production/audiovisual/thakurda/** except prove/traceability-20261216.json (shared matrix, WS-A2)"
+   ],
+   "acceptance": "frozen contract of the title; the eighteen frozen sheets untouched; scene f01s008 shot 4 high defect resolved on the media or the scene honestly held; WS-A4 acceptance",
+   "dependencies": [
+    "GPU jobs reserved by the integration owner in the provider ledger (US$15 managed-GPU part: 7.47 counted)"
+   ],
+   "status": "[2026-12-18T19:37Z, records pass 11] ACTIVE, scene f01s008 still HELD (shot 4 keeps its high defect after five paid rounds; the frozen contract's iteration limit is passed). Identity crop 014e6dd9 is accepted as a conditioning reference only (too small for a delivery frame). OLDER TEXT (kept as history; superseded where it differs): ACTIVE, scene f01s008 HELD: shot 4 keeps its high defect after five rounds; two CPU composition proofs rejected by their writer",
+   "next_action": "[2026-12-19T02:52Z] The eight temporary section S claims on shared skill files are returned to WS-A2: Codex handed them back in PR 136 comment 7859497097 after its own verification of 07dcdc00, and the combined independent re-check (supervision/section-s-compiler-review-r5-20261219.md) found the register READY FOR A LIVE QUALIFICATION AND DISPATCH PREPARATION with six P3 findings, which root now fixes in those files (SR5-01 to SR5-05; SR5-06 done). Codex keeps the title's own paths and is the Colab dispatcher on the owner's computer: the live read-only listing qualification follows the owner's own sign-in step. Nothing is forecast, reserved or dispatched; the picture-size question is with the owner. EARLIER: [2026-12-19T00:41Z] Re-attack 4 of pull request 148 at 0bc4aadc: INTEGRATE AFTER FIXES, not dispatchable (CODEX_FINDINGS.md). Codex: register delta (R4-04, R4-06, R4-07, R3-06 and R3-08 remnants) and the opt-in Colab allocation client with its two Record events (shape ruled by root, PR 136). Root: ledger authority tag delivered (Ledger.reserve authority=, authority_entries); the void command and one combined re-check follow the delta. The shot 4 size question is with the owner; nothing forecast, reserved or dispatched. [2026-12-18T21:37Z] Pull request 148 at 04bd93ad re-attacked: INTEGRATE AFTER FIXES (two P1: one-run register across job ids and routes; adopt bypass of the importer; plus P2 and P3 items; CODEX_FINDINGS.md). Codex fixes on the same branch; one more re-attack; then integration by root. [2026-12-18T20:58Z] Both corrected paper plans APPROVED by root by exact hashes at 9d13f1fd (CODEX_FINDINGS.md); not media acceptance, not dispatch permission. Before dispatch: compiler (PR 148) and importer path integrated by root, job packet with worst-case forecast, ledger reservation. [2026-12-18T20:53Z] Importer claim extended (PR 136 comment 7852873921): Codex delivers corrected plans with new hashes, the compiler patch and the importer's opt-in native-size path on its isolated branch for root's review. [2026-12-18T19:51Z] Owner authorised exactly one additional run of two candidates for f01s008 shot 4 (OWNER_AMENDMENTS_20261218B.md section S). Codex: six corrections, free reuse and continuity checks, plan regeneration, job packet with worst-case forecast (PR 142). Root: independent plan review and fresh approval, ledger reservation before dispatch, independent judgement of both candidates. No dispatch before the reservation is recorded. OLDER TEXT: [2026-12-18T19:44Z, delta] Codex: revise the shot 4 paper edit per root's six changes and the paired alternative (principal's reaction and neighbour close-up as equal candidates, criteria fixed before generation), then plan regeneration and review (PR 142 comment 7851451735; `supervision/literary-paper-edit-review-20261218.md`). A paid leg waits for the owner; root is asking for one bounded two-candidate leg beyond the contract's three iterations. || [2026-12-18T19:37Z, records pass 11] the 'controlled pose and silhouette solution' named before is superseded (it was tried and rejected: two deterministic composites and a sixth paid round of the two-person shot are REJECTED). Current: Codex's source-bound close-reaction insert for shot 4 (PR 142 comment 7850397953, head 75b2a226; files shot4-reaction-paper-proposal-20261219.json and shot4-reaction-paper-validation-20261219.json) is METHOD ACCEPTED IN PRINCIPLE with the SUBJECT OPEN (the principal, with a frozen individual anchor and a room plate, versus one named rightmost neighbour). Root rules after the independent read of the exact paper edit and the six stills. No paid generation is authorised; the free steps come first (paper edit, plan review, a check of existing candidates); if a paid leg is then needed root asks the owner once. Open question to Codex: what in the source text requires this beat to show a neighbour's face. OLDER TEXT (kept as history; superseded where it differs): writer: a controlled pose and silhouette solution for shot 4; no sixth paid round without the owner's words | 2026-12-18T23:00Z: PR 148 head ac23c9c4 (third review INTEGRATE AFTER FIXES); the frame-size question for shot 4 is with the owner; the one authorised run is unspent.",
+   "blocker": "shot 4 has the same high defect after five rounds",
+   "evidence": [
+    "production/audiovisual/thakurda/decisions.jsonl",
+    "production/audiovisual/thakurda/review/freeze-proposal-20261216.md",
+    "production/audiovisual/thakurda/**/.media.json: 809 objects"
+   ],
+   "gpu": {
+    "job_id": null,
+    "reservation_authority": "docs/media-studio/spend/provider-ledger.jsonl through the runpod-jobs workflow; Colab first by the owner's standing instruction"
+   },
+   "handoff": "[2026-12-18T19:37Z, records pass 11] branch head 75b2a226 (draft PR 142): the shot 4 reaction paper edit and its validation file; the text copied here before from WS-B1 (head 5718cd9cdf, Selfish Giant records) was not about this scene and is superseded OLDER TEXT (kept as history; superseded where it differs): branch head 5718cd9cdf (draft PR 142): recovery documents, unfrozen Selfish Giant contract draft, bounded proof estimate, native observations of 26 of 62 mapped stills; no new media",
+   "integration": "[2026-12-18T20:07Z] Temporary claim granted on three shared-skill paths for the section S job (pull request 136 comment 7851975086): a predeclared and honoured model revision pin with a receipt; explicit native 1328 size; conditioning on a verified derivative of a frozen sheet by parent hash, box and decoded-pixel hash; two variant identities of one shot in one job with exactly one output each. Terms: isolated branch from the work branch head; existing defaults, financial and provider routes unchanged and the existing tests passing unmodified; no CLI, ledger, workflow or mirror edit; root reviews, runs the skill test folder, syncs the mirror and integrates. OLDER TEXT: not started"
+  },
+  {
+   "id": "WS-C",
+   "title": "Reference-fix deficiencies, defect-ledger learning, mask safety, patch detection",
+   "requirements": [
+    "owner amendment B, C",
+    "trace:B1",
+    "trace:B3a",
+    "trace:B3b",
+    "trace:B4",
+    "trace:B5",
+    "trace:I",
+    "trace:sheet-gate",
+    "ledger:A3"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "codex/reference-fixes-20261217",
+   "claimed_paths": [
+    "skills/earnalism-audiovisual/software/eav/patchgate.py",
+    "skills/earnalism-audiovisual/software/eav/checkline.py",
+    "skills/earnalism-audiovisual/software/eav/importcheck.py",
+    "skills/earnalism-audiovisual/software/tests/test_fix_safety.py",
+    "skills/earnalism-audiovisual/software/tests/test_patch_detection.py (new)",
+    "skills/earnalism-audiovisual/references/reference-fix-detection.md (new, only if needed)",
+    "skills/earnalism-audiovisual/software/tests/test_gemini_qa_acceptance.py (new)"
+   ],
+   "acceptance": "existing eligibility, sidecar filtering, taxonomy, import and freeze safeguards regression-verified, not rewritten; exact pixel equality outside the mask kept; a real-production validation named for each row it claims to move; full skill suite passes on the branch",
+   "dependencies": [],
+   "status": "reviewed and integrated at 85a24186 (merge dd0a2d0f, mirror synced); CI ran the whole suite on 85a24186 with only the mirror test failing, which the merge resolves; thresholds are synthetic, so the detector requirement stays VALIDATION PENDING",
+   "next_action": "Codex: rerun the 17 stale Thakurda import checks (CHECK_VERSION 3) and calibrate on real accepted and rejected patches from the private hand-over; the 18 frozen sheets are not re-read Also (claim recorded 17 Dec, at Codex's offer): the new file tests/test_gemini_qa_acceptance.py, Codex's independent acceptance tests of the Gemini reviewer as integrated here (cache bound to model and settings, no second request for one review under another id or process, price expiry and year rollover, the release reserve); it edits no existing test, module or policy and makes no provider call.",
+   "blocker": null,
+   "evidence": [
+    "writer's report: 130 tests and 73 subtests pass on the claimed files; 4 ffmpeg failures and a golden mismatch reported on the unmodified base (unverified here)"
+   ],
+   "gpu": null,
+   "handoff": "branch head 85a241868031fdfe92872a4796f047a655a51a40",
+   "integration": "integrated on the work branch at dd0a2d0f"
+  },
+  {
+   "id": "WS-D",
+   "title": "Release infrastructure: durable queue, release record, analytics and revenue measurement",
+   "requirements": [
+    "owner amendment B, D",
+    "ledger:E1",
+    "ledger:F1",
+    "ledger:F2",
+    "trace:MEASURE",
+    "trace:H"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "d8895e17d979e31788ecf2d382fdab1072e9f557",
+   "branch": "codex/release-automation-20261217",
+   "claimed_paths": [
+    "skills/earnalism-audiovisual/software/eav/studio_queue.py (new)",
+    "skills/earnalism-audiovisual/software/eav/release_record.py (new)",
+    "skills/earnalism-audiovisual/software/tests/test_studio_queue.py (new)",
+    "skills/earnalism-audiovisual/software/tests/test_release_record.py (new)"
+   ],
+   "acceptance": "offline only: no network client, credential, upload, schedule or publication; reuses eav/youtube_release.py and eav/analytics.py; restart and duplicate-job tests; a film is released only with a PASS release decision for its exact master (WS-A3) and the owner's standing authorisation (ledger:F3, not written)",
+   "dependencies": [
+    "WS-A3 decision document schema"
+   ],
+   "status": "reviewed, re-probed and integrated at 223ec184 (merge 14ea73fd, mirror synced); offline only: no CLI command, no dispatch, no activation",
+   "next_action": "none until a real title has a release decision; activation, scheduling and any live transport need the owner's standing authorisation",
+   "blocker": null,
+   "evidence": [
+    "docs/media-studio/supervision/F1_YOUTUBE_RELEASE_INTERFACE.md",
+    "writer's report: 201 tests and 43 subtests pass (unverified here)"
+   ],
+   "gpu": null,
+   "handoff": "branch head 3c7eee6388dd8109492020594473edb3e70fab93",
+   "integration": "integrated on the work branch at 14ea73fd; end-to-end test with the real gate in tests/test_release_integration.py"
+  },
+  {
+   "id": "WS-E",
+   "title": "Earth flagship support: NASA's own cloud bytes from the owner's machine, a second render host, reciprocal review of the rights and sound records, the Energy Institute report filed by hash",
+   "requirements": [
+    "owner amendment A (cloud asset)",
+    "owner amendment E (specific engineering obstacles)",
+    "P0-05",
+    "P0-07",
+    "P0-10"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "78633c60",
+   "branch": "codex/earth-support-20261217",
+   "claimed_paths": [
+    "production/audiovisual/earth-stops-second-host/**"
+   ],
+   "acceptance": "E-1: NASA's own files of Visible Earth record 57747 (cloud_combined_8192.tif, or the two 21600 hemisphere files) fetched from a NASA-operated host, with sha256, size, dimensions, response headers and time, handed over through the existing private media mechanism; no third-party mirror without a comparison against NASA's own 2048 file. E-2: the deterministic Earth lane set up on the owner's Mac from the pinned inputs, one agreed frame rendered and compared with this session's frame (hash or measured difference), and the measured time per 1080p frame on that machine; rendering of assigned frame ranges only after the stills pass. E-3: reciprocal review of rights/assets.json, rights/disclosure.json and the sound chain's records when they are handed back. E-4: the Energy Institute Statistical Review 2025 read in a browser and filed as a record (sha256, size, URL, time, pages read, the six table lines), the PDF staying private; E-1 also covers NASA's own file of the 2012 night-lights picture. No paid call, no new provider, no edit of the render lane's code or of any path outside the claimed folder (records only: hashes, headers, timings; media bytes stay private).",
+   "dependencies": [
+    "WS-A1 pinned inputs (docs/media-studio/render/assets.md) and the private media handoff"
+   ],
+   "status": "[2026-12-18T19:37Z, records pass 11] MV-3: frames 1 to 378 and production frame 430 are received, verified and stored (nine media entries; 314 to 324 receipt PASS at 18:24Z, 325 to 378 receipt PASS at 19:05Z, 113,797,120 bytes); the final chunk 379 to 429 started at 18:59:34Z on the second host (Codex's claim, PR 136 comment 7850861263): about 99 s a frame, a bounded first-missing-frame resume prepared, delivery planning range about 20:25 to 20:50Z, 'not a guarantee or film release ETA'. Root has no objection to the bounded resume; the transfer entry for 379 to 430 is valid to about 23:57Z. MV-2: no process before MV-3 completes, then admission on its own frames 1 and 119 (a two-frame draft v2 aa6fec20 qualified). Codex's branch head is now 182e3d27. OLDER TEXT (kept as history; superseded where it differs): 18 Dec 03:28Z: Codex took five packages offered in PR 136 comment 7829061812 under the owner's authorization of 18 December (comment 7829156538), all inside the same claimed path, records only: P1 the S64 primary source by hash (the Energy Institute 2025 report); P2 primary sources for every other row of the v7.2 factual review that is not SUPPORTED (S43 excluded, handled by Claude); P3 sound-model licence receipts by hash; P4b the 3840x2160 plates on the second host (PL-7 and PL-8 held out until re-made and re-reviewed); P4c the R04 proof. P5 (the open items of PR 142) stays in WS-B1/WS-B2 on codex/literary-v2-20261217. The second host is ADMITTED for whole stills (cross-host-admission-20261218.json at b6688912; root's disposition in supervision/CODEX_FINDINGS.md). The first R04 proof was judged BELOW by Codex's reviewer: the shot file at the head is the full-disc reframe, not the reference's close view. P4a (the whole clip MV-3), withdrawn by Claude at 03:28Z, is REVERSED (decision row moving_clip_ownership, 18 Dec 08:19Z): the 03:28Z comparison of frame times ignored that the hosts run at once. Earlier: E-1 night lights done; E-2 benchmark done; E-3 review delivered with two follow-up findings accepted (E3-08b, E3-09b). 2026-12-18T08:19Z (PR 136 comments 7834385728, 7834708970, 7834720653): package P5, one whole moving clip on the second host, is CONDITIONAL and NOT YET ADMITTED: MV-3 (430 frames, 2560x1440) if the measured warm time of its frame 2 on that host is under 200 s, else MV-2 (238 frames); this container renders the rest (its queue is mv-1:370 mv-2:238 since 08:24Z); nothing renders there until root has compared a two-frame proof by the stills rule (no pixel over 2 levels, mean under 0.01 level, no structure at 4x gain). Root's earlier split of MV-3 across hosts is WITHDRAWN: hosts are never mixed inside one clip. 2026-12-18T08:41Z (PR 136 comment 7835227819; decision row moving_clip_ownership): package P5 is now ASSIGNED, admission pending: the second host owns MV-3 frames 1 to 430 and then MV-2 frames 1 to 238, exclusively; this container renders MV-1 only and renders no frame of those two while this entry stands (MV-2 leaves its queue when admission passes). Admission: the stills rule on MV-3 frame 430 (the second host's PNG 3543af4a against a reference rendered here), plus two frames of each clip at delivery. Fallback: 90 minutes without a new frame count returns the clip in work to this container by an entry here; hosts are never mixed inside one clip. 2026-12-18T09:23Z: second host paused at its disk floor after two MV-3 frames (08:53Z). Ruling (PR 136 comment 7836154764): MV-3 stays with the second host exclusively, declared pause; MV-2 RETURNS to the container queue; admission frame first on resume; tars of 54 frames; Colab asked as a prepared fallback for MV-3, one frame first, no dispatch before root's forecast row.",
+   "next_action": "[2026-12-18T19:37Z, records pass 11] Codex: finish 379 to 429, upload the tail with a receipt (sha256 and byte count per batch), then MV-2 after its own admission. Root: verify each batch on receipt (pins, decoded hashes, joins), store it, build shot 64 on frames 379 to 419; issue MV-2 entries when asked. Codex also re-attacks the assembly corrections: both P1 findings closed for the tested preflight gaps (PR 136 comment 7851097177), a P2 on diagnostics noted for the same small follow-up as the sidecar label. OLDER TEXT (kept as history; superseded where it differs): 2026-12-18T11:04Z: MV-3 (430 frames) and MV-2 (238 frames) are both Codex's, on the second host, one after the other: MV-3 first (frames 3 to 54 in work), MV-2 only after MV-3 is complete and admitted on its own frames 1 and 119. Root compares frames 30 and 150 of MV-3 on arrival (single-frame entries issued), runs the 24-frame temporal check on the first batch, and issues MV-2 entries when asked.  | 2026-12-18T23:00Z: MV-3 complete; MV-2 admitted, frames 1-41 held, 42-81 rendering (its owner's claim).",
+   "blocker": null,
+   "evidence": [
+    "docs/media-studio/supervision/CODEX_FINDINGS.md"
+   ],
+   "gpu": null,
+   "handoff": "PR 136 comment 7821247811; branch codex/earth-support-20261217 at c35e2391; dispositions in supervision/CODEX_FINDINGS.md",
+   "integration": "not integrated; the integration owner places accepted assets in docs/media-studio/render/assets.md and the private store"
+  },
+  {
+   "id": "WS-F",
+   "title": "Permanent legal, copyright, ethical representation and commercial publication contract: compliance implementation and evidence collection",
+   "requirements": [
+    "owner instruction H (18 December 2026)",
+    "owner clarifications A item 5 (compliance records, PASS/HOLD/FAIL)",
+    "owner authorization G items 2 and 3 (script and music rights evidence)",
+    "U21, U26 (publication authority, platform policy)"
+   ],
+   "writer": "codex",
+   "reviewer": "claude",
+   "base_commit": "2f53f78d",
+   "branch": "codex/release-compliance-20261218 (records on the remote at 60181e06; the gate implementation is to be based on 2f53f78d) | [2026-12-18T19:37Z, records pass 11] the branch was merged (head 4653893e on the remote); other merged branches: codex/end-card-credit-20261218 (236941b1, PR 146, merged as ba46bc45), codex/release-followup-20261218 (c4029972, PR 144, merged d5b62f81), codex/apache-terms-evidence-20261218 (e38f5c08, PR 145 evidence integrated); NEW and not integrated: codex/release-evidence-20261219 (draft PR 147, head 9ae8d691, base f3ec59a0): six records under production/audiovisual/compliance/ (received, review owed).",
+   "claimed_paths": [
+    "production/audiovisual/compliance/**",
+    "skills/earnalism-audiovisual/references/release-compliance.md",
+    "skills/earnalism-audiovisual/software/eav/social.py",
+    "skills/earnalism-audiovisual/software/eav/packaging.py",
+    "skills/earnalism-audiovisual/software/eav/promo.py",
+    "skills/earnalism-audiovisual/software/tests/test_social.py",
+    "skills/earnalism-audiovisual/software/tests/test_packaging.py",
+    "skills/earnalism-audiovisual/software/tests/test_promo.py"
+   ],
+   "acceptance": "F-1: the contract text, versioned, with every obligation traceable to a check, a record or a named human decision; nothing in it stated as legal advice or as a worldwide clearance. F-2: evidence records by hash for copyright provenance, literary adaptations (source edition, public-domain status per territory), AI-generated and AI-assisted assets (provider and model licence, generation record, disclosure), truthful representation (no NASA endorsement, no invented footage shown as real, synthetic-content labels), cultural sensitivity review, YouTube monetisation and Instagram rules, each dated and sourced from the platform's or rights holder's own page. F-3: the website's six-region whitelist (contracts/publication-policy.json) and the reach of social publication are kept as two separate questions; a film on YouTube or Instagram is treated as visible everywhere unless a platform restriction is set and verified. F-4: no unresolved material rights or compliance issue can reach publication: every obligation maps to a gate of eav/releasegate.py or to a refusal in the release path, proven by adversarial tests; a missing, stale or unreadable record is HOLD or FAIL, never PASS. F-5: the principal's independent architectural and adversarial review has no open High finding.",
+   "dependencies": [
+    "the music-rights hand-back on the work branch (base for Codex's branch)",
+    "WS-D release path (must call the gate itself, findings CR-05 to CR-07)",
+    "contracts/publication-policy.json (root integration; read only)",
+    "the mirror .agents/skills/earnalism-audiovisual/ stays with the integration owner: Codex edits skills/ only and the mirror is synced at integration"
+   ],
+   "status": "[2026-12-18T19:37Z, records pass 11] six compliance records on draft PR 147 (head 9ae8d691) received (PR 136 comment 7850806056), nothing is cleared by receipt: root reviews them critically and links what holds into the title's rights rows; Content ID stays not checked; music commercial use, monetisation and third-party risk stay HOLD, as Codex's own records say. Four WS-E files named by path, blob and sha256 are to be brought into the work branch by exact blob (the primary-science record's sha256 equals the one the S64 row cites). The Indian and Singapore statutory texts were not retrieved here (this container's network is an allowlist); those two rows stay HOLD and no owner action is asked for now. Gate dry run: HOLD on all gates, none FAIL as the pass brief states (the run itself is not in the decisions log; row 382 and rights/nasa-terms-captures-20261218.md record that no rights row was cleared). OLDER TEXT (kept as history; superseded where it differs): 2026-12-18T04:24Z: Codex accepted implementation (PR 136 comment 7829961079) and asked for exclusive ownership of eav/releasegate.py, tests/test_releasegate.py, one new helper eav/publication_contract.py with its tests, and references/release-compliance.md. GRANTED IN PRINCIPLE by the integration owner, effective at the commit that lands the music-rights writer's hand-back (that writer is editing releasegate.py now; one writer at a time). Until that commit is named here Codex is read-only on those files. The principal's first adversarial review of the gate and release path is filed (supervision/compliance-review-20261218.md: 4 P0 in structure, 8 P1, 6 P2; no title is near release, every real title is HOLD and no automated upload exists). Codex reports its own read-only gate review (7 P1, 10 synthetic cases), platform policy snapshots and a literary edition and rights-chain review; they are reused, not repeated, once they are on a branch. 2026-12-18T04:43Z: Codex reports (PR 136 comment 7830426328) the WS-D verifier boundaries implemented on its branch (its own four files) and asks for the manual publishing boundary of finding CR-01. GRANTED IN PRINCIPLE at the same hand-over commit as the gate files: eav/social.py, eav/packaging.py, eav/promo.py and their three test files, for one canonical verify_publication guard built on the gate's own verification (same eleven gates, no second framework, no Instagram transport, draft assembly and render preparation stay unblocked). eav/cli.py stays with the integration owner: Codex proposes the exact hook lines for the export commands and root applies them at integration. 2026-12-18T05:27Z: HAND-OVER EFFECTIVE at commit 2f53f78d. Codex is the writer of the gate module, its tests, release-compliance.md, the new publication-contract module and the manual publishing boundary files listed in claimed_paths, on its own branch based on that commit. It edits skills/ only; the mirror is synced by the integration owner at integration. Open items left for Codex by the music-rights writer: a model-made row recorded as human-made escapes (finding CR-04); an AI picture recorded ai_generated false; the generation record is not cross-checked against model-licences.md or the mix stem; no fixed list of Content ID check methods; no region dimension on a music licence; exclusive_owned needs only an evidence file. 2026-12-18T08:26Z: pull request 143 exists (draft; head 3f435bae, code at d176d0a3, base 2f53f78d) and is under re-attack by an independent reviewer for root (not handed back); integration by root (mirror, eav/cli.py hook lines) after the verdict. 2026-12-18T09:20Z: head 4653893e re-attacked (P02 FAIL, P15 HOLD, Q04 HOLD) and MERGED into the work branch at 3a9a6b2e with the mirror synced; root's items CR-01, CR3-04, CRR-10 and CR3-09 closed; CRR-01 and CRR-02 closed. The claim on eav/youtube_release.py, eav/release_record.py and their tests, extended for this change only, has ended.",
+   "next_action": "[2026-12-18T20:31Z, delta] The gate files (eav/releasegate.py, eav/publication_contract.py and their three test files) passed back to the integration owner on Codex's statement in PR 136 comment 7852489970 that the gate corrections CR5-01 to CR5-04 are root's and are not duplicated on its side; root implements them with tests and has them re-attacked. Codex keeps the compliance records, release-compliance.md and the social, packaging and promo modules. Its record corrections CR5-05 to CR5-13 at PR 147 head 75b20331 are with root's reviewer. | [2026-12-18T19:44Z, delta] Codex: close gate findings CR5-01, -02, -04 (P1) and CR5-03 (P2) and the record corrections CR5-05 to CR5-13 and CR5-15 (adversarial review 5, `supervision/compliance-review5-20261218.md`; PR 136 comment 7851452038). Root has reviewed the six PR 147 records (accept after changes) and links them once after the corrected head; until then root records no PASS citing them. || [2026-12-18T19:37Z, records pass 11] root: review the six PR 147 records and the four WS-E files and link them into the rights rows in the next records pass (Codex asked for this in PR 136 comment 7850806056); Codex: the sidecar label and diagnostics follow-ups, the tracked open items CR3-05, 06, 08, 10, 11, 13, 15 as bounded follow-ups. OLDER TEXT (kept as history; superseded where it differs): Codex: the tracked open P2/P3 items (CR3-05, 06, 08, 10, 11, 13, 15) as bounded follow-ups on its own branch, each proposed through the exchange; evidence for the Earth title's rights rows (NASA published-conditions records delivered at d3e343ce on the Earth-support branch). Root: fill the Earth title's rights rows once in the merged schema (NASA rows on the published-conditions route, cloud layer as derived, music rows as AI-generated with no ownership claim), re-read the open items before the first release decision, and state worldwide social visibility in the consolidated release request (CR3-07). | 2026-12-18T23:00Z: gate rules 7 committed (16c6ba48); review 8 found CR8-01..04; rules 8 ordered; CR5 items closed.",
+   "blocker": "none",
+   "evidence": [
+    "docs/media-studio/OWNER_AMENDMENTS_20261218.md section H",
+    "docs/media-studio/supervision/compliance-review-20261218.md",
+    "PR 136 comments 7829961079 (Codex) and 7830071212 (Claude)",
+    "production/audiovisual/compliance/ on codex/release-evidence-20261219 (draft PR 147, head 9ae8d691; received, review owed)"
+   ],
+   "gpu": "none",
+   "handoff": "hand-back on the PR 136 thread naming commit, files, tests and counts; findings and dispositions in docs/media-studio/supervision/CODEX_FINDINGS.md",
+   "integration": "records and contract text merge from Codex's branch after review; gate and skill changes are made by the integration owner only"
+  },
+  {
+   "id": "WS-G",
+   "title": "Permanent intelligence transfer: the production-intelligence ledger (owner mandate, section O)",
+   "requirements": [
+    "owner mandate O: permanent intelligence transfer",
+    "owner mandate O: minimum-token production (scoped retrieval)"
+   ],
+   "writer": "claude",
+   "reviewer": "codex",
+   "base_commit": "85919cdd58018b0e1431dfde0dab37cdcfa7fe39",
+   "branch": "claude/wonderful-bardeen-s9k90x",
+   "claimed_paths": [
+    "skills/earnalism-audiovisual/references/intelligence/**",
+    "skills/earnalism-audiovisual/software/eav/intelligence.py",
+    "skills/earnalism-audiovisual/software/tests/test_intelligence.py"
+   ],
+   "acceptance": "a machine-readable ledger in which every entry has a status (validated, failed, proposed or superseded), its evidence by repository path and a default flag that only a validated entry with an independent acceptance can carry; a checker (eav intelligence-check) that refuses a broken entry; a query by stage and profile that a later film's orchestrator uses in place of re-reading the programme; entries from all three benchmark films; Codex's independent read of a sample for wrongly promoted entries. Not accepted by tests alone: a held-out film (Phase 3) must be seen to use it.",
+   "dependencies": [
+    "the two literary films' Version 2 records are on Codex's branch: their capture follows their hand-back and does not edit Codex's paths",
+    "the mirror under .agents/ is synced by the integration owner after each change"
+   ],
+   "status": "[2026-12-18T19:37Z, records pass 11] the first capture IS committed (e6a24fa2, then c74276a0 and d6c6ad1a): CHECKPOINT.json records 0 defaults of 165 entries after two corrections (a default needs a hash-bound independent acceptance); the count was not re-run in this pass. The 10:55Z 'nothing committed yet' is superseded. Not accepted by tests alone: a held-out film must be seen to use it (Phase 3). OLDER TEXT (kept as history; superseded where it differs): 2026-12-18T10:55Z: first capture started by a worker of the integration owner from the Earth flagship's records and the skill's references; nothing committed yet",
+   "next_action": "root reads the worker's hand-back, samples entries against their evidence, runs the checker and tests, syncs the mirror, commits; then asks Codex for an adversarial read of the promotion rule and a sample. The model capability registry, the cost-aware router with fail-closed fallback, token and cost metering and the paired blinded qualification suite are NOT in this workstream: they are Phase 2 packages to be specified by the principal on the existing model-allocation file and benchmark design and assigned to Codex after the reconciliation of section O.",
+   "blocker": "none",
+   "evidence": [
+    "docs/media-studio/OWNER_AMENDMENTS_20261218B.md"
+   ],
+   "gpu": null,
+   "handoff": "[2026-12-18T19:37Z, records pass 11] commits e6a24fa2, c74276a0, d6c6ad1a on the work branch OLDER TEXT (kept as history; superseded where it differs): none yet",
+   "integration": "not started"
+  }
+ ]
+}

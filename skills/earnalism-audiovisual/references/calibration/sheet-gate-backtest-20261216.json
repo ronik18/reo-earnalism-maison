@@ -1,0 +1,315 @@
+{
+ "schema": "eav.sheet-gate-backtest/1",
+ "date": "2026-12-16",
+ "git": {
+  "head_when_run": "81d49f4bb3b41c418bd0e3e90a902a6585e96dd6",
+  "note": "run on the uncommitted working tree on top of that commit: eav/sheetgate.py and the sheet-aware faces row of eav/checkline.py as delivered with this file"
+ },
+ "models": {
+  "face_landmarker": {
+   "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+   "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+  },
+  "hand_landmarker": {
+   "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+   "url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+  }
+ },
+ "reading": "The gate is safe and weak. It never failed a candidate the reviewer had no hands or face complaint about, and it never passed an anchor sheet it could not see a face and a hand on; but it could judge both rows on only 9 of 78 anchor sheets, it has no way to fail a hand on an anchor, and on plates it found 3 of the 9 with a reviewer-high person or face (the extra_figure row already fails all 3). Advisory, not the automatic row.",
+ "how": "Every reference candidate PNG on disk under production/audiovisual (sheets jobs and reference edit jobs; read only) was mirrored under a scratch folder (JSON copied, pictures symlinked) and gated there with eav.sheetgate.gate_job and the real MediaPipe models on CPU; the check line (eav.checkline) then ran on the same mirror. Nothing was written under production/. The reviewer is the title's review/still-review.json by sha256; a reviewer hands or face defect is a recorded defect whose words eav.defectmap.classify maps to the hands or face kind (a person on a plate counts as face); `reviewer_high` is such a defect at severity high. A row is `gate_pass`/`gate_fail` when the check line's hands or faces row reads pass/fail from the gate file, `gate_could_not_judge` when it stays unreviewed. `bare` is the check line as a fresh checkout runs it (no identity weights, no OCR); `full` is with the pinned YuNet/SFace weights and tesseract installed.",
+ "detection": {
+  "views": "whole frame, 2x2 and 3x3 tiles",
+  "tile_overlap": 0.25,
+  "tile_upscale": 2.0,
+  "merge_iou": 0.3,
+  "why_tiles": "on the whole frame alone the face model found a face on 3 of 141 candidates"
+ },
+ "wall_clock_seconds_per_image": {
+  "cpu": "4 cores, no GPU",
+  "gate": {
+   "images": 141,
+   "median": 0.635,
+   "mean": 0.645,
+   "max": 0.906
+  }
+ },
+ "by_subject": {
+  "anchor_sheet": {
+   "candidates_on_disk": 78,
+   "reviewed": 78,
+   "gate_state": {
+    "REVIEW": 69,
+    "pass": 9
+   },
+   "judged_hands_row": 9,
+   "judged_faces_row": 35,
+   "judged_both_rows": 9,
+   "hands_vs_reviewer": {
+    "gate_fail": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 0
+    },
+    "gate_pass": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 9
+    },
+    "gate_could_not_judge": {
+     "reviewer_high": 3,
+     "reviewer_no_high": 66
+    }
+   },
+   "faces_vs_reviewer": {
+    "gate_fail": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 0
+    },
+    "gate_pass": {
+     "reviewer_high": 2,
+     "reviewer_no_high": 33
+    },
+    "gate_could_not_judge": {
+     "reviewer_high": 10,
+     "reviewer_no_high": 33
+    }
+   }
+  },
+  "location_plate": {
+   "candidates_on_disk": 27,
+   "reviewed": 27,
+   "gate_state": {
+    "FAIL": 3,
+    "pass": 24
+   },
+   "judged_hands_row": 27,
+   "judged_faces_row": 27,
+   "judged_both_rows": 27,
+   "hands_vs_reviewer": {
+    "gate_fail": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 0
+    },
+    "gate_pass": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 27
+    },
+    "gate_could_not_judge": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 0
+    }
+   },
+   "faces_vs_reviewer": {
+    "gate_fail": {
+     "reviewer_high": 3,
+     "reviewer_no_high": 0
+    },
+    "gate_pass": {
+     "reviewer_high": 6,
+     "reviewer_no_high": 18
+    },
+    "gate_could_not_judge": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 0
+    }
+   }
+  },
+  "edit": {
+   "candidates_on_disk": 36,
+   "reviewed": 18,
+   "gate_state": {
+    "REVIEW": 9,
+    "pass": 27
+   },
+   "judged_hands_row": 27,
+   "judged_faces_row": 32,
+   "judged_both_rows": 27,
+   "hands_vs_reviewer": {
+    "gate_fail": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 0
+    },
+    "gate_pass": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 13
+    },
+    "gate_could_not_judge": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 5
+    }
+   },
+   "faces_vs_reviewer": {
+    "gate_fail": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 0
+    },
+    "gate_pass": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 16
+    },
+    "gate_could_not_judge": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 2
+    }
+   }
+  },
+  "all": {
+   "candidates_on_disk": 141,
+   "reviewed": 123,
+   "gate_state": {
+    "FAIL": 3,
+    "REVIEW": 78,
+    "pass": 60
+   },
+   "judged_hands_row": 63,
+   "judged_faces_row": 94,
+   "judged_both_rows": 63,
+   "hands_vs_reviewer": {
+    "gate_fail": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 0
+    },
+    "gate_pass": {
+     "reviewer_high": 0,
+     "reviewer_no_high": 49
+    },
+    "gate_could_not_judge": {
+     "reviewer_high": 3,
+     "reviewer_no_high": 71
+    }
+   },
+   "faces_vs_reviewer": {
+    "gate_fail": {
+     "reviewer_high": 3,
+     "reviewer_no_high": 0
+    },
+    "gate_pass": {
+     "reviewer_high": 8,
+     "reviewer_no_high": 67
+    },
+    "gate_could_not_judge": {
+     "reviewer_high": 10,
+     "reviewer_no_high": 35
+    }
+   }
+  }
+ },
+ "answers": {
+  "1_reviewer_clean_that_become_clean": {
+   "reviewer_clean_on_disk": 2,
+   "files": [
+    "plate-nayanjor-glory-night--c1.png (edit-thakurda-reffix-bf16-20261215-l2of2)",
+    "plate-nayanjor-glory-night--c2.png (edit-thakurda-reffix-bf16-20261215-l2of2)"
+   ],
+   "bare": {
+    "candidates": 2,
+    "clean": 0,
+    "reasons": {
+     "unreviewed:extra_figure": 2,
+     "unreviewed:lettering": 2
+    }
+   },
+   "full": {
+    "candidates": 2,
+    "clean": 0,
+    "reasons": {
+     "fail:lettering": 2
+    }
+   },
+   "reviewed_without_a_medium_or_high_defect": {
+    "bare": {
+     "candidates": 16,
+     "clean": 0,
+     "reasons": {
+      "unreviewed:extra_figure": 16,
+      "unreviewed:lettering": 16,
+      "unreviewed:identity": 12,
+      "unreviewed:hands": 10,
+      "unreviewed:faces": 3
+     }
+    },
+    "full": {
+     "candidates": 16,
+     "clean": 1,
+     "reasons": {
+      "unreviewed:identity": 12,
+      "unreviewed:hands": 10,
+      "fail:extra_figure": 5,
+      "fail:lettering": 3,
+      "unreviewed:faces": 3
+     }
+    }
+   },
+   "all_on_disk": {
+    "bare": {
+     "candidates": 141,
+     "clean": 0,
+     "reasons": {
+      "review:medium": 177,
+      "unreviewed:extra_figure": 141,
+      "unreviewed:lettering": 141,
+      "review:high": 110,
+      "unreviewed:hands": 78,
+      "unreviewed:identity": 72,
+      "unreviewed:faces": 47,
+      "unreviewed:review": 18,
+      "review:identity": 12,
+      "review:blood_red": 10,
+      "fail:faces": 3
+     }
+    },
+    "full": {
+     "candidates": 141,
+     "clean": 1,
+     "reasons": {
+      "review:medium": 177,
+      "review:high": 110,
+      "unreviewed:hands": 78,
+      "unreviewed:identity": 72,
+      "fail:extra_figure": 50,
+      "unreviewed:faces": 47,
+      "unreviewed:review": 18,
+      "review:extra_figure": 17,
+      "fail:lettering": 14,
+      "review:identity": 12,
+      "review:blood_red": 10,
+      "fail:faces": 3
+     }
+    }
+   }
+  },
+  "2_false_pass_and_false_fail": {
+   "reviewed_with_a_high_hands_or_face_defect": 24,
+   "gate_passes_that_row": 8,
+   "false_pass_hands": 0,
+   "reviewer_high_hands": 3,
+   "false_pass_faces": 8,
+   "reviewer_high_face": 21,
+   "false_pass_faces_by_subject": {
+    "plate": 6,
+    "anchor": 2
+   },
+   "false_clean": 0,
+   "reviewer_clean_gate_fails": 0,
+   "no_reviewer_hands_or_face_defect_at_any_severity": 78,
+   "of_those_gate_fails": 0
+  },
+  "3_automatic_or_advisory": "advisory"
+ },
+ "old_eye_bound": {
+  "rule": "faces failed when eyes > 2 x cast",
+  "anchors_it_would_fail": 35,
+  "of_anchors": 102,
+  "reviewed_anchors_without_a_reviewer_high_face_defect_it_would_fail": 31,
+  "of_those": 33,
+  "note": "counted with the same tiled detection; the reason the faces row no longer applies the bound to an anchor sheet"
+ },
+ "limits": [
+  "141 candidates of three titles, 123 with a review record; only 2 are reviewer-clean, so the false-fail figure rests on 2 clean candidates and on the 78 with no hands or face complaint.",
+  "A fourth title's 96 reviewed sheet records have no picture on disk and are not in the tables.",
+  "Hands: MediaPipe gives landmarks, not a finger count, and the notebook's detached-hand test needs person boxes from a GPU model; on CPU `hands_detached` is always false, so the hands row can pass or stay unreviewed on an anchor and can never fail. All 3 reviewer-high hand defects (fused or extra fingers) were could-not-judge.",
+  "Faces: no face with other than two eyes was found on any candidate, so the anchor faces row never failed here; its fail path is covered by unit tests only.",
+  "Plate finds are borderline: 3 of 9 with these tiles, 4 of 9 in an exploratory run with tile edges one pixel different.",
+  "The reviewer records are one reviewer's words mapped by defectmap; a face shown against the brief is counted as a face defect the gate cannot know about.",
+  "No reference touch-up candidate exists on disk; that path is covered by unit tests only.",
+  "The rules and thresholds were chosen after reading these candidates' raw detections: this is a fit check on the records at hand, not a validation on unseen jobs."
+ ]
+}

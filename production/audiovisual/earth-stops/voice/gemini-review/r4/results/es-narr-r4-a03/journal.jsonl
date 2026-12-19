@@ -1,0 +1,6 @@
+{"at": "2026-12-17T18:10:12Z", "event": "reserved", "key": "gr.es-narr-r4-a03#1", "verdict": "ok", "worst_case_usd": "0.801792"}
+{"at": "2026-12-17T18:10:12Z", "event": "sent", "key": "gr.es-narr-r4-a03#1", "request_sha256": "aaed1390c395b4f53369a63c4ce0d5ec331249573e9db72e6350f039abef7682"}
+{"at": "2026-12-17T18:10:43Z", "event": "settled", "key": "gr.es-narr-r4-a03#1", "outcome": "failed"}
+{"at": "2026-12-17T18:11:55Z", "event": "reserved", "key": "gr.es-narr-r4-a03#2", "verdict": "ok", "worst_case_usd": "0.817152"}
+{"at": "2026-12-17T18:11:55Z", "event": "sent", "key": "gr.es-narr-r4-a03#2", "request_sha256": "a1525b1edff63d26d70c89f2a9bc31a73bc16f5419fe231ce46ae432a2d03765"}
+{"at": "2026-12-17T18:12:10Z", "event": "settled", "key": "gr.es-narr-r4-a03#2", "outcome": "ok"}

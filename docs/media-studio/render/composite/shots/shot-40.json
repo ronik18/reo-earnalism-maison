@@ -1,0 +1,188 @@
+{
+ "shot": 40,
+ "kind": "pkge",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "40: cut to the pole-on plate (corner tag only; the plan's 'limiting case, not a forecast' tag is the contract's four lower-third labels, in spoken order: 'limiting case', 'no flow', 'not a forecast', 'a planet without spin'); no field lines; slow 2D drift to the right (direction-manifest-v4.md row 40).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "That",
+   "action": "that"
+  },
+  {
+   "t": 1.2,
+   "anchor": "limiting",
+   "action": "limiting"
+  },
+  {
+   "t": 2.8,
+   "anchor": "flow",
+   "action": "flow"
+  },
+  {
+   "t": 4.0,
+   "anchor": "forecast",
+   "action": "forecast"
+  },
+  {
+   "t": 5.6,
+   "anchor": "without",
+   "action": "without"
+  }
+ ],
+ "duration": 5.9167,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-6",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-06.png",
+  "sha256": "6e173c0c3a40cafe81c881d2d0c2a1c7abef8e616ecb67856a8ab9ca07426e9c",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-06_0001.png",
+  "sha1080_sha256": "0b91ff3288f0f074890583b15e65771a6ce3ddbe1728bf75de44daa987ac0976",
+  "max_zoom": 1.2,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.05,
+     "centre": [
+      0.508,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.05,
+     "centre": [
+      0.492,
+      0.5
+     ]
+    }
+   ]
+  },
+  "offset_px": [
+   330.0,
+   0.0
+  ],
+  "extend": {
+   "sky_rgb": [
+    0,
+    0,
+    0
+   ],
+   "declared": "the window runs past the plate's left edge: that part of the frame is constant black, as the plate's own sky is exactly constant along that edge (measured on PL-9 and PL-10, every pixel equal); no blending, no invented sky"
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   776
+  ],
+  "lead_k": 1.05,
+  "lines": []
+ },
+ "elements": [
+  {
+   "id": "l1",
+   "type": "etext",
+   "cue": "limiting",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "limiting case"
+   ],
+   "xy": [
+    110,
+    240
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "l2",
+   "type": "etext",
+   "cue": "flow",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "no flow"
+   ],
+   "xy": [
+    110,
+    330
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "l3",
+   "type": "etext",
+   "cue": "forecast",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "not a forecast"
+   ],
+   "xy": [
+    110,
+    420
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "l4",
+   "type": "etext",
+   "cue": "without",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "a planet without spin"
+   ],
+   "xy": [
+    110,
+    510
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "unit",
+   "type": "unitx",
+   "role": "credit",
+   "xy": [
+    110,
+    776
+   ],
+   "lead_k": 1.05,
+   "lines": [
+    {
+     "text": "sea ice added from a",
+     "slot": 0,
+     "seg": null
+    },
+    {
+     "text": "separate composite",
+     "slot": 1,
+     "seg": null
+    },
+    {
+     "text": "rendered from satellite data,",
+     "slot": 2,
+     "seg": null
+    },
+    {
+     "text": "not a live view or a photograph",
+     "slot": 3,
+     "seg": null
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ]
+}

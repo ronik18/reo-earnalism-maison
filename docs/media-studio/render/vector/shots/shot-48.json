@@ -1,0 +1,102 @@
+{
+  "shot": 48,
+  "template": "T6",
+  "duration": 12.75,
+  "case_tag": "Case 3: no spin left",
+  "plan_row": "direction-manifest-v4.md table 2, shot 48",
+  "plan_text": [
+    "Case 3: no spin left",
+    "direction only, not to scale, no timescale",
+    "runs backwards",
+    "exaggerated"
+  ],
+  "strings": {
+    "case_tag": "Case 3: no spin left",
+    "tagline": "direction only, not to scale, no timescale",
+    "run": "runs backwards",
+    "lagnote": "exaggerated"
+  },
+  "params": {
+    "variant": "reverse"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "tag",
+      "t_plan": 0.0,
+      "text": [
+        "tagline"
+      ]
+    },
+    {
+      "t": 1.7083,
+      "anchor": "run",
+      "action": "run",
+      "t_plan": 2.4,
+      "text": [
+        "run"
+      ]
+    },
+    {
+      "t": 3.2283,
+      "anchor": "Moon",
+      "action": "moon",
+      "t_plan": 3.6
+    },
+    {
+      "t": 4.2683,
+      "anchor": "faster",
+      "action": "faster",
+      "t_plan": 4.8
+    },
+    {
+      "t": 6.5083,
+      "anchor": "tides",
+      "action": "tides",
+      "t_plan": 7.6,
+      "text": [
+        "lagnote"
+      ]
+    },
+    {
+      "t": 9.1083,
+      "anchor": "drag",
+      "action": "drag",
+      "t_plan": 10.4
+    },
+    {
+      "t": 10.6683,
+      "anchor": "spin",
+      "action": "spin",
+      "t_plan": 12.8
+    }
+  ],
+  "notes": "Stopped Earth (no ground arrow), the Moon marker circling on a dashed orbit, a bulge that trails the Moon by an exaggerated angle (labelled 'exaggerated'), one small inward step (16 px) against the dashed original orbit, and the Earth spin arrow starting to grow (no end state). Amendment 2 removes the Phobos inset. The line 'direction only, not to scale, no timescale' sits under the corner tag. Amendment 1 rule 2 applies: the exaggerations are stated in the tag line. Fix pass 4 (review A H48-1, M48-1, L48-1): the Moon keeps orbiting to the last frame; the inward step is 44 px; the 'exaggerated' note fades in at its cue instead of appearing at once; tagline and orbit are there from frame 0.",
+  "duration_plan": 17.4,
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "frames": 306,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 306 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take"
+}

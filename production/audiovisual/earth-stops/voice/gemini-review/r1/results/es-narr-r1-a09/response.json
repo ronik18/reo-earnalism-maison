@@ -1,0 +1,27 @@
+{
+ "body_bytes": 2886,
+ "body_sha256": "63238622ae89d90603bdc3559f1a6d757097bb43237cd13b7ab9604f69f9dbe9",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r1-a09#1",
+ "modelVersion": "gemini-3.1-flash-lite",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"0:29\",\n      \"observation\": \"Narrator added the word 'today's' to the phrase 'with today's spin'. The script says 'with today's spin', and the audio says 'with today's spin', correction: the script actually says 'with today's spin'.\"\n    },\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"low\",\n      \"locator\": \"0:34\",\n      \"observation\": \"Narrator says 'today' instead of 'today's' at the end of the sentence. The script says 'with today's spin', and the audio says 'with today's spin', wait, re-evaluating: Script: 'with today's spin'. Audio: 'with today's spin'. My mistake. The script does not have 'today's' at 0:29, but it is in the script text. The script is 'today's spin'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator read the text as provided in the script, with no errors.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words were pronounced clearly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is clear and free of artifacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is steady and appropriate for a documentary style narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are well placed and natural.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is engaging and appropriate for the content.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio recording quality is clean.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio covers the full script.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 577,
+  "promptTokenCount": 3367,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1445
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1922
+   }
+  ],
+  "serviceTier": "standard",
+  "totalTokenCount": 3944
+ }
+}

@@ -1,0 +1,112 @@
+{
+  "shot": 63,
+  "template": "T4",
+  "duration": 9.9166,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 63",
+  "plan_text": [
+    "Today",
+    "growth of the day, milliseconds per century",
+    "1.78 ms per century, ancient eclipses to modern records, 720 BC to AD 2015",
+    "1.09 ms per century, shorter modern record, 1680 to 2020",
+    "a little under 2",
+    "2",
+    "0"
+  ],
+  "strings": {
+    "case_tag": "Today",
+    "axis": "growth of the day, milliseconds per century",
+    "bar_a": "1.78 ms per century, ancient eclipses to modern records, 720 BC to AD 2015",
+    "bar_b": "1.09 ms per century, shorter modern record, 1680 to 2020",
+    "marker": "a little under 2",
+    "two": "2",
+    "zero": "0"
+  },
+  "params": {
+    "variant": "growth"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "axis",
+      "t_plan": 0.0,
+      "text": [
+        "axis",
+        "zero"
+      ]
+    },
+    {
+      "t": 1.56,
+      "anchor": "ancient",
+      "action": "ancient",
+      "t_plan": 2.0,
+      "text": [
+        "bar_a"
+      ]
+    },
+    {
+      "t": 3.4,
+      "anchor": "grown",
+      "action": "grown",
+      "t_plan": 4.0,
+      "text": [
+        "two"
+      ]
+    },
+    {
+      "t": 5.16,
+      "anchor": "two",
+      "action": "two",
+      "t_plan": 6.4,
+      "text": [
+        "marker"
+      ]
+    },
+    {
+      "t": 7.7166,
+      "anchor": "shorter",
+      "action": "shorter",
+      "t_plan": 10.0,
+      "text": [
+        "bar_b"
+      ]
+    },
+    {
+      "t": 9.32,
+      "anchor": "less",
+      "action": "less",
+      "t_plan": 11.6
+    }
+  ],
+  "notes": "Two teal bars from zero on a horizontal axis (0 to 2.2 milliseconds per century): 1.78 and 1.09, drawn to scale; a dashed marker at 2 labelled 'a little under 2'. The axis starts at zero and carries no numerals (the plan gives none), so no zoomed label applies. Fix pass 4 (review B M63-1, M63-2): numeral '2' at the dashed line on the axis; 'a little under 2' at the end of bar A; label B nearer its own bar than bar A. Fix pass 6 (review B M63-2, M63-3): the axis numerals stand in a row above the axis title (`0` at the origin, a root-adopted tick label, and `2` at the dashed line); bars are 40 px thick so label B can stand at least twice as far from bar A as from its own bar.",
+  "duration_plan": 12.0,
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "frames": 238,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 238 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "retime_log": [
+    "cue 4 (shorter) moved from 8.0 to 7.7166: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
+}

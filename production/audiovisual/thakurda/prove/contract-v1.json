@@ -1,0 +1,772 @@
+{
+ "schema": "eav.prove-contract/1",
+ "version": 1,
+ "title": "ঠাকুর্দ্দা (Thakurda), Rabindranath Tagore, 1895: cinematic audiobook film, film-01",
+ "production_prompt": "Rabindranath Tagore's Thakurda: character consistency, cultural accuracy and emotional storytelling in a complete, publication-intended Bengali cinematic audiobook film (Pilot B of the owner's acceptance brief of 16 Dec 2026).",
+ "audience": {
+  "primary": "Adult Bengali speakers in India, Bangladesh and abroad who read or want to hear Tagore's short stories",
+  "secondary": "Adult learners of Bengali literature who follow with captions",
+  "expects": [
+   "the complete story in its own words",
+   "a voice worth listening to for half an hour",
+   "pictures that respect the period and the people",
+   "nothing that looks machine-made or careless"
+  ],
+  "device": "phone first, television second",
+  "not_for": "children's programming (never made for kids)"
+ },
+ "promise": "Tagore's Thakurda complete and unabridged: an old man's proud make-believe, a young man's cruel joke, and the shame and tenderness that follow.",
+ "journey": [
+  "amused contempt for the old man's boasts",
+  "the narrator's own vanity laid bare",
+  "the mounting comedy of the false Lieutenant-Governor",
+  "the stop: Kusum weeping behind the door",
+  "shame, restitution at dawn",
+  "a humble proposal and a quiet close"
+ ],
+ "requirements": [
+  {
+   "id": "R-STORY-01",
+   "area": "story",
+   "text": "The film speaks the book's exact text: every unit of the cleared edition once, in order, nothing added inside the story, except the owner's approved spoken-word corrections listed here.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "0 units missing, repeated or reworded; 0 differences from the edition other than the listed approved deviations, each of which must appear exactly as approved",
+   "procedure": "Compare the caption sidecar's story cues with source.json (content_sha256 0da978c6...), letters and digits only; every difference must match one listed approved deviation, and every listed deviation must be found; eav qc captions and exact-text checks on the master.",
+   "approved_deviations": [
+    {
+     "id": "D-01",
+     "unit": "f01s001-t01",
+     "edition": "জমিদারের এককালে",
+     "spoken": "জমিদারেরা এককালে",
+     "approved_by": "owner",
+     "approved_at": "2026-12-12",
+     "evidence": "decisions.jsonl 2026-12-12T15:47:19 (item 8a) and 2026-12-12T19:28:25; owner feedback 12 Dec 2026 item a"
+    },
+    {
+     "id": "D-02",
+     "unit": "f01s005-t03",
+     "edition": "হয় নি?",
+     "spoken": "হয়নি তো?",
+     "approved_by": "owner",
+     "approved_at": "2026-12-12",
+     "evidence": "decisions.jsonl 2026-12-12T15:47:19 (item 8e) and 2026-12-12T19:28:25; owner feedback 12 Dec 2026 item e"
+    }
+   ]
+  },
+  {
+   "id": "R-STORY-02",
+   "area": "story",
+   "text": "The welcome and end cards say only true things about the work: title, author, year, premise; no claim the book does not support.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "every sentence of the welcome and description traced to a source",
+   "procedure": "Read the welcome captions and the description line by line against source.json and a cited bibliographic source."
+  },
+  {
+   "id": "R-STORY-03",
+   "area": "story",
+   "text": "A viewer who does not know the story can say, after the first two minutes, who Kailas Babu is and why the narrator finds him absurd.",
+   "kind": "subjective",
+   "mandatory": false,
+   "threshold": "independent viewer review answers both without help",
+   "procedure": "Blind reviewer reads only the first 120 s (frames and captions) and answers two questions."
+  },
+  {
+   "id": "R-STORY-04",
+   "area": "story",
+   "text": "The turn of the story lands: the laughter of the prank, then Kusum's weeping behind the door, then the narrator's shame, are three visibly different moods in picture and pace.",
+   "kind": "subjective",
+   "mandatory": false,
+   "threshold": "reviewer scores of story and ending 8 or more",
+   "procedure": "Blind review of scenes f01s021 to f01s028 as a temporal sequence."
+  },
+  {
+   "id": "R-FACT-01",
+   "area": "fact",
+   "text": "Every factual statement outside the story (author, year 1895, place, the public-domain statement) is supported by a named source.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "0 unsupported statements",
+   "procedure": "List each statement with its source; a statement without one fails."
+  },
+  {
+   "id": "R-FACT-02",
+   "area": "fact",
+   "text": "Period and culture are right for 1890s Calcutta: dress (dhuti, chadar, merjai), hookah and tobacco, furniture, lamps, the impostor's English dress and tall hat; nothing later than the period.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "0 open high or critical period defects in the master",
+   "procedure": "Full-size review of every shot against the bible and the period lexicon; each finding is a defect row."
+  },
+  {
+   "id": "R-VIS-01",
+   "area": "visual",
+   "text": "No shot of the master shows a broken body: extra, missing or detached limb or hand, headless figure, double or missing pupil, fused or extra fingers, melted face.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "0 open critical or high anatomy defects; every item of the owner's known-issues list fixed or replaced",
+   "procedure": "Every shot opened at full size by an independent reviewer; animated takes stepped through; the owner's 14 Dec list checked item by item."
+  },
+  {
+   "id": "R-VIS-02",
+   "area": "visual",
+   "text": "No stray lettering, numbers, modern objects, wires, poles or glows in any frame.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "0 open high defects of these kinds",
+   "procedure": "Full-size review of every shot; eav facegate glow list; detectors of the check line."
+  },
+  {
+   "id": "R-VIS-03",
+   "area": "visual",
+   "text": "One drawing style throughout: line, palette and rendering do not change from shot to shot.",
+   "kind": "subjective",
+   "mandatory": false,
+   "threshold": "reviewer flags fewer than 5 percent of shots as off-style",
+   "procedure": "Blind reviewer marks off-style shots on the contact sheets of the whole master."
+  },
+  {
+   "id": "R-VIS-04",
+   "area": "visual",
+   "text": "Each picture shows what its narration says at that moment: the named person, action, object and place.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "0 shots that contradict their narration; under 10 percent merely generic",
+   "procedure": "Reviewer reads each shot's caption text beside its frame."
+  },
+  {
+   "id": "R-CONS-01",
+   "area": "consistency",
+   "text": "Kailas Babu, the narrator, Kusum, the friend who plays the Lieutenant-Governor and the servant are each recognisably one person in every shot: face, age, build, hair and dress.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "0 shots where a principal is judged a different person",
+   "procedure": "Per-character sheets across all scenes, judged by an independent reviewer against the bible anchor."
+  },
+  {
+   "id": "R-CONS-02",
+   "area": "consistency",
+   "text": "Each place keeps its layout, furniture and light from shot to shot within a scene, and a place seen again is the same place.",
+   "kind": "objective",
+   "mandatory": false,
+   "threshold": "0 open high continuity defects",
+   "procedure": "Reviewer compares the shots of each location side by side."
+  },
+  {
+   "id": "R-ANIM-01",
+   "area": "animation",
+   "text": "No animated take morphs a face, hand or object, jumps, stutters or flashes.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "0 open high or critical motion defects; qc hitches and flashes pass",
+   "procedure": "Frame-stepped review of every animated take in the master; eav qc on the master; motion gate records."
+  },
+  {
+   "id": "R-ANIM-02",
+   "area": "animation",
+   "text": "Camera movement serves the sentence being spoken; a still moment is allowed to be still.",
+   "kind": "subjective",
+   "mandatory": false,
+   "threshold": "reviewer score of animation 8 or more",
+   "procedure": "Blind review of temporal sequences."
+  },
+  {
+   "id": "R-NAR-01",
+   "area": "narration",
+   "text": "The narration is the owner-approved voice, with every owner-flagged word fix present, and passes the narration quality gate.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "narration score 80 or more on the current takes; 0 owner-flagged fixes missing",
+   "procedure": "eav score on the take set in the master; the owner-fix take list checked against the master's voice manifest."
+  },
+  {
+   "id": "R-NAR-02",
+   "area": "narration",
+   "text": "Pronunciation, emphasis and pauses are right for literary Bengali (sadhu bhasha) to a native listener.",
+   "kind": "subjective",
+   "mandatory": false,
+   "threshold": "the owner's listen, recorded",
+   "procedure": "Only a person can hear this: the owner's listen of the final master. No AI reviewer may mark it."
+  },
+  {
+   "id": "R-SND-01",
+   "area": "sound",
+   "text": "The mix meets the delivery spec.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "integrated loudness -16 LUFS within 1 LU; true peak -1.0 dBTP or lower; no digital silence inside the film",
+   "procedure": "ffmpeg ebur128 on the master; eav qc loudness, true_peak, digital_zero."
+  },
+  {
+   "id": "R-SND-02",
+   "area": "sound",
+   "text": "Narration stays clear over music and effects, also on a phone speaker.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "speech over music margin passes eav qc in all 28 scenes; in the 300 to 3400 Hz band the narration-present level is at least 10 dB above the narration-absent level",
+   "procedure": "eav qc margin; band-limited level measured with ffmpeg on the master during and between caption cues."
+  },
+  {
+   "id": "R-SND-03",
+   "area": "sound",
+   "text": "Music and effects follow the scene: a change of mood has a change of music, and silence is used on purpose.",
+   "kind": "subjective",
+   "mandatory": false,
+   "threshold": "reviewer score of audio 8 or more; a listener is required",
+   "procedure": "Owner or human listener; AI reviewers can only read the cue sheets and levels."
+  },
+  {
+   "id": "R-CAP-01",
+   "area": "captions",
+   "text": "Bengali captions carry every spoken sentence, in time with the voice, with correct conjuncts and no missing glyph.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "every narration unit covered; 0 cues outside its speech by more than 0.5 s; 0 tofu or broken conjuncts",
+   "procedure": "Compare the sidecar with the unit timing; render check of the caption font; eav qc captions."
+  },
+  {
+   "id": "R-CAP-02",
+   "area": "captions",
+   "text": "A sidecar in SRT and VTT accompanies the master and matches it to the frame.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "sidecar duration and last cue within the master's duration; sha256 recorded",
+   "procedure": "ffprobe and the sidecar's last cue; manifest."
+  },
+  {
+   "id": "R-ACC-01",
+   "area": "accessibility",
+   "text": "Burned-in text is readable on a phone: large enough, inside safe margins, with contrast.",
+   "kind": "objective",
+   "mandatory": false,
+   "threshold": "caption text height 4 percent of frame height or more; inside the 5 percent safe margin",
+   "procedure": "Measure on frames of the master."
+  },
+  {
+   "id": "R-ACC-02",
+   "area": "accessibility",
+   "text": "An English subtitle track exists so that a non-Bengali viewer can follow.",
+   "kind": "hypothesis",
+   "mandatory": false,
+   "threshold": "present or recorded as not made",
+   "procedure": "A translated sidecar reviewed by a person; its effect on audience is unverified."
+  },
+  {
+   "id": "R-PLAT-01",
+   "area": "platform",
+   "text": "The master file is a valid YouTube long-form upload.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "H.264 1920x1080 at 24 fps, AAC 48 kHz stereo, no black bars, plays to the end",
+   "procedure": "ffprobe; eav qc black_bars; full decode with ffmpeg -f null."
+  },
+  {
+   "id": "R-PLAT-02",
+   "area": "platform",
+   "text": "The publication package carries the required declarations: altered or synthetic content disclosed, not made for kids, the how-it-was-made line, the source and public-domain statement.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "all four present in the checklist and description",
+   "procedure": "eav social checklist for the film; description text read against the platform's current help pages."
+  },
+  {
+   "id": "R-PLAT-03",
+   "area": "platform",
+   "text": "Three title options and three thumbnails pass the packaging checks; chapters start at 0:00 and follow the story's two chapters and its turn.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "packaging checks pass; 3 or more chapters, each 10 s or longer",
+   "procedure": "eav packaging; chapter list checked against the master's timing."
+  },
+  {
+   "id": "R-PLAT-04",
+   "area": "platform",
+   "text": "Two vertical Shorts and one Instagram reel are native 9:16 compositions that end on an open question or the film.",
+   "kind": "objective",
+   "mandatory": false,
+   "threshold": "1080x1920, 60 s or less for Shorts, qc pass",
+   "procedure": "eav reel and qc for each."
+  },
+  {
+   "id": "R-RIGHTS-01",
+   "area": "rights",
+   "text": "The text is in the public domain in every active region and every model, sound and music element has a licence record that permits commercial use.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "0 elements without a record; 0 models outside the licence allowlist",
+   "procedure": "source.json rights; the sound and music licence records; build manifests' model licences."
+  },
+  {
+   "id": "R-INT-01",
+   "area": "integrity",
+   "text": "A masked edit used in any version changed no pixel outside its mask, and no frozen reference was altered.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "outside_px 0 for every masked edit in the master; frozen sha256 unchanged",
+   "procedure": "Import-check records of each edit job; refpipe freeze records."
+  },
+  {
+   "id": "R-INT-02",
+   "area": "integrity",
+   "text": "Every picture, clip, voice take and cue in the master is traceable to a job, a pick and a sha256 in the record.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "0 untraceable elements",
+   "procedure": "record.json and picks provenance against the master's shot list."
+  },
+  {
+   "id": "R-INT-03",
+   "area": "integrity",
+   "text": "The final master is inspected whole after the last correction, not only the corrected shots.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "one full pass of the final file recorded with what was and was not inspected",
+   "procedure": "Reviewer scorecard rows with inspected.full_master true for the final version."
+  },
+  {
+   "id": "R-RES-01",
+   "area": "resilience",
+   "text": "A cut-short GPU session resumes without redoing finished items (pipeline criterion, tested on this title's edit job).",
+   "kind": "objective",
+   "mandatory": false,
+   "threshold": "second session keeps the journaled candidate and completes; manifest sessions 2",
+   "procedure": "The resume validation job on a real GPU; never a stand-in run."
+  },
+  {
+   "id": "R-COST-01",
+   "area": "cost",
+   "text": "Corrections after the baseline stay inside this contract's budget.",
+   "kind": "objective",
+   "mandatory": true,
+   "threshold": "at or under the budget figures of this contract",
+   "procedure": "Ledger rows of jobs built after the freeze."
+  },
+  {
+   "id": "R-AUD-01",
+   "area": "audience",
+   "text": "The opening gives a reason to keep watching within 30 seconds.",
+   "kind": "hypothesis",
+   "mandatory": false,
+   "threshold": "measured after publication: retention at 30 s",
+   "procedure": "Post-publication experiment; before publication only reviewer opinion."
+  }
+ ],
+ "rejection_criteria": [
+  {
+   "id": "X-01",
+   "text": "Any open critical defect anywhere in the master."
+  },
+  {
+   "id": "X-02",
+   "text": "A book sentence missing, repeated or changed in narration or captions."
+  },
+  {
+   "id": "X-03",
+   "text": "An asset or model without a commercial-use licence record."
+  },
+  {
+   "id": "X-04",
+   "text": "A pixel changed outside an edit mask, or a frozen reference altered."
+  },
+  {
+   "id": "X-05",
+   "text": "A final master that was not inspected whole after its last change."
+  },
+  {
+   "id": "X-06",
+   "text": "Loudness or true peak outside the delivery spec."
+  },
+  {
+   "id": "X-07",
+   "text": "The AI disclosure missing from the publication package."
+  },
+  {
+   "id": "X-08",
+   "text": "A principal character who is visibly a different person in different shots."
+  },
+  {
+   "id": "X-09",
+   "text": "An item of the owner's known-issues list (14 Dec 2026) still in the master."
+  }
+ ],
+ "scenes": [
+  {
+   "scene": "f01s001",
+   "expectation": "Nayanjor's former splendour: the old babu culture at its height.",
+   "must_show": [
+    "zamindar house in its glory",
+    "period dress"
+   ],
+   "must_not_show": [
+    "modern objects",
+    "lettering"
+   ]
+  },
+  {
+   "scene": "f01s002",
+   "expectation": "Extravagance that could not last: lamps, feasts, waste.",
+   "must_show": [
+    "many-wicked lamps or lavish display"
+   ],
+   "must_not_show": [
+    "electric light"
+   ]
+  },
+  {
+   "scene": "f01s003",
+   "expectation": "Kailas Babu leaves Nayanjor for Calcutta with his son; the family shrinks to him and a granddaughter.",
+   "must_show": [
+    "Kailas Babu",
+    "a modest Calcutta house"
+   ],
+   "must_not_show": [
+    "a different old man"
+   ]
+  },
+  {
+   "scene": "f01s004",
+   "expectation": "He draws grand cheques on the failed bank of past glory; the narrator's irritation.",
+   "must_show": [
+    "Kailas Babu talking",
+    "the narrator listening"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s005",
+   "expectation": "The older narrator looks back: what harm was there in it.",
+   "must_show": [
+    "the narrator"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s006",
+   "expectation": "A spotless man with few clothes, each one cared for.",
+   "must_show": [
+    "Kailas Babu's neat dress and bedding"
+   ],
+   "must_not_show": [
+    "dirt or disorder"
+   ]
+  },
+  {
+   "scene": "f01s007",
+   "expectation": "Without a servant he pleats his own dhuti behind a closed door.",
+   "must_show": [
+    "Kailas Babu pleating cloth alone",
+    "closed door"
+   ],
+   "must_not_show": [
+    "a servant helping"
+   ]
+  },
+  {
+   "scene": "f01s008",
+   "expectation": "A gentle man whose boasts are a duty to his ancestors.",
+   "must_show": [
+    "Kailas Babu with neighbours"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s009",
+   "expectation": "Neighbours bring cheap tobacco and praise it as costly; he plays along.",
+   "must_show": [
+    "hookah",
+    "neighbours"
+   ],
+   "must_not_show": [
+    "cigarettes"
+   ]
+  },
+  {
+   "scene": "f01s010",
+   "expectation": "He smiles and does not contradict; parting remarks about Nayanjor.",
+   "must_show": [
+    "Kailas Babu smiling",
+    "neighbours leaving"
+   ],
+   "must_not_show": [
+    "a different old man from f01s009"
+   ]
+  },
+  {
+   "scene": "f01s011",
+   "expectation": "He knows they know; the shared pretence.",
+   "must_show": [
+    "Kailas Babu",
+    "neighbours"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s012",
+   "expectation": "The narrator wants to knock the false fort down.",
+   "must_show": [
+    "the narrator apart, scornful"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s013",
+   "expectation": "Chapter two: the narrator examines his own younger pride.",
+   "must_show": [
+    "the young narrator"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s014",
+   "expectation": "His high price in the marriage market.",
+   "must_show": [
+    "the young narrator, self-satisfied"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s015",
+   "expectation": "No equal to be found in small Bengal: comic vanity.",
+   "must_show": [
+    "the narrator"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s016",
+   "expectation": "The granddaughter Kusum, often seen, never thought a beauty; the proposal talk.",
+   "must_show": [
+    "Kusum as an ordinary young girl of the household",
+    "Kailas Babu"
+   ],
+   "must_not_show": [
+    "a glamorous Kusum",
+    "a child much younger than marriageable age in the story"
+   ]
+  },
+  {
+   "scene": "f01s017",
+   "expectation": "The narrator's wounded anger, kept quiet.",
+   "must_show": [
+    "the narrator angry"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s018",
+   "expectation": "People invent pleasant lies for the old man; a pensioner neighbour.",
+   "must_show": [
+    "neighbours with Kailas Babu"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s019",
+   "expectation": "The narrator whispers that the Lieutenant-Governor will call tomorrow.",
+   "must_show": [
+    "the narrator and Kailas Babu aside",
+    "morning"
+   ],
+   "must_not_show": [
+    "a crowd"
+   ]
+  },
+  {
+   "scene": "f01s020",
+   "expectation": "Arrangements: an interpreter, nobody else to be present.",
+   "must_show": [
+    "Kailas Babu anxious and pleased"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s021",
+   "expectation": "His one costly shawl spread on the chowki; the false Lieutenant-Governor seated on it.",
+   "must_show": [
+    "the shawl on the seat",
+    "the friend in English dress"
+   ],
+   "must_not_show": [
+    "a real official escort"
+   ]
+  },
+  {
+   "scene": "f01s022",
+   "expectation": "The friend in a tall hat nods gravely; Kailas Babu's elaborate courtesy; gifts offered.",
+   "must_show": [
+    "tall hat",
+    "Kailas Babu bowing or offering"
+   ],
+   "must_not_show": [
+    "the hat removed"
+   ]
+  },
+  {
+   "scene": "f01s023",
+   "expectation": "The narrator runs to a nearby room to laugh, and finds Kusum there.",
+   "must_show": [
+    "the narrator laughing then stopped",
+    "Kusum"
+   ],
+   "must_not_show": [
+    "a distorted face"
+   ]
+  },
+  {
+   "scene": "f01s024",
+   "expectation": "His laughter dies: what he has done was not only a joke.",
+   "must_show": [
+    "the narrator ashamed"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s025",
+   "expectation": "He sees Kusum differently for the first time.",
+   "must_show": [
+    "Kusum seen with respect"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s026",
+   "expectation": "A sleepless night; at dawn he carries the taken valuables back like a thief.",
+   "must_show": [
+    "dawn",
+    "the narrator carrying the things"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s027",
+   "expectation": "The little girl's tender deceit to protect her grandfather; the narrator's tears.",
+   "must_show": [
+    "Kusum and Kailas Babu",
+    "the narrator moved"
+   ],
+   "must_not_show": []
+  },
+  {
+   "scene": "f01s028",
+   "expectation": "The narrator, ashamed and humble, proposes for Kusum.",
+   "must_show": [
+    "the narrator before Kailas Babu",
+    "a quiet ending"
+   ],
+   "must_not_show": [
+    "a wedding spectacle the text does not have"
+   ]
+  }
+ ],
+ "scorecard": {
+  "threshold": 90,
+  "dimensions": [
+   {
+    "id": "story",
+    "name": "Storytelling and emotional engagement",
+    "weight": 15
+   },
+   {
+    "id": "hook",
+    "name": "Hook and attention",
+    "weight": 15
+   },
+   {
+    "id": "visual",
+    "name": "Visual and cinematic quality",
+    "weight": 15
+   },
+   {
+    "id": "fact",
+    "name": "Factual and source accuracy",
+    "weight": 15
+   },
+   {
+    "id": "audio",
+    "name": "Audio, voice and sound design",
+    "weight": 10
+   },
+   {
+    "id": "animation",
+    "name": "Animation and temporal continuity",
+    "weight": 10
+   },
+   {
+    "id": "originality",
+    "name": "Originality and differentiation",
+    "weight": 5
+   },
+   {
+    "id": "accessibility",
+    "name": "Accessibility and clarity",
+    "weight": 5
+   },
+   {
+    "id": "platform",
+    "name": "Platform suitability",
+    "weight": 5
+   },
+   {
+    "id": "ending",
+    "name": "Ending and narrative satisfaction",
+    "weight": 5
+   }
+  ]
+ },
+ "gates": [
+  {
+   "id": "fact",
+   "name": "Factual and source verification",
+   "owner_only": false
+  },
+  {
+   "id": "rights",
+   "name": "Copyright and commercial-use compliance",
+   "owner_only": false
+  },
+  {
+   "id": "pixels",
+   "name": "Pixel preservation and freeze guarantees",
+   "owner_only": false
+  },
+  {
+   "id": "defects",
+   "name": "No open critical audiovisual defect",
+   "owner_only": false
+  },
+  {
+   "id": "inspected",
+   "name": "Complete rendered master inspected",
+   "owner_only": false
+  },
+  {
+   "id": "regression",
+   "name": "Required regression and GPU tests passed",
+   "owner_only": false
+  },
+  {
+   "id": "human",
+   "name": "Human viewer acceptance",
+   "owner_only": true
+  }
+ ],
+ "budget": {
+  "iterations_max": 3,
+  "colab_cu_max": 60,
+  "modal_usd_max": 0,
+  "hosted_credits_max": 0,
+  "wall_hours_max": 96
+ },
+ "notes": [
+  "Version 1 (live cut j of 14 Dec 2026, sha256 8df59ffc...) was made before this contract; it is judged against it unchanged.",
+  "The scorecard threshold of 90 is an uncalibrated starting value, not a predictor of audience performance.",
+  "Modal is at 0 on the owner's 15 Dec 2026 instruction to wait on Colab; RunPod spend is not authorised by this contract.",
+  "R-STORY-01 lists the owner's two spoken-word corrections of 12 Dec 2026 as approved deviations (owner, 16 Dec 2026: an explicitly approved change should not fail the test). The list is closed at freeze: a further deviation needs a new contract version."
+ ],
+ "frozen": {
+  "at": "2026-12-16T04:41:34Z",
+  "by": "root (Claude session, 16 Dec 2026)",
+  "sha256": "b484b28f62fa7c9d665aaffde1dc61de5571cfb8308b723e07877569310b49d3"
+ }
+}

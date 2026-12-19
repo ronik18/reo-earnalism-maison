@@ -1,0 +1,73 @@
+{
+  "shot": 58,
+  "template": "T9",
+  "duration": 1.8333,
+  "case_tag": "Today",
+  "plan_row": "direction-manifest-v4.md table 2, shot 58",
+  "plan_text": [
+    "Today",
+    "None of this is a forecast"
+  ],
+  "strings": {
+    "case_tag": "Today",
+    "none": "None of this is a forecast"
+  },
+  "params": {
+    "variant": "forecast"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "None",
+      "action": "none",
+      "t_plan": 0.0,
+      "text": [
+        "none"
+      ]
+    },
+    {
+      "t": 1.3117,
+      "anchor": "forecast",
+      "action": "forecast",
+      "t_plan": 2.0
+    }
+  ],
+  "notes": "Card 'None of this is a forecast' on the slow star ground, two lines at the hero size. The shot is 44 frames (1.83 s): the words are on screen from the opening fade to the end. 'forecast' holds (the plan's highlight) as part of the card; there is no extra mark.",
+  "duration_plan": 2.4,
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 1,
+        "scale": 1.012,
+        "look": [
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0.1,
+          -0.1
+        ]
+      }
+    ]
+  },
+  "frames": 44,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 44 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "retime_log": [
+    "cue 0 (none) moved from 0.1917 to 0.0: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+ "body_bytes": 6352,
+ "body_sha256": "20626748aa8706a4d4f192feab2773cbca6f4d60d6c87bede1e2b894f74072fa",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r13-e02#1",
+ "modelVersion": "gemini-4-hydrogen",
+ "text": "{\"findings\": [{\"check_id\": \"e2\", \"severity\": \"info\", \"locator\": \"00:00-00:22\", \"observation\": \"Calm, measured, and clear documentary narration.\"}], \"answers\": [{\"id\": \"e1\", \"answer\": \"yes\", \"note\": \"Pitch rises on stressed words and falls naturally at the ends of statements.\"}, {\"id\": \"e2\", \"answer\": \"yes\", \"note\": \"The narrator sounds engaged, natural, and comprehends the text.\"}], \"injection_suspected\": false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 134,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 134
+   }
+  ],
+  "promptTokenCount": 1962,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1283
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 679
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 914,
+  "totalTokenCount": 3010
+ }
+}

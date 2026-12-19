@@ -1,0 +1,47 @@
+{
+  "target": "refs",
+  "note": "GPU check of the stopped-run release, built into the job (16 Dec 2026), for the RunPod route where nobody can interrupt a notebook from outside: the masked plate of sheet-fixes-20261216-release-in.json with the same boxes, seed, steps and CFG, one candidate instead of two to keep the run short. Pass one stops itself after 10 denoising steps with the job's own step hook; the release step runs; memory is read before and after; pass two makes the candidate in full and its peak is read. The coded rule is the release step's own: 1 GiB or more still allocated after the release means it did not let go. The peak of pass two is recorded for comparison with an uninterrupted run (about 39 GiB) and is not judged by code. Validation outputs: not for picking.",
+  "items": [
+    {
+      "key": "plate-nayanjor-ruin-day",
+      "source": {
+        "job": "sheets-thakurda-redo-20261215-l4of4",
+        "file": "plate-nayanjor-ruin-day--c2.png"
+      },
+      "source_faults": [
+        "off-canon: A lit candle on a stand and a lit lantern on a post stand by the columns, directly contradicting 'nothing lit, no lamps or candles'; their warm pools break the flat grey-green daylight."
+      ],
+      "instruction": "Remove the lit candle on its stand and the lit lantern on its post; continue the weathered stone step, floor and column base behind them in flat grey-green daylight with no warm glow",
+      "negative": "candle, lantern, lamp, flame, fire, warm glow, light pool, post, stand, blur, smudge",
+      "seed": 1509,
+      "candidates": 1,
+      "steps": 40,
+      "true_cfg_scale": 4.0,
+      "source_faults_later": [
+        "off-canon: Banyan reads as a freestanding twisted tree with hanging aerial roots; few roots actually creep over the walls."
+      ],
+      "mask": {
+        "boxes": [
+          [
+            712,
+            830,
+            790,
+            1030
+          ],
+          [
+            900,
+            815,
+            1005,
+            1110
+          ]
+        ],
+        "grow": 16,
+        "feather": 12
+      }
+    }
+  ],
+  "min_vram_gib": 70,
+  "release_check": {
+    "stop_after_steps": 10
+  }
+}

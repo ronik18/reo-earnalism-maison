@@ -20,6 +20,9 @@ check still passes, every approval still needs its independent review.
 | New sound names, bible consistency edits that follow the book's own text (a missing group, a dress that contradicts a scene) | Never changes the approved design baseline |
 | Redo of a hard-failed still (`anachronism:`, eyes, detached hand) and of an unusable anchor | New `job stills` per scene with positive wording and 3 candidates inside the reserve (`lessons.md`); the owner runs Colab and picks |
 | Tooling: planner options, lint checks, briefs, the lessons file | With tests; mirrored into `.agents/skills/earnalism-audiovisual` |
+| A minor narration refinement (owner, 17 Dec 2026: "where they improve the viewer's experience without altering scientific meaning, source fidelity, attribution or legal compliance") | A numbered change in the script with its reason; only the affected take regenerated; two recognisers, the meters and the Gemini audio review on the new take; names or sources taken out of the spoken line stay in an on-screen citation, the description and the evidence ledger. A fact, a figure, a claim's strength, a credit, a quotation or a frozen contract row is not a refinement: the owner's |
+| Replacing a rendered or generated picture with a real photograph (owner, 18 Dec 2026) | The owner's words: "For future equivalent decisions, autonomously select verified, commercially permitted photographic alternatives when they demonstrably outperform synthetic rendering, provided factual representation, copyright compliance and cinematic quality are preserved." Root does it when all of these hold: the source and its bytes are verified and hashed; the source's published terms permit commercial use; an independent reviewer finds the photograph better than the render against the same contract row; it is captioned as what it is and nothing presents it as something else; it is not altered beyond crop and resampling unless the contract says otherwise; the rights rows are filled truthfully; the decision is logged in the title's `decisions.jsonl`. Still the owner's: terms that are unclear; a purchase, a fee or a signed agreement; a picture of an identifiable person; any lowered threshold. The contract row is re-framed first (see [reference comparison](reference-comparison.md)) |
+| Replacing a rendered or generated picture with a real satellite composite or other verified real imagery; judging a reference row by its named attributes (owner, 18 Dec 2026, second approval) | The owner's words: "Apply the same evidence-backed approach to future equivalent production decisions without reducing cinematic quality, scientific accuracy or legal compliance." The photograph rule above applies, with these added: the picture is named for exactly what it is (a composite is called a composite, with its date; never a single photograph, a live observation or the hypothetical scene); every named attribute of the reference row is judged by an independent reviewer with the threshold unchanged; movement is judged only on moving footage, never from a still; an attribute the framing cannot show is INSUFFICIENT EVIDENCE, never a pass; crop and resampling are documented; the finished shot is reviewed independently, including compression, continuity and a phone's width. Still the owner's: everything the photograph rule keeps, and a change of how a frozen row is compared when the owner has not named that row. The change goes into a new contract version; a frozen one is never edited |
 | Which of several equal fixes to take, ordering, parallel agents | Prefer the cheapest in tokens and time that meets the bar |
 
 ## GPU jobs: Modal and Colab (owner, 5 December 2026: "Yes, also take over Modal and Colab jobs within the caps")
@@ -150,3 +153,30 @@ autonomously. Root therefore uses every accepted tool, saves and publishes its o
 month cap in `rates.json` where a title needs it, recording the figure and reason in `decisions.jsonl` first. What stays
 outside this: a provider's own workspace spend limit (only the owner can raise it), publishing to the public, rights and
 clearance, and anything that cannot be undone.
+
+## Owner instruction, 18 Dec 2026: disk space is the agents' own work
+
+The owner told both agents to manage disk space themselves instead of stopping and waiting (AGENTS.md; the words are in
+`docs/media-studio/OWNER_AMENDMENTS_20261218B.md`, section P). One owner per host: Codex for the owner's computer, root for
+the cloud container. Root deletes nothing on the owner's computer.
+
+- Before a render, transfer or assembly, forecast its peak (frames, intermediates, archives, the copy made during a transfer,
+  the output) from measured sizes and check it against free space with a margin; never plan a whole-film intermediate on a
+  small disk. A guard's stop level is never lowered.
+- Reclaim only what is provably redundant: a scratch file whose sha256 and size equal an object named in a committed
+  `.media.json`, with a second readable copy, in a folder no running job reads. Dry run first; then record the list, the bytes
+  reclaimed and the free space afterwards in the title's `decisions.jsonl` (kind `storage_reclaim`).
+- A local media-folder copy of a superseded build (its shot has a different accepted build; it is not accepted, not with a
+  reviewer and not read by a maker) may also be released, on three checks made in the same session: its sha256 equals the
+  folder's `.media.json`, `media-check` finds the folder's objects in the private store, and one object has been removed,
+  pulled back with `media-pull` and found equal. The `.media.json` stays, so the file can be restored by name. Accepted,
+  taken and under-review builds keep their local copies until the film is assembled.
+- Never by age or name alone, never recursively over a folder, and never: repositories or worktrees, credentials, models,
+  source media, accepted or frozen assets, manifests, logs, checkpoints, a live job's files, or the last copy of anything.
+  Rendered frames under a preservation ruling are moved by verified copy, not removed.
+- A transfer container is released only after the receiver has verified the manifest, the bytes and the hashes and stored
+  them where they can be read back; the receipt is acknowledged promptly so the sender can release its copy.
+- If space still cannot be made stable: smaller batches, or a qualified other host under the existing ownership, equivalence
+  and budget rules. No host is mixed inside one clip, no completed frame is rendered again, no job is duplicated.
+- Ask the owner only when every safe route is exhausted, a physical action is needed, or the decision touches personal data,
+  rights or spending that cannot be undone; say the blocker, the evidence, what was tried and the smallest action needed.

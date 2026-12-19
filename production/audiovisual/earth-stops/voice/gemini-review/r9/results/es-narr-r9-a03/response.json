@@ -1,0 +1,28 @@
+{
+ "body_bytes": 9481,
+ "body_sha256": "ef2a5a68ee51ea225796f55aa47172941be3ebb333cc7aefc3210692d82acb59",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r9-a03#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"high\",\n      \"locator\": \"00:48\",\n      \"observation\": \"The narrator says 'NASA lists' instead of the scripted 'listed'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"The narrator deviated from the script at 00:48 by saying 'NASA lists' instead of 'listed'.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, figures, and technical terms are pronounced clearly and accurately.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is natural and completely free of synthetic artefacts.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is steady and comfortable for a documentary narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries without unnatural gaps.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"The delivery is appropriately expressive and well-suited to the text.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean without noise, distortion, or clipping.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete from the first to the final word.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 429,
+  "promptTokenCount": 3602,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1490
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 2112
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1451,
+  "totalTokenCount": 5482
+ }
+}

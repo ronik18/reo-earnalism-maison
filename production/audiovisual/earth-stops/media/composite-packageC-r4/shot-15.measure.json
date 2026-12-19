@@ -1,0 +1,58 @@
+{
+ "shot": 15,
+ "frames": 169,
+ "frames_expected": 169,
+ "integrity_after_encoding": {
+  "max_diff_code_values": 22,
+  "mean_diff_code_values": 0.3519,
+  "p99.9_worst_frame": 8.0
+ },
+ "integrity_before_encoding": {
+  "mode": "within one level",
+  "dither": "tpdf-1-level",
+  "max_diff_vs_undithered_plate": 1,
+  "pixels_more_than_one_level_off": 0
+ },
+ "block_boundary_ratio": {
+  "limb_left_band": {
+   "before_encode": {
+    "8": 0.994,
+    "16": 0.9
+   },
+   "after_encode": {
+    "8": 0.99,
+    "16": 0.894
+   }
+  },
+  "limb_right_band": {
+   "before_encode": {
+    "8": 1.005,
+    "16": 1.031
+   },
+   "after_encode": {
+    "8": 1.001,
+    "16": 1.027
+   }
+  },
+  "dark_sky_left": {
+   "before_encode": {
+    "8": NaN,
+    "16": NaN
+   },
+   "after_encode": {
+    "8": NaN,
+    "16": NaN
+   }
+  }
+ },
+ "legal_black_Y64_10bit": {
+  "below_64_free_of_overlays": 321325,
+  "below_64_under_or_near_overlays": 163,
+  "below_64_total": 321488,
+  "below_64_max_per_frame": 2462,
+  "min_luma": 62,
+  "outside_20_984_worst_frame_percent": 0.0,
+  "outside_20_984_worst_frame": 0,
+  "refusal": []
+ }
+}

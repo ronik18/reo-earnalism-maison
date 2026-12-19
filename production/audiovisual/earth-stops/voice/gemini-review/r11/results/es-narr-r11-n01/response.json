@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5157,
+ "body_sha256": "bac14493747e7fe8548473be87c7ca4456eb79f296301b15ee14cc1338ba95bd",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r11-n01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"n1\",\n      \"severity\": \"info\",\n      \"locator\": \"00:19-00:21\",\n      \"observation\": \"Deguen is pronounced at ~00:20 as 'DAY-gwen' (/ˈdeɪɡwɛn/), and Lasbleis is pronounced at ~00:21 as 'lahz-BLAY' (/lɑːzˈbleɪ/), each spoken fluently without hesitation or stumbling.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"n1\",\n      \"answer\": \"yes\",\n      \"note\": \"Both surnames are pronounced fluently as single, clear words without any restart, stumbling, hesitation, or spelling out.\"\n    },\n    {\n      \"id\": \"n2\",\n      \"answer\": \"yes\",\n      \"note\": \"Both surnames blend naturally with the surrounding speech in pace, volume, and timbre, with no audible cuts, splices, or glitches.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 253,
+  "promptTokenCount": 2155,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1302
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 853
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 818,
+  "totalTokenCount": 3226
+ }
+}

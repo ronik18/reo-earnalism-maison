@@ -7,7 +7,7 @@
       "n": 1,
       "start": 0.0,
       "end": 4.45,
-      "framing": "medium shot",
+      "framing": "close-up",
       "camera": {
         "move": "push_in",
         "zoom": 0.04,
@@ -16,7 +16,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "Kailas babu seated on the white-sheeted chouki, a gentle proud smile, one hand lifted in a grand sweeping gesture as he holds forth, in warm daylight",
+      "subject": "Kailas babu seated on the white-sheeted chouki, a gentle proud smile, chin raised, eyebrows high as he speaks grandly, in plain bright daylight",
       "bible_refs": [
         "kailas"
       ],
@@ -41,7 +41,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a large faded painted portrait of a plump moustached zamindar in a plain wooden frame, hung high on the whitewashed wall above the white-sheeted chouki, a bar of warm daylight across it",
+      "subject": "a large faded painted portrait of a plump moustached zamindar in a plain wooden frame, hung high on the plain wall beside the window, in plain bright daylight",
       "bible_refs": [],
       "sound": {
         "vo": "অহঙ্কার করিতেন সেটা যেন পূর্ব্বপুরুষদের প্রতি কর্ত্তব্য বোধে করিতেন;",
@@ -64,7 +64,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "two moustached neighbours in white dhotis and cotton shirts seated on a woven mat, chuckling warmly with twinkling eyes, faces turned toward the chouki, in warm daylight",
+      "subject": "the young neighbour with short black hair, a thick black moustache and a brown cloth tied round his waist and the elder neighbour with the grey-white moustache and cream chadar, seated on a woven mat in white cotton shirts, chuckling warmly with twinkling eyes, faces turned toward the chouki, in plain bright daylight",
       "bible_refs": [
         "neighbours"
       ],
@@ -89,7 +89,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a moustached neighbour of about forty grinning warmly, mouth open mid-greeting, seen from behind his shoulder looking up at Kailas babu, who smiles down kindly from his chouki, in warm daylight",
+      "subject": "the grey-haired neighbour with the curled black moustache and beige chadar, grinning warmly, mouth open mid-greeting, over his shoulder Kailas babu, who smiles down kindly from his chouki, in plain bright daylight",
       "bible_refs": [
         "kailas",
         "neighbours"
@@ -116,7 +116,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "seen from the arched doorway, a tight row of white-clad backs seated on the woven mat and two men standing against the wall, facing a white-sheeted chouki at the far end where a small white-haired figure sits, in warm daylight",
+      "subject": "seen from the doorway, five white-clad men seen only from behind, three seated on the woven mat and two standing along the side wall, all facing the white-sheeted chouki where a small bald figure with a white moustache sits, in plain bright daylight",
       "bible_refs": [
         "kailas",
         "neighbours"
@@ -144,7 +144,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a small round brass tobacco box standing open on the red-oxide floor beside a woven mat, holding only a few dry brown shreds, in warm daylight",
+      "subject": "a small round brass tobacco box standing open on the red-oxide floor beside a woven mat, holding a little dry brown tobacco, in plain bright daylight",
       "bible_refs": [],
       "sound": {
         "vo": "কিন্তু দৈন্যাবস্থায় পাছে তাঁহার তামাকের খরচটা গুরুতর হইয়া উঠে এই জন্য",
@@ -159,23 +159,23 @@
     {
       "n": 7,
       "start": 29.184,
-      "end": 35.697,
+      "end": 34.524,
       "framing": "medium shot",
       "camera": {
-        "move": "none",
-        "zoom": 0.0,
-        "pan_x": 0.0,
-        "ease": "none"
+        "move": "drift",
+        "zoom": 0.03,
+        "pan_x": -0.04,
+        "ease": "both"
       },
-      "motion": "wan",
-      "wan_res": "1280x704",
-      "subject": "a moustached neighbour in a white dhoti and cotton shirt standing at left in profile, a thick plain brown-paper-wrapped bundle of tobacco held at chest height, Kailas babu seated at right on the white-sheeted chouki facing him, a clear gap between them, both smiling, in warm daylight",
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "the elder neighbour with the grey-white moustache and cream chadar standing at left in profile, a thick plain brown-paper-wrapped bundle of tobacco tucked under his arm, Kailas babu seated at right on the white-sheeted chouki facing him, a clear gap between them, both smiling, in plain bright daylight",
       "bible_refs": [
         "kailas",
         "neighbours"
       ],
       "sound": {
-        "vo": "প্রায়ই পাড়ার কেহ না কেহ দুই এক সের তামাক কিনিয়া লইয়া গিয়া তাঁহাকে বলিত,",
+        "vo": "প্রায়ই পাড়ার কেহ না কেহ দুই এক সের তামাক কিনিয়া লইয়া গিয়া",
         "sfx": [
           "paper rustle"
         ],
@@ -185,14 +185,37 @@
       "transition_in": "cut",
       "plants": [
         6
-      ],
-      "actions": [
-        "the neighbour dips his head in a respectful half-bow, eyebrows raised in a mock-solemn request; Kailas babu draws himself up, eyebrows lifting, then breaks into a pleased smile",
-        "Kailas babu nods slowly, still smiling; the neighbour nods back"
       ]
     },
     {
       "n": 8,
+      "start": 34.524,
+      "end": 35.697,
+      "framing": "medium shot",
+      "camera": {
+        "move": "push_in",
+        "zoom": 0.04,
+        "pan_x": 0.0,
+        "ease": "both"
+      },
+      "motion": "glide",
+      "wan_res": null,
+      "subject": "Kailas babu seated on the white-sheeted chouki, drawing himself up, eyebrows lifted, breaking into a pleased smile, in plain bright daylight",
+      "bible_refs": [
+        "kailas"
+      ],
+      "sound": {
+        "vo": "তাঁহাকে বলিত,",
+        "sfx": [
+          "paper rustle"
+        ],
+        "music": "drone"
+      },
+      "layer": "present",
+      "transition_in": "cut"
+    },
+    {
+      "n": 9,
       "start": 35.697,
       "end": 40.244,
       "framing": "close-up",
@@ -204,7 +227,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a moustached neighbour of about forty in close-up, speaking encouragingly, a warm coaxing smile, in warm daylight",
+      "subject": "the elder neighbour with the grey-white moustache and cream chadar in close-up, speaking encouragingly, a warm coaxing smile, in plain bright daylight",
       "bible_refs": [
         "neighbours"
       ],
@@ -217,7 +240,7 @@
       "transition_in": "cut"
     },
     {
-      "n": 9,
+      "n": 10,
       "start": 40.244,
       "end": 41.944,
       "framing": "medium shot",
@@ -229,7 +252,7 @@
       },
       "motion": "glide",
       "wan_res": null,
-      "subject": "a brass hookah on its stand beside the white-sheeted chouki, its coiled pipe laid ready, in warm daylight",
+      "subject": "a brass hookah on its stand, a small open clay tobacco bowl sitting on its top, its coiled pipe laid ready on the floor, the barred window showing bright white daylight, in plain bright daylight",
       "bible_refs": [],
       "sound": {
         "vo": "",
@@ -246,26 +269,26 @@
   },
   "motifs": [
     "Kailas babu's brass hookah and white-sheeted chouki (f01s005-f01s007), now ready for the gift of tobacco",
-    "the neighbour's paper-wrapped tobacco packet tucked at his waist (f01s005), now held out to Kailas babu",
-    "the marigold garland on the arched doorway (f01s005), now draped over the ancestor's portrait"
+    "the neighbour's paper-wrapped tobacco packet tucked under his arm (f01s005), now held out to Kailas babu"
   ],
-  "fidelity": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, (no named person, no lad: the bible's neighbours are men of 30 to 60); the plain framed portrait stands for the ancestors (no bible ref: the bible's nayanjor_babus group is imagined memory only and is not drawn as a single face; the portrait is an addition to Kailas babu's room that the owner may veto); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 8) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 8 (29.4-35.45 s in the 13 Dec গুরুতরো take; was beat 9 of the take behind the 5 Dec approval) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review aa520f9b0f7b0a8ea (read-only) fixes applied: Wan at 1280x704 with mock-solemn gesture actions, no boy, no garland or flowers, a tight row of backs instead of a crowd, a neighbour close-up on the quoted line.",
+  "fidelity": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, (no named person, no lad: the bible's neighbours are men of 30 to 60); the plain framed portrait stands for the ancestors (no bible ref: the bible's nayanjor_babus group is imagined memory only and is not drawn as a single face; the portrait is an addition to Kailas babu's room that the owner may veto); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 8) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 8 (29.4-35.45 s in the 13 Dec গুরুতরো take; was beat 9 of the take behind the 5 Dec approval) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review aa520f9b0f7b0a8ea (read-only) fixes applied: Wan at 1280x704 with mock-solemn gesture actions, no boy, no garland or flowers, a tight row of backs instead of a crowd, a neighbour close-up on the quoted line. Version 2 paper edit (16 Dec 2026, reference-v1): shot 1 close-up with the subject reworded (learned rule L102); shot 5 shows the two standing men from behind (V2); shot 7 is a glide, drift 0.03 / -0.04, the bundle tucked under his arm, no Wan (the reference pipeline refuses Wan), and the beat is split at 34.524 s as the final replan says (specs/replan-reference-v1/final-replan.md): shot 7 to 34.52 s, new shot 8 the pleased smile of Kailas babu to 35.70 s, old shots 8 and 9 are now 9 and 10; the cut is estimated and not yet heard by a listener (an unheard split, open before any film cut); neighbours in shots 3, 4, 7 and 9 are named by the visible traits of the frozen neighbours sheet; independent plan review 16 Dec 2026 fixes: plain bright daylight in every subject, the portrait hung beside the window, the man who brings the tobacco is the elder neighbour with the cream chadar and he is the one who speaks in shot 9.",
+  "breath_min": {
+    "seconds": 0.15,
+    "reason": "Standing delegation (owner, 5 Dec 2026, references/autonomy.md): cut on the measured pauses 34.4195-34.6289 s inside unpunctuated clauses, measured on voice/f01s008.wav with ffmpeg silencedetect (-30 dB, 0.05 s minimum); the standard stays 0.15 s at -38 dBFS for every other scene. Word positions in the split rows are estimated at an even rate, so the pictures may sit up to about 1 s off their words."
+  },
   "speech_end": 39.944,
   "compute": {
-    "stills": 9,
-    "wan_shots": 1,
-    "wan_clips": 2,
-    "cu": 1.2
+    "stills": 10,
+    "wan_shots": 0,
+    "wan_clips": 0,
+    "cu": 0
   },
   "approved": {
-    "by": "Claude",
-    "at": "2026-12-14T08:08:55+00:00",
-    "reviewer": "independent review agent af78902d068ac3c99 (read-only; review/remap-20261214/plan-review.md)",
-    "plan_sha256": "ef3a89b1d270ca19b70d2289efce18e3d78322f950a4ec8406b622506c6486ae",
-    "input_sha256": "afcff20a7b0c9556e7545b7ef19cd5342b510eb8ee3d29f942291f8056eddf6b",
-    "timing_sha256": "4f744c295b461b6c9d1ae00e7f44ff4c6d38cf839971dded3cbed7f484977866",
-    "wan_shots": [
-      7
-    ]
+    "by": "root (principal), standing delegation of 5 Dec 2026 (references/autonomy.md)",
+    "at": "2026-12-16T20:46:52+00:00",
+    "reviewer": "independent reviewer (a worker on a cheaper model), 16 Dec 2026: fit after fixes; the fixes are applied (specs/v2-f01s008/plan-review-request.md, hand-edits.json)",
+    "plan_sha256": "bec229203d8aa12f8aeb62a62bac1290a72667a245eefb81e33edd6f32fb5cce",
+    "input_sha256": "e26300ada97a8ca177b77c1470a99ee0544c4c369f8001d67fc5f50ec3fa2f7f",
+    "wan_shots": []
   }
 }

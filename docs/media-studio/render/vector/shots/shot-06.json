@@ -1,0 +1,103 @@
+{
+  "shot": 6,
+  "template": "T3",
+  "duration": 10.75,
+  "case_tag": "Case 1: the ground stops",
+  "plan_row": "direction-manifest-v4.md table 2, shot 06; table 1 duration 12.0 s (S07, 30 words)",
+  "timing": "measured: duration and cue times from timing-v5.json (frames 258 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take",
+  "plan_text": [
+    "Case 1: the ground stops",
+    "Newton's first law",
+    "east",
+    "air",
+    "sea"
+  ],
+  "strings": {
+    "case_tag": "Case 1: the ground stops",
+    "title": "Newton's first law",
+    "east": "east",
+    "air": "air",
+    "sea": "sea"
+  },
+  "params": {
+    "variant": "newton"
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "title",
+      "text": "title",
+      "t_plan": 0.0
+    },
+    {
+      "t": 1.97,
+      "anchor": "body",
+      "action": "block",
+      "text": "east",
+      "t_plan": 2.0
+    },
+    {
+      "t": 3.89,
+      "anchor": "unless",
+      "action": "force",
+      "t_plan": 4.4
+    },
+    {
+      "t": 6.29,
+      "anchor": "air",
+      "action": "air",
+      "text": "air",
+      "t_plan": 6.8
+    },
+    {
+      "t": 6.85,
+      "anchor": "sea",
+      "action": "sea",
+      "text": "sea",
+      "t_plan": 8.0
+    },
+    {
+      "t": 8.55,
+      "anchor": "passengers",
+      "action": "bus",
+      "text": "east",
+      "t_plan": 10.0
+    },
+    {
+      "t": 9.89,
+      "anchor": "brakes",
+      "action": "brake",
+      "t_plan": 11.6
+    }
+  ],
+  "notes": "Plan row 06: a block slides at constant speed (arrow labelled 'east'), a small force arrow stops it, then a stopped ground bar with an air arrow and a sea arrow that carry on east, then a bus brakes and the passenger dot keeps going east. The one arrow that points west is the small force on the block (a force on a block, not air or sea). The plan gives no text for the ground bar, the force arrow, the bus or the passenger, so they are unlabelled; 'air' and 'sea' are the words of the plan's cue text used as arrow names. Fix pass 4 (review C V84, VC1): the passenger's forward drift stays on screen as a ghost ring and trail after the motion; the sea arrow and label sit lower, clear of the sea line; the eyebrow is complete at frame 0. Camera: the same eased two-key push (1.0 to 1.025) but with no look shift, because the look shift of the other rebuilt clips carries this shot's bus arrow (06) and the card (20) out of the safe box or within 40 px of the tag.",
+  "duration_plan": 12.0,
+  "frames": 258,
+  "timing_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+  "retime_log": [
+    "cue 5 (bus) moved from 8.73 to 8.55: a fact must be fully visible for 1.5 s before the end (earlier than its word)"
+  ],
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.025,
+        "look": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

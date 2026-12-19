@@ -1,0 +1,34 @@
+{
+ "body_bytes": 10191,
+ "body_sha256": "fcbead0b4e0cbe48047815254b80d07d27582d23d8319952b4b428636dc30491",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r6-a08#1",
+ "modelVersion": "gemini-4-neon",
+ "text": "{\"findings\":[{\"check_id\":\"w1\",\"severity\":\"high\",\"locator\":\"00:23\",\"observation\":\"The final word 'hovering' is incomplete; only 'hov-' is heard before the audio ends.\"},{\"check_id\":\"w8\",\"severity\":\"high\",\"locator\":\"00:23\",\"observation\":\"The recording cuts off abruptly in the middle of the last word 'hovering', leaving it truncated as 'hov-'.\"}],\"answers\":[{\"id\":\"w1\",\"answer\":\"no\",\"note\":\"All words match the script in order until the final word 'hovering' at 00:23, which is cut off after 'hov-'.\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"Every spoken word, including '35,786 kilometres', 'equator', 'Kepler's', and '23 hours 56 minutes', is pronounced clearly and accurately.\"},{\"id\":\"w3\",\"answer\":\"yes\",\"note\":\"The voice sounds natural and consistent with no metallic timbre, glitches, clicks, warbling, or abrupt loudness changes.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"The pacing is steady and comfortable for a science documentary listener, neither rushed nor dragging.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"Pauses occur naturally at sentence and clause boundaries with no overly long silences inside sentences.\"},{\"id\":\"w6\",\"answer\":\"yes\",\"note\":\"The delivery is engaged and well-suited to documentary narration, with natural emphasis on key phrases.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"The audio is clean with no audible background noise, hiss, hum, distortion, clipping, or echo.\"},{\"id\":\"w8\",\"answer\":\"no\",\"note\":\"The recording starts cleanly at the first word but ends abruptly at 00:23, cutting off the final word 'hovering' after 'hov-'.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 413,
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 413
+   }
+  ],
+  "promptTokenCount": 2481,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1775
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 706
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1505,
+  "totalTokenCount": 4399
+ }
+}

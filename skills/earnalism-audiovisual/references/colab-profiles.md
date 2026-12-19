@@ -120,12 +120,15 @@ Flagship, `--candidates 3` on the named keys and `1280x704`. reference-v1 refuse
 - **The clock.** A session writes `sessions.jsonl`; a later session's hard stop is shortened by the seconds earlier
   sessions used, and an item starts only if the time left covers the last item's duration (`may_start`). A job never
   runs past its reserved seconds, across any number of sessions.
-- **Per-item resume exists for:** narration, stills, music and sheets (`progress.jsonl`: a finished item whose file is
-  present with its logged sha256 is skipped) and film clips (`done.json`).
-- **Per-item resume does not exist for edit and retouch jobs.** Their cells call only `may_start`. A second "Run all"
-  on a cut-off edit job starts again at the first item, inside the seconds the job has left; items already written are
-  generated and written again. The notebook's introduction and the batch prompt say "finished items are kept"; for an
-  edit job that sentence is not true in the code. Plan an edit leg to finish in one session.
+- **Per-item resume exists for:** narration, stills, music, sheets, edit and retouch (`progress.jsonl`: a finished item
+  whose file is present with its logged sha256 is skipped) and film clips (`done.json`).
+- **Edit and retouch resume (15 Dec 2026). Edit: VERIFIED on a GPU (16 Dec 2026); retouch: IMPLEMENTED — VALIDATION
+  PENDING on a GPU.** A notebook built from that date journals every finished candidate; a second "Run all" makes
+  only the rest (section 7, with the GPU result). Retouch is proven only by running the built cells against stand-ins
+  for the model (`tests/test_edit_resume.py`).
+  **Notebooks built earlier have no resume**: they start again at the first item, and their introduction says so only
+  if they were built on 15 Dec (older ones wrongly say "finished items are kept"). A Drive-less run keeps its journal
+  on the VM's own disk, so its resume helps only while that VM lives.
 - **Weights.** A Colab notebook sets no cache directory: weights download to the VM's own disk and are gone when the
   runtime ends. A batch notebook keeps one runtime, so a model downloaded for its first job is on disk for the next,
   but each job loads it again in a fresh namespace. Nothing is cached in Drive. (Modal and RunPod keep a volume cache;
@@ -153,13 +156,15 @@ Flagship, `--candidates 3` on the named keys and `1280x704`. reference-v1 refuse
 
 ## 5. GPU validation procedure for masked edits
 
-**Status: PARTIALLY VALIDATED (15 Dec 2026).** The batch below ran once on a real GPU, an NVIDIA L4 with the
-transformer 4-bit NF4. What that run proved: the route executes end to end, and all 18 candidates are exactly the source
-outside their masks (0 differing pixels, tolerance 0, at import and on the check line). What it disproved: usable
-pictures at NF4. All 18 came out mottled inside the mask and none can be reviewed or frozen. **Not validated: a bf16
-run on a GPU with at least 70 GiB**, which is the only precision a reference fix may now be built for or frozen from.
-Until that run is done and recorded, no document may call the route's picture quality validated, and no pass rate
-exists. The measured result is under "Result of the run of 15 Dec 2026" below. Added on 15 Dec 2026 and exercised by
+**Status (15 Dec 2026): VALIDATED ON A GPU AT bf16 for execution and out-of-mask preservation; picture acceptance
+is LOW and the route is not yet a dependable fix.** Two batches of the same 18 candidates ran on real GPUs. On an
+NVIDIA L4 at 4-bit NF4 every candidate was exactly the source outside its mask and none was usable inside it. On an
+NVIDIA RTX PRO 6000 Blackwell (Colab's G4, 95.0 GiB) at bf16, the only precision a reference fix may be built for or
+frozen from, all 18 were again exactly the source outside their masks (0 differing pixels, tolerance 0, in the notebook,
+at import and on the check line), the pictures are coherent and in style, and an independent still review accepted 2 of
+18 as clean (0 of 12 character anchors, 2 of 6 location plates). No candidate was picked or frozen. One batch per
+precision on one title: these are counts, not rates. No document may call the route's picture quality validated.
+The measured results are under the two "Result of the run" headings below. Added on 15 Dec 2026 and exercised by
 this procedure: exact out-of-mask pixel equality checks for masked edits at import, pick and reference freeze; heal
 eligibility, which routed three plates to this batch; candidate discovery that no longer treats `--mask.png`, overlays
 or temp files as candidates.
@@ -193,7 +198,8 @@ The queued batch is `edit-thakurda-reffix-20261215` (title root `T` = `productio
 `production/audiovisual/codex-prompts/owner-colab-batch-2026-12-15-083437-edit-thakurda-reffix-20261215-1.md`: verify
 staging in Drive, choose the A100 before connecting, write down the compute-unit balance, set `RUN = True` in the
 first cell, Run all once, wait for `batch finished`, write down the balance after. For a bf16 validation the GPU must
-be an A100 with 80 GB; a run on a smaller card is still recorded, as a run at that precision.
+have at least 70 GiB (on Colab: an A100 with 80 GB, an H100 or a G4); a run on a smaller card is still recorded, as a
+run at that precision.
 
 **While it runs, write down** the GPU model Colab shows, the time the model cell starts and the time the first item
 starts (load time), and the highest GPU memory in Runtime → View resources (peak VRAM, when the notebook does not
@@ -274,19 +280,196 @@ On the plates the frame, the two people, the candle and the lantern were removed
 outside the boxes stayed with no lamp. One anchor's box was on the wall, not the chin. This matches the repository's
 earlier notes that an NF4 edit is grainy. It is one batch at one precision: it says nothing about bf16.
 
-**To finish the validation.** Both job ids are COMPLETE and their notebooks refuse a second run. Build the batch again
-from the current skill under new ids with `"min_vram_gib": 70` (now required), the corrected box for
-`anchor-suppliants-default`, and `mask-preview` looked at; stage it; run it on an A100 80 GB; import, check, review and
-record as above. The current template also records peak VRAM, torch and CUDA versions and the in-notebook
-out-of-mask count, which this run could not.
+### Result of the bf16 run of 15 Dec 2026 (one batch, 18 candidates, RTX PRO 6000 Blackwell, bf16)
 
-## 6. PROPOSED (not implemented)
+Jobs `edit-thakurda-reffix-bf16-20261215-l1of2` and `-l2of2` (`min_vram_gib` 70, the corrected box for
+`anchor-suppliants-default`, the first leg's masks looked at with `mask-preview`), run without Drive as two `colab exec` files
+(`scripts/colab_cli_job.py`) on one Colab session, `rfxd-g`, on the owner's Mac. The A100 80 GB and H100 returned no
+capacity on every request that day; the G4 was granted at 19:53 UTC after seven rounds. Source of every figure: the
+`compute` and `review` rows of 15 Dec in `T/decisions.jsonl`, the outputs manifests in `T/record.json`,
+`T/review/import-check-<job>.json`, `T/review/check-<job>.json` and `T/review/still-review.json`.
+
+| Measure | Leg l1of2 (6 anchors, 12 candidates) | Leg l2of2 (3 plates, 6 candidates) |
+|---|---|---|
+| GPU, VRAM | NVIDIA RTX PRO 6000 Blackwell Server Edition, 95.0 GiB (the run manifest's `vram_gib`; 176 GB RAM) | the same session |
+| Precision | transformer bf16, text encoder bf16, VAE decode float32, CPU offload | the same |
+| Libraries | diffusers 0.37.0, torch 2.14.1+cu130, CUDA 13.0, transformers 5.24.1, accelerate 1.16.0 | the same |
+| Seconds per image (40 steps, true CFG 4.0, 1328 px out) | mean 68.8, max 75.2 | mean 70.1, max 78.6 |
+| Job seconds (install, download, load, images, upload) | 1024 | 427 (model files already on the VM) |
+| Peak VRAM | 39.16 GiB on every candidate | 39.16 to 39.17 GiB |
+| Model load time | not recorded as its own figure (the job took 1024 s for about 826 s of image time) | not recorded (427 s for about 421 s of image time) |
+| Compute units | 3.09 (balance 776.90 to 773.81, allocation included) | 1.03 (773.81 to 772.78) |
+| Out-of-mask count in the notebook | 0 on 12 of 12 | 0 on 6 of 6 |
+| `mask_outside` (import check) | pass 12 of 12, 0 pixels, tolerance 0 | pass 6 of 6 |
+| `fix_outside` (check line, against the source on disk) | pass 12 of 12, max difference 0 | pass 6 of 6, max difference 0 |
+| Independent still review: clean | 0 of 12 | 2 of 6 (`plate-nayanjor-glory-night`, both candidates) |
+| Clean on the check line | 0 of 12 | 0 of 6: the two reviewed-clean plates still carry `unreviewed` detector rows (their hands and faces rows waited for a `<stem>.gate.json`, which only the stills notebook wrote at this run; OpenCV and OCR were also not installed where the check ran, and installing them would not have cleared those two rows) |
+| Picked or frozen | none | none |
+
+What the reviewer saw (one independent sub-agent per leg, every candidate opened beside its source; root's own look
+agrees on the kind of fault and was more lenient on four candidates, so the reviewer's count is the one recorded):
+
+- **Removing a small object from a plain or repeating ground works.** Two people between columns were removed with no
+  trace on both candidates. A picture frame was removed cleanly on one candidate and left a faint streak on the other;
+  that plate is still not clean because of a lit candle the edit was never asked to remove.
+- **A box cannot remove light that spills outside it.** With the lamp and lantern gone from the ruin plate, their warm
+  glow outside the boxes is frozen and has no source, and the redrawn boxes read as grey rectangles in it. The mask
+  would have to cover the whole light pool.
+- **Edits on a face redraw the face.** Where a box covered most of a face (narrator, father, deputy, one babu), the
+  person no longer reads as the same character, and removing one feature took others with it (a moustache that was
+  to be kept, a mouth, a nose).
+- **New cloth or hair stops at the box.** Whiskers and draped chadars end in a flat, blurred line at the box edge.
+- **Clothing instructions were mostly ignored** (sleeves still rolled, a buttoned waistcoat unchanged), and small
+  skin regions came back a different tone or as a smear.
+
+**What remains.** The route is safe (it cannot change a pixel outside its mask) and runs at full precision in about
+70 s a candidate, but on this evidence it is a tool for removing a small object from a simple ground, not for changing
+a character's features. A character fix is better regenerated from a corrected brief. Open, each PROPOSED (not
+implemented): a mask that follows the thing being changed and its light or shadow instead of boxes; a second batch on
+other titles before any pass rate is stated; something that judges a reference candidate's hands and faces on the check
+line, whose two rows waited at this run for a `<stem>.gate.json` that only the stills notebook wrote, so that no sheet,
+edit or touch-up candidate could become clean there and installing the detectors (OpenCV, OCR) where `check-candidates`
+runs would not have cleared them (open at this run); and a run on an A100 80 GB, which this is not.
+
+## 6. The toolkit commit in the build manifest
+
+Each `build-manifest.json` written from 15 Dec 2026 carries `built_from`: `{"commit": <git commit of the toolkit
+checkout>, "dirty": <true when a file under `software/` differs from that commit>}` (`colab_jobs.built_from`). It names
+the builder's code only; a title's own files change with every build. It is left out, and the build goes on, where there
+is no git checkout. A build from changed code is recorded as `dirty`, not refused: production builds often run from a
+tree with uncommitted work, and a refusal would stop them. The notebook does not carry the field, so its hash is the same
+whatever the commit. Jobs built before that date have no `built_from`.
+
+## 7. Edit and retouch: per-item resume and the model load seconds (15 Dec 2026)
+
+**Status: edit VERIFIED on a GPU (16 Dec 2026, below); retouch IMPLEMENTED — VALIDATION PENDING on a GPU.** The built
+cells also run end to end against stand-ins for torch, diffusers and transformers (`tests/test_edit_resume.py`: 13
+tests).
+
+### Result of the interrupted run of 16 Dec 2026 (edit, 6 candidates, RTX PRO 6000 Blackwell 95 GiB, bf16)
+
+Job `edit-thakurda-reffix-resume-20261216` (three masked plates, two candidates each, 40 steps, true CFG 4.0, model
+CPU offload; the same items and seeds as `edit-thakurda-reffix-bf16-20261215-l2of2`), run without Drive as a `colab
+exec` file. A watcher interrupted the cells 25 s after the first candidate was journaled, as the Stop button does;
+the plain job file was then run again in the same session.
+
+| What | Measured |
+|---|---|
+| First pass | model loaded in 175.2 s (with the download); 1 candidate in 74.8 s; interrupted in the second |
+| Second pass | "1 candidates already done; 5 to make"; `model.resumed_items` names the kept one; 67.8–72.7 s per image; manifest COMPLETE, 2 sessions; upload HTTP 200 |
+| The six pictures | byte for byte the same files as the uninterrupted run of 15 Dec (same sha256, all six) |
+| Outside the mask | 0 pixels changed on all six (`mask_items.outside_px` and the import check) |
+| `model_load_s` | 1.2 in the second pass (the weights were on the VM's disk and in its page cache) |
+| Cost | 1.87 CU for both passes (Colab balance 744.19 to 742.32) |
+
+**What the run also showed: a stopped run kept its model on the card.** The second pass peaked at 77.67 GiB where an
+uninterrupted run takes 39.16, and the session still held 38.55 GiB after the job had finished. A whole-pipeline job
+run next in that session (`edit-thakurda-reffix-gpu-20261216`, placement "gpu") ran out of memory on the 95 GiB card
+and made nothing (1.03 CU). Cause: the kernel keeps the traceback of the interrupt (IPython's last execution result
+and its saved traceback; clearing `sys.last_*` and collecting does not free it), and the frames in that traceback
+hold the pipeline. On a 40 or 48 GB card the second "Run all" after a Stop would itself have run out of memory.
+
+**The remedy (16 Dec 2026): every GPU notebook lets go of a stopped run before anything loads.** The GPU cell runs
+two steps and then prints `GPU memory this session still holds from an earlier run: N GiB` (with a line of advice at
+1 GiB or more).
+
+1. It empties the frames of every saved traceback and collects. This frees a model that only frames' locals hold.
+2. If 1 GiB or more is still on the card, it empties every tensor that is on the card and prints `An earlier run in
+   this session was stopped with N GiB on the card; emptied K of its tensors`. Nothing of the new run is loaded at
+   that point, so a tensor on the card belongs to a stopped run. The emptied objects stay with whoever holds them.
+
+**Step 1 alone did not work on a GPU (second check, 16 Dec 2026, job `edit-thakurda-reffix-release2-20261216`).**
+One plate, interrupted 25 s into its second candidate and run again in the same session on the 95 GiB card: the
+release ran without an error, printed that 38.33 GiB was still held, and the second pass peaked at 77.46 GiB
+against 39.16 GiB for the first candidate. Resume itself worked (one candidate kept, one made, both files identical
+to the earlier runs' by sha256). Why step 1 fails: the pipeline is a plain name in the cell's namespace, a cell's
+frame keeps its globals whatever is cleared, and the kernel keeps the traceback in places a notebook cannot clear.
+The earlier test held the model only through a frame's local, which is why it passed.
+
+Status of step 2: VERIFIED THROUGH SEPARATE TESTING only. `tests/test_stopped_run_release.py` reproduces the real
+holder (a pipeline named in an exec'd cell namespace survives step 1) and requires step 2 to take its tensors off
+the card, with a stand-in torch; three of those four tests fail against the step-1-only release. On a GPU it is
+IMPLEMENTED, VALIDATION PENDING: whether `tensor.data = torch.empty(0)` frees a real CUDA tensor held this way has
+not been run. Until a GPU check passes, and for notebooks built before this change, the working remedy after a Stop
+is Runtime → Restart session, then Run all (the finished pictures are kept).
+
+- **The journal.** Each finished candidate gets one `progress.jsonl` line: its file's sha256, the inputs' sha256, its
+  seconds, and `facts` (how it was made and what the manifest says of it). `record_item(..., facts=...)` writes the line
+  and `journal_facts` reads it back; both are in the clock cell every notebook shares.
+- **What a resumed session keeps.** A candidate whose file still has its logged sha256 AND was made with this session's
+  model revision and, for an edit, transformer precision. Anything else is deleted and made again. One manifest names
+  one revision and one precision, and `refpipe-freeze` reads the precision and refuses a reference edit whose manifest
+  does not record a bf16 run (import and `exchange-collect` take such a job with a warning line and refuse nothing), so a
+  session on a smaller card never slips a quantized candidate into a bf16 manifest (or the reverse).
+- **Retouch masks.** A mask is journaled like a candidate and kept when its file and mask revision match; the mask model
+  is not loaded when every mask is kept. A mask that has to be made again takes its candidates with it, because a
+  candidate is its source outside its own mask.
+- **The manifest stays whole.** A kept candidate's seconds, peak memory and mask or canvas facts come back from its
+  journal line. `model.resumed_items` names each kept candidate with the GPU that made it: its seconds and peak memory
+  are that session's, which may be another card than `model.gpu`.
+- **No needless load.** With nothing left to make, the model is not loaded and the manifest is written from the journal.
+- **`model.model_load_s`.** The seconds from the first `from_pretrained` to the pipelines being ready, in the session
+  that wrote the manifest. It includes any download of the weights in that session, so a first session on a fresh VM
+  reads much higher than a later one on the same VM. `null` when that session loaded nothing. Edit and retouch only:
+  sheets, stills, narration, music and film clips do not record it.
+- **A masked edit that leaked** (pixels changed outside its mask) is still never written, so it is never journaled and
+  a resumed session tries it again.
+
+### The release check built into the job (16 Dec 2026)
+
+**Status: Measured on a GPU once, 16 Dec 2026: job `edit-thakurda-reffix-release-injob-20261216` on the RunPod route, NVIDIA A100 80GB PCIe (79.3 GiB), bf16. Stopped after 10 of 40 steps with 38.326 GiB allocated (nvidia-smi 41,207 MiB); after the release step 0.009 GiB allocated (nvidia-smi 543 MiB): `released: true`. The second pass made the candidate in full and peaked at 39.138 GiB allocated (39.736 reserved), against 39.16 GiB for an uninterrupted run and 77.46 to 77.67 GiB in the two failed Colab checks. 0 pixels changed outside the mask.** One run, one card, one plate. It shows the release for a stop made inside the job between two denoising steps; the Colab case (an outside interrupt at an arbitrary point, the stopped run held by the kernel's saved error) was not run again with this release step.
+
+The Colab check needed an outside runner to interrupt the notebook and start it again. A RunPod pod cannot be
+interrupted from outside (one start per pod), so an edit job can now do both inside itself. Ask for it with a
+top-level spec key: `"release_check": {"stop_after_steps": N}` (N from 1 to one less than the fewest steps of any
+item; default 10). It needs `"min_vram_gib": 70` or more and no L4 fallback.
+
+What the job does:
+
+1. Pass one runs the ordinary edit cell for the first candidate with the pipeline's own per-step hook
+   (`callback_on_step_end`) set. After N denoising steps the hook raises `_ReleaseCheckStop`, a class private to the
+   job that inherits from `BaseException` (not `Exception`, `KeyboardInterrupt` or `SystemExit`).
+2. The job catches that class in one place. Any other exception fails the job as it does today.
+3. It reads `torch.cuda.memory_allocated()`, `torch.cuda.memory_reserved()` and the `nvidia-smi` used memory, runs the
+   GPU cell's release step unchanged, and reads the three again.
+4. It resets the peak counters and runs the ordinary edit cell again in full, without the hook. It keeps the largest
+   `max_memory_allocated` and `max_memory_reserved` seen over the whole second pass, even though the edit cell resets
+   the counters before each candidate.
+5. The readings go into `manifest.json` under `model.release_check_in_job` and into `progress.jsonl` as they are
+   taken, so a second pass that fails still leaves them. The block says `interrupt_made_inside_job: true`.
+
+The rule is the release step's own: memory still allocated after the release of 1 GiB or more means the stopped run
+was not let go (`released: false`). The second pass's peak is recorded, not judged by code. The earlier wording
+("peak near 39 GiB, not 77.67") has no number to test, so a person compares `peak_vram_gib` and the recorded peak
+with an uninterrupted run of the same candidate.
+
+The step hook was read in the diffusers 0.37.0 wheel on 16 Dec 2026 (the pinned version): both
+`QwenImageEditPlusPipeline` and `QwenImageEditInpaintPipeline` call `callback_on_step_end(self, i, t, callback_kwargs)`
+at the end of each denoising step and read `latents` and `prompt_embeds` back from what it returns, which is the
+shape the job's hook has. That is a reading of the source, not a run.
+
+Not known until a GPU run: whether the release step frees a real card, and whether the second model load fits the
+job's hard stop. The forecast reserves one extra image for pass one and no second model load.
+
+Three ways the job refuses to report a result it did not earn (from an independent review, 16 Dec 2026):
+- a pass one that reaches a second candidate without the stop ends there ("nothing was tested"), so a hook that is
+  never called costs one candidate, not all of them;
+- a card with less than 1 GiB allocated at the stop fails the job before the second pass, so "released" is never
+  reported for a card that held nothing;
+- `ran_in_full_through_the_edit_cell` is false when the second pass stopped early for time.
+
+What this check is not: the Colab runs were interrupted from outside at an arbitrary point and the stopped run was
+held by the notebook kernel's own records of the error. Here the stop always lands between two denoising steps and
+the stopped run is held by one name of the cell and the cell's globals. It exercises the same release step on a
+narrower case; the part of the step that clears the kernel's saved error is not exercised.
+
+Test file: `tests/test_release_check_in_job.py`.
+
+## 8. PROPOSED (not implemented)
 
 | Proposal | Why it is not there | What it needs |
 |---|---|---|
-| Per-item resume for edit and retouch jobs. PROPOSED (not implemented) | The edit cell never calls `resume_done` or `record_item` | The same journal the stills cell uses, and a test that a second run skips a finished item |
+| Model load seconds for sheets, stills, narration, music and film clips. PROPOSED (not implemented) | Only the edit and retouch cells time the load | The same two lines in each cell, and a stand-in run of that cell |
 | A profile flag or profile file. PROPOSED (not implemented) | Profiles are names in this page only | An owner decision that the three names are worth fixing in code |
-| A git commit in the build manifest. PROPOSED (not implemented) | The manifest records file hashes only | A field, and a refusal to build from a dirty tree |
-| Recording model load time. PROPOSED (not implemented) | No notebook times the load | One timestamp pair in the manifest's `model` block |
 | A Drive weight cache for Colab. PROPOSED (not implemented) | Weights are downloaded every runtime | A measured saving against Drive read speed; BENCHMARK-FIRST (not measured) |
 | A reduced-step preview. PROPOSED (not implemented) | `steps` can be lowered to 8, but its effect on gate pass rate is not measured | The benchmark in speed and cost benchmarks; BENCHMARK-FIRST (not measured) |

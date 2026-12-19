@@ -1,0 +1,139 @@
+{
+ "attempts": [
+  {
+   "key": "gr.es-narr-r1-a04#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "4e81dbda51e650cd78a63fbe755fc2f1f07970a14873f47841fe068ccd3102d4"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 7,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 4,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r1-a04#1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "w1",
+    "note": "There is an extra 'so' word in the narration that is not in the provided script text."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words were pronounced clearly and are intelligible."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice sounds natural with no synthetic artifacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pacing is appropriate for a documentary narration."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses are well-placed at grammatical boundaries."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "The tone is engaging and appropriate for the subject matter."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The recording quality is clean."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording includes all text from the source."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "w1",
+    "locator": "0:00-0:01",
+    "observation": "Narrator says 'And the satellites' which corresponds to 'And the satellites.' in the script.",
+    "severity": "low"
+   },
+   {
+    "check_id": "w1",
+    "locator": "0:09",
+    "observation": "The word 'Kepler's' in the audio is pronounced correctly, but the script is 'Kepler's'.",
+    "severity": "low"
+   },
+   {
+    "check_id": "w1",
+    "locator": "0:13",
+    "observation": "There is an extra 'so' added after 'size,' in the narration.",
+    "severity": "low"
+   },
+   {
+    "check_id": "w1",
+    "locator": "0:25",
+    "observation": "The word 'equator' is in both script and audio, but the pacing suggests slight variation.",
+    "severity": "low"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 4096,
+ "media_resolution": "default",
+ "model": "gemini-3.1-flash-lite",
+ "model_version": "3.1-flash-lite-05-2026",
+ "packet": {
+  "path": "../../packets/es-narr-r1-a04/packet.json",
+  "sha256": "0774e65c0a0bf66b11bc2b4969c84f10fd60090b92f733f52f726c86e858bea7"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "reasons": [],
+ "request_sha256": "56769d84d41138b4d2416279ae17a94c420a0548b03da69a83b2ea54edcee8f6",
+ "response_model_version": "gemini-3.1-flash-lite",
+ "response_sha256": "27aad1fc09905b92f5f28530eb910ccf4d4c7ea9873312f7cd615a16106fe75a",
+ "result_sha256": "4b5be1721843978eb613b888e66e9269206b81ed8989928a3ce08ac9e421e242",
+ "review_id": "es-narr-r1-a04",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c3021bd2557fcea9dc6549df77e1fb6da9eb3102ef1aa78b5204aca112128b2d",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "minimal",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 671,
+   "text": 1284
+  },
+  "output_tokens": 599
+ },
+ "usage_usd": "0.001555",
+ "worst_case_usd": "0.530432",
+ "written_at": "2026-12-17T18:03:43Z"
+}

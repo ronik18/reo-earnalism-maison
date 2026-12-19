@@ -1,0 +1,62 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "P",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The clip begins from the supplied picture, with Africa and South America where they sit in that frame."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "The planet keeps turning smoothly through all six seconds and does not freeze."
+    },
+    {
+      "id": "c3",
+      "kind": "factual",
+      "source": "https://en.wikipedia.org/wiki/Earth%27s_rotation",
+      "statement": "With north up, surface features move from left to right across the disc, which is Earth turning west to east."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "The camera stays locked: the planet remains the same size and in the same place in frame."
+    },
+    {
+      "id": "c5",
+      "kind": "visual",
+      "source": null,
+      "statement": "The continents keep their shapes and the background stays plain black with no added objects."
+    }
+  ],
+  "duration_s": 6,
+  "id": "D-P-C1",
+  "input_type": "start_frame",
+  "negative": null,
+  "pillar": "Science of Everything",
+  "prompt": "Continue from the supplied first frame: the daylit Earth hangs in space and keeps turning slowly. The camera stays completely locked off, with the planet fixed in the centre of frame at the same size, and the cloud layer drifts with the surface. The background stays black.",
+  "reference": {
+    "bytes": 547656,
+    "location": "private:exports/media-studio-benchmark/d2/refs/earth-frame-0001.png",
+    "media": "image",
+    "origin": "frame 1 of the studio's own Blender render (docs/media-studio/render/earth_spin.py) using NASA's Blue Marble colour map (docs/media-studio/render/assets.md)",
+    "rights": "render is the studio's own; the map is NASA imagery, public domain in the United States per its Commons page, worldwide publication clearance not established; sending it to a provider as an input is not publication",
+    "sha256": "4564b15ad2902323bca93421e782fe9590d9034df068e3cc4faa3f73d562c0b3"
+  },
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; it relies on the studio's own render, whose map is NASA imagery (public domain in the US; worldwide publication clearance not established). The direction fact rests on the Earth's rotation article.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "comparison",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "The only comparison fixture that starts from the studio's own render, so it shows reference fidelity and rotation direction together."
+}

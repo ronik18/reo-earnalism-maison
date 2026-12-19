@@ -1,0 +1,49 @@
+{
+  "aspect_ratio": "16:9",
+  "audio": null,
+  "category": "X",
+  "checklist": [
+    {
+      "id": "c1",
+      "kind": "visual",
+      "source": null,
+      "statement": "The main subject is a white scarf on a wooden post."
+    },
+    {
+      "id": "c2",
+      "kind": "motion",
+      "source": null,
+      "statement": "The scarf ripples in the wind as the camera orbits around the post."
+    },
+    {
+      "id": "c3",
+      "kind": "visual",
+      "source": null,
+      "statement": "The scarf stays attached to the post and remains one piece."
+    },
+    {
+      "id": "c4",
+      "kind": "visual",
+      "source": null,
+      "statement": "The orbit reveals the same post and the same slope from new angles."
+    }
+  ],
+  "duration_s": 6,
+  "id": "D-X-C2",
+  "input_type": "text",
+  "negative": null,
+  "pillar": "all",
+  "prompt": "A long white silk scarf tied to a wooden post on a windy hilltop whips and ripples in a strong steady wind. The camera orbits slowly a quarter circle around the post, keeping it centred, with a grass slope and heavy clouds behind. Afternoon light, medium shot.",
+  "reference": null,
+  "reference_video": null,
+  "rights_note": "The prompt is original, names no real person or brand; no factual claim.",
+  "role": "development",
+  "schema": "eav.benchmark-fixture/1",
+  "set": "comparison",
+  "status": "draft",
+  "tasks": [
+    "video"
+  ],
+  "version": 1,
+  "why": "Cloth in wind combined with an orbit tests temporal coherence from a changing viewpoint."
+}
