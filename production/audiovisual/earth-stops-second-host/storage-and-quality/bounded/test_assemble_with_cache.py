@@ -1,5 +1,7 @@
 from hashlib import sha256
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 import json
 import sys
 from tempfile import TemporaryDirectory
@@ -21,6 +23,9 @@ class AssemblyTests(unittest.TestCase):
         self.doc = {"shots":[{"state":"READY","source":{"form":"video","review":"ACCEPTED","sha256":s.sha256}}
                              for s in self.sources]}
         self.approvals = 0
+        mock_space = patch('bounded_cache.shutil.disk_usage', return_value=SimpleNamespace(free=20 * 1024**3))
+        mock_space.start()
+        self.addCleanup(mock_space.stop)
 
     def validate(self, doc):
         self.approvals += 1

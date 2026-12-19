@@ -1,0 +1,75 @@
+{
+  "source_commit": "2df655edbe12efdde6eacb091469dad5d2e5ef2c",
+  "verdict": "P0 OWNER QUALITY HOLD",
+  "owner_report": "PR136 comment 7863080951, 14-inch laptop",
+  "accepted_clip_history": {
+    "count": 64,
+    "total": 65,
+    "film_accepted": false
+  },
+  "source_screen": {
+    "screened": 65,
+    "confirmed_shot": 7,
+    "shared_recipe_associations": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      13,
+      37,
+      53,
+      59,
+      61,
+      64
+    ]
+  },
+  "tests": {
+    "focused": 20,
+    "release_package": 77,
+    "previous_excerpts_exact_frames": 718
+  },
+  "motion": {
+    "frames": 12,
+    "fps": 24,
+    "duration_seconds": 0.5,
+    "local_software": "Blender 5.3.1 CPU / FFmpeg 9.0.2",
+    "render_elapsed_seconds": 1269.24,
+    "typical_warm_frame_seconds": 95.41,
+    "same_audio_and_subtitle_packets": true,
+    "proofs": [
+      {
+        "file": "C-Earth-shot07-motion.mp4",
+        "bytes": 1308683,
+        "sha256": "fb601c91690777d3cb78a6cc402e371b857a1e3515c84cc902fbaabbbbcca4fe",
+        "audio_and_subs_sha": "948a31fbbc4dc25c5da731bf87c34a26e452f8173b9343e0a170026de9000fbc"
+      },
+      {
+        "file": "A-Earth-shot07-motion.mp4",
+        "bytes": 1028572,
+        "sha256": "4675ddc5bcae7bff581f3782e552417a99837462696ab573b166b6c163ad04e1",
+        "audio_and_subs_sha": "948a31fbbc4dc25c5da731bf87c34a26e452f8173b9343e0a170026de9000fbc"
+      },
+      {
+        "file": "B-Earth-shot07-motion.mp4",
+        "bytes": 1068245,
+        "sha256": "8b38f103829933ebb1a33aeff8a9669a0b342b95d54b10b8df6c83d7011dd5aa",
+        "audio_and_subs_sha": "948a31fbbc4dc25c5da731bf87c34a26e452f8173b9343e0a170026de9000fbc"
+      }
+    ]
+  },
+  "storage": {
+    "R2_Standard_exact_objects_seen": 71,
+    "historically_accepted_sources": 64,
+    "automated_REST_live_qualification": "pending",
+    "incremental_monetary_expenditure": 0
+  },
+  "gate": [
+    "One enhanced render trial, not independent acceptance",
+    "The 8192 coverage estimate still requires rights and fine-structure validation",
+    "Exact master assembly and final publication stay on hold",
+    "Original maker records outstanding; derived revision proposal available"
+  ],
+  "disposition": "Preserve historical clips and exact local proofs. Complete four-device review, provenance and release gates before scaling or publishing."
+}
