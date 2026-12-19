@@ -378,7 +378,7 @@ class CloseImportSupersedeTests(RunFixture):
 
     def test_close_that_cannot_spend_settles_nothing(self):
         first = self.case.build("section-s-first")
-        with patch.object(jobs, "mark_section_s_return", side_effect=ValueError("register unreadable")):
+        with patch.object(jobs, "mark_section_s_closed", side_effect=ValueError("register unreadable")):   # the call close makes
             with self.assertRaisesRegex(cli.Stop, "could not be marked spent"):
                 cli._end_job(self.close_args(first["job_id"]), "close")
         self.assertEqual(self.ledger._load()[0]["state"], "reserved")
@@ -485,6 +485,7 @@ class CloseImportSupersedeTests(RunFixture):
         row = {"job_id": "ordinary-1", "kind": "narration", "imported": False, "superseded": False, "closed": False,
                "unfinished": False, "chunk": None, "manifest": None, "inputs_zip": None}
         with patch.object(cli, "_jobs", return_value=[row]), \
+             patch.object(jobs, "mark_section_s_closed", side_effect=AssertionError("register touched")), \
              patch.object(jobs, "mark_section_s_return", side_effect=AssertionError("register touched")):
             self.assertFalse(cli._is_section_s_job(self.rec, row))
             with self.assertRaisesRegex(cli.Stop, "no open reservation|missing"):

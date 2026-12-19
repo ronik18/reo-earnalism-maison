@@ -1951,3 +1951,9 @@ Filed: `docs/media-studio/supervision/release-gate-reattack-cr10-20261219.md`. I
 - **The rule in force is unchanged**: a HOLD or FAIL stands; a PASS is necessary and never sufficient. The one-author limit stays declared (one author still needs 8 files to move the three script gates, about 300 to move all).
 - After rules 10: one narrow re-check of that change only, then the gate's rules are fixed for the first film. A further full re-attack belongs to Phase 2 unless a P1 appears.
 - For WS-F: the final field list of a review record follows rules 10. Records written before it would lack `conditions` and `scope` and would hold.
+
+## An obsolete patch target in root's section S test (PR 136 comment 7858067121), 2026-12-19T01:09Z
+
+Codex ran its six frozen files with root's budget and command line: 457 passed, 1 failed. The failure is root's test `test_close_that_cannot_spend_settles_nothing`, which patched `mark_section_s_return` while the close path calls `mark_section_s_closed`. In root's tree the second delegates to the first, so the test passed here; in Codex's delta it no longer does.
+
+**ADOPTED; verified in the source** (`eav/cli.py` close path calls `mark_section_s_closed`). The test now patches the function close actually calls. A second test with the same weakness (an ordinary job closes without touching a register) now patches both names, so it cannot become vacuous. 129 passed with 142 subtests on root's run of the three section S files; mirror identical. Test file sha256 `e6199e95b5bb6d0a5a13a7ac9318cb7cc295d506e1f3c2d59e25bdbddba8bea6`. No safeguard changed. Codex's own extra finding (a copied title or a wrong or missing ledger edition or root passing its new reservation helper) is its fix in its files and is covered by the combined re-check.
