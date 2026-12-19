@@ -3119,17 +3119,21 @@ def _section_s_authority_file(record):
 def _section_s_write_authority(record, register):
     # Under the existing title flock. Persist before Record: interrupted transitions HOLD.
     path = _section_s_authority_file(record)
-    tmp = path.with_name(path.name + ".tmp")
-    with tmp.open("x") as stream:
-        stream.write(json.dumps(register, sort_keys=True) + "\n")
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(tmp, path)
-    fd = os.open(path.parent, os.O_RDONLY)
+    fd, name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    tmp = Path(name)
     try:
-        os.fsync(fd)
+        with os.fdopen(fd, "w") as stream:
+            stream.write(json.dumps(register, sort_keys=True) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp, path)
+        directory = os.open(path.parent, os.O_RDONLY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
     finally:
-        os.close(fd)
+        tmp.unlink(missing_ok=True)  # only this invocation's unique temporary file
 
 
 def _section_s_register(record):
@@ -3229,6 +3233,56 @@ def _section_s_packet(record, run):
     return prior
 
 
+def _section_s_ledger_check(record, ledger):
+    """Read only under the actual ledger lock; tags survive deletion of both local authority copies."""
+    from .budget import Ledger
+    if not isinstance(ledger, Ledger):
+        raise ValueError("section_s requires its actual canonical ledger")
+    pinned = record.data.get("ledger")
+    if pinned is not None and (not isinstance(pinned, str) or Path(pinned).is_absolute()
+                               or ledger.path.resolve() != (record.root / pinned).resolve()):
+        raise ValueError("section_s ledger differs from the pinned ledger")
+    register = _section_s_register(record)
+    rows = [row for row in ledger.authority_entries("section_s") if row.get("title") == record.data["title_slug"]]
+    runs = {run["job_id"]: run for run in register["runs"]} if register else {}
+    if rows and register is None:
+        raise ValueError("section_s ledger reservation has no matching Record/authority; reconciliation required")
+    known_ids = {(a.get("meta") or {}).get("job_id") for a in record.data.get("artifacts", [])
+                 if (a.get("meta") or {}).get("section_s_authority") == _SECTION_S_AUTHORITY}
+    known_ids.update((e.get("detail") or {}).get("job_id") for e in record.data.get("events", [])
+                     if (e.get("detail") or {}).get("authority_sha256",
+                        (e.get("detail") or {}).get("section_s_authority")) == _SECTION_S_AUTHORITY)
+    if known_ids - set(runs):
+        raise ValueError("section_s known job lacks its canonical register and tagged reservation")
+    if len(rows) != len(runs) or {row["job_id"] for row in rows} != set(runs):
+        raise ValueError("section_s known run has missing, extra or untagged ledger reservations")
+    edition = (record.data.get("source") or {}).get("edition_id")
+    expected_root = Path(os.path.relpath(record.root.resolve(), ledger.path.parent.resolve())).as_posix() if edition else None
+    for row in rows:
+        if (type(row.get("edition_id")) is not type(edition) or row.get("edition_id") != edition
+                or row.get("root") != expected_root):
+            raise ValueError("section_s ledger edition/root differs from the actual title Record")
+        tag = {"kind": "section_s", "authority_sha256": _SECTION_S_AUTHORITY,
+               "contract_sha256": runs[row["job_id"]]["contract_sha256"]}
+        if row["authority"] != tag:
+            raise ValueError("section_s ledger authority/contract differs from the canonical run")
+        if (row.get("state") not in ("reserved", "settled") or type(row.get("units")) not in (int, float)
+                or not math.isfinite(row["units"]) or row["units"] < 0):
+            raise ValueError("section_s ledger reservation outcome is unknown")
+    return rows
+
+
+def section_s_reservation(record, ledger, job_id):
+    """Read the matching open reservation before allocation; never reserves, starts or repairs a run."""
+    ledger = _section_s_void_ledger(record, ledger)
+    with ledger.locked():
+        rows = _section_s_ledger_check(record, ledger)
+        row = next((row for row in rows if row["job_id"] == job_id), None)
+        if row is None or row["state"] != "reserved":
+            raise ValueError("section_s start requires its open authority-tagged reservation")
+        return json.loads(json.dumps(row))
+
+
 def mark_section_s_attempt_started(record, job_id, dispatcher):
     """Dispatcher calls BEFORE runtime/model execution. Unknown outcomes never become a void."""
     with _section_s_lock(record):
@@ -3238,18 +3292,19 @@ def mark_section_s_attempt_started(record, job_id, dispatcher):
         if run["state"] != "built" or not isinstance(dispatcher, str) or not dispatcher.strip():
             raise ValueError("section_s attempt is already started, void or spent, or dispatcher is missing")
         _section_s_packet(record, run)
+        from .budget import Ledger
+        pinned = record.data.get("ledger")
+        if not isinstance(pinned, str) or not pinned:
+            raise ValueError("section_s start requires the pinned ledger")
+        section_s_reservation(record, Ledger((record.root / pinned).resolve()), job_id)
         register = json.loads(json.dumps(register))
         register["runs"][-1].update(state="attempt_started", dispatcher=dispatcher)
         _section_s_save_register(record, register, "attempt_started")
         return True
 
 
-def mark_section_s_return(record, job_id):
-    """Importer calls at entry, BEFORE any return/manifest validation, even on a held/partial return.
-
-    Ordinary jobs are a no-op. A Section S return permanently spends the exception;
-    idempotence permits reconciliation of the same return, never a new generation.
-    """
+def _section_s_has_job(record, job_id):
+    """Read durable hints before taking a lock; ordinary jobs remain a no-write no-op."""
     # Read the actual canonical file, not a possibly stale Record or mutable input
     # ZIP. Ordinary imports must not acquire/create the Section S lock or save.
     disk = json.loads(record.path.read_text(encoding="utf-8"))
@@ -3269,7 +3324,16 @@ def mark_section_s_return(record, job_id):
         if not isinstance(independent, dict):
             raise ValueError("section_s independent authority is malformed")
         hinted = hinted or any(r.get("job_id") == job_id for r in independent.get("runs", []) if isinstance(r, dict))
-    if not hinted:
+    return hinted
+
+
+def mark_section_s_return(record, job_id):
+    """Importer calls at entry, BEFORE any return/manifest validation, even on a held/partial return.
+
+    Ordinary jobs are a no-op. A Section S return permanently spends the exception;
+    idempotence permits reconciliation of the same return, never a new generation.
+    """
+    if not _section_s_has_job(record, job_id):
         return False
     with _section_s_lock(record):
         register, run = _section_s_registered_job(record, job_id)
@@ -3291,8 +3355,50 @@ def mark_section_s_return(record, job_id):
 
 
 def mark_section_s_closed(record, job_id):
-    """Close/supersede caller invokes before ending a job, even without returned files."""
-    return mark_section_s_return(record, job_id)
+    """Close caller spends a non-void run before settlement; supersede is never permitted."""
+    if not _section_s_has_job(record, job_id):
+        return False
+    with _section_s_lock(record):
+        register, run = _section_s_registered_job(record, job_id)
+        if run is None:
+            return False
+        if run["state"] == "void":
+            raise ValueError("section_s close marker refuses a void run; use the return marker for contradictory evidence")
+        if run["state"] == "spent":
+            return True
+        register = json.loads(json.dumps(register))
+        next(r for r in register["runs"] if r["job_id"] == job_id).update(state="spent", void_evidence=None)
+        _section_s_save_register(record, register, "closed_spent")
+        return True
+
+
+def section_s_status(record, *, ledger=None):
+    """Read-only status for the existing CLI; never repairs, resets or dispatches anything."""
+    from .record import Record
+    paths = ["record.json"]
+    marker = record.root / ".section-s-authority.json"
+    if marker.is_file() and not marker.is_symlink():
+        paths.append(marker.name)
+    try:
+        fresh = Record.load(record.root)
+        register = _section_s_register(fresh)
+        pinned = fresh.data.get("ledger")
+        if ledger is None and isinstance(pinned, str) and pinned:
+            from .budget import Ledger
+            ledger = Ledger((fresh.root / pinned).resolve())
+        if ledger is not None:
+            with ledger.locked():
+                _section_s_ledger_check(fresh, ledger)
+        elif register is not None:
+            raise ValueError("section_s status requires its canonical ledger")
+        if register is None:
+            return {"state": "unused", "message": "Section S: no registered run", "commit_paths": paths}
+        for run in register["runs"]:
+            _section_s_packet(fresh, run)
+        states = [run["state"] for run in register["runs"]]
+        return {"state": states[-1], "message": "Section S: " + ", ".join(states), "commit_paths": paths}
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return {"state": "HOLD", "message": "Section S HOLD: " + str(error), "commit_paths": paths}
 
 
 def _section_s_void_ledger(record, ledger):
@@ -3308,6 +3414,7 @@ def _section_s_void_ledger(record, ledger):
 
 def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None):
     ledger = _section_s_void_ledger(record, ledger)
+    _section_s_ledger_check(record, ledger)
     try:
         rows = ledger._load()
     except (OSError, ValueError, TypeError) as error:
@@ -3407,6 +3514,11 @@ def _section_s_build_guard(record, route, ledger=None):
     if route not in ("colab", "runpod"):
         raise ValueError("section_s is Colab first; Modal/unknown routes are refused")
     register = _section_s_register(record)
+    from .budget import Ledger
+    if not isinstance(ledger, Ledger):
+        raise ValueError("section_s build requires its actual canonical ledger")
+    with ledger.locked():
+        _section_s_ledger_check(record, ledger)
     prior = _section_s_prior_jobs(record)
     if register is None:
         if prior:
@@ -3574,8 +3686,16 @@ def _build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     # BudgetExceeded: nothing written; the title cap is keyed by edition_id (R26)
     section_s = plan.get("payload", {}).get("section_s")
     intent = _section_s_build_intent(record, job_id, spec.get("route", "colab"), plan) if section_s else None
-    ledger.reserve(title, month, units, job_id, edition_id=edition_id,
-                   root=root if edition_id else None, route=route)   # route "modal": outside the Colab month cap
+    if section_s:
+        with ledger.locked():
+            _section_s_ledger_check(record, ledger)
+            ledger.reserve(title, month, units, job_id, edition_id=edition_id,
+                           root=root if edition_id else None, route=route,
+                           authority={"kind": "section_s", "authority_sha256": _SECTION_S_AUTHORITY,
+                                      "contract_sha256": intent["runs"][-1]["contract_sha256"]})
+    else:
+        ledger.reserve(title, month, units, job_id, edition_id=edition_id,
+                       root=root if edition_id else None, route=route)   # ordinary bytes/call unchanged
     if section_s:
         _section_s_save_register(record, intent, "build_intent")
     extra = {k: plan[k] for k in ("chunk", "redo") if k in plan}

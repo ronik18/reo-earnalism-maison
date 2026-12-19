@@ -159,28 +159,66 @@ def _section_s_marked(job):
 def _section_s_destination_evidence(root, job_id, hashes):
     if root is None:
         return False
-    from .colab_jobs import _SECTION_S_AUTHORITY, _section_s_register
+    from .colab_jobs import _SECTION_S_AUTHORITY, _section_s_register, _section_s_authority_file
     try:
         record = Record.load(root)
-        register = _section_s_register(record) or {}
         data = record.data
     except (OSError, ValueError) as error:
-        raise Refused("section_s destination authority requires reconciliation; outputs must pass import_job") from error
-    if not isinstance(register, dict) or not isinstance(register.get("runs", []), list):
-        raise Refused("section_s destination run register is malformed")
-    runs = register.get("runs", [])
+        raise Refused("section_s destination record cannot be classified") from error
+    # Reconciliation of S authority must not hold unrelated ordinary jobs.
+    # Classify from persisted evidence, even when the independent copies disagree.
+    if not isinstance(data, dict):
+        raise Refused("section_s destination record is malformed")
+    for field, nested in (("events", "detail"), ("artifacts", "meta")):
+        values = data.get(field, [])
+        if not isinstance(values, list) or any(not isinstance(v, dict) or
+                (nested in v and not isinstance(v[nested], dict)) for v in values):
+            raise Refused("section_s destination record evidence is malformed")
+    register = data.get("section_s_run")
+    def raw_runs(value):
+        if value is None:
+            return []
+        if (not isinstance(value, dict) or value.get("schema") != "eav.section-s-run/1"
+                or value.get("authority_sha256") != _SECTION_S_AUTHORITY
+                or value.get("title") != data.get("title_slug")
+                or not isinstance(value.get("runs"), list) or not 1 <= len(value["runs"]) <= 2
+                or any(not isinstance(v, dict) or not isinstance(v.get("job_id"), str)
+                       or not v["job_id"].strip() for v in value["runs"])):
+            raise Refused("section_s destination raw register is malformed")
+        if len({v["job_id"] for v in value["runs"]}) != len(value["runs"]):
+            raise Refused("section_s destination raw register has ambiguous job IDs")
+        return value["runs"]
+    runs = raw_runs(register)
+    try:
+        _section_s_register(record)
+    except (OSError, ValueError):
+        # Recover known IDs/pins from a readable independent marker after a clean
+        # Record reset. An unreadable marker is not evidence against an ordinary job.
+        try:
+            authority = _section_s_authority_file(record)
+            marker = json.loads(authority.read_text()) if authority.is_file() and not authority.is_symlink() else None
+            marker_runs = raw_runs(marker)
+        except (OSError, ValueError, Refused):
+            marker, marker_runs = None, []
+        runs = runs + marker_runs
+    else:
+        marker = None
+    register = register or {}
     events = [e.get("detail") or {} for e in data.get("events", [])
               if (e.get("detail") or {}).get("authority_sha256",
                   (e.get("detail") or {}).get("section_s_authority")) == _SECTION_S_AUTHORITY]
     artifacts = [a for a in data.get("artifacts", [])
                  if (a.get("meta") or {}).get("section_s_authority") == _SECTION_S_AUTHORITY]
+    if any(not isinstance(v.get("job_id"), str) or not v["job_id"].strip() for v in events) or any(
+            not isinstance((a.get("meta") or {}).get("job_id"), str) or not a["meta"]["job_id"].strip() for a in artifacts):
+        raise Refused("section_s destination authority evidence has ambiguous job IDs")
     ids = {v.get("job_id") for v in runs + events if isinstance(v, dict)}
     ids.update((a.get("meta") or {}).get("job_id") for a in artifacts)
     ids.discard(None)
     if job_id in ids:
         return True
     # Detect a renamed raw return by its recorded packet/return hashes too.
-    evidence = [register, events, [a for a in data.get("artifacts", [])
+    evidence = [register, marker, events, [a for a in data.get("artifacts", [])
                                  if (a.get("meta") or {}).get("job_id") in ids]]
     def digests(value):
         if isinstance(value, dict):
@@ -227,8 +265,10 @@ def record_source(src_root: Path, job_row: dict, artifacts: list, job_json: dict
                           "cross-record adoption is refused")
         try:
             imported = Record.load(src_root)
+            from .colab_jobs import _section_s_register
+            _section_s_register(imported)
         except (OSError, ValueError) as error:
-            raise Refused(f"{jid}: section_s needs its accepted import_job record") from error
+            raise Refused(f"{jid}: section_s authority requires reconciliation before accepted import_job adoption") from error
         receipts = {"model-pin-receipt.json": "model_pin_receipt",
                     "section-s-attempt.json": "generation_attempt_receipt"}
         accepted = [e.get("detail") or {} for e in imported.data["events"]

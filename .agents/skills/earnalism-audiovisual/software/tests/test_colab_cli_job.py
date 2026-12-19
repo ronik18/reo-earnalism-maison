@@ -440,5 +440,211 @@ class CommandLineTests(Base):
         self.assertIn("--out", out + err)
 
 
+
+class SectionSAllocationTests(unittest.TestCase):
+    """Synthetic qualified observer contracts only: no actual Colab/SDK/provider called."""
+    def setUp(self):
+        from tests.test_thakurda_section_s_job import SectionSOneRunTests
+        self.fixture = SectionSOneRunTests(); self.fixture.setUp(); self.addCleanup(self.fixture.doCleanups)
+        self.rec, self.ledger = self.fixture.rec, self.fixture.ledger
+        self.built = self.fixture.build("section-s-colab-client")
+        self.mod = load_script(); self.now = datetime(2026,12,19,tzinfo=timezone.utc)
+        self.calls, self.listings = [], []
+
+    def sleep(self, seconds): self.now += timedelta(seconds=seconds)
+    def clock(self): return self.now
+    def snapshot(self, *, readable=True, count=0, at=None):
+        return {"schema":"eav.colab-assignment-list/1","observed_at":(at or self.now).isoformat(),
+                "readable":readable,"assignment_count":count}
+    def observer(self, *, purpose):
+        self.listings.append(purpose)
+        return self.snapshot()
+    def runner(self, argv, *, env_overrides):
+        self.calls.append((argv,env_overrides)); self.sleep(2)
+        return {"returned_assignment":False,"evidence_sha256":None}
+    def allocate(self, **kw):
+        return self.mod.allocate_section_s(self.rec,self.ledger,self.built["job_id"],"synthetic-dispatcher",
+            runner=kw.pop("runner",self.runner),listing_observer=kw.pop("listing_observer",self.observer),
+            clock=kw.pop("clock",self.clock),sleep=kw.pop("sleep",self.sleep),**kw)
+    def events(self, result):
+        return [e["detail"] for e in self.rec.data["events"] if e["stage"]=="job" and e["result"]==result]
+    def no_output(self):
+        self.assertFalse((self.rec.root/"jobs"/self.built["job_id"]/"section-s-allocation-outcome.json").exists())
+
+    def test_default_builder_render_is_exact_pinned_original_bytes(self):
+        info={"kind":"music","job_id":"music-default-byte-pin","expires_at":datetime(2030,1,1,tzinfo=timezone.utc),
+              "notebook_sha256":"a"*64,"exchange_text":'{"synthetic":true}',"cells":["print('fixture')\n"]}
+        self.assertEqual(sha(self.mod.render(info).encode()),"8dac7fbf7d1ae153357be577b0a77397e5b33b55e8e8bc96d6173c30f6bd299a")
+
+    def test_six_requests_post30s_and_late_close60s_then_exact_legacy_outcome(self):
+        before=self.ledger.path.read_bytes();result=self.allocate()
+        self.assertEqual(len(self.calls),6)
+        self.assertEqual(self.listings,["prestart"]+["postrequest"]*6+["close"])
+        self.assertTrue(all(argv==["colab","new","-s",self.built["job_id"],"--gpu","A100","--high-mem"]
+                            and env=={"COLAB_CLI_ASSIGN_RETRIES":"0"} for argv,env in self.calls))
+        starts=self.events("section_s_colab_start");self.assertEqual(len(starts),1)
+        self.assertEqual(starts[0]["client_sha256"],sha(SCRIPT.read_bytes()))
+        attempts=self.events("section_s_allocation_attempt")
+        self.assertEqual([r["attempt"] for r in attempts],list(range(1,7)))
+        for r in attempts:
+            self.assertEqual((datetime.fromisoformat(r["at"])-datetime.fromisoformat(r["started_at"])).total_seconds(),32)
+            self.assertEqual(r["confirmation"],"POST_REQUEST_ASSIGNMENT_LIST_EMPTY")
+            self.assertEqual(r["units_accruing_from"],r["started_at"])
+        for a,b in zip(attempts,attempts[1:]):
+            self.assertEqual((datetime.fromisoformat(b["started_at"])-datetime.fromisoformat(a["at"])).total_seconds(),210)
+        closed=self.events("section_s_allocation_close");self.assertEqual(len(closed),1)
+        self.assertIs(closed[0]["assignments_empty"],True)
+        self.assertEqual((datetime.fromisoformat(closed[0]["at"])-datetime.fromisoformat(attempts[-1]["at"])).total_seconds(),60)
+        self.assertEqual(closed[0]["start_id"],starts[0]["start_id"])
+        body=json.loads((self.rec.root/result["outcome_file"]).read_text())
+        self.assertEqual(set(body),{"schema","authority_sha256","job_id","input_zip_sha256","dispatcher","outcome",
+                                   "gpu_allocated","model_loaded","generation_started","attempt_marker_possible","attempts"})
+        self.assertEqual(body["attempts"],[{"attempt":r["attempt"],"at":r["at"],**dict.fromkeys(self.mod._ALLOCATION_FACTS,False)} for r in attempts])
+        self.assertEqual(before,self.ledger.path.read_bytes())
+        self.assertEqual(self.rec.data["section_s_run"]["runs"][0]["state"],"built")
+        self.assertEqual(result["positive_control"],"NOT_YET_OBSERVED")
+
+    def test_preliminary_nonempty_unreadable_or_malformed_refuse_before_start(self):
+        for reading in [self.snapshot(count=1),self.snapshot(readable=False,count=None),self.snapshot(count=True),
+                        {**self.snapshot(),"extra":"do not store"}]:
+            with self.subTest(reading=reading),self.assertRaises(self.mod.Refused):
+                self.allocate(listing_observer=lambda **kw:reading)
+        self.assertEqual(self.calls,[]);self.assertEqual(self.events("section_s_colab_start"),[])
+        self.assertEqual(self.events("section_s_dispatch"),[]);self.no_output()
+
+    def test_post_request_any_runtime_even_foreign_is_unknown_never_released(self):
+        def observer(*,purpose): return self.snapshot(count=0 if purpose=="prestart" else 2)
+        result=self.allocate(listing_observer=observer)
+        self.assertEqual(result["outcome"],"UNKNOWN");self.assertTrue(result["unattributed_runtime"])
+        self.assertEqual(len(self.calls),1);self.no_output()
+        event=self.events("section_s_allocation_attempt")[0]
+        self.assertEqual(event["evidence_status"],"UNKNOWN")
+        self.assertTrue(all(event[k] is False for k in self.mod._ALLOCATION_FACTS))
+
+    def test_post_listing_unreadable_is_unknown_without_outcome(self):
+        def observer(*,purpose):return self.snapshot() if purpose=="prestart" else self.snapshot(readable=False,count=None)
+        result=self.allocate(listing_observer=observer)
+        self.assertEqual(result["outcome"],"UNKNOWN");self.assertEqual(len(self.calls),1);self.no_output()
+
+    def test_returned_identified_assignment_stops_gpu_without_exec_or_charge(self):
+        before=self.ledger.path.read_bytes()
+        result=self.allocate(runner=lambda *a,**kw:{"returned_assignment":True,"evidence_sha256":sha(b"synthetic-only")})
+        self.assertEqual(result["outcome"],"GPU_ALLOCATED");self.assertEqual(self.listings,["prestart"])
+        self.assertEqual(len(self.events("section_s_allocation_attempt")),1);self.no_output()
+        self.assertEqual(before,self.ledger.path.read_bytes())
+        self.assertNotEqual(result["positive_control"],"OBSERVED")  # fixture is not provider qualification
+
+    def test_missing_either_qualified_capability_default_refuses_zero_calls(self):
+        from unittest.mock import patch
+        argv=["--root",str(self.rec.root),"--job",self.built["job_id"],"--allocate-only","--dispatcher","fixture"]
+        with patch("subprocess.run",side_effect=AssertionError("no provider")):
+            for kw in [{},{"allocation_runner":self.runner},{"allocation_listing_observer":self.observer}]:
+                with self.subTest(kw=list(kw)):self.assertEqual(self.mod.main(argv,**kw),2)
+        self.assertEqual(self.calls,[]);self.assertEqual(self.listings,[]);self.assertEqual(self.events("section_s_colab_start"),[])
+
+    def test_malformed_request_reading_and_exception_are_unknown(self):
+        valid={"returned_assignment":False,"evidence_sha256":None}
+        self.assertEqual(self.mod._request_reading(valid),valid)
+        for reading in [{"returned_assignment":0,"evidence_sha256":None},
+                        {"returned_assignment":True,"evidence_sha256":None},
+                        {**valid,"extra":"do not store"}]:
+            with self.subTest(reading=reading):self.assertIsNone(self.mod._request_reading(reading))
+        def broken(*args,**kw):raise RuntimeError("raw error must not be stored")
+        result=self.allocate(runner=broken)
+        self.assertEqual(result["outcome"],"UNKNOWN");self.assertNotIn("raw error",json.dumps(self.rec.data));self.no_output()
+
+    def test_timed_out_requests_with_empty_postlist_can_confirm_six_then_close(self):
+        calls=[]
+        def timedout(*args,**kwargs):
+            calls.append(1)
+            raise TimeoutError("raw timeout must not be stored")
+        result=self.allocate(runner=timedout)
+        self.assertEqual(len(calls),6)
+        self.assertEqual(result["outcome"],"NO_GPU_CONFIRMED")
+        self.assertEqual(len(self.events("section_s_allocation_close")),1)
+        self.assertNotIn("raw timeout",json.dumps(self.rec.data))
+
+    def test_short_post_wait_and_backwards_request_clock_do_not_qualify(self):
+        result=self.allocate(sleep=lambda seconds:self.sleep(29 if seconds==30 else seconds))
+        self.assertEqual(result["outcome"],"UNKNOWN");self.assertEqual(len(self.calls),1);self.no_output()
+
+    def test_actual_backwards_request_clock_refuses_without_outcome(self):
+        def runner(*args,**kw):
+            self.sleep(-1)
+            return {"returned_assignment":False,"evidence_sha256":None}
+        with self.assertRaisesRegex(self.mod.Refused,"completion precedes"):
+            self.allocate(runner=runner)
+        self.assertEqual(len(self.events("section_s_colab_start")),1)
+        self.assertEqual(self.events("section_s_allocation_attempt"),[])
+        self.no_output()
+
+    def test_listing_projection_hash_and_malformed_shapes(self):
+        valid=self.snapshot()
+        expected=sha(json.dumps(valid,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode())
+        checked=self.mod._listing_reading(valid,not_before=self.now,now=self.now)
+        self.assertIs(checked["empty"],True)
+        self.assertEqual(checked["evidence_sha256"],expected)
+        for updates in [{"readable":0},{"assignment_count":True},{"assignment_count":-1},
+                        {"assignment_count":None},{"readable":False,"assignment_count":0},
+                        {"extra":"unwanted metadata"},{"observed_at":"2026-12-19T00:00:00"}]:
+            with self.subTest(updates=updates):
+                self.assertIsNone(self.mod._listing_reading({**valid,**updates},not_before=self.now,now=self.now))
+
+    def test_short_interattempt_wait_refuses_before_next_request(self):
+        with self.assertRaisesRegex(self.mod.Refused,"less than210"):
+            self.allocate(sleep=lambda seconds:self.sleep(209 if seconds==210 else seconds))
+        self.assertEqual(len(self.calls),1);self.no_output()
+
+    def test_late_nonempty_or_unreadable_close_after_six_never_writes_outcome(self):
+        for unreadable in [False,True]:
+            other=SectionSAllocationTests();other.setUp();self.addCleanup(other.doCleanups)
+            def observer(*,purpose):
+                if purpose!="close":return other.snapshot()
+                return other.snapshot(readable=not unreadable,count=None if unreadable else 1)
+            with self.subTest(unreadable=unreadable):
+                result=other.allocate(listing_observer=observer)
+                self.assertEqual(result["outcome"],"UNKNOWN");self.assertEqual(len(other.calls),6);other.no_output()
+                self.assertIs(other.events("section_s_allocation_close")[0]["assignments_empty"],False)
+
+    def test_closing_before60s_is_not_accepted(self):
+        result=self.allocate(sleep=lambda seconds:self.sleep(59 if seconds==60 else seconds))
+        self.assertEqual(result["outcome"],"UNKNOWN");self.no_output()
+        self.assertIs(self.events("section_s_allocation_close")[0]["assignments_empty"],False)
+
+    def test_second_start_with_stale_record_refuses(self):
+        from eav.record import Record
+        stale=Record.load(self.rec.root)
+        self.allocate(runner=lambda *a,**k:None)
+        with self.assertRaisesRegex(self.mod.Refused,"already started"):
+            self.mod.allocate_section_s(stale,self.ledger,self.built["job_id"],"fixture",runner=self.runner,listing_observer=self.observer)
+        self.assertEqual(len(self.events("section_s_colab_start")),1)
+
+    def test_reservation_settled_during_wait_blocks_second_request(self):
+        def wait(seconds):
+            self.sleep(seconds)
+            if seconds==210:self.ledger.settle(self.built["job_id"],0)
+        with self.assertRaises((ValueError,self.mod.Refused)):self.allocate(sleep=wait)
+        self.assertEqual(len(self.calls),1);self.no_output()
+
+    def test_missing_open_reservation_refuses_before_listing_or_start(self):
+        self.ledger.settle(self.built["job_id"],0)
+        with self.assertRaises((ValueError,self.mod.Refused)):self.allocate()
+        self.assertEqual(self.listings,[]);self.assertEqual(self.calls,[]);self.assertEqual(self.events("section_s_colab_start"),[])
+
+    def test_two_stale_concurrent_starts_have_one_winner(self):
+        from eav.record import Record
+        from concurrent.futures import ThreadPoolExecutor
+        stale=Record.load(self.rec.root);ready,release=threading.Event(),threading.Event()
+        def runner(*a,**kw):ready.set();self.assertTrue(release.wait(3));return None
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            first=pool.submit(self.allocate,runner=runner);self.assertTrue(ready.wait(3))
+            try:
+                with self.assertRaisesRegex(self.mod.Refused,"already started"):
+                    self.mod.allocate_section_s(stale,self.ledger,self.built["job_id"],"fixture",runner=self.runner,listing_observer=self.observer)
+            finally:release.set()
+            self.assertEqual(first.result(timeout=3)["outcome"],"UNKNOWN")
+        self.assertEqual(len(self.events("section_s_colab_start")),1)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -401,7 +401,196 @@ def describe(info: dict, target: Path = None) -> str:
     return "\n".join(lines)
 
 
-def main(argv=None) -> int:
+
+# Opt-in Section S allocation only; never exec, stage, release, generate or fall back.
+NO_GPU_CONFIRMATIONS = frozenset({"POST_REQUEST_ASSIGNMENT_LIST_EMPTY"})
+_ALLOCATION_FACTS = ("gpu_allocated", "model_loaded", "generation_started", "attempt_marker_possible")
+
+
+def _unknown_allocation():
+    return {"outcome": "UNKNOWN", **dict.fromkeys(_ALLOCATION_FACTS, False),
+            "evidence_status": "UNKNOWN", "confirmation": None, "evidence_sha256": None}
+
+
+def _listing_reading(reading, *, not_before, now):
+    """Only a timestamp and account-wide count; no DTO, identity, address or raw error."""
+    import hashlib
+    from datetime import timedelta
+    keys = {"schema", "observed_at", "readable", "assignment_count"}
+    if not isinstance(reading, dict) or set(reading) != keys or reading["schema"] != "eav.colab-assignment-list/1":
+        return None
+    try:
+        at = datetime.fromisoformat(reading["observed_at"])
+        if at.utcoffset() != timedelta(0) or not not_before <= at <= now or type(reading["readable"]) is not bool:
+            return None
+    except (ValueError, TypeError):
+        return None
+    count = reading["assignment_count"]
+    if (reading["readable"] and (type(count) is not int or count < 0)) or (not reading["readable"] and count is not None):
+        return None
+    digest = hashlib.sha256(json.dumps(reading, sort_keys=True, separators=(",", ":"),
+                                      ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+    return {"at": at, "readable": reading["readable"], "empty": reading["readable"] and count == 0,
+            "nonempty": reading["readable"] and count > 0, "evidence_sha256": digest}
+
+
+def _request_reading(reading):
+    """Qualified injected allocation result, not an exit code or an arbitrary session listing."""
+    import re
+    if not isinstance(reading, dict) or set(reading) != {"returned_assignment", "evidence_sha256"}:
+        return None
+    if type(reading["returned_assignment"]) is not bool:
+        return None
+    digest = reading["evidence_sha256"]
+    if reading["returned_assignment"]:
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            return None
+    elif digest is not None:
+        return None
+    return dict(reading)
+
+
+def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_observer,
+                       clock=None, sleep=None, outcome_path=None):
+    """One exclusive allocation-only leg. Production observers need independent qualification.
+
+    Account-wide emptiness replaces flow matching. Unknown/nonempty stops without
+    releasing anything. Synthetic observer receipts qualify tests, never the provider.
+    """
+    import time
+    import subprocess
+    import uuid
+    from datetime import timedelta
+    from eav import colab_jobs as jobs
+    clock, sleep = clock or (lambda: datetime.now(timezone.utc)), sleep or time.sleep
+    if not callable(runner) or not callable(listing_observer) or not isinstance(dispatcher, str) or not dispatcher.strip():
+        raise Refused("qualified injected allocation and listing capabilities plus dispatcher required")
+    def utc():
+        value = clock()
+        if not isinstance(value, datetime) or value.utcoffset() != timedelta(0):
+            raise Refused("allocation clock must be UTC")
+        return value
+    def seen(result):
+        return [e.get("detail") or {} for e in record.data.get("events", [])
+                if e.get("stage") == "job" and e.get("result") == result
+                and (e.get("detail") or {}).get("job_id") == job_id]
+    def preflight():  # caller holds existing Section S lock
+        _, run = jobs._section_s_registered_job(record, job_id)
+        if run is None or run["route"] != "colab" or run["state"] != "built":
+            raise Refused("allocation needs the registered built Colab run")
+        prior = jobs._section_s_packet(record, run)
+        jobs.section_s_reservation(record, ledger, job_id)
+        return prior
+    def observe(purpose, not_before):
+        began = utc()
+        try:
+            reading = listing_observer(purpose=purpose)
+        except Exception:
+            return None
+        return _listing_reading(reading, not_before=max(began, not_before), now=utc())
+    with jobs._section_s_lock(record):
+        preflight()
+        if seen("section_s_colab_start") or seen("section_s_allocation_attempt"):
+            raise Refused("allocation already started; reconcile, never restart")
+        rel = outcome_path or f"jobs/{job_id}/section-s-allocation-outcome.json"
+        if jobs._section_s_root_file(record, rel).exists():
+            raise Refused("allocation outcome already exists")
+    initial = observe("prestart", utc())
+    if initial is None or not initial["empty"]:
+        raise Refused("account-wide preliminary listing unreadable or nonempty; no start or allocation")
+    with jobs._section_s_lock(record):
+        prior = preflight()
+        if seen("section_s_colab_start") or seen("section_s_allocation_attempt"):
+            raise Refused("allocation already started; reconcile, never restart")
+        identity = {"job_id": job_id, "authority_sha256": jobs._SECTION_S_AUTHORITY,
+                    "input_zip_sha256": prior["inputs_sha256"], "dispatcher": dispatcher,
+                    "route": "colab", "allocation_only": True}
+        dispatches = seen("section_s_dispatch")
+        if dispatches and (len(dispatches) != 1 or dispatches[0] != identity):
+            raise Refused("allocation dispatcher binding differs")
+        if not dispatches:
+            record.event("job", "section_s_dispatch", identity)
+        start_id, started = uuid.uuid4().hex, utc()
+        common = {**identity, "start_id": start_id, "client_sha256": _sha256(Path(__file__))}
+        record.event("job", "section_s_colab_start", {**common, "started_at": started.isoformat()})
+    attempts, previous = [], started
+    for number in range(1, 7):
+        if number > 1:
+            sleep(210)
+        began = utc()
+        if began < previous + (timedelta(seconds=210) if number > 1 else timedelta(0)):
+            raise Refused("allocation times backwards or next request less than210s after confirmation")
+        with jobs._section_s_lock(record):
+            preflight()
+            starts = seen("section_s_colab_start")
+            if len(starts) != 1 or starts[0].get("start_id") != start_id or len(seen("section_s_allocation_attempt")) != number - 1:
+                raise Refused("allocation sequence changed before request")
+        try:
+            request = _request_reading(runner(["colab", "new", "-s", job_id, "--gpu", "A100", "--high-mem"],
+                env_overrides={"COLAB_CLI_ASSIGN_RETRIES": "0"}))
+        except (TimeoutError, subprocess.TimeoutExpired):
+            request = {"returned_assignment": False, "evidence_sha256": None}
+        except Exception:
+            request = None
+        ended = utc()
+        if ended < began:
+            raise Refused("allocation completion precedes start; outcome unknown")
+        reading, listing = _unknown_allocation(), None
+        if request is not None and request["returned_assignment"]:
+            reading.update(outcome="GPU_ALLOCATED", gpu_allocated=True, evidence_status="CONFIRMED",
+                           evidence_sha256=request["evidence_sha256"])
+        elif request is not None:
+            sleep(30)
+            listing = observe("postrequest", ended + timedelta(seconds=30))
+            if listing is not None:
+                ended = listing["at"]
+                reading["evidence_sha256"] = listing["evidence_sha256"]
+                if listing["empty"]:
+                    reading.update(outcome="NO_GPU_CONFIRMED", evidence_status="CONFIRMED",
+                                   confirmation="POST_REQUEST_ASSIGNMENT_LIST_EMPTY")
+            else:
+                ended = utc()
+        event = {**common, "attempt": number, "started_at": began.isoformat(), "at": ended.isoformat(),
+                 **reading, "units_accruing_from": began.isoformat()}
+        with jobs._section_s_lock(record):
+            preflight()
+            if len(seen("section_s_allocation_attempt")) != number - 1:
+                raise Refused("allocation sequence changed; reconcile")
+            record.event("job", "section_s_allocation_attempt", event)
+        if reading["outcome"] != "NO_GPU_CONFIRMED":
+            return {"outcome": reading["outcome"], "attempts": number, "outcome_file": None,
+                    "unattributed_runtime": bool(listing and listing["nonempty"]),
+                    "positive_control": "NOT_YET_OBSERVED" if reading["outcome"] != "GPU_ALLOCATED" else "QUALIFICATION_PENDING_ON_FIRST_LEGITIMATE_RETURN",
+                    "limit": "Never release an unattributed runtime; no model/exec/void/fallback"}
+        attempts.append({"attempt": number, "at": ended.isoformat(), **dict.fromkeys(_ALLOCATION_FACTS, False)})
+        previous = ended
+    sleep(60)
+    close = observe("close", previous + timedelta(seconds=60))
+    closed_at = close["at"] if close else utc()
+    empty = bool(close and close["empty"])
+    with jobs._section_s_lock(record):
+        preflight()
+        if len(seen("section_s_colab_start")) != 1 or len(seen("section_s_allocation_attempt")) != 6 or seen("section_s_allocation_close"):
+            raise Refused("allocation sequence incomplete or already closed")
+        record.event("job", "section_s_allocation_close", {**common, "at": closed_at.isoformat(),
+                     "confirmation": "POST_REQUEST_ASSIGNMENT_LIST_EMPTY" if empty else None,
+                     "evidence_sha256": close["evidence_sha256"] if close else None, "assignments_empty": empty})
+        if not empty:
+            return {"outcome": "UNKNOWN", "attempts": 6, "outcome_file": None,
+                    "unattributed_runtime": bool(close and close["nonempty"]), "positive_control": "NOT_YET_OBSERVED"}
+        body = {"schema": "eav.section-s-allocation-outcome/1", "authority_sha256": jobs._SECTION_S_AUTHORITY,
+                "job_id": job_id, "input_zip_sha256": prior["inputs_sha256"], "dispatcher": dispatcher,
+                "outcome": "NO_GPU_NO_MODEL", **dict.fromkeys(_ALLOCATION_FACTS, False), "attempts": attempts}
+        target = jobs._section_s_root_file(record, rel)
+        with target.open("x", encoding="utf-8") as handle:
+            json.dump(body, handle, indent=2)
+            handle.write("\n")
+    return {"outcome": "NO_GPU_CONFIRMED", "attempts": 6, "outcome_file": rel, "sha256": _sha256(target),
+            "precondition_evidence_sha256": initial["evidence_sha256"], "positive_control": "NOT_YET_OBSERVED",
+            "limit": "Sequence evidence only; real read-only observer qualification required; no void or fallback"}
+
+
+def main(argv=None, *, allocation_runner=None, allocation_listing_observer=None, allocation_clock=None, allocation_sleep=None, allocation_ledger=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  usage="colab_cli_job.py --root TITLE_ROOT --job JOB_ID (--out DIR [--dry-run] | --check)")
     ap.add_argument("--root", required=True, help="the title root (holds jobs/<job_id>/)")
@@ -410,8 +599,31 @@ def main(argv=None) -> int:
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="verify the job is staged and unchanged; write nothing")
     mode.add_argument("--dry-run", action="store_true", help="print what would be written; write nothing")
+    mode.add_argument("--allocate-only", action="store_true", help="Section S only: record a bounded allocation sequence; never exec")
+    ap.add_argument("--dispatcher", help="actual allocation dispatcher (allocation-only mode)")
     args = ap.parse_args(argv)
     try:
+        if args.allocate_only:
+            from eav.record import Record
+            if args.out or not args.dispatcher:
+                raise Refused("allocation-only requires dispatcher; no --out")
+            if not callable(allocation_runner) or not callable(allocation_listing_observer):
+                raise Refused("allocation disabled: no qualified injected allocation AND listing observers; no request started")
+            record = Record.load(args.root)
+            from eav.budget import Ledger
+            pinned = record.data.get("ledger")
+            if not isinstance(pinned, str) or not pinned:
+                raise Refused("allocation requires the existing pinned ledger")
+            ledger = allocation_ledger or Ledger((record.root / pinned).resolve())
+            try:
+                result = allocate_section_s(record, ledger, args.job, args.dispatcher,
+                    runner=allocation_runner, listing_observer=allocation_listing_observer, clock=allocation_clock, sleep=allocation_sleep)
+            except (ValueError, OSError) as error:
+                raise Refused("allocation preflight refused: " + str(error)) from None
+            print(json.dumps(result))
+            return 0 if result["outcome"] == "GPU_ALLOCATED" else 2
+        if args.dispatcher:
+            raise Refused("--dispatcher requires --allocate-only")
         info = inspect_job(Path(args.root), args.job)
         if args.check:
             if args.out:

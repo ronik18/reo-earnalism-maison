@@ -1248,5 +1248,238 @@ print('SETTLED',flush=True)
         with self.assertRaises(ValueError): self.case.build("section-s-fallback-after-settle", route="runpod")
 
 
+class SectionSR4Tests(unittest.TestCase):
+    def setUp(self):
+        self.case = SectionSOneRunTests(); self.case.setUp(); self.addCleanup(self.case.doCleanups)
+        self.rec, self.ledger = self.case.rec, self.case.ledger
+
+    def test_stale_fixed_temporary_file_does_not_block_or_get_removed(self):
+        stale = self.rec.root / ".section-s-authority.json.tmp"; stale.write_bytes(b"old interrupted writer")
+        first = self.case.build("section-s-unique-temp")
+        jobs.mark_section_s_closed(self.rec, first["job_id"])
+        self.assertEqual(stale.read_bytes(), b"old interrupted writer")
+        self.assertEqual(Record.load(self.rec.root).data["section_s_run"]["runs"][0]["state"], "spent")
+        self.assertEqual(list(self.rec.root.glob(".section-s-authority.json.*.tmp")), [])
+
+    def test_closed_marker_refuses_void_original_before_and_after_replacement(self):
+        first = self.case.build("section-s-void")
+        jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", self.case.outcome(first), ledger=self.ledger)
+        before = self.rec.path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "refuses a void run"):
+            jobs.mark_section_s_closed(self.rec, first["job_id"])
+        self.assertEqual(self.rec.path.read_bytes(), before)
+        self.case.build("section-s-replacement", route="runpod")
+        before = self.rec.path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "refuses a void run"):
+            jobs.mark_section_s_closed(self.rec, first["job_id"])
+        self.assertEqual(self.rec.path.read_bytes(), before)
+        self.assertEqual([r["state"] for r in Record.load(self.rec.root).data["section_s_run"]["runs"]], ["void", "built"])
+
+    def test_status_reports_missing_or_divergent_authority_without_reset(self):
+        first = self.case.build("section-s-status")
+        marker = self.rec.root / ".section-s-authority.json"; original = marker.read_bytes()
+        self.assertEqual(jobs.section_s_status(self.rec)["state"], "built")
+        self.assertEqual(jobs.section_s_status(self.rec)["commit_paths"], ["record.json", ".section-s-authority.json"])
+        for contents in (None, b"{}"):
+            if contents is None: marker.unlink()
+            else: marker.write_bytes(contents)
+            before = self.rec.path.read_bytes(); ledger = self.ledger.path.read_bytes()
+            status = jobs.section_s_status(self.rec)
+            self.assertEqual(status["state"], "HOLD"); self.assertIn("authority", status["message"])
+            self.assertEqual(self.rec.path.read_bytes(), before); self.assertEqual(self.ledger.path.read_bytes(), ledger)
+            if contents is None: self.assertFalse(marker.exists())
+            else: self.assertEqual(marker.read_bytes(), contents)
+            marker.write_bytes(original)
+        Path(first["notebook"]).unlink()
+        self.assertEqual(jobs.section_s_status(self.rec)["state"], "HOLD")
+
+    def test_status_exposes_interrupted_transition_and_does_not_repair_it(self):
+        first = self.case.build("section-s-status-interrupted")
+        with patch.object(self.rec, "event", side_effect=OSError("synthetic interrupted transition")):
+            with self.assertRaises(OSError): jobs.mark_section_s_closed(self.rec, first["job_id"])
+        marker = (self.rec.root / ".section-s-authority.json").read_bytes(); before = self.rec.path.read_bytes()
+        status = jobs.section_s_status(self.rec)
+        self.assertEqual(status["state"], "HOLD"); self.assertIn("differs", status["message"])
+        self.assertEqual(marker, (self.rec.root / ".section-s-authority.json").read_bytes()); self.assertEqual(before, self.rec.path.read_bytes())
+
+
+    def test_ordinary_closed_marker_is_false_without_lock_save_or_mtime_change(self):
+        rec = Record.create(self.case.root / "ordinary-close", "ordinary", {})
+        before, mtime = rec.path.read_bytes(), rec.path.stat().st_mtime_ns
+        with patch.object(jobs, "_section_s_lock", side_effect=AssertionError("ordinary must not take S lock")), \
+             patch.object(rec, "_save", side_effect=AssertionError("ordinary must not save")):
+            self.assertIs(jobs.mark_section_s_closed(rec, "ordinary-job"), False)
+        self.assertEqual(rec.path.read_bytes(), before)
+        self.assertEqual(rec.path.stat().st_mtime_ns, mtime)
+        self.assertFalse((rec.root / ".section-s-build.lock").exists())
+        self.assertFalse((rec.root / ".section-s-authority.json").exists())
+
+    def test_ordinary_status_commit_paths_exclude_nonexistent_authority(self):
+        rec = Record.create(self.case.root / "ordinary-status", "ordinary", {})
+        before, mtime = rec.path.read_bytes(), rec.path.stat().st_mtime_ns
+        status = jobs.section_s_status(rec)
+        self.assertEqual(status["state"], "unused")
+        self.assertEqual(status["commit_paths"], ["record.json"])
+        self.assertTrue(all((rec.root / path).is_file() for path in status["commit_paths"]))
+        self.assertEqual(rec.path.read_bytes(), before)
+        self.assertEqual(rec.path.stat().st_mtime_ns, mtime)
+        self.assertFalse((rec.root / ".section-s-build.lock").exists())
+
+
+class SectionSR4LedgerTests(unittest.TestCase):
+    def setUp(self):
+        self.case = SectionSOneRunTests(); self.case.setUp(); self.addCleanup(self.case.doCleanups)
+        self.rec, self.ledger = self.case.rec, self.case.ledger
+
+    def erase_local_authority(self, job_id):
+        disk = json.loads(self.rec.path.read_text()); disk.pop("section_s_run")
+        disk["artifacts"] = [a for a in disk["artifacts"] if (a.get("meta") or {}).get("job_id") != job_id]
+        disk["events"] = [e for e in disk["events"] if (e.get("detail") or {}).get("job_id") != job_id]
+        write_json(self.rec.path, disk); (self.rec.root / ".section-s-authority.json").unlink()
+
+    def test_tag_is_actual_atomic_reservation_and_survives_zero_settlement_and_both_authority_deletions(self):
+        first = self.case.build("section-s-tagged")
+        register = Record.load(self.rec.root).data["section_s_run"]
+        row = self.ledger.authority_entries("section_s")[0]
+        self.assertEqual(row["authority"], {"kind": "section_s", "authority_sha256": jobs._SECTION_S_AUTHORITY,
+                                           "contract_sha256": register["runs"][0]["contract_sha256"]})
+        self.ledger.settle(first["job_id"], 0)
+        self.erase_local_authority(first["job_id"]); before = self.ledger.path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "ledger reservation has no matching"):
+            self.case.build("section-s-reset", record=Record.load(self.rec.root))
+        self.assertEqual(self.ledger.path.read_bytes(), before)
+        self.assertFalse((self.rec.root / "jobs/section-s-reset").exists())
+        self.assertFalse((self.rec.root / ".section-s-authority.json").exists())
+        status = jobs.section_s_status(self.rec)
+        self.assertEqual(status["state"], "HOLD"); self.assertIn("ledger reservation", status["message"])
+        with self.assertRaises(ValueError): jobs.mark_section_s_attempt_started(Record.load(self.rec.root), first["job_id"], "actor")
+
+    def test_ordinary_untagged_reservations_are_not_guessed_from_job_prefix(self):
+        self.ledger.reserve("thakurda", "2026-12", 1, "section-s-looking-but-ordinary")
+        first = self.case.build("not-an-edit-prefix")
+        self.assertEqual(self.ledger.authority_entries()[0]["job_id"], first["job_id"])
+        self.assertNotIn("authority", self.ledger._load()[0])
+
+    def test_known_S_row_missing_or_changed_tag_blocks_build_status_and_allocation(self):
+        first = self.case.build("section-s-known")
+        outcome = self.case.outcome(first)
+        raw = self.ledger.path.read_bytes()
+        for mode in ("missing", "drift", "malformed"):
+            rows = json.loads(raw)
+            if mode == "missing": rows[0].pop("authority")
+            elif mode == "drift": rows[0]["authority"]["contract_sha256"] = "0" * 64
+            else: rows[0]["authority"] = {"kind": "section_s"}
+            write_json(self.ledger.path, rows); before = self.ledger.path.read_bytes()
+            with self.assertRaises(ValueError): self.case.build("section-s-new")
+            with self.assertRaises(ValueError): jobs.section_s_reservation(self.rec, self.ledger, first["job_id"])
+            with self.assertRaises(ValueError): jobs.mark_section_s_attempt_started(self.rec, first["job_id"], "actor")
+            with self.assertRaises(ValueError):
+                jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", outcome, ledger=self.ledger)
+            self.assertEqual(jobs.section_s_status(self.rec)["state"], "HOLD")
+            self.assertEqual(self.ledger.path.read_bytes(), before)
+        self.ledger.path.write_bytes(raw)
+
+    def test_valid_void_fallback_has_two_matching_tags_and_copied_open_reservation(self):
+        first = self.case.build("section-s-first")
+        jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", self.case.outcome(first), ledger=self.ledger)
+        second = self.case.build("section-s-second", route="runpod")
+        rows = self.ledger.authority_entries("section_s")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["authority"], rows[1]["authority"])
+        row = jobs.section_s_reservation(self.rec, self.ledger, second["job_id"])
+        row["authority"]["kind"] = "not-actual"
+        self.assertEqual(self.ledger.authority_entries()[1]["authority"]["kind"], "section_s")
+        jobs.mark_section_s_attempt_started(self.rec, second["job_id"], "actor")
+        self.assertEqual(jobs.section_s_status(self.rec)["state"], "attempt_started")
+
+    def test_dependent_authority_read_runs_inside_existing_ledger_lock(self):
+        real = self.ledger.authority_entries; observed = []
+        from eav import budget
+        def entries(*args, **kwargs):
+            key = str(self.ledger.path.resolve()) + ".lock"
+            self.assertIn(key, budget._HELD); observed.append(True)
+            return real(*args, **kwargs)
+        with patch.object(self.ledger, "authority_entries", entries): self.case.build("section-s-locked")
+        self.assertGreaterEqual(len(observed), 2)   # initial guard and dependent reserve recheck
+
+    def test_real_crash_after_tagged_reserve_before_intent_is_held_by_ledger(self):
+        spec = self.case.root / "orphan-spec.json"; write_json(spec, {**self.case.fixture.spec, "job_id": "section-s-orphan"})
+        code = """import sys,json,os
+from pathlib import Path
+from eav import colab_jobs as j
+from eav.record import Record
+from eav.budget import Ledger
+from tests.test_thakurda_section_s_job import RATES
+j.built_from=lambda:None
+j._section_s_save_register=lambda *a,**k:os._exit(77)
+r=Record.load(sys.argv[1]);j.build_job('edit',r,json.loads(Path(sys.argv[2]).read_text()),Ledger(Path(sys.argv[3])),RATES,r.root/'jobs',month='2026-12')
+"""
+        child = subprocess.run([sys.executable, "-B", "-c", code, str(self.rec.root), str(spec), str(self.ledger.path)],
+                               cwd=Path(jobs.__file__).resolve().parent.parent, capture_output=True, text=True, timeout=15)
+        self.assertEqual(child.returncode, 77, child.stderr)
+        self.assertEqual(len(self.ledger.authority_entries()), 1)
+        self.assertNotIn("section_s_run", Record.load(self.rec.root).data)
+        self.assertFalse((self.rec.root / ".section-s-authority.json").exists())
+        before = self.ledger.path.read_bytes()
+        with self.assertRaises(ValueError): self.case.build("section-s-after-orphan")
+        self.assertEqual(self.ledger.path.read_bytes(), before)
+        self.assertEqual(jobs.section_s_status(self.rec)["state"], "HOLD")
+
+
+    def test_known_untagged_S_artifact_without_register_is_not_reported_unused(self):
+        first = self.case.build("section-s-known-legacy")
+        disk = json.loads(self.rec.path.read_text()); disk.pop("section_s_run")
+        disk["events"] = [e for e in disk["events"] if e.get("result") != "section_s_run"]
+        write_json(self.rec.path, disk); (self.rec.root / ".section-s-authority.json").unlink()
+        rows = self.ledger._load(); rows[0].pop("authority"); write_json(self.ledger.path, rows)
+        self.assertEqual(jobs.section_s_status(self.rec)["state"], "HOLD")
+        with self.assertRaises(ValueError): self.case.build("section-s-second", record=Record.load(self.rec.root))
+
+
+    def test_exact_edition_and_physical_root_positive_and_legacy_none_control(self):
+        for edition in (None, "fixture-bound-edition"):
+            with self.subTest(edition=edition):
+                other = SectionSOneRunTests(); other.setUp(); self.addCleanup(other.doCleanups)
+                if edition is not None:
+                    other.rec.data["source"]["edition_id"] = edition; other.rec._save()
+                first = other.build("section-s-edition-positive")
+                row = jobs.section_s_reservation(other.rec, other.ledger, first["job_id"])
+                self.assertEqual(row.get("edition_id"), edition)
+                self.assertEqual(row.get("root"), Path(os.path.relpath(other.rec.root.resolve(), other.ledger.path.parent.resolve())).as_posix() if edition else None)
+                self.assertEqual(jobs.section_s_status(other.rec)["state"], "built")
+                jobs.mark_section_s_attempt_started(other.rec, first["job_id"], "actor")
+
+    def test_changed_or_missing_bound_edition_root_refuses_reservation_status_and_start(self):
+        self.rec.data["source"]["edition_id"] = "fixture-bound-edition"; self.rec._save()
+        first = self.case.build("section-s-edition-bound"); raw = self.ledger.path.read_bytes()
+        for field, value in (("root", "other-root"), ("edition_id", "other-edition"), ("root", None), ("edition_id", None)):
+            rows = json.loads(raw)
+            if value is None: rows[0].pop(field)
+            else: rows[0][field] = value
+            write_json(self.ledger.path, rows); before = self.ledger.path.read_bytes()
+            with self.subTest(field=field, value=value):
+                with self.assertRaisesRegex(ValueError, "edition/root"):
+                    jobs.section_s_reservation(self.rec, self.ledger, first["job_id"])
+                self.assertEqual(jobs.section_s_status(self.rec)["state"], "HOLD")
+                with self.assertRaisesRegex(ValueError, "edition/root"):
+                    jobs.mark_section_s_attempt_started(self.rec, first["job_id"], "actor")
+                self.assertEqual(self.ledger.path.read_bytes(), before)
+                self.assertEqual(Record.load(self.rec.root).data["section_s_run"]["runs"][0]["state"], "built")
+        self.ledger.path.write_bytes(raw)
+
+    def test_copied_title_cannot_reuse_another_physical_roots_reservation(self):
+        self.rec.data["source"]["edition_id"] = "fixture-bound-edition"; self.rec._save()
+        first = self.case.build("section-s-physical-root")
+        other_root = self.case.root / "copied-title"; shutil.copytree(self.rec.root, other_root)
+        other = Record.load(other_root); before = self.ledger.path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "edition/root"):
+            jobs.section_s_reservation(other, self.ledger, first["job_id"])
+        self.assertEqual(jobs.section_s_status(other)["state"], "HOLD")
+        with self.assertRaisesRegex(ValueError, "edition/root"):
+            jobs.mark_section_s_attempt_started(other, first["job_id"], "actor")
+        self.assertEqual(self.ledger.path.read_bytes(), before)
+        jobs.section_s_reservation(self.rec, self.ledger, first["job_id"])   # the actual source remains valid
+
+
 if __name__ == "__main__":
     unittest.main()
