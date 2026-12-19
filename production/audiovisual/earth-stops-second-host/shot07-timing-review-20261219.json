@@ -1,0 +1,202 @@
+{
+  "schema": "eav.earth.second-host.shot07-timing-review/1",
+  "owner": "Codex WS-E",
+  "reviewer": "Principal WS-A1 pending",
+  "disposition": "HOLD",
+  "source": "2df655edbe12efdde6eacb091469dad5d2e5ef2c",
+  "sha256": {
+    "production/audiovisual/earth-stops/timing/timing-v5.json": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+    "docs/media-studio/render/composite/moving.py": "8b608269bda2ec8d67c5134cbc5113975eb0734f4ce06d6713fda98e04bad8d6",
+    "docs/media-studio/render/composite/rules.py": "8d8c21ca320b2eaab945964305535bc64400531baf599158f84c2e0eb18738c5",
+    "docs/media-studio/render/composite/shots/shot-07.json": "2bd39c3a1dc0fcc64bf9674cdcb029fafd4e9bbf5844fdccbc0af113a68c43bc",
+    "docs/media-studio/render/composite/photo.py": "6fcda2ee021caaca2a7bbb1a969c918b79cdf35eaa878f6faa455ad8feb6c07e",
+    "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
+    "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+    "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc"
+  },
+  "cues": {
+    "stopped": 0.74,
+    "they": 1.5,
+    "east": 2.58,
+    "grounds": 3.3,
+    "kmh": 5.14,
+    "equator": 8.7
+  },
+  "original": {
+    "gnd": [
+      [
+        24,
+        27,
+        4
+      ]
+    ],
+    "air": [
+      [
+        42,
+        70,
+        29
+      ]
+    ],
+    "old": [
+      [
+        86,
+        225,
+        140
+      ]
+    ],
+    "fig": [
+      [
+        130,
+        225,
+        96
+      ]
+    ],
+    "lapse": [
+      [
+        130,
+        225,
+        96
+      ]
+    ],
+    "gnd+air": [],
+    "air+old": []
+  },
+  "exit68_86": {
+    "gnd": [
+      [
+        24,
+        59,
+        36
+      ]
+    ],
+    "air": [
+      [
+        42,
+        77,
+        36
+      ]
+    ],
+    "old": [
+      [
+        86,
+        225,
+        140
+      ]
+    ],
+    "fig": [
+      [
+        130,
+        225,
+        96
+      ]
+    ],
+    "lapse": [
+      [
+        130,
+        225,
+        96
+      ]
+    ],
+    "gnd+air": [
+      [
+        34,
+        63,
+        30
+      ]
+    ],
+    "air+old": [
+      [
+        77,
+        81,
+        5
+      ]
+    ]
+  },
+  "early67_85": {
+    "gnd": [
+      [
+        24,
+        58,
+        35
+      ]
+    ],
+    "air": [
+      [
+        42,
+        76,
+        35
+      ]
+    ],
+    "old": [
+      [
+        86,
+        225,
+        140
+      ]
+    ],
+    "fig": [
+      [
+        130,
+        225,
+        96
+      ]
+    ],
+    "lapse": [
+      [
+        130,
+        225,
+        96
+      ]
+    ],
+    "gnd+air": [
+      [
+        34,
+        62,
+        29
+      ]
+    ],
+    "air+old": [
+      [
+        77,
+        80,
+        4
+      ]
+    ]
+  },
+  "changed_samples": {
+    "gnd": [
+      [
+        28,
+        64,
+        37
+      ]
+    ],
+    "air": [
+      [
+        71,
+        82,
+        12
+      ]
+    ]
+  },
+  "status": "R1 source hold; proposal simulation only. Pixels, actual R1, sound, spatial clearance and creative acceptance pending.",
+  "method": "Pinned retime_spec with moving.load text stubs, original cue_time, ease, ease_in, fade_in, fade_out and alpha_of functions. Independent rational plateau check at all 226 local samples. Trigger frames replace only label exits in memory. No production edits.",
+  "frame_basis": "Zero-based local at 24 fps. Triples are inclusive first, inclusive last, sample count. Paired intervals use rules.VISIBLE (0.05), not spatial intersections. Changed samples refer only to alpha.",
+  "reading_minimum_frames": 36,
+  "observations": [
+    "Original ground and air holds fail the 36-frame source-model minimum. The candidate reaches the minimum with no slack. Each earlier control fails by one frame.",
+    "Preserve the stopped-ground and illustrative-air distinction, separate old equatorial ground speed from the cloud animation, retain the time-lapse qualifier and satellite attribution. Do not call the illustrative drift a physics simulation.",
+    "Test both panels on frames 32–65, arrow on 62–82, and co-visible air and old-speed text on 77–81 at baseline y=420. Check actual ink and panel bounds, colour contrast, phone legibility and cuts with the adjoining shots. No pixel collision inferred solely from a shared baseline."
+  ],
+  "verification": {
+    "recovery_tests": 5,
+    "private_intake_tests": 3,
+    "native_png_and_decoded_rgb_matches": 226,
+    "original_movie_verified": false,
+    "original_maker_records_verified": false,
+    "overlay_pixel_verification": false,
+    "temporal_and_listening_review": false,
+    "master_accepted": false
+  },
+  "next": "Recover original private R1, original storage manifest and both maker records. Check source exceptions before deciding on a revised overlay. Preserve the original. If required, use only the existing plates and a separate revision. Compare all pre-encode pixels outside changed overlay masks and review decoded motion, sound and adjacent cuts independently."
+}
