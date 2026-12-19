@@ -1,0 +1,24 @@
+{
+  "scope": "Nine-page direction guide adopted as owner instruction on 19 December 2026. Existing requirement IDs are reused. Planned human checks and fixture evidence carry distinct statuses.",
+  "guide_sha256": "7274dbba4a64868c5d6a7f3a1b16c485694dc1f0f1c036a7afccaf376e3688f4",
+  "pages": [
+    {"page":1,"requirements":["U9.8","U16.4","U32.24"],"evidence":"Screening packet records four human outcomes and leaves satisfaction forecast blank."},
+    {"page":2,"requirements":["U28.20","U15.11"],"evidence":"Earth complete 06–08 baseline and matched D/E cut proof. Independent listening and release review pending."},
+    {"page":3,"requirements":["U8.2","U8.16","U11.6"],"evidence":"Science and What If? prompts exercised as review fixtures. Their new media exercises require production and independent review."},
+    {"page":4,"requirements":["U8.18","U8.19","U16.11"],"evidence":"Forgotten Worlds and Mythology evidence prompts implemented. Object and tradition accuracy still require primary evidence and specialist review."},
+    {"page":5,"requirements":["U8.21","U15.12","U16.11"],"evidence":"Private Thakurda blocking study and recovered Giant continuity diagnostic. No literary performance or word-cut acceptance."},
+    {"page":6,"requirements":["U11.3","U11.14","U15.5"],"evidence":"Actual timed Earth screening with original mix and captions plus matched controlled motion. Final grade and listening pending."},
+    {"page":7,"requirements":["U14.6","U16.4","U27.4","U32.24"],"evidence":"Balanced six-slot diagnostic, ordered unaided questions, neither choice and verified human evidence inputs. No viewers contacted."},
+    {"page":8,"requirements":["U6.9","U23.14","U27.2"],"evidence":"Owner phase order and cost restrictions preserved. Post-release windows require actual eligible releases and analytics."},
+    {"page":9,"requirements":["U7.5","U9.5","U33.22"],"evidence":"Guide references remain separate. Actual timed reviewer comparisons and permission evidence stay pending where absent."}
+  ],
+  "profile_fixture_status": {
+    "earth_flagship":"Exact 250-frame D/E media binds to the private packet.",
+    "science_of_everything":"Positive and negative input fixtures exercised; new profile scene pending.",
+    "what_if":"Positive and negative input fixtures exercised; new profile scene pending.",
+    "forgotten_worlds":"Positive and negative input fixtures exercised; new profile scene pending.",
+    "stories_that_stay":"Positive and negative input fixtures exercised; private literary diagnostics held.",
+    "mythology":"Positive and negative input fixtures exercised; new profile scene pending."
+  },
+  "integration": "Tested standalone extension beside existing device-review evidence. Canonical shared CLI, Colab and mirror integration remain reserved for the integration owner."
+}
