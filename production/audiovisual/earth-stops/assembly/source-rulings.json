@@ -330,6 +330,13 @@
    "by": "root (integration owner)",
    "at": "2026-12-19T00:40Z",
    "reason": "round 4 build of shot 54, accepted as a clip by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupB-r4-20261219.md); Lows open, with an optional round 5 delta build that replaces this one only if a re-check accepts it. A clip ruling, not a shot or film acceptance."
+  },
+  "5": {
+   "sha256": "b018d7b6775c3f73cc7b59e1f4e98a28b87a548c12e8adffa0d9a0133a56a90b",
+   "folder": "composite-moving-mv2-shot05-r2",
+   "by": "root (integration owner)",
+   "at": "2026-12-19T01:54Z",
+   "reason": "revision 2 build on MV-2 file numbers 1 to 103, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-shot05-r2-20261219.md). A clip ruling, not a shot or film acceptance."
   }
  },
  "colour": {

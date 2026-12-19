@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-19T00:40:25Z",
+ "as_of_utc": "2026-12-19T01:54Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -1198,6 +1198,14 @@
     "R64-04: no time-lapse line on the film's last picture, on the person's viewing list with shots 37 and 61",
     "frames 116 to 129 (4.83 to 5.38 s) use the row rule's panel exception: a person's real-time viewing is owed"
    ]
+  },
+  "5": {
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "b018d7b6775c3f73cc7b59e1f4e98a28b87a548c12e8adffa0d9a0133a56a90b"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-shot05-r2-20261219.md",
+   "note": "revision 2 on MV-2 files 1 to 103: independent review ACCEPT AS CLIP, no High or Medium, eight Lows (S05-01 to S05-08). No temporal defect found on 103 frames. Open for a person's real-time viewing: whether the equator line reads as the ground's outline (S05-02), the 04 to 05 cut (S05-08). Not assessed: sound, sync by ear, platform encode, captions in a player. A clip ruling, not a shot or film acceptance."
   }
  },
  "pending_prove_defects": [
@@ -1244,7 +1252,6 @@
  ],
  "pending_prove_defects_note": "to be entered with eav prove-defect when a version of the film's master is registered; until then the review file is the record and R-E8 is not claimed met",
  "never_reviewed_shots": [
-  5,
   7,
   13
  ]
