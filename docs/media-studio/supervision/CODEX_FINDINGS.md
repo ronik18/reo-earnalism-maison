@@ -1935,3 +1935,19 @@ Codex, from the installed client's source: a supported read-only listing of curr
 6. Qualification: one real read-only listing recorded by hash before production reliance; a positive control is recorded the first time this client's request returns a runtime, and until then the record says it has not been observed.
 
 **Limits, stated.** A listing that wrongly reads empty cannot cause a second generation (exec is never called in this flow); its cost would be idle units on an unattributed runtime. The flow needs an account with no other runtime. An `UNKNOWN` stop returns to root for a recorded ruling; nothing re-arms by itself.
+
+## Release gate re-attack 10 on rules 9: disposition, 2026-12-19T01:07Z
+
+Filed: `docs/media-studio/supervision/release-gate-reattack-cr10-20261219.md`. Independent reviewer; nothing in the repository changed by it.
+
+**Result.** No P1 for the second round running. Every PASS it reached on negative, conditional or self-attested material still needed a registered review record saying PASS for that exact item, subject, title, reviewer and declared producer. 0 exceptions in 2192 gate-layer mutations and 0 inside the contract layer in 8737. The real title, decided dry in memory, is HOLD on all 11 gates with `records_relied_on` 0. The CR9 tests are not vacuous: removing each rules 9 check is caught by 1 to 4 tests.
+
+**Root's ruling.**
+
+- CR10-01 to CR10-08 ADOPTED. Rules 10 is ordered and is the last hardening round of Phase 1.
+- **The method changes** (owner mandate J: change the method where an approach keeps failing). Word lists are not extended again; CR10-02 shows they cannot close (33 of 35 negative or conditional bases still pass). A review record gains structured `conditions` (empty for a PASS) and `scope` (territories and uses, which must cover what the decision needs), and an unknown key holds. The scans stay as a tripwire.
+- **False holds on honest text are removed before real records are written** (about 13 per cent of a hedge-only sample): the canonical Apache-2.0 text by normalised hash, verified verbatim quotations, identifiers, a null `source_url` only for model-made or pipeline-made rows. Each exemption gets its adversarial twin as a test.
+- **A PASS decision lists what a person must read**: every relied-on record with every file it cites; each attested row; each row declaring `same_asset_as`; each clause-route row with its licence page and every licence or model-card file its reviews cite.
+- **The rule in force is unchanged**: a HOLD or FAIL stands; a PASS is necessary and never sufficient. The one-author limit stays declared (one author still needs 8 files to move the three script gates, about 300 to move all).
+- After rules 10: one narrow re-check of that change only, then the gate's rules are fixed for the first film. A further full re-attack belongs to Phase 2 unless a P1 appears.
+- For WS-F: the final field list of a review record follows rules 10. Records written before it would lack `conditions` and `scope` and would hold.
