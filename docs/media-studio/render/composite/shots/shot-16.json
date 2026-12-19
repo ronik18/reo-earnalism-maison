@@ -84,11 +84,11 @@
  },
  "inset": {
   "c": [
-   1588,
-   330
+   1584,
+   316
   ],
-  "a": 232,
-  "b": 199.4
+  "a": 215.8,
+  "b": 185.4
  },
  "unit": {
   "role": "credit",
@@ -122,12 +122,21 @@
    ],
    "xy": [
     1584,
-    665
+    635
    ],
    "lead_k": 1.2,
    "align": "centre",
    "with": "body",
    "colour": "#AEB8C6"
+  },
+  {
+   "id": "rule",
+   "type": "rule",
+   "cue": "circle",
+   "x0": 1488,
+   "x1": 1820,
+   "y": 690,
+   "with": "body"
   },
   {
    "id": "eq",
@@ -146,8 +155,8 @@
     "6,378 km"
    ],
    "xy": [
-    1658,
-    382
+    1630,
+    370
    ],
    "lead_k": 1.2,
    "align": "centre"
@@ -169,7 +178,7 @@
     "6,357 km"
    ],
    "xy": [
-    1588,
+    1584,
     100
    ],
    "lead_k": 1.2,
@@ -190,8 +199,8 @@
     "about 21 km"
    ],
    "xy": [
-    1820,
-    592
+    1804,
+    562
    ],
    "lead_k": 1.2,
    "align": "right"
@@ -202,17 +211,18 @@
    "cue": "diff",
    "label": "diff",
    "from": [
-    1811,
-    336
+    1785,
+    316
    ],
    "to": [
-    1811,
-    552
+    1785,
+    522
    ]
   }
  ],
  "notes": [
   "Maker's state, not accepted.",
+  "Round 5 (R4-16-01): the inset is 7 per cent smaller (a 215.8, b 185.4) with its top where it was (centre y 316), so 'about 21 km' and the caption stand 28 px higher, the caption centred on the inset's own axis (x 1584) and 66 px clear of the credit; a hairline in the credit grey stands 18 px above the credit and arrives with the caption; the credit does not change; the leader starts on the equatorial line (R16-03).",
   "Round 3 (R16-01, R16-02, R15-01): the caption stands 22 px lower in the caption grey (48 px from 'about 21 km'); the first window is shot 15's last-frame window exactly (zoom 1.0397586697696777, centre 0.5558674556213018, 0.5); plate dither declared. The first window is shot 15's last frame's, so the planet's night side reaches 30 px further right early on: the inset (centre 1588, a 232, b 199.4, same ratio) and its labels moved 28 px right and the caption is right-aligned at x 1820, to keep 24 px from the plate's content."
  ]
 }

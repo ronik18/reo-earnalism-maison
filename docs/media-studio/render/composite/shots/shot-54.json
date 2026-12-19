@@ -113,7 +113,7 @@
     1230,
     150,
     1810,
-    745
+    730
    ],
    "cue": "ground",
    "with": "lbl"
@@ -200,7 +200,9 @@
     },
     {
      "idx": 2,
-     "word": "core"
+     "word": "core",
+     "off_word": "would",
+     "off_after": "core"
     }
    ],
    "arrows": [
@@ -253,6 +255,7 @@
  ],
  "notes": [
   "Maker's state, not accepted.",
-  "Round 4 (R54-01 to R54-05): '1,674 km/h' retires at 'spin'; 'back to the rock' stands on its arrow's row to the arrow's right; each layer arrow is stressed on its own spoken word (air, sea, core: the word times of timing v5, read by word) and eases back at the next; 'back to the rock' is two lines to the right of the return arrow, which moved to y 470 so it stands clear of the ground bar; the card arrives with 'ground: stopped' (the corner tag is the panel's title, as in accepted shot 55, whose spec carries no other title string); 'ground: stopped' baseline 15 px lower; the return arrow is in the neutral ink; R54-06 unchanged (equal arrows, no magnitude claim)."
+  "Round 4 (R54-01 to R54-05): '1,674 km/h' retires at 'spin'; 'back to the rock' stands on its arrow's row to the arrow's right; each layer arrow is stressed on its own spoken word (air, sea, core: the word times of timing v5, read by word) and eases back at the next; 'back to the rock' is two lines to the right of the return arrow, which moved to y 470 so it stands clear of the ground bar; the card arrives with 'ground: stopped' (the corner tag is the panel's title, as in accepted shot 55, whose spec carries no other title string); 'ground: stopped' baseline 15 px lower; the return arrow is in the neutral ink; R54-06 unchanged (equal arrows, no magnitude claim).",
+  "Round 5 (R54-07, R54-08): the core arrow eases back to its rest thickness on 'would' (frame 313), before the return arrow arrives; the card's bottom edge is at y 730 (arrows end at y 704), so the credit stands 24 px or more clear of its border; nothing else changes."
  ]
 }

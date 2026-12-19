@@ -168,7 +168,7 @@
    ],
    "xy": [
     1520,
-    712
+    724
    ],
    "lead_k": 1.2,
    "align": "centre"
@@ -263,6 +263,7 @@
  ],
  "notes": [
   "Maker's state, not accepted.",
-  "Round 4 (R08-01 to R08-03): the 45 degree highlight is drawn beneath the 45 degree arrow; the pole marker stands 24 px clear of the corner tag because the drift's keys moved up by 0.0302 of the frame height (centre y 0.5302 to 0.5052 instead of 0.5 to 0.475, the same 27 px drift north along the 20 E meridian); 'equator' stands at the chart's left end and 'pole' beside the '0', both on the baseline row of the '0' (one row); 'cosine of latitude' moved to y 712 to clear 'equator'."
+  "Round 4 (R08-01 to R08-03): the 45 degree highlight is drawn beneath the 45 degree arrow; the pole marker stands 24 px clear of the corner tag because the drift's keys moved up by 0.0302 of the frame height (centre y 0.5302 to 0.5052 instead of 0.5 to 0.475, the same 27 px drift north along the 20 E meridian); 'equator' stands at the chart's left end and 'pole' beside the '0', both on the baseline row of the '0' (one row); 'cosine of latitude' moved to y 712 to clear 'equator'.",
+  "Round 5 (R08-04): 'cosine of latitude' stands at y 724, 25 px below the axis row (the curve's own region has no room for the string on one row); nothing else changes."
  ]
 }

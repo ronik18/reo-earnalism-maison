@@ -502,3 +502,55 @@ def test_shot_16_round_4_the_caption_is_centred_under_the_inset_and_the_credit_i
     cap = next(e for e in s16["elements"] if e["id"] == "cap")
     assert cap["align"] == "centre" and abs(cap["xy"][0] - s16["inset"]["c"][0]) <= 6
     assert s16["unit"]["align"] == "right" and s15["unit"] == s16["unit"]
+
+
+def _ink_box(s, frame, eids):
+    lay = Q.P.Layer()
+    for p in Q.text_prims(s, frame / 24):
+        if p.get("eid") in eids or (p.get("part") == "unit" and "unit" in eids):
+            lay.draw(p)
+    a = np.maximum(np.asarray(lay.hud)[..., 3], np.asarray(lay.marks)[..., 3])
+    ys, xs = np.where(a > 40)
+    return ys.min() / 2, ys.max() / 2, xs.min() / 2, xs.max() / 2
+
+
+def test_shot_16_round_5_the_caption_is_60_px_clear_of_the_credit_centred_on_the_inset_axis_with_a_hairline_and_the_credit_unchanged():
+    s = Q.load(16)
+    cap, cr = _ink_box(s, 340, {"cap"}), _ink_box(s, 340, {"unit"})
+    assert cr[0] - cap[1] >= 60
+    assert abs((cap[2] + cap[3]) / 2 - s["inset"]["c"][0]) <= 4                          # centred on the inset's own axis
+    assert s["unit"]["xy"] == [1820, 742] and s["unit"]["align"] == "right" and cr[3] >= 1816
+    rule = next(e for e in s["elements"] if e["type"] == "rule")
+    assert rule["cue"] == "circle" and Q.alpha_of(s, rule, 0.0) == 0.0 and 700 - rule["y"] >= 10 and cr[0] - rule["y"] >= 16
+    ldr = next(e for e in s["elements"] if e["id"] == "ldr")
+    assert ldr["from"][1] == s["inset"]["c"][1]                                         # R16-03: the leader starts on the equatorial line
+
+
+def test_shot_54_round_5_the_core_arrow_eases_back_on_would_and_the_card_clears_the_credit():
+    s = Q.load(54)
+    lay = next(e for e in s["elements"] if e["type"] == "layers")
+    assert lay["emph"][2]["off_word"] == "would" and lay["emph"][2]["off_after"] == "core"
+    t_would = Q.word_after(s, "would", "core")
+    assert t_would > Q.word_t(s, "w:core") and abs(t_would - 13.03) < 0.02
+    st = lambda t: Q.X.ease_in(t, Q.word_t(s, "w:core")) * (1 - Q.X.ease_in(t, t_would))
+    assert st(t_would - 0.2) > 0.99 and st(t_would + 1.0) < 0.01
+    card = next(e for e in s["elements"] if e["type"] == "card")
+    assert card["box"][3] <= 730 and _ink_box(s, 340, {"unit"})[0] - card["box"][3] >= 24
+
+
+def test_shot_08_round_5_cosine_of_latitude_stands_24_px_clear_of_the_axis_row():
+    s = Q.load(8)
+    cos_, row = _ink_box(s, 220, {"tcos"}), _ink_box(s, 220, {"te"})
+    assert cos_[0] - row[1] >= 24
+    assert _ink_box(s, 220, {"unit"})[0] - cos_[1] >= 24
+
+
+def test_shot_19_round_5_the_dial_arc_takes_shot_18s_colour():
+    s = Q.load(19)
+    d = next(e for e in s["elements"] if e["id"] == "dial")
+    assert d["fill"].upper() != Q.K.SKY.upper()
+    fr = Q.render_frame(s, 0).astype(int)
+    b = fr[40:150, 1480:1640]
+    m = (b[..., 2] > 190) & (b[..., 0] < 235)
+    mean = b[m].mean(axis=0)
+    assert abs(mean[0] - 142) < 12 and abs(mean[1] - 240) < 6 and abs(mean[2] - 247) < 6          # shot 18's last frame: (142, 240, 247)

@@ -365,24 +365,24 @@ def draw_hold(cv, spec, e, t):
     cv.alpha_composite(im, dest=(S2 * x0, S2 * y0))
 
 
-def dial18_prims(c, r, val, alpha, name):
+def dial18_prims(c, r, val, alpha, name, fill=None, needle=None):
     """The film's open-arc spin dial exactly as composite.py draws it for shots 18, 02 and 03: an arc over the top from 210 to -30 degrees,
     a glowing fill to the value, a needle and a hub. No figures."""
     cx, cy = c
     a0, a1 = 210.0, -30.0
     ang = a0 + (a1 - a0) * val
     return [P.L(P.arc_pts((cx, cy), r, a0, a1), K.LINE, 5, alpha, 0.0, name=name + "-arc"),
-            P.L(P.arc_pts((cx, cy), r, a0, a0 + (a1 - a0) * val), K.SKY, 7, alpha, 0.6, name=name + "-fill"),
-            P.L([(cx, cy), (cx + 0.86 * r * math.cos(math.radians(ang)), cy - 0.86 * r * math.sin(math.radians(ang)))], K.INK, 6, alpha, 0.3,
+            P.L(P.arc_pts((cx, cy), r, a0, a0 + (a1 - a0) * val), fill or K.SKY, 7, alpha, 0.6, name=name + "-fill"),
+            P.L([(cx, cy), (cx + 0.86 * r * math.cos(math.radians(ang)), cy - 0.86 * r * math.sin(math.radians(ang)))], needle or K.INK, 6, alpha, 0.3,
                 name=name + "-needle", dial_value=float(val)),
             P.D((cx, cy), 7, K.INK, alpha, 0.0, name=name + "-hub")]
 
 
-def glow_rgba(glow: Image.Image) -> Image.Image:
+def glow_rgba(glow: Image.Image, gain: float = 1.5) -> Image.Image:
     """The layer's glow (RGB, 1x) as additive light on the 2x canvas: Gaussian sigma 7.5 px and gain 1.5, the pair that matches shot 18's own bloom
     round its dial to within 20 code values on all but about 130 of the 38,400 pixels of the dial's window."""
     from PIL import ImageFilter
-    g = np.asarray(glow.filter(ImageFilter.GaussianBlur(7.5)), np.float32) * 1.5
+    g = np.asarray(glow.filter(ImageFilter.GaussianBlur(7.5)), np.float32) * gain
     m = np.clip(g.max(axis=2), 0, 255)
     a = m / 255.0
     rgb = np.where(a[..., None] > 0, g * (255.0 / np.maximum(m, 1e-6))[..., None], 0)
@@ -568,7 +568,7 @@ def canvas(spec: dict, i: int, text: bool = True, skip: tuple = ()) -> Image.Ima
     lay = P.Layer()
     for e in spec["elements"]:
         if e["type"] == "dial18" and alpha_of(spec, e, t) > 0.003:
-            for p in dial18_prims(tuple(e["c"]), e["r"], min(max(dial_value(spec, e, t), 0.0), 1.0), alpha_of(spec, e, t), e["id"]):
+            for p in dial18_prims(tuple(e["c"]), e["r"], min(max(dial_value(spec, e, t), 0.0), 1.0), alpha_of(spec, e, t), e["id"], e.get("fill"), e.get("needle")):
                 lay.draw(p)
     if text:
         for p in text_prims(spec, t):
@@ -576,7 +576,7 @@ def canvas(spec: dict, i: int, text: bool = True, skip: tuple = ()) -> Image.Ima
     cv.alpha_composite(lay.marks)
     cv.alpha_composite(lay.hud)
     if any(e["type"] == "dial18" for e in spec["elements"]) and lay.glow.getbbox() is not None:
-        cv.alpha_composite(glow_rgba(lay.glow))                 # the film's bloom round the open-arc dial (shot 18 draws it in its finishing pass)
+        cv.alpha_composite(glow_rgba(lay.glow, next((e.get("glow_gain", 1.5) for e in spec["elements"] if e["type"] == "dial18"), 1.5)))                 # the film's bloom round the open-arc dial (shot 18 draws it in its finishing pass)
     return cv
 
 
@@ -785,6 +785,12 @@ def draw_hline_arrow(cv, spec, e, t):
     B.arrow(cv, p0, p1, e.get("colour", K.SKY), a, width=e.get("width", 9), head=e.get("head", 28))
 
 
+def word_after(spec, word, after=None) -> float:
+    """Time of the first narration word `word` that starts after the word `after` (the first match of `word` when `after` is None): the film says 'would' twice."""
+    t0 = word_t(spec, "w:" + after) if after else -1.0
+    return float(next(t for w, t in spec["shot_words"] if RU.RT.norm(w) == RU.RT.norm(word) and t > t0))
+
+
 def draw_layers(cv, spec, e, t):
     """Shot 54: the layers' arrows (air, sea, core) with their tail dots; the first is stressed on its own cue (width 9 to 15)."""
     a = alpha_of(spec, e, t)
@@ -797,7 +803,7 @@ def draw_layers(cv, spec, e, t):
         for m in em:
             if m["idx"] == k:
                 on = X.ease_in(t, word_t(spec, "w:" + m["word"])) if m.get("word") else fade(spec, m["cue"], t)
-                off = X.ease_in(t, word_t(spec, "w:" + m["off_word"])) if m.get("off_word") else (fade(spec, m["off"], t) if m.get("off") else 0.0)
+                off = X.ease_in(t, word_after(spec, m["off_word"], m.get("off_after"))) if m.get("off_word") else (fade(spec, m["off"], t) if m.get("off") else 0.0)
                 st = max(st, on * (1.0 - off))
         w = 9 + 6 * st
         p0 = (ar["x0"], ar["y"])
@@ -805,6 +811,13 @@ def draw_layers(cv, spec, e, t):
         B.arrow(cv, p0, p1, K.BG, a * 0.6, width=w + 8, head=36)
         B.arrow(cv, p0, p1, ar["colour"], a, width=w, head=28)
         disc(cv, p0, 9, ar["colour"], a)
+
+
+def draw_rule(cv, spec, e, t):
+    """A hairline (R4-16-01): x0 to x1 at y, in the credit grey at e['alpha'], arriving with the element's cue."""
+    a = alpha_of(spec, e, t)
+    if a > 0.003:
+        poly(cv, [(e["x0"], e["y"]), (e["x1"], e["y"])], K.INK2, a * e.get("alpha", 0.5), e.get("width", 1.5))
 
 
 def draw_dots(cv, spec, e, t):
@@ -1053,7 +1066,7 @@ def draw_strike(cv, spec, e, t):
 DRAWERS = {"latlines": draw_latlines, "hilite": draw_hilite, "eastarrow": draw_eastarrow, "polemark": draw_polemark, "chart": draw_chart,
            "card": draw_card, "glyphs": draw_glyphs, "bar": draw_bar, "harrow": draw_hline_arrow, "dots": draw_dots, "ring": draw_ring,
            "sat": draw_sat, "layers": draw_layers, "spot": draw_spot, "places": draw_places, "strike": draw_strike,
-           "arc3d": draw_arc3d, "gauge": draw_gauge}
+           "arc3d": draw_arc3d, "gauge": draw_gauge, "rule": draw_rule}
 
 
 # ------------------------------------------------------------------ the boxes of the drawn shapes (for clearance)
