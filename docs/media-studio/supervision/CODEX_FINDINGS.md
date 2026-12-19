@@ -1895,3 +1895,22 @@ Still owed before the temporary claims return: the register-side delta (R4-04, R
 **The record during the dispatch window.** The Record of the title is Codex's file. For the void, Codex pushes the record (with the start and six attempt events), the marker and the outcome file; root takes those exact blobs, runs the void command against the pinned ledger, commits record, marker and ledger together and names the commit; Codex takes that record back before writing it again. Between the push and root's commit Codex does not write the record.
 
 **Order of the remaining work.** Root builds the void command once, against the final register delta and the integrated client, then one combined independent re-check covers the delta, the client and the command. Until then the RunPod fallback is not available. Nothing here forecasts, reserves or dispatches; the shot 4 size question is with the owner.
+
+## What the no-GPU confirmation must prove (PR 136 comment 7857765206), 2026-12-19T00:50Z
+
+Codex reports a real limit: the installed Colab client's exit code 1 or a timeout does not say whether a runtime was assigned, and an empty list of current sessions does not prove that no allocation ever happened. It proposes `PROVIDER_CONFIRMED_NO_ALLOCATION` and holds the fallback proof until a provider observer is qualified. Also noted: Codex re-ran the positive void-close case at `10773824` and confirms R4-02 closed (comment 7857700972).
+
+**Root's ruling: the limit is ACCEPTED; the proposed bar is NOT ADOPTED, because it asks the confirmation to prove more than the void needs.** The void rests on two separate facts.
+
+1. **The one authorised run was not spent.** This does not depend on allocation at all. It holds because the allocation-only flow never calls exec: no model is loaded and no generation starts, whatever the provider assigned. The client asserts `model_loaded`, `generation_started` and `attempt_marker_possible` false from its own control flow, and only while it is the one start of the job. A return that arrives later from the voided job already spends both runs (re-attack 4, R4-02).
+2. **There is no runtime to run on.** The owner's instruction is "if no GPU gets allocated on colab even after the last retry, run on runpod". What it needs is that six attempts left the job without a usable runtime, not a proof about the provider's internal history.
+
+So `NO_GPU_CONFIRMED` means exactly: the request returned no runtime, and a read-only listing by the supported client, taken at least 30 seconds after the request ended, shows no runtime assigned to this flow. The closed method name is `POST_REQUEST_ASSIGNMENT_LIST_EMPTY`; `evidence_sha256` is the hash of the sanitised listing; `at` is the time of the listing, and the 210 seconds to the next attempt are counted from it.
+
+- A listing that shows a runtime is `GPU_ALLOCATED`, even when the request itself timed out: the flow stops, there is no void, and the job runs on Colab.
+- A listing that fails or cannot be read is `UNKNOWN`: the flow stops with no outcome file and no fallback.
+- A runtime that was assigned and lost between request and listing costs at most idle units, already counted from the attempt's start against the reservation. It cannot generate, so it cannot make a second run.
+
+**What this does not claim.** The reading is the provider client's view at one moment, by the same author as the events. It is not a provider attestation, and the record says so. If the supported client has no read-only listing, or the listing cannot tell this flow's runtime from another, the method is not available and the fallback proof stays on hold; Codex reports which is the case before writing the client around it.
+
+No threshold, cap or guard changes. Nothing is forecast, reserved or dispatched.
