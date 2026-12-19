@@ -175,13 +175,13 @@ class SectionSAdoptSourceTests(unittest.TestCase):
         disk.data.pop("section_s_run"); disk.data["events"] = []; disk.data["artifacts"] = []
         fixture.write_json(disk.path, disk.data)
         self.assertTrue((disk.root / ".section-s-authority.json").is_file())
-        with self.assertRaisesRegex(adopt.Refused, "authority requires reconciliation"):
+        with self.assertRaisesRegex(adopt.Refused, "must pass import_job|authority requires reconciliation"):
             adopt.folder_source(folder, jid, "raw-folder", destination_root=disk.root)
 
     def test_existing_register_missing_independent_authority_is_held(self):
         folder, jid = self.laundered_folder()
         (self.f.rec.root / ".section-s-authority.json").unlink()
-        with self.assertRaisesRegex(adopt.Refused, "authority requires reconciliation"):
+        with self.assertRaisesRegex(adopt.Refused, "must pass import_job|authority requires reconciliation"):
             adopt.folder_source(folder, jid, "raw-folder", destination_root=self.f.rec.root)
 
     def test_renamed_folder_matching_registered_return_hash_is_refused(self):
@@ -200,6 +200,68 @@ class SectionSAdoptSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(importer.ImportHeld, "cannot be decoded"):
             self.f.import_actual(folder)
         self.assertNotEqual(self.f.ledger._load()[0]["state"], "settled")
+
+    def ordinary_imported_source(self):
+        item = copy.deepcopy(self.f.fixture.spec["items"][1])
+        item.pop("variant"); item.pop("native_size")
+        job = colab_jobs.build_job("edit", self.f.rec, {"target":"film-01", "job_id":"ordinary-r4", "items":[item]},
+                                  self.f.ledger, fixture.RATES, self.f.rec.root / "jobs", month="2026-12")
+        with zipfile.ZipFile(job["inputs_zip"]) as archive:
+            body = json.loads(archive.read("job.json")); output = archive.read(body["items"][0]["source"])
+        folder = self.f.root / "ordinary-r4-return"; folder.mkdir()
+        name = body["items"][0]["key"] + ".png"; (folder/name).write_bytes(output)
+        fixture.write_json(folder/"manifest.json", {"schema":importer.OUTPUTS_SCHEMA, "job_id":job["job_id"],
+                           "kind":"edit", "title":"thakurda", "status":"COMPLETE",
+                           "input_zip_sha256":fixture.digest(Path(job["inputs_zip"]).read_bytes()),
+                           "outputs":{name:fixture.digest(output)}, "model":{"repo":colab_jobs.EDIT_REPO}, "packages":{"diffusers":"0.37.0"}})
+        importer.import_job(self.f.rec, job, folder, self.f.ledger, .1)
+        row = dict(job, kind="edit", imported=True, superseded=False, closed=False)
+        return row, body, name, fixture.digest(output)
+
+    def test_ordinary_imported_job_survives_missing_or_divergent_S_authority(self):
+        row, body, name, digest = self.ordinary_imported_source()
+        authority = self.f.rec.root / ".section-s-authority.json"
+        folder = self.f.root / "ordinary-r4-return"
+        shutil.copy2(row["inputs_zip"], folder / "inputs.zip")
+        for condition in ("missing", "different", "invalid-json"):
+            if condition == "missing": authority.unlink()
+            else: authority.write_text("{}" if condition == "different" else "notJSON")
+            with self.subTest(condition=condition):
+                source = adopt.record_source(self.f.rec.root, row, self.f.rec.data["artifacts"], body,
+                                             "ordinary", destination_root=self.f.rec.root)
+                self.assertEqual(source.file(name)[1], digest)
+                folder_source = adopt.folder_source(folder, row["job_id"], "ordinary", destination_root=self.f.rec.root)
+                self.assertEqual(folder_source.file(name)[1], digest)
+
+    def test_actual_S_import_stays_held_when_authority_missing_or_divergent(self):
+        self.import_valid()
+        authority = self.f.rec.root / ".section-s-authority.json"
+        for condition in ("missing", "different"):
+            if condition == "missing": authority.unlink()
+            else: authority.write_text("{}")
+            with self.subTest(condition=condition), self.assertRaisesRegex(adopt.Refused, "authority requires reconciliation"):
+                self.record_source()
+
+    def test_malformed_raw_record_evidence_holds_unmarked_ordinary_source(self):
+        row, body, name, digest = self.ordinary_imported_source()
+        original = self.f.rec.path.read_bytes()
+        for field, bad in (("events",{}), ("artifacts",["bad"]), ("section_s_run",{})):
+            disk = json.loads(original); disk[field] = bad; fixture.write_json(self.f.rec.path, disk)
+            with self.subTest(field=field), self.assertRaisesRegex(adopt.Refused, "malformed"):
+                adopt.record_source(self.f.rec.root, row, self.f.rec.data["artifacts"], body, "ordinary")
+
+    def test_ambiguous_raw_authority_job_identity_holds_ordinary(self):
+        row, body, name, digest = self.ordinary_imported_source()
+        original = self.f.rec.path.read_bytes()
+        for kind in ("duplicate-runs", "authority-event-missing-id"):
+            disk = json.loads(original)
+            if kind == "duplicate-runs":
+                disk["section_s_run"]["runs"].append(copy.deepcopy(disk["section_s_run"]["runs"][0]))
+            else:
+                disk["events"].append({"stage":"job", "result":"built", "detail":{"authority_sha256":colab_jobs._SECTION_S_AUTHORITY}})
+            fixture.write_json(self.f.rec.path, disk)
+            with self.subTest(kind=kind), self.assertRaisesRegex(adopt.Refused, "ambiguous"):
+                adopt.record_source(self.f.rec.root, row, self.f.rec.data["artifacts"], body, "ordinary")
 
     def test_non_section_s_folder_and_record_behavior_is_unchanged(self):
         folder = self.folder()
