@@ -1,0 +1,7 @@
+# Earth publication package readiness
+
+The pinned draft package has titles and thumbnail direction, chapter timing, source labels, a YouTube description, an Instagram adaptation plan and English captions. Its own checker passed on the pinned draft files. I independently reran all 77 release-package tests. This establishes the behavior of the checks and the consistency of the draft text.
+
+Keep the package private and on hold. The flagged sequence needs a complete version, actual listening, matched visual and mobile review, and an independent decision. Bind revised end-card, subtitle and full-master checks to the new movie SHA. Recheck the existing description and thumbnail against the precise asset actually used. Shot 24 needs the required NASA photograph caption and territory clearance. Confirm all audience and platform disclosures against final media. A test result does not authorize public distribution.
+
+The draft voice entitlement check reports that the licence gate still depends on the exact voice terms and conditions being recorded by hash. The canonical script clearance record remains on HOLD. Treat the added C cloud coverage as a separate derived asset with its own rights and evidence chain. Verify final clip, music and Foley notices, credits, worldwide distribution rights or any platform-specific restriction before claiming release eligibility. Keep publication authority with the existing release owner.
