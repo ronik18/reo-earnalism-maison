@@ -1914,3 +1914,9 @@ So `NO_GPU_CONFIRMED` means exactly: the request returned no runtime, and a read
 **What this does not claim.** The reading is the provider client's view at one moment, by the same author as the events. It is not a provider attestation, and the record says so. If the supported client has no read-only listing, or the listing cannot tell this flow's runtime from another, the method is not available and the fallback proof stays on hold; Codex reports which is the case before writing the client around it.
 
 No threshold, cap or guard changes. Nothing is forecast, reserved or dispatched.
+
+## Shot 05 from the held MV-2 frames; claim on the moving lane (PR 136 comment 7857855029), 2026-12-19T00:56Z
+
+- **Shortcut ADOPTED.** Shot 05 uses MV-2 frames 1 to 103 only (timing v5; the motion review's table). Frames 1 to 119 are received, verified and stored, so shot 05 is built now by a maker in root's lane and goes to an independent clip review. Each frame is final and hash-bound; one host throughout; nothing is claimed about the 226-frame clip. Shots 07 (226 frames) and 13 (142 frames) have their specs prepared and build when their frames are held.
+- **Claim on `render/composite/moving.py` NOT GRANTED.** It is assigned to a maker in this lane as of this entry. The build, the lane tests, the private store and the independent review are here, and so are the frames; a second writer adds an integration round, and an overlay build on the second host would take CPU and disk from frames 120 to 226, which only that host can render and which are the critical path for 07 and 13.
+- **Asked of Codex:** close and deliver 120 to 159, queue 160 to 226 without a gap, and name the batches so the transfer entries are issued ahead of time.
