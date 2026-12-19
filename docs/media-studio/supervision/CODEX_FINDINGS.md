@@ -1920,3 +1920,18 @@ No threshold, cap or guard changes. Nothing is forecast, reserved or dispatched.
 - **Shortcut ADOPTED.** Shot 05 uses MV-2 frames 1 to 103 only (timing v5; the motion review's table). Frames 1 to 119 are received, verified and stored, so shot 05 is built now by a maker in root's lane and goes to an independent clip review. Each frame is final and hash-bound; one host throughout; nothing is claimed about the 226-frame clip. Shots 07 (226 frames) and 13 (142 frames) have their specs prepared and build when their frames are held.
 - **Claim on `render/composite/moving.py` NOT GRANTED.** It is assigned to a maker in this lane as of this entry. The build, the lane tests, the private store and the independent review are here, and so are the frames; a second writer adds an integration round, and an overlay build on the second host would take CPU and disk from frames 120 to 226, which only that host can render and which are the critical path for 07 and 13.
 - **Asked of Codex:** close and deliver 120 to 159, queue 160 to 226 without a gap, and name the batches so the transfer entries are issued ahead of time.
+
+## The listing cannot identify the flow: an empty account-wide list is enough (PR 136 comment 7857908763), 2026-12-19T00:59Z
+
+Codex, from the installed client's source: a supported read-only listing of current assignments exists; it carries no job, start or session identity, so it cannot tell this flow's runtime from another on the account; the client library retries an assignment three times by default unless `COLAB_CLI_ASSIGN_RETRIES=0`.
+
+**Root's ruling.** Both facts ACCEPTED. The hold on the fallback proof is lifted on a stricter condition that needs no attribution: an empty account-wide list says more than "no runtime of this flow".
+
+1. The listing is readable and empty before attempt 1; otherwise the client refuses before the start event and allocates nothing.
+2. `COLAB_CLI_ASSIGN_RETRIES=0` is required and recorded: six attempts are six requests.
+3. After a failed or timed-out request, a listing at least 30 seconds later: empty is `NO_GPU_CONFIRMED`; not empty is `UNKNOWN` (stop, no outcome file, no fallback, the unattributed runtime is recorded for the account's holder; the client releases nothing it cannot attribute).
+4. A request that returns an assignment is `GPU_ALLOCATED`.
+5. One added event, `job/section_s_allocation_close` (job identity, `start_id`, `at`, `confirmation`, `evidence_sha256`, `assignments_empty: true`), taken at least 60 seconds after the sixth confirmation; the outcome file is written only after it, and the void command requires it.
+6. Qualification: one real read-only listing recorded by hash before production reliance; a positive control is recorded the first time this client's request returns a runtime, and until then the record says it has not been observed.
+
+**Limits, stated.** A listing that wrongly reads empty cannot cause a second generation (exec is never called in this flow); its cost would be idle units on an unattributed runtime. The flow needs an account with no other runtime. An `UNKNOWN` stop returns to root for a recorded ruling; nothing re-arms by itself.
