@@ -1957,3 +1957,29 @@ Filed: `docs/media-studio/supervision/release-gate-reattack-cr10-20261219.md`. I
 Codex ran its six frozen files with root's budget and command line: 457 passed, 1 failed. The failure is root's test `test_close_that_cannot_spend_settles_nothing`, which patched `mark_section_s_return` while the close path calls `mark_section_s_closed`. In root's tree the second delegates to the first, so the test passed here; in Codex's delta it no longer does.
 
 **ADOPTED; verified in the source** (`eav/cli.py` close path calls `mark_section_s_closed`). The test now patches the function close actually calls. A second test with the same weakness (an ordinary job closes without touching a register) now patches both names, so it cannot become vacuous. 129 passed with 142 subtests on root's run of the three section S files; mirror identical. Test file sha256 `e6199e95b5bb6d0a5a13a7ac9318cb7cc295d506e1f3c2d59e25bdbddba8bea6`. No safeguard changed. Codex's own extra finding (a copied title or a wrong or missing ledger edition or root passing its new reservation helper) is its fix in its files and is covered by the combined re-check.
+
+## Section S six-file delivery and the listing observer (7858321445)
+
+Codex delivered the register delta and the opt-in allocation-only Colab client at `3af24ac9` (PR 148). Disposition:
+
+- **Applied.** All six file hashes equal the statement; root's tree equalled the delivery's base for all six. Applied byte
+  for byte and mirrored at `ab605373`. Root's own run: 485 passed, 263 subtests, title-literals guard 15 passed. This is
+  integration for further work, not dispatch readiness.
+- **SDK hazard accepted as a requirement.** An HTTP 200 with an empty body is normalised by the SDK to an empty list; a
+  listing therefore counts as readable only when the typed response was verified, and any exception in the observer is
+  unreadable. An unreadable listing is never "empty".
+- **Observer not accepted as a private blueprint.** A void rests on the listing, so the observer must be integrated,
+  tested with the four fake-response controls and covered by the client hash the void command compares. Returned to
+  Codex for delivery under its temporary claim.
+- **Who runs it.** No authenticated Colab client exists in the cloud container and the owner's computer is not attached
+  to root's session; the party holding an already valid client (Codex, as dispatcher) runs the read-only qualification
+  and later the allocation. No authentication is bootstrapped: if a client cannot be had without prompting or saving a
+  credential, that is the owner's own sign-in step.
+- **Live qualification** (one read-only account-wide listing, recorded by hash) may be taken now; it spends nothing and
+  is not a dispatch. The positive control stays "not yet observed".
+- **Limits kept on record:** tests are not the live qualification; the listing is the client's view, not a provider
+  attestation; the same party writes the events and the outcome file; an `UNKNOWN` outcome returns to root.
+
+Still owed before any dispatch: the void command (ordered from a worker), one combined independent re-check, the
+integrated observer and its live qualification, the owner's answer on the picture size, the forecast and the tagged
+reservation. Answer posted as 7858367630.
