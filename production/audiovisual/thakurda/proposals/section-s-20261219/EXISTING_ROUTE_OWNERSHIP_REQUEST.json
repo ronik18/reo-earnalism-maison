@@ -1,0 +1,66 @@
+{
+  "schema": "eav.thakurda-existing-route-preparation-gaps/1",
+  "status": "HOLD_NOT_GENERATION_READY",
+  "source_ref": "89df5eb9",
+  "colab_jobs_sha256": "be2d965c00fa388993dc0e1565501a23bd017d95a9980d102b99ad0dc24ce42c",
+  "template_sha256": "c3769cbc4aa7d960e28be037e128c8c83827ccf21d6e2a2be4c28f003227a375",
+  "four_bounded_changes_for_principal_owned_route": [
+    {
+      "gap": "Preapproved immutable revision is not consumed",
+      "path": "skills/earnalism-audiovisual/software/eav/colab_jobs.py",
+      "locations": [
+        "edit planning branch2405–2417 hardcodes resolved-at-run-time",
+        "_notebook996–1003 writes MODEL_REVISION"
+      ],
+      "template_path": "skills/earnalism-audiovisual/software/eav/templates/edit_cell.py.txt",
+      "template_location": "line239 unconditionally HfApi().model_info(MODEL_REPO).sha; from_pretrained304–312 uses that resolved revision",
+      "requested_scope": "Existing edit spec accepts validated exact40hexrevision, passes it into notebook/build/receipt and card/license lookup at same pin; template uses it rather than mutable main. Preserve legacy jobs when no approved pin, but sectionS must require pin.",
+      "proposed_not_historical_revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9"
+    },
+    {
+      "gap": "Required native1328geometry not passed by current wrapper",
+      "path": "skills/earnalism-audiovisual/software/eav/templates/edit_cell.py.txt",
+      "locations": [
+        "edit_size29–35 default1MP/multiple32",
+        "ordinary edit loop424–437 computes sourceaspect default size and forwards width/height",
+        "decode_f32357+ must decode exact approved geometry"
+      ],
+      "pure_executed_probe": {
+        "source_square": [
+          1328,
+          1328
+        ],
+        "actual_wrapper_working_size": [
+          1024,
+          1024
+        ],
+        "underlying_pipeline_multiple": 16,
+        "1328_remainder_mod16": 0
+      },
+      "underlying_source": "Diffusersv0.37.0 pipeline_qwenimage_edit_plus.py209–213,345–347,638–640; pinnedVAE temperal_downsample length3 gives8×2=16",
+      "requested_scope": "Bind and validate explicit native width/height1328 to per-candidate spec/build/receipt, use exact pipeline size, verify actual decoded PNG is1328×1328 without fit_back/upscale. Preserve unchanged legacy dimension path; fail on silent resize. No instruction to use1312/1344."
+    },
+    {
+      "gap": "Neighbour identity crop not admitted by current reference-v1 route",
+      "path": "skills/earnalism-audiovisual/software/eav/colab_jobs.py",
+      "locations": [
+        "_edit_items1754–1781 source accepts frozen plate or own recorded still only",
+        "_edit_items1797–1812 refs accept frozen anchors or same source only"
+      ],
+      "requested_scope": "A narrowly authorized hash-bound conditioning-only derivative backed by frozen parent+bbox+expected file/decoded hashes, admitted only for candidateA shot4 underS. Do not alter frozen refs or admit arbitrary unfrozen images. CandidateA conditions only crop014e; candidateB only anchor0b7+rooma48. Runtime verifies actual bytes; no media reconstructed by this preparation."
+    },
+    {
+      "gap": "Two independent prompts for same approved shot cannot be represented as two ordinary items",
+      "path": "skills/earnalism-audiovisual/software/eav/colab_jobs.py",
+      "locations": [
+        "_edit_items1757–1764 unique key guard",
+        "_edit_items1836–1839 same instruction repeated across candidate loop"
+      ],
+      "requested_scope": "Principal reviews minimal existing-route paired-variant representation for ONE bounded run: two named variants point to same approved f01s008-4 with separately bound prompt/conditioning/seed, unique output names, exactly2images total, no extra pilot/release-check image or reroll. Preserve generic duplicate-key guard. No suggestion to dispatch two unrelated jobs."
+    }
+  ],
+  "actual_implementation": "NONE",
+  "route_ownership": "Principal; no shared edits made",
+  "geometry_limitation": "Pinned code/config arithmetic confirms compatibility only, not actual GPU render/quality or measured resource cost.",
+  "generation_calls": 0
+}

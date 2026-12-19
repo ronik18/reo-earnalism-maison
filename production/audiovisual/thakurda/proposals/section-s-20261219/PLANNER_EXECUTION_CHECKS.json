@@ -1,0 +1,120 @@
+{
+  "schema": "eav.implementer-paper-self-check/1",
+  "actor": "Codex correction implementer",
+  "created_at": "2026-12-18T20:43:41.239236+00:00",
+  "status": "SELF_CHECK_ONLY_NOT_INDEPENDENT_OR_ROOT_REVIEW",
+  "source_base": "734f6992723716c3ac16a4a81c550aba19ccbaca",
+  "authority": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
+  "checks": [
+    {
+      "candidate": "A_NEIGHBOUR",
+      "input_sha256": "ff38ad0b02add51ece98042550011b2f05e4b8b66c5ef24244b38444deec26d9",
+      "rows_sha256": "dad164bda1d6593f27806b8a3e9cdde7c8a7d95f312887c870fbc8a52b634362",
+      "plan_file_sha256": "f302d2f75302328c61b34f2ec0b632deea52d8a6e2cad714ba0254770c1271cf",
+      "canonical_plan_shots_sha256": "f21722f8fb8354fdd7c0ab0bf4f7f7e5f9099e70538dee47cd5d23466f6dbf38",
+      "pure_plan_equals_saved_file": true,
+      "pure_check_findings": [],
+      "reference_v1_lint": [
+        [
+          "L12?",
+          "shot 2: asks for a face or a real person's likeness (documentary craft draws maps, papers, objects and silhouettes)"
+        ],
+        [
+          "L12?",
+          "shot 3: asks for a face or a real person's likeness (documentary craft draws maps, papers, objects and silhouettes)"
+        ],
+        [
+          "L12?",
+          "shot 7: asks for a face or a real person's likeness (documentary craft draws maps, papers, objects and silhouettes)"
+        ],
+        [
+          "L106?",
+          "shot 1: learned rule (hands, 1 hit(s)): raise in the subject"
+        ],
+        [
+          "L107?",
+          "shot 3: learned rule (hands, 1 hit(s)): tie in the subject"
+        ],
+        [
+          "L110?",
+          "shot 3: learned rule (limbs, 1 hit(s)): tie in the subject"
+        ],
+        [
+          "L103?",
+          "shot 6: learned rule (hands, 1 hit(s)): hold in the subject"
+        ],
+        [
+          "L106?",
+          "shot 8: learned rule (hands, 1 hit(s)): raise in the subject"
+        ]
+      ],
+      "reference_v1_hard_codes": [],
+      "unheard_splits": [],
+      "full_cli_executed": false,
+      "approval": "PENDING_CORRECTED_HASH_REVIEW"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "input_sha256": "c5462eb57d10f879e26eef1e9e84d74963d7e65d5d2827dff463b76e0a00adb2",
+      "rows_sha256": "1edd67f0fbf578e80d2258d08a20c68d07b520bac4427e684768e2604768fc49",
+      "plan_file_sha256": "865b2257704a757f85d62ce43aa41bfb71e5723cbd5617316ad040f24dd97b70",
+      "canonical_plan_shots_sha256": "7d88eb3335504558cd34e968db7e71db4edaea74964ba06dcc319b724c678bc8",
+      "pure_plan_equals_saved_file": true,
+      "pure_check_findings": [],
+      "reference_v1_lint": [
+        [
+          "L12?",
+          "shot 2: asks for a face or a real person's likeness (documentary craft draws maps, papers, objects and silhouettes)"
+        ],
+        [
+          "L12?",
+          "shot 3: asks for a face or a real person's likeness (documentary craft draws maps, papers, objects and silhouettes)"
+        ],
+        [
+          "L12?",
+          "shot 7: asks for a face or a real person's likeness (documentary craft draws maps, papers, objects and silhouettes)"
+        ],
+        [
+          "L106?",
+          "shot 1: learned rule (hands, 1 hit(s)): raise in the subject"
+        ],
+        [
+          "L107?",
+          "shot 3: learned rule (hands, 1 hit(s)): tie in the subject"
+        ],
+        [
+          "L110?",
+          "shot 3: learned rule (limbs, 1 hit(s)): tie in the subject"
+        ],
+        [
+          "L103?",
+          "shot 6: learned rule (hands, 1 hit(s)): hold in the subject"
+        ],
+        [
+          "L106?",
+          "shot 8: learned rule (hands, 1 hit(s)): raise in the subject"
+        ]
+      ],
+      "reference_v1_hard_codes": [],
+      "unheard_splits": [],
+      "full_cli_executed": false,
+      "approval": "PENDING_CORRECTED_HASH_REVIEW"
+    }
+  ],
+  "G1_before_hard_codes": [
+    [
+      "L104",
+      "shot 8: learned rule (hands, 2 hit(s)): lift in the subject; the paper edit must reframe"
+    ],
+    [
+      "L108",
+      "shot 8: learned rule (limbs, 2 hit(s)): lift in the subject; the paper edit must reframe"
+    ]
+  ],
+  "full_cli_limits": [
+    "Pureplan/check/lintandunheard_splits only; fullplan-shotsRecord/staletiming/heard/sharedpolicyorchestrationcurrentchecksnotexecuted",
+    "No oldapprovalcarried; principalrequested same-reviewerrepeat andnewexacthashapproval"
+  ],
+  "provider_calls": 0,
+  "media_processed": 0
+}

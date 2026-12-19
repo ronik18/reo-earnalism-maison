@@ -1,0 +1,1299 @@
+{
+  "schema": "eav.real-patch-observation/1",
+  "source_commit": "973f765f071bb667b17ae35cd371f6356ef36229",
+  "candidate_hashes_unique": 36,
+  "rows": [
+    {
+      "sha256": "a4752dce78708268e0474ff6c73d5b8228ec2c1e3eaca88422253bf4c8411832",
+      "candidate": "anchor-deputy-default--c1",
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "review:high:identity",
+          "review:high:seam",
+          "review:medium:identity"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 47357,
+          "boundary_pairs": 1088,
+          "seam_excess_p95": 0.0,
+          "core_px": 49012,
+          "source_detail_rms": 19.76356500786137,
+          "candidate_detail_rms": 18.899766290969325,
+          "detail_ratio": 0.9568393378914379
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "92511c7518592a74879c3116b6f16c2f1388c6d94c35b5525bb60a6bac764eef",
+      "candidate": "anchor-deputy-default--c2",
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "review:high:identity",
+          "review:high:seam",
+          "review:medium:seam",
+          "review:medium:identity"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 47917,
+          "boundary_pairs": 1088,
+          "seam_excess_p95": 0.0,
+          "core_px": 49012,
+          "source_detail_rms": 19.76356500786137,
+          "candidate_detail_rms": 19.08879281637202,
+          "detail_ratio": 0.9662842581407012
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "e0474ac67549b2d983fee42cb9f2bc43da9eea522e97342a947e23fd6168a762",
+      "candidate": "anchor-father-default--c1",
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "review:high:instruction",
+          "review:medium:object",
+          "review:medium:identity"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 162811,
+          "boundary_pairs": 1802,
+          "seam_excess_p95": 0.0,
+          "core_px": 168475,
+          "source_detail_rms": 15.435949378672913,
+          "candidate_detail_rms": 15.193471039581379,
+          "detail_ratio": 0.9845416854767354
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "aedb8eec22c8d710b6cd64c93c56e059a0dc0e8aeeb7037c8a027664084dfc5b",
+      "candidate": "anchor-father-default--c2",
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "review:high:identity",
+          "review:high:object",
+          "review:medium:hands"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 160872,
+          "boundary_pairs": 1802,
+          "seam_excess_p95": 0.0,
+          "core_px": 168475,
+          "source_detail_rms": 15.435949378672913,
+          "candidate_detail_rms": 15.150284839451887,
+          "detail_ratio": 0.9817885081530721
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "e4c1f7eb5f2f5bc008d842abd995404cea6ee209fb1815a46cbbcfe86f1b096c",
+      "candidate": "anchor-narrator-default--c1",
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "unreviewed:hands",
+          "review:high:instruction",
+          "review:high:seam",
+          "review:high:identity",
+          "review:medium:style"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 170199,
+          "boundary_pairs": 3528,
+          "seam_excess_p95": 0.0,
+          "core_px": 189118,
+          "source_detail_rms": 12.556666137535977,
+          "candidate_detail_rms": 12.840579758338993,
+          "detail_ratio": 1.0221692060801737
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "98db1d3b8ca0790424fd12faf800f2ea5de2a90c02b42b6c8673ee821d1fc455",
+      "candidate": "anchor-narrator-default--c2",
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "review:high:instruction",
+          "review:high:instruction",
+          "review:high:identity",
+          "review:medium:seam"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 172293,
+          "boundary_pairs": 3528,
+          "seam_excess_p95": 0.0,
+          "core_px": 189118,
+          "source_detail_rms": 12.556666137535977,
+          "candidate_detail_rms": 12.791109593277453,
+          "detail_ratio": 1.0183063611734462
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "6200e9d04266f2bb72d0f88ce341cd407075172f042ee0723041aad8cb21683d",
+      "candidate": "anchor-nayanjorbabus-default--c1",
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "unreviewed:hands",
+          "review:high:instruction",
+          "review:high:identity",
+          "review:high:seam",
+          "review:medium:instruction",
+          "review:medium:identity",
+          "review:medium:hands"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 159442,
+          "boundary_pairs": 2300,
+          "seam_excess_p95": 1.0,
+          "core_px": 165572,
+          "source_detail_rms": 7.2775447018369706,
+          "candidate_detail_rms": 8.241517107755795,
+          "detail_ratio": 1.128059339944349
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "6235c04d29369eeb8a8b5b3293732d8a5e3578d2d4fbd380eff84386c96f16ce",
+      "candidate": "anchor-nayanjorbabus-default--c2",
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "unreviewed:hands",
+          "review:high:seam",
+          "review:medium:object",
+          "review:medium:identity",
+          "review:medium:identity",
+          "review:medium:hands"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 159421,
+          "boundary_pairs": 2300,
+          "seam_excess_p95": 0.0,
+          "core_px": 165572,
+          "source_detail_rms": 7.2775447018369706,
+          "candidate_detail_rms": 7.260489489039367,
+          "detail_ratio": 0.9977342927245
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "c31d001533efa0ffc04f15ee8b2adafabb15913bd8a32f4eefc06b12bf503247",
+      "candidate": "anchor-neighbours-default--c1",
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "review:medium:seam",
+          "review:medium:style",
+          "review:medium:object"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 181768,
+          "boundary_pairs": 1758,
+          "seam_excess_p95": 0.0,
+          "core_px": 187740,
+          "source_detail_rms": 12.026601918386946,
+          "candidate_detail_rms": 18.256401358544228,
+          "detail_ratio": 1.5074530787568152
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "29eaa192392bef4af681eae74806b3165ff291e3a983838223adbdeee2d80852",
+      "candidate": "anchor-neighbours-default--c2",
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "review:medium:seam",
+          "review:medium:seam",
+          "review:medium:object"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 176320,
+          "boundary_pairs": 1758,
+          "seam_excess_p95": 0.0,
+          "core_px": 187740,
+          "source_detail_rms": 12.026601918386946,
+          "candidate_detail_rms": 16.00446043531313,
+          "detail_ratio": 1.3240195082784638
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "92c93e2560a78d54984e227a05f6fab22c3622ec1f63b7cd80bb8bea769b165d",
+      "candidate": "anchor-suppliants-default--c1",
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "unreviewed:hands",
+          "unreviewed:faces",
+          "review:high:seam"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 16055,
+          "boundary_pairs": 630,
+          "seam_excess_p95": 0.0,
+          "core_px": 16274,
+          "source_detail_rms": 12.238310284256553,
+          "candidate_detail_rms": 10.314991647566243,
+          "detail_ratio": 0.8459904828666093
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "46759271e27fe34e1d1da15651b1eeece595bc86736e3daaa928d787992a6f6d",
+      "candidate": "anchor-suppliants-default--c2",
+      "job": "edit-thakurda-reffix-bf16-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "unreviewed:hands",
+          "unreviewed:faces",
+          "review:high:seam"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 15895,
+          "boundary_pairs": 630,
+          "seam_excess_p95": 0.0,
+          "core_px": 16274,
+          "source_detail_rms": 12.238310284256553,
+          "candidate_detail_rms": 9.114816600453759,
+          "detail_ratio": 0.7498866049364228
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "fb2f1101b9293ca79792618f8f45b5229912b98a343370d4647184a240404ace",
+      "candidate": "anchor-deputy-default--c1",
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:identity",
+          "review:extra_figure",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 48721,
+          "boundary_pairs": 1088,
+          "seam_excess_p95": 0.0,
+          "core_px": 49012,
+          "source_detail_rms": 19.76356500786137,
+          "candidate_detail_rms": 14.34562573013676,
+          "detail_ratio": 0.7292866475514767
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "ebd38e6cbdc8c0298b0647f769df65fd6824b2f6575bdd857517aa8b88f6ee71",
+      "candidate": "anchor-deputy-default--c2",
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:identity",
+          "review:extra_figure",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 48973,
+          "boundary_pairs": 1088,
+          "seam_excess_p95": 0.0,
+          "core_px": 49012,
+          "source_detail_rms": 19.76356500786137,
+          "candidate_detail_rms": 14.762724965690909,
+          "detail_ratio": 0.7501274740304328
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "dd8eecac8870c61b09e95ce1ae14cb588999ae5b050729d0e002e22ef3a60abf",
+      "candidate": "anchor-father-default--c1",
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:identity",
+          "review:extra_figure",
+          "review:blood_red",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 167877,
+          "boundary_pairs": 1802,
+          "seam_excess_p95": 0.0,
+          "core_px": 168475,
+          "source_detail_rms": 15.435949378672913,
+          "candidate_detail_rms": 13.160757385262894,
+          "detail_ratio": 0.8549535040254919
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "58b30857aa883bd68871729f20c1c451b95bbcbba33e53de7629a5bf348f78c4",
+      "candidate": "anchor-father-default--c2",
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:identity",
+          "review:extra_figure",
+          "review:blood_red",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 168058,
+          "boundary_pairs": 1802,
+          "seam_excess_p95": 0.0,
+          "core_px": 168475,
+          "source_detail_rms": 15.435949378672913,
+          "candidate_detail_rms": 11.847028001758593,
+          "detail_ratio": 0.7712015198905382
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "4b39f79c5a6d20666d007b292689c54128abfcc1cd8d6707e0b85517330bb20a",
+      "candidate": "anchor-narrator-default--c1",
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:identity",
+          "review:extra_figure",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 184254,
+          "boundary_pairs": 3528,
+          "seam_excess_p95": 0.0,
+          "core_px": 189118,
+          "source_detail_rms": 12.556666137535977,
+          "candidate_detail_rms": 12.557272085337916,
+          "detail_ratio": 1.0000473150307372
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "7772ac0601f483d7ceb56a954e747dfa4d7b827e61f74dd70e46c919f8c6b857",
+      "candidate": "anchor-narrator-default--c2",
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:identity",
+          "review:extra_figure",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 184983,
+          "boundary_pairs": 3528,
+          "seam_excess_p95": 0.0,
+          "core_px": 189118,
+          "source_detail_rms": 12.556666137535977,
+          "candidate_detail_rms": 12.970093518816126,
+          "detail_ratio": 1.0322822018502071
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "1c9e2c716e0923f409d250f353b12fe3f4bbe1c46eb538ebd0c91e615d8569ec",
+      "candidate": "anchor-nayanjorbabus-default--c1",
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "unreviewed:hands",
+          "review:identity",
+          "fail:extra_figure",
+          "review:blood_red",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 165584,
+          "boundary_pairs": 2300,
+          "seam_excess_p95": 1.0,
+          "core_px": 165572,
+          "source_detail_rms": 7.2775447018369706,
+          "candidate_detail_rms": 7.240358215558435,
+          "detail_ratio": 0.9950599448091672
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "4c50fbb54e4a6aa56f164c398a22844db8657d92d47706fe72760102f4f2cd2d",
+      "candidate": "anchor-nayanjorbabus-default--c2",
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "unreviewed:hands",
+          "review:identity",
+          "review:extra_figure",
+          "review:blood_red",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 165445,
+          "boundary_pairs": 2300,
+          "seam_excess_p95": 1.0,
+          "core_px": 165572,
+          "source_detail_rms": 7.2775447018369706,
+          "candidate_detail_rms": 6.081198552893603,
+          "detail_ratio": 0.8410708675497577
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "f1e00d3be9558860bb2d32454b6c738bf2bfeda48e14ca0f61647e4f2dbfec42",
+      "candidate": "anchor-neighbours-default--c1",
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:identity",
+          "review:extra_figure",
+          "fail:lettering",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 187410,
+          "boundary_pairs": 1758,
+          "seam_excess_p95": 1.0,
+          "core_px": 187740,
+          "source_detail_rms": 12.026601918386946,
+          "candidate_detail_rms": 12.397252587817436,
+          "detail_ratio": 1.030191633800177
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "322c19893322d7b0693650a71bad33d0ecff1f7c145eb1ffa3f7b0a61008c258",
+      "candidate": "anchor-neighbours-default--c2",
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:identity",
+          "review:extra_figure",
+          "fail:lettering",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 187015,
+          "boundary_pairs": 1758,
+          "seam_excess_p95": 1.0,
+          "core_px": 187740,
+          "source_detail_rms": 12.026601918386946,
+          "candidate_detail_rms": 12.953582013805612,
+          "detail_ratio": 1.0755078727469616
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "57240771569870235e0807eba1b9cc6af33c6bd8b86921989aedbfa28e76c7a7",
+      "candidate": "anchor-suppliants-default--c1",
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "unreviewed:hands",
+          "unreviewed:faces",
+          "review:identity",
+          "review:extra_figure",
+          "review:blood_red",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 35673,
+          "boundary_pairs": 832,
+          "seam_excess_p95": 0.0,
+          "core_px": 36960,
+          "source_detail_rms": 5.418618360344723,
+          "candidate_detail_rms": 5.015990378830434,
+          "detail_ratio": 0.9289724663189701
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "c38dcd91759db5f08712757a13239ab0e0f05e597ef324306ed9d8c9c86138d0",
+      "candidate": "anchor-suppliants-default--c2",
+      "job": "edit-thakurda-reffix-20261215-l1of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "unreviewed:hands",
+          "unreviewed:faces",
+          "review:identity",
+          "review:extra_figure",
+          "review:blood_red",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 35955,
+          "boundary_pairs": 832,
+          "seam_excess_p95": 0.0,
+          "core_px": 36960,
+          "source_detail_rms": 5.418618360344723,
+          "candidate_detail_rms": 5.048034984088086,
+          "detail_ratio": 0.9346254496776352
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "6d9597705fe30715b2e80766e5115c0abd668eca03daf743cebfb7eccb69cad8",
+      "candidate": "plate-narrator-house-day--c1",
+      "job": "edit-thakurda-reffix-20261215-l2of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:extra_figure",
+          "review:blood_red",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; detail_loss_or_blur",
+        "flags": [
+          "detail_loss_or_blur"
+        ],
+        "measures": {
+          "changed_px": 59898,
+          "boundary_pairs": 1040,
+          "seam_excess_p95": 0.0,
+          "core_px": 62212,
+          "source_detail_rms": 8.262426761554712,
+          "candidate_detail_rms": 1.0551054378326155,
+          "detail_ratio": 0.15331767008286726
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "9428970576dd68e4d62ee7e4a0f4b9ed27646dee1bbef1e71258e7b58c37c642",
+      "candidate": "plate-narrator-house-day--c2",
+      "job": "edit-thakurda-reffix-20261215-l2of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:extra_figure",
+          "review:blood_red",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; detail_loss_or_blur",
+        "flags": [
+          "detail_loss_or_blur"
+        ],
+        "measures": {
+          "changed_px": 59930,
+          "boundary_pairs": 1040,
+          "seam_excess_p95": 0.0,
+          "core_px": 62212,
+          "source_detail_rms": 8.262426761554712,
+          "candidate_detail_rms": 1.0156331506785925,
+          "detail_ratio": 0.1486806507862908
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "d75fe73d7c32e79caff3fe76adc821109e7eab1efe3410d61f222da14137c9b3",
+      "candidate": "plate-nayanjor-glory-night--c1",
+      "job": "edit-thakurda-reffix-20261215-l2of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:extra_figure",
+          "fail:lettering",
+          "review:blood_red",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 56882,
+          "boundary_pairs": 1438,
+          "seam_excess_p95": 0.0,
+          "core_px": 56912,
+          "source_detail_rms": 11.572177901628395,
+          "candidate_detail_rms": 5.6258728337064685,
+          "detail_ratio": 0.49702118193443207
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "205a02974e622ae54180f3e9a7fd866de7374ee07c67c05f9c172d03adfb0739",
+      "candidate": "plate-nayanjor-glory-night--c2",
+      "job": "edit-thakurda-reffix-20261215-l2of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:extra_figure",
+          "fail:lettering",
+          "review:blood_red",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 57049,
+          "boundary_pairs": 1438,
+          "seam_excess_p95": 0.0,
+          "core_px": 56912,
+          "source_detail_rms": 11.572177901628395,
+          "candidate_detail_rms": 5.752000004203351,
+          "detail_ratio": 0.5076898735703032
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "9715f7227e16def40065de89431c4be9b143c418ca32cbd8ac2dc730a1fdff2a",
+      "candidate": "plate-nayanjor-ruin-day--c1",
+      "job": "edit-thakurda-reffix-20261215-l2of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:extra_figure",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 86321,
+          "boundary_pairs": 1804,
+          "seam_excess_p95": 0.0,
+          "core_px": 85475,
+          "source_detail_rms": 9.509495572791554,
+          "candidate_detail_rms": 7.717941047145579,
+          "detail_ratio": 0.8164295979967816
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "542bf4116a0698314469d24442818202cf3d78067840f245d4f6e3c041f28f49",
+      "candidate": "plate-nayanjor-ruin-day--c2",
+      "job": "edit-thakurda-reffix-20261215-l2of2",
+      "historical_review": {
+        "clean": false,
+        "review": null,
+        "reasons": [
+          "review:extra_figure",
+          "unreviewed:review"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 86285,
+          "boundary_pairs": 1804,
+          "seam_excess_p95": 0.0,
+          "core_px": 85475,
+          "source_detail_rms": 9.509495572791554,
+          "candidate_detail_rms": 7.665318005177807,
+          "detail_ratio": 0.811037614202611
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "40fe0ec09b6803b11f4cc32606c574ad3fc4e9c7b84917c958dd32c6317e0bcf",
+      "candidate": "plate-narrator-house-day--c1",
+      "job": "edit-thakurda-reffix-gpu-20261216",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "review:medium:seam",
+          "review:medium:object"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; detail_loss_or_blur",
+        "flags": [
+          "detail_loss_or_blur"
+        ],
+        "measures": {
+          "changed_px": 59093,
+          "boundary_pairs": 1040,
+          "seam_excess_p95": 0.0,
+          "core_px": 62212,
+          "source_detail_rms": 8.262426761554712,
+          "candidate_detail_rms": 0.6037990487955676,
+          "detail_ratio": 0.10030031067657955
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "07e483d3a55df38ce5e0fe67fa96850306b15c7efd1f28eb702f145d07e59f41",
+      "candidate": "plate-narrator-house-day--c2",
+      "job": "edit-thakurda-reffix-gpu-20261216",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "review:medium:object"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; detail_loss_or_blur",
+        "flags": [
+          "detail_loss_or_blur"
+        ],
+        "measures": {
+          "changed_px": 58861,
+          "boundary_pairs": 1040,
+          "seam_excess_p95": 0.0,
+          "core_px": 62212,
+          "source_detail_rms": 8.262426761554712,
+          "candidate_detail_rms": 0.6491187298829861,
+          "detail_ratio": 0.1056242544069502
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "50fb0ea999433ec068b898902c3249124822a9f201408fd5f4220acd9f5b36d4",
+      "candidate": "plate-nayanjor-glory-night--c1",
+      "job": "edit-thakurda-reffix-gpu-20261216",
+      "historical_review": {
+        "clean": false,
+        "review": "clean",
+        "reasons": [
+          "fail:lettering"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 55822,
+          "boundary_pairs": 1438,
+          "seam_excess_p95": 0.0,
+          "core_px": 56912,
+          "source_detail_rms": 11.572177901628395,
+          "candidate_detail_rms": 6.116446937354676,
+          "detail_ratio": 0.5385172673199037
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "9815370501b4d8b457c75cb3068a7190dbc3decdaf46d011114e079b09876704",
+      "candidate": "plate-nayanjor-glory-night--c2",
+      "job": "edit-thakurda-reffix-gpu-20261216",
+      "historical_review": {
+        "clean": false,
+        "review": "clean",
+        "reasons": [
+          "fail:lettering"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 55661,
+          "boundary_pairs": 1438,
+          "seam_excess_p95": 0.0,
+          "core_px": 56912,
+          "source_detail_rms": 11.572177901628395,
+          "candidate_detail_rms": 6.162498171429071,
+          "detail_ratio": 0.542412593076087
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "c831b73628cdcdeb297963b2d81db0b83c538096bb25477c98a378d73ffb529d",
+      "candidate": "plate-nayanjor-ruin-day--c1",
+      "job": "edit-thakurda-reffix-release2-20261216",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "review:high:instruction",
+          "review:high:seam",
+          "review:medium:object"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 85596,
+          "boundary_pairs": 1804,
+          "seam_excess_p95": 0.0,
+          "core_px": 85475,
+          "source_detail_rms": 9.509495572791554,
+          "candidate_detail_rms": 9.39950831867995,
+          "detail_ratio": 0.98873023167117
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    },
+    {
+      "sha256": "1714874efdfbd4e7ea8defa7411051b2cf99a08f97f5fe15f8b324a5400c87e5",
+      "candidate": "plate-nayanjor-ruin-day--c2",
+      "job": "edit-thakurda-reffix-release2-20261216",
+      "historical_review": {
+        "clean": false,
+        "review": "defect",
+        "reasons": [
+          "review:high:instruction",
+          "review:high:seam"
+        ]
+      },
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 85525,
+          "boundary_pairs": 1804,
+          "seam_excess_p95": 0.0,
+          "core_px": 85475,
+          "source_detail_rms": 9.509495572791554,
+          "candidate_detail_rms": 9.16444562127389,
+          "detail_ratio": 0.9646446940885319
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
+      "outside": "pass"
+    }
+  ],
+  "limitations": [
+    "All matched historical labels are defective; no accepted-patch set is established.",
+    "Not a calibrated classifier or visual-quality PASS.",
+    "A high-seam/identity failure a4752dce... has no automatic signal; full-size source/candidate comparison personally confirms obvious facial distortion.",
+    "No threshold was weakened or fitted to this sample. Outside-mask exactness and changed-patch human-review hold remain mandatory."
+  ],
+  "verdict": "VALIDATION PENDING"
+}

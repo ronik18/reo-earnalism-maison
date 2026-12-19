@@ -1,0 +1,10 @@
+{
+  "passed": 4,
+  "cases": [
+    "idempotent exact decoded crop",
+    "wrong source hash refused",
+    "source as output refused",
+    "different existing output refused"
+  ],
+  "original_unchanged": true
+}

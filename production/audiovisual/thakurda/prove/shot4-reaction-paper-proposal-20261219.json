@@ -1,0 +1,441 @@
+{
+  "schema": "eav.literary-paper-edit-proposal/1",
+  "created_at": "2026-12-18T18:56:35.435848+00:00",
+  "proposed_repository_path": "production/audiovisual/thakurda/prove/shot4-reaction-paper-proposal-20261219.json",
+  "status": "PROPOSED_PAPER_EDIT; RECIPROCAL_REVIEW_REQUIRED; SCENE_HOLD",
+  "literary_head": "f5e72173de5c5e4ba5d9f81d1de8e20ad2fe9142",
+  "canonical_staging_head": "ab933110b65fcaf99e3e216f5eb86a5f3553dea9",
+  "ownership": "WS-B2 writer Codex, reviewer Claude; shared traceability/skill/state/financial ledger unchanged. Root reviews this private candidate before branch recovery or commit.",
+  "authority": "Offline paper-edit preparation only. Frozen title contract and18owner-frozen references unchanged. No sixth paid retry, allocation, generation, reference freeze or release authority inferred.",
+  "source_pins": [
+    {
+      "ref": "f5e72173de5c5e4ba5d9f81d1de8e20ad2fe9142",
+      "path": "production/audiovisual/thakurda/source.json",
+      "sha256": "16b9e37bb6c12aa4825b3acbdb48ca3c174d42cb851a503e56bfea61e40b44ac",
+      "git_blob": "6cef56844d73a24aed18e6f5ce7a1b7baf1a6958",
+      "bytes": 56018
+    },
+    {
+      "ref": "f5e72173de5c5e4ba5d9f81d1de8e20ad2fe9142",
+      "path": "production/audiovisual/thakurda/plan.json",
+      "sha256": "192f87972f47b12c8de58ee5979c286c1ecce0df498c1aa86041818e3acc75e7",
+      "git_blob": "2773b30c321c89422bfe9a4122dff804cdb1bf18",
+      "bytes": 116263
+    },
+    {
+      "ref": "f5e72173de5c5e4ba5d9f81d1de8e20ad2fe9142",
+      "path": "production/audiovisual/thakurda/specs/world-bible.json",
+      "sha256": "e9431d1712dcbbcb0ad9c724672b0a8e5487a9a07d3ba16d9f97d5b46f97e240",
+      "git_blob": "00d6b7391db37a435e0e7b64dddb37cd3b23de22",
+      "bytes": 21222
+    },
+    {
+      "ref": "f5e72173de5c5e4ba5d9f81d1de8e20ad2fe9142",
+      "path": "production/audiovisual/thakurda/specs/v2-f01s008/rows.json",
+      "sha256": "dbaee95e03fee0e71e28b15da7314af39d58361eb0a7dd462250a52fe64a13cb",
+      "git_blob": "47ca40f92380ced6cb20dbe2fbc0e4dd556802db",
+      "bytes": 3968
+    },
+    {
+      "ref": "f5e72173de5c5e4ba5d9f81d1de8e20ad2fe9142",
+      "path": "production/audiovisual/thakurda/specs/v2-f01s008/round5-results-20261217.json",
+      "sha256": "e467fb538aa8d656816e0d2ac003d7ed20819815ad76ff1356a3c6fa1debdc6d",
+      "git_blob": "461988fd2c34d342afb381afacbc7f512743ce7c",
+      "bytes": 5506
+    },
+    {
+      "ref": "f5e72173de5c5e4ba5d9f81d1de8e20ad2fe9142",
+      "path": "production/audiovisual/thakurda/specs/v2-f01s008/controlled-layout-negative-proofs-20261217.json",
+      "sha256": "8fc945d9d19ddd3faac56a826f9aba653c598cc57630b6d83b768ae1663adcde",
+      "git_blob": "13b7860648ac52dceb3a50c609ffafd1e543addf",
+      "bytes": 6847
+    },
+    {
+      "ref": "f5e72173de5c5e4ba5d9f81d1de8e20ad2fe9142",
+      "path": "production/audiovisual/thakurda/specs/v2-f01s008/identity-proof-receipt.json",
+      "sha256": "3b6885961b55874d444c0e9e41cef7a2195f755a1f6450846c03f0a030484f86",
+      "git_blob": "95f7085ee345696a19dd2e44766f35367872fcce",
+      "bytes": 678
+    },
+    {
+      "ref": "f5e72173de5c5e4ba5d9f81d1de8e20ad2fe9142",
+      "path": "production/audiovisual/thakurda/prove/contract-v1.json",
+      "sha256": "76fc5a4c80128cd1343c3fbd371494b9fbb654ac67ebd1f44e39b2f92d9d0b1d",
+      "git_blob": "fc238bdf41340461130355d11587a3c5d52b469c",
+      "bytes": 26069
+    },
+    {
+      "ref": "ab933110b65fcaf99e3e216f5eb86a5f3553dea9",
+      "path": "production/audiovisual/thakurda/film/film-01/shots/f01s008.input.json",
+      "sha256": "e26300ada97a8ca177b77c1470a99ee0544c4c369f8001d67fc5f50ec3fa2f7f",
+      "git_blob": "0168abffcfe84328f6d12791c2b66103b023c20e",
+      "bytes": 11501
+    },
+    {
+      "ref": "ab933110b65fcaf99e3e216f5eb86a5f3553dea9",
+      "path": "production/audiovisual/thakurda/film/film-01/shots/f01s008.json",
+      "sha256": "76fa89310d22067707a6adaa60a54a0d81c483efcd370739bc1f17cc65abb7c1",
+      "git_blob": "f3751bdc808a481feadd69a28a6c593ccba39d5c",
+      "bytes": 12286
+    },
+    {
+      "ref": "ab933110b65fcaf99e3e216f5eb86a5f3553dea9",
+      "path": "production/audiovisual/thakurda/film/film-01/shots/f01s008.timing.json",
+      "sha256": "4f744c295b461b6c9d1ae00e7f44ff4c6d38cf839971dded3cbed7f484977866",
+      "git_blob": "dc4034201d0fcaa6d3a136881e8f7dc20b0df112",
+      "bytes": 4310
+    },
+    {
+      "ref": "ab933110b65fcaf99e3e216f5eb86a5f3553dea9",
+      "path": "production/audiovisual/thakurda/refs/refs.json",
+      "sha256": "862cddd82c30bd31d3cd49061c3de035747082ae4466be56b18dfd3bc4246cba",
+      "git_blob": "bdf887c61bd2fe9a275fc98b6f59c93008fa5f6d",
+      "bytes": 17706
+    },
+    {
+      "ref": "f5e72173de5c5e4ba5d9f81d1de8e20ad2fe9142",
+      "path": "production/audiovisual/thakurda/specs/v2-f01s008/round-results-20261217.json",
+      "sha256": "ea070f7c83a9e242e1cb7b2e5ee88e5c10e63c3b57e833b9bd185c2072b524de",
+      "git_blob": "27ac71528661347bce13be7c247dc19005cfd200",
+      "bytes": 27462
+    },
+    {
+      "ref": "f5e72173de5c5e4ba5d9f81d1de8e20ad2fe9142",
+      "path": "production/audiovisual/thakurda/specs/v2-f01s008/round4-results-20261217.json",
+      "sha256": "48fbd258f6475e35140b9d23c5049ed8a3053b1146bf6a051703ca55277acfcd",
+      "git_blob": "c62aecd8da05ba4d85597f8a1616ca51e949b2f9",
+      "bytes": 3822
+    }
+  ],
+  "source_anchors": [
+    "74d0f9fb-534f-4712-aed3-e2c91997af58",
+    "f276b75f-ace1-4e02-99a6-119b7bf688b7"
+  ],
+  "problem": "Five generative rounds have not resolved shot4 identity/age/hair. The two deterministic full-body composites failed matting, contact and seated pose. Neither route is adopted or repeated by this proposal.",
+  "candidate_edit": {
+    "intent": "Use the existing3.674second slot for a single-neighbour reaction cut-in. Separate visible subjects rather than re-solving two full bodies, a bed and room in one frame. Preserve seated Kailas and all other people through existing surrounding scene coverage.",
+    "not_a_new_family_claim": "The earlier recovery note suggested shot/reverse-shot generically; this deliverable concretely defines a guarded edit, visible conditioning cast, time slot, six-shot coverage and the actual inspection inputs.",
+    "target_input": "production/audiovisual/thakurda/film/film-01/shots/f01s008.input.json",
+    "input_json_patch_candidate": [
+      {
+        "op": "test",
+        "path": "/shots/3/subject",
+        "value": "the grey-haired neighbour with the curled black moustache and beige chadar, grinning warmly, mouth open mid-greeting, over his shoulder Kailas babu, who smiles down kindly from his chouki, in plain bright daylight"
+      },
+      {
+        "op": "test",
+        "path": "/shots/3/beats",
+        "value": [
+          5,
+          5
+        ]
+      },
+      {
+        "op": "test",
+        "path": "/shots/3/framing",
+        "value": "medium shot"
+      },
+      {
+        "op": "test",
+        "path": "/shots/3/bible_refs",
+        "value": [
+          "kailas",
+          "neighbours"
+        ]
+      },
+      {
+        "op": "replace",
+        "path": "/shots/3/subject",
+        "value": "the rightmost neighbour of the frozen group sheet, a man of about45 with short ash-grey hair, a curled black moustache and a beige chadar with maroon border, in head-and-shoulders reaction close-up, grinning warmly as he attends to Kailas babu seated off screen on the established chouki side, in plain bright daylight"
+      },
+      {
+        "op": "replace",
+        "path": "/shots/3/framing",
+        "value": "close-up"
+      },
+      {
+        "op": "replace",
+        "path": "/shots/3/bible_refs",
+        "value": [
+          "neighbours"
+        ]
+      }
+    ],
+    "target_rows": "production/audiovisual/thakurda/specs/v2-f01s008/rows.json",
+    "rows_json_patch_candidate": [
+      {
+        "op": "test",
+        "path": "/shots/3/key",
+        "value": "f01s008-4"
+      },
+      {
+        "op": "test",
+        "path": "/shots/3/subject",
+        "value": "the grey-haired neighbour with the curled black moustache and beige chadar, grinning warmly, mouth open mid-greeting, over his shoulder Kailas babu, who smiles down kindly from his chouki, in plain bright daylight"
+      },
+      {
+        "op": "test",
+        "path": "/shots/3/cast",
+        "value": [
+          "kailas-everyday",
+          "neighbours-default"
+        ]
+      },
+      {
+        "op": "replace",
+        "path": "/shots/3/subject",
+        "value": "the rightmost neighbour of the frozen group sheet, a man of about45 with short ash-grey hair, a curled black moustache and a beige chadar with maroon border, in head-and-shoulders reaction close-up, grinning warmly as he attends to Kailas babu seated off screen on the established chouki side, in plain bright daylight"
+      },
+      {
+        "op": "replace",
+        "path": "/shots/3/framing",
+        "value": "close-up"
+      },
+      {
+        "op": "replace",
+        "path": "/shots/3/cast",
+        "value": [
+          "neighbours-default"
+        ]
+      }
+    ],
+    "generated_plan": "Do not hand-edit the approved generated f01s008.json. If the source-bound paper edit is independently approved, the owner of the existing planner regenerates it through the existing route and rebinds approval to the new exact input/plan hashes.",
+    "timing": "Retain15.489–19.163seconds, beats5–5 and the unchanged original narration clause15.489–18.989. The outgoing cut19.163 is within recorded pause18.989–19.338. No extra cut, audio edit, time stretch, silence removal or new dialogue. These are metadata boundaries, not a heard pass.",
+    "visible_conditioning": "Kailas is deliberately off screen only in shot4. Use the intended RIGHTMOST individual identity, not the full three-person sheet as ambiguous generation conditioning. The proposed exact derivative is identity-only, not an approved grin/gaze/pose; do not synthesize or use it until that qualification is recorded.",
+    "blocking": "Upper chest/head framing keeps hairstyle, moustache and chadar identity cues visible; maintain the established chouki-side eyeline and screen direction across3→4→5. Do not rotate a flat face, paste a mouth, invent hidden limbs, transplant standing Kailas into seated staging or crop away a source-required action.",
+    "lighting": "Plain bright daylight and the frozen room line/colour grammar throughout; no night window, candle light, white void, vector-style replacement, halo or source-background wedge. Framing must be motivated by source coverage, not an excuse to hide an unresolved required participant."
+  },
+  "coverage_comparison": [
+    {
+      "shot": 1,
+      "start_s": 0.0,
+      "end_s": 4.45,
+      "duration_s_exact": "4.45",
+      "source_coverage": "Seated Kailas: ancestral pride spoken by a personally gentle man.",
+      "change": "UNCHANGED; actual media still unqualified"
+    },
+    {
+      "shot": 3,
+      "start_s": 10.248,
+      "end_s": 15.489,
+      "duration_s_exact": "5.241",
+      "source_coverage": "Young black-haired man AND elder grey-white-moustached man humour him.",
+      "change": "UNCHANGED; actual media still unqualified"
+    },
+    {
+      "shot": 4,
+      "start_s": 15.489,
+      "end_s": 19.163,
+      "duration_s_exact": "3.674",
+      "source_coverage": "Distinct middle-aged grey-haired black-moustached neighbour calls him Thakurddamashai as part of the habitual gathering; narrator stays narrator.",
+      "change": "Proposed close-up and visible cast reduction only"
+    },
+    {
+      "shot": 5,
+      "start_s": 19.163,
+      "end_s": 23.629,
+      "duration_s_exact": "4.466",
+      "source_coverage": "The full gathering remains with seated Kailas; five backs do not prove facial identities by themselves.",
+      "change": "UNCHANGED; actual media still unqualified"
+    },
+    {
+      "shot": 7,
+      "start_s": 29.184,
+      "end_s": 34.524,
+      "duration_s_exact": "5.340",
+      "source_coverage": "Elder neighbour brings tobacco; never reassign the donor to shot4 man.",
+      "change": "UNCHANGED; actual media still unqualified"
+    },
+    {
+      "shot": 9,
+      "start_s": 35.697,
+      "end_s": 40.244,
+      "duration_s_exact": "4.547",
+      "source_coverage": "Same elder donor voices the tobacco invitation; retain exact original narration.",
+      "change": "UNCHANGED; actual media still unqualified"
+    }
+  ],
+  "frozen_reference_bindings": [
+    {
+      "ref": "anchor-kailas-everyday",
+      "sha256": "0b7f0e29b716ea34855473ec46955267c9512de8a7aab232cc6bcecb63bf5fbe",
+      "carried_defects": [
+        {
+          "detail": "thin overhead wires across the lane at upper left (root's spot check)",
+          "kind": "object",
+          "severity": "low"
+        }
+      ]
+    },
+    {
+      "ref": "anchor-neighbours-default",
+      "sha256": "97fe41471f64bb60e68c4999e46598edccf78b5af5f7d7499c1f8028e5af4ba2",
+      "carried_defects": [
+        {
+          "detail": "The left man wears no chadar, only a brown waist sash; the prompt asks for chadars on all three",
+          "kind": "off-canon",
+          "severity": "medium"
+        },
+        {
+          "detail": "The collared shirts with breast patch pockets and rolled sleeves read as later 20th-century wear",
+          "kind": "off-canon",
+          "severity": "low"
+        },
+        {
+          "detail": "Western wax candles stand in for the canon's clay oil or kerosene lamps; the street reads more European than a North Calcutta para",
+          "kind": "off-canon",
+          "severity": "low"
+        }
+      ]
+    },
+    {
+      "ref": "plate-kailas-room-day",
+      "sha256": "a48d434b007cfae234d8704fed36f2a2a163f6b10c89de830ff7c079d763f59d",
+      "carried_defects": [
+        {
+          "detail": "The hookah is topped with a lit candle instead of a chillum, so it reads as a candlestick with a hose.",
+          "kind": "object",
+          "severity": "medium"
+        },
+        {
+          "detail": "A thin wire runs across the upper wall near the ceiling; wall shelf with hanger rather than a proper alna rack.",
+          "kind": "object",
+          "severity": "low"
+        }
+      ]
+    }
+  ],
+  "identity_derivative": {
+    "schema": "eav.identity-isolation-proof/1",
+    "source_sha256": "97fe41471f64bb60e68c4999e46598edccf78b5af5f7d7499c1f8028e5af4ba2",
+    "box_xyxy": [
+      865,
+      295,
+      1130,
+      615
+    ],
+    "output_sha256": "014e6dd906502fb53e987f9275f528defcd0b84c8febd9e42275914e4956aeb7",
+    "decoded_rgb_sha256": "aff4898d905a26970fb660d80738fccf14f3ed715b29df2d35accab3123c12da",
+    "size": [
+      265,
+      320
+    ],
+    "source_unchanged": true,
+    "pixel_exact_crop": true,
+    "person": "rightmost neighbour, ash-grey hair and black moustache",
+    "provider_calls": 0,
+    "scene_verdict": "HOLD",
+    "scope": "Identity reference only; not a composited shot, motion, acting or accepted scene."
+  },
+  "lowest_cost_proof": {
+    "current_operation": "This text/JSON paper proposal only:0provider calls,0GPU,0renders,0newimages. No existing failed layout is reused as positive evidence.",
+    "free_next_gate": "One independent native-size continuity examination of the six existing still candidates listed below, plus the frozen room/group/Kailas and isolated identity crop if available by exact hash. Record whether current seated/gathering coverage and one consistent eyeline genuinely support the paper edit before asking for any visual generation.",
+    "existing_candidate_inspection_inputs": [
+      {
+        "shot": 1,
+        "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+        "candidate": "c1",
+        "sha256": "ba407fad49f337b8c32282bac7d3b25b6623bd3f92ce5f9096306d3857886e40",
+        "high": 0,
+        "medium": 2,
+        "low": 2,
+        "use": "Inspection input only; not a pick or accepted still"
+      },
+      {
+        "shot": 1,
+        "job": "edit-thakurda-v2-f01s008-round2a-20261216",
+        "candidate": "c2",
+        "sha256": "a74ed6cfe2f7cce0d1a83279ab546944dfe4cce43b3a249fdf1c637a17f0b524",
+        "high": 0,
+        "medium": 2,
+        "low": 2,
+        "use": "Inspection input only; not a pick or accepted still"
+      },
+      {
+        "shot": 3,
+        "job": "edit-thakurda-v2-f01s008-round3d-20261217",
+        "candidate": "c1",
+        "sha256": "0e202be74821b58f09c0c22553ca9fa0c8a48e08644d2313b45e0ab0695433b6",
+        "high": 0,
+        "medium": 3,
+        "low": 2,
+        "use": "Inspection input only; not a pick or accepted still"
+      },
+      {
+        "shot": 5,
+        "job": "edit-thakurda-v2-f01s008-round4b-20261217",
+        "candidate": "c1",
+        "sha256": "669dbc9d28dea10456f3b871ef0eac5d0f339a7859369a0dd358ca5fe5b23dc4",
+        "high": 0,
+        "medium": 4,
+        "low": 2,
+        "use": "Inspection input only; not a pick or accepted still"
+      },
+      {
+        "shot": 7,
+        "job": "edit-thakurda-v2-f01s008-round4a-20261217",
+        "candidate": "c1",
+        "sha256": "85995263faed3c62a3547bed859c7c7da5de9266bd32f5ec5ac4da50339068b9",
+        "high": 0,
+        "medium": 2,
+        "low": 3,
+        "use": "Inspection input only; not a pick or accepted still"
+      },
+      {
+        "shot": 9,
+        "job": "edit-thakurda-v2-f01s008-round3b-20261217",
+        "candidate": "c1",
+        "sha256": "81b12c89cbe053855fe6e0119e24f990ef1b0b7b2167ccb28444347eb2ec4744",
+        "high": 0,
+        "medium": 2,
+        "low": 2,
+        "use": "Inspection input only; not a pick or accepted still"
+      }
+    ],
+    "candidate_selection_limit": "Ranked only by existing recorded High/Medium/Low counts; ties for shot1 kept. No actual picture seen in this task. All listed candidates still have Medium/Low defects; no pick or clean calibration implied.",
+    "after_free_gate": "Only after reciprocal paper approval and source/reference qualification, prepare ONE bounded single-person shot4 proof spec in the existing workflow. Do not dispatch it: the exhausted one-off retry and any required new spending authority/forecast/reservation are separate. No invented CU/time/yield estimate from these records.",
+    "stop_rules": [
+      "Reject paper edit if seated Kailas or any of the three neighbour identities loses necessary source coverage.",
+      "Hold if the existing images cannot establish matching gaze, room orientation, costume and daylight. Do not repair that absence by more words, another rejected composite or falsely approved crop.",
+      "A clean still would prove picture attributes only; complete native motion, exact narration/captions, sound, temporal continuity and scene/full-film independent acceptance remain required."
+    ]
+  },
+  "acceptance_test_for_paper_review": [
+    "Exact two source anchors and full narration retained, no additional quotation or changed donor.",
+    "Only shot4 subject/framing/visible-cast fields change; other9shot rows, timing/cues/camera/sound/breath grant unchanged.",
+    "Shot4 specific middle-aged grey-haired black-moustached neighbour remains distinct from young man and elder donor.",
+    "Seated Kailas and the gathering remain required in the unchanged surrounding shots; source fidelity and existing thresholds retained.",
+    "Proposal explicitly rejects old full-body CPU composites and preserves all18frozen references."
+  ],
+  "executed_validation": {
+    "all10source_rows_equal_current_generated_plan_before_proposal": true,
+    "approved_input_sha_matches_fetched_input": true,
+    "guarded_patch_applies_to_own_inmemory_copy": true,
+    "only_shot4_subject_framing_visible_cast_changed": true,
+    "all_timing_sound_camera_and_other9rows_preserved": true,
+    "source_and_reference_pins_fresh_remote": true,
+    "actual_media_review": false
+  },
+  "SG_parallel_reconciliation": {
+    "current_committed_record": "production/audiovisual/the-selfish-giant/prove/unit-boundary-candidate-20261218.json",
+    "sha256": "cbb7c6fb0e03595bfc8010d6fcdcaa4fd22882b13c471a73f6f14301694af80c",
+    "take_sha256": "9eeb4785ee7e95aa25c5048d5ff1a06de0881a6dd48179bdbea49fdc85458220",
+    "sample_rate_hz": 44100,
+    "samples": [
+      1396426,
+      1859582,
+      2565233
+    ],
+    "continuous_duration_exact": "1168807/44100",
+    "continuous_duration_s": 26.503560090702948,
+    "unit004_span_exact": "115789/11025",
+    "limits": "The old24.790sample arithmetic omitted later words under new word evidence. The26.50356continuous candidate includes complete004005 per162-token agreement, but only Parakeet80ms starts/no ends; Whisper text only. Him57.791start versus energy57.46end remains unresolved. No human listening, natural duration or visual fit claimed; active proof cuts remainNULL and full lift/blossom/birds/embrace/kiss scopeHOLD.",
+    "task_action": "No re-extraction, ASR, audio playback or draft amendment in this task."
+  },
+  "open_dependency": "Principal reciprocal review of this exact paper patch, followed by actual qualified continuity/pose evidence. The unchanged canonical metadata are already accessible; do not ask the owner to supply those files again.",
+  "shared_writes": 0,
+  "paid_or_provider_calls": 0,
+  "media_processed": 0,
+  "asset_changes": 0,
+  "commit_or_push": false
+}

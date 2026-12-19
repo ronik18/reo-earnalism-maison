@@ -1,0 +1,392 @@
+{
+  "schema": "eav.prove-contract/1",
+  "version": 1,
+  "title": "The Selfish Giant — f01s010-4 bounded private shot proof (DRAFT)",
+  "production_prompt": "Prove complete source units004 and005, the gentle lift and placement then blossom, birds and song, embrace and kiss, as sequential stages with continuous uncut narration. Qualify one native picture clip per unit where feasible or several at source clause boundaries if needed; clip count and forecast await word alignment and reciprocal review. This is a bounded shot proof, never scene or film acceptance.",
+  "audience": {
+    "language": "en",
+    "description": "Private production and reciprocal review; no public posting or full-film clearance."
+  },
+  "promise": "Demonstrate the hardest missing source action without a cast substitution or a camera-only illusion of movement.",
+  "journey": [
+    "One crying boy remains in the snowy corner as the Giant approaches gently.",
+    "Stage A: complete unit004, the Giant’s gentle approach, supported lift and placement into the tree.",
+    "Stage B: complete unit005, blossom, birds and song, then the little boy’s embrace and kiss; no internal action timestamps invented."
+  ],
+  "requirements": [
+    {
+      "id": "R-scope",
+      "area": "fact",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "This bounded two-unit staged shot proof never certifies the whole81second scene or full film; native clip count is not yet qualified.",
+      "threshold": "No scene/film/release/pick/freeze acceptance inferred from proof results.",
+      "procedure": "Bind the reviewed candidate hash, source beat and proof scope in every verdict; the complete parent contract and source remain mandatory."
+    },
+    {
+      "id": "R-source",
+      "area": "fact",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Use the pinned edition and source paragraph18 with no invented action or changed meaning.",
+      "threshold": "Exact source/plan/parent pins and complete source-bound excerpt; zero unintended omission within the selected excerpt.",
+      "procedure": "Verify all PIN notes and the literal source excerpt below. Compare each depicted action with source paragraph18; full-title narration remains governed by the parent contract."
+    },
+    {
+      "id": "R-reference-ready",
+      "area": "reference",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Only qualified, explicitly reviewed boy, prime Giant and garden/tree references may condition production.",
+      "threshold": "Exact accepted reference hashes bound before freeze or dispatch; conditional/rejected proof images do not qualify.",
+      "procedure": "Principal reciprocal review of identity, age/hair, costume, face/hands, scale, location and rights. This draft has NO qualified reference set yet; readiness is HOLD."
+    },
+    {
+      "id": "R-motion",
+      "area": "animation",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "The lift is native coherent motion, not a pan or zoom over a still.",
+      "threshold": "Complete unit004 in stage A, then complete unit005 in stage B; one or several qualified native picture clips per unit, with uncut complete narration and every internal clause join reviewed. Native clip/take count remains unset before alignment and route review; zero generation retries; no high anatomy, contact, identity or temporal defect.",
+      "procedure": "First word-align the unchanged source take and independently review complete source coverage and safe boundaries. Qualify exact native routes, frame geometry, clip/take count and aggregate forecast before freeze or dispatch; no counts are approved here. Independently inspect whole A before B is proposed. If a qualified route cannot cover a unit in one native clip, several clips may cover its source clauses, with narration uncut, every clip passing and every internal join reviewed like the unit boundary. Proof PASS requires complete A, complete B and their actual joined audiovisual proof PASS; A alone is diagnostic. After two same-method failures change method, never a third parameter-only attempt; zero retries still grants no extra attempt."
+    },
+    {
+      "id": "R-timing",
+      "area": "visual",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "The source action and intended speech fit naturally without story compression.",
+      "threshold": "Complete-source natural duration and word-safe sample boundaries must be re-derived and reviewed before freeze or dispatch. Historical silence-derived8.825/15.965/24.790second spans are not verified word boundaries, natural durations or a duration cap. No speed-up, stretching, padding, clipped words, dropped action or source-unit truncation.",
+      "procedure": "Treat timing-disposition345e0a46 and its sample spans as immutable historical silence-segmentation candidates, not safe cuts. The advisory Gemini review and root energy addendum identify two later boundary conflicts; model locators and energy intervals do not name words or authorise replacement cutpoints. Require word-level alignment of the exact unchanged take, source-text comparison and independent complete listening/boundary review; then re-derive both complete-unit durations, every clause join and total duration before qualifying frame geometry or forecasts. The full take contains all words; no script omission is asserted. If natural action or reviewed aggregate fit fails, HOLD for reciprocal revision; never force narration to old or new clip geometry."
+    },
+    {
+      "id": "R-speech",
+      "area": "narration",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Reuse only qualifying narration of the exact pinned source excerpt; no new hosted generation.",
+      "threshold": "WER<=3% with no meaning-changing discrepancy or unintended omission, complete independent listening, and new hosted credits0.",
+      "procedure": "The literal excerpt remains the complete two source sentences, units004 and005, verified in the pinned script/source. Reuse the unchanged pinned full take; no word may be cut to match a visual clip. Historical silence spans are not safe narration boundaries. Word-align and independently review both complete units and all internal/unit joins before freeze. The existing advisory audio review is not a person’s listening, whole-narration acceptance or a delivery-quality pass."
+    },
+    {
+      "id": "R-audio",
+      "area": "sound",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "The actual audiovisual proof candidate has genuine source-faithful audio meeting the house checks; silence is not AV acceptance.",
+      "threshold": "Integrated -16 LUFS +/-1; true peak <= -1.5 dBTP; narration-only short-term >= -18 LUFS; voice >=15 dB over all non-voice sound per scene; cue voice-over-music target 17 dB, permitted range 16-18 dB during speech. No clipped words or unlicensed sound.",
+      "procedure": "Run the house audio-check on the exact proof master, then listen completely. A silent native-motion diagnostic may be reviewed for picture attributes only and cannot pass this AV requirement. Run eav audio-check and eav qc on the exact proof master plus final-level voice and bed stems. Retain per-scene cue records and residual-margin measurements; use 3s short-term windows at least half speech for the additional narration floor. Apply house film R10 and the cue/margin gates, not the science-contract -14 LUFS target. Complete listening remains mandatory."
+    },
+    {
+      "id": "R-delivery",
+      "area": "platform",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Preserve and inspect native outputs and the actual delivery-size candidate.",
+      "threshold": "Native model resolution stated honestly; final candidate1920x1080 or larger,24fps,H264yuv420p/AAC48kHz,faststart; no quality claim merely by scaling.",
+      "procedure": "Keep original clip hashes and decoded-frame metadata. Inspect both native and actual final-size media, captions within200ms if speech/captions are included; no passing verdict from metadata alone."
+    },
+    {
+      "id": "R-preservation",
+      "area": "integrity",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Preserve original and frozen media exactly.",
+      "threshold": "No original or accepted-reference byte changes; any allowed masked edit has exact outside-mask/box pixels and a current import report.",
+      "procedure": "Run the existing import/checkline/freeze guards and inspect the real mask/visible boundaries. The earlier conditional background proof is not a clean reference or positive calibration asset."
+    },
+    {
+      "id": "R-budget",
+      "area": "cost",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "No operation exceeds the reviewed proposal or duplicates an existing job.",
+      "threshold": "One3candidate G4/bf16 still batch; native clip/take count and route forecasts remain unqualified pending alignment and reciprocal review; zero generation retries. Proposed14CU/1.8activecompute hours aggregate, hosted/Modal0, unchanged. No allocation or dispatch authority.",
+      "procedure": "Principal requires word-aligned complete-source duration, qualified references/still, exact native route/frame geometry, reviewed clip/take counts and aggregate forecast before freeze, reservation or dispatch through existing ledgers and current funding/active-job checks. Original121-frame-per-clip arithmetic and historical silence durations do not qualify a route. Stage B proposed reservation remains0 until whole A passes independent review, B has its own aligned/reviewed route forecast and remaining aggregate14CU/1.8h fit. Multiple native clips are a permitted method choice, not extra take/spend authority. Zero generation retries remains; after two same-method failures change method, no third parameter-only attempt. Six Colab allocation attempts remain separate. RunPod requires current quote/funding inside unchanged financial bounds. Gemini QA only through the shared eav gemini-review budget; no call is made by this paper update."
+    },
+    {
+      "id": "R-rights",
+      "area": "rights",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Proof inputs retain provenance, model/voice licences and source fidelity.",
+      "threshold": "No unresolved material rights issue for the proposed operation; public release remains HOLD.",
+      "procedure": "Check exact input/model/voice/source records before use. The excerpt/text comparison is not regional AV release clearance. Any final full-film release requires the exact-master release-gate and owner decision."
+    },
+    {
+      "id": "R-independent",
+      "area": "integrity",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "A second reviewer judges the actual proof against the frozen StoriesThatStay bar.",
+      "threshold": "No open high defect, score>=90 and every dimension>=80% of its possible score; all mandatory gates retained.",
+      "procedure": "Principal independently watches/hears every native clip, complete A, complete B and their joined final AV proof, including every internal clause join and the unit boundary. Both complete stages plus join must pass; A alone is diagnostic, never proof/scene/film acceptance. Unaligned boundaries, unqualified references/geometry/forecast, unavailable media or unscorable audio remains VALIDATION PENDING/HOLD. Advisory model/energy results cannot replace person listening, word alignment or AV review."
+    },
+    {
+      "id": "R-ST-H1",
+      "area": "rights",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Edition, translation and adaptation rights are cleared for each jurisdiction.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "For this exact bounded source excerpt and shot only: Run eav release-gate on the exact registered master with current hash-bound rights/script-clearance.json, rights/assets.json and rights/disclosure.json and applicable territory records. Require PASS; Reader/audiobook permission or editorial approval is not audiovisual release clearance. Full-title obligations are retained in the parent contract; no whole-film acceptance follows."
+    },
+    {
+      "id": "R-ST-H2",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Alignment with the source text is exact where the title requires it.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "For this exact bounded source excerpt and shot only: verify the source/plan/parent pins, then compare all proof narration and depicted actions with the literal pinned excerpt and paragraph18 context. Resolve every meaning-changing deviation. Complete32paragraph/full-film comparison remains mandatory under the parent contract; this proof cannot pass it or imply whole-film acceptance."
+    },
+    {
+      "id": "R-ST-H3",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "No invented quotation or plot change unless it is labelled and authorised.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "For this exact bounded source excerpt and shot only: Apply R-source: run recovery/validate_contract_inputs.py to bind all source fragments and scene beats, then compare every narrated quotation and depicted plot event in the exact final master with the pinned source. An invented quotation or changed event remains HOLD unless explicitly labelled and authorised; retain the narration comparison and independent whole-film source review. Full-title obligations are retained in the parent contract; no whole-film acceptance follows."
+    },
+    {
+      "id": "R-ST-H4",
+      "area": "story",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "No wrong relationship, location, prop or person; no overacting.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "For this exact bounded source excerpt and shot only: Independent source, audiovisual and rights review bound to the exact final master and frozen contract. Full-title obligations are retained in the parent contract; no whole-film acceptance follows."
+    },
+    {
+      "id": "R-ST-H5",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "No unintended narration omission; narration and character dialogue are told apart.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "For this exact bounded source excerpt and shot only: Apply R-speech-error: run eav audio-check and retain the normalized source/master speech comparison and word edit-distance report. Independently listen through the complete exact master, checking every discrepancy, unintended omission and distinction between narration and character dialogue; WER <=3% alone cannot pass an omission or replace listening. Full-title obligations are retained in the parent contract; no whole-film acceptance follows."
+    },
+    {
+      "id": "R-ST-H6",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Bengali and English pronunciation and pacing are tested separately, with the current voice bank; approved audio and protected soundtracks are not replaced.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "For this exact bounded source excerpt and shot only: This pinned source is English only (source.language=en), so Bengali pronunciation is NOT APPLICABLE to this title, without changing the profile text. Test English pronunciation, pacing and narration/dialogue distinctions against the current approved voice bank, exact source and full listen-through; zero unintended omission or wrong name. R-speech-error is an additional measurement. Full-title obligations are retained in the parent contract; no whole-film acceptance follows."
+    }
+  ],
+  "rejection_criteria": [
+    {
+      "id": "X-C1",
+      "text": "Source ledger and rights: Every fact, edition or translation, permission, territory and platform rule is in a ledger; evidence, reconstruction, myth or tradition, illustration and counterfactual are told apart; no metric, citation or approval is invented."
+    },
+    {
+      "id": "X-C2",
+      "text": "Canon and fidelity: Geography, physics, culture, chronology, characters and objects match their source; where the source text or audio is fixed it is exact; pronunciation, captions and audio timing are checked."
+    },
+    {
+      "id": "X-C3",
+      "text": "Visual craft: Full-frame, phone-size and edge crops are inspected; light and materials are coherent; identities and scale stay continuous; movement is native, not a pan over a still; no visible patch, halo, seam, ghost, warped hand or geography, jitter, flicker or abrupt cut in the decoded motion."
+    },
+    {
+      "id": "X-C4",
+      "text": "Repair and freeze: A heal is used only on a small isolated defect on a flat, evenly lit, low-texture ground; a lossless plate edit leaves every pixel outside its permitted mask exactly equal; frozen approved pixels and assets are untouched; every rejected candidate has a defect-ledger row; masks and diagnostic files are never delivery candidates; a lossy export gets its own motion check and no pixel-identity claim."
+    },
+    {
+      "id": "X-C5",
+      "text": "Audio and captions: The approved soundtrack is kept; narration is intelligible, expressive and correctly pronounced; the mix is meaningful; captions are source-bound and in sync; the complete playback of both output compositions is heard, and an automatic speech transcript alone never accepts audio."
+    },
+    {
+      "id": "X-C6",
+      "text": "Financial, security and operational safety: Credentials stay in their custody and out of commits; private analytics stay out of the repository; calls are idempotent; every cap holds under parallel reservations and retries; provider waits are bounded; a paid call has its approval first."
+    },
+    {
+      "id": "X-C7",
+      "text": "Release: The exact candidate was reviewed end to end by a person, not by snippets, scores, CI or model agreement; the platform check and the rights check passed; the destination and time are authorised and the returned platform identity is verified; a held or unverified artifact is never published. The release decision is the owner's."
+    },
+    {
+      "id": "X-ST-H1",
+      "text": "Stories That Stay: Edition, translation and adaptation rights are cleared for each jurisdiction."
+    },
+    {
+      "id": "X-ST-H2",
+      "text": "Stories That Stay: Alignment with the source text is exact where the title requires it."
+    },
+    {
+      "id": "X-ST-H3",
+      "text": "Stories That Stay: No invented quotation or plot change unless it is labelled and authorised."
+    },
+    {
+      "id": "X-ST-H4",
+      "text": "Stories That Stay: No wrong relationship, location, prop or person; no overacting."
+    },
+    {
+      "id": "X-ST-H5",
+      "text": "Stories That Stay: No unintended narration omission; narration and character dialogue are told apart."
+    },
+    {
+      "id": "X-ST-H6",
+      "text": "Stories That Stay: Bengali and English pronunciation and pacing are tested separately, with the current voice bank; approved audio and protected soundtracks are not replaced."
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "f01s010-4",
+      "must_show": [
+        "One boy of the agreed identity and one prime-state Giant, at the source scale; anatomically natural supported lift and placement onto the tree.",
+        "Real continuous body/hand action; the complete source-unit005 blossom transition, birds and song, the boy’s two-arm embrace round the Giant’s neck and kiss; no dropped action or fleeing-children substitute."
+      ],
+      "must_not_show": [
+        "A group of children used as the lone-boy substitute, aged/white-haired Giant during this beat, a falling boy, extra/fused fingers or limbs, costume/identity drift, moving-through-solid-object contact, texture boil or temporal flicker."
+      ]
+    }
+  ],
+  "scorecard": {
+    "threshold": 90,
+    "dimension_floor_pct": 80,
+    "dimensions": [
+      {
+        "id": "source_accuracy",
+        "name": "Domain and source accuracy",
+        "weight": 25
+      },
+      {
+        "id": "visual_fidelity",
+        "name": "Visual fidelity and craft",
+        "weight": 20
+      },
+      {
+        "id": "motion_continuity",
+        "name": "Actual motion, camera and continuity",
+        "weight": 20
+      },
+      {
+        "id": "story_learning",
+        "name": "Storytelling, learning and emotion",
+        "weight": 15
+      },
+      {
+        "id": "voice_music_captions",
+        "name": "Voice, music and caption quality",
+        "weight": 10
+      },
+      {
+        "id": "platform_composition",
+        "name": "Platform composition and readability",
+        "weight": 10
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "fact",
+      "name": "Factual and source verification",
+      "owner_only": false
+    },
+    {
+      "id": "rights",
+      "name": "Copyright and commercial-use compliance",
+      "owner_only": false
+    },
+    {
+      "id": "pixels",
+      "name": "Pixel preservation and freeze guarantees",
+      "owner_only": false
+    },
+    {
+      "id": "defects",
+      "name": "No open critical audiovisual defect",
+      "owner_only": false
+    },
+    {
+      "id": "inspected",
+      "name": "Complete rendered master inspected",
+      "owner_only": false
+    },
+    {
+      "id": "regression",
+      "name": "Required regression and GPU tests passed",
+      "owner_only": false
+    },
+    {
+      "id": "human",
+      "name": "Human viewer acceptance",
+      "owner_only": true
+    },
+    {
+      "id": "c1",
+      "name": "C1 Source ledger and rights",
+      "owner_only": false
+    },
+    {
+      "id": "c2",
+      "name": "C2 Canon and fidelity",
+      "owner_only": false
+    },
+    {
+      "id": "c3",
+      "name": "C3 Visual craft",
+      "owner_only": false
+    },
+    {
+      "id": "c4",
+      "name": "C4 Repair and freeze",
+      "owner_only": false
+    },
+    {
+      "id": "c5",
+      "name": "C5 Audio and captions",
+      "owner_only": false
+    },
+    {
+      "id": "c6",
+      "name": "C6 Financial, security and operational safety",
+      "owner_only": false
+    },
+    {
+      "id": "c7",
+      "name": "C7 Release",
+      "owner_only": true
+    }
+  ],
+  "budget": {
+    "iterations_max": 1,
+    "colab_cu_max": 14,
+    "modal_usd_max": 0,
+    "hosted_credits_max": 0,
+    "wall_hours_max": 1.8
+  },
+  "frozen": null,
+  "section": "stories-that-stay",
+  "section_profiles": {
+    "version": 1,
+    "sha256": "b4f26322adb844f4e772a1f32d47cf25e986f9cab6374aeb43ab01a0c597de5b"
+  },
+  "notes": [
+    "DRAFT ONLY; boundary correction after principal comment7840086990 and advisory review at2e573b9eed03. Prior staged plan4f08a615 was structurally accepted, but its silence-based timing candidates are stale. This filename remains outside automatic contract-vN discovery; parent/source/audio and historical timing record stay unchanged.",
+    "READINESS HOLD: complete literal two-sentence excerpt is source/script-bound, but semantic word/sample boundaries and natural durations are unresolved. New word alignment, independent listening/action fit, references, clip counts, geometry, exact-route forecasts and rights remain HOLD. No freeze/reservation/dispatch.",
+    "SOURCE EXCERPT: And the Giant stole up behind him and took him gently in his hand, and put him up into the tree. And the tree broke at once into blossom, and the birds came and sang on it, and the little boy stretched out his two arms and flung them round the Giant’s neck, and kissed him.",
+    "SOURCE PARAGRAPH:18; anchor cb9f7685-e3b0-4d53-a4b5-6edd144d3ab6. The parent retains the entire story and this full scene; the proof is not permission to omit other beats.",
+    "PIN source.json SHA256 1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf",
+    "PIN source.content_sha256 SHA256 8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
+    "PIN plan.json SHA256 bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
+    "PIN parent.prove.contract-v1.json SHA256 cb90c653c1fa2a9baec2ca3a9807d58272f2757c053a23bcb6fdd55974032838",
+    "PIN recovery.resource-estimate-20261217.json SHA256 10b2950fdff06b49e7d88342cb8d8a654daee84cdd3f8c1c7f10be5c27ee2cce",
+    "Conditional boy review input2e0eae51dc00bcb310780527295f09e2d6358da04f4d89a3c540fe3c6c2b5f0c is NOT an approved/frozen reference; background proof variants are rejected/conditional and must not be promoted.",
+    "The inherited scorecard,90threshold,80floor,section profile and every parent gate are unchanged. Missing/unscorable evidence is held, not waived.",
+    "Colab-first standing policy applies only after readiness and reservation checks. Runpod fallback has no quote/allocation here and requires exact current price/funding and a reservation inside unchanged15USDmanagedGPU/75USDaggregate; no purchase/cap increase; Gemini QA only through eav gemini-review and shared budget.",
+    "Private raw/native media stay outside public Git. A technical schema check, test pass, still/contact sheet, decode success or model score is not AV acceptance.",
+    "PIN prove/source-unit-timing-disposition-20261218.json SHA256 345e0a46314eeeb2a87304dea320f4ecc508f986eb2e24a99e324d69e8d7754f",
+    "PIN jobs/narration-elevenlabs-db5b38b5/take-manifest.json SHA256 21ae68028583892d9e2d3b8844b113b8b502798960d33778b8c572d8c37eb47e",
+    "PIN jobs/narration-elevenlabs-db5b38b5/scripts/f01s010.txt SHA256 c002470d49cc334bc61499d5084c85547c3b9dea35a27e58ba0fa06f7c8bc2aa",
+    "PIN source.excerpt_sha256 SHA256 5f6b3a1f3c68f47eca75513ec826318dd4745db79fb3b0378b7f0b7506daf889",
+    "PRINCIPAL DISPOSITION: https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7839572463 (18December2026,11:53:05Z): complete units004/005 retained; sequential native stages A then B, both plus join required. Paper plan only, no acceptance or dispatch.",
+    "LR-09 REOPENED FOR SEMANTIC TIMING: only the literal complete excerpt/source-script binding remains resolved on paper. The old8.825/15.965/24.790s sample arithmetic is historically correct for silence segmentation, not complete-unit word boundaries or a duration cap. Word-level alignment and re-derived complete-unit durations are mandatory before freeze; no model/energy cutpoint is adopted. The full take contains all script words.",
+    "Historical121-frame and13.917CU/6333s estimates do not qualify the revised route. Native clip/take count and forecasts stay unset until alignment/review; aggregate14CU/1.8h ceilings and zero generation retries remain unchanged; B proposed reservation0. Several native clips may cover source clauses if needed, with continuous uncut narration and every internal join reviewed; this authorises no extra job or spending.",
+    "CURRENT PRINCIPAL DISPOSITION: https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7840086990; re-derive word boundaries/durations before freeze; complete units retained, multiple qualified native clips allowed if needed, every clause join reviewed, narration uncut.",
+    "ADVISORY AUDIO EVIDENCE: review_id sg-source-units004-005-audio-20261218-v1; tool result_sha25622eed119c840964296de0a3fd1ff3f077c10e4f55cadf6f5d83cbdd15e6da810. Summary/result/root-addendum at canonical2e573b9eed03 report two boundary findings; no actual audio, AV, rights or release acceptance follows.",
+    "ADVISORY RESULT FILE SHA256 f92db43ecccf38a2cf9557bbcc8fc432de71db066f7986430a38e7d34ea5072e"
+  ]
+}

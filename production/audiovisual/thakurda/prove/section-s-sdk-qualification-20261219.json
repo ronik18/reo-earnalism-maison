@@ -1,0 +1,612 @@
+{
+  "schema": "eav.section-s-sdk-qualification/1",
+  "observed_at": "2026-12-19T03:16:57.647157+00:00",
+  "recorded_at": "2026-12-19T03:19:22.324889+00:00",
+  "title": "thakurda",
+  "scene": "f01s008",
+  "shot": 4,
+  "status": "HOLD_LIVE_QUALIFICATION_INCOMPLETE",
+  "owner": "Codex, WS-B2 title evidence; shared implementation and integration remain principal-owned",
+  "scope": "Offline exact-SDK semantics only. No live account, empty-account, existing runtime or production-readiness verdict.",
+  "canonical_source": {
+    "commit": "2df655edbe12efdde6eacb091469dad5d2e5ef2c",
+    "path": "skills/earnalism-audiovisual/software/scripts/colab_cli_job.py",
+    "git_blob": "7c582c065c3703dcb8e4e7371cf69b0c6b30ad38",
+    "sha256": "deea009baf3c1773773f7d2112ff9d9be53ff15e11a8c800212c9dcc6fce6c3a"
+  },
+  "sdk_identity": {
+    "version": "0.8.1",
+    "sha256": "6324f232ac51976e134c76b6b10d9a72e9de2ef0a96f7ee3923f27098fd15476"
+  },
+  "module_pins": [
+    {
+      "module": "colab_cli/client.py",
+      "sha256": "6324f232ac51976e134c76b6b10d9a72e9de2ef0a96f7ee3923f27098fd15476",
+      "bytes": 17430
+    },
+    {
+      "module": "colab_cli/consumption.py",
+      "sha256": "b6e936db0ddd6e4c31ef7b516c456be7549c34394a70a3d1356b679ec168a594",
+      "bytes": 2179
+    },
+    {
+      "module": "colab_cli/utils.py",
+      "sha256": "f3fcd94519410e1112b4053fb62dc5bcd3d52d9d2047bfe43bd44e068f46ab73",
+      "bytes": 4062
+    },
+    {
+      "module": "google-colab-cli package METADATA",
+      "sha256": "fae489175c600742dd62d0910faa41744774c91da4375d44f0856561c45135cd",
+      "bytes": 11661
+    },
+    {
+      "module": "requests/models.py",
+      "sha256": "d1bc0d990abf5d5ebee05f890911b4363fadf2d5264b686a963df47c529b6ace",
+      "bytes": 41783
+    },
+    {
+      "module": "pydantic/__init__.py",
+      "sha256": "e5248cb9bbe293b3536dbed7fea54326dcdf3c03370ae5f03d794c58496ec01b",
+      "bytes": 15951
+    },
+    {
+      "module": "pydantic/type_adapter.py",
+      "sha256": "1ee22b6275110ec5f44d2d4bf00fc02b1ca696a83d300f8e0ee682a7df6ffa47",
+      "bytes": 36569
+    },
+    {
+      "module": "pydantic_core/__init__.py",
+      "sha256": "ef3c0fd7194deb23ae07d7b5e523aa668ec4e9adb660f9d4c603bf787d066501",
+      "bytes": 5883
+    },
+    {
+      "module": "pydantic/main.py",
+      "sha256": "a18a2ea6fe02abd1035dd56b35006fd29b0c90227f71d77e45fa0e52aed5aee7",
+      "bytes": 91726
+    },
+    {
+      "module": "pydantic_core native extension",
+      "sha256": "753c15f0e6c37f1857423f6a82370843e07754a58dfc0f4ca4847b4605fe8019",
+      "bytes": 4500304
+    }
+  ],
+  "method": {
+    "actual_components": "Installed SDK Client methods, requests.Response and Pydantic parser; canonical observer and SDK-identity AST functions unchanged.",
+    "isolation": "Client constructor bypassed, fake GET transport only. Audit hooks deny network, subprocess and non-source home-file access; auth/state/history imports forbidden. No real tokens, endpoints or account configuration read.",
+    "cases_executed": 32,
+    "policy_acceptances": 0,
+    "matrix": [
+      {
+        "route": "tunnel",
+        "case": "empty_http200",
+        "issue_result_type": "NoneType",
+        "typed_schema_result": false,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "xssi_only",
+        "issue_result_type": "NoneType",
+        "typed_schema_result": false,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "whitespace",
+        "issue_exception": "JSONDecodeError",
+        "sdk_list_exception": "JSONDecodeError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "missing_assignments_emptyobject",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "explicit_assignments_empty",
+        "issue_result_type": "ListedAssignments",
+        "typed_schema_result": true,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": true,
+        "observer_assignment_count": 0,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": true,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "assignments_null",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "malformed_json",
+        "issue_exception": "JSONDecodeError",
+        "sdk_list_exception": "JSONDecodeError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "wrong_top_list",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "top_null",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "malformed_assignments_member",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": true,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "nonempty_assignments",
+        "issue_result_type": "ListedAssignments",
+        "typed_schema_result": true,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 1,
+        "assignment_object_types": [
+          "ListedAssignment"
+        ],
+        "observer_readable": true,
+        "observer_assignment_count": 1,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": true,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "explicit_runtimes_empty",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "runtimes_null",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "nonempty_runtimes",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "malformed_runtimes_member",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "tunnel",
+        "case": "nonlist_error_object",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "assignments",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "public",
+        "case": "empty_http200",
+        "issue_result_type": "NoneType",
+        "typed_schema_result": false,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "public",
+        "case": "xssi_only",
+        "issue_result_type": "NoneType",
+        "typed_schema_result": false,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "public",
+        "case": "whitespace",
+        "issue_exception": "JSONDecodeError",
+        "sdk_list_exception": "JSONDecodeError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "public",
+        "case": "missing_assignments_emptyobject",
+        "issue_result_type": "ListRuntimesResponse",
+        "typed_schema_result": true,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": true,
+        "observer_assignment_count": 0,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "UNQUALIFIED_FAIL_CLOSED_GAP"
+      },
+      {
+        "route": "public",
+        "case": "explicit_assignments_empty",
+        "issue_result_type": "ListRuntimesResponse",
+        "typed_schema_result": true,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": true,
+        "observer_assignment_count": 0,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "UNQUALIFIED_FAIL_CLOSED_GAP"
+      },
+      {
+        "route": "public",
+        "case": "assignments_null",
+        "issue_result_type": "ListRuntimesResponse",
+        "typed_schema_result": true,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": true,
+        "observer_assignment_count": 0,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "UNQUALIFIED_FAIL_CLOSED_GAP"
+      },
+      {
+        "route": "public",
+        "case": "malformed_json",
+        "issue_exception": "JSONDecodeError",
+        "sdk_list_exception": "JSONDecodeError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "public",
+        "case": "wrong_top_list",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "public",
+        "case": "top_null",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "public",
+        "case": "malformed_assignments_member",
+        "issue_result_type": "ListRuntimesResponse",
+        "typed_schema_result": true,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": true,
+        "observer_assignment_count": 0,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "UNQUALIFIED_FAIL_CLOSED_GAP"
+      },
+      {
+        "route": "public",
+        "case": "nonempty_assignments",
+        "issue_result_type": "ListRuntimesResponse",
+        "typed_schema_result": true,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": true,
+        "observer_assignment_count": 0,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "UNQUALIFIED_FAIL_CLOSED_GAP"
+      },
+      {
+        "route": "public",
+        "case": "explicit_runtimes_empty",
+        "issue_result_type": "ListRuntimesResponse",
+        "typed_schema_result": true,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": true,
+        "observer_assignment_count": 0,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": true,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "public",
+        "case": "runtimes_null",
+        "issue_result_type": "ListRuntimesResponse",
+        "typed_schema_result": true,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": true,
+        "observer_assignment_count": 0,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "UNQUALIFIED_FAIL_CLOSED_GAP"
+      },
+      {
+        "route": "public",
+        "case": "nonempty_runtimes",
+        "issue_result_type": "ListRuntimesResponse",
+        "typed_schema_result": true,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 1,
+        "assignment_object_types": [
+          "ListedAssignment"
+        ],
+        "observer_readable": true,
+        "observer_assignment_count": 1,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": true,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "public",
+        "case": "malformed_runtimes_member",
+        "issue_exception": "ValidationError",
+        "sdk_list_exception": "ValidationError",
+        "observer_readable": false,
+        "observer_assignment_count": null,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": true,
+        "policy_verdict": "NO_MISSING_LIST_GAP_IN_THIS_CASE"
+      },
+      {
+        "route": "public",
+        "case": "nonlist_error_object",
+        "issue_result_type": "ListRuntimesResponse",
+        "typed_schema_result": true,
+        "sdk_list_result_type": "list",
+        "sdk_assignment_count": 0,
+        "assignment_object_types": [],
+        "observer_readable": true,
+        "observer_assignment_count": 0,
+        "observer_schema": "eav.colab-assignment-list/1",
+        "fake_HTTP_calls": 3,
+        "expected_list_field": "runtimes",
+        "explicit_list_field_present": false,
+        "policy_verdict": "UNQUALIFIED_FAIL_CLOSED_GAP"
+      }
+    ],
+    "root_replay": {
+      "exit_code": 0,
+      "proof_sha256": "a75b3d0e8790149665eeffc6cf93f4ae4de947e0d6d9db2137f9779e7a8d22b2",
+      "results_sha256": "00564c219370c528f1b01656cee27c820deef2b78588990584888aee3578b11b",
+      "private_evidence_paths_omitted": true
+    },
+    "forbidden_operation_attempts": 0,
+    "auth_modules_loaded": false
+  },
+  "findings": [
+    {
+      "id": "SDK081-EMPTYBODY",
+      "disposition": "VERIFIED_OFFLINE_NEGATIVE_CONTROL",
+      "observation": "HTTP200 with empty body becomes SDK None then []; the exact canonical observer correctly returns unreadable/count null on both routes."
+    },
+    {
+      "id": "SDK081-PUBLIC-MISSING-LIST",
+      "disposition": "HOLD_UNQUALIFIED_FAIL_CLOSED_GAP",
+      "observation": "The public response schema permits missing or null runtimes. These and wrong-field/unrelated objects can collapse to [] and readable/count0; an explicit empty runtimes list is a different control.",
+      "affected_lines": {
+        "colab_cli/client.py": [
+          181,
+          182,
+          375,
+          379
+        ],
+        "canonical_observer": [
+          503,
+          527,
+          534
+        ]
+      },
+      "required_correction": "Principal must qualify the configured route and enforce a correctly typed, explicit, non-null route-specific list field before SDK collapse; unknown routes or shapes remain unreadable. Preserve explicit-empty and valid nonempty controls. No SDK vendor rewrite or new adapter is proposed."
+    }
+  ],
+  "live_prerequisites": {
+    "actual_account_and_configured_route": "UNVERIFIED_NOT_READ",
+    "account_wide_listing_scope": "UNVERIFIED",
+    "real_known_runtime_positive_control": "UNVERIFIED",
+    "timeout_or_kill_provider_cancellation": "UNVERIFIED_TIMEOUT_REMAINS_UNKNOWN",
+    "owner_sign_in": "PENDING_EXISTING_REQUEST_NO_RETRY",
+    "picture_size": "PENDING_EXISTING_OWNER_DECISION",
+    "shared_locked_core_SR5_readings_SDK_gap": "P1_DELIVERED_TO_PRINCIPAL_FOR_CORRECTION"
+  },
+  "coordination": {
+    "SDK_findings": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7859921471",
+    "locked_core_finding": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7859889204"
+  },
+  "financial_and_authority": {
+    "provider_requests": 0,
+    "paid_generation_calls": 0,
+    "allocations": 0,
+    "voids": 0,
+    "reservations": 0,
+    "standing_two_candidate_exception_consumed": false,
+    "frozen_plan_or_reference_changed": false,
+    "approved_budget_or_caps_changed": false,
+    "dispatch_authorized_by_record": false
+  },
+  "acceptance": {
+    "media": false,
+    "pilot_scene": false,
+    "legal": false,
+    "publication": false,
+    "live_qualification": false
+  },
+  "next_action": "Principal closes the two code qualification findings, then the exact updated SDK/observer bytes are rechecked. Live qualification follows actual owner sign-in and all other existing gates; this evidence does not authorize an allocation."
+}

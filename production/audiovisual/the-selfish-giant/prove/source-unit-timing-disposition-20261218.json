@@ -1,0 +1,119 @@
+{
+  "schema": "eav.source-unit-timing-disposition/1",
+  "at": "2026-12-18T11:46:45.713892+00:00",
+  "reviewed_commit": "4d6774a7804adfc879925cf9a9675e78236b830b",
+  "status": "HOLD",
+  "scope": "Read-only paper timing disposition for the existing SG shot proof; no contract, source, plan or audio amendment and no media acceptance.",
+  "inputs": [
+    {
+      "path": "prove/proof-f01s010-4-draft.json",
+      "sha256": "250bac77dd95698c19ed6b5b04814dfc7aa05bc7df954460db9aee137d4a9907"
+    },
+    {
+      "path": "prove/contract-v1.json",
+      "sha256": "cb90c653c1fa2a9baec2ca3a9807d58272f2757c053a23bcb6fdd55974032838"
+    },
+    {
+      "path": "source.json",
+      "sha256": "1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf"
+    },
+    {
+      "path": "plan.json",
+      "sha256": "bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450"
+    },
+    {
+      "path": "film/film-01/timing.json",
+      "sha256": "75301687bb87c9f2d7941cff18a276f11473f99da963ea0f2413265bb87eba43"
+    },
+    {
+      "path": "jobs/narration-elevenlabs-db5b38b5/take-manifest.json",
+      "sha256": "21ae68028583892d9e2d3b8844b113b8b502798960d33778b8c572d8c37eb47e"
+    }
+  ],
+  "current_contract": {
+    "proof": "prove/proof-f01s010-4-draft.json",
+    "parent": "prove/contract-v1.json",
+    "proof_frozen": false,
+    "parent_frozen": false,
+    "retained_scope": "Lift plus blossom and birds remains mandatory in the current draft. Unit005 also narrates embrace and kiss; the full source unit must be accounted for in a two-unit audiovisual proof.",
+    "hold_basis": [
+      "R-timing expressly forbids dropping blossom to fit the duration cap.",
+      "The literal draft excerpt currently binds unit004 only, while journey and must_show also require blossom and birds; existing LR09 remains open.",
+      "Qualified reference hashes, independently verified natural speech/action timing, reciprocal review and readiness remain outstanding."
+    ]
+  },
+  "audio_binding": {
+    "take_sha256": "9eeb4785ee7e95aa25c5048d5ff1a06de0881a6dd48179bdbea49fdc85458220",
+    "sample_rate_hz": 44100,
+    "units": [
+      {
+        "unit_key": "f01s010-004",
+        "source_actions": "gentle approach, supported lift and placement",
+        "start_sample": 1396426,
+        "end_sample": 1785609,
+        "duration_samples": 389183,
+        "duration_seconds_exact": "389183/44100",
+        "duration_seconds": 8.825011337868482,
+        "paper_start_seconds_exact": "0",
+        "paper_end_seconds_exact": "389183/44100"
+      },
+      {
+        "unit_key": "f01s010-005",
+        "source_actions": "blossom, birds and song, embrace and kiss",
+        "start_sample": 1785609,
+        "end_sample": 2489665,
+        "duration_samples": 704056,
+        "duration_seconds_exact": "176014/11025",
+        "duration_seconds": 15.96498866213152,
+        "paper_start_seconds_exact": "389183/44100",
+        "paper_end_seconds_exact": "2479/100"
+      }
+    ],
+    "boundary_basis": "Existing take-manifest sample bounds and silence-derived segmentation. Durations are computed from exact sample differences; these are not freshly listened-to word or action boundaries."
+  },
+  "comparison": {
+    "combined_duration_samples": 1093239,
+    "combined_duration_seconds_exact": "2479/100",
+    "combined_duration_seconds": 24.79,
+    "current_cap_frames": 242,
+    "current_fps": 24,
+    "current_cap_seconds_exact": "121/12",
+    "current_cap_seconds": 10.083333333333334,
+    "excess_seconds_exact": "1103/75",
+    "excess_seconds": 14.706666666666667,
+    "conclusion": "24.790 seconds of recorded two-unit narration exceeds242/24 seconds. The current two121-frame limit cannot cover these complete units at natural speed. No stretching, speed-up, clipped words, omitted actions or invented within-unit timing is proposed."
+  },
+  "listening": {
+    "status": "UNOBSERVABLE",
+    "reported_emission_error": "audio input unsupported",
+    "independent_listening_performed": false,
+    "limit": "An unsupported playback path is not an audio-quality failure. Sample arithmetic alone cannot establish natural delivery, clean word boundaries, intelligibility, pronunciation, action fit or audiovisual acceptance."
+  },
+  "retained_scope_next_action": {
+    "status": "PROPOSED_PAPER_TIMELINE_ONLY",
+    "timeline": "Unit004 runs from0 to389183/44100 seconds; complete unit005 follows through2479/100 seconds. No internal blossom, bird, embrace or kiss timestamps are inferred.",
+    "required_before_production": [
+      "Independently listen to the exact take and validate natural source/action/breath timing and boundaries.",
+      "If preserving both complete units, reciprocally review a revised unspent proof duration, native clip/shot plan and exact-route resource forecast.",
+      "Preserve the parent full-scene/full-title requirements, original source and all audio bytes; retain existing financial, rights, reference, quality and independent acceptance gates."
+    ],
+    "existing_proposed_cu_ceiling": 14,
+    "forecast_limit": "The existing14CU estimate is not qualified for the longer two-unit scope and is neither an allocation nor dispatch authority."
+  },
+  "lift_only_alternative": {
+    "status": "PROPOSED_REQUIRES_EXPLICIT_RECIPROCAL_AMENDMENT",
+    "unit_key": "f01s010-004",
+    "duration_seconds_exact": "389183/44100",
+    "arithmetic_fit_only": true,
+    "disposition": "A whole-unit lift-only diagnostic is nominally within242/24 seconds, but cannot pass the current draft unchanged. It is not an accepted fallback. Any explicit reciprocal amendment must consistently narrow the diagnostic scope, defer unit005 openly while preserving it in the parent, and retain audio, action, reference, rights, financial and independent acceptance requirements. Natural timing remains unverified."
+  },
+  "execution": {
+    "source_or_audio_edits": 0,
+    "renders": 0,
+    "provider_calls": 0,
+    "gpu_jobs": 0,
+    "reservations_changed": 0,
+    "frozen_or_accepted": false,
+    "original_assets_preserved": true
+  }
+}

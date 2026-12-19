@@ -1,0 +1,174 @@
+{
+  "schema": "eav.independent-native-patch-review/1",
+  "at": "2026-12-18T03:34:27.807339+00:00",
+  "finding": "LR-04",
+  "source_commit": "a0ae406b471cc9a36df05ecc3b65de90b45b7c41",
+  "finding_source_commit": "5a5462bb",
+  "scope": "Read-only exact frozen reference and its pinned pre-edit source; no media/repo changes.",
+  "reviewer": {
+    "identity": "Codex independent coordination child agent",
+    "original_asset_creator": false,
+    "method": "Image-capable Codex model inspected exact hash-bound originals (1328x1328 supplied pixels) and unscaled260x360 contextual crops emitted in memory. The assistant requested no resize or enhancement; backend/model-internal image preprocessing is unobservable.",
+    "human_review": false,
+    "resize_disclosure": {
+      "assistant_resampled": false,
+      "assistant_crop_resized": false,
+      "supplied_full_dimensions": [
+        1328,
+        1328
+      ],
+      "supplied_crop_dimensions": [
+        260,
+        360
+      ],
+      "model_internal_input_resized": "UNKNOWN",
+      "reason": "Tool results show supplied dimensions; the assistant cannot independently inspect backend/model image resizing. Earlier no-resizing wording meant no assistant-requested resampling, not a guarantee about model preprocessing."
+    }
+  },
+  "candidate_key": "plate-narrator-house-day--c2",
+  "job": "edit-thakurda-reffix-bf16-20261215-l2of2",
+  "images": [
+    {
+      "role": "candidate",
+      "sha256": "07e483d3a55df38ce5e0fe67fa96850306b15c7efd1f28eb702f145d07e59f41",
+      "byte_size": 1614417,
+      "size": [
+        1328,
+        1328
+      ],
+      "mode": "RGB",
+      "hash_verified": true,
+      "available": true
+    },
+    {
+      "role": "source",
+      "sha256": "fe68c02422b93c57970ef4c80f7cdd196a62531133249cd3504ca219edb0003a",
+      "byte_size": 1626784,
+      "size": [
+        1328,
+        1328
+      ],
+      "mode": "RGB",
+      "hash_verified": true,
+      "available": true
+    }
+  ],
+  "import_report": {
+    "path": "production/audiovisual/thakurda/review/import-check-edit-thakurda-reffix-bf16-20261215-l2of2.json",
+    "sha256": "04d7af1919315c26e2b0f36f3ec6252cd6bd0266077717d446d0ea9b4d0d8cf9",
+    "check_version": 3,
+    "mask_box": [
+      [
+        698,
+        488,
+        854,
+        740
+      ]
+    ],
+    "grow": 16,
+    "feather": 12,
+    "mask_sha256": "92e6ab36ef68f138d1b7055e46701e41cf34c80c04ffa9976d6f7bd37210b62e",
+    "outside_pass": "Reported by existing report; not independently rerun here.",
+    "patch_inside": {
+      "verdict": "review",
+      "detail": "inspect the full-size patch, texture and boundary; detail_loss_or_blur",
+      "flags": [
+        "detail_loss_or_blur"
+      ],
+      "measures": {
+        "changed_px": 58861,
+        "boundary_pairs": 1040,
+        "seam_excess_p95": 0.0,
+        "core_px": 62212,
+        "source_detail_rms": 8.262426761554712,
+        "candidate_detail_rms": 0.6491187298829861,
+        "detail_ratio": 0.1056242544069502
+      },
+      "version": 1,
+      "limits": {
+        "seam_excess_p95": 12,
+        "detail_ratio_low": 0.35,
+        "detail_ratio_high": 2.5
+      }
+    }
+  },
+  "freeze_binding": {
+    "git_path": "production/audiovisual/thakurda/refs/refs.json",
+    "git_blob_sha256": "862cddd82c30bd31d3cd49061c3de035747082ae4466be56b18dfd3bc4246cba",
+    "entry": "plates/plate-narrator-house-day",
+    "candidate_matches": true,
+    "owner_quote": "Thakurda reference sheets => Approved by Ronik Basak, Proprietor of Earnalism.",
+    "mask_check_version": 2,
+    "existing_signed_off_defects": [
+      {
+        "detail": "pre-existing (outside the edit box, identical in the source): a lit candle with a flame and an orange halo on the desk under the window (about x 185, y 790-890 of 1280), lighting the left shutter, in a DAY plate",
+        "kind": "object",
+        "severity": "medium"
+      }
+    ],
+    "disk_path_absent_but_git_blob_read": true
+  },
+  "media_manifest_resolution": {
+    "matching_job_media_manifest": "Not found in accessible checked-out or tracked job .media.json files; no manifest claim fabricated.",
+    "identity_evidence": "Candidate SHA256 independently matches privateCAS bytes, import-check candidate row and owner-frozen refs entry; source SHA256 independently matches CAS bytes and import-check source binding.",
+    "signed_links_or_credentials_read": false
+  },
+  "viewed_regions": [
+    {
+      "role": "full source and candidate",
+      "box": [
+        0,
+        0,
+        1328,
+        1328
+      ],
+      "resize": false,
+      "resize_scope": "No assistant resampling; model-internal preprocessing unknown."
+    },
+    {
+      "role": "contextual native source and candidate crops emitted in memory",
+      "box": [
+        650,
+        440,
+        910,
+        800
+      ],
+      "size": [
+        260,
+        360
+      ],
+      "resize": false,
+      "resize_scope": "No assistant resampling; model-internal preprocessing unknown."
+    }
+  ],
+  "visible_observations": [
+    "The source has a framed rectangular wall picture spanning the edit region, with dark frame, inner outline, hanging detail and shadow. The candidate removes the picture and reconstructs a plain wall.",
+    "In the candidate native contextual crop, the wall has a smooth grey-to-warm gradient and the diagonal/vertical sunlight boundary continues through the former picture area. No obvious remaining picture fragment, hard rectangular patch outline or high-contrast seam is visible.",
+    "The edited wall is smooth and low-detail; some adjacent room surfaces contain drawn plaster/brush strokes. This still comparison does not establish that the smoother patch is a high or acceptance-blocking defect.",
+    "The low automated detail ratio is confounded by the intended removal of the framed object: its strong source edges are absent by design. The ratio alone cannot establish blur damage.",
+    "The candle/flame on the desk remains visible outside this patch; it is already the owner-signed-off medium object issue, not a newly discovered patch defect."
+  ],
+  "independent_visual_verdict": "NO_NEW_HIGH_PATCH_DEFECT_ESTABLISHED_IN_THE_VIEWED_STILL; metric remains advisory. This is not human acceptance, a new quality PASS or re-approval.",
+  "limits": [
+    "No human owner inspection was performed.",
+    "No temporal footage, lossy export, full-film context, audio, acting or reuse acceptance was inspected.",
+    "No new pixel-preservation or patchgate calculation was executed; existing measurements are reported as such.",
+    "No exact matching job .media.json was located; three-way exact hash binding was verified instead.",
+    "No claim of all possible subtle texture defects being absent; owner/integration reviewer retains disposition authority."
+  ],
+  "freeze_state": "UNCHANGED; original owner freeze stands. No unfreeze, replacement, automatic adoption, pick, sign-off or release action.",
+  "next_action": "Integration owner records/dispositions the advisory native visual evidence. Human/owner review remains necessary if acceptance or a freeze change is requested; escalate any independently established high defect to the owner.",
+  "repo_edits": 0,
+  "provider_calls": 0,
+  "paid_calls": 0,
+  "observed_checkout_head_at_receipt_verification": "13e819ac21f7d23fcf396daafd8e3db8bad561b7",
+  "image_binding_blobs_unchanged_from_reviewed_head": true,
+  "record_correction": {
+    "at": "2026-12-18T06:39:58.442418+00:00",
+    "finding": "LR2-04",
+    "review_comment": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7830342676",
+    "ledger_observation": "learning/defects.jsonl",
+    "no_new_viewing": true,
+    "acceptance": "No high patch defect established by model viewing; no human viewing or media acceptance. Existing owner freeze and medium candle issue unchanged."
+  }
+}

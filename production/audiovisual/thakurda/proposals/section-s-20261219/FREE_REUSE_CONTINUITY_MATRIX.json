@@ -1,0 +1,229 @@
+{
+  "schema": "eav.thakurda-source-bound-free-continuity-check/1",
+  "status": "EXISTING_REVIEW_EVIDENCE_RECONCILED_NOT_NEW_MEDIA_ACCEPTANCE",
+  "rows": [
+    {
+      "candidate": "A_NEIGHBOUR",
+      "asset": "shot1-ba4",
+      "asset_sha256": "ba407fad49f337b8c32282bac7d3b25b6623bd3f92ce5f9096306d3857886e40",
+      "reuse_disposition": "NO",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Standing in front of chouki; identity only, cannot supply seated Kailas.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "A_NEIGHBOUR",
+      "asset": "shot1-a74",
+      "asset_sha256": "a74ed6cfe2f7cce0d1a83279ab546944dfe4cce43b3a249fdf1c637a17f0b524",
+      "reuse_disposition": "NO",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Slatted chouki and peach chadar conflict with carved/grey continuity; cannot reuse as seated delivery.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "A_NEIGHBOUR",
+      "asset": "shot3-c1",
+      "asset_sha256": "0e202be74821b58f09c0c22553ca9fa0c8a48e08644d2313b45e0ab0695433b6",
+      "reuse_disposition": "HOLD",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Young and elder face screen-right; chouki at right edge establishes axis. Recorded3 Medium defects; not clean delivery.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "A_NEIGHBOUR",
+      "asset": "shot5-c1",
+      "asset_sha256": "669dbc9d28dea10456f3b871ef0eac5d0f339a7859369a0dd358ca5fe5b23dc4",
+      "reuse_disposition": "HOLD",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Kailas seated small, centre-left with carved chouki and grey chadar, but five bald/white heads omit frozen young black-haired neighbour: Medium continuity defect. Cannot claim all three planned identities verified.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "A_NEIGHBOUR",
+      "asset": "shot7-c1",
+      "asset_sha256": "85995263faed3c62a3547bed859c7c7da5de9266bd32f5ec5ac4da50339068b9",
+      "reuse_disposition": "HOLD",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Elder at left faces right; seated Kailas right faces left; carved chouki. Existing2 Medium/3 Low defects remain; not accepted.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "A_NEIGHBOUR",
+      "asset": "shot9-c1",
+      "asset_sha256": "81b12c89cbe053855fe6e0119e24f990ef1b0b7b2167ccb28444347eb2ec4744",
+      "reuse_disposition": "HOLD",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Elder looks up/right with mouth open, supporting paper eyeline only; existing2 Medium/2 Low defects remain.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "A_NEIGHBOUR",
+      "asset": "round5-shot4",
+      "asset_sha256": "49e06eab62ec028fe3871c6a158a2bcf289b45dc1ca2954ad9686d0ad7a400d8",
+      "reuse_disposition": "NO",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Younger jet-black-haired neighbour, wrong pose/setting/style; rejected output cannot be recycled.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "A_NEIGHBOUR",
+      "asset": "crop014e",
+      "asset_sha256": "014e6dd906502fb53e987f9275f528defcd0b84c8febd9e42275914e4956aeb7",
+      "reuse_disposition": "CONDITIONING_ONLY",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Independent reviewer reconstructed crop from frozen group because derivative file unavailable:265x320,bbox865,295,1130,615; RGBshaaff4898d905a26970fb660d80738fccf14f3ed715b29df2d35accab3123c12da. Head left3/4/night, not speaking right/up. Identity only; exact file bytes still need runtime revalidation.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "A_NEIGHBOUR",
+      "asset": "anchor0b7",
+      "asset_sha256": "0b7f0e29b716ea34855473ec46955267c9512de8a7aab232cc6bcecb63bf5fbe",
+      "reuse_disposition": "CONDITIONING_ONLY",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Frozen Kailas identity reference; overhead wires carried defect, no new pose/daylight/seat approval inferred.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "A_NEIGHBOUR",
+      "asset": "rooma48",
+      "asset_sha256": "a48d434b007cfae234d8704fed36f2a2a163f6b10c89de830ff7c079d763f59d",
+      "reuse_disposition": "CONDITIONING_ONLY",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Frozen room geometry reference carries candle/hookah and wire defects. These must not propagate; not clean daylight proof.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "asset": "shot1-ba4",
+      "asset_sha256": "ba407fad49f337b8c32282bac7d3b25b6623bd3f92ce5f9096306d3857886e40",
+      "reuse_disposition": "NO",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Standing in front of chouki; identity only, cannot supply seated Kailas.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "asset": "shot1-a74",
+      "asset_sha256": "a74ed6cfe2f7cce0d1a83279ab546944dfe4cce43b3a249fdf1c637a17f0b524",
+      "reuse_disposition": "NO",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Slatted chouki and peach chadar conflict with carved/grey continuity; cannot reuse as seated delivery.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "asset": "shot3-c1",
+      "asset_sha256": "0e202be74821b58f09c0c22553ca9fa0c8a48e08644d2313b45e0ab0695433b6",
+      "reuse_disposition": "HOLD",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Young and elder face screen-right; chouki at right edge establishes axis. Recorded3 Medium defects; not clean delivery.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "asset": "shot5-c1",
+      "asset_sha256": "669dbc9d28dea10456f3b871ef0eac5d0f339a7859369a0dd358ca5fe5b23dc4",
+      "reuse_disposition": "HOLD",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Kailas seated small, centre-left with carved chouki and grey chadar, but five bald/white heads omit frozen young black-haired neighbour: Medium continuity defect. Cannot claim all three planned identities verified.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "asset": "shot7-c1",
+      "asset_sha256": "85995263faed3c62a3547bed859c7c7da5de9266bd32f5ec5ac4da50339068b9",
+      "reuse_disposition": "HOLD",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Elder at left faces right; seated Kailas right faces left; carved chouki. Existing2 Medium/3 Low defects remain; not accepted.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "asset": "shot9-c1",
+      "asset_sha256": "81b12c89cbe053855fe6e0119e24f990ef1b0b7b2167ccb28444347eb2ec4744",
+      "reuse_disposition": "HOLD",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Elder looks up/right with mouth open, supporting paper eyeline only; existing2 Medium/2 Low defects remain.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "asset": "round5-shot4",
+      "asset_sha256": "49e06eab62ec028fe3871c6a158a2bcf289b45dc1ca2954ad9686d0ad7a400d8",
+      "reuse_disposition": "NO",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Younger jet-black-haired neighbour, wrong pose/setting/style; rejected output cannot be recycled.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "asset": "crop014e",
+      "asset_sha256": "014e6dd906502fb53e987f9275f528defcd0b84c8febd9e42275914e4956aeb7",
+      "reuse_disposition": "CONDITIONING_ONLY",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Independent reviewer reconstructed crop from frozen group because derivative file unavailable:265x320,bbox865,295,1130,615; RGBshaaff4898d905a26970fb660d80738fccf14f3ed715b29df2d35accab3123c12da. Head left3/4/night, not speaking right/up. Identity only; exact file bytes still need runtime revalidation.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "asset": "anchor0b7",
+      "asset_sha256": "0b7f0e29b716ea34855473ec46955267c9512de8a7aab232cc6bcecb63bf5fbe",
+      "reuse_disposition": "CONDITIONING_ONLY",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Frozen Kailas identity reference; overhead wires carried defect, no new pose/daylight/seat approval inferred.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "asset": "rooma48",
+      "asset_sha256": "a48d434b007cfae234d8704fed36f2a2a163f6b10c89de830ff7c079d763f59d",
+      "reuse_disposition": "CONDITIONING_ONLY",
+      "evidence_kind": "EXISTING_INDEPENDENT_REVIEW_NOT_Codex_NATIVE_VIEW",
+      "review_source_sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+      "finding": "Frozen room geometry reference carries candle/hookah and wire defects. These must not propagate; not clean daylight proof.",
+      "own_native_view": false,
+      "new_generation_acceptance": "HOLD"
+    }
+  ],
+  "not_inspected": "All assets beyond these named records, including any balance of the809asset inventory, are UNINSPECTED/HOLD; no blanket review claim. No actual image/audio read or model inspection in this preparation.",
+  "source_identity_caveat": "Three recurring identities are visual-plan continuity choices, not an exact count required by original literary source.",
+  "next_free_review": "Independent reviewer checks exact available native3→4→5strip and source coverage. The candidate does not remove existing shot5 defect or certify source action/people omitted from surrounding cuts."
+}

@@ -1,0 +1,348 @@
+{
+  "schema": "eav.controlled-layout-negative-fixtures/1",
+  "source_hashes": {
+    "room": "a48d434b007cfae234d8704fed36f2a2a163f6b10c89de830ff7c079d763f59d",
+    "kailas": "0b7f0e29b716ea34855473ec46955267c9512de8a7aab232cc6bcecb63bf5fbe",
+    "neighbour": "97fe41471f64bb60e68c4999e46598edccf78b5af5f7d7499c1f8028e5af4ba2"
+  },
+  "recipe_layers": [
+    {
+      "source": "kailas",
+      "source_sha256": "0b7f0e29b716ea34855473ec46955267c9512de8a7aab232cc6bcecb63bf5fbe",
+      "source_polygon": [
+        [
+          457,
+          342
+        ],
+        [
+          459,
+          305
+        ],
+        [
+          473,
+          278
+        ],
+        [
+          489,
+          272
+        ],
+        [
+          501,
+          247
+        ],
+        [
+          530,
+          215
+        ],
+        [
+          564,
+          194
+        ],
+        [
+          603,
+          180
+        ],
+        [
+          666,
+          182
+        ],
+        [
+          724,
+          202
+        ],
+        [
+          765,
+          240
+        ],
+        [
+          791,
+          291
+        ],
+        [
+          802,
+          341
+        ],
+        [
+          810,
+          378
+        ],
+        [
+          807,
+          421
+        ],
+        [
+          818,
+          452
+        ],
+        [
+          811,
+          481
+        ],
+        [
+          814,
+          527
+        ],
+        [
+          801,
+          571
+        ],
+        [
+          783,
+          593
+        ],
+        [
+          829,
+          624
+        ],
+        [
+          868,
+          665
+        ],
+        [
+          879,
+          746
+        ],
+        [
+          887,
+          915
+        ],
+        [
+          883,
+          1168
+        ],
+        [
+          899,
+          1328
+        ],
+        [
+          195,
+          1328
+        ],
+        [
+          229,
+          1200
+        ],
+        [
+          241,
+          1040
+        ],
+        [
+          281,
+          874
+        ],
+        [
+          307,
+          741
+        ],
+        [
+          330,
+          660
+        ],
+        [
+          390,
+          627
+        ],
+        [
+          463,
+          585
+        ],
+        [
+          466,
+          525
+        ],
+        [
+          445,
+          481
+        ],
+        [
+          451,
+          429
+        ],
+        [
+          452,
+          384
+        ]
+      ],
+      "source_box": [
+        195,
+        180,
+        900,
+        1328
+      ],
+      "uniform_scale": 0.7,
+      "target_box": [
+        150,
+        460,
+        643,
+        1264
+      ],
+      "mirror": false
+    },
+    {
+      "source": "neighbour",
+      "source_sha256": "97fe41471f64bb60e68c4999e46598edccf78b5af5f7d7499c1f8028e5af4ba2",
+      "source_polygon": [
+        [
+          957,
+          310
+        ],
+        [
+          1018,
+          300
+        ],
+        [
+          1079,
+          324
+        ],
+        [
+          1109,
+          362
+        ],
+        [
+          1122,
+          440
+        ],
+        [
+          1104,
+          469
+        ],
+        [
+          1110,
+          508
+        ],
+        [
+          1141,
+          527
+        ],
+        [
+          1190,
+          532
+        ],
+        [
+          1216,
+          546
+        ],
+        [
+          1268,
+          630
+        ],
+        [
+          1308,
+          720
+        ],
+        [
+          1327,
+          819
+        ],
+        [
+          1327,
+          1100
+        ],
+        [
+          869,
+          1100
+        ],
+        [
+          878,
+          931
+        ],
+        [
+          876,
+          752
+        ],
+        [
+          895,
+          571
+        ],
+        [
+          922,
+          535
+        ],
+        [
+          936,
+          489
+        ],
+        [
+          913,
+          470
+        ],
+        [
+          901,
+          432
+        ],
+        [
+          905,
+          388
+        ],
+        [
+          925,
+          351
+        ]
+      ],
+      "source_box": [
+        865,
+        295,
+        1328,
+        1100
+      ],
+      "uniform_scale": 0.82,
+      "target_box": [
+        830,
+        450,
+        1210,
+        1110
+      ],
+      "mirror": false
+    }
+  ],
+  "proofs": [
+    {
+      "id": "A",
+      "method": "Rough polygon masks,0.6px feather,uniform scale;no flip/warp.",
+      "decoded_rgb_sha256": "1704e309a3560edc052b42a6618303f8d1a77a1c2b58f38e9689842dd956abed",
+      "file_sha256": "fae5ebd1b2e4511efb556bcf762ec9615eb280ca8d7e85e43256efa7e13fd465",
+      "outside_declared_boxes_changed_pixels": 0,
+      "verdict": "REJECTED_HIGH_DEFECTS",
+      "native_self_review": [
+        "Obvious dark background halos from inaccurate cut-out masks.",
+        "Hard bottom rectangles make characters float.",
+        "Kailas standing source does not prove the approved seated staging.",
+        "Source identities and outside-pixel invariance pass but do not pass cinematic quality."
+      ]
+    },
+    {
+      "id": "B",
+      "method": "OpenCV GrabCut,3iterations,seed0;roughpolygon/erodedforeground;CPUonly",
+      "viewport_xyxy": [
+        0,
+        350,
+        1328,
+        1097
+      ],
+      "viewport_size": [
+        1328,
+        747
+      ],
+      "decoded_rgb_sha256": "0da3efbd3975054c0bdcb4b7c516971f7b70a6151d60fe3bcacf41c9006b1811",
+      "file_sha256": "20c891710dabeadac160bc50dee02a6cd9b86a09be933248443e6fb60bb29e54",
+      "full_frame_outside_declared_boxes_changed_pixels": 0,
+      "viewport_outside_declared_boxes_changed_pixels": 0,
+      "seconds": 2.178,
+      "verdict": "REJECTED_HIGH_DEFECTS",
+      "native_self_review": [
+        "Character identities/hair colours retained, but a large source-background wedge survives beside the neighbour\u2019s shoulder.",
+        "Rough matte produces clipped/soft contours and visibly pasted silhouettes.",
+        "Reversed standing blocking does not prove the approved seated shot; room/source light and depth still need review.",
+        "No motion, acting or scene acceptance. Do not scale or adopt."
+      ]
+    }
+  ],
+  "provider_calls": 0,
+  "dispatches": 0,
+  "original_frozen_sources": "All3originalfilehashesverifiedbefore/after;unchanged.",
+  "acceptance": "NONE. Native still inspection only;no audio,motion or independently accepted scene.",
+  "production_adoption": false,
+  "limits": "Two free layout experiments only;no sixthpaidretry or scaleup.",
+  "lesson": "Exact outside-pixel preservation and correct face identity do not prove matting,lighting,contact,pose or cinematic integration. Need controlled revised plan and adequate character silhouette/pose inputs.",
+  "encoding_note": "File hashes identify these exact private PNGs; decoded RGB hashes identify inspected pixels across alternate lossless encodings. Later jobs must pin their actual supplied files."
+}

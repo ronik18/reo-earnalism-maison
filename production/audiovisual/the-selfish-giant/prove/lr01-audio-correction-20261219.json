@@ -1,0 +1,40 @@
+{
+  "schema": "eav.literary-parent-sound-correction/1",
+  "at": "2026-12-18T19:40:29.936023+00:00",
+  "branch": "codex/literary-v2-20261217",
+  "base": "75b2a22694cd011a55ad19376351002956ee7e92",
+  "finding": "LR-01 draft mismatch; no approved deviation",
+  "disposition": "CORRECTED_DRAFT_ONLY;RECIPROCAL_REVIEW_PENDING;DISPATCH_HOLD",
+  "root_validation": {
+    "six_raw_source_SHA256_and_Gitblob_SHA1_verified": true,
+    "proof_changed_paths": [
+      "/requirements/6/procedure",
+      "/requirements/6/threshold"
+    ],
+    "complete_parent_R_score_threshold_preserved": true,
+    "staged_changed_paths": [
+      "/proof/sha256"
+    ],
+    "all_other_requirements_scorecard_gates_budgets_freeze_and_HOLDs_unchanged": true,
+    "no_reservations_or_source_asset_changes": true,
+    "agent_positive_negative_controls": 11
+  },
+  "proof_sha256": "019e6788a95f2cda7fa9d87b463d48f7bbf171a321f84cda054295598c014066",
+  "boundary_binding_already_present": {
+    "path": "production/audiovisual/the-selfish-giant/prove/unit-boundary-candidate-20261218.json",
+    "sha256": "cbb7c6fb0e03595bfc8010d6fcdcaa4fd22882b13c471a73f6f14301694af80c",
+    "git_blob": "794f81bf17f4fe36a3a4ef101dc90a9734545a31",
+    "decoder": "FFmpeg9.0.2;mono44100Hzfloat32;source rate unchanged",
+    "source_take_sha256": "9eeb4785ee7e95aa25c5048d5ff1a06de0881a6dd48179bdbea49fdc85458220",
+    "sample_start": 1396426,
+    "unit_join_marker_sample": 1859582,
+    "sample_end_exclusive": 2565233,
+    "duration_exact": "1168807/44100",
+    "PCM_and_WAV_hash_scope": "Canonical FFmpeg9.0.2 reference only; not an assertion of byte identity, identical MP3 padding handling or word boundaries under arbitrary other decoders."
+  },
+  "boundary_new_cut_alignment_listening_acceptance": false,
+  "source_action_order": "Placement before blossom/birds, then embrace/kiss, children return, invitation, axe. Actual offending shot-field paths not located; no invented patch, no alteration to source/plan.",
+  "actual_media_listened_or_modified": false,
+  "new_paid_calls": 0,
+  "new_spending_authority": false
+}
