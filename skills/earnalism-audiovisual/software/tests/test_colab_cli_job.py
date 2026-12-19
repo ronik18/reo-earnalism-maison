@@ -646,5 +646,78 @@ class SectionSAllocationTests(unittest.TestCase):
         self.assertEqual(len(self.events("section_s_colab_start")),1)
 
 
+
+class ExistingClientObserverTests(unittest.TestCase):
+    """Dependency-free fake SDK controls; no authentication or HTTP/provider calls."""
+    class TypedReply:
+        def __init__(self): self.assignments = []
+
+    def client(self, reply):
+        expected = self.TypedReply
+        class FakeClient:
+            settings_store = None
+            def __init__(self):
+                self.calls = 0
+                self._issue_request = lambda **kwargs: reply
+            def list_assignments(self):
+                self.calls += 1
+                value = self._issue_request(schema=expected)
+                return value.assignments if value else []
+        return FakeClient()
+
+    def assert_unreadable(self, result):
+        self.assertEqual(set(result), {"schema", "observed_at", "readable", "assignment_count"})
+        self.assertFalse(result["readable"])
+        self.assertIsNone(result["assignment_count"])
+        self.assertIsNotNone(datetime.fromisoformat(result["observed_at"]).utcoffset())
+
+    def test_none_normalized_to_empty_and_missing_attribute_are_unreadable(self):
+        mod = load_script(); client = self.client(None)
+        self.assertEqual(client.list_assignments(), [])
+        original = client._issue_request
+        self.assert_unreadable(mod.observe_existing_client(client, purpose="fixture"))
+        self.assertIs(client._issue_request, original)
+        class MissingPrivate: settings_store = None
+        self.assert_unreadable(mod.observe_existing_client(MissingPrivate(), purpose="fixture"))
+
+    def test_typed_empty_is_readable_and_method_logging_streams_restore(self):
+        import logging
+        mod = load_script(); client = self.client(self.TypedReply())
+        original, disabled, stdout, stderr = client._issue_request, logging.root.manager.disable, sys.stdout, sys.stderr
+        result = mod.observe_existing_client(client, purpose="fixture")
+        self.assertTrue(result["readable"])
+        self.assertEqual(result["assignment_count"], 0)
+        self.assertEqual(set(result), {"schema", "observed_at", "readable", "assignment_count"})
+        self.assertIs(client._issue_request, original)
+        self.assertEqual(logging.root.manager.disable, disabled)
+        self.assertIs(sys.stdout, stdout); self.assertIs(sys.stderr, stderr)
+
+    def test_untyped_or_raising_reply_unreadable_and_raw_diagnostics_discarded(self):
+        import logging
+        mod = load_script(); client = self.client({})
+        self.assert_unreadable(mod.observe_existing_client(client, purpose="fixture"))
+        def broken(**kwargs):
+            print("raw fixture diagnostic")
+            print("raw fixture diagnostic", file=sys.stderr)
+            logging.critical("raw fixture diagnostic")
+            raise RuntimeError("raw fixture diagnostic")
+        client._issue_request = broken
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            result = mod.observe_existing_client(client, purpose="fixture")
+        self.assert_unreadable(result)
+        self.assertEqual(out.getvalue(), ""); self.assertEqual(err.getvalue(), "")
+        self.assertIs(client._issue_request, broken)
+
+    def test_settings_store_present_refuses_without_sdk_request_or_mutation(self):
+        mod = load_script(); client = self.client(self.TypedReply())
+        store = object(); client.settings_store = store
+        original = client._issue_request
+        self.assert_unreadable(mod.observe_existing_client(client, purpose="fixture"))
+        self.assertEqual(client.calls, 0)
+        self.assertIs(client.settings_store, store)
+        self.assertIs(client._issue_request, original)
+
+
 if __name__ == "__main__":
     unittest.main()
