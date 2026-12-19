@@ -817,9 +817,15 @@ class SectionSOneRunTests(unittest.TestCase):
         body = {"schema": "eav.section-s-allocation-outcome/1", "authority_sha256": jobs._SECTION_S_AUTHORITY,
                 "job_id": first["job_id"], "input_zip_sha256": sha, "dispatcher": dispatcher,
                 "outcome": "NO_GPU_NO_MODEL", **flags, "start_id": identity["start_id"], "client_sha256": client_sha,
+                "sdk_version": "9.8.7-fixture", "sdk_sha256": digest(b"synthetic sdk file"),
+                "precondition_observation": {"at": (start - timedelta(seconds=1)).isoformat(),
+                                             "evidence_sha256": digest(b"synthetic preliminary observation")},
                 "attempts": attempts, "closing_observation": closing}
         if event:
-            self.rec.event("job", "section_s_colab_start", {**identity, "started_at": start.isoformat()})
+            self.rec.event("job", "section_s_colab_start", {**identity, "started_at": start.isoformat(),
+                           "sdk_version": body["sdk_version"], "sdk_sha256": body["sdk_sha256"],
+                           "precondition_at": body["precondition_observation"]["at"],
+                           "precondition_evidence_sha256": body["precondition_observation"]["evidence_sha256"]})
             for attempt in attempts:
                 self.rec.event("job", "section_s_allocation_attempt", {**identity, **attempt,
                     "outcome": "NO_GPU_CONFIRMED", "evidence_status": "CONFIRMED",

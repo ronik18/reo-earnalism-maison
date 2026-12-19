@@ -441,6 +441,14 @@ class CommandLineTests(Base):
 
 
 
+SDK_FIXTURE = {"version": "9.8.7-fixture", "sha256": "5d" * 32}
+
+
+def sdk_fixture():
+    """A synthetic SDK identity (version string and file hash); the real one comes from the loaded SDK module."""
+    return dict(SDK_FIXTURE)
+
+
 class SectionSAllocationTests(unittest.TestCase):
     """Synthetic qualified observer contracts only: no actual Colab/SDK/provider called."""
     def setUp(self):
@@ -465,6 +473,7 @@ class SectionSAllocationTests(unittest.TestCase):
     def allocate(self, **kw):
         return self.mod.allocate_section_s(self.rec,self.ledger,self.built["job_id"],"synthetic-dispatcher",
             runner=kw.pop("runner",self.runner),listing_observer=kw.pop("listing_observer",self.observer),
+            sdk_identity=kw.pop("sdk_identity",sdk_fixture),
             clock=kw.pop("clock",self.clock),sleep=kw.pop("sleep",self.sleep),**kw)
     def events(self, result):
         return [e["detail"] for e in self.rec.data["events"] if e["stage"]=="job" and e["result"]==result]
@@ -501,7 +510,8 @@ class SectionSAllocationTests(unittest.TestCase):
         body=json.loads((self.rec.root/result["outcome_file"]).read_text())
         self.assertEqual(set(body),{"schema","authority_sha256","job_id","input_zip_sha256","dispatcher","outcome",
                                    "gpu_allocated","model_loaded","generation_started","attempt_marker_possible","attempts",
-                                   "start_id","client_sha256","closing_observation"})
+                                   "start_id","client_sha256","sdk_version","sdk_sha256","precondition_observation",
+                                   "closing_observation"})
         self.assertEqual(body["attempts"],[{k:r[k] for k in ("attempt","started_at","request_ended_at","at","evidence_sha256",*self.mod._ALLOCATION_FACTS)} for r in attempts])
         self.assertEqual(body["start_id"],starts[0]["start_id"])
         self.assertEqual(body["client_sha256"],starts[0]["client_sha256"])
@@ -562,16 +572,78 @@ class SectionSAllocationTests(unittest.TestCase):
         result=self.allocate(runner=broken)
         self.assertEqual(result["outcome"],"UNKNOWN");self.assertNotIn("raw error",json.dumps(self.rec.data));self.no_output()
 
-    def test_timed_out_requests_with_empty_postlist_can_confirm_six_then_close(self):
-        calls=[]
-        def timedout(*args,**kwargs):
-            calls.append(1)
-            raise TimeoutError("raw timeout must not be stored")
-        result=self.allocate(runner=timedout)
-        self.assertEqual(len(calls),6)
-        self.assertEqual(result["outcome"],"NO_GPU_CONFIRMED")
-        self.assertEqual(len(self.events("section_s_allocation_close")),1)
-        self.assertNotIn("raw timeout",json.dumps(self.rec.data))
+    def test_timed_out_request_is_unknown_even_with_an_empty_postlist(self):
+        # SR5-04 (replaces the old "six timeouts with empty listings confirm NO_GPU"): a timeout the provider did not
+        # cancel could still create an assignment, so it is UNKNOWN whatever a later listing shows. Relax only with
+        # recorded live evidence that a timeout cancels the request on the provider's side.
+        import subprocess
+        for error in (TimeoutError("raw timeout must not be stored"),
+                      subprocess.TimeoutExpired(["colab"],1)):
+            other=SectionSAllocationTests();other.setUp();self.addCleanup(other.doCleanups)
+            calls=[]
+            def timedout(*args,**kwargs):
+                calls.append(1)
+                raise error
+            with self.subTest(error=type(error).__name__):
+                result=other.allocate(runner=timedout)
+                self.assertEqual(len(calls),1)
+                self.assertEqual(result["outcome"],"UNKNOWN")
+                self.assertEqual(other.listings,["prestart"])   # no listing can turn a timeout into a confirmation
+                self.assertEqual(other.events("section_s_allocation_close"),[])
+                event=other.events("section_s_allocation_attempt")[0]
+                self.assertEqual((event["outcome"],event["evidence_status"],event["evidence_sha256"]),("UNKNOWN","UNKNOWN",None))
+                other.no_output()
+                self.assertNotIn("raw timeout",json.dumps(other.rec.data))
+
+    def test_eight_readings_are_kept_verbatim_beside_the_outcome_file(self):
+        from eav import colab_jobs as jobs
+        result=self.allocate()
+        path=(self.rec.root/result["outcome_file"]).with_name("section-s-allocation-readings.json")
+        self.assertEqual(path.name,jobs.SECTION_S_READINGS_NAME)
+        kept=json.loads(path.read_text())
+        self.assertEqual(set(kept),{"schema","job_id","start_id","precondition","attempts","closing"})
+        self.assertEqual(kept["schema"],jobs.SECTION_S_READINGS_SCHEMA)
+        self.assertEqual(len(kept["attempts"]),6)
+        start=self.events("section_s_colab_start")[0]
+        close=self.events("section_s_allocation_close")[0]
+        self.assertEqual(kept["start_id"],start["start_id"])
+        self.assertEqual(jobs.section_s_reading_hash(kept["precondition"]),start["precondition_evidence_sha256"])
+        self.assertEqual(kept["precondition"]["observed_at"],start["precondition_at"])
+        for reading,event in zip(kept["attempts"],self.events("section_s_allocation_attempt")):
+            self.assertEqual(jobs.section_s_reading_hash(reading),event["evidence_sha256"])
+            self.assertEqual(reading["observed_at"],event["at"])
+        self.assertEqual(jobs.section_s_reading_hash(kept["closing"]),close["evidence_sha256"])
+        self.assertEqual(kept["closing"]["observed_at"],close["at"])
+        body=json.loads((self.rec.root/result["outcome_file"]).read_text())
+        self.assertEqual((body["sdk_version"],body["sdk_sha256"]),(SDK_FIXTURE["version"],SDK_FIXTURE["sha256"]))
+        self.assertEqual((start["sdk_version"],start["sdk_sha256"]),(SDK_FIXTURE["version"],SDK_FIXTURE["sha256"]))
+
+    def test_an_existing_readings_file_refuses_before_any_start(self):
+        rel=self.rec.root/"jobs"/self.built["job_id"]/"section-s-allocation-readings.json"
+        rel.write_text("{}")
+        with self.assertRaisesRegex(self.mod.Refused,"readings file already exists"):self.allocate()
+        self.assertEqual(self.calls,[]);self.assertEqual(self.events("section_s_colab_start"),[])
+
+    def test_an_undeterminable_sdk_identity_refuses_before_any_request_or_event(self):
+        def boom():raise RuntimeError("no sdk")
+        for name,provider in [("none",None),("raises",boom),("returns none",lambda:None),
+                              ("empty version",lambda:{"version":"","sha256":"a"*64}),
+                              ("blank version",lambda:{"version":"  ","sha256":"a"*64}),
+                              ("uppercase hash",lambda:{"version":"1","sha256":"A"*64}),
+                              ("short hash",lambda:{"version":"1","sha256":"a"*63}),
+                              ("extra key",lambda:{"version":"1","sha256":"a"*64,"x":1}),
+                              ("version not a string",lambda:{"version":1,"sha256":"a"*64})]:
+            with self.subTest(case=name),self.assertRaisesRegex(self.mod.Refused,"SDK version and file hash"):
+                self.allocate(sdk_identity=provider)
+        self.assertEqual(self.calls,[]);self.assertEqual(self.listings,[])
+        self.assertEqual(self.events("section_s_colab_start"),[]);self.assertEqual(self.events("section_s_dispatch"),[])
+        self.no_output()
+
+    def test_main_without_an_sdk_identity_refuses_with_zero_calls(self):
+        argv=["--root",str(self.rec.root),"--job",self.built["job_id"],"--allocate-only","--dispatcher","fixture"]
+        self.assertEqual(self.mod.main(argv,allocation_runner=self.runner,allocation_listing_observer=self.observer,
+                                       allocation_ledger=self.ledger),2)
+        self.assertEqual(self.calls,[]);self.assertEqual(self.listings,[]);self.assertEqual(self.events("section_s_colab_start"),[])
 
     def test_short_post_wait_and_backwards_request_clock_do_not_qualify(self):
         result=self.allocate(sleep=lambda seconds:self.sleep(29 if seconds==30 else seconds))
@@ -628,7 +700,7 @@ class SectionSAllocationTests(unittest.TestCase):
         stale=Record.load(self.rec.root)
         self.allocate(runner=lambda *a,**k:None)
         with self.assertRaisesRegex(self.mod.Refused,"already started"):
-            self.mod.allocate_section_s(stale,self.ledger,self.built["job_id"],"fixture",runner=self.runner,listing_observer=self.observer)
+            self.mod.allocate_section_s(stale,self.ledger,self.built["job_id"],"fixture",runner=self.runner,listing_observer=self.observer,sdk_identity=sdk_fixture)
         self.assertEqual(len(self.events("section_s_colab_start")),1)
 
     def test_reservation_settled_during_wait_blocks_second_request(self):
@@ -652,7 +724,7 @@ class SectionSAllocationTests(unittest.TestCase):
             first=pool.submit(self.allocate,runner=runner);self.assertTrue(ready.wait(3))
             try:
                 with self.assertRaisesRegex(self.mod.Refused,"already started"):
-                    self.mod.allocate_section_s(stale,self.ledger,self.built["job_id"],"fixture",runner=self.runner,listing_observer=self.observer)
+                    self.mod.allocate_section_s(stale,self.ledger,self.built["job_id"],"fixture",runner=self.runner,listing_observer=self.observer,sdk_identity=sdk_fixture)
             finally:release.set()
             self.assertEqual(first.result(timeout=3)["outcome"],"UNKNOWN")
         self.assertEqual(len(self.events("section_s_colab_start")),1)
@@ -720,6 +792,32 @@ class ExistingClientObserverTests(unittest.TestCase):
         self.assert_unreadable(result)
         self.assertEqual(out.getvalue(), ""); self.assertEqual(err.getvalue(), "")
         self.assertIs(client._issue_request, broken)
+
+    def test_sdk_identity_comes_from_the_loaded_module_and_fails_closed(self):
+        import types
+        from unittest.mock import patch
+        mod = load_script()
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "fake_sdk_module.py"; source.write_bytes(b"# a synthetic SDK file\n")
+            def client_of(version):
+                module = types.ModuleType("eav_fake_sdk_pkg"); module.__file__ = str(source)
+                if version is not None: module.__version__ = version
+                cls = type("FakeClient", (), {"__module__": "eav_fake_sdk_pkg"})
+                return module, cls()
+            module, client = client_of("3.1.4")
+            with patch.dict(sys.modules, {"eav_fake_sdk_pkg": module}):
+                self.assertEqual(mod.sdk_identity_of(client),
+                                 {"version": "3.1.4", "sha256": hashlib.sha256(source.read_bytes()).hexdigest()})
+            module, client = client_of(None)   # no version attribute and no installed distribution of that name
+            with patch.dict(sys.modules, {"eav_fake_sdk_pkg": module}):
+                self.assertIsNone(mod.sdk_identity_of(client))
+            module, client = client_of("3.1.4"); source.unlink()   # the file cannot be read
+            with patch.dict(sys.modules, {"eav_fake_sdk_pkg": module}):
+                self.assertIsNone(mod.sdk_identity_of(client))
+            self.assertIsNone(mod.sdk_identity_of(object()))   # builtins have no file
+
+    def test_the_empty_body_case_is_marked_for_live_qualification(self):
+        self.assertIn("empty-body", load_script().LIVE_QUALIFICATION_MUST_SHOW)
 
     def test_settings_store_present_refuses_without_sdk_request_or_mutation(self):
         mod = load_script(); client = self.client(self.TypedReply())

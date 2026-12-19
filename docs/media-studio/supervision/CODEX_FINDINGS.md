@@ -2137,3 +2137,63 @@ the statement is raised 100 px, the credit unit carries the lane's drift line an
 under the statement, 43 px stand between the two panels on every frame, and the credit's panel is 50.7 px inside the
 limb at its nearest (it was 26 px, S13-05). The moving frames are the same MV-2 files 39 to 180. Revision 2 goes back
 to the same reviewer for a delta re-check; it is not accepted until that returns.
+
+## Narrow re-check of release gate rules 11: FIX FIRST (two P2), fixes ordered as rules 12
+
+Filed at `supervision/release-gate-recheck-rules11-20261219.md`. The rules 10 probes now hold, every CR10 fix still
+holds, the fuzz raised no exception and the real title stays HOLD on all 11 gates with no record relied on. No P1.
+Root accepts all six findings:
+
+- **RC11-01 (P2).** A "captured source" is decided by its folder alone, so a reviewer's own hedged note saved under
+  `rights/pages/` or `rights/licences/` can be quoted to exempt the hedge. Fix ordered, a change of method and not of
+  wording: a title file counts as a captured source only when its sha256 is recorded as the page or licence evidence of
+  an asset row that carries a source address and a fetch or read time.
+- **RC11-02 (P2).** The word scan does not split camelCase or letter-digit joins, so `subjectToCounsel` or
+  `subject2counsel` passes in a basis or as a key of a cited file. Fix ordered: split on case changes and
+  letter-digit boundaries.
+- **RC11-03 (P3).** The owner-amendment branch of the quotation rule cannot be reached from a record and would be
+  unsafe if it ever could. Fix ordered: remove the branch.
+- **RC11-04 (P3).** The bare word `due` holds honest text ("due diligence", "no fee is due", "the credit is due to").
+  Fix ordered: the bare word leaves the list (back to 24 words) and the phrases that actually hedge take its place
+  ("next due", "due by", "due on", "due date", "falls due", "is due to be"). Root's acceptance of the bare word in the
+  rules 11 note above was wrong and is withdrawn.
+- **RC11-05 (P3).** A destination limited to a non-ISO code fails closed without a named reason. Fix ordered: a named
+  hold reason.
+- **RC11-06 (P3).** Two rewritten tests: the known-schema control gets its field-name key back, and the helper stops
+  filing owner words under `rights/licences/`.
+
+This is the third narrow round on the same exemptions. Root's ruling on method: rules 12 is the last round of this
+kind before the first film. If its re-check finds another route through wording, the two exemptions (quotations and
+field names) are removed outright and every hedge in a record holds, with the reviewer writing around it. The standing
+limit is unchanged: a PASS is necessary and never sufficient, and a person reads the files the decision lists.
+
+## Section S round 5 fixes (SR5-01 to SR5-05) integrated; a delta check is ordered
+
+In `scripts/colab_cli_job.py`, `eav/colab_jobs.py` and `eav/cli.py` with their three test files, mirrored. Root's run
+of the section S, ledger, title-literals and ordinary-path sets: 608 passed, 396 subtests.
+
+- **SR5-01.** The client writes `section-s-allocation-readings.json` beside the outcome file, created exclusively and
+  before the outcome file; it refuses to start if one exists. Shape: `schema` `eav.section-s-allocation-readings/1`,
+  `job_id`, `start_id`, `precondition`, `attempts` (six), `closing`; each reading is `schema`
+  `eav.colab-assignment-list/1`, `observed_at`, `readable` true, `assignment_count` 0. The void recomputes each hash
+  with the one shared serialisation (`colab_jobs.section_s_reading_hash`) and requires it to equal the event's and the
+  outcome file's, and each reading's time to equal its event's. The reading taken before the start is now recorded
+  too: the start event gains `precondition_at` and `precondition_evidence_sha256`, the outcome file
+  `precondition_observation`.
+- **SR5-02.** The start event and the outcome file carry `sdk_version` and `sdk_sha256` (the file the client's class
+  was loaded from); the client refuses before any request when either cannot be determined, and the void requires both
+  and their equality. The empty-object case stays a live-qualification item, named in the client as
+  `LIVE_QUALIFICATION_MUST_SHOW`.
+- **SR5-03.** `section_s_status` shows HOLD with a reason after an attempt that is not a confirmed no-GPU, a start with
+  no close, or a non-empty close; a status read no longer creates the ledger's lock file.
+- **SR5-04.** A timed-out allocation request is UNKNOWN whatever the later listing shows; the run stops and returns to
+  root. It may be relaxed only on recorded live evidence that a timeout cancels the request on the provider's side.
+- **SR5-05, by a different route than first written.** The shared provider ledger's row has a closed shape with no
+  field for the tag, and root does not change the shared ledger's format in the middle of production. The tag (the
+  same closed JSON as on the title ledger) is therefore carried as the last part of the reservation's `model_version`
+  text and is re-checked before the RunPod request is built; a section S reservation without it, with it twice, or
+  with another contract hash is refused. An ordinary job's row is byte-identical to before. A field of its own on the
+  provider ledger is a Phase 2 item.
+
+Nothing is wired for production: `--allocate-only` still refuses without an injected runner, observer and SDK
+identity, which the live qualification is to supply. Nothing is forecast, reserved, voided or dispatched.

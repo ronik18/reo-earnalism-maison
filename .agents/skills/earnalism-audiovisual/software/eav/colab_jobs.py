@@ -4,6 +4,7 @@ Building a bundle spends nothing: it reserves the forecast on the ledger,
 writes a notebook (nbformat 4, plain JSON) and an input zip, and records both.
 The owner runs the notebook by hand; every notebook starts with RUN = False.
 """
+import contextlib
 import functools
 import hashlib
 import importlib.util
@@ -3039,6 +3040,27 @@ def _redo_plan(old: dict, build: dict, unit_keys: list, rates: dict) -> dict:
 
 _SECTION_S_AUTHORITY = "0344361dfc7feaf4b5022276bbc14753d73baac3e93465686308fc17fa169c31"
 
+# SR5-01: the allocation client keeps the eight account-wide listing readings (the one before the start, the six after
+# the requests, the closing one) verbatim beside the outcome file, and the void recomputes every evidence hash from them
+# with THIS one serialisation (the client and the void both call section_s_reading_hash; nothing else hashes a reading).
+SECTION_S_READINGS_NAME = "section-s-allocation-readings.json"
+SECTION_S_READINGS_SCHEMA = "eav.section-s-allocation-readings/1"
+SECTION_S_LISTING_SCHEMA = "eav.colab-assignment-list/1"
+
+
+def section_s_reading_hash(reading):
+    """sha256 of one listing reading in the canonical serialisation (sorted keys, compact separators, no ASCII
+    escaping, no NaN). The evidence_sha256 of an allocation event is this hash of the reading it names."""
+    return hashlib.sha256(json.dumps(reading, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+
+
+def section_s_readings_rel(outcome_rel):
+    """The readings file's title-relative path: beside the outcome file, in the same directory."""
+    if not isinstance(outcome_rel, str) or not outcome_rel:
+        raise ValueError("section_s readings path needs the outcome file's path")
+    return (Path(outcome_rel).parent / SECTION_S_READINGS_NAME).as_posix()
+
 
 def _section_s_root_file(record, rel):
     root = record.root.resolve()
@@ -3372,6 +3394,32 @@ def mark_section_s_closed(record, job_id):
         return True
 
 
+def _section_s_allocation_hold(record, register):
+    """SR5-03: one line saying why an unfinished or uncertain Colab allocation holds the run, or None. Read only; looks
+    only at the Colab run while it is still "built" (a started, spent or void run is the register's own state)."""
+    run = register["runs"][0]
+    if run.get("route") != "colab" or run.get("state") != "built":
+        return None
+    def events(result):
+        return [e.get("detail") or {} for e in record.data.get("events", [])
+                if e.get("stage") == "job" and e.get("result") == result
+                and isinstance(e.get("detail"), dict) and e["detail"].get("job_id") == run["job_id"]]
+    starts, attempts, closes = (events(r) for r in ("section_s_colab_start", "section_s_allocation_attempt",
+                                                    "section_s_allocation_close"))
+    if not starts and not attempts and not closes:
+        return None
+    for a in attempts:
+        if a.get("outcome") != "NO_GPU_CONFIRMED" or a.get("gpu_allocated") is not False:
+            return (f"allocation attempt {a.get('attempt')} is {a.get('outcome')}: a Colab runtime may exist; "
+                    "reconcile on Colab, never void or fall back")
+    if not closes:
+        return (f"the allocation started ({len(attempts)} of 6 attempts recorded) with no close event: reconcile "
+                "on Colab before anything else")
+    if any(c.get("assignments_empty") is not True for c in closes):
+        return "the closing listing was not empty: a Colab runtime may exist; reconcile on Colab, never void"
+    return None
+
+
 def section_s_status(record, *, ledger=None):
     """Read-only status for the existing CLI; never repairs, resets or dispatches anything."""
     from .record import Record
@@ -3387,7 +3435,11 @@ def section_s_status(record, *, ledger=None):
             from .budget import Ledger
             ledger = Ledger((fresh.root / pinned).resolve())
         if ledger is not None:
-            with ledger.locked():
+            # SR5-03: a status read creates no file. Ledger writes replace the file atomically, so a read without the
+            # lock sees a whole ledger; the lock is taken only where its file already exists (writers' locking is
+            # unchanged).
+            lock = Path(str(ledger.path.resolve()) + ".lock")
+            with (ledger.locked() if lock.exists() else contextlib.nullcontext()):
                 _section_s_ledger_check(fresh, ledger)
         elif register is not None:
             raise ValueError("section_s status requires its canonical ledger")
@@ -3396,6 +3448,9 @@ def section_s_status(record, *, ledger=None):
         for run in register["runs"]:
             _section_s_packet(fresh, run)
         states = [run["state"] for run in register["runs"]]
+        held = _section_s_allocation_hold(fresh, register)
+        if held:
+            return {"state": "HOLD", "message": "Section S HOLD: " + held, "commit_paths": paths}
         return {"state": states[-1], "message": "Section S: " + ", ".join(states), "commit_paths": paths}
     except (OSError, ValueError, KeyError, TypeError) as error:
         return {"state": "HOLD", "message": "Section S HOLD: " + str(error), "commit_paths": paths}
@@ -3451,7 +3506,7 @@ def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None):
              "job_id": prior["job_id"], "input_zip_sha256": prior["inputs_sha256"], "dispatcher": dispatcher,
              "outcome": "NO_GPU_NO_MODEL", "gpu_allocated": False, "model_loaded": False,
              "generation_started": False, "attempt_marker_possible": False}
-    if not isinstance(outcome, dict) or set(outcome) != set(fixed) | {"start_id", "client_sha256", "attempts", "closing_observation"} or any(type(outcome.get(k)) is not type(v) or outcome[k] != v for k, v in fixed.items()):
+    if not isinstance(outcome, dict) or set(outcome) != set(fixed) | {"start_id", "client_sha256", "sdk_version", "sdk_sha256", "precondition_observation", "attempts", "closing_observation"} or any(type(outcome.get(k)) is not type(v) or outcome[k] != v for k, v in fixed.items()):
         raise ValueError("section_s void outcome is unknown or generation/model/GPU may exist")
     def events(result):
         return [e.get("detail") or {} for e in record.data.get("events", [])

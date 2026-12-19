@@ -414,10 +414,10 @@ def _unknown_allocation():
 
 def _listing_reading(reading, *, not_before, now):
     """Only a timestamp and account-wide count; no DTO, identity, address or raw error."""
-    import hashlib
     from datetime import timedelta
+    from eav import colab_jobs as jobs
     keys = {"schema", "observed_at", "readable", "assignment_count"}
-    if not isinstance(reading, dict) or set(reading) != keys or reading["schema"] != "eav.colab-assignment-list/1":
+    if not isinstance(reading, dict) or set(reading) != keys or reading["schema"] != jobs.SECTION_S_LISTING_SCHEMA:
         return None
     try:
         at = datetime.fromisoformat(reading["observed_at"])
@@ -428,10 +428,9 @@ def _listing_reading(reading, *, not_before, now):
     count = reading["assignment_count"]
     if (reading["readable"] and (type(count) is not int or count < 0)) or (not reading["readable"] and count is not None):
         return None
-    digest = hashlib.sha256(json.dumps(reading, sort_keys=True, separators=(",", ":"),
-                                      ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+    digest = jobs.section_s_reading_hash(reading)   # the one canonical serialisation, shared with the void command
     return {"at": at, "readable": reading["readable"], "empty": reading["readable"] and count == 0,
-            "nonempty": reading["readable"] and count > 0, "evidence_sha256": digest}
+            "nonempty": reading["readable"] and count > 0, "evidence_sha256": digest, "reading": dict(reading)}
 
 
 def _request_reading(reading):
@@ -449,6 +448,56 @@ def _request_reading(reading):
         return None
     return dict(reading)
 
+
+
+# SR5-02: what counts as a readable EMPTY listing depends on the installed SDK. An HTTP 200 with an empty body that the SDK
+# turns into [] is unreadable (see observe_existing_client and its test); an empty typed object is read as a verified empty
+# list because this code cannot tell it from one without guessing. LIVE_QUALIFICATION_MUST_SHOW: on the exact SDK recorded
+# in the start event (sdk_version, sdk_sha256), an HTTP 200 with an empty body yields readable false, and a real empty
+# account yields readable true with count 0. Until that is recorded, the SDK identity is only evidence, not qualification.
+LIVE_QUALIFICATION_MUST_SHOW = "empty-body HTTP 200 on the exact recorded SDK yields readable false"
+
+
+def sdk_identity_of(client):
+    """(version, sha256) of the SDK the listing observer actually imported: the loaded module that defines the client's
+    class (its __file__ is hashed) and the version its top-level package reports (__version__, else the installed
+    distribution's metadata). None when either cannot be determined: the caller refuses to start."""
+    import hashlib
+    import importlib.metadata
+    import inspect
+    module = inspect.getmodule(type(client))
+    path = getattr(module, "__file__", None)
+    if module is None or not isinstance(path, str) or not path:
+        return None
+    top = sys.modules.get(module.__name__.partition(".")[0], module)
+    version = getattr(top, "__version__", None) or getattr(module, "__version__", None)
+    if not isinstance(version, str) or not version.strip():
+        try:
+            for dist in importlib.metadata.packages_distributions().get(top.__name__, []):
+                version = importlib.metadata.version(dist)
+                break
+        except Exception:
+            version = None
+    try:
+        digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    except OSError:
+        return None
+    if not isinstance(version, str) or not version.strip():
+        return None
+    return {"version": version, "sha256": digest}
+
+
+def _sdk_identity_checked(provider):
+    import re
+    try:
+        found = provider()
+    except Exception:
+        found = None
+    if (not isinstance(found, dict) or set(found) != {"version", "sha256"} or not isinstance(found["version"], str)
+            or not found["version"].strip() or not isinstance(found["sha256"], str)
+            or not re.fullmatch(r"[0-9a-f]{64}", found["sha256"])):
+        raise Refused("the SDK version and file hash cannot be determined; no start or request")
+    return dict(found)
 
 
 def observe_existing_client(client, *, purpose):
@@ -500,7 +549,7 @@ def observe_existing_client(client, *, purpose):
     return result
 
 
-def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_observer,
+def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_observer, sdk_identity=None,
                        clock=None, sleep=None, outcome_path=None):
     """One exclusive allocation-only leg. Production observers need independent qualification.
 
@@ -515,6 +564,7 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
     clock, sleep = clock or (lambda: datetime.now(timezone.utc)), sleep or time.sleep
     if not callable(runner) or not callable(listing_observer) or not isinstance(dispatcher, str) or not dispatcher.strip():
         raise Refused("qualified injected allocation and listing capabilities plus dispatcher required")
+    sdk = _sdk_identity_checked(sdk_identity if callable(sdk_identity) else (lambda: None))   # SR5-02: before any request
     def utc():
         value = clock()
         if not isinstance(value, datetime) or value.utcoffset() != timedelta(0):
@@ -545,6 +595,9 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
         rel = outcome_path or f"jobs/{job_id}/section-s-allocation-outcome.json"
         if jobs._section_s_root_file(record, rel).exists():
             raise Refused("allocation outcome already exists")
+        readings_rel = jobs.section_s_readings_rel(rel)
+        if jobs._section_s_root_file(record, readings_rel).exists():
+            raise Refused("allocation readings file already exists")
     initial = observe("prestart", utc())
     if initial is None or not initial["empty"]:
         raise Refused("account-wide preliminary listing unreadable or nonempty; no start or allocation")
@@ -562,8 +615,10 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
             record.event("job", "section_s_dispatch", identity)
         start_id, started = uuid.uuid4().hex, utc()
         common = {**identity, "start_id": start_id, "client_sha256": _sha256(Path(__file__))}
-        record.event("job", "section_s_colab_start", {**common, "started_at": started.isoformat()})
-    attempts, previous = [], started
+        record.event("job", "section_s_colab_start", {**common, "started_at": started.isoformat(),
+                     "sdk_version": sdk["version"], "sdk_sha256": sdk["sha256"],
+                     "precondition_at": initial["at"].isoformat(), "precondition_evidence_sha256": initial["evidence_sha256"]})
+    attempts, previous, readings = [], started, []
     for number in range(1, 7):
         if number > 1:
             sleep(210)
@@ -579,7 +634,10 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
             returned = runner(["colab", "new", "-s", job_id, "--gpu", "A100", "--high-mem"],
                 env_overrides={"COLAB_CLI_ASSIGN_RETRIES": "0"})
         except (TimeoutError, subprocess.TimeoutExpired):
-            returned = {"returned_assignment": False, "evidence_sha256": None}
+            # SR5-04: a timed-out or killed request may still have created an assignment on the provider's side, so it
+            # is UNKNOWN whatever a later listing shows. Relax this only with recorded live evidence that a timeout
+            # cancels the request on the provider's side.
+            returned = None
         except Exception:
             returned = None
         finally:
@@ -601,6 +659,7 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
                 if listing["empty"]:
                     reading.update(outcome="NO_GPU_CONFIRMED", evidence_status="CONFIRMED",
                                    confirmation="POST_REQUEST_ASSIGNMENT_LIST_EMPTY")
+                    readings.append(listing["reading"])
             else:
                 ended = utc()
         event = {**common, "attempt": number, "started_at": began.isoformat(),
@@ -636,8 +695,17 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
         body = {"schema": "eav.section-s-allocation-outcome/1", "authority_sha256": jobs._SECTION_S_AUTHORITY,
                 "job_id": job_id, "input_zip_sha256": prior["inputs_sha256"], "dispatcher": dispatcher,
                 "outcome": "NO_GPU_NO_MODEL", **dict.fromkeys(_ALLOCATION_FACTS, False),
-                "start_id": start_id, "client_sha256": common["client_sha256"], "attempts": attempts,
+                "start_id": start_id, "client_sha256": common["client_sha256"],
+                "sdk_version": sdk["version"], "sdk_sha256": sdk["sha256"],
+                "precondition_observation": {"at": initial["at"].isoformat(), "evidence_sha256": initial["evidence_sha256"]},
+                "attempts": attempts,
                 "closing_observation": {"at": closed_at.isoformat(), "evidence_sha256": close["evidence_sha256"]}}
+        # SR5-01: the eight readings, verbatim, beside the outcome file (written first: no outcome without them)
+        kept = {"schema": jobs.SECTION_S_READINGS_SCHEMA, "job_id": job_id, "start_id": start_id,
+                "precondition": initial["reading"], "attempts": readings, "closing": close["reading"]}
+        with jobs._section_s_root_file(record, readings_rel).open("x", encoding="utf-8") as handle:
+            json.dump(kept, handle, indent=2)
+            handle.write("\n")
         target = jobs._section_s_root_file(record, rel)
         with target.open("x", encoding="utf-8") as handle:
             json.dump(body, handle, indent=2)
@@ -647,7 +715,7 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
             "limit": "Sequence evidence only; real read-only observer qualification required; no void or fallback"}
 
 
-def main(argv=None, *, allocation_runner=None, allocation_listing_observer=None, allocation_clock=None, allocation_sleep=None, allocation_ledger=None) -> int:
+def main(argv=None, *, allocation_runner=None, allocation_listing_observer=None, allocation_sdk_identity=None, allocation_clock=None, allocation_sleep=None, allocation_ledger=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  usage="colab_cli_job.py --root TITLE_ROOT --job JOB_ID (--out DIR [--dry-run] | --check)")
     ap.add_argument("--root", required=True, help="the title root (holds jobs/<job_id>/)")
@@ -674,7 +742,8 @@ def main(argv=None, *, allocation_runner=None, allocation_listing_observer=None,
             ledger = allocation_ledger or Ledger((record.root / pinned).resolve())
             try:
                 result = allocate_section_s(record, ledger, args.job, args.dispatcher,
-                    runner=allocation_runner, listing_observer=allocation_listing_observer, clock=allocation_clock, sleep=allocation_sleep)
+                    runner=allocation_runner, listing_observer=allocation_listing_observer,
+                    sdk_identity=allocation_sdk_identity, clock=allocation_clock, sleep=allocation_sleep)
             except (ValueError, OSError) as error:
                 raise Refused("allocation preflight refused: " + str(error)) from None
             print(json.dumps(result))

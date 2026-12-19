@@ -1234,9 +1234,11 @@
    "note": "revision 2 on MV-2 files 1 to 103: independent review ACCEPT AS CLIP, no High or Medium, eight Lows (S05-01 to S05-08). No temporal defect found on 103 frames. Open for a person's real-time viewing: whether the equator line reads as the ground's outline (S05-02), the 04 to 05 cut (S05-08). Not assessed: sound, sync by ear, platform encode, captions in a player. A clip ruling, not a shot or film acceptance."
   },
   "13": {
-   "status": "WITH_REVIEWER",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/review-shot13-r1-20261219.md (revision 1 sent back); revision 2 is with the same reviewer for a delta re-check",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "8fc41583583b3676fe57e4efe689528eedf7e32ea22a145559cee5097b214ad3"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/review-shot13-r2-20261219.md",
    "builds": {
     "f99cd049bd344c42c24fd2606d53c050cdf2735691471c7fb17f804b1b8643d0": {
      "disposition": "SENT_BACK",
@@ -1244,8 +1246,9 @@
      "note": "independent review: SEND BACK. S13-01 Medium (statement panel and credit panel 2 to 3 px apart, merging on a small screen); S13-02 Medium (nothing marks the drifting clouds as an illustration on the shot that says what is not modelled); Lows S13-03 to S13-09. The plate was found clean on all 142 frames. Root's fix order is in decisions.jsonl."
     },
     "8fc41583583b3676fe57e4efe689528eedf7e32ea22a145559cee5097b214ad3": {
-     "disposition": "WITH_REVIEWER",
-     "note": "revision 2 on the same MV-2 files 39 to 180: overlay changes only (statement raised 100 px; credit unit carries the drift line, four wider rows centred under the statement; 43 px between the panels; credit panel 50.7 px inside the limb at its nearest). Handed to the same reviewer for a delta re-check; nothing is accepted"
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/review-shot13-r2-20261219.md",
+     "note": "delta re-check of revision 2: ACCEPT AS CLIP, no High or Medium. S13-01, S13-02 and S13-05 closed by the reviewer's own measurement (42 clear rows between the panels; the drift line legible at 1920 and 390 px; credit 48.9 to 50.5 px inside the limb). Open Lows for a person's real-time viewing: S13-03, S13-04, S13-06, S13-07, S13-08, S13-09, S13R2-01 (the larger credit block under the statement). A clip acceptance, not a shot or film acceptance."
     }
    }
   }

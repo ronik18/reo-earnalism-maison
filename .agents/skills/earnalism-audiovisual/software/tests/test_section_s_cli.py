@@ -575,6 +575,7 @@ class SectionSVoidCommandTests(RunFixture):
             return {"returned_assignment": False, "evidence_sha256": None}
         return self.mod.allocate_section_s(rec or self.rec, self.ledger, self.job_id, "fixture-dispatcher",
                                            runner=runner, listing_observer=lambda **kw: self.snapshot(),
+                                           sdk_identity=self.client.sdk_fixture,
                                            clock=lambda: self.now, sleep=self.sleep)
 
     def honest(self):
@@ -702,6 +703,32 @@ class SectionSVoidCommandTests(RunFixture):
         self.shift("section_s_allocation_attempt", 2, "started_at", -1)
         self.refused("209 s after attempt 2")
 
+    # ---- SR5-01 helpers: the readings file beside the outcome file and the hashes that follow from it
+    def readings_path(self, rel):
+        return (self.rec.root / rel).with_name(jobs.SECTION_S_READINGS_NAME)
+
+    def edit_readings(self, rel, fn):
+        path = self.readings_path(rel)
+        kept = json.loads(path.read_text())
+        fn(kept)
+        path.write_text(json.dumps(kept, indent=2) + "\n")
+
+    def resync_hashes(self, rel):
+        """Recompute every evidence hash in the events and in the outcome file from the stored readings."""
+        kept = json.loads(self.readings_path(rel).read_text())
+        digest = jobs.section_s_reading_hash
+        self.change("section_s_colab_start", 0, precondition_evidence_sha256=digest(kept["precondition"]))
+        for n, reading in enumerate(kept["attempts"]):
+            self.change("section_s_allocation_attempt", n, evidence_sha256=digest(reading))
+        self.change("section_s_allocation_close", 0, evidence_sha256=digest(kept["closing"]))
+        path = self.rec.root / rel
+        body = json.loads(path.read_text())
+        body["precondition_observation"]["evidence_sha256"] = digest(kept["precondition"])
+        for n, reading in enumerate(kept["attempts"]):
+            body["attempts"][n]["evidence_sha256"] = digest(reading)
+        body["closing_observation"]["evidence_sha256"] = digest(kept["closing"])
+        path.write_text(json.dumps(body, indent=2) + "\n")
+
     def attempt_event(self, n):
         return self.detail("section_s_allocation_attempt", n)(json.loads(self.rec.path.read_text()))
 
@@ -736,6 +763,10 @@ class SectionSVoidCommandTests(RunFixture):
         body["attempts"][5].update(request_ended_at=ended, at=late)
         body["closing_observation"]["at"] = closed
         path.write_text(json.dumps(body, indent=2) + "\n")
+        # SR5-01: a reading's observed time must equal its event's time, so the two readings move with the events
+        self.edit_readings(rel, lambda kept: (kept["attempts"][5].update(observed_at=late),
+                                              kept["closing"].update(observed_at=closed)))
+        self.resync_hashes(rel)
         cli.cmd_section_s_void(self.args())
         self.assertEqual(self.states(), ["void"])
 
@@ -926,6 +957,189 @@ class SectionSVoidCommandTests(RunFixture):
         cli.cmd_section_s_void(self.args(ledger=str(self.ledger.path)))   # the pinned path itself is the same ledger
         self.assertEqual(self.states(), ["void"])
 
+    # ---- SR5-01: the eight readings are kept and every hash is recomputed from them
+    def test_the_honest_run_keeps_eight_readings_whose_hashes_and_times_equal_the_events(self):
+        rel = self.honest()
+        kept = json.loads(self.readings_path(rel).read_text())
+        self.assertEqual(kept["schema"], jobs.SECTION_S_READINGS_SCHEMA)
+        self.assertEqual(self.readings_path(rel).parent, (self.rec.root / rel).parent)
+        self.assertEqual(len(kept["attempts"]), 6)
+        events = json.loads(self.rec.path.read_text())["events"]
+        attempts = [e["detail"] for e in events if e["result"] == "section_s_allocation_attempt"]
+        for reading, event in zip(kept["attempts"], attempts):
+            self.assertEqual(jobs.section_s_reading_hash(reading), event["evidence_sha256"])
+            self.assertEqual(reading["observed_at"], event["at"])
+        # the client hashes with the same shared function (no second serialisation)
+        self.assertEqual(self.mod._listing_reading(kept["closing"], not_before=self.now.replace(year=2026), now=self.now
+                         + self.timedelta(days=1))["evidence_sha256"], jobs.section_s_reading_hash(kept["closing"]))
+        cli.cmd_section_s_void(self.args())
+        self.assertEqual(self.states(), ["void"])
+
+    def test_a_missing_unreadable_or_malformed_readings_file_is_refused(self):
+        rel = self.honest()
+        path = self.readings_path(rel)
+        original = path.read_text()
+        path.unlink()
+        self.refused("allocation readings file .* cannot be read")
+        path.write_text("{not json")
+        self.refused("allocation readings file .* cannot be read")
+        for mutate in (lambda k: k.update(extra=1), lambda k: k.pop("closing"), lambda k: k.update(job_id="other"),
+                       lambda k: k.update(start_id="other"), lambda k: k.update(schema="eav.other/1")):
+            with self.subTest(mutate=mutate):
+                path.write_text(original)
+                self.edit_readings(rel, mutate)
+                self.refused("allocation readings file is malformed")
+
+    def test_an_extra_or_missing_reading_is_refused(self):
+        rel = self.honest()
+        self.edit_readings(rel, lambda k: k["attempts"].append(dict(k["attempts"][0])))
+        self.refused("exactly six attempt readings")
+        self.edit_readings(rel, lambda k: (k["attempts"].pop(), k["attempts"].pop()))
+        self.refused("exactly six attempt readings")
+
+    def test_a_reading_edited_after_the_fact_is_refused_by_its_hash(self):
+        rel = self.honest()
+        for where in ("precondition", 0, 3, 5, "closing"):
+            with self.subTest(where=where):
+                def edit(kept, where=where):
+                    reading = kept[where] if isinstance(where, str) else kept["attempts"][where]
+                    reading["observed_at"] = reading["observed_at"].replace("+00:00", ".5+00:00") if "." not in reading["observed_at"] else reading["observed_at"][:-7] + "9+00:00"
+                original = self.readings_path(rel).read_text()
+                self.edit_readings(rel, edit)
+                self.refused("hash of .* does not equal the recorded evidence_sha256")
+                self.readings_path(rel).write_text(original)
+
+    def test_a_reading_that_is_not_an_empty_readable_listing_is_refused(self):
+        rel = self.honest()
+        for change in ({"assignment_count": 1}, {"readable": False, "assignment_count": None}, {"assignment_count": True},
+                       {"schema": "eav.other/1"}):
+            with self.subTest(change=change):
+                original = self.readings_path(rel).read_text()
+                self.edit_readings(rel, lambda k, change=change: k["attempts"][2].update(change))
+                self.refused("is not a readable account-wide listing with zero assignments")
+                self.readings_path(rel).write_text(original)
+
+    def test_a_reading_time_that_differs_from_its_event_is_refused_even_with_consistent_hashes(self):
+        rel = self.honest()
+        for where in ("precondition", 1, "closing"):
+            with self.subTest(where=where):
+                def edit(kept, where=where):
+                    reading = kept[where] if isinstance(where, str) else kept["attempts"][where]
+                    reading["observed_at"] = self.iso_shift(reading["observed_at"], -1)
+                original, record, outcome = (self.readings_path(rel).read_text(), self.rec.path.read_text(),
+                                             (self.rec.root / rel).read_text())
+                self.edit_readings(rel, edit)
+                self.resync_hashes(rel)   # every hash now agrees with the stored reading; only its time is wrong
+                self.refused("observed time of .* differs from its event's time")
+                self.readings_path(rel).write_text(original)
+                self.rec.path.write_text(record)
+                (self.rec.root / rel).write_text(outcome)
+
+    def test_an_event_hash_that_differs_from_the_reading_is_refused(self):
+        rel = self.honest()
+        self.change("section_s_allocation_attempt", 2, evidence_sha256="0" * 64)
+        self.refused("evidence_sha256 differs|does not equal the recorded evidence_sha256")
+
+    # ---- SR5-02: the SDK identity in the start event and the outcome file
+    def test_the_start_event_and_outcome_carry_the_sdk_identity_and_agree(self):
+        rel = self.honest()
+        start = self.detail("section_s_colab_start", 0)(json.loads(self.rec.path.read_text()))
+        body = json.loads((self.rec.root / rel).read_text())
+        self.assertEqual((start["sdk_version"], start["sdk_sha256"]), (self.client.SDK_FIXTURE["version"], self.client.SDK_FIXTURE["sha256"]))
+        self.assertEqual((body["sdk_version"], body["sdk_sha256"]), (start["sdk_version"], start["sdk_sha256"]))
+
+    def test_a_missing_malformed_or_unequal_sdk_identity_is_refused(self):
+        rel = self.honest()
+        record, outcome = self.rec.path.read_text(), (self.rec.root / rel).read_text()
+        def restore():
+            self.rec.path.write_text(record)
+            (self.rec.root / rel).write_text(outcome)
+        def edit_outcome(**fields):
+            path = self.rec.root / rel
+            body = json.loads(path.read_text())
+            for k, v in fields.items():
+                body.pop(k) if v is None else body.__setitem__(k, v)
+            path.write_text(json.dumps(body, indent=2) + "\n")
+        cases = [("event version missing", lambda: self.edit_record(lambda d: self.detail("section_s_colab_start", 0)(d).pop("sdk_version")), "start event has no sdk_version"),
+                 ("event hash missing", lambda: self.edit_record(lambda d: self.detail("section_s_colab_start", 0)(d).pop("sdk_sha256")), "start event has no sdk_sha256"),
+                 ("event version empty", lambda: self.change("section_s_colab_start", 0, sdk_version="  "), "start event has no sdk_version"),
+                 ("event hash uppercase", lambda: (self.change("section_s_colab_start", 0, sdk_sha256="A" * 64), edit_outcome(sdk_sha256="A" * 64)), "64 lowercase hex"),
+                 ("event hash short", lambda: (self.change("section_s_colab_start", 0, sdk_sha256="a" * 63), edit_outcome(sdk_sha256="a" * 63)), "64 lowercase hex"),
+                 ("outcome version missing", lambda: edit_outcome(sdk_version=None), "cannot be read|outcome file has no sdk_version|unknown or generation"),
+                 ("outcome version differs", lambda: edit_outcome(sdk_version="0.0.1"), "sdk_version differs"),
+                 ("outcome hash differs", lambda: edit_outcome(sdk_sha256="b" * 64), "sdk_sha256 differs")]
+        for name, apply, pattern in cases:
+            with self.subTest(case=name):
+                restore()
+                apply()
+                try:
+                    self.refused(pattern, plain=False)
+                except cli.Stop:
+                    raise
+        restore()
+        cli.cmd_section_s_void(self.args())
+        self.assertEqual(self.states(), ["void"])
+
+    # ---- SR5-03: status holds an unfinished or uncertain allocation, and stays read only
+    def status(self):
+        lock = Path(str(self.ledger.path.resolve()) + ".lock")
+        if lock.exists():
+            lock.unlink()
+        before = self.snapshot_bytes()
+        found = jobs.section_s_status(Record.load(self.rec.root), ledger=self.ledger)
+        self.assertEqual(self.snapshot_bytes(), before)
+        self.assertFalse(lock.exists(), "a status read must not create the ledger's lock file")
+        return found
+
+    def test_status_holds_after_an_unknown_attempt(self):
+        def runner(argv, *, env_overrides):
+            raise RuntimeError("raw error")
+        result = self.mod.allocate_section_s(self.rec, self.ledger, self.job_id, "fixture-dispatcher", runner=runner,
+                                             listing_observer=lambda **kw: self.snapshot(), sdk_identity=self.client.sdk_fixture,
+                                             clock=lambda: self.now, sleep=self.sleep)
+        self.assertEqual(result["outcome"], "UNKNOWN")
+        found = self.status()
+        self.assertEqual(found["state"], "HOLD")
+        self.assertIn("UNKNOWN", found["message"])
+        self.assertEqual(self.states(), ["built"])
+
+    def test_status_holds_after_a_start_with_no_close_event(self):
+        self.honest()
+        self.edit_record(lambda d: d.__setitem__("events", [e for e in d["events"] if e["result"] != "section_s_allocation_close"]))
+        found = self.status()
+        self.assertEqual(found["state"], "HOLD")
+        self.assertIn("no close event", found["message"])
+
+    def test_status_holds_after_a_close_whose_listing_was_not_empty(self):
+        self.honest()
+        self.change("section_s_allocation_close", 0, assignments_empty=False)
+        found = self.status()
+        self.assertEqual(found["state"], "HOLD")
+        self.assertIn("not empty", found["message"])
+
+    def test_status_after_a_complete_allocation_and_before_any_allocation_is_not_held(self):
+        self.assertEqual(self.status()["message"], "Section S: built")
+        self.honest()
+        self.assertEqual(self.status()["message"], "Section S: built")
+
+    # ---- SR5-04: an UNKNOWN run cannot be voided and cannot fall through to RunPod
+    def test_a_timed_out_allocation_is_unknown_cannot_be_voided_and_cannot_reach_runpod(self):
+        def runner(argv, *, env_overrides):
+            raise TimeoutError("raw timeout")
+        result = self.mod.allocate_section_s(self.rec, self.ledger, self.job_id, "fixture-dispatcher", runner=runner,
+                                             listing_observer=lambda **kw: self.snapshot(), sdk_identity=self.client.sdk_fixture,
+                                             clock=lambda: self.now, sleep=self.sleep)
+        self.assertEqual(result["outcome"], "UNKNOWN")
+        before = self.snapshot_bytes()
+        with self.assertRaisesRegex(cli.Stop, "section S void refused"):
+            cli.cmd_section_s_void(self.args())
+        self.assertEqual(self.snapshot_bytes(), before)
+        self.assertEqual(self.states(), ["built"])
+        with self.assertRaises(ValueError):   # the replacement run cannot even be built without a recorded void
+            self.case.build("section-s-fallback", route="runpod")
+        with self.assertRaisesRegex(cli.Stop, "not the RunPod replacement"):
+            cli._modal_job(Record.load(self.rec.root), self.job_id, self.ledger, "runpod", "request")
+
     def test_the_command_is_wired_and_the_status_shows_the_register_read_only(self):
         self.assertIs(cli.COMMANDS["section-s-void"], cli.cmd_section_s_void)
         parsed = cli._parser().parse_args(["section-s-void", self.job_id, "--root", str(self.root)])
@@ -939,6 +1153,93 @@ class SectionSVoidCommandTests(RunFixture):
             cli.cmd_status(argparse.Namespace(root=self.rec.root, ledger=None, rates=None))
         self.assertIn("Section S: built", out.getvalue())
         self.assertEqual(self.snapshot_bytes(), before)
+
+
+class EnvelopeTagTests(RunFixture):
+    """SR5-05: the RunPod dollars of the section S replacement carry the section S authority tag, and it is checked again
+    before the RunPod request can be built. The provider ledger itself is stubbed; nothing is written or called."""
+
+    def setUp(self):
+        super().setUp()
+        self.first, self.second = self.fallback()
+        self.job = {"job_id": self.second["job_id"], "notebook": "nb", "built_sha256": "b" * 64, "manifest": None}
+        self.args = argparse.Namespace(job_id=self.second["job_id"])
+        self.rec = Record.load(self.rec.root)
+        self.reserved = []
+
+    def tag(self):
+        return cli._section_s_envelope_suffix(self.rec, self.second["job_id"])
+
+    def reserve(self, **kw):
+        from decimal import Decimal
+        from eav import provider_spend as ps
+        def fake(ledger, policy, **fields):
+            self.reserved.append(fields)
+            return {"verdict": "ok", "reasons": [], "key": f"{fields['request_id']}#1", "duplicate": False}
+        with patch.object(cli, "_envelope_paths", return_value=(Path("l"), Path("p"))), \
+             patch.object(ps, "load_policy", return_value={}), patch.object(ps, "read_states", return_value={}), \
+             patch.object(ps, "reserve", fake), patch.object(cli, "_modal_rates", return_value={}), \
+             patch.object(cli, "_ledger", return_value=self.ledger), \
+             patch.object(cli.runpod_run, "usd_rates", return_value={"A100": 1.0}), \
+             patch.object(cli, "sha256_file", return_value="a" * 64):
+            return cli._envelope_reserve(self.args, self.rec, self.job, {"gpus": ["A100"], "worst_usd": Decimal("1.5")}, None)
+
+    def test_the_tag_has_the_closed_shape_of_the_title_ledger_tag(self):
+        from eav import budget
+        suffix = self.tag()
+        self.assertTrue(suffix.startswith(cli._SECTION_S_ENVELOPE_MARK))
+        found = json.loads(suffix[len(cli._SECTION_S_ENVELOPE_MARK):])
+        self.assertEqual(budget.check_authority(found), found)
+        self.assertEqual(found["kind"], "section_s")
+        self.assertEqual(found["authority_sha256"], jobs._SECTION_S_AUTHORITY)
+        rows = [r for r in self.ledger.authority_entries("section_s") if r["job_id"] == self.second["job_id"]]
+        self.assertEqual(rows[0]["authority"], found)   # the same tag as on the title ledger row
+
+    def test_the_section_s_reservation_carries_the_tag(self):
+        self.reserve()
+        self.assertEqual(len(self.reserved), 1)
+        self.assertTrue(self.reserved[0]["model_version"].endswith(self.tag()))
+
+    def test_an_ordinary_job_reservation_is_unchanged(self):
+        other = {**self.job, "job_id": "ordinary-job"}
+        self.args = argparse.Namespace(job_id="ordinary-job")
+        self.reserve_ordinary = None
+        from decimal import Decimal
+        from eav import provider_spend as ps
+        seen = []
+        def fake(ledger, policy, **fields):
+            seen.append(fields)
+            return {"verdict": "ok", "reasons": [], "key": "ordinary-job#1", "duplicate": False}
+        with patch.object(cli, "_envelope_paths", return_value=(Path("l"), Path("p"))), \
+             patch.object(ps, "load_policy", return_value={}), patch.object(ps, "read_states", return_value={}), \
+             patch.object(ps, "reserve", fake), patch.object(cli, "_modal_rates", return_value={}), \
+             patch.object(cli, "_ledger", return_value=self.ledger), \
+             patch.object(cli.runpod_run, "usd_rates", return_value={"A100": 1.0}), \
+             patch.object(cli, "sha256_file", return_value="a" * 64):
+            cli._envelope_reserve(self.args, self.rec, other, {"gpus": ["A100"], "worst_usd": Decimal("1.5")}, None)
+        self.assertEqual(seen[0]["model_version"], "runpod secure cloud; classes A100; worst case priced at the dearest ceiling")
+
+    def refusal(self, model_version):
+        from eav import provider_spend as ps
+        key = f"{self.second['job_id']}#1"
+        state = {"released": False, "settles": [], "reserve": {
+            "provider": "runpod", "project": "earnalism", "request_id": self.second["job_id"], "candidate_sha256": "a" * 64,
+            "source_sha256": "b" * 64, "worst_case_usd": "2.00", "model_version": model_version}}
+        with patch.object(cli, "_envelope_paths", return_value=(Path("l"), Path("p"))), \
+             patch.object(ps, "read_states", return_value={key: state}), patch.object(cli, "sha256_file", return_value="a" * 64), \
+             patch.object(cli, "_plan_or_stop", return_value={"worst_usd": 1}), patch.object(cli, "_ledger", return_value=self.ledger):
+            return cli._envelope_runner_refusal(self.args, self.rec, self.job, {"provider_key": key})
+
+    def test_a_tagged_reservation_passes_and_an_untagged_or_mistagged_one_is_refused(self):
+        base = "runpod secure cloud; classes A100; worst case priced at the dearest ceiling"
+        self.assertIsNone(self.refusal(base + self.tag()))
+        for name, version in (("untagged", base), ("empty", ""), ("tag twice", base + self.tag() + self.tag()),
+                              ("another contract", base + cli._SECTION_S_ENVELOPE_MARK
+                               + json.dumps({"kind": "section_s", "authority_sha256": jobs._SECTION_S_AUTHORITY,
+                                             "contract_sha256": "0" * 64}, sort_keys=True, separators=(",", ":"))),
+                              ("tag not last", base + self.tag() + "; extra")):
+            with self.subTest(case=name):
+                self.assertIn("does not carry the section S authority tag", self.refusal(version) or "")
 
 
 class AdoptTests(unittest.TestCase):
