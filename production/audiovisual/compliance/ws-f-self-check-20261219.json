@@ -1,0 +1,253 @@
+{
+  "schema": "eav.ws-f-evidence-self-check/1",
+  "at": "2026-12-18T20:26:19.085664+00:00",
+  "owner": "Codex WS-F record author",
+  "status": "SELF_CHECK_PENDING_INDEPENDENT_REVIEW",
+  "reviewer_required": "Separate integration-owner/peer review; this manifest is not that review",
+  "implementer_self_validation": {
+    "named_raw_response_snapshots_rehashed": 18,
+    "raw_response_rehash_is_not_policy_body_or_legal_validation": true,
+    "all18_music_rows_ContentID_checked_false_result_null": true,
+    "all18_music_commercial_dispositions_HOLD_preserved": true,
+    "all6_active_regions_named": true,
+    "all6_regions_title_and_worldwide_clearance_not_established": true
+  },
+  "previous_implementer_checks_as_recorded_not_reperformed_here": {
+    "all18_music_rows_ContentID_checked_false_result_null": true,
+    "all18_music_commercial_dispositions_HOLD_preserved": true,
+    "exact_v75_script_SHA256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50",
+    "three_popular_bodies_compared_77_sentences": true,
+    "S43_direct_NOAA_three_body_comparison": true,
+    "Esri_raw_body_unavailable": true,
+    "PH_TH_statutory_captures_only_IN_SG_HOLD": true,
+    "private_paths_signed_links_and_credentials_excluded": true
+  },
+  "raw_response_snapshot_pins": [
+    {
+      "id": "music:weights_card",
+      "url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B/resolve/82cd0d7b6322bd28cd4e830fe675ddb6180ce36c/README.md",
+      "sha256": "b5674b0c01f5b8e6e38291f1d36baa749a60f5cd5c450b70d23e247a772d930f",
+      "bytes": 3513,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "BODY_READ_AS_SCOPED_IN_MUSIC_RECORD",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "music:code_license",
+      "url": "https://raw.githubusercontent.com/ace-step/ACE-Step/1bee4c9f5b43e30995f8d4d33b3919197ce1bd68/LICENSE",
+      "sha256": "1402dd74e3b2fecdfc7cd4427a924b93cbd134eb96f09d0df80dcd01fc29102a",
+      "bytes": 11359,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "BODY_READ_AS_SCOPED_IN_MUSIC_RECORD",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "music:code_readme",
+      "url": "https://raw.githubusercontent.com/ace-step/ACE-Step/1bee4c9f5b43e30995f8d4d33b3919197ce1bd68/README.md",
+      "sha256": "7a3de19b5471d434b1222c82f4bd93c0c4de46bf4b3726441f55a2771f52b9eb",
+      "bytes": 18797,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "BODY_READ_AS_SCOPED_IN_MUSIC_RECORD",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "music:apache_terms",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "BODY_READ_AS_SCOPED_IN_MUSIC_RECORD",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "music:youtube_content_id",
+      "url": "https://support.google.com/youtube/answer/2605065?hl=en",
+      "sha256": "2e43f5c94cae01ece42a7330589117b997ab498ac3acd121fedafa16a602d62d",
+      "bytes": 1656914,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "BODY_READ_AS_SCOPED_IN_MUSIC_RECORD",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "music:youtube_checks",
+      "url": "https://support.google.com/youtube/answer/57407?hl=en",
+      "sha256": "f3cc695b8273629b28dcfae9cb16b1440e6fe3381bb7106a0b89c282e36d25d7",
+      "bytes": 1686799,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "BODY_READ_AS_SCOPED_IN_MUSIC_RECORD",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "music:youtube_monetization",
+      "url": "https://support.google.com/youtube/answer/2490020?hl=en",
+      "sha256": "4f0a3bdee1c1bad12b44b9cf3d1e4ca8b08018ab530e97562b431bdd3a8949a9",
+      "bytes": 1661995,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "BODY_READ_AS_SCOPED_IN_MUSIC_RECORD",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "music:youtube_ai_disclosure",
+      "url": "https://support.google.com/youtube/answer/14328491?hl=en",
+      "sha256": "258f8462889840eabdc033f03ebee61ffbcc98578f69611076fd6e47011f8daa",
+      "bytes": 1675478,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "BODY_READ_AS_SCOPED_IN_MUSIC_RECORD",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "music:meta_music_guidelines",
+      "url": "https://www.facebook.com/legal/music_guidelines",
+      "sha256": "58c7ebed0b5ec98aab8f85d7db0822147a2181dccfa42c555df15be0f6817926",
+      "bytes": 428779,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "NOT_CAPTURED",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "popular:smithsonian",
+      "url": "https://howthingsfly.si.edu/ask-an-explainer/if-earth-stopped-rotating-its-axis-what-would-happen",
+      "sha256": "3ca4864eac270c1e6136d094139b3e00accead0bac21a0e9c7ef6d3d5c25dcf8",
+      "bytes": 25668,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "EXTRACTION_COMPLETENESS_UNKNOWN",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "popular:sciencefocus",
+      "url": "https://www.sciencefocus.com/planet-earth/the-thought-experiment-what-would-happen-if-the-earth-stopped-spinning",
+      "sha256": "360b9226e6add4e260b5e6c91c2954143c3ed52aee4bf4e203de6b0e32fb9381",
+      "bytes": 1115803,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "EXTRACTION_COMPLETENESS_UNKNOWN",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "popular:livescience",
+      "url": "https://www.livescience.com/what-if-earth-stopped-spinning.html",
+      "sha256": "1d5d36f6ac713391ed828f91dc766ef88e0e0184a5209c34dcce21a34b5904e4",
+      "bytes": 1915567,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "EXTRACTION_COMPLETENESS_UNKNOWN",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "NOAA:F-17.4",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html",
+      "sha256": "dc242236aac89250b700295c0090b10ca2d51b5555883cc6d0a5c047cd1bb3d3",
+      "bytes": 33524,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "BOUNDED_SOURCE_COMPARISON_ONLY",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "NOAA:F-17.5",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html",
+      "sha256": "7cc9f103fde017ab1abe7a25381e203286d3e7c0b0bcb5b5b3f49022f129f993",
+      "bytes": 32658,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "BOUNDED_SOURCE_COMPARISON_ONLY",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "NOAA:F-17.6",
+      "url": "https://oceanservice.noaa.gov/facts/tradewinds.html",
+      "sha256": "880ea025257d44c94391073fdbccca827c85f64e35decc6bdc65498c4fdbe40b",
+      "bytes": 28346,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "BOUNDED_SOURCE_COMPARISON_ONLY",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "instagram:meta-help-ai-content",
+      "url": "https://www.meta.com/help/artificial-intelligence/1783222608822690/",
+      "sha256": "b14ff4be2c242ae254d1f8ee12a76341c94b6d06b346e703925861300f8d5a07",
+      "bytes": 1475414,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "OFFICIAL_BODY_CAPTURED_SCOPED_POLICY_ONLY",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "instagram:meta-newsroom-approach",
+      "url": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/",
+      "sha256": "dc218bf8a7115a77b1d3e474347657023845da92f505408ffeebb8462e0019c6",
+      "bytes": 358033,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "OFFICIAL_BODY_CAPTURED_SCOPED_POLICY_ONLY",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    },
+    {
+      "id": "instagram:meta-newsroom-labeling",
+      "url": "https://about.fb.com/news/2024/02/labeling-ai-generated-images-on-facebook-instagram-and-threads/",
+      "sha256": "609e7d5ef95d35760012e65d3e351e2fe8c4e798364c71cff319266db0aa1788",
+      "bytes": 525743,
+      "capture_class": "RAW_HTTP_RESPONSE_PRIVATE",
+      "body_status": "OFFICIAL_BODY_CAPTURED_SCOPED_POLICY_ONLY",
+      "local_rehash": "MATCHED_BY_RECORD_AUTHOR",
+      "public_repository_reproducibility": "NOT_REPRODUCIBLE_WITHOUT_PRIVATE_CAPTURE_ACCESS"
+    }
+  ],
+  "private_snapshot_limit": "All18 raw responses remain private. Their bytes and article/policy/statute contents are not reproducible from public repository hashes alone. Meta music-guidelines raw response is not a captured usable policy body. The18list excludes PH/TH statutory captures and derived comparison texts, which have their own scoped record hashes. No actual originality, rights, media or platform review is supplied by rehashing.",
+  "actual_media_listening_or_watch": false,
+  "copyright_platform_territorial_master_release_acceptance": false,
+  "integration": "Supporting evidence for the existing eleven-gate system, not a parallel gate or automatic title clearance. Canonical title rights and final-master decisions remain integration-owned.",
+  "independent_peer_root_review": "PENDING_SEPARATE_RECORD_NOT_PROVIDED_BY_AUTHOR",
+  "files": [
+    {
+      "path": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+      "bytes": 47644,
+      "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955"
+    },
+    {
+      "path": "production/audiovisual/compliance/instagram-synthetic-policy-20261219.json",
+      "bytes": 9590,
+      "sha256": "2c3083868518aac164d3e6e2256a4e2d4cb485da75dc87989fc7779779d74d26"
+    },
+    {
+      "path": "production/audiovisual/compliance/regional-copyright-captures-20261219.json",
+      "bytes": 18241,
+      "sha256": "cbdc8373e0f3a43890e1f7145989d7fc7a7c6a3d3a98b850e7faab2876eee436"
+    },
+    {
+      "path": "production/audiovisual/compliance/earth-script-originality-comparison-20261219.json",
+      "bytes": 9915,
+      "sha256": "2795dd2f28e8dc1cbcb765002df385556edd7b301467d1a2966578038827c2ee"
+    },
+    {
+      "path": "production/audiovisual/compliance/ws-e-existing-source-index-20261219.json",
+      "bytes": 1361,
+      "sha256": "b8549cfab291003d42e8de4842445d59f59883defc7ed57883146a56dd9d1cee"
+    }
+  ],
+  "conditions": [
+    "Supporting evidence only: the structured scope identifies the assessment target and does not assert cleared, permitted or owned rights, a typed release review, or readiness to publish.",
+    "A separately authored, item-specific, hash-bound review with the actual reviewer, producer, subject, title and evidence is required for any release-gate PASS.",
+    "This update checks record structure, preserved dispositions and file bindings only; it does not rehash the private 18 response bodies or repeat the earlier corpus or policy readings.",
+    "The separate independent review, actual final media review, copyright, territorial and platform decisions remain outstanding. Snapshot hashes alone do not establish their contents or legal effect."
+  ],
+  "scope": {
+    "territories": "worldwide",
+    "uses": [
+      "commercial"
+    ]
+  },
+  "quotations": [],
+  "record_updated_at_utc": "2026-12-19T02:45:28.753280+00:00"
+}

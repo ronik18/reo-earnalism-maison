@@ -1,0 +1,333 @@
+{
+  "schema": "eav.official-regional-copyright-captures/2",
+  "at": "2026-12-18T19:10:44.433284+00:00",
+  "request": "PR1367850482024",
+  "request_url": "https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7850482024",
+  "completion": "PARTIAL_FRESH_2_OF_6_REGION_BODIES_CAPTURED; PRIOR_US_BODY_PINS_REFERENCED; NO_LEGAL_CLEARANCE",
+  "records": [
+    {
+      "region": "IN",
+      "version_and_authority": {
+        "title": "CopyrightAct1957,Act14of1957 (WIPO22949 labelled amendeduptoAct18of2023)",
+        "version_year": 2023,
+        "official_index": "https://www.wipo.int/wipolex/en/legislation/details/22949",
+        "language": "English intended; no usable English bodycaptured",
+        "translation_limit": "WIPO22949 explicitly warns amended text and consolidatedversion notyetavailable; Hindi2017 and French1999 are older referenceversions and were not substituted.",
+        "scope_refs": [
+          "No statutory body accepted from failedPDF routes; no sections or contemporary legal position verified from a captured text."
+        ]
+      },
+      "capture_status": "HOLD_BODY_NOT_CAPTURED",
+      "attempts": [
+        {
+          "region": "IN",
+          "canonical_route": "https://copyright.gov.in/documents/copyright_act_1957.pdf",
+          "at": "2026-12-18T19:07:09.894243+00:00",
+          "attempt_policy": "One bounded fetch per new route; no retry; signed resource URLs used only in memory and never retained.",
+          "status": "HOLD_BODY_UNAVAILABLE",
+          "error_type": "URLError",
+          "http_status": null
+        },
+        {
+          "region": "IN",
+          "canonical_route": "https://www.wipo.int/wipolex/en/legislation/details/22949",
+          "at": "2026-12-18T19:09:02.867405+00:00",
+          "attempt_policy": "One attempt on distinct official body route; no retry",
+          "resource_canonical_url": "https://wipolex-res.wipo.int/edocs/lexdocs/laws/en/in/in153en_1.pdf",
+          "raw_HTTP_body_sha256": "dad814dd5fe5403bf32b8d386357300ba6e48abb464c062f4e75d10af6e0bfbb",
+          "raw_HTTP_body_bytes": 230007,
+          "response": {
+            "status": 200,
+            "content_type": "text/html; charset=utf-8",
+            "last_modified": null
+          },
+          "status": "HOLD_BODY_UNAVAILABLE",
+          "error_type": "ValueError",
+          "http_status": null,
+          "reason": "Not_PDF_body"
+        }
+      ],
+      "title_clearance": "NOT_ESTABLISHED",
+      "worldwide_social_distribution_clearance": "NOT_ESTABLISHED",
+      "remaining_action": "Existingprincipalcloud/browser can supply exact currentofficial/WIPO bodybytes plus canonical URL, retrievalUTC/version and hash; do not need owner payment, newservice ortitle-levelpermission to continue sourcecollection."
+    },
+    {
+      "region": "US",
+      "capture_status": "PRIOR_CATALOGUE_BODY_PINS_ONLY_NOT_RECAPTURED",
+      "catalogue_ref": {
+        "path": "production/audiovisual/compliance/evidence-catalog-20261218.json",
+        "ref": "9ae8d691dd4867e66e9874567ae96febf5fda4b3",
+        "git_blob_sha1": "dce42339f21be1e9a5d7203c1b277482a1e99caf"
+      },
+      "prior_catalogue_entries": [
+        {
+          "id": "literary-followup-us-title17-chapter1",
+          "public_url": "https://www.copyright.gov/title17/92chap1.html",
+          "snapshot_sha256": "47bd52068ce0b6a8323b87cbeff806ed957125747d600c7d05ff0de4641a3f3e",
+          "snapshot_bytes": 642177,
+          "snapshot_at_utc": "2026-12-18T04:25:13.114308+00:00",
+          "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+          "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+          "snapshot_kind": "raw_http_body",
+          "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+          "source_class": "OFFICIAL_PRIMARY_LEGISLATION_BYTES_OR_OFFICIAL_TRANSLATION"
+        },
+        {
+          "id": "literary-followup-us-title17-chapter3",
+          "public_url": "https://www.copyright.gov/title17/92chap3.html",
+          "snapshot_sha256": "46e20410dc3dd74d5c51e7c99e64e8cf62f7c7a138e5f19f72c8ca8637c2c30a",
+          "snapshot_bytes": 71044,
+          "snapshot_at_utc": "2026-12-18T04:25:13.370724+00:00",
+          "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+          "evidence_status": "ORIGIN_BYTES_RETRIEVED",
+          "snapshot_kind": "raw_http_body",
+          "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+          "source_class": "OFFICIAL_PRIMARY_LEGISLATION_BYTES_OR_OFFICIAL_TRANSLATION"
+        }
+      ],
+      "this_record_fresh_body_capture": false,
+      "title_clearance": "NOT_ESTABLISHED",
+      "worldwide_social_distribution_clearance": "NOT_ESTABLISHED",
+      "remaining_action": "Revalidate the actual applicable primary text/currentness and exact work/edition/use before any legal scope decision; catalogue metadata is not a new body capture or legal clearance."
+    },
+    {
+      "region": "GB",
+      "capture_status": "HOLD_NO_USABLE_BODY_PRIOR_CATALOGUE_EMPTY_RESPONSES",
+      "catalogue_ref": {
+        "path": "production/audiovisual/compliance/evidence-catalog-20261218.json",
+        "ref": "9ae8d691dd4867e66e9874567ae96febf5fda4b3",
+        "git_blob_sha1": "dce42339f21be1e9a5d7203c1b277482a1e99caf"
+      },
+      "prior_catalogue_entries": [
+        {
+          "id": "literary-followup-gb-cdpa-section12",
+          "public_url": "https://www.legislation.gov.uk/ukpga/1988/48/section/12",
+          "snapshot_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "snapshot_bytes": 0,
+          "snapshot_at_utc": "2026-12-18T04:23:52.242519+00:00",
+          "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+          "evidence_status": "NO_USABLE_ORIGIN_BODY",
+          "snapshot_kind": "raw_http_body",
+          "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+          "source_class": "UNAVAILABLE_ORIGIN"
+        },
+        {
+          "id": "literary-followup-gb-cdpa-section12-xml",
+          "public_url": "https://www.legislation.gov.uk/ukpga/1988/48/section/12/data.xml",
+          "snapshot_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "snapshot_bytes": 0,
+          "snapshot_at_utc": "2026-12-18T04:25:10.495002+00:00",
+          "timestamp_kind": "filesystem_mtime_observed_not_request_time",
+          "evidence_status": "NO_USABLE_ORIGIN_BODY",
+          "snapshot_kind": "raw_http_body",
+          "storage_class": "PRIVATE_RESEARCH_SNAPSHOT_NOT_FOR_GIT",
+          "source_class": "UNAVAILABLE_ORIGIN"
+        }
+      ],
+      "this_record_fresh_body_capture": false,
+      "title_clearance": "NOT_ESTABLISHED",
+      "worldwide_social_distribution_clearance": "NOT_ESTABLISHED",
+      "remaining_action": "Revalidate the actual applicable primary text/currentness and exact work/edition/use before any legal scope decision; catalogue metadata is not a new body capture or legal clearance.",
+      "unpinned_browser_observation_limit": "Earlier primary-page observation notes, if used, remain ASSESSMENT_TEXT_NOT_PINNED. Empty-body hashes are not statute text or a PASS."
+    },
+    {
+      "region": "SG",
+      "version_and_authority": {
+        "title": "CopyrightAct2021 (2020RevisedEdition, WIPO23201 amendeduptoMarch9,2025)",
+        "version_year": 2025,
+        "official_index": "https://www.wipo.int/wipolex/en/legislation/details/23201",
+        "language": "English intended; currentbody notcaptured",
+        "translation_limit": "WIPO identifies2025 consolidatedversion, but nationalSSO routes403 andresourceattemptnotPDF. Older WIPOtext584138 isSG168/2021, not the2025body and not substituted.",
+        "scope_refs": [
+          "Metadata only; current Act body and exact relevant provisions remain uncaptured."
+        ]
+      },
+      "capture_status": "HOLD_BODY_NOT_CAPTURED",
+      "attempts": [
+        {
+          "region": "SG",
+          "canonical_route": "https://www.wipo.int/wipolex/en/legislation/details/23201",
+          "at": "2026-12-18T19:07:09.894395+00:00",
+          "attempt_policy": "One bounded fetch per new route; no retry; signed resource URLs used only in memory and never retained.",
+          "resource_canonical_url": "https://wipolex-res.wipo.int/edocs/lexdocs/laws/en/sg/sg195en_1.pdf",
+          "status": "HOLD_BODY_UNAVAILABLE",
+          "error_type": "ValueError",
+          "http_status": null,
+          "reason": "Not_PDF_body"
+        },
+        {
+          "region": "SG",
+          "canonical_route": "https://sso.agc.gov.sg/Act/CA2021?ViewType=Pdf",
+          "at": "2026-12-18T19:09:02.868557+00:00",
+          "attempt_policy": "One attempt on distinct official body route; no retry",
+          "status": "HOLD_BODY_UNAVAILABLE",
+          "error_type": "HTTPError",
+          "http_status": 403
+        }
+      ],
+      "title_clearance": "NOT_ESTABLISHED",
+      "worldwide_social_distribution_clearance": "NOT_ESTABLISHED",
+      "remaining_action": "Existingprincipalcloud/browser can supply exact currentofficial/WIPO bodybytes plus canonical URL, retrievalUTC/version and hash; do not need owner payment, newservice ortitle-levelpermission to continue sourcecollection."
+    },
+    {
+      "region": "PH",
+      "version_and_authority": {
+        "title": "Intellectual Property Code ofthePhilippines, RepublicAct8293,2015Edition",
+        "version_year": 2015,
+        "amended_through": "RepublicAct10372 effectiveMarch22,2013 asnotedbyWIPO18399",
+        "official_index": "https://www.wipo.int/wipolex/en/legislation/details/18399",
+        "language": "English",
+        "translation_limit": "English statutory text, not a French translation. WIPO is an intergovernmental legislative repository, not a new national enactment or legal opinion. Revalidate for any later applicable amendment before final rights ruling.",
+        "national_source_attempt": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/4371",
+        "scope_refs": [
+          "PartIV copyright including sections172/177/213 appears in captured body; exact term/owner/derivative/territorial application still needs work-specific analysis."
+        ],
+        "inspection": "Actual HTTP HTMLbody fetched; scripts/tags removed, URLstrings omitted toavoid persistingexpiring links; full text retains2015edition,10372,PartIV andend239markers. ExactPDF retrieval failed; no PDF capture claimed."
+      },
+      "capture_status": "BODY_CAPTURED_WITH_LIMITATIONS",
+      "attempts": [
+        {
+          "region": "PH",
+          "canonical_route": "https://www.wipo.int/wipolex/en/legislation/details/18399",
+          "at": "2026-12-18T19:07:09.894503+00:00",
+          "attempt_policy": "One bounded fetch per new route; no retry; signed resource URLs used only in memory and never retained.",
+          "resource_canonical_url": "https://wipolex-res.wipo.int/edocs/lexdocs/laws/en/ph/ph198en.pdf",
+          "status": "HOLD_BODY_UNAVAILABLE",
+          "error_type": "ValueError",
+          "http_status": null,
+          "reason": "Not_PDF_body"
+        },
+        {
+          "region": "PH",
+          "canonical_route": "https://www.wipo.int/wipolex/en/text/488675",
+          "at": "2026-12-18T19:09:02.868382+00:00",
+          "attempt_policy": "One attempt on distinct official body route; no retry",
+          "raw_HTTP_body_sha256": "3bb10e884564a3972cd5818f3011dc9fac185ef71652e4ece66ee4718f68f89e",
+          "raw_HTTP_body_bytes": 282355,
+          "response": {
+            "status": 200,
+            "content_type": "text/html; charset=utf-8",
+            "last_modified": null
+          },
+          "capture_kind": "plaintext_extraction_of_actual_official_WIPO_HTML_body_not_PDF",
+          "raw_HTTP_body_not_retained": "HTML may contain expiring PDF links; hash retained, scripts/tags/URLs not persisted",
+          "text_has_copyright_part_and_end": true,
+          "status": "BODY_CAPTURED",
+          "sha256": "b559eaca52ca32b58e28fd3c7803fd32c08e6ab577984433a6c7960c38ef1d88",
+          "bytes": 231154,
+          "private_body_path": "Private supporting capture retained outside public Git; use the adjacent source and SHA256."
+        }
+      ],
+      "title_clearance": "NOT_ESTABLISHED",
+      "worldwide_social_distribution_clearance": "NOT_ESTABLISHED",
+      "accepted_capture": {
+        "private_body_path": "Private supporting capture retained outside public Git; use the adjacent source and SHA256.",
+        "sha256": "b559eaca52ca32b58e28fd3c7803fd32c08e6ab577984433a6c7960c38ef1d88",
+        "bytes": 231154,
+        "format": "derived_plaintext_from_actual_HTML_statutory_body_NOT_PDF",
+        "not_raw_pdf": true
+      }
+    },
+    {
+      "region": "TH",
+      "version_and_authority": {
+        "title": "Copyright Act B.E.2537(1994), consolidated English text throughNo5 B.E.2565(2022)",
+        "version_year": 2022,
+        "official_index": "https://www.wipo.int/wipolex/en/legislation/details/23909",
+        "language": "English",
+        "translation_limit": "Official DIP publication expressly states translation is information only, no legal force; Thai text formally published in Government Gazette is sole legal authority. Thai current authoritative body not captured here.",
+        "national_source": "https://www.ipthailand.go.th/wp-content/uploads/2025/05/COPYRIGHT-ACT-B.E.-2537-1994.pdf",
+        "verified_page_count": 26,
+        "scope_refs": [
+          "Definitions of audiovisual/cinematographic work, adaptation and communication topublic; exclusive rights and terms require exact applicable provision/asset analysis."
+        ],
+        "inspection": "RawPDF signature and604955B hash checked; pdfinfo26pages; official webextractionfirstpage inspected for title, amendment list and disclaimer. No complete legal analysis of26pages."
+      },
+      "capture_status": "BODY_CAPTURED_WITH_LIMITATIONS",
+      "attempts": [
+        {
+          "region": "TH",
+          "canonical_route": "https://www.ipthailand.go.th/wp-content/uploads/2025/05/COPYRIGHT-ACT-B.E.-2537-1994.pdf",
+          "at": "2026-12-18T19:07:09.893570+00:00",
+          "attempt_policy": "One bounded fetch per new route; no retry; signed resource URLs used only in memory and never retained.",
+          "status": "PDF_BODY_CAPTURED",
+          "sha256": "fea0fcbb48aec51697bf207341dd6a33dc9c272b4af212380a25cbf8a74203a6",
+          "bytes": 604955,
+          "private_body_path": "Private supporting capture retained outside public Git; use the adjacent source and SHA256.",
+          "response": {
+            "status": 200,
+            "content_type": "application/pdf",
+            "content_length": "604955",
+            "last_modified": "Mon, 26 Oct 2026 11:01:23 GMT"
+          }
+        }
+      ],
+      "title_clearance": "NOT_ESTABLISHED",
+      "worldwide_social_distribution_clearance": "NOT_ESTABLISHED",
+      "accepted_capture": {
+        "private_body_path": "Private supporting capture retained outside public Git; use the adjacent source and SHA256.",
+        "sha256": "fea0fcbb48aec51697bf207341dd6a33dc9c272b4af212380a25cbf8a74203a6",
+        "bytes": 604955,
+        "format": "PDF_exact_HTTP_body",
+        "not_raw_pdf": false
+      }
+    }
+  ],
+  "method": {
+    "HTTP": "One bounded25second request per distinctnewroute; PDFresource requests derived from freshWIPOmetadata; no retry tofailedroutes.",
+    "body_capture_rule": "%PDF validation requiredforPDF; catalogue/indexhtml or nonPDFdownloadresponse not acceptedasPDF. PH accepted onlyasexplicitplaintext extraction ofactualstatutoryHTMLbody withwhole-response hash recorded separately.",
+    "expiring_URL_policy": "No expiringWIPOresourceURL/query, responsecookie orHTMLcontaining signedlinks persisted. Stable canonical paths only.",
+    "currentness_limit": "WIPO latest-version metadata read on18Dec2026 doesnot independently prove no later national amendment; India catalogue expressly flags absent consolidatedversion.",
+    "no_legal_completion_inference": "Retrievinglegislation doesnot establish an exacttitle/edition/translation/adaptation/source/model-output/thirdparty-use authorization, originality, exclusiveownership orworldwideplatformclearance. Sixwebsitecountries do not defineworldwide socialdistribution."
+  },
+  "checks": [
+    "SavedbodyfilesSHA256 recomputed andmatched",
+    "TH PDFsignature,26pages andunencryptedfile confirmed",
+    "PH actualfetchedHTMLtext contains2015edition,10372,PartIV andend239 markers",
+    "NoSignedURLcredentialparameterpattern in persistedrecords orcapturedplaintext"
+  ],
+  "source_failures_retained": true,
+  "owner_action_required": false,
+  "paid_calls": 0,
+  "no_shared_rights_or_state_changed": true,
+  "retained_capture_total_bytes": 836109,
+  "coverage_counts": {
+    "active_regions": 6,
+    "fresh_capture_regions": 2,
+    "fresh_capture_regions_named": [
+      "PH",
+      "TH"
+    ],
+    "prior_catalogue_body_pin_region": [
+      "US"
+    ],
+    "no_usable_body_region": [
+      "IN",
+      "GB",
+      "SG"
+    ],
+    "fresh_or_prior_body_pins_do_not_establish_currentness_or_title_clearance": true
+  },
+  "record_updated_at_utc": "2026-12-19T02:45:28.753280+00:00",
+  "conditions": [
+    "Supporting evidence only: the structured scope identifies the assessment target and does not assert cleared, permitted or owned rights, a typed release review, or readiness to publish.",
+    "A separately authored, item-specific, hash-bound review with the actual reviewer, producer, subject, title and evidence is required for any release-gate PASS.",
+    "This regional capture inventory covers the named six website jurisdictions only, with the existing missing bodies and currentness limits retained; no title-specific clearance is supplied.",
+    "The PH/TH captures and prior US pins do not establish current legal coverage, and IN/GB/SG usable-body gaps remain as recorded.",
+    "A six-region research scope cannot clear potentially worldwide YouTube or Instagram distribution; worldwide assessment or actual effective restrictions remain required."
+  ],
+  "scope": {
+    "territories": [
+      "GB",
+      "IN",
+      "PH",
+      "SG",
+      "TH",
+      "US"
+    ],
+    "uses": [
+      "commercial"
+    ]
+  },
+  "quotations": []
+}
