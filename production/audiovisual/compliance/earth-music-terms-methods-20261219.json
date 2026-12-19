@@ -5,7 +5,15 @@
   "assignment_comment": 7850482024,
   "rights_assets_sha256": "847b2e419999d02b3b786128b3b0418b9278d97218ef75a0e5e547d802cda4af",
   "verdict": "HOLD_OUTPUT_CLEARANCE_AND_MONETISATION; SCOPED_RECORD_CONSISTENCY_AND_TERMS_FINDINGS_ONLY",
-  "scope": "18 used ACE-Step stems. Independent source/terms/method review only; no listening, audio or weight download, similarity scan, account action, paid/model call, shared edit or whole-release clearance.",
+  "scope": {
+    "territories": "worldwide",
+    "uses": [
+      "commercial",
+      "monetised",
+      "redistribution",
+      "synchronisation"
+    ]
+  },
   "source_documents": [
     {
       "path": "production/audiovisual/earth-stops/jobs/music-4285f52d/run-manifest.json",
@@ -905,5 +913,14 @@
     "shared_edits": 0
   },
   "overall_remaining": "Music publication/monetisation and third-party risk remain HOLD. There is usable first-party terms evidence and no invented explicit-output-clause requirement; actual output evidence is still owed.",
-  "record_updated_at_utc": "2026-12-18T20:26:19.085664+00:00"
+  "record_updated_at_utc": "2026-12-19T02:45:28.753280+00:00",
+  "review_scope": "18 used ACE-Step stems. Independent source/terms/method review only; no listening, audio or weight download, similarity scan, account action, paid/model call, shared edit or whole-release clearance.",
+  "conditions": [
+    "Supporting evidence only: the structured scope identifies the assessment target and does not assert cleared, permitted or owned rights, a typed release review, or readiness to publish.",
+    "A separately authored, item-specific, hash-bound review with the actual reviewer, producer, subject, title and evidence is required for any release-gate PASS.",
+    "Commercial authorisation, third-party risk and actual-output monetisation remain HOLD for all 18 stems; weights/software licensing does not by itself establish output or training rights.",
+    "Actual audio listening, similarity evidence and exact-master/platform Content ID methods remain outstanding; each existing checked:false and result:null is preserved. No automatic claim, dispute or exclusive ownership is authorised.",
+    "Ordinary YouTube and Instagram distribution requires worldwide assessment unless effective account-level restrictions are evidenced; the six-country website list supplies no social geofence."
+  ],
+  "quotations": []
 }

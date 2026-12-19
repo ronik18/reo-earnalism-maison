@@ -212,28 +212,42 @@
   "files": [
     {
       "path": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
-      "bytes": 46448,
-      "sha256": "a3fad9061bae170a7cf67ac31fca2bdd14625c77c01ba2f5a600f69effba6f15"
+      "bytes": 47644,
+      "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955"
     },
     {
       "path": "production/audiovisual/compliance/instagram-synthetic-policy-20261219.json",
-      "bytes": 8713,
-      "sha256": "06abd0e3b75d8a9d4a05299fcab00c398e16e07a1184b3b0bf4710fe61c547c1"
+      "bytes": 9590,
+      "sha256": "2c3083868518aac164d3e6e2256a4e2d4cb485da75dc87989fc7779779d74d26"
     },
     {
       "path": "production/audiovisual/compliance/regional-copyright-captures-20261219.json",
-      "bytes": 17179,
-      "sha256": "9a688623136cbd2c4d97dc290a12c6c9cc061ec8d25190e0b5e62e000c881ed2"
+      "bytes": 18241,
+      "sha256": "cbdc8373e0f3a43890e1f7145989d7fc7a7c6a3d3a98b850e7faab2876eee436"
     },
     {
       "path": "production/audiovisual/compliance/earth-script-originality-comparison-20261219.json",
-      "bytes": 9080,
-      "sha256": "b6b9c7bc59cb7400d7c13d5d80fa2bed7fe0ddafca1f556a5621db0993bcddd8"
+      "bytes": 9915,
+      "sha256": "2795dd2f28e8dc1cbcb765002df385556edd7b301467d1a2966578038827c2ee"
     },
     {
       "path": "production/audiovisual/compliance/ws-e-existing-source-index-20261219.json",
       "bytes": 1361,
       "sha256": "b8549cfab291003d42e8de4842445d59f59883defc7ed57883146a56dd9d1cee"
     }
-  ]
+  ],
+  "conditions": [
+    "Supporting evidence only: the structured scope identifies the assessment target and does not assert cleared, permitted or owned rights, a typed release review, or readiness to publish.",
+    "A separately authored, item-specific, hash-bound review with the actual reviewer, producer, subject, title and evidence is required for any release-gate PASS.",
+    "This update checks record structure, preserved dispositions and file bindings only; it does not rehash the private 18 response bodies or repeat the earlier corpus or policy readings.",
+    "The separate independent review, actual final media review, copyright, territorial and platform decisions remain outstanding. Snapshot hashes alone do not establish their contents or legal effect."
+  ],
+  "scope": {
+    "territories": "worldwide",
+    "uses": [
+      "commercial"
+    ]
+  },
+  "quotations": [],
+  "record_updated_at_utc": "2026-12-19T02:45:28.753280+00:00"
 }

@@ -308,5 +308,26 @@
     ],
     "fresh_or_prior_body_pins_do_not_establish_currentness_or_title_clearance": true
   },
-  "record_updated_at_utc": "2026-12-18T20:26:19.085664+00:00"
+  "record_updated_at_utc": "2026-12-19T02:45:28.753280+00:00",
+  "conditions": [
+    "Supporting evidence only: the structured scope identifies the assessment target and does not assert cleared, permitted or owned rights, a typed release review, or readiness to publish.",
+    "A separately authored, item-specific, hash-bound review with the actual reviewer, producer, subject, title and evidence is required for any release-gate PASS.",
+    "This regional capture inventory covers the named six website jurisdictions only, with the existing missing bodies and currentness limits retained; no title-specific clearance is supplied.",
+    "The PH/TH captures and prior US pins do not establish current legal coverage, and IN/GB/SG usable-body gaps remain as recorded.",
+    "A six-region research scope cannot clear potentially worldwide YouTube or Instagram distribution; worldwide assessment or actual effective restrictions remain required."
+  ],
+  "scope": {
+    "territories": [
+      "GB",
+      "IN",
+      "PH",
+      "SG",
+      "TH",
+      "US"
+    ],
+    "uses": [
+      "commercial"
+    ]
+  },
+  "quotations": []
 }

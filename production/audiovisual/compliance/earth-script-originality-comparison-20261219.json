@@ -159,5 +159,18 @@
     "new_paid_calls": 0
   },
   "whole_originality_or_legal_clearance": "HOLD; scoped corpus checks only",
-  "record_updated_at_utc": "2026-12-18T20:26:19.085664+00:00"
+  "record_updated_at_utc": "2026-12-19T02:45:28.753280+00:00",
+  "conditions": [
+    "Supporting evidence only: the structured scope identifies the assessment target and does not assert cleared, permitted or owned rights, a typed release review, or readiness to publish.",
+    "A separately authored, item-specific, hash-bound review with the actual reviewer, producer, subject, title and evidence is required for any release-gate PASS.",
+    "The bounded text-corpus comparisons and direct S43 recomputation remain scoped findings; contextual originality and whole-script/legal clearance remain HOLD.",
+    "The final script and actual final package require their own current evidence-bound review. No listening, viewing or global source search is established by these comparisons."
+  ],
+  "scope": {
+    "territories": "worldwide",
+    "uses": [
+      "commercial"
+    ]
+  },
+  "quotations": []
 }

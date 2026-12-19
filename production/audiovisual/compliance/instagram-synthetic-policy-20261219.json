@@ -137,5 +137,18 @@
     "No assumptions about all placements, branded ads or geography beyond stated platform scope.",
     "No private media, credentials, signed URLs or account session used."
   ],
-  "record_updated_at_utc": "2026-12-18T20:26:19.085664+00:00"
+  "record_updated_at_utc": "2026-12-19T02:45:28.753280+00:00",
+  "conditions": [
+    "Supporting evidence only: the structured scope identifies the assessment target and does not assert cleared, permitted or owned rights, a typed release review, or readiness to publish.",
+    "A separately authored, item-specific, hash-bound review with the actual reviewer, producer, subject, title and evidence is required for any release-gate PASS.",
+    "Official policy-body captures do not establish the actual account controls, saved upload payload, applied label or current eligibility; these remain to be verified against the actual candidate.",
+    "An AI label supplies no copyright permission. Public and unlisted social distribution remains potentially worldwide; six website countries are not an effective social restriction."
+  ],
+  "scope": {
+    "territories": "worldwide",
+    "uses": [
+      "commercial"
+    ]
+  },
+  "quotations": []
 }
