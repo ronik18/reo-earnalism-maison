@@ -87,3 +87,19 @@ def sun_lookup(positions, light, radius):
     cosine=np.sum(q*light, axis=-1)/radius
     lit=(np.sum(positions*light,axis=-1)>0)&hit&(distance>0)
     return (*coordinates, np.where(lit,1/np.maximum(cosine,0.18),0).astype(np.float32))
+
+
+def coverage_shoulder(gray, low, knee, strength):
+    """Keep low-density detail and spread the highest source values over the shoulder.
+
+    The linear and high-density ranges meet continuously. The curve maps only
+    existing coverage values and preserves the configured maximum extinction.
+    """
+    if not 0 <= low < knee < 1 or not 0 < strength <= 5:
+        raise ValueError("Invalid cloud-coverage control")
+    x = np.clip((np.asarray(gray, np.float32) - low) / (1 - low), 0, 1)
+    k = (knee - low) / (1 - low)
+    t = np.clip((x - k) / (1 - k), 0, 1)
+    # Keep the bright source values ordered up to the configured maximum.
+    return (k * (1 - t) + t + (1 - k) * .35 * t * (1 - t) +
+            np.minimum(x - k, 0)) * strength

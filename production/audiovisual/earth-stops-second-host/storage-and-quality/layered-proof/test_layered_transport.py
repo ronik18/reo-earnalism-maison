@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from layered_transport import Layer, validate_layers, roots, front_segment, uv, opacity, over, sample_equirectangular, sun_lookup
+from layered_transport import coverage_shoulder, Layer, validate_layers, roots, front_segment, uv, opacity, over, sample_equirectangular, sun_lookup
 
 class ProofTests(unittest.TestCase):
     def test_finite_slab_length_and_inner_miss(self):
@@ -31,6 +31,16 @@ class ProofTests(unittest.TestCase):
         np.testing.assert_allclose(a,b,atol=1e-7)
         self.assertEqual(a[1],1)
         self.assertAlmostEqual(float(a[2]),.45,places=5)
+
+    def test_cloud_shoulder_preserves_bright_source_order(self):
+        source = np.array([0., .03, .20, .70, .85, .93, .97, 1.], dtype=np.float32)
+        lifted = coverage_shoulder(source, .03, .70, 2.2)
+        self.assertEqual(lifted[0], 0)
+        self.assertEqual(lifted[1], 0)
+        self.assertTrue((np.diff(lifted[1:]) > 0).all())
+        self.assertAlmostEqual(float(lifted[-1]), 2.2, places=6)
+        with self.assertRaises(ValueError):
+            coverage_shoulder(source, .70, .03, 2.2)
 
     def test_zero_cloud_passes_image_and_shadow(self):
         base=np.full((3,3),.23)
