@@ -2049,3 +2049,25 @@ Not dispatchable until these, the integrated observer and the combined re-check 
   constant renamed on the canonical branch at `f7eb3712` (whose check suite has since completed with no failure), and
   the skill file there has 255 lines where the canonical one has 254. No change is asked of that branch; only its two
   title files are taken at integration.
+
+## Narrow re-check of release gate rules 10: FIX FIRST (two P2), fixes ordered as rules 11
+
+The independent re-check of `86c6853c` is filed at `supervision/release-gate-recheck-rules10-20261219.md`. Every CR10
+fix holds; no P1 route to a wrong PASS was found; the fuzz (2,192 runs) raised no exception; the real title stays HOLD
+on all 11 gates with no record relied on. Two P2 findings come from the two new exemptions, and root accepts both:
+
+- **RC10-01.** A reviewer can quote their own note under `compliance/` and so exempt their own hedge (probes Q1, Q4,
+  Q6). Fix ordered: a quotation exempts hedge wording only when it is taken from a captured third-party or owner source
+  (the title's `rights/licences/`, `rights/pages/`, or an owner-amendment file); a quotation from any other file is a
+  hold reason; overlapping quotations are a hold reason.
+- **RC10-02.** The field-name exemption hides hedges written in free text or as keys of a cited JSON file (probes F1 to
+  F4). Fix ordered: a registered field name is exempt only as a key of a known schema; in any text value, and in the
+  keys of other cited JSON files, identifiers are split and scanned as words.
+- **RC10-03 (P3).** Territory codes are checked for shape only; fix ordered: membership of the ISO 3166-1 alpha-2 list.
+- **RC10-04** (adopted third-party conditional wording passes) is by design; the cited page is on the person's read list.
+
+What this changes for the literary workstream's evidence records (PR 147): a record's `quotations` may quote only
+captured sources, and a basis must not carry field-name-like tokens that read as hedges. The field list sent in comment
+7858761455 is otherwise unchanged. The gate is not declared fixed for the first film until the rules 11 change has had
+its own narrow re-check. The standing limits stay as declared: one author who writes every title file can still reach a
+PASS, so a PASS is necessary and never sufficient, and a person reads the files the decision lists.

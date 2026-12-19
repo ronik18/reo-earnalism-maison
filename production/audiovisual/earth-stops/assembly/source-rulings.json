@@ -311,25 +311,25 @@
    "reason": "round 3 build, accepted as a clip by the independent re-review (docs/media-studio/render/composite/evidence/review-shots-49-50-r3-20261218.md). A clip ruling, not a shot or film acceptance."
   },
   "8": {
-   "sha256": "255811ff5dea1195304c965027f6562a169f02f69d76ebc687cfd9f317eede4e",
-   "folder": "composite-packageC-r4",
+   "sha256": "c3a7673eed0e01062749383dd64a3264b958b1bdabf0a7b71b78e6d68ed9c8ca",
+   "folder": "composite-packageC-r5",
    "by": "root (integration owner)",
-   "at": "2026-12-19T00:40Z",
-   "reason": "round 4 build of shot 08, accepted as a clip by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupB-r4-20261219.md); Lows open, with an optional round 5 delta build that replaces this one only if a re-check accepts it. A clip ruling, not a shot or film acceptance."
+   "at": "2026-12-19T02:14Z",
+   "reason": "round 5 build of shot 08, accepted by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupB-r5-20261219.md). A clip ruling, not a shot or film acceptance."
   },
   "19": {
-   "sha256": "869c07b85b62bcfd2971d91ce512df5823ae2c99d4893515e28eefe0e643ad2e",
-   "folder": "composite-packageC-r4",
+   "sha256": "b3b5b5f8f09c8be0f8386024e4efbc3f1b45fc42c990440b1b634d685868cc3e",
+   "folder": "composite-packageC-r5",
    "by": "root (integration owner)",
-   "at": "2026-12-19T00:40Z",
-   "reason": "round 4 build of shot 19, accepted as a clip by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupA-r4-20261219.md); Lows open, with an optional round 5 delta build that replaces this one only if a re-check accepts it. A clip ruling, not a shot or film acceptance."
+   "at": "2026-12-19T02:14Z",
+   "reason": "round 5 build of shot 19, accepted by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupA-r5-20261219.md). A clip ruling, not a shot or film acceptance."
   },
   "54": {
-   "sha256": "7a2e0bde16d2e113d9204d082eb43ec17cd7b8d9e77f58af0e3eba82b5bce62f",
-   "folder": "composite-packageC-r4",
+   "sha256": "f6bbf56b998c8557f59afeda46623e0f71cf31e1861723dd605a655d6f825beb",
+   "folder": "composite-packageC-r5",
    "by": "root (integration owner)",
-   "at": "2026-12-19T00:40Z",
-   "reason": "round 4 build of shot 54, accepted as a clip by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupB-r4-20261219.md); Lows open, with an optional round 5 delta build that replaces this one only if a re-check accepts it. A clip ruling, not a shot or film acceptance."
+   "at": "2026-12-19T02:14Z",
+   "reason": "round 5 build of shot 54, accepted by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupB-r5-20261219.md). A clip ruling, not a shot or film acceptance."
   },
   "5": {
    "sha256": "b018d7b6775c3f73cc7b59e1f4e98a28b87a548c12e8adffa0d9a0133a56a90b",
@@ -337,6 +337,13 @@
    "by": "root (integration owner)",
    "at": "2026-12-19T01:54Z",
    "reason": "revision 2 build on MV-2 file numbers 1 to 103, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-shot05-r2-20261219.md). A clip ruling, not a shot or film acceptance."
+  },
+  "16": {
+   "sha256": "f53753170934dd5f68b0ce3479fd03b5583479f216db5a153f2c52d689757ca1",
+   "folder": "composite-packageC-r5",
+   "by": "root (integration owner)",
+   "at": "2026-12-19T02:14Z",
+   "reason": "round 5 build of shot 16, accepted by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupA-r5-20261219.md). A clip ruling, not a shot or film acceptance."
   }
  },
  "colour": {
