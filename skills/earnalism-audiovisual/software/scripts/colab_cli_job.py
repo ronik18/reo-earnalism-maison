@@ -450,6 +450,56 @@ def _request_reading(reading):
     return dict(reading)
 
 
+
+def observe_existing_client(client, *, purpose):
+    """Read-only account count from an ALREADY valid, authenticated, exclusive SDK Client.
+
+    Never bootstrap through common/auth/state/history. The caller establishes existing
+    valid authentication; settings_store must be None to prevent SDK auth-error writes.
+    purpose is only a label: the supported listing is account-wide and unfiltered.
+    No DTO fields, address, token, cookie, history or raw diagnostics leave this call.
+    """
+    import contextlib
+    import logging
+    result = {"schema": "eav.colab-assignment-list/1", "observed_at": None,
+              "readable": False, "assignment_count": None}
+    prior_logging = logging.root.manager.disable
+    original, installed = None, False
+    try:
+        logging.disable(sys.maxsize)
+        with open(os.devnull, "w") as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+            try:
+                if getattr(client, "settings_store", object()) is None:
+                    original = client._issue_request
+                    replies = []  # booleans only, never response objects
+                    def checked(*args, **kwargs):
+                        reply = original(*args, **kwargs)
+                        schema = kwargs.get("schema")
+                        replies.append(reply is not None and isinstance(schema, type) and isinstance(reply, schema))
+                        return reply
+                    if callable(original):
+                        client._issue_request = checked
+                        installed = True
+                        assigned = client.list_assignments()
+                        # SDK may normalize HTTP200 empty-body/None to []; that is unreadable.
+                        if replies and all(replies) and isinstance(assigned, list):
+                            result.update(readable=True, assignment_count=len(assigned))
+            except BaseException:
+                result.update(readable=False, assignment_count=None)
+            finally:
+                if installed:
+                    try:
+                        client._issue_request = original
+                    except BaseException:
+                        result.update(readable=False, assignment_count=None)
+    except BaseException:
+        result.update(readable=False, assignment_count=None)
+    finally:
+        logging.disable(prior_logging)
+    result["observed_at"] = datetime.now(timezone.utc).isoformat()
+    return result
+
+
 def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_observer,
                        clock=None, sleep=None, outcome_path=None):
     """One exclusive allocation-only leg. Production observers need independent qualification.

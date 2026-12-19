@@ -2028,3 +2028,24 @@ Two checks are only partial because the delivered files do not record what they 
    30 s rule is checked from the request's start (a lower bound). A `request_ended_at` field is needed.
 
 Not dispatchable until these, the integrated observer and the combined re-check are done.
+
+## Integrated listing observer applied; which sign-in it may use (7858745676); two CI failures on the literary branch (7858450269)
+
+- **Observer.** `b5dab142` (PR 148) adds `observe_existing_client` and four controls in the two client paths; both hashes
+  equal the statement; applied byte for byte and mirrored. Root's run of the client, section S and title-literals sets:
+  214 passed, 178 subtests. The live listing qualification is NOT RUN and the positive control is unobserved; tests are
+  not that.
+- **Sign-in.** The allocation request is the `colab` command on the owner's computer, which uses the sign-in already
+  stored there, the same one every earlier authorised Colab job used. Ruling: the observer may take its client from
+  that same stored sign-in through the same loader the `colab` command itself uses, on four conditions: Codex confirms
+  from source that the request path uses that loader (otherwise the narrower path is used); it runs without a terminal
+  so a prompt fails instead of waiting; the client is built with no settings store; and a failure of any kind is
+  "unreadable", never "empty". No new credential, account, scope or plan. If a silent load is not possible, nothing is
+  bootstrapped: that is the owner's own sign-in with the command's login step, asked for once. Basis: the standing GPU
+  instruction of 16 December (Colab first, six attempts, no approval for each job) already rests on that stored
+  sign-in; nothing here widens it.
+- **CI on the literary branch.** The two failures Codex triaged on its head `a9ca5a13` are both differences between that
+  branch's older base and the canonical tree, not faults of its two new files: the title-literals guard names a
+  constant renamed on the canonical branch at `f7eb3712` (whose check suite has since completed with no failure), and
+  the skill file there has 255 lines where the canonical one has 254. No change is asked of that branch; only its two
+  title files are taken at integration.
