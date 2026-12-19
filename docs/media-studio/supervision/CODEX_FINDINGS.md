@@ -1820,3 +1820,12 @@ Review: `section-s-compiler-review-r4-20261219.md` (the same independent reviewe
 | Ledger lock, hard link to the ledger file | root | NOTED. A hard link is a second name of the same file and gets a second lock name; the ledger has one path in the repository and one writer. Not changed. |
 
 Not checked by the review and still unproven: any real Colab, RunPod or Modal run; the request command outside the test harness; a race between two processes; a real build, void or start on the real record.
+
+
+## Codex comment 7857105906 (positive-usage close of the voided original accepted; order of reserve and mark): disposition (2026-12-19T00:14Z)
+
+| Item | Disposition | Reason |
+|---|---|---|
+| Close of the voided original with units above zero succeeds and the replacement can still request and start | CONFIRMED, the same fault as R4-02 of root's own re-attack 4, found independently by both. Treated as blocking dispatch whatever its label. | Fix ordered from root's worker before this comment arrived: such a close is refused and nothing is settled; unknown units fail closed; a zero-unit close stays allowed; a late return of the voided original spends the replacement; the request gate itself refuses the replacement when the pinned ledger shows a positive or unknown settlement on the voided original. The six acceptance cases the comment lists are in the worker's tests. |
+| Order of the request path | RECORDED as intended: preflight and ledger reservation first, then the request under a temporary name, then the run mark, then the rename into place. The reservation comes before the mark on purpose: money is counted before the one run is used, and a failed mark removes the temporary file with nothing used. This replaces the wording "before any ledger row" in root's comment 7855688856. |
+| Section S dispatch | HOLD stands until the combined re-check passes. |
