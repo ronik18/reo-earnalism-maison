@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-19T02:14Z",
+ "as_of_utc": "2026-12-19T02:24Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -1232,6 +1232,17 @@
    ],
    "evidence": "docs/media-studio/render/composite/evidence/review-shot05-r2-20261219.md",
    "note": "revision 2 on MV-2 files 1 to 103: independent review ACCEPT AS CLIP, no High or Medium, eight Lows (S05-01 to S05-08). No temporal defect found on 103 frames. Open for a person's real-time viewing: whether the equator line reads as the ground's outline (S05-02), the 04 to 05 cut (S05-08). Not assessed: sound, sync by ear, platform encode, captions in a player. A clip ruling, not a shot or film acceptance."
+  },
+  "13": {
+   "status": "WITH_REVIEWER",
+   "accepted_sha256": [],
+   "evidence": "production/audiovisual/earth-stops/decisions.jsonl (build row of 19 December)",
+   "builds": {
+    "f99cd049bd344c42c24fd2606d53c050cdf2735691471c7fb17f804b1b8643d0": {
+     "disposition": "WITH_REVIEWER",
+     "note": "first build on MV-2 files 39 to 180, handed to an independent review that has not answered; nothing is accepted"
+    }
+   }
   }
  },
  "pending_prove_defects": [
@@ -1278,7 +1289,6 @@
  ],
  "pending_prove_defects_note": "to be entered with eav prove-defect when a version of the film's master is registered; until then the review file is the record and R-E8 is not claimed met",
  "never_reviewed_shots": [
-  7,
-  13
+  7
  ]
 }
