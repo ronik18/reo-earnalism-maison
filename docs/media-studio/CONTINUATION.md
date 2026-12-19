@@ -7,7 +7,18 @@ checked while writing is marked "not verified". No account balance, key, bucket 
 
 ## 1. Where things are
 
-- **Twelfth pass (2026-12-18T23:00Z; newest; read this one first; the eleventh-pass line below it is older where they differ).** Facts read from the files named; the full account is `P0_CRITICAL_PATH.md` section 4b (paragraph (a) to (k), the 65-shot board of 22:53:44Z, the estimate and the owner-only list).
+- **Twelfth pass, records update (2026-12-19T00:44Z; newest; read this one first; the twelfth-pass bullet below it, written at 23:00Z at head `f3d107dd`, is older where they differ).** Facts read from the files named; the full account is `P0_CRITICAL_PATH.md` section 4b (records update paragraph).
+  1. **Head.** Local and remote `933ff25a`. Uncommitted: composite `pkgc.py` and shot specs 08, 16, 19, 54 (the maker's round 5 work), this pass's files. Disk 4.1G free on `/` at 00:44Z; makers' floor 2.5 GB.
+  2. **Board.** 61 of 65 accepted as clips (500.87 s); 16 sent back (R4-16-01, round 5); 05, 07, 13 no clip. Round 4 accepted 08, 19, 54 and the 15 variant. No film is accepted.
+  3. **MV-2.** Frames 1 to 119 of 226 held; 120 to 159 rendering on the second host (Codex's exclusive renderer, its claim), transfer entry issued; 160 to 226 not queued.
+  4. **Gate.** Rules 9 in the tree (`f7eb3712`); re-attack 10 running; title HOLD on all 11 gates; a PASS is necessary and never sufficient, and no release decision rests on a PASS without a person's read of every relied-on record.
+  5. **Ledger and section S.** Lock bound to process and thread; `Ledger.reserve` authority tag at `933ff25a`. Section S register (`0bc4aadc`) integrated, NOT dispatchable (re-attack 4: integrate after fixes); the one run is unspent, nothing forecast, reserved or dispatched; the 1344 by 768 question is with the owner.
+  6. **The Selfish Giant.** Narration-proof ruling in PR 142; Codex implementing the export; no excerpt approved.
+  7. **Money.** No paid call, no open reservation; counted amounts unchanged (Gemini 1.294719 of 10; RunPod 7.47 of 15; Runway 0; ElevenLabs 8,715 of 11,700 title-ceiling credits).
+  8. **Open with the owner.** The shot 4 size question; whether to delete eight small stray files in the container's root folder (a worker's delete was refused by the sandbox; root did not do it).
+  9. **Running now (resumable work).** One maker on round 5 (shot 16 and optional Low delta builds for 19, 54, 08); one independent reviewer on gate re-attack 10; Codex rendering MV-2 120 to 159. Resume rule: read `git log -1`, `review-state.json`, then the owner of each item below.
+
+- **Twelfth pass (2026-12-18T23:00Z; OLDER than the records update above; the eleventh-pass line below it is older still).** Facts read from the files named; the full account is `P0_CRITICAL_PATH.md` section 4b (paragraph (a) to (k), the 65-shot board of 22:53:44Z, the estimate and the owner-only list).
   1. **Head and tree.** Local and remote head `f3d107dd` (`git ls-remote` at 23:00Z). Uncommitted: composite `shot-19.json`, the section S files under `skills/.../eav/` and three untracked section S tests (other workers'), and this pass's files. Disk: 4.0G free on `/` at 23:00Z; reclaim round 15 (row 451) freed 400,471,182 bytes; the makers' floor is 2.5 GB (the pass brief).
   2. **Board.** 58 of 65 accepted as clips by independent review (464.58 s), 4 sent back (08, 16, 19, 54), 3 with no clip (05, 07, 13). No film is accepted and a clip verdict is never film acceptance. review-state.json and source-rulings.json agree with the decisions log; 14 accepted shots have no ruling entry (not established why; probably one build).
   3. **Moving clips.** MV-3 complete here (frames 1 to 430, row 408). MV-2: admitted on frames 1 and 119 (row 411); frames 1 to 41 of 226 held (row 438); 42 to 81 rendering on the owner's computer under the other implementation owner (its claim); its rate on this clip is not measured here.
@@ -237,7 +248,22 @@ If a worker's session is gone: read its brief, `git status --short` for its fold
 
 **Eligible for Codex now (proposal, the integration owner confirms each):** the 3840 plates (except PL-7, PL-8) and R04 on the second host (already taken, whole stills only); compliance implementation and evidence (WS-F, owner instruction H; taken); deterministic re-timing of the diagram and composite lanes after timing v5 (`retime.py --check`, composite `--check`); the caption checker fixes E3-08b and E3-09b; sound-model licence receipts; documentation and evidence indexes; reproducing the render snapshot and data from recipes; storing finished moving-clip runs in the media store. **Not eligible:** contract v3 decisions and freeze; the release gate module before the hand-over commit named in `WORKSTREAMS.json` (after it, Codex writes it and the principal reviews); any acceptance verdict or independent review of Codex's own output; the single provider ledger and `rates.json`; the owner's decisions; whole-clip moving renders on a second host until root has compared a two-frame proof (package P5 is a conditional offer, not an admission); shared state files, the canonical skill and its mirror.
 
-## 10. Next executable actions (at most 12; brought up to date at 14:59Z, 18 December, ninth pass)
+## 10. Next executable actions (at most 12; brought up to date at 2026-12-19T00:44Z, 19 December, twelfth-pass records update)
+
+1. Shot 16 round 5 (caption and credit read as two things, R4-16-01): the maker builds; one independent re-check follows. Owner of the step: a maker, then a reviewer. The same maker may build the optional Low delta builds for 19, 54 and 08; each replaces an accepted build only if a delta re-check accepts it (reviewer; root records the ruling).
+2. MV-2 frames 120 to 159 (rendering) and 160 to 226 (not queued): Codex renders on the second host as the exclusive renderer; root verifies each batch by hash, decoded pixels and pins, stores it privately and issues the next transfer entry. No host is mixed inside a clip.
+3. Shots 05, 07, 13: once all 226 frames are held, overlay builds as rendered moving plates (R-D4 needs them at a third of the frame or more), then one independent review each. Owner: a maker, then a reviewer.
+4. Release gate: independent re-attack 10 on rules 9 is running (reviewer); root writes the disposition and orders rules 10 if needed. The interim rule stands: a HOLD or FAIL stands, a PASS is necessary and never sufficient.
+5. Section S (Thakurda shot 4): Codex owes the register delta and the opt-in allocation client (ledger tag and Colab-client claim given at `933ff25a`); then root's void command and one combined re-check. The size question (1344 by 768) is the owner's. Nothing is dispatched.
+6. The Selfish Giant: Codex implements the export for root's narration-proof ruling (PR 142); root reviews. No excerpt is approved.
+7. Assembly: the next rehearsal on current inputs, colour declarations, then the master only when every clip is held; register the master as a version so that R-E8's defects can be filed. Owner: root with the assembly worker.
+8. R04 movement on MV-3 footage and R-D4 on the exact master: root with an independent reviewer; the row stays open until then.
+9. Owner (a person): a listen of narration and mix; real-time and phone-size viewing; answers to the shot 4 size question and the eight stray files; rights and clearance; the release decision with the standing publication authorisation.
+10. Whole-master review with the validated reviewer, timestamped corrections, a second review, then the release gate on the exact master hash. Keep this file, `CHECKPOINT.json`, `LIVE_STATUS.md` and section 4b current at each milestone.
+
+(The ninth-pass list, brought up to date at 14:59Z, follows and is OLDER; it is superseded where it differs.)
+
+### 10 (older, ninth pass at 14:59Z). Next executable actions
 
 1. Moving clips: keep the MV-1 queue (read `queue.log`; `df -h /` before any render; store MV-1 runs as they finish; unpack frames 1 to 48 from their tar into a frame folder with a manifest for the assembler); receive MV-3 batches 217 onward from Codex by the batch procedure (hash, decoded pixels, pins, continuity, store privately), finish the 24-frame temporal check, then dispatch MV-2 to the second host after MV-3 by a comment on PR 136.
 2. Shots on PL-2: when MV-1 frame 358 exists, build 3, 4 and the rebuild of 53 in the composite lane.

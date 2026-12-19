@@ -1,21 +1,17 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-19T00:42:09Z",
+  "heartbeat_at": "2026-12-19T00:45:35Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "107738245955b14a22063098a604565e3ac01f5e",
+  "head_when_written": "933ff25a9e41a725c2492a08d0a0128ba3d5c26a",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-18T19:39Z",
-  "next_package": "[19:41Z delta: 46 ready, 6 sent back (16, 19, 23, 26, 27, 46), 4 with a reviewer (8, 49, 50, 54), 9 no clip; see shot_board] Shot board of 19:21:51Z (review-state.json as_of) in P0_CRITICAL_PATH.md section 4b (eleventh pass): 45 of 65 ready as clips, all 45 by independent review (none taken by ruling); 4 sent back (23, 26, 27, 46); 7 built and never reviewed (8, 15, 16, 19, 49, 50, 54); 9 with no clip (5, 7, 13 on MV-2; 36, 40, 42, 43, 45 package E; 64 proof only). In order: MV-3 frames 379 to 429 on the second host (then MV-2 there, after its own admission on frames 1 and 119); independent reviews of package C; package E hand-back and fix round 4 for 26, 27, 46; the rebuild of 23; narrow re-checks of the tidy 02 and 03; shot 64's final build; the R04 record on finished shots 61, 64 and PL-1 shot 31; assembly rehearsal (distinct from a master); a person's listen and viewing in one consolidated review package; whole-film review; the release gate.",
-  "next_step": "(2026-12-18T23:00Z) verify MV-2 frames 42-81 on delivery; keep 08/16/19/54 rounds moving; rules 8 re-attack; the shot 4 size question waits for the owner; then 05/07/13 overlay builds once all 226 frames are held",
+  "checkpoint_at": "2026-12-19T00:44Z",
+  "next_package": "(2026-12-19T00:44Z) Earth: shot 16 round 5 then one re-check; MV-2 frames 120-226 (Codex renders, root verifies and stores each batch); then overlay builds of 05, 07, 13; gate re-attack 10; section S owed items by Codex; the two owner questions",
+  "next_step": "(2026-12-19T00:44Z) verify and store MV-2 120-159 on delivery; adopt the re-attack 10 result; re-check 16 after round 5; keep the shot 4 size question and the stray-files question with the owner",
   "agents_running": [
-    "[2026-12-18T19:44Z] Composite worker (maker): fixes in the order of row 395 (15 variant, 16, 19), 23 rebuild with a variant of 56, then package E (36, 40, 42, 43, 45) and fix round 4 for 26, 27, 46",
-    "Independent reviewer: package C group B (8, 49, 50, 54)",
-    "Moving-plate maker: shot 64 proof on MV-3 frames 224 to 378 handed back; the final build waits for frames 379 to 419",
-    "Media-store worker: parts feature for a single upload above the store's limit (shot 54's 420 MB clip held locally)",
-    "Assembly worker: a rehearsal on current inputs (a rehearsal, not a master)",
-    "Codex (own branches, paths in WORKSTREAMS.json): WS-E MV-3 final chunk 379 to 429 (its claim, about 99 s a frame); WS-B1, WS-B2 (PR 142, head 75b2a226; the paper edit is to be revised per six changes), WS-F (draft PR 147 head 9ae8d691; gate findings CR5-01 to CR5-04 and record corrections)",
-    "Checkpoint writer (this update)"
+    "one maker on round 5 (shot 16 plus optional Low delta builds 19, 54, 08)",
+    "one independent reviewer on gate re-attack 10",
+    "Codex: MV-2 frames 120-159 on the second host (its claim)"
   ],
   "package_status_counts": {
     "VERIFIED": 5,
