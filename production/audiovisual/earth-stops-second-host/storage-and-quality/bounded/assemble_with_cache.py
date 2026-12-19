@@ -17,7 +17,7 @@ def pin_plan(path, digest):
 
 
 def encode_plan(*, plan_path, plan_hash, sources, backend, validate_approval, decoder,
-                encoder, verify_encoded, output, lease, output_reserve, temporary_reserve):
+                encoder, verify_encoded, output, lease, output_reserve, temporary_reserve, prefetch=True):
     """Build one private candidate from sources selected by the approved plan.
 
     Adapters keep their existing authority, timing, review, mix and caption checks in
@@ -40,7 +40,7 @@ def encode_plan(*, plan_path, plan_hash, sources, backend, validate_approval, de
         raise CacheError("Candidate output already exists")
     if Path(lease).parent.stat().st_dev != output.parent.stat().st_dev:
         raise CacheError("The lease and output must share a volume")
-    capacity = forecast(sources, output=output_reserve, temporary=temporary_reserve)
+    capacity = forecast(sources, output=output_reserve, temporary=temporary_reserve, prefetch=prefetch)
     # Own this path even if another process creates output while this run is active.
     with cache_workspace(output.parent, lease, {"sha256": plan_hash, "sources": selected}) as work:
         part = work / ("candidate" + output.suffix)
@@ -62,7 +62,7 @@ def encode_plan(*, plan_path, plan_hash, sources, backend, validate_approval, de
             decoder(rows[index], path, Sink())
 
         try:
-            objects = cache.consume(receive)
+            objects = cache.consume(receive, prefetch=prefetch)
             process.stdin.close()
             try:
                 status = process.wait(timeout=180)

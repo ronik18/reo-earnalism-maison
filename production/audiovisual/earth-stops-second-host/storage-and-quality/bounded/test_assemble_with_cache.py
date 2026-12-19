@@ -31,7 +31,7 @@ class AssemblyTests(unittest.TestCase):
         self.approvals += 1
         self.assertEqual(doc,self.doc)
 
-    def execute(self, *, validate=None, decoder=None, plan_hash=None, checks=None):
+    def execute(self, *, validate=None, decoder=None, plan_hash=None, checks=None, prefetch=True):
         self.plan.write_text(json.dumps(self.doc))
         return encode_plan(
             plan_path=self.plan, plan_hash=plan_hash or sha256(self.plan.read_bytes()).hexdigest(),
@@ -39,7 +39,7 @@ class AssemblyTests(unittest.TestCase):
             encoder=lambda part:[sys.executable,"-c","import sys;open(sys.argv[1], 'xb').write(sys.stdin.buffer.read())",str(part)],
             decoder=decoder or (lambda row,path,sink:sink.write(path.read_bytes())),
             verify_encoded=checks or (lambda part,doc:{"test_bytes":part.stat().st_size}),
-            output=self.out, lease=self.root/"lease", output_reserve=MIB,temporary_reserve=MIB,
+            output=self.out, lease=self.root/"lease", output_reserve=MIB, temporary_reserve=MIB, prefetch=prefetch,
         )
 
     def test_unaccepted_rejected_before_provider(self):
@@ -61,6 +61,16 @@ class AssemblyTests(unittest.TestCase):
         self.assertEqual(self.approvals,2)
         self.assertNotEqual(result["verified_objects"],0)
         self.assertFalse(list(self.root.glob("eav-assembly-cache-*")))
+
+    def test_single_clip_mode_preserves_output_and_both_approval_checks(self):
+        def decode(row, path, sink):
+            self.assertEqual(len(list(path.parent.glob("*.mov"))), 1)
+            sink.write(path.read_bytes())
+
+        result = self.execute(prefetch=False, decoder=decode)
+        self.assertEqual(result["output_sha256"], sha256(b"abcd").hexdigest())
+        self.assertEqual(self.approvals, 2)
+        self.assertEqual(self.out.read_bytes(), b"abcd")
 
     def test_declined_second_gate_leaves_no_candidate(self):
         def validate(doc):

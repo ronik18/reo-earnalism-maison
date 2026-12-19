@@ -118,12 +118,17 @@ class Capacity:
             raise CacheError("Invalid capacity reservation or disk floor")
 
 
-def forecast(sources, *, output, temporary, floor=MIN_FLOOR):
-    peak = max(
-        source.size + (sources[index + 1].size if index + 1 < len(sources) else 0)
-        for index, source in enumerate(sources)
-    )
-    return Capacity(floor, output, temporary, peak)
+def cache_peak(sources, *, prefetch):
+    if prefetch:
+        return max(
+            source.size + (sources[index + 1].size if index + 1 < len(sources) else 0)
+            for index, source in enumerate(sources)
+        )
+    return max(source.size for source in sources)
+
+
+def forecast(sources, *, output, temporary, floor=MIN_FLOOR, prefetch=True):
+    return Capacity(floor, output, temporary, cache_peak(sources, prefetch=prefetch))
 
 
 @contextmanager
@@ -181,26 +186,33 @@ class AssemblyCache:
             raise CacheError("Reassembled source differs from its pin")
         return path
 
-    def consume(self, decode):
-        """Prefetch one file while decoding the current file from a private cache."""
+    def consume(self, decode, *, prefetch=True):
+        """Decode the selected sources in order, with optional one-file lookahead."""
         if self.free_bytes() < self.capacity.minimum_free:
             raise CacheError("Insufficient free space for the forecast before retrieval")
-        for index, source in enumerate(self.sources):
-            neighbour = self.sources[index + 1].size if index + 1 < len(self.sources) else 0
-            if source.size + neighbour > self.capacity.cache:
-                raise CacheError("Source pair exceeds the cache reservation")
+        if cache_peak(self.sources, prefetch=prefetch) > self.capacity.cache:
+            raise CacheError("Selected source window exceeds the cache reservation")
         verified = preflight(self.sources, self.reader)
+
+        def decode_verified(index, source, path):
+            if sha_size(path) != (source.sha256, source.size):
+                raise CacheError("Cache changed between staging and decoding")
+            self.guard()
+            decode(index, path)
+            path.unlink()  # Only this run's private copy of a verified, recoverable object.
+
+        if not prefetch:
+            for index, source in enumerate(self.sources):
+                decode_verified(index, source, self.stage(index, source))
+            return verified
+
         with ThreadPoolExecutor(max_workers=1) as executor:
             pending = executor.submit(self.stage, 0, self.sources[0])
             for index, source in enumerate(self.sources):
                 path = pending.result()
                 if index + 1 < len(self.sources):
                     pending = executor.submit(self.stage, index + 1, self.sources[index + 1])
-                if sha_size(path) != (source.sha256, source.size):
-                    raise CacheError("Cache changed between staging and decoding")
-                self.guard()
-                decode(index, path)
-                path.unlink()  # Only this run's private copy of a verified, recoverable object.
+                decode_verified(index, source, path)
         return verified
 
 

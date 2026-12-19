@@ -24,12 +24,12 @@ def projected_output_bytes(frame_count, samples, *, safety_percent):
 
 
 def assess_volume(root, sources, *, output, temporary, existing_reserved=0, alert_headroom=0,
-                  floor=MIN_FLOOR, free_bytes=None):
+                  floor=MIN_FLOOR, free_bytes=None, prefetch=True):
     if type(existing_reserved) is not int or existing_reserved < 0:
         raise CacheError("Invalid current volume reservation")
     if type(alert_headroom) is not int or alert_headroom < 0:
         raise CacheError("Invalid early-warning threshold")
-    cap = forecast(sources, output=output, temporary=temporary, floor=floor)
+    cap = forecast(sources, output=output, temporary=temporary, floor=floor, prefetch=prefetch)
     free = shutil.disk_usage(root).free if free_bytes is None else free_bytes
     bounded = cap.minimum_free + existing_reserved
     full = cap.floor + cap.output + cap.temporary + sum(s.size for s in sources) + existing_reserved

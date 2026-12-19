@@ -47,12 +47,12 @@ class CacheTests(unittest.TestCase):
         self.free = self.cap.minimum_free + MIB
         self.out = 0
 
-    def execute(self, callback):
+    def execute(self, callback, *, prefetch=True):
         with cache_workspace(self.root, self.root/"lease", [s.sha256 for s in self.sources]) as d:
             self.assertEqual(json.loads((d/"selection.json").read_text()), [s.sha256 for s in self.sources])
             cache = AssemblyCache(d, self.sources, self.reader, self.cap,
                                   free_bytes=lambda:self.free, used_output=lambda:self.out)
-            return cache.consume(callback)
+            return cache.consume(callback, prefetch=prefetch)
 
     def test_multipart_order_and_cleanup(self):
         decoded = []
@@ -62,6 +62,26 @@ class CacheTests(unittest.TestCase):
         self.assertEqual(decoded, [(0,b"abcde"),(1,b"fg"),(2,b"hijk")])
         self.assertEqual(untouched.read_bytes(), b"original")
         self.assertEqual(set(x.name for x in self.root.iterdir()), {"lease","source.mov"})
+
+    def test_single_clip_forecast_and_no_neighbour_fetch_during_decode(self):
+        pair = self.cap.cache
+        self.cap = forecast(self.sources, output=MIB, temporary=MIB, prefetch=False)
+        self.assertEqual(self.cap.cache, max(source.size for source in self.sources))
+        self.assertLess(self.cap.cache, pair)
+        self.free = self.cap.minimum_free
+        decoded = []
+
+        def decode(index, path):
+            self.assertEqual(len(list(path.parent.glob("*.mov"))), 1)
+            expected = [part.key for source in self.sources[:index + 1] for part in source.parts]
+            self.assertEqual(self.reader.opened, expected)
+            decoded.append(path.read_bytes())
+
+        with self.assertRaisesRegex(CacheError, "window"):
+            self.execute(decode)
+        self.assertEqual(self.reader.opened, [])
+        self.assertEqual(self.execute(decode, prefetch=False), 4)
+        self.assertEqual(decoded, [b"abcde", b"fg", b"hijk"])
 
     def test_preflight_rejects_nonstandard_before_get(self):
         self.reader.bad_meta = self.sources[2].parts[0].key
