@@ -1926,6 +1926,54 @@ class CR10ContractTests(unittest.TestCase):
         self.assertEqual(runs, 200)
 
 
+class RC10ContractTests(unittest.TestCase):
+    """Rules 11: RC10-02 (a registered field name is exempt only as a key of a known schema) and RC10-03 (ISO territories)."""
+
+    def test_rc10_02_a_field_name_in_a_value_is_read_as_words(self):
+        for text in ("cleared valid_until counsel signs", "cleared, next_due: counsel sign-off", "cleared expected_by counsel",
+                     "the entitlement carries valid_until", "cleared once_counsel_signs", "subject_to_counsel"):
+            with self.subTest(text):
+                self.assertTrue(pc._hedged(text), text)
+                self.assertTrue(pc.tripwire({"known": text}, hedge=True), text)
+        self.assertFalse(pc._hedged("The licence page was read in full and matches the recorded hash."))
+
+    def test_rc10_02_keys_of_an_unknown_schema_or_unregistered_keys_are_read_as_words(self):
+        for doc in ({"subject_to_counsel": True}, {"expected_by": "counsel", "note": "cleared expected_by counsel"},
+                    {"valid_until": "2027-01-01T00:00Z"}, {"schema": "other/1", "next_due": "x"},
+                    {"a": [{"pending_review": 1}]}):
+            with self.subTest(doc):
+                self.assertTrue(pc.tripwire(doc, hedge=True), doc)
+        self.assertEqual(pc.tripwire({"subject_to_counsel": True}), [])            # the plain scan (no hedge) is unchanged
+
+    def test_rc10_02_a_registered_field_name_as_a_key_of_a_known_schema_is_accepted(self):
+        record = {"schema": pc.REVIEW_SCHEMA, "reviewed_at": "2026-12-19T00:00Z", "valid_until": "2027-01-01T00:00Z",
+                  "source_url": "https://example.org/x", "basis": "Read the page."}
+        self.assertEqual(pc.tripwire(record, hedge=True), [])
+        self.assertTrue(pc.tripwire(dict(record, subject_to_counsel=True), hedge=True))      # not a registered name
+        self.assertTrue(pc.tripwire(dict(record, basis="cleared valid_until counsel signs"), hedge=True))   # in a value
+
+    def test_rc10_03_the_region_list_is_the_249_assigned_iso_codes(self):
+        self.assertEqual(len(pc.ISO_3166_ALPHA2), 249)
+        self.assertTrue(all(len(c) == 2 and c.isupper() for c in pc.ISO_3166_ALPHA2))
+        for code in ("IN", "US", "GB", "SG", "PH", "TH", "BR", "MY", "ID", "AE", "CN"):
+            with self.subTest(code):
+                self.assertIn(code, pc.ISO_3166_ALPHA2)
+                self.assertTrue(pc.REGION.fullmatch(code))
+        for code in ("UK", "ZZ", "XK", "EU", "AA", "in", "I", "IND", "", "I1", " IN", "IN\n"):
+            with self.subTest(code):
+                self.assertFalse(pc.REGION.fullmatch(code), code)
+
+    def test_rc10_03_scope_territories_and_destination_regions_refuse_an_unassigned_code(self):
+        need = (["IN"], ["commercial"])
+        self.assertEqual(pc.scope_refusals({"territories": ["IN", "US"], "uses": ["commercial"]}, need), [])
+        for terr in (["UK"], ["IN", "ZZ"], ["XK"], ["EU", "IN"]):
+            with self.subTest(terr):
+                got = pc.scope_refusals({"territories": terr, "uses": ["commercial"]}, need)
+                self.assertTrue(any("ISO 3166-1 alpha-2" in g for g in got), got)
+        self.assertTrue(pc._Check.regions(["IN", "US"]))
+        self.assertFalse(pc._Check.regions(["IN", "UK"]))
+
+
 def load_tests(loader, tests, pattern):
     """CR6ContractTests inherits the helpers of CR5EvidenceContentTests; only its own tests are added to the run."""
     suite = unittest.TestSuite()

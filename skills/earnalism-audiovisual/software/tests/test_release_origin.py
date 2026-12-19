@@ -1285,7 +1285,7 @@ class CR7Tests(Base):
         self.assertEqual(self.decide(write=False)["verdict"], "PASS")
 
     def test_cr7_16_the_rules_number_is_now_nine(self):
-        self.assertEqual(rg.RULES, 10)
+        self.assertEqual(rg.RULES, 11)
 
 
 # ------------------------------------------------------------------------------------------------ CR8 (rules 8)
@@ -1316,10 +1316,10 @@ class CR8Tests(Base):
         return r
 
     def test_cr8_00_the_rules_number_is_nine_and_the_controls_pass(self):
-        self.assertEqual(rg.RULES, 10)
+        self.assertEqual(rg.RULES, 11)
         doc = self.decide(write=False)
         self.assertEqual(doc["verdict"], "PASS", [g for g in doc["gates"] if g["status"] != "PASS"])
-        self.assertEqual(doc["tool"]["rules"], 10)
+        self.assertEqual(doc["tool"]["rules"], 11)
 
     def test_cr8_01_every_registered_item_is_one_decision_and_no_generic_item_exists(self):
         from eav import publication_contract as pc
@@ -1846,8 +1846,8 @@ class CR9Tests(Base):
         self.assertEqual(self.decide(write=False)["verdict"], "PASS")
 
     def test_cr9_10_the_rules_number_is_nine(self):
-        self.assertEqual(rg.RULES, 10)
-        self.assertEqual(self.decide(write=False)["tool"]["rules"], 10)
+        self.assertEqual(rg.RULES, 11)
+        self.assertEqual(self.decide(write=False)["tool"]["rules"], 11)
 
 
 # ----------------------------------------------------------------------------------------------- CR10 (rules 10)
@@ -1992,7 +1992,7 @@ class CR10Tests(Base):
     def test_cr10_02_the_word_lists_are_unchanged(self):
         from eav import publication_contract as pc
         self.assertEqual(len(pc.NEGATIVE_PREFIXES), 20)
-        self.assertEqual(len(pc.HEDGES), 24)
+        self.assertEqual(len(pc.HEDGES), 25)          # rules 11 added "due" (RC10-02: next_due: counsel sign-off); nothing was removed
         self.assertEqual(len(pc.HEDGE_STEMS), 16)
 
     # --- CR10-01: same_asset_as and duplicate ids --------------------------------------------------------------------------
@@ -2184,7 +2184,7 @@ class CR10Tests(Base):
 
     # --- CR10-08: honest text ----------------------------------------------------------------------------------------------
     def quoted(self, text, source="The owner wrote: subject to the final mix being approved, in his own words."):
-        return self.put("compliance/owner-words.txt", source), text
+        return self.put("rights/licences/owner-words.txt", source), text
 
     def test_cr10_08a_a_verbatim_quotation_is_exempt_from_the_hedge_list_only(self):
         src, quote = self.quoted("subject to the final mix being approved")
@@ -2210,17 +2210,18 @@ class CR10Tests(Base):
 
     def test_cr10_08a_a_quotation_of_a_negative_statement_still_holds(self):
         source = "The licensor wrote: the licence is not cleared for commercial use."
-        src = self.put("compliance/licensor.txt", source)
+        src = self.put("rights/licences/licensor.txt", source)
         quote = "the licence is not cleared for commercial use"
         gate = self.own(basis="The licensor's words, quoted: " + quote + ".", evidence=[src],
                         quotations=[{"sha256": src["sha256"], "text": quote}])
         self.assertEqual(gate["status"], "HOLD")
 
-    def test_cr10_08b_a_field_name_is_not_prose_but_an_identifier_used_as_prose_is(self):
+    def test_cr10_08b_a_field_name_is_a_key_of_a_known_schema_only_and_never_prose(self):
         from eav import publication_contract as pc
-        self.assertFalse(pc._hedged("the entitlement carries valid_until and revalidated_at"))
-        self.assertFalse(pc.tripwire({"valid_until": "2027-01-01T00:00Z", "note": "see valid_until"}, hedge=True))
-        self.assertEqual(self.own(basis="Checked valid_until against the entitlement record.")["status"], "PASS")
+        # RC10-02: no field name is exempt in a value; the identifier is split on "_" and read as words
+        self.assertTrue(pc._hedged("the entitlement carries valid_until and revalidated_at"))
+        self.assertTrue(pc.tripwire({"valid_until": "2027-01-01T00:00Z", "note": "see valid_until"}, hedge=True))
+        self.assertEqual(self.own(basis="Checked the entitlement record, which carries a licence page.")["status"], "PASS")
         for text in ("cleared until_further_notice", "cleared if_approved", "awaiting_review", "see valid_until, once confirmed"):
             with self.subTest(text):
                 self.assertTrue(pc._hedged(text), text)
@@ -2296,7 +2297,7 @@ class CR10Tests(Base):
         self.assertNotIn("A person must read", out.getvalue())
 
     def test_cr10_00_the_rules_number_is_ten_and_an_old_decision_is_stale(self):
-        self.assertEqual(rg.RULES, 10)
+        self.assertEqual(rg.RULES, 11)
         self.decide()
         path = rg.decision_path(self.t.root, sha(b"master bytes"))
         doc = json.loads(path.read_text())
@@ -2306,3 +2307,82 @@ class CR10Tests(Base):
         got = self.verify()
         self.assertFalse(got["ok"])
         self.assertIn("other rules", " ".join(got["reasons"]))
+
+    HEDGE = "Cleared, subject to counsel's confirmation."
+    QUOTE = "subject to counsel's confirmation"
+
+    def test_rc10_01_a_quotation_from_the_reviewers_own_note_exempts_nothing(self):
+        control = self.put("compliance/memo.txt", self.HEDGE)
+        self.assertEqual(self.own(basis=self.HEDGE, evidence=[control])["status"], "HOLD")            # no quotation: held
+        q = self.QUOTE
+        for name, memo, quotes in (
+                ("Q1 one quotation", self.HEDGE, [q]),
+                ("Q4 two overlapping fragments", self.HEDGE, ["subject to coun", "to counsel's confirmation"]),
+                ("Q6 the memo is JSON", json.dumps({"note": self.HEDGE}), [self.HEDGE])):
+            with self.subTest(name):
+                src = self.put("compliance/memo-%s.%s" % (name[:2], "json" if name.startswith("Q6") else "txt"), memo)
+                gate = self.own(basis=self.HEDGE, evidence=[src], quotations=[{"sha256": src["sha256"], "text": t} for t in quotes])
+                self.assertEqual(gate["status"], "HOLD", name)
+                self.assertIn("not a captured source", self.text(gate))
+
+    def test_rc10_01_a_captured_licence_or_page_still_exempts_adopted_wording(self):
+        for rel in ("rights/licences/terms.txt", "rights/pages/terms.html"):
+            with self.subTest(rel):
+                src = self.put(rel, "The licensor wrote: " + self.HEDGE + " End.")
+                gate = self.own(basis="The licensor's words, quoted: " + self.QUOTE + ".", evidence=[src],
+                                quotations=[{"sha256": src["sha256"], "text": self.QUOTE}])
+                self.assertEqual(gate["status"], "PASS", gate["open"])
+
+    def test_rc10_01_an_owner_amendment_file_is_a_captured_source_and_the_path_is_exact(self):
+        from eav import publication_contract as pc
+        reader = rg._Reader(self.t.root, Path(self.t.repo))
+        for rel, want in (("@repo/docs/media-studio/OWNER_AMENDMENTS_20261218B.md", True),
+                          ("@repo/docs/media-studio/MANDATE_P0_20261217.md", True),
+                          ("@repo/docs/media-studio/NOTES.md", False), ("@repo/docs/media-studio/sub/OWNER_AMENDMENTS_1.md", False),
+                          ("@repo/docs/media-studio/OWNER_AMENDMENTS_1.txt", False),
+                          ("@repo/production/audiovisual/compliance/OWNER_AMENDMENTS_1.md", False),
+                          ("rights/licences/a.txt", True), ("rights/pages/a.html", True), ("rights/licences/sub/a.txt", True),
+                          ("rights/licences", False), ("rights/other/a.txt", False), ("compliance/a.txt", False),
+                          ("rights/licences/../../compliance/a.txt", False), ("/rights/licences/a.txt", False),
+                          ("rights\\licences\\a.txt", False), ("Rights/licences/a.txt", False), ("", False), (None, False)):
+            with self.subTest(rel):
+                self.put("rights/licences/a.txt", "x"), self.put("rights/pages/a.html", "x"), self.put("rights/licences/sub/a.txt", "x")
+                self.assertEqual(pc.captured_source(reader, rel), want)
+
+    def test_rc10_01_a_symlink_out_of_a_source_folder_is_not_a_captured_source(self):
+        from eav import publication_contract as pc
+        self.put("compliance/memo.txt", self.HEDGE)
+        link = Path(self.t.root, "rights/licences/linked.txt")
+        link.parent.mkdir(parents=True, exist_ok=True)
+        link.symlink_to(Path(self.t.root, "compliance/memo.txt"))
+        self.assertFalse(pc.captured_source(rg._Reader(self.t.root, Path(self.t.repo)), "rights/licences/linked.txt"))
+
+    def test_rc10_01_overlapping_or_repeated_quotations_from_one_file_hold(self):
+        src = self.put("rights/licences/terms.txt", "The licensor wrote: " + self.HEDGE + " End.")
+        for name, quotes in (("overlap", ["subject to coun", "to counsel's confirmation"]),
+                             ("repeat", [self.QUOTE, self.QUOTE]), ("contained", [self.QUOTE, "counsel's confirmation"])):
+            with self.subTest(name):
+                gate = self.own(basis="The licensor's words, quoted: " + self.QUOTE + ".", evidence=[src],
+                                quotations=[{"sha256": src["sha256"], "text": t} for t in quotes])
+                self.assertEqual(gate["status"], "HOLD", name)
+                self.assertIn("overlap", self.text(gate))
+        gate = self.own(basis="Quoted: subject to counsel's and until the end.", evidence=[src],
+                        quotations=[{"sha256": src["sha256"], "text": "subject to counsel's"}, {"sha256": src["sha256"], "text": "wrote: Cleared"}])
+        self.assertNotIn("overlap", self.text(gate))
+
+    def test_rc10_02_a_field_name_in_a_value_or_in_an_unknown_file_is_read_as_words(self):
+        for name, over in (("F1", {"basis": "cleared valid_until counsel signs"}),
+                           ("F2", {"basis": "cleared, next_due: counsel sign-off"}),
+                           ("F3", {"evidence": [self.put("compliance/flags.json", {"subject_to_counsel": True})]}),
+                           ("F4", {"evidence": [self.put("compliance/flags2.json", {"expected_by": "counsel", "note": "cleared expected_by counsel"})]}),
+                           ("F5", {"basis": "cleared once_counsel_signs"})):
+            with self.subTest(name):
+                self.assertEqual(self.own(**over)["status"], "HOLD", name)
+
+    def test_rc10_02_a_registered_field_name_as_a_key_of_the_record_itself_is_accepted(self):
+        from eav import publication_contract as pc
+        self.assertEqual(self.own()["status"], "PASS")                      # the record's own keys (reviewed_at, ...) are exempt
+        record = {"schema": pc.REVIEW_SCHEMA, "reviewed_at": "2026-12-19T00:00Z", "valid_until": "2027-01-01T00:00Z", "basis": "plain"}
+        self.assertEqual(pc.tripwire(record, hedge=True), [])
+        self.assertTrue(pc.tripwire({"valid_until": "2027-01-01T00:00Z"}, hedge=True))      # no known schema: the key is a word
+        self.assertTrue(pc.tripwire(dict(record, next_due_once="x"), hedge=True))           # an unregistered key is read as words

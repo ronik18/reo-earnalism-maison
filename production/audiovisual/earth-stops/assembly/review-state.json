@@ -1236,11 +1236,16 @@
   "13": {
    "status": "WITH_REVIEWER",
    "accepted_sha256": [],
-   "evidence": "production/audiovisual/earth-stops/decisions.jsonl (build row of 19 December)",
+   "evidence": "docs/media-studio/render/composite/evidence/review-shot13-r1-20261219.md (revision 1 sent back); revision 2 is with the same reviewer for a delta re-check",
    "builds": {
     "f99cd049bd344c42c24fd2606d53c050cdf2735691471c7fb17f804b1b8643d0": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/review-shot13-r1-20261219.md",
+     "note": "independent review: SEND BACK. S13-01 Medium (statement panel and credit panel 2 to 3 px apart, merging on a small screen); S13-02 Medium (nothing marks the drifting clouds as an illustration on the shot that says what is not modelled); Lows S13-03 to S13-09. The plate was found clean on all 142 frames. Root's fix order is in decisions.jsonl."
+    },
+    "8fc41583583b3676fe57e4efe689528eedf7e32ea22a145559cee5097b214ad3": {
      "disposition": "WITH_REVIEWER",
-     "note": "first build on MV-2 files 39 to 180, handed to an independent review that has not answered; nothing is accepted"
+     "note": "revision 2 on the same MV-2 files 39 to 180: overlay changes only (statement raised 100 px; credit unit carries the drift line, four wider rows centred under the statement; 43 px between the panels; credit panel 50.7 px inside the limb at its nearest). Handed to the same reviewer for a delta re-check; nothing is accepted"
     }
    }
   }

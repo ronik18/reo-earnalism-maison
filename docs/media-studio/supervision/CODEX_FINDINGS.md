@@ -2071,3 +2071,69 @@ captured sources, and a basis must not carry field-name-like tokens that read as
 7858761455 is otherwise unchanged. The gate is not declared fixed for the first film until the rules 11 change has had
 its own narrow re-check. The standing limits stay as declared: one author who writes every title file can still reach a
 PASS, so a PASS is necessary and never sufficient, and a person reads the files the decision lists.
+
+## Release gate rules 11 integrated (the fixes for RC10-01 to RC10-03); what changed beyond the order
+
+The rules 11 change is in `eav/publication_contract.py` and `eav/releasegate.py` (`RULES = 11`) with their tests, and
+mirrored. Root's own run of the gate, contract, release-origin, title-literals, social, promo and packaging sets:
+354 passed, 616 subtests; the title's release tests: 77 passed. The real title stays HOLD on all 11 gates with no
+record relied on.
+
+- **RC10-01 fixed as ordered.** A quotation exempts hedge wording only when it is taken from a captured source: the
+  title's `rights/licences/` or `rights/pages/`, or an owner-amendment or mandate file of the programme. No `..`,
+  absolute path, backslash, symlink or hard link. A quotation from any other file is a hold reason; overlapping or
+  repeated quotations from one file are a hold reason.
+- **RC10-02 fixed as ordered.** A registered field name is exempt only as a key of a document whose root `schema` is a
+  known evidence schema; identifiers in values, and in the keys of any other cited file, are split on `_` and `-` and
+  scanned as words.
+- **RC10-03 fixed as ordered.** A territory code must be a member of the ISO 3166-1 alpha-2 list (249 codes).
+- **Beyond the order, accepted by root because each is stricter.** The hedge word list gains the word `due` (24 to 25
+  words), so root's earlier statement that the word lists are unchanged no longer holds; the pinned count in the test
+  moved with it. Two existing tests whose fixtures relied on the closed loopholes were rewritten: the quotation test now
+  quotes from `rights/licences/`, and the field-name test now asserts that a field name written in running text is
+  scanned.
+- **A correction of root's own count.** The "420 tests" baseline quoted earlier was a different file set; the seven
+  files named above hold 354 tests.
+
+The gate is not declared fixed for the first film until this change has had its own narrow re-check, now ordered. The
+standing limit is unchanged: a PASS is necessary and never sufficient.
+
+## Combined re-check of the section S register, round 5: READY FOR A LIVE QUALIFICATION AND DISPATCH PREPARATION
+
+Filed at `supervision/section-s-compiler-review-r5-20261219.md`, on head `07dcdc00`. No probe reached a second run, a
+RunPod start without a recorded void, a void the code could have caught, an unreadable listing counted as empty, or a
+reservation outside the pinned ledger or without its tag. Six P3 findings; root's dispositions:
+
+- **SR5-01 accepted, before dispatch.** A void rests on events the code cannot tell from hand-written ones, because the
+  eight listing readings behind the evidence hashes are not kept. Fix: the client writes the eight readings verbatim
+  beside the outcome file; the void command recomputes each hash and requires each reading's observed time to equal its
+  event's time; and root records a void only after checking that the events were appended by the client run named in
+  the start event.
+- **SR5-02 accepted, before dispatch.** A typed empty object built by the SDK from an empty body counts as a readable,
+  empty listing, and the SDK version is bound nowhere. Fix: the start event carries the SDK version and file hash and
+  the void requires them. The live qualification must show that an HTTP 200 with an empty body reads as unreadable on
+  that exact SDK.
+- **SR5-03 accepted.** `section_s_status` is to show HOLD after an UNKNOWN attempt, a start with no close, or a
+  non-empty close.
+- **SR5-04 accepted as a live-qualification item.** Unless the qualification shows that a timeout cancels the request
+  on the provider's side, a timeout becomes UNKNOWN.
+- **SR5-05 accepted.** The RunPod reservation on the shared provider ledger gets the section S authority tag and is
+  re-checked at request time, before any fallback could run. Spending without a reservation is already impossible.
+- **SR5-06 done.** `.section-s-build.lock` is in `.gitignore`.
+
+Codex's own re-check of `07dcdc00` (PR 136 comment 7859497097) answers VERIFIED WITH LIMITATIONS with no new material
+finding, and hands its temporary claims on the shared skill files back. They are returned to the integration owner in
+`WORKSTREAMS.json`, so the five open fixes above are root's, in one round, followed by a delta check; Codex keeps the
+title's own paths and stays the Colab dispatcher on the owner's computer. Nothing is forecast, reserved or dispatched.
+The run still waits on the owner's own Colab sign-in step, the live read-only qualification, and the owner's answer on
+the picture size.
+
+## Shot 13 revision 1: independent review SEND BACK, revision 2 built on the same frames
+
+Filed at `render/composite/evidence/review-shot13-r1-20261219.md`. Two Mediums, both accepted by root: the statement
+panel and the credit panel stood 2 to 3 px apart and merged on a small screen (S13-01), and nothing marked the drifting
+clouds as an illustration on the shot that says what is not modelled (S13-02). Revision 2 changes only the overlay:
+the statement is raised 100 px, the credit unit carries the lane's drift line and is set in four wider rows centred
+under the statement, 43 px stand between the two panels on every frame, and the credit's panel is 50.7 px inside the
+limb at its nearest (it was 26 px, S13-05). The moving frames are the same MV-2 files 39 to 180. Revision 2 goes back
+to the same reviewer for a delta re-check; it is not accepted until that returns.

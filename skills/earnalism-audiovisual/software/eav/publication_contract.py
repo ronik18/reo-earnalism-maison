@@ -115,7 +115,25 @@ ASSET_KINDS = {"script", "book", "translation", "dataset", "image", "footage", "
 KIND_GATE = {"voice": "voice.licence", "music": "music.licence", "sound": "sound.licence"}
 RANK = {"PASS": 0, "HOLD": 1, "FAIL": 2}
 SHA = re.compile(r"^[0-9a-f]{64}$")
-REGION = re.compile(r"^[A-Z]{2}$")
+_REGION_SHAPE = re.compile(r"^[A-Z]{2}$")
+# RC10-03: the 249 officially assigned ISO 3166-1 alpha-2 codes ("UK", "ZZ", "XK" and "EU" are not on it).
+ISO_3166_ALPHA2 = frozenset("""AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ
+CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR
+GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP
+KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ
+NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW
+SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ
+UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW""".split())
+
+
+class _Region:
+    """A compiled-pattern look-alike: fullmatch is true for a two-capital-letter string that is an assigned ISO code."""
+    @staticmethod
+    def fullmatch(value):
+        return _REGION_SHAPE.fullmatch(value) is not None and value in ISO_3166_ALPHA2
+
+
+REGION = _Region()
 MAX_POLICY_DAYS = 30
 
 
@@ -223,7 +241,9 @@ REVIEW_SKEW = timedelta(minutes=5)                              # CR8-12: nor mo
 HEDGES = ("awaiting", "not yet", "subject to", "provisional", "pending", "to be confirmed", "tbc", "unverified", "assumed", "draft",
           # CR9-02: ordinary qualifiers and conditional openers (a phrase is matched as whole tokens)
           "on condition", "in progress", "to follow", "not confirmed", "no reply", "applied for", "should be", "yet to",
-          "once", "until", "unless", "if", "tba", "wip")
+          "once", "until", "unless", "if", "tba", "wip",
+          # RC10-02: a due date is a future step (next_due: counsel sign-off)
+          "due")
 # CR9-02: and word stems (a token that STARTS with one is a hedge: awaits, unconfirmed, uncleared, tentatively, expected, ...).
 HEDGE_STEMS = ("await", "unconfirm", "unclear", "tentativ", "prelim", "interim", "presum", "believ", "outstand", "expect",
                "assum", "unverif", "provisional", "likel", "draft", "pending")
@@ -274,8 +294,8 @@ def _negative_in(text):
     return _phrase_in(text, _PHRASES)
 
 
-_IDENT = re.compile(r"(?<![A-Za-z0-9_])[a-z][a-z0-9]*(?:_[a-z0-9]+)+(?![A-Za-z0-9_])")
-# field names the gate and the contract read: such an identifier is a name, not prose (CR10-08b)
+# field names the gate and the contract read. RC10-02: exempt from the hedge list ONLY as a key of a JSON object whose schema the
+# gate knows; in a value, or as a key of any other file, an identifier is split on "_" and read as words.
 FIELD_NAMES = frozenset(_REVIEW_KEYS) | frozenset((
     "valid_until", "valid_from", "fetched_at", "revalidated_at", "read_at", "licence_read_at", "revalidate_within_days",
     "next_due", "checked_at", "performed_at", "source_url", "licence_evidence", "master_sha256", "upload_identity",
@@ -290,46 +310,32 @@ def flat(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def _strip_for_hedge(text, quotes=(), names=()):
-    """Text with verified quotations and known field-name identifiers taken out (they are not matched by the hedge list)."""
+def _strip_for_hedge(text, quotes=()):
+    """Text with verified quotations taken out (they are not matched by the hedge list). RC10-02: nothing else is taken
+    out: an identifier in a value is split on "_" and "-" by the tokenizer and read as ordinary words."""
     text = flat(text) if quotes else text
     for q in sorted(quotes, key=len, reverse=True):
         text = text.replace(q, " ")
-    known = set(names) | FIELD_NAMES
-    return _IDENT.sub(lambda m: " " if m.group(0) in known else m.group(0), text)
+    return text
 
 
-def _hedged(text, quotes=(), names=()):
-    """CR8-03, CR9-02, CR10-08: text that qualifies its own verdict (awaiting, not yet, subject to, provisional, once, until,
-    if, expected, presumed, in progress, TBA, ...; whole tokens, phrases and word stems) is not a PASS. The negative words
-    always apply. The hedge list does not apply to a verbatim quotation the record marks with its source file's hash, nor to
-    a field name. "once" meaning one time is not special-cased: quote it from its source or reword it. A false HOLD on honest
-    text is the accepted cost."""
+def _hedged(text, quotes=()):
+    """CR8-03, CR9-02, CR10-08, RC10-02: text that qualifies its own verdict (awaiting, not yet, subject to, provisional, once,
+    until, if, expected, presumed, in progress, TBA, ...; whole tokens, phrases and word stems) is not a PASS. The negative
+    words always apply. The hedge list does not apply to a verbatim quotation of a captured source (see verified_quotes). No
+    field name is exempt in a value. "once" meaning one time is not special-cased: quote it from its source or reword it. A
+    false HOLD on honest text is the accepted cost."""
     if not isinstance(text, str):
         return False
     if _negative_in(text):
         return True
-    rest = _strip_for_hedge(text, quotes, names)
+    rest = _strip_for_hedge(text, quotes)
     return _phrase_in(rest, _HEDGE_PHRASES) or any(t.startswith(HEDGE_STEMS) for t in _tokens(rest))
 
 
 def negative_in_path(text):
     """CR10-03: the negative words in a path- or URL-shaped value (everything but DRAFT, which file names often carry)."""
     return _phrase_in(text, tuple(p for p in _PHRASES if p != ("draft",)))
-
-
-def _key_names(node):
-    names, stack = set(), [(node, 0)]
-    while stack:
-        cur, d = stack.pop()
-        if d > MAX_DEPTH:
-            continue
-        if isinstance(cur, dict):
-            names.update(k for k in cur if isinstance(k, str))
-            stack.extend((v, d + 1) for v in cur.values())
-        elif isinstance(cur, list):
-            stack.extend((v, d + 1) for v in cur)
-    return names
 
 
 def label_item(label):
@@ -375,7 +381,7 @@ def tripwire(node, hedge=False, quotes=()):
     """Why a registered record trips the extra scan: [(key path, why)]. Iterative; over MAX_DEPTH is itself a refusal.
     `hedge` (CR9-01): a string that qualifies itself (see `_hedged`) trips as well, for evidence a PASS vouches for."""
     out, stack = [], [(node, "", 0)]
-    names = _key_names(node) if hedge else ()
+    known = isinstance(node, dict) and node.get("schema") in KNOWN_EVIDENCE      # RC10-02: only a known schema's own keys
     while stack:
         cur, path, depth = stack.pop()
         if depth > MAX_DEPTH:
@@ -386,6 +392,8 @@ def tripwire(node, hedge=False, quotes=()):
                 where = f"{path}/{key}"
                 if isinstance(key, str) and _negative_in(key):
                     out.append((where, f"the key {key!r} is a negative word"))
+                elif hedge and isinstance(key, str) and not (known and key in FIELD_NAMES) and _hedged(key):
+                    out.append((where, f"the key {key!r} qualifies itself (not a registered field name of a known record)"))
                 if isinstance(key, str) and "_".join(_tokens(key)) in STATUS_KEYS \
                         and (value is None or value is False or (type(value) is int and value == 0)):
                     out.append((where, f"{key} is {value!r}"))
@@ -397,7 +405,7 @@ def tripwire(node, hedge=False, quotes=()):
                 stack.append((value, f"{path}[{i}]", depth + 1))
         elif isinstance(cur, str) and _negative_in(cur):
             out.append((path or "/", f"says {cur!r}"))
-        elif hedge and isinstance(cur, str) and _hedged(cur, quotes, names):
+        elif hedge and isinstance(cur, str) and _hedged(cur, quotes):
             out.append((path or "/", f"qualifies itself ({cur[:60]!r})"))
     return out
 
@@ -594,12 +602,49 @@ def scope_refusals(scope, need):
 
 
 MAX_QUOTES, MAX_QUOTE_CHARS, MIN_QUOTE_CHARS = 20, 400, 8
+# RC10-01: a quotation exempts hedge wording only when its file is a captured third-party or owner source.
+SOURCE_DIRS = (("rights", "licences"), ("rights", "pages"))
+OWNER_SOURCE_DIR = ("docs", "media-studio")
+OWNER_SOURCE_NAME = re.compile(r"^(?:OWNER_AMENDMENTS_|MANDATE_)[A-Za-z0-9_.-]*\.md$")
+
+
+def _plain_file_problem(base, parts):
+    """Why the file at base/parts is not a plain file (a symbolic link on its path, a hard link, unreadable); None when it is."""
+    if base is None:
+        return "no base"
+    cur = Path(base)
+    for part in parts:
+        cur = cur / part
+        if cur.is_symlink():
+            return "symbolic link"
+    try:
+        if cur.is_file() and cur.stat().st_nlink > 1:
+            return "hard link"
+    except OSError:
+        return "unreadable"
+    return None
+
+
+def captured_source(reader, rel):
+    """RC10-01: True when `rel` (as cited) is a captured source: a plain file under the title's rights/licences/ or rights/pages/
+    folder, or an owner-amendment or mandate file directly under the repository's docs/media-studio/. No `..`, no absolute or
+    backslash path, no symbolic link, no hard link (the same location rule as every other evidence file)."""
+    if not isinstance(rel, str) or not rel or rel.startswith("/") or "\\" in rel or any(p in (".", "..", "") for p in rel.split("/")):
+        return False
+    if rel.startswith("@repo/"):
+        parts = Path(rel[len("@repo/"):]).parts
+        return len(parts) == 3 and parts[:2] == OWNER_SOURCE_DIR and bool(OWNER_SOURCE_NAME.fullmatch(parts[2])) \
+            and _plain_file_problem(getattr(reader, "repo", None), parts) is None
+    parts = Path(rel).parts
+    return len(parts) >= 3 and parts[:2] in SOURCE_DIRS and _located(reader, rel) is None
 
 
 def verified_quotes(reader, doc):
     """(quotations, problems). A quotation is {sha256, text}: text taken verbatim from a file the record cites by that sha256.
     Only a quotation found verbatim (white space and format characters aside) in its cited, hash-matching file is returned; a
-    quotation that is not is a problem. It is exempt from the hedge list only; the negative words always apply."""
+    quotation that is not is a problem. RC10-01: the file must be a captured source (captured_source), or the quotation is a
+    problem and exempts nothing; two quotations that overlap in one file (or repeat) are a problem. It is exempt from the
+    hedge list only; the negative words always apply."""
     raw = doc.get("quotations") if isinstance(doc, dict) else None
     if not isinstance(raw, list):
         return [], ["quotations must be a list ([] when nothing is quoted)"]
@@ -607,7 +652,7 @@ def verified_quotes(reader, doc):
         return [], [f"more than {MAX_QUOTES} quotations"]
     cited = {r.get("sha256"): r.get("path") for r in (doc.get("evidence") or []) if isinstance(r, dict)} \
         if isinstance(doc.get("evidence"), list) else {}
-    quotes, problems = [], []
+    quotes, problems, spans = [], [], {}
     for q in raw:
         if not isinstance(q, dict) or set(q) != {"sha256", "text"} or not isinstance(q["text"], str) \
                 or not isinstance(q["sha256"], str):
@@ -619,11 +664,18 @@ def verified_quotes(reader, doc):
             problems.append(f"a quotation must be {MIN_QUOTE_CHARS} to {MAX_QUOTE_CHARS} characters")
         elif path is None or not reader.note(path) or reader.seen.get(path) != q["sha256"]:
             problems.append("a quotation's sha256 is not that of a file this record cites")
+        elif not captured_source(reader, path):
+            problems.append("a quotation from a file that is not a captured source (rights/licences/, rights/pages/ or an "
+                            "owner-amendment file) exempts nothing; reword the hedge or resolve it")
         else:
             source = _plain_text(reader, path)
-            if source is None or text not in flat(source):
+            at = flat(source).find(text) if source is not None else -1
+            if at < 0:
                 problems.append("a quotation is not found verbatim in the file its sha256 names")
+            elif any(at < b and a < at + len(text) for a, b in spans.get(q["sha256"], ())):
+                problems.append("quotations from one file overlap or repeat")
             else:
+                spans.setdefault(q["sha256"], []).append((at, at + len(text)))
                 quotes.append(text)
     return quotes, problems
 
