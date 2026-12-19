@@ -19,14 +19,20 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def asset_sha(ident):
+    """CR9-05: every fixture row's sha256 is the real hash of a file the title holds (written by Title.asset)."""
+    return SCORE_SHA if ident == "score" else sha(b"synthetic bytes of " + ident.encode())
+
+
+SCORE_SHA = sha(b"synthetic bytes of score")
 GENERATION = {"model": "org/music-model", "revision": "r" * 40, "weight_sha256": {"w.safetensors": "e" * 64},
-              "seed": 7, "prompt": "a low drone", "steps": 60, "output_sha256": "b" * 64}
+              "seed": 7, "prompt": "a low drone", "steps": 60, "output_sha256": SCORE_SHA}
 CLAUSE = "Subject to the terms and conditions of this License, each Contributor " + rg.GRANT_PASSAGES["Apache-2.0"] + " in Source or Object form."
 SCORE_LICENCE = "Licence as read.\n" + CLAUSE.replace("a perpetual,", "a perpetual,\n") + "\nEnd."
 REVIEW_NAMES = ("commercial_authorization", "third_party_risk", "exclusive_claims")
 
 
-def clean_music_record(asset="score", asset_sha="b" * 64, title_id="demo", **stem):
+def clean_music_record(asset="score", asset_sha=SCORE_SHA, title_id="demo", **stem):
     """A record of the registered music schema that says PASS for every item of one stem and holds no negative word."""
     entry = {"id": asset, "asset_sha256": asset_sha, "commercial_authorization": "PASS", "third_party_risk": "PASS",
              "exclusive_claims": {"status": "NO_EXCLUSIVE_CLAIM_RECORDED", "result": "not_claimed"},
@@ -69,7 +75,7 @@ def region_record(status="HOLD_BODY_NOT_CAPTURED", clearance="NOT_ESTABLISHED", 
     return doc
 
 
-def music_record(asset="score", asset_sha="b" * 64, title_id="demo", **stem):
+def music_record(asset="score", asset_sha=SCORE_SHA, title_id="demo", **stem):
     """A record shaped like the music terms record (schema eav.ws-f-music-evidence/1); its status is HOLD unless changed."""
     entry = {"id": asset, "asset_sha256": asset_sha, "commercial_authorization": "HOLD", "third_party_risk": "HOLD",
              "exclusive_claims": {"status": "NO_EXCLUSIVE_CLAIM_RECORDED", "result": "not_claimed"},
@@ -125,10 +131,10 @@ def clause_hash(clause):
     return rg.clause_sha256(clause)
 
 
-def passing_reviews(asset_sha="b" * 64, licence_sha=None):
+def passing_reviews(asset_sha=SCORE_SHA, licence_sha=None):
     """Three independent PASS reviews of a model-made music row: a registered record that says PASS, plus a note."""
     licence_sha = licence_sha or sha(SCORE_LICENCE.encode())
-    held = [dict(CLEAN_MUSIC_REF)] if asset_sha == "b" * 64 else [dict(NOTE_REF)]      # the legacy record is nested, never alone
+    held = [dict(CLEAN_MUSIC_REF)] if asset_sha == SCORE_SHA else [dict(NOTE_REF)]      # the legacy record is nested, never alone
     out = {n: {"status": "PASS", "by": "role-reviewer", "at": "2026-12-17T12:00Z",
                "evidence": [module_review(n, "asset", asset_sha, evidence=held), "rights/review.md"], "open": [],
                "asset_sha256": asset_sha, "licence_sha256": licence_sha} for n in REVIEW_NAMES}
@@ -139,7 +145,7 @@ def passing_reviews(asset_sha="b" * 64, licence_sha=None):
 def content_id_entry(platform, **more):
     return {"checked": True, "method": "platform_checks", "platform": platform, "upload_identity": "private-upload-" + platform,
             "master_sha256": sha(b"master bytes"), "result": "no_match", "at": "2026-12-18T04:00Z",
-            "evidence": [module_review("content_id_" + platform, "asset", "b" * 64, evidence=[dict(CLEAN_MUSIC_REF)])], **more}
+            "evidence": [module_review("content_id_" + platform, "asset", SCORE_SHA, evidence=[dict(CLEAN_MUSIC_REF)])], **more}
 
 
 MODEL_MUSIC = {"ai_generated": True, "origin": "ai_generated", "ownership_claim": "owner_authorised_use",
@@ -173,7 +179,7 @@ class Title:
         self.write(CLEAN_SCRIPT_REF["path"], CLEAN_SCRIPT_BODY)
         self.write(CLEAN_REGION_REF["path"], CLEAN_REGION_BODY)
         self.write("rights/review.md", "review")
-        self.write(".media.json", json.dumps({"files": {"fixture.bin": {"sha256": "b" * 64, "bytes": 1}}}))   # CR8-05 attestation
+        self.media = {}          # CR9-05: file name -> sha256 of the bytes a .media.json entry names (held in assets/)
         for rel, body in _RECORDS.items():
             self.write(rel, body)
         self.write("rights/gen.json", json.dumps(GENERATION))
@@ -190,7 +196,7 @@ class Title:
                        "none_used_review": [self.review("none_used", "master", MASTER_SHA)], "assets": [
             self.asset("day-map", "data", attribution="Earth imagery rendered by Earnalism from NASA Blue Marble data."),
             self.asset("narrator", "voice", ai_generated=True, origin="ai_generated", ownership_claim="licensed_use",
-                       rights_reviews=self.three_reviews("b" * 64, sha(b"licence page"))),
+                       rights_reviews=self.three_reviews(asset_sha("narrator"), sha(b"licence page"))),
             self.asset("score", "music", **deepcopy(MODEL_MUSIC))]}
         self.disclosure = {"schema": rg.DISCLOSURE_SCHEMA, "synthetic_voice": True,
                            "synthetic_or_altered_picture": "rendered, not photographed",
@@ -221,10 +227,14 @@ class Title:
                     "licence_sha256": licence_sha} for n in REVIEW_NAMES}
 
     def asset(self, ident, kind, **more):
-        row = {"id": ident, "kind": kind, "used_in": ["all"], "source_url": "https://example.org/x", "sha256": "b" * 64,
+        row = {"id": ident, "kind": kind, "used_in": ["all"], "source_url": "https://example.org/x", "sha256": asset_sha(ident),
                "licence": "terms read", "licence_evidence": {"path": "rights/pages/nasa.html", "sha256": sha(b"licence page")},
                "commercial_use": "yes", "regions": "all-active", "attribution": None, "ai_generated": False, "notes": ""}
         row.update(more)
+        if row["sha256"] == asset_sha(ident):          # CR9-05: the row's bytes are held and a manifest entry names them
+            self.write(f"assets/{ident}.bin", "synthetic bytes of " + ident)
+            self.media[f"{ident}.bin"] = row["sha256"]
+            self.write("assets/.media.json", json.dumps({"files": {n: {"sha256": h, "bytes": 1} for n, h in self.media.items()}}))
         if "rights_review_evidence" not in row:
             row["rights_review_evidence"] = [self.review("asset_rights", "asset", row["sha256"])]
         return row
@@ -365,7 +375,7 @@ class DecideTests(Base):
         # (the old test passed a review that bound nothing); restore the bytes the reviews name
         self.t.save()
         self.assertEqual(self.gate(self.decide(write=False), "music.licence")["status"], "HOLD")
-        row["sha256"] = "b" * 64
+        row["sha256"] = SCORE_SHA
         self.t.save()
         doc = self.decide()
         self.assertEqual(doc["verdict"], "PASS")
@@ -559,14 +569,14 @@ class EvidenceContentTests(Base):
         self.assertEqual(gate["status"], "HOLD")
         self.assertTrue(any("monetisation" in o and "does not assess" in o for o in gate["open"]), gate["open"])
         ref = self.put("compliance/music.json", clean_music_record(monetisation={"youtube": "eligible_assessed", "instagram": "not_requested"}))
-        yt = self.wrapped("monetisation_youtube", "asset", "b" * 64, ref)
-        ig = self.wrapped("monetisation_instagram", "asset", "b" * 64, ref)
+        yt = self.wrapped("monetisation_youtube", "asset", SCORE_SHA, ref)
+        ig = self.wrapped("monetisation_instagram", "asset", SCORE_SHA, ref)
         self.score(monetisation={"youtube": "eligible_assessed", "instagram": "not_requested", "evidence": [yt]})
         self.assertEqual(self.music()["status"], "PASS")                                      # only youtube is claimed
         self.score(monetisation={"youtube": "eligible_assessed", "instagram": "eligible_assessed", "evidence": {"youtube": [yt], "instagram": [ig]}})
         self.assertEqual(self.music()["status"], "HOLD")                                      # the record says not_requested for instagram
         ref = self.put("compliance/music.json", clean_music_record(monetisation={"youtube": "eligible_assessed", "instagram": "eligible_assessed"}))
-        yt, ig = (self.wrapped("monetisation_" + p, "asset", "b" * 64, ref) for p in ("youtube", "instagram"))
+        yt, ig = (self.wrapped("monetisation_" + p, "asset", SCORE_SHA, ref) for p in ("youtube", "instagram"))
         self.score(monetisation={"youtube": "eligible_assessed", "instagram": "eligible_assessed", "evidence": {"youtube": [yt], "instagram": [ig]}})
         self.assertEqual(self.music()["status"], "PASS")
 

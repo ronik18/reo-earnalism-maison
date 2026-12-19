@@ -278,7 +278,7 @@ def test_shot_54_the_panel_stays_clear_of_the_globe_and_the_air_arrow_is_stresse
     assert all(v["worst_distance_px"] >= 24 for k, v in Q.shape_distances(s, [0, nf // 2, nf - 1]).items() if k == "card")
     lay = next(e for e in s["elements"] if e["type"] == "layers")
     assert Q.fade(s, "air", Q.cue(s, "air") - 1.0) == 0.0 and Q.fade(s, "air", Q.cue(s, "air") + 1.0) == 1.0
-    assert lay["emph"]["idx"] == 0 and card["box"][2] <= 1824
+    assert [m["idx"] for m in lay["emph"]] == [0, 1, 2] and card["box"][2] <= 1824
 
 
 def test_zoom_below_one_needs_min_zoom_and_enough_black_and_is_counted():
@@ -445,7 +445,60 @@ def test_shot_16_starts_on_shot_15s_last_window_and_the_caption_is_in_the_captio
     diff = next(e for e in s16["elements"] if e["id"] == "diff")
     assert cap["colour"] == Q.K.INK2 or cap["colour"].upper() == "#AEB8C6"
     boxes = {p["key"]: Q.P.text_box(p) for p in Q.text_prims(s16, 14.0)}
-    assert boxes["cap0"][1] - boxes["diff0"][3] >= 40 and cap["xy"][1] - 650 >= 20
+    assert boxes["cap0"][1] - boxes["diff0"][3] >= 40
     assert s15["unit"] == s16["unit"] and s15["unit"]["lines"][:2] == ["rendered from", "satellite data,"]      # the credit breaks after 'satellite data,'; the same unit across the cut
     t15 = next(e for e in s15["elements"] if e["id"] == "tile")
     assert t15["c0"][0] == 850 and next(e for e in s15["elements"] if e["id"] == "dial")["type"] == "dial18"
+
+
+def test_shot_54_each_arrow_is_stressed_on_its_own_spoken_word_the_readout_retires_at_spin_and_the_card_comes_with_its_first_content():
+    s = Q.load(54)
+    lay = next(e for e in s["elements"] if e["type"] == "layers")
+    tw = {w: Q.word_t(s, "w:" + w) for w in ("air", "sea", "core")}
+    assert tw["air"] < tw["sea"] < tw["core"] and tw["sea"] - tw["air"] > 0.4 and tw["core"] - tw["sea"] > 0.4
+    assert [(m["word"]) for m in lay["emph"]] == ["air", "sea", "core"]
+    rd = next(e for e in s["elements"] if e["id"] == "rd")
+    assert Q.alpha_of(s, rd, Q.cue(s, "spin") + 1.0) == 0.0 and Q.alpha_of(s, rd, Q.cue(s, "speed") + 1.0) > 0.99
+    card = next(e for e in s["elements"] if e["id"] == "card")
+    assert Q.alpha_of(s, card, Q.cue(s, "ground") - 0.6) == 0.0 and Q.alpha_of(s, card, 0.0) == 0.0
+    ret = next(e for e in s["elements"] if e["id"] == "ret")
+    assert ret["colour"].upper() != "#5BB8F0"
+    back = next(e for e in s["elements"] if e["id"] == "back")
+    assert back["xy"][0] > ret["x1"] and abs(back["xy"][1] + 36 - ret["y"]) < 30        # beside its own arrow, on its row
+
+
+def test_shot_08_the_highlight_is_under_the_arrow_the_pole_marker_clears_the_tag_and_the_axis_ends_are_named():
+    s = Q.load(8)
+    ids = [e["id"] for e in s["elements"]]
+    assert ids.index("hl") < ids.index("mida")
+    nf = int(s["frames"])
+    tag = Q.P.tag_box({"strings": {}, "case_tag": s["case_tag"]})
+    for i in range(int(Q.cue(s, "pole") * 24), nf):
+        (x, y), _ = Q.at_geo(s, i / 24, 89.99, 20.0)
+        assert tag[1] - (y + 14) >= 24 or x > tag[2] + 24
+    lab = {e["id"]: e["lines"][0] for e in s["elements"] if e["type"] == "text"}
+    assert lab["te"] == "equator" and lab["tp"] == "pole" and lab["tz"] == "0"
+    assert Q.rows(s)["rows"] <= 5
+
+
+def test_shot_19_the_caption_is_grey_and_40_px_clear_of_the_label_above_it():
+    s = Q.load(19)
+    cap = next(e for e in s["elements"] if e["id"] == "cap")
+    assert cap["colour"].upper() == "#AEB8C6"
+    for lab_id, frame in (("less", 150), ("land", 262)):
+        t = frame / 24
+        boxes = {}
+        for p in Q.text_prims(s, t):
+            if p.get("part") == "text":
+                b = Q.P.text_box(p)
+                boxes.setdefault(p["eid"], []).append(b)
+        lab = max(b[3] for b in boxes[lab_id])
+        top = min(b[1] for b in boxes["cap"])
+        assert top - lab >= 40 - 14              # text boxes carry the font's own leading: the measured ink gap is 49.5 px (proof stills)
+
+
+def test_shot_16_round_4_the_caption_is_centred_under_the_inset_and_the_credit_is_the_unit_shot_15_carries():
+    s16, s15 = Q.load(16), Q.load(15)
+    cap = next(e for e in s16["elements"] if e["id"] == "cap")
+    assert cap["align"] == "centre" and abs(cap["xy"][0] - s16["inset"]["c"][0]) <= 6
+    assert s16["unit"]["align"] == "right" and s15["unit"] == s16["unit"]

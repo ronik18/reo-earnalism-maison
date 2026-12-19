@@ -198,7 +198,13 @@ _ROLE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{1,63}$")
 _STEM_DECISIONS = ("commercial_authorization", "third_party_risk")
 MIN_REVIEW_DATE = datetime(2026, 1, 1, tzinfo=timezone.utc)     # CR8-12: no review is older than the programme
 REVIEW_SKEW = timedelta(minutes=5)                              # CR8-12: nor more than five minutes ahead of the clock
-HEDGES = ("awaiting", "not yet", "subject to", "provisional", "pending", "to be confirmed", "tbc", "unverified", "assumed", "draft")
+HEDGES = ("awaiting", "not yet", "subject to", "provisional", "pending", "to be confirmed", "tbc", "unverified", "assumed", "draft",
+          # CR9-02: ordinary qualifiers and conditional openers (a phrase is matched as whole tokens)
+          "on condition", "in progress", "to follow", "not confirmed", "no reply", "applied for", "should be", "yet to",
+          "once", "until", "unless", "if", "tba", "wip")
+# CR9-02: and word stems (a token that STARTS with one is a hedge: awaits, unconfirmed, uncleared, tentatively, expected, ...).
+HEDGE_STEMS = ("await", "unconfirm", "unclear", "tentativ", "prelim", "interim", "presum", "believ", "outstand", "expect",
+               "assum", "unverif", "provisional", "likel", "draft", "pending")
 MAX_EVIDENCE_BYTES = 8 * 1024 * 1024
 MAX_DEPTH = 64
 REPO_COMPLIANCE = "@repo/production/audiovisual/compliance/"
@@ -247,8 +253,12 @@ def _negative_in(text):
 
 
 def _hedged(text):
-    """CR8-03: a basis that qualifies its own verdict (awaiting, not yet, subject to, provisional, ...) is not a PASS."""
-    return _phrase_in(text, _PHRASES + _HEDGE_PHRASES)
+    """CR8-03 and CR9-02: text that qualifies its own verdict (awaiting, not yet, subject to, provisional, once, until, if,
+    expected, presumed, in progress, TBA, ...; whole tokens, phrases and word stems) is not a PASS. A false HOLD on honest
+    text is the accepted cost."""
+    if not isinstance(text, str):
+        return False
+    return _phrase_in(text, _PHRASES + _HEDGE_PHRASES) or any(t.startswith(HEDGE_STEMS) for t in _tokens(text))
 
 
 def label_item(label):
@@ -290,8 +300,9 @@ def _strict_json(text):
     return doc
 
 
-def tripwire(node):
-    """Why a registered record trips the extra scan: [(key path, why)]. Iterative; over MAX_DEPTH is itself a refusal."""
+def tripwire(node, hedge=False):
+    """Why a registered record trips the extra scan: [(key path, why)]. Iterative; over MAX_DEPTH is itself a refusal.
+    `hedge` (CR9-01): a string that qualifies itself (see `_hedged`) trips as well, for evidence a PASS vouches for."""
     out, stack = [], [(node, "", 0)]
     while stack:
         cur, path, depth = stack.pop()
@@ -314,6 +325,8 @@ def tripwire(node):
                 stack.append((value, f"{path}[{i}]", depth + 1))
         elif isinstance(cur, str) and _negative_in(cur):
             out.append((path or "/", f"says {cur!r}"))
+        elif hedge and isinstance(cur, str) and _hedged(cur):
+            out.append((path or "/", f"qualifies itself ({cur[:60]!r})"))
     return out
 
 
@@ -522,8 +535,8 @@ def review_refusals(reader, doc, subject, _seen=None):
             continue
         if not like:                                          # CR8-03: prose the record vouches for is read and scanned too
             text = _plain_text(reader, rel)
-            if text is not None and _negative_in(text):
-                out.append(f"evidence {rel} says something a PASS cannot rest on (a negative status word in its text)")
+            if text is not None and _hedged(text):        # CR9-01: a hedge in cited prose is as bad as a negative word
+                out.append(f"evidence {rel} says something a PASS cannot rest on (a negative or hedging word in its text)")
             continue
         for d in nested if isinstance(nested, list) else [nested]:
             if isinstance(d, dict) and d.get("schema") in KNOWN_EVIDENCE:       # R4: a registered entry must say PASS too
@@ -532,7 +545,7 @@ def review_refusals(reader, doc, subject, _seen=None):
                 else:
                     out += [f"evidence {rel} {w}" for w in _registered_refusals(reader, rel, d, subject, seen | {ref["path"]})]
             else:                                              # CR8-03: every other cited file is scanned as well
-                out += [f"evidence {rel}: {w}: {why}" for w, why in tripwire(d) + status_refusals(d)]
+                out += [f"evidence {rel}: {w}: {why}" for w, why in tripwire(d, hedge=True) + status_refusals(d)]
     return out
 
 
@@ -565,7 +578,7 @@ def _registered_refusals(reader, rel, doc, subject, seen=None):
         elif doc.get("title_id") != title:
             out.append("carries no top-level title_id equal to the id this title declares")
         out += _record_refusals(doc, subject)
-    out += [f"{where}: {why}" for where, why in tripwire(doc)]
+    out += [f"{where}: {why}" for where, why in tripwire(doc, hedge=True)]
     return out
 
 

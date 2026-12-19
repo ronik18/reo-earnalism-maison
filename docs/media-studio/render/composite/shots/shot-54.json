@@ -114,7 +114,9 @@
     150,
     1810,
     745
-   ]
+   ],
+   "cue": "ground",
+   "with": "lbl"
   },
   {
    "id": "lbl",
@@ -127,7 +129,7 @@
    ],
    "xy": [
     1520,
-    205
+    220
    ],
    "lead_k": 1.2,
    "align": "centre"
@@ -178,16 +180,29 @@
     560
    ],
    "lead_k": 1.2,
-   "align": "centre"
+   "align": "centre",
+   "retire": "spin"
   },
   {
    "id": "layers",
    "type": "layers",
    "cue": "spin",
-   "emph": {
-    "idx": 0,
-    "cue": "air"
-   },
+   "emph": [
+    {
+     "idx": 0,
+     "word": "air",
+     "off_word": "sea"
+    },
+    {
+     "idx": 1,
+     "word": "sea",
+     "off_word": "core"
+    },
+    {
+     "idx": 2,
+     "word": "core"
+    }
+   ],
    "arrows": [
     {
      "x0": 1270,
@@ -215,8 +230,8 @@
    "cue": "pass",
    "x0": 1262,
    "x1": 1462,
-   "y": 414,
-   "colour": "#5BB8F0"
+   "y": 470,
+   "colour": "#F3EFE6"
   },
   {
    "id": "back",
@@ -225,18 +240,19 @@
    "text_cue": true,
    "role": "note",
    "lines": [
-    "back to the rock"
+    "back to",
+    "the rock"
    ],
    "xy": [
-    1520,
-    478
+    1492,
+    456
    ],
    "lead_k": 1.2,
-   "align": "centre",
    "with": "ret"
   }
  ],
  "notes": [
-  "Maker's state, not accepted."
+  "Maker's state, not accepted.",
+  "Round 4 (R54-01 to R54-05): '1,674 km/h' retires at 'spin'; 'back to the rock' stands on its arrow's row to the arrow's right; each layer arrow is stressed on its own spoken word (air, sea, core: the word times of timing v5, read by word) and eases back at the next; 'back to the rock' is two lines to the right of the return arrow, which moved to y 470 so it stands clear of the ground bar; the card arrives with 'ground: stopped' (the corner tag is the panel's title, as in accepted shot 55, whose spec carries no other title string); 'ground: stopped' baseline 15 px lower; the return arrow is in the neutral ink; R54-06 unchanged (equal arrows, no magnitude claim)."
  ]
 }

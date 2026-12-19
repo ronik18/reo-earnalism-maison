@@ -218,7 +218,7 @@ def build(root=None, repo=None):
         'recurrence':{'mechanism':'synthetic_fixture_mechanism','armed':True,'cadence_seconds':600,'next_due':'2026-12-18T04:35:00Z','evidence':evidence,'review':decision()}}
     pub['monitoring'] = {'events':events, 'receipt':reader.put('rights/monitor-receipt.json',monitor)}
     disclosure = {'schema':'eav.disclosure/1','synthetic_voice':True,'synthetic_music_or_sound':False,
-                  'synthetic_or_altered_picture':'Explicit synthetic fixture','platform_label':{'required':True},
+                  'synthetic_or_altered_picture':'Explicit synthetic fixture','platform_label':{'required':True,'page':'fixture-evidence.txt'},
                   'description_credits':[],'on_screen_credits':[]}
     narration={'schema':rg.NARRATION_SCHEMA,'script':dict(script_ref),
         'recognisers':['fixture-asr-one','fixture-asr-two'],'differences_heard_by_both':0,
@@ -260,8 +260,17 @@ def bind_reviews(s):
     if 'legacy_script' in s:                                          # CR8-02: a legacy record counts nested in a review record
         s['script']['originality']['evidence'] = [rv('originality', 'script', script_sha, evidence=[dict(s['legacy_script']), dict(ev)]), dict(ev)]
         s['script']['legal_release']['evidence'] = [rv('legal_release', 'script', script_sha, evidence=[dict(s['legacy_region']), dict(ev)]), dict(ev)]
-    held = sorted({r['sha256'] for r in s['assets']['assets'] if isinstance(r.get('sha256'), str)} | {film})
-    reader.put('.media.json', {'files': {'f%d' % i: {'sha256': h, 'bytes': 1, 'key': 'k%d' % i} for i, h in enumerate(held)}})   # CR8-05
+    # CR8-05, CR9-05: a .media.json entry attests a hash only when the file it names, beside the manifest, hashes to it
+    held = {r['sha256'] for r in s['assets']['assets'] if isinstance(r.get('sha256'), str)} | {film}
+    by_dir = {}
+    for found in sorted(Path(reader.root).rglob('*')):
+        if found.is_file() and found.name != '.media.json' and not found.is_symlink():
+            digest = hashlib.sha256(found.read_bytes()).hexdigest()
+            if digest in held:
+                folder = found.parent.relative_to(reader.root).as_posix()
+                by_dir.setdefault('' if folder == '.' else folder, {}).setdefault(found.name, {'sha256': digest, 'bytes': found.stat().st_size})
+    for folder, files in by_dir.items():
+        reader.put((folder + '/' if folder else '') + '.media.json', {'files': files})
     s['assets']['title'] = reader.root.name
     s['assets']['producer'] = 'fixture-producer'
     s['assets']['none_used_review'] = [rv('none_used', 'master', film)]
@@ -634,6 +643,9 @@ def install_contract(title, metadata, channel_id, *, film_path=None):
         row['sha256'] = updated['sha256']
         for review in row['rights_reviews'].values():
             review['asset_sha256'] = updated['sha256']
+    by_id = {a['id']:a for a in state['assets']['assets']}
+    if by_id['title-asset']['sha256'] == by_id['description-asset']['sha256']:     # CR9-05: one file, declared as one asset
+        by_id['description-asset']['same_asset_as'] = 'title-asset'
     pkg = pc._hash({role:ref['sha256'] for role,ref in state['pub']['package'].items()})
     state['inventory']['package_sha256'] = pkg
     state['inventory']['completeness_review']['package_sha256'] = pkg
@@ -644,7 +656,7 @@ def install_contract(title, metadata, channel_id, *, film_path=None):
     state['monitor']['sources'][0]['account_id'] = channel_id
     state['disclosure'] = {'schema':rg.DISCLOSURE_SCHEMA, 'synthetic_voice':True,
         'synthetic_or_altered_picture':'Explicit synthetic fixture, not real imagery',
-        'synthetic_music_or_sound':False, 'platform_label':{'required':True},
+        'synthetic_music_or_sound':False, 'platform_label':{'required':True,'page':'fixture-evidence.txt'},
         'description_credits':[], 'on_screen_credits':[]}
     take = state['pub']['package']['audio']
     state['narration'] = {'schema':rg.NARRATION_SCHEMA, 'script':deepcopy(state['script']['script']),
@@ -1610,7 +1622,7 @@ class CR5EvidenceContentTests(unittest.TestCase):
         self.assertTrue(any("cannot be parsed" in o for o in gate["open"]), gate["open"])
 
     def test_the_four_rights_reviews_of_an_inventory_asset_are_read_against_the_music_record(self):
-        subject = {"decision": "commercial_authorization", "asset": "score", "asset_sha256": "b" * 64, "registered": True}
+        subject = {"decision": "commercial_authorization", "asset": "score", "asset_sha256": hashlib.sha256(b"synthetic bytes of score").hexdigest(), "registered": True}
         def decide(record):
             chk = self.checker()
             ref = self.put("compliance/music.json", record)
@@ -1800,6 +1812,32 @@ class CR8ContractTests(CR5EvidenceContentTests):
         s["reader"].producer = None                                  # the title declares no producer: unchecked, so HOLD
         got = result(s)
         self.assertTrue(any(g["status"] != "PASS" for g in got["gates"].values()))
+
+
+class CR9HedgeTests(unittest.TestCase):
+    """Rules 9, CR9-01/02: the hedge list covers word stems and conditional openers, and runs on cited evidence too."""
+    HEDGED = ("once counsel confirms", "until counsel signs off", "on condition that the licensor agrees", "expected to clear",
+              "likely cleared", "tentatively cleared", "preliminary view", "interim view", "in progress", "outstanding: licence",
+              "to follow", "if the licensor agrees", "unconfirmed", "not confirmed", "uncleared", "awaits counsel",
+              "requested, no reply", "applied for", "presumed public domain", "believed cleared", "should be fine", "TBA", "WIP",
+              "unless the owner objects", "awaiting", "Awaiting counsel sign-off; subject to licence confirmation")
+    HONEST = ("Read the script against the sources; every claim traced.", "Listened to the whole narration in one sitting.",
+              "The licence page was read in full and matches the recorded hash.")
+
+    def test_cr9_02_every_ordinary_qualifier_and_its_inflections_is_a_hedge(self):
+        for text in self.HEDGED:
+            with self.subTest(text):
+                self.assertTrue(pc._hedged(text), text)
+        for text in self.HONEST:
+            with self.subTest(text):
+                self.assertFalse(pc._hedged(text), text)
+        self.assertFalse(pc._hedged(None))
+
+    def test_cr9_01_tripwire_with_hedge_scans_every_string_of_cited_json(self):
+        self.assertEqual(pc.tripwire({"note": "once counsel confirms"}), [])           # the plain scan is unchanged
+        self.assertTrue(pc.tripwire({"note": "once counsel confirms"}, hedge=True))
+        self.assertTrue(pc.tripwire({"a": [{"b": "expected to clear"}]}, hedge=True))
+        self.assertFalse(pc.tripwire({"note": "Read the script against the sources."}, hedge=True))
 
 
 def load_tests(loader, tests, pattern):

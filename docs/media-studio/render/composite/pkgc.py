@@ -791,8 +791,15 @@ def draw_layers(cv, spec, e, t):
     g = P.ease((t - cue(spec, e["cue"])) / 0.8)
     if a <= 0.003 or g <= 0.003:
         return
+    em = e["emph"] if isinstance(e["emph"], list) else [e["emph"]]            # one stress, or one per arrow on its own word (R54-02): up on its cue, back at its 'off' cue
     for k, ar in enumerate(e["arrows"]):
-        w = 9 + (6 * fade(spec, e["emph"]["cue"], t) if k == e["emph"]["idx"] else 0)
+        st = 0.0
+        for m in em:
+            if m["idx"] == k:
+                on = X.ease_in(t, word_t(spec, "w:" + m["word"])) if m.get("word") else fade(spec, m["cue"], t)
+                off = X.ease_in(t, word_t(spec, "w:" + m["off_word"])) if m.get("off_word") else (fade(spec, m["off"], t) if m.get("off") else 0.0)
+                st = max(st, on * (1.0 - off))
+        w = 9 + 6 * st
         p0 = (ar["x0"], ar["y"])
         p1 = (ar["x0"] + (ar["x1"] - ar["x0"]) * g, ar["y"])
         B.arrow(cv, p0, p1, K.BG, a * 0.6, width=w + 8, head=36)

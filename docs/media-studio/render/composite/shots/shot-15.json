@@ -70,7 +70,7 @@
   "role": "credit",
   "xy": [
    1820,
-   741
+   742
   ],
   "align": "right",
   "lead_k": 1.15,
@@ -127,6 +127,6 @@
  ],
  "notes": [
   "Maker's state, not accepted.",
-  "Round 3 variant (R15-01, R15-02, R15-04): the plate carries the lane's plus-or-minus-one-level dither (declared, integrity 'within one level'); the dial is the film's open-arc design; the credit breaks after 'satellite data,' (right-aligned at x 1820, title-safe); the tile stands 60 px further right. The accepted build d803b2aa is not replaced."
+  "Round 3 variant (R15-01, R15-02, R15-04): the plate carries the lane's plus-or-minus-one-level dither (declared, integrity 'within one level'); the dial is the film's open-arc design; the credit breaks after 'satellite data,' (right-aligned at x 1820, title-safe); the tile stands 60 px further right. The credit is exactly shot 16's final credit (same lines, size, alignment and place: right-aligned at x 1820, first baseline y 742), so it does not reflow at the 15 to 16 cut (review R3-02 of shot 16). The accepted build d803b2aa is not replaced."
  ]
 }

@@ -29,7 +29,7 @@ CLEARANCE_SCHEMA = "eav.script-clearance/1"
 ASSETS_SCHEMA = "eav.asset-rights/1"
 DISCLOSURE_SCHEMA = "eav.disclosure/1"
 NARRATION_SCHEMA = "eav.narration-verification/1"
-RULES = 8                       # allowlist: every PASS needs a registered, hash-bound review record; older decisions are stale
+RULES = 9                       # allowlist: every PASS needs a registered, hash-bound review record; older decisions are stale
 POLICY = "contracts/publication-policy.json"
 REPO = "@repo/"
 GATES = ("prove.verdict", "script.facts", "script.originality", "script.ownership", "assets.rights", "voice.licence",
@@ -111,7 +111,8 @@ class _Reader:
         self.parsed = set()           # gate records read as JSON by the gate itself (everything else seen is hash-only)
         self.cid_not_destination = set()   # (asset id, platform) Content ID entries that claim "not a destination"
         self.producer = None          # the producer the title declares (rights/assets.json top-level producer); records must name it
-        self.attested = set()         # sha256 values a `.media.json` manifest under the title attests (CR8-05)
+        self.manifest_index = {}      # sha256 -> [(file a .media.json entry names, a media-push store manifest?)] (CR8-05, CR9-05)
+        self.sha_owners = {}          # sha256 -> the ids of the asset rows that claim it (CR9-05)
         self.hash_only_rows = set()   # rows whose bytes are deliberately not held: recorded, and they hold (CR8-05)
 
     @staticmethod
@@ -288,6 +289,18 @@ def _decision(reader, block, name, src, subject=None, synthetic=False):
     return status, opens
 
 
+def _used_in_ok(value):
+    return _text(value) or (isinstance(value, list) and bool(value) and all(_text(x) for x in value))
+
+
+def _url_ok(value):
+    try:
+        u = urlsplit(value) if isinstance(value, str) else None
+    except ValueError:
+        return False
+    return u is not None and u.scheme in ("http", "https") and bool(u.netloc) and not re.search(r"\s", value)
+
+
 def _asset_problems(reader, row):
     """(status, open items) of one asset row."""
     ident = row.get("id") if isinstance(row, dict) else None
@@ -322,13 +335,27 @@ def _asset_problems(reader, row):
             status, opens = "HOLD", opens + [f"{ident}: its generation record changed since it was recorded"]
     if not isinstance(row.get("ai_generated"), bool):
         status, opens = "HOLD", opens + [f"{ident}: ai_generated is not stated"]
-    if _SHA.match(str(row.get("sha256"))):         # CR8-05: a hash nothing attests is a declared string
+    for field, ok, what in (("used_in", _used_in_ok(row.get("used_in")), "a text or a list of texts"),
+                            ("source_url", _url_ok(row.get("source_url")), "an http(s) URL string"),
+                            ("attribution", row.get("attribution") is None or isinstance(row.get("attribution"), str),
+                             "a string or null")):                    # CR9-08: a wrong type is a type error, not "no credit"
+        if field in row and not ok:
+            status, opens = "HOLD", opens + [f"{ident}: {field} is not {what} (type error)"]
+    if _SHA.match(str(row.get("sha256"))):         # CR8-05, CR9-05: a hash nothing attests is a declared string
+        owners = reader.sha_owners.get(row["sha256"], set())
+        if len(owners) > 1:
+            status, opens = "HOLD", opens + [f"{ident}: its sha256 is claimed by different assets ({', '.join(sorted(owners))})"]
+        how = _attestation(reader, row)
         if row.get("bytes_held") is False:
             reader.hash_only_rows.add(f"asset:{ident}:{row['sha256']}")
             status, opens = "HOLD", opens + [f"{ident}: its bytes are deliberately not held, so its sha256 is attested by nothing"]
-        elif not _attested(reader, row):
-            status, opens = "HOLD", opens + [f"{ident}: its sha256 is not attested (it is neither the hash of a file the row names "
-                                              "(file) nor an entry of a .media.json manifest under the title)"]
+        elif how == "hash_only":
+            reader.hash_only_rows.add(f"asset:{ident}:{row['sha256']}")
+            status, opens = "HOLD", opens + [f"{ident}: its bytes are listed by a media store manifest but are not held here, so its "
+                                              "sha256 is hash-only evidence"]
+        elif how is None:
+            status, opens = "HOLD", opens + [f"{ident}: its sha256 is not attested (it is not the hash of an existing file the row "
+                                              "names (file) or that a .media.json entry under the title names)"]
     # rules 7: every row, of every kind, rests on a registered review record bound to its own bytes (item asset_rights)
     subject_sha = row.get("sha256") if _SHA.match(str(row.get("sha256"))) else (
         row["generation_record"].get("sha256") if isinstance(row.get("generation_record"), dict) else None)
@@ -343,31 +370,90 @@ def _asset_problems(reader, row):
 
 
 _PATHLIKE = ("path", "url", "source_url", "sha256", "key", "file")
+_PLAIN_PATH = re.compile(r"^[A-Za-z0-9_@.+=,~%-]+(?:/[A-Za-z0-9_@.+=,~%-]+)*$")
+
+
+def _really_pathlike(key, value):
+    """CR9-03: a path-like key is skipped by the free-text scan only when its value truly is a 64-hex hash (sha256), an
+    http(s) URL without whitespace (url, source_url) or a plain path without whitespace (path, file, key)."""
+    if not isinstance(value, str) or value != value.strip():
+        return False
+    if key == "sha256":
+        return _SHA.fullmatch(value) is not None
+    if key in ("url", "source_url"):
+        try:
+            u = urlsplit(value)
+        except ValueError:
+            return False
+        return u.scheme in ("http", "https") and bool(u.netloc) and not re.search(r"\s", value)
+    return _PLAIN_PATH.fullmatch(value) is not None and ("/" in value or re.search(r"\.[A-Za-z0-9]{1,8}$", value) is not None)
 
 
 def _scan_view(node, depth=0):
-    """A copy of `node` without path-like keys, so the free-text scan reads words, not file names (iterative depth cap)."""
+    """A copy of `node` without path-like keys whose value really is a path, URL or hash, so the free-text scan reads words,
+    not file names; text under such a key is scanned (iterative depth cap)."""
     if depth > 64:
         return "nested too deep"
     if isinstance(node, dict):
-        return {k: _scan_view(v, depth + 1) for k, v in node.items() if k not in _PATHLIKE}
+        return {k: _scan_view(v, depth + 1) for k, v in node.items()
+                if not (k in _PATHLIKE and _really_pathlike(k, v))}
     if isinstance(node, list):
         return [_scan_view(v, depth + 1) for v in node]
     return node
 
 
-def _attested(reader, row):
-    """CR8-05: the row's sha256 is the actual hash of a file the row names inside the title (`file`), or an entry of a
-    `.media.json` manifest under the title."""
+def _file_state(reader, rel, sha):
+    """'held' (a plain file inside the title that hashes to `sha`), 'mismatch', or 'missing' (absent, unsafe or not in the title)."""
+    if not isinstance(rel, str) or not rel or rel.startswith(("/", REPO)) or "\\" in rel or ".." in Path(rel).parts:
+        return "missing"
+    cur = reader.root
+    for part in Path(rel).parts:
+        cur = cur / part
+        if cur.is_symlink():
+            return "missing"
+    if not reader.note(rel):
+        return "missing"
+    return "held" if reader.seen.get(rel) == sha else "mismatch"
+
+
+def _attestation(reader, row):
+    """CR9-05: 'held' when the hash is the actual hash of a file inside the title that the row (`file`) or a `.media.json`
+    entry names; 'hash_only' when only a media-push store manifest lists it for bytes not held here; None otherwise."""
+    sha = row["sha256"]
     named = row.get("file")
-    if isinstance(named, str) and named and not named.startswith(REPO) and reader.note(named) and reader.seen.get(named) == row["sha256"]:
-        return True
-    return row["sha256"] in reader.attested
+    named = named.get("path") if isinstance(named, dict) else named
+    if isinstance(named, str) and _file_state(reader, named, sha) == "held":
+        return "held"
+    listed = False
+    for rel, store in reader.manifest_index.get(sha, ()):
+        state = _file_state(reader, rel, sha)
+        if state == "held":
+            return "held"
+        listed = listed or (store and state == "missing")
+    return "hash_only" if listed else None
 
 
-def _manifest_hashes(root):
-    """sha256 values listed by the `.media.json` manifests under the title (bounded, never following a link)."""
-    found, count = set(), 0
+_STORE_KEY = re.compile(r"^media/sha256/([0-9a-f]{2})/([0-9a-f]{64})(\.[a-z0-9]+)?$")
+
+
+def _store_manifest(doc):
+    """True when `doc` is a manifest as media-push writes it (eav.media-manifest/1, entries with their store key)."""
+    files = doc.get("files") if isinstance(doc, dict) else None
+    if not isinstance(doc, dict) or doc.get("schema") != "eav.media-manifest/1" or not isinstance(files, dict):
+        return False
+    for name, e in files.items():
+        m = _STORE_KEY.fullmatch(str(e.get("key"))) if isinstance(e, dict) else None
+        if not isinstance(name, str) or not m or m.group(2) != e.get("sha256") or type(e.get("bytes")) is not int:
+            return False
+    return True
+
+
+def _manifest_index(root):
+    """sha256 -> [(relative file the entry names, store manifest?)] of the `.media.json` manifests under the title (bounded,
+    never following a link). Nothing is hashed here; an entry attests only when its file hashes to it (CR9-05). A manifest
+    under media/ is read only as the media-push store manifest."""
+    found, count, entries = {}, 0, 0
+    root = Path(root)
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
         dirnames[:] = [d for d in dirnames if not os.path.islink(os.path.join(dirpath, d))]
         if MANIFEST_NAME in filenames:
@@ -376,12 +462,21 @@ def _manifest_hashes(root):
                 p = Path(dirpath, MANIFEST_NAME)
                 if p.is_symlink() or p.stat().st_size > 8 * 1024 * 1024:
                     continue
-                files = json.loads(p.read_bytes()).get("files")
+                doc = json.loads(p.read_bytes())
+                files = doc.get("files")
             except (OSError, ValueError, RecursionError, AttributeError):
                 continue
-            for entry in (files.values() if isinstance(files, dict) else []):
-                if isinstance(entry, dict) and isinstance(entry.get("sha256"), str) and _SHA.fullmatch(entry["sha256"]):
-                    found.add(entry["sha256"])
+            store = _store_manifest(doc)
+            folder = Path(dirpath).relative_to(root)
+            if folder.parts[:1] == ("media",) and not store:
+                continue
+            for name, entry in (files.items() if isinstance(files, dict) else []):
+                entries += 1
+                if entries > 100000:
+                    return found
+                if isinstance(name, str) and name and "/" not in name and "\\" not in name and not name.startswith(".") \
+                        and isinstance(entry, dict) and isinstance(entry.get("sha256"), str) and _SHA.fullmatch(entry["sha256"]):
+                    found.setdefault(entry["sha256"], []).append(((folder / name).as_posix(), store))
         if count > 500:
             break
     return found
@@ -599,6 +694,18 @@ RESTRICTING = re.compile(
     re.IGNORECASE)
 
 
+OTHER_RESTRICTION = re.compile(
+    r"commerc|prohibit|forbid|may\s+not|must\s+not|shall\s+not\s+be\s+used|not\s+be\s+used|not\s+(?:permitted|allowed|licen[sc]ed)|"
+    r"editorial|resale|resell|(?<![a-z0-9])nc(?![a-z0-9])|by[\s\-_]*nc|restrict", re.IGNORECASE)
+
+
+def _other_sentences_restrict(text, clause):
+    """CR9-06: with the quoted clause taken out, does any other part of the page speak of commercial use, prohibition,
+    editorial-only use, a non-commercial licence or a restriction? (A false HOLD on honest text is the accepted cost.)"""
+    rest = _squash(text).replace(_squash(clause), " ") if _text(clause) else _squash(text)
+    return OTHER_RESTRICTION.search(rest) is not None
+
+
 def _grants_commercial_use(row):
     """True when the row's clause contains the known grant passage of its SPDX licence id."""
     licence, clause = row.get("licence_evidence"), row.get("commercial_use_clause")
@@ -628,6 +735,9 @@ def _clause_problems(reader, row, ident):
     elif RESTRICTING.search(_squash(text)):          # CR8-08: the page, not only the clause, may not take the grant back
         opens.append(f"{ident}: the licence page also contains restricting words (non-commercial, research only, evaluation "
                      "only, no commercial use, personal use only), so a clause quoted from it is not a grant of commercial use")
+    elif _other_sentences_restrict(text, clause):
+        opens.append(f"{ident}: another sentence of the licence page speaks of commercial use, a prohibition, editorial-only use "
+                     "or a non-commercial licence, so a clause quoted from it is not a grant of commercial use")
     reviews = row.get("rights_reviews") if isinstance(row.get("rights_reviews"), dict) else {}
     authorization = reviews.get("commercial_authorization")
     if _text(clause) and (not isinstance(authorization, dict) or authorization.get("clause_sha256") != clause_sha256(clause)):
@@ -857,7 +967,7 @@ def _prove_gate(reader, root, film_sha):
     return _gate("prove.verdict", "FAIL" if word == "REJECTED" else "HOLD", evidence, reasons)
 
 
-LIMITS = [
+DECISION_LIMITS = [
     "A PASS means the records are complete, bound and consistent. It does not prove who wrote them: the gate cannot tell a "
     "named reviewer from the producer's alias, and every file it reads can be written by the producer.",
     "Authorship of each review is verified outside the gate (a second party, or the owner's own release decision).",
@@ -894,7 +1004,7 @@ def _malformed(title_root, film_path, repo_root, exc):
     return {"schema": SCHEMA, "title": root.name, "film": {"path": film_rel, "sha256": reader.seen[film_rel], "bytes": film.stat().st_size},
             "verdict": "HOLD", "regions": regions, "gates": gates, "disclosure": None, "attribution": [], "publication": {},
             "evidence_sha256": dict(sorted(reader.seen.items())), "records_relied_on": [], "unchecked_evidence": [],
-            "hash_only_evidence": [], "limits": list(LIMITS), "tool": {"module": "eav.releasegate", "rules": RULES}}
+            "hash_only_evidence": [], "limits": list(DECISION_LIMITS), "tool": {"module": "eav.releasegate", "rules": RULES}}
 
 
 def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
@@ -929,7 +1039,7 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
     # CR8-04: the producer the title declares is the top-level `producer` of rights/assets.json (no other title file names one);
     # a title that declares none leaves every registered record unbound to a producer, so it holds.
     reader.producer = declared.get("producer") if isinstance(declared, dict) and _text(declared.get("producer")) else None
-    reader.attested = _manifest_hashes(root)
+    reader.manifest_index = _manifest_index(root)
     gates = [_prove_gate(reader, root, film_sha)]
 
     # the script: five separate decisions; the owner's approval of the wording is editorial_approval only
@@ -964,6 +1074,12 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
     assets, why = reader.json(asrc, ASSETS_SCHEMA)
     rows = assets.get("assets") if assets and isinstance(assets.get("assets"), list) else []
     none_used = assets.get("none_used") if assets and isinstance(assets.get("none_used"), dict) else {}
+    for row in rows:                                    # CR9-05: one sha256 claimed by different assets
+        if isinstance(row, dict) and _SHA.match(str(row.get("sha256"))):
+            twin = row.get("same_asset_as")      # a row may declare that it is the same asset as another row with this sha256
+            same = isinstance(twin, str) and any(isinstance(o, dict) and o.get("id") == twin and o.get("sha256") == row["sha256"]
+                                                 for o in rows)
+            reader.sha_owners.setdefault(row["sha256"], set()).add(twin if same else str(row.get("id")))
     judged = [(row, *_asset_problems(reader, row)) for row in rows]
 
     def kind_gate(gid, kinds, may_be_absent):
@@ -1030,6 +1146,9 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
             heard, why = _decision(reader, dict(hearing, open=[]), "narration hearing", nsrc,
                                    {"decision": "narration_hearing", "narration_sha256": _narration_sha(script_sha, takes)})
             status, opens = _worst([status, heard]), opens + why
+        if status == "PASS":          # CR9-04: the top level of the record, not only the hearing, is scanned too
+            for where, why in publication_contract.tripwire(_scan_view({k: v for k, v in narr.items() if k != "hearing"}))[:4]:
+                status, opens = "HOLD", opens + [f"{where}: {why}, which cannot sit under a PASS"]
         gates.append(_gate("narration.verification", status, [nsrc], opens))
 
     # disclosure and credits, checked against the assets record
@@ -1062,6 +1181,18 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
                 status, opens = _worst([status, "HOLD"]), opens + [f"{row.get('id')}: its credit line is not in the description credits"]
         if assets is None:
             status, opens = _worst([status, "HOLD"]), opens + ["no assets record to check the credits against"]
+        # CR9-04: every string of the disclosure record is scanned (the picture text included); CR9-08: its types are checked
+        for where, why in publication_contract.tripwire(_scan_view({k: v for k, v in disc.items() if k != "review_evidence"}))[:4]:
+            status, opens = _worst([status, "HOLD"]), opens + [f"{where}: {why}, which cannot sit under a PASS"]
+        if "on_screen_credits" in disc and not (isinstance(disc["on_screen_credits"], list)
+                                                and all(isinstance(x, str) for x in disc["on_screen_credits"])):
+            status, opens = _worst([status, "HOLD"]), opens + ["on_screen_credits is not a list of strings (type error)"]
+        if isinstance(label, dict) and label.get("required") is True:     # CR9-04: a required label needs its page on record
+            page = label.get("page")
+            if not _text(page) or publication_contract._located(reader, page) is not None or page.startswith(REPO) \
+                    or not reader.note(page):
+                status, opens = _worst([status, "HOLD"]), opens + [
+                    "the platform label is required but platform_label.page is not a text naming a plain file inside the title"]
         if status == "PASS":     # rules 7: a registered review of the master backs the disclosure
             checked, why = _decision(reader, {"status": "PASS", "by": "the disclosure record", "at": "recorded", "open": [],
                                               "evidence": disc.get("review_evidence")}, "disclosure", dsrc,
@@ -1124,7 +1255,7 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
             "unchecked_evidence": sorted(reader.unchecked),     # CR6-09: evidence no registered schema read; counts for nothing
             "hash_only_evidence": sorted((set(reader.seen) - reader.parsed - reader.unchecked - {r["path"] for r in reader.relied.values()})
                                          | reader.hash_only_rows),
-            "limits": list(LIMITS),
+            "limits": list(DECISION_LIMITS),
             "tool": {"module": "eav.releasegate", "rules": RULES}}
 
 

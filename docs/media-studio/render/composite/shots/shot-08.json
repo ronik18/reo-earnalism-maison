@@ -63,7 +63,7 @@
      "zoom": 1.0,
      "centre": [
       0.65625,
-      0.5
+      0.5302
      ]
     },
     {
@@ -71,7 +71,7 @@
      "zoom": 1.0,
      "centre": [
       0.65625,
-      0.475
+      0.5052
      ]
     }
    ]
@@ -168,10 +168,17 @@
    ],
    "xy": [
     1520,
-    695
+    712
    ],
    "lead_k": 1.2,
    "align": "centre"
+  },
+  {
+   "id": "hl",
+   "type": "hilite",
+   "cue": "hi",
+   "lat": 45,
+   "lon": 20
   },
   {
    "id": "mida",
@@ -198,17 +205,26 @@
    "with": "mida"
   },
   {
-   "id": "hl",
-   "type": "hilite",
-   "cue": "hi",
-   "lat": 45,
-   "lon": 20
-  },
-  {
    "id": "pm",
    "type": "polemark",
    "cue": "pole",
    "lon": 20
+  },
+  {
+   "id": "te",
+   "type": "text",
+   "cue": "eq",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "equator"
+   ],
+   "xy": [
+    1262,
+    653
+   ],
+   "lead_k": 1.2,
+   "with": "eqa"
   },
   {
    "id": "tz",
@@ -226,9 +242,27 @@
    "lead_k": 1.2,
    "align": "centre",
    "with": "pm"
+  },
+  {
+   "id": "tp",
+   "type": "text",
+   "cue": "pole",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "pole"
+   ],
+   "xy": [
+    1745,
+    653
+   ],
+   "lead_k": 1.2,
+   "align": "right",
+   "with": "pm"
   }
  ],
  "notes": [
-  "Maker's state, not accepted."
+  "Maker's state, not accepted.",
+  "Round 4 (R08-01 to R08-03): the 45 degree highlight is drawn beneath the 45 degree arrow; the pole marker stands 24 px clear of the corner tag because the drift's keys moved up by 0.0302 of the frame height (centre y 0.5302 to 0.5052 instead of 0.5 to 0.475, the same 27 px drift north along the 20 E meridian); 'equator' stands at the chart's left end and 'pole' beside the '0', both on the baseline row of the '0' (one row); 'cosine of latitude' moved to y 712 to clear 'equator'."
  ]
 }

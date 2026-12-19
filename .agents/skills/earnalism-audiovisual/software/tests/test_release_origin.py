@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 from eav import adopt, cli, colab_jobs, releasegate as rg, sourcerights
-from tests.test_releasegate import (CLEAN_MUSIC_REF, CLEAN_REGION_REF, CLEAN_SCRIPT_REF, GENERATION, MODEL_MUSIC, SCORE_LICENCE, Base, clean_music_record, music_record, sha)
+from tests.test_releasegate import (NOTE_REF, SCRIPT_BYTES, CLEAN_MUSIC_REF, CLEAN_REGION_REF, CLEAN_SCRIPT_REF, GENERATION, MODEL_MUSIC, SCORE_LICENCE, SCORE_SHA, Base, clean_music_record, music_record, sha)
 
 SOFTWARE = Path(__file__).resolve().parents[1]
 LEGACY_CLAUSE = "Subject to the terms and conditions of this License, each Contributor " + rg.GRANT_PASSAGES["Apache-2.0"]
@@ -36,7 +36,7 @@ class OriginTests(Base):
             print("DBG", [o[:230] for o in g["open"][:2]])
         return g
 
-    def nest(self, item, legacy, sha_value="b" * 64, **over):
+    def nest(self, item, legacy, sha_value=SCORE_SHA, **over):
         """CR8-02: a legacy record counts only nested inside a release-review record for the same item."""
         return self.t.review(item, "asset", sha_value, evidence=[legacy, dict(NOTE_REF)], **over)
 
@@ -1170,7 +1170,7 @@ class CR7Tests(Base):
             ref = self.put("compliance/m.json", rec)
             row = self.row()
             for e in row["content_id"]:
-                e["evidence"] = [self.t.review("content_id_" + e["platform"], "asset", "b" * 64, evidence=[ref, dict(NOTE_REF)])]
+                e["evidence"] = [self.t.review("content_id_" + e["platform"], "asset", SCORE_SHA, evidence=[ref, dict(NOTE_REF)])]
             self.t.save()
             return self.music()
         self.assertEqual(cid(lambda c: None)["status"], "PASS")
@@ -1181,7 +1181,7 @@ class CR7Tests(Base):
         rec = clean_music_record(monetisation={"youtube": "PASS", "instagram": "PASS"})
         legacy = self.put("compliance/m.json", rec)
         self.row(monetisation={"youtube": "eligible_assessed", "instagram": "eligible_assessed", "evidence": {
-            p: [self.t.review("monetisation_" + p, "asset", "b" * 64, evidence=[legacy, dict(NOTE_REF)])] for p in ("youtube", "instagram")}})
+            p: [self.t.review("monetisation_" + p, "asset", SCORE_SHA, evidence=[legacy, dict(NOTE_REF)])] for p in ("youtube", "instagram")}})
         self.assertEqual(self.music()["status"], "HOLD")
 
     # --- R7: the clause route --------------------------------------------------------------------------------------------
@@ -1280,8 +1280,8 @@ class CR7Tests(Base):
         self.t.save()
         self.assertEqual(self.decide(write=False)["verdict"], "PASS")
 
-    def test_cr7_16_the_rules_number_is_eight(self):
-        self.assertEqual(rg.RULES, 8)
+    def test_cr7_16_the_rules_number_is_now_nine(self):
+        self.assertEqual(rg.RULES, 9)
 
 
 # ------------------------------------------------------------------------------------------------ CR8 (rules 8)
@@ -1311,11 +1311,11 @@ class CR8Tests(Base):
         self.t.save()
         return r
 
-    def test_cr8_00_the_rules_number_is_eight_and_the_controls_pass(self):
-        self.assertEqual(rg.RULES, 8)
+    def test_cr8_00_the_rules_number_is_nine_and_the_controls_pass(self):
+        self.assertEqual(rg.RULES, 9)
         doc = self.decide(write=False)
         self.assertEqual(doc["verdict"], "PASS", [g for g in doc["gates"] if g["status"] != "PASS"])
-        self.assertEqual(doc["tool"]["rules"], 8)
+        self.assertEqual(doc["tool"]["rules"], 9)
 
     def test_cr8_01_every_registered_item_is_one_decision_and_no_generic_item_exists(self):
         from eav import publication_contract as pc
@@ -1377,11 +1377,12 @@ class CR8Tests(Base):
 
     def test_cr8_05_a_used_row_hash_must_be_attested_and_bytes_not_held_is_hash_only_and_holds(self):
         self.assertEqual(self.gid("assets.rights")["status"], "PASS")
-        self.t.write(".media.json", json.dumps({"files": {"other.bin": {"sha256": "c" * 64, "bytes": 1}}}))
+        manifest = Path(self.t.root, "assets/.media.json").read_text()      # CR9-05: the entries name files that hash to them
+        self.t.write("assets/.media.json", json.dumps({"files": {"other.bin": {"sha256": "c" * 64, "bytes": 1}}}))
         gate = self.gid("assets.rights")
         self.assertEqual(gate["status"], "HOLD")
         self.assertIn("not attested", " ".join(gate["open"]))
-        self.t.write(".media.json", json.dumps({"files": {"fixture.bin": {"sha256": "b" * 64, "bytes": 1}}}))   # attested again
+        self.t.write("assets/.media.json", manifest)                                                         # attested again
         self.assertEqual(self.gid("assets.rights")["status"], "PASS")
         self.t.assets["assets"][0]["bytes_held"] = False
         self.t.save()
@@ -1511,7 +1512,7 @@ class CR8Tests(Base):
         self.assertEqual(self.music_status(), "PASS")
         for e in row["content_id"]:
             e["upload_identity"] = "private-upload-youtube"
-            e["evidence"] = [self.t.review("content_id_" + e["platform"], "asset", "b" * 64, upload_identity="private-upload-youtube",
+            e["evidence"] = [self.t.review("content_id_" + e["platform"], "asset", SCORE_SHA, upload_identity="private-upload-youtube",
                                            evidence=[dict(CLEAN_MUSIC_REF), dict(NOTE_REF)])]
         self.t.save()
         gate = self.gid("music.licence")
@@ -1544,3 +1545,302 @@ class CR8Tests(Base):
             self.t.clearance["factual_verification"][field] = saved
         self.t.save()
         self.assertEqual(self.gid("script.facts")["status"], "PASS")
+
+
+# ------------------------------------------------------------------------------------------------ CR9 (rules 9)
+class CR9Tests(Base):
+    """Rules 9, one known-answer test per finding of adversarial review 9: each fails at rules 8 and passes here."""
+
+    def script_sha(self):
+        return sha(SCRIPT_BYTES)
+
+    def put(self, rel, body):
+        data = body if isinstance(body, bytes) else (body if isinstance(body, str) else json.dumps(body)).encode()
+        target = Path(self.t.root, rel)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        return {"path": rel, "sha256": sha(data)}
+
+    def gid(self, gid):
+        return self.gate(self.decide(write=False), gid)
+
+    def cite(self, name, evidence):
+        self.t.clearance[name]["evidence"] = evidence
+        self.t.save()
+
+    def row(self, index=2, **more):
+        r = self.t.assets["assets"][index]
+        r.update(more)
+        self.t.save()
+        return r
+
+    def own(self, text):
+        return self.t.review("ownership", "script", self.script_sha(), evidence=[text])
+
+    # --- CR9-01 and CR9-02: the hedge scan -------------------------------------------------------------------------------
+    def test_cr9_01_hedged_cited_prose_and_cited_json_hold_under_a_registered_pass(self):
+        for body in ("Awaiting counsel sign-off; subject to licence confirmation.", "Expected to clear once the licensor replies."):
+            self.cite("ownership", [self.own(self.put("compliance/ev.txt", body))])
+            self.assertEqual(self.gid("script.ownership")["status"], "HOLD", body)
+        for doc in ({"note": "Awaiting counsel sign-off"}, {"a": {"b": ["likely cleared"]}}, {"summary": "TBA"}):
+            self.cite("ownership", [self.own(self.put("compliance/ev.json", dict(doc, schema="eav.some-note/1")))])
+            self.assertEqual(self.gid("script.ownership")["status"], "HOLD", doc)
+        self.cite("ownership", [self.own(self.put("compliance/ev.txt", "Read the script against the sources; every claim traced."))])
+        self.assertEqual(self.gid("script.ownership")["status"], "PASS")                  # the control
+        self.cite("ownership", [self.own(self.put("compliance/ev.json", {"schema": "eav.some-note/1", "summary": "Every claim traced."}))])
+        self.assertEqual(self.gid("script.ownership")["status"], "PASS")
+
+    def test_cr9_02_each_ordinary_qualifier_in_a_basis_holds(self):
+        from tests.test_publication_contract import CR9HedgeTests
+        for basis in CR9HedgeTests.HEDGED:
+            with self.subTest(basis):
+                self.cite("ownership", [self.t.review("ownership", "script", self.script_sha(), basis=basis)])
+                self.assertEqual(self.gid("script.ownership")["status"], "HOLD", basis)
+        for basis in CR9HedgeTests.HONEST:
+            with self.subTest(basis):
+                self.cite("ownership", [self.t.review("ownership", "script", self.script_sha(), basis=basis)])
+                self.assertEqual(self.gid("script.ownership")["status"], "PASS", basis)
+
+    # --- CR9-03: text under path-like keys --------------------------------------------------------------------------------
+    def test_cr9_03_text_under_a_path_like_key_is_scanned_unless_it_really_is_a_path_url_or_hash(self):
+        for key in ("key", "file", "url", "path", "source_url", "sha256"):
+            for text in ("HOLD: rights not cleared", "FAIL", "NOT_ESTABLISHED", "HOLD - licensor has not replied"):
+                with self.subTest(key=key, text=text):
+                    self.row(notes={key: text})
+                    self.assertEqual(self.music_status(), "HOLD", (key, text))
+        self.row(restrictions={"sha256": "NOT CLEARED"})
+        self.assertEqual(self.music_status(), "HOLD")
+        self.row(restrictions="none stated in the licence as read", notes={"path": "rights/review.md", "file": "rights/review.md",
+                 "url": "https://example.org/x", "source_url": "https://example.org/x", "sha256": "a" * 64, "key": "media/sha256/ab/x.bin"})
+        self.assertEqual(self.music_status(), "PASS")                                      # real paths, URLs and hashes are skipped
+        self.t.clearance["ownership"]["key"] = "HOLD: not decided"
+        self.t.save()
+        self.assertEqual(self.gid("script.ownership")["status"], "HOLD")
+        view = rg._scan_view({"file": "FAIL: x", "path": "a/b.json", "sha256": "f" * 64, "url": "https://x.org/a", "key": "k y"})
+        self.assertEqual(sorted(view), ["file", "key"])
+
+    def music_status(self):
+        return self.gid("music.licence")["status"]
+
+    # --- CR9-04: disclosure, narration top level, the platform label ------------------------------------------------------
+    def test_cr9_04_the_disclosure_record_and_the_narration_top_level_are_scanned(self):
+        for field, value in (("notes", "HOLD: the label is not checked"), ("synthetic_or_altered_picture", "NOT_ESTABLISHED"),
+                             ("extra", ["PENDING"]), ("platform_label", {"required": False, "note": "FAIL"})):
+            saved = self.t.disclosure.get(field)
+            self.t.disclosure[field] = value
+            self.t.save()
+            self.assertEqual(self.gid("disclosure.attribution")["status"], "HOLD", field)
+            if saved is None:
+                del self.t.disclosure[field]
+            else:
+                self.t.disclosure[field] = saved
+        self.t.save()
+        self.assertEqual(self.gid("disclosure.attribution")["status"], "PASS")
+        for field, value in (("notes", "HOLD: not heard"), ("generator", {"model": "unknown"}), ("script_note", "NOT_ESTABLISHED")):
+            self.t.narration[field] = value
+            self.t.save()
+            self.assertEqual(self.gid("narration.verification")["status"], "HOLD", field)
+            del self.t.narration[field]
+        self.t.save()
+        self.assertEqual(self.gid("narration.verification")["status"], "PASS")
+
+    def test_cr9_04_a_required_platform_label_needs_a_page_that_is_a_file_on_record(self):
+        label = self.t.disclosure["platform_label"]
+        for page in (None, "", "  ", 0, True, 5, ["rights/pages/nasa.html"], {"path": "x"}, "rights/pages/absent.html",
+                     "../outside.html", "@repo/contracts/publication-policy.json"):
+            with self.subTest(page=page):
+                label["page"] = page
+                self.t.save()
+                gate = self.gid("disclosure.attribution")
+                self.assertEqual(gate["status"], "HOLD", page)
+                self.assertIn("platform_label.page", " ".join(gate["open"]))
+        label.pop("page")
+        self.t.save()
+        self.assertEqual(self.gid("disclosure.attribution")["status"], "HOLD")
+        self.put("media/label.html", "page under media")
+        label["page"] = "media/label.html"
+        self.t.save()
+        self.assertEqual(self.gid("disclosure.attribution")["status"], "HOLD")
+        other = Path(self.t.root, "rights/pages/label-link.html")
+        os.link(Path(self.t.root, "rights/pages/nasa.html"), other)
+        label["page"] = "rights/pages/label-link.html"
+        self.t.save()
+        self.assertEqual(self.gid("disclosure.attribution")["status"], "HOLD")           # a hard link
+        other.unlink()
+        Path(self.t.root, "rights/pages/label-sym.html").symlink_to(Path(self.t.root, "rights/pages/nasa.html"))
+        label["page"] = "rights/pages/label-sym.html"
+        self.t.save()
+        self.assertEqual(self.gid("disclosure.attribution")["status"], "HOLD")           # a symbolic link
+        label.update(page="rights/pages/nasa.html")
+        self.t.save()
+        self.assertEqual(self.gid("disclosure.attribution")["status"], "PASS")
+        label.pop("page")
+        label["required"] = False
+        self.t.save()
+        self.assertEqual(self.gid("disclosure.attribution")["status"], "PASS")           # no label required, no page needed
+
+    # --- CR9-05: attestation ----------------------------------------------------------------------------------------------
+    def rebind(self, index, data):
+        """Give a row other bytes (held in rights/own.bin) with the rights record bound to them; return the row."""
+        self.put("rights/own.bin", data)
+        row = self.t.assets["assets"][index]
+        row["sha256"] = sha(data)
+        row["rights_review_evidence"] = [self.t.review("asset_rights", "asset", row["sha256"])]
+        return row
+
+    def test_cr9_05_a_manifest_entry_attests_only_a_file_that_exists_and_hashes_to_it(self):
+        row = self.rebind(0, b"held bytes")
+        self.t.save()
+        gate = self.gid("assets.rights")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("not attested", " ".join(gate["open"]))
+        self.put("rights/.media.json", {"files": {"own.bin": {"sha256": row["sha256"], "bytes": 10}}})
+        self.assertEqual(self.gid("assets.rights")["status"], "PASS")                      # the file exists and hashes to it
+        self.put("rights/.media.json", {"files": {"absent.bin": {"sha256": row["sha256"], "bytes": 10}}})
+        self.assertEqual(self.gid("assets.rights")["status"], "HOLD")                      # the named file is not there
+        self.put("rights/.media.json", {"files": {"own.bin": {"sha256": "c" * 64, "bytes": 10}}})
+        self.assertEqual(self.gid("assets.rights")["status"], "HOLD")                      # the entry names other bytes
+        self.put("rights/.media.json", {"files": {"own.bin": {"sha256": row["sha256"], "bytes": 10}}})
+        row["file"] = "rights/absent.bin"                                                  # the row's own file attests only if it hashes
+        self.t.save()
+        self.assertEqual(self.gid("assets.rights")["status"], "PASS")                      # the manifest still attests
+        Path(self.t.root, "rights/.media.json").unlink()
+        self.t.save()
+        self.assertEqual(self.gid("assets.rights")["status"], "HOLD")
+        row["file"] = "rights/own.bin"
+        self.t.save()
+        self.assertEqual(self.gid("assets.rights")["status"], "PASS")
+        row["file"] = {"path": "rights/own.bin", "sha256": row["sha256"]}
+        self.t.save()
+        self.assertEqual(self.gid("assets.rights")["status"], "PASS")
+
+    def test_cr9_05_a_store_manifest_entry_for_bytes_not_held_is_hash_only_and_holds(self):
+        row = self.rebind(0, b"bytes only the store holds")
+        Path(self.t.root, "rights/own.bin").unlink()
+        entry = {"sha256": row["sha256"], "bytes": 26, "key": "media/sha256/" + row["sha256"][:2] + "/" + row["sha256"] + ".bin"}
+        self.put("rights/.media.json", {"schema": "eav.media-manifest/1", "files": {"own.bin": entry}})
+        self.t.save()
+        doc = self.decide(write=False)
+        gate = self.gate(doc, "assets.rights")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("hash-only", " ".join(gate["open"]))
+        self.assertTrue(any(row["sha256"] in str(x) for x in doc["hash_only_evidence"]), doc["hash_only_evidence"])
+        self.put("rights/.media.json", {"files": {"own.bin": {"sha256": row["sha256"], "bytes": 26}}})     # not the store's schema
+        doc = self.decide(write=False)
+        self.assertIn("not attested", " ".join(self.gate(doc, "assets.rights")["open"]))
+        self.assertFalse(any(row["sha256"] in str(x) for x in doc["hash_only_evidence"]))
+
+    def test_cr9_05_a_manifest_under_media_is_read_only_as_the_store_manifest(self):
+        row = self.rebind(0, b"held bytes")
+        self.put("media/own.bin", b"held bytes")
+        self.t.save()
+        self.put("media/.media.json", {"files": {"own.bin": {"sha256": row["sha256"], "bytes": 10}}})        # free evidence: ignored
+        self.assertEqual(self.gid("assets.rights")["status"], "HOLD")
+        entry = {"sha256": row["sha256"], "bytes": 10, "key": "media/sha256/" + row["sha256"][:2] + "/" + row["sha256"] + ".bin"}
+        self.put("media/.media.json", {"schema": "eav.media-manifest/1", "files": {"own.bin": entry}})       # the store's own
+        self.assertEqual(self.gid("assets.rights")["status"], "PASS")
+
+    def test_cr9_05_one_sha256_claimed_by_different_assets_holds(self):
+        shared = self.t.assets["assets"][1]["sha256"]
+        self.row(0, sha256=shared, rights_review_evidence=[self.t.review("asset_rights", "asset", shared)])
+        gate = self.gid("assets.rights")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("claimed by different assets", " ".join(gate["open"]))
+        self.assertIn("claimed by different assets", " ".join(self.gid("voice.licence")["open"]))
+        self.t.assets["assets"][0]["same_asset_as"] = "narrator"        # one file declared as one asset
+        self.t.save()
+        self.assertNotIn("claimed by different assets", " ".join(self.gid("assets.rights")["open"]))
+
+    # --- CR9-06: other sentences of the licence page ----------------------------------------------------------------------
+    def test_cr9_06_a_page_with_another_restricting_sentence_does_not_support_the_clause_route(self):
+        for tail in ("Commercial use of the model outputs is prohibited.", "The outputs may not be used commercially.",
+                     "CC BY-NC 4.0 applies to the model weights.", "Editorial use only.", "Outputs must not be resold.",
+                     "Resale of outputs is forbidden."):
+            with self.subTest(tail):
+                self.assertIsNone(rg.RESTRICTING.search(tail), tail)           # the older word list does not see it
+                page = SCORE_LICENCE + "\n" + tail
+                self.t.write("rights/pages/score-licence.txt", page)
+                row = self.t.assets["assets"][2]
+                row["licence_evidence"]["sha256"] = sha(page.encode())
+                for review in row["rights_reviews"].values():
+                    review["licence_sha256"] = sha(page.encode())
+                self.t.save()
+                gate = self.gid("music.licence")
+                self.assertEqual(gate["status"], "HOLD", tail)
+                self.assertIn("another sentence of the licence page", " ".join(gate["open"]), tail)
+        page = SCORE_LICENCE + "\nThis page is a copy of the licence as published.\n"          # the control: a clean grant
+        self.t.write("rights/pages/score-licence.txt", page)
+        row["licence_evidence"]["sha256"] = sha(page.encode())
+        for review in row["rights_reviews"].values():
+            review["licence_sha256"] = sha(page.encode())
+        self.t.save()
+        self.assertEqual(self.gid("music.licence")["status"], "PASS")
+
+    # --- CR9-07: the Content ID master binding --------------------------------------------------------------------------
+    def test_cr9_07_a_content_id_record_for_another_master_holds_even_when_the_entry_names_the_right_one(self):
+        row = self.row()
+        self.assertEqual(self.music_status(), "PASS")
+        for e in row["content_id"]:
+            e["evidence"] = [self.t.review("content_id_" + e["platform"], "asset", SCORE_SHA, master_sha256="f" * 64,
+                                           evidence=[dict(CLEAN_MUSIC_REF), dict(NOTE_REF)])]
+        self.t.save()
+        gate = self.gid("music.licence")
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertIn("names another master_sha256", " ".join(gate["open"]))
+
+    # --- CR9-08: types -----------------------------------------------------------------------------------------------------
+    def test_cr9_08_an_empty_container_or_any_wrong_type_is_a_type_error_not_no_credit(self):
+        for field, bad in (("attribution", {}), ("attribution", []), ("attribution", 0), ("attribution", 5), ("attribution", ["x"]),
+                           ("attribution", False), ("used_in", 5), ("used_in", []), ("used_in", [1]), ("used_in", {}), ("used_in", None),
+                           ("source_url", 5), ("source_url", ""), ("source_url", "not a url"), ("source_url", ["https://example.org"]),
+                           ("source_url", None), ("source_url", "ftp://example.org/x")):
+            with self.subTest(field=field, value=bad):
+                row = self.row(0)
+                saved = row[field]
+                row[field] = bad
+                self.t.save()
+                gate = self.gid("assets.rights")
+                self.assertEqual(gate["status"], "HOLD", (field, bad))
+                self.assertIn("type error", " ".join(gate["open"]), (field, bad))
+                row[field] = saved
+        self.t.save()
+        self.assertEqual(self.gid("assets.rights")["status"], "PASS")
+        for bad in ("x", [1], {}, {"a": ["b"]}, 0, None and 1):
+            with self.subTest(on_screen_credits=bad):
+                self.t.disclosure["on_screen_credits"] = bad
+                self.t.save()
+                gate = self.gid("disclosure.attribution")
+                self.assertEqual(gate["status"], "HOLD", bad)
+        self.t.disclosure["on_screen_credits"] = ["a credit line"]
+        self.t.save()
+        self.assertEqual(self.gid("disclosure.attribution")["status"], "PASS")
+
+    def test_cr9_09_malformed_values_in_the_new_fields_never_raise_and_never_pass(self):
+        cases = [("disclosure", ("on_screen_credits",), {"a": 1}), ("disclosure", ("on_screen_credits",), [[]]),
+                 ("disclosure", ("platform_label", "page"), {"x": 1}), ("disclosure", ("platform_label", "page"), "\x00"),
+                 ("disclosure", ("notes",), {"key": {"file": ["HOLD"]}}), ("assets", ("assets", 0, "attribution"), {"a": 1}),
+                 ("assets", ("assets", 0, "used_in"), {"a": 1}), ("assets", ("assets", 0, "source_url"), 1e999),
+                 ("assets", ("assets", 0, "file"), {"path": ["x"]}), ("assets", ("assets", 0, "file"), 7),
+                 ("assets", ("assets", 0, "same_asset_as"), {"a": 1}), ("narration", ("notes",), {"path": [1]})]
+        harmless = (("assets", "file"), ("assets", "same_asset_as"), ("narration", "notes"))          # unread extra keys: they must not raise, and need not hold
+        for doc, path, value in cases:
+            with self.subTest((doc, path, str(value))):
+                node = getattr(self.t, doc)
+                for key in path[:-1]:
+                    node = node[key]
+                saved = deepcopy(node.get(path[-1])) if isinstance(node, dict) else node[path[-1]]
+                node[path[-1]] = value
+                self.t.save()
+                got = self.decide(write=False)                                             # must not raise
+                if (doc, path[-1]) not in harmless:
+                    self.assertNotEqual(got["verdict"], "PASS")
+                if saved is None:
+                    del node[path[-1]]
+                else:
+                    node[path[-1]] = saved
+                self.t.save()
+        self.assertEqual(self.decide(write=False)["verdict"], "PASS")
+
+    def test_cr9_10_the_rules_number_is_nine(self):
+        self.assertEqual(rg.RULES, 9)
+        self.assertEqual(self.decide(write=False)["tool"]["rules"], 9)
