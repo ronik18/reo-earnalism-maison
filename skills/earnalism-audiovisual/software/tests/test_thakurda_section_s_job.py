@@ -804,10 +804,28 @@ class SectionSOneRunTests(unittest.TestCase):
         from datetime import datetime, timezone, timedelta
         start = datetime(2026, 12, 18, 20, tzinfo=timezone.utc)
         flags = {"gpu_allocated": False, "model_loaded": False, "generation_started": False, "attempt_marker_possible": False}
+        client_sha = digest((Path(jobs.__file__).resolve().parent.parent / "scripts/colab_cli_job.py").read_bytes())
+        identity = {"job_id": first["job_id"], "authority_sha256": jobs._SECTION_S_AUTHORITY,
+                    "input_zip_sha256": sha, "dispatcher": dispatcher, "route": "colab", "allocation_only": True,
+                    "start_id": "synthetic-one-start", "client_sha256": client_sha}
+        attempts = [{"attempt": i + 1, "started_at": (start + timedelta(seconds=242*i)).isoformat(),
+                     "request_ended_at": (start + timedelta(seconds=242*i+2)).isoformat(),
+                     "at": (start + timedelta(seconds=242*i+32)).isoformat(),
+                     "evidence_sha256": digest(f"synthetic observation {i}".encode()), **flags} for i in range(6)]
+        closing = {"at": (start + timedelta(seconds=242*5+92)).isoformat(),
+                   "evidence_sha256": digest(b"synthetic closing observation")}
         body = {"schema": "eav.section-s-allocation-outcome/1", "authority_sha256": jobs._SECTION_S_AUTHORITY,
                 "job_id": first["job_id"], "input_zip_sha256": sha, "dispatcher": dispatcher,
-                "outcome": "NO_GPU_NO_MODEL", **flags,
-                "attempts": [{"attempt": i + 1, "at": (start + timedelta(seconds=210*i)).isoformat(), **flags} for i in range(6)]}
+                "outcome": "NO_GPU_NO_MODEL", **flags, "start_id": identity["start_id"], "client_sha256": client_sha,
+                "attempts": attempts, "closing_observation": closing}
+        if event:
+            self.rec.event("job", "section_s_colab_start", {**identity, "started_at": start.isoformat()})
+            for attempt in attempts:
+                self.rec.event("job", "section_s_allocation_attempt", {**identity, **attempt,
+                    "outcome": "NO_GPU_CONFIRMED", "evidence_status": "CONFIRMED",
+                    "confirmation": "POST_REQUEST_ASSIGNMENT_LIST_EMPTY", "units_accruing_from": attempt["started_at"]})
+            self.rec.event("job", "section_s_allocation_close", {**identity, **closing,
+                    "assignments_empty": True, "confirmation": "POST_REQUEST_ASSIGNMENT_LIST_EMPTY"})
         if mutate: mutate(body)
         path = self.rec.root / "prove/void-outcome.json"; write_json(path, body)
         return {"path": path.relative_to(self.rec.root).as_posix(), "sha256": digest(path.read_bytes())}
@@ -1479,6 +1497,92 @@ r=Record.load(sys.argv[1]);j.build_job('edit',r,json.loads(Path(sys.argv[2]).rea
             jobs.mark_section_s_attempt_started(other, first["job_id"], "actor")
         self.assertEqual(self.ledger.path.read_bytes(), before)
         jobs.section_s_reservation(self.rec, self.ledger, first["job_id"])   # the actual source remains valid
+
+
+
+
+class SectionSOutcomeBindingTests(unittest.TestCase):
+    """Hash/time identity controls on synthetic observations, never a provider qualification."""
+    def setUp(self):
+        self.case = SectionSOneRunTests(); self.case.setUp(); self.addCleanup(self.case.doCleanups)
+        self.rec, self.ledger = self.case.rec, self.case.ledger
+        self.first = self.case.build("section-s-outcome-binding")
+        self.ref = self.case.outcome(self.first)
+        self.body = json.loads((self.rec.root / self.ref["path"]).read_text())
+        self.original_events = json.loads(json.dumps(self.rec.data["events"]))
+
+    def check(self):
+        path = self.rec.root / self.ref["path"]; write_json(path, self.body)
+        ref = {"path": self.ref["path"], "sha256": digest(path.read_bytes())}
+        return jobs._section_s_void_evidence(self.rec, jobs._section_s_prior_jobs(self.rec)[0],
+                                            "fixture-dispatcher", ref, self.ledger)
+
+    def reset(self):
+        self.body = json.loads((self.rec.root / self.ref["path"]).read_text())
+        self.rec.data["events"] = json.loads(json.dumps(self.original_events))
+
+    def details(self, result):
+        return [e["detail"] for e in self.rec.data["events"] if e.get("result") == result]
+
+    def test_complete_bound_observations_are_valid_without_register_transition_or_spend(self):
+        ledger = self.ledger.path.read_bytes(); register = json.loads(json.dumps(self.rec.data["section_s_run"]))
+        self.assertEqual(self.check()["dispatcher"], "fixture-dispatcher")
+        self.assertEqual(self.ledger.path.read_bytes(), ledger)
+        self.assertEqual(self.rec.data["section_s_run"], register)
+
+    def test_missing_swapped_start_attempt_or_closing_hash_is_refused(self):
+        valid = json.loads(json.dumps(self.body))
+        mutations = [lambda b: b.pop("start_id"), lambda b: b.update(start_id="another-start"),
+                     lambda b: b["attempts"][0].pop("request_ended_at"),
+                     lambda b: b["attempts"][0].update(evidence_sha256="f"*64),
+                     lambda b: b["closing_observation"].update(evidence_sha256="e"*64),
+                     lambda b: b["closing_observation"].update(extra=True),
+                     lambda b: b["attempts"].reverse()]
+        for mutate in mutations:
+            with self.subTest(mutation=mutations.index(mutate)):
+                self.body = json.loads(json.dumps(valid)); mutate(self.body)
+                with self.assertRaises(ValueError): self.check()
+
+    def test_29s_after_request_end_even_31s_after_start_is_refused(self):
+        from datetime import datetime, timedelta
+        row = self.body["attempts"][0]
+        row["at"] = (datetime.fromisoformat(row["started_at"]) + timedelta(seconds=31)).isoformat()
+        self.details("section_s_allocation_attempt")[0]["at"] = row["at"]
+        self.assertEqual((datetime.fromisoformat(row["at"])-datetime.fromisoformat(row["request_ended_at"])).total_seconds(),29)
+        with self.assertRaisesRegex(ValueError, "post-end30s"): self.check()
+
+    def test_event_identity_duplicates_and_stale_client_are_refused(self):
+        valid = json.loads(json.dumps(self.body))
+        for kind in ("section_s_colab_start", "section_s_allocation_close"):
+            with self.subTest(duplicate=kind):
+                self.body = json.loads(json.dumps(valid)); self.rec.data["events"] = json.loads(json.dumps(self.original_events))
+                event = next(e for e in self.rec.data["events"] if e.get("result") == kind)
+                self.rec.data["events"].append(json.loads(json.dumps(event)))
+                with self.assertRaises(ValueError): self.check()
+        self.rec.data["events"] = json.loads(json.dumps(self.original_events)); self.body = valid
+        self.body["client_sha256"] = "a"*64
+        for e in self.rec.data["events"]:
+            if "client_sha256" in (e.get("detail") or {}): e["detail"]["client_sha256"] = "a"*64
+        with self.assertRaisesRegex(ValueError, "stale"): self.check()
+
+    def test_backwards_nonUTC_or_short_closing_times_refused_even_when_event_matches(self):
+        from datetime import datetime, timedelta
+        valid = json.loads(json.dumps(self.body))
+        for mode in ("backwards_end", "nonUTC_end", "short_close", "short_gap"):
+            with self.subTest(mode=mode):
+                self.body = json.loads(json.dumps(valid)); self.rec.data["events"] = json.loads(json.dumps(self.original_events))
+                if mode == "short_close":
+                    value = (datetime.fromisoformat(self.body["attempts"][-1]["at"])+timedelta(seconds=59)).isoformat()
+                    self.body["closing_observation"]["at"] = value; self.details("section_s_allocation_close")[0]["at"] = value
+                else:
+                    index = 1 if mode == "short_gap" else 0; row = self.body["attempts"][index]
+                    key = "started_at" if mode == "short_gap" else "request_ended_at"
+                    if mode == "backwards_end": value = (datetime.fromisoformat(row["started_at"])-timedelta(seconds=1)).isoformat()
+                    elif mode == "nonUTC_end": value = row[key].replace("+00:00", "+01:00")
+                    else: value = (datetime.fromisoformat(self.body["attempts"][0]["at"])+timedelta(seconds=209)).isoformat()
+                    row[key] = value; self.details("section_s_allocation_attempt")[index][key] = value
+                    if key == "started_at": self.details("section_s_allocation_attempt")[index]["units_accruing_from"] = value
+                with self.assertRaises(ValueError): self.check()
 
 
 if __name__ == "__main__":

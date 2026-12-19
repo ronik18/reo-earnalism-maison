@@ -488,6 +488,8 @@ class SectionSAllocationTests(unittest.TestCase):
         self.assertEqual([r["attempt"] for r in attempts],list(range(1,7)))
         for r in attempts:
             self.assertEqual((datetime.fromisoformat(r["at"])-datetime.fromisoformat(r["started_at"])).total_seconds(),32)
+            self.assertEqual((datetime.fromisoformat(r["request_ended_at"])-datetime.fromisoformat(r["started_at"])).total_seconds(),2)
+            self.assertEqual((datetime.fromisoformat(r["at"])-datetime.fromisoformat(r["request_ended_at"])).total_seconds(),30)
             self.assertEqual(r["confirmation"],"POST_REQUEST_ASSIGNMENT_LIST_EMPTY")
             self.assertEqual(r["units_accruing_from"],r["started_at"])
         for a,b in zip(attempts,attempts[1:]):
@@ -498,8 +500,15 @@ class SectionSAllocationTests(unittest.TestCase):
         self.assertEqual(closed[0]["start_id"],starts[0]["start_id"])
         body=json.loads((self.rec.root/result["outcome_file"]).read_text())
         self.assertEqual(set(body),{"schema","authority_sha256","job_id","input_zip_sha256","dispatcher","outcome",
-                                   "gpu_allocated","model_loaded","generation_started","attempt_marker_possible","attempts"})
-        self.assertEqual(body["attempts"],[{"attempt":r["attempt"],"at":r["at"],**dict.fromkeys(self.mod._ALLOCATION_FACTS,False)} for r in attempts])
+                                   "gpu_allocated","model_loaded","generation_started","attempt_marker_possible","attempts",
+                                   "start_id","client_sha256","closing_observation"})
+        self.assertEqual(body["attempts"],[{k:r[k] for k in ("attempt","started_at","request_ended_at","at","evidence_sha256",*self.mod._ALLOCATION_FACTS)} for r in attempts])
+        self.assertEqual(body["start_id"],starts[0]["start_id"])
+        self.assertEqual(body["client_sha256"],starts[0]["client_sha256"])
+        self.assertEqual(body["closing_observation"],{k:closed[0][k] for k in ("at","evidence_sha256")})
+        from eav import colab_jobs as jobs
+        self.assertEqual(jobs._section_s_void_evidence(self.rec,jobs._section_s_prior_jobs(self.rec)[0],
+            "synthetic-dispatcher",{"path":result["outcome_file"],"sha256":result["sha256"]},self.ledger)["dispatcher"],"synthetic-dispatcher")
         self.assertEqual(before,self.ledger.path.read_bytes())
         self.assertEqual(self.rec.data["section_s_run"]["runs"][0]["state"],"built")
         self.assertEqual(result["positive_control"],"NOT_YET_OBSERVED")
@@ -567,6 +576,9 @@ class SectionSAllocationTests(unittest.TestCase):
     def test_short_post_wait_and_backwards_request_clock_do_not_qualify(self):
         result=self.allocate(sleep=lambda seconds:self.sleep(29 if seconds==30 else seconds))
         self.assertEqual(result["outcome"],"UNKNOWN");self.assertEqual(len(self.calls),1);self.no_output()
+        row=self.events("section_s_allocation_attempt")[0]
+        self.assertEqual((datetime.fromisoformat(row["at"])-datetime.fromisoformat(row["started_at"])).total_seconds(),31)
+        self.assertEqual((datetime.fromisoformat(row["at"])-datetime.fromisoformat(row["request_ended_at"])).total_seconds(),29)
 
     def test_actual_backwards_request_clock_refuses_without_outcome(self):
         def runner(*args,**kw):
