@@ -1,0 +1,143 @@
+{
+  "record": "WS-E independent recovery, Earth shot 07",
+  "source_commit": "2df655edbe12efdde6eacb091469dad5d2e5ef2c",
+  "utc": "2026-12-19T06:39:51.669733+00:00",
+  "owner": "Codex WS-E, isolated support records. Integration pending.",
+  "disposition": "HOLD. No new clip acceptance, source ruling, release authority or full master.",
+  "original": {
+    "sha256": "b24753c6a83848d39aea34cc0209eb7cd0327b63fe8cf64611d0b643152b15c6",
+    "bytes": 321327278,
+    "parts_verified": 3,
+    "probe": {
+      "codec_name": "prores",
+      "profile": "HQ",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv422p10le",
+      "color_range": "tv",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "color_space": "bt709",
+      "avg_frame_rate": "24/1",
+      "nb_read_frames": "226",
+      "time_base": "1/12288",
+      "duration": "9.416667"
+    },
+    "storage_manifest": "reconstructed only",
+    "maker_records": "original shot-07.manifest.json and shot-07.frame-records.json outstanding"
+  },
+  "timing": {
+    "zero_based": true,
+    "model_before": [
+      4,
+      29
+    ],
+    "model_after": [
+      36,
+      36
+    ],
+    "labels": [
+      "gnd",
+      "air"
+    ],
+    "ground_plateau": [
+      24,
+      59
+    ],
+    "air_plateau": [
+      42,
+      77
+    ],
+    "independent_exit_frame_parameters": [
+      68,
+      86
+    ],
+    "cue_seconds": {
+      "stopped": 0.74,
+      "they": 1.5,
+      "east": 2.58,
+      "grounds": 3.3,
+      "kmh": 5.14,
+      "equator": 8.7
+    },
+    "tests": 8,
+    "geometry_frames": 226,
+    "minimum_gaps_px": {
+      "gnd-air": 42.0,
+      "air-arrow": 58.857,
+      "air-oldspeed": 25.062
+    },
+    "isolated_patch_sha256": "aa521acd9f458b32e91cd011e9d4ff68cd91c5f6bfe76d7a8f736f1b07dab57e"
+  },
+  "candidate": {
+    "sha256": "e94613394bd8f051e10beee33d0f58b0aede85df25a533a4262ffe381aae1df5",
+    "bytes": 321687363,
+    "unchanged_prores_packets": 177,
+    "overlay_replacements_zero_based_inclusive": [
+      [
+        28,
+        64
+      ],
+      [
+        71,
+        82
+      ]
+    ],
+    "source": "existing verified MV2 plates. No new 3D frames.",
+    "decoded_comparison": "All 226 compared. No sample differences outside affected 128x16 ProRes slices. Does not assert exact post-codec pixels within these slices.",
+    "metadata": "Normalized changed packet matrix to source convention. Matched all decoded frames before and after normalization.",
+    "limitations": "Initial tag step failed after encoding. Delta recovered without rendering. Individual pre-encode hashes not persisted. Retain maker provenance hold."
+  },
+  "qa_excerpt": {
+    "sha256": "c5600f86748c67dfc07c435779b562b870ac6ac213aa7340346023082d5bad5d",
+    "source_hashes": [
+      "fffd1c9ea7d1e42dbf806ba2d828f4d09228e303e8fb8625aa7b4bda4498b51a",
+      "e94613394bd8f051e10beee33d0f58b0aede85df25a533a4262ffe381aae1df5",
+      "c3a7673eed0e01062749383dd64a3264b958b1bdabf0a7b71b78e6d68ed9c8ca"
+    ],
+    "mix": "5680a3d2440f262f4a63a205d4fb761d68e3de248c626f07a7d9bab3a1c45495",
+    "captions": "9fb0040804b482e1f7fd035be31aadec95be382a6964e57963d9ad249cb10db5",
+    "frames": 718,
+    "global_range_half_open": [
+      900,
+      1618
+    ],
+    "fps": 24,
+    "audio_samples": 1436000,
+    "aac_lag_at_cuts_samples": [
+      0,
+      0
+    ],
+    "subtitle_cues": 7,
+    "scope": "Review only. First and last captions clipped to excerpt. Full mix continuous through both cuts."
+  },
+  "findings": {
+    "ffmpeg": "On 9.0.2 rawvideo, source encoder lost primaries and transfer. Restating metadata only left luma conversion. Explicit setparams after limiter and +write_colr tested on excerpt. Encoder regression tests 2 passed. Integration and master readback pending.",
+    "isolated_colour_patch_sha256": "80fffe862abb1d6d442c09e067b927ba92ae661409538c3380231be1fef97919",
+    "luma": {
+      "luma_psnr_db": {
+        "6": [
+          46.5395,
+          49.789
+        ],
+        "7": [
+          45.4864,
+          48.1686
+        ],
+        "8": [
+          47.0004,
+          50.2121
+        ]
+      },
+      "order": [
+        "tagged remux",
+        "v2 explicit setparams"
+      ],
+      "frames": "decode all, measure every eighth plus last per shot against limited raw source"
+    },
+    "audio": "Mix3 follows dry narration by 717 samples at 48 kHz (14.9375 ms) across 263 non-silent windows, no accumulated drift. Consistent with 3 x 239 samples of limiter latency in synthetic proof. Do not shift or replace approved mix. Review against sync tolerance and listen.",
+    "independent_review": "12 image samples only. Retain mobile readability and transition hierarchy concerns. No overlap of modelled panels. Arrow sampled on latitude zero from -40 to +18 degrees. 1,674 km/h is pre-stop equatorial speed, not post-stop ground speed. Inspect full motion, disclosures, caption placement and listen before any verdict.",
+    "science_reference": "https://ssd.jpl.nasa.gov/planets/phys_par.html"
+  },
+  "next": "Return original maker JSONs only, original storage manifest if held, and any newer decision. Do not regenerate or repeat transfer. Obtain independent review and release-owner disposition on exact candidate before locking selection."
+}
