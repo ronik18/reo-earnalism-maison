@@ -86,14 +86,27 @@ class ModalJobGateTests(RunFixture):
                 if fail == name:
                     raise {"preflight": cli.Stop("RunPod balance too low", "fund it"), "reserve": cli.Stop("cap", "x"),
                            "upload": mediastore.MediaError("R2 down"), "write": OSError("disk full"),
-                           "envelope": cli.Stop("envelope refused", "x")}[name]
+                           "rename": OSError("rename failed"), "envelope": cli.Stop("envelope refused", "x")}[name]
                 return result
             return run
         sha = hashlib.sha256(Path(second["inputs_zip"]).read_bytes()).hexdigest()
         real = jobs.mark_section_s_attempt_started
+        real_write, real_publish = cli.modal_requests.write_request, cli._publish_request
+        self.files = []   # (step, request directory listing) at each of write, mark and rename
+
+        def write(path, data):   # a real write (to the temporary name for section S), so the rename has a file
+            step("write")()
+            real_write(path, data)
+
+        def publish(tmp, path):
+            self.files.append(("rename", sorted(p.name for p in Path(path).parent.iterdir())))
+            step("rename")()
+            real_publish(tmp, path)
 
         def recording_mark(record, job_id, dispatcher):
             order.append("mark")
+            self.files.append(("mark", sorted(p.name for p in Path(cli.modal_requests.request_path(
+                self.rec.root, job_id)).parent.iterdir())))
             return mark(record, job_id, dispatcher) if mark else real(record, job_id, dispatcher)
         args = argparse.Namespace(root=self.rec.root, ledger=None, job_id=second["job_id"], backend="runpod",
                                   abandon=False, reason=None, colab_units=0.0, rates=None)
@@ -106,7 +119,8 @@ class ModalJobGateTests(RunFixture):
              patch.object(cli, "_envelope_reserve", step("envelope", {"key": "k", "units": 1, "ledger": "l"})), \
              patch.object(cli, "_envelope_undo", step("envelope_undo")), \
              patch.object(cli, "_reserve_modal", step("reserve", (self.ledger, "run-1", 1.0, {"gpu": "A100"}))), \
-             patch.object(cli.modal_requests, "write_request", step("write")), \
+             patch.object(cli.modal_requests, "write_request", write), \
+             patch.object(cli, "_publish_request", publish), \
              patch.object(jobs, "mark_section_s_attempt_started", recording_mark):
             try:
                 cli.cmd_modal_request(args)
@@ -130,16 +144,20 @@ class ModalJobGateTests(RunFixture):
         order, error = self.request(second)
         self.assertIsNone(error)
         self.assertEqual(order.count("mark"), 1)
-        self.assertEqual(order[-2:], ["mark", "write"])
+        self.assertEqual(order[-3:], ["write", "mark", "rename"])   # R4-05: written, marked, then renamed into place
         self.assertLess(max(order.index(n) for n in ("upload", "plan", "preflight", "envelope", "reserve")),
                         order.index("mark"))
         self.assertEqual(self.states(), ["void", "attempt_started"])
+        final = cli.modal_requests.request_path(self.rec.root, second["job_id"])
+        self.assertTrue(final.is_file())
+        self.assertEqual(sorted(p.name for p in final.parent.iterdir()), [final.name])   # no temporary file is left
         self.assertEqual(self.register()["runs"][-1]["dispatcher"],
                          f"eav modal-request --backend runpod {second['job_id']}")
         order, error = self.request(second)   # a second request finds the run started and writes nothing
         self.assertIsInstance(error, cli.Stop)
         self.assertNotIn("mark", order)
         self.assertNotIn("write", order)
+        self.assertNotIn("rename", order)
 
     def test_a_failed_or_false_mark_stops_before_the_request_file_and_releases_the_row(self):
         _, second = self.fallback()
@@ -148,23 +166,76 @@ class ModalJobGateTests(RunFixture):
                 order, error = self.request(second, mark=mark)
                 self.assertIsInstance(error, cli.Stop)
                 self.assertIn("was not marked started", str(error))
-                self.assertNotIn("write", order)
+                self.assertNotIn("rename", order)   # R4-05: the request was written under a temporary name only
                 self.assertIn("envelope_undo", order)
                 self.assertEqual(self.states(), ["void", "built"])
+                self.assertEqual(self.request_dir_names(second), [])   # the temporary file is removed
 
-    def test_a_failed_request_file_write_after_the_mark_says_so_plainly_and_is_not_unmarked(self):
+    def request_dir_names(self, second):
+        folder = cli.modal_requests.request_path(self.rec.root, second["job_id"]).parent
+        return sorted(p.name for p in folder.iterdir()) if folder.is_dir() else []
+
+    def test_r4_05_a_failed_write_uses_up_nothing_and_the_temporary_name_is_never_a_request(self):
+        _, second = self.fallback()
+        order, error = self.request(second, fail="write")
+        self.assertIsInstance(error, OSError)
+        self.assertEqual(self.states(), ["void", "built"])   # old order: marked first, so this was "attempt_started"
+        self.assertNotIn("mark", order)
+        self.assertIn("envelope_undo", order)
+        self.assertEqual(self.request_dir_names(second), [])
+        # while the mark runs the temporary file exists, under a name no request reader or workflow lists
+        real, seen = jobs.mark_section_s_attempt_started, {}
+
+        def spy(record, job_id, dispatcher):
+            folder = cli.modal_requests.request_path(self.rec.root, job_id).parent
+            seen["names"] = sorted(p.name for p in folder.iterdir())
+            seen["globbed"] = sorted(p.name for p in folder.glob("*.json"))   # the workflow's own pattern
+            seen["open"] = cli._open_request(Record.load(self.rec.root), job_id)
+            return real(record, job_id, dispatcher)
+        order, error = self.request(second, mark=spy)
+        self.assertIsNone(error)
+        self.assertEqual(len(seen["names"]), 1)
+        self.assertEqual(seen["globbed"], [])
+        self.assertIsNone(seen["open"])
+        self.assertNotEqual(seen["names"][0], cli.modal_requests.request_path(self.rec.root, second["job_id"]).name)
+
+    def test_a_failed_rename_after_the_mark_says_so_plainly_and_is_not_unmarked(self):
         _, second = self.fallback()
         import contextlib
         import io
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            order, error = self.request(second, fail="write")
+            order, error = self.request(second, fail="rename")
         self.assertIsInstance(error, OSError)
         self.assertEqual(self.states(), ["void", "attempt_started"])
         self.assertIn("MARKED STARTED", out.getvalue())
+        self.assertIn("no request file", out.getvalue())
         self.assertIn("nothing was sent", out.getvalue())
         self.assertIn("reconcile this by hand", out.getvalue())
         self.assertNotIn("envelope_undo", order)
+        names = self.request_dir_names(second)   # the finished request waits under its temporary name, unlisted
+        self.assertEqual(len(names), 1)
+        self.assertFalse(names[0].endswith(".json"))
+        # status names the state: started, no request file
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli._status_section_s(Record.load(self.rec.root), {"job_id": second["job_id"]})
+        self.assertIn("attempt STARTED, no request file", out.getvalue())
+
+    def test_status_says_nothing_for_an_ordinary_job_or_a_section_s_job_with_its_request_file(self):
+        import contextlib
+        import io
+        _, second = self.fallback()
+        jobs.mark_section_s_attempt_started(self.rec, second["job_id"], "fixture-dispatcher")
+        rec = Record.load(self.rec.root)
+        path = cli.modal_requests.request_path(rec.root, second["job_id"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("{}")
+        for job_id in (second["job_id"], "ordinary-1"):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                cli._status_section_s(rec, {"job_id": job_id})
+            self.assertEqual(out.getvalue(), "")
 
     def test_the_run_stage_needs_the_started_mark_and_the_dry_run_never_marks(self):
         _, second = self.fallback()
@@ -210,6 +281,86 @@ class ModalJobGateTests(RunFixture):
         self.assertNotIn("section_s_run", Record.load(self.rec.root).data)
 
 
+class RequestGateAndRunStageTests(RunFixture):
+    """R4-02 (the request gate checks the void again) and R4-08 (the run stage refuses a contacted request)."""
+
+    def modal_job(self, job_id, backend, stage):
+        return cli._modal_job(Record.load(self.rec.root), job_id, self.ledger, backend, stage)
+
+    def test_the_request_gate_refuses_when_the_pinned_ledger_no_longer_supports_the_void(self):
+        first, second = self.fallback()
+        self.assertEqual(self.modal_job(second["job_id"], "runpod", "request")["job_id"], second["job_id"])
+        self.ledger.settle(first["job_id"], 2.0)   # CU spent on the voided job contradict the six no-GPU attempts
+        with self.assertRaisesRegex(cli.Stop, "no longer verifies against the pinned ledger"):
+            self.modal_job(second["job_id"], "runpod", "request")
+        self.assertEqual(self.states(), ["void", "built"])
+
+    def test_r4_02_f_a_positive_or_unknown_ledger_settlement_refuses_the_gate_though_the_register_says_void(self):
+        first, second = self.fallback()
+        real = self.ledger.__class__._load
+        for state, units in (("settled", 1.5), ("weird", 0.0), ("settled", "abc")):
+            def tampered(ledger, state=state, units=units):
+                return [dict(e, state=state, units=units) if e.get("job_id") == first["job_id"] else e
+                        for e in real(ledger)]
+            with self.subTest(state=state, units=units), patch.object(self.ledger.__class__, "_load", tampered):
+                with self.assertRaisesRegex(cli.Stop, "no longer verifies against the pinned ledger"):
+                    self.modal_job(second["job_id"], "runpod", "request")
+        self.assertEqual(self.states(), ["void", "built"])
+
+    def test_a_voided_job_closed_at_zero_before_the_request_still_passes_and_a_positive_settlement_does_not(self):
+        first, second = self.fallback()
+        cli._end_job(self.args(job_id=first["job_id"], reason="never ran", units=0.0, group=False), "close")
+        self.assertEqual(self.modal_job(second["job_id"], "runpod", "request")["job_id"], second["job_id"])
+        real = self.ledger.__class__._load
+
+        def tampered(ledger):
+            return [dict(e, units=2.0) if e.get("job_id") == first["job_id"] else e for e in real(ledger)]
+        with patch.object(self.ledger.__class__, "_load", tampered):
+            with self.assertRaisesRegex(cli.Stop, "no longer verifies"):
+                self.modal_job(second["job_id"], "runpod", "request")
+
+    def test_the_run_and_dry_stages_do_not_recheck_the_void(self):
+        # the workflow's checkout need not hold the void's evidence files: only the request stage re-checks
+        first, second = self.fallback()
+        with patch.object(cli, "_section_s_recheck_void", side_effect=AssertionError("rechecked")):
+            self.assertEqual(self.modal_job(second["job_id"], "runpod", "dry")["job_id"], second["job_id"])
+            jobs.mark_section_s_attempt_started(self.rec, second["job_id"], "fixture-dispatcher")
+            self.assertEqual(self.modal_job(second["job_id"], "runpod", "run")["job_id"], second["job_id"])
+
+    def request_file(self, job_id, **extra):
+        path = cli.modal_requests.request_path(self.rec.root, job_id)
+        cli.modal_requests.write_request(path, {"schema": cli.modal_requests.SCHEMA, "job_id": job_id,
+                                                "status": "running", "backend": "runpod", **extra})
+        return path
+
+    def run_args(self, job_id, dry_run=False):
+        return argparse.Namespace(root=self.rec.root, ledger=None, job_id=job_id, request=True, dry_run=dry_run,
+                                  colab_units=None, download=None, rates=None)
+
+    def test_the_run_stage_refuses_a_section_s_request_that_already_contacted_its_provider(self):
+        _, second = self.fallback()
+        jobs.mark_section_s_attempt_started(self.rec, second["job_id"], "fixture-dispatcher")
+        self.request_file(second["job_id"], modal_contacted_at="2026-12-19T01:00:00+00:00")
+        with patch.dict("os.environ", {"GITHUB_ACTIONS": "true"}), \
+             patch.object(cli.runpod_run, "run_runpod", side_effect=AssertionError("provider contacted")), \
+             patch.object(cli, "_requested_run", side_effect=AssertionError("run stage went on")):
+            with self.assertRaisesRegex(cli.Stop, "already started"):
+                cli.cmd_modal_run(self.run_args(second["job_id"]))
+        self.assertEqual(self.states(), ["void", "attempt_started"])
+
+    def test_a_section_s_request_without_a_contact_time_and_an_ordinary_contacted_request_pass_the_check(self):
+        _, second = self.fallback()
+        jobs.mark_section_s_attempt_started(self.rec, second["job_id"], "fixture-dispatcher")
+        rec = Record.load(self.rec.root)
+        job = next(j for j in cli._jobs(rec) if j["job_id"] == second["job_id"])
+        path = self.request_file(second["job_id"])
+        self.assertIsNone(cli._section_s_refuse_contacted(rec, job, path))
+        ordinary = {"job_id": "ordinary-1", "kind": "narration", "manifest": None, "inputs_zip": None, "chunk": None}
+        other = self.request_file("ordinary-1", modal_contacted_at="2026-12-19T01:00:00+00:00")
+        self.assertIsNone(cli._section_s_refuse_contacted(rec, ordinary, other))   # an ordinary run is not touched
+        self.assertIsNone(cli._section_s_refuse_contacted(rec, ordinary, other.with_name("absent.json")))
+
+
 class CloseImportSupersedeTests(RunFixture):
     def close_args(self, job_id, units="1.5"):
         return self.args(job_id=job_id, reason="ran on Colab, output folder lost", units=float(units), group=False)
@@ -239,6 +390,61 @@ class CloseImportSupersedeTests(RunFixture):
         cli._end_job(self.close_args(first["job_id"], "0"), "close")
         self.assertEqual(self.states(), ["void", "built"])
         self.assertEqual(self.ledger._load()[0]["state"], "settled")
+
+    def test_r4_01_a_void_run_is_not_closed_before_its_replacement_exists(self):
+        first = self.case.build("section-s-first")
+        jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", self.case.outcome(first),
+                                   ledger=self.ledger)
+        with self.assertRaisesRegex(cli.Stop, "replacement is not built yet") as caught:
+            cli._end_job(self.close_args(first["job_id"], "0"), "close")
+        self.assertIn("Build the RunPod replacement first", caught.exception.next_action)
+        self.assertEqual(self.states(), ["void"])
+        self.assertEqual(self.ledger._load()[0]["state"], "reserved")
+        self.assertFalse(any(e["result"] in ("closing", "closed") for e in Record.load(self.rec.root).data["events"]))
+        second = self.case.build("section-s-fallback", route="runpod")   # the order that works: build first
+        self.assertEqual(second["job_id"], "section-s-fallback")
+        cli._end_job(self.close_args(first["job_id"], "0"), "close")
+        self.assertEqual(self.states(), ["void", "built"])
+
+    def test_r4_02_a_void_run_is_never_closed_with_units_above_zero(self):
+        first, second = self.fallback()
+        with self.assertRaisesRegex(cli.Stop, "contradicts the void"):
+            cli._end_job(self.close_args(first["job_id"], "2"), "close")
+        self.assertEqual(self.states(), ["void", "built"])
+        self.assertEqual(self.ledger._load()[0]["state"], "reserved")
+        self.assertFalse(any(e["result"] in ("closing", "closed") for e in Record.load(self.rec.root).data["events"]))
+        cli._end_job(self.close_args(first["job_id"], "0"), "close")   # at zero it closes, as before
+        self.assertEqual(self.ledger._load()[0]["state"], "settled")
+        self.assertEqual(self.states(), ["void", "built"])
+
+    def test_r4_02_b_unknown_or_unparsable_units_on_a_voided_original_fail_closed(self):
+        first, second = self.fallback()
+        for units in (None, float("nan"), float("inf"), -1.0, "abc"):
+            with self.subTest(units=units), self.assertRaises(cli.Stop):
+                cli._end_job(self.args(job_id=first["job_id"], reason="x", units=units, group=False), "close")
+        self.assertEqual(self.ledger._load()[0]["state"], "reserved")
+        self.assertEqual(self.states(), ["void", "built"])
+        self.assertFalse(any(e["result"] in ("closing", "closed") for e in Record.load(self.rec.root).data["events"]))
+
+    def test_r4_02_c_a_zero_unit_close_keeps_the_replacement_requestable(self):
+        first, second = self.fallback()
+        cli._end_job(self.close_args(first["job_id"], "0"), "close")
+        row = cli._modal_job(Record.load(self.rec.root), second["job_id"], self.ledger, "runpod", "request")
+        self.assertEqual(row["job_id"], second["job_id"])
+        self.assertEqual(self.states(), ["void", "built"])
+
+    def test_r4_02_d_a_late_return_of_the_voided_original_spends_the_replacement_through_cmd_import(self):
+        first, second = self.fallback()
+        try:
+            cli.cmd_import(self.args(job_id=first["job_id"], source=str(self.root / "nowhere"), units=None,
+                                     archive_sha256=None))
+        except Exception:
+            pass   # the return itself is not importable here; the register is spent at entry, before any check
+        self.assertEqual(self.states(), ["spent", "spent"])
+        with self.assertRaisesRegex(cli.Stop, "state spent"):
+            cli._modal_job(Record.load(self.rec.root), second["job_id"], self.ledger, "runpod", "request")
+        with self.assertRaises(cli.Stop):
+            cli._section_s_mark_started(self.rec.root, second["job_id"])
 
     def test_supersede_of_the_section_s_job_is_refused_naming_the_void(self):
         first = self.case.build("section-s-first")
@@ -366,15 +572,19 @@ class AdoptTests(unittest.TestCase):
         with self.assertRaisesRegex(adopt.Refused, "cross-record adoption"):
             self.load({"sources": {self.job_id: {"root": "../another-title"}}})
 
-    def launder(self, job_id=None, strip_markers=False, fresh_bytes=None):
+    def launder(self, job_id=None, strip_markers=False, fresh_bytes=None, relabel=False):
         fresh_bytes = strip_markers if fresh_bytes is None else fresh_bytes
+        # relabel=True is the R4-03 reviewer's relabel: real (never imported) bytes, but the run's receipts and its
+        # variant file names are kept. Otherwise fresh bytes make an ordinary pilot folder: no receipts, plain names.
         """R3-04: a raw folder whose job.json lost `section_s` and whose manifest was rehashed to match."""
         if fresh_bytes:   # an ordinary pilot's pictures are not the registered return's bytes
             self.f.png = fixture.png(fixture.Image.new("RGB", (1328, 1328), (9, 99, 199)))
-        def no_receipts(folder):   # an ordinary pilot has no pin or attempt receipt
+        def no_receipts(folder):   # an ordinary pilot has no pin or attempt receipt and names its own files
             for name in ("model-pin-receipt.json", "section-s-attempt.json"):
                 (folder / name).unlink()
-        folder = self.f.outputs(file_mutate=no_receipts if fresh_bytes else None)
+            for n, png in enumerate(sorted(folder.glob("*--v-*.png"))):
+                png.rename(folder / f"pilot-shot-{n}.png")
+        folder = self.f.outputs(file_mutate=no_receipts if fresh_bytes and not relabel else None)
         shutil.copy2(self.f.job["inputs_zip"], folder / "inputs.zip")
         with zipfile.ZipFile(folder / "inputs.zip") as z:
             members = {name: z.read(name) for name in z.namelist()}
@@ -387,7 +597,15 @@ class AdoptTests(unittest.TestCase):
                 item["key"] = f"pilot-shot-{n}"
         members["job.json"] = (json.dumps(job) + "\n").encode()
         (folder / "inputs.zip").write_bytes(jobs._zip_bytes(members))
+        if relabel:   # the receipts and pictures of a return that was never imported are not the recorded bytes
+            for name in ("model-pin-receipt.json", "section-s-attempt.json"):
+                body = json.loads((folder / name).read_text())
+                body["relabelled"] = True
+                fixture.write_json(folder / name, body)
         manifest = json.loads((folder / "manifest.json").read_text())
+        if relabel:
+            manifest["outputs"] = {f.name: fixture.digest(f.read_bytes()) for f in folder.iterdir()
+                                   if f.name not in ("manifest.json", "inputs.zip")}
         manifest["input_zip_sha256"] = fixture.digest((folder / "inputs.zip").read_bytes())
         manifest["job_id"] = job_id or self.job_id
         fixture.write_json(folder / "manifest.json", manifest)
@@ -430,6 +648,47 @@ class AdoptTests(unittest.TestCase):
             adopt.folder_source(folder, "pilot-renamed", "raw", destination_root=self.rec.root)
         with self.assertRaisesRegex(adopt.Refused, "must pass import_job"):   # and through the cli path
             self.load_folder(folder, "pilot-renamed")
+
+    def test_r4_03_the_reviewers_relabel_is_refused_through_the_folder_route(self):
+        # never imported bytes (no record evidence matches them); job id renamed; markers and keys stripped; only the
+        # run's receipts and its variant file names are kept
+        folder = self.launder(job_id="pilot-relabelled", strip_markers=True, fresh_bytes=True, relabel=True)
+        self.assertTrue((folder / "model-pin-receipt.json").is_file())
+        self.assertTrue(list(folder.glob("*--v-*.png")))
+        adopt.folder_source(folder, "pilot-relabelled", "raw", destination_root=self.rec.root)   # the library lets it by
+        with self.assertRaisesRegex(adopt.Refused, "cannot be adopted as section S output") as caught:
+            self.load_folder(folder, "pilot-relabelled")
+        for reason in ("section-s-attempt.json", "model-pin-receipt.json", "--v-"):
+            self.assertIn(reason, str(caught.exception))
+
+    def refusal(self, files, manifest_text=None, packet_text=None, folder_arg=True):
+        """_refuse_section_s_folder on a stand-in source whose folder holds exactly `files` ({relative name: text})."""
+        import types
+        folder = Path(tempfile.mkdtemp(dir=self.f.root))
+        for name, text in files.items():
+            (folder / name).parent.mkdir(parents=True, exist_ok=True)
+            (folder / name).write_text(text)
+        listed = {name: (folder / name, "0" * 64) for name in files if name.endswith(".png")}
+        src = types.SimpleNamespace(job_id="pilot-plain", job={"items": []}, files=listed, prov={})
+        rec = Record.load(self.rec.root)
+        try:
+            cli._refuse_section_s_folder(rec, src, folder if folder_arg else None)
+        except adopt.Refused as e:
+            return str(e)
+        return None
+
+    def test_r4_03_each_relabel_sign_refuses_on_its_own(self):
+        self.assertIsNone(self.refusal({"a.png": "x", "manifest.json": "{}"}))   # a plain pilot folder
+        for receipt in ("section-s-attempt.json", "model-pin-receipt.json"):
+            for where in (receipt, "out/" + receipt):   # at the root or under out/
+                with self.subTest(receipt=receipt, where=where):
+                    self.assertIn(receipt, self.refusal({"a.png": "x", where: "{}"}) or "")
+        with self.subTest("variant file name"):
+            self.assertIn("--v-", self.refusal({"f01s008-4--v-kailas--c1.png": "x"}) or "")
+        with self.subTest("packet hash named in a manifest"):
+            register = Record.load(self.rec.root).data.get("section_s_run")
+            packet = register["runs"][0]["packet"]["inputs_zip"]["sha256"]
+            self.assertIn("packet hash", self.refusal({"a.png": "x", "manifest.json": json.dumps({"z": packet})}) or "")
 
     def test_an_ordinary_pilot_folder_is_still_adopted(self):
         folder = self.launder(job_id="pilot-unregistered", strip_markers=True)

@@ -1840,3 +1840,20 @@ Reported as closed, not yet independently attacked: hedging checked in cited pro
 One departure, accepted for the re-attack to test: a row may declare `same_asset_as` another row with the same hash, so that one file used twice does not hold. It is a declaration by the same author and sits inside the one-author limit; the re-attack is asked whether it reopens CR9-05.
 
 Accepted cost: honest text containing ordinary conditional words now holds. Unchanged rule: a HOLD or FAIL stands; a PASS never suffices without a person's read of every relied-on record.
+
+
+## Section S command line after re-attack 4: root's fixes in the integration tree (2026-12-19T00:30Z)
+
+R4-01, R4-02, R4-03, R4-05 and R4-08 are answered in `eav/cli.py` with tests in `tests/test_section_s_cli.py`, mirrored. Root's run: the section S, adopt, importer, budget, Modal ledger, fix-guard and title-literals sets, 332 passed with 157 subtests; the worker's finished run of `test_cli`, `test_chunks`, `test_exchange`, 220 passed.
+
+| Finding | What the command line does now |
+|---|---|
+| R4-01 | Close of a void run is refused while it has no replacement in the register. |
+| R4-02 and comment 7857105906 | A void run closes only at zero units; units above zero, unknown, not a number or negative are refused with nothing settled. A late return of the voided original spends both runs. At request time the gate re-checks the void: the register's own evidence check under the pinned ledger's lock while the voided job is open, and, once it is closed at zero, the ledger entry itself (one entry, reserved or settled at exactly zero). |
+| R4-03 | The folder route also refuses either receipt file, any output named with the variant marker, and any receipt or manifest naming a register packet hash. A folder stripped of all of these is still accepted: the recorded limit of self-attested folders. |
+| R4-05 | Order of the request path: preflight and ledger reservation, the request under a temporary name the workflow's listing does not match, the run mark, the rename into place. A failed write or mark removes the temporary file and marks nothing; a failed rename is reported as started with no request file, and status shows that state. |
+| R4-08 | The run stage refuses a section S request that already carries its contact time. |
+
+Limits stated by the worker: the void re-check is made at the request stage only (the workflow's checkout may not hold the void's evidence files at the run stage); no race between two processes and no provider or workflow run was exercised; two gate tests patch the ledger's loader for the unknown-settlement cases.
+
+Still owed before the temporary claims return: the register-side delta (R4-04, R4-06, R4-07 and the R3-06 and R3-08 remnants), the recorded Colab start with a command for the void (R3-07), and one combined re-check. Not dispatchable.

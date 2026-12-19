@@ -6093,11 +6093,40 @@ def _section_s_run_of(rec, job_id):
     return register, run
 
 
-def _section_s_run_gate(rec, job_id, backend, stage):
+def _section_s_recheck_void(rec, register, ledger):
+    """R4-02: at request time the void under the RunPod replacement is still what it was when it was recorded. The
+    register's own check (colab_jobs._section_s_void_evidence: outcome file, dispatch event, folder, progress and the
+    pinned ledger entry) is called as it is, under the ledger lock, while the voided job has no close event (that
+    check refuses a closed job by design). Once the voided job was closed (only at zero units, see _end_job) the
+    narrowest check left is made here from the pinned ledger: its one entry is reserved, or settled at exactly 0."""
+    void = register["runs"][0]
+    try:
+        pinned = colab_jobs._section_s_void_ledger(rec, ledger)
+        with pinned.locked():
+            if any(e.get("stage") == "job" and e.get("result") in ("closing", "closed")
+                   and (e.get("detail") or {}).get("job_id") == void["job_id"] for e in rec.data.get("events", [])):
+                entries = [e for e in pinned._load() if e.get("job_id") == void["job_id"]]
+                if (len(entries) != 1 or entries[0].get("state") not in ("reserved", "settled")
+                        or (entries[0]["state"] == "settled" and entries[0].get("units") != 0)):
+                    raise ValueError("the voided job has no ledger entry, or a positive or unknown settlement")
+            else:
+                prior = next((p for p in colab_jobs._section_s_prior_jobs(rec) if p["job_id"] == void["job_id"]), None)
+                if prior is None:
+                    raise ValueError("the voided job's built packet is not found")
+                colab_jobs._section_s_void_evidence(rec, prior, void.get("dispatcher"), void.get("void_evidence"),
+                                                    pinned)
+    except (ValueError, OSError, KeyError, TypeError) as e:
+        raise Stop(f"the void under section S job {register['runs'][-1]['job_id']} no longer verifies against the "
+                   f"pinned ledger: {e}. Nothing was requested.",
+                   "Hold for the owner: a void contradicted by the ledger is never repaired in code")
+
+
+def _section_s_run_gate(rec, job_id, backend, stage, ledger=None):
     """The section S exception CHECK of modal-request ("request") and modal-run ("run"; "dry" = its --dry-run):
     Modal is refused outright; RunPod only for THIS job id as the register's runpod run, with its packet verified
     and the run in state built ("request", "dry") or attempt_started ("run", set by modal-request). Nothing is
-    marked here; modal-request marks as its last step before the request file (_section_s_mark_started)."""
+    marked here; modal-request marks the run after it wrote the request under a temporary name and before that file
+    is renamed into place (_section_s_mark_started). At "request" the void evidence is re-checked (R4-02)."""
     register, run = _section_s_run_of(rec, job_id)
     if backend != "runpod":
         raise Stop(f"job {job_id} is the section S job: Modal is never used for it (only the RunPod fallback after "
@@ -6114,6 +6143,23 @@ def _section_s_run_gate(rec, job_id, backend, stage):
     except ValueError as e:
         raise Stop(f"section S packet of {job_id} does not verify: {e}. Nothing was requested.",
                    "Never run a bundle that changed since it was built")
+    if stage == "request":   # R4-02: the void is checked again against the pinned ledger, not only at its recording
+        if len(register["runs"]) < 2 or register["runs"][0]["state"] != "void":
+            raise Stop(f"job {job_id} is the section S RunPod run but the register holds no void run before it. Nothing "
+                       "was requested.", "Hold for the owner: section S has one generation run")
+        _section_s_recheck_void(rec, register, ledger)
+
+
+def _section_s_refuse_contacted(rec, job, req_path):
+    """R4-08: the run stage refuses a section S request whose provider was already contacted: the one run was
+    already started. Ordinary jobs and requests without a contact time are not touched."""
+    if not req_path.is_file() or not _is_section_s_job(rec, job):
+        return
+    contacted = modal_requests.read_request(req_path).get("modal_contacted_at")
+    if contacted:
+        raise Stop(f"section S job {job['job_id']} already contacted its provider at {contacted}: its one run was "
+                   "already started and is never started again. Nothing was run.",
+                   "Hold for the owner: reconcile the run by hand (modal-fetch, then import or close)")
 
 
 def _section_s_mark_started(root, job_id):
@@ -6129,7 +6175,10 @@ def _section_s_mark_started(root, job_id):
                    "Hold for the owner: never start section S without its register mark")
 
 
-def _refuse_section_s_folder(rec, src):
+_SECTION_S_RECEIPT_NAMES = ("section-s-attempt.json", "model-pin-receipt.json")
+
+
+def _refuse_section_s_folder(rec, src, folder=None):
     """R3-04: a raw pilot folder never passed import_job, so it cannot carry section S outputs into this record,
     whatever its self-attested job.json says: refused when its job id is in the record's section S register or
     authority evidence, when an item carries a section S marker (variant, native_size, source_derivative, a "--v-"
@@ -6156,6 +6205,33 @@ def _refuse_section_s_folder(rec, src):
     seen = {sha for _, sha in src.files.values()} | {src.prov.get("input_zip_sha256")}
     if packet_hashes & seen:
         reasons.append("a file or its inputs.zip is a registered section S packet hash")
+    # R4-03: what a relabelled return still carries: the run's two receipts, its variant file names, a packet hash
+    # named in a receipt or manifest. A folder stripped of all of these is a hand-made pilot folder and stays
+    # accepted: that is the limit of the self-attested folder route.
+    roots = {Path(p).parent for p, _ in src.files.values()}
+    if folder is not None:
+        roots.add(Path(folder))
+        roots.add(Path(folder) / "out")
+    roots |= {r.parent for r in roots if r.name == "out"}
+    receipts, texts = set(), []
+    for root in roots:
+        if not root.is_dir():
+            continue
+        for found in root.rglob("*.json"):
+            if found.name in _SECTION_S_RECEIPT_NAMES:
+                receipts.add(found.name)
+        for name in _SECTION_S_RECEIPT_NAMES + ("manifest.json",):
+            if (root / name).is_file():
+                try:
+                    texts.append((root / name).read_text(encoding="utf-8", errors="replace"))
+                except OSError:
+                    pass
+    if receipts:
+        reasons.append(f"it holds {' and '.join(sorted(receipts))}, the receipts of a section S run")
+    if any("--v-" in str(name) for name in src.files):
+        reasons.append("a listed output name carries the section S variant marker (--v-)")
+    if any(h in text for h in packet_hashes for text in texts):
+        reasons.append("a receipt or manifest names a registered section S packet hash")
     if reasons:
         raise adopt.Refused(f"{src.job_id}: a raw folder cannot be adopted as section S output ({'; '.join(reasons)}); "
                             "section S outputs enter only through import_job into this record")
@@ -6210,7 +6286,7 @@ def _modal_job(rec, job_id, ledger, backend="modal", stage="run") -> dict:
                    "never run again", f"{how}. If it can never be imported: {PROG} close {job_id} "
                    f"--root {rec.root} --reason \"<what happened>\", then rebuild it")
     if _is_section_s_job(rec, job):   # R3-01: the register decides (checks only; modal-request marks later)
-        _section_s_run_gate(rec, job_id, backend, stage)
+        _section_s_run_gate(rec, job_id, backend, stage, ledger)
     return dict(job, built_sha256=built)
 
 
@@ -6424,6 +6500,8 @@ def cmd_modal_run(args):
     req_path = modal_requests.request_path(rec.root, args.job_id)
     backend = modal_requests.backend(modal_requests.read_request(req_path)) if req_path.is_file() else "modal"
     job = _modal_job(rec, args.job_id, _ledger(rec, args), backend, "dry" if args.dry_run else "run")
+    if args.request and not args.dry_run:
+        _section_s_refuse_contacted(rec, job, req_path)   # R4-08
     if args.dry_run:  # checks and the exact remote plan only; nothing is executed or contacted
         plan = _plan_or_stop(args, _ledger(rec, args), job, backend)
         print(json.dumps({**plan, "dry_run": True, "forecast_usd": round(plan["forecast_usd"], 4),
@@ -6583,24 +6661,46 @@ def cmd_modal_request(args):
     except BaseException:   # the title ledger refused or failed: the envelope row must not stay reserved
         _envelope_undo(envelope, "the title ledger did not take the request")
         raise
+    # Order of this last part: preflight and ledger reservation (above), then the temporary request file, then the
+    # run mark (section S), then the rename into place. Ordinary jobs write the request file directly.
     marked = False
+    tmp = None
+    section_s = _is_section_s_job(rec, job)
+    document = {
+        "schema": modal_requests.SCHEMA, "job_id": args.job_id, "title_root": title_root,
+        "requested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "status": "requested", "colab_units": colab_units, "pending_run_id": run_id,
+        "worst_case_usd": round(worst, 6),
+        "gpu": plan["gpu"], "inputs": inputs, "backend": backend,
+        **({"provider_key": envelope["key"]} if envelope else {}),
+        "r2_prefix": modal_requests.r2_prefix(rec.data["title_slug"], args.job_id, run_id)}
     try:
-        if _is_section_s_job(rec, job):   # the very last check: after reserve, preflight, envelope and R2 push
-            _section_s_mark_started(rec.root, args.job_id)
+        if section_s:
+            # R4-05: the request is written under a temporary name the workflow never lists (it reads *.json only),
+            # then the run is marked started, then the file is renamed into place. A failed write or mark uses up
+            # nothing; only a failed rename leaves a marked run, and the finished request waits under its
+            # temporary name for root to rename by hand.
+            tmp = path.with_name(f".{args.job_id}.json.new")
+            modal_requests.write_request(tmp, document)
+            _section_s_mark_started(rec.root, args.job_id)   # the very last check
             marked = True
-        modal_requests.write_request(path, {
-            "schema": modal_requests.SCHEMA, "job_id": args.job_id, "title_root": title_root,
-            "requested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "status": "requested", "colab_units": colab_units, "pending_run_id": run_id,
-            "worst_case_usd": round(worst, 6),
-            "gpu": plan["gpu"], "inputs": inputs, "backend": backend,
-            **({"provider_key": envelope["key"]} if envelope else {}),
-            "r2_prefix": modal_requests.r2_prefix(rec.data["title_slug"], args.job_id, run_id)})
+            _publish_request(tmp, path)
+        else:
+            modal_requests.write_request(path, document)
     except BaseException:  # no request file: the row it would carry must not stay pending
         if marked:   # the run is spent: keep the reservation counted in full and never un-mark in code
-            print(f"The section S run of {args.job_id} is MARKED STARTED but the request file was not written and "
-                  "nothing was sent. Its reservation stays counted; root must reconcile this by hand.")
+            print(f"The section S run of {args.job_id} is MARKED STARTED but there is no request file ({path}) and "
+                  f"nothing was sent. Its reservation stays counted; the finished request is kept as {tmp}. Root "
+                  "must reconcile this by hand.")
             raise
+        if tmp is not None:   # nothing was marked: the temporary request goes, the reservation is released below
+            try:
+                Path(tmp).unlink()
+            except FileNotFoundError:
+                pass
+            except OSError:
+                print(f"The temporary request {tmp} could not be removed; delete it by hand (the workflow never "
+                      "lists it).")
         _envelope_undo(envelope, "the request file was not written")
         try:
             ledger.release_pending_modal(run_id)
@@ -6620,6 +6720,11 @@ def cmd_modal_request(args):
               f"({envelope['ledger']}); commit it and its .anchor file with the request.")
     print(f"Then: commit {path} with the ledger {ledger.path} and push to {modal_requests.BRANCH}; "
           f"the {flow} workflow runs it; then {PROG} modal-fetch {args.job_id} --root {rec.root}")
+
+
+def _publish_request(tmp, path):
+    """The last step of a section S request: the finished temporary file becomes the request (one atomic rename)."""
+    os.replace(tmp, path)
 
 
 def _runpod_preflight(rec, job, plan, path):
@@ -7249,7 +7354,23 @@ def _end_job(args, how, job_id=None):
     if how == "close":
         _no_pending_modal(rec, ledger, job_id, "closed")
         if section_s:   # R3-02: a closed section S job has run: spend the register before any CU is settled
-            _, run = _section_s_run_of(rec, job_id)
+            register, run = _section_s_run_of(rec, job_id)
+            if run["state"] == "void":   # R4-01, R4-02: a void run never ran
+                if len(register["runs"]) < 2:
+                    raise Stop(f"job {job_id} is the voided section S Colab run and its RunPod replacement is not "
+                               "built yet; closing it now would make the replacement impossible and lose the one "
+                               "run with nothing generated. Nothing was settled.",
+                               "Build the RunPod replacement first, then close this job at 0 units; or hold for the "
+                               "owner")
+                try:
+                    void_units = budget._check_units(_modal_units(ledger, job_id, args.units))
+                except ValueError as e:   # unknown or unparsable units fail closed
+                    raise Stop(f"job {job_id} is a voided section S run and its units are not a valid number: {e}. "
+                               "Nothing was settled.", "Pass --units 0, or hold for the owner")
+                if void_units > 0:
+                    raise Stop(f"job {job_id} is a voided section S run (it never ran) and cannot be closed with "
+                               "units above 0: that contradicts the void. Nothing was settled.",
+                               "Hold for the owner: units spent on a voided run contradict the six no-GPU attempts")
             if run["state"] != "void":   # a void run never ran; closing it must not spend the replacement
                 try:
                     colab_jobs.mark_section_s_closed(rec, job_id)
@@ -11084,6 +11205,21 @@ def cmd_preview(args):
           "revision.validation_evidence['audio_preview'].")
 
 
+def _status_section_s(rec, j):
+    """R4-05: a section S run marked started whose request file does not exist is a state only root can reconcile:
+    its one attempt is used and nothing was sent. Ordinary jobs print nothing here."""
+    if j["job_id"] not in _section_s_ids(rec.data):
+        return
+    try:
+        _, run = colab_jobs._section_s_registered_job(rec, j["job_id"])
+    except ValueError:
+        return
+    if run and run["state"] == "attempt_started" and not modal_requests.request_path(rec.root, j["job_id"]).is_file():
+        print(f"    SECTION S: attempt STARTED, no request file ({modal_requests.request_path(rec.root, j['job_id']).name}); "
+              "the one run is used and nothing was sent. Root reconciles this by hand (a finished request may wait "
+              f"as .{j['job_id']}.json.new); never request or run it again")
+
+
 def cmd_status(args):
     root = Path(args.root)
     if (root / "record.json").is_file():
@@ -11129,6 +11265,7 @@ def cmd_status(args):
                         f"{', '.join(j['redo']['unit_keys'])}")
             print(f"  {j['job_id']} {j['kind']} {j['target']}{part}: {state} "
                   f"(forecast {j['forecast_units']:.2f} CU)")
+            _status_section_s(rec, j)
         for g in _logical(rec):
             if "of" in g:
                 done = sum(c["imported"] for c in g["chunks"])
@@ -12902,7 +13039,7 @@ def _adopt_sources(rec, spec, base):
             folder = (base / where["folder"]).resolve()
             src = adopt.folder_source(folder, job_id, _relpath(folder, rec.root),
                                        destination_root=rec.root)
-            _refuse_section_s_folder(rec, src)
+            _refuse_section_s_folder(rec, src, folder)
         else:
             raise adopt.Refused(f'"sources" entry of {job_id} needs "root" or "folder"')
         cache[job_id] = src
