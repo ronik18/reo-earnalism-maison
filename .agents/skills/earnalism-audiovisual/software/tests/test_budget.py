@@ -892,3 +892,70 @@ def test_a_forked_child_waits_for_the_ledger_lock_its_parent_holds(tmp_path):
     _, status = os.waitpid(pid, 0)
     assert got == b"settled" and os.waitstatus_to_exitcode(status) == 0
     assert _row(led, "job")["state"] == "settled"
+
+
+# --- authority tag on a reservation (root's extension for a one-time authority's register) ---
+
+_TAG = {"kind": "section_s", "authority_sha256": "0" * 63 + "a", "contract_sha256": "b" * 64}
+
+
+def test_an_untagged_reserve_writes_the_same_bytes_as_before_the_tag_existed(tmp_path):
+    a, b = Ledger(tmp_path / "a" / "ledger.json"), Ledger(tmp_path / "b" / "ledger.json")
+    a.reserve("t", "2026-12", 1.5, "t-stills-1")
+    b.reserve("t", "2026-12", 1.5, "t-stills-1", authority=None)
+    assert a.path.read_bytes() == b.path.read_bytes()
+    row = json.loads(a.path.read_text())[0]
+    assert "authority" not in row
+    assert list(row) == ["job_id", "title", "month", "units", "state", "forecast_units"]
+    assert a.authority_entries() == []
+
+
+def test_a_tagged_reserve_keeps_the_tag_through_settle_and_is_found_by_kind(tmp_path):
+    led = Ledger(tmp_path / "ledger.json")
+    led.reserve("t", "2026-12", 1.0, "t-stills-1")
+    led.reserve("t", "2026-12", 2.0, "t-edit-1", authority=dict(_TAG))
+    rows = led.authority_entries("section_s")
+    assert [r["job_id"] for r in rows] == ["t-edit-1"] and rows[0]["authority"] == _TAG
+    assert rows[0]["state"] == "reserved" and rows[0]["units"] == 2.0
+    led.settle("t-edit-1", 0)
+    rows = led.authority_entries()
+    assert rows[0]["state"] == "settled" and rows[0]["units"] == 0 and rows[0]["authority"] == _TAG
+    rows[0]["authority"]["kind"] = "changed"            # a copy: the ledger is not touched through it
+    assert led.authority_entries()[0]["authority"] == _TAG
+
+
+def test_the_tag_is_keyword_only_and_changes_no_cap(tmp_path):
+    led = Ledger(tmp_path / "ledger.json")
+    with unittest.TestCase().assertRaises(TypeError):
+        led.reserve("t", "2026-12", 1.0, "t-edit-0", None, None, None, None, dict(_TAG))
+    cap = budget.title_cap(led.path, "t", None)
+    led.reserve("t", "2026-12", cap, "t-edit-1", authority=dict(_TAG))
+    with unittest.TestCase().assertRaises(BudgetExceeded):
+        led.reserve("t", "2026-12", 0.01, "t-edit-2", authority=dict(_TAG))
+    with unittest.TestCase().assertRaises(BudgetExceeded):
+        led.reserve("t", "2026-12", 0.01, "t-edit-3")
+    assert led.spent("t", None) == cap
+    with unittest.TestCase().assertRaises(ValueError):   # a tag does not excuse a duplicate job id
+        led.reserve("t", "2026-12", 0, "t-edit-1", authority=dict(_TAG))
+
+
+def test_a_malformed_tag_is_refused_before_anything_is_written(tmp_path):
+    led = Ledger(tmp_path / "ledger.json")
+    bad = [{}, "section_s", {**_TAG, "note": "x"}, {k: v for k, v in _TAG.items() if k != "contract_sha256"},
+           {**_TAG, "kind": "other"}, {**_TAG, "kind": ["section_s"]}, {**_TAG, "authority_sha256": "A" * 64},
+           {**_TAG, "contract_sha256": "b" * 63}, {**_TAG, "contract_sha256": None},
+           {**_TAG, "authority_sha256": "0" * 64 + "\n"}]
+    for tag in bad:
+        with unittest.TestCase().assertRaises(ValueError):
+            led.reserve("t", "2026-12", 1.0, "t-edit-1", authority=tag)
+    assert not led.path.exists()
+
+
+def test_a_hand_edited_tag_on_the_ledger_is_not_read_as_no_tag(tmp_path):
+    led = Ledger(tmp_path / "ledger.json")
+    led.reserve("t", "2026-12", 1.0, "t-edit-1", authority=dict(_TAG))
+    rows = json.loads(led.path.read_text())
+    rows[0]["authority"] = {"kind": "section_s"}
+    led.path.write_text(json.dumps(rows))
+    with unittest.TestCase().assertRaises(ValueError):
+        led.authority_entries()

@@ -227,11 +227,11 @@
    "reason": "tide-geometry rebuild, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-tide-shots-r2-20261218.md); replaces the round 3 build 99181b51, which draws the Moon inside the water outline. A clip ruling, not a shot or film acceptance."
   },
   "15": {
-   "sha256": "d803b2aa54479af54fc8625ca9f35cdec4f2ab1d3252996d588a5a2479d2a105",
-   "folder": "composite-packageC-r2",
+   "sha256": "2a04553ea8cd0627f6187823729889f2f90fa3bfecb7bd736b99a77f0a36aab8",
+   "folder": "composite-packageC-r4",
    "by": "root (integration owner)",
-   "at": "2026-12-18T19:41Z",
-   "reason": "package C build of shot 15, accepted as a clip by the independent group A review (docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md) with one Medium that root ruled by ordering a dithered variant; this build is used until a re-check accepts the variant. A clip ruling, not a shot or film acceptance."
+   "at": "2026-12-19T00:40Z",
+   "reason": "round 4 build of shot 15, accepted as a clip by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupA-r4-20261219.md); Lows open, with an optional round 5 delta build that replaces this one only if a re-check accepts it. A clip ruling, not a shot or film acceptance."
   },
   "36": {
    "sha256": "cd49a0491024f430227e2837d527b2e5ebda76ed78f711db85c37f7ab3e04a90",
@@ -309,6 +309,27 @@
    "by": "root (integration owner)",
    "at": "2026-12-18T22:53Z",
    "reason": "round 3 build, accepted as a clip by the independent re-review (docs/media-studio/render/composite/evidence/review-shots-49-50-r3-20261218.md). A clip ruling, not a shot or film acceptance."
+  },
+  "8": {
+   "sha256": "255811ff5dea1195304c965027f6562a169f02f69d76ebc687cfd9f317eede4e",
+   "folder": "composite-packageC-r4",
+   "by": "root (integration owner)",
+   "at": "2026-12-19T00:40Z",
+   "reason": "round 4 build of shot 08, accepted as a clip by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupB-r4-20261219.md); Lows open, with an optional round 5 delta build that replaces this one only if a re-check accepts it. A clip ruling, not a shot or film acceptance."
+  },
+  "19": {
+   "sha256": "869c07b85b62bcfd2971d91ce512df5823ae2c99d4893515e28eefe0e643ad2e",
+   "folder": "composite-packageC-r4",
+   "by": "root (integration owner)",
+   "at": "2026-12-19T00:40Z",
+   "reason": "round 4 build of shot 19, accepted as a clip by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupA-r4-20261219.md); Lows open, with an optional round 5 delta build that replaces this one only if a re-check accepts it. A clip ruling, not a shot or film acceptance."
+  },
+  "54": {
+   "sha256": "7a2e0bde16d2e113d9204d082eb43ec17cd7b8d9e77f58af0e3eba82b5bce62f",
+   "folder": "composite-packageC-r4",
+   "by": "root (integration owner)",
+   "at": "2026-12-19T00:40Z",
+   "reason": "round 4 build of shot 54, accepted as a clip by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupB-r4-20261219.md); Lows open, with an optional round 5 delta build that replaces this one only if a re-check accepts it. A clip ruling, not a shot or film acceptance."
   }
  },
  "colour": {

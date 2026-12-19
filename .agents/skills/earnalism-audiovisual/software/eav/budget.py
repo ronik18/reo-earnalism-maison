@@ -342,6 +342,26 @@ def unruled_roots(ledger_path, edition_id, here, roots) -> set:
     return others - allowed if here in allowed else others
 
 
+AUTHORITY_KINDS = ("section_s",)   # the one-time authorities a reservation can be tagged with; closed
+_AUTHORITY_KEYS = ("kind", "authority_sha256", "contract_sha256")
+_SHA256_HEX = re.compile(r"[0-9a-f]{64}")
+
+
+def check_authority(authority) -> dict:
+    """The authority tag of a reservation, validated and returned as a new dict in fixed key order: exactly
+    {"kind": one of AUTHORITY_KINDS, "authority_sha256", "contract_sha256"}, each hash 64 lowercase hex characters.
+    Anything else raises ValueError (no extra key, no missing key, no other type)."""
+    if not isinstance(authority, dict) or set(authority) != set(_AUTHORITY_KEYS):
+        raise ValueError("an authority tag has exactly the keys " + ", ".join(_AUTHORITY_KEYS))
+    if not isinstance(authority["kind"], str) or authority["kind"] not in AUTHORITY_KINDS:
+        raise ValueError(f"unknown authority kind {authority['kind']!r}; known: {', '.join(AUTHORITY_KINDS)}")
+    for key in _AUTHORITY_KEYS[1:]:
+        value = authority[key]
+        if not isinstance(value, str) or not _SHA256_HEX.fullmatch(value):
+            raise ValueError(f"authority {key} is not 64 lowercase hex characters")
+    return {key: authority[key] for key in _AUTHORITY_KEYS}
+
+
 class Ledger:
     def __init__(self, path: Path, caps=None):
         self.path = Path(path)
@@ -426,15 +446,37 @@ class Ledger:
                 if e.get("edition_id") == edition_id and e.get("root") is not None}
 
     def reserve(self, title, month: str, units: float, job_id: str, edition_id=None,
-                root=None, resume_of=None, route=None) -> None:
+                root=None, resume_of=None, route=None, *, authority=None) -> None:
         """Reserve `units` for job_id within the title (lifetime) and month caps. `resume_of` links a resumed
         session's reservation to its job: settling that job settles the link too (see settle). route "modal": the
-        job runs on Modal, so the Colab month cap does not apply to it (the title cap does)."""
+        job runs on Modal, so the Colab month cap does not apply to it (the title cap does).
+        `authority` (keyword only; None for every ordinary job, whose row is then written exactly as before): a
+        closed tag naming the one-time authority this reservation is made under (see check_authority). It is kept
+        on the row through settle, so a register can find its own reservations on the ledger after its record and
+        marker are gone (authority_entries). The tag changes no cap and no sum; it is what the caller declares,
+        never proof that a row without it belongs to no authority."""
         _check_units(units)
+        tag = None if authority is None else check_authority(authority)
         with self.locked():
-            self._reserve(title, month, units, job_id, edition_id, root, resume_of, route)
+            self._reserve(title, month, units, job_id, edition_id, root, resume_of, route, tag)
 
-    def _reserve(self, title, month, units, job_id, edition_id, root, resume_of, route) -> None:
+    def authority_entries(self, kind=None) -> list:
+        """Copies of the reservation rows that carry an authority tag (every state, ledger order); `kind` keeps one
+        kind. A tag that does not have the closed shape raises (a hand-edited ledger is not read as no tag). For a
+        read that a reserve depends on, call this inside `with ledger.locked()`."""
+        out = []
+        for e in self._load():
+            if "authority" not in e:
+                continue
+            try:
+                tag = check_authority(e["authority"])
+            except ValueError as err:
+                raise ValueError(f"ledger row {e.get('job_id')!r}: {err}") from None
+            if kind is None or tag["kind"] == kind:
+                out.append({**e, "authority": tag})
+        return out
+
+    def _reserve(self, title, month, units, job_id, edition_id, root, resume_of, route, authority=None) -> None:
         entries = self._load()
         if any(e["job_id"] == job_id for e in entries):
             raise ValueError(f"duplicate job_id: {job_id!r}")
@@ -458,6 +500,8 @@ class Ledger:
             entry.update(edition_id=edition_id, root=root)
         if resume_of is not None:
             entry["resume_of"] = resume_of
+        if authority is not None:
+            entry["authority"] = authority
         entries.append(entry)
         self._save(entries)
 

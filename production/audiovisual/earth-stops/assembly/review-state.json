@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.clip-review-state/2",
- "as_of_utc": "2026-12-18T22:59:53Z",
+ "as_of_utc": "2026-12-19T00:40:25Z",
  "note": "Which stored builds (sha256) independent reviews accepted as clips, sent back, or have not answered yet, copied from the review files named in each row and from the independent_review, maker_handback and review_disposition rows of production/audiovisual/earth-stops/decisions.jsonl. A clip verdict is never shot or film acceptance. A shot with no row has never been independently reviewed (listed in never_reviewed_shots). `accepted_sha256` lists only the builds a review file or root's ruling accepted as clips; `builds` gives a build's own disposition (ACCEPTED_AS_CLIP, SENT_BACK, SUPERSEDED, REVIEWED_NOT_ACCEPTED, WITH_REVIEWER). A build named in neither counts as rebuilt after its review and is STALE until re-reviewed. Root updates this file when a review is filed; the assembly lane only reads it.",
  "statuses": {
   "TAKEN_AS_CLIP": "root's ruling takes the named build as the clip after a review that gave no clip verdict; never an acceptance",
@@ -899,26 +899,32 @@
   "15": {
    "status": "ACCEPTED_AS_CLIP",
    "accepted_sha256": [
-    "d803b2aa54479af54fc8625ca9f35cdec4f2ab1d3252996d588a5a2479d2a105"
+    "2a04553ea8cd0627f6187823729889f2f90fa3bfecb7bd736b99a77f0a36aab8"
    ],
-   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-r4-20261219.md",
    "builds": {
     "d803b2aa54479af54fc8625ca9f35cdec4f2ab1d3252996d588a5a2479d2a105": {
-     "disposition": "ACCEPTED_AS_CLIP",
+     "disposition": "SUPERSEDED",
      "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-20261218.md",
-     "note": "package C group A review: ACCEPT AS A CLIP. One Medium for root's ruling (R15-01: plate PL-4 was admitted by its 4K review only with dither before use, and this build applies none; banding is not visible at 1x on the ProRes, the platform encode was not tested) and Lows (R15-02 credit breaks after 'satellite' not after 'satellite data,'; R15-03 dial small on a phone; R15-04 tile border near-tangent to the limb glow). Root's ruling: a variant with the lane's dither, the film's open-arc dial, the credit break and the tile shift is ordered and replaces this build only if a narrow re-check accepts it."
+     "note": "package C group A review: ACCEPT AS A CLIP. One Medium for root's ruling (R15-01: plate PL-4 was admitted by its 4K review only with dither before use, and this build applies none; banding is not visible at 1x on the ProRes, the platform encode was not tested) and Lows (R15-02 credit breaks after 'satellite' not after 'satellite data,'; R15-03 dial small on a phone; R15-04 tile border near-tangent to the limb glow). Root's ruling: a variant with the lane's dither, the film's open-arc dial, the credit break and the tile shift is ordered and replaces this build only if a narrow re-check accepts it. [2026-12-19T00:40Z] SUPERSEDED by the round 4 build 2a04553ea8cd0627, which the re-check accepted."
+    },
+    "2a04553ea8cd0627f6187823729889f2f90fa3bfecb7bd736b99a77f0a36aab8": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-r4-20261219.md",
+     "note": "round 4 group A re-check: ACCEPT AS CLIP (the dithered variant). R15-02 and R15-04 fixed; the credit is pixel-identical to shot 16's first frame and the globe differs by at most 4 levels (dither) at the cut. R15-01 Low stays open until the platform encode test on the candidate master."
     }
    },
    "open_items": [
-    "R15-01 Medium: dithered variant ordered",
-    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed",
-    "X-01 Low (film-wide): the sky changes from the vector kit's navy with stars to the plate's pure black at vector-to-plate cuts; held for the whole-film review"
+    "R15-01 Low: platform encode test for the dark limb gradient owed on the candidate master",
+    "sound, real-time playback by a person, a real phone screen, the platform encode, rights and the whole master were not assessed",
+    "the hand-over to 16 is re-measured when 16's round 5 build arrives",
+    "X-01 Low (film-wide): navy-to-black sky step at vector-to-plate cuts; held for the whole-film review"
    ]
   },
   "16": {
    "status": "SENT_BACK",
    "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/review-shot16-r3-20261218.md",
+   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-r4-20261219.md",
    "builds": {
     "c5d9ce933a9f5ad4f09936e0ef7401a009f55ca593de8f39c5bb1737d975ff7c": {
      "disposition": "SENT_BACK",
@@ -929,6 +935,11 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/review-shot16-r3-20261218.md",
      "note": "round 3, independent re-review: SEND BACK for one Medium (R3-01: from frame 30 the caption sits 28 px above the credit in the same grey, size and right edge, so the margin reads as one paragraph and 'not to scale' may be taken as describing the to-scale globe). Closed: R16-02 (15's last frame and 16's first match, limb on identical pixels), R16-01 (47 px, caption grey), R15-02 in 16 (four-line credit). R15-01 down to Low: the one-level dither is present and invisible as noise; it softens the Atlantic contours but cannot remove them; a platform encode test is still owed. Low R3-02: the credit reflows at the 15 to 16 cut. Root's fix order is in decisions.jsonl."
+    },
+    "6f0b5436cdc7022ee0f7f32d8512dfa215c5b10d6536fe3f3b9175b645cc5548": {
+     "disposition": "SENT_BACK",
+     "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-r4-20261219.md",
+     "note": "round 4 group A re-check: SEND BACK. R16-01 and R16-02 fixed. R4-16-01 Medium (frames 30 to 361): the caption 'schematic, not to scale' still reads as part of the credit (36 px above the credit against 102 px below the inset; same colour; right edges within 2 to 4 px). Root's round 5 fix order is in decisions.jsonl. R16-03 Low open."
     }
    },
    "open_items": [
@@ -938,9 +949,11 @@
    ]
   },
   "19": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/review-shot19-r3-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "869c07b85b62bcfd2971d91ce512df5823ae2c99d4893515e28eefe0e643ad2e"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-r4-20261219.md",
    "builds": {
     "9273744380606fb0924c1608cbbd7a383df340119b9970ba8d3a9ca4e2ef24cd": {
      "disposition": "SENT_BACK",
@@ -951,26 +964,40 @@
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/review-shot19-r3-20261218.md",
      "note": "package C round 3, independent review: SEND BACK. The five round 2 findings are fixed (sea depth unchanged at 'heaped', the inset opens on shot 18's last frame and dissolves, the globe registers to 18 at the cut, the dial is 18's open arc, the lower right is clear). New High R3-01: the dial stays at shot 18's last value 0.18 while the round ball dissolves into the flattened section, and at 'faster' it only falls from 0.18 to zero, so the sudden spin-down is barely shown and a dial at zero reads as Case 3. Medium R3-02: the leader of 'less to hold it there' starts on the rock band. Medium R3-03: the caption sits lower-left, about 1,000 px from its inset. Lows R3-04 to R3-06. Rows never above five, contrast, clearances, credits, cue timing and format pass; planet share at least 0.40 on every frame. Root's order is in decisions.jsonl."
+    },
+    "869c07b85b62bcfd2971d91ce512df5823ae2c99d4893515e28eefe0e643ad2e": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-r4-20261219.md",
+     "note": "round 4 group A re-check: ACCEPT AS CLIP. The round 3 findings are fixed (dial readings 0.18, 0.99, 0.156 and never zero; leader starts on the sea; caption grey and clear of the credit; dashed circle and glow back). New Low R4-19-01: the dial's arc changes from 18's cyan to blue at the 18 to 19 cut. The lower-left credit (root's ruled departure) is at least 50 px from any planet pixel."
     }
    },
    "open_items": [
-    "sound, real-time playback by a person, delivery encode, rights and the whole master were not assessed",
-    "X-01 Low (film-wide): the sky changes from the vector kit's navy with stars to the plate's pure black at vector-to-plate cuts; held for the whole-film review"
+    "R4-19-01 Low: dial arc colour differs from shot 18's at the cut; an optional round 5 delta build is ordered and replaces this build only if a re-check accepts it",
+    "sound, real-time playback by a person, a real phone screen, the platform encode, rights and the whole master were not assessed"
    ]
   },
   "8": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "255811ff5dea1195304c965027f6562a169f02f69d76ebc687cfd9f317eede4e"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-r4-20261219.md",
    "builds": {
     "c945554364e8a753dcefa4f23a94c9897cf65e44eb37b20ca6cdc90cec128b22": {
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
      "note": "package C group B review: FIX NEEDED. R08-01 Medium (from 'forty-five' the amber highlight covers the 45-degree east arrow, so the short-against-long comparison is lost); R08-02 and R08-03 Low. Values, cosine curve and drift check out; es03 met. Root's fix order is in decisions.jsonl."
+    },
+    "255811ff5dea1195304c965027f6562a169f02f69d76ebc687cfd9f317eede4e": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-r4-20261219.md",
+     "note": "round 4 group B re-check: ACCEPT AS CLIP. R08-01 and R08-03 fixed; R08-02 fixed with the pole marker as a whole ring on the limb at the top edge (departure accepted by the reviewer and by root: no smaller fix keeps it clear of the tag pill). New Low R08-04: 'cosine of latitude' sits 14 px under the axis row and reads as the axis title."
     }
    },
    "open_items": [
-    "sound, real-time playback by a person, a real phone screen, rights and the whole master were not assessed",
+    "R08-04 Low: an optional round 5 delta build is ordered and replaces this build only if a re-check accepts it",
+    "the cut from 07 to 08 is not assessed until shot 07 exists",
+    "sound, real-time playback by a person, a real phone screen, the platform encode, rights and the whole master were not assessed",
     "lane-wide navy-to-black background step at vector-to-plate cuts (X-01), held for the whole-film review"
    ]
   },
@@ -1024,18 +1051,26 @@
    ]
   },
   "54": {
-   "status": "SENT_BACK",
-   "accepted_sha256": [],
-   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
+   "status": "ACCEPTED_AS_CLIP",
+   "accepted_sha256": [
+    "7a2e0bde16d2e113d9204d082eb43ec17cd7b8d9e77f58af0e3eba82b5bce62f"
+   ],
+   "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-r4-20261219.md",
    "builds": {
     "67843d3958addad7fcaa0a21e7ad6a7c5374fffd913ac59e6cddf6d17c2c7acc": {
      "disposition": "SENT_BACK",
      "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-20261218.md",
      "note": "package C group B review: FIX NEEDED. R54-01 Medium ('back to the rock' reads as one line with '1,674 km/h'); R54-02 Medium (air, sea and core arrows cannot be told apart); R54-03 Medium (an empty card for the first second after the cut from 53); three Lows. This build is held locally only: the private store refuses a file of its size until the parts feature lands. Root's fix order is in decisions.jsonl."
+    },
+    "7a2e0bde16d2e113d9204d082eb43ec17cd7b8d9e77f58af0e3eba82b5bce62f": {
+     "disposition": "ACCEPTED_AS_CLIP",
+     "evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupB-r4-20261219.md",
+     "note": "round 4 group B re-check: ACCEPT AS CLIP. R54-01 to R54-05 fixed; the per-word arrow stress (root's accepted departure for R54-02) lands within 2 frames of each word. New Lows: R54-07 (the core arrow stays thick when the return arrow arrives), R54-08 (credit 10 px under the card's border, under the lane's 24 px), R54-09 ('the rock' under the boulder glyph: root keeps the narration's own words). R54-06 (equal arrow lengths) stays as ruled."
     }
    },
    "open_items": [
-    "sound, real-time playback by a person, a real phone screen, rights and the whole master were not assessed",
+    "R54-07 and R54-08 Low: an optional round 5 delta build is ordered and replaces this build only if a re-check accepts it",
+    "sound, real-time playback by a person, a real phone screen, the platform encode, rights and the whole master were not assessed",
     "lane-wide navy-to-black background step at vector-to-plate cuts (X-01), held for the whole-film review"
    ]
   },

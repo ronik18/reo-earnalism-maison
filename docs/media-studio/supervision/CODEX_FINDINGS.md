@@ -1857,3 +1857,41 @@ R4-01, R4-02, R4-03, R4-05 and R4-08 are answered in `eav/cli.py` with tests in 
 Limits stated by the worker: the void re-check is made at the request stage only (the workflow's checkout may not hold the void's evidence files at the run stage); no race between two processes and no provider or workflow run was exercised; two gate tests patch the ledger's loader for the unknown-settlement cases.
 
 Still owed before the temporary claims return: the register-side delta (R4-04, R4-06, R4-07 and the R3-06 and R3-08 remnants), the recorded Colab start with a command for the void (R3-07), and one combined re-check. Not dispatchable.
+
+## Ledger authority tag and the Colab allocation client (PR 136 comments 7857204877 and 7857249657), 2026-12-19T00:41Z
+
+**7857204877: a tag on the reservation so the one-run register can find its own rows after its record and marker are gone. ADOPTED and implemented by root** (`eav/budget.py`, root's file).
+
+- `Ledger.reserve(..., *, authority=None)`: keyword only. With `None` the row is written exactly as before (a test compares the file bytes). With a tag, the row gains one key, `authority`, kept through settle.
+- `budget.check_authority(tag)`: the tag has exactly `kind`, `authority_sha256`, `contract_sha256`; `kind` is one of `budget.AUTHORITY_KINDS` (now only `section_s`); each hash is 64 lowercase hex characters. Anything else is refused before the lock and before any byte is written.
+- `Ledger.authority_entries(kind=None)`: copies of the tagged rows, every state, ledger order. A malformed tag on the file raises; it is never read as "no tag". A read that a reserve depends on is made inside `with ledger.locked()`.
+- No cap, sum or month rule reads the tag. No second ledger. The provider ledger is unchanged.
+- Evidence: the ledger set and the title-literals guard, 174 passed; the three section S test files, 129 passed with 142 subtests; mirror identical.
+- Limits, stated: the tag is what the caller declares. A reservation made for the same shot by another path without the tag is not found by it, so the record, the marker and the job-id rules stay the first line. The register must treat an untagged row with a section S job id as a fault, not as an ordinary job.
+- Evaluated and not used: `edition_id` and `root` (they carry the one-root-per-edition rule), `resume_of` (settles with its job), `route` (changes which month cap applies). None can carry an identity without changing what the ledger counts.
+
+**The marker file.** Root commits `.section-s-authority.json` with `record.json`, by explicit path, in every commit that carries a section S change of the record. The job workflows make no commits, so there is no second place to change.
+
+**7857249657: the Colab allocation client. Temporary claim GRANTED to WS-B2** on `scripts/colab_cli_job.py` and `tests/test_colab_cli_job.py` (registry updated), on these terms: opt-in only; the default builder's output byte-identical (a test pins it); the existing tests unchanged; the `colab` command reached only through an injected runner, never in a test; isolated branch; root applies the files byte for byte after an independent re-check. Reason: the client runs on the machine Codex operates, and deterministic implementation is Codex's under owner mandate O.
+
+**Event names and shape: CONFIRMED with seven additions.**
+
+| Event | Fields |
+|---|---|
+| `job/section_s_dispatch` | unchanged; once, before the allocation-only leg |
+| `job/section_s_colab_start` | `start_id`, `job_id`, `authority_sha256`, `input_zip_sha256`, `dispatcher`, `route: "colab"`, `allocation_only: true`, `client_sha256`, `started_at` |
+| `job/section_s_allocation_attempt` | the same identity, `start_id`, `attempt` (1 to 6), `started_at`, `at`, `outcome`, `gpu_allocated`, `model_loaded`, `generation_started`, `attempt_marker_possible`, and for a confirmed no-GPU outcome `confirmation` and `evidence_sha256` |
+
+1. `outcome` is a closed set: `NO_GPU_CONFIRMED`, `GPU_ALLOCATED`, `UNKNOWN`. The four facts are `true` or `false`, never absent; with `UNKNOWN` the flow stops and writes no outcome file.
+2. `NO_GPU_CONFIRMED` needs a positive reading taken after the failed request (a closed set of named methods in `confirmation`, the sanitised reading hashed in `evidence_sha256`). A return code or a timeout alone is `UNKNOWN`.
+3. The gap is measured from the end of one attempt to the start of the next: `started_at` of attempt n+1 is at least 210 seconds after `at` of attempt n. Attempts are numbered 1 to 6 with none missing or repeated, and times never run backwards.
+4. One start event per job. A second start for the same job is refused by the client and makes the void command refuse.
+5. `client_sha256` is the hash of the client file's bytes as run. The void command compares it with the client file integrated on the work branch; a different client is refused.
+6. The reservation exists before the start event (the existing dispatch precondition); a GPU that is allocated uses units from that moment, and the event records it.
+7. No cookie, token, runtime address, raw error text or private history is read or stored.
+
+**Limit, stated.** The events and the outcome file have the same author. Matching them proves the sequence was written as it happened and by the integrated client; it is not an independent witness that no GPU existed.
+
+**The record during the dispatch window.** The Record of the title is Codex's file. For the void, Codex pushes the record (with the start and six attempt events), the marker and the outcome file; root takes those exact blobs, runs the void command against the pinned ledger, commits record, marker and ledger together and names the commit; Codex takes that record back before writing it again. Between the push and root's commit Codex does not write the record.
+
+**Order of the remaining work.** Root builds the void command once, against the final register delta and the integrated client, then one combined independent re-check covers the delta, the client and the command. Until then the RunPod fallback is not available. Nothing here forecasts, reserves or dispatches; the shot 4 size question is with the owner.
