@@ -196,3 +196,164 @@ class ManualExportTests(unittest.TestCase):
                 with self.assertRaisesRegex(releasegate.Refused, "audience-policy disposition"):
                     packaging.manual_export(root, root / "candidate.mp4", decision_path=root / "release" / "decision.json",
                                          metadata={"selfDeclaredMadeForKids": True}, account_id="account")
+
+
+def fv1_fixture(section="earth-flagship", contract=None, subject=None):
+    """Artificial reviewer responses for unit tests only. Never a template for production observations."""
+    from eav import prove, sections
+    contract = contract or prove.skeleton("fixture", "test", section)
+    subject = subject or packaging.fv1_subject("a"*64, prove.contract_sha256(contract), section,
+        {"platform": "youtube", "channel_id": "fixture", "metadata_sha256": "b"*64}, {"captions": {"sha256": "c"*64}}, "v1")
+    first = dict(schema="FV-1", scope="full_export", viewer_id="new viewer", fresh_independent=True, heard_sound="yes",
+                 sha256=subject["film_sha256"], format="16:9 · 24 fps", audience="adults", language="English",
+                 started_at="2026-12-17T12:00:00Z", ended_at="2026-12-17T12:00:06Z", recorded_at="2026-12-17T12:01:00Z",
+                 coverage=dict(reason="ended", playing_elapsed_s=6, ended=True, full_range=True, initial_rate=1, initial_muted=False, initial_hidden=False,
+                               initial_volume=1, seeks=0, rate_changes=0, mute_events=0, hidden_events=0, pauses=0,
+                               waiting_events=0, sequence_errors=0, first_frame=0, last_frame=143,
+                               frame_callbacks=144, frames_dropped=0, issues=[], duration_s=6, played_s=[[0, 6]], frames_expected=144, frames_total=144),
+                 response=dict.fromkeys(("limitations", "retelling", "opening_promise", "payoff", "strongest_beat", "first_issue",
+                                         "consequence", "first_issue_timecode"), "synthetic observation"))
+    first["response"]["first_issue_timecode"] = "none"
+    critic = "independent-fixture"
+    panel = [dict(by=critic, independent=True, qualified=True, full_av=True, sha256=subject["film_sha256"],
+                  scores={k: 9.5 for k, _ in sections.RUBRIC_DIMENSIONS})]
+    comparison = dict(baseline_sha256="e"*64, approval_evidence="fixture", best_approved=True, unlabeled=True,
+                      normal_speed_sound=True, both_joins=True, ordinary="ordinary", hero="hero", framing="matched",
+                      duration_scale="matched", level_device="matched", no_regression=True, attributes={})
+    for key, mode in packaging.fv1_criteria(section, contract).items():
+        comparison["attributes"][key] = dict(start_s=0, end_s=5, by=critic, evidence="fixture",
+            reference_sha256="f"*64, source="moving_with_sound" if mode == "moving" else "still",
+            verdict="EXCEEDS" if mode == "moving" else "COMPARABLE", improvement="fixture",
+            independently_confirmed=True, failure_detected=True)
+    gates = dict.fromkeys(sections.COMMON_IDS, True)
+    gates.update({g["id"]: True for g in sections.profile(section)["hard_gates"]})
+    rec = dict(schema="eav.fv1/1", subject=subject, blind=first, makers=["fixture-writer", "fixture-producer"], audience="adults",
+               format=first["format"], language=first["language"], private_scope_verified=True, unprimed=True,
+               no_script=True, critique_at="2026-12-17T12:05:00Z", critic=critic, panel=panel, gates=gates,
+               criticism=dict.fromkeys(packaging.FV1_DIAGNOSIS, "fixture"), devices_actual=True,
+               qualified_listening=True, full_av=True, uninspected=[], defects=[], defect_sweep="fixture",
+               comparison=comparison)
+    return rec, contract
+
+
+def fv1_run(rec, contract, **kwargs):
+    return packaging.fv1_assess(rec, kwargs.get("subject", rec["subject"]), contract, "fixture-writer", 6, producer="fixture-producer")
+
+
+@pytest.mark.parametrize("section", ["earth-flagship", "stories-that-stay", "what-if",
+                                     "science-of-everything", "forgotten-worlds", "mythology"])
+def test_fv1_six_profiles(section):
+    rec, c = fv1_fixture(section)
+    out = fv1_run(rec, c)
+    assert out["score"] == 95 and out["status"] == packaging.FV1_READY
+    if section in ("what-if", "science-of-everything"):
+        assert "R04/texture" in rec["comparison"]["attributes"]
+    rec["comparison"]["attributes"].pop(next(k for k in rec["comparison"]["attributes"] if "/" in k))
+    assert fv1_run(rec, c)["status"] == "HELD"
+
+
+@pytest.mark.parametrize("path,value", [
+    ("blind.fresh_independent", False), ("blind.viewer_id", " FIXTURE-Writer "), ("blind.heard_sound", "partly"),
+    ("blind.viewer_id", " FIXTURE-PRODUCER "), ("makers", ["fixture-writer"]),
+    ("blind.scope", "excerpt"), ("blind.coverage.frame_callbacks", 119), ("blind.coverage.waiting_events", 1),
+    ("blind.coverage.seeks", 1), ("blind.coverage.issues", ["hidden"]), ("blind.coverage.full_range", False),
+    ("blind.coverage.frames_dropped", 1), ("blind.coverage.initial_rate", 1.5), ("blind.coverage.played_s", [[1, 6]]),
+    ("blind.response.retelling", ""), ("blind.response.strongest_beat", None), ("blind.sha256", "c"*64),
+    ("critique_at", "2026-12-17T11:00:00Z"), ("criticism.every_join", ""), ("criticism.muted_space_and_action", None),
+    ("devices_actual", False), ("qualified_listening", False), ("full_av", False), ("uninspected", ["sound"]),
+    ("panel", []), ("gates.C1", False), ("gates.C7", False), ("comparison.baseline_sha256", "a"*64),
+    ("comparison.unlabeled", False), ("comparison.normal_speed_sound", False), ("comparison.both_joins", False),
+    ("comparison.no_regression", False), ("comparison.attributes.motion.source", "still"),
+    ("comparison.attributes.sound.verdict", "COMPARABLE"), ("comparison.attributes.R01/coastline.verdict", "BELOW"),
+    ("comparison.attributes.R02/rim depth.verdict", "INSUFFICIENT EVIDENCE"),
+    ("comparison.attributes.clarity.failure_detected", False), ("comparison.attributes.motion.independently_confirmed", False),
+    ("comparison.attributes.motion.end_s", 7), ("defects", [{}])
+])
+def test_fv1_refuses_missing_or_contradictory_evidence(path, value):
+    rec, c = fv1_fixture()
+    obj = rec
+    *keys, k = path.split(".")
+    for part in keys:
+        obj = obj[part]
+    obj[k] = value
+    assert fv1_run(rec, c)["status"] != packaging.FV1_READY
+
+
+def test_fv1_real_floor_independent_only_and_no_waiver():
+    from copy import deepcopy
+    rec, c = fv1_fixture()
+    row = rec["panel"][0]
+    row["scores"] = dict.fromkeys(row["scores"], 9)
+    assert fv1_run(rec, c)["score"] == 90 and fv1_run(rec, c)["status"] == packaging.FV1_READY
+    row["scores"]["platform_composition"] = 7.9
+    row["scores"]["source_accuracy"] = 10
+    assert fv1_run(rec, c)["status"] == "REVISE"
+    row["scores"]["platform_composition"] = float("nan")
+    assert fv1_run(rec, c)["status"] == "HELD"
+    row["scores"]["platform_composition"] = 9
+    rec["panel"].append(deepcopy(row))
+    assert fv1_run(rec, c)["score"] is None
+    rec["panel"][1]["by"] = "another"
+    rec["panel"][1]["independent"] = False
+    assert fv1_run(rec, c)["score"] is None
+    rec["panel"][1]["independent"] = True
+    rec["panel"][1]["scores"]["source_accuracy"] = 9
+    assert fv1_run(rec, c)["score"] == 91.25
+    c["scorecard"]["threshold"] = 96
+    assert fv1_run(rec, c)["status"] == "REVISE"
+
+
+def test_fv1_export_context_and_native_listener():
+    rec, c = fv1_fixture("stories-that-stay")
+    rec["language"] = rec["blind"]["language"] = "Bengali"
+    assert fv1_run(rec, c)["status"] == "HELD"
+    rec["native_listener"] = "native"
+    assert fv1_run(rec, c)["status"] == packaging.FV1_READY
+    for key in rec["subject"]:
+        changed = {**rec["subject"], key: "changed"}
+        assert packaging.fv1_path(changed) != packaging.fv1_path(rec["subject"])
+        assert fv1_run(rec, c, subject=changed)["status"] == "HELD"
+
+
+def test_fv1_one_frame_does_not_establish_playback():
+    rec, contract = fv1_fixture()
+    rec["blind"]["coverage"].update(frame_callbacks=1, frames_total=1, frames_expected=1, last_frame=0)
+    assert fv1_run(rec, contract)["status"] == "HELD"
+
+
+def test_fv1_separate_destinations_with_same_payload():
+    rec, _ = fv1_fixture()
+    old = rec["subject"]
+    changed = {**old, "target": {**old["target"], "channel_id": "another"}}
+    assert packaging.fv1_path(changed) != packaging.fv1_path(old)
+    assert packaging.fv1_destination(changed["target"]) != packaging.fv1_destination(old["target"])
+
+
+def test_fv1_primes_no_viewer_and_fills_no_scores():
+    rec, contract = fv1_fixture()
+    subject = rec["subject"]
+    with pytest.raises(ValueError):
+        packaging.fv1_review_form(subject, contract, {**rec["blind"], "scope": "excerpt"})
+    form = packaging.fv1_review_form(subject, contract, rec["blind"])
+    assert set(form["comparison"]["attributes"]) == set(rec["comparison"]["attributes"])
+    assert fv1_run(form, contract)["score"] is None
+    assert fv1_run(form, contract)["status"] == "HELD"
+
+
+def test_fv1_targeted_repair_does_not_auto_close_or_repeat():
+    rec, contract = fv1_fixture()
+    item = dict(id="d1", start_s=1, end_s=2, severity="high", consequence="hard to read", evidence="sample",
+                fix="reflow", retest="read on phone", status="open")
+    rec["defects"] = [dict(item, severity="medium", id="d2"), item]
+    assert fv1_run(rec, contract)["status"] == "REVISE"
+    work = packaging.fv1_next_fix(rec, [], 1)
+    assert work["id"] == "d1" and work["action"] == "REVISE"
+    assert packaging.fv1_next_fix(rec, [dict(work, outcome="regression")], 1)["id"] == "d2"
+    assert packaging.fv1_next_fix(rec, [], 0)["action"] == "HOLD"
+    rec["defects"] = [item]
+    item.update(status="corrected", verified=True, before_sha256="b"*64, result="read", verified_by="fixture-writer")
+    assert fv1_run(rec, contract)["status"] == "HELD"
+    item.update(verified_by=rec["critic"], after_sha256=rec["subject"]["film_sha256"])
+    assert fv1_run(rec, contract)["status"] == packaging.FV1_READY
+    item.update(end_s=100)
+    assert fv1_run(rec, contract)["status"] == "HELD"

@@ -1,0 +1,243 @@
+--- a/skills/earnalism-audiovisual/SKILL.md
++++ b/skills/earnalism-audiovisual/SKILL.md
+@@ -4,6 +4,11 @@
+ ---
+
+ # Earnalism audiovisual (single entry point)
++
++**Mandatory FV-1 on every cut and format across all six sections** (20 Dec 2026).
++Give the fresh viewer only the private export, scope, language, format and audience. Record an unaided
++full sound-on response before any brief, scoring or comparison. Then run [FV-1](references/release-compliance.md#fv-1)
++through timed criticism, bounded correction and independent comparison. Aim for 95+. All stricter gates stand.
+
+ One instruction ("Make the audiovisual of বিচারক") becomes one reviewable package: a full-length **cinematic audiobook film** (beat-locked shots, a camera that always moves, real animation where the text names an action, Earnalism Voice (Eleven v4, or the owner-approved narration, Parler or ElevenLabs, through `scene-voice`), a cue and ambience for every scene, captions) and **one or two Squint-grade story reels** (1080×1920, 60 s or 120 s). Claude plans, assembles and checks; each GPU job runs in the existing Colab Pro account (the owner runs it), or on Modal through the one Modal route, `modal-request` and the `modal-jobs` workflow (narration, stills, music, film_clips, retouch and edit; US$100000 a month shared by all titles (`modal_month_cap_usd` in rates.json, US$100000.00) and US$100000 per title (`modal_title_cap_usd` and every `modal_title_cap_usd_overrides` entry): the code ceiling, set by root on the owner's 9 Dec 2026 "Consider no cap on modal.", which is no cap in practice; [Modal route](references/modal-route.md); reel clips run only in Colab). No other spend.
+
+--- a/skills/earnalism-audiovisual/software/eav/releasegate.py
++++ b/skills/earnalism-audiovisual/software/eav/releasegate.py
+@@ -1453,6 +1453,17 @@
+     from . import publication_contract
+     extra = publication_contract.evaluate(reader, film_sha, active,
+                                           now=now if now is not None else datetime.now(timezone.utc))
++    # FV-1 is part of prove.verdict. A failed destination check cannot clear any route.
++    if "targets" in extra["publication"]:
++        from . import packaging
++        fv1 = packaging.fv1_contribution(reader, film_sha, extra["publication"], now)
++        base = extra["gates"]["prove.verdict"]
++        base["status"] = _worst([base["status"], fv1["status"]])
++        base["open"].extend(fv1["open"])
++        base["evidence"].extend(fv1["evidence"])
++        for path in fv1["evidence"]:
++            reader.relied[(path, "FV-1")] = {"path": path, "item": "FV-1", "schema": "eav.fv1/1",
++                                               "sha256": reader.seen[path]}
+     for g in gates:
+         addition = extra["gates"][g["id"]]
+         g["status"] = _worst([g["status"], addition["status"]])
+--- a/skills/earnalism-audiovisual/software/tests/test_release_record.py
++++ b/skills/earnalism-audiovisual/software/tests/test_release_record.py
+@@ -23,6 +23,7 @@
+         self.ev = self.root / "review.txt"
+         self.ev.write_text("synthetic fixture review, not real acceptance")
+         doc = prove.skeleton("fixture", "A synthetic fixture film for tests")
++        doc["section"] = "earth-flagship"   # synthetic FV-1 profile, same title gates and thresholds
+         doc.update(audience={"who": "adults"}, promise="test fixture", journey=["start", "end"],
+                    requirements=[{"id": "R-fact", "area": "fact", "text": "fixture", "kind": "objective",
+                                   "mandatory": True, "threshold": "zero", "procedure": "inspect fixture"}],
+--- a/skills/earnalism-audiovisual/software/tests/test_publication_contract.py
++++ b/skills/earnalism-audiovisual/software/tests/test_publication_contract.py
+@@ -673,7 +673,24 @@
+     title.film = film
+     bind_reviews(state)
+     state.save()
++    if candidates:
++        install_fv1(root, state)
+     return state
++
++
++def install_fv1(root, state):
++    # Changed delivery payloads require a distinct, purely synthetic test response.
++    from eav import packaging, prove
++    from tests.test_packaging import fv1_fixture
++    contract = prove.governing(root)
++    dest = state["metadata"]["destinations"][0]
++    target = {"platform": dest["platform"], "channel_id": dest["account_id"], "metadata_sha256": pc._hash(dest["payload"])}
++    subject = packaging.fv1_subject(state["film"], prove.contract_sha256(contract), contract["section"],
++                                    target, state["pub"]["package"], "v1")
++    path = root / packaging.fv1_path(subject)
++    path.parent.mkdir(exist_ok=True)
++    record, _ = fv1_fixture(contract["section"], contract, subject)
++    path.write_text(json.dumps(record))
+
+
+ class PublicationContractTests(unittest.TestCase):
+@@ -1030,6 +1047,7 @@
+         state['monitor']['payload_sha256_by_target'] = {dest['platform'] + ':' + dest['account_id']: digest}
+         self.meta = deepcopy(dest['payload'])
+         state.save()
++        install_fv1(self.root, state)
+
+     def _instagram(self):
+         state = self.contract
+--- a/skills/earnalism-audiovisual/software/tests/test_release_integration.py
++++ b/skills/earnalism-audiovisual/software/tests/test_release_integration.py
+@@ -40,6 +40,30 @@
+         self.assertEqual(record["decision_sha256"], doc["decision_sha256"])
+         self.assertEqual(len(record["request"]["publication"]["publication"]["artifacts"]), 6)
+         self.assertTrue(release_record.plan(record, now=NOW).release_key)
++
++    def test_fv1_stale_and_missing_hold_the_canonical_publication_route(self):
++        before = self.decide()
++        self.assertEqual(before["verdict"], "PASS")
++        record = next(iter(before["publication"]["fv1"].values()))
++        path = self.root / record["path"]
++        self.assertEqual(before["evidence_sha256"][record["path"]], record["sha256"])
++        review = json.loads(path.read_text())
++        original = review["blind"]["viewer_id"]
++        review["blind"]["viewer_id"] = " FIXTURE-PRODUCER "
++        path.write_text(json.dumps(review))
++        self.assertEqual(self.decide()["verdict"], "HOLD")
++        review["blind"]["viewer_id"] = original
++        path.write_text(json.dumps(review))
++        self.assertEqual(self.decide()["verdict"], "PASS")
++        review["blind"]["heard_sound"] = "no"
++        path.write_text(json.dumps(review))
++        self.assertFalse(rg.verify_decision(rg.decision_path(self.root, self.sha), self.film,
++                                             repo_root=self.root, now=NOW.isoformat())["ok"])
++        self.assertEqual(self.decide()["verdict"], "HOLD")
++        path.unlink()
++        with self.assertRaises(release_record.Refused):
++            self.build()
++        self.assertEqual(self.decide()["verdict"], "HOLD")
+
+     def test_a_real_hold_and_a_stale_pass_are_refused(self):
+         hearing = deepcopy(self.fixture.narration["hearing"])
+--- a/docs/media-studio/CHECKPOINT.json
++++ b/docs/media-studio/CHECKPOINT.json
+@@ -263,5 +263,76 @@
+    "shot 13 clip 'building now' (decisions log says spec written only)",
+    "who is running now"
+   ]
++ },
++ "fv1": {
++  "revision": "FV-1",
++  "source": "2df655edbe12efdde6eacb091469dad5d2e5ef2c",
++  "owner": "Codex WS-F submission for Claude integration",
++  "at": "2026-12-20T10:55:44.667Z",
++  "titles": {
++   "Earth": {
++    "sha256": "c90c607e5c85098384fe034dfb6db8cd9fe9def1a2d3664ea3c2840e4fac9fcc",
++    "revision": "E+ 06–08",
++    "scope": "excerpt",
++    "contract": "d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3",
++    "section": "earth-flagship",
++    "review_key": "eb4627e2f4306afb7a758734ed24db128aad07e701007e58b65794deda685c10",
++    "frames": 718,
++    "max_callback_interval_ms": 200,
++    "issues": [
++     {
++      "id": "07-AIR",
++      "frames": [
++       334,
++       340
++      ]
++     },
++     {
++      "id": "07-TIME",
++      "frames": [
++       388,
++       483
++      ]
++     }
++    ],
++    "status": "HELD",
++    "score": null
++   },
++   "Thakurda": {
++    "sha256": "06196c6cbcddf113998596605b6353e5e953841dfb08493393589778a0c9fab3",
++    "revision": "j 08:07 v5",
++    "scope": "excerpt",
++    "contract": "b484b28f62fa7c9d665aaffde1dc61de5571cfb8308b723e07877569310b49d3",
++    "section": "stories-that-stay",
++    "review_key": "a4276897528583c74c7fa43602b83c3d4f46935d05bff072eca6b65583a34e40",
++    "frames": 240,
++    "max_callback_interval_ms": 100,
++    "issues": [
++     {
++      "id": "J-PACKET",
++      "frames": [
++       116,
++       135
++      ]
++     },
++     {
++      "id": "J-REACTION",
++      "frames": [
++       166,
++       239
++      ]
++     }
++    ],
++    "status": "HELD",
++    "score": null
++   }
++  },
++  "protocol": "d1034e9ef60cd6c0ee250cee534b9dbbba364c1f9ca21933382d3e7e37cdf7a9",
++  "board": "683f60237ed27b8ea5b3d66915f120a606ab8587b6a05df2f47cab5d87c6fd68",
++  "target": 95,
++  "cash": 0,
++  "playback_receipt_sha256": "86160ccf9bc34db6b9603ebe1b07bb99772d97d234f4745894d96f3ffea88953",
++  "coverage": "Offline Chrome, muted, all callbacks ordered at 1x after correcting decoder startup. Independent viewing, listening, benchmark verdicts and all publication decisions remain open.",
++  "next": "Capture a fresh, consented, sound-on response on each pinned excerpt before disclosing criticism. Never promote excerpt coverage to a full export."
+  }
+ }
+--- a/skills/earnalism-audiovisual/software/eav/social.py
++++ b/skills/earnalism-audiovisual/software/eav/social.py
+@@ -261,5 +261,12 @@
+         raise releasegate.Refused("manual export refused: " + "; ".join(got.get("reasons") or ["current publication review is required"]))
+     if platform == "youtube" and metadata.get("selfDeclaredMadeForKids") is True:
+         raise releasegate.Refused("manual export HOLD: child-directed selection requires an owner audience-policy disposition")
++    publication = got.get("publication") or {}
++    from .packaging import fv1_destination
++    key = fv1_destination(dict(platform=platform, channel_id=account_id, metadata_sha256=publication.get("metadata_sha256")))
++    fv1 = publication.get("fv1", {}).get(key, {})
++    if (not fv1.get("sha256") or fv1.get("film_sha256") != got.get("film_sha256")
++            or publication.get("evidence_sha256", {}).get(fv1.get("path")) != fv1["sha256"]):
++        raise releasegate.Refused("manual export HOLD: FV-1 evidence missing or stale for the reviewed destination")
+     return {"schema": "eav.manual-export/1", "status": "READY_FOR_OWNER_RELEASE", "platform": platform,
+             "account_id": account_id, "film_sha256": got["film_sha256"], "publication": got["publication"]}
+--- a/skills/earnalism-audiovisual/software/tests/test_social.py
++++ b/skills/earnalism-audiovisual/software/tests/test_social.py
+@@ -205,6 +205,8 @@
+             metadata = {"title": "Reviewed exact text", "selfDeclaredMadeForKids": False}
+             result = {"ok": True, "film_sha256": "a" * 64,
+                       "publication": {"artifacts": {"title": {"path": "title.txt", "sha256": "b" * 64}}}}
++            result["publication"].update(metadata_sha256="c" * 64, evidence_sha256={"prove/fv1/test.json": "d" * 64},
++                fv1={json.dumps(["youtube", "actual-account", "c"*64], separators=(",", ":")): {"film_sha256": "a" * 64, "path": "prove/fv1/test.json", "sha256": "d" * 64}})
+             with mock.patch.object(releasegate, "verify_publication", return_value=result, create=True) as verify:
+                 got = social.manual_export(root, film, decision_path=decision, metadata=metadata, account_id="actual-account")
+             verify.assert_called_once_with(decision.resolve(), film.resolve(), metadata, channel_id="actual-account", platform="youtube")
+--- a/skills/earnalism-audiovisual/software/tests/test_packaging.py
++++ b/skills/earnalism-audiovisual/software/tests/test_packaging.py
+@@ -158,6 +158,8 @@
+             metadata = {"title": "Reviewed exact text", "selfDeclaredMadeForKids": False}
+             result = {"ok": True, "film_sha256": "a" * 64,
+                       "publication": {"artifacts": {"title": {"path": "title.txt", "sha256": "b" * 64}}}}
++            result["publication"].update(metadata_sha256="c" * 64, evidence_sha256={"prove/fv1/test.json": "d" * 64},
++                fv1={json.dumps(["youtube", "actual-account", "c"*64], separators=(",", ":")): {"film_sha256": "a" * 64, "path": "prove/fv1/test.json", "sha256": "d" * 64}})
+             with mock.patch.object(releasegate, "verify_publication", return_value=result, create=True) as verify:
+                 got = packaging.manual_export(root, film, decision_path=decision, metadata=metadata, account_id="actual-account")
+             verify.assert_called_once_with(decision.resolve(), film.resolve(), metadata, channel_id="actual-account", platform="youtube")
+@@ -315,6 +317,14 @@
+         assert fv1_run(rec, c, subject=changed)["status"] == "HELD"
+
+
++def test_fv1_no_manual_export_with_old_verifier(tmp_path, monkeypatch):
++    from eav import releasegate
++    monkeypatch.setattr(releasegate, "verify_publication", lambda *a, **k: {"ok": True, "publication": {}})
++    with pytest.raises(releasegate.Refused, match="FV-1"):
++        packaging.manual_export(tmp_path, tmp_path/"film.mp4", decision_path=tmp_path/"release"/"old.json",
++                                metadata={"title": "title"}, account_id="acc")
++
++
+ def test_fv1_one_frame_does_not_establish_playback():
+     rec, contract = fv1_fixture()
+     rec["blind"]["coverage"].update(frame_callbacks=1, frames_total=1, frames_expected=1, last_frame=0)

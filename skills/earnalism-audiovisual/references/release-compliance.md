@@ -19,6 +19,108 @@ standing authorisation. It is not a legal opinion or a worldwide guarantee. Webs
 regions of `contracts/publication-policy.json`; social destinations separately require rights covering their actual
 reach. Treat social publication as worldwide unless a supported restriction is set and independently verified.
 
+## FV-1
+
+Owner directive of 20 December 2026. Required on **each cut and each intended delivery format** across all six
+[section profiles](cinematic-standards.md). Use the existing PROVE version, tests, gates, defect ledger, critique
+loop and release verifier. Keep every stronger frozen obligation, including amended framing and independent
+reference superiority. A draft kit is never an authorization. A working proof can only advance its own review.
+
+### First viewing
+
+The operator pins the export SHA-256, revision, permitted private scope, audience, language and actual presentation.
+Give a fresh independent viewer just the cut and those details. Keep the references, script, maker notes, old
+scores, preferred version, known defects and worksheet out of sight until after the unaided response. If already
+briefed, declare it and reserve this pass for a fresh viewer. Use a complete normal-speed decoded playback with
+sound, no scrubbing or pauses. Record the unaided one-sentence retelling, promise, payoff, strongest beat, first
+loss of attention, comprehension or feeling, its time and effect. Preserve the original response and limitations.
+An excerpt, muted test, callback count, model score or transcript cannot establish a full viewing or listening.
+
+The private operator can use the offline MP4 player at
+`production/audiovisual/compliance/fv1/player.py --help`. It uses the original constant-rate export with embedded
+captions. Choose a new private HTML path outside Git. Only set `--full-export` for a complete delivery. Verify
+sound physically before viewing. Rehearse with unrelated material. Leave inaccessible formats or modalities open.
+Never commit responses, private media, signed URLs or private benchmark pixels.
+
+### Criticism and comparison
+
+After the response, read the frozen title contract, source and rights evidence, owner amendments, the private
+FV-1 protocol and companion board. Their byte pins are in `eav.packaging`. Use `sections.references_for` and
+`fv1_criteria` for the union of board and mandatory title attributes. Use the cited source and legitimate moving
+and sounding comparisons. A board still can only establish visual properties. Never copy protected expression.
+An inaccessible reference stays INSUFFICIENT EVIDENCE. Each asset still needs its own rights check.
+
+| Section | Observable test after first viewing |
+|---|---|
+| Earth flagship R01–R06 | Track a fixed coast under physically motivated clouds. Inspect scale, rim, light, occlusion, layers, shadows, and constructed night composites. |
+| Science S01–S02 plus R01–R06 | Follow the mechanism muted across a scale change. Restore sound and check the cause, direction, units and effect. |
+| What If W01–W02 plus R01–R06 | Match the baseline to the changed assumption. Trace consequences and mark simulation and uncertainty. |
+| Forgotten Worlds H01–H03 | Follow a route through period materials, inscriptions and scale. Separate surviving evidence from reconstruction. |
+| Stories That Stay L01–L02 | Watch gaze, hands, breathing, distance and relationship before narration. Listen for dramatic silence. Check the exact edition, language, period and cast. |
+| Mythology M01–M04 | Match staging and symbols to the named tradition. Separate variants, belief, interpretation and historical evidence. Obtain applicable specialist review. |
+
+Test the opening picture and spoken thought together, each turn, new evidence, emotional payoff, and consistency
+with title and thumbnail. Protect meaningful pauses. Bind facts, labels, maps, dates, units, source text and
+pronunciations to timecodes. For each planned 3D beat test muted geometry, scale, action, camera motivation,
+occlusion, contact shadows and material detail. A still zoom cannot qualify. Watch every join in context and
+inspect adjacent frames for gaze, speed, light, direction, seams, registration, exposure and cadence. Record
+actual phone, laptop, desktop and large-display checks separately from simulations, including enlarged captions,
+crops and overlays. Listen audio-only, on headphones and a small speaker where available. Check diction, timing,
+breath, score, Foley, noise, clipping, drift, speaker changes and reading time. Compare isolated speech to mix
+where available. Identify every uninspected portion.
+
+Compare the strongest approved baseline and legitimate references on an ordinary passage and a hero passage.
+Match duration, scale, level, device and framing under the frozen [comparison method](reference-comparison.md).
+Use a known negative control when available. A reviewer missing that failure cannot clear the attribute.
+Record BELOW, COMPARABLE, EXCEEDS or INSUFFICIENT EVIDENCE per named attribute and retain evidence. Require at
+least COMPARABLE on each and EXCEEDS with specific independently confirmed original execution on motion, clarity,
+composition control, sound and continuity. No regression against the strongest comparable approved baseline.
+
+### Correct and repeat
+
+1. Log each issue via PROVE with defect ID, revision, exact hash, format, severity, time range, consequence,
+   evidence, smallest corrective hypothesis and falsifiable retest. Reconcile conflicting human notes against
+   source and playback. Preserve strong beats. Use `fv1_next_fix` with the actual remaining rounds and prior
+   dispositions. A selected action is work for the authorized operator, never permission to generate or spend.
+2. Apply the smallest allowed reversible edit autonomously on a private copy in the owned lane. Use the existing
+   [critique loop](critique.md), locks and shared reservation controls. Prefer staging, timing, framing, light,
+   labels or mix. Regenerate nothing accepted. Preserve words, frozen references, approved audio and unrelated
+   frames. For lossless local repair enforce exact mode, dimensions and every outside-mask pixel including alpha.
+   Exclude diagnostic masks, visible patches and rejected candidates. Heal only small isolated objects on flat,
+   evenly lit low-texture ground. Log rejections and inspect the encoded result separately.
+3. Rebuild affected dependencies only. Compare unlabeled versions at 1× with sound and both neighbors. Record
+   the new hash and independent retest. Revert regressions. On repeated failure change method. Never reset
+   the attempt cap across sessions. Isolate blocked work and advance the next eligible change.
+4. Recheck the full final export, soundtrack and every platform version. Reuse only unchanged observations with
+   matching input, rubric, model, comparison and export pins. No paid retry or new cash. After a separately
+   authorized release compare actual retention dips, replays and misunderstandings to the predicted timecodes.
+   Change one thing at a time. Scores establish neither causation nor expected income.
+
+### Exact package evidence
+
+Use `fv1_subject` with the registered version, current frozen contract, section, reviewed destination and
+package role hashes. After first viewing, `fv1_review_form` opens an **unscored** worksheet. Keep signed-off
+private evidence at the title-relative `fv1_path(subject)` for review by the verifier. For each defect record
+`id, start_s, end_s, severity, consequence, evidence, fix, retest, status`. Corrections require both hashes,
+result, verification and verifier identity. Record the complete independent panel and raw dimension scores.
+The renderer, registrant and all makers are ineligible. Review identities and assertions require independent
+checking. A locally editable statement alone cannot authenticate a person.
+
+`fv1_assess` returns HELD, REVISE or READY FOR INDEPENDENT REVIEW. Aim for **95+/100**. Use independent medians
+per 0–10 dimension, weighted 25/20/20/15/10/10 for source, visuals, motion, story, sound and platform. Minimum
+90 total and 8 in each dimension, or stricter frozen floors. Preserve the existing PROVE verdict, seven common
+gates, section gates and all eleven release gates. An open high or critical defect, missing mandatory observation,
+unresolved rights or failed owner gate always stops release. No self-approval. The independent reviewer and
+owner retain their separate decisions.
+
+**Current cuts.** Earth 06–08 requires the actual E+ and both joins over all 718 frames. Check stationary
+ground, moving air and the latitude transition, outgoing line, scale and brightness. Up to 1,674 km/h is former
+equatorial ground speed. About 1,400× is illustration time compression. Neither predicts wind. Keep source
+and time-lapse disclosures and at least 36 consecutive fully visible frames per ground and air label at 24 fps.
+Thakurda requires native Bengali listening, all 518 cues unchanged for any mix test, and the three quiet intervals
+of scene 24 compared with surrounding phrases, historical narration, any available isolated voice and actual
+mix. Local music reduction needs demonstrated masking and authority. The shot 4 generation limit is separate.
+
 ## 1. The decision document, schema `eav.release-decision/1`
 
 One JSON file per master, at `<title root>/release/decision-<first 12 hex of the film sha256>.json`:

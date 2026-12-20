@@ -324,3 +324,351 @@ def manual_export(root, film_path, *, decision_path=None, metadata=None, account
     from . import social
     return social.manual_export(root, film_path, decision_path=decision_path, metadata=metadata,
                                 account_id=account_id, platform=platform)
+
+
+# FV-1 supplements PROVE for every export. Never score on the maker's behalf.
+FV1 = "FV-1"
+FV1_PROTOCOL = "d1034e9ef60cd6c0ee250cee534b9dbbba364c1f9ca21933382d3e7e37cdf7a9"
+FV1_BOARD = "683f60237ed27b8ea5b3d66915f120a606ab8587b6a05df2f47cab5d87c6fd68"
+FV1_TH_A = "b484b28f62fa7c9d665aaffde1dc61de5571cfb8308b723e07877569310b49d3"
+FV1_TARGET = 95
+# A board still does not demonstrate motion or sound. Use moving references separately.
+FV1_ATTRIBUTES = {
+    "R01": "coastline|ocean colour|cloud scale",
+    "R02": "scattering|rim depth",
+    "R03": "limb gradient|shadow detail",
+    "R04": "overlap|texture|staging",
+    "R05": "light placement|composite context",
+    "R06": "terminator|constructed composite",
+    "S01": "reading order|arrow causality",
+    "S02": "change of scale|process connection",
+    "W01": "spatial distortion|lensing",
+    "W02": "binary emission|simulation clarity",
+    "H01": "wear|material|scale",
+    "H02": "stone|inscription depth|light",
+    "H03": "proportions|reconstruction limits",
+    "L01": "posture|light separation",
+    "L02": "period space|gesture",
+    "M01": "iconography|staging",
+    "M02": "regional specificity|variant fidelity",
+    "M03": "historical form|object context",
+    "M04": "devotional attributes|regional meaning",
+}
+FV1_MOVING = ("motion", "clarity", "composition", "sound", "continuity")
+FV1_DIAGNOSIS = ("opening", "turns", "claims_and_canon", "muted_space_and_action", "every_join",
+                 "full_resolution", "phone", "laptop", "large_screen", "enlarged_captions_and_crops",
+                 "audio_only", "stems_or_limit", "sync_and_drift", "title_and_thumbnail", "human_feedback")
+FV1_READY = "READY FOR INDEPENDENT REVIEW"
+
+
+def fv1_criteria(section, contract):
+    """Union of board and frozen attributes. Never change a contract to match a new profile."""
+    from . import sections
+    attrs = {name: "moving" for name in FV1_MOVING}
+    for ref in sections.references_for(section):
+        rid = ref["id"]
+        for name in FV1_ATTRIBUTES[rid].split("|"):
+            attrs[rid + "/" + name] = "visual"
+        for a in ref.get("attributes", []):
+            if a.get("mandatory", True):
+                attrs[rid + "/" + a["name"]] = "moving" if a.get("needs_motion") else "visual"
+    for req in contract.get("requirements", []):
+        if req.get("area") != "reference" or not req.get("mandatory"):
+            continue
+        rid = req["id"].removeprefix("R-ref-")
+        for a in req.get("attributes") or [{"name": "frozen comparison"}]:
+            if a.get("mandatory", True):
+                key = rid + "/" + a["name"]
+                attrs[key] = "moving" if a.get("needs_motion") else attrs.get(key, "visual")
+    return attrs
+
+
+def fv1_subject(film_sha, contract_sha, section, target, artifacts, version):
+    """Stable key. Reuse observations only for this input set, destination and presentation."""
+    from . import sections
+    return {"revision": FV1, "film_sha256": film_sha, "version": version,
+            "contract_sha256": contract_sha, "section": section, "profiles_sha256": sections.sha256(),
+            "protocol_sha256": FV1_PROTOCOL, "board_sha256": FV1_BOARD,
+            "target": {k: target[k] for k in ("platform", "channel_id", "metadata_sha256")},
+            "artifacts": {role: info["sha256"] for role, info in artifacts.items()}}
+
+
+def fv1_destination(target):
+    return json.dumps([target[k] for k in ("platform", "channel_id", "metadata_sha256")], separators=(",", ":"))
+
+
+def fv1_path(subject):
+    key = json.dumps(subject, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    return "prove/fv1/" + hashlib.sha256(key).hexdigest() + ".json"
+
+
+def _fv_text(x):
+    return isinstance(x, str) and x.strip().casefold() not in ("", "unknown", "none", "pending", "tbd", "n/a")
+
+
+def _fv_digest(x):
+    return isinstance(x, str) and re.fullmatch("[a-f0-9]{64}", x)
+
+
+def _fv_person(name):
+    return unicodedata.normalize("NFKC", name).strip().casefold() if _fv_text(name) else ""
+
+
+def _fv_num(n):
+    import math
+    return type(n) in (int, float) and math.isfinite(n)
+
+
+def fv1_assess(record, subject, contract, maker, duration, *, producer, now=None):
+    """Validate the observations. A fresh response precedes all primed analysis.
+    This checks the declared record, not a person's identity, hearing or judgement.
+    """
+    from datetime import datetime, timezone
+    from statistics import median
+    from fractions import Fraction
+    from . import sections, refcompare
+    hold, revise = [], []
+    result = {"status": "HELD", "target": FV1_TARGET, "score": None, "hold": hold, "revise": revise}
+    if not isinstance(record, dict) or record.get("subject") != subject or record.get("schema") != "eav.fv1/1":
+        hold.append("absent or stale FV-1 export, contract, format, benchmark or metadata")
+        return result
+
+    def check(ok, why):
+        if not ok:
+            hold.append(why)
+
+    def instant(text):
+        t = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        if t.utcoffset() is None:
+            raise ValueError("undated observation")
+        return t
+
+    def timed(row):
+        a, b = row.get("start_s"), row.get("end_s")
+        return _fv_num(a) and _fv_num(b) and 0 <= a < b <= duration
+
+    try:
+        if not _fv_num(duration) or duration <= 0:
+            raise ValueError("unknown duration")
+        section = subject["section"]
+        profile = sections.profile(section)
+        check(fv1_section(contract) == section, "frozen section missing or different")
+        check(record.get("private_scope_verified") is True and _fv_text(record.get("audience"))
+              and _fv_text(record.get("format")) and _fv_text(record.get("language")), "review scope and presentation")
+        authors = {_fv_person(x) for x in record["makers"]}
+        check(isinstance(record["makers"], list) and {_fv_person(producer), _fv_person(maker)} <= authors
+              and "" not in authors,
+              "maker list must include both registrant and rights producer")
+        first = record["blind"]
+        viewer = _fv_person(first["viewer_id"])
+        check(viewer and viewer not in authors and first.get("fresh_independent") is True
+              and first.get("scope") == "full_export"
+              and first.get("sha256") == subject["film_sha256"] and first.get("schema") == FV1
+              and all(first.get(k) == record[k] for k in ("format", "language", "audience")),
+              "fresh independent first viewer on this presentation")
+        check(first.get("heard_sound") == "yes" and record.get("unprimed") is True
+              and record.get("no_script") is True, "complete unprimed watch with sound")
+        start, end, logged = [instant(first[k]) for k in ("started_at", "ended_at", "recorded_at")]
+        check(start < end <= logged < instant(record["critique_at"]) <= (now or datetime.now(timezone.utc))
+              and (end - start).total_seconds() >= duration - .25, "chronology of blind pass and critique")
+        c = first["coverage"]
+        fps = Fraction(re.search(r"(?:^| · )([1-9][0-9]*(?:/[1-9][0-9]*)?) fps(?: · |$)", first["format"])[1])
+        check(c["ended"] is True and c["full_range"] is True and _fv_num(c["initial_rate"]) and c["initial_rate"] == 1
+              and c["initial_muted"] is False and c["initial_hidden"] is False and _fv_num(c["initial_volume"])
+              and 0 < c["initial_volume"] <= 1
+              and all(type(c[k]) is int and c[k] == 0 for k in ("seeks", "rate_changes", "mute_events",
+                                                               "hidden_events", "pauses", "frames_dropped"))
+              and c["waiting_events"] == 0 and c["sequence_errors"] == 0 and c["first_frame"] == 0
+              and c["last_frame"] == c["frames_expected"] - 1 and c["frame_callbacks"] == c["frames_expected"]
+              and c["issues"] == [] and abs(c["duration_s"] - duration) < .05
+              and len(c["played_s"]) == 1 and c["played_s"][0][0] == 0
+              and abs(c["played_s"][0][1] - duration) < .05
+              and type(c["frames_expected"]) is int and c["frames_total"] == c["frames_expected"] > 0
+              and c["frames_expected"] == round(duration * fps)
+              and c["reason"] == "ended" and _fv_num(c["playing_elapsed_s"])
+              and c["playing_elapsed_s"] >= duration - .25,
+              "uninterrupted full playback at 1x with sound")
+        response = first["response"]
+        check(all(_fv_text(response.get(k)) for k in ("retelling", "opening_promise", "payoff", "strongest_beat",
+                                                      "limitations")) and all(isinstance(response.get(k), str) and response[k].strip()
+                                                      for k in ("first_issue", "consequence", "first_issue_timecode")),
+              "unaided response including initial friction or explicit no issue observed")
+        diagnosis = record["criticism"]
+        for field in FV1_DIAGNOSIS:
+            check(_fv_text(diagnosis.get(field)), "missing cinematic observation: " + field)
+        check(record["devices_actual"] is True and record["qualified_listening"] is True
+              and record["full_av"] is True and record["uninspected"] == [], "missing actual device or AV coverage")
+        if (subject["contract_sha256"] == FV1_TH_A or
+                record["language"].casefold().split("-")[0] in ("bn", "bengali", "bangla", "বাংলা")):
+            check(_fv_text(record.get("native_listener")) and _fv_person(record["native_listener"]) not in authors,
+                  "independent native Bengali listening")
+        check(all(record["gates"].get(key) is True for key in
+                  (*sections.COMMON_IDS, *(g["id"] for g in profile["hard_gates"]))), "unverified common or section gate")
+        check(type(record["defects"]) is list and _fv_text(record["defect_sweep"]), "timestamped defect sweep")
+        if response.get("first_issue_timecode", "").strip().casefold() not in ("none", "no issue"):
+            check(bool(record["defects"]) or _fv_text(record.get("first_issue_disposition")),
+                  "reconcile the first issue against source and viewing evidence")
+        for item in record["defects"]:
+            check(timed(item) and item["severity"] in ("critical", "high", "medium", "low")
+                  and all(_fv_text(item.get(k)) for k in ("id", "consequence", "evidence", "fix", "retest")),
+                  "incomplete timecoded defect")
+            if item["status"] == "open":
+                revise.append(item["id"])
+            elif item["status"] == "corrected":
+                check(_fv_digest(item.get("before_sha256")) and item["before_sha256"] != subject["film_sha256"]
+                      and _fv_text(item.get("result")) and item.get("verified") is True
+                      and item.get("after_sha256") == subject["film_sha256"]
+                      and _fv_person(item.get("verified_by")) == _fv_person(record["critic"]),
+                      "unverified correction")
+            else:
+                hold.append("unresolved defect disposition")
+        panel, dims = set(), dict(sections.RUBRIC_DIMENSIONS)
+        rows = record["panel"]
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("no independent panel")
+        for row in rows:
+            name = _fv_person(row["by"])
+            check(name and name not in panel | authors and row["independent"] is True and row["full_av"] is True
+                  and row["qualified"] is True and row["sha256"] == subject["film_sha256"], "independent full AV panel")
+            panel.add(name)
+            if set(row["scores"]) != set(dims) or not all(_fv_num(v) and 0 <= v <= 10 for v in row["scores"].values()):
+                raise ValueError("absent or invalid independent scores")
+        check(_fv_person(record["critic"]) in panel, "independent critic")
+        pair = record["comparison"]
+        check(_fv_digest(pair["baseline_sha256"]) and pair["baseline_sha256"] != subject["film_sha256"]
+              and _fv_text(pair["approval_evidence"]) and pair["best_approved"] is True
+              and pair["unlabeled"] is True and pair["normal_speed_sound"] is True and pair["both_joins"] is True
+              and all(_fv_text(pair.get(k)) for k in ("ordinary", "hero", "framing", "duration_scale", "level_device")),
+              "matched blind comparison against strongest approved baseline")
+        if pair["no_regression"] is not True:
+            revise.append("baseline regression or comparison incomplete")
+        for key, mode in fv1_criteria(section, contract).items():
+            comp = pair["attributes"].get(key)
+            if not comp:
+                hold.append("missing comparison: " + key)
+                continue
+            verdict = comp["verdict"]
+            if verdict == "BELOW":
+                revise.append(key)
+            check(comp.get("source") in ("still", "moving_with_sound"), "missing reference medium: " + key)
+            check(refcompare.passes(verdict) and timed(comp) and _fv_text(comp["evidence"])
+                  and _fv_person(comp["by"]) in panel and _fv_digest(comp["reference_sha256"])
+                  and comp["reference_sha256"] != subject["film_sha256"], "insufficient matched evidence: " + key)
+            if mode == "moving":
+                check(comp["source"] == "moving_with_sound", "still cannot establish motion or sound: " + key)
+            if key in FV1_MOVING and verdict != "EXCEEDS":
+                revise.append("existing superiority standard: " + key)
+            if verdict == "EXCEEDS":
+                check(_fv_text(comp["improvement"]) and comp["independently_confirmed"] is True,
+                      "independent superiority evidence: " + key)
+            check(comp["failure_detected"] is True or (comp["failure_detected"] is None
+                  and _fv_text(comp.get("no_control_reason"))), "failed or missing calibration: " + key)
+        medians = {k: median(r["scores"][k] for r in rows) for k in dims}
+        score = sum(w * medians[k] for k, w in dims.items()) / 10
+        rubric = contract["scorecard"]
+        if score < max(90, rubric["threshold"]) or min(medians.values()) < max(80, rubric.get("dimension_floor_pct") or 0) / 10:
+            revise.append("independent score or dimension below floor")
+        if not hold:
+            result.update(score=score, medians=medians)
+        result["status"] = "REVISE" if revise else "HELD" if hold else FV1_READY
+    except (AttributeError, KeyError, ValueError, TypeError, IndexError, ArithmeticError):
+        hold.append("missing or malformed mandatory FV-1 evidence")
+    return result
+
+
+def fv1_section(contract):
+    # This specific legacy literary freeze predates section profiles. No general fallback.
+    if contract.get("section"):
+        return contract["section"]
+    from . import prove
+    if prove.contract_sha256(contract) == FV1_TH_A:
+        return "stories-that-stay"
+    raise ValueError("no verified section")
+
+
+def fv1_contribution(reader, film_sha, publication, now=None):
+    """Augment the existing prove.verdict gate. A receipt never changes a FAIL or authorizes publishing."""
+    from . import prove, publication_contract
+    from datetime import datetime
+    holds, evidence, checked = [], [], {}
+    targets = publication.get("targets")
+    try:
+        if not targets:
+            raise ValueError("missing destination")
+        entry = [v for v in prove.versions(reader.root) if v["film_sha256"] == film_sha][-1]
+        contract = prove.governing(reader.root)
+        if entry["contract_sha256"] != prove.contract_sha256(contract):
+            raise ValueError("stale version")
+        section = fv1_section(contract)
+        instant = now if isinstance(now, datetime) or now is None else publication_contract._time(now)
+        if now is not None and instant is None:
+            raise ValueError("invalid UTC time")
+        for target in targets:
+            if abs(publication["artifacts"]["video"]["duration_s"] - entry["duration_s"]) > .05:
+                raise ValueError("wrong master duration")
+            subject = fv1_subject(film_sha, entry["contract_sha256"], section, target,
+                                  publication["artifacts"], entry["version"])
+            rel = fv1_path(subject)
+            record, why = reader.json(rel, "eav.fv1/1")
+            if why:
+                holds.append(why)
+                continue
+            evidence.append(rel)
+            result = fv1_assess(record, subject, contract, entry["by"], entry["duration_s"],
+                                producer=reader.producer, now=instant)
+            if result["status"] != FV1_READY:
+                holds.extend(result["hold"] + result["revise"])
+                continue
+            checked[fv1_destination(target)] = {
+                "path": rel, "sha256": reader.seen[rel], "film_sha256": film_sha, "score": result["score"]}
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, prove.Refused):
+        holds.append("missing or invalid frozen section, export, destination or review")
+    publication["fv1"] = checked if not holds else {}
+    return {"status": "HOLD" if holds else "PASS", "open": ["FV-1 " + str(h) for h in holds],
+            "evidence": evidence}
+
+
+def fv1_review_form(subject, contract, blind):
+    """Post-view worksheet only. Do not synthesize missing reviewer observations."""
+    from . import sections
+    if (blind.get("schema") != FV1 or blind.get("sha256") != subject["film_sha256"]
+            or blind.get("scope") != "full_export" or not blind.get("recorded_at")):
+        raise ValueError("need the unaided response for the exact full export first")
+    profile = sections.profile(subject["section"])
+    attrs = {name: dict(required_medium=kind, start_s=None, end_s=None, by=None, reference_sha256=None,
+                        source=None, verdict="INSUFFICIENT EVIDENCE", evidence=None, improvement=None,
+                        independently_confirmed=None, failure_detected=None, no_control_reason=None)
+             for name, kind in fv1_criteria(subject["section"], contract).items()}
+    return dict(schema="eav.fv1/1", subject=subject, blind=blind, audience=blind["audience"],
+                language=blind["language"], format=blind["format"], private_scope_verified=None,
+                makers=[], unprimed=None, no_script=None, critique_at=None, critic=None,
+                criticism=dict.fromkeys(FV1_DIAGNOSIS), devices_actual=None, qualified_listening=None,
+                full_av=None, uninspected=None, native_listener=None, defect_sweep=None, defects=[],
+                first_issue_disposition=None,
+                gates=dict.fromkeys([*sections.COMMON_IDS, *(g["id"] for g in profile["hard_gates"])]),
+                panel=[dict(by=None, independent=None, qualified=None, full_av=None, sha256=None,
+                            scores=dict.fromkeys(dict(sections.RUBRIC_DIMENSIONS)))],
+                comparison=dict(attributes=attrs, baseline_sha256=None, approval_evidence=None,
+                                best_approved=None, unlabeled=None, normal_speed_sound=None, both_joins=None,
+                                ordinary=None, hero=None, framing=None, duration_scale=None, level_device=None,
+                                no_regression=None))
+
+
+def fv1_next_fix(record, previous, remaining_rounds):
+    """Select only the next change for the existing critique loop. No dispatch, spend or grant of authority."""
+    if type(remaining_rounds) is not int or remaining_rounds <= 0:
+        return {"action": "HOLD", "reason": "round_limit"}
+    order = ("critical", "high", "medium", "low")
+    blocked = []
+    for issue in sorted((i for i in record["defects"] if i["status"] == "open"),
+                        key=lambda i: (order.index(i["severity"]), i["start_s"])):
+        key = (issue["id"], issue["fix"], issue["retest"])
+        matches = [r for r in previous if (r["id"], r["fix"], r["retest"]) == key]
+        if any(r["outcome"] in ("active", "blocked", "regression", "failed", "awaiting_review")
+               or r["before_sha256"] == record["subject"]["film_sha256"] for r in matches):
+            blocked.append(issue["id"])
+            continue
+        return {"action": "REVISE", "id": issue["id"], "start_s": issue["start_s"], "end_s": issue["end_s"],
+                "fix": issue["fix"], "retest": issue["retest"], "before_sha256": record["subject"]["film_sha256"],
+                "blocked": blocked}
+    return {"action": "HOLD" if blocked else "RECHECK", "blocked": blocked}

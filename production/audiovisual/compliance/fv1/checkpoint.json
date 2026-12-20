@@ -1,0 +1,71 @@
+{
+  "revision": "FV-1",
+  "source": "2df655edbe12efdde6eacb091469dad5d2e5ef2c",
+  "owner": "Codex WS-F submission for Claude integration",
+  "at": "2026-12-20T10:55:44.667Z",
+  "titles": {
+    "Earth": {
+      "sha256": "c90c607e5c85098384fe034dfb6db8cd9fe9def1a2d3664ea3c2840e4fac9fcc",
+      "revision": "E+ 06–08",
+      "scope": "excerpt",
+      "contract": "d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3",
+      "section": "earth-flagship",
+      "review_key": "eb4627e2f4306afb7a758734ed24db128aad07e701007e58b65794deda685c10",
+      "frames": 718,
+      "max_callback_interval_ms": 200,
+      "issues": [
+        {
+          "id": "07-AIR",
+          "frames": [
+            334,
+            340
+          ]
+        },
+        {
+          "id": "07-TIME",
+          "frames": [
+            388,
+            483
+          ]
+        }
+      ],
+      "status": "HELD",
+      "score": null
+    },
+    "Thakurda": {
+      "sha256": "06196c6cbcddf113998596605b6353e5e953841dfb08493393589778a0c9fab3",
+      "revision": "j 08:07 v5",
+      "scope": "excerpt",
+      "contract": "b484b28f62fa7c9d665aaffde1dc61de5571cfb8308b723e07877569310b49d3",
+      "section": "stories-that-stay",
+      "review_key": "a4276897528583c74c7fa43602b83c3d4f46935d05bff072eca6b65583a34e40",
+      "frames": 240,
+      "max_callback_interval_ms": 100,
+      "issues": [
+        {
+          "id": "J-PACKET",
+          "frames": [
+            116,
+            135
+          ]
+        },
+        {
+          "id": "J-REACTION",
+          "frames": [
+            166,
+            239
+          ]
+        }
+      ],
+      "status": "HELD",
+      "score": null
+    }
+  },
+  "protocol": "d1034e9ef60cd6c0ee250cee534b9dbbba364c1f9ca21933382d3e7e37cdf7a9",
+  "board": "683f60237ed27b8ea5b3d66915f120a606ab8587b6a05df2f47cab5d87c6fd68",
+  "target": 95,
+  "cash": 0,
+  "playback_receipt_sha256": "86160ccf9bc34db6b9603ebe1b07bb99772d97d234f4745894d96f3ffea88953",
+  "coverage": "Offline Chrome, muted, all callbacks ordered at 1x after correcting decoder startup. Independent viewing, listening, benchmark verdicts and all publication decisions remain open.",
+  "next": "Capture a fresh, consented, sound-on response on each pinned excerpt before disclosing criticism. Never promote excerpt coverage to a full export."
+}
