@@ -126,6 +126,15 @@ textarea{resize:vertical}
 video{height:min(@@VHEIGHT@@,calc(100svh - 6rem - clamp(101px,12.32vw,168px)));object-fit:contain}
 #stage:has(.big) video{height:min(@@VHEIGHT@@,calc(100svh - 6rem - clamp(152px,18.9vw,265px)))}
 #stage:has(output[hidden]) video{height:min(@@VHEIGHT@@,calc(100svh - 6rem))}
+/* Keep the picture and large captions in separate, stable regions on short landscape screens. */
+@media (min-width:600px) and (max-height:480px) and (min-aspect-ratio:16/9){
+  #stage:has(output:not([hidden])){
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,38vw,420px);
+    grid-template-rows:1fr auto;align-items:center;height:100svh
+  }
+  #stage:has(output:not([hidden])) video{grid-area:1/1/3/2;min-width:0;height:100svh}
+  #stage output{min-height:0;min-width:0;overflow-wrap:anywhere}
+}
 nav{justify-content:center}
 #summary{white-space:pre-line}
 </style>
