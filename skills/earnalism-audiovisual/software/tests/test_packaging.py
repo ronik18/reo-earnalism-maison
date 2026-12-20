@@ -213,7 +213,7 @@ def fv1_fixture(section="earth-flagship", contract=None, subject=None):
                                frame_callbacks=144, frames_dropped=0, issues=[], duration_s=6, played_s=[[0, 6]], frames_expected=144, frames_total=144),
                  response=dict.fromkeys(("limitations", "retelling", "opening_promise", "payoff", "strongest_beat", "first_issue",
                                          "consequence", "first_issue_timecode"), "synthetic observation"))
-    first["response"]["first_issue_timecode"] = "none"
+    first["response"].update(first_issue_timecode="none", first_issue="none", consequence="none")
     critic = "independent-fixture"
     panel = [dict(by=critic, independent=True, qualified=True, full_av=True, sha256=subject["film_sha256"],
                   scores={k: 9.5 for k, _ in sections.RUBRIC_DIMENSIONS})]
@@ -344,7 +344,7 @@ def test_fv1_targeted_repair_does_not_auto_close_or_repeat():
     rec, contract = fv1_fixture()
     item = dict(id="d1", start_s=1, end_s=2, severity="high", consequence="hard to read", evidence="sample",
                 fix="reflow", retest="read on phone", status="open")
-    rec["defects"] = [dict(item, severity="medium", id="d2"), item]
+    rec["defects"] = [dict(item, severity="medium", id="d2", start_s=2, end_s=3), item]
     assert fv1_run(rec, contract)["status"] == "REVISE"
     work = packaging.fv1_next_fix(rec, [], 1)
     assert work["id"] == "d1" and work["action"] == "REVISE"
@@ -357,3 +357,67 @@ def test_fv1_targeted_repair_does_not_auto_close_or_repeat():
     assert fv1_run(rec, contract)["status"] == packaging.FV1_READY
     item.update(end_s=100)
     assert fv1_run(rec, contract)["status"] == "HELD"
+
+
+def test_fv1_first_friction_requires_a_matching_timecoded_disposition():
+    rec, c = fv1_fixture()
+    answer = rec["blind"]["response"]
+    answer.update(first_issue="The label disappeared", consequence="Lost the meaning of the speed")
+    assert fv1_run(rec, c)["status"] == "HELD"
+    answer["first_issue_timecode"] = "00:01"
+    rec["first_issue_disposition"] = "checked"
+    assert fv1_run(rec, c)["status"] == "HELD"
+    rec["first_issue_disposition"] = dict(start_s=1.5, end_s=2.4, reason="deliberate fade", evidence="frames 36–57")
+    assert fv1_run(rec, c)["status"] == packaging.FV1_READY
+    for stamp in ("00:02:00", "00:60", "00:06", "-1:01", "01:00", "00:00", "only once"):
+        answer["first_issue_timecode"] = stamp
+        assert fv1_run(rec, c)["status"] == "HELD"
+    answer["first_issue_timecode"] = "unknown"
+    assert fv1_run(rec, c)["status"] == packaging.FV1_READY
+    del rec["first_issue_disposition"]["evidence"]
+    assert fv1_run(rec, c)["status"] == "HELD"
+    assert answer["first_issue_timecode"] == "unknown"
+
+
+def test_fv1_disposition_cannot_hide_behind_unrelated_or_duplicate_finding():
+    rec, c = fv1_fixture()
+    rec["blind"]["response"].update(first_issue="Type too small", first_issue_timecode="00:02",
+                                    consequence="Missed the point")
+    defect = dict(id="d1", start_s=1, end_s=2, severity="high", consequence="hard to read", evidence="sample",
+                  fix="reflow", retest="read on phone", status="corrected", verified=True, before_sha256="b"*64,
+                  result="read", verified_by=rec["critic"], after_sha256=rec["subject"]["film_sha256"])
+    rec["defects"] = [defect]
+    assert fv1_run(rec, c)["status"] == "HELD"
+    rec["first_issue_disposition"] = {"defect_id": "d1"}
+    assert fv1_run(rec, c)["status"] == "HELD"
+    defect["end_s"] = 2.5
+    assert fv1_run(rec, c)["status"] == packaging.FV1_READY
+    rec["defects"].append(dict(defect, id=" D1 "))
+    assert fv1_run(rec, c)["status"] == "HELD"
+
+
+@pytest.mark.parametrize("outcome", ["active", "awaiting_review", "failed", "regression"])
+def test_fv1_retest_wording_and_aliases_do_not_enable_duplicate_jobs(outcome):
+    rec, _ = fv1_fixture()
+    defect = dict(id="d1", start_s=1, end_s=2, severity="high", fix="move label", retest="read", status="open")
+    rec["defects"] = [defect]
+    prior = dict(packaging.fv1_next_fix(rec, [], 1), outcome=outcome)
+    defect.update(fix=" Move  Label ", retest="read on phone")
+    assert packaging.fv1_next_fix(rec, [prior], 1)["action"] == "HOLD"
+    defect.update(id="another", start_s=1.5, end_s=3)
+    assert packaging.fv1_next_fix(rec, [prior], 1)["action"] == "HOLD"
+    defect["fix"] = "adjust contrast"
+    expected = "HOLD" if outcome in ("active", "awaiting_review") else "REVISE"
+    assert packaging.fv1_next_fix(rec, [prior], 1)["action"] == expected
+    defect["start_s"] = 2
+    assert packaging.fv1_next_fix(rec, [prior], 1)["action"] == "REVISE"
+    del prior["end_s"]
+    assert packaging.fv1_next_fix(rec, [prior], 1)["action"] == expected
+
+
+def test_fv1_streamed_history_protects_every_open_interval():
+    rec, _ = fv1_fixture()
+    item = dict(id="a", start_s=1, end_s=2, severity="high", fix="time", retest="read", status="open")
+    rec["defects"] = [item, dict(item, id="b", start_s=3, end_s=4)]
+    history = [dict(r, outcome="active", id="other") for r in reversed(rec["defects"])]
+    assert packaging.fv1_next_fix(rec, iter(history), 1) == {"action": "HOLD", "blocked": ["a", "b"]}

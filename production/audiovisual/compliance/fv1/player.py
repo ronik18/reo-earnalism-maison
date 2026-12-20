@@ -152,7 +152,7 @@ nav{justify-content:center}
 </section>
 <form id="notes" autocomplete="off" spellcheck="false" hidden>
 <h2>What stayed with you?</h2>
-<p>Use your own words, from memory. If nothing comes to mind, say so. Give any times relative to the start of this @@SCOPE@@.</p>
+<p>Use your own words, from memory. If nothing comes to mind, say so. Give any times relative to the start of this @@SCOPE@@. If you noticed no issue, enter “none” for the issue, time and effect. If you recall an issue but cannot place it, enter “unknown” for the time.</p>
 <label>Retell what you saw in one sentence.<textarea name="retelling" required></textarea></label>
 <label>What did the opening lead you to expect?<textarea name="opening_promise" required></textarea></label>
 <label>When did that pay off, if at all?<textarea name="payoff" required></textarea></label>

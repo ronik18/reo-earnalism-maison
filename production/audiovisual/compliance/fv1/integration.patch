@@ -53,12 +53,12 @@
      return state
 +
 +
-+def install_fv1(root, state):
++def install_fv1(root, state, *, index=0):
 +    # Changed delivery payloads require a distinct, purely synthetic test response.
 +    from eav import packaging, prove
 +    from tests.test_packaging import fv1_fixture
 +    contract = prove.governing(root)
-+    dest = state["metadata"]["destinations"][0]
++    dest = state["metadata"]["destinations"][index]
 +    target = {"platform": dest["platform"], "channel_id": dest["account_id"], "metadata_sha256": pc._hash(dest["payload"])}
 +    subject = packaging.fv1_subject(state["film"], prove.contract_sha256(contract), contract["section"],
 +                                    target, state["pub"]["package"], "v1")
@@ -69,7 +69,22 @@
 
 
  class PublicationContractTests(unittest.TestCase):
-@@ -1030,6 +1047,7 @@
+@@ -860,7 +877,13 @@
+         state['metadata']['destinations'].append(second)
+         state['monitor']['payload_sha256_by_target']['youtube:channel_02']=pc._hash(second['payload'])
+         source=deepcopy(state['monitor']['sources'][0]); source['account_id']='channel_02'
+-        state['monitor']['sources'].append(source); state.save(); self.canonical_decision()
++        state['monitor']['sources'].append(source); state.save()
++        missing = rg.decide(self.root, self.film, repo_root=self.root, now=NOW.isoformat())
++        self.assertEqual(missing["verdict"], "HOLD")
++        gate = next(g for g in missing["gates"] if g["id"] == "prove.verdict")
++        self.assertTrue(any("FV-1" in reason for reason in gate["open"]))
++        install_fv1(self.root, state, index=1)
++        self.canonical_decision()
+         payload=self.root/'payload.json'; payload.write_text(json.dumps(self.meta))
+         args=SimpleNamespace(title_root=str(self.root),film=str(self.film),verify=True,metadata=str(payload),
+             account_id='channel_01',platform='youtube',export_package=True,revalidate_sources=False,record_event=None)
+@@ -1030,6 +1053,7 @@
          state['monitor']['payload_sha256_by_target'] = {dest['platform'] + ':' + dest['account_id']: digest}
          self.meta = deepcopy(dest['payload'])
          state.save()
@@ -112,7 +127,7 @@
          hearing = deepcopy(self.fixture.narration["hearing"])
 --- a/docs/media-studio/CHECKPOINT.json
 +++ b/docs/media-studio/CHECKPOINT.json
-@@ -263,5 +263,76 @@
+@@ -263,5 +263,103 @@
     "shot 13 clip 'building now' (decisions log says spec written only)",
     "who is running now"
    ]
@@ -186,7 +201,34 @@
 +  "cash": 0,
 +  "playback_receipt_sha256": "86160ccf9bc34db6b9603ebe1b07bb99772d97d234f4745894d96f3ffea88953",
 +  "coverage": "Offline Chrome, muted, all callbacks ordered at 1x after correcting decoder startup. Independent viewing, listening, benchmark verdicts and all publication decisions remain open.",
-+  "next": "Capture a fresh, consented, sound-on response on each pinned excerpt before disclosing criticism. Never promote excerpt coverage to a full export."
++  "next": "Capture a fresh, consented, sound-on response on each pinned excerpt before disclosing criticism. Never promote excerpt coverage to a full export.",
++  "scheduled_evidence": {
++   "trigger": "2026-12-20T12:41:45.900Z",
++   "automation_revision": "FV-1",
++   "checked": "Same contract, protocol, reference board, excerpt hashes, findings and timing. Only the guidance after viewing changed. No new human review.",
++   "Earth": {
++    "mix_sha256": "5680a3d2440f262f4a63a205d4fb761d68e3de248c626f07a7d9bab3a1c45495",
++    "selected_voice_passages": 12,
++    "speech_windows": 999,
++    "strong_matches": 992,
++    "lag_samples_at_48k": 717,
++    "weak_windows_in_context": 7,
++    "listening_excerpt_sha256": "639f71f7d13f78ef719a6524fa887d0cf9a2b11f469cdf15793beac8c28d9465",
++    "cues": 14,
++    "status": "HELD"
++   },
++   "Thakurda": {
++    "scene": "05",
++    "diagnostic": "U3 and U6 with both narration joins. Timing guide only for the changed passage. Original j unchanged.",
++    "u3_sha256": "23d150f0db0e640bbfa385a8acd517c7270d0a4a9bdd78b501a95f9d71641d95",
++    "u6_sha256": "074b91e15d64c9c8a92e880ef6dc6c40d1c0891cde06e342ce85fa0b1814d9bb",
++    "guide_sha256": "af73e56784601acef2be66d28bb51718e0c47f1e4c05c66cd0d7adc8e684566d",
++    "status": "HELD"
++   },
++   "independent_listening": false,
++   "approval": false,
++   "cash": 0
++  }
   }
  }
 --- a/skills/earnalism-audiovisual/software/eav/social.py

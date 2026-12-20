@@ -67,5 +67,32 @@
   "cash": 0,
   "playback_receipt_sha256": "86160ccf9bc34db6b9603ebe1b07bb99772d97d234f4745894d96f3ffea88953",
   "coverage": "Offline Chrome, muted, all callbacks ordered at 1x after correcting decoder startup. Independent viewing, listening, benchmark verdicts and all publication decisions remain open.",
-  "next": "Capture a fresh, consented, sound-on response on each pinned excerpt before disclosing criticism. Never promote excerpt coverage to a full export."
+  "next": "Capture a fresh, consented, sound-on response on each pinned excerpt before disclosing criticism. Never promote excerpt coverage to a full export.",
+  "scheduled_evidence": {
+    "trigger": "2026-12-20T12:41:45.900Z",
+    "automation_revision": "FV-1",
+    "checked": "Same contract, protocol, reference board, excerpt hashes, findings and timing. Only the guidance after viewing changed. No new human review.",
+    "Earth": {
+      "mix_sha256": "5680a3d2440f262f4a63a205d4fb761d68e3de248c626f07a7d9bab3a1c45495",
+      "selected_voice_passages": 12,
+      "speech_windows": 999,
+      "strong_matches": 992,
+      "lag_samples_at_48k": 717,
+      "weak_windows_in_context": 7,
+      "listening_excerpt_sha256": "639f71f7d13f78ef719a6524fa887d0cf9a2b11f469cdf15793beac8c28d9465",
+      "cues": 14,
+      "status": "HELD"
+    },
+    "Thakurda": {
+      "scene": "05",
+      "diagnostic": "U3 and U6 with both narration joins. Timing guide only for the changed passage. Original j unchanged.",
+      "u3_sha256": "23d150f0db0e640bbfa385a8acd517c7270d0a4a9bdd78b501a95f9d71641d95",
+      "u6_sha256": "074b91e15d64c9c8a92e880ef6dc6c40d1c0891cde06e342ce85fa0b1814d9bb",
+      "guide_sha256": "af73e56784601acef2be66d28bb51718e0c47f1e4c05c66cd0d7adc8e684566d",
+      "status": "HELD"
+    },
+    "independent_listening": false,
+    "approval": false,
+    "cash": 0
+  }
 }

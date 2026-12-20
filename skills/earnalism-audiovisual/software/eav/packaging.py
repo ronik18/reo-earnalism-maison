@@ -505,9 +505,31 @@ def fv1_assess(record, subject, contract, maker, duration, *, producer, now=None
         check(all(record["gates"].get(key) is True for key in
                   (*sections.COMMON_IDS, *(g["id"] for g in profile["hard_gates"]))), "unverified common or section gate")
         check(type(record["defects"]) is list and _fv_text(record["defect_sweep"]), "timestamped defect sweep")
-        if response.get("first_issue_timecode", "").strip().casefold() not in ("none", "no issue"):
-            check(bool(record["defects"]) or _fv_text(record.get("first_issue_disposition")),
-                  "reconcile the first issue against source and viewing evidence")
+        ids = [_fv_person(item["id"]) for item in record["defects"]]
+        check(len(ids) == len(set(ids)) and all(ids), "missing or duplicate defect ID")
+        stamp = response["first_issue_timecode"].strip().casefold()
+        no_issue = ("none", "no issue")
+        if stamp in no_issue:
+            check(response["first_issue"].strip().casefold() in no_issue
+                  and response["consequence"].strip().casefold() in no_issue,
+                  "inconsistent no-issue response")
+        else:
+            # Preserve the viewer's original words. A critic locates an unknown time after playback.
+            match = re.fullmatch(r"([0-9]+):([0-5][0-9])", stamp)
+            if not match and stamp != "unknown":
+                raise ValueError("invalid first issue time")
+            second = int(match[1]) * 60 + int(match[2]) if match else None
+            disposition = record.get("first_issue_disposition") or {}
+            linked = disposition.get("defect_id")
+            if linked is not None:
+                interval, = [item for item in record["defects"] if _fv_person(linked) == _fv_person(item["id"])]
+            else:
+                interval = disposition
+                check(_fv_text(interval.get("reason")) and _fv_text(interval.get("evidence")),
+                      "explain an observation without a defect using source or viewing evidence")
+            check(_fv_text(response["first_issue"]) and _fv_text(response["consequence"]) and timed(interval)
+                  and (second is None or interval["start_s"] < second + 1 and interval["end_s"] > second),
+                  "first issue missing a matching timecoded disposition")
         for item in record["defects"]:
             check(timed(item) and item["severity"] in ("critical", "high", "medium", "low")
                   and all(_fv_text(item.get(k)) for k in ("id", "consequence", "evidence", "fix", "retest")),
@@ -658,14 +680,25 @@ def fv1_next_fix(record, previous, remaining_rounds):
     """Select only the next change for the existing critique loop. No dispatch, spend or grant of authority."""
     if type(remaining_rounds) is not int or remaining_rounds <= 0:
         return {"action": "HOLD", "reason": "round_limit"}
+    previous = tuple(previous)  # A streamed history must be checked for every candidate.
     order = ("critical", "high", "medium", "low")
     blocked = []
     for issue in sorted((i for i in record["defects"] if i["status"] == "open"),
                         key=lambda i: (order.index(i["severity"]), i["start_s"])):
-        key = (issue["id"], issue["fix"], issue["retest"])
-        matches = [r for r in previous if (r["id"], r["fix"], r["retest"]) == key]
-        if any(r["outcome"] in ("active", "blocked", "regression", "failed", "awaiting_review")
-               or r["before_sha256"] == record["subject"]["film_sha256"] for r in matches):
+        def conflicts(row):
+            same_id = _fv_person(issue["id"]) == _fv_person(row["id"])
+            same_fix = " ".join(_fv_person(issue["fix"]).split()) == " ".join(_fv_person(row["fix"]).split())
+            a, b = row.get("start_s"), row.get("end_s")
+            known = _fv_num(a) and _fv_num(b) and 0 <= a < b
+            overlaps = not known or (a < issue["end_s"] and b > issue["start_s"])
+            if row["outcome"] in ("active", "awaiting_review"):
+                return same_id or overlaps
+            if not same_fix or not (same_id or overlaps):
+                return False
+            return (row["outcome"] in ("blocked", "regression", "failed")
+                    or row["before_sha256"] == record["subject"]["film_sha256"])
+
+        if any(conflicts(row) for row in previous):
             blocked.append(issue["id"])
             continue
         return {"action": "REVISE", "id": issue["id"], "start_s": issue["start_s"], "end_s": issue["end_s"],

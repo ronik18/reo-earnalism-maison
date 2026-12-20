@@ -42,6 +42,13 @@ captions. Choose a new private HTML path outside Git. Only set `--full-export` f
 sound physically before viewing. Rehearse with unrelated material. Leave inaccessible formats or modalities open.
 Never commit responses, private media, signed URLs or private benchmark pixels.
 
+Keep the response verbatim. When the viewer reports no issue, all three issue fields say `none` or `no issue`.
+For an issue at `mm:ss`, set `first_issue_disposition` to an object with the matching `defect_id`. If investigation
+finds no defect, record `start_s`, `end_s`, `reason` and `evidence` there instead. The range must overlap the
+reported second. For `unknown`, locate the range during criticism without rewriting the viewer's answer.
+Keep defect IDs unique. Within each cut and format, defer overlapping repairs still running or under review.
+Changing a test or renaming an issue does not qualify as a new repair method.
+
 ### Criticism and comparison
 
 After the response, read the frozen title contract, source and rights evidence, owner amendments, the private
