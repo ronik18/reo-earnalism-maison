@@ -3,6 +3,22 @@
   "source": "2df655edbe12efdde6eacb091469dad5d2e5ef2c",
   "owner": "Codex WS-F submission for Claude integration",
   "at": "2026-12-20T10:55:44.667Z",
+  "closed_loop": {
+    "observed_utc": "2026-12-21T13:52:36Z",
+    "schema": "eav.fv1-register/1",
+    "rows": 475,
+    "sources": 58,
+    "repeat_links": 70,
+    "external_reviews": 4,
+    "external_observations": 18,
+    "pending_exchange": 0,
+    "film_release": false,
+    "whole_film_acceptance": false,
+    "scope": "Existing six-profile gate. Project one title at a time from the private register. Earlier entries below are retained history.",
+    "Earth": "REVISE. Caption boundary trial preferred from samples. Needs perceptual, device and audio retest before conform.",
+    "Thakurda": "REVISE. Reject opening matte trial. Preserve original and obtain identity-consistent performance with uncaptioned sources.",
+    "integration": "Pending independent integration, release path and mirror review. No change to worker schedule."
+  },
   "titles": {
     "Earth": {
       "sha256": "c90c607e5c85098384fe034dfb6db8cd9fe9def1a2d3664ea3c2840e4fac9fcc",

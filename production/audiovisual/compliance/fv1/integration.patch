@@ -8,13 +8,13 @@
 +**Mandatory FV-1 on every cut and format across all six sections** (20 Dec 2026).
 +Give the fresh viewer only the private export, scope, language, format and audience. Record an unaided
 +full sound-on response before any brief, scoring or comparison. Then run [FV-1](references/release-compliance.md#fv-1)
-+through timed criticism, bounded correction and independent comparison. Aim for 95+. All stricter gates stand.
++through the permanent finding register, correction, regression and independent retest. Aim for 95+. All stricter gates stand.
 
  One instruction ("Make the audiovisual of বিচারক") becomes one reviewable package: a full-length **cinematic audiobook film** (beat-locked shots, a camera that always moves, real animation where the text names an action, Earnalism Voice (Eleven v4, or the owner-approved narration, Parler or ElevenLabs, through `scene-voice`), a cue and ambience for every scene, captions) and **one or two Squint-grade story reels** (1080×1920, 60 s or 120 s). Claude plans, assembles and checks; each GPU job runs in the existing Colab Pro account (the owner runs it), or on Modal through the one Modal route, `modal-request` and the `modal-jobs` workflow (narration, stills, music, film_clips, retouch and edit; US$100000 a month shared by all titles (`modal_month_cap_usd` in rates.json, US$100000.00) and US$100000 per title (`modal_title_cap_usd` and every `modal_title_cap_usd_overrides` entry): the code ceiling, set by root on the owner's 9 Dec 2026 "Consider no cap on modal.", which is no cap in practice; [Modal route](references/modal-route.md); reel clips run only in Colab). No other spend.
 
 --- a/skills/earnalism-audiovisual/software/eav/releasegate.py
 +++ b/skills/earnalism-audiovisual/software/eav/releasegate.py
-@@ -1453,6 +1453,17 @@
+@@ -1453,6 +1453,18 @@
      from . import publication_contract
      extra = publication_contract.evaluate(reader, film_sha, active,
                                            now=now if now is not None else datetime.now(timezone.utc))
@@ -27,7 +27,8 @@
 +        base["open"].extend(fv1["open"])
 +        base["evidence"].extend(fv1["evidence"])
 +        for path in fv1["evidence"]:
-+            reader.relied[(path, "FV-1")] = {"path": path, "item": "FV-1", "schema": "eav.fv1/1",
++            schema = packaging.FV1_REGISTER_SCHEMA if path == packaging.FV1_REGISTER else "eav.fv1/1"
++            reader.relied[(path, "FV-1")] = {"path": path, "item": "FV-1", "schema": schema,
 +                                               "sha256": reader.seen[path]}
      for g in gates:
          addition = extra["gates"][g["id"]]
@@ -44,7 +45,7 @@
                                    "mandatory": True, "threshold": "zero", "procedure": "inspect fixture"}],
 --- a/skills/earnalism-audiovisual/software/tests/test_publication_contract.py
 +++ b/skills/earnalism-audiovisual/software/tests/test_publication_contract.py
-@@ -673,7 +673,24 @@
+@@ -673,7 +673,25 @@
      title.film = film
      bind_reviews(state)
      state.save()
@@ -56,7 +57,7 @@
 +def install_fv1(root, state, *, index=0):
 +    # Changed delivery payloads require a distinct, purely synthetic test response.
 +    from eav import packaging, prove
-+    from tests.test_packaging import fv1_fixture
++    from tests.test_packaging import fv1_fixture, install_fv1_history
 +    contract = prove.governing(root)
 +    dest = state["metadata"]["destinations"][index]
 +    target = {"platform": dest["platform"], "channel_id": dest["account_id"], "metadata_sha256": pc._hash(dest["payload"])}
@@ -65,11 +66,12 @@
 +    path = root / packaging.fv1_path(subject)
 +    path.parent.mkdir(exist_ok=True)
 +    record, _ = fv1_fixture(contract["section"], contract, subject)
++    install_fv1_history(root, record)
 +    path.write_text(json.dumps(record))
 
 
  class PublicationContractTests(unittest.TestCase):
-@@ -860,7 +877,13 @@
+@@ -860,7 +878,13 @@
          state['metadata']['destinations'].append(second)
          state['monitor']['payload_sha256_by_target']['youtube:channel_02']=pc._hash(second['payload'])
          source=deepcopy(state['monitor']['sources'][0]); source['account_id']='channel_02'
@@ -84,7 +86,7 @@
          payload=self.root/'payload.json'; payload.write_text(json.dumps(self.meta))
          args=SimpleNamespace(title_root=str(self.root),film=str(self.film),verify=True,metadata=str(payload),
              account_id='channel_01',platform='youtube',export_package=True,revalidate_sources=False,record_event=None)
-@@ -1030,6 +1053,7 @@
+@@ -1030,6 +1054,7 @@
          state['monitor']['payload_sha256_by_target'] = {dest['platform'] + ':' + dest['account_id']: digest}
          self.meta = deepcopy(dest['payload'])
          state.save()
@@ -127,7 +129,7 @@
          hearing = deepcopy(self.fixture.narration["hearing"])
 --- a/docs/media-studio/CHECKPOINT.json
 +++ b/docs/media-studio/CHECKPOINT.json
-@@ -263,5 +263,182 @@
+@@ -263,5 +263,198 @@
     "shot 13 clip 'building now' (decisions log says spec written only)",
     "who is running now"
    ]
@@ -137,6 +139,22 @@
 +  "source": "2df655edbe12efdde6eacb091469dad5d2e5ef2c",
 +  "owner": "Codex WS-F submission for Claude integration",
 +  "at": "2026-12-20T10:55:44.667Z",
++  "closed_loop": {
++    "observed_utc": "2026-12-21T13:52:36Z",
++    "schema": "eav.fv1-register/1",
++    "rows": 475,
++    "sources": 58,
++    "repeat_links": 70,
++    "external_reviews": 4,
++    "external_observations": 18,
++    "pending_exchange": 0,
++    "film_release": false,
++    "whole_film_acceptance": false,
++    "scope": "Existing six-profile gate. Project one title at a time from the private register. Earlier entries below are retained history.",
++    "Earth": "REVISE. Caption boundary trial preferred from samples. Needs perceptual, device and audio retest before conform.",
++    "Thakurda": "REVISE. Reject opening matte trial. Preserve original and obtain identity-consistent performance with uncaptioned sources.",
++    "integration": "Pending independent integration, release path and mirror review. No change to worker schedule."
++  },
 +  "titles": {
 +   "Earth": {
 +    "sha256": "c90c607e5c85098384fe034dfb6db8cd9fe9def1a2d3664ea3c2840e4fac9fcc",
@@ -312,15 +330,17 @@
  }
 --- a/skills/earnalism-audiovisual/software/eav/social.py
 +++ b/skills/earnalism-audiovisual/software/eav/social.py
-@@ -261,5 +261,12 @@
+@@ -261,5 +261,14 @@
          raise releasegate.Refused("manual export refused: " + "; ".join(got.get("reasons") or ["current publication review is required"]))
      if platform == "youtube" and metadata.get("selfDeclaredMadeForKids") is True:
          raise releasegate.Refused("manual export HOLD: child-directed selection requires an owner audience-policy disposition")
 +    publication = got.get("publication") or {}
-+    from .packaging import fv1_destination
++    from .packaging import FV1_REGISTER, fv1_destination
 +    key = fv1_destination(dict(platform=platform, channel_id=account_id, metadata_sha256=publication.get("metadata_sha256")))
 +    fv1 = publication.get("fv1", {}).get(key, {})
 +    if (not fv1.get("sha256") or fv1.get("film_sha256") != got.get("film_sha256")
++            or not fv1.get("register_sha256")
++            or publication.get("evidence_sha256", {}).get(FV1_REGISTER) != fv1["register_sha256"]
 +            or publication.get("evidence_sha256", {}).get(fv1.get("path")) != fv1["sha256"]):
 +        raise releasegate.Refused("manual export HOLD: FV-1 evidence missing or stale for the reviewed destination")
      return {"schema": "eav.manual-export/1", "status": "READY_FOR_OWNER_RELEASE", "platform": platform,
@@ -331,8 +351,8 @@
              metadata = {"title": "Reviewed exact text", "selfDeclaredMadeForKids": False}
              result = {"ok": True, "film_sha256": "a" * 64,
                        "publication": {"artifacts": {"title": {"path": "title.txt", "sha256": "b" * 64}}}}
-+            result["publication"].update(metadata_sha256="c" * 64, evidence_sha256={"prove/fv1/test.json": "d" * 64},
-+                fv1={json.dumps(["youtube", "actual-account", "c"*64], separators=(",", ":")): {"film_sha256": "a" * 64, "path": "prove/fv1/test.json", "sha256": "d" * 64}})
++            result["publication"].update(metadata_sha256="c" * 64, evidence_sha256={"prove/fv1/test.json": "d" * 64, "prove/fv1/register.json": "e"*64},
++                fv1={json.dumps(["youtube", "actual-account", "c"*64], separators=(",", ":")): {"film_sha256": "a" * 64, "path": "prove/fv1/test.json", "sha256": "d" * 64, "register_sha256": "e"*64}})
              with mock.patch.object(releasegate, "verify_publication", return_value=result, create=True) as verify:
                  got = social.manual_export(root, film, decision_path=decision, metadata=metadata, account_id="actual-account")
              verify.assert_called_once_with(decision.resolve(), film.resolve(), metadata, channel_id="actual-account", platform="youtube")
@@ -342,8 +362,8 @@
              metadata = {"title": "Reviewed exact text", "selfDeclaredMadeForKids": False}
              result = {"ok": True, "film_sha256": "a" * 64,
                        "publication": {"artifacts": {"title": {"path": "title.txt", "sha256": "b" * 64}}}}
-+            result["publication"].update(metadata_sha256="c" * 64, evidence_sha256={"prove/fv1/test.json": "d" * 64},
-+                fv1={json.dumps(["youtube", "actual-account", "c"*64], separators=(",", ":")): {"film_sha256": "a" * 64, "path": "prove/fv1/test.json", "sha256": "d" * 64}})
++            result["publication"].update(metadata_sha256="c" * 64, evidence_sha256={"prove/fv1/test.json": "d" * 64, "prove/fv1/register.json": "e"*64},
++                fv1={json.dumps(["youtube", "actual-account", "c"*64], separators=(",", ":")): {"film_sha256": "a" * 64, "path": "prove/fv1/test.json", "sha256": "d" * 64, "register_sha256": "e"*64}})
              with mock.patch.object(releasegate, "verify_publication", return_value=result, create=True) as verify:
                  got = packaging.manual_export(root, film, decision_path=decision, metadata=metadata, account_id="actual-account")
              verify.assert_called_once_with(decision.resolve(), film.resolve(), metadata, channel_id="actual-account", platform="youtube")

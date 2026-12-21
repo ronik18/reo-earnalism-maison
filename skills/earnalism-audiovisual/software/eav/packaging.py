@@ -608,6 +608,309 @@ def fv1_section(contract):
     raise ValueError("no verified section")
 
 
+# One private, title-wide history. Each destination's final viewer signs the exact
+# snapshot. Keep this separate from the blind worksheet until after first viewing.
+FV1_REGISTER = "prove/fv1/register.json"
+FV1_REGISTER_SCHEMA = "eav.fv1-register/1"
+FV1_FLOW = ("OPEN", "IN_PROGRESS", "FIX_IMPLEMENTED", "REGRESSION_PASSED", "RESUBMITTED",
+            "INDEPENDENTLY_VERIFIED", "CLOSED")
+FV1_STATES = frozenset((*FV1_FLOW, "REOPENED", "BLOCKED"))
+
+
+def _require_fv(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def fv1_inventory(register):
+    """Check the exact set, including earlier editions, before ranking or signing."""
+    _require_fv(register.get("schema") == FV1_REGISTER_SCHEMA, "register schema")
+    _require_fv(isinstance(register["reviews"], list) and register["reviews"]
+                and isinstance(register["findings"], list), "missing inventory")
+    reviews, indexed, ids = {}, {}, set()
+    for row in register["reviews"]:
+        pin = row["review_sha256"]
+        _require_fv(_fv_digest(pin) and pin not in reviews and _fv_text(row["film"])
+                    and _fv_text(row["revision"]) and isinstance(row["finding_ids"], list), "review index")
+        reviews[pin] = row
+        for key in row["finding_ids"]:
+            k = _fv_person(key)
+            _require_fv(k and k not in indexed, "duplicate finding")
+            indexed[k] = pin
+    for item in register["findings"]:
+        key = _fv_person(item["id"])
+        pin = item["review_sha256"]
+        _require_fv(key and key not in ids and indexed.get(key) == pin
+                    and item["id"] in reviews[pin]["finding_ids"]
+                    and all(item[x] == reviews[pin][x] for x in ("revision", "film")),
+                    "unreconciled or misattributed finding")
+        _require_fv(item["status"] in FV1_STATES and item["priority"] in ("P0", "P1", "P2")
+                    and isinstance(item["events"], list) and isinstance(item["evidence"], dict),
+                    "missing lifecycle or priority")
+        ids.add(key)
+    _require_fv(ids == set(indexed), "missing indexed finding")
+    return reviews
+
+
+def fv1_transition(status, state):
+    if status not in FV1_STATES or state not in FV1_STATES:
+        return False
+    if state == "BLOCKED":
+        return status not in ("BLOCKED", "CLOSED")
+    if state == "REOPENED":
+        return status not in ("OPEN", "REOPENED")
+    if status in ("BLOCKED", "REOPENED"):
+        return state == "IN_PROGRESS"
+    return status != "CLOSED" and FV1_FLOW[FV1_FLOW.index(status) + 1] == state
+
+
+def fv1_replay(item, makers, *, until=None):
+    """Replay, never infer closure from a top-level flag, a receipt or a missing ID."""
+    from datetime import datetime, timezone
+    history = item["events"]
+    _require_fv(isinstance(history, list) and history, "no recorded lifecycle")
+    last = when = None
+    authors = {_fv_person(i) for i in makers}
+    authors.update(_fv_person(e["by"]) for e in history if e["state"] in ("IN_PROGRESS", "FIX_IMPLEMENTED"))
+    fixed = sent = None
+    failed_methods, outputs, requests, responses = set(), set(), set(), set()
+    baseline = None
+    for event in history:
+        state = event["state"]
+        actor = _fv_person(event["by"])
+        at = datetime.fromisoformat(event["at"].replace("Z", "+00:00"))
+        _require_fv(at.utcoffset() is not None and (when is None or when < at)
+                    and at <= (until or datetime.now(timezone.utc)), "lifecycle chronology")
+        _require_fv(actor and _fv_digest(event["proof_sha256"]) and _fv_text(event["detail"]),
+                    "missing event evidence")
+        _require_fv((last is None and state == "OPEN") or fv1_transition(last, state), "skipped lifecycle")
+        if state == "OPEN":
+            _require_fv(event["proof_sha256"] == item["review_sha256"], "wrong source review")
+        if state in ("REOPENED", "BLOCKED") and fixed:
+            failed_methods.add(fixed["method_sha256"])
+            if "retained_sha256" in event:
+                _require_fv(event["retained_sha256"] in (fixed["before_sha256"], fixed["media_sha256"]),
+                            "unbound retained baseline")
+                baseline = event["retained_sha256"]
+        if state == "IN_PROGRESS":
+            authors.add(actor)
+            fixed = sent = None
+        if state == "FIX_IMPLEMENTED":
+            authors.add(actor)
+            _require_fv(_fv_digest(event["before_sha256"]) and _fv_digest(event["media_sha256"])
+                        and event["before_sha256"] != event["media_sha256"]
+                        and _fv_digest(event["method_sha256"]) and event["method_sha256"] not in failed_methods,
+                        "unchanged repair or repeated failed method")
+            _require_fv(event["media_sha256"] not in outputs
+                        and (not baseline or event["before_sha256"] == baseline),
+                        "reused output or wrong comparison baseline")
+            outputs.add(event["media_sha256"])
+            baseline = event["media_sha256"]
+            fixed = event
+        if state in FV1_FLOW[3:]:
+            _require_fv(fixed and event["media_sha256"] == fixed["media_sha256"], "wrong corrected cut")
+        if state == "REGRESSION_PASSED":
+            _require_fv(event["passed"] is True and event["both_joins"] is True, "missing regression")
+        if state == "RESUBMITTED":
+            _require_fv(_fv_text(event["request_id"]) and event["delivery_verified"] is True
+                        and event["private_verified"] is True, "undelivered or unverified retest")
+            _require_fv(event["request_id"] not in requests, "reused request")
+            requests.add(event["request_id"])
+            sent = event
+        if state == "INDEPENDENTLY_VERIFIED":
+            _require_fv(_fv_digest(event["response_sha256"]) and event["response_sha256"] not in responses
+                        and _fv_text(event["disposition"]), "reused response or missing explicit disposition")
+            responses.add(event["response_sha256"])
+        if state in ("INDEPENDENTLY_VERIFIED", "CLOSED"):
+            _require_fv(sent and actor not in authors and event["independent"] is True
+                        and event["request_id"] == sent["request_id"]
+                        and event["verified"] is True, "unverified or maker disposition")
+            if item.get("disputed"):
+                _require_fv(_fv_text(event.get("disposition")), "missing independent dispute disposition")
+        last, when = state, at
+    _require_fv(last == item["status"], "status differs from history")
+    return last
+
+
+def fv1_closure(record, subject, register, pin, *, now=None):
+    """One stricter prerequisite of the existing publication verdict. Never publishes."""
+    reviews = fv1_inventory(register)
+    closure = record["closure"]
+    _require_fv(reviews and closure["subject"] == subject and _fv_digest(pin)
+                and closure["register_sha256"] == pin and closure["inventory_complete"] is True
+                and closure["review_sha256s"] == sorted(reviews), "unattested review inventory")
+    authors = {_fv_person(k) for k in record["makers"]}
+    authors.update(_fv_person(e["by"]) for item in register["findings"] for e in item["events"]
+                   if e["state"] in ("IN_PROGRESS", "FIX_IMPLEMENTED"))
+    _require_fv(not authors.intersection({_fv_person(record["blind"]["viewer_id"]),
+                                        *(_fv_person(r["by"]) for r in record["panel"])}), "maker on review panel")
+    critics = {_fv_person(row["by"]) for row in record["panel"]} - authors
+    _require_fv(_fv_person(closure["by"]) in critics, "independent final disposition required")
+    language = record["language"].casefold().replace("_", "-").split("-")[0]
+    bengali = subject["contract_sha256"] == FV1_TH_A or language in ("bn", "bangla", "bengali", "বাংলা")
+    for kind in ("human_av", "listening", "compliance", *(("native",) if bengali else ())):
+        row = closure[kind]
+        name = _fv_person(row["by"])
+        _require_fv(name and name not in authors and row["human"] is True and row["qualified"] is True
+                    and row["complete"] is True and row["media_sha256"] == subject["film_sha256"]
+                    and row["subject"] == subject and row["language"] == record["language"]
+                    and row["title_id"] == register["title_id"]
+                    and _fv_text(row["observation"]) and _fv_digest(row["proof_sha256"]),
+                    "missing independent " + kind)
+        if kind == "native":
+            _require_fv(name == _fv_person(record["native_listener"]), "wrong native listener")
+    _require_fv(register.get("pending") == [] and len({r["film"] for r in reviews.values()}) == 1,
+                "pending response or mixed title")
+    returned = {}
+    for row in reviews.values():
+        if row["kind"] == "external":
+            rid = row["request_id"]
+            _require_fv(_fv_text(rid) and rid not in returned, "duplicate review request")
+            returned[rid] = row
+    final = returned.get(closure["final_request_id"])
+    _require_fv(final and final["media_sha256"] == subject["film_sha256"]
+                and final["contract_sha256"] == subject["contract_sha256"]
+                and final["verdict"] == "READY_FOR_INDEPENDENT_REVIEW"
+                and _fv_digest(final["request_sha256"]), "no eligible final retest")
+    _require_fv(closure["index"] == {k: r["finding_ids"] for k, r in reviews.items()},
+                "independent finding reconciliation missing")
+    ids = {i["id"] for i in register["findings"]}
+    _require_fv(all(d["id"] in ids for d in record["defects"]), "unregistered final finding")
+    for item in register["findings"]:
+        _require_fv(all(_fv_text(item[k]) for k in ("locator", "shot", "timecode", "impact", "severity",
+                                                      "cause", "action", "owner", "next")), "incomplete finding")
+        _require_fv(all(item[k].strip().casefold() not in ("unlocated", "untriaged", "unassigned",
+                        "no timecode supplied", "not_observed") for k in ("cause", "shot", "timecode", "impact")),
+                    "untriaged finding")
+        _require_fv(fv1_replay(item, authors, until=now) == "CLOSED", "unresolved " + item["id"])
+        _require_fv(item["events"][-1]["media_sha256"] == subject["film_sha256"], "stale closure")
+        first_change = next(e for e in item["events"] if e["state"] == "FIX_IMPLEMENTED")
+        _require_fv(first_change["before_sha256"] == reviews[item["review_sha256"]]["media_sha256"],
+                    "wrong before cut")
+        sent = item["events"][-3]
+        response = returned.get(sent["request_id"])
+        _require_fv(response is final and response["media_sha256"] == subject["film_sha256"]
+                    and response["contract_sha256"] == subject["contract_sha256"]
+                    and _fv_digest(response["request_sha256"])
+                    and response["review_sha256"] == item["events"][-2]["response_sha256"],
+                    "missing or stale independent response")
+    return True
+
+
+def fv1_external(row, source):
+    """Match every Drive finding by its source position. Silence never closes an older one."""
+    rid = row["request_id"]
+    fields = [k for k in ("findings", "timecoded_findings") if k in source]
+    _require_fv(source.get("schema") == "fv1-review/1" and source["type"] == "review"
+                and source["id"] == rid and source["cut_sha256"] == row["media_sha256"]
+                and source["release_authority"] is False and source["reviewer"] == "external-chat"
+                and source["verdict"] == row["verdict"]
+                and len(fields) == 1 and isinstance(source[fields[0]], list), "wrong review envelope")
+    if "contract_sha256" in source or not source.get("report_sha256"):
+        _require_fv(_fv_digest(row["contract_sha256"]) and source["contract_sha256"] == row["contract_sha256"]
+                    and _fv_digest(row["request_sha256"]) and source["request_sha256"] == row["request_sha256"],
+                    "wrong request or contract")
+    _require_fv(row["finding_ids"] == [f"{rid}/{i+1}" for i in range(len(source[fields[0]]))],
+                "unreconciled Drive findings")
+
+
+def fv1_transport(row, review, request, ack, receipt):
+    """The caller hashes the four real records first. A receipt proves routing only."""
+    rid = row["request_id"]
+    fv1_external(row, review)
+    for kind, doc in (("ack", ack), ("receipt", receipt)):
+        _require_fv(doc["type"] == kind and doc["schema"] == "fv1-review/1" and doc["id"] == rid
+                    and doc["cut_sha256"] == row["media_sha256"]
+                    and doc["review_sha256"] == row["review_sha256"], "wrong " + kind)
+    _require_fv(ack["origin"] == "mac" and ack["run_id"] == receipt["run_id"] and receipt["ack_sha256"] == row["ack_sha256"]
+                and ack["status"] in ("RECEIVED", "HELD"), "stale ACK or receipt mismatch")
+    if request is None:
+        _require_fv(review.get("report_sha256") and not review.get("request_sha256"), "missing request")
+    else:
+        _require_fv(request["schema"] == "fv1-review/1" and request["type"] == "request"
+                    and request["id"] == rid and request["task_id"] == ack["task_id"]
+                    and request["origin"] == "mac" and request["film"] == row["film"]
+                    and all(request[k] == review[k] for k in ("media_id", "cut_sha256", "contract_sha256")),
+                    "wrong request binding")
+
+
+def _fv1_wire(reader, row, kind):
+    digest = row[kind + "_sha256"]
+    _require_fv(_fv_digest(digest), "missing exchange digest")
+    path = "prove/fv1/evidence/" + digest
+    obj, why = reader.json(path, "fv1-review/1")
+    _require_fv(not why and reader.seen[path] == digest, "missing or changed " + kind)
+    return obj
+
+
+def _fv1_sources(reader, register, final_id):
+    folder = reader.root / "prove/fv1/reviews"
+    _require_fv(folder.resolve() == folder and folder.is_dir(), "missing private review archive")
+    pins = {r["review_sha256"] for r in register["reviews"]}
+    _require_fv({p.name for p in folder.iterdir()} == pins, "review archive and index differ")
+    for row in register["reviews"]:
+        digest = row["review_sha256"]
+        path = "prove/fv1/reviews/" + digest
+        _require_fv(not (folder / digest).is_symlink() and reader.note(path) and reader.seen[path] == digest,
+                    "absent or altered source")
+        data = reader.path(path).read_bytes()
+        _require_fv(hashlib.sha256(data).hexdigest() == digest, "source changed")
+        try:
+            source = json.loads(data)
+        except (ValueError, UnicodeError):
+            source = None  # Markdown, TSV and other non-Drive sources remain pinned.
+        if row["kind"] == "external" or isinstance(source, dict) and source.get("schema") == "fv1-review/1":
+            _require_fv(row["kind"] == "external", "misclassified Drive review")
+            request = _fv1_wire(reader, row, "request") if source.get("request_sha256") else None
+            ack = _fv1_wire(reader, row, "ack")
+            fv1_transport(row, source, request, ack, _fv1_wire(reader, row, "receipt"))
+            _require_fv(ack["task_id"] == register["task_id"], "different exchange")
+            if row["request_id"] == final_id:
+                _require_fv(request and ack["status"] == "RECEIVED", "held retest")
+
+
+def _fv1_proof(reader, kind, stamp, finding=None):
+    """Evidence is content-addressed. Reusing a receipt for another decision must fail."""
+    digest = stamp["proof_sha256"]
+    rel = "prove/fv1/evidence/" + digest
+    body, why = reader.json(rel, "eav.fv1-proof/1")
+    _require_fv(not why and reader.seen[rel] == digest and body["kind"] == kind
+                and body.get("finding") == finding
+                and body["record"] == {k: v for k, v in stamp.items() if k != "proof_sha256"},
+                "absent, changed or mismatched " + kind + " proof")
+    _require_fv(isinstance(body["attachments"], list) and body["attachments"], "missing underlying evidence")
+    for ref in body["attachments"]:
+        path = "prove/fv1/evidence/" + ref
+        _require_fv(_fv_digest(ref) and reader.note(path) and reader.seen[path] == ref, "missing attachment")
+
+
+def _fv1_register_check(reader, record, subject, instant):
+    register, why = reader.json(FV1_REGISTER, FV1_REGISTER_SCHEMA)
+    if why:
+        return why
+    try:
+        fv1_closure(record, subject, register, reader.seen[FV1_REGISTER], now=instant)
+        _require_fv(_fv_text(register["task_id"]) and _fv_text(register["title_id"])
+                    and register["title_id"] == reader.title_id, "wrong title or unbound exchange")
+        _fv1_sources(reader, register, record["closure"]["final_request_id"])
+        for item in register["findings"]:
+            for event in item["events"][1:]:
+                if event["state"] == "RESUBMITTED":
+                    matched = [r for r in register["reviews"] if r["kind"] == "external"
+                               and r["request_id"] == event["request_id"]
+                               and r["media_sha256"] == event["media_sha256"]]
+                    _require_fv(len(matched) == 1, "missing retest request")
+                    if matched[0]["receipt_sha256"] == event["proof_sha256"]:
+                        continue  # actual wire receipt has already been checked against the ACK and review
+                _fv1_proof(reader, event["state"], event, item["id"])
+        for kind in ("human_av", "listening", "compliance", "native"):
+            if kind in record["closure"]:
+                _fv1_proof(reader, kind, record["closure"][kind])
+        return None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError, RecursionError) as exc:
+        return "incomplete FV-1 history: " + str(exc)[:120]
+
+
 def fv1_contribution(reader, film_sha, publication, now=None):
     """Augment the existing prove.verdict gate. A receipt never changes a FAIL or authorizes publishing."""
     from . import prove, publication_contract
@@ -641,8 +944,15 @@ def fv1_contribution(reader, film_sha, publication, now=None):
             if result["status"] != FV1_READY:
                 holds.extend(result["hold"] + result["revise"])
                 continue
+            why = _fv1_register_check(reader, record, subject, instant)
+            if why:
+                holds.append(why)
+                continue
+            if FV1_REGISTER not in evidence:
+                evidence.append(FV1_REGISTER)
             checked[fv1_destination(target)] = {
-                "path": rel, "sha256": reader.seen[rel], "film_sha256": film_sha, "score": result["score"]}
+                "path": rel, "sha256": reader.seen[rel], "film_sha256": film_sha, "score": result["score"],
+                "register_sha256": reader.seen[FV1_REGISTER]}
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, prove.Refused):
         holds.append("missing or invalid frozen section, export, destination or review")
     publication["fv1"] = checked if not holds else {}
@@ -666,7 +976,7 @@ def fv1_review_form(subject, contract, blind):
                 makers=[], unprimed=None, no_script=None, critique_at=None, critic=None,
                 criticism=dict.fromkeys(FV1_DIAGNOSIS), devices_actual=None, qualified_listening=None,
                 full_av=None, uninspected=None, native_listener=None, defect_sweep=None, defects=[],
-                first_issue_disposition=None,
+                first_issue_disposition=None, closure=None,
                 gates=dict.fromkeys([*sections.COMMON_IDS, *(g["id"] for g in profile["hard_gates"])]),
                 panel=[dict(by=None, independent=None, qualified=None, full_av=None, sha256=None,
                             scores=dict.fromkeys(dict(sections.RUBRIC_DIMENSIONS)))],

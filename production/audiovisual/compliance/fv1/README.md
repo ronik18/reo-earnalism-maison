@@ -5,6 +5,24 @@ Base `2df655edbe12efdde6eacb091469dad5d2e5ef2c`. The WS-F contribution extends t
 The [exchange claim](https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7885235811)
 reserves shared integration and mirroring to Claude. The branch alone does not activate the central release hook.
 
+### Existing worker entry point
+
+Run `loop.py --register PRIVATE_ACTIVE_JSON --exchange VERIFIED_PRIVATE_ROOT --helper-sha PIN --run ACTUAL_RUN_ID --advance`
+only inside the existing authenticated worker and lock, after the owner-only Drive refresh. Keep all arguments
+and records local. Verify the helper and registry pins and task binding first. Read the two queues, act on an
+eligible P0, and persist the next action with compare-and-swap. The working snapshot and source archive remain
+private. Earlier reviews, including unfavourable or incomplete ones, are mandatory inputs.
+
+For an admitted material change use the current relay to upload privately and verify ownership, bytes and
+receipt. Record these checks with the full technical, motion, timing, soundtrack and caption comparison,
+exact predecessor, authority and passed repair IDs. Use `loop.av_pin` on both actual files. Pass the worker's
+verified preflight pin via `--proof-pin`, with `--media` and `--admission`. The relay alone sends the staged
+request or ACK and verifies delivery. An uncertain delivery, unknown fingerprint, older helper with an
+unsupported title, stale response or missing receipt requires targeted reconciliation. Never retry blindly.
+No new task, listener, scheduled process, paid service or second budget is needed. Only a matched receipt
+advances submitted status. Bind the receipt to the case proof before final review. Reconcile new observations
+before retesting, and keep blocked items and all earlier observations visible.
+
 ## Independent integration
 
 1. Review the WS-F change and `integration.patch` together. From repository root on the integration owner's

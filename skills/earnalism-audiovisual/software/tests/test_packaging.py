@@ -421,3 +421,331 @@ def test_fv1_streamed_history_protects_every_open_interval():
     rec["defects"] = [item, dict(item, id="b", start_s=3, end_s=4)]
     history = [dict(r, outcome="active", id="other") for r in reversed(rec["defects"])]
     assert packaging.fv1_next_fix(rec, iter(history), 1) == {"action": "HOLD", "blocked": ["a", "b"]}
+
+def _fv_blob(root, folder, data):
+    raw = json.dumps(data, sort_keys=True).encode()
+    pin = hashlib.sha256(raw).hexdigest()
+    path = root / "prove/fv1" / folder / pin
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(raw)
+    return pin
+
+
+def _fv_proof(root, stamp, kind, finding=None):
+    stamp.pop("proof_sha256", None)
+    stamp["proof_sha256"] = _fv_blob(root, "evidence", {
+        "schema": "eav.fv1-proof/1", "record": stamp, "kind": kind, "finding": finding,
+        "attachments": [_fv_blob(root, "evidence", {"synthetic": kind})]})
+
+
+def _fv_write(root, record, reg):
+    record["closure"]["index"] = {r["review_sha256"]: r["finding_ids"] for r in reg["reviews"]}
+    raw = json.dumps(reg, sort_keys=True).encode()
+    (root / packaging.FV1_REGISTER).write_bytes(raw)
+    record["closure"].update(register_sha256=hashlib.sha256(raw).hexdigest(),
+                             review_sha256s=sorted(r["review_sha256"] for r in reg["reviews"]))
+
+
+def install_fv1_history(root, record, repaired=False):
+    """Synthetic offline evidence only. No Drive traffic, no actual acceptance."""
+    subject = record["subject"]
+    cut, contract = subject["film_sha256"], subject["contract_sha256"]
+    critic = record["panel"][0]["by"]
+    closure = record["closure"] = dict(subject=subject, by=critic, inventory_complete=True, final_request_id="cut-test")
+    rights = root / "rights/assets.json"
+    title = json.loads(rights.read_text())["title"] if rights.exists() else "fixture"
+    for kind in ("human_av", "listening", "compliance"):
+        closure[kind] = dict(by=critic, human=True, qualified=True, complete=True,
+                             subject=subject, language=record["language"], title_id=title,
+                             observation="fixture only", media_sha256=cut)
+        _fv_proof(root, closure[kind], kind)
+    base = dict(schema="fv1-review/1", id="cut-test", cut_sha256=cut)
+    request = dict(base, type="request", origin="mac", film="fixture", task_id="test", contract_sha256=contract, media_id="fixture")
+    q = _fv_blob(root, "evidence", request)
+    raw = dict(base, type="review", verdict="READY_FOR_INDEPENDENT_REVIEW", reviewer="external-chat", request_sha256=q, media_id="fixture",
+               contract_sha256=contract, release_authority=False, findings=[])
+    pin = _fv_blob(root, "reviews", raw)
+    ack = dict(base, type="ack", origin="mac", task_id="test", status="RECEIVED", review_sha256=pin, run_id="run")
+    a = _fv_blob(root, "evidence", ack)
+    b = _fv_blob(root, "evidence", dict(base, type="receipt", ack_sha256=a, review_sha256=pin, run_id="run"))
+    row = dict(request_id="cut-test", film="fixture", revision="new", kind="external", verdict=raw["verdict"], review_sha256=pin,
+               request_sha256=q, ack_sha256=a, receipt_sha256=b, media_sha256=cut, contract_sha256=contract, finding_ids=[])
+    reg = dict(schema=packaging.FV1_REGISTER_SCHEMA, title_id=title, task_id="test", reviews=[row], findings=[], pending=[])
+    if repaired:
+        old = _fv_blob(root, "reviews", {"observations": ["flicker"]})
+        reg["reviews"].append(dict(film="fixture", revision="before", kind="local", review_sha256=old,
+                                   media_sha256="d"*64, contract_sha256=contract, finding_ids=["A"]))
+        item = dict(id="A", status="CLOSED", revision="before", film="fixture", review_sha256=old,
+                    priority="P0", events=[], evidence={}, severity="high", impact="flicker", cause="bad join",
+                    timecode="00:00:02.125", shot="1", locator="observations/0", action="retime", owner="ws", next="archive")
+        for index, state in enumerate(packaging.FV1_FLOW):
+            e = dict(state=state, by=critic if index >= 5 else "fixture-writer",
+                     at=f"2026-01-01T00:00:0{index}Z", detail="synthetic only")
+            if index >= 2:
+                e.update(media_sha256=cut)
+            if index == 2:
+                e.update(before_sha256="d"*64, method_sha256="1"*64)
+            if index == 3:
+                e.update(passed=True, both_joins=True)
+            if index >= 4:
+                e.update(request_id="cut-test", delivery_verified=True, private_verified=True)
+            if index >= 5:
+                e.update(independent=True, verified=True, response_sha256=pin, disposition="fixture retested")
+            if index:
+                _fv_proof(root, e, state, "A")
+            else:
+                e.update(proof_sha256=old)
+            item["events"].append(e)
+        reg["findings"].append(item)
+    _fv_write(root, record, reg)
+    return reg
+
+
+def _fv_error(root, rec):
+    from eav.releasegate import _Reader
+    reader = _Reader(root, None)
+    reader.title_id = "fixture"
+    return packaging._fv1_register_check(reader, rec, rec["subject"], None)
+
+
+@pytest.mark.parametrize("tamper", [
+    lambda c, r, i, h: r["findings"].clear(),
+    lambda c, r, i, h: r["reviews"].pop(),
+    lambda c, r, i, h: r["reviews"][0].update(finding_ids=["orphan"]),
+    lambda c, r, i, h: r["reviews"][0].update(receipt_sha256="c"*64),
+    lambda c, r, i, h: r["pending"].append("lost ACK"),
+    lambda c, r, i, h: h.pop(4),
+    lambda c, r, i, h: h[3].update(both_joins=False),
+    lambda c, r, i, h: h[5].update(by=" FIXTURE-writer "),
+    lambda c, r, i, h: h[4].update(private_verified=False),
+    lambda c, r, i, h: h[4].update(delivery_verified=False),
+    lambda c, r, i, h: h[2].update(method_sha256=None),
+    lambda c, r, i, h: h[2].update(before_sha256=h[2]["media_sha256"]),
+    lambda c, r, i, h: h[5].update(response_sha256="0"*64),
+    lambda c, r, i, h: h[-1].update(media_sha256="0"*64),
+    lambda c, r, i, h: h[-1].update(at=h[0]["at"]),
+    lambda c, r, i, h: h[-1].update(verified=1),
+    lambda c, r, i, h: h[5].pop("disposition"),
+    lambda c, r, i, h: r["reviews"][0].update(verdict="HELD"),
+    lambda c, r, i, h: r.update(task_id="other"),
+    lambda c, r, i, h: r.update(title_id="other"),
+    lambda c, r, i, h: c["closure"]["human_av"].update(subject={}),
+    lambda c, r, i, h: i.update(status="REOPENED"),
+    lambda c, r, i, h: c["closure"].pop("listening"),
+    lambda c, r, i, h: c["closure"]["compliance"].update(qualified=False),
+    lambda c, r, i, h: c["closure"]["human_av"].update(complete=False),
+    lambda c, r, i, h: c.update(language="bn-IN"),
+    lambda c, r, i, h: c["closure"].update(by="fixture-writer"),
+    lambda c, r, i, h: c["closure"]["human_av"].update(media_sha256="0"*64),
+])
+def test_fv1_unproven_correction_blocks_even_reindexed_snapshot(tmp_path, tamper):
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    assert _fv_error(tmp_path, rec) is None
+    item = reg["findings"][0]
+    tamper(rec, reg, item, item["events"])
+    for e in item["events"][1:]:
+        _fv_proof(tmp_path, e, e["state"], "A")
+    _fv_write(tmp_path, rec, reg)
+    assert _fv_error(tmp_path, rec)
+
+
+def test_fv1_inventory_and_bytes_not_just_signed_flags(tmp_path):
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec)
+    assert _fv_error(tmp_path, rec) is None
+    _fv_blob(tmp_path, "reviews", {"new": "not in index"})
+    assert _fv_error(tmp_path, rec)
+    other = tmp_path / "other"
+    install_fv1_history(other, rec)
+    path = other / "prove/fv1/evidence" / rec["closure"]["listening"]["proof_sha256"]
+    path.write_bytes(b"unrelated")
+    assert _fv_error(other, rec)
+    with pytest.raises(ValueError):
+        row = reg["reviews"][0]
+        raw = json.loads((tmp_path / "prove/fv1/reviews" / row["review_sha256"]).read_bytes())
+        packaging.fv1_external(row, dict(raw, findings=["missed"]))
+
+
+def test_fv1_reopening_requires_new_work_and_a_different_method(tmp_path):
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    item = reg["findings"][0]
+    reopen = dict(item["events"][-1], state="REOPENED", at="2026-01-02T00:00:00Z")
+    item["status"] = "REOPENED"
+    item["events"].append(reopen)
+    assert packaging.fv1_replay(item, rec["makers"]) == "REOPENED"
+    item["events"].extend([dict(e, at=e["at"].replace("01-01", "01-02")) for e in item["events"][1:3]])
+    item["status"] = "FIX_IMPLEMENTED"
+    with pytest.raises(ValueError, match="repeated failed"):
+        packaging.fv1_replay(item, rec["makers"])
+
+def _fv_loop():
+    import importlib.util
+    path = Path(__file__).resolve().parents[4] / "production/audiovisual/compliance/fv1/loop.py"
+    spec = importlib.util.spec_from_file_location("test_workflow", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_fv1_no_clean_pass_from_an_unrelated_review(tmp_path):
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec)
+    reg["reviews"][0]["kind"] = "local"
+    _fv_write(tmp_path, rec, reg)
+    assert _fv_error(tmp_path, rec)
+    reg["reviews"][0]["kind"] = "external"
+    rec["closure"]["human_av"]["subject"] = dict(rec["subject"], version="wrong")
+    _fv_proof(tmp_path, rec["closure"]["human_av"], "human_av")
+    assert _fv_error(tmp_path, rec)
+
+
+@pytest.mark.parametrize("field", ["method_sha256", "media_sha256", "request_id", "response_sha256"])
+def test_fv1_failed_attempt_may_not_replay_prior_evidence(tmp_path, field):
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    item = reg["findings"][0]
+    first = item["events"]
+    new = [dict(e, at=e["at"].replace("01-01", "01-02")) for e in first]
+    new[0]["state"] = "REOPENED"
+    new[2]["before_sha256"] = first[2]["media_sha256"]
+    for name, revised in (("method_sha256", "2"*64), ("media_sha256", "6"*64),
+                          ("request_id", "cut-new"), ("response_sha256", "9"*64)):
+        if field != name:
+            for entry in new[1:]:
+                if name in entry:
+                    entry[name] = revised
+    first.extend(new)
+    with pytest.raises(ValueError):
+        packaging.fv1_replay(item, rec["makers"])
+
+
+def test_fv1_new_response_joins_inventory_and_never_completes_a_repair(tmp_path):
+    import datetime as dt
+    loop = _fv_loop()
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    row = reg["reviews"][0]
+    review = json.loads((tmp_path / "prove/fv1/reviews" / row["review_sha256"]).read_text())
+    request = json.loads((tmp_path / "prove/fv1/evidence" / row["request_sha256"]).read_text())
+    review.update(id="cut-next", verdict="REVISE", findings=[dict(timecode="01:23", consequence="lost word")])
+    request.update(revision="next", id="cut-next", film="second")
+    now = dt.datetime.now(dt.timezone.utc)
+    loop.ingest(reg, review, "5"*64, request, now)
+    assert loop.queue(reg)["second"]["id"] == "cut-next/1"
+    assert reg["findings"][-1]["status"] == "OPEN"
+    before = reg["findings"][-1].copy()
+    with pytest.raises(ValueError):
+        loop.append(reg["findings"][-1], dict(before["events"][0], state="CLOSED"), [], "done")
+    assert before == reg["findings"][-1]
+    path = tmp_path / "private.json"
+    loop.save(path, None, reg)
+    with pytest.raises(ValueError, match="stale"):
+        loop.save(path, None, {})
+    assert json.loads(path.read_bytes()) == reg
+
+
+def test_fv1_staging_requires_a_new_verified_revision_and_never_delivers(tmp_path, monkeypatch):
+    loop = _fv_loop()
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    media = tmp_path / "subject"
+    media.write_bytes(b"new fixture bytes")
+    cut = loop.sha(media)
+    item = reg["findings"][0]
+    item.update(status="REGRESSION_PASSED", events=item["events"][:4])
+    item["events"][2]["media_sha256"] = item["events"][3]["media_sha256"] = cut
+    state = tmp_path / "state"
+    state.mkdir()
+    (state / "state.json").write_text(json.dumps(dict(routing=True, requests={}, receipts={})))
+    reg["active"] = {"fixture": dict(media_sha256=rec["subject"]["film_sha256"], av_sha256="2"*64,
+                                    contract_sha256=rec["subject"]["contract_sha256"])}
+    flags = ("private_owner_only", "verified_upload", "technical_pass", "timing_preserved", "captions_checked",
+             "audio_preserved", "integrity_pass", "material_change")
+    proof = dict(dict.fromkeys(flags, True), media_sha256=cut, previous_sha256=rec["subject"]["film_sha256"],
+                 contract_sha256=rec["subject"]["contract_sha256"], ids=["A"], film="fixture", revision="newer",
+                 av_sha256="1"*64, previous_av_sha256="2"*64, upload_receipt_sha256="4"*64,
+                 media_id="private", format="test")
+    admission = tmp_path / "admission"
+    calls = []
+    def fake(root, helper, run, cmd, *args):
+        calls.append(cmd)
+        req = state / "REQUEST-unique.txt"
+        req.write_text(json.dumps(dict(proof, id="unique", type="request", schema="fv1-review/1",
+                                      origin="mac", task_id="test", cut_sha256=cut, run_id=run)))
+        return dict(status="STAGED_LOCAL", file=dict(id="unique", sha256=loop.sha(req)))
+    monkeypatch.setattr(loop, "wire", fake)
+    monkeypatch.setattr(loop, "av_pin", lambda file: "1"*64)
+    def stage(**override):
+        admission.write_text(json.dumps(dict(proof, **override)))
+        return loop.stage(reg, tmp_path, "test", "run", admission, media, loop.sha(admission))
+    for change in [dict(private_owner_only=False), dict(audio_preserved=1), dict(technical_pass=False),
+                   dict(revision="new"), dict(av_sha256="2"*64), dict(av_sha256="3"*64), dict(film="other"), dict(ids=[])]:
+        with pytest.raises(ValueError):
+            stage(**change)
+    assert not calls
+    assert packaging._fv_digest(stage())
+    with pytest.raises(ValueError, match="one pending"):
+        stage()
+    assert calls == ["request"]
+    assert item["status"] == "REGRESSION_PASSED"
+
+def test_fv1_exchange_stale_dropped_ack_and_idempotent_consumption(tmp_path, monkeypatch):
+    import datetime as dt
+    loop = _fv_loop()
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec)
+    row = reg["reviews"][0]
+    rid = row["request_id"]
+    box, state = tmp_path / "input", tmp_path / "state"
+    box.mkdir()
+    state.mkdir()
+    for kind, folder, source in (("review", box, "reviews"), ("ack", state, "evidence"),
+                                 ("receipt", box, "evidence"), ("request", state, "evidence")):
+        file = tmp_path / "prove/fv1" / source / row[kind + "_sha256"]
+        (folder / (kind.upper() + "-" + rid + ".txt")).write_bytes(file.read_bytes())
+    req = dict(sha256=row["request_sha256"], cut=row["media_sha256"], media="fixture", film="fixture",
+               contract=row["contract_sha256"])
+    data = dict(routing=True, requests={rid: req}, receipts={rid: row["receipt_sha256"]},
+                acks={rid: dict(review_sha256=row["review_sha256"], sha256=row["ack_sha256"])})
+    def check(delta=0):
+        (state / "state.json").write_text(json.dumps(data))
+        now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=delta)
+        return loop.reconcile(reg, tmp_path, "test", "run", now)
+    assert not check()
+    assert not check() and len(reg["reviews"]) == 1
+    trial = install_fv1_history(tmp_path, rec, repaired=True)
+    fixed = trial["findings"][0]
+    fixed.update(status="REGRESSION_PASSED", events=fixed["events"][:4])
+    reg["findings"] = [fixed]
+    reg["reviews"].append(trial["reviews"][1])
+    reg["active"] = {}
+    reg["staged"] = {rid: dict(ids=["A"], request_sha256=row["request_sha256"],
+                               media_sha256=row["media_sha256"], contract_sha256=row["contract_sha256"],
+                               av_sha256="1"*64)}
+    assert not check() and fixed["status"] == "RESUBMITTED"
+    assert not check() and len(fixed["events"]) == 5
+    assert not loop.queue(reg)
+    reg.pop("staged")
+    data["receipts"].clear()
+    assert check(30)[0]["stale"]
+    assert loop.advance(reg, tmp_path, "test", "run") == "INSPECT_STALE"
+    assert not check()[0]["stale"]
+    calls = []
+    def mock_helper(root, pin, run, action, *args):
+        calls.append(action)
+        return {"status": "SEEN" if action == "receipt" else "STAGED_LOCAL"}
+    monkeypatch.setattr(loop, "wire", mock_helper)
+    assert loop.advance(reg, tmp_path, "test", "run") == "RECONCILE_RECEIPT"
+    data["acks"].clear()
+    with pytest.raises(ValueError, match="receipt before"):
+        check()
+    (box / ("RECEIPT-" + rid + ".txt")).unlink()
+    reg["active"] = {"fixture": row}
+    assert check()[0]["issue"].startswith("stage ACK")
+    assert loop.advance(reg, tmp_path, "test", "run") == "VERIFY_ACK_DELIVERY"
+    assert calls == ["receipt", "ack"]
+    (box / ("REVIEW-" + rid + ".txt")).write_text("{}")
+    with pytest.raises(ValueError, match="review changed"):
+        check()

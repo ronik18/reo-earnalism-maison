@@ -49,6 +49,45 @@ reported second. For `unknown`, locate the range during criticism without rewrit
 Keep defect IDs unique. Within each cut and format, defer overlapping repairs still running or under review.
 Changing a test or renaming an issue does not qualify as a new repair method.
 
+### Permanent finding history and resubmission
+
+Apply this step to every section and format. Keep the private history out of the blind viewing package.
+On each existing production run, check the authenticated Drive delta under the worker lock. Use
+[loop.py](../../../production/audiovisual/compliance/fv1/loop.py) with the existing pinned helper and live run ID.
+Reconcile the review, request, acknowledgement and receipt before any new submission. The initial legacy
+report remains linked to its companion. Preserve the original observations even where several point to the
+same cause. Reconcile disagreements explicitly with the source and an independent disposition.
+
+Use one private working register with separate queues per title. Record exact input hashes, finding locator,
+shot and time, impact, severity, cause, corrective action, assigned owner, before and after, regression result,
+independent evidence and next action. Triage factual, rights, identity, severe visual, narration, continuity and
+publication failures as P0. Progress independent P1 craft work in parallel where safe. P2 is polish.
+All mandatory criteria remain in force. Execute the highest eligible item on each free lane. Hold only the
+affected task when authority, cast, a source or qualified review is missing.
+
+Append OPEN → IN_PROGRESS → FIX_IMPLEMENTED → REGRESSION_PASSED → RESUBMITTED →
+INDEPENDENTLY_VERIFIED → CLOSED through `loop.append`. Preserve BLOCKED and REOPENED events and the retained
+version when a trial regresses. Compare both transitions and the prior best at normal speed with sound.
+A repeated failed method needs a different hypothesis. Test the smallest authorized change, keeping frozen
+components untouched. Never infer approval from silence, an ACK, a proxy, a sample or a favourable score.
+Never ask a maker to approve a fix. Collect fresh full-duration evidence on the actual delivery master.
+
+Test explanations across the actual graphic boundary, including caption carryover, ambiguity, dwell,
+line breaks, enlarged captions and occlusion. Confirm only one subtitle presentation is visible.
+Check identity across cuts, wrist-to-hand attachment, required props and acting. Reject masking or
+substitutions that remove a required action or lose engagement. Apply these checks to the relevant beats
+in every lane. Reuse unchanged evidence only for the parts it actually covers.
+
+For final review project one title to `prove/fv1/register.json` with schema `eav.fv1-register/1`, the actual
+rights title ID, exchange task ID, all review rows and findings, and no pending responses. Preserve original
+review bytes in `prove/fv1/reviews/<sha256>`. Keep original request, ACK and receipt bytes, plus event and
+reviewer records, in `prove/fv1/evidence/<sha256>`. A proof uses `eav.fv1-proof/1`, the event state or role as
+`kind`, the finding ID where applicable, the exact record without its proof hash and independently checkable
+attachment digests. Each final reviewer binds the inventory, current request, final registered version,
+destination, media, caption and metadata hashes. Require independent human viewing, qualified listening,
+native Bengali listening where applicable, compliance and all higher existing standards. A missing source,
+unsupported claim or unresolved issue holds the entire destination. No FV-1 action grants publication rights.
+
 ### Criticism and comparison
 
 After the response, read the frozen title contract, source and rights evidence, owner amendments, the private
