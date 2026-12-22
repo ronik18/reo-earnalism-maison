@@ -204,6 +204,9 @@ def fv1_fixture(section="earth-flagship", contract=None, subject=None):
     contract = contract or prove.skeleton("fixture", "test", section)
     subject = subject or packaging.fv1_subject("a"*64, prove.contract_sha256(contract), section,
         {"platform": "youtube", "channel_id": "fixture", "metadata_sha256": "b"*64}, {"captions": {"sha256": "c"*64}}, "v1")
+    subject.setdefault("source_provenance_sha256", "3"*64)
+    if subject["source_provenance_sha256"] is None:
+        subject["source_provenance_sha256"] = "3"*64
     first = dict(schema="FV-1", scope="full_export", viewer_id="new viewer", fresh_independent=True, heard_sound="yes",
                  sha256=subject["film_sha256"], format="16:9 · 24 fps", audience="adults", language="English",
                  started_at="2026-12-17T12:00:00Z", ended_at="2026-12-17T12:00:06Z", recorded_at="2026-12-17T12:01:00Z",
@@ -255,6 +258,7 @@ def test_fv1_six_profiles(section):
 @pytest.mark.parametrize("path,value", [
     ("blind.fresh_independent", False), ("blind.viewer_id", " FIXTURE-Writer "), ("blind.heard_sound", "partly"),
     ("blind.viewer_id", " FIXTURE-PRODUCER "), ("makers", ["fixture-writer"]),
+    ("subject.coverage", "excerpt"), ("subject.limitations", ["silent"]),
     ("blind.scope", "excerpt"), ("blind.coverage.frame_callbacks", 119), ("blind.coverage.waiting_events", 1),
     ("blind.coverage.seeks", 1), ("blind.coverage.issues", ["hidden"]), ("blind.coverage.full_range", False),
     ("blind.coverage.frames_dropped", 1), ("blind.coverage.initial_rate", 1.5), ("blind.coverage.played_s", [[1, 6]]),
@@ -440,18 +444,33 @@ def _fv_proof(root, stamp, kind, finding=None):
 
 def _fv_write(root, record, reg):
     record["closure"]["index"] = {r["review_sha256"]: r["finding_ids"] for r in reg["reviews"]}
+    cuts = {r["media_sha256"] for r in reg["reviews"]}
+    sources = {r["review_sha256"]: r["media_sha256"] for r in reg["reviews"]}
+    for edge in reg["lineage"]:
+        cuts.update([edge["parent_sha256"], edge["media_sha256"]])
+    record["closure"]["classes"] = {i["id"]: packaging.fv1_classes(i, sources.get(i["review_sha256"]), cuts)
+                                      for i in reg["findings"]}
     raw = json.dumps(reg, sort_keys=True).encode()
     (root / packaging.FV1_REGISTER).write_bytes(raw)
     record["closure"].update(register_sha256=hashlib.sha256(raw).hexdigest(),
                              review_sha256s=sorted(r["review_sha256"] for r in reg["reviews"]))
 
 
-def install_fv1_history(root, record, repaired=False):
+def install_fv1_history(root, record, repaired=False, rid="cut-test"):
     """Synthetic offline evidence only. No Drive traffic, no actual acceptance."""
     subject = record["subject"]
     cut, contract = subject["film_sha256"], subject["contract_sha256"]
+    subject["source_provenance_sha256"] = _fv_blob(root, "evidence", dict(schema="eav.fv1-sources/1",
+        film_sha256=cut, contract_sha256=contract,
+        sources=[dict(role="plate", origin="fixture", sha256=_fv_blob(root, "evidence", {"plate": 1}))]))
+    source = root / "prove/fv1/sources" / (cut + ".json")
+    source.parent.mkdir(exist_ok=True)
+    source.write_bytes((source.parent.parent / "evidence" / subject["source_provenance_sha256"]).read_bytes())
+    record["comparison"]["baseline_sha256"] = _fv_blob(root, "evidence", {"baseline": 1})
+    for key, row in record["comparison"]["attributes"].items():
+        row["reference_sha256"] = _fv_blob(root, "evidence", {"reference": key})
     critic = record["panel"][0]["by"]
-    closure = record["closure"] = dict(subject=subject, by=critic, inventory_complete=True, final_request_id="cut-test")
+    closure = record["closure"] = dict(subject=subject, by=critic, inventory_complete=True, final_request_id=rid)
     rights = root / "rights/assets.json"
     title = json.loads(rights.read_text())["title"] if rights.exists() else "fixture"
     for kind in ("human_av", "listening", "compliance"):
@@ -459,7 +478,7 @@ def install_fv1_history(root, record, repaired=False):
                              subject=subject, language=record["language"], title_id=title,
                              observation="fixture only", media_sha256=cut)
         _fv_proof(root, closure[kind], kind)
-    base = dict(schema="fv1-review/1", id="cut-test", cut_sha256=cut)
+    base = dict(schema="fv1-review/1", id=rid, cut_sha256=cut)
     request = dict(base, type="request", origin="mac", film="fixture", task_id="test", contract_sha256=contract, media_id="fixture")
     q = _fv_blob(root, "evidence", request)
     raw = dict(base, type="review", verdict="READY_FOR_INDEPENDENT_REVIEW", reviewer="external-chat", request_sha256=q, media_id="fixture",
@@ -468,13 +487,16 @@ def install_fv1_history(root, record, repaired=False):
     ack = dict(base, type="ack", origin="mac", task_id="test", status="RECEIVED", review_sha256=pin, run_id="run")
     a = _fv_blob(root, "evidence", ack)
     b = _fv_blob(root, "evidence", dict(base, type="receipt", ack_sha256=a, review_sha256=pin, run_id="run"))
-    row = dict(request_id="cut-test", film="fixture", revision="new", kind="external", verdict=raw["verdict"], review_sha256=pin,
+    row = dict(request_id=rid, film="fixture", revision="new", kind="external", verdict=raw["verdict"], review_sha256=pin,
                request_sha256=q, ack_sha256=a, receipt_sha256=b, media_sha256=cut, contract_sha256=contract, finding_ids=[])
-    reg = dict(schema=packaging.FV1_REGISTER_SCHEMA, title_id=title, task_id="test", reviews=[row], findings=[], pending=[])
+    reg = dict(schema=packaging.FV1_REGISTER_SCHEMA, title_id=title, task_id="test", reviews=[row], findings=[], pending=[], lineage=[])
     if repaired:
         old = _fv_blob(root, "reviews", {"observations": ["flicker"]})
         reg["reviews"].append(dict(film="fixture", revision="before", kind="local", review_sha256=old,
-                                   media_sha256="d"*64, contract_sha256=contract, finding_ids=["A"]))
+                                   media_sha256="d"*64, contract_sha256=contract, finding_count=1, finding_ids=["A"]))
+        edge = dict(media_sha256=cut, parent_sha256="d"*64)
+        _fv_proof(root, edge, "LINEAGE")
+        reg["lineage"].append(edge)
         item = dict(id="A", status="CLOSED", revision="before", film="fixture", review_sha256=old,
                     priority="P0", events=[], evidence={}, severity="high", impact="flicker", cause="bad join",
                     timecode="00:00:02.125", shot="1", locator="observations/0", action="retime", owner="ws", next="archive")
@@ -488,7 +510,7 @@ def install_fv1_history(root, record, repaired=False):
             if index == 3:
                 e.update(passed=True, both_joins=True)
             if index >= 4:
-                e.update(request_id="cut-test", delivery_verified=True, private_verified=True)
+                e.update(request_id=rid, delivery_verified=True, private_verified=True)
             if index >= 5:
                 e.update(independent=True, verified=True, response_sha256=pin, disposition="fixture retested")
             if index:
@@ -497,6 +519,8 @@ def install_fv1_history(root, record, repaired=False):
                 e.update(proof_sha256=old)
             item["events"].append(e)
         reg["findings"].append(item)
+    initial = dict(reg, findings=[dict(i, status="OPEN", events=i["events"][:1]) for i in reg["findings"]])
+    reg["previous_register_sha256"] = _fv_blob(root, "history", initial)
     _fv_write(root, record, reg)
     return reg
 
@@ -667,7 +691,10 @@ def test_fv1_staging_requires_a_new_verified_revision_and_never_delivers(tmp_pat
                  contract_sha256=rec["subject"]["contract_sha256"], ids=["A"], film="fixture", revision="newer",
                  av_sha256="1"*64, previous_av_sha256="2"*64, upload_receipt_sha256="4"*64,
                  media_id="private", format="test")
-    admission = tmp_path / "admission"
+    proof.update(coverage="opening only", limitations="partial", source_provenance_sha256=_fv_blob(
+        tmp_path, "evidence", dict(schema="eav.fv1-sources/1", film_sha256=cut, contract_sha256=proof["contract_sha256"],
+            sources=[dict(role="video", origin="synthetic", sha256=_fv_blob(tmp_path, "evidence", {"sample": 1}))])))
+    admission = tmp_path / "prove/fv1/evidence/admission"
     calls = []
     def fake(root, helper, run, cmd, *args):
         calls.append(cmd)
@@ -680,7 +707,8 @@ def test_fv1_staging_requires_a_new_verified_revision_and_never_delivers(tmp_pat
     def stage(**override):
         admission.write_text(json.dumps(dict(proof, **override)))
         return loop.stage(reg, tmp_path, "test", "run", admission, media, loop.sha(admission))
-    for change in [dict(private_owner_only=False), dict(audio_preserved=1), dict(technical_pass=False),
+    for change in [dict(coverage=""), dict(limitations=""), dict(source_provenance_sha256="bad"),
+                   dict(private_owner_only=False), dict(audio_preserved=1), dict(technical_pass=False),
                    dict(revision="new"), dict(av_sha256="2"*64), dict(av_sha256="3"*64), dict(film="other"), dict(ids=[])]:
         with pytest.raises(ValueError):
             stage(**change)
@@ -749,3 +777,281 @@ def test_fv1_exchange_stale_dropped_ack_and_idempotent_consumption(tmp_path, mon
     (box / ("REVIEW-" + rid + ".txt")).write_text("{}")
     with pytest.raises(ValueError, match="review changed"):
         check()
+
+
+# FV1R-01..13. These are private synthetic records. No account calls, media approval or spending.
+def _fv_authority(root, monkeypatch, record, contract, action="build", payload=None, **fields):
+    from eav import prove
+    subject = record["subject"]
+    entry = dict(film_sha256=subject["film_sha256"], contract_sha256=subject["contract_sha256"],
+                 version=subject["version"], duration_s=6, by="fixture-writer")
+    monkeypatch.setattr(prove, "governing", lambda root: contract)
+    monkeypatch.setattr(prove, "versions", lambda root: [entry])
+    rights = root / "rights/assets.json"
+    rights.parent.mkdir(exist_ok=True)
+    rights.write_text(json.dumps(dict(title="fixture", producer="fixture-producer")))
+    data = json.dumps(record).encode()
+    (root / packaging.fv1_path(subject)).write_bytes(data)
+    digest = packaging.fv1_action_sha256(action, payload or {})
+    admission = dict(schema="eav.fv1-dispatch/1", action=action, action_sha256=digest, title_id="fixture",
+                     scope="EXPANSION", expansion=True, subject=subject, authorized=True, independent=True,
+                     by=record["critic"], proof_media_sha256=entry["film_sha256"],
+                     contract_sha256=entry["contract_sha256"], review_sha256=hashlib.sha256(data).hexdigest())
+    admission.update(fields)
+    _fv_proof(root, admission, "DISPATCH")
+    path = root / "prove/fv1/dispatch" / (digest + ".json")
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(admission))
+
+
+@pytest.mark.parametrize("attack", ["no_authority", "held", "revise", "stale_proof", "contract", "alias",
+                                    "no_retest", "unrelated_job", "authority_flag", "unknown_scope"])
+def test_fv1r01_dispatch_fails_closed(tmp_path, monkeypatch, attack):
+    rec, con = fv1_fixture()
+    install_fv1_history(tmp_path, rec, repaired=True)
+    overrides = dict(stale_proof=dict(proof_media_sha256="b"*64), contract=dict(contract_sha256="e"*64),
+                     alias=dict(by="fixture writer"), authority_flag=dict(authorized=1), unknown_scope=dict(scope="draft"))
+    if attack == "held":
+        rec["qualified_listening"] = False
+    if attack == "revise":
+        rec["comparison"]["no_regression"] = False
+    if attack == "no_retest":
+        rec["closure"]["final_request_id"] = "unknown"
+    if attack != "no_authority":
+        _fv_authority(tmp_path, monkeypatch, rec, con, **overrides.get(attack, {}))
+    with pytest.raises(ValueError, match="FV-1 HOLD"):
+        packaging.fv1_dispatch(tmp_path, "build", {"job": 2} if attack == "unrelated_job" else {})
+
+
+def test_fv1r01_expansion_and_exact_correction_are_different(tmp_path, monkeypatch):
+    rec, con = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    _fv_authority(tmp_path, monkeypatch, rec, con)
+    assert packaging.fv1_dispatch(tmp_path, "build", {}) == "EXPANSION"
+    item = reg["findings"][0]
+    item.update(events=item["events"][:1], status="OPEN")
+    _fv_write(tmp_path, rec, reg)
+    rec["comparison"]["no_regression"] = False
+    fields = dict(scope="BOUNDED_CORRECTION", attempts=1, limits="single caption correction only",
+                  expansion=False, finding_ids=["A"], register_sha256=rec["closure"]["register_sha256"])
+    _fv_authority(tmp_path, monkeypatch, rec, con, **fields)
+    assert packaging.fv1_dispatch(tmp_path, "build", {}) == "BOUNDED_CORRECTION"
+    for override in (dict(attempts=2), dict(expansion=True), dict(finding_ids=["absent"]), dict(attempts=True)):
+        _fv_authority(tmp_path, monkeypatch, rec, con, **{**fields, **override})
+        with pytest.raises(ValueError):
+            packaging.fv1_dispatch(tmp_path, "build", {})
+
+
+def test_fv1r02_two_cuts_retest_without_invented_second_repair(tmp_path):
+    from copy import deepcopy
+    import shutil
+    first, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, first, repaired=True)
+    second, _ = fv1_fixture()
+    second["subject"].update(film_sha256="9"*64, version="v2")
+    other = tmp_path / "incoming"
+    more = install_fv1_history(other, second, rid="cut-second")
+    for name in ("reviews", "evidence", "sources"):
+        shutil.copytree(other / "prove/fv1" / name, tmp_path / "prove/fv1" / name, dirs_exist_ok=True)
+    reg["reviews"].extend(more["reviews"])
+    edge = dict(media_sha256="9"*64, parent_sha256="a"*64)
+    _fv_proof(tmp_path, edge, "LINEAGE")
+    reg["lineage"].append(edge)
+    _fv_write(tmp_path, second, reg)
+    assert _fv_error(tmp_path, second)  # a silent review and old repair do not suffice
+    item = reg["findings"][0]
+    events = deepcopy(item["events"][2:])
+    events[0].update(state="RETEST", before_sha256="a"*64)
+    del events[0]["method_sha256"]
+    for ev in events:
+        ev.update(media_sha256="9"*64, at=ev["at"].replace("01-01", "01-02"))
+        if "request_id" in ev:
+            ev.update(request_id="cut-second")
+        if "response_sha256" in ev:
+            ev.update(response_sha256=more["reviews"][0]["review_sha256"])
+        _fv_proof(tmp_path, ev, ev["state"], "A")
+    item["events"].extend(events)
+    for rec in (second, first):
+        _fv_write(tmp_path, rec, reg)
+        assert _fv_error(tmp_path, rec) is None
+    assert sum(e["state"] == "FIX_IMPLEMENTED" for e in item["events"]) == 1
+    events[-2]["response_sha256"] = reg["reviews"][0]["review_sha256"]
+    _fv_proof(tmp_path, events[-2], "INDEPENDENTLY_VERIFIED", "A")
+    _fv_write(tmp_path, second, reg)
+    assert _fv_error(tmp_path, second)
+
+
+def test_fv1r03_first_repair_from_intervening_cut(tmp_path):
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    edge = dict(media_sha256="8"*64, parent_sha256="d"*64)
+    _fv_proof(tmp_path, edge, "LINEAGE")
+    reg["lineage"].append(edge)
+    event = reg["findings"][0]["events"][2]
+    event.update(before_sha256="8"*64)
+    _fv_proof(tmp_path, event, event["state"], "A")
+    _fv_write(tmp_path, rec, reg)
+    assert _fv_error(tmp_path, rec)  # the intermediate version is not yet a parent of the fixed cut
+    reg["lineage"][0].update(parent_sha256="8"*64)
+    _fv_proof(tmp_path, reg["lineage"][0], "LINEAGE")
+    # Replace fixture genesis, before any edges existed. A recorded parent can never be changed.
+    _fv_genesis(tmp_path, reg)
+    _fv_write(tmp_path, rec, reg)
+    assert _fv_error(tmp_path, rec) is None
+    edge.update(parent_sha256="a"*64)
+    _fv_proof(tmp_path, edge, "LINEAGE")
+    _fv_write(tmp_path, rec, reg)
+    assert _fv_error(tmp_path, rec)
+
+
+def _fv_genesis(root, reg):
+    folder = root / "prove/fv1/history"
+    (folder / reg.pop("previous_register_sha256")).unlink()
+    reg["previous_register_sha256"] = _fv_blob(root, "history", dict(reg, lineage=[], findings=[
+        dict(i, events=i["events"][:1], status="OPEN") for i in reg["findings"]]))
+
+
+def test_fv1r03_ready_review_may_contain_an_independently_refuted_finding(tmp_path):
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    row, prior = reg["reviews"]
+    def read(folder, key):
+        return json.loads((tmp_path / "prove/fv1" / folder / row[key+"_sha256"]).read_bytes())
+    source = read("reviews", "review")
+    source["findings"] = [dict(consequence="possible flicker")]
+    for r in (row, prior):
+        (tmp_path / "prove/fv1/reviews" / r["review_sha256"]).unlink()
+    sha = _fv_blob(tmp_path, "reviews", source)
+    ack = _fv_blob(tmp_path, "evidence", dict(read("evidence", "ack"), review_sha256=sha))
+    receipt = _fv_blob(tmp_path, "evidence", dict(read("evidence", "receipt"), ack_sha256=ack, review_sha256=sha))
+    row.update(review_sha256=sha, ack_sha256=ack, receipt_sha256=receipt, finding_ids=["cut-test/1"])
+    item = reg["findings"][0]
+    item.update(id="cut-test/1", review_sha256=sha, revision=row["revision"], disputed=True, locator="/findings/0")
+    item["events"] = [item["events"][0], *item["events"][-2:]]
+    opened, verified, closed = item["events"]
+    opened.update(proof_sha256=sha)
+    verified.update(state="NO_DEFECT", reviewed_source_sha256=sha, response_sha256=sha,
+                    disposition="Independent review of the full frame interval excludes flicker.")
+    closed["response_sha256"] = sha
+    reg.update(reviews=[row], lineage=[])
+    _fv_genesis(tmp_path, reg)
+    for ev in (verified, closed):
+        _fv_proof(tmp_path, ev, ev["state"], item["id"])
+    _fv_write(tmp_path, rec, reg)
+    assert _fv_error(tmp_path, rec) is None
+    for field, value in (("by", "fixture-writer"), ("independent", False), ("disposition", "")):
+        old = verified[field]
+        verified[field] = value
+        _fv_proof(tmp_path, verified, verified["state"], item["id"])
+        _fv_write(tmp_path, rec, reg)
+        assert _fv_error(tmp_path, rec)
+        verified[field] = old
+
+
+@pytest.mark.parametrize("attack", ["drop", "empty", "locator", "history", "reindex", "absent", "reset", "rewrite", "impact"])
+def test_fv1r04_prior_and_actual_local_inventory_survive_resigning(tmp_path, attack):
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    row, item = reg["reviews"][-1], reg["findings"][0]
+    if attack == "drop":
+        (tmp_path / "prove/fv1/reviews" / row["review_sha256"]).unlink()
+        reg["reviews"].pop()
+        reg["findings"].clear()
+    elif attack == "empty":
+        row.update(finding_ids=[], finding_count=0)
+        reg["findings"].clear()
+        _fv_genesis(tmp_path, reg)
+    elif attack == "impact":
+        item["impact"] = "silently downgraded"
+    elif attack == "locator":
+        item["locator"] = "observations/1"
+    elif attack == "history":
+        item["events"][0]["detail"] = "rewritten"
+    elif attack == "reindex":
+        row.pop("finding_count")
+        _fv_genesis(tmp_path, reg)
+    elif attack == "absent":
+        (tmp_path / "prove/fv1/history" / reg["previous_register_sha256"]).unlink()
+    elif attack == "reset":
+        reg.pop("previous_register_sha256")
+    else:
+        (tmp_path / "prove/fv1/history" / reg["previous_register_sha256"]).write_text("{}")
+    _fv_write(tmp_path, rec, reg)
+    assert _fv_error(tmp_path, rec)
+
+
+def test_fv1r04_worker_archives_before_atomic_replace(tmp_path):
+    loop = _fv_loop()
+    reg = install_fv1_history(tmp_path, fv1_fixture()[0], repaired=True)
+    folder = tmp_path / "private"
+    folder.mkdir(mode=0o700)
+    path = folder / "register.json"
+    path.write_text(json.dumps(reg))
+    pin = loop.sha(path)
+    reg["pending"] = ["pending"]
+    loop.save(path, pin, reg)
+    assert loop.sha(folder / "history" / pin) == pin == json.loads(path.read_bytes())["previous_register_sha256"]
+    fresh = loop.sha(path)
+    loop.save(path, fresh, reg)
+    assert loop.sha(path) == fresh
+    reg["findings"][0]["events"][0].update(detail="replaced")
+    with pytest.raises(ValueError):
+        loop.save(path, fresh, reg)
+    assert loop.sha(path) == fresh
+
+
+def test_fv1r05_classes_are_derived_by_revision(tmp_path):
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    item = reg["findings"][0]
+    view = packaging.fv1_classes(item, "d"*64, ["3"*64])
+    assert view == {"d"*64:"OPEN", "a"*64:"FIXED", "3"*64:"UNTESTED"}
+    item["events"].append(dict(state="REOPENED", media_sha256="a"*64))
+    assert packaging.fv1_classes(item, "d"*64, [])["a"*64] == "REGRESSED"
+    rec["closure"]["classes"]["A"]["d"*64] = "FIXED"
+    assert _fv_error(tmp_path, rec)
+
+
+@pytest.mark.parametrize("actor", ["fixture wrіter", "fixture-wri\u200bter", "fiXture.writer", "fixture‑writer"])
+def test_fv1r06_alias_is_not_an_independent_reviewer(tmp_path, actor):
+    rec, con = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    rec["blind"]["viewer_id"] = actor
+    assert fv1_run(rec, con)["status"] == "HELD"
+    rec["closure"]["human_av"]["by"] = actor
+    _fv_proof(tmp_path, rec["closure"]["human_av"], "human_av")
+    _fv_write(tmp_path, rec, reg)
+    assert _fv_error(tmp_path, rec)
+
+
+@pytest.mark.parametrize("key", ["baseline", "reference", "source"])
+def test_fv1r07_11_require_actual_bytes_not_only_digests(tmp_path, key):
+    rec, con = fv1_fixture()
+    install_fv1_history(tmp_path, rec)
+    comp = rec["comparison"]
+    pins = dict(baseline=comp["baseline_sha256"], reference=next(iter(comp["attributes"].values()))["reference_sha256"],
+                source=rec["subject"]["source_provenance_sha256"])
+    (tmp_path / "prove/fv1/evidence" / pins[key]).write_bytes(b"unrelated")
+    assert _fv_error(tmp_path, rec)
+    rec["subject"].pop("source_provenance_sha256")
+    assert fv1_run(rec, con)["status"] == "HELD"
+
+
+def test_fv1r08_digest_rotation_is_not_a_diagnosis(tmp_path):
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    item = reg["findings"][0]
+    events = item["events"]
+    retry = [dict(e, at=e["at"].replace("01-01", "01-02")) for e in events[:3]]
+    retry[0].update(state="REOPENED")
+    retry[2].update(method_sha256="2"*64, before_sha256="a"*64, media_sha256="b"*64)
+    item.update(events=events + retry, status="FIX_IMPLEMENTED")
+    for update in ({}, {"cause": "bad join", "method_difference": "clip start"},
+                   {"cause": "wrong camera key"}):
+        retry[2].update(update)
+        if len(update) == 1:
+            retry[2].pop("method_difference", None)
+        with pytest.raises(ValueError):
+            packaging.fv1_replay(item, rec["makers"])
+    retry[2].update(method_difference="Change key timing instead of replacing frames")
+    assert packaging.fv1_replay(item, rec["makers"]) == "FIX_IMPLEMENTED"

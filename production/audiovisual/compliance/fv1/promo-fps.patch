@@ -1,0 +1,11 @@
+--- a/skills/earnalism-audiovisual/software/eav/trailer.py
++++ b/skills/earnalism-audiovisual/software/eav/trailer.py
+@@ -188,7 +188,7 @@
+         else:
+             idx, n = cards[k]
+             lab = film._label_filter(label, language, canvas) if it[3] else ""
+-            v.append(f"[{idx}:v]fps={fps},trim=end_frame={n},setpts=PTS-STARTPTS,{fit},setsar=1{lab},"
++            v.append(f"[{idx}:v]trim=end_frame={n},setpts=PTS-STARTPTS,fps={fps},{fit},setsar=1{lab},"
+                      f"format=yuv420p,settb=1/{fps}[v{k}]")
+             a.append(f"[{idx + 1}:a]atrim=duration={n / fps:.6f},asetpts=PTS-STARTPTS,{AUDIO}[a{k}]")
+         lens.append(n / fps)

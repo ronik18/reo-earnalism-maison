@@ -88,6 +88,27 @@ destination, media, caption and metadata hashes. Require independent human viewi
 native Bengali listening where applicable, compliance and all higher existing standards. A missing source,
 unsupported claim or unresolved issue holds the entire destination. No FV-1 action grants publication rights.
 
+### Proof dispatch and carried corrections
+
+Keep the entire title's `prove/fv1/` tree private. Stage only with coverage, explicit limitations and
+source provenance. For final review require full export coverage and no limitations. Store the
+`eav.fv1-sources/1` manifest at `prove/fv1/sources/<film sha256>.json` and in the evidence store under
+its own SHA-256. Bind the film and contract and supply each source's role, origin and digest. Preserve
+the actual source, reference and baseline evidence for readback. A digest alone cannot prove a comparison.
+
+Archive each replaced register in `history/<sha256>` and carry its `previous_register_sha256`, review
+rows, original findings and event prefixes forward. Require a finding count and source locations on
+non-exchange reviews. Never infer a disposition from silence. Record cut lineage, independent no-defect
+dispositions, or an explicit RETEST for a previously verified fix on a descendant. Derive FIXED, OPEN,
+REGRESSED and UNTESTED for each cut. A second failed approach requires a new diagnosis and a written
+method change. Never change historical evidence to make a later record pass.
+
+Before committing resources, run the production gate against the latest proof and governing contract.
+An independent reviewer must bind the exact action and payload with `fv1_action_sha256` in
+`prove/fv1/dispatch/<action sha256>.json`. A bounded correction may address only the recorded defect.
+Expansion requires the independent review and complete history. Both routes retain all existing cost,
+ownership, scientific, legal and human gates. Neither a dispatch record nor a receipt permits release.
+
 ### Criticism and comparison
 
 After the response, read the frozen title contract, source and rights evidence, owner amendments, the private

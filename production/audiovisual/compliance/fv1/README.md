@@ -1,6 +1,6 @@
 # FV-1 integration handoff
 
-Base `2df655edbe12efdde6eacb091469dad5d2e5ef2c`. The WS-F contribution extends the
+Reviewed against `2bee65622bc18c4371babc785178d48306f04d6b`. The WS-F contribution extends the
 [existing release workflow](../../../../skills/earnalism-audiovisual/references/release-compliance.md#fv-1).
 The [exchange claim](https://github.com/ronik18/reo-earnalism-maison/pull/136#issuecomment-7885235811)
 reserves shared integration and mirroring to Claude. The branch alone does not activate the central release hook.
@@ -22,6 +22,41 @@ unsupported title, stale response or missing receipt requires targeted reconcili
 No new task, listener, scheduled process, paid service or second budget is needed. Only a matched receipt
 advances submitted status. Bind the receipt to the case proof before final review. Reconcile new observations
 before retesting, and keep blocked items and all earlier observations visible.
+
+## FV1R review response, 22 December
+
+The first WS-F delivery ending at `de80c6dc` already reached the shared branch. Bring in this
+follow-up commit before checking the replacement patch. Do not apply the earlier patch first.
+The integration owner reviews, mirrors and tests the result. The private worker must keep manual
+holds until the integrated gates and a real full cycle have been independently verified.
+
+| Finding | Change and adversarial evidence in `software/tests/test_packaging.py` |
+|---|---|
+| FV1R-01 | Check the actual proof, contract, action and authority before committing resources. A bounded correction has one attempt, named open findings and no expansion. Tests reject unbound requests and check for no output or reservation. |
+| FV1R-02 | Retest a carried fix on each new cut. The two-cut test rejects stale or missing independent verification. |
+| FV1R-03 | Validate parent edges and allow a later first repair or independently evidenced NO_DEFECT. Test bad ancestry and forged dispositions. |
+| FV1R-04 | Archive the register before replacement. Validate predecessor chain, preserved findings, local source order and counts. Test deletion, edits, detached ancestors and stale saves. |
+| FV1R-05 | Derive the four owner classes on each revision and reject contradictory summaries. |
+| FV1R-06 | Normalize reviewer identities including invisible characters and confusables. Test aliases across roles. |
+| FV1R-07 | Bind provenance to actual source bytes and require coverage and limitations on staging and final subjects. Reject substituted or incomplete evidence. |
+| FV1R-08 | Retry needs a different diagnosis and written method change. Digest rotation fails. |
+| FV1R-09 | Ignore each private proof tree. Test the ignore rule in a disposable Git project. |
+| FV1R-10 | Keep the skill at 254 lines and cover manual promotion export with the current rules. Check the pilot link and real export tests. |
+| FV1R-11 | Read baseline and reference evidence and reject unrelated bytes under the pinned names. |
+| FV1R-12 | Advance release rules 12 to 13 and update explicit origin fixtures. Verify the new version. |
+| FV1R-13 | Add only a stable handoff pointer and hold to the shared checkpoint. Test for stale cut detail. |
+
+The 14-file `integration.patch` and separate `promo-fps.patch` replay with `git apply --check`
+and reproduce all intended bytes. The latter puts fps normalization after timestamp normalization
+for the translated trailer fixture with FFmpeg 7.1. Test it separately. Recreate the mirror from
+the resulting skill. Keep the rules-12 recheck and any later rules changes in the integration
+owner's queue. Renumber and retest if that owner has already advanced the rules.
+
+Focused Python 3.11 run on the integrated review copy with both changes and a refreshed mirror:
+185 tests and 9 subtests passed. Includes packaging, manual promo and social, skill length,
+mirror, the translated promo render, caption retiming, release integration and title literals.
+The broader exploratory run had nine failures. The failing cases passed on targeted reruns with
+the recovered fixtures, correct rules version and promo filter fix. This is local evidence only.
 
 ## Independent integration
 
@@ -53,7 +88,7 @@ observations. The target and six package roles come from the existing publicatio
 of approved export, contract, profile, target, payload or role hash requires a new binding. If assessment
 cannot be completed, keep the hold and advance a different eligible issue.
 
-## Verification at handoff
+## Earlier verification at handoff
 
 * Both frozen title digests matched. The board contains 19 distinct images. All 19 IDs and source links
   matched the existing six profiles. No board image, private response, grant or source media is included.

@@ -42,6 +42,26 @@ def save(path, previous, data):
         payload = json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False).encode() + b"\n"
         if hashlib.sha256(payload).hexdigest() == previous:
             return
+        if previous is not None:
+            old = read(path, previous)
+            fv.fv1_successor(old, data)
+            history = path.parent / "history"
+            history.mkdir(mode=0o700, exist_ok=True)
+            check(not history.is_symlink() and history.stat().st_mode & 0o077 == 0, "unsafe archive")
+            snapshot = history / previous
+            if not snapshot.exists():
+                with snapshot.open("xb") as fh:
+                    fh.write(path.read_bytes())
+                    fh.flush()
+                    os.fsync(fh.fileno())
+            check(not snapshot.is_symlink() and sha(snapshot) == previous, "changed predecessor")
+            fd = os.open(history, os.O_RDONLY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+            data["previous_register_sha256"] = previous
+            payload = json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False).encode() + b"\n"
         with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
             temp.write(payload)
             temp.flush()
@@ -258,6 +278,18 @@ def stage(reg, root, helper_sha, run, admission, media, proof_pin):
     check(fv._fv_digest(proof_pin), "pinned private preflight required")
     proof = read(admission, proof_pin)
     cut = sha(media)
+    check(fv._fv_digest(proof.get("source_provenance_sha256"))
+          and fv._fv_text(proof.get("coverage")) and fv._fv_text(proof.get("limitations")),
+          "missing source, coverage or limitations")
+    sources = read(admission.parent / proof["source_provenance_sha256"], proof["source_provenance_sha256"])
+    check(sources.get("schema") == "eav.fv1-sources/1" and sources.get("film_sha256") == cut
+          and sources.get("contract_sha256") == proof["contract_sha256"]
+          and isinstance(sources.get("sources"), list) and sources["sources"], "wrong source manifest")
+    for source in sources["sources"]:
+        ref = source["sha256"]
+        check(fv._fv_text(source["role"]) and fv._fv_text(source["origin"]) and fv._fv_digest(ref)
+              and not (admission.parent / ref).is_symlink() and sha(admission.parent / ref) == ref,
+              "missing source bytes")
     check(proof["media_sha256"] == cut and proof["previous_sha256"] != cut
           and all(proof.get(k) is True for k in ("private_owner_only", "verified_upload", "technical_pass",
                  "timing_preserved", "captions_checked", "audio_preserved", "integrity_pass", "material_change")),
@@ -297,6 +329,8 @@ def stage(reg, root, helper_sha, run, admission, media, proof_pin):
           "staged request binding")
     reg.setdefault("staged", {})[req["id"]] = {
         "ids": proof["ids"], "proof_sha256": proof_pin, "request_sha256": req["sha256"],
+        "source_provenance_sha256": proof["source_provenance_sha256"], "coverage": proof["coverage"],
+        "limitations": proof["limitations"],
         "media_sha256": cut, "av_sha256": proof["av_sha256"], "contract_sha256": proof["contract_sha256"]}
     reg["pending"] = [dict(request_id=req["id"], issue="verify owner-only relay delivery", stale=False)]
     return req["sha256"]

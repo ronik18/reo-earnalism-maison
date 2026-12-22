@@ -189,5 +189,16 @@
     "cash": 0,
     "independent_viewing": false,
     "release": false
+  },
+  "fv1r_followup": {
+    "at": "2026-12-22T08:02:18.757891+00:00",
+    "base": "2bee65622bc18c4371babc785178d48306f04d6b",
+    "findings": "FV1R-01 through FV1R-13",
+    "status": "Awaiting independent integration and retest",
+    "patch_sha256": {
+      "integration.patch": "1c4d18503c23567eab6b2ab2b37382a703b24395aada1f45b67485a1046a6175",
+      "promo-fps.patch": "cb54f1cf28dfac2386997e68873010550a54d404cf9d2f84c024f79a9674d5cd"
+    },
+    "release": false
   }
 }
