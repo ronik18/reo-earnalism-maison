@@ -241,9 +241,10 @@ REVIEW_SKEW = timedelta(minutes=5)                              # CR8-12: nor mo
 HEDGES = ("awaiting", "not yet", "subject to", "provisional", "pending", "to be confirmed", "tbc", "unverified", "assumed", "draft",
           # CR9-02: ordinary qualifiers and conditional openers (a phrase is matched as whole tokens)
           "on condition", "in progress", "to follow", "not confirmed", "no reply", "applied for", "should be", "yet to",
-          "once", "until", "unless", "if", "tba", "wip",
-          # RC10-02: a due date is a future step (next_due: counsel sign-off)
-          "due")
+          "once", "until", "unless", "if", "tba", "wip")
+# RC11-04: not the bare word "due" (due diligence, no fee is due, the credit is due to ...), but a due date as a future step; these
+# are phrases on the token stream, so separators and case do not defeat them (next_due: counsel sign-off).
+HEDGE_DUE_PHRASES = ("next due", "due by", "due on", "due date", "falls due", "is due to be")
 # CR9-02: and word stems (a token that STARTS with one is a hedge: awaits, unconfirmed, uncleared, tentatively, expected, ...).
 HEDGE_STEMS = ("await", "unconfirm", "unclear", "tentativ", "prelim", "interim", "presum", "believ", "outstand", "expect",
                "assum", "unverif", "provisional", "likel", "draft", "pending")
@@ -273,20 +274,29 @@ _CONFUSABLE = str.maketrans({"\u0410": "a", "\u0412": "b", "\u0415": "e", "\u041
                              "\u13da": "t", "\u13df": "c", "\u13b3": "w", "\u13d4": "n"})
 
 
-def _tokens(text):
+_WORD_BOUNDARY = re.compile(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|(?<=[A-Za-z])(?=[0-9])|(?<=[0-9])(?=[A-Za-z])")
+
+
+def _tokens(text, words=False):
+    """Whole tokens of a normalised string. `words` (RC11-02): also split at a case change (subjectToCounsel, HTTPResponse) and
+    at a letter-digit boundary (subject2counsel); every scan for hedge or negative words reads words, while the slugs of
+    labels and status keys keep the unsplit tokens."""
     text = unicodedata.normalize("NFKC", text)
     text = unicodedata.normalize("NFKD", text)                       # CR8-11: and with combining marks stripped
     text = "".join(c for c in text if unicodedata.category(c) not in ("Cf", "Cc", "Mn", "Me") or c in " \t\n")
+    if words:
+        text = _WORD_BOUNDARY.sub(" ", text)
     text = text.translate(_CONFUSABLE).casefold()
-    return [t for t in re.split(r"[^0-9a-z]+", text) if t]
+    toks = [t for t in re.split(r"[^0-9a-z]+", text) if t]
+    return ["to" if t == "2" else t for t in toks] if words else toks        # subject2counsel: a lone 2 is read as "to"
 
 
 _PHRASES = tuple(tuple(_tokens(w)) for w in NEGATIVE_PREFIXES)
-_HEDGE_PHRASES = tuple(tuple(_tokens(w)) for w in HEDGES)
+_HEDGE_PHRASES = tuple(tuple(_tokens(w)) for w in HEDGES + HEDGE_DUE_PHRASES)
 
 
 def _phrase_in(text, phrases):
-    toks = _tokens(text)
+    toks = _tokens(text, words=True)
     return any(toks[i:i + len(p)] == list(p) for p in phrases for i in range(len(toks) - len(p) + 1))
 
 
@@ -330,7 +340,7 @@ def _hedged(text, quotes=()):
     if _negative_in(text):
         return True
     rest = _strip_for_hedge(text, quotes)
-    return _phrase_in(rest, _HEDGE_PHRASES) or any(t.startswith(HEDGE_STEMS) for t in _tokens(rest))
+    return _phrase_in(rest, _HEDGE_PHRASES) or any(t.startswith(HEDGE_STEMS) for t in _tokens(rest, words=True))
 
 
 def negative_in_path(text):
@@ -534,6 +544,7 @@ def note_asset_kinds(reader, rows):
                     kinds[key] = row["kind"]
     try:
         reader.asset_kinds = kinds
+        reader.captures = capture_bindings(rows)
     except AttributeError:
         pass
 
@@ -602,41 +613,48 @@ def scope_refusals(scope, need):
 
 
 MAX_QUOTES, MAX_QUOTE_CHARS, MIN_QUOTE_CHARS = 20, 400, 8
-# RC10-01: a quotation exempts hedge wording only when its file is a captured third-party or owner source.
+# RC10-01, RC11-01: a quotation exempts hedge wording only when its file is a captured source of the title: a plain file under
+# rights/licences/ or rights/pages/ whose path and sha256 are the licence_evidence {path, sha256} of an asset row in
+# rights/assets.json that carries a source_url (http or https) and a fetch or read time (licence_evidence.fetched_at, or the
+# row's licence_read_at). The folder alone is never enough, and no owner or repository file is a source (RC11-03).
 SOURCE_DIRS = (("rights", "licences"), ("rights", "pages"))
-OWNER_SOURCE_DIR = ("docs", "media-studio")
-OWNER_SOURCE_NAME = re.compile(r"^(?:OWNER_AMENDMENTS_|MANDATE_)[A-Za-z0-9_.-]*\.md$")
 
 
-def _plain_file_problem(base, parts):
-    """Why the file at base/parts is not a plain file (a symbolic link on its path, a hard link, unreadable); None when it is."""
-    if base is None:
-        return "no base"
-    cur = Path(base)
-    for part in parts:
-        cur = cur / part
-        if cur.is_symlink():
-            return "symbolic link"
-    try:
-        if cur.is_file() and cur.stat().st_nlink > 1:
-            return "hard link"
-    except OSError:
-        return "unreadable"
-    return None
-
-
-def captured_source(reader, rel):
-    """RC10-01: True when `rel` (as cited) is a captured source: a plain file under the title's rights/licences/ or rights/pages/
-    folder, or an owner-amendment or mandate file directly under the repository's docs/media-studio/. No `..`, no absolute or
-    backslash path, no symbolic link, no hard link (the same location rule as every other evidence file)."""
-    if not isinstance(rel, str) or not rel or rel.startswith("/") or "\\" in rel or any(p in (".", "..", "") for p in rel.split("/")):
+def _timestamp(value):
+    if not isinstance(value, str) or not value.strip():
         return False
-    if rel.startswith("@repo/"):
-        parts = Path(rel[len("@repo/"):]).parts
-        return len(parts) == 3 and parts[:2] == OWNER_SOURCE_DIR and bool(OWNER_SOURCE_NAME.fullmatch(parts[2])) \
-            and _plain_file_problem(getattr(reader, "repo", None), parts) is None
+    try:
+        datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        return True
+    except (ValueError, OverflowError):
+        return False
+
+
+def capture_bindings(rows):
+    """{sha256: {path, ...}}: the licence or page files an asset row binds to a source address and a fetch or read time."""
+    out = {}
+    for row in rows if isinstance(rows, list) else []:
+        ev = row.get("licence_evidence") if isinstance(row, dict) else None
+        if not isinstance(ev, dict) or not isinstance(ev.get("sha256"), str) or not isinstance(ev.get("path"), str):
+            continue
+        url = row.get("source_url")
+        if not (isinstance(url, str) and re.match(r"^https?://\S+$", url.strip())):
+            continue
+        if _timestamp(ev.get("fetched_at")) or _timestamp(row.get("licence_read_at")):
+            out.setdefault(ev["sha256"], set()).add(ev["path"])
+    return out
+
+
+def captured_source(reader, rel, sha):
+    """True when the title file `rel` with this sha256 is a captured source (see above). Fails closed on every doubt: no `..`,
+    no absolute, backslash or @repo path, no symbolic or hard link, and an exact path and hash binding in the ledger."""
+    if not isinstance(rel, str) or not rel or rel.startswith("/") or rel.startswith("@") or "\\" in rel \
+            or any(p in (".", "..", "") for p in rel.split("/")):
+        return False
     parts = Path(rel).parts
-    return len(parts) >= 3 and parts[:2] in SOURCE_DIRS and _located(reader, rel) is None
+    if not (len(parts) >= 3 and parts[:2] in SOURCE_DIRS and _located(reader, rel) is None):
+        return False
+    return isinstance(sha, str) and rel in (getattr(reader, "captures", None) or {}).get(sha, ())
 
 
 def verified_quotes(reader, doc):
@@ -664,9 +682,10 @@ def verified_quotes(reader, doc):
             problems.append(f"a quotation must be {MIN_QUOTE_CHARS} to {MAX_QUOTE_CHARS} characters")
         elif path is None or not reader.note(path) or reader.seen.get(path) != q["sha256"]:
             problems.append("a quotation's sha256 is not that of a file this record cites")
-        elif not captured_source(reader, path):
-            problems.append("a quotation from a file that is not a captured source (rights/licences/, rights/pages/ or an "
-                            "owner-amendment file) exempts nothing; reword the hedge or resolve it")
+        elif not captured_source(reader, path, q["sha256"]):
+            problems.append("a quotation from a file that is not a captured source (a rights/licences/ or rights/pages/ file that an "
+                            "asset row binds, by path and sha256, to a source_url and a fetched_at) exempts nothing; reword the "
+                            "hedge or resolve it")
         else:
             source = _plain_text(reader, path)
             at = flat(source).find(text) if source is not None else -1
@@ -1126,6 +1145,10 @@ class _Check:
         if scope == "WORLDWIDE" and areas == []:
             return
         if scope != "LIMITED" or not self.regions(areas):
+            bad = sorted({t for t in areas if not (isinstance(t, str) and REGION.fullmatch(t))}, key=str) \
+                if scope == "LIMITED" and isinstance(areas, list) else []
+            if bad:
+                self.add(gid, label + ": rights territory " + ", ".join(map(str, bad)) + " is not an assigned ISO 3166-1 alpha-2 code")
             self.add(gid, label + ": worldwide rights not established")
             return
         for d in distribution:
@@ -1418,6 +1441,11 @@ class _Check:
                 if not isinstance(applied, dict) or applied.get("account_id") != account or applied.get("film_sha256") != self.film_sha or applied.get("metadata_sha256") != payload_sha or applied.get("territories") != areas:
                     self.add("regions.eligibility", platform + ": saved geoblock not bound to exact package/account/territories")
             else:
+                bad = sorted({t for t in areas if not (isinstance(t, str) and REGION.fullmatch(t))}, key=str) \
+                    if scope == "RESTRICTED" and isinstance(areas, list) else []
+                if bad:
+                    self.add("regions.eligibility", platform + ": destination territory " + ", ".join(map(str, bad))
+                             + " is not an assigned ISO 3166-1 alpha-2 code")
                 self.add("regions.eligibility", platform + ": unknown distribution (public/unlisted may be worldwide)")
                 scope, areas = "WORLDWIDE", []
             out.append({"platform": platform, "account_id": account, "visibility": visibility, "scope": "WORLDWIDE" if scope == "WORLDWIDE" else "RESTRICTED", "territories": areas, "metadata_sha256": payload_sha})

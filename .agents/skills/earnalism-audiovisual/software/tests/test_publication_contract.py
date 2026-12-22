@@ -1973,6 +1973,46 @@ class RC10ContractTests(unittest.TestCase):
         self.assertTrue(pc._Check.regions(["IN", "US"]))
         self.assertFalse(pc._Check.regions(["IN", "UK"]))
 
+    # --- rules 12 -----------------------------------------------------------------------------------------------------------
+    def test_rc11_02_case_changes_and_digit_joins_are_word_boundaries_in_values_and_keys(self):
+        for text in ("cleared subjectToCounsel", "cleared ifApproved", "cleared clearedIfApproved", "cleared untilSignoff",
+                     "cleared onceSigned", "cleared subject2counsel", "cleared nextDue counsel", "cleared SubjectToCounsel",
+                     "cleared AwaitingReview"):
+            with self.subTest(text):
+                self.assertTrue(pc._hedged(text), text)
+                self.assertTrue(pc.tripwire({"note": text}, hedge=True))
+        for doc in ({"subjectToCounsel": True}, {"clearedIfApproved": True}, {"subject2counsel": 1}):
+            with self.subTest(doc):
+                self.assertTrue(pc.tripwire(doc, hedge=True), doc)
+        for text in ("Read the HTTPResponse headers", "The sha256 of the page matches", "Checked 2026-12-18", "Take2 of the narration"):
+            with self.subTest(text):
+                self.assertFalse(pc._hedged(text), text)
+        self.assertEqual(pc._tokens("subjectToCounsel"), ["subjecttocounsel"])          # the slug of a label is unchanged
+        self.assertEqual(pc._tokens("HTTPResponse2x", words=True), ["http", "response", "to", "x"])
+
+    def test_rc11_04_the_bare_word_due_is_not_a_hedge_but_a_due_date_is(self):
+        self.assertEqual(len(pc.HEDGES), 24)
+        self.assertNotIn("due", pc.HEDGES)
+        for text in ("Cleared after due diligence of the licence page.", "No fee is due under the licence.",
+                     "The page was read with due care.", "Royalties due: none.", "Cleared; the credit is due to NASA as the page requires."):
+            with self.subTest(text):
+                self.assertFalse(pc._hedged(text), text)
+        for text in ("cleared, next_due: counsel sign-off", "next due Friday", "due by Friday", "due on 5 January", "the due date is open",
+                     "falls due next month", "the review is due to be signed", "cleared NextDue", "cleared due_by_friday"):
+            with self.subTest(text):
+                self.assertTrue(pc._hedged(text), text)
+
+    def test_rc11_05_a_destination_or_rights_territory_that_is_not_iso_is_a_named_hold(self):
+        s = build()
+        s["metadata"]["destinations"][0]["distribution"].update(scope="RESTRICTED", territories=["XK"])
+        got = result(s)["gates"]["regions.eligibility"]
+        self.assertEqual(got["status"], "HOLD")
+        self.assertTrue(any("XK is not an assigned ISO 3166-1 alpha-2 code" in o for o in got["open"]), got["open"])
+        s = build()
+        s["script"]["rights_scope"].update(scope="LIMITED", basis="licence_limit", territories=["IN", "UK"])
+        got = result(s)
+        self.assertTrue(any("UK is not an assigned ISO 3166-1 alpha-2 code" in o for g in got["gates"].values() for o in g["open"]))
+
 
 def load_tests(loader, tests, pattern):
     """CR6ContractTests inherits the helpers of CR5EvidenceContentTests; only its own tests are added to the run."""

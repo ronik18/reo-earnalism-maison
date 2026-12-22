@@ -30,7 +30,7 @@ CLEARANCE_SCHEMA = "eav.script-clearance/1"
 ASSETS_SCHEMA = "eav.asset-rights/1"
 DISCLOSURE_SCHEMA = "eav.disclosure/1"
 NARRATION_SCHEMA = "eav.narration-verification/1"
-RULES = 11                      # allowlist: every PASS needs a registered, hash-bound review record (rules 11: a quotation exempts only a captured source, no field name is exempt in a value, ISO territories); older decisions are stale
+RULES = 12                      # allowlist: every PASS needs a registered, hash-bound review record (rules 12: a quotation exempts only a ledger-bound capture, hedges read in camelCase and digit joins, no field name is exempt in a value, ISO territories); older decisions are stale
 POLICY = "contracts/publication-policy.json"
 REPO = "@repo/"
 GATES = ("prove.verdict", "script.facts", "script.originality", "script.ownership", "assets.rights", "voice.licence",
@@ -116,6 +116,7 @@ class _Reader:
         self.sha_owners = {}          # sha256 -> the ids of the asset rows that claim it (CR9-05)
         self.hash_only_rows = set()   # rows whose bytes are deliberately not held: recorded, and they hold (CR8-05)
         self.asset_kinds = {}         # asset id or sha256 -> kind (the uses a review of that asset has to cover, rules 10)
+        self.captures = {}            # sha256 -> the licence/page paths an asset row binds to a source_url and a fetch time (RC11-01)
         self.distribution_territories = None   # "worldwide" or the territories of the destinations (set by the contract layer)
         self.relied_cites = {}        # (record path, item) -> the files that record cites (person_must_read)
         self.attested = {}            # row id -> the file its sha256 is attested by (person_must_read)
@@ -1233,6 +1234,9 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
     # a title that declares none leaves every registered record unbound to a producer, so it holds.
     reader.producer = declared.get("producer") if isinstance(declared, dict) and _text(declared.get("producer")) else None
     reader.manifest_index = _manifest_index(root)
+    # RC11-01: the captured sources a quotation may rest on come from the asset ledger, read before any review is judged
+    _ledger, _why = reader.json("rights/assets.json", ASSETS_SCHEMA)
+    reader.captures = publication_contract.capture_bindings(_ledger.get("assets") if isinstance(_ledger, dict) else None)
     gates = [_prove_gate(reader, root, film_sha)]
 
     # the script: five separate decisions; the owner's approval of the wording is editorial_approval only
