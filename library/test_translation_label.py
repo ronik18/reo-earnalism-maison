@@ -43,7 +43,6 @@ class TranslationLabelTests(TestCase):
         call_command('seed_local_pilot', stdout=io.StringIO())
         self.en = Edition.objects.get(pk='20000000-0000-4000-8000-000000000001')
         self.bn = Edition.objects.get(pk='20000000-0000-4000-8000-000000000002')
-        # Verified, as a reader must be to open the full text; an unverified account gets 403 on the reader page.
         self.user = get_user_model().objects.create_user('translation-reader@example.test', 'Translation-Reader-47', is_verified=True)
         # force_login alone is signed out again by DeviceSessionMiddleware: the browser must hold the device cookie.
         self.client.force_login(self.user)
@@ -51,7 +50,7 @@ class TranslationLabelTests(TestCase):
         request.session = self.client.session
         bind_device(request, self.user)
         request.session.save()
-        self.client.cookies[getattr(settings, 'DEVICE_COOKIE_NAME', '__Host-earnalism_device')] = request._maison_device_cookie
+        self.client.cookies[settings.DEVICE_COOKIE_NAME] = request._maison_device_cookie
 
     def translate(self, method='ai', credit='', model='claude-sonnet-5-5'):
         self.en.translated_from = self.bn
@@ -67,7 +66,8 @@ class TranslationLabelTests(TestCase):
             reader = self.client.get(reader['Location'])
         self.assertEqual(title.status_code, 200)
         self.assertEqual(reader.status_code, 200)
-        for page in (title, reader):  # both must be the signed-in reader's pages, not a guest's
+        for page in (title, reader):
+            # Both pages must be the signed-in reader's own, or the labels were only checked for a guest.
             body = re.search(r'<body\b[^>]*>', page.content.decode()).group(0)
             self.assertIn('data-member="true"', body)
             self.assertIn(f'data-member-id="{self.user.public_id}"', body)

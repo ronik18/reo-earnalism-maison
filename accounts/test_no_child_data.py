@@ -118,7 +118,7 @@ class GuardianRouteRefusedTests(TestCase):
         request.session = self.client.session
         services.bind_device(request, user)
         request.session.save()
-        self.client.cookies[getattr(settings, 'DEVICE_COOKIE_NAME', '__Host-earnalism_device')] = request._maison_device_cookie
+        self.client.cookies[settings.DEVICE_COOKIE_NAME] = request._maison_device_cookie
 
     def test_guardian_routes_refuse_in_every_territory_even_when_reenabled(self):
         parent = User.objects.create_user('parent@example.test', PASS, is_verified=True)
@@ -137,10 +137,10 @@ class GuardianRouteRefusedTests(TestCase):
                                 data = {'jurisdiction': territory, 'purpose': 'account_processing', 'notice_version': 'india-parent-v1',
                                         'method': 'india-parent-electronic-v1', 'parent_declared_adult': True, 'guardian_permission': True, **NOTICE} if method == 'post' else None
                                 response = getattr(self.client, method)(path, data, HTTP_CF_IPCOUNTRY=territory, **kwargs)
-                                # The signed-in half must really reach the route as the parent, not as a guest.
-                                user = response.wsgi_request.user
-                                self.assertEqual(user.pk if user.is_authenticated else None, parent.pk if signed_in else None)
                                 self.assert_refused(response)
+                                # The refusal must have been served to the caller this case names: the parent's session or a guest.
+                                served = response.wsgi_request.user
+                                self.assertEqual((served.is_authenticated, served.pk), (True, parent.pk) if signed_in else (False, None))
         self.assertFalse(GuardianAuthorization.objects.exists())
         self.assertFalse(OperationReceipt.objects.filter(kind__startswith='guardian.').exists())
         self.assertFalse(User.objects.filter(guardian_managed=True).exists())
