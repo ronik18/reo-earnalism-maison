@@ -3,7 +3,8 @@
 The migration is the executed truth. For the two core tables a contract drift
 once went unnoticed (defaults, an unnamed count>=0 check), so this test builds
 the SQL tables in a scratch schema and compares columns, defaults, identity
-and constraints with what the migrations built in ``public``.
+and constraints with what the migrations built in ``public``. The badge-emblem
+table is compared the same way.
 """
 import re
 from pathlib import Path
@@ -12,7 +13,7 @@ from django.db import connection
 from django.test import TransactionTestCase
 
 SQL = (Path(__file__).resolve().parents[1] / 'contracts' / 'database.sql').read_text()
-TABLES = ('maison_funnel_daily_count', 'maison_pass_interest')
+TABLES = ('maison_funnel_daily_count', 'maison_pass_interest', 'maison_track_emblem')
 SCHEMA = 'maison_contract_drift'
 
 
