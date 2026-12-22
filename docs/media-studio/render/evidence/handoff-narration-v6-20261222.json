@@ -1,0 +1,39 @@
+{
+ "schema": "earth-stops.private-handoff-receipt/1",
+ "at": "2026-12-22T06:22:40Z",
+ "delivered_and_read_back": "no",
+ "reason": "the tool that reaches the destination computer refused this agent's call; nothing was written, signed or uploaded",
+ "destination_free_space": "not read",
+ "files": [
+  {
+   "file": "p08-s44-t01.mp3",
+   "sha256": "95eb4a446057ef29a905280e0ddbf18d2b047ead9f0e791fbfdb4aacbae3af19",
+   "bytes": 140884,
+   "local_sha256_matches_index": true
+  },
+  {
+   "file": "p08-t06.mp3",
+   "sha256": "9236e2bd80ed3eebf646e560cde86a023381fda5371ab52314c62729f2ef9772",
+   "bytes": 877315,
+   "local_sha256_matches_index": true
+  },
+  {
+   "file": "p12-s71-t01.mp3",
+   "sha256": "75b6d4e0276f15c55303ad9727595226cb2a8c6336d696d3c6a513733c4f4af4",
+   "bytes": 151333,
+   "local_sha256_matches_index": true
+  },
+  {
+   "file": "p12-t03.mp3",
+   "sha256": "330cb6bc3825b7d86ad4b6011ce93ae521d7bba503fcb5d5dd316442cff4aa6b",
+   "bytes": 1268107,
+   "local_sha256_matches_index": true
+  },
+  {
+   "file": "narration-master-v6.wav",
+   "sha256": "78e6b314383a3361822418d019f37b45c971b1509bb53b74cb290c387278e056",
+   "bytes": 76674102,
+   "local_sha256_matches_index": true
+  }
+ ]
+}
