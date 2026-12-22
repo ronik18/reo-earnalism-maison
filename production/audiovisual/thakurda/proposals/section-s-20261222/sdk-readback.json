@@ -1,0 +1,211 @@
+{
+  "source_base": "2bee65622bc18c4371babc785178d48306f04d6b",
+  "scope": "Existing installed Colab SDK with synthetic HTTP responses only. No live assignments created and no account data. Requalify with the actual allocation driver before dispatch.",
+  "sdk": {
+    "version": "0.8.1",
+    "sha256": "5cfa6929c7abda92e4c23ebb8e8ad45b4bd1110eaa3a9af4b5bd89827eb46c05"
+  },
+  "client_sha256": "ba1938f90c8a4a2f3b0764115ab1cfdf82ae131b0de417fe4f1acd4137333cb5",
+  "driver_tested": false,
+  "live_positive": false,
+  "cases_executed": 32,
+  "real_http_calls": 0,
+  "transport": "Injected GET only, monitored imports, forbidden socket and subprocess calls. Three synthetic reads per case for typed reply, SDK list and observer. No writes to vendor state. Public missing-list object mapped to empty by the SDK must be unreadable to the observer.",
+  "matrix": {
+    "empty_http200": {
+      "tunnel": {
+        "sdk_count": 0,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": 0,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "xssi_only": {
+      "tunnel": {
+        "sdk_count": 0,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": 0,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "whitespace": {
+      "tunnel": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "missing_assignments_emptyobject": {
+      "tunnel": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": 0,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "explicit_assignments_empty": {
+      "tunnel": {
+        "sdk_count": 0,
+        "observed_count": 0,
+        "readable": true
+      },
+      "public": {
+        "sdk_count": 0,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "assignments_null": {
+      "tunnel": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": 0,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "malformed_json": {
+      "tunnel": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "wrong_top_list": {
+      "tunnel": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "top_null": {
+      "tunnel": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "malformed_assignments_member": {
+      "tunnel": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": 0,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "nonempty_assignments": {
+      "tunnel": {
+        "sdk_count": 1,
+        "observed_count": 1,
+        "readable": true
+      },
+      "public": {
+        "sdk_count": 0,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "explicit_runtimes_empty": {
+      "tunnel": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": 0,
+        "observed_count": 0,
+        "readable": true
+      }
+    },
+    "runtimes_null": {
+      "tunnel": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": 0,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "nonempty_runtimes": {
+      "tunnel": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": 1,
+        "observed_count": 1,
+        "readable": true
+      }
+    },
+    "malformed_runtimes_member": {
+      "tunnel": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      }
+    },
+    "nonlist_error_object": {
+      "tunnel": {
+        "sdk_count": null,
+        "observed_count": null,
+        "readable": false
+      },
+      "public": {
+        "sdk_count": 0,
+        "observed_count": null,
+        "readable": false
+      }
+    }
+  },
+  "full_matrix_sha256": "f84cdc63726cb5cfa7937b20c2e5ff6f098116fad3e274c0752ad2d417981334",
+  "control_program_sha256": "0e01cc217aa24b1bf49c14e0d74b3751135dd65c89cff9e45bb8befef6f3f0d8",
+  "dispatch_authorized": false
+}
