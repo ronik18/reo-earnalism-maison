@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-22T16:12:35Z",
+ "updated_at": "2026-12-22T16:38:50Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -460,7 +460,7 @@
    "acceptance": "Offline only; new files only; tests and tests/test_title_literals.py pass; cites references/model-routing.md for the routing rule and does not restate it; no authority over acceptance, spending or any gate; root reviews, wires any command, syncs the mirror and integrates.",
    "dependencies": [],
    "status": "in_progress",
-   "next_action": "The writer prepares it on its own branch and posts commit and hashes on PR 136.",
+   "next_action": "Integrated 22 Dec from 26a1e150 after independent retest (supervision/ws-g2-review-20261222.md): no call site wired, no authority over any gate. Open, non-blocking until an incumbent registry is used: N1 (P3), N2 (P2), N3 (P3).",
    "blocker": "",
    "evidence": [],
    "gpu": null,
