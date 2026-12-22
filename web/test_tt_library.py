@@ -2,6 +2,7 @@
 import re
 import uuid
 from pathlib import Path
+from unittest import mock
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -201,7 +202,9 @@ class LibraryParityTests(LibraryCase):
         for user in (None, self.member):
             for url, name in (self.URLS if user is None else {**self.URLS, LIST: "list"}).items():
                 with self.subTest(url=url, member=bool(user)):
-                    self.assert_parity(url, user=user, template=f"web/tt/{name}.html")
+                    # The link to the next page carries a cursor signed with the second it was made in: both designs get the same second.
+                    with mock.patch("django.core.signing.TimestampSigner.timestamp", return_value="1xfxqx"):
+                        self.assert_parity(url, user=user, template=f"web/tt/{name}.html")
                     html = self.both(url, user)[1]
                     self.assert_policy_clean(html)
                     self.assertEqual(html.count("<h1"), 1)
