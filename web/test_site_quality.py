@@ -217,14 +217,16 @@ class SiteQualityTests(TestCase):
         root = Path(settings.BASE_DIR) / "static/maison"
         with Image.open(root / "icons/favicon.ico") as ico:
             self.assertEqual(sorted(ico.info["sizes"]), [(16, 16), (32, 32), (48, 48)])
-        for name, size in (("icon-192.png", 192), ("icon-512.png", 512), ("apple-touch-icon.png", 180)):
+        for name, size in (("icon-192.png", 192), ("icon-512.png", 512), ("apple-touch-icon.png", 180),
+                           ("app-icon-192.png", 192), ("app-icon-512.png", 512), ("app-icon-maskable-512.png", 512)):
             with Image.open(root / "icons" / name) as image:
                 self.assertEqual((image.format, image.size), ("PNG", (size, size)))
         manifest = json.loads((root / "icons/site.webmanifest").read_text())
         self.assertEqual(manifest["name"], "Earnalism")
         self.assertEqual((manifest["background_color"], manifest["theme_color"]), ("#FBF6EC", "#FBF6EC"))
         self.assertEqual({(icon["src"], icon["sizes"]) for icon in manifest["icons"]},
-                         {("icon-192.png", "192x192"), ("icon-512.png", "512x512")})
+                         {("app-icon-192.png", "192x192"), ("app-icon-512.png", "512x512"),
+                          ("app-icon-maskable-512.png", "512x512")})
         card = root / "share/earnalism-share-1200x630.jpg"
         self.assertLess(card.stat().st_size, 250 * 1024)
         with Image.open(card) as image:
