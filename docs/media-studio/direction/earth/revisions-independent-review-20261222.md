@@ -242,3 +242,112 @@ outside the credits card, and the card says no endorsement is implied. No field 
   moves next) are UNTESTED: the reviewer knew the sentence.
 - Not inspected: the 10-bit signal on a 10-bit display, a delivery or platform encode, captions in a player, a real phone
   or television, the master, rights. The accepted shot 37 was not re-measured beside the new one.
+
+## 11. Retest of round oe2 (22 December 2026): shots 02 and 04, variant A
+
+Same reviewer, same role: independent, made neither clip, fixed nothing, committed nothing, no paid call. The two clips
+were looked at and measured first; the maker's account (sections 11 to 14 of `revisions-opening-ending-20261222.md`) was
+read after that. **A clip retest, not an acceptance of a shot or of the film.**
+
+### 11.1 Verdicts
+
+| Shot | Build (sha256, frames) | Verdict | Why, in one line |
+|---|---|---|---|
+| 02 | oe2 `c01c4799…`, 107 | **ACCEPT AS A CLIP** | RV-13 and RV-16 are fixed; nothing else moved; two lows stay open (RV-12, RV-15), one of them a contract decision. |
+| 04 | oe2 `e2288605…`, 218 | **ACCEPT AS A CLIP** | RV-20 is fixed by measurement and in stepped frames; RV-21 is fixed; RV-22 stays open. |
+
+Both verdicts still wait on the contract decision about variant A's tags (section 6), and on a person's viewing at speed.
+
+### 11.2 What was checked
+
+- **Integrity: pass.** Both sha256 values equal the ones given and the manifests'; 107 and 218 frames decoded with no error;
+  ProRes 422 HQ, 10 bit, 1920x1080, 24 fps, bt709. Neighbours re-verified by hash: shot 01 `65a0a7a3…`, shot 03 (A)
+  `4ec416dd…`, shot 05 `b018d7b6…`; shot 65 (A) `dd8477ee…` is unchanged.
+- **Every frame of both clips** was decoded and compared with the round-one clip of the same shot, pixel by pixel; mean
+  luma, frame-to-frame difference, text strength, arrow pixels, edge sharpness and motion were measured on every frame.
+  Looked at: a 15-frame strip of each clip, consecutive frames 150 to 155 of shot 04 at twice size, the left column of shot
+  02 at full size and at 480 wide, the three Earths of the last frame at full size and at twice size.
+- "In motion" here means stepped frames and consecutive-frame measurements. **Nothing was played at speed.**
+
+### 11.3 Findings that touched shot 02 or shot 04, classed
+
+| Finding | Class | Evidence (frames of the oe2 clips) |
+|---|---|---|
+| RV-12 (low): six separate texts at once | **OPEN**, not better | Shot 02: from frame 63 six texts stand together for 44 frames (round one: six for 16 frames, five for the 21 before). The count's peak is unchanged; its duration is the price of RV-13. Shot 01 was not rebuilt. |
+| RV-13 (medium): "(arrows: schematic)" 16 frames | **FIXED** | First seen on frames 56 to 57, whole on 63 to 106: 44 frames, 1.83 s, with the two lines above it. Readable at 480 wide (ascender 33 px at 1080, the size of the right-hand units). |
+| RV-14 (medium, B only) | **UNTESTED** | Variant B was not rebuilt and is kept as a comparison only. |
+| RV-15 (low, A only): no tag after the stop | **OPEN** | Frames 0 to 56 are pixel for pixel round one's; the tag leaves on 32 to 34. Contract decision. |
+| RV-16 (low): six words in 1.54 s | **FIXED** | 37 to 44 whole frames. The block is first seen on frame 56, the spoken "and" starts on frame 58.1, the block is whole on 63, "air" starts on 65.8. |
+| RV-19 (low): clouds freeze on the 02 to 03 cut | **OPEN**, unchanged | Cut step -5.9; none needed with the tag 'The question'. |
+| RV-20 (low, medium if seen): sharp and soft frames alternate | **FIXED** by measurement and in stepped frames; at speed **UNTESTED** | Case 1 (frames 100 to 217): frame-to-frame step of the edge measure 12.4 per cent of its level in round one, 0.2 per cent now. Case 2 (112 to 217): 13.0 per cent to 3.5 per cent, largest step 7.5 per cent; late in the shot a slow swell of about 8 per cent over six frames remains. At twice size, frames 150 to 155 look alike; at three times size the softest and the sharpest late frame of Case 2 (213, 198) cannot be told apart. Round one's alternation was plain in the same crops. |
+| RV-21 (low): near-black opening | **FIXED** | Rings, heading and tag are whole on frame 0 (heading at full strength on frames 0 to 59; round one: from frame 12). |
+| RV-22 (low): credit lines 3 px apart; Cases 1 and 3 alike in a still | **OPEN**, unchanged | Line rows 841 to 882 and 885 to 925, as in round one. |
+| RV-23 (medium, B only) | **UNTESTED** | As RV-14. |
+
+Nothing is REGRESSED.
+
+### 11.4 The questions put to the retest
+
+**(a) Shot 02.**
+
+- *Is "(arrows: schematic)" readable for long enough?* Yes, at full size and at 480 wide. The claim of 44 whole frames and
+  eight words in 1.83 s is confirmed by my own measure (4.4 words a second; tight, and the voice says the same thing at the
+  same time).
+- *Does the cue sit right against the narration (timing v7)?* Yes. Timing v7's words for this shot are those of v5. The
+  block fades in over the spoken "and" (58.1) and is whole three frames before "air" (65.8). It states "still moving east"
+  about a second before the voice ends "do not" (88.8 to 107): a label read slightly ahead, not a conflict.
+- *The line stands before its arrows.* On the encoded clip the sea arrows are first visible on frame 84 and whole on 94, on
+  the end of "sea" (79.2 to 85.0). The line is therefore whole 21 frames before the first arrow shows and 31 before the
+  arrows are whole. **The maker's record says frame 78 and "about 14" and "22"; the clip does not show an arrow before
+  frame 84.** For those 0.9 s the only arrow on screen is the one in the panel, which is itself labelled "schematic". A
+  small oddity, not a misreading and not a reason to hold the clip; a person at speed may prefer the arrows cued on "air".
+- *Is the left column crowded?* Dense, not broken. From frame 63: four lines (rows 295 to 519) and the panel 42 px under
+  them, all readable at 480 wide. The first line is a separate statement but sits at the same spacing as the others (gaps of
+  24, 22 and 12 px); its own leader keeps it apart. Dropping the disclosure line would bring the count down by one; that is
+  a disclosure decision, not the reviewer's.
+- *Does any leader or arrow touch text?* No, on every frame from 57 to 106. Least distance from a leader to any text: 12.2
+  px by my mask (the leader's own start beside "east"); to the disclosure line 23 px. In round one the same leader ran
+  through the closing bracket of that line, which I had not listed; it is cured.
+
+**(b) Shot 04.**
+
+- *Is the sharpness flicker gone?* Yes for Case 1. For Case 2 it is cut to about a quarter (my measure) and is not visible in
+  stepped frames; see RV-20 above. My figures differ in scale from the maker's (another box, another edge measure); the
+  direction and the size of the change agree.
+- *Is the cost acceptable: Cases 1 and 2 evenly softer than Case 3?* Yes. At full size the three Earths of the last frame
+  look equally sharp to me; at twice size, side by side, Case 3's clouds are slightly crisper than Case 2's. A still Earth
+  that is a little crisper than two moving ones misleads nobody, and at this size it does not read as a defect. It is far
+  less than round one's pulse.
+- *Does Case 2 ending a quarter degree short show?* No. Against Case 3's pose the surface is about 1.3 px off at full size
+  (0.3 px at 480 wide); it cannot be seen without differencing.
+- *Rings and heading on frame 0?* Whole. *The cuts?* 03 (A) to 04: 28.6 to 2.4, a step of -26.2 onto a dark slate that now
+  carries the tag, the heading and the three rings from its first frame. 04 to 05: 25.6 to 63.4, +37.8, as before. Both
+  work on paper; whether the two steps nine seconds apart are comfortable is for a person at speed.
+
+**(c) Anything new, on every frame.**
+
+- Shot 02: frames 0 to 56 are identical to round one. On frames 57 to 106 every difference lies inside one box at the
+  left block and its leader (x 112 to 704, y 364 to 611). The disclosure line is now grey and one size down, the size of the
+  right-hand units. No luma step, flicker spike, repeated frame or change to the planet, the panel or the sea arrows.
+- Shot 04: outside the three Earths nothing differs after frame 9 (frames 0 to 9 differ by the rings and heading now being
+  whole). Case 3 is unchanged. Case 1 arrives about three rendered frames behind round one's pose and its ground stops
+  three frames later: the spin arrow collapses on frames 73 to 78 (was 71 to 75) and the three small arrows come on frame 86
+  (was 83), still inside the spoken "dead," (73.6 to 90.8). Case 2 arrives about one rendered frame off round one's pose
+  with the same slowing curve. These are changes, not faults.
+- One thing to watch at speed, measured and not seen: after Case 1's stop the amount of change from frame to frame
+  alternates (whole-Earth difference 2.9, 2.35, 2.9, 2.35), because each frame is a mix of a pair. The clouds' measured
+  travel alternates only between 0.72 and 0.65 px a frame, so the drift itself is even to 0.07 px. I do not expect it to
+  show.
+- No luma step in either clip other than the designed fade-ins; no repeated frame in a moving Earth.
+
+**A correction to section 4 of this review.** The cut table called shot 02's first frame "identical" to shot 01's last. The
+luma step is 0.0; the picture continues by one frame's motion (mean difference 3.6). Shot 02's first frame is unchanged in
+oe2, so the cut is as reviewed.
+
+### 11.5 Not inspected in this retest
+
+- **Sound: the clips carry none.** Cue-to-word timing was checked against timing v7's word times only.
+- **Playback at speed by a person is still owed** for: the disclosure line ahead of its arrows; any pulse or doubling in
+  Cases 1 and 2; the cut from shot 03 onto the slate and the step into shot 05; Case 1's stop on "dead".
+- Variant B (not rebuilt). Shots 01, 03 and 65 (unchanged; their round-one findings stand as classed). A 10-bit display, a
+  delivery encode, a real phone, a cold viewer.
