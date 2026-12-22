@@ -68,3 +68,17 @@ Clip sha256 `886e1de14651215d0c23207fa3db0215ce92e2f5b404a34632a892fb077ad173`: 
 | GP-37 new | **OPEN (low)** | 220-222: the near foot hangs in the air above the finger that should carry him. *Fix:* keep it planted until the far foot meets the bough (about 225). |
 
 Do not use 220-225 as control pictures. `f166-seat-d` and `f206-d` come from proof-d's rig; 206 no longer matches this clip. The next proof needs only 217-230 re-rendered and rechecked. The palm proof (G1) is still not affected.
+
+## Proof-f retest (same reviewer and limits: stills only, not watched in real time)
+
+Clip sha256 `d7a01ec142087b71685c03931429f7eb2f11e724a7791cdc441261b156a79f90`: verified. **Verdict: PASS as a staging proof; no high or medium finding open.** Changed frames confirmed: 217-230 differ from proof-e by 33 to 2,077 pixels (threshold 14); every other frame by at most 2 pixels, which is compression noise. Frames 215-231 were looked at enlarged; the maker's notes were read afterwards. He is fully clothed in all of them: head, hands, and feet to just above the ankle are bare.
+
+- **GP-27: FIXED.** 218-228: the hem lies on the finger and only the leading foot comes out, with ankle and heel. No view in under the skirt; at 218-219 a small gap behind the far ankle shows grey cloth only. 188-217 stay as passed in proof-e.
+- **GP-36: FIXED.** 217-228: the near hand goes past his hip to his front, always below the shoulder.
+- **GP-37: FIXED.** No foot hangs in the air; the near foot is covered from 219 and is on the bough from 226.
+- **GP-34: OPEN (low), nearly closed.** 226-228 lie cleanly on the fingertips; at 229-230 the edge is still ragged.
+- **GP-38 new, OPEN (low).** 217-219: the hem falls over the near foot in three frames, with a square step in it at 218-219. It may show as a flick in motion. *Fix in the next pass:* spread it over six to eight frames.
+- **GP-39 new, OPEN (low).** 220-225, most at 221-223: the cloth on the leading leg reads like a trouser leg with a cuff. Not a dignity problem, but a generator could draw trousers. *Rule:* say "one long smock, no trousers" in the prompt and do not use 218-225 as control pictures.
+- Still open from before, low: GP-09, GP-25, GP-33. GP-20 is open by nature. GP-13, 15, 22, 23, 24 stay UNTESTED.
+
+This PASS closes the frame-level retest only. It does not answer the silent comprehension test, judge real-time motion, or accept a shot. `f206-d` was made from an older rig and no longer matches the clip at 206.
