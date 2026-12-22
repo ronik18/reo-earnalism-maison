@@ -342,6 +342,19 @@ test("Persistent navigation takes the next page's route, class, language and mem
   assert.deepEqual(current, body("reader", "room tt room-focused has-persistent-player", "bn"));
 });
 
+test("Persistent navigation takes the next page's saved reader theme, and drops it when that page has none", () => {
+  // A real dataset turns an assigned undefined into the text "undefined", so the key has to go, not be emptied.
+  const dataset = (values: Record<string, string>) =>
+    new Proxy(values, { set: (target, key, value) => Reflect.set(target, key, String(value)) }) as unknown as DOMStringMap;
+  const body = (values: Record<string, string>) => ({ className: "room tt", lang: "en", dataset: dataset(values) });
+  const shared = { route: "reader", member: "true", memberId: "m1", offlineEnabled: "false" };
+  const current = body({ ...shared, route: "listen" });
+  adoptBody(current, body({ ...shared, readerThemeSaved: "sepia" }));
+  assert.equal(current.dataset.readerThemeSaved, "sepia");
+  adoptBody(current, body(shared));
+  assert.equal("readerThemeSaved" in current.dataset, false);
+});
+
 test("Persistent navigation preserves auth boundaries and native hash/external links", () => {
   const base = "https://example.test/en/listen/book/";
   assert.equal(internalPageURL("/bn/explore/", base)?.pathname, "/bn/explore/");

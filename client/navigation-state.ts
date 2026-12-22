@@ -30,7 +30,11 @@ export function preservePlayer(
 }
 
 type PageBody = Pick<HTMLElement, "className" | "lang" | "dataset">;
-/** The body element stays while audio plays, so everything a stylesheet or script reads from it has to follow the page. */
+/**
+ * The body element stays while audio plays, so these follow the page: its class list (theme, route state, motion),
+ * language, route, member and offline attributes, and the reader theme saved to the account. Any other attribute a
+ * page's body gains has to be added here.
+ */
 export function adoptBody(current: PageBody, next: PageBody): void {
   current.className = next.className + " has-persistent-player";
   current.lang = next.lang;
@@ -38,6 +42,10 @@ export function adoptBody(current: PageBody, next: PageBody): void {
   current.dataset.member = next.dataset.member;
   current.dataset.memberId = next.dataset.memberId;
   current.dataset.offlineEnabled = next.dataset.offlineEnabled;
+  // Only a page with a saved theme has this one, and assigning undefined would write the word "undefined".
+  if (next.dataset.readerThemeSaved === undefined)
+    delete current.dataset.readerThemeSaved;
+  else current.dataset.readerThemeSaved = next.dataset.readerThemeSaved;
 }
 
 export function trustedIslandModule(
