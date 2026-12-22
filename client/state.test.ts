@@ -1909,3 +1909,143 @@ test("Every buyable Pass card carries its market's tax, price-lock and seller li
   assert.deepEqual(offerCard({ kind: "edition_purchase", auto_renews: false, price: { amount_minor: 500, currency: "INR" } }, terms), { lines: [], buyable: true });
 });
 import "./settings-state.test.ts";
+
+import { adoptPageAssets, siteAsset } from "./navigation-state";
+{
+  const PAGE = "https://example.test/en/explore/",
+    BUNDLE = "https://example.test/static/maison/dist/shell-ABC123.js",
+    ROOT = "https://example.test/static/maison/";
+  /** Just enough of an element: attributes as properties, its place in the head, and load and error events. */
+  class FakeNode {
+    head?: FakeHead;
+    media = "";
+    async?: boolean;
+    listeners: Record<string, () => void> = {};
+    constructor(readonly tag: string, private address: string, readonly names: string[] = []) {}
+    get href() { return new URL(this.address, PAGE).href; }
+    set href(value) { this.address = value; }
+    get src() { return this.href; }
+    set src(value) { this.address = value; }
+    getAttribute() { return this.address; }
+    get classList() { return { contains: (name: string) => this.names.includes(name) }; }
+    addEventListener(name: string, run: () => void) { this.listeners[name] = run; }
+    remove() { this.head!.nodes = this.head!.nodes.filter((node) => node !== this); }
+    after(node: FakeNode) { node.head = this.head; this.head!.nodes.splice(this.head!.nodes.indexOf(this) + 1, 0, node); }
+  }
+  class FakeHead {
+    nodes: FakeNode[] = [];
+    append(node: FakeNode) { node.head = this; this.nodes.push(node); }
+    querySelectorAll(selector: string) { return this.nodes.filter((node) => selector.startsWith(node.tag)); }
+  }
+  const page = (styles: (string | FakeNode)[], scripts: string[] = []) => {
+    const head = new FakeHead();
+    for (const style of styles) head.append(typeof style === "string" ? new FakeNode("link", style) : style);
+    for (const script of scripts) head.append(new FakeNode("script", script));
+    return {
+      head,
+      importNode: (node: FakeNode) => new FakeNode("link", node.getAttribute(), node.names),
+      createElement: () => new FakeNode("script", ""),
+      names: (tag = "link") => head.nodes.filter((node) => node.tag === tag).map((node) => node.href.replace(ROOT, "")),
+      find: (name: string) => head.nodes.find((node) => node.href.endsWith(name))!,
+    };
+  };
+  type Page = ReturnType<typeof page>;
+  const adopt = (current: Page, next: Page, options: { signal?: AbortSignal; patience?: number } = {}) =>
+    adoptPageAssets(current as unknown as Document, next as unknown as Document, {
+      pageURL: PAGE, currentBundleURL: BUNDLE, signal: new AbortController().signal, ...options });
+  const css = (name: string) => `/static/maison/${name}`;
+  const player = (name: string) => new FakeNode("link", css(name), ["pl-css"]);
+  const waits = async (work: Promise<unknown>) =>
+    Promise.race([work.then(() => false), new Promise((resolve) => setTimeout(() => resolve(true), 5))]);
+
+  test("Page assets come from this site's static files only", () => {
+    assert.equal(siteAsset("/static/maison/tt/home.css?v=1", ".css", PAGE, BUNDLE), ROOT + "tt/home.css?v=1");
+    for (const address of [null, "", "https://evil.test/static/maison/a.css", "//evil.test/a.css", "data:text/css,a{}",
+      "/media/a.css", "/static/maison/../../media/a.css", "/static/maison/a.js", "https://u:p@example.test/static/maison/a.css"])
+      assert.equal(siteAsset(address, ".css", PAGE, BUNDLE), undefined, String(address));
+    // A release keeps its static files on the asset host, where the bundle came from too.
+    const cdn = "https://assets.example.test/static/abc/maison/";
+    assert.equal(siteAsset(cdn + "tt/home.css", ".css", PAGE, cdn + "dist/shell-A1.js"), cdn + "tt/home.css");
+    assert.equal(siteAsset(css("tt/home.css"), ".css", PAGE, cdn + "dist/shell-A1.js"), undefined);
+  });
+
+  test("The next page's missing style sheet is added once, and applied only when the page is put in place", async () => {
+    const current = page([css("app.css"), css("tt/home.css")]), next = page([css("app.css"), css("tt/library.css?v=2")]);
+    const kept = current.find("app.css"), work = adopt(current, next);
+    assert.equal(await waits(work), true, "waits for the sheet");
+    assert.deepEqual(current.names(), ["app.css", "tt/library.css?v=2", "tt/home.css"]);
+    const sheet = current.find("library.css?v=2");
+    assert.equal(sheet.media, "not all");
+    sheet.listeners.load();
+    (await work)();
+    assert.equal(sheet.media, "");
+    assert.deepEqual(current.names(), ["app.css", "tt/library.css?v=2"]);
+    assert.equal(current.find("app.css"), kept, "the shell's sheet was not loaded again");
+    const again = await adopt(current, next);
+    again();
+    assert.deepEqual(current.names(), ["app.css", "tt/library.css?v=2"]);
+  });
+
+  test("Style sheets of another site are ignored", async () => {
+    const current = page([css("app.css")]);
+    (await adopt(current, page([css("app.css"), "https://evil.test/static/maison/a.css"], ["https://evil.test/a.js"])))();
+    assert.deepEqual(current.names(), ["app.css"]);
+    assert.deepEqual(current.names("script"), []);
+  });
+
+  test("Navigation goes on when a style sheet fails, and when one never answers", async () => {
+    for (const fail of [true, false]) {
+      const current = page([css("app.css")]), work = adopt(current, page([css("app.css"), css("gone.css")]), { patience: 20 });
+      if (fail) current.find("gone.css").listeners.error();
+      (await work)();
+      assert.equal(current.find("gone.css").media, "");
+    }
+  });
+
+  test("The player's style sheets stay on every page", async () => {
+    const current = page([css("app.css"), player("bf/player.css"), player("tt/play.css")]);
+    const work = adopt(current, page([css("app.css"), css("tt/library.css")]));
+    current.find("library.css").listeners.load();
+    (await work)();
+    assert.deepEqual(current.names(), ["app.css", "tt/library.css", "bf/player.css", "tt/play.css"]);
+    (await adopt(current, page([css("app.css"), player("bf/player.css"), player("tt/play.css")])))();
+    assert.deepEqual(current.names(), ["app.css", "bf/player.css", "tt/play.css"]);
+  });
+
+  test("Style sheets take the next page's order", async () => {
+    const current = page([css("app.css"), css("tt/pages.css")]);
+    const work = adopt(current, page([css("app.css"), css("tt/forms.css"), css("tt/pages.css")]));
+    current.find("forms.css").listeners.load();
+    (await work)();
+    assert.deepEqual(current.names(), ["app.css", "tt/forms.css", "tt/pages.css"]);
+    const turned = page([css("tt/pages.css"), css("tt/forms.css")]), turning = adopt(turned, page([css("tt/forms.css"), css("tt/pages.css")]));
+    turned.head.nodes.at(-1)!.listeners.load();
+    (await turning)();
+    assert.deepEqual(turned.names(), ["tt/forms.css", "tt/pages.css"]);
+  });
+
+  test("A page script the document lacks runs once; one that is running is not run again for a newer version", async () => {
+    const current = page([], [css("app.js?v=1")]), next = page([], [css("app.js?v=2"), css("tt/home.js?v=1")]);
+    const work = adopt(current, next);
+    assert.equal(await waits(work), true, "waits for the script");
+    const script = current.find("home.js?v=1");
+    assert.equal(script.async, false);
+    script.listeners.load();
+    (await work)();
+    (await adopt(current, next))();
+    assert.deepEqual(current.names("script"), ["app.js?v=1", "tt/home.js?v=1"]);
+  });
+
+  test("A navigation overtaken by another takes back its style sheets, and one in place keeps them", async () => {
+    const overtaken = new AbortController(), current = page([css("app.css")]), next = page([css("app.css"), css("tt/learn.css")]);
+    const work = adopt(current, next, { signal: overtaken.signal });
+    overtaken.abort();
+    assert.deepEqual(current.names(), ["app.css"], "at once, before the other navigation looks at the head");
+    await work;
+    const done = new AbortController(), second = adopt(current, next, { signal: done.signal });
+    current.find("learn.css").listeners.load();
+    (await second)();
+    done.abort();
+    assert.deepEqual(current.names(), ["app.css", "tt/learn.css"]);
+  });
+}

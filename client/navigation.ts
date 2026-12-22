@@ -1,6 +1,7 @@
 import { refreshCatalogue } from "./api";
 import {
   adoptBody,
+  adoptPageAssets,
   internalPageURL,
   preservePlayer,
   trustedIslandModule,
@@ -65,6 +66,12 @@ export async function navigatePage(url: URL, pop = false) {
     const modules = incomingModules.filter((src) => src !== nextShell);
     const lifecycle = await import("./lifecycle");
     if (!navigationLifetime.current(controller)) return;
+    const applyAssets = await adoptPageAssets(document, next, {
+      pageURL: url.href,
+      currentBundleURL: trustedBundleURL,
+      signal: controller.signal,
+    });
+    if (!navigationLifetime.current(controller)) return;
     enhancedHistory = true;
     history.scrollRestoration = "manual";
     if (!pop) {
@@ -85,6 +92,7 @@ export async function navigatePage(url: URL, pop = false) {
       if (node instanceof HTMLScriptElement && node.src) continue;
       document.body.insertBefore(document.importNode(node, true), persistent);
     }
+    applyAssets();
     adoptBody(document.body, next.body);
     document.documentElement.lang = next.documentElement.lang;
     document.documentElement.dataset.uiLocale =

@@ -85,6 +85,150 @@ export function sameShellBuild(
   }
 }
 
+/** The address of a style sheet or script of this site, whole; nothing for any other address, which is then left alone. */
+export function siteAsset(
+  address: string | null,
+  extension: ".css" | ".js",
+  pageURL: string,
+  currentBundleURL: string,
+): string | undefined {
+  if (!address) return;
+  try {
+    // The bundles are in maison/dist/ of the static files, on this origin or on the asset host the security policy names.
+    const root = new URL("../", currentBundleURL),
+      asset = new URL(address, pageURL);
+    if (
+      asset.origin === root.origin &&
+      asset.pathname.startsWith(root.pathname) &&
+      asset.pathname.endsWith(extension) &&
+      !asset.username &&
+      !asset.password
+    )
+      return asset.href;
+  } catch {
+    /* Not an address. */
+  }
+}
+
+type PageAssets = {
+  pageURL: string;
+  currentBundleURL: string;
+  signal: AbortSignal;
+  /** The longest a page waits for its styles and scripts, in milliseconds. */
+  patience?: number;
+};
+const STYLES = 'link[rel="stylesheet"]';
+/**
+ * Brings in the style sheets and head scripts the next page names and this document lacks, and waits for them, each
+ * loaded or failed. Call the returned function as the page is put in place: the new sheets start to apply and those only
+ * the last page used go. Until then they apply to nothing, and an aborted navigation takes them away again.
+ *
+ * Sheets keep the next page's order, because rules of equal weight are settled by it. The sheets of the player
+ * (link.pl-css) stay as long as the document: the player goes on after its page.
+ * A script runs once in the document's life, before the page it is for is in place, so it has to start on
+ * "maison:navigated" too, as tt/home.js does. Scripts in the body are not taken: the bundles there are mounted by
+ * navigatePage, and room/reader-theme.js only does ahead of the first paint what the reader does as it mounts.
+ */
+export async function adoptPageAssets(
+  current: Document,
+  next: Document,
+  { pageURL, currentBundleURL, signal, patience = 3000 }: PageAssets,
+): Promise<() => void> {
+  const present = Array.from(
+    current.head.querySelectorAll<HTMLLinkElement>(STYLES),
+  );
+  const used = new Set<HTMLLinkElement>(),
+    added: { link: HTMLLinkElement; media: string }[] = [],
+    loading: Promise<void>[] = [];
+  const settled = (node: HTMLElement) =>
+    new Promise<void>((resolve) => {
+      node.addEventListener("load", () => resolve(), { once: true });
+      node.addEventListener("error", () => resolve(), { once: true });
+    });
+
+  let last: HTMLLinkElement | undefined,
+    from = 0;
+  for (const source of Array.from(
+    next.head.querySelectorAll<HTMLLinkElement>(STYLES),
+  )) {
+    const href = siteAsset(
+      source.getAttribute("href"),
+      ".css",
+      pageURL,
+      currentBundleURL,
+    );
+    if (!href) continue;
+    const at = present.findIndex(
+      (link, index) => index >= from && link.href === href,
+    );
+    let link = present[at];
+    if (link) from = at + 1;
+    else {
+      link = current.importNode(source, true);
+      link.href = href;
+      added.push({ link, media: link.media });
+      link.media = "not all";
+      loading.push(settled(link));
+      if (last) last.after(link);
+      else current.head.append(link);
+    }
+    used.add(link);
+    last = link;
+  }
+
+  // By path: a script already running is not run again because a newer version of it has been released.
+  const running = new Set(
+    Array.from(
+      current.head.querySelectorAll<HTMLScriptElement>("script[src]"),
+    ).map((script) => new URL(script.src).pathname),
+  );
+  for (const source of Array.from(
+    next.head.querySelectorAll<HTMLScriptElement>(
+      'script[src]:not([type="module"])',
+    ),
+  )) {
+    const src = siteAsset(
+      source.getAttribute("src"),
+      ".js",
+      pageURL,
+      currentBundleURL,
+    );
+    if (!src || running.has(new URL(src).pathname)) continue;
+    running.add(new URL(src).pathname);
+    // A script element copied from a parsed document never runs.
+    const script = current.createElement("script");
+    script.src = src;
+    script.async = false;
+    loading.push(settled(script));
+    current.head.append(script);
+  }
+
+  const withdraw = () => added.forEach(({ link }) => link.remove());
+  signal.addEventListener("abort", withdraw, { once: true });
+  if (loading.length) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    await Promise.race([
+      Promise.all(loading),
+      new Promise<void>((resolve) => {
+        timer = setTimeout(resolve, patience);
+        signal.addEventListener("abort", () => resolve(), { once: true });
+      }),
+    ]);
+    clearTimeout(timer);
+  }
+  return () => {
+    signal.removeEventListener("abort", withdraw);
+    for (const { link, media } of added) link.media = media;
+    const hrefs = new Set(Array.from(used, (link) => link.href));
+    for (const link of present)
+      if (
+        !used.has(link) &&
+        (!link.classList.contains("pl-css") || hrefs.has(link.href))
+      )
+        link.remove();
+  };
+}
+
 export class LatestNavigation {
   private active?: AbortController;
   begin() {

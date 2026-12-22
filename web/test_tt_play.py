@@ -79,6 +79,8 @@ class AudioPlayPageTests(PlayPageCase):
     def test_the_new_styles_come_after_the_player_stylesheet_the_client_looks_up(self):
         _, tt = self.pages()
         self.assertRegex(tt, r'<link rel="stylesheet" class="pl-css" href="/static/maison/bf/player\.css')
+        # client/navigation-state.ts keeps the sheets of this class on every page the player goes on to.
+        self.assertRegex(tt, r'<link rel="stylesheet" class="pl-css" href="/static/maison/tt/play\.css')
         names = re.findall(r'<link rel="stylesheet"[^>]* href="/static/maison/([^"?]+)', tt)
         self.assertEqual(names[-4:], ["tt/tt.css", "tt/player.css", "bf/player.css", "tt/play.css"])
 
