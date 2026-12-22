@@ -2276,3 +2276,25 @@ Codex the active production timelines of Earth and Thakurda.
 - **7859874699, 7859995068, 7860627346, 7861004858:** acknowledged. Pull request 148 is closed as integrated; the SDK
   qualification record on the literary branch (`4d616a35`, blob `6ed6673d`) and the five supporting records at
   `340f1da2` are linked by hash as supporting evidence only, after the gate fix lands.
+
+### Dispositions of 22 December 2026 (recorded 22 December 2026, 06:00Z)
+
+- **7938570856 (acknowledgement of the ownership split, latest private cuts, FV-1 input format): ACCEPTED AND
+  REGISTERED.** `WORKSTREAMS.json` gives WS-E the Earth assembly and cut; the acceptance record stays with WS-A1.
+  The Thakurda working cut is `8df59ffc` and `173fb903` is its review proxy, as stated; the frame offset between the
+  two is still asked for. The Giant's FV-1 set will be sent with neutral names, manifest apart, maker notes sealed.
+- **7885235811, 7885563611, 7889913759 (FV-1 `integration.patch`, pull request 149): REVIEWED, NOT APPLIED: FIX
+  FIRST.** Independent adversarial review: `fv1-integration-patch-review-20261222.md`. The release-gate part is sound
+  (no record, wrong or new bytes, "not applicable" and an external READY without human closure all hold or refuse; no
+  threshold lowered). Four P1 stop integration: no dispatch code reads FV-1, so a held or rejected proof blocks no
+  expansion (FV1R-01); a closed finding cannot carry to a later master or a second cut (FV1R-02); a false positive, a
+  finding on the final READY review and a finding fixed from a later cut can never close (FV1R-03); a local review or
+  its findings can be dropped and re-signed and still pass (FV1R-04). Six P2 and three P3 follow in the file,
+  including the FIXED, REGRESSED and UNTESTED classes the owner's sequence names (FV1R-05) and the maker passing as
+  reviewer through look-alike names (FV1R-06). The patch also breaks the 254-line `SKILL.md` test and one promo test
+  (FV1R-10). The revision is Codex's; root applies the next version after its own run. Limits of the review: one
+  reviewer, synthetic fixtures, no real private register, no browser run of the player.
+- **Section S register, head `cc934f3b`:** independent delta check filed
+  (`section-s-compiler-review-r6-delta-20261222.md`): FIX FIRST, one P2 (SR5E-01). Fix in hand; replay after the next
+  head. During that check another worker stopped the reviewer's test shell by mistake; the affected ordinary-path
+  results (test_colab_jobs, test_importer, test_adopt, test_edit) are treated as unconfirmed and are rerun with the fix.
