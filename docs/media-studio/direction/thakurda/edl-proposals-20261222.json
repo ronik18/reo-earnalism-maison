@@ -1,0 +1,853 @@
+{
+ "schema": "earnalism.direction.edl-proposals.v1",
+ "title": "thakurda",
+ "date": "2026-12-22",
+ "status": "proposal for the timeline owner; not an acceptance, not a release decision, no spending authority",
+ "cut": {
+  "name": "live cut j",
+  "file": "film-01-live-1080p-full.mp4",
+  "sha256_prefix": "8df59ffcf393",
+  "seconds": 1707.652,
+  "fps": 24,
+  "caption_cues": 518,
+  "clock": "all in/out values are mm:ss.mmm on the caption clock of cut j; master time = live time - 24.833 s",
+  "shot_ids": "j-era plans at commit edf4a7cc; the checkout's current shot plans were re-mapped after j and must not be used to place these edits",
+  "frame_numbers": "estimates in the numbering of the packet proxy (frame N at N/24 + 0.021 s; file hash prefix 173fb903, not linked to j by any record); Codex restates them on j"
+ },
+ "actions": [
+  "cut",
+  "insert",
+  "hold",
+  "replace",
+  "sound"
+ ],
+ "new_assets": {
+  "NA-08-GIVER": {
+   "needed": "only if F2-E1 and F2-E2 both fail review",
+   "spec": "repair-direction-20261222.md, finding 2",
+   "generation": "required, not requested"
+  },
+  "NA-23-KUSUM": {
+   "needed": "only if j's Kusum stills fail identity",
+   "spec": "repair-direction-20261222.md, finding 5",
+   "generation": "required, not requested"
+  },
+  "NA-28-EMBRACE": {
+   "needed": "for the actual embrace; F6-E1 is the no-generation interim",
+   "spec": "repair-direction-20261222.md, finding 6",
+   "generation": "required, not requested"
+  }
+ },
+ "dependency_keys": {
+  "H1..H8": "handoff-to-codex.md items",
+  "L1..L9": "native-listener-sheet.md items"
+ },
+ "proposals": [
+  {
+   "id": "F1-A-1",
+   "finding": 1,
+   "solves": "opening shows four different elders",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "00:03.500",
+   "out": "00:07.300",
+   "scene": null,
+   "shots_j": [
+    "welcome"
+   ],
+   "action": "replace",
+   "source": "production/audiovisual/thakurda/stills/retouch/f01s028-16--c3-1.png",
+   "preserved_speech": true,
+   "dependencies": [
+    "H7"
+   ],
+   "test": "T-F1",
+   "note": "garlanded doorway; re-burn captions of cues 1-7 on the new welcome picture; welcome voice and music bed untouched"
+  },
+  {
+   "id": "F1-A-2",
+   "finding": 1,
+   "solves": "opening shows four different elders",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "00:07.300",
+   "out": "00:14.500",
+   "scene": null,
+   "shots_j": [
+    "welcome"
+   ],
+   "action": "replace",
+   "source": "production/audiovisual/thakurda/stills/stills-thakurda-identity-redo/f01s010-1--c3.png",
+   "preserved_speech": true,
+   "dependencies": [],
+   "test": "T-F1",
+   "note": "the one elder of the opening; sha256 prefix f6243e941eb532bb; push in 4 per cent"
+  },
+  {
+   "id": "F1-A-3",
+   "finding": 1,
+   "solves": "opening shows four different elders",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "00:14.500",
+   "out": "00:18.000",
+   "scene": null,
+   "shots_j": [
+    "welcome"
+   ],
+   "action": "replace",
+   "source": "existing still: the j still of f01s010 shot 16 (Nayanjor mansion)",
+   "preserved_speech": true,
+   "dependencies": [
+    "H7"
+   ],
+   "test": "T-F1"
+  },
+  {
+   "id": "F1-A-4",
+   "finding": 1,
+   "solves": "opening shows four different elders",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "00:18.000",
+   "out": "00:20.000",
+   "scene": null,
+   "shots_j": [
+    "welcome"
+   ],
+   "action": "replace",
+   "source": "existing still: the j still of f01s003 shot 5 (two houses side by side)",
+   "preserved_speech": true,
+   "dependencies": [
+    "H7"
+   ],
+   "test": "T-F1"
+  },
+  {
+   "id": "F1-A-5",
+   "finding": 1,
+   "solves": "opening shows four different elders",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "00:20.000",
+   "out": "00:24.700",
+   "scene": null,
+   "shots_j": [
+    "welcome"
+   ],
+   "action": "replace",
+   "source": "existing still: the j still of f01s004 shot 1 (barred window, lit window next door)",
+   "preserved_speech": true,
+   "dependencies": [
+    "H7"
+   ],
+   "test": "T-F1"
+  },
+  {
+   "id": "F1-A-6",
+   "finding": 1,
+   "solves": "title collage may show several elders",
+   "variant": "first_choice",
+   "status": "conditional: only if Codex finds more than one elder tile",
+   "in": "00:24.700",
+   "out": "00:28.800",
+   "scene": null,
+   "shots_j": [
+    "title"
+   ],
+   "action": "replace",
+   "source": "existing stills: keep one elder tile (f01s010-1--c3), other elder tiles become places",
+   "preserved_speech": true,
+   "dependencies": [
+    "H7"
+   ],
+   "test": "T-F1"
+  },
+  {
+   "id": "F1-B",
+   "finding": 1,
+   "solves": "opening shows four different elders",
+   "variant": "alternative",
+   "status": "proposed",
+   "in": "00:03.500",
+   "out": "00:24.700",
+   "scene": null,
+   "shots_j": [
+    "welcome"
+   ],
+   "action": "replace",
+   "source": "existing clip: keep exactly one of the four welcome clips, the other three replaced by F1-A places",
+   "preserved_speech": true,
+   "dependencies": [
+    "H7"
+   ],
+   "test": "T-F1",
+   "note": "which clip is kept is chosen by an independent viewer against the elder of 09:24"
+  },
+  {
+   "id": "F2-E1-0",
+   "finding": 2,
+   "solves": "hand damage in the handoff clip",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "08:07.350",
+   "out": "C (provisional 08:10.729)",
+   "scene": "f01s008",
+   "shots_j": [
+    7
+   ],
+   "action": "hold",
+   "source": "existing clip f01s008-7-t2-c1, first frame to frame L, untouched and not retimed",
+   "preserved_speech": true,
+   "dependencies": [
+    "H1",
+    "H2"
+   ],
+   "test": "T-F2",
+   "proxy_frames_estimate": "11696 to L (provisional L 11776)",
+   "note": "C = L+1; L is the last frame with all three hands whole at full size; C may move earlier by up to 6 frames to a word onset, never later; if L < 11744 drop the clip and start F2-E1-A at 08:07.350"
+  },
+  {
+   "id": "F2-E1-A",
+   "finding": 2,
+   "solves": "hand damage in the handoff clip",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "C (provisional 08:10.729)",
+   "out": "08:13.863",
+   "scene": "f01s008",
+   "shots_j": [
+    7
+   ],
+   "action": "cut",
+   "source": "production/audiovisual/thakurda/clip-sources/f01s008-7.png",
+   "preserved_speech": true,
+   "dependencies": [
+    "H1",
+    "H2",
+    "H3"
+   ],
+   "test": "T-F2",
+   "proxy_frames_estimate": "C to 11852",
+   "note": "listener reframe: source box x 530-1344, y 80-538 (814x458) to 1920x1080; push in 3 per cent toward the eyes; bottom edge fixed; sha256 prefix de8f09a8a9aed773; re-burn caption cue 149 on these frames"
+  },
+  {
+   "id": "F2-E1-B",
+   "finding": 2,
+   "solves": "packet changes owner, shape and company at 08:13.86",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "08:13.863",
+   "out": "08:19.210",
+   "scene": "f01s008",
+   "shots_j": [
+    8
+   ],
+   "action": "replace",
+   "source": "production/audiovisual/thakurda/clip-sources/f01s008-7.png",
+   "preserved_speech": true,
+   "dependencies": [
+    "H3"
+   ],
+   "test": "T-F2",
+   "proxy_frames_estimate": "11853 to 11980",
+   "note": "giver reframe: source box x 0-790, y 100-544 (790x444) to 1920x1080; drift 2 per cent right; replaces j shot 8 still (sha256 prefix 2f878d0e469c6903); re-burn caption cue 150"
+  },
+  {
+   "id": "F2-E1-S",
+   "finding": 2,
+   "solves": "hand damage in the handoff clip",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "08:07.350",
+   "out": "08:20.910",
+   "scene": "f01s008",
+   "shots_j": [
+    7,
+    8,
+    9
+   ],
+   "action": "sound",
+   "source": "existing mix, unchanged: narration, room and score run through; no audio edit",
+   "preserved_speech": true,
+   "dependencies": [],
+   "test": "T-F2"
+  },
+  {
+   "id": "F2-E2-A",
+   "finding": 2,
+   "solves": "hand damage in the handoff clip",
+   "variant": "fallback",
+   "status": "proposed",
+   "in": "C (provisional 08:10.729)",
+   "out": "08:13.863",
+   "scene": "f01s008",
+   "shots_j": [
+    7
+   ],
+   "action": "insert",
+   "source": "production/audiovisual/thakurda/stills/retouch/f01s008-3--c1-1.png",
+   "preserved_speech": true,
+   "dependencies": [
+    "H1",
+    "H2",
+    "H3"
+   ],
+   "test": "T-F2",
+   "proxy_frames_estimate": "C to 11852",
+   "note": "three neighbours, framed 1.15x on the black-haired moustached man, glide reversed; sha256 prefix f7bcc8d4b75fc34e"
+  },
+  {
+   "id": "F2-E2-B",
+   "finding": 2,
+   "solves": "packet changes owner, shape and company at 08:13.86",
+   "variant": "fallback",
+   "status": "proposed",
+   "in": "08:13.863",
+   "out": "08:19.210",
+   "scene": "f01s008",
+   "shots_j": [
+    8
+   ],
+   "action": "replace",
+   "source": "production/audiovisual/thakurda/stills/stills-ed96d9b7-c1of4/f01s008-6--c1.png",
+   "preserved_speech": true,
+   "dependencies": [
+    "H3"
+   ],
+   "test": "T-F2",
+   "proxy_frames_estimate": "11853 to 11980",
+   "note": "open tobacco tin, 1.2x tighter than at 08:01.8, glide reversed; sha256 prefix 3784b57354e9d6da"
+  },
+  {
+   "id": "F2-NA",
+   "finding": 2,
+   "solves": "only if E1 and E2 both fail review",
+   "variant": "last_resort",
+   "status": "not requested",
+   "in": "08:13.863",
+   "out": "08:19.210",
+   "scene": "f01s008",
+   "shots_j": [
+    8
+   ],
+   "action": "replace",
+   "source": "new asset: NA-08-GIVER",
+   "preserved_speech": true,
+   "dependencies": [
+    "generation, undecided"
+   ],
+   "test": "T-F2"
+  },
+  {
+   "id": "F3-E1-1",
+   "finding": 3,
+   "solves": "bearded grinning elder at 09:19 is a different man",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "09:19.266",
+   "out": "09:21.700",
+   "scene": "f01s010",
+   "shots_j": [
+    2
+   ],
+   "action": "replace",
+   "source": "existing still: the j still of f01s009 shot 14 (three pairs of sandals), job adopt-f01s009-stills-9b1eade87c",
+   "preserved_speech": true,
+   "dependencies": [
+    "H4"
+   ],
+   "test": "T-F3",
+   "proxy_frames_estimate": "13422 to 13480",
+   "note": "1.2x closer than its use at 09:11.8, glide reversed"
+  },
+  {
+   "id": "F3-E1-2",
+   "finding": 3,
+   "solves": "speaker not on screen for his own invitation",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "09:21.700",
+   "out": "09:28.587",
+   "scene": "f01s010",
+   "shots_j": [
+    2,
+    3
+   ],
+   "action": "hold",
+   "source": "production/audiovisual/thakurda/stills/stills-thakurda-identity-redo/f01s010-3--c2.png",
+   "preserved_speech": true,
+   "dependencies": [],
+   "test": "T-F3",
+   "proxy_frames_estimate": "13481 to 13645",
+   "note": "shot 3 starts 2.394 s earlier and holds 6.887 s; push in 5 per cent over the whole hold; sha256 prefix ffab5e45590724a5"
+  },
+  {
+   "id": "F3-E1-3",
+   "finding": 3,
+   "solves": "stubble-bearded elder with fan at 09:38.9",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "09:38.942",
+   "out": "09:43.411",
+   "scene": "f01s010",
+   "shots_j": [
+    6
+   ],
+   "action": "replace",
+   "source": "production/audiovisual/thakurda/stills/stills-ed96d9b7-c1of4/f01s010-5--c1.png",
+   "preserved_speech": true,
+   "dependencies": [],
+   "test": "T-F3",
+   "proxy_frames_estimate": "13895 to 14001",
+   "note": "cut-in 1.35x on the brass tumbler and the small cloud, slow drift up; sha256 prefix d51b917f2441cedb"
+  },
+  {
+   "id": "F3-E1-S",
+   "finding": 3,
+   "solves": "voice clarity is a listener question",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "09:19.266",
+   "out": "09:43.411",
+   "scene": "f01s010",
+   "shots_j": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "action": "sound",
+   "source": "existing mix, unchanged; no narration cut",
+   "preserved_speech": true,
+   "dependencies": [
+    "L4",
+    "L5"
+   ],
+   "test": "T-F3"
+  },
+  {
+   "id": "F3-E2-1",
+   "finding": 3,
+   "solves": "bearded grinning elder at 09:19 is a different man",
+   "variant": "fallback",
+   "status": "proposed",
+   "in": "09:19.266",
+   "out": "09:21.700",
+   "scene": "f01s010",
+   "shots_j": [
+    2
+   ],
+   "action": "hold",
+   "source": "production/audiovisual/thakurda/stills/stills-thakurda-identity-redo/f01s010-1--c3.png",
+   "preserved_speech": true,
+   "dependencies": [],
+   "test": "T-F3",
+   "note": "shot 1 still cut in 1.3x on the face, if the sandals still is unavailable"
+  },
+  {
+   "id": "F4-E1",
+   "finding": 4,
+   "solves": "a third spoken instance of one word, if confirmed",
+   "variant": "first_choice",
+   "status": "blocked on native listener",
+   "in": "20:11.710 (provisional)",
+   "out": "20:12.180 (provisional)",
+   "scene": "f01s020",
+   "shots_j": [
+    12
+   ],
+   "action": "sound",
+   "source": "narration stem of unit f01s020-005 (matches production/audiovisual/thakurda/narration/narration-elevenlabs-4c5a4e84-u2/f01s020-005.wav by duration); excise the third instance and fill the gap with the take's own breath or room tone so later timing does not move",
+   "preserved_speech": false,
+   "dependencies": [
+    "L1",
+    "H5"
+   ],
+   "test": "T-F4",
+   "note": "preserved_speech is false only for the surplus instance; nothing of the written text is removed; crossfades 15 ms; music, effects and picture untouched"
+  },
+  {
+   "id": "F4-E2",
+   "finding": 4,
+   "solves": "a third spoken instance of one word, if confirmed",
+   "variant": "fallback",
+   "status": "blocked on native listener",
+   "in": "20:06.584",
+   "out": "20:14.356",
+   "scene": "f01s020",
+   "shots_j": [
+    12
+   ],
+   "action": "sound",
+   "source": "existing alternative recordings of the same unit: production/audiovisual/thakurda/narration/narration-elevenlabs-4c5a4e84/f01s020-005.wav or production/audiovisual/thakurda/narration/narration-elevenlabs-4c5a4e84-u1/f01s020-005.wav, time-aligned to end at 20:14.356",
+   "preserved_speech": true,
+   "dependencies": [
+    "L1",
+    "H5"
+   ],
+   "test": "T-F4"
+  },
+  {
+   "id": "F4-CAP",
+   "finding": 4,
+   "solves": "caption changes before the words do",
+   "variant": "if_no_audio_edit",
+   "status": "proposed",
+   "in": "20:11.356",
+   "out": "20:12.500 (to be measured)",
+   "scene": "f01s020",
+   "shots_j": [
+    12
+   ],
+   "action": "sound",
+   "source": "caption track only: move the boundary between cues 373 and 374 to the true onset of the next phrase",
+   "preserved_speech": true,
+   "dependencies": [
+    "L1"
+   ],
+   "test": "T-F4",
+   "note": "action is a caption timing change, listed under sound because no picture or cut changes"
+  },
+  {
+   "id": "F5-E1-0",
+   "finding": 5,
+   "solves": "shot 10 motion was rejected after j",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "22:47.833",
+   "out": "22:51.600",
+   "scene": "f01s023",
+   "shots_j": [
+    10
+   ],
+   "action": "hold",
+   "source": "existing clip f01s023-10-t3-c1 if its frames in this span are clean; else the replacement still of adoption adopt-f01s023-stills-a3668b3e52",
+   "preserved_speech": true,
+   "dependencies": [
+    "H6"
+   ],
+   "test": "T-F5",
+   "proxy_frames_estimate": "32828 to 32917"
+  },
+  {
+   "id": "F5-E1-1",
+   "finding": 5,
+   "solves": "Kusum loses her face on her own accusation",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "22:51.600",
+   "out": "22:54.783",
+   "scene": "f01s023",
+   "shots_j": [
+    10
+   ],
+   "action": "cut",
+   "source": "existing still: the j still of f01s023 shot 8 (job edit-thakurda-shorts-b1-portrait, candidate 2)",
+   "preserved_speech": true,
+   "dependencies": [
+    "H6"
+   ],
+   "test": "T-F5",
+   "proxy_frames_estimate": "32918 to 32994",
+   "note": "full frame; still for 1 s then push in 2 per cent"
+  },
+  {
+   "id": "F5-E1-2",
+   "finding": 5,
+   "solves": "smiling turbaned elder over the accusation",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "22:54.783",
+   "out": "22:57.421",
+   "scene": "f01s023",
+   "shots_j": [
+    11
+   ],
+   "action": "replace",
+   "source": "existing still: the j still of f01s023 shot 8 cut in 1.3x, or the j still of shot 6 (job touchup-shorts-b-crops) if her eyes are wet in it",
+   "preserved_speech": true,
+   "dependencies": [
+    "H6"
+   ],
+   "test": "T-F5",
+   "proxy_frames_estimate": "32995 to 33057"
+  },
+  {
+   "id": "F5-E1-3",
+   "finding": 5,
+   "solves": "narrator's reaction must wait for the hurt",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "22:57.421",
+   "out": "23:07.860",
+   "scene": "f01s023",
+   "shots_j": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "action": "hold",
+   "source": "existing shots 12 to 15 as in j, untouched",
+   "preserved_speech": true,
+   "dependencies": [],
+   "test": "T-F5"
+  },
+  {
+   "id": "F5-E1-S",
+   "finding": 5,
+   "solves": "score must recede before the accusation",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "22:50.000",
+   "out": "23:07.860",
+   "scene": "f01s023",
+   "shots_j": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "action": "sound",
+   "source": "stems of music-f01s023-arc: phrase stem f01s023-phrase-743548111 faded to silence 22:50.0-22:51.2; drone 3 dB lower 22:51.2-23:07.86; no piano entry before 23:07.875; narration untouched",
+   "preserved_speech": true,
+   "dependencies": [
+    "H5"
+   ],
+   "test": "T-F5",
+   "note": "do not trim the pauses 22:54.660-22:54.905, 22:57.222-22:57.620, 22:59.049-22:59.535"
+  },
+  {
+   "id": "F5-NA",
+   "finding": 5,
+   "solves": "only if j's Kusum stills fail identity",
+   "variant": "last_resort",
+   "status": "not requested",
+   "in": "22:51.600",
+   "out": "22:57.421",
+   "scene": "f01s023",
+   "shots_j": [
+    10,
+    11
+   ],
+   "action": "replace",
+   "source": "new asset: NA-23-KUSUM",
+   "preserved_speech": true,
+   "dependencies": [
+    "generation, undecided"
+   ],
+   "test": "T-F5"
+  },
+  {
+   "id": "F6-E1-1",
+   "finding": 6,
+   "solves": "two men shown apart while the words say embrace",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "27:12.488",
+   "out": "27:14.200",
+   "scene": "f01s028",
+   "shots_j": [
+    4,
+    5
+   ],
+   "action": "hold",
+   "source": "production/audiovisual/thakurda/stills/stills-ed96d9b7-c4of4/f01s028-4--c1.png",
+   "preserved_speech": true,
+   "dependencies": [],
+   "test": "T-F6",
+   "proxy_frames_estimate": "39180 to 39220",
+   "note": "shot 4 (the balance) extended 1.712 s over the start of shot 5; same glide continued; sha256 prefix 32932503301dd264"
+  },
+  {
+   "id": "F6-E1-2",
+   "finding": 6,
+   "solves": "two men shown apart while the words say embrace",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "27:14.200",
+   "out": "P (estimate 27:18.200)",
+   "scene": "f01s028",
+   "shots_j": [
+    5
+   ],
+   "action": "replace",
+   "source": "production/audiovisual/thakurda/stills/stills-ed96d9b7-c4of4/f01s028-3--c1.png",
+   "preserved_speech": true,
+   "dependencies": [
+    "H5"
+   ],
+   "test": "T-F6",
+   "proxy_frames_estimate": "39221 to about 39316",
+   "note": "push in 1.00 to 1.22 centred between the eyes, easing in; P = the comma pause after the word of the embrace, placed on unit f01s028-003; sha256 prefix 2b8d3d26397daa90"
+  },
+  {
+   "id": "F6-E1-3",
+   "finding": 6,
+   "solves": "two men shown apart while the words say embrace",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "P (estimate 27:18.200)",
+   "out": "27:21.162",
+   "scene": "f01s028",
+   "shots_j": [
+    5
+   ],
+   "action": "replace",
+   "source": "production/audiovisual/thakurda/stills/stills-ed96d9b7-c4of4/f01s028-13--c1.png",
+   "preserved_speech": true,
+   "dependencies": [],
+   "test": "T-F6",
+   "proxy_frames_estimate": "about 39317 to 39387",
+   "note": "narrator close-up, framed 1.15x, still; sha256 prefix b7ccb3590e409bad"
+  },
+  {
+   "id": "F6-E1-4",
+   "finding": 6,
+   "solves": "full-bearded different elder at 27:21",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "27:21.162",
+   "out": "27:26.563",
+   "scene": "f01s028",
+   "shots_j": [
+    6
+   ],
+   "action": "replace",
+   "source": "production/audiovisual/thakurda/stills/retouch/f01s028-8--c1-1.png",
+   "preserved_speech": true,
+   "dependencies": [],
+   "test": "T-F6",
+   "proxy_frames_estimate": "39388 to 39517",
+   "note": "the speaker; full frame, drift opposite to its use at 27:31.587; sha256 prefix 30daf92b0bbab69d"
+  },
+  {
+   "id": "F6-E1-S",
+   "finding": 6,
+   "solves": "speech and pauses preserved",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "27:06.623",
+   "out": "27:36.869",
+   "scene": "f01s028",
+   "shots_j": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "action": "sound",
+   "source": "existing mix, unchanged; do not tighten the pause 27:13.182-27:14.220",
+   "preserved_speech": true,
+   "dependencies": [],
+   "test": "T-F6"
+  },
+  {
+   "id": "F6-NA",
+   "finding": 6,
+   "solves": "the embrace itself",
+   "variant": "full_fix",
+   "status": "needs generation; not requested",
+   "in": "27:14.200",
+   "out": "27:21.162",
+   "scene": "f01s028",
+   "shots_j": [
+    5
+   ],
+   "action": "replace",
+   "source": "new asset: NA-28-EMBRACE",
+   "preserved_speech": true,
+   "dependencies": [
+    "generation, undecided",
+    "H8"
+   ],
+   "test": "T-F6",
+   "note": "with it, use the post-j replacements of shots 3, 8 and 15 (adoption adopt-f01s028-stills-209f6874da) if they are canon-matched"
+  },
+  {
+   "id": "F7-E1-1",
+   "finding": 7,
+   "solves": "doubled last syllable",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "28:03.188",
+   "out": "28:05.059",
+   "scene": "f01s028",
+   "shots_j": [
+    15
+   ],
+   "action": "sound",
+   "source": "the owner's trial de-duplication of the last word (packet file hash prefix 332a697e), re-made by Codex from stems; nothing cut from the sentence",
+   "preserved_speech": true,
+   "dependencies": [
+    "H5",
+    "L3"
+   ],
+   "test": "T-F7"
+  },
+  {
+   "id": "F7-E1-2",
+   "finding": 7,
+   "solves": "clipped piano attack near 28:05.4",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "28:05.100",
+   "out": "28:09.700 or later",
+   "scene": "f01s028",
+   "shots_j": [
+    15,
+    16
+   ],
+   "action": "sound",
+   "source": "stems of music-f01s028-arc (solo or phrase stem): one whole note of the scene's phrase, attack at 28:05.10-28:05.20, natural decay of at least 4.5 s; remove the truncated attack",
+   "preserved_speech": true,
+   "dependencies": [
+    "H5"
+   ],
+   "test": "T-F7"
+  },
+  {
+   "id": "F7-E1-3",
+   "finding": 7,
+   "solves": "logo whoosh jumps out of silence",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "28:12.000",
+   "out": "28:13.500",
+   "scene": "end",
+   "shots_j": [
+    "logo"
+   ],
+   "action": "sound",
+   "source": "existing whoosh: 6 dB lower, 0.4 s fade-in, entering under the piano tail",
+   "preserved_speech": true,
+   "dependencies": [
+    "H5"
+   ],
+   "test": "T-F7"
+  },
+  {
+   "id": "F7-E1-4",
+   "finding": 7,
+   "solves": "picture ends 0.236 s before audio",
+   "variant": "first_choice",
+   "status": "proposed",
+   "in": "28:27.417",
+   "out": "28:27.652",
+   "scene": "end",
+   "shots_j": [
+    "end card"
+   ],
+   "action": "sound",
+   "source": "trim audio to the last picture frame with a 0.2 s fade, or hold the last frame 6 frames; record which",
+   "preserved_speech": true,
+   "dependencies": [],
+   "test": "T-F7"
+  }
+ ]
+}
