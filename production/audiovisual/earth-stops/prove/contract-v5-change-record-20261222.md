@@ -16,59 +16,73 @@ M 2). es14 `must_show` item 1 gains two demands (the mark '2015' stays as long a
 is apart from the bar, from row F-44 only, named 2020 to 2025, never shown as the present) and no demand is removed.
 Correction (finding E6R-06): the fact check of 22 December was written by the drafter of the adopted field-origin line and
 is not independent. The independent read of the field sentence and of the 2015 figure is
-`v6-independent-review-20261222.md` part 1; the added clause has had none; R-A7 and R-A5 on v7.7 are owed.
+`v6-independent-review-20261222.md` part 1, which also computed the facts of the added clause; its wording was read by the
+contract's reader (`contract-v5-read-20261222.md`, part D). R-A7 and R-A5 on v7.7 are owed.
 
-## For the owner at the freeze: two picture decisions and one support rule (none is made in the draft)
+## Third revision of the draft (22 December 2026): fixes after the independent read
 
-1. **Shot 60's corner tag "In 2015" instead of "Today".** es14 `must_show` item 5 (kept from v4) reads "The corner tag
-   'Today' on every shot (59 to 63)", and `must_not_show` item 6 refuses a tag that names a case other than the one the
-   picture shows, or no tag. The shot 60 revision B carries "In 2015" because "Today" beside a 2015 bar reads as the
-   present figure, which it is not. Using it needs item 5 changed to except shot 60 and name "In 2015" there.
-2. **Opening and ending tags, variant A** (`revisions-opening-ending-20261222.md` sections 2 and 10, point 8): no
-   'Case 1' tag on shot 02 (es01 `must_show` requires 'Case 1: the ground stops'), 'The question' instead of 'Today' on
-   shots 03 and 04 (es02 requires 'Today'), no tag on shot 65 (es15 requires 'Today' on 64 and 65 and refuses a shot with
-   no tag). es01, es02 and es15 are equal to frozen v4 in this draft. Using variant A needs those three rows changed;
-   keeping the contract's tags needs nothing.
-   The independent clip review (`revisions-independent-review-20261222.md` section 6) recommends variant A and does not
-   decide it, and names what else a new version would have to say for it: es02's caption 'Earth held still for the
-   question' is late in shot 03 (from frame 140) and absent from shot 04 (move it or drop it); the question bar leaves at
-   the stop (es01); shot 04 can then no longer count as plate seconds, so R-D4 has to be recounted; and RV-11 (shot 01's
-   turning Earth carries no disclosure for its first 3 s and no time-lapse label at its start and end, against lane rule
-   R5) is the rule owner's to decide. None of this is in the draft.
-4. **The narration and timing the draft is written against** (PROPOSED): narration master v7, audio sha256
-   `e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7`, and `timing/timing-v7.json`, sha256
-   `0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207`, 12,879 frames; both are named in the draft's note.
-3. **R-A3 is not met for the day-length figures (F-42, F-44).** R-A3 asks support "according to its class"; class D stands
-   on class S constants, and a leaned-on class S claim needs two independent sources or one NASA, NIST or NOAA reference
-   constant. The constants are the US Naval Observatory's alone and no exception is recorded. First choice, no rule change:
-   read a second institution's series (the IERS C04 series of the Paris Observatory; its hosts `hpiers.obspm.fr` and
-   `datacenter.iers.org` are refused to this session and need allowing; the two series share observations, which the
-   reader must weigh). Otherwise, a named change to R-A3 the owner sees at freeze, adding to its text: "; or, for a figure
-   derived from a national observatory's measured Earth-orientation series read first-hand, that series alone, where a
-   second product of it gives the same rounded figure and the register says it is one institution". It is a loosening and
-   is therefore not written into `contract-v5.json`.
+`contract-v5-read-20261222.md` gave the verdict FREEZE AFTER FIXES on the second revision (file sha256
+`374a0a12acae821ca7b5ade68e45fde894bc5e44063a0dc928e178b9801769eb`). The principal ruled on each finding. What was done:
+
+| Finding | Done |
+|---|---|
+| V5R-01 | six rows of es01, es02, es14 and es15 take the reader's wording (es02 `must_show` 0 with the principal's limit of one second for the reader's half a second); authority: owner section AN, 22 December 2026 (section below) |
+| V5R-02 | plan amendment 11 written as its own file, `direction-manifest-v4-amendment-11-20261222.md`, because the timing records bind the main plan by hash; the contract's note names it by sha256 |
+| V5R-03 | R-A3 is not reworded. The fact register gains row F-45 (IERS C04, second-hand, full file hash) and the principal's recorded exception for F-42 and F-44 (`sources.md`, pass 13) |
+| V5R-04 | the two clarified phrases of es14 `must_show` 1 and `must_not_show` 8 |
+| V5R-05 | `notes[13]` and `supersedes.reason` say what has and has not been read independently |
+| V5R-06 | R-D4 is unchanged. The plan's 42.9 per cent is out of date: the paper recount on timing v7 is 36.66 per cent (4,722 of 12,879 frames). It is a paper count, not the master |
+| V5R-07 | the script's status is recorded in `script-v7.7-status-20261222.md`. The script is not edited: `timing-v7.json` and the clearance records bind its bytes, and an edit makes the timing check fail |
+| V5R-08, V5R-09 | this record: no loosening of R-A3 is offered to the owner any more, and the stale texts are corrected |
+
+The same reader re-read these fixes (`contract-v5-read-20261222.md`, "Re-read of the fixes"): READY FOR THE OWNER'S FREEZE WORDS. Done after
+that re-read: the reader's sentence on the script's title is in the note, word for word, with both hashes (V5R-07); the counts in
+"Result in one paragraph" are corrected (V5R-13); the read request and the reopens file are corrected where they were false (V5R-10).
+
+## What the owner was asked at the freeze
+
+1. The six rows listed under "Six rows that follow the accepted clips": the corner tags of shots 02, 03, 04, 60 and 65, and
+   the caption 'Earth held still for the question' on shot 03 and not on shot 04. Approved: owner
+   section AN, 22 December 2026 ("Authority" below).
+2. The narration changes rest on words the owner has given: section X for the magnetic-field line, section AI for the
+   day-length line.
+
+Not a question for the owner: shot 01's opening three seconds without the time-lapse disclosure (RV-11). That rule belongs to the
+composite lane, not to the contract, and the principal has accepted it as a declared departure (`decisions.jsonl`).
+
+The draft is written against narration master v7, audio sha256
+`e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7`, and `timing/timing-v7.json`, sha256
+`0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207`, 12,879 frames; both PROPOSED, both named in the note.
 
 ## Result in one paragraph
 
-Fifteen paths differ from v4. Ten are content: six requirement fields in five rows (the script named, v7.7 for v7.5),
-`audience.source` (the same naming), and four scene items in two scenes (three changed in place, one added). Five are
-bookkeeping: `version`, `supersedes`, the missing `frozen` block, and one added note. No scorecard figure, gate, weight,
-budget figure or rejection criterion differs, no requirement row is added, removed or moved, and no requirement's pass
-mark differs. One required on-screen element is taken out (the mark "since around 1820", with the old bar value) and
-is forbidden instead. `prove-check` lists seven changes to frozen standards, so the freeze needs the owner's words.
+Twenty-one paths differ from v4. Seventeen are content: six requirement fields in five rows (the script named, v7.7 for v7.5),
+`audience.source` (the same naming), and ten scene items in five scenes (nine changed in place, one added). Six of the ten
+scene items rest on owner section AN. Four paths are bookkeeping: `version`, `supersedes`, the missing `frozen` block, and one
+added note. No scorecard figure, gate, weight, budget figure or rejection criterion differs, no requirement row is added, removed or
+moved, and no requirement's pass mark differs. One required on-screen element is taken out (the mark "since around 1820", with
+the old bar value) and is forbidden instead. `prove-check` lists ten changes to frozen standards, so the freeze command needs
+the owner's words (section AN).
 
 ## Authority
 
 - The owner's choices of wording of 22 December 2026, `docs/media-studio/OWNER_AMENDMENTS_20261222.md` **section X**:
-  "Short line (Recommended)" for the day-length line and "Reviewer's line (Recommended)" for the magnetic-field line.
-  Those two answers are the owner's own words. The sentences are the options' wording as section X records it.
+  "Reviewer's line (Recommended)" for the magnetic-field line; and **section AI**: "Longer line (Recommended)" for the
+  day-length line, which replaces section X's answer for that sentence. Those two answers are the owner's own words. The
+  sentences are the options' wording as those sections record it.
 - The same file, **section V**: "Verify the attached science corrections against authoritative sources and the actual
   recorded narration before adoption." and "Ensure visuals demonstrate the explanation instead of simply decorating
   the narration."
 - The choices are editorial. They are not a factual attestation, a rights clearance or an acceptance of any take or
   shot (owner clarifications of 17 December 2026, section A: these decisions are separate).
 - Both changes alter a fact, a figure or a claim's hedging, so the standing authority for minor narration refinements
-  (section D) does not cover them. They rest on section X.
+  (section D) does not cover them. They rest on sections X and AI.
+- The six tag and caption rows, and the freeze itself: **section AN**, 22 December 2026. Asked:
+
+  > Do you approve freezing Earth contract v5 with changes 1 to 7, including the new corner tags on shots 02, 03, 04, 60 and 65 and the "Earth held still" caption on shot 03 only?
+
+  the owner answered "Approve freeze v5". The approval is of the contract's wording. It is not acceptance of the film, factual
+  verification, rights clearance or permission to publish.
 
 ## Evidence
 
@@ -83,9 +97,9 @@ is forbidden instead. `prove-check` lists seven changes to frozen standards, so 
 
 ## The two sentences
 
-| | v4 (script v7.5) | v5 (script v7.7, proposed) |
+| | v4 (script v7.5) | v5 (script v7.7) |
 |---|---|---|
-| R1, passage 12, shot 60 (S71 in the timing file, S73 in the script's change list) | By 2015 the average day was about two milliseconds longer than 86,400 seconds, and scientists estimate it has not been exactly 86,400 seconds since around 1820. | In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds. |
+| R1, passage 12, shot 60 (S71 in the timing file, S73 in the script's change list) | By 2015 the average day was about two milliseconds longer than 86,400 seconds, and scientists estimate it has not been exactly 86,400 seconds since around 1820. | In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds, but in several years since then it has averaged slightly shorter than that. |
 | R2, passage 8, shot 37 (S44 in the timing file, S46 in the script's change list) | Earth's field comes from its fast spin together with a core of molten iron and nickel. | Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field. |
 
 ## Every changed row
@@ -138,21 +152,96 @@ the full reference is in the description (the working string is 'source: measure
 series; full reference in the description'; the exact string is set in the shot spec and in the plan amendment that
 carries shot 60 under this version, and no later string may say less); under R-E5, which is unchanged, the line names
 no agency on screen; the bar is the average of the year 2015 alone: it carries no other year, and it is not joined to
-the per-century chart of shot 63 by an arrow, a sum or a shared axis (the wording the owner chose with 'Short line
-(Recommended)', section X, speaks of 2015 only)
+the per-century chart of shot 63 by an arrow, a sum or a shared axis; the mark '2015' stays for as long as the bar is
+on screen, and never only in the corner tag; the sentence the owner chose with 'Longer line (Recommended)'
+(docs/media-studio/OWNER_AMENDMENTS_20261222.md section AI) goes on to say that several years since then averaged
+slightly shorter, and anything drawn for those years stands clear of the 2015 bar as its own labelled group (it may
+share the axis's zero line), is drawn at the bar's own scale and so hangs below zero, uses only the values of ledger
+row F-44, names them as 2020 to 2025 and is never shown as the present day
 
 Reason: v4 requires the wrong figure and the unsupported 1820 mark. The axis, the zoom note and the mark '2015' are
 kept word for word. The bar's height is now stated, a source line is added, and the bar is kept apart from the
-per-century chart. The mark 'since around 1820' is no longer required: see the next row.
+per-century chart. Later years may be drawn only as their own labelled group at the bar's own scale. The mark 'since around
+1820' is no longer required: see the next row.
 
 ### Scene es14, `must_not_show` item 8 (added; items 0 to 7 are v4's, unchanged)
 
-New: On shot 60: a bar labelled 'about 2 ms' or drawn to 2 on the axis, a timeline, a mark or any text for the year
-1820 ('since around 1820'), or the text 'not exactly 86,400 s' (the 2015 figure is about 1.3 ms, and the film says
-nothing about when the day last equalled 86,400 s)
+New: On shot 60: a bar labelled 'about 2 ms' or drawn to 2 on the axis, a timeline that starts at or marks the year
+1820, a mark or any text for the year 1820 ('since around 1820'), or the text 'not exactly 86,400 s' (the 2015 figure
+is about 1.3 ms, and the film says nothing about since when the day had not equalled 86,400 s)
 
 Reason: without it a shot that kept the old timeline beside a corrected bar would meet `must_show`. The removed
 element becomes a forbidden one.
+
+### Six rows that follow the accepted clips: authority: owner section AN, 22 December 2026
+
+Added after the independent read (V5R-01), in the reader's exact wording except one limit in es02 `must_show` item 0. The owner's
+question and answer are quoted under "Authority". The draft stays a draft until the integration owner runs the freeze.
+
+**es01 `must_show` item 6: authority: owner section AN, 22 December 2026.**
+
+Old: The case tag for shot 02 reads 'Case 1: the ground stops'; shot 01 reads 'Today'
+
+New: Shot 01 reads 'Today', and that tag stays on shot 02 while the ground still turns and leaves as the ground stops;
+after the stop shot 02 carries no corner tag, and the labels 'ground: stopped' and 'air and sea: still moving east'
+say what the picture shows
+
+Reason: shot 02 opens on a ground that is still turning, so 'Case 1' would name a case the picture does not yet show;
+after the stop the two labels say what is seen (RV-14, RV-15).
+
+**es02 `must_show` item 0: authority: owner section AN, 22 December 2026.**
+
+Old: The stopped globe with the caption 'Earth held still for the question'
+
+New: Shot 03: the stopped globe with the caption 'Earth held still for the question', on screen from no later than one
+second after the sky behind it has come to rest to the shot's last frame; shot 04, where two of the three small Earths
+turn, does not carry that caption
+
+Reason: in shot 04 two of the three small Earths turn, so the caption would be false there; in shot 03 the sky moves
+until it comes to rest, and the caption belongs to the held state.
+
+The limit of one second is the principal's choice; the reader's wording was half a second. Frozen v4 set no limit on
+this row, so any limit is a tightening. The caption is whole from frame 140 of shot 03. By the build's frame count the
+sky is at rest at frame 130, about 0.4 s earlier; by the clip review's star measurement the stars are still by frame
+120, about 0.8 s earlier. One second holds under both, so the row does not turn on which measurement is used.
+
+**es02 `must_show` item 4: authority: owner section AN, 22 December 2026.**
+
+Old: The case tag on both shots reads 'Today'
+
+New: The corner tag on both shots reads 'The question', whole by frame 6 of shot 03 and from the first frame of shot
+04, and stays to the end of each shot
+
+Reason: 'Today' contradicts a caption that says the Earth is held still, and stands over three hypothetical cases
+(RV-17, RV-23).
+
+**es14 `must_show` item 5: authority: owner section AN, 22 December 2026.**
+
+Old: The corner tag 'Today' on every shot (59 to 63)
+
+New: The corner tag 'Today' on shots 59 and 61 to 63, and the corner tag 'In 2015' on shot 60, on every frame of its
+shot (on shot 60 the tag names the year the bar measures; the later years carry their own label)
+
+Reason: the bar on shot 60 is a 2015 figure and 'Today' beside it reads as the present excess, which it is not
+(E6R-01). Every frame still has a tag.
+
+**es15 `must_show` item 3: authority: owner section AN, 22 December 2026.**
+
+Old: The corner tag 'Today' on shots 64 and 65
+
+New: The corner tag 'Today' on shot 64, which leaves with shot 64's picture in the dissolve; shot 65, the credits
+card, carries no corner tag of its own
+
+Reason: the credits card shows no Earth, so 'Today' names nothing on it (RV-24).
+
+**es15 `must_not_show` item 5: authority: owner section AN, 22 December 2026.**
+
+Old: A corner tag that names a case other than the one the picture shows, or a shot with no corner tag
+
+New: A corner tag that names a case other than the one the picture shows, or a shot with no corner tag, the credits
+card of shot 65 alone excepted
+
+Reason: follows from the row above; the exception is for that one card and no other shot.
 
 ### The script the fact rows name (six fields in five rows, and `audience.source`)
 
@@ -181,7 +270,7 @@ Outside the words listed, each field is character for character v4's (asserted b
 ## No threshold changed: the mechanical comparison
 
 Script: `production/audiovisual/earth-stops/prove/compare_contract_v4_v5.py` (reads both files, writes nothing).
-Run from the repository root on 22 December 2026, exit code 0. It prints 110 lines; the lines that are not `equal`:
+Run from the repository root on 22 December 2026, exit code 0. Its output, whole:
 
 ```
 old: production/audiovisual/earth-stops/prove/contract-v4.json (version 4, frozen True)
@@ -272,13 +361,40 @@ rows whose fields differ only in the script binding: R-CLASSES.procedure, R-CLAS
 
 -- scenes (required and forbidden on-screen content; no numeric pass mark lives here)
 equal      scene ids and order (15)
-equal      13 of 15 scenes are identical: es01, es02, es03, es04, es05, es06, es07, es08, es10, es11, es12, es13, es15
+equal      10 of 15 scenes are identical: es03, es04, es05, es06, es07, es08, es10, es11, es12, es13
+equal      scene es01.expectation
+changed    scene es01.must_show: 7 -> 7 items; items changed in place [6]; items added []; items removed 0
+equal      scene es01.must_not_show
+equal      scene es02.expectation
+changed    scene es02.must_show: 5 -> 5 items; items changed in place [0, 4]; items added []; items removed 0
+equal      scene es02.must_not_show
 equal      scene es09.expectation
 changed    scene es09.must_show: 7 -> 7 items; items changed in place [1]; items added []; items removed 0
 changed    scene es09.must_not_show: 7 -> 7 items; items changed in place [3]; items added []; items removed 0
 equal      scene es14.expectation
-changed    scene es14.must_show: 6 -> 6 items; items changed in place [1]; items added []; items removed 0
+changed    scene es14.must_show: 6 -> 6 items; items changed in place [1, 5]; items added []; items removed 0
 changed    scene es14.must_not_show: 8 -> 9 items; items changed in place []; items added [8]; items removed 0
+equal      scene es15.expectation
+changed    scene es15.must_show: 4 -> 4 items; items changed in place [3]; items added []; items removed 0
+changed    scene es15.must_not_show: 6 -> 6 items; items changed in place [5]; items added []; items removed 0
+authority  scene es01.must_show item 6: owner section AN, 22 December 2026
+             old: The case tag for shot 02 reads 'Case 1: the ground stops'; shot 01 reads 'Today'
+             new: Shot 01 reads 'Today', and that tag stays on shot 02 while the ground still turns and leaves as the ground stops; after the stop shot 02 carries no corner tag, and the labels 'ground: stopped' and 'air and sea: still moving east' say what the picture shows
+authority  scene es02.must_show item 0: owner section AN, 22 December 2026
+             old: The stopped globe with the caption 'Earth held still for the question'
+             new: Shot 03: the stopped globe with the caption 'Earth held still for the question', on screen from no later than one second after the sky behind it has come to rest to the shot's last frame; shot 04, where two of the three small Earths turn, does not carry that caption
+authority  scene es02.must_show item 4: owner section AN, 22 December 2026
+             old: The case tag on both shots reads 'Today'
+             new: The corner tag on both shots reads 'The question', whole by frame 6 of shot 03 and from the first frame of shot 04, and stays to the end of each shot
+authority  scene es14.must_show item 5: owner section AN, 22 December 2026
+             old: The corner tag 'Today' on every shot (59 to 63)
+             new: The corner tag 'Today' on shots 59 and 61 to 63, and the corner tag 'In 2015' on shot 60, on every frame of its shot (on shot 60 the tag names the year the bar measures; the later years carry their own label)
+authority  scene es15.must_show item 3: owner section AN, 22 December 2026
+             old: The corner tag 'Today' on shots 64 and 65
+             new: The corner tag 'Today' on shot 64, which leaves with shot 64's picture in the dissolve; shot 65, the credits card, carries no corner tag of its own
+authority  scene es15.must_not_show item 5: owner section AN, 22 December 2026
+             old: A corner tag that names a case other than the one the picture shows, or a shot with no corner tag
+             new: A corner tag that names a case other than the one the picture shows, or a shot with no corner tag, the credits card of shot 65 alone excepted
 
 -- the checker's own list (eav.prove.validate_supersession names every change to a frozen standard, stricter or not)
   mandatory requirement R-CLASSES changed: threshold "Every factual sentence of script v7.5 (docs/media-studio/flagship/earth-stops/… -> "Every factual…
@@ -286,8 +402,11 @@ changed    scene es14.must_not_show: 8 -> 9 items; items changed in place []; it
   mandatory requirement R-A2 changed: procedure "Number audit by script (regex on the narration and on the on-screen text) agai… -> "Number audit by sc…
   mandatory requirement R-A5 changed: threshold "every sentence of script v7.5 in the sections 'The weather' and 'The magnetic … -> "every sentence of …
   mandatory requirement R-C4 changed: text "Pronunciation of every unit, number and proper name that is spoken, from the p… -> "Pronunciation of every …
+  scene es01 changed: must_show ["The title over the turning rendered Earth, shrinking to a question bar that s… -> ["The title over the turning render…
+  scene es02 changed: must_show ["The stopped globe with the caption 'Earth held still for the question'", "The… -> ["Shot 03: the stopped globe with t…
   scene es09 changed: must_show ["The title 'The magnetic field' over the pole-on stopped globe, then the quest… -> ["The title 'The magnetic field' ov…
   scene es14 changed: must_show ["Today's Earth turning slowly on the full-disc view, with the label 'time-laps… -> ["Today's Earth turning slowly on t…
+  scene es15 changed: must_show ["Today's Earth turning with a slow pull-back, and the text 'braking ends when … -> ["Today's Earth turning with a slow…
   method_problems: none
   validate_contract(new): no problem
 
@@ -300,7 +419,7 @@ Printed `equal`: scorecard threshold 90, dimension floor 80 per cent, the six di
 10, 10); all 14 gates with their `owner_only` flags; the five budget figures (iterations 3, Colab units 60, Modal 0,
 hosted credits 11,700, wall hours 96); all 16 rejection criteria; the production prompt, promise, journey, section and
 section profile; the ids, order, area, kind and mandatory flag of all 43 requirement rows; 38 rows in every field;
-13 of 15 scenes; the `expectation` of es09 and es14.
+10 of 15 scenes; the `expectation` of the five changed scenes.
 
 Limits of the comparison. It proves equality of figures and lists. It cannot judge whether a reworded scene item asks
 for more or for less: that is the independent reader's question (read request, part B). The fields named `threshold`
@@ -309,15 +428,15 @@ in R-CLASSES and R-A5 do differ in text, in the words shown above and nowhere el
 ## What the contract checker says
 
 `python3 -B -m eav.cli prove-check --root production/audiovisual/earth-stops --contract 5` (run from
-`skills/earnalism-audiovisual/software`): `contract v5 (draft, sha256 7916e5425d1a): 7 problem(s)`, exit 1. The seven
-are R-CLASSES, R-A1, R-A2, R-A5, R-C4, scene es09 and scene es14, each marked "a relaxation: prove-freeze needs
+`skills/earnalism-audiovisual/software`): `contract v5 (draft, sha256 0d9c78b99b0d): 10 problem(s)`, exit 1. The ten
+are R-CLASSES, R-A1, R-A2, R-A5, R-C4 and scenes es01, es02, es09, es14 and es15, each marked "a relaxation: prove-freeze needs
 --owner-quote with the owner's own words". The checker names every change to a frozen standard and cannot tell a
 stricter wording from a looser one (its own documentation says so); v4's freeze recorded three such lines.
 `validate_contract`, `freeze_holds` and `method_problems` return nothing. `--contract 4` still answers
 `contract v4 (frozen, sha256 d1501cb7acea): no problem`.
 
-A freeze tried on a scratch copy outside the repository was refused without owner words and went through with a
-placeholder string, recording the seven lines. Nothing was frozen in the repository.
+On the second revision, a freeze tried on a scratch copy outside the repository was refused without owner words and went through with a
+placeholder string, recording the seven lines it had then. Nothing was frozen in the repository.
 
 ## Changes not made, because each would make a row easier to pass
 
@@ -330,9 +449,9 @@ placeholder string, recording the seven lines. Nothing was frozen in the reposit
 2. **The ban on field lines stays** (es09 `must_not_show` item 0, and the plan's "What is not shown"). The field on
    shots 37 and 38 is shown by its label. If field lines on today's Earth are wanted to show the field, that reading
    of item 0 has to be decided first.
-3. **R-A3 gets no exception.** The 2015 figure rests on one institution's series and is computed from two values.
-   It needs class D with its arithmetic in the ledger, or two independent sources, or an exception recorded and
-   approved by the principal.
+3. **R-A3 is not reworded.** The 2015 figure and the later years rest on one institution's series read first-hand. The row
+   already allows "a recorded exception approved by the principal", and that is what is recorded (`sources.md`, pass 13), with
+   the second-hand C04 row F-45. The independent register review the row asks for has still to read it.
 4. **R-A5's "no more and no less than its quoted words" is not softened.** The fact check found the film's "most"
    more cautious than the source's "Nearly all". Whether that meets the wording is the R-A5 reader's call.
 5. **R-E6's "sources.md rows F-19.2, F-19.3 and F-34 unchanged" is not loosened**, although script v7.6 proposes to
@@ -340,18 +459,21 @@ placeholder string, recording the seven lines. Nothing was frozen in the reposit
 6. **No timing tolerance is added.** R-D1 (no still interval over 6 s), R-D3 (8:00 to 10:00), R-F1 (captions within
    200 ms) and R-C1 (word error rate at most 3 per cent) apply to the retimed film as they are.
 7. **es14 `must_not_show` item 3 is not reworded.** It still requires every on-screen figure to be listed in the
-   plan's numbers table, so the new figure needs a plan amendment before any shot is built.
+   plan's numbers table; plan amendment 11 adds the figures of shot 60 there.
 
 One place where v5 asks for less on screen than v4: the mark 'since around 1820'. It is removed because the claim
 is not supported, and it is forbidden by the new item, so a shot that shows it fails. A reader may still call this
-a relaxation in form; the owner's choice in section X is the authority for it.
+a relaxation in form; the owner's choices in sections X and AI are the authority for it. The six tag and caption rows also ask
+for different things than v4 did; the reader found that none lowers a threshold, and they rest on section AN.
 
-## Provisional bindings (checked again at the freeze; see the read request, part C)
+## Bindings (checked again at the freeze; see the read request, part C)
 
-- `script-v7.7.md` is marked PROPOSED (sha256 `c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0`). Its day-length sentence cites F-42, F-44, A2.21 and A2.22.
+- `script-v7.7.md`, sha256 `c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0`, unchanged; its title still says
+  PROPOSED, and `script-v7.7-status-20261222.md` states its present status. The contract's note names both files
+  by sha256 and says why the title is unchanged.
 - `check-script-v7.7.py` exits 0 with 1,362 spoken words and S 16, D 23, P 12, M 2, the figures in R-CLASSES.
 - The row list in R-A5 follows the tags of `script-v7.7.md`; `test_contract_v5.py` fails by design when they disagree.
-- The plan amendment for shots 37, 38 and 60 is still to be written.
+- Plan amendment 11: the maker and the tests fail if its bytes change without the pinned hash being updated.
 
 ## Pinned files found and left alone
 
@@ -363,22 +485,26 @@ a relaxation in form; the owner's choice in section X is the authority for it.
 - No test pins a list of contract versions or names v4 as "latest". `eav.prove` takes the latest frozen contract as
   governing, so the draft changes no verdict.
 
-## Tests run on the draft (22 December 2026, second revision)
+## Tests run on the draft (22 December 2026, third revision)
 
-- `production/audiovisual/earth-stops/prove` tests: 33 passed. `compare_contract_v4_v5.py`: scorecard, gates, budget and
-  rejection criteria all equal; no pass mark changed.
+- `test_contract_v5.py` and `test_contract_v4.py`: 37 passed. `compare_contract_v4_v5.py`: exit 0; scorecard, gates, budget and
+  rejection criteria all equal; no pass mark changed; scene items differ only at the named places.
 
 ## Files
 
 | File | Role |
 |---|---|
-| `contract-v5.json` | the draft (file sha256 `374a0a12acae821ca7b5ade68e45fde894bc5e44063a0dc928e178b9801769eb`, canonical content hash beginning `7916e5425d1a`, `supersedes.at` 2026-12-22T10:03:28Z) |
-| `make_contract_v5.py` | the maker: builds v5 from v4 and asserts everything else equal |
-| `test_contract_v5.py` | tests of the draft and the maker |
-| `compare_contract_v4_v5.py` | the mechanical comparison |
+| `contract-v5.json` | the draft (file sha256 `5d2b06264b5467ed019e7b6f2422035b65bfacbab6a31a675d41b7fcbe39e989`, canonical content hash beginning `0d9c78b99b0d`, `supersedes.at` 2026-12-22T12:59:54Z) |
+| `make_contract_v5.py` | the maker: builds v5 from v4 and asserts everything else equal (sha256 `3be39aab066669d7becb70b7a7c8af98cc240ee364993ca17618fb80e017aee3`) |
+| `test_contract_v5.py` | tests of the draft and the maker (sha256 `b2648eec428361f76e874741bcfc2f4a73eddbb496eda93cc3f3ad6097f03d1d`) |
+| `compare_contract_v4_v5.py` | the mechanical comparison (sha256 `6483e0c7b2819e76a9c214d12f7a1536915bb6f8777b6eff4dc0da0239f3a42a`) |
 | `contract-v5-change-record-20261222.md` | this record |
 | `contract-v5-reopens-20261222.md` | what v5 reopens downstream |
 | `contract-v5-read-request-20261222.md` | the request for the independent read before the freeze |
+| `contract-v5-read-20261222.md` | the independent read of the second revision |
+| `direction-manifest-v4-amendment-11-20261222.md` | plan amendment 11 (sha256 `86b94fca8bd44be898d194a4d82edde4d958ac18e0b963ac15652acdc8401537`) |
+| `sources.md` | the fact register with pass 13 (sha256 `6d014c99c7d52fe99740cab5ba50c031fd1aafed5b9b41ff3a1cbabf4b320c35`) |
+| `script-v7.7-status-20261222.md` | the status of the script (sha256 `2f4c0418eb4f189273d01feba8d7f73e6a8a417c80ca4b56d7fa1bcc2fcb03db`) |
 
 Rerunning the maker with another `--at` changes both hashes of `contract-v5.json`; the test compares the file with
 the maker's output for the `at` the file carries.

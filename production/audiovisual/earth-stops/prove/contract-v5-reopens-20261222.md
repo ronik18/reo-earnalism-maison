@@ -1,7 +1,7 @@
 # What contract v5 reopens downstream (Earth flagship, 22 December 2026)
 
 Update, 22 December 2026, later: the draft now names script v7.7 (owner's longer day-length line, section AI). Read "v7.6" below
-as v7.7 wherever it says what still has to be done; the script clearance record for v7.7 is written (`rights/script-clearance.json`,
+as v7.7 wherever it says what still has to be done (`check-script-v7.7.py` exists and exits 0); the script clearance record for v7.7 is written (`rights/script-clearance.json`,
 factual verification HOLD, reopened).
 
 Companion to `contract-v5-change-record-20261222.md`. This is a list for root: nothing below was edited by the
@@ -36,7 +36,7 @@ The contract's R-A5 row list and the class counts in R-CLASSES follow from these
 |---|---|
 | `script-v7.6.md` (untracked, PROPOSED), rows C38 and C39 of its change list; line 205 | The tag `UNVERIFIED-2015-MEAN` is replaced by the new ledger row; the tag of the field-origin sentence is settled; the status table's "Factual verification" cell is rewritten for v7.6; the file is finalised and its sha256 recorded |
 | `script-v7.6-reading.md` (untracked) | The reading text of the two sentences, with the spoken form of "1.3 milliseconds" |
-| `check-script-v7.6.py` (does not exist) | To be created from `check-script-v7.5.py` and to exit 0: R-CLASSES, R-A1 and R-A2 of v5 name it. Expected count line: 1,349 spoken words, 77 tagged sentences, 53 factual, 21 meta, 3 unknown |
+| `check-script-v7.7.py` (exists) | Exits 0: R-CLASSES, R-A1 and R-A2 of v5 name it. Count line: 1,362 spoken words, 77 tagged sentences, 53 factual, 21 meta, 3 unknown |
 
 ## 3. Script clearance: `production/audiovisual/earth-stops/rights/script-clearance.json`
 
@@ -64,12 +64,12 @@ The contract's R-A5 row list and the class counts in R-CLASSES follow from these
 |---|---|
 | `inputs_sha256` | Names script v7.5, `passages-v6.json` and the old takes |
 | `passages` entry `p08` (131 words, 284.78 to 337.37 s) | 134 words; the new length of the take |
-| `passages` entry `p12` (235 words, 441.14 to 525.59 s) | 222 words; the new length of the take |
+| `passages` entry `p12` (235 words, 441.14 to 525.59 s) | 235 words, with the longer line; the new length of the take |
 | `shots` entry shot 37 (S44, frames 6989 to 7129, 291.2083 to 297.0417 s) | 19 words for 16; new in and out |
 | `shots` entry shot 38 (S45, frames 7129 to 7260) | Starts where shot 37 now ends |
-| `shots` entry shot 60 (S71, frames 11602 to 11934, 483.4167 to 497.25 s, 13.83 s) | 13 words for 26: roughly half the length |
-| every `shots` entry after shot 37, and all after shot 60 | Start and end frames move (a little later after shot 37, several seconds earlier after shot 60) |
-| `totals` (`master_frames` 12854, `master_s` 535.5833, `last_word_end_s` 525.59) | The master shortens by several seconds. R-D3 (8:00 to 10:00) still has room; R-D1 (no still interval over 6 s) and the word-anchored cues are re-checked on the new timing |
+| `shots` entry shot 60 (S71, frames 11602 to 11934, 483.4167 to 497.25 s, 13.83 s) | 26 words for 26; on timing v7 it is 306 frames (12.75 s), start 11653 |
+| every `shots` entry after shot 37, and all after shot 60 | Start and end frames move (on timing v7: 51 frames later after shot 37, 25 frames later after shot 60) |
+| `totals` (`master_frames` 12854, `master_s` 535.5833, `last_word_end_s` 525.59) | On timing v7 the master is 12,879 frames, 536.625 s: about one second longer. R-D3 (8:00 to 10:00) still has room; R-D1 (no still interval over 6 s) and the word-anchored cues are re-checked on the new timing |
 
 ## 6. Captions: `production/audiovisual/earth-stops/captions/earth-stops-v5.en.srt` (a new version; v5 stays)
 
@@ -82,8 +82,8 @@ The contract's R-A5 row list and the class counts in R-CLASSES follow from these
 
 ## 7. Shot plan: `docs/media-studio/flagship/earth-stops/direction-manifest-v4.md` and its amendments
 
-The plan file is frozen with amendments; a new amendment (the next number after the draft amendment 10) is needed.
-No amendment for these shots exists yet.
+The plan file is frozen with amendments; amendment 11, `direction-manifest-v4-amendment-11-20261222.md`,
+is written for these shots and takes effect with the freeze of v5.
 
 | Row | What reopens |
 |---|---|
@@ -101,7 +101,7 @@ No amendment for these shots exists yet.
 |---|---|---|
 | 37 (composite) | `docs/media-studio/render/composite/shots/shot-37.json` (`required_sentence`, the sentence element's lines, the cues); `docs/media-studio/render/composite/moving.py` line 64 (reads the sentence from `contract-v4.json`), `rules.py` lines 24 to 25 (root's ruling quoting the old sentence), `tests/test_moving.py` line 242 | Rebuild with the new line, the three-step inset and the new timing. The code and test read contract v4: they change only when v5 is frozen |
 | 38 (vector) | `docs/media-studio/render/vector/shots/shot-38.json` | Opens on a liquid, moving outer core with the flow and currents carried over from shot 37; then the columns |
-| 60 (vector) | `docs/media-studio/render/vector/shots/shot-60.json` (`bar_label` "about 2 ms", `not_exact`, `since`, `chart.bars[0].value` 2, `data_row` F-23, `params.timeline_years` [1820, 2015], cues); `docs/media-studio/render/vector/rollout.py` lines 564 to 631 (the 1820 timeline); `tests/test_vector.py` line 109 (asserts the bar value is 2) | Rebuild: bar to 1.3, label, source line, no timeline, about half the length |
+| 60 (vector) | `docs/media-studio/render/vector/shots/shot-60.json` (`bar_label` "about 2 ms", `not_exact`, `since`, `chart.bars[0].value` 2, `data_row` F-23, `params.timeline_years` [1820, 2015], cues); `docs/media-studio/render/vector/rollout.py` lines 564 to 631 (the 1820 timeline); `tests/test_vector.py` line 109 (asserts the bar value is 2) | Rebuild: bar to 1.3, label, source line, no timeline, 306 frames on timing v7 |
 | 36, 39 to 42, 59, 61 to 63 | their finished clips | Not rebuilt for content. Their place on the timeline moves; any clip cut to a frame count that changes is re-cut, and R-D5 is re-checked at the joins with 37, 38 and 60 |
 
 Accepted builds are kept by hash. The clip verdicts recorded for shots 37, 38 and 60 in
@@ -115,7 +115,7 @@ reach it as versioned inputs named by hash.
 |---|---|
 | `production/audiovisual/earth-stops/sound/cue-sheet-v4.md` lines 101 and 339 ("about 2 ms (shot 60)") | The tick moves and its label changes |
 | same, lines 102 and 340 ("since around 1820 (shot 60)") | The tick has no cue any more: remove it in a new cue sheet |
-| same, line 197 (the bed under "two milliseconds … 86,400") | Re-timed to the shorter shot |
+| same, line 197 (the bed under "two milliseconds … 86,400") | Re-timed to the new shot length |
 | `sound/narration-master-v5.json`, the arrangement and mix records | A new narration master from the new takes; the mix and its measurements (R-C6, R-C7, R-C8) are redone on it |
 
 ## 10. Release files: `production/audiovisual/earth-stops/release/`
@@ -152,4 +152,4 @@ description and the ledger (see the change record, "Changes not made", item 1, f
 Nothing here needs a change while v5 is a draft: `eav.prove` takes the latest frozen contract. At the freeze, root
 updates the state files it owns (`docs/media-studio/CONTINUATION.md`, `CHECKPOINT.json`, the title's
 `decisions.jsonl`, `production/audiovisual/earth-stops/prove/README.md`), and the freeze command needs the owner's
-words for the seven changes the checker lists (`--owner-quote`).
+words for the ten changes the checker lists (`--owner-quote`).

@@ -4,7 +4,8 @@ rejection criterion and requirement row, printed as `equal` or `NOT EQUAL`. Read
 Exit 0 when (a) scorecard, gates, budget and rejection criteria are equal, (b) no requirement row is added, removed, moved or
 changed in id, area, kind or mandatory, and (c) every `threshold`, `procedure` and `text` is either character-for-character
 equal or differs only in the script binding named in BINDING below (the script's version, its checker, the date, word count and
-class counts of its recorded count, and the ledger rows R-A5 lists). Anything else is printed as NOT EQUAL and the exit code is 1.
+class counts of its recorded count, and the ledger rows R-A5 lists), and (d) scene items differ only at the places named in SCENES
+below. Anything else is printed as NOT EQUAL and the exit code is 1.
 This file does not import the maker: the binding it allows is written out here so a reader can check it against the output."""
 import difflib, json, sys
 P = 'production/audiovisual/earth-stops/prove/'
@@ -17,6 +18,13 @@ BINDING = [('check-script-v7.7.py', 'check-script-v7.5.py'), ('script-v7.7.md', 
            ('(S 16, D 23, P 12, M 2)', '(S 17, D 22, P 12, M 2)'),   # the day-length sentence is derived (D)
            ('F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-43, F-19.2, F-19.3, F-34, F-20.2, F-20.5',
             'F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5')]
+# The only scene items allowed to differ: (scene, list) -> (items changed in place, items added at the end).
+SCENES = {('es01', 'must_show'): ([6], 0), ('es02', 'must_show'): ([0, 4], 0), ('es09', 'must_show'): ([1], 0),
+          ('es09', 'must_not_show'): ([3], 0), ('es14', 'must_show'): ([1, 5], 0), ('es14', 'must_not_show'): ([], 1),
+          ('es15', 'must_show'): ([3], 0), ('es15', 'must_not_show'): ([5], 0)}
+# Of those, the ones whose authority is owner section AN (22 December 2026), not sections X or AI.
+APPROVED_AN = [('es01', 'must_show', 6), ('es02', 'must_show', 0), ('es02', 'must_show', 4), ('es14', 'must_show', 5),
+            ('es15', 'must_show', 3), ('es15', 'must_not_show', 5)]
 bad = []
 
 
@@ -144,8 +152,15 @@ for sid in os_:
                 changed = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
                 print('changed    scene %s.%s: %d -> %d items; items changed in place %s; items added %s; items removed %d' % (
                     sid, key, len(a), len(b), changed, list(range(len(a), len(b))), max(0, len(a) - len(b))))
+                if SCENES.get((sid, key)) != (changed, len(b) - len(a)):
+                    say('scene %s.%s: only the named items differ' % (sid, key), False)
             else:
-                print('changed    scene %s.%s' % (sid, key))
+                say('scene %s.%s' % (sid, key), False)
+for sid, key, i in APPROVED_AN:
+    if sid in ns and os_[sid][key][i] != ns[sid][key][i]:
+        print('authority  scene %s.%s item %d: owner section AN, 22 December 2026' % (sid, key, i))
+        print('             old: ' + os_[sid][key][i])
+        print('             new: ' + ns[sid][key][i])
 
 print('\n-- the checker\'s own list (eav.prove.validate_supersession names every change to a frozen standard, stricter or not)')
 try:
@@ -158,7 +173,8 @@ try:
 except Exception as e:  # the comparison above does not depend on the package
     print('  (eav.prove not importable here: %s)' % type(e).__name__)
 
-print('\nRESULT: scorecard, gates, budget and rejection criteria: %s' % ('ALL EQUAL' if not [b for b in bad if not b.startswith('requirement')] else 'NOT EQUAL'))
+print('\nRESULT: scorecard, gates, budget and rejection criteria: %s' % (
+    'ALL EQUAL' if not [b for b in bad if not b.startswith(('requirement', 'scene '))] else 'NOT EQUAL'))
 print('RESULT: requirement pass marks: %d rows identical, %d fields differ only in the script binding, %d fields differ otherwise' % (
     identical, len(bound), len([b for b in bad if b.startswith('requirement')])))
 print('RESULT: ' + ('no scorecard figure, gate, weight, budget figure or rejection criterion changed, and no requirement pass mark changed '

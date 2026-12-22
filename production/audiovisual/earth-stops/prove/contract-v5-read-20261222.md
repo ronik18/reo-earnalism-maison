@@ -200,3 +200,83 @@ To be sent only after V5R-02, 04, 05 and 07 are done and the revised draft passe
 > Unchanged: 90 of 100 overall, 80 per cent in every mandatory dimension, no open high defect, every hard gate, no regression, exact provenance.
 > This does not accept the film, clear any rights or permit publication. One evidence rule for the day-length figures is still open and stays required.
 > If you agree, please answer: "Approved: freeze contract v5 with changes 1 to 7."
+
+# Re-read of the fixes (22 December 2026, third revision of the draft)
+
+Same reader, same limits. Read: `contract-v5.json` sha256 `fd26166f2b058c340825c3e75306e759b405ad3d1ef585be3719d41ca4ad9bfe`, the change record
+`e8cf1c82…7a5d`, plan amendment 11 `197e1a15…9f563`, `sources.md` pass 13, the two new `decisions.jsonl` rows and the script status file.
+
+## Verdict: READY FOR THE OWNER'S FREEZE WORDS
+
+No P0 or P1 is open against the contract text. One sentence should go into note 13 before the freeze command runs (V5R-07 below). It
+changes no row, so it does not hold up the question to the owner. The freeze request in the first appendix is replaced by the one below.
+
+**Run by me:** the compare script exits 0 with scorecard, gates, budget and rejection criteria all equal and 38 rows identical. The v5 and v4
+tests: 36 passed. `prove-check` 5: draft, ten named changes and nothing else. `prove-check` 4: frozen, no problem. v2, v3 and v4 have the
+hashes of the first read. My own comparison finds 21 places, with no change beyond the first read's fifteen and the six rows
+awaiting the owner. The script checker exits 0.
+
+| Finding | Class | What I found |
+|---|---|---|
+| V5R-01 | **FIXED** in the draft; authority awaited | Five of the six rows are my wording exactly; es02 must_show 0 has the principal's one second. The six are marked as resting on no owner words. |
+| V5R-02 | **FIXED** | See "Plan amendment 11". |
+| V5R-03 | **FIXED** for F-42 and F-44 | See "R-A3". |
+| V5R-04 | **FIXED** | Both replacements are in, word for word. |
+| V5R-05 | **FIXED** | Note 13 and `supersedes.reason` say truthfully what was and was not read. |
+| V5R-06 | **FIXED** on paper; the master is **UNTESTED** | The recount is in amendment 11 as a paper count. |
+| V5R-07 | **OPEN**, P2, one sentence | See "The script's title". |
+| V5R-08 | **FIXED** | No loosening of R-A3 is offered. |
+| V5R-09 | **FIXED** | The stale texts now match the draft. One new counting slip: V5R-13. |
+| V5R-10 | **OPEN**, P3 | The read request and the reopens file are unchanged. The omissions I listed under part F still apply to the reopens file. |
+| V5R-11, V5R-12 | **UNTESTED**, P3 | For the whole-film review with sound. No new build. |
+| V5R-13 (new) | **OPEN**, P3 | The change record says "nine scene items" and "Sixteen are content", with "five paths" of bookkeeping. It is ten scene items (es01 1, es02 2, es09 2, es14 3, es15 2), 17 content and 4 bookkeeping. The total, 21, is right. "Six of the nine" should be six of the ten. |
+
+Nothing REGRESSED.
+
+**The one-second ruling: accepted.** I measured the star area at the left of the accepted shot 03 frame by frame. The last pixel change is into
+frame 130 and there is none from 131 on; by frame 120 the change is already small. So the build's count is the exact one and the clip
+review's is the point where a viewer stops seeing drift. The caption is whole at 140, 0.4 s after the first and 0.8 s after the second. One
+second passes both and is still stricter than v4, which has no limit.
+
+**Plan amendment 11.** es14 must_not_show 3 is unchanged and names the numbers section of the main plan. Amendment 11 replaces rows in that
+section, as amendment 9 did, and note 13 names it by hash and says it does so. Every figure I saw on the accepted shot 60 (0 to 3, about 1.3 ms,
+86,400 s, 2015, 2020 to 2025) is now listed, so the row passes. Nothing else became permitted: the new rows are tied to shot 60,
+"about 2 ms" and 1820 leave the table, no other shot's plan row uses 86,400 s, and the two new tags are tied to their shots. Its seven
+start frames and lengths equal timing v7. I did not check every cue frame in its table 2.
+
+**R-A3.** The words are **MET for F-42 and F-44**, by "a recorded exception approved by the principal". The exception is in the register and in
+`decisions.jsonl`, with the same text. It is truthful: it says there is one first-hand institution, that its two products are not independent,
+that C04 is second-hand and overlaps, that no second independent first-hand source is on file, and that NASA's figure differs and why
+it is not followed. It is complete for these two rows and limited to them. I recomputed F-45 from the kept file: the hash and all eleven annual
+means are as recorded, and 2020 to 2025 are each below zero. I can confirm that the approval is recorded, not who typed it. Two limits:
+this is my read of three register rows, **not** the register review R-A3 asks for, so the row as a whole stays unproven; and 2020 is below
+zero by only 0.004 to 0.005 ms, which F-44 says.
+
+**The script's title.** The status file is truthful, but the contract note names it without a hash, does not give the script's hash, and does
+not say why a frozen contract names a script titled PROPOSED. A frozen note cannot be corrected later. Exact sentence for note 13, in place of
+"The status of the script's five separate decisions is …":
+
+> The narration text of this version is script-v7.7.md with sha256 c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0; that file's title and front matter still call it PROPOSED because other records bind its bytes, and its status is the one in docs/media-studio/flagship/earth-stops/script-v7.7-status-20261222.md (sha256 2f4c0418eb4f189273d01feba8d7f73e6a8a417c80ca4b56d7fa1bcc2fcb03db): adopted as the text this version is written against, with factual verification of the whole script (R-A5, R-A7), originality, ownership and legal clearance still open.
+
+With that sentence the title is no obstacle.
+
+**The owner's answer has to name the tags.** Note 13 says the six rows rest only on "an owner quotation in this file's own frozen block
+that names them". "Changes 1 to 7" alone names nothing once the question is out of sight. The reply line below therefore names them, and the
+freeze should quote the reply together with the numbered question.
+
+**Not checked in this re-read:** the first-read list still stands (sound, playback, a real phone, first-hand sources, the master, rights, the
+R-A5 and R-A7 reads). I did not run a trial freeze or check that shot 65's dissolve uses the plate files amendment 11 names.
+
+## Final DRAFT of the freeze request, for the integration owner. NOT SENT.
+
+> May I freeze version 5 of the Earth film's acceptance contract? Changes from version 4:
+> 1. Day length (08:03): your longer line; the bar shows "about 1.3 ms" with a source line; "about 2 ms" and "since around 1820" go, because the measurements do not support them.
+> 2. Magnetic field (04:51): your chosen line; the picture must now show flow, then currents, then the field.
+> 3. The fact rows name script v7.7, its counts and its sources, because it speaks those two lines.
+> 4. Shot 60's corner tag reads "In 2015", not "Today", because the bar is a 2015 figure.
+> 5. Shot 02 keeps "Today" until the ground stops, then has no tag, because "Case 1" would sit over a still-turning Earth.
+> 6. Shots 03 and 04 are tagged "The question", not "Today". "Earth held still" appears in shot 03 within one second of the sky stopping, and not in shot 04, where two Earths turn.
+> 7. The credits card (shot 65) has no corner tag, because it shows no Earth.
+> Unchanged: 90 of 100 overall, 80 per cent in every mandatory dimension, no open high defect, every hard gate, no regression, exact provenance.
+> This does not accept the film, clear any rights or permit publication.
+> If you agree, please answer: "Approved: freeze contract v5 with changes 1 to 7, including the new corner tags on shots 02, 03, 04, 60 and 65 and the 'Earth held still' caption on shot 03 only."

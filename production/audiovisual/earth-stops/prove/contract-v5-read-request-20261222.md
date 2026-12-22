@@ -38,7 +38,7 @@ python3 -B -m pytest -p no:cacheprovider production/audiovisual/earth-stops/prov
 - [ ] The file equals the maker's output for the `at` it carries (the test does this; confirm by your own diff of the
       two JSON files rather than by trusting the test alone).
 - [ ] Your own diff of v4 and v5, written independently of the maker and of the comparison script, finds exactly the
-      fifteen paths of the change record and no other.
+      twenty-one paths of the change record and no other.
 
 ## Part B. Nothing is relaxed
 
@@ -48,7 +48,7 @@ python3 -B -m pytest -p no:cacheprovider production/audiovisual/earth-stops/prov
       six changed fields differ from v4 only in the words the change record lists.
 - [ ] R-CLASSES: the measure ("zero class X sentences; zero sentences kept with a warning tag") is word for word v4's.
       Say whether the change to 1,362 words or any change of class count makes the row easier, and why not.
-- [ ] R-A5: the list of cited rows lost F-18.5. Say whether a shorter list makes the hedging read easier (the measure,
+- [ ] R-A5: the list of cited rows lost F-18.5 and gained F-43. Say whether the changed list makes the hedging read easier (the measure,
       every sentence of the two passages stating its limit or found SUPPORTED, is unchanged).
 - [ ] Scene es09 `must_show` item 1: everything v4 required is still required; the added order (flow, then currents,
       then field) can be judged on moving footage by a reviewer, with no clause that lets a label alone pass.
@@ -57,10 +57,10 @@ python3 -B -m pytest -p no:cacheprovider production/audiovisual/earth-stops/prov
       conditions (duration, size, readability, never covered) are checkable.
 - [ ] Scene es14: the mark 'since around 1820' left `must_show`. Decide whether the new `must_not_show` item 8 fully
       replaces it, so that no shot that passed v4's item could pass v5 while showing the withdrawn claim. Record
-      this as a relaxation in form if you judge it one; it then rests on section X.
+      this as a relaxation in form if you judge it one; it then rests on sections X and AI.
 - [ ] Scene es14 `must_show` item 4 (the per-century chart, 1.78 and 1.09) and `must_not_show` item 1 (two charts never
       one measurement) are v4's, and nothing in item 1 lets the 2015 bar be read as the long-term rate.
-- [ ] The seven lines `prove-check` prints are these changes and no other; none is a lowered pass mark.
+- [ ] The ten lines `prove-check` prints are these changes and no other; none is a lowered pass mark.
 - [ ] The list "Changes not made" in the change record is complete: look for any other place where the new wording
       would pass something v4 would have failed.
 
@@ -81,8 +81,8 @@ python3 -B -m pytest -p no:cacheprovider production/audiovisual/earth-stops/prov
 
 ## Part D. Truthfulness and authority
 
-- [ ] Section X exists in `docs/media-studio/OWNER_AMENDMENTS_20261222.md` and records the two answers word for word
-      ("Short line (Recommended)", "Reviewer's line (Recommended)"); the contract presents the sentences as the
+- [ ] Sections X and AI exist in `docs/media-studio/OWNER_AMENDMENTS_20261222.md` and record the two answers word for word
+      ("Reviewer's line (Recommended)", section X; "Longer line (Recommended)", section AI, which replaced the short line); the contract presents the sentences as the
       options' wording as recorded there, not as the owner's dictation.
 - [ ] The two section V quotations are word for word in that file.
 - [ ] The contract's note does not present the owner's choice as a factual attestation, a rights clearance or an
@@ -106,8 +106,9 @@ python3 -B -m pytest -p no:cacheprovider production/audiovisual/earth-stops/prov
       and currents, is enough to "demonstrate the explanation", or whether item 0 of es09 should be clarified for
       today's Earth (a contract change, not made here).
 - [ ] **`supersedes.by` and the freeze.** The draft says `root`. Confirm root adopts it; the freeze needs the owner's
-      words for the seven lines (`--owner-quote`), and section X's two answers are the words available.
-- [ ] **The plan amendment** for shots 37, 38 and 60 does not exist. Say whether the freeze should wait for it, given
+      words for the ten lines (`--owner-quote`). Section X's answer (magnetic field), section AI's (day length) and
+      section AN's (the freeze, with the six corner-tag and caption rows) are the words available.
+- [ ] **The plan amendment** for shots 02, 03, 04, 37, 38, 60 and 65 is `direction-manifest-v4-amendment-11-20261222.md`. Say whether it is enough, given
       es14 `must_not_show` item 3 fails any on-screen figure the plan's table does not list.
 
 ## Part F. Downstream

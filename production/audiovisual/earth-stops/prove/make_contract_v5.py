@@ -4,8 +4,9 @@ Version 5 (22 December 2026): two narration sentences change on the owner's choi
 sections X and AI): the day-length sentence of passage 12 (shot 60) and the field-origin sentence of passage 8 (shot 37). Contract v4
 names the old wording and the old figures as required on-screen content, so the rows that name them change: scene es09 (the
 plain text line of shot 37 and the order of the picture on shots 37 and 38), scene es14 (the bar of shot 60, its source line,
-and the 1820 timeline, which goes), and the script the fact rows bind (v7.7 for v7.5). Every other part of v4 is asserted
-equal. No scorecard figure, gate, budget figure, rejection criterion or pass mark of a requirement changes. The draft is
+and the 1820 timeline, which goes), and the script the fact rows bind (v7.7 for v7.5). After the independent read
+(contract-v5-read-20261222.md) six picture rows also change to the corner tags and the caption of the clips accepted as clips
+(section 6 below: es01, es02, es14, es15). The authority for those six is owner section AN (22 December 2026). Every other part of v4 is asserted equal. No scorecard figure, gate, budget figure, rejection criterion or pass mark of a requirement changes. The draft is
 not frozen here."""
 import json, sys, hashlib, copy
 src = 'production/audiovisual/earth-stops/prove/contract-v4.json'
@@ -19,6 +20,21 @@ v5['version'] = 5
 
 AM = "docs/media-studio/OWNER_AMENDMENTS_20261222.md"
 REVIEW = "docs/media-studio/direction/earth/science-corrections-review-20261222.md"
+READ = "production/audiovisual/earth-stops/prove/contract-v5-read-20261222.md"
+V6READ = "docs/media-studio/direction/earth/v6-independent-review-20261222.md"
+SCRIPT_STATUS = "docs/media-studio/flagship/earth-stops/script-v7.7-status-20261222.md"
+# The reader's exact sentence on the script's title (contract-v5-read-20261222.md, re-read, "The script's title").
+SCRIPT_SHA = "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+SCRIPT_STATUS_SHA = "2f4c0418eb4f189273d01feba8d7f73e6a8a417c80ca4b56d7fa1bcc2fcb03db"
+assert hashlib.sha256(open('docs/media-studio/flagship/earth-stops/script-v7.7.md', 'rb').read()).hexdigest() == SCRIPT_SHA, 'script v7.7 changed'
+assert hashlib.sha256(open(SCRIPT_STATUS, 'rb').read()).hexdigest() == SCRIPT_STATUS_SHA, 'the script status file changed'
+SCRIPT_SENTENCE = ('The narration text of this version is script-v7.7.md with sha256 ' + SCRIPT_SHA +
+                   "; that file's title and front matter still call it PROPOSED because other records bind its bytes, and its status is the one in " +
+                   SCRIPT_STATUS + " (sha256 " + SCRIPT_STATUS_SHA +
+                   '): adopted as the text this version is written against, with factual verification of the whole script (R-A5, R-A7), originality, ownership and legal clearance still open.')
+PLAN11 = "docs/media-studio/flagship/earth-stops/direction-manifest-v4-amendment-11-20261222.md"
+PLAN11_SHA = "86b94fca8bd44be898d194a4d82edde4d958ac18e0b963ac15652acdc8401537"
+assert hashlib.sha256(open(PLAN11, 'rb').read()).hexdigest() == PLAN11_SHA, 'plan amendment 11 changed: read it again, then update PLAN11_SHA'
 REVIEW_SHA = "366e7d8420343fee2e4247a6e39e7c5f26f769853a19b8c16c3756c7973ae3ca"
 # The owner's own words (sections X and V of the amendments file of 22 December 2026), word for word.
 X_DAY = "Longer line (Recommended)"   # section AI, which replaced section X for this sentence
@@ -33,11 +49,9 @@ OLD_DAY = ("By 2015 the average day was about two milliseconds longer than 86,40
            "been exactly 86,400 seconds since around 1820")
 NEW_DAY = ("In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds, "
            "but in several years since then it has averaged slightly shorter than that")
-# PROVISIONAL until the freeze (see contract-v5-read-request-20261222.md, part C): the script and its checker, the date and
-# counts the checker records, and the ledger rows the two passages of R-A5 cite. script-v7.7.md is still marked PROPOSED on
-# 22 December 2026; check-script-v7.7.py passes on it, the 2015 figure is row F-42 with arithmetic A2.21, the later years
-# are row F-44 with A2.22 (class D) and the field-origin sentence cites row F-43. Contract row R-A3 is not met for F-42 and
-# F-44 (one institution); the change that would settle it is proposed in the change record and is NOT made here.
+# The script and its checker, the date and counts the checker records, and the ledger rows the two passages of R-A5 cite. The
+# 2015 figure is row F-42 with arithmetic A2.21, the later years are row F-44 with A2.22 (class D) and the field-origin sentence
+# cites row F-43. The principal's exception for F-42 and F-44 under R-A3 is recorded in sources.md, pass 13; R-A3 is unchanged.
 SCRIPT_OLD, SCRIPT_NEW = "v7.5", "v7.7"
 COUNT_DATE_OLD, COUNT_DATE_NEW = "18 December 2026", "22 December 2026"
 WORDS_OLD, WORDS_NEW = "1,359 spoken words", "1,362 spoken words"
@@ -128,31 +142,75 @@ es14['must_show'][k14] = (
     "not joined to the per-century chart of shot 63 by an arrow, a sum or a shared axis; the mark '2015' stays for as long "
     "as the bar is on screen, and never only in the corner tag; the sentence the owner chose with '" + X_DAY + "' (" + AM +
     " section AI) goes on to say that several years since then averaged slightly shorter, and anything drawn for those "
-    "years is kept apart from the 2015 bar, uses only the values of ledger row F-44, names them as 2020 to 2025 and is never "
+    "years stands clear of the 2015 bar as its own labelled group (it may share the axis's zero line), is drawn at the bar's own "
+    "scale and so hangs below zero, uses only the values of ledger row F-44, names them as 2020 to 2025 and is never "
     "shown as the present day")
 assert len(es14['must_not_show']) == 8
 es14['must_not_show'].append(
-    "On shot 60: a bar labelled 'about 2 ms' or drawn to 2 on the axis, a timeline, a mark or any text for the year 1820 "
+    "On shot 60: a bar labelled 'about 2 ms' or drawn to 2 on the axis, a timeline that starts at or marks the year 1820, a mark or any text for the year 1820 "
     "('since around 1820'), or the text 'not exactly 86,400 s' (the 2015 figure is about 1.3 ms, and the film says nothing "
     "about since when the day had not equalled 86,400 s)")
 
-# 5. one new note (nothing of v4's is replaced) and supersedes
+# 6. six rows that follow the clips accepted as clips on 22 December 2026. AUTHORITY: owner section AN, 22 December
+# 2026, the answer to the freeze request that named them. The new texts are the independent reader's (contract-v5-read-20261222.md,
+# section 1a and 1c), word for word, except es02 must_show 0: the reader wrote "half a second" and the principal ruled "one
+# second", so that the row does not turn on which of two measurements of the sky's rest is used. (scene, list, index, v4 text, v5 text)
+AN_QUESTION = 'Do you approve freezing Earth contract v5 with changes 1 to 7, including the new corner tags on shots 02, 03, 04, 60 and 65 and the "Earth held still" caption on shot 03 only?'
+AN_ANSWER = 'Approve freeze v5'
+AN_TEXT = open('docs/media-studio/OWNER_AMENDMENTS_20261222.md', encoding='utf-8').read()
+assert '\n' + AN_QUESTION + '\n' in AN_TEXT and '\n' + AN_ANSWER + '\n' in AN_TEXT, 'section AN is not in the amendments file word for word'
+APPROVED_AN = [
+    ('es14', 'must_show', 5, "The corner tag 'Today' on every shot (59 to 63)",
+     "The corner tag 'Today' on shots 59 and 61 to 63, and the corner tag 'In 2015' on shot 60, on every frame of its shot (on "
+     "shot 60 the tag names the year the bar measures; the later years carry their own label)"),
+    ('es01', 'must_show', 6, "The case tag for shot 02 reads 'Case 1: the ground stops'; shot 01 reads 'Today'",
+     "Shot 01 reads 'Today', and that tag stays on shot 02 while the ground still turns and leaves as the ground stops; after "
+     "the stop shot 02 carries no corner tag, and the labels 'ground: stopped' and 'air and sea: still moving east' say what "
+     "the picture shows"),
+    ('es02', 'must_show', 4, "The case tag on both shots reads 'Today'",
+     "The corner tag on both shots reads 'The question', whole by frame 6 of shot 03 and from the first frame of shot 04, and "
+     "stays to the end of each shot"),
+    ('es02', 'must_show', 0, "The stopped globe with the caption 'Earth held still for the question'",
+     "Shot 03: the stopped globe with the caption 'Earth held still for the question', on screen from no later than one "
+     "second after the sky behind it has come to rest to the shot's last frame; shot 04, where two of the three small Earths "
+     "turn, does not carry that caption"),
+    ('es15', 'must_show', 3, "The corner tag 'Today' on shots 64 and 65",
+     "The corner tag 'Today' on shot 64, which leaves with shot 64's picture in the dissolve; shot 65, the credits card, "
+     "carries no corner tag of its own"),
+    ('es15', 'must_not_show', 5, "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag",
+     "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag, the credits card of "
+     "shot 65 alone excepted"),
+]
+for sid_, key_, i_, old_, new_ in APPROVED_AN:
+    assert scene(sid_)[key_][i_] == old_, (sid_, key_, i_)
+    scene(sid_)[key_][i_] = new_
+
+# 7. one new note (nothing of v4's is replaced) and supersedes. Both must stay true once the file is frozen.
 v5['notes'] = v5['notes'] + [
-    ("The two narration corrections (version 5). Authority: the owner's choices of 22 December 2026 in " + AM + " sections X and AI: "
+    ("Version 5: the two narration corrections and the opening, shot 60 and ending tags. Authority for the narration: the owner's "
+     "choices of 22 December 2026 in " + AM + " sections X and AI: "
      "for the day-length line '" + X_DAY + "' (section AI) and for the magnetic-field line '" + X_FIELD + "' (section X). Those two short answers "
      "are the owner's own words; the sentences are the options' wording as section X records it for the field line and section AI for the day-length line. Day length: '" + NEW_DAY +
      ".' replaces '" + OLD_DAY + ".' Field origin: '" + NEW_FIELD + ".' replaces '" + OLD_FIELD + ".' The same file, "
-     "section V: '" + V_VERIFY + "' and '" + V_SHOW + "' The choices are editorial. The factual verification is a separate "
+     "section V: '" + V_VERIFY + "' and '" + V_SHOW + "' The choices are editorial. The first factual check is a separate "
      "record, " + REVIEW + " (sha256 " + REVIEW_SHA + "), written by the drafter of the adopted field-origin line and therefore not an independent read: the 2015 mean excess of "
      "the day is 1.2562 ms from the US Naval Observatory's Delta T file read first-hand (67.6439 s and 68.1024 s), which "
      "rounds to 1.3 ms and not to 2; the statement that the day has not been exactly 86,400 s since around 1820 is not "
      "supported by the measured series and is dropped; the field-origin sentence is carried in every part by two NASA "
      "pages read first-hand. Pages of the US Geological Survey and of NOAA answered 403 and were not read, so nothing in "
-     "this version rests on them and no credit names them. The independent read of the field-origin sentence and of the 2015 "
-     "figure is docs/media-studio/direction/earth/v6-independent-review-20261222.md, part 1; the added clause about later "
-     "years (ledger row F-44, arithmetic A2.22) has had no independent read, the R-A7 and R-A5 reads on script v7.7 are owed, "
-     "and contract row R-A3, which is unchanged, is not met for F-42 and F-44. It is not a rights clearance and not an acceptance of any "
-     "take or shot. What changed against version 4, in full: (1) the script named (v7.7 for v7.5, with its checker and its "
+     "this version rests on them and no credit names them. "
+     "What has been read independently: the field-origin sentence and the 2015 figure, at first hand (" + V6READ + ", part 1: both "
+     "SUPPORTED); the facts of the clause on later years, in the same review, which computed the annual means of 2016 to 2025 "
+     "from the first-hand Delta T file and found them at or below zero in each year from 2020 to 2025; the wording of that "
+     "clause, by the reader of this contract's draft (" + READ + "), who found it supported by ledger row F-44 and arithmetic "
+     "A2.22 by recomputing from the ledger and did not open the source; and that draft as a whole, by the same reader, whose "
+     "verdict was FREEZE AFTER FIXES. The same reader then re-read the fixes made after that read (same file, 'Re-read of the fixes') and wrote "
+     "READY FOR THE OWNER'S FREEZE WORDS. What had not been read independently when this note was written: the few sentences added after the "
+     "re-read (the script's status, the owner's approval in section AN, this account of the reads), and script v7.7 as a whole under R-A7 "
+     "and R-A5. Contract row R-A3 is unchanged: two independent first-hand sources for F-42 and F-44 are not on file; the "
+     "principal's exception for those two rows is recorded in docs/media-studio/flagship/earth-stops/sources.md, pass 13, and "
+     "whether it meets R-A3 is for that row's independent register review. This note is not a rights clearance and not an "
+     "acceptance of any take or shot. What changed against version 4, in full: (1) the script named (v7.7 for v7.5, with its checker and its "
      "recorded count of 1,362 spoken words; the day-length sentence stays at 26 words and the field-origin sentence goes "
      "from 16 to 19; the class counts move from S 17, D 22 to S 16, D 23 because the day-length figure is derived "
      "from two Delta T values, ledger row F-42 and arithmetic A2.21) in audience.source, R-CLASSES, R-A1, R-A2, R-A5 and R-C4; (2) R-A5 lists the ledger rows its "
@@ -161,10 +219,18 @@ v5['notes'] = v5['notes'] + [
      "the liquid outer core, then electric currents, then the field, in that order, as cause and effect; must_not_show "
      "item " + str(n9) + " keeps its prohibition word for word and its bracket describes the new line; (4) scene es14, "
      "must_show item " + str(k14) + ": the bar of shot 60 is drawn to 1.3 and labelled 'about 1.3 ms', it has a source "
-     "line, and the mark 'since around 1820' is no longer asked for; a new must_not_show item forbids the old bar, a "
-     "timeline, the year 1820 and 'not exactly 86,400 s' on shot 60. Unchanged, word for word: every reference row, the "
+     "line, the mark 'since around 1820' is no longer asked for, and later years may be drawn only as their own labelled group at "
+     "the bar's own scale; a new must_not_show item forbids the old bar, a "
+     "timeline that starts at or marks 1820, the year 1820 and 'not exactly 86,400 s' on shot 60; (5) the corner tags: es14 must_show item 5 ('In "
+     "2015' on shot 60), es01 must_show item 6 (shot 02 keeps 'Today' until the ground stops and then has no tag), es02 "
+     "must_show item 4 ('The question' on shots 03 and 04), es15 must_show item 3 and must_not_show item 5 (no tag on the "
+     "credits card); (6) es02 must_show item 0: the caption 'Earth held still for the question' stands on shot 03, once its "
+     "sky is at rest, and not on shot 04. The six rows of (5) and (6) rest on no sentence of sections X or AI; their "
+     "authority is owner section AN of 22 December 2026 in " + AM + ". Asked '" + AN_QUESTION + "', the owner answered '" + AN_ANSWER +
+     "'. That approval is of this contract's wording. It is not acceptance of the film, factual verification, rights clearance or "
+     "permission to publish. Unchanged, word for word: every reference row, the "
      "production prompt, the promise, the journey, every rejection criterion, every gate, the scorecard (threshold 90, "
-     "dimension floor 80 per cent, the six weights), the budget, the thirteen other scenes, and the thirty-eight other "
+     "dimension floor 80 per cent, the six weights), the budget, the ten other scenes, and the thirty-eight other "
      "requirement rows; the per-century chart of shot 63 (es14 must_show item 4: 1.78 and 1.09 ms per century) and "
      "must_not_show item 1 of es14 (the two charts never presented as one measurement) are untouched, so the long-term "
      "rate stays a separate measurement from the 2015 excess. No pass mark of any row changes: the fields named "
@@ -174,14 +240,16 @@ v5['notes'] = v5['notes'] + [
      "to let the source line of shot 60 name an agency on screen (the full reference, which names the US Naval "
      "Observatory and the IERS Rapid Service/Prediction Center, belongs in the description, as R-E5 allows and R-F3 "
      "asks); the ban on field lines in es09 is not lifted for shots 37 and 38; no tolerance is added for the retimed "
-     "shots. Provisional until the freeze, and to be checked by the independent reader: script-v7.7.md is still a "
-     "proposal; the class of the day-length sentence (recorded D) and the ledger rows for the 2015 mean and the "
-     "field-origin pages. The narration this draft is written against is master v7 (audio sha256 "
+     "shots; R-A3 is not reworded. The plan of shots 02, 03, 04, 37, 38, 60 and 65 under this version is plan amendment 11, " + PLAN11 +
+     " (sha256 " + PLAN11_SHA + "), which also adds the figures of shot 60 to the section of the plan that es14 must_not_show "
+     "item 3 names; where it and this contract differ, the contract wins. R-D4 is unchanged; its paper count is out of date in the "
+     "plan (42.9 per cent) and is recounted in that amendment as 36.66 per cent, 4,722 of 12,879 frames on timing v7, a paper count "
+     "and not the master. " + SCRIPT_SENTENCE + " "
+     "The narration this version is written against is master v7 (audio sha256 "
      "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7, record voice/narration-master-v7.json sha256 "
      "8da693a181b542e6438a89eb6ab0e82ef05d4f0e0682ca18ded0ebfe948f0837), laid by timing/timing-v7.json (sha256 "
-     "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207), 12,879 frames at 24 per second; both are PROPOSED. "
-     "The plan of the three shots under "
-     "this version is a plan amendment still to be written; where it and this contract differ, the contract wins.")]
+     "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207), 12,879 frames at 24 per second; both were PROPOSED "
+     "when this note was written.")]
 v5['supersedes'] = {"version": 4, "sha256": v4['frozen']['sha256'],  # the frozen content hash, as v4 named v3
                     "reason": ("Two narration sentences of the Earth flagship change on the owner's choices of wording of 22 "
                                "December 2026 (" + AM + " sections X and AI): the day-length sentence of passage 12 now gives the "
@@ -189,8 +257,13 @@ v5['supersedes'] = {"version": 4, "sha256": v4['frozen']['sha256'],  # the froze
                                "field-origin sentence of passage 8 now says that flowing liquid iron drives electric "
                                "currents which make most of the field. Version 4 names the old sentence and the old "
                                "figures as required on-screen content of shots 37 and 60, so version 5 changes scenes "
-                               "es09 and es14 and names script v7.7 in the fact rows. No pass mark, gate, scorecard "
-                               "figure, budget figure or rejection criterion changes, and nothing is lowered."),
+                               "es09 and es14 and names script v7.7 in the fact rows. It also changes six rows of scenes es01, "
+                               "es02, es14 and es15 to the corner tags and the caption of the revised clips of shots 02, 03, 04, "
+                               "60 and 65; the authority for these six is owner section AN of the same file ('" + AN_ANSWER + "'). "
+                               "Read independently: the field-origin sentence, the 2015 figure, the facts and the wording of the "
+                               "clause on later years, and this version's draft and its fixes; not yet read when this was written: "
+                               "script v7.7 as a whole (R-A7, R-A5). No pass mark, gate, scorecard "
+                               "figure, budget figure or rejection criterion changes."),
                     "by": "root", "at": at}
 
 # assertions: everything else equals v4
@@ -223,15 +296,17 @@ old_s = {s['scene']: s for s in v4['scenes']}
 new_s = {s['scene']: s for s in v5['scenes']}
 assert list(old_s) == list(new_s)
 for sid in old_s:
-    assert (old_s[sid] == new_s[sid]) == (sid not in ('es09', 'es14')), sid
-for sid in ('es09', 'es14'):
+    assert (old_s[sid] == new_s[sid]) == (sid not in ('es01', 'es02', 'es09', 'es14', 'es15')), sid
+for sid in ('es01', 'es02', 'es09', 'es14', 'es15'):
     assert old_s[sid]['expectation'] == new_s[sid]['expectation'] and set(old_s[sid]) == set(new_s[sid])
-assert [i for i, (a, b) in enumerate(zip(old_s['es09']['must_show'], new_s['es09']['must_show'])) if a != b] == [k9]
-assert len(old_s['es09']['must_show']) == len(new_s['es09']['must_show'])
-assert [i for i, (a, b) in enumerate(zip(old_s['es09']['must_not_show'], new_s['es09']['must_not_show'])) if a != b] == [n9]
-assert len(old_s['es09']['must_not_show']) == len(new_s['es09']['must_not_show'])
-assert [i for i, (a, b) in enumerate(zip(old_s['es14']['must_show'], new_s['es14']['must_show'])) if a != b] == [k14]
-assert len(old_s['es14']['must_show']) == len(new_s['es14']['must_show'])
+CHANGED_ITEMS = {('es09', 'must_show'): {k9}, ('es09', 'must_not_show'): {n9}, ('es14', 'must_show'): {k14}}
+for sid_, key_, i_, _, _ in APPROVED_AN:
+    CHANGED_ITEMS.setdefault((sid_, key_), set()).add(i_)
+for sid in ('es01', 'es02', 'es09', 'es14', 'es15'):
+    for key_ in ('must_show', 'must_not_show'):
+        o_, n_ = old_s[sid][key_], new_s[sid][key_]
+        assert {i for i, (x, y) in enumerate(zip(o_, n_)) if x != y} == CHANGED_ITEMS.get((sid, key_), set()), (sid, key_)
+        assert len(n_) == len(o_) + ((sid, key_) == ('es14', 'must_not_show')), (sid, key_)
 assert new_s['es14']['must_not_show'][:8] == old_s['es14']['must_not_show'] and len(new_s['es14']['must_not_show']) == 9
 # the old required content is gone from everything that binds (version 4's own history notes keep it, as history)
 binding = json.dumps({k: v for k, v in v5.items() if k not in ('notes', 'supersedes')}, ensure_ascii=False)
@@ -245,6 +320,7 @@ for rid in new_r:
     changed += ['/requirements/%s/%s' % (rid, f) for f in sorted(CHANGED_REQ.get(rid, ()))]
 changed += ['/scenes/es09/must_show/%d' % k9, '/scenes/es09/must_not_show/%d' % n9, '/scenes/es14/must_show/%d' % k14,
             '/scenes/es14/must_not_show/8 (added)']
+changed += ["/scenes/%s/%s/%d (owner section AN)" % (a_[0], a_[1], a_[2]) for a_ in APPROVED_AN]
 out = json.dumps(v5, ensure_ascii=False, indent=1) + '\n'
 assert raw.decode('utf-8').startswith('{\n "'), 'v4 formatting is not indent 1'
 print('changed paths:'); [print(' ', p) for p in changed]

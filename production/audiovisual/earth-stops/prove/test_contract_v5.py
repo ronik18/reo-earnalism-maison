@@ -28,6 +28,28 @@ BINDING = [('check-script-v7.7.py', 'check-script-v7.5.py'), ('script-v7.7.md', 
            ('(S 16, D 23, P 12, M 2)', '(S 17, D 22, P 12, M 2)'),   # the day-length sentence is derived (D)
            ('F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-43, F-19.2, F-19.3, F-34, F-20.2, F-20.5',
             'F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5')]
+# The six rows approved in owner section AN: (scene, list, index, v4 text, v5 text). The new texts are the independent reader's,
+# except that the principal ruled 'one second' for the reader's 'half a second' in es02 must_show 0.
+AN_QUESTION = 'Do you approve freezing Earth contract v5 with changes 1 to 7, including the new corner tags on shots 02, 03, 04, 60 and 65 and the "Earth held still" caption on shot 03 only?'
+APPROVED_AN = [
+    ('es01', 'must_show', 6, "The case tag for shot 02 reads 'Case 1: the ground stops'; shot 01 reads 'Today'",
+     "Shot 01 reads 'Today', and that tag stays on shot 02 while the ground still turns and leaves as the ground stops; after the stop shot 02 carries no corner tag, and the labels 'ground: stopped' and 'air and sea: still moving east' say what the picture shows"),
+    ('es02', 'must_show', 0, "The stopped globe with the caption 'Earth held still for the question'",
+     "Shot 03: the stopped globe with the caption 'Earth held still for the question', on screen from no later than one second after the sky behind it has come to rest to the shot's last frame; shot 04, where two of the three small Earths turn, does not carry that caption"),
+    ('es02', 'must_show', 4, "The case tag on both shots reads 'Today'",
+     "The corner tag on both shots reads 'The question', whole by frame 6 of shot 03 and from the first frame of shot 04, and stays to the end of each shot"),
+    ('es14', 'must_show', 5, "The corner tag 'Today' on every shot (59 to 63)",
+     "The corner tag 'Today' on shots 59 and 61 to 63, and the corner tag 'In 2015' on shot 60, on every frame of its shot (on shot 60 the tag names the year the bar measures; the later years carry their own label)"),
+    ('es15', 'must_show', 3, "The corner tag 'Today' on shots 64 and 65",
+     "The corner tag 'Today' on shot 64, which leaves with shot 64's picture in the dissolve; shot 65, the credits card, carries no corner tag of its own"),
+    ('es15', 'must_not_show', 5, "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag",
+     "A corner tag that names a case other than the one the picture shows, or a shot with no corner tag, the credits card of shot 65 alone excepted"),
+]
+CHANGED_ITEMS = {('es01', 'must_show'): [6], ('es02', 'must_show'): [0, 4], ('es09', 'must_show'): [1], ('es09', 'must_not_show'): [3],
+                 ('es14', 'must_show'): [1, 5], ('es15', 'must_show'): [3], ('es15', 'must_not_show'): [5]}
+CHANGED_SCENES = ('es01', 'es02', 'es09', 'es14', 'es15')
+READ = P / 'contract-v5-read-20261222.md'
+PLAN11 = FLAG / 'direction-manifest-v4-amendment-11-20261222.md'
 AGENCIES = ['NASA', 'NOAA', 'USGS', 'Geological Survey', 'Naval Observatory', 'USNO', 'IERS', 'NIST']
 
 
@@ -89,20 +111,70 @@ class ContractV5(unittest.TestCase):
                 self.assertEqual(o[f], n[f], (o['id'], f))
         self.assertEqual(unbind(self.v5['audience']['source']), self.v4['audience']['source'])
 
-    def test_d_every_other_scene_is_equal_and_the_two_changed_scenes_change_where_said(self):
+    def test_d_every_other_scene_is_equal_and_the_five_changed_scenes_change_where_said(self):
         os_ = {s['scene']: s for s in self.v4['scenes']}
         ns = {s['scene']: s for s in self.v5['scenes']}
         self.assertEqual(list(os_), list(ns))
         for sid in os_:
-            self.assertEqual(os_[sid] == ns[sid], sid not in ('es09', 'es14'), sid)
-        for sid, show, never in (('es09', [1], [3]), ('es14', [1], [])):
-            self.assertEqual(os_[sid]['expectation'], ns[sid]['expectation'])
-            self.assertEqual(len(os_[sid]['must_show']), len(ns[sid]['must_show']))
-            self.assertEqual([i for i, (a, b) in enumerate(zip(os_[sid]['must_show'], ns[sid]['must_show'])) if a != b], show)
-            self.assertEqual([i for i, (a, b) in enumerate(zip(os_[sid]['must_not_show'], ns[sid]['must_not_show'])) if a != b], never)
-        self.assertEqual(len(ns['es09']['must_not_show']), len(os_['es09']['must_not_show']))
+            self.assertEqual(os_[sid] == ns[sid], sid not in CHANGED_SCENES, sid)
+        for sid in CHANGED_SCENES:
+            self.assertEqual({k: v for k, v in os_[sid].items() if not k.startswith('must_')},
+                             {k: v for k, v in ns[sid].items() if not k.startswith('must_')})
+            for key in ('must_show', 'must_not_show'):
+                self.assertEqual([i for i, (a, b) in enumerate(zip(os_[sid][key], ns[sid][key])) if a != b],
+                                 CHANGED_ITEMS.get((sid, key), []), (sid, key))
+                self.assertEqual(len(ns[sid][key]), len(os_[sid][key]) + ((sid, key) == ('es14', 'must_not_show')), (sid, key))
         self.assertEqual(ns['es14']['must_not_show'][:8], os_['es14']['must_not_show'])      # nothing forbidden is dropped
         self.assertEqual(len(ns['es14']['must_not_show']), 9)                                # one prohibition is added
+
+    def test_d2_the_six_rows_of_section_an_have_the_readers_wording(self):
+        read = one_line(READ.read_text(encoding='utf-8').replace('\n> ', ' '))
+        for sid, key, i, old, new in APPROVED_AN:
+            self.assertEqual(self.scene(sid, self.v4)[key][i], old)
+            self.assertEqual(self.scene(sid)[key][i], new)
+            self.assertIn(new.replace('no later than one second after', 'no later than half a second after'), read, (sid, key, i))
+        note = self.v5['notes'][-1]
+        amend = AMEND.read_text(encoding='utf-8')
+        for words in (AN_QUESTION, 'Approve freeze v5'):
+            self.assertIn('\n' + words + '\n', amend)
+            self.assertIn("'" + words + "'", note)
+        self.assertIn("It is not acceptance of the film, factual verification, rights clearance or permission to publish.", note)
+        self.assertNotIn('await', json.dumps(self.v5))
+        self.assertIn('rest on no sentence of sections X or AI', note)
+        if 'frozen' not in self.v5:      # while a draft: the change record lists each, old and new text, with its authority
+            record = one_line((P / 'contract-v5-change-record-20261222.md').read_text(encoding='utf-8'))
+            for sid, key, i, old, new in APPROVED_AN:
+                self.assertIn(old, record)
+                self.assertIn(new, record)
+            self.assertGreaterEqual(record.count('authority: owner section AN, 22 December 2026'), 6)
+            self.assertIn(AN_QUESTION, record)
+            self.assertNotIn("awaiting the owner's words", record)
+
+    def test_d3_plan_amendment_11_is_the_one_named_and_lists_shot_60s_figures(self):
+        raw = PLAN11.read_bytes()
+        self.assertIn(hashlib.sha256(raw).hexdigest(), self.v5['notes'][-1])
+        self.assertIn('docs/media-studio/flagship/earth-stops/' + PLAN11.name, self.v5['notes'][-1])
+        text = raw.decode('utf-8')
+        for line in ('| about 1.3 ms, 2015 (shot 60) | F-42, A2.21 |', '| 86,400 s (shot 60) | definition of the unit used by F-42 |',
+                     "| 2020 to 2025, with bars to the values of A2.22 and the words 'slightly shorter' (shot 60) | F-44, A2.22 |",
+                     '| axis from 0 to 3 ms (scale marks of the zoomed chart in shot 60) | F-42 |'):
+            self.assertIn(line, text)
+        self.assertIn(re.search(r"the working string is '(.+?)'; the exact string", self.scene('es14')['must_show'][1]).group(1), text)
+
+    def test_d5_the_note_has_the_readers_sentence_on_the_script_and_its_hashes_are_the_files(self):
+        found = re.findall(r'^> (The narration text of this version is script-v7\.7\.md.*)$', READ.read_text(encoding='utf-8'), re.M)
+        self.assertEqual(len(found), 1)
+        self.assertIn(found[0], self.v5['notes'][-1])
+        self.assertEqual(re.findall(r'[0-9a-f]{64}', found[0]),
+                         [hashlib.sha256((FLAG / n).read_bytes()).hexdigest() for n in ('script-v7.7.md', 'script-v7.7-status-20261222.md')])
+
+    def test_d4_the_note_says_what_was_read_and_what_was_not(self):
+        note = self.v5['notes'][-1]
+        for clause in ('both SUPPORTED', 'FREEZE AFTER FIXES', 'had not been read independently when this note was written',
+                       'did not open the source', 'the ten other scenes', 'R-A3 is not reworded', 'a paper count and not the master'):
+            self.assertIn(clause, note, clause)
+        for stale in ('has had no independent read', 'is still a proposal', 'still to be written', 'thirteen other scenes', 'Provisional'):
+            self.assertNotIn(stale, note, stale)
 
     def test_e_owner_words_are_word_for_word_in_the_amendments_file(self):
         amend = one_line(AMEND.read_text(encoding='utf-8'))
@@ -153,7 +225,8 @@ class ContractV5(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr[-2000:])
 
     def test_2_the_old_required_content_is_gone_from_everything_that_binds(self):
-        binding = json.dumps({k: v for k, v in self.v5.items() if k not in ('notes', 'supersedes')}, ensure_ascii=False)
+        # the freeze block is history, not binding: its `relaxations` list quotes the superseded texts on purpose
+        binding = json.dumps({k: v for k, v in self.v5.items() if k not in ('notes', 'supersedes', 'frozen')}, ensure_ascii=False)
         for gone in (OLD_FIELD, 'fast spin', 'molten iron and nickel', "one bar 'about 2 ms'",
                      "and the marks '2015' and 'since around 1820'", 'script v7.5', 'script-v7.5', 'check-script-v7.5', '1,359'):
             self.assertNotIn(gone, binding, gone)
@@ -198,10 +271,12 @@ class ContractV5(unittest.TestCase):
                        "'Source and credit' size of look-spec-v1.md section 4", 'readable at 480 x 270', 'never covered',
                        'the full reference is in the description', 'no later string may say less',
                        'under R-E5, which is unchanged, the line names no agency on screen',
-                       'the average of the year 2015 alone', 'not joined to the per-century chart of shot 63 by an arrow, a sum or a shared axis']:
+                       'the average of the year 2015 alone', 'not joined to the per-century chart of shot 63 by an arrow, a sum or a shared axis',
+                       "stands clear of the 2015 bar as its own labelled group (it may share the axis's zero line)",
+                       "is drawn at the bar's own scale and so hangs below zero, uses only the values of ledger row F-44"]:
             self.assertIn(clause, item, clause)
         never = self.scene('es14')['must_not_show'][8]
-        for clause in ["a bar labelled 'about 2 ms' or drawn to 2 on the axis", 'a timeline', 'the year 1820', "'not exactly 86,400 s'"]:
+        for clause in ["a bar labelled 'about 2 ms' or drawn to 2 on the axis", 'a timeline that starts at or marks the year 1820, a mark or any text for the year 1820', "'not exactly 86,400 s'"]:
             self.assertIn(clause, never, clause)
 
     def test_6_the_per_century_rate_stays_a_separate_measurement(self):
@@ -228,7 +303,8 @@ class ContractV5(unittest.TestCase):
 
     def test_8_no_personal_name_is_added(self):
         added = self.v5['notes'][-1] + json.dumps(self.v5['supersedes']) + self.scene('es09')['must_show'][1] + \
-            self.scene('es09')['must_not_show'][3] + self.scene('es14')['must_show'][1] + self.scene('es14')['must_not_show'][8]
+            self.scene('es09')['must_not_show'][3] + self.scene('es14')['must_show'][1] + self.scene('es14')['must_not_show'][8] + \
+            ' '.join(new for _, _, _, _, new in APPROVED_AN)
         # the only personal names version 4 carries are the two authors R-E6 credits; they are read from v4, not written here
         names = re.search(r'naming both authors \((\w+) and (\w+)\)', self.req('R-E6', self.v4)['text']).groups()
         self.assertEqual(len(names), 2)
@@ -239,9 +315,7 @@ class ContractV5(unittest.TestCase):
             self.assertNotIn(word, added, word)
 
     def test_9_script_binding_against_the_script_on_disk(self):
-        # PROVISIONAL binding. script-v7.7.md is a proposal on 22 December 2026 and another worker owns it. This test fails by
-        # design when its tags move (for example when the ledger rows for the 2015 mean and the field-origin pages are added):
-        # the R-A5 row list in make_contract_v5.py (A5_ROWS_NEW) is then corrected before the freeze.
+        # This test fails by design when the script's tags move: the R-A5 row list in make_contract_v5.py (A5_ROWS_NEW) is then corrected before the freeze.
         script = FLAG / 'script-v7.7.md'
         if not script.is_file():
             self.skipTest('script-v7.7.md is not on disk')
@@ -274,11 +348,11 @@ class ContractV5(unittest.TestCase):
         self.assertEqual(prove.freeze_holds(doc), [])
         self.assertEqual(prove.method_problems(self.v4, doc), [])
         named = prove.validate_supersession(self.v4, doc)
-        # the checker names every change to a frozen standard, stricter or not: exactly these seven, and no scorecard, gate,
+        # the checker names every change to a frozen standard, stricter or not: exactly these ten, and no scorecard, gate,
         # budget or rejection-criterion line among them
         self.assertEqual([x.split(' changed')[0] for x in named],
                          ['mandatory requirement R-CLASSES', 'mandatory requirement R-A1', 'mandatory requirement R-A2',
-                          'mandatory requirement R-A5', 'mandatory requirement R-C4', 'scene es09', 'scene es14'])
+                          'mandatory requirement R-A5', 'mandatory requirement R-C4', 'scene es01', 'scene es02', 'scene es09', 'scene es14', 'scene es15'])
 
 
 if __name__ == '__main__':
