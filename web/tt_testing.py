@@ -92,6 +92,7 @@ class TTPageCase(TestCase):
             with override_settings(MAISON_DESIGN=design):
                 responses.append(client.get(url))
         bf, tt = responses
+        self.bf_context = bf.context
         self.tt_templates = [template.name for template in tt.templates]
         self.assertEqual(bf.status_code, tt.status_code, url)
         # Two empty redirects would pass every parity check while comparing nothing.
@@ -100,10 +101,13 @@ class TTPageCase(TestCase):
 
     def assert_parity(self, url, user=None, dropped=(), template=None):
         """Everything the bf page offers is on the tt page, except items named in `dropped`: an id, a data-* name,
-        a (method, action, field names) form, a script file name without its hash, or an href. What the shell itself
+        a (method, action, field names) form, a script file name without its hash, or an href. An entry whose value depends
+        on the data (one card's link) is a callable: it gets the context of the bf page and returns the one exact item,
+        or None when that page has no such item. What the shell itself
         replaces (SHELL_DROPPED) is always left out. Name the page's
         `template` so that a tt page which was never picked up cannot pass by being compared with itself."""
         bf, tt = (_Inventory(html).items() for html in self.both(url, user))
+        dropped = [entry(self.bf_context) if callable(entry) else entry for entry in dropped]
         if template:
             self.assertIn(template, self.tt_templates, f"The tt render of {url} did not use {template}")
         lost = {kind: sorted((item for item in found - tt[kind] if item not in (*SHELL_DROPPED, *dropped)), key=repr)
@@ -117,8 +121,9 @@ class TTPageCase(TestCase):
         self.assertEqual(_Inventory(html).inline_styles, [])
 
 
-def add_titles(count, locale="en"):
-    """More live editions with a cover, a summary and one short chapter each: the pilot fixtures hold only two."""
+def add_titles(count, locale="en", titles=()):
+    """More live editions with a cover, a summary and one short chapter each: the pilot fixtures hold only two.
+    `titles` names the first of them; the rest are "Extra story n"."""
     import uuid
     from datetime import timedelta
     from django.utils import timezone
@@ -129,7 +134,7 @@ def add_titles(count, locale="en"):
     for number in range(1, count + 1):
         work = Work.objects.create(slug="extra-" + uuid.uuid4().hex, title=f"Extra {number}", house="golpo", creators=["A Writer"])
         edition = Edition.objects.create(work=work, slug=work.slug + "-" + locale, locale=locale)
-        revision = Revision.objects.create(edition=edition, title=f"Extra story {number}", description=f"What happens in story {number}.",
+        revision = Revision.objects.create(edition=edition, title=titles[number - 1] if number <= len(titles) else f"Extra story {number}", description=f"What happens in story {number}.",
                                            access_policy={"reader": "free"})
         unit = Unit.objects.create(revision=revision, ordinal=1, title="One")
         paragraph = Paragraph.objects.create(unit=unit, ordinal=1, text="A short line. " * 200)

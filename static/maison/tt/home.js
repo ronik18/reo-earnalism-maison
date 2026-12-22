@@ -1,4 +1,4 @@
-/* Home from 900px up: two pages of features and a shelf to turn through. Without this file both stay sideways rows.
+/* Home from 900px up: two pages of features and a shelf to turn through. Without it: a grid of features, a sideways row of books.
    Positions are data-off and data-page; home.css has a rule for each. */
 (function () {
   "use strict";
@@ -22,9 +22,8 @@
     return function (on) {
       show(turns.concat(all(root, "[data-tt-controls]")), on);
       line.classList.toggle("is-paged", on);
-      row.scrollLeft = 0;
-      if (on) { row.removeAttribute("tabindex"); go(0); }
-      else { row.tabIndex = 0; line.removeAttribute("data-page"); cards.forEach(function (card) { card.inert = false; }); }
+      if (on) go(0);
+      else { line.removeAttribute("data-page"); cards.forEach(function (card) { card.inert = false; }); }
     };
   }
 

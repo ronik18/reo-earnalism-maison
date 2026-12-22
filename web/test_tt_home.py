@@ -6,15 +6,18 @@ from unittest import mock
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import SimpleTestCase, override_settings
+from django.urls import reverse
 
 from library.models import Edition
 from library.services import catalog_cards, translation_marks
 
+from .i18n import STRINGS
 from .pairs import translation_pair
 from .social import social_links
 from .test_tt_shell import motion_offences
 from .test_tt_thread import colour_offences
 from .tt_testing import TTPageCase, add_titles, sign_in
+from .views import CAROUSEL_TITLES
 
 EN = "20000000-0000-4000-8000-000000000001"
 BN = "20000000-0000-4000-8000-000000000002"
@@ -22,8 +25,34 @@ STATIC = Path(settings.BASE_DIR) / "static/maison"
 SECTIONS = ["tt-hero", "tt-spread", "tt-features", "tt-shelf", "tt-learn", "tt-install", "tt-follow", "tt-open"]
 FEATURES = ["read", "listen", "languages", "learn", "watch", "vault", "devices", "free"]
 SAMPLE_LINKS = {"youtube": "https://www.youtube.com/@example", "x": "https://x.com/example"}
-# The approved design record replaces the essay excerpt and the four steps with the two-language spread and the features.
-DROPPED_HOME = ("h-essay", "h-steps")
+
+
+def essay_link(key):
+    """The essay section's link to one book. Without that book on the shelf it is only the library link, which stays."""
+    def item(context):
+        on_shelf = CAROUSEL_TITLES[key] in {card["title"].strip().casefold() for card in context["cards"]}
+        return context["carousel"][key] if on_shelf else None
+    return item
+
+
+def ninth_cover_link(context):
+    return reverse("web:title", args=["en", context["cards"][8]["edition_id"]]) if len(context["cards"]) > 8 else None
+
+
+def listening_room_link(context):
+    return None if settings.FEATURES["audio"] else "/en/explore/?format=audio"
+
+
+# What the present home offers in <main> and the approved design does not, each with its reason.
+ESSAY = "The approved design record replaces the essay excerpt with the two-language spread."
+DROPPED_HOME = {
+    "h-essay": ESSAY,
+    essay_link("giant"): ESSAY + " Its Start Chapter 1 link goes with it; the book stays in the shelf and the library.",
+    essay_link("bicharak"): ESSAY + " Its link to the Bengali book goes with it; the book stays in the shelf and the library.",
+    "h-steps": "The approved design record replaces the four steps with the features.",
+    ninth_cover_link: "The approved shelf shows eight covers; the ninth book is behind See all.",
+    listening_room_link: "With audio off the Listen card says Coming soon and links to nothing.",
+}
 
 
 def translate():
@@ -97,7 +126,7 @@ class HomeTests(TTPageCase):
 
     def test_the_eight_features_carry_true_labels(self):
         for free, listen in ((True, "Free now"), (False, "Earnalism Pass")):
-            with override_settings(FREE_ACCESS_ENABLED=free, FEATURES={**settings.FEATURES, "video": False}):
+            with override_settings(FREE_ACCESS_ENABLED=free, FEATURES={**settings.FEATURES, "audio": True, "video": False}):
                 response = self.client.get("/en/")
             features = response.context["home_features"]
             self.assertEqual([feature["key"] for feature in features], FEATURES)
@@ -110,6 +139,47 @@ class HomeTests(TTPageCase):
         with override_settings(FEATURES={**settings.FEATURES, "video": True}):
             watch = self.client.get("/en/").context["home_features"][4]
         self.assertNotEqual(watch["tag"], "Coming soon")
+
+    def test_listen_is_coming_soon_and_links_nowhere_while_audio_is_off(self):
+        for audio in (True, False):
+            with self.subTest(audio=audio), override_settings(FREE_ACCESS_ENABLED=True, FEATURES={**settings.FEATURES, "audio": audio}):
+                response = self.client.get("/en/")
+                card = re.findall(r'<li class="tt-feature[ "].*?</li>', response.content.decode(), re.S)[1]
+                self.assertEqual(response.context["home_features"][1]["tag"], "Free now" if audio else "Coming soon")
+                self.assertEqual('href="/en/explore/?format=audio"' in card, audio)
+                self.assertEqual("<a " in card, audio)
+                self.assertEqual("tt-feature--soon" in card, not audio)
+
+    def test_a_kept_place_is_promised_only_as_it_works(self):
+        # Progress is kept per edition and format, and only an account carries it to another screen.
+        for key in ("tt_knot_line", "tt_install_intro", "tt_open_point_2"):
+            english, bengali = STRINGS[key]
+            self.assertIn("sign in", english.lower(), key)
+            self.assertIn("সাইন ইন", bengali, key)
+            self.assertNotIn("voice", english, key)
+
+    def test_the_features_are_never_a_scrolling_row(self):
+        html = self.html()
+        self.assertRegex(html, r'<ul class="tt-line__row">')
+        self.assertNotIn("Features, scrolls sideways", html)
+
+    def test_the_device_pictures_are_decoration_beside_real_names(self):
+        install = section(self.html(), "tt-install")
+        for item in re.findall(r"<li>(<span class=\"tt-device .*?)</li>", install, re.S):
+            self.assertRegex(item, r'^<span class="tt-device [^>]*aria-hidden="true">')
+            picture, name = item.rsplit("<b>", 1)
+            self.assertNotRegex(picture, r"<a\b|<button|tabindex")
+            self.assertEqual(picture.count("<span"), picture.count("</span>"))
+            self.assertRegex(name, r"^(Phone|Tablet|Notebook|Laptop|Desktop)</b>")
+
+    def test_the_present_design_does_not_do_the_new_pages_work(self):
+        boom = mock.Mock(side_effect=AssertionError("computed for the present design"))
+        with override_settings(MAISON_DESIGN="bf"), mock.patch("web.pairs.translation_pair", boom), \
+                mock.patch("web.views._with_reading_details", boom), mock.patch("web.views._home_features", boom), \
+                mock.patch("web.views._home_devices", boom):
+            response = self.client.get("/en/")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("home_shelf", response.context)
 
     def test_the_features_claim_only_what_the_product_does(self):
         html = self.html(SAMPLE_LINKS)
@@ -216,6 +286,21 @@ class HomeTests(TTPageCase):
     def test_parity_with_the_present_page(self):
         self.assert_parity("/en/", dropped=DROPPED_HOME, template="web/tt/home.html")
         self.assert_parity("/en/", user=self.member(), dropped=DROPPED_HOME, template="web/tt/home.html")
+
+    def test_parity_on_a_shelf_like_productions(self):
+        add_titles(9, titles=("The first book", "The Selfish Giant", "বিচারক"))
+        member = self.member()
+        for user in (None, member):
+            for audio in (True, False):
+                with self.subTest(member=bool(user), audio=audio), override_settings(FEATURES={**settings.FEATURES, "audio": audio}):
+                    self.assert_parity("/en/", user=user, dropped=DROPPED_HOME, template="web/tt/home.html")
+                    items = [entry(self.bf_context) for entry in DROPPED_HOME if callable(entry)]
+                    self.assertEqual([bool(item) for item in items], [True, True, True, not audio])
+                    # Each named link really is one the present page has and the new page has not.
+                    with self.assertRaises(AssertionError) as raised:
+                        self.assert_parity("/en/", user=user, dropped=("h-essay", "h-steps"))
+                    for item in filter(None, items):
+                        self.assertIn(repr(item), str(raised.exception))
 
     def test_no_inline_styles(self):
         self.assert_policy_clean(self.both("/en/")[1])

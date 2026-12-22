@@ -149,6 +149,15 @@ class ParityHelperTests(TTPageCase):
             self.assertIn(repr(item), str(raised.exception))
         self.compare("<body><main></main></body>", dropped=lost)
 
+    def test_a_dropped_entry_can_be_worked_out_from_the_present_page(self):
+        self.bf_context = {"first": "/en/a/"}
+        rest = ["kept", "data-route", "data-player", ("post", "/en/save/", ("a", "b")), "shell.js"]
+        self.compare("<body><main></main></body>", dropped=[*rest, lambda context: context["first"]])
+        for entry in (lambda context: None, lambda context: "/en/b/"):
+            with self.assertRaises(AssertionError) as raised:
+                self.compare("<body><main></main></body>", dropped=[*rest, entry])
+            self.assertIn("'/en/a/'", str(raised.exception))
+
     def test_losing_one_of_two_identical_forms_is_reported(self):
         form = '<form method="post" action="/en/remove/"><input name="id"></form>'
         self.both = lambda url, user=None: (f"<main>{form}{form}</main>", f"<main>{form}</main>")

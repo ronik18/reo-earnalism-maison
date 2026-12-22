@@ -18,7 +18,6 @@ from billing.founding import founding_plans_open, founding_prices
 from core.api import DomainError
 from .design import active_design, apply_preview, resolve_template, shell_template
 from .i18n import catalogue, text
-from .pairs import translation_pair
 from .social import social_links
 
 
@@ -223,14 +222,17 @@ HOME_DEVICES = ("phone", "tablet", "notebook", "laptop", "desktop")
 
 
 def _home_features(free_access_available):
-    """The eight feature cards of the home page. A tag says what the reader needs today, never what is planned."""
+    """The eight feature cards of the home page. A tag says what the reader needs today, never what is planned; a feature
+    that is switched off is `soon`: it says Coming soon and the page gives it no link."""
     from django.utils.html import format_html
+    soon = {key for key, flag in (("listen", "audio"), ("watch", "video")) if not django_settings.FEATURES.get(flag)}
     tags = {"read": text("free", "en"), "listen": text("tt_tag_free_now" if free_access_available else "pass", "en"),
             "languages": format_html('<span lang="bn">{}</span> {}', "বাংলা", text("tt_tag_and_english", "en")),
             "learn": text("tt_tag_free_guides", "en"),
-            "watch": text("free" if django_settings.FEATURES.get("video") else "coming_soon", "en"),
+            "watch": text("free", "en"),
             "vault": text("tt_tag_free_account", "en"), "devices": text("tt_tag_free_account", "en"), "free": text("tt_tag_no_card", "en")}
-    return [{"key": key, "icon": icon, "name": text(f"tt_feature_{key}_name", "en"), "tag": tags[key]} for key, icon in HOME_FEATURES]
+    return [{"key": key, "icon": icon, "name": text(f"tt_feature_{key}_name", "en"), "soon": key in soon,
+             "tag": text("coming_soon", "en") if key in soon else tags[key]} for key, icon in HOME_FEATURES]
 
 
 def _with_reading_details(cards):
@@ -256,6 +258,25 @@ def _home_devices(cards):
             for index, key in enumerate(HOME_DEVICES)]
 
 
+def _new_home_context(request, cards, featured, sample):
+    """What only the Thread and Tongues home page shows. The present design never pays for it."""
+    from .pairs import translation_pair
+    territory = trusted_territory(request)
+    pair = translation_pair(cards, territory)
+    # One query for the shelf and the spread together. The spread is the pair, or the featured edition alone.
+    spread = list(pair) if pair else [featured] if featured else []
+    detailed = _with_reading_details(cards[:HOME_SHELF_SIZE] + spread)
+    home_shelf, spread = detailed[:len(detailed) - len(spread)], detailed[len(detailed) - len(spread):]
+    for side in spread:
+        # A guest is sent to the reader only where a free preview opens; otherwise to the edition's own page.
+        readable = "reader" in side["formats"] and (request.user.is_authenticated or bool(
+            (sample if side["edition_id"] == featured["edition_id"] else public_preview_data(request, side)).get("units")))
+        side["read_url"] = reverse("web:reader-start", args=["en", side["edition_id"]]) if readable else None
+    free_listening = getattr(django_settings, "FREE_ACCESS_ENABLED", False) and territory in django_settings.MAISON_PUBLICATION_TERRITORIES
+    return {"pair": tuple(spread) if pair else None, "spread": spread, "home_shelf": home_shelf,
+            "home_features": _home_features(free_listening), "home_devices": _home_devices(cards)}
+
+
 @require_GET
 @domain_view
 def home(request, locale):
@@ -266,19 +287,8 @@ def home(request, locale):
     featured = cards[0] if cards else None
     sample = public_preview_data(request, featured) if featured else {}
     countries = active_countries()
-    pair = translation_pair(cards, trusted_territory(request))
-    # One query for the shelf and the spread together. The spread is the pair, or the featured edition alone.
-    spread = list(pair) if pair else [featured] if featured else []
-    detailed = _with_reading_details(cards[:HOME_SHELF_SIZE] + spread)
-    home_shelf, spread = detailed[:len(detailed) - len(spread)], detailed[len(detailed) - len(spread):]
-    for side in spread:
-        # A guest is sent to the reader only where a free preview opens; otherwise to the edition's own page.
-        readable = "reader" in side["formats"] and (request.user.is_authenticated or bool(
-            (sample if side["edition_id"] == featured["edition_id"] else public_preview_data(request, side)).get("units")))
-        side["read_url"] = reverse("web:reader-start", args=["en", side["edition_id"]]) if readable else None
-    free_listening = getattr(django_settings, "FREE_ACCESS_ENABLED", False) and trusted_territory(request) in django_settings.MAISON_PUBLICATION_TERRITORIES
-    return page(request, "en", "web/home.html", pair=tuple(spread) if pair else None, spread=spread, home_shelf=home_shelf,
-                home_features=_home_features(free_listening), video_on=bool(django_settings.FEATURES.get("video")), home_devices=_home_devices(cards), cards=cards, featured=featured, reader_sample_available=bool(sample.get("units")),
+    new_design = _new_home_context(request, cards, featured, sample) if active_design(request) == "tt" else {}
+    return page(request, "en", "web/home.html", **new_design, cards=cards, featured=featured, reader_sample_available=bool(sample.get("units")),
                 audio_sample=sample.get("audio") if django_settings.FEATURES.get("audio") else None, allow_index=not django_settings.LOCAL,
                 shelf=cards[:4], carousel=carousel_links(cards, "en", request.user.is_authenticated), learn_cards=_learn_cards(request, "en"),
                 open_countries=", ".join(countries[:-1]) + (" and " + countries[-1] if len(countries) > 1 else "".join(countries)))

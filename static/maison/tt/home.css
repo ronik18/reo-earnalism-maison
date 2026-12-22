@@ -77,9 +77,10 @@ body.tt.tt.tt.tt .tt-index>button[aria-pressed=true]{background:var(--tt-paper-d
 .tt-index__s{color:var(--tt-ink-soft);font-size:13px}
 .tt-line{position:relative;margin:48px -16px 0}
 .tt-line::before{content:"";position:absolute;top:-20px;left:0;right:0;height:58px;background:url(thread/rule.svg) 50% 0/2400px 58px no-repeat;filter:drop-shadow(0 2px 2px var(--tt-ink-30));pointer-events:none}
-.tt-line__row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);align-items:start;gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 16px}
+.tt-line__row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:48px 24px}
+.tt-line:not(.is-paged) .tt-feature:nth-child(n+5)::before{visibility:hidden}
 body.tt .tt-line__row{padding:8px 16px 48px}
-.tt-feature{display:flex;flex-direction:column;align-items:center;min-width:0;scroll-snap-align:start}
+.tt-feature{display:flex;flex-direction:column;align-items:center;min-width:0}
 .tt-feature::before{content:"";width:4px;height:22px;margin-top:4px;border-radius:2px;background:repeating-linear-gradient(160deg,var(--tt-thread) 0 2.5px,var(--tt-thread-ply) 2.5px 5px);box-shadow:0 0 0 .5px var(--tt-thread-edge)}
 .tt-feature:nth-child(2n)::before{margin-top:10px}
 .tt-feature:nth-child(4n+2)::before{height:44px}
@@ -173,7 +174,7 @@ body.tt .tt-open ul{margin-bottom:24px}
 /* ---------- with script, from 900px ---------- */
 @media (min-width:900px){
 .tt-line.is-paged{overflow:hidden}
-.tt-line.is-paged>.tt-line__row{overflow:visible}
+.tt-line.is-paged>.tt-line__row{grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);grid-template-columns:none}
 .tt-line[data-page="1"]>.tt-line__row{transform:translateX(calc(-100% + 8px))}
 .tt-row.is-flow{position:relative;height:408px;overflow:visible;perspective:1500px;perspective-origin:50% 40%}
 .tt-row.is-flow>li{position:absolute;top:26px;left:50%;margin-left:-110px}
@@ -230,7 +231,7 @@ body.tt .tt-half__text:lang(bn){font-size:16.5px}
 .tt-turn,.tt-index{display:none}
 .tt-line{margin:32px -20px 0}
 .tt-line::before{top:-8px;background-image:url(thread/rule-knot.svg)}
-.tt-line__row{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr 1fr;align-items:stretch;gap:12px;overflow:visible}
+.tt-line__row{grid-template-columns:1fr 1fr;align-items:stretch;gap:12px}
 body.tt .tt-line__row{padding:48px 20px 0}
 .tt-feature{position:relative;display:block}
 .tt-feature::before{content:none}
