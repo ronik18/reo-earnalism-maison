@@ -1444,3 +1444,9 @@ Root's reading (not the owner's words), kept narrow.
 Asked "May I use the existing Gemini review budget for one listen of Earth mix 5?", the owner answered: "Allow Gemini listen"
 
 Reading: one quality review of mix 5 through `eav gemini-review` and the shared ledger, inside the unchanged US$8 soft and US$10 hard month limits and the US$2 final-master reserve. No other paid call, no purchase, no publication.
+
+## AR. One Gemini review of the finished Earth master (22 December 2026)
+
+Asked "May I run one Gemini review of the finished Earth master within the existing budget?", the owner answered: "Allow master review"
+
+Reading: one whole-film quality review of the v7 private master through `eav gemini-review` and the shared ledger, inside the unchanged US$8 soft and US$10 hard month limits; the final-master reserve may be used for it. Advisory: not a person's viewing, rights clearance or release approval. No other paid call, no purchase, no publication.
