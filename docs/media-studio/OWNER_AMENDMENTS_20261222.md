@@ -806,3 +806,125 @@ Told that the disk of the owner's computer was nearly full, that root had stoppe
 Root's reading, kept narrow. For this shortage root may itself remove disposable material on the owner's computer, which the earlier rule (root deletes nothing there) did not allow. The limits of owner section P stay: a recorded list before anything goes, the bytes reclaimed and the free space afterwards; nothing a running job needs; no user files, downloads, credentials, models, source media, accepted or frozen assets, manifests, logs, checkpoints or last recoverable copies; no broad recursive cleanup and nothing chosen by age or name alone. It is not a standing licence to manage that computer: Codex still owns its capacity, and root's ordinary rule returns once the shortage is over.
 
 What root found (read-only): the fall of about 2.5 GiB in half an hour matches one orphaned temporary pack file of about 2.8 GB left in Codex's repository clone by a git fetch that ended without finishing, with three smaller ones beside it (about 3.1 GB in all). No process had them open, no git process was running and no lock file was present. Root's attempt to remove those four files was refused by the session's own safety check, because they lie inside another worker's repository; root did not work around the refusal, removed nothing, and put the exact action back to the owner.
+
+
+## Section AK. Owner decision, 22 December 2026 (section S execution and failure recovery)
+
+Root had reported two of its own provisional calls on the section S run (after six refused Colab allocations the run waits with no RunPod replacement; after a failed listing check on an allocated runtime the run continues and the stop is verified by hand). The owner answered, word for word:
+
+```
+OWNER DECISION — SECTION S EXECUTION AND FAILURE RECOVERY
+
+Thank you for raising both decisions for review.
+
+My rulings are as follows.
+
+1. SIX COLAB ALLOCATION REFUSALS — APPROVED
+
+Retain the existing maximum of six authorized allocation
+attempts, prescribed spacing and independent evidence
+requirements.
+
+If all six allocations are conclusively refused, preserve
+the existing evidence-backed void procedure and wait.
+
+Do not treat an unknown allocation outcome, timeout,
+unreadable listing or ambiguous provider response as a
+confirmed refusal.
+
+Do not start additional Colab allocation attempts or
+automatically dispatch RunPod.
+
+However, maintain an execution-ready fallback assessment.
+Automatically reassess available budget when existing
+reservations settle, using the canonical ledger and verified
+provider prerequisites.
+
+If RunPod subsequently becomes affordable, report its
+eligibility under the existing authorization. Preserve
+all required approvals before dispatch.
+
+No increased spending ceiling, additional purchase,
+duplicate job or unapproved provider switch.
+
+2. LISTING FAILURE AFTER ALLOCATION — REVISE
+
+I do not approve unconditional continuation of generation
+with manual shutdown verification as the sole safeguard.
+
+Preserve the current fail-closed runbook while independently
+reviewing a more resilient implementation.
+
+Before generation, require:
+
+- Confirmed and uniquely attributable runtime identity.
+- Verified worst-case budget reservation.
+- An enforceable maximum execution lifetime.
+- A tested automatic termination mechanism independent
+  of the primary production worker.
+- Bounded read-only monitoring recovery.
+- Protection against duplicate allocation and execution.
+
+If independent runtime termination cannot actually be
+guaranteed through supported capabilities, retain the
+existing stop-and-reconcile rule.
+
+An application timeout alone does not prove that the
+provider runtime has terminated.
+
+If monitoring fails during generation, preserve the
+completed work wherever safely possible. Stop the uniquely
+identified runtime when required and independently verify
+termination.
+
+Never terminate an unrelated or unidentified session.
+
+If termination cannot be established, retain the financial
+reservation and classify the runtime state as unresolved.
+
+No void, fallback, replacement or duplicate generation
+while allocation or termination remains uncertain.
+
+Have the independent reviewer challenge and verify these
+failure paths using offline tests before relying on them
+during production.
+
+3. CONTINUE PRODUCTION IN PARALLEL
+
+Section S concerns exactly one bounded generation run of
+two candidates for Thakurda f01s008 shot 4 at 1344×768.
+
+Isolate this dependency.
+
+Continue concurrently:
+
+- Earth corrected master and cinematic improvements.
+- Thakurda existing-footage repairs, including shot 7.
+- Thakurda narration, continuity and sound improvements.
+- The Selfish Giant reference selection and cinematic proof.
+- FV-1 independent review and feedback incorporation.
+
+Do not spend premium reasoning capacity repeatedly
+discussing an unchanged operational blocker.
+
+Preserve the original creative standards, frozen references,
+financial ceilings, independent review, rights and release
+controls.
+
+Coordinate directly with Codex through the existing
+authorized exchange. Resolve routine implementation
+decisions autonomously.
+
+Return to me only for a genuinely necessary authorization
+or an unresolved financial or safety exception.
+
+Proceed immediately.
+```
+
+Root's reading (not the owner's words), kept narrow.
+
+1. Six attempts, the spacing and the evidence rules stay. A void is recorded only for a refusal that is conclusively evidenced; an unknown outcome, a timeout, an unreadable listing or an ambiguous answer is not a refusal and leads to a hold with the reservation kept, never to a void. After six conclusive refusals the run waits: no seventh attempt and no automatic RunPod dispatch. Root keeps a RunPod fallback assessment ready and re-reads the one ledger whenever a reservation settles; if the run becomes affordable inside the existing managed-GPU part, root reports that it is eligible and still obtains every approval before any dispatch.
+2. Root's provisional call to continue generating after a failed listing check is withdrawn. Generation starts only when all six listed conditions hold. Until an independent reviewer has verified a more resilient implementation by offline tests of its failure paths, the fail-closed rule stands: a runtime whose identity or listing cannot be confirmed gets no generation; it is stopped if and only if it is uniquely identified as this run's, its termination is verified independently, and where termination cannot be established the reservation is kept and the state is recorded as unresolved. No unrelated or unidentified session is ever stopped.
+3. Section S is isolated: it does not hold up the Earth, Thakurda repair, Selfish Giant or FV-1 work, and an unchanged blocker is not brought back to the owner.
+
+It widens no authority: one run, two candidates, 1344 by 768, shot 4 of f01s008 only; no ceiling raised, no purchase, no duplicate job, no new provider.
