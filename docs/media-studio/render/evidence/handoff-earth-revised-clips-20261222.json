@@ -1,0 +1,70 @@
+{
+ "record": "handoff-earth-revised-clips-20261222",
+ "at": "2026-12-22T11:52:06Z",
+ "status": "ENVELOPE_PREPARED",
+ "what": "8 revised Earth clips and a plain-text MANIFEST.txt, each a separate object (no zip) so the receiver can pull one at a time; each clip accepted as a clip by independent review, not acceptance of a film",
+ "member_count_with_manifest": 9,
+ "total_bytes": 1221610288,
+ "members": [
+  {
+   "name": "shot-01.mov",
+   "bytes": 239758178,
+   "sha256": "65a0a7a38c794b896bddb676ea3a8933fad0d7d9db1c5c55c745ff6e2ce64b01",
+   "frames": 251
+  },
+  {
+   "name": "shot-02.mov",
+   "bytes": 105096689,
+   "sha256": "c01c4799347fc091102e8702e352b80bcd80640451d999959fc4ff66950c2442",
+   "frames": 107
+  },
+  {
+   "name": "shot-03.mov",
+   "bytes": 208107860,
+   "sha256": "4ec416dd41d62a05f799c63898c606117b404fc86d54edc297a1fef36d029637",
+   "frames": 221
+  },
+  {
+   "name": "shot-04.mov",
+   "bytes": 180577505,
+   "sha256": "e2288605ce672b2baaac9e709dfe76c363330105dc0cce6a9fdfced55f07f455",
+   "frames": 218
+  },
+  {
+   "name": "shot-37.mov",
+   "bytes": 280355031,
+   "sha256": "f32c4497dfc8c85ce41f3eb43ec391f283d615fb138bfd990569054764daf792",
+   "frames": 191
+  },
+  {
+   "name": "shot-38-finished.mp4",
+   "bytes": 48541912,
+   "sha256": "8a52e0fcbbd7bb01712129916bfe09a63ff80d5b21182251f86684c5779f5736",
+   "frames": 131
+  },
+  {
+   "name": "shot-60-finished.mp4",
+   "bytes": 104455290,
+   "sha256": "d8f00e483b738e5dc0a6a9799aa67ca97c7a36b8ac3eae7ee8492dd3223734a7",
+   "frames": 306
+  },
+  {
+   "name": "shot-65-finished.mp4",
+   "bytes": 54716502,
+   "sha256": "dd8477ee61910f1b402ebf8d4060cd71b76e84aee00ae6482536250294ddad6f",
+   "frames": 192
+  },
+  {
+   "name": "MANIFEST.txt",
+   "bytes": 1321,
+   "sha256": "4cb763d751e2b08e20cd0b19a1768837aeb28f638ede3d6c33984ba89a8def43",
+   "frames": null
+  }
+ ],
+ "route": "sealed list encrypted to a one-time certificate of the receiving computer (SHA-256 begins 2A:64:C2:53:3B:C2:E7:66); no link, key, store name or private path recorded",
+ "ciphertext_b64_sha256": "997293b69983e06a050a8dc849465fd50dfffbe0b01bfa74d6a2b2f603819552",
+ "ciphertext_b64_bytes": 9123,
+ "link_expires_utc": "2026-12-23T11:49:43Z",
+ "self_test": "ok",
+ "received": "not yet: counts only on the receiver sha256 confirmation"
+}
