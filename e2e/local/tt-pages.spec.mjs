@@ -1,0 +1,246 @@
+// Whole-site browser pass of the Thread and Tongues design. Run it with e2e/local/run-tt-pages.sh, which makes and serves
+// two throwaway local copies of the site: one with ordinary titles, one where every title is 120 characters without a break.
+// Playwright Chromium, loopback only, no trace. Screenshots go to the run's own folder, outside the repository.
+import fs from 'node:fs';
+import path from 'node:path';
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const WORK = process.env.TT_PAGES_WORK;
+const site = (name, port) => ({ base: `http://127.0.0.1:${port}`, ...JSON.parse(fs.readFileSync(path.join(WORK, `${name}.json`), 'utf8')) });
+const SITE = site('maison_tt_pages', 8793), LONG = site('maison_tt_pages_long', 8794);
+const SHOTS = path.join(WORK, 'screenshots');
+const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+const STATUS = { clips: 410, practice: 410, gifts: 410, 'guardian-guidance': 404, 'system-state': 404 };
+// These pages also show a member something a guest does not get.
+const BOTH = ['home', 'title', 'reader', 'pass', 'learn', 'track', 'lesson', 'question', 'series-detail', 'contact'];
+const EN = '20000000-0000-4000-8000-000000000001', BN = '20000000-0000-4000-8000-000000000002';
+
+const pages = Object.entries(SITE.addresses).flatMap(([route, [role]]) => (BOTH.includes(route) ? [role, 'member'] : [role]).map((who) => ({ route, role: who })));
+pages.push({ route: 'title-bengali', role: 'guest' }, { route: 'reader-bengali', role: 'guest' }, { route: 'play-bengali', role: 'member' });
+const address = (on, route) => ({ 'title-bengali': `/en/titles/${BN}/`, 'reader-bengali': `/en/read/${BN}/`, 'play-bengali': `/en/play/${BN}/` })[route] ?? on.addresses[route][1];
+
+/** A signed-in session per site and role, made once through the real form. Kept on disk: a failed test starts a new worker,
+ *  and signing in again for each would meet the site's own limit on sign-ins. */
+async function session(browser, on, role) {
+  if (role === 'guest') return undefined;
+  const kept = path.join(WORK, `session-${new URL(on.base).port}-${role}.json`);
+  if (!fs.existsSync(kept)) {
+    const context = await browser.newContext(), page = await context.newPage();
+    await page.goto(`${on.base}/en/sign-in/`);
+    await page.fill('form[data-auth-form] input[name=email]', on.people[role]);
+    await page.fill('form[data-auth-form] input[name=password]', on.password);
+    await page.check('form[data-auth-form] input[name=password_purpose_consent]');
+    await Promise.all([page.waitForURL((url) => !url.pathname.includes('sign-in')), page.click('form[data-auth-form] button[type=submit]')]);
+    await context.storageState({ path: kept });
+    await context.close();
+  }
+  return kept;
+}
+
+/** A page of the site that keeps a record of everything that went wrong on it. */
+async function open(browser, { on = SITE, role = 'guest', width, workers = 'block' }) {
+  const context = await browser.newContext({ viewport: { width, height: width < 900 ? 844 : 900 }, reducedMotion: 'reduce', serviceWorkers: workers, hasTouch: width < 900, isMobile: width < 900,
+    storageState: await session(browser, on, role) });
+  const page = await context.newPage(), faults = [];
+  await context.exposeBinding('policyFault', (_, text) => faults.push(`policy: ${text}`));
+  await context.addInitScript(() => addEventListener('securitypolicyviolation', (event) => window.policyFault(`${event.violatedDirective} ${event.blockedURI}`)));
+  page.on('console', (message) => {
+    // The browser reports the status of an error page itself as an error.
+    if (message.type() === 'error' && message.location().url !== page.url()) faults.push(`console: ${message.text()} ${message.location().url}`);
+  });
+  page.on('pageerror', (error) => faults.push(`script: ${error}`));
+  page.on('request', (request) => { if (!/^(data|blob):/.test(request.url()) && new URL(request.url()).hostname !== '127.0.0.1') faults.push(`outside: ${request.url()}`); });
+  return { context, page, faults };
+}
+
+const settle = async (page) => {
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => document.fonts.ready);
+};
+const overflow = (page) => page.evaluate(() => {
+  const root = document.documentElement, wide = root.scrollWidth - root.clientWidth;
+  if (wide <= 0) return [];
+  return [`${wide}px too wide`, ...[...document.querySelectorAll('main *,header *,footer *')].filter((element) => element.getBoundingClientRect().right > root.clientWidth + 1)
+    .slice(0, 6).map((element) => `${element.tagName}.${element.getAttribute('class')} ${Math.round(element.getBoundingClientRect().right)}`)];
+});
+const unmarkedBengali = (page) => page.evaluate(() => {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), found = [];
+  while (walker.nextNode()) {
+    const { data, parentElement } = walker.currentNode;
+    if (/[\u0980-\u09ff]/.test(data) && !parentElement.closest('script,style') && parentElement.closest('[lang]')?.getAttribute('lang') !== 'bn') found.push(`${parentElement.tagName}.${parentElement.getAttribute('class')}: ${data.trim().slice(0, 60)}`);
+  }
+  return found;
+});
+/** Elements that show a whole 120-character title but do not let it break anywhere. */
+const unbroken = (page) => page.evaluate(() => [...document.querySelectorAll('main *')].filter((element) => !element.closest('script,svg,select')
+  && [...element.childNodes].some((node) => node.nodeType === 3 && /\S{100}/.test(node.data)) && getComputedStyle(element).overflowWrap !== 'anywhere')
+  .map((element) => `${element.tagName}.${element.className}`));
+/** Cards and columns (flex and grid items) around such a title that may not become narrower than what they hold. */
+const stiff = (page) => page.evaluate(() => {
+  const found = new Set();
+  for (const holder of document.querySelectorAll('main *')) {
+    if (holder.closest('script,svg,select') || ![...holder.childNodes].some((node) => node.nodeType === 3 && /\S{100}/.test(node.data))) continue;
+    for (let element = holder; element.tagName !== 'MAIN'; element = element.parentElement)
+      if (/flex|grid/.test(getComputedStyle(element.parentElement).display) && getComputedStyle(element).minWidth === 'auto') found.add(`${element.tagName}.${element.className} in ${element.parentElement.className}`);
+  }
+  return [...found];
+});
+const violations = async (page) => (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations
+  .flatMap((rule) => rule.nodes.map((node) => `${rule.id} (${rule.impact}): ${node.target.join(' ')} — ${(node.any[0] ?? node.all[0] ?? node.none[0])?.message ?? ''}`));
+
+fs.mkdirSync(SHOTS, { recursive: true });
+
+for (const { route, role } of pages)
+  for (const width of [1440, 390])
+    test(`${route} as ${role} at ${width}`, async ({ browser }) => {
+      const { context, page, faults } = await open(browser, { role, width });
+      const response = await page.goto(SITE.base + address(SITE, route));
+      expect(response.status()).toBe(STATUS[route] ?? 200);
+      await settle(page);
+      await page.screenshot({ path: path.join(SHOTS, `${route}-${role}-${width}.png`), fullPage: true });
+      expect.soft(await overflow(page), 'sideways scroll').toEqual([]);
+      expect.soft(await page.locator('h1').count(), 'one h1').toBe(1);
+      expect.soft(await unmarkedBengali(page), 'Bengali outside lang="bn"').toEqual([]);
+      expect.soft(await violations(page), 'accessibility').toEqual([]);
+      expect.soft(faults).toEqual([]);
+      await context.close();
+    });
+
+for (const width of [1440, 390])
+  test(`the page for closed regions at ${width}`, async ({ browser }) => {
+    const { context, page, faults } = await open(browser, { width });
+    const policy = (await page.request.get(`${SITE.base}/en/privacy/`)).headers()['content-security-policy'];
+    await context.route('**/en/closed-region/', (route) => route.fulfill({ status: 403, contentType: 'text/html', headers: { 'content-security-policy': policy }, body: SITE.region }));
+    await page.goto(`${SITE.base}/en/closed-region/`);
+    await settle(page);
+    await page.screenshot({ path: path.join(SHOTS, `closed-region-guest-${width}.png`), fullPage: true });
+    expect.soft(await overflow(page)).toEqual([]);
+    expect.soft(await violations(page)).toEqual([]);
+    expect.soft(faults).toEqual([]);
+    await context.close();
+  });
+
+for (const [name, on] of [['ordinary', SITE], ['120-character', LONG]])
+  for (const { route, role } of pages)
+    test(`${route} as ${role} with ${name} titles fits 320`, async ({ browser }) => {
+      const { context, page } = await open(browser, { on, role, width: 320 });
+      await page.goto(on.base + address(on, route));
+      await settle(page);
+      if (on === LONG) {
+        await page.screenshot({ path: path.join(SHOTS, `long-${route}-${role}-320.png`), fullPage: true });
+        expect.soft(await unbroken(page), 'titles that may not break anywhere').toEqual([]);
+        expect.soft(await stiff(page), 'cards that may not narrow').toEqual([]);
+      }
+      expect(await overflow(page)).toEqual([]);
+      await context.close();
+    });
+
+// ---- Audio that goes on from page to page ------------------------------------------------------------------------
+const PROPERTIES = ['display', 'position', 'color', 'backgroundColor', 'backgroundImage', 'fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'textAlign',
+  'borderTopWidth', 'borderTopColor', 'borderRadius', 'paddingTop', 'paddingLeft', 'marginTop', 'marginBottom', 'gap', 'boxShadow', 'gridTemplateColumns'];
+/** The look of everything on the page but the player (and `except`), and the style sheets in the head in their order. */
+const look = (page, except = '') => page.evaluate(([properties, except]) => ({
+  elements: [...document.querySelectorAll('body>header,body>header *,main,main *,footer *')].filter((element) => !element.closest(`svg,script,#persistent-media${except}`))
+    .map((element) => { const style = getComputedStyle(element); return `${element.tagName}.${element.className} ${properties.map((name) => `${name}=${style[name]}`).join(' ')}`; }),
+  sheets: [...document.head.querySelectorAll('link[rel=stylesheet]')].filter((link) => !link.classList.contains('pl-css')).map((link) => `${new URL(link.href).pathname}${link.sheet && link.media !== 'not all' ? '' : ' not applied'}`),
+}), [PROPERTIES, except]);
+const playing = async (page) => {
+  const at = () => page.evaluate(() => [...document.querySelectorAll('audio')].filter((audio) => !audio.paused).map((audio) => audio.currentTime));
+  const [before] = await at();
+  await page.waitForTimeout(400);
+  const [after] = await at();
+  return before !== undefined && after > before;
+};
+/** The Listening page of a member with its narration playing, and a mark that only a whole page load removes. */
+async function listen(browser, width) {
+  const opened = await open(browser, { role: 'member', width });
+  await opened.page.goto(SITE.base + SITE.addresses.play[1]);
+  await opened.page.click('.pl-play');
+  await expect.poll(() => playing(opened.page)).toBe(true);
+  await opened.page.evaluate(() => { window.sameDocument = true; });
+  return opened;
+}
+const sameDocument = (page) => page.evaluate(() => window.sameDocument === true);
+async function follow(page, selector, pathname) {
+  await page.locator(selector).filter({ visible: true }).first().click();
+  await page.waitForURL((url) => url.pathname === pathname);
+  await page.locator('main').waitFor();
+  await page.mouse.move(0, 0);
+  await settle(page);
+}
+
+for (const width of [1440, 390])
+  test(`narration plays on from the player to the library, a book and home at ${width}`, async ({ browser }) => {
+    const { context, page, faults } = await listen(browser, width);
+    for (const [selector, pathname, sheet] of [
+      ['a[href="/en/explore/"]', '/en/explore/', 'library.css'], [`main a[href="/en/titles/${EN}/"]`, `/en/titles/${EN}/`, 'book.css'], ['a[href="/en/"]', '/en/', 'home.css']]) {
+      await follow(page, selector, pathname);
+      expect(await sameDocument(page), pathname).toBe(true);
+      expect(await playing(page), `${pathname} still playing`).toBe(true);
+      const arrived = await look(page);
+      const fresh = await open(browser, { role: 'member', width });
+      await fresh.page.goto(SITE.base + pathname);
+      await settle(fresh.page);
+      const whole = await look(fresh.page);
+      await fresh.context.close();
+      expect(arrived.sheets.filter((name) => name.endsWith(`/tt/${sheet}`))).toHaveLength(1);
+      expect(arrived.sheets).toEqual(whole.sheets);
+      expect(arrived.elements).toEqual(whole.elements);
+    }
+    expect(faults).toEqual([]);
+    await context.close();
+  });
+
+test('a page in the other design is loaded whole', async ({ browser }) => {
+  const { context, page } = await listen(browser, 1440);
+  await context.route('**/en/explore/', async (route) => {
+    const response = await route.fetch(), body = await response.text();
+    expect(body).toContain(' data-tt="shell"');
+    await route.fulfill({ response, body: body.replace(' data-tt="shell"', '') });
+  });
+  await follow(page, 'a[href="/en/explore/"]', '/en/explore/');
+  expect(await sameDocument(page)).toBe(false);
+  await context.close();
+});
+
+test('a style sheet that failed is asked for again on the next visit', async ({ browser }) => {
+  const { context, page } = await listen(browser, 1440);
+  const applied = () => page.evaluate(() => [...document.head.querySelectorAll('link[href*="/tt/library.css"]')].map((link) => !!link.sheet));
+  await context.route('**/tt/library.css*', (route) => route.abort());
+  await follow(page, 'a[href="/en/explore/"]', '/en/explore/');
+  expect(await applied()).toEqual([]);
+  await context.unroute('**/tt/library.css*');
+  await follow(page, 'a[href="/en/"]', '/en/');
+  await follow(page, 'a[href="/en/explore/"]', '/en/explore/');
+  expect(await applied()).toEqual([true]);
+  expect(await sameDocument(page)).toBe(true);
+  await context.close();
+});
+
+// ---- Without a network -------------------------------------------------------------------------------------------
+for (const width of [1440, 390])
+  test(`the offline page keeps its look without a network at ${width}`, async ({ browser }) => {
+    const { context, page } = await open(browser, { width, workers: 'allow' });
+    await page.goto(`${SITE.base}/en/offline/`);
+    await settle(page);
+    // The downloads panel says more without a network, so its elements are not compared; its style sheet is.
+    const online = await look(page, ',#downloads-island');
+    await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+    await page.waitForFunction(() => navigator.serviceWorker.controller);
+    await context.setOffline(true);
+    const missing = [];
+    page.on('requestfailed', (request) => missing.push(request.url()));
+    page.on('response', (response) => { if (!response.fromServiceWorker() && !/^(data|blob):/.test(response.url())) missing.push(`from the network: ${response.url()}`); });
+    await page.goto(`${SITE.base}/en/explore/`);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(SHOTS, `offline-no-network-${width}.png`), fullPage: true });
+    expect(await page.locator('h1').textContent()).toBe('Your offline library');
+    const kept = await look(page, ',#downloads-island');
+    expect(kept.sheets).toEqual(online.sheets);
+    expect(kept.elements).toEqual(online.elements);
+    expect(await overflow(page)).toEqual([]);
+    expect(missing.filter((url) => !/\/api\/v1\//.test(url))).toEqual([]);
+    await context.close();
+  });
