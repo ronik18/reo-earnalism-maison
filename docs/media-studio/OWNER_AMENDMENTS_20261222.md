@@ -647,3 +647,23 @@ the one shared ledger before each dispatch and settled after; no purchase, recha
 that would pass the cap is not started. It names this title's reference sheets. It is not media acceptance or a freeze
 (section AA still decides that), and it does not cover the lift proof's clips, any other title or any other provider.
 Root's own limit under it: US$4.00 forecast in all for these sheets.
+
+## AF. Thakurda: narration credits for the two corrected sentences (owner, 22 December 2026)
+
+Root reported that the two corrected sentences (section AD) had not been recorded because the title's frozen contract
+sets its hosted narration credits at zero, that no credit had been spent, that the need is about 1,200 included credits
+at most, and that the correction also needs a new contract version because it changes the stored source text. Root
+asked: "May I use up to 1,200 included ElevenLabs credits to re-record the two Thakurda sentences?" The owner answered,
+exactly:
+
+```
+Allow 1,200 credits
+```
+
+Root's reading (not the owner's words). Up to 1,200 of the plan's included ElevenLabs credits may be used to re-record
+the two corrected sentences of Thakurda (about 05:30 and 27:24), their verification by transcription included. It is an
+exception for these two corrections to the zero ceiling of the title's frozen contract; the frozen contract file is not
+edited, and the new contract version that the source correction needs records this exception. Unchanged: included plan
+credits only, no purchase, top-up, overage or usage-based billing; the account's usage is read before the batch and no
+figure of it is written; one generation per take; each take's credits are logged; a native listener confirms both
+pickups before they enter a master; it is not media acceptance and covers no other sentence, title or provider.
