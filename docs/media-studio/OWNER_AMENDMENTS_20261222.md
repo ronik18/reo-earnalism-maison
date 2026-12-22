@@ -626,3 +626,24 @@ later transcriptions are unproofread, and what is spoken at 05:30 has not been v
 made by the title's own rule (named sources saved, `source-compare`, `rebase-source --against`), only the two affected
 sentences are re-recorded, and the record names the printing each corrected word comes from. A native listener confirms
 both pickups before they enter a master.
+
+## AE. The Selfish Giant reference sheets: RunPod inside the existing cap (owner, 22 December 2026)
+
+Root reported that the no-cost route had produced no qualifying candidate, was too small, and gave pictures the title's
+freeze tool cannot accept, and that the proper route is the title's own sheets job on a GPU. Root said plainly that two of
+the owner's rules stood in the way of RunPod (the sprint message's "spend no additional money", and the standing GPU
+instruction's six Colab attempts first) and asked: "Which GPU route should make the Selfish Giant's reference sheets:
+RunPod inside the existing cap, or Colab after your sign-in?" The owner answered, exactly:
+
+```
+Use RunPod in cap
+```
+
+Root's reading (not the owner's words). The Selfish Giant's reference sheets (the title's sheets job, and the edit jobs
+that hold a subject's identity or a plate's geometry) run on RunPod, without the six Colab attempts first, inside the
+existing US$15 managed-GPU part of the pilot envelope. Unchanged and binding: only the runpod-jobs workflow; the funded
+balance is read before the first request and no figure of it is written down; the worst case is forecast and reserved in
+the one shared ledger before each dispatch and settled after; no purchase, recharge, plan change or raised ceiling; a job
+that would pass the cap is not started. It names this title's reference sheets. It is not media acceptance or a freeze
+(section AA still decides that), and it does not cover the lift proof's clips, any other title or any other provider.
+Root's own limit under it: US$4.00 forecast in all for these sheets.

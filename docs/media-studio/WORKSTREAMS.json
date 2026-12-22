@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-22T05:40Z",
+ "updated_at": "2026-12-22T06:08Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -156,7 +156,10 @@
    "branch": "claude/wonderful-bardeen-s9k90x",
    "claimed_paths": [
     "docs/media-studio/direction/**",
-    "docs/media-studio/preproduction/**"
+    "docs/media-studio/preproduction/**",
+    "production/audiovisual/selfish-giant-ref/jobs/**",
+    "production/audiovisual/selfish-giant-ref/sheets/**",
+    "production/audiovisual/selfish-giant-ref/batches/**"
    ],
    "acceptance": "documents and isolated assets only: each direction names the evidence it rests on and what could not be inspected; a correction is delivered as an isolated revision or a versioned patch with its hash; nothing here is a media acceptance, a release decision or a rights clearance; a maker never approves its own output (FV-1); unapproved projects stay in preproduction",
    "dependencies": [
@@ -164,7 +167,7 @@
     "the frozen references and contracts of each title (read only)"
    ],
    "status": "[2026-12-22T05:14Z] ACTIVE: seven specialist workstreams started (state reconciliation; Selfish Giant direction; a 3D blocking previsualisation of the f01s010-4 lift; Thakurda repair direction; Earth science-corrections check; Earth independent first-viewer scrutiny; preproduction backlog); no deliverable committed yet; no paid call",
-   "next_action": "read each hand-back, check it against its evidence, commit the documents, hand them to Codex by commit hash on pull request 136; send the previsualisation to a first viewer who did not make it",
+   "next_action": "[2026-12-22T06:08Z] Also runs the Giant's reference sheets job on RunPod (owner sections V, AC, AE): new job, sheet and batch files under selfish-giant-ref only; no existing file of the title is edited except the lines the tool itself appends to the title's decisions and record. read each hand-back, check it against its evidence, commit the documents, hand them to Codex by commit hash on pull request 136; send the previsualisation to a first viewer who did not make it",
    "blocker": null,
    "evidence": [
     "docs/media-studio/OWNER_AMENDMENTS_20261222.md"
@@ -187,7 +190,7 @@
    "branch": "codex/literary-v2-20261217",
    "claimed_paths": [
     "production/audiovisual/the-selfish-giant/**",
-    "production/audiovisual/selfish-giant-ref/**"
+    "production/audiovisual/selfish-giant-ref/** except the paths claimed by WS-A5 (the reference sheets job of 22 December 2026 and its candidates)"
    ],
    "acceptance": "contract frozen before production; frozen assets untouched; WS-A4 acceptance on the media",
    "dependencies": [
