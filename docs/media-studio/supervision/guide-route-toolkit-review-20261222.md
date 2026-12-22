@@ -192,3 +192,121 @@ failure.
   child guide is clothed were not judged here.
 - Command-line behaviour was checked through the change's own tests, not by separate probes.
 - The import command's own handling of a damaged zip member was not run.
+
+## Retest of the fixes
+
+Same reviewer, same day. The four files matched the hashes given for the retest, before and after:
+`eav/refsheets.py` `628e69a093d85748ba0b8b2f6a2eac166c172b02af349239f26619f609cd2c6a`,
+`eav/importcheck.py` `14077e9bd2f540ae6bd61828068096060af7dc7adf0fc01cb5106f9f535e89d8`,
+`eav/cli_refpipe.py` `639d0b4a3da65bc160dc40ef65e3dd0883dca60c585a1e75e402d9e0ab96e595`,
+`tests/test_guides.py` `74f55fe9ff7a8e12808d01a3a9ea976a280c7adb59cf91427575dc145fa86171`.
+
+**Verdict: ACCEPT AFTER FIXES.** Every probe that succeeded in the first pass, run again as it was, is now refused,
+apart from the residues stated below. Two new P2 findings (GR-11, GR-12), each a small change, come first for guides
+that show a child.
+
+- **May the palm guide (no child) be registered? Yes**, once its own independent review passes it in the form the tool
+  reads (`guide-review: <name> PASS by <reviewer>`, with the maps' sha256).
+- **May a guide that shows a child be registered? Not yet.** Fix GR-11 and GR-12 and retest those two.
+
+### The ten findings
+
+| Finding | Class | What the retest showed |
+|---|---|---|
+| GR-01 boxes | **FIXED** | Swapped boxes, a garment or skin box on the ground, a skin box on the garment, and a report naming other boxes: all refused. On the boy's real frozen sheet the right boxes pass (garment 0.60 of the figure, skin 0.24) and the swapped pair fails (0.24 against 0.69). Residue: GR-13 |
+| GR-02 garment matte | **FIXED** as probed | An 8 by 8 matte, a matte on the adult's palm, a hollow outline (0.27) and a top alone (0.29) are refused, and so is the whole figure given as the child. The first pass's unclothed child with a white dot cannot be reached, because its guide no longer registers. Residue: GR-11 |
+| GR-03 pale skin | **FIXED** | Grey clay and black now fail for the white smock. Pale skin and very light grey still pass the colour row, as the maker says, and the freeze then refuses without a reviewer's answer on that sha256. Residue: GR-12, GR-14 |
+| GR-04 identities, FAIL report | **FIXED** | All six look-alikes are refused, and so are a FAIL report, a report with both lines, and a linked report (by its test). Limit: a plainly different alias (`previz rnaker`, `p.maker`) is accepted; no text comparison can catch that |
+| GR-05 registry trusted | **FIXED** | Report edited or removed, registry edited or deleted, clay overwritten: all refused. An absent clay is accepted, as intended |
+| GR-06 guide's own bytes | **FIXED** for the same picture | See the list below |
+| GR-07 repaint row | **FIXED** as a test for a plain tint | See the figures below |
+| GR-08 paste rule | **FIXED** in code | The refusal now names the way on (a masked edit, or the fix without the look-alike reference). The skill text is open and harmless: it changes no gate |
+| GR-09 report in place of the zip | first half **FIXED**, second half **OPEN** | A row that does not say its source is refused. Recording the report's sha256 at import waits on another maker's file. Harmless until then: it takes a deliberate forgery, and the zip is used whenever it is present |
+| GR-10 crashes | **FIXED** | A damaged zip member and a malformed registry are stated refusals |
+
+None regressed, and none is untested.
+
+**GR-06, what is caught.** As a candidate from a sheets or touch-up job, and as the source of an edit whose guide block
+was stripped: the same file, re-encoded, with an alpha channel added, saved as grey, and the depth map are all refused.
+**Not caught, a named limit:** the clay resized by one pixel, flipped, or with one pixel changed was frozen from both
+kinds of job, and passed as a stripped source. The rule knows a picture, not a likeness of it. This needs a deliberate
+alteration plus a check line that calls grey clay clean. The names `anchor-guide-…` and `plate-guide-…` are refused.
+
+**GR-07, on five of the studio's real clays.** One tint, two tints, inverted lightness, gamma 0.5, gamma 2 and a
+grainy tint fail on all five. Two-step and three-step cel paint laid along the clay's own light passes on all five
+(correlation 0.80 to 0.94, so three steps leave little room). A smooth figure lit as the clay was still fails, and one
+flat tone is `unreviewed`; both are refused at the freeze, which accepts only `pass`. A tint cut into coarse grey steps
+passes on three of the five. The row therefore means "not a plain tint", as its text now says, and a reviewer still has
+to answer whether the surface was repainted.
+
+### New findings
+
+**GR-11 (P2, before any child guide). Nobody is asked whether the `child` map is the whole child.** The garment floor is a
+share of that map, so an undersized map defeats it. These registered: the garment itself given as the child; a 160 by
+160 patch given as both child and garment; and a square of the adult's palm given as both. With the patch, an unclothed
+child with a white patch read `child_clothed: pass`. The freeze refused it for want of an answer, and **froze it once a
+false yes was recorded**. So people's answers now carry this, not the floor. Even dots or stripes over the child also
+register (share 0.50 and 0.66); they still sample the whole child, so they are odd rather than dangerous.
+*Fix:* add the review answer `child_matte_is_whole_child` (required true), and refuse a child map that is the garment
+map or equal to it within a small margin.
+
+**GR-12 (P2, before any child guide). A contrary line in another form is ignored.** A report holding
+`- child-clothed: <sha> NO by …`, then `child-clothed: <sha> NO, bare chest by …`, then a clean YES line, was recorded as
+YES. In the same way `- guide-review: <name> FAIL (fused) by …` beside a PASS line registered a guide.
+*Fix:* count every line that contains the label and the subject, and refuse unless there is exactly one and it is in
+the exact form.
+
+**GR-13 (P3). Some box and sheet choices rest on the reviewer alone.** A skin box on the boots (test sheet) or on the
+hair (the boy's real sheet) passes, and so does an adult's frozen sheet named as the child's. The report must state the
+boxes and the sheet's sha256, so a reviewer can see it. A white object beside an underdressed child on the sheet also
+counted as garment (0.70). *Fix:* have the review say what each box lies on and whose sheet it is.
+
+**GR-14 (P3). The clothing answer is not tied to the record.** An answer written by hand into the registry, with a
+report but no `child_answer` event, was accepted. The answerer must differ from the guide's maker, but not from whoever
+ran the candidate's job or freezes it. *Fix:* compare the answer with its event, as is done for guides, and name the
+candidate's maker in the check.
+
+**GR-15 (P3). There is no way to withdraw a guide.** Once a guide is registered, a missing or edited registry stops every
+freeze of that title, unrelated sheets included. That is the safe direction, but a rejected guide can only be replaced,
+not retired. *Fix:* a recorded withdrawal that keeps the picture hashes known.
+
+### The questions put for the retest
+
+- **Can a guide lower the garment floor?** No. 0.3 and NaN are refused; 0.6 is accepted.
+- **Can a top alone, or underwear, reach 0.45?** Not on a child seen whole with an honest child map: a top alone reads
+  0.29 on the fixture and about 0.29 down to the hip on the boy's own sheet. That child's smock would have to reach
+  about knee height to come to 0.43. It can if the legs are out of sight: from the same picture's areas, a top over
+  hidden legs would be about 0.49. This is an estimate, not a run. A seated child whose bare legs are behind the
+  fingers is therefore a case for the reviewer.
+- **Can the maker answer for themself?** Not under the same name in any spelling tried. An alias is the limit.
+- **Can an answer be reused or survive a changed picture?** No. An answer copied to another candidate was refused, and
+  so was a picture changed after its answer. The report line itself is plain text: it is evidence only as far as the
+  repository's history shows who wrote it.
+- **Sheet jobs and sheets already frozen:** unchanged. With no guide registered the new checks do nothing for a sheets
+  job. On a scratch copy of the Selfish Giant reference title, `anchor-boy-plain` resolved to its frozen sha256,
+  `refs.json` was not rewritten by reading it, and freezing the same pick again gave a byte-identical file. The command
+  passes the repository to the freeze; without it only a guided candidate is refused.
+
+### Tests
+
+| File | Result |
+|---|---|
+| `test_guides.py` | 59 passed (113 subtests) |
+| `test_title_literals.py` | 15 passed |
+| `test_defect_taxonomy_v2.py`, `test_defectmap.py` | 13, 20 passed |
+| `test_edit.py`, `test_fix_safety.py` | 52, 53 passed |
+| `test_learning_consumers.py`, `test_learnrules.py` | 9, 12 passed |
+| `test_reference_fixes.py`, `test_reference_gates.py` | 15, 25 passed |
+| `test_refsheets.py`, `test_sheetgate.py` | 41 passed; 27 passed, 1 skipped |
+| **Total** | **341 passed, 1 skipped, 0 failed** |
+
+**Each fix removed in a scratch copy, one at a time.** The matching test failed every time: the box check (GR-01), the
+garment floor and the garment-on-child rule (GR-02), the clothing answer (GR-03), the identity comparison (GR-04), the
+candidate picture check (GR-06) and the windowed shading reading (GR-07). The fixes for GR-05, GR-08, GR-09 and GR-10
+were not removed in this way.
+
+### Not checked in the retest
+
+The builder branch and the pick's refusal (still not built); any real guided candidate; whether any existing child
+guide's clay, child matte or garment matte is right; the guides' licences; the new command by a separate probe beyond
+the change's own tests.
