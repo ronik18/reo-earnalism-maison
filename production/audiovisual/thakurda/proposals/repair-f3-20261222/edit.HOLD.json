@@ -1,0 +1,97 @@
+{
+  "owner": "WS-B2",
+  "packet": "THK-F3",
+  "master_sha256": "8df59ffcf3938860779edfe84318a3464957388fff0588d5410fc930c00cdbbb",
+  "sidecar_sha256": "48467e38dbb4d39aec7e0114fbde39bd9a0b34204169f489c7d33689f4294058",
+  "frames": "Zero based, end exclusive. Original j clock. Preserve all audio and captions.",
+  "pts_step_origin_scale": [
+    512,
+    258,
+    12288
+  ],
+  "unmodified_context": [
+    [
+      13200,
+      13422
+    ],
+    [
+      13646,
+      13895
+    ],
+    [
+      14002,
+      14040
+    ]
+  ],
+  "proposed_only": [
+    {
+      "proposal": "THK-F3-S2-hold-fallback",
+      "j": [
+        13422,
+        13481
+      ],
+      "source_span": [
+        12,
+        71
+      ],
+      "sha256": "81b885337b54fa070c66ddc6d9cdc5d989356ed99411189ef2c9878addc11420",
+      "write": false,
+      "overlaps": [
+        169
+      ],
+      "entry_pts": 6872322,
+      "exit_pts": 6902530
+    },
+    {
+      "proposal": "THK-F3-S3-invitation",
+      "j": [
+        13481,
+        13646
+      ],
+      "source_span": [
+        12,
+        177
+      ],
+      "sha256": "95d2afbfc9577c7681ab1f08b5d18f1ed62bfcb03ac93cce65c7c5e4f5b6466a",
+      "write": false,
+      "overlaps": [
+        170,
+        171,
+        172
+      ],
+      "entry_pts": 6902530,
+      "exit_pts": 6987010
+    },
+    {
+      "proposal": "THK-F3-S6-sky-tumbler",
+      "j": [
+        13895,
+        14002
+      ],
+      "source_span": [
+        12,
+        119
+      ],
+      "sha256": "317e51debd4594507c3237deb32adafcb5f8aa8e669e631d8d8b0170b0e70abb",
+      "write": false,
+      "overlaps": [
+        178,
+        179
+      ],
+      "entry_pts": 7114498,
+      "exit_pts": 7169282
+    }
+  ],
+  "footwear": {
+    "frame": 13284,
+    "rgb1920_sha256": "a500c6faa4f7cf81c75b2ba966336479295d092323e88dea61571b7ea665d477"
+  },
+  "instructions": [
+    "S2 fallback excluded. Request the clean parent, preserve all three pairs, branding and cue. No loop or stretch.",
+    "S3 compare an entry 57 frames earlier with exit fixed at 13646. Verify inviter and both joins first.",
+    "S6 keep out until the repeated preceding action is resolved. No weather insert or substitute."
+  ],
+  "state": "HOLD",
+  "dispatch": false,
+  "negative_cases_rejected": 11
+}

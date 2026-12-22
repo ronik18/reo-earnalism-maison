@@ -1,0 +1,16 @@
+{
+  "owner": "WS-B1",
+  "packet": "SGS-LIFT-20261222",
+  "zip_sha256": "5843400367d7e7d8e433dc2c5011045417dc0df1cd905121d55cec4e8837421b",
+  "manifest_sha256": "ccd59199ce821367450b2c7e3950f3156cd8d1e412851d1904fbb26555b42fc6",
+  "pictures_bound": 21,
+  "respondent": "Independent read-only model",
+  "answers_sha256": "6bed2ac8bcec96f00e62024cf489a73801ed729f571a1d95bf920b5797bb543f",
+  "return_filename": "answers.json",
+  "delivery": "Private copy beside input package. Local readback equal. Awaiting recipient digest and validation using original tool.",
+  "invalid_cases_rejected": 10,
+  "freeze": false,
+  "dispatch": false,
+  "state": "HOLD",
+  "next": "Verify exact return against the sealed packet before any permitted import. Separate continuity and independent silent motion test remain mandatory."
+}
