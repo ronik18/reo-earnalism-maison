@@ -1202,10 +1202,16 @@ def _fv_title(root):
     for directory in reversed((root, *root.parents)):
         if directory.parent.parts[-2:] == ("production", "audiovisual"):
             return directory
-    # A standalone private proof (including its children) stays protected. A scratch
-    # project with no FV-1 evidence outside the production tree is not a live title.
-    return next((p for p in reversed((root, *root.parents))
-                 if (p / "prove/fv1").exists() or (p / "prove/fv1").is_symlink()), None)
+    # An exported pre-FV-1 title can have registered versions without a local
+    # reviewer directory. Moving that title must never reset it to scratch.
+    for directory in reversed((root, *root.parents)):
+        proof = directory / "prove"
+        if proof.is_symlink():
+            return directory
+        for marker in (proof / "versions.json", proof / "fv1"):
+            if marker.exists() or marker.is_symlink():
+                return directory
+    return None
 
 
 def _fv_correction_target(payload, finding, limits):

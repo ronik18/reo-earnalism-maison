@@ -1110,6 +1110,26 @@ def test_fv1_single_atomic_claim_even_with_new_authorities(tmp_path, monkeypatch
     assert len(list((tmp_path / "prove/fv1/consumed").iterdir())) == 1
 
 
+@pytest.mark.parametrize("marker", ["versions", "broken-marker", "broken-root"])
+def test_fv1_off_tree_legacy_export_still_needs_authority(tmp_path, marker):
+    # An existing registered film in private staging may predate the FV-1 directory.
+    proof = tmp_path / "prove"
+    if marker == "broken-root":
+        proof.symlink_to(tmp_path / "missing", target_is_directory=True)
+    else:
+        proof.mkdir()
+        if marker == "versions":
+            (proof / "versions.json").write_text(json.dumps({"versions": [{"version": 1}]}))
+        else:
+            (proof / "versions.json").symlink_to(tmp_path / "missing")
+    child = tmp_path / "chapters/1"
+    child.mkdir(parents=True)
+    for location in (tmp_path, child):
+        with pytest.raises(ValueError, match="FV-1 HOLD"):
+            packaging.fv1_dispatch(location, "build", {"kind": "edit", "spec": {}})
+    assert not (proof / "fv1").exists()
+
+
 def test_fv1_nested_title_inherits_and_cannot_reroute(tmp_path):
     root = tmp_path / "production/audiovisual/film"
     sub = root / "chapters/1"
