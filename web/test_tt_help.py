@@ -189,9 +189,6 @@ class BrokenServerTests(SimpleTestCase):
 
 
 class OfflinePageTests(HelpCase):
-    # Not kept by the service worker, for either design (web.views.service_worker): the page has to work without them.
-    NOT_KEPT = {"room.css", "bf.css", "tt.css", "player.css", "tt.js", "forms.css"}
-
     def kept(self):
         source = service_worker(RequestFactory().get("/maison-sw.js")).content.decode()
         return set(json.loads(re.search(r"const ASSETS = (\[.*?\]);", source)[1]))
@@ -211,13 +208,12 @@ class OfflinePageTests(HelpCase):
         kept, html = self.kept(), self.client.get("/en/offline/").content.decode()
         self.assertIn("/en/offline/", kept)
         for script in re.findall(r'<script[^>]* src="([^"]+)"', html):
-            if not script.partition("?")[0].endswith("/tt/tt.js"):
-                self.assertIn(script, kept)
+            self.assertIn(script, kept)
         for picture in re.findall(r'<img[^>]* src="([^"]+)"', html):
             self.assertIn(picture, kept)
         sheets = re.findall(r'<link rel="stylesheet" href="([^"]+)"', html)
-        self.assertEqual({sheet for sheet in sheets if sheet not in kept}, {sheet for sheet in sheets if sheet.partition("?")[0].rsplit("/", 1)[-1] in self.NOT_KEPT})
-        self.assertTrue(any("/maison/app.css?v=" in sheet for sheet in kept))
+        self.assertGreater(len(sheets), 6)
+        self.assertLessEqual(set(sheets), kept)
         self.assertNotIn("/tt/thread/", main(html))
 
     def test_icons_have_a_size_of_their_own_when_the_stylesheets_are_missing(self):

@@ -62,7 +62,7 @@ body.tt .tt-lib__saved{margin-top:12px;padding:16px 0;border-top:1px solid var(-
 /* ---------- the covers ---------- */
 .tt-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 24px}
 body.tt .tt-grid{margin-top:32px}
-.tt-grid .tt-cover__t{overflow-wrap:anywhere}
+.tt-grid>li,.tt-ep>div{min-width:0}
 .tt-lib :is(.tt-cover__t,.tt-ep__t):lang(en){hyphens:auto;hyphenate-limit-chars:12 5 5}
 .tt-cover__tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px}
 .tt-lib .tt-tag{max-width:100%;white-space:normal}

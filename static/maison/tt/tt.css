@@ -113,7 +113,8 @@ body.tt.tt.tt.tt form .tt-btn--ghost:hover{background:var(--tt-accent)!important
 .tt-cover{display:block;color:var(--tt-ink);line-height:1.5;text-decoration:none}
 .tt-cover__art{display:block;margin-bottom:12px;border-radius:2px;box-shadow:0 16px 24px -16px var(--tt-ink-65)}
 .tt-cover__art>img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:2px}
-.tt-cover__t{display:block;font:600 22px/1.15 var(--tt-f-display)}
+body.tt :is(h1,h2,h3)>a{overflow-wrap:inherit}
+.tt-cover__t{display:block;min-width:0;font:600 22px/1.15 var(--tt-f-display);overflow-wrap:anywhere}
 .tt-cover__t:lang(bn){font-size:19px;line-height:1.4}
 .tt-cover[href]:hover .tt-cover__t{color:var(--tt-accent);text-decoration:underline;text-underline-offset:4px}
 .tt-cover__a,.tt-cover__m{display:block;font-size:15px}
@@ -257,7 +258,7 @@ body.tt:not(.reduced-motion) .tt-book3--l:hover .tt-book3__body{transform:rotate
 }
 /* Pages that keep the present design: links on their own are 44px targets, and a long code on the review page wraps. */
 body.tt .bfp-checkout .text-link,body.tt .bfp-question .narrow>a,body.tt .bfp-classroom .reader-page-controls a,body.tt .pl-page>.pl-back{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
-body.tt .bfp-review .review-facts code{overflow-wrap:anywhere}
+body.tt .bfp-review .review-facts code,body.tt .bfp-classroom .reader-meta,body.tt .pl-page h1,body.tt .preview-ending-copy{overflow-wrap:anywhere}
 /* Stillness for what the present design's stylesheets and scripts would move. */
 @media (prefers-reduced-motion:reduce){
 body.tt *,body.tt ::before,body.tt ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

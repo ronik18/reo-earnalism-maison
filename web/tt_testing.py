@@ -153,3 +153,121 @@ def add_titles(count, locale="en", titles=()):
         edition.save()
         editions.append(edition)
     return editions
+
+
+ENGLISH = "20000000-0000-4000-8000-000000000001"
+BENGALI = "20000000-0000-4000-8000-000000000002"
+
+
+def add_sound(edition_id, audio, seconds, title=None):
+    """A new live revision of a pilot title, renamed if asked, with a sample and two chapters that play `audio`; its film stays "not yet"."""
+    import hashlib
+    import uuid
+    from datetime import timedelta
+    from django.utils import timezone
+    from library import services, storage
+    from library.models import Asset, Edition, Rights, TimingMap, Unit
+    revision, now, milliseconds = services.clone_revision(Edition.objects.get(pk=edition_id).live_revision_id), timezone.now(), int(seconds * 1000)
+    revision.title = title or revision.title
+    revision.access_policy = {"reader": "free", "audio": "free"}
+    revision.rights.update(approved=True)
+    revision.save()
+    for action in ("read", "preview"):
+        Rights.objects.create(revision=revision, format="audio", action=action, territories=["IN"], starts_at=now - timedelta(days=1),
+                              ends_at=now + timedelta(days=30), approved=True, test_only=True)
+    first = revision.units.first()
+    evidence = {"media_assets": {}}
+
+    def stored(unit, kind, mark, **fields):
+        body = audio + mark  # two files of a revision may not have the same content
+        asset = Asset.objects.create(revision=revision, unit=unit, kind=kind, state="ready", storage_key=f"revisions/{revision.pk}/{uuid.uuid4()}.mp3",
+                                     sha256=hashlib.sha256(body).hexdigest(), bytes=len(body), content_type="audio/mpeg", **fields)
+        storage.put_private(asset.storage_key, body, "audio/mpeg")
+        return asset, {"sha256": asset.sha256, "unit_id": str(unit.pk), "duration_ms": milliseconds, "quality_kbps": 96, "prepared": True,
+                       "measurement_evidence": "synthetic, local tests only"}
+    for unit in (first, Unit.objects.create(revision=revision, ordinal=2, title="Morning")):
+        unit.duration_ms = milliseconds
+        unit.save()
+        asset, measured = stored(unit, "audio_chapter", bytes([unit.ordinal]))
+        evidence["media_assets"][str(asset.pk)] = measured
+        if unit == first:
+            paragraphs = list(unit.paragraphs.all())
+            step = milliseconds // len(paragraphs)
+            TimingMap.objects.create(revision=revision, asset=asset, text_sha256=revision.content_sha256, asset_sha256=asset.sha256, measured=True,
+                                     segments=[{"anchor_id": str(p.anchor_id), "start_offset_chars": 0, "end_offset_chars": len(p.text),
+                                                "start_ms": i * step, "end_ms": (i + 1) * step} for i, p in enumerate(paragraphs)])
+    sample, measured = stored(first, "preview_audio", b"s", provider="r2", duration_ms=milliseconds)
+    revision.validation_evidence = {**evidence, "audio_preview": {**measured, "asset_id": str(sample.pk)}}
+    revision.state, revision.published_at = "live", timezone.now()
+    revision.save()
+    revision.edition.live_revision = revision
+    revision.edition.save()
+    return first
+
+
+def seed_whole_site(member, reviewer, audio, seconds, titles=(None, None)):
+    """Something to show on every page, on top of the pilot fixtures, and the address of each: {route name: (role, address)}.
+    `titles` are given to the English and the Bengali story, and to the stories of a series."""
+    import hashlib
+    import uuid
+    from datetime import timedelta
+    from pathlib import Path
+    from django.contrib.auth.models import Permission
+    from django.utils import timezone
+    from billing.models import Offer, Order
+    from learning import services as learning
+    from learning.models import InterviewQuestion, Lesson, Track
+    from library.models import CatalogCollection, CatalogItem, Edition, Unit, Work
+    from operations.models import ReviewItem
+    from reader.models import Completion, PersonalList, PersonalListItem, Progress, SavedItem
+    now, (english, bengali) = timezone.now(), titles
+    unit, _ = add_sound(ENGLISH, audio, seconds, english), add_sound(BENGALI, audio, seconds, bengali)
+    Work.objects.filter(editions=BENGALI).update(creators=["রবীন্দ্রনাথ ঠাকুর"])
+
+    stories = add_titles(2, titles=[title for title in (english,) if title]) + add_titles(1, "bn", titles=[bengali or "ঘাটের কথা"])
+    series = CatalogCollection.objects.create(slug="evening-stories", title_en="Evening stories", title_bn="সন্ধ্যার গল্প", description_en="Three short ones.",
+                                              kind="series", house="series", published=True)
+    for number, edition in enumerate(stories):
+        CatalogItem.objects.create(collection=series, edition=edition, sort_order=number)
+    personal = PersonalList.objects.create(user=member, name="Rainy evenings")
+    for number, edition in enumerate(Edition.objects.filter(pk__in=(ENGLISH, BENGALI))):
+        PersonalListItem.objects.create(personal_list=personal, edition=edition, sort_order=number)
+        SavedItem.objects.create(user=member, edition=edition)
+        place = Unit.objects.filter(revision=edition.live_revision).order_by("ordinal").first()
+        Progress.objects.create(user=member, edition=edition, revision=edition.live_revision, format="reader", last_operation_id=uuid.uuid4(),
+                                location={"format": "reader", "unit_id": str(place.pk), "anchor_id": "", "offset_chars": 0})
+    Completion.objects.create(user=member, edition=stories[0], revision=stories[0].live_revision, format="reader", is_complete=True, completed_at=now)
+
+    member.request_territory = "IN"
+    track = Track.objects.create(title="Reading বিচারক aloud", locale="bn", description="A local fixture.", access="free", published=True)
+    learning.complete_lesson(member, Lesson.objects.create(track=track, title="One", ordinal=1).pk)
+    badge = learning.issue_certificate(member, track.pk, "Asha Rahman")
+    question = InterviewQuestion.objects.filter(track__locale="en").first()
+    lesson = Lesson.objects.filter(track=question.track).first()
+    offer = Offer.objects.create(code="local", name="Local offer", price_minor=100, duration_seconds=86400, formats=["reader"])
+    order = Order.objects.create(user=member, offer=offer, total_minor=100, currency="INR", offer_snapshot={}, operation_id=uuid.uuid4(), request_sha256="0" * 64,
+                                 expires_at=now + timedelta(days=1), return_path="/en/explore/")
+    reviewer.is_staff = True
+    reviewer.save()
+    reviewer.user_permissions.add(Permission.objects.get(codename="decide_review"))
+    call_command("classroom_teacher", "grant", member.email, "--by", reviewer.email, "--reason", "Local fixture", stdout=io.StringIO())
+    record = "docs/evidence/audiovisual-clearance-bicharak-20261128.json"
+    ReviewItem.objects.create(kind="clearance", ref=record, sha256=hashlib.sha256((Path(settings.BASE_DIR) / record).read_bytes()).hexdigest(),
+                              summary={"edition_slug": "bicharak", "title": "বিচারক"})
+    guest = {
+        "home": "/en/", "explore": "/en/explore/", "search": "/en/search/?q=river", "collection": "/en/collections/90000000-0000-4000-8000-000000000001/",
+        "title": f"/en/titles/{ENGLISH}/", "reader-start": f"/en/read/{ENGLISH}/", "reader": f"/en/read/{ENGLISH}/{unit.pk}/",
+        "play-preview": f"/en/play/{ENGLISH}/preview/", "series": "/en/series/", "series-detail": "/en/series/evening-stories/", "pass": "/en/pass/",
+        "learn": "/en/learn/", "track": f"/en/tracks/{question.track_id}/", "lesson": f"/en/lessons/{lesson.pk}/", "interview": "/en/interview/sde/",
+        "question": f"/en/interview/sde/{question.track_id}/questions/{question.pk}/", "badge": f"/en/badges/{badge.id}/",
+        "sign-in": "/en/sign-in/", "sign-up": "/en/sign-up/", "password-reset": "/en/password-reset/", "email-link": "/en/email-sign-in/",
+        "password-reset-confirm": "/en/password-reset/abc123token/", "verify-email": "/en/verify-email/abc123token/",
+        "verify-landing": "/auth/verify/?token=abc123token", "reset-landing": "/auth/reset/?token=abc123token",
+        "email-link-landing": "/auth/sign-in/?token=abc123token", "independent-account": "/en/independent-account/", "welcome": "/en/welcome/",
+        "privacy": "/en/privacy/", "terms": "/en/terms/", "contact": "/en/contact/", "refunds": "/en/refunds/", "offline-shell": "/en/offline/",
+        "clips": "/en/clips/", "practice": "/en/practice/", "gifts": "/en/gifts/", "guardian-guidance": "/en/guardian/", "system-state": "/en/404/"}
+    own = {"play": f"/en/play/{ENGLISH}/", "play-unit": f"/en/play/{ENGLISH}/{unit.pk}/", "vault": "/en/vault/", "personal-list": f"/en/vault/lists/{personal.pk}/",
+           "downloads": "/en/vault/downloads/", "settings": "/en/settings/", "checkout": f"/en/checkout/{order.pk}/",
+           "classroom": f"/en/classroom/{ENGLISH}/{unit.pk}/"}
+    return {**{name: ("guest", url) for name, url in guest.items()}, **{name: ("member", url) for name, url in own.items()},
+            "staff-review": ("reviewer", "/en/staff/review/")}

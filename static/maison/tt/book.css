@@ -88,7 +88,7 @@ body.tt.tt.tt.tt main.tt-bk :is(.tt-bk__downloads button,.tt-bk__acts>button:not
 .tt-bk__more .tt-rule{margin:0 -32px 16px}
 .tt-bk__row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
 body.tt .tt-bk__row{margin-top:24px}
-.tt-bk__row .tt-cover__t{overflow-wrap:anywhere}
+.tt-bk__info,.tt-bk__row>li{min-width:0}
 .tt-bk__row .tt-cover__tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px}
 
 @media (max-width:899.98px){

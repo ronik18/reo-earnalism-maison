@@ -668,3 +668,10 @@ export function listenFallback(outcome: "mapped" | "unmapped" | "failed", hasShe
   if (outcome === "mapped") return "none";
   return hasSheet ? "sheet" : "link";
 }
+
+/** The language of a text's own script, or undefined when unclear (script_language in web/templatetags/maison.py): a
+ *  translated edition shares its author's name with its source, so the edition's language does not tell the name's. */
+export function scriptLanguage(text: string): "bn" | "en" | undefined {
+  const bengali = (text.match(/[\u0980-\u09ff]/g) ?? []).length, latin = (text.match(/[A-Za-z]/g) ?? []).length;
+  return bengali > latin ? "bn" : latin > bengali ? "en" : undefined;
+}

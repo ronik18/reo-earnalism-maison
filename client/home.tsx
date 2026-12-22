@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api, errorText, locale, session, t } from "./api";
 import { activeMember, books, type LocalBook } from "./offline";
 import { mountIsland } from "./lifecycle";
+import { scriptLanguage } from "./state";
 const say = (en:string,bn:string) => locale === "bn" ? bn : en;
 interface Card { edition_id:string; title:string; locale:string; creators:string[]; formats:string[]; cover?:{url:string;alt:string}|null }
 interface Progress { format:string; location: null | { unit_id:string; anchor_id?:string; offset_chars?:number; position_ms?:number }; updated_at:string|null }
@@ -38,7 +39,7 @@ function Home() {
     {downloaded.length>0 && <section className="downloaded-first"><h3>{say("Ready on this device", "এই যন্ত্রে প্রস্তুত")}</h3><p>{say("Local licenses are checked again when you open a download.", "ডাউনলোড খুললে স্থানীয় অনুমতি আবার যাচাই করা হবে।")}</p><ul>{downloaded.map(book=><li key={book.key}><a href={`/${locale}/vault/downloads/`}>{book.title} · {t(book.license.format)}</a></li>)}</ul></section>}
     {loading && <p role="status">{t("loading")}</p>}
     {status && <div className="notice" role="status"><p>{status}</p><button onClick={()=>setReload(x=>x+1)}>{t("retry")}</button></div>}
-    <div className="book-grid">{continuing.map(item=><article className="book-row" key={item.card.edition_id+item.progress.format}>{item.card.cover && <img src={item.card.cover.url} alt={item.card.cover.alt} width="100" height="150" loading="lazy"/>}<div><p className="eyebrow">{t(item.progress.format)}</p><h3 lang={item.card.locale}><a href={resumeURL(item)}>{item.card.title}</a></h3><p>{item.card.creators.join(", ")}</p>{item.card.formats.includes(item.progress.format)?<a className="button secondary" href={resumeURL(item)}>{t("continue")}</a>:<p>{t("unreleased_format")}</p>}</div></article>)}</div>
+    <div className="book-grid">{continuing.map(item=><article className="book-row" key={item.card.edition_id+item.progress.format}>{item.card.cover && <img src={item.card.cover.url} alt={item.card.cover.alt} width="100" height="150" loading="lazy"/>}<div><p className="eyebrow">{t(item.progress.format)}</p><h3 lang={item.card.locale}><a href={resumeURL(item)}>{item.card.title}</a></h3><p lang={scriptLanguage(item.card.creators.join(", "))}>{item.card.creators.join(", ")}</p>{item.card.formats.includes(item.progress.format)?<a className="button secondary" href={resumeURL(item)}>{t("continue")}</a>:<p>{t("unreleased_format")}</p>}</div></article>)}</div>
   </section>;
 }
 export function mount() { mountIsland(document.getElementById("home-island"),()=> <Home/>); }

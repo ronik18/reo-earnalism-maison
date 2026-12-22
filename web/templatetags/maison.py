@@ -92,6 +92,14 @@ def lang_attr(value):
 
 
 @register.filter
+def mark_bengali(value):
+    """A free text that may mix languages, with each Bengali run in a <span lang="bn">."""
+    from django.utils.html import format_html, format_html_join
+    pieces = re.split(r"([\u0980-\u09ff]+(?:[\s\u200c\u200d]+[\u0980-\u09ff]+)*)", str(value or ""))
+    return format_html_join("", "{}", ((format_html('<span lang="bn">{}</span>', piece) if place % 2 else piece,) for place, piece in enumerate(pieces)))
+
+
+@register.filter
 def script_lang(value):
     """The language of the text's own script, for an attribute that only carries it: "bn", "en" or "" when unclear."""
     return script_language(value) or ""

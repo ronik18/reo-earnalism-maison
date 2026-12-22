@@ -1733,7 +1733,16 @@ def service_worker(request):
     # The two faces of the home hero stay with the home page: no other page, and no offline copy, downloads them.
     names += ["maison/fonts/"+path.name for path in (root/"fonts").glob("*.woff2") if path.name not in HOME_HERO_FONTS]
     names += ["maison/art/"+path.name for path in (root/"art").iterdir() if path.suffix in {".webp",".jpg"}]
+    versioned={"maison/app.css","maison/app.js","maison/peacock/maison-theme.css"}
     digest=hashlib.sha256(str(getattr(django_settings,"STATIC_RELEASE_ID","")).encode())
+    # What the offline page loads in the new design. By the setting alone: browsers share one worker script, so a staff
+    # preview cookie must not decide what it keeps.
+    if django_settings.MAISON_DESIGN=="tt":
+        shell={"maison/room/room.css","maison/bf/bf.css","maison/tt/tt.css","maison/tt/player.css","maison/tt/forms.css","maison/tt/tt.js"}
+        names += [*shell,"maison/room/handmade-paper.webp"]
+        names += ["maison/tt/thread/"+path.name for path in (root/"tt/thread").glob("*.svg")]
+        versioned |= shell
+        digest.update(b"tt")
     assets=[]
     for name in sorted(set(names)):
         if not name.startswith("maison/") or ".." in name.split("/"):
@@ -1742,7 +1751,7 @@ def service_worker(request):
         content_hash=hashlib.sha256(raw).hexdigest()
         digest.update(name.encode());digest.update(content_hash.encode())
         url=static(name)
-        if name in {"maison/app.css","maison/app.js","maison/peacock/maison-theme.css"}:url+="?v="+content_hash[:12]
+        if name in versioned:url+="?v="+content_hash[:12]
         assets.append(url)
     assets += ["/en/offline/"]
     source=(root/"offline-worker.js").read_text()

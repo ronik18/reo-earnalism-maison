@@ -2090,3 +2090,10 @@ import { adoptPageAssets, landedElsewhere, sameDesign, siteAsset } from "./navig
     assert.deepEqual(current.names(), ["app.css", "tt/learn.css"]);
   });
 }
+
+import { scriptLanguage } from "./state";
+test("A name is marked with the language of its own script, not its edition's", () => {
+  assert.equal(scriptLanguage("রবীন্দ্রনাথ ঠাকুর"), "bn");
+  assert.equal(scriptLanguage("Rabindranath Tagore"), "en");
+  assert.equal(scriptLanguage("1905"), undefined);
+});
