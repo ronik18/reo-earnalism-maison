@@ -1,3 +1,23 @@
+### Review 7946270301, item 3, admission of one private proof
+
+Run `loop.py dispatch --action build --payload FILE --root TITLE` for an
+unsigned request. Use a separate, private workspace per project. Never place
+the request, raw payload or reviewer records in a public tree. The request
+binds the exact job, title, project, source state and historical freezes.
+
+A trusted integration owner must independently verify the issuer, known
+history and exact scope of a PRIVATE_PROOF decision before pinning the
+reviewer and proof digest in the trusted distribution. The installed set is
+empty. A local proof pin cannot grant access. FIRST_JOB requires an untouched
+record. PRE_FV1 requires the verified cutoff and one named open job. Neither
+route is available after FV-1 history begins. Import via the dispatch command
+with the existing authority and proof-pin flags. The builder consumes the
+attempt before planning, including a failure. Keep consumed markers across
+restarts. Never reinstall them from an older snapshot. This gate grants no
+staging, launch, expansion, cost reservation, acceptance or publication rights.
+Existing quota and approval controls still apply. Shared deployment, cross-host
+state, historical verification and an independent retest remain outstanding.
+
 ### Follow-up to review 7946270301, item 5
 
 In a private, isolated single-title workspace, use

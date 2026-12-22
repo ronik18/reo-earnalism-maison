@@ -236,5 +236,19 @@
       13
     ],
     "release": false
+  },
+  "proof_admission": {
+    "basis": "53dc9b42d37844ba8e967a4d6566f6dd6fa6d4e9",
+    "review": 7946270301,
+    "tests": "229 passed, 14 deselected in 3.34s",
+    "status": "Local only. Integration and independent retest held. No grants issued.",
+    "remaining": [
+      2,
+      3,
+      5,
+      12,
+      13
+    ],
+    "release": false
   }
 }

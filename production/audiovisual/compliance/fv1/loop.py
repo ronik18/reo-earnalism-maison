@@ -482,11 +482,18 @@ def install_dispatch(reader, action, payload, packet, pin):
     rel = req["destination"]
     fv.fv1_private_output(reader.root / rel)
     check(auth["schema"] == "eav.fv1-dispatch/1" and auth["authorized"] is True, "unsigned dispatch request")
-    versions = prove.versions(reader.root)
-    check(versions, "initial admission must be reviewed separately")
-    version = versions[-1]
-    fv._fv1_check_dispatch(reader, version["film_sha256"], version["contract_sha256"], req["action_sha256"],
-                           action=action, payload=payload, auth=auth)
+    if auth.get("scope") == "PRIVATE_PROOF":
+        fv._fv_initial(reader, auth, action, payload, consume=False)
+    else:
+        check(reader.note("rights/assets.json"), "missing producer")
+        rights = read(reader.path("rights/assets.json"), reader.seen["rights/assets.json"])
+        reader.title_id, reader.producer = rights["title"], rights["producer"]
+        check(fv._fv_text(reader.title_id) and fv._fv_person(reader.producer), "missing producer identity")
+        versions = prove.versions(reader.root)
+        check(versions, "initial admission must be reviewed separately")
+        version = versions[-1]
+        fv._fv1_check_dispatch(reader, version["film_sha256"], version["contract_sha256"], req["action_sha256"],
+                               action=action, payload=payload, auth=auth)
     data = packet.read_bytes()
     check(hashlib.sha256(data).hexdigest() == pin, "decision changed")
     reader.stable()
@@ -504,15 +511,18 @@ def dispatch_command(argv):
     p.add_argument("--proof-pin")
     args = p.parse_args(argv)
     payload = read(args.payload)
+    if args.root and not args.authority and not args.proof_pin:
+        check(args.action == "build" and args.root.absolute() == args.root.resolve(), "named proof build required")
+        reader = releasegate._Reader(args.root, None)
+        preview = fv.fv1_initial_request(reader, payload)
+        reader.stable()
+        return dict(preview, authorized=False, scope="PRIVATE_PROOF",
+                    destination=dispatch_request(args.action, payload)["destination"])
     if not any((args.root, args.authority, args.proof_pin)):
         return dispatch_request(args.action, payload)
     check(all((args.root, args.authority, args.proof_pin)), "incomplete independent authority")
     check(args.root.absolute() == args.root.resolve(), "indirect private title")
     reader = releasegate._Reader(args.root, None)
-    check(reader.note("rights/assets.json"), "missing producer")
-    rights = read(reader.path("rights/assets.json"), reader.seen["rights/assets.json"])
-    reader.title_id, reader.producer = rights["title"], rights["producer"]
-    check(fv._fv_text(reader.title_id) and fv._fv_person(reader.producer), "missing producer identity")
     return install_dispatch(reader, args.action, payload, args.authority, args.proof_pin)
 
 

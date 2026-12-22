@@ -784,6 +784,190 @@ def test_fv1_exchange_stale_dropped_ack_and_idempotent_consumption(tmp_path, mon
 
 
 # FV1R-01..13. These are private synthetic records. No account calls, media approval or spending.
+def _fv_private_proof(root, monkeypatch, *, basis="FIRST_JOB", old=False, job="proof-a", pin=True, **change):
+    """Synthetic integration-owner digest. No private decisions are bundled with the skill."""
+    from eav import record
+    loop = _fv_loop()
+    payload = dict(kind="edit", spec=dict(job_id=job, items=[dict(key="pilot")]),
+                   route="notebook", chunk=None, replace=None, redo=None)
+    req = root / (job + ".json")
+    req.write_text(json.dumps(payload))
+    if not (root / "record.json").exists():
+        rec = record.Record.create(root, "fixture", {})
+        rec.data.update(created_at="2000-01-01T00:00:00Z", events=[dict(stage="init", result="ok")])
+        (root / "record.json").write_text(json.dumps(rec.data))
+    flags = ["--action", "build", "--payload", str(req), "--root", str(root)]
+    if old:
+        (root / "prove").mkdir(exist_ok=True)
+        (root / "prove/versions.json").write_text(json.dumps(dict(versions=[
+            dict(by="visual author", registered_at="2000-01-02T00:00:00Z", version="v1", film_sha256="a"*64)])))
+    preview = loop.dispatch_command(flags)
+    assert preview["authorized"] is False and preview["expansion"] is False
+    path = root / preview.pop("destination")
+    decision = dict(preview, schema="eav.fv1-dispatch/1", independent=True, by="integration review",
+                    authorized=True, producer="producer", basis=basis, issued_at="2000-01-03T00:00:00Z",
+                    expires_at="2200-01-01T00:00:00Z")
+    if basis == "PRE_FV1":
+        decision.update(open_jobs=[job], in_production_before="2000-01-02T23:00:00Z")
+    decision.update(change)
+    _fv_proof(root, decision, "DISPATCH")
+    issued = root / (job + "-issued.json")
+    issued.write_text(json.dumps(decision))
+    anchors = {(decision["by"], decision["proof_sha256"])} if pin else set()
+    monkeypatch.setattr(packaging, "_FV_INITIAL_PINS", frozenset(anchors))
+    return loop, payload, flags + ["--authority", str(issued), "--proof-pin", loop.sha(issued)], path
+
+
+@pytest.mark.parametrize("basis,old", [("FIRST_JOB", False), ("PRE_FV1", False), ("PRE_FV1", True)])
+def test_fv1_initial_only_import_and_consume(tmp_path, monkeypatch, basis, old):
+    import concurrent.futures
+    loop, payload, flags, dest = _fv_private_proof(tmp_path, monkeypatch, basis=basis, old=old)
+    result = loop.dispatch_command(flags)
+    assert result["installed_sha256"] == loop.sha(dest)
+    for action in ("provider", "stage", "section_s_start", "resume", "scene", "assemble"):
+        with pytest.raises(ValueError, match="HOLD"):
+            packaging.fv1_dispatch(tmp_path, action, payload)
+    with pytest.raises(ValueError):
+        packaging.fv1_dispatch(tmp_path, "build", dict(payload, route="other"))
+    assert not (tmp_path / "prove/fv1/consumed").exists()
+
+    def build(_):
+        try:
+            return packaging.fv1_dispatch(tmp_path, "build", payload)
+        except ValueError as exc:
+            assert "consumed" in str(exc)
+            return "held"
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        assert sorted(pool.map(build, range(2))) == ["PRIVATE_PROOF", "held"]
+    assert not (tmp_path / packaging.FV1_REGISTER).exists()
+
+
+@pytest.mark.parametrize("change", [
+    {"pin": False}, {"by": "pIpeline"}, {"by": "P r o d u c e r"}, {"by": "visual author"},
+    {"independent": 1}, {"authorized": 1}, {"expansion": True}, {"attempts": True}, {"attempts": 2},
+    {"scope": "EXPANSION"}, {"basis": "FIRST_JOB"}, {"basis": "CURRENT"}, {"open_jobs": ["other"]},
+    {"open_jobs": ["proof-a", "another"]}, {"issued_at": "2200-01-01T00:00:00Z"},
+    {"expires_at": "2001-01-01T00:00:00Z"}, {"issued_at": "2000-01-03"},
+    {"in_production_before": "2000-01-02T00:00:00Z"}, {"in_production_before": "2201-01-02T00:00:00Z"},
+    {"title_id": "sibling"}, {"project": "other"}, {"action": "resume"}, {"action_sha256": "0"*64},
+    {"state": {}}, {"approval": True}, {"proof_media_sha256": "f"*64},
+])
+def test_fv1_private_proof_reject_invalid_admission(tmp_path, monkeypatch, change):
+    loop, payload, flags, dest = _fv_private_proof(tmp_path, monkeypatch, old=True,
+                                                 **{"basis": "PRE_FV1", **change})
+    with pytest.raises(ValueError):
+        loop.dispatch_command(flags)
+    assert not dest.exists()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(Path(flags[-3]).read_bytes())
+    with pytest.raises(ValueError, match="HOLD"):
+        packaging.fv1_dispatch(tmp_path, "build", payload)
+    assert not (tmp_path / "prove/fv1/consumed").exists()
+
+
+@pytest.mark.parametrize("name", ["record.json", "prove/contract-v2.json", "rights/assets.json",
+                                  "prove/versions.json", "prove/fv1/register.json", "prove/fv1/history",
+                                  "anchor", "symlink"])
+def test_fv1_private_proof_revalidates_new_state(tmp_path, monkeypatch, name):
+    loop, payload, flags, dest = _fv_private_proof(tmp_path, monkeypatch, basis="PRE_FV1", old=True)
+    loop.dispatch_command(flags)
+    if name == "anchor":
+        monkeypatch.setattr(packaging, "_FV_INITIAL_PINS", frozenset())
+    elif name == "symlink":
+        dest.unlink()
+        dest.symlink_to(Path(flags[-3]))
+    elif name.endswith("history"):
+        (tmp_path / name).mkdir()
+    else:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.exists():
+            path.write_bytes(path.read_bytes() + b"\n")
+        else:
+            path.write_bytes(b"{}")
+    with pytest.raises(ValueError, match="HOLD"):
+        packaging.fv1_dispatch(tmp_path, "build", payload)
+    assert not (tmp_path / "prove/fv1/consumed").exists()
+
+
+def test_fv1_private_proof_no_second_first_job(tmp_path, monkeypatch):
+    for job in ("proof-a", "proof-b"):
+        loop, payload, flags, dest = _fv_private_proof(tmp_path, monkeypatch, job=job)
+        loop.dispatch_command(flags)
+        if job == "proof-a":
+            assert packaging.fv1_dispatch(tmp_path, "build", payload) == "PRIVATE_PROOF"
+        else:
+            with pytest.raises(ValueError, match="consumed"):
+                packaging.fv1_dispatch(tmp_path, "build", payload)
+
+
+@pytest.mark.parametrize("change", [
+    {"spec": {"job_id": "foo", "scenes": ["one"]}}, {"spec": {"job_id": "foo", "film_wide": True}},
+    {"spec": {}}, {"spec": {"job_id": "../file"}}, {"replace": {}}, {"redo": {"k": 0}},
+    {"chunk": 0}, {"kind": "assemble"}, {"title_child": "other"},
+])
+def test_fv1_private_proof_no_redirect_or_wide(tmp_path, monkeypatch, change):
+    loop, payload, flags, dest = _fv_private_proof(tmp_path, monkeypatch)
+    Path(flags[3]).write_text(json.dumps(dict(payload, **change)))
+    with pytest.raises(ValueError):
+        loop.dispatch_command(flags[:6])
+    assert not dest.exists()
+
+
+def test_fv1_first_proof_no_restart_after_work(tmp_path, monkeypatch):
+    loop, _, _, _ = _fv_private_proof(tmp_path, monkeypatch)
+    record = tmp_path / "record.json"
+    data = json.loads(record.read_bytes())
+    data["events"].append(dict(stage="job", result="built"))
+    record.write_text(json.dumps(data))
+    loop, _, flags, dest = _fv_private_proof(tmp_path, monkeypatch, job="other")
+    with pytest.raises(ValueError, match="first job"):
+        loop.dispatch_command(flags)
+    assert not dest.exists()
+
+
+def test_fv1_first_job_real_builder_stops_before_budget(tmp_path, monkeypatch):
+    from eav import record, colab_jobs
+    loop, payload, flags, dest = _fv_private_proof(tmp_path, monkeypatch)
+    rec = record.Record.load(tmp_path)
+
+    class ReachedPlanner(Exception):
+        pass
+
+    def sentinel(*a, **k):
+        raise ReachedPlanner
+
+    monkeypatch.setattr(colab_jobs, "_plan", sentinel)
+
+    def build():
+        return colab_jobs.build_job("edit", rec, payload["spec"], None, {}, tmp_path / "jobs",
+                                    route=payload["route"])
+
+    with pytest.raises(ValueError, match="HOLD"):
+        build()
+    loop.dispatch_command(flags)
+    with pytest.raises(ReachedPlanner):
+        build()
+    with pytest.raises(ValueError, match="consumed"):
+        build()
+    assert not (tmp_path / "jobs").exists()
+
+
+def test_fv1_first_build_cannot_displace_history_or_owner(tmp_path, monkeypatch):
+    _, payload, _, _ = _fv_private_proof(tmp_path, monkeypatch)
+    rights = tmp_path / "rights/assets.json"
+    rights.parent.mkdir()
+    rights.write_text(json.dumps(dict(title="fixture", producer="Integration Review")))
+    loop, _, flags, _ = _fv_private_proof(tmp_path, monkeypatch, job="renamed")
+    with pytest.raises(ValueError, match="maker"):
+        loop.dispatch_command(flags)
+    rights.unlink()
+    (tmp_path / packaging.FV1_REGISTER).write_text("{}")
+    with pytest.raises(ValueError, match="review history"):
+        loop.dispatch_command(flags[:6])
+
+
 def _fv_authority(root, monkeypatch, record, contract, action="build", payload=None, **fields):
     from eav import prove
     subject = record["subject"]

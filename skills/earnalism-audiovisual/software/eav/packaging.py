@@ -1240,16 +1240,20 @@ def _fv_claim(reader, finding, auth):
     # A changed seed, action digest, register digest or authority cannot mint another attempt.
     key = json.dumps([reader.title_id, finding["review_sha256"], finding["id"]],
                      ensure_ascii=False, separators=(",", ":")).encode()
+    data = json.dumps(dict(finding=finding["id"], review_sha256=finding["review_sha256"],
+                           authority=auth["proof_sha256"], action=auth["action_sha256"])).encode()
+    _fv_consume(reader, key, data)
+
+
+def _fv_consume(reader, key, data):
     folder = reader.root / "prove/fv1/consumed"
     folder.mkdir(mode=0o700, exist_ok=True)
     _require_fv(folder.resolve() == folder and folder.is_dir(), "indirect attempt store")
     file = folder / (hashlib.sha256(key).hexdigest() + ".json")
-    data = json.dumps(dict(finding=finding["id"], review_sha256=finding["review_sha256"],
-                           authority=auth["proof_sha256"], action=auth["action_sha256"])).encode()
     try:
         fd = os.open(file, os.O_CREAT | os.O_WRONLY | os.O_EXCL, 0o600)
     except FileExistsError as exc:
-        raise ValueError("correction attempt already consumed") from exc
+        raise ValueError("production attempt already consumed") from exc
     with os.fdopen(fd, "wb") as stream:
         stream.write(data)
         stream.flush()
@@ -1339,6 +1343,96 @@ def _fv1_check_dispatch(reader, proof_sha256, contract_sha256, action_sha256, *,
     return None
 
 
+# The integration owner pins independently issued *decisions* in the trusted
+# distribution. Never trust a pin from the title, a payload or a CLI flag.
+# Entries are (integration reviewer, dispatch proof SHA-256). No live grants.
+_FV_INITIAL_PINS = frozenset()
+
+
+def fv1_initial_request(reader, payload):
+    """Identify one private proof build, including absent and superseded inputs."""
+    from . import prove
+    title, err = reader.json("record.json", "earnalism.audiovisual_record.v1")
+    _require_fv(not err and _fv_text(title["title_slug"]), "missing production record")
+    spec = payload["spec"]
+    job = spec.get("job_id")
+    _require_fv(isinstance(job, str) and re.fullmatch("[a-z0-9][a-z0-9-]*", job)
+                and payload["kind"] in ("edit", "stills", "sheets", "film_clips", "retouch")
+                and "title_child" not in payload and not payload.get("film_wide")
+                and not any(payload.get(k) is not None for k in ("chunk", "redo", "replace"))
+                and not any(k in spec for k in ("film_wide", "scenes")), "not a named proof build")
+    # An existing review must follow the correction / expansion paths.
+    for name in (FV1_REGISTER, "prove/fv1/history"):
+        path = reader.root / name
+        _require_fv(not path.exists() and not path.is_symlink(), "review history already exists")
+    paths = ["record.json", "rights/assets.json", "prove/versions.json"]
+    paths += [f"prove/contract-v{n}.json" for n in prove.contract_versions(reader.root)]
+    state = {}
+    for name in paths:
+        path = reader.root / name
+        _require_fv(path.resolve() == path, "indirect production state")
+        if path.exists():
+            _require_fv(reader.note(name), "invalid production state")
+            state[name] = reader.seen[name]
+        else:
+            state[name] = None
+    if prove._latest_frozen(reader.root) is not None:
+        prove.governing(reader.root)  # preserve every historical freeze
+    return dict(action="build", action_sha256=fv1_action_sha256("build", payload),
+                title_id=title["title_slug"], project=reader.root.name, job_id=job,
+                state=state, expansion=False, attempts=1)
+
+
+def _fv_initial(reader, auth, action, payload, *, consume):
+    """Limited admission to build an initial proof. Never an exemption for later versions."""
+    from datetime import datetime, timezone
+    from . import prove, publication_contract
+    now = datetime.now(timezone.utc)
+    issued, expires = map(publication_contract._time, (auth["issued_at"], auth["expires_at"]))
+    _require_fv(action == "build" and auth["scope"] == "PRIVATE_PROOF"
+                and auth["schema"] == "eav.fv1-dispatch/1" and auth["authorized"] is True
+                and auth["independent"] is True and auth["expansion"] is False
+                and type(auth["attempts"]) is int and issued and expires and issued <= now < expires
+                and _fv_signer(auth["by"]) and _fv_person(auth["producer"])
+                and (auth["by"], auth["proof_sha256"]) in _FV_INITIAL_PINS, "untrusted private proof admission")
+    _fv1_proof(reader, "DISPATCH", auth)
+    expected = fv1_initial_request(reader, payload)
+    _require_fv(all(auth[k] == v for k, v in expected.items()), "changed private proof request")
+    record, err = reader.json("record.json", "earnalism.audiovisual_record.v1")
+    created = publication_contract._time(record["created_at"]) if not err else None
+    versions = prove.versions(reader.root)
+    people = [auth["producer"], *[v["by"] for v in versions]]
+    for name in ("approval", "proof_media_sha256", "review_sha256", "subject", "finding_ids"):
+        _require_fv(name not in auth, "unexpected approval or proof fields")
+    if expected["state"]["rights/assets.json"]:
+        rights = json.loads(reader.path("rights/assets.json").read_bytes())
+        _require_fv(isinstance(rights, dict), "invalid rights record")
+        if "producer" in rights:
+            people.append(rights["producer"])
+        _require_fv(rights.get("title", expected["title_id"]) == expected["title_id"], "other title")
+    _require_fv(created and created <= issued and all(_fv_person(p) for p in people)
+                and _fv_person(auth["by"]) not in {_fv_person(p) for p in people}, "maker or invalid record")
+    if auth["basis"] == "FIRST_JOB":
+        _require_fv(not versions and not auth.get("open_jobs")
+                    and not any(e["stage"] == "job" for e in record["events"]),
+                    "not an untouched first job")
+    else:
+        boundary = publication_contract._time(auth.get("in_production_before"))
+        _require_fv(auth["basis"] == "PRE_FV1" and boundary and created < boundary <= issued
+                    and auth["open_jobs"] == [expected["job_id"]]
+                    and all((stamp := publication_contract._time(v["registered_at"])) is not None
+                            and stamp < boundary for v in versions),
+                    "later proof or unlisted job")
+    _require_fv(expected == fv1_initial_request(reader, payload), "proof inputs changed during verification")
+    reader.stable()
+    if consume:
+        _require_fv(datetime.now(timezone.utc) < expires, "proof window expired")
+        slot = expected["job_id"] if auth["basis"] == "PRE_FV1" else None
+        key = json.dumps(["private-proof", expected["title_id"], slot]).encode()
+        _fv_consume(reader, key, json.dumps(expected, sort_keys=True).encode())
+    return "PRIVATE_PROOF"
+
+
 def fv1_dispatch(root, action, payload):
     """Before reservation, upload, execution and full assembly. Offline preproduction has no spend authority."""
     from . import prove, releasegate
@@ -1356,6 +1450,12 @@ def fv1_dispatch(root, action, payload):
     try:
         key = fv1_action_sha256(action, payload)
         reader = releasegate._Reader(root, None)
+        if action == "build":
+            rel = "prove/fv1/dispatch/" + key + ".json"
+            grant, _ = reader.json(rel, "eav.fv1-dispatch/1")
+            if grant and grant.get("scope") == "PRIVATE_PROOF":
+                _require_fv(reader.path(rel) == root / rel, "redirected initial authority")
+                return _fv_initial(reader, grant, action, payload, consume=True)
         _require_fv(reader.note("rights/assets.json"), "missing title or producer")
         rights = json.loads(reader.path("rights/assets.json").read_bytes())
         reader.title_id, reader.producer = rights["title"], rights["producer"]
