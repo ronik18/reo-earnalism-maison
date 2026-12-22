@@ -1,0 +1,193 @@
+{
+  "revision": "FV-1",
+  "source": "2df655edbe12efdde6eacb091469dad5d2e5ef2c",
+  "owner": "Codex WS-F submission for Claude integration",
+  "at": "2026-12-20T10:55:44.667Z",
+  "closed_loop": {
+    "observed_utc": "2026-12-21T13:52:36Z",
+    "schema": "eav.fv1-register/1",
+    "rows": 475,
+    "sources": 58,
+    "repeat_links": 70,
+    "external_reviews": 4,
+    "external_observations": 18,
+    "pending_exchange": 0,
+    "film_release": false,
+    "whole_film_acceptance": false,
+    "scope": "Existing six-profile gate. Project one title at a time from the private register. Earlier entries below are retained history.",
+    "Earth": "REVISE. Caption boundary trial preferred from samples. Needs perceptual, device and audio retest before conform.",
+    "Thakurda": "REVISE. Reject opening matte trial. Preserve original and obtain identity-consistent performance with uncaptioned sources.",
+    "integration": "Pending independent integration, release path and mirror review. No change to worker schedule."
+  },
+  "titles": {
+    "Earth": {
+      "sha256": "c90c607e5c85098384fe034dfb6db8cd9fe9def1a2d3664ea3c2840e4fac9fcc",
+      "revision": "E+ 06–08",
+      "scope": "excerpt",
+      "contract": "d1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3",
+      "section": "earth-flagship",
+      "review_key": "eb4627e2f4306afb7a758734ed24db128aad07e701007e58b65794deda685c10",
+      "frames": 718,
+      "max_callback_interval_ms": 200,
+      "issues": [
+        {
+          "id": "07-AIR",
+          "frames": [
+            334,
+            340
+          ]
+        },
+        {
+          "id": "07-TIME",
+          "frames": [
+            388,
+            483
+          ]
+        }
+      ],
+      "status": "HELD",
+      "score": null
+    },
+    "Thakurda": {
+      "sha256": "06196c6cbcddf113998596605b6353e5e953841dfb08493393589778a0c9fab3",
+      "revision": "j 08:07 v5",
+      "scope": "excerpt",
+      "contract": "b484b28f62fa7c9d665aaffde1dc61de5571cfb8308b723e07877569310b49d3",
+      "section": "stories-that-stay",
+      "review_key": "a4276897528583c74c7fa43602b83c3d4f46935d05bff072eca6b65583a34e40",
+      "frames": 240,
+      "max_callback_interval_ms": 100,
+      "issues": [
+        {
+          "id": "J-PACKET",
+          "frames": [
+            116,
+            135
+          ]
+        },
+        {
+          "id": "J-REACTION",
+          "frames": [
+            166,
+            239
+          ]
+        }
+      ],
+      "status": "HELD",
+      "score": null
+    }
+  },
+  "protocol": "d1034e9ef60cd6c0ee250cee534b9dbbba364c1f9ca21933382d3e7e37cdf7a9",
+  "board": "683f60237ed27b8ea5b3d66915f120a606ab8587b6a05df2f47cab5d87c6fd68",
+  "target": 95,
+  "cash": 0,
+  "playback_receipt_sha256": "86160ccf9bc34db6b9603ebe1b07bb99772d97d234f4745894d96f3ffea88953",
+  "coverage": "Offline Chrome, muted, all callbacks ordered at 1x after correcting decoder startup. Independent viewing, listening, benchmark verdicts and all publication decisions remain open.",
+  "next": "Capture a fresh, consented, sound-on response on each pinned excerpt before disclosing criticism. Never promote excerpt coverage to a full export.",
+  "scheduled_evidence": {
+    "trigger": "2026-12-20T12:41:45.900Z",
+    "automation_revision": "FV-1",
+    "checked": "Same contract, protocol, reference board, excerpt hashes, findings and timing. Only the guidance after viewing changed. No new human review.",
+    "Earth": {
+      "mix_sha256": "5680a3d2440f262f4a63a205d4fb761d68e3de248c626f07a7d9bab3a1c45495",
+      "selected_voice_passages": 12,
+      "speech_windows": 999,
+      "strong_matches": 992,
+      "lag_samples_at_48k": 717,
+      "weak_windows_in_context": 7,
+      "listening_excerpt_sha256": "639f71f7d13f78ef719a6524fa887d0cf9a2b11f469cdf15793beac8c28d9465",
+      "cues": 14,
+      "status": "HELD"
+    },
+    "Thakurda": {
+      "scene": "05",
+      "diagnostic": "U3 and U6 with both narration joins. Timing guide only for the changed passage. Original j unchanged.",
+      "u3_sha256": "23d150f0db0e640bbfa385a8acd517c7270d0a4a9bdd78b501a95f9d71641d95",
+      "u6_sha256": "074b91e15d64c9c8a92e880ef6dc6c40d1c0891cde06e342ce85fa0b1814d9bb",
+      "guide_sha256": "af73e56784601acef2be66d28bb51718e0c47f1e4c05c66cd0d7adc8e684566d",
+      "status": "HELD"
+    },
+    "independent_listening": false,
+    "approval": false,
+    "cash": 0
+  },
+  "mobile_and_context": {
+    "trigger": "2026-12-20T14:11:46.403Z",
+    "revision": "FV-1",
+    "tested_player_sha256": "95ceb7cbe869515ce0cda4c2aa2e9dd4714ab7700b2382abb8d88f6b13bca733",
+    "viewing": {
+      "width_height": [
+        844,
+        390
+      ],
+      "picture_px_before": 239.06,
+      "picture_px_after": 523.28,
+      "large_caption_px": 25.32,
+      "portrait_width_unchanged": 390,
+      "layouts": [
+        [
+          390,
+          844
+        ],
+        [
+          667,
+          375
+        ],
+        [
+          740,
+          360
+        ],
+        [
+          896,
+          414
+        ],
+        [
+          932,
+          430
+        ],
+        [
+          640,
+          360
+        ],
+        [
+          844,
+          390
+        ]
+      ],
+      "caption_geometry_checks": 448,
+      "exports": 6,
+      "frame_callbacks": 3633,
+      "dropped": 0,
+      "scope": "Offline, muted Chromium at 1x. Geometry and callbacks only. No evidence of human readability, comprehension or listening."
+    },
+    "excerpts": [
+      {
+        "sha256": "bdf68974c3091c2132060b07de416df626d7da018506ba2c1482f9b50fa32b8c",
+        "frames": 1618,
+        "player": "82380054b76930cac0de56b3f63e6cba042b1126166d1a05535e6c68a8e37616",
+        "status": "HELD"
+      },
+      {
+        "sha256": "7320396cff7597e4da5b7f39a1ca844c0654fab9e143c4774e2a7139fe6fdf62",
+        "frames": 525,
+        "player": "e90d955c0a8ba977cf85eb2c3e9e1083fa47d201b261013020779317aefe6a40",
+        "status": "HELD"
+      },
+      {
+        "sha256": "f859618cf05b2522303c2bb1d2bcd9a2b0122bd271738f7747d6dfd68bd00e44",
+        "frames": 622,
+        "player": "afa810cc6698f639ac57dfd1ec4794dacdb33e3283b0b8ddf0b4806bbfd69f4f",
+        "status": "HELD"
+      }
+    ],
+    "Earth": "01–08 and closing excerpt. The latter starts four frames into 63 at master frame 12232. All 622 frames equal the supplied screening sources. Five complete captions. End card matches 192 decoded frames of the 65 screening clip. OCR confuses O and 0. Verify the image identifier and density at final viewing size.",
+    "Thakurda": "Cues 147–150 with unchanged 240-frame corrected insert and 285 adjacent frames. Direct placement of the shifted room study rejected because 75 frames repeat and 75 are omitted. Native review, packet and identity held.",
+    "review_cache": {
+      "closing-622": "308fd041e902c237d20e7b30ba5c22b9202990646590f820a5fcac9f34135aa9",
+      "j525": "746601c410e598a2461674d3504ac4eecb4296d8488c598000b289080ca57b4e"
+    },
+    "cash": 0,
+    "independent_viewing": false,
+    "release": false
+  }
+}
