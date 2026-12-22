@@ -1104,3 +1104,35 @@ Root's reading (not the owner's words), kept narrow.
 1. It answers the question as asked, condition included: root assembles the Earth private master in the cloud container if the timeline owner has not said by 14:30 UTC that it has started. Until then root prepares in its own paths only (inputs, timing v7, the music cue's re-cut, a rehearsal marked as a rehearsal) and edits nothing under the timeline owner's claimed paths.
 2. From 14:30 UTC, if no start is reported, the assembly and cut of this private master pass to root for this master only, recorded in `docs/media-studio/WORKSTREAMS.json`; the timeline owner is told on the pull request so that no second assembly is started. If it reports a start before then, root stops at the rehearsal and hands over what it prepared.
 3. It widens nothing else: a private master is not an accepted film; the whole-film review is done by a reviewer who did not assemble it; no publication, no upload outside the private store, no spending; contract, gate and rights rules stand.
+
+## Section AN. Owner approval, 22 December 2026 (freeze of Earth contract version 5)
+
+Put to the owner in the session at about 12:57 UTC, after the independent re-read of the draft said it was ready for the owner's freeze words. The request as the owner read it:
+
+```
+Contract v5 freeze request. Changes from version 4:
+
+1. Day length (08:03): your longer line. The bar shows "about 1.3 ms" with a source line; "about 2 ms" and "since around 1820" go, because the measurements do not support them.
+2. Magnetic field (04:51): your chosen line. The picture must now show flow, then currents, then the field.
+3. The fact rows name script v7.7, its counts and its sources, because it speaks those two lines.
+4. Shot 60's corner tag reads "In 2015", not "Today", because the bar is a 2015 figure.
+5. Shot 02 keeps "Today" until the ground stops, then has no tag, because "Case 1" would sit over a still-turning Earth.
+6. Shots 03 and 04 are tagged "The question", not "Today". "Earth held still" appears in shot 03 within one second of the sky stopping, and not in shot 04, where two Earths turn.
+7. The credits card (shot 65) has no corner tag, because it shows no Earth.
+
+Unchanged: 90 of 100 overall, 80 per cent in every mandatory dimension, no open high defect, every hard gate, no regression, exact provenance. The freeze does not accept the film, clear any rights or permit publication.
+
+Do you approve freezing Earth contract v5 with changes 1 to 7, including the new corner tags on shots 02, 03, 04, 60 and 65 and the "Earth held still" caption on shot 03 only?
+```
+
+The owner answered:
+
+```
+Approve freeze v5
+```
+
+Root's reading (not the owner's words), kept narrow.
+
+1. It approves freezing contract version 5 with the seven named changes and nothing beyond them. Contract version 4 and earlier are not edited.
+2. It is an approval of the contract's wording. It is not acceptance of the film, not factual verification, not a rights clearance and not permission to publish. The owner was told with the request that the day-length figures stand on a recorded exception and that the script file still calls itself proposed.
+3. The freeze command runs only on the draft whose independent re-read said it was ready, after the two bookkeeping items of that re-read are in and the tests pass again; the frozen hashes are recorded in the title's decisions.
