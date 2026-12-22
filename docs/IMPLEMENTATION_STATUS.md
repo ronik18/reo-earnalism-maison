@@ -62,6 +62,16 @@ Shipped on branch `claude/beautiful-brown-f1d8lp`: the ElevenLabs allowance read
 
 Local evidence (PostgreSQL 16 container): `web accounts core` 794 tests OK (51 skipped); `integration_tests` 20 OK; client typecheck, 177 tests and build OK; `makemigrations --check` clean; eav `test_monthplan`, `test_eleven`, `test_budget` OK (the full eav suite and `test_cli` exceed 15 minutes here and were not completed). `operations library billing learning reader` ran 1,454 tests with 3 environment-only failures: two assert PostgreSQL 17 or 18 (this container has 16) and one needs the superuser right to set `session_replication_role`. Not run: real-browser and device checks of the beacon, install prompt and iOS hint; Bengali copy for the Pass question is a draft that needs native review.
 
+## 22 December 2026: Thread and Tongues, built beside the present design
+
+Built on branch `claude/hopeful-dijkstra-v18fjf`: the approved Thread and Tongues design (`docs/superpowers/specs/2026-12-22-thread-and-tongues-design.md`) for every reader-facing page family: home, library, book, reader, play page, Pass, Learn, sign-in, vault and account, contact and the legal pages, offline, the error pages and the page for closed regions. Checkout, the staff review page and a few smaller pages keep the present layout inside the new header and footer. Its templates are in `templates/web/tt/` and its stylesheets in `static/maison/tt/`.
+
+**Production still serves the present design (`MAISON_DESIGN=bf`, the default).** Only the owner switches it, with `MAISON_DESIGN=tt`; until then a staff member can preview it. Switching also changes the service worker, so that the offline page keeps its look without a network; under `bf` the worker is byte for byte what it was.
+
+Checked locally: `web/test_tt_*.py`, with the design-independent suites run again under the new design (`web/test_tt_rerun.py`), and `e2e/local/run-tt-pages.sh`, a Chromium pass over every page at 1440, 390 and 320 pixels: no sideways scrolling, console errors or policy reports, no axe violations at WCAG 2.2 AA, 120-character titles, narration that plays on from page to page, and the offline page with the network cut.
+
+**Not verified:** real phones, Safari, Firefox, a screen with a safe-area inset (a notch or a home bar), and the owner's review of the pages.
+
 ## Next integration action
 
 The Selfish Giant is now imported in draft with retained cover/browser evidence and named-country rights; see SELFISH_GIANT_HANDOFF.md. Continue the approved LLD sequence and close the baseline/provider/device gaps before production activation. Retain the existing platform throughout qualification and cutover.
