@@ -51,7 +51,7 @@
  "free_space_on_destination": "read before and after; about 4.2 GiB free after, which is below the renderer's guard level, so no render may start there until space is reclaimed by its owner; nothing was deleted, moved or overwritten",
  "left_on_that_computer": "the package, the unpacked files, and a hidden transfer folder with the one-time key, certificate and ciphertext (root deletes nothing there; the other owner may remove them)",
  "cost": "one one-off signing job on the existing service, as in earlier transfers; one package object in the existing store",
- "received_by_the_other_owner": "NOT YET CONFIRMED: counts as received only on its sha256 confirmation",
+ "received_by_the_other_owner": "CONFIRMED by sha256 for all seven files in pull request 136 comment 7940682442 (recorded 2026-12-22T07:06:03Z). Receipt of bytes only: it is not a review, a listening verdict or an acceptance of any take.",
  "authority": "owner section AG, 22 December 2026",
  "earlier_attempt": "2026-12-22: not delivered (the worker's access to the owner's computer was refused); then the sealed route stopped on an expired receiver certificate"
 }
