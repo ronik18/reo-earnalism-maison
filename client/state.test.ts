@@ -1516,6 +1516,33 @@ test("a change pushed during the conflict retry is saved, not dropped", async ()
   assert.deepEqual(queue.dirty(), []);
 });
 
+test("save queue: a noted change survives a late load and a conflict merge, before and after it is sent", async () => {
+  const sent: Array<Partial<Prefs>> = [];
+  const merged: Array<Partial<Prefs>> = [];
+  let conflicts = 1;
+  const queue = createSaveQueue<Prefs>({
+    initial: { a: 0, b: 0, c: 0 },
+    send: async (changes) => {
+      if (conflicts-- > 0) throw "conflict";
+      sent.push(changes);
+    },
+    isConflict: (e) => e === "conflict",
+    refresh: async () => ({ a: 9, b: 9, c: 9 }),
+    onMerge: (theirs) => merged.push(theirs),
+  });
+  queue.note({ a: 1, b: 0, c: 0 }); // still waiting out the debounce
+  assert.deepEqual(sent, []);
+  queue.rebase({ a: 5, b: 5, c: 5 });
+  assert.deepEqual(queue.changed(), ["a"]);
+  await queue.push({ a: 1, b: 5, c: 5 });
+  assert.deepEqual(merged, [{ b: 9, c: 9 }]); // the noted key is not taken from the server
+  assert.deepEqual(sent, [{ a: 1 }]);
+  queue.rebase({ a: 5 }); // a load that answers late, with the value from before the save
+  await queue.push({ a: 1, b: 9, c: 9 });
+  assert.deepEqual(sent, [{ a: 1 }]); // still saved, nothing to send again
+  assert.deepEqual(queue.dirty(), []);
+});
+
 test("a page-hide flush sends the pending change at once with keepalive", async () => {
   const timers = new Map<number, () => void>();
   let id = 1;

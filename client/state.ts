@@ -445,6 +445,8 @@ export function radioKeyTarget(key: string, index: number, count: number): numbe
 /**
  * Saves reader settings: one save in flight at a time, and each save carries only the keys this tab changed since its
  * last successful save (`dirty()`), so a stale tab never writes back settings it did not touch.
+ * - `note(value)` records a change at once without sending it: a change still waiting out the save debounce already
+ *   counts as this tab's own, so neither a load (`rebase`) nor a conflict merge replaces it.
  * - `push(value)` records which keys differ from the last value pushed and sends them; values pushed while a save is in
  *   flight coalesce into one follow-up send of the latest values.
  * - A conflict calls `refresh` (which may return the server's values): keys this tab has not changed take the server's
@@ -465,6 +467,7 @@ export function createSaveQueue<T extends Record<string, unknown>>(options: {
 }) {
   let latest: T = { ...options.initial };
   const dirty = new Set<keyof T>();
+  const changed = new Set<keyof T>(); // every key this tab has changed, saved or not
   let pending = false;
   let keepalive = false;
   let running: Promise<void> | undefined;
@@ -511,21 +514,30 @@ export function createSaveQueue<T extends Record<string, unknown>>(options: {
       }
     }
   }
+  const note = (value: T): void => {
+    for (const key of Object.keys(value) as Array<keyof T>)
+      if (!(key in latest) || !Object.is(latest[key], value[key])) {
+        dirty.add(key);
+        changed.add(key);
+      }
+    latest = { ...latest, ...value };
+  };
   return {
+    note,
     push(value: T, opts: { keepalive?: boolean } = {}): Promise<void> {
-      for (const key of Object.keys(value) as Array<keyof T>)
-        if (!(key in latest) || !Object.is(latest[key], value[key])) dirty.add(key);
-      latest = { ...latest, ...value };
+      note(value);
       pending = true;
       if (opts.keepalive) keepalive = true;
       running ??= drain().finally(() => { running = undefined; });
       return running;
     },
-    /** The server's values after a load: keys this tab has not changed take them. */
+    /** The server's values after a load: keys this tab has not changed take them. A load may answer late, with values
+     * from before a change that has since been saved, so a saved change is kept as well. */
     rebase(server: Partial<T>) {
-      for (const key of Object.keys(server) as Array<keyof T>) if (!dirty.has(key)) latest[key] = server[key] as T[keyof T];
+      for (const key of Object.keys(server) as Array<keyof T>) if (!changed.has(key)) latest[key] = server[key] as T[keyof T];
     },
     dirty: (): Array<keyof T> => [...dirty],
+    changed: (): Array<keyof T> => [...changed],
     inFlight: () => running !== undefined,
   };
 }
