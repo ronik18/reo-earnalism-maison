@@ -1,0 +1,1013 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "sheets-selfish-giant-lift-20261222",
+ "candidates": [
+  {
+   "key": "anchor-boy-plain",
+   "file": "anchor-boy-plain--c1.png",
+   "sha256": "c65b69995c85c26346184c5e71cb3f0dd9783c757bff8f1be923b03479736b3c",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-boy-plain: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:identity",
+    "review:medium:costume"
+   ]
+  },
+  {
+   "key": "anchor-boy-plain",
+   "file": "anchor-boy-plain--c2.png",
+   "sha256": "dce5bc52dfafb4996f800801209ba6ecf2ed138542556754980ccb9f6a064cfe",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-boy-plain: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "clean",
+   "clean": false,
+   "reasons": [
+    "unreviewed:identity"
+   ]
+  },
+  {
+   "key": "anchor-boy-plain",
+   "file": "anchor-boy-plain--c3.png",
+   "sha256": "f21da7d9ba8a2c3f2b7e0baeff37cbaf867f00b1d0cabcfc5f89eb321409afba",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-boy-plain: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "clean",
+   "clean": false,
+   "reasons": [
+    "unreviewed:identity"
+   ]
+  },
+  {
+   "key": "anchor-giant-primeopen",
+   "file": "anchor-giant-primeopen--c1.png",
+   "sha256": "22addd4783f9473cb47c66534740e485f2a76efe49c5dca29aeb62caf576b417",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-giant-primeopen: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 2.20% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:identity",
+    "review:high:gesture",
+    "review:high:hands"
+   ]
+  },
+  {
+   "key": "anchor-giant-primeopen",
+   "file": "anchor-giant-primeopen--c2.png",
+   "sha256": "eff0ed52dbaf7b39dbe66563a1b097e2b72e2b719c8c116067dae85c891539aa",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 2 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-giant-primeopen: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.72% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:identity",
+    "review:high:gesture",
+    "review:high:identity"
+   ]
+  },
+  {
+   "key": "anchor-giant-primeopen",
+   "file": "anchor-giant-primeopen--c3.png",
+   "sha256": "d324032ce054678398e9766fc32fee735c2dfad4627ff3a5c11bd299c2e7164e",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-giant-primeopen: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.87% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:gesture",
+    "review:high:hands"
+   ]
+  },
+  {
+   "key": "anchor-gianthand-back",
+   "file": "anchor-gianthand-back--c1.png",
+   "sha256": "e0425e5b7eeb1c35055c3c97e605092f403e2458e977eba62610b97b11136376",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-gianthand-back: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 8.44% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:gesture",
+    "review:high:hands",
+    "review:high:face_in_object"
+   ]
+  },
+  {
+   "key": "anchor-gianthand-back",
+   "file": "anchor-gianthand-back--c2.png",
+   "sha256": "07f1b37c0818dae0dcfb1db9cab288544ca0fcc5ef292bc9ab4ff1e6a8664a06",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-gianthand-back: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 7.73% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:gesture",
+    "review:high:hands",
+    "review:high:gesture",
+    "review:medium:style"
+   ]
+  },
+  {
+   "key": "anchor-gianthand-back",
+   "file": "anchor-gianthand-back--c3.png",
+   "sha256": "267dd4cbd93946bbb18ebcb655513442489f2fe2f9357ef7ee502bab45b6016b",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-gianthand-back: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 11.30% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:gesture",
+    "review:high:hands"
+   ]
+  },
+  {
+   "key": "anchor-gianthand-palm",
+   "file": "anchor-gianthand-palm--c1.png",
+   "sha256": "efb5bc68e4a31720a83f5f4b84f261310814e1c5bf8a23ef570709c801de8074",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-gianthand-palm: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 8.17% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:gesture",
+    "review:high:hands"
+   ]
+  },
+  {
+   "key": "anchor-gianthand-palm",
+   "file": "anchor-gianthand-palm--c2.png",
+   "sha256": "b7cd6c711ddc3965fb31a887f7d698a516a56f3a357f0b6d787588b15a304bc0",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-gianthand-palm: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.38% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:hands",
+    "review:high:fingers"
+   ]
+  },
+  {
+   "key": "anchor-gianthand-palm",
+   "file": "anchor-gianthand-palm--c3.png",
+   "sha256": "56d1ffe9d9e485ebb96cfb84d658731458fbd99f45dd69b46bf9749adb031acb",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-gianthand-palm: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 10.00% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:gesture",
+    "review:high:hands"
+   ]
+  },
+  {
+   "key": "anchor-gianthand-shotview",
+   "file": "anchor-gianthand-shotview--c1.png",
+   "sha256": "2e5963d94d7d40c985ba25f195e1c85b3bdaf180d4f16e01089ef8241acbcb9b",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-gianthand-shotview: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 5.07% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:hands",
+    "review:high:gesture"
+   ]
+  },
+  {
+   "key": "anchor-gianthand-shotview",
+   "file": "anchor-gianthand-shotview--c2.png",
+   "sha256": "0bc84919cb67e8f740d747c9bb2130f2c0784f4333c16b56f1b6664c63761c46",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: 1 of 1 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-gianthand-shotview: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.44% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:hands",
+    "review:high:gesture",
+    "review:high:gesture"
+   ]
+  },
+  {
+   "key": "anchor-gianthand-shotview",
+   "file": "anchor-gianthand-shotview--c3.png",
+   "sha256": "d02c2602ad7a1cf6719a4a91fb05c400437740dd58794f410730ed800b479a84",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: no hand was found on the character sheet"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-gianthand-shotview: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.00% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:hands",
+    "review:high:gesture"
+   ]
+  },
+  {
+   "key": "anchor-scale-palmseat",
+   "file": "anchor-scale-palmseat--c1.png",
+   "sha256": "2294ae4953da8a160f9d9fab38f062a71483ba743209c30b1f833ac3562ac3fd",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: 3 of 3 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-scale-palmseat: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.33% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:hands",
+    "review:high:gesture"
+   ]
+  },
+  {
+   "key": "anchor-scale-palmseat",
+   "file": "anchor-scale-palmseat--c2.png",
+   "sha256": "bf84adb01dcd9cc64ddb598221a9d95d79106e3202709787f5deafaab7b1f9b1",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: 2 of 2 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-scale-palmseat: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 1.77% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:gesture"
+   ]
+  },
+  {
+   "key": "anchor-scale-palmseat",
+   "file": "anchor-scale-palmseat--c3.png",
+   "sha256": "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "a hand could not be judged attached or detached: 2 of 2 hand(s) lie outside the figure of every face found (there is no person box on the CPU)"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "a character is expected but no face was detected: the sheet's faces could not be judged"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-scale-palmseat: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 11.70% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "blood_red"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:high:hands",
+    "review:high:gesture",
+    "review:high:gesture",
+    "review:high:composition"
+   ]
+  },
+  {
+   "key": "plate-corner-winter-day",
+   "file": "plate-corner-winter-day--c1.png",
+   "sha256": "d3f5df5b9953d1cfa8552f801fcdad98b76416eb4b42d83560c4782392f6e115",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:style",
+    "review:high:composition"
+   ]
+  },
+  {
+   "key": "plate-corner-winter-day",
+   "file": "plate-corner-winter-day--c2.png",
+   "sha256": "03c5d39e5a295b46500de3139ca0c4f765f91f90df4919f095a1b55e45cf907d",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:style",
+    "review:high:composition",
+    "review:high:composition"
+   ]
+  },
+  {
+   "key": "plate-corner-winter-day",
+   "file": "plate-corner-winter-day--c3.png",
+   "sha256": "ed40b752b6f06b984839ea24b33800ea9b80a47715302218fe1e17daaef765d5",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "pass",
+     "detail": "the stills gate's hand check ran and found no detached hand"
+    },
+    "faces": {
+     "verdict": "pass",
+     "detail": "the stills gate's face check ran: 0 eye(s) for a cast of 0"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "pass",
+     "detail": "OCR read 0 letter(s)"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "review:high:style",
+    "review:high:composition",
+    "review:medium:composition"
+   ]
+  }
+ ]
+}

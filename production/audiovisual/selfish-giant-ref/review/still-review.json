@@ -127,6 +127,43 @@
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:20Z"
   },
+  "c65b69995c85c26346184c5e71cb3f0dd9783c757bff8f1be923b03479736b3c": {
+   "key": "anchor-boy-plain--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "A dark dot at (676,365) above the two nostrils gives the nose a third mark.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "costume",
+     "detail": "The raised screen-right hem leaves a strip nearly one ankle-width high between hem and foot bend.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "dce5bc52dfafb4996f800801209ba6ecf2ed138542556754980ccb9f6a064cfe": {
+   "key": "anchor-boy-plain--c2",
+   "kind": "still",
+   "verdict": "clean",
+   "defects": [],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "f21da7d9ba8a2c3f2b7e0baeff37cbaf867f00b1d0cabcfc5f89eb321409afba": {
+   "key": "anchor-boy-plain--c3",
+   "kind": "still",
+   "verdict": "clean",
+   "defects": [],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
   "e952bea2b26959a152fc8334f3cd6d593152a8ef5bccd0d8284c77867df86f6d": {
    "key": "anchor-children-default--c1",
    "kind": "still",
@@ -802,6 +839,351 @@
    "reviewer": "canon-subagent-sg-20261216",
    "at": "2026-12-16T02:47:59Z"
   },
+  "22addd4783f9473cb47c66534740e485f2a76efe49c5dca29aeb62caf576b417": {
+   "key": "anchor-giant-primeopen--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "Both hands show backs and nails, with thumbs facing inward toward the tunic. The fingers overlap without clear gaps.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Both projected hand lengths fall 17 to 18 percent short of the long bearded face.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "eff0ed52dbaf7b39dbe66563a1b097e2b72e2b719c8c116067dae85c891539aa": {
+   "key": "anchor-giant-primeopen--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "Both hands show backs and nails, with thumbs facing inward toward the tunic. The fingers overlap without clear gaps.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "identity",
+     "detail": "The roughly 140 px ear-to-ear head is narrower than either cuff and looks distinctly undersized above the broad chest.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "d324032ce054678398e9766fc32fee735c2dfad4627ff3a5c11bd299c2e7164e": {
+   "key": "anchor-giant-primeopen--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "Both hands show backs and nails, with thumbs facing inward toward the tunic. The fingers overlap without clear gaps.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Both visible hand lengths fall about 16 percent short of face length in this reference pose.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "e0425e5b7eeb1c35055c3c97e605092f403e2458e977eba62610b97b11136376": {
+   "key": "anchor-gianthand-back--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "Only the index is extended. Three fingers fold tightly together against the palm, displaying nails at the palm end and no gaps.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The thumb pad, palm crease and bare index pad face the viewer, with no dorsal index nail or row of knuckles.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "face_in_object",
+     "detail": "A white eye with a black pupil near (392,495) and a rounded nose-like bump above it form a face at the thumb base.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "07f1b37c0818dae0dcfb1db9cab288544ca0fcc5ef292bc9ab4ff1e6a8664a06": {
+   "key": "anchor-gianthand-back--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "Only the index is extended. Three fingers fold tightly together against the palm, displaying nails at the palm end and no gaps.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The thumb pad, palm crease and bare index pad face the viewer, with no dorsal index nail or row of knuckles.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "The thumb tip hooks left of its base.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "style",
+     "detail": "Angular grey patches at the thumb edge, index root and heel break up the ruddy surface and read as peeling patches.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "267dd4cbd93946bbb18ebcb655513442489f2fe2f9357ef7ee502bab45b6016b": {
+   "key": "anchor-gianthand-back--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "Only the index is extended. Three fingers fold tightly together against the palm, displaying nails at the palm end and no gaps.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The thumb pad, palm crease and bare index pad face the viewer, with no dorsal index nail or row of knuckles.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "efb5bc68e4a31720a83f5f4b84f261310814e1c5bf8a23ef570709c801de8074": {
+   "key": "anchor-gianthand-palm--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "Only the index points right. Middle, ring and little fingers fold against the palm, touching in a stack.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The palm faces us with thumb raised over the index and little finger at the bottom, the opposite handedness.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "b7cd6c711ddc3965fb31a887f7d698a516a56f3a357f0b6d787588b15a304bc0": {
+   "key": "anchor-gianthand-palm--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The thumb is high, pointing up and right, and the little finger is lowest.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "fingers",
+     "detail": "Four full fingernails are drawn on the same face as the long palm creases and thumb pad, mixing back and palm anatomy.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "56d1ffe9d9e485ebb96cfb84d658731458fbd99f45dd69b46bf9749adb031acb": {
+   "key": "anchor-gianthand-palm--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "Only the index points right. Middle, ring and little fingers fold against the palm, touching in a stack.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "The palm faces us with thumb raised over the index and little finger at the bottom, the opposite handedness.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "2e5963d94d7d40c985ba25f195e1c85b3bdaf180d4f16e01089ef8241acbcb9b": {
+   "key": "anchor-gianthand-shotview--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Five nails and the backs of the knuckles face up. With thumb low and little finger far this reads as a left hand lying palm down, with no transverse palm creases.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "The four fingers touch or overlap along at least two adjacent pairs. Ink boundaries do not provide open space.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "0bc84919cb67e8f740d747c9bb2130f2c0784f4333c16b56f1b6664c63761c46": {
+   "key": "anchor-gianthand-shotview--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Five nails and the backs of the knuckles face up. With thumb low and little finger far this reads as a left hand lying palm down, with no transverse palm creases.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "The four fingers touch or overlap along at least two adjacent pairs. Ink boundaries do not provide open space.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "The thumb curves down toward the left margin, ending near x=320, left of its root.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "d02c2602ad7a1cf6719a4a91fb05c400437740dd58794f410730ed800b479a84": {
+   "key": "anchor-gianthand-shotview--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Five nails and the backs of the knuckles face up. With thumb low and little finger far this reads as a left hand lying palm down, with no transverse palm creases.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "The four fingers touch or overlap along at least two adjacent pairs. Ink boundaries do not provide open space.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "2294ae4953da8a160f9d9fab38f062a71483ba743209c30b1f833ac3562ac3fd": {
+   "key": "anchor-scale-palmseat--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Four full nails face the seated boy on the support surface, which reads as the back of a hand.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "All four fingers extend flat below the feet and the thumb projects horizontally behind his torso.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "bf84adb01dcd9cc64ddb598221a9d95d79106e3202709787f5deafaab7b1f9b1": {
+   "key": "anchor-scale-palmseat--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "The fingers form a flat shelf under the feet with no rise in front. The thumb hangs down at screen left beyond the feet.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871": {
+   "key": "anchor-scale-palmseat--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "With the palm visible the thumb rises on the upper left and the little finger is lowest, a left hand.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "The boy perches on the near edge with both feet hanging over empty space.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "gesture",
+     "detail": "Fingers fan behind the torso up to hair level and the thumb reaches above his head.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "composition",
+     "detail": "The seated height is 94% of projected hand length, far above 67%.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
   "92e114d2d226adff6c4a0060905ac83ff734f96c292ce864e16c19d89e7ee08d": {
    "key": "plate-castle-day--c1",
    "kind": "still",
@@ -951,6 +1333,81 @@
    ],
    "reviewer": "canon-subagent-sg-20261216",
    "at": "2026-12-16T02:48:00Z"
+  },
+  "d3f5df5b9953d1cfa8552f801fcdad98b76416eb4b42d83560c4782392f6e115": {
+   "key": "plate-corner-winter-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "style",
+     "detail": "A sharp triangular wall shadow and distinctly separate light and dark snow fields imply strong directional light in this overcast view.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "composition",
+     "detail": "A thin bare diagonal drops about 35 degrees, extending far past center into the lower-left snow with no gap or short twigs.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "03c5d39e5a295b46500de3139ca0c4f765f91f90df4919f095a1b55e45cf907d": {
+   "key": "plate-corner-winter-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "style",
+     "detail": "A sharp triangular wall shadow and distinctly separate light and dark snow fields imply strong directional light in this overcast view.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "composition",
+     "detail": "The thick diagonal descends about 33 degrees to the left and meets the snow at x≈456, without short twigs.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "composition",
+     "detail": "The walls meet close to the center, at 58 percent of the width.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
+  },
+  "ed40b752b6f06b984839ea24b33800ea9b80a47715302218fe1e17daaef765d5": {
+   "key": "plate-corner-winter-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "style",
+     "detail": "A sharp triangular wall shadow and distinctly separate light and dark snow fields imply strong directional light in this overcast view.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "composition",
+     "detail": "The leftward branches are confined to the top of the picture. The trunk is bare across the required center height.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "The corner is only 63 percent across the frame and well left of the foreground trunk.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "OpenAI Codex, GPT-6 model, independent first-view subagent",
+   "at": "2026-12-22T12:49:10Z"
   },
   "0c4b38a1e6a0c39898b01b9d4a63686fad7cdcbc2f45b375a00904b6c83914da": {
    "key": "plate-garden-autumn-day--c1",
