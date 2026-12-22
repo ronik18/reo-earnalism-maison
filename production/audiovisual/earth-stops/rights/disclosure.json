@@ -62,13 +62,14 @@
   ]
  },
  "on_screen_end_card_v7": {
-  "source": "@repo/docs/media-studio/render/vector/shots/shot-65.json",
+  "source": "@repo/docs/media-studio/render/vector/shots-v7/shot-65.json",
   "note": "the lines the selected end card draws; not yet read on the finished master at phone size",
   "lines": [
    "Maps: NASA Visible Earth and NASA Earth Observatory.",
    "Views rendered by Earnalism. Synthetic narration. No NASA endorsement implied.",
    "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).",
-   "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring."
+   "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring.",
+   "Some clouds estimated from a satellite composite (NASA Blue Marble 2002; Reto Stöckli, Robert Simmon), modified by Earnalism."
   ]
  },
  "supporting_evidence_by_hash": [
