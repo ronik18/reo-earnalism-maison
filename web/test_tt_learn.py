@@ -14,9 +14,11 @@ from django.test.utils import CaptureQueriesContext
 from learning.classroom import PERMISSION
 from learning.models import Lesson, LessonCompletion, Track
 
+from . import views
+from .i18n import STRINGS
 from .test_tt_library import main, words
 from .test_tt_shell import motion_offences
-from .test_tt_thread import colour_offences
+from .test_tt_thread import colour_offences, declarations
 from .tt_testing import TTPageCase, _Inventory, sign_in
 
 INTERVIEW_TRACK = "80000000-0000-4000-8000-000000000001"
@@ -189,6 +191,37 @@ class LessonTests(LearnCase):
         self.assertNotIn("quiz-island", tt)
 
 
+class SecondTongueTests(LearnCase):
+    """The Bengali accent beside an English heading adds the other language; under a Bengali interface it would repeat the heading."""
+    @staticmethod
+    def head(html):
+        html = main(html)
+        return words(html[html.index("<header"):html.index("</header>")])
+
+    def test_a_bengali_address_opens_the_english_interface_with_each_line_once(self):
+        response = self.client.get("/bn/learn/", follow=True)
+        self.assertEqual(response.redirect_chain[-1][0], "/en/learn/")
+        head = self.head(response.content.decode())
+        for line in (*STRINGS["learn_title"], "Learn · শিখুন"):
+            self.assertEqual(head.count(line), 1, line)
+
+    def test_the_accent_would_not_repeat_a_bengali_interface(self):
+        """No address gives a Bengali interface today (the middleware, the view and web.i18n.text all choose English), so it is put in place here."""
+        real = views.context
+        track = self.track()
+        pages = (("/en/learn/", "learn_title"), ("/en/interview/sde/", "sde_title"),
+                 (f"/en/tracks/{track.pk}/", None), (f"/en/lessons/{track.lessons.first().pk}/", None))
+        for url, heading in pages:
+            with self.subTest(url=url), mock.patch("web.templatetags.maison.text", lambda key, locale: STRINGS[key][1]), \
+                    mock.patch("web.views.context", lambda *args, **extra: {**real(*args, **extra), "ui_locale": "bn"}):
+                head = self.head(self.client.get(url).content.decode())
+                if heading:
+                    self.assertEqual(head.count(STRINGS[heading][1]), 1)
+                    # The Learn heading itself holds the eyebrow's word, so it is taken out before the word is counted.
+                    head = head.replace(STRINGS[heading][1], "")
+                self.assertEqual(head.count("শিখুন"), 1)
+
+
 class LearnParityTests(LearnCase):
     def urls(self):
         track, locked = self.track(), self.track(access="paid", title="Locked")
@@ -232,6 +265,11 @@ class LearnStyleTests(SimpleTestCase):
         self.assertLessEqual(CSS.stat().st_size, 24 * 1024)
         self.assertEqual(motion_offences(self.css), [])
         self.assertEqual(colour_offences(self.css), [])
+
+    def test_a_checkbox_does_not_look_like_a_single_choice(self):
+        self.assertEqual(declarations(self.css, ".tt-ln .answer>input[type=checkbox]")["border-radius"], "2px")
+        marks = [re.search(r'url\("[^"]+"\)', rule)[0] for rule in re.findall(r"\.answer>input[^{]*:checked\{.*", self.css)]
+        self.assertEqual(len(set(marks)), 2)
 
     def test_every_rule_is_scoped(self):
         css = re.sub(r"/\*.*?\*/", "", self.css, flags=re.S)
