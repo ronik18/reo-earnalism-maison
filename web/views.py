@@ -426,6 +426,8 @@ def title(request, locale, identifier):
         values = _new_title_context(request, locale, edition, more_titles, paired, audio_ready, film_ready, sample)
         if draft_film:
             values["watch_url"] = play_url
+        # Only what the present page also calls "Coming soon": this title has the format, but nothing of it can be played.
+        values["soon_formats"] = set() if play_ready else MEDIA_FORMATS & set(edition["formats"])
     return page(request, locale, "web/title.html", **values, formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready or draft_film, play_url=play_url, play_funnel_format=play_format, funnel_events=[funnel_event("title_viewed", edition["edition_id"])] if edition["published_at"] else None, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
 
 

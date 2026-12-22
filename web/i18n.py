@@ -838,6 +838,7 @@ STRINGS.update({
 STRINGS.update({
     "tt_about_edition": ("About this edition", "এই সংস্করণ সম্পর্কে"),
     "tt_other_tongue": ("The other tongue", "অন্য ভাষায়"),
+    "tt_not_yet": ("Not yet for this story", "এই গল্পের জন্য এখনো নেই"),
 })
 # The Thread and Tongues shell (templates/web/tt/shell.html): follow strip, tab bar and footer.
 STRINGS.update({

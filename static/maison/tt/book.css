@@ -101,7 +101,7 @@ body.tt .tt-bk__sum{font-size:17px}
 .tt-bk__more{padding-top:48px}
 .tt-bk__more .tt-rule{margin-left:-20px;margin-right:-20px}
 .tt-bk__row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:132px;justify-content:start;gap:16px;overflow-x:auto;scroll-padding:0 20px}
-body.tt .tt-bk__row{margin:20px -20px 0;padding:4px 20px 24px}
+body.tt .tt-bk__row{margin:16px -20px 0;padding:8px 20px 24px}
 }
 @media (max-width:599.98px){
 body.tt .tt-ways{grid-template-columns:repeat(2,minmax(0,1fr))}

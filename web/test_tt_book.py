@@ -1,21 +1,23 @@
 """The book page of the Thread and Tongues design (templates/web/tt/title.html)."""
+import io
 import re
 import uuid
 from functools import partial
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import mock
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.db import connection
+from django.core.management import call_command
 from django.test import SimpleTestCase, TestCase, override_settings
-from django.test.utils import CaptureQueriesContext
 
 from library import test_audio_preview as preview_fixtures
 from library.models import Edition, Paragraph, Revision, Rights, Unit, Work
 from reader.models import Progress
 
-from .test_play_story import DraftFilmPlayTests as DraftFilm, PlayFixture
+from . import test_play_story
+from .test_play_story import PlayFixture
 from .test_tt_library import main, words
 from .test_tt_shell import motion_offences
 from .test_tt_thread import colour_offences
@@ -69,17 +71,24 @@ class WaysTests(BookCase):
                 ways = tiles(html)
                 self.assertEqual(list(ways), ["Read", "Listen", "Watch"])
                 for way in ("Listen", "Watch"):
-                    self.assertEqual(ways[way], (None, f"{way} Coming soon"))
+                    self.assertEqual(ways[way], (None, f"{way} Not yet for this story"))
+                self.assertNotIn("Coming soon", html)
                 self.assertTrue(ways["Read"][0].startswith(f"/en/read/{EN}/"))
                 self.assertNotIn("<button disabled", html)
 
-    def test_a_format_that_is_switched_off_is_not_a_link(self):
+    def test_a_format_that_is_switched_off_is_coming_soon_and_not_a_link(self):
+        """The present page says "Play story Coming soon" when a title has a media format that is switched off."""
         from library import services
         real = services.edition_detail
-        with override_settings(FEATURES={**settings.FEATURES, "audio": False, "video": False}), mock.patch(
-                "library.services.edition_detail", lambda *a, **k: {**real(*a, **k), "formats": ["reader", "audio", "video"]}):
-            ways = tiles(self.page())
-        self.assertEqual([ways[way][0] for way in ("Listen", "Watch")], [None, None])
+        soon, never = "Coming soon", "Not yet for this story"
+        for offered, listen, watch in ((["audio", "video"], soon, soon), (["audio"], soon, never), (["video"], never, soon)):
+            with self.subTest(offered=offered), override_settings(FEATURES={**settings.FEATURES, "audio": False, "video": False}), mock.patch(
+                    "library.services.edition_detail", lambda *a, **k: {**real(*a, **k), "formats": ["reader", *offered]}):
+                bf, tt = self.both(url(EN))
+                self.assertIn("Play story Coming soon", words(main(bf)))
+                ways = tiles(main(tt))
+                self.assertEqual(ways["Listen"], (None, f"Listen {listen}"))
+                self.assertEqual(ways["Watch"], (None, f"Watch {watch}"))
 
     def test_a_guest_without_a_preview_is_told_to_sign_in(self):
         Rights.objects.filter(revision__edition_id=EN, action="preview").delete()
@@ -105,7 +114,7 @@ class AudioOnlyWaysTests(PlayableCase):
     def test_listen_is_a_link_and_watch_is_not(self):
         ways = self.ways()
         self.assertEqual(ways["Listen"][0], self.path)
-        self.assertEqual(ways["Watch"], (None, "Watch Coming soon"))
+        self.assertEqual(ways["Watch"], (None, "Watch Not yet for this story"))
         self.assertIn('data-funnel-format="listen"', self.html)
 
     def test_a_guest_signs_in_and_returns_to_the_player(self):
@@ -137,10 +146,17 @@ class SampleWaysTests(TestCase):
         html = main(self.client.get(url(self.revision.edition_id)).content.decode())
         self.assertEqual(tiles(html)["Listen"][0], f"/en/play/{self.revision.edition_id}/preview/")
 
+    def test_a_guest_signs_in_to_watch_even_when_there_is_a_sample(self):
+        edition = self.revision.edition_id
+        with mock.patch("web.views.story_modes_ready", return_value=(True, True)):
+            ways = tiles(main(self.client.get(url(edition)).content.decode()))
+        self.assertEqual(ways["Listen"][0], f"/en/play/{edition}/preview/")
+        self.assertEqual(ways["Watch"][0], f"/en/sign-in/?return_to=%2Fen%2Fplay%2F{edition}%2F%3Fmode%3Dfilm")
+
 
 class DraftTests(BookCase):
     def test_a_reviewer_opens_the_draft_film_and_loses_nothing(self):
-        DraftFilm.setUp(self)
+        test_play_story.DraftFilmPlayTests.setUp(self)
         revision = Revision.objects.get(edition=self.edition)
         back = uuid.uuid4()
         revision.validation_evidence = {"cover_pair": {"back": {"asset_id": str(back)}}}
@@ -241,12 +257,24 @@ class EditionTests(BookCase):
         self.assertNotIn("More on the shelf", self.page())
 
     def test_the_present_design_pays_no_new_query(self):
-        def companion_queries(design):
-            with override_settings(MAISON_DESIGN=design), CaptureQueriesContext(connection) as queries:
-                self.client.get(url(EN))
-            return sum('"translated_from_id" IN' in query["sql"] for query in queries)
-        self.assertEqual(companion_queries("bf"), 0)
-        self.assertGreater(companion_queries("tt"), 0)
+        for name in ("_new_title_context", "_with_reading_details"):
+            with self.subTest(name), mock.patch(f"web.views.{name}", side_effect=AssertionError(f"{name} ran")) as called:
+                with override_settings(MAISON_DESIGN="bf"):
+                    self.assertEqual(self.client.get(url(EN)).status_code, 200)
+                called.assert_not_called()
+                with self.assertRaisesMessage(AssertionError, f"{name} ran"):
+                    self.client.get(url(EN))
+
+    def test_the_hero_offers_the_large_cover_and_the_shelf_does_not(self):
+        media = TemporaryDirectory()
+        self.addCleanup(media.cleanup)
+        with override_settings(MEDIA_ROOT=media.name, MEDIA_STORAGE_BACKEND="local", LOCAL=True, MAISON_LOCAL_FIXTURES=True):
+            call_command("seed_local_pilot", stdout=io.StringIO())
+            hero, shelf = self.page().split('class="tt-bk__more"', 1)
+        widths = [re.findall(r" (\d+)w", srcset) for part in (hero, shelf) for srcset in re.findall(r'srcset="([^"]*)"', part)]
+        self.assertEqual(widths[0], ["160", "320", "480", "800"])
+        self.assertEqual(widths[1:], [["160", "320", "480"]] * (len(widths) - 1))
+        self.assertGreater(len(widths), 1)
 
 
 class BookParityTests(BookCase):
@@ -297,6 +325,9 @@ class BookStyleTests(SimpleTestCase):
         self.assertLessEqual(CSS.stat().st_size, 24 * 1024)
         self.assertEqual(motion_offences(self.css), [])
         self.assertEqual(colour_offences(self.css), [])
+
+    def test_the_phone_shelf_leaves_room_for_the_focus_ring(self):
+        self.assertIn("body.tt .tt-bk__row{margin:16px -20px 0;padding:8px 20px 24px}", self.css)
 
     def test_every_rule_is_scoped(self):
         css = re.sub(r"/\*.*?\*/", "", self.css, flags=re.S)
