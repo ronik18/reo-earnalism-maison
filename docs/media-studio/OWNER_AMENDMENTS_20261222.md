@@ -1090,3 +1090,17 @@ Root's reading (not the owner's words), kept narrow.
 4. Reports at milestones use the owner's six columns. A forecast is given with its assumptions and is never a promise.
 5. FV-1: a schedule that exists is not a review that happened. While the outside exchange is failing, reviews are done reciprocally between the two agents where the contract allows it, each by the one who did not make the work, and every outside and human gate stays open until it is really met.
 6. Before the principal's allowance runs out, `docs/media-studio/CONTINUATION.md` is brought up to date with hashes and the remaining instructions are posted to the other workstream on the pull request.
+
+## Section AM. Owner answer, 22 December 2026 (Earth private master assembled in the cloud)
+
+Asked in the session at about 12:42 UTC, after the timeline owner had not answered since about 10:00 UTC and the owner's computer read about 2.5 GiB free: "May I assemble the Earth private master in the cloud container if Codex has not started by 14:30 UTC?" The owner answered, at about 12:43 UTC:
+
+```
+Assemble in cloud
+```
+
+Root's reading (not the owner's words), kept narrow.
+
+1. It answers the question as asked, condition included: root assembles the Earth private master in the cloud container if the timeline owner has not said by 14:30 UTC that it has started. Until then root prepares in its own paths only (inputs, timing v7, the music cue's re-cut, a rehearsal marked as a rehearsal) and edits nothing under the timeline owner's claimed paths.
+2. From 14:30 UTC, if no start is reported, the assembly and cut of this private master pass to root for this master only, recorded in `docs/media-studio/WORKSTREAMS.json`; the timeline owner is told on the pull request so that no second assembly is started. If it reports a start before then, root stops at the rehearsal and hands over what it prepared.
+3. It widens nothing else: a private master is not an accepted film; the whole-film review is done by a reviewer who did not assemble it; no publication, no upload outside the private store, no spending; contract, gate and rights rules stand.
