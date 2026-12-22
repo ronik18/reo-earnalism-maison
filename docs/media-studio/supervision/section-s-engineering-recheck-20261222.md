@@ -283,3 +283,229 @@ does not approve. They have to change with the code.
 - Anything live: the listing on the real account, the watchdog, the 80 GB card's rate, and whether such a card is given.
 - The neighbour crop (sha256 `014e6dd9…6aeb7`) is not in this checkout and not on the literary branch. The build needs it.
 - The two approved plans and their binding do not exist yet, so no real build was tried.
+
+# Second re-check after the AK revision
+
+Written 22 December 2026 by the same independent reviewer, who made none of the code. Synthetic titles, fake clocks, a
+fake `colab`, and real local watchdog processes against a loopback server. No provider and no network were contacted,
+nothing was paid, no ledger was written and nothing was fixed. Mutants were run on a scratch copy only.
+
+**Verdict: FIX FIRST.** The revision closes most of the first re-check, and the watchdog itself is sound offline. Five
+gaps remain (SRE-17 to SRE-21). Two of them break the owner's rule on uncertain runtimes. Two concern what the live
+proof is worth, so they come **before the qualification job**, not only before section S. Nothing here approves media, a
+dispatch or a spend.
+
+## Bytes read
+
+All eleven stated hashes matched before the work: `scripts/colab_section_s_allocate.py` `9bb45a78…f940`,
+`eav/colab_jobs.py` `db1f1327…a2ef`, `eav/cli.py` `8d7cb00e…349f`, `eav/importer.py` `acc68b34…8f64`, the four test
+files, the `28cd08c5…` fixture, `rates.json` `fde0ce85…ceab`, and the unchanged client `ba1938f9…3cb5`.
+The older fixture `…-9f44b1b2.json` is **still needed**: `test_thakurda_section_s_job.py` reads it in four places (the
+model file list, and the proof that the delivered, uncorrected items are refused). Keep it and commit it with the tests.
+
+## New findings
+
+### SRE-17 (P1, OPEN): one empty listing right after an unknown request clears "unresolved"
+
+- **Case A.** The reader's control is on record, as it always is after a qualification. The one request times out:
+  `ALLOCATION_UNKNOWN`, and a close at 0 is refused. `--reconcile` at once reads an empty listing and records a
+  termination. The timed-out request then completes and the runtime appears. Close at 0 units: **accepted**, run spent.
+- **Case B.** The driver is killed during `colab new`: `ALLOCATION_NOT_CLOSED`, then `--reconcile`, then a close at 0:
+  accepted in the same way. The `colab new` process may still be running then.
+- **Why it matters.** That late runtime has no watchdog, and the second line ends on an unknown answer. An empty listing
+  seconds after a timeout shows that nothing is listed yet, not that nothing was allocated. The owner: "Do not treat an
+  unknown allocation outcome, timeout … as a confirmed refusal" and "retain the financial reservation".
+- **Required.** For a runtime that was never identified, accept a termination only on at least two readable empty
+  listings by the controlled reader, apart from each other, the last one later than a stated bound after the request
+  (no shorter than the 900 s request limit), and with the request's own process ended. A close at 0 after an unknown
+  request needs that evidence. The evidence check must also refuse a reading older than the request or the
+  identification; today it compares no times except with the control.
+
+### SRE-18 (P1, OPEN): a runtime that missed its first identification can never be ended by this code
+
+- **Case A.** After READY the connection fails. The arm command gives no receipt and the five identity readings fail.
+  The listing then comes back and shows this job's own endpoint. `--stop`: "UNIDENTIFIED_RUNTIME", no stop command.
+  `--reconcile`: refused. `--allocate-only`: refused. `--second-line` after the end time: no stop. The runtime stays.
+- **Case B.** The driver is killed between READY and arming. The second line waits for the end time, finds no identity
+  on record, and stops nothing. It never tries to identify.
+- **Why it matters.** One network failure causes both misses, so this is not a rare coincidence. The runtime then has no
+  enforced end and can outlive its reservation.
+- **Required.** Allow a later identification **for stopping only**, by the same rule (local entry's endpoint hash among
+  the listed ones), in `--stop` and in the second line. It must never reopen marking, staging or execution.
+
+### SRE-19 (P2, OPEN; before the qualification): the live proof accepts a runtime that ended by itself
+
+The qualification's runtime was made to vanish right after the control reading, long before the end time, with no
+watchdog acting. Result: exit 0, "WATCHDOG PROVEN LIVE", proof and settlement written. The driver reads nothing between
+the control and the end time. The whole gate rests on this proof. **Required:** a readable listing that still holds the
+endpoint shortly before the end time (no more than about 45 s), kept in the proof and checked by the proof check.
+
+### SRE-20 (P2, OPEN): execution does not check the runtime again
+
+- After marking and staging, the local session entry was changed to another runtime. `--execute` began and ran the job
+  through the session name, so on a runtime that was not identified. The stop then refused, correctly.
+- With the runtime already gone from the listing, `--execute` still began and spent the run.
+- **Required:** straight before the begin record, the local entry's hash must equal the identity and one guarded reading
+  must show that endpoint as the only one. Otherwise nothing begins.
+
+### SRE-21 (P2, OPEN; before the qualification): the proof does not cover how the watchdog is started
+
+The proof binds the watchdog's source, but not the arm cell that starts it. The arm cell was changed after the proof so
+that the watchdog no longer gets its own session (that mutant dies with the kernel). Allocation, gate and mark still
+passed. A receipt with `already_armed` also reports the hash of the new text, not of the process that runs. **Required:**
+bind the arm cell's template (with retries and gap) into the proof and the receipt, and store the source hash in the
+lock.
+
+### Smaller findings
+
+- **SRE-22 (P3): three tests are thinner than they look.** See the mutants below. The clock guard has no test at all.
+- **SRE-23 (P3): two loops have no bound.** After "monitoring lost" the driver goes on reading every 30 s (41 failed
+  readings in a row in my run), against "at most five". A second line whose driver died during `colab new` was still
+  polling after 20 simulated hours. All of it is read only.
+- **SRE-24 (P3): the status misleads after a stop.** After a verified stop before execution it says "attempt_started",
+  whose hint is to stage and execute. After a wrong card it says "a Colab runtime may exist; reconcile", although the
+  termination is on record.
+- **SRE-25 (P3): "alive" is true for a dead process that was not yet collected.** I killed a watchdog and armed again:
+  the receipt said alive and already armed, and nothing fired. This needs a resume after a lost arming record. A check
+  of the process state closes it.
+- **SRE-26 (P3): the route is compared with the proof, not with the start record.** An allocation started on one route
+  was finished on the other, with a proof on record for each.
+- **SRE-27 (named limit): the reservation is the worst case only when the watchdog is armed.** After an unknown answer a
+  runtime may exist with no watchdog. No code here can bound it. A person must look at the account, and the owner should
+  know this before the dispatch.
+
+## Earlier findings
+
+| Item | State | Basis |
+|---|---|---|
+| SRE-01 nothing ends the runtime | **FIXED offline, UNTESTED live** | real process survives the kernel's death and fires on time; SRE-18 is the remaining path |
+| SRE-02 generation without confirmation | **FIXED** | none, two, another's and unreadable: no execution |
+| SRE-03 counted, not identified | **FIXED** at the mark; SRE-20 at execution | endpoint hash; stop by endpoint |
+| SRE-04 uncertain runtime closed at 0 | **OPEN in part** | fixed after a failed stop; reopened by SRE-17 after an unknown request |
+| SRE-05 reservation | **FIXED** | see "Reservation" |
+| SRE-06 void | **FIXED** | pending without the same reader's control; four other readers refused |
+| SRE-07 use after a stop | **FIXED** | mark, stage and execute refuse |
+| SRE-08 two executions | **FIXED** | without the lock the test fails |
+| SRE-09 finished picture lost | **FIXED** | partial upload marked INCOMPLETE and held. Its 600 s timeout runs inside the job's own time |
+| SRE-10 approved hashes in code | **FIXED** | both item hashes and the spec hash are constants |
+| SRE-11 names compared as text | **OPEN**, P3, unchanged | |
+| SRE-12 write error reads as refusal | **FIXED** | it now says that a GPU is accruing |
+| SRE-13 close says "it ran" | **FIXED** | |
+| SRE-14 route not recorded | **FIXED**; SRE-26 remains | |
+| SRE-15 whose rulings | **FIXED** | the criteria say that root adopted them |
+| SRE-16 card under 70 GiB | **named limit** | refused before the mark now, but the run is still consumed |
+| SR5E-04, SR5E-07 | **OPEN**, P3 | the client is byte-frozen |
+
+## The 14 failure-path tests, attacked
+
+All 14 pass (53 subtests). Tests 6, 7 and 9 use real processes. The others drive the real driver and library with a fake
+`colab` and a fake listing.
+
+| Mutant asked for | Killed by |
+|---|---|
+| arming removed: the cell starts nothing | 6, 7, 9 |
+| arming removed: the step is skipped | 3, 6, 9, 10, 11, 12 |
+| two runtimes accepted | 4 |
+| unreadable listing read as empty | 3, 13 |
+| 502 counted as a refusal | 1 |
+| stop of a different endpoint | 11 |
+| stop of an unidentified runtime | 5, 11 |
+| stop by name | 3, 4, 6, 9, 12 |
+| reservation shortened; its check removed | 14; 14 |
+| second execution; begin without the lock | 6, 12; 12 |
+
+Also killed: exit code taken as termination (3, 4, 6, 9, 10, 12), no stop after execution (3, 6), end time counted from
+now (3, 6, 10, 11, 12), own session removed (7), signals not ignored (7), no retry bound (9), void without control (13),
+stop not blocking (12), unknown not unresolved (1, 2, 3), unconfirmed stop not unresolved (3, 10).
+
+**Survivors of the 14:**
+
+- Killed by another test in the same file: no second line, no exclusive lock, end time unchecked, clock difference
+  unchecked, proof dropped from the gate, gate ignores arming, termination without a control.
+- **Survived the whole file:** the clock guard removed. Direct check: with the clock set back one hour the shipped
+  watchdog fired at its time, and the mutant had not fired four seconds after it.
+- Also survived, but each is covered by a second check: the gate ignores a missing address (then nothing is alive
+  either), and the guarded reading ignores "readable" (then the count is missing).
+
+**My own cases:**
+
+| Case | Result |
+|---|---|
+| receipt with a later end time, a stale one, a dead process, no process id, or a clock too far off | no generation, verified stop |
+| the right endpoint listed twice | unreadable, no generation, nothing stopped |
+| driver's clock two hours forward | execution refused |
+| driver's clock two hours back | execution goes on; the watchdog's end time does not move, and the termination stays unproven |
+| restart between arming and marking | resumes without a request, end time unchanged |
+| partial upload refused or cut off | the job goes on |
+
+## Independence of the watchdog
+
+- **From the driver: yes.** Once started it needs nothing from the driver's computer.
+- **From the worker: yes against failure, no against intent.** It has its own process and session, survives the kernel
+  and the usual signals, and its end time cannot be moved by arming again. The worker has the same rights on the
+  machine, so code that set out to kill it could. The job's code does not touch it.
+- **The second line is worth nothing when the runtime was not identified** (SRE-18). When it was identified, the second
+  line stops it 60 s after the end time, if the computer is awake and connected. A restart of the computer ends it, and
+  a resumed driver does not start a new one.
+
+**Only a live run can show:** the address variable is set in a session made by `colab new`; the call is accepted; the
+runtime leaves the listing and units stop; the local entry and the listing hold the same endpoint text; `colab stop`
+matches an endpoint; a detached process outlives a finished `colab exec`; an 80 GB card is offered, and at what rate.
+The CPU qualification shows the first three, except that units stop, plus the endpoint text and the detached process.
+It does not show `colab stop`, because it passes only when no stop is used.
+
+## The maker's choices
+
+| Choice | Ruling |
+|---|---|
+| unresolved derived from events | **confirmed**: a killed driver leaves the right answer. SRE-17 is about the evidence that clears it |
+| watchdog armed before the identity check | **confirmed**: the call can end only the machine it runs on |
+| qualification as an ordinary ledger row plus event | **confirmed**: it keeps section S's authority tag closed |
+| settled at the full reservation | **confirmed** |
+| a failed mark write resumes, a gate refusal stops | **confirmed** |
+| `already_armed` accepted at the enforced end time | **confirmed with SRE-21 and SRE-25** |
+| no cancel path for an unused qualification | **confirmed as a small limit**: 0.015167 CU stays reserved |
+| a refused qualification stays unresolved | **confirmed**: that reader has no control yet |
+
+## Reservation
+
+900 + 2,783 + 120 + 300 = 4,103 s; at 9 CU an hour that is 10.2575 CU. Recomputed with the shipped function on the real
+`rates.json`. A figure of 10.257 was refused. The 4.5 key is unchanged. The build applies the title's limit
+through the ledger, and the budget tests pass. **Against HEAD the file also carries the uncommitted size and model pin
+entries** in the `edit` block, which I read in the first re-check; nothing else changed. No code in scope writes an account
+balance.
+
+## The stop before generation
+
+Confirmed in code and by two runs. After a verified stop before any begin record (wrong card, or a stop by hand):
+
+- the register still says `built` (gate refused before the mark) or `attempt_started` (stopped after it), and the
+  reservation is open;
+- another allocation, a second build and the RunPod build are refused, and nothing is voided;
+- a close at 0 is refused; a close at real units is accepted and marks the one run **spent**.
+
+I propose no void for this case. The question is the owner's.
+
+## The qualification job
+
+One `colab new` with no accelerator, the arm cell, and listings. It downloads nothing, generates nothing and touches no
+approved item. Its purposes are the reader's control and the watchdog proof. 780 s at 0.07 CU an hour is 0.015167 CU.
+The real run is refused without a proof on record for the same client, SDK, route and watchdog source. Two points for
+root: **it is a Colab allocation**, so root must name the authority it runs under, since section AK says "Do not start
+additional Colab allocation attempts"; and nothing limits how many differently named qualifications can be made.
+
+## Regression
+
+One file per run in the live tree. Passed, in the maker's order: 93, 129, 122, 26, 73, 43, 148, 69, 52, 18, 28, 65, 23,
+171, 15. **All fifteen equal the maker's counts, with no failure.** `test_cli` ran with six workers.
+I read the changes to the tests that existed before. Each changed assertion now demands what section AK requires or the new
+size, and none is weaker. The six refusals must now first be shown pending, and only then accepted. The driver's test
+file is not in git, so I compared it with my notes of the earlier version and not line by line.
+
+## Order of work
+
+1. SRE-19 and SRE-21, then the qualification under a named authority.
+2. SRE-17, SRE-18 and SRE-20, each with a test that fails on today's code; also a test for the clock guard.
+3. The P3 items when convenient.
+4. A short re-check of the changed bytes. A change to the watchdog or the arm cell after the qualification needs a new
+   proof.

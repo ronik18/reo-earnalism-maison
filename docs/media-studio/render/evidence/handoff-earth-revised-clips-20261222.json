@@ -1,7 +1,7 @@
 {
  "record": "handoff-earth-revised-clips-20261222",
  "at": "2026-12-22T11:52:06Z",
- "status": "DELIVERED_AWAITING_RECEIVER_CONFIRMATION",
+ "status": "RECEIVED",
  "what": "8 revised Earth clips and a plain-text MANIFEST.txt, each a separate object (no zip) so the receiver can pull one at a time; each clip accepted as a clip by independent review, not acceptance of a film",
  "member_count_with_manifest": 9,
  "total_bytes": 1221610288,
@@ -73,7 +73,11 @@
   "read_back": "all eight clips and the manifest read back there by sha256 and byte count, each equal to the member list above",
   "free_space_kib_before": 3811460,
   "free_space_kib_after": 2602684,
-  "receiver_confirmation": "not yet: a delivery counts as received only on the receiver's own sha256 confirmation",
+  "receiver_confirmation": {
+   "at": "2026-12-22T12:43:45Z",
+   "where": "pull request 136, comment 7951327103",
+   "words": "Codex confirms that all eight Earth clips and the manifest match the posted receipt table."
+  },
   "note": "the receiving computer's free space is under the renderer's guard level; capacity there is the receiver's lane"
  }
 }
