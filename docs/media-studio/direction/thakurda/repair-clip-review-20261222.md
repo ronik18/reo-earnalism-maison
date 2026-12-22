@@ -93,3 +93,28 @@ INSUFFICIENT EVIDENCE: the acceleration is measured, the feeling is not.
 - F3-I: the sandals clip is usable. The invitation needs the hands-free re-render and a new independent look before it is laid in.
 - F6: use the canon set only, with shots 3, 8 and 15 changed in the same edit.
 - Every row still needs the repaired cut itself reviewed, with sound and in real time.
+
+## Addendum, 22 December 2026: the hands-free invitation clip
+
+`THK-F3-S3-invitation-nohand`, sha256 `3fda50c3f578a24c6ef5f815c345ecbb4501108681c3d07e00cb10a9c59d1f34`, row F3-I,
+09:21.708-09:28.583. It replaces `95d2afbf…`, whose verdict above stands. Same reviewer and method. **The rectangles used are the
+ones this review suggested**, so the reviewer did not make the clip but is not at arm's length from the framing choice.
+
+**Verdict: CURES** its part of F3-I. No high defect.
+
+- **Every frame:** 189 of 189 decoded and compared with the still at the recorded rectangles (mean difference 1.44, worst
+  24-pixel block 3.7 of 255). Largest luma step 0.10, no repeated frame.
+- **Hands:** none on any frame. The first frame's rectangle contains all the later ones; its lowest source row is 494.9, and both
+  hands begin below it. Looked at full size at the first and slot-last frames: only sleeve, collar and neck at the bottom edge.
+- **Identity:** the same man as in `95d2afbf…`: white hair, large white moustache, clean chin, white wrap. No beard, no other face.
+- **Does it still answer the finding without the gesture?** Yes. The finding is that another man speaks the invitation, and here
+  the right man is alone on screen for all of it. He leans in with an earnest, raised-brow look.
+
+| Where | Sev. | Finding | Smallest fix |
+|---|---|---|---|
+| all frames | medium | His green-yellow eyes are now larger and show even at 640 wide; the next picture of him (shot 4) has dark brown eyes. | Recolour only the irises to dark brown on the still, re-render, new check |
+| all frames | low | The picture alone no longer says "invitation"; the voice and caption must carry it. | Accept, and ask it in the viewer test T-F3 |
+| all frames | low | Softer: enlarged 2.23x to 2.34x, sharpness 28 against 84 for the clip it replaces. Outlines stay clean and it does not show at phone width. | Accept, or enlarge the still cleanly |
+
+INSUFFICIENT EVIDENCE, as before: whether 6.9 s on one close face feels like a stall, sound, and the joins with cut j's own frames.
+F3-I stays open until the cut is reviewed; F3-R (the reply about rain) is untouched.
