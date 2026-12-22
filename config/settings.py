@@ -24,6 +24,10 @@ ENVIRONMENT = os.getenv('MAISON_ENV', 'local')
 if ENVIRONMENT not in {'local', 'test', 'production'}:
     raise ImproperlyConfigured('MAISON_ENV must be local, test or production')
 LOCAL = ENVIRONMENT != 'production'
+# Page design: 'bf' is the present one; 'tt' is built beside it (web/design.py).
+MAISON_DESIGN = os.getenv('MAISON_DESIGN', 'bf')
+if MAISON_DESIGN not in {'bf', 'tt'}:
+    raise ImproperlyConfigured('MAISON_DESIGN must be bf or tt')
 MAISON_LOCAL_FIXTURES = LOCAL
 # Owner-approved India-first service launch; edition rights retain their own policy.
 INDIA_FIRST_LAUNCH_ENABLED = not LOCAL

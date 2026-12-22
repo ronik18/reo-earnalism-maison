@@ -1,0 +1,106 @@
+"""Helper for the tt page tests: render one URL under both designs, then check that nothing was lost and that the
+new page obeys the content security policy. Not a test module itself."""
+import io
+import re
+import tempfile
+from html.parser import HTMLParser
+
+from django.conf import settings
+from django.core.management import call_command
+from django.test import RequestFactory, TestCase, override_settings
+
+from accounts.services import bind_device
+
+ESBUILD_HASH = re.compile(r"-[A-Z0-9]{8}(?=\.js$)")
+
+
+class _Inventory(HTMLParser):
+    """What a page offers: ids, data-* names on body and in main, forms, script files and links in main."""
+
+    def __init__(self, html):
+        super().__init__()
+        self.ids, self.data, self.scripts, self.links, self.forms = set(), set(), set(), set(), []
+        self.inline_styles = []
+        self._in_main, self._form = False, None
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "style" or "style" in attrs:
+            self.inline_styles.append(self.get_starttag_text())
+        if tag == "main":
+            self._in_main = True
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        if tag == "body" or self._in_main:
+            self.data.update(name for name in attrs if name.startswith("data-"))
+        if self._in_main and "href" in attrs:
+            self.links.add(attrs["href"])
+        if tag == "script" and attrs.get("src"):
+            self.scripts.add(ESBUILD_HASH.sub("", attrs["src"].split("?")[0].rsplit("/", 1)[-1]))
+        if tag == "form":
+            self._form = ((attrs.get("method") or "get").lower(), attrs.get("action") or "", set())
+            self.forms.append(self._form)
+        elif self._form and tag in ("input", "select", "textarea", "button") and attrs.get("name"):
+            self._form[2].add(attrs["name"])
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self._in_main = False
+        elif tag == "form":
+            self._form = None
+
+    def items(self):
+        forms = {(method, action, tuple(sorted(names))) for method, action, names in self.forms}
+        return {"ids": self.ids, "data attributes": self.data, "forms": forms,
+                "scripts": self.scripts, "links in main": self.links}
+
+
+def sign_in(client, user):
+    """A signed-in session bound to a device. force_login alone is not enough: DeviceSessionMiddleware signs an
+    unbound session out on its first request, so the page would be checked as a guest's."""
+    client.force_login(user)
+    request = RequestFactory().get("/")
+    request.session = client.session
+    bind_device(request, user)
+    request.session.save()
+    client.cookies[getattr(settings, "DEVICE_COOKIE_NAME", "__Host-earnalism_device")] = request._maison_device_cookie
+
+
+class TTPageCase(TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        override = override_settings(MEDIA_ROOT=directory.name, MAISON_LOCAL_FIXTURES=True, LOCAL=True)
+        override.enable()
+        self.addCleanup(override.disable)
+        call_command("seed_local_pilot", stdout=io.StringIO())
+
+    def both(self, url, user=None) -> tuple[str, str]:
+        """The bf HTML and the tt HTML of one URL, for a guest or the given user."""
+        responses = []
+        for design in ("bf", "tt"):
+            client = self.client_class()
+            if user:
+                sign_in(client, user)
+            with override_settings(MAISON_DESIGN=design):
+                responses.append(client.get(url))
+        bf, tt = responses
+        self.assertEqual(bf.status_code, tt.status_code, url)
+        # Two empty redirects would pass every parity check while comparing nothing.
+        self.assertNotIn(bf.status_code, range(300, 400), url)
+        return bf.content.decode(), tt.content.decode()
+
+    def assert_parity(self, url, user=None, dropped=()):
+        """Everything the bf page offers is on the tt page, except items named in `dropped`: an id, a data-* name,
+        a (method, action, field names) form, a script file name without its hash, or an href."""
+        bf, tt = (_Inventory(html).items() for html in self.both(url, user))
+        lost = {kind: sorted(found - tt[kind] - set(dropped), key=repr) for kind, found in bf.items()}
+        report = "; ".join(f"{kind}: {', '.join(map(repr, items))}" for kind, items in lost.items() if items)
+        if report:
+            self.fail(f"The tt page at {url} lost {report}")
+
+    def assert_policy_clean(self, html):
+        """style-src 'self': no style attribute and no style element."""
+        self.assertEqual(_Inventory(html).inline_styles, [])

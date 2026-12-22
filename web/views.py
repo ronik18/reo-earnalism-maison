@@ -16,6 +16,7 @@ from django.views.decorators.http import require_GET, require_POST, require_http
 
 from billing.founding import founding_plans_open, founding_prices
 from core.api import DomainError
+from .design import active_design, apply_preview, resolve_template, shell_template
 from .i18n import catalogue, text
 
 
@@ -74,6 +75,7 @@ def context(request, locale, **extra):
     locale = "en"
     funnel_events = extra.pop("funnel_events", None)
     funnel_on = funnel_enabled(request)
+    design = active_design(request)
     prefs = None
     if request.user.is_authenticated:
         try:
@@ -81,6 +83,7 @@ def context(request, locale, **extra):
         except ObjectDoesNotExist:
             pass
     return {
+        "design": design, "shell_template": shell_template(design),
         "auth_bootstrap":{"mode":extra.get("auth_mode","sign-in"),"return_path":safe_return(request.POST.get("return_to",request.GET.get("return_to")),locale),"email":extra.get("values",{}).get("email","")},
         "india_first_launch": bool(getattr(django_settings, "INDIA_FIRST_LAUNCH_ENABLED", False)),
         "adult_only_signup": __import__("accounts.enrollment", fromlist=["account_mode"]).account_mode(getattr(request, "territory", None)) == "adult_only",
@@ -111,7 +114,8 @@ def page(request, locale, template, status=200, **extra):
     values = context(request, locale, **extra)
     from .seo import page_meta
     values["meta"] = page_meta(request, values, template)
-    response = render(request, template, values, status=status)
+    response = render(request, resolve_template(template, values["design"]), values, status=status)
+    apply_preview(request, response)
     # Local first implementation. Shared caching is qualified separately by Lane D.
     response["Cache-Control"] = "private, no-store, max-age=0"
     response["Referrer-Policy"] = "strict-origin-when-cross-origin"
