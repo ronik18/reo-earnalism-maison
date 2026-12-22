@@ -1,0 +1,178 @@
+{
+ "revision": "shot-60-v6r2",
+ "shot": 60,
+ "clip": "shot-60-finished.mp4",
+ "clip_sha256": "bf58bdc42eb61a170cf9d2687e9a476f0bbbbf6f3ae6c9ac62695bf6e5865830",
+ "frames": 206,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "spec": "docs/media-studio/render/vector/shots-v6/shot-60-r2.json",
+ "spec_sha256": "0063968a4dd71fb549a1603866cd876b11b39324844351e0a202c6d8d2988a61",
+ "timing": "production/audiovisual/earth-stops/timing/timing-v6.json",
+ "timing_sha256": "5319d4d1967738514a8c0c6f633de3493b3ff3bb6d25981728beaa1f21aa0152",
+ "encode": {
+  "codec": "libx264",
+  "crf": 16,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "state": "maker's revision for timing v6; not accepted; the accepted build stands by hash",
+ "cues": [
+  {
+   "action": "axis_and_note",
+   "anchor": "t",
+   "t": 0.0
+  },
+  {
+   "action": "mark",
+   "anchor": "2015",
+   "t": 0.3493
+  },
+  {
+   "action": "bar_grow",
+   "anchor": "average",
+   "t": 1.7893
+  },
+  {
+   "action": "bar_label",
+   "anchor": "1.3",
+   "t": 3.1493
+  },
+  {
+   "action": "note_pulse",
+   "anchor": "86,400",
+   "t": 5.8693
+  }
+ ],
+ "retime_log": [],
+ "cue_table": [
+  {
+   "element": "case_tag",
+   "first_shown_frame": 0,
+   "whole_from_frame": 0,
+   "whole_frames_to_the_cut": 206
+  },
+  {
+   "element": "axis",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 194
+  },
+  {
+   "element": "tick",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 194
+  },
+  {
+   "element": "tick_0",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 194
+  },
+  {
+   "element": "tick_1",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 194
+  },
+  {
+   "element": "tick_2",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 194
+  },
+  {
+   "element": "tick_3",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 194
+  },
+  {
+   "element": "axis_title",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 194
+  },
+  {
+   "element": "seam",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 194
+  },
+  {
+   "element": "zoom_note",
+   "first_shown_frame": 2,
+   "whole_from_frame": 12,
+   "whole_frames_to_the_cut": 194
+  },
+  {
+   "element": "day-ring",
+   "first_shown_frame": 3,
+   "whole_from_frame": 150,
+   "whole_frames_to_the_cut": 56
+  },
+  {
+   "element": "feed",
+   "first_shown_frame": 3,
+   "whole_from_frame": null,
+   "whole_frames_to_the_cut": null
+  },
+  {
+   "element": "year",
+   "first_shown_frame": 6,
+   "whole_from_frame": 14,
+   "whole_frames_to_the_cut": 192
+  },
+  {
+   "element": "bar",
+   "first_shown_frame": 44,
+   "whole_from_frame": 44,
+   "whole_frames_to_the_cut": 162
+  },
+  {
+   "element": "bar_label",
+   "first_shown_frame": 74,
+   "whole_from_frame": 81,
+   "whole_frames_to_the_cut": 125
+  },
+  {
+   "element": "source",
+   "first_shown_frame": 74,
+   "whole_from_frame": 81,
+   "whole_frames_to_the_cut": 125
+  }
+ ],
+ "rendered_strings": [
+  "In 2015",
+  "0",
+  "1",
+  "2",
+  "3",
+  "excess over 86,400 s, milliseconds",
+  "zoomed: only",
+  "the excess is plotted,",
+  "the whole day",
+  "is ",
+  "86,400 s",
+  "2015",
+  "about 1.3 ms",
+  "source: measured record of Earth's rotation, Delta T series;",
+  "full reference in the description"
+ ],
+ "code": {
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/retime.py": "50c7be99ecf65b4ab5ac6b6061d45bdbda07fb4be978225b2261619531ecd1dc",
+  "docs/media-studio/render/vector/rev6.py": "69c024611950455169a874d3bba061574d9959f2d594f145557c7cd9fb18cd13",
+  "docs/media-studio/render/vector/rollout.py": "346642fb0c13dcbc70070db638827fae4fe1fa47019b722785d64e0e410d2db6",
+  "docs/media-studio/render/vector/rollout2.py": "00aaa391b8cc1e71ddf97b113fa599df5b720d39f4aa40ae18402d98507cd5ef",
+  "docs/media-studio/render/vector/spec.py": "2de8bfadf498eb09e1856f772348101f691c7049871a0d45ef8680a3cd4f517e",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290"
+ }
+}

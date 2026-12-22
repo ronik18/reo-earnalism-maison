@@ -1,0 +1,48 @@
+{
+ "schema": "sg.sheet-expectations/1",
+ "about": "What eval_sheets.py compares its measurements with. Every figure is read from the brief text of sheets-in-v3.json (sha256 493e9f95b8b35444b8071725a70e8d80d75c20e6b85dc59b73fff2a3eb81bfbd): how many faces and hands the brief puts in the picture, whether it asks a plain pale background, which picture edge the brief lets the subject cross, and whether the outline of an open spread hand can be counted for gaps. Nothing here is a threshold of acceptance.",
+ "briefs_sha256": "493e9f95b8b35444b8071725a70e8d80d75c20e6b85dc59b73fff2a3eb81bfbd",
+ "size": "1328x1328",
+ "subjects": {
+  "anchor-giant-primeopen": {
+   "kind": "anchor", "candidates": 3, "faces": 1, "hands": 2, "plain_background": true, "may_touch": [],
+   "from_brief": "standing alone on a plain pale ground, full figure from head to boots; both hands open with the palms turned towards the viewer; one thumb and four fingers on each hand"
+  },
+  "anchor-gianthand-palm": {
+   "kind": "anchor", "candidates": 3, "faces": 0, "hands": 1, "plain_background": true, "may_touch": ["left"], "digit_gaps": 4,
+   "from_brief": "one enormous man's right hand and wrist, entering from the left of the picture; spread with a clear gap between each finger; every fingertip and the whole hand inside the picture; on a plain pale background; negative: face, whole figure, two hands"
+  },
+  "anchor-gianthand-back": {
+   "kind": "anchor", "candidates": 3, "faces": 0, "hands": 1, "plain_background": true, "may_touch": ["left"], "digit_gaps": 4,
+   "from_brief": "one enormous man's right hand and wrist, entering from the left of the picture; back of the hand facing the viewer; spread with a clear gap between each finger; every fingertip and the whole hand inside the picture; on a plain pale background"
+  },
+  "anchor-gianthand-shotview": {
+   "kind": "anchor", "candidates": 3, "faces": 0, "hands": 1, "plain_background": true, "may_touch": ["left"], "digit_gaps": 4,
+   "from_brief": "the arm enters from the left edge of the picture; palm upward, open and empty; relaxed, slightly curved, with a clear gap between each finger; every fingertip and the whole hand inside the picture; on a plain pale ground with a plain pale background",
+   "note": "three-quarter view from a low viewpoint: the outline count of gaps is weaker here than on the flat palm and back views"
+  },
+  "anchor-boy-plain": {
+   "kind": "anchor", "candidates": 3, "faces": 1, "hands": 2, "plain_background": true, "may_touch": [],
+   "from_brief": "standing and facing the viewer with both arms a little away from his body and both small hands open and showing; standing alone on a plain pale ground with a plain pale background, full figure"
+  },
+  "anchor-scale-palmseat": {
+   "kind": "anchor", "candidates": 3, "faces": 1, "hands": 3, "plain_background": true, "may_touch": ["left"],
+   "from_brief": "one enormous man's right hand and wrist, entering from the left; the boy sitting in the middle of the palm, both small hands resting on his knees, his face and chest fully in view; the whole hand and the whole boy are inside the picture; plain pale background; negative: second giant hand",
+   "note": "hands 3 = the Giant's one hand and the boy's two; the boy on the palm breaks the hand's outline, so digit gaps are not counted here"
+  },
+  "plate-corner-winter-day": {
+   "kind": "plate", "candidates": 3, "faces": 0, "hands": 0, "plain_background": false,
+   "from_brief": "the farthest corner of a walled garden in deep winter; negative: person, people, man, woman, child, human figure, face, face in a tree, silhouette, animal"
+  }
+ },
+ "shared_colour_groups": [
+  {
+   "what": "the Giant's ruddy skin and brown woollen sleeve with its ribbed cuff",
+   "subjects": ["anchor-giant-primeopen", "anchor-gianthand-palm", "anchor-gianthand-back", "anchor-gianthand-shotview", "anchor-scale-palmseat"]
+  },
+  {
+   "what": "the boy's fair hair, skin and white smock",
+   "subjects": ["anchor-boy-plain", "anchor-scale-palmseat"]
+  }
+ ]
+}

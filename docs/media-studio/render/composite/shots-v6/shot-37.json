@@ -1,0 +1,198 @@
+{
+ "shot": 37,
+ "revision": "shot-37-v6r1",
+ "kind": "moving",
+ "template": "T1 Plate + T5 Cross-section",
+ "case_tag": "Today",
+ "plan_row": "37, revision for timing v6 and script v7.6 (owner's wording of 22 December 2026, OWNER_AMENDMENTS_20261222.md section X): today's turning Earth (MV-3 files 70 to 260, one constant spin, the accepted build's window); the plain text line carrying the spoken sentence, not set as a quotation and with no speaker; a cross-section inset captioned 'schematic, not to scale' that shows, in the spoken order, the liquid outer core [Liquid], motion in it [flowing], the electric currents drawn in it and labelled [electric], then the label 'magnetic field' [magnetic]; no field lines (contract v5 draft, es09). No plan amendment carries this row yet: MAKER'S PROPOSAL.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "Liquid",
+   "action": "liquid"
+  },
+  {
+   "t": 0.8,
+   "anchor": "flowing",
+   "action": "flow"
+  },
+  {
+   "t": 3.2,
+   "anchor": "electric",
+   "action": "currents"
+  },
+  {
+   "t": 6.8,
+   "anchor": "magnetic",
+   "action": "field"
+  }
+ ],
+ "duration": 7.6,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "time_lapse_label": false,
+ "source": {
+  "clip": "MV-3",
+  "file_first": 70,
+  "size": [
+   2560,
+   1440
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-3.json",
+  "window": {
+   "zoom": 1.04,
+   "origin": [
+    49,
+    20
+   ]
+  },
+  "admission": "provisional: second-host conditional production admission (temporal condition checked on 11 of 24 reference frames, all within limits)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   730
+  ],
+  "lead_k": 1.12,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "sent",
+   "type": "text",
+   "sentence": true,
+   "role": "credit",
+   "lines": [
+    "Liquid iron flowing in",
+    "Earth's outer core",
+    "drives electric",
+    "currents, and those",
+    "currents make",
+    "most of our",
+    "magnetic field"
+   ],
+   "xy": [
+    1820,
+    86
+   ],
+   "align": "right",
+   "colour": "#F3EFE6",
+   "lead_k": 1.12
+  },
+  {
+   "id": "core",
+   "type": "inset",
+   "dynamo": {
+    "liquid": "liquid",
+    "flow": "flow",
+    "currents": "currents"
+   },
+   "box": [
+    1528,
+    418,
+    1820,
+    786
+   ],
+   "c": [
+    1674,
+    655
+   ],
+   "r": 112
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "in_card": "core",
+   "role": "credit",
+   "lines": [
+    "schematic,",
+    "not to scale"
+   ],
+   "xy": [
+    1674,
+    468
+   ],
+   "align": "centre",
+   "colour": "#F3EFE6",
+   "attached": "panel",
+   "lead_k": 1.15
+  },
+  {
+   "id": "currents",
+   "type": "text",
+   "cue": "currents",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "electric currents"
+   ],
+   "xy": [
+    1820,
+    836
+   ],
+   "align": "right",
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "curleader",
+   "type": "leader",
+   "cue": "currents",
+   "from": [
+    1674,
+    798
+   ],
+   "to": [
+    1674,
+    671
+   ]
+  },
+  {
+   "id": "chain",
+   "type": "chain",
+   "cue": "field",
+   "from": [
+    1674,
+    850
+   ],
+   "to": [
+    1674,
+    870
+   ]
+  },
+  {
+   "id": "magfield",
+   "type": "text",
+   "cue": "field",
+   "text_cue": true,
+   "role": "credit",
+   "lines": [
+    "magnetic field"
+   ],
+   "xy": [
+    1820,
+    908
+   ],
+   "align": "right",
+   "colour": "#F3EFE6"
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted. Revision shot-37-v6r1 of the accepted build 9b0e500c (which stands, by hash). Built by rev6.py from this file; shots/shot-37.json is not touched.",
+  "What changed and why (timing v6: 191 frames; script v7.6 sentence S44): the printed sentence is the new sentence; the spin arrow is gone (it was the old sentence's [spin] beat and the new sentence does not speak of spin; the next sentence, on shot 38, does); the 'magnetic field' label with its leader to the empty limb is gone from the left; the inset is the same cut-away picture as shot 38 (rollout2.interior38, read only) and now carries the three beats of the sentence in its order: the outer core turns liquid as 'Liquid iron' is spoken, marks move along the axis in it from 'flowing', a ring of current is drawn across it and labelled from 'electric', and the label 'magnetic field' arrives last, under an arrow from 'electric currents'. No field lines are drawn (contract v5 draft es09 keeps must_not_show item 0).",
+  "Reading tail: the word 'magnetic' starts at frame 163.7 of 191, which leaves 27 frames; the lane's own rule (rules.py R1: entrance 0.25 s plus 1.5 s fully visible) therefore forces the [field] cue to 6.2083 s (frame 149, on the words 'most of our'), 0.61 s before its word and after 'those currents make'. The move is recorded in retime_log and forced_moves at load.",
+  "The label reads 'magnetic field' (the contract draft's string); 'most of our' is carried by the printed sentence, which stands whole for the whole shot.",
+  "The ring of current is drawn without a direction (no arrowhead): no source read for this film gives one.",
+  "Layout: the right column stands on one edge (x 1820, was 1808) and the sentence is set at the credit unit's own leading (1.12, was 1.2) so that its seven lines keep 24 px from the planet's visible edge; the caption 'schematic, not to scale' stands inside the inset's panel above the picture, because the two labels of the sentence now need the room under it."
+ ],
+ "required_sentence": "Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field"
+}

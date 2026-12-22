@@ -769,3 +769,29 @@ the timed shot 3 to 4 to 5 continuity after generation; the shot 7 hand correcti
 (4) Root does not wait for Codex: independent production work runs in parallel, each blocked item kept apart. It widens
 no authority: no purchase, no retry beyond what is authorised, no publication; spending caps, private media, rights,
 independent review and the release gate stand.
+
+## AI. Earth narration at 08:03: the longer day-length line (owner, 22 December 2026)
+
+An independent review of the v6 corrections (`docs/media-studio/direction/earth/v6-independent-review-20261222.md`,
+finding E6R-01) found that the fact check of 22 December had recommended the longer day-length line and named the short
+one the fallback, while root had put the short line to the owner labelled "(Recommended)" (section X). The label was
+root's and did not follow the fact check; the reason for it is not on record. Root put the question again:
+
+"Earth narration at 08:03: an independent review found I labelled the short line as recommended when the fact check
+had preferred the longer one. 2015 was a peak year; in 2020 to 2025 the average day was slightly shorter than 86,400 s.
+Which line should the film speak?"
+
+with the options "Longer line (Recommended)" ("In 2015 the average day was about 1.3 milliseconds longer than 86,400
+seconds, but in several years since then it has averaged slightly shorter than that.") and "Keep the short line". The
+owner answered, exactly:
+
+```
+Longer line (Recommended)
+```
+
+Root's reading (not the owner's words). The sentence at about 08:03 becomes: "In 2015 the average day was about 1.3
+milliseconds longer than 86,400 seconds, but in several years since then it has averaged slightly shorter than that."
+This supersedes section X's choice for 08:03 only; the 04:51 line of section X stands. It is an editorial choice:
+factual verification of the added clause is recorded separately with first-hand source rows, the affected sentence
+alone is re-recorded with included plan credits and verified, and the script, timing, captions, shot 60 and the
+contract draft follow. No threshold, spending, rights or release authority changes.

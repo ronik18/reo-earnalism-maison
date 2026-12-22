@@ -1,0 +1,345 @@
+{
+ "shot": 3,
+ "kind": "pkgd-still",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Today",
+ "plan_row": "03: caption 'Earth held still for the question'; text 'Stop Earth turning against the distant stars'; rotation arrow round the axis; star dots; Sun icon struck through; 'gravity: left alone' [gravity], 'the Moon: left alone' [moon], 'our orbit: left alone' [orbit]; slow 2D push in toward the lower-left limb.",
+ "cues": [
+  {
+   "t": 1.2,
+   "anchor": "turning",
+   "action": "turning"
+  },
+  {
+   "t": 2.4,
+   "anchor": "distant",
+   "action": "distant"
+  },
+  {
+   "t": 3.2,
+   "anchor": "not",
+   "action": "not"
+  },
+  {
+   "t": 4.4,
+   "anchor": "and",
+   "action": "held"
+  },
+  {
+   "t": 5.2,
+   "anchor": "gravity",
+   "action": "gravity"
+  },
+  {
+   "t": 6.0,
+   "anchor": "Moon",
+   "action": "moon"
+  },
+  {
+   "t": 7.2,
+   "anchor": "orbit",
+   "action": "orbit"
+  }
+ ],
+ "duration": 9.2083,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "source": {
+  "clip": "MV-1",
+  "file_first": 358,
+  "size": [
+   1920,
+   1080
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-1.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "admission": "PL-2 = MV-1 file 358, the last frame of shot 02 (sha256 computed; the plate is held still, the cloud layer frozen)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph",
+  "stars invented"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1808,
+   224
+  ],
+  "align": "right",
+  "lead_k": 1.12,
+  "gap_after": [
+   3
+  ],
+  "gap_px": 22,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph",
+   "stars invented"
+  ]
+ },
+ "move": {
+  "from": {
+   "zoom": 1.0,
+   "shift": [
+    0,
+    0
+   ]
+  },
+  "to": {
+   "zoom": 1.0,
+   "shift": [
+    0,
+    0
+   ]
+  }
+ },
+ "notes": [
+  "Maker's state, not accepted. Revision oe1 of shot 03 for review docs/media-studio/direction/earth/first-viewer-review-20261222.md finding E4.",
+  "The sky: stars are invented (random dots from a seed; no chart, no constellation) and the unit says so. Seen from the Earth's own frame the sky turns westward at the render's 6 deg/s; from the word 'stop' it brakes on a cosine and is at rest at 5.42 s, before 'and leave'. That is the sentence acted out: Earth stops turning against the distant stars.",
+  "No star is shown under the credit unit, nor under the dial, the Sun icon and their labels while those are on screen (the sky is cleared there with a soft edge); the 'left alone' block stands on a panel.",
+  "The credit unit stands where shot 02 (revision oe1) leaves it, so the cut from shot 02 moves no credit; the dial and its label stand under it.",
+  "The dial, its dots, the Sun icon and its stroke are pkgd.py's own, unchanged. The dial and its label leave as the sky comes to rest; the Sun icon and 'not the Sun' stay until 'Moon', so that the label stands 1.5 s or more."
+ ],
+ "elements": [
+  {
+   "id": "dial",
+   "type": "dial",
+   "cue": "turning",
+   "dots_cue": "distant",
+   "out": "held",
+   "c": [
+    1736,
+    600
+   ],
+   "r": 62,
+   "dots": [
+    [
+     20,
+     1.0,
+     4
+    ],
+    [
+     62,
+     1.0,
+     3
+    ],
+    [
+     104,
+     1.0,
+     4
+    ],
+    [
+     147,
+     1.0,
+     3
+    ],
+    [
+     190,
+     1.0,
+     4
+    ],
+    [
+     233,
+     1.0,
+     3
+    ],
+    [
+     276,
+     1.0,
+     4
+    ],
+    [
+     319,
+     1.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "dial_label",
+   "type": "text",
+   "cue": "turning",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "turning against",
+    "the stars"
+   ],
+   "xy": [
+    1808,
+    728
+   ],
+   "colour": "#F3EFE6",
+   "out": "held",
+   "align": "right"
+  },
+  {
+   "id": "sun",
+   "type": "sunicon",
+   "cue": "not",
+   "out": "moon",
+   "c": [
+    1740,
+    118
+   ],
+   "r": 26
+  },
+  {
+   "id": "sun_label",
+   "type": "text",
+   "cue": "not",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "not the Sun"
+   ],
+   "xy": [
+    1405,
+    130
+   ],
+   "colour": "#F3EFE6",
+   "out": "moon"
+  },
+  {
+   "id": "caption",
+   "type": "text",
+   "cue": "held",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Earth held still",
+    "for the question"
+   ],
+   "xy": [
+    110,
+    255
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.2,
+   "panel_group": "held",
+   "pad": 12,
+   "attached": "panel"
+  },
+  {
+   "id": "gravity",
+   "type": "text",
+   "cue": "gravity",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "gravity: left alone"
+   ],
+   "xy": [
+    110,
+    397
+   ],
+   "colour": "#F3EFE6",
+   "panel_group": "held",
+   "pad": 12
+  },
+  {
+   "id": "moon",
+   "type": "text",
+   "cue": "moon",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "the Moon: left alone"
+   ],
+   "xy": [
+    110,
+    455
+   ],
+   "colour": "#F3EFE6",
+   "panel_group": "held",
+   "pad": 12
+  },
+  {
+   "id": "orbit",
+   "type": "text",
+   "cue": "orbit",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "our orbit: left alone"
+   ],
+   "xy": [
+    110,
+    513
+   ],
+   "colour": "#F3EFE6",
+   "panel_group": "held",
+   "pad": 12
+  }
+ ],
+ "revision": "oe1",
+ "revises": "shots/shot-03.json (accepted build 86c06c1c5e7efaf98dd85a6bf48fc6586a891506f649e963829fb7bd833a13fb)",
+ "findings": [
+  "E4 (shot 03 part): the sky moves behind the still Earth; the tag reads 'The question' in the review variant",
+  "dwell: 'not the Sun' stands at full strength for 1.5 s or more"
+ ],
+ "sky": {
+  "kind": "invented star dots on a sphere at infinity, seen through the render's own camera, turning about the Earth's axis",
+  "seed": 20261222,
+  "count": 6400,
+  "faint_bias": 0.6,
+  "radius_px": [
+   1.1,
+   2.8
+  ],
+  "strength": [
+   0.35,
+   1.0
+  ],
+  "bright_share": 0.07,
+  "bright_radius_px": [
+   3.2,
+   4.6
+  ],
+  "rate_deg_per_s": 6.0,
+  "brake_from": "w:stop",
+  "rest_t": 5.4167,
+  "fade_in_frames": 10
+ },
+ "tags": {
+  "review": [
+   {
+    "text": "The question",
+    "in": 0.0,
+    "fade_s": 0.3
+   }
+  ],
+  "contract": [
+   {
+    "text": "Today"
+   }
+  ]
+ },
+ "contract_departures": [
+  {
+   "variant": "review",
+   "contract": "contract-v4.json es02 must_show: \"The case tag on both shots reads 'Today'\"",
+   "build": "the tag reads 'The question' (review E4)"
+  },
+  {
+   "variant": "both",
+   "contract": "direction-manifest-v4.md row 03: 'slow 2D push in toward the lower-left limb'",
+   "build": "no push in: the plate is used 1:1 without a move; the movement is the sky's"
+  },
+  {
+   "variant": "both",
+   "contract": "contract-v4.json es02 must_show: the caption 'Earth held still for the question' (the accepted build shows it from the first frame)",
+   "build": "the caption arrives when the sky has come to rest (cue 'and'), as the heading of the 'left alone' block: while the sky still turns the words 'held still' would be false"
+  }
+ ],
+ "declared_rule_departures": []
+}

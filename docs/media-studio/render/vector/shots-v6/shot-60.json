@@ -1,0 +1,132 @@
+{
+  "shot": 60,
+  "template": "T4",
+  "duration": 8.5833,
+  "case_tag": "Today",
+  "plan_row": "shot 60 (T4 Chart), revision shot-60-v6r1 for timing v6 and script v7.6 (owner's short line of 22 December 2026, OWNER_AMENDMENTS_20261222.md section X): 'In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds.'; values F-42 and arithmetic A2.21; picture per contract v5 draft es14. MAKER'S PROPOSAL: no plan amendment lists 'about 1.3 ms' or the source line yet.",
+  "plan_text": [
+    "Today",
+    "excess over 86,400 s, milliseconds",
+    "0",
+    "1",
+    "2",
+    "3",
+    "about 1.3 ms",
+    "zoomed: only the excess is plotted, the whole day is 86,400 s",
+    "2015",
+    "source: measured record of Earth's rotation, Delta T series; full reference in the description"
+  ],
+  "strings": {
+    "case_tag": "Today",
+    "axis_title": "excess over 86,400 s, milliseconds",
+    "tick_0": "0",
+    "tick_1": "1",
+    "tick_2": "2",
+    "tick_3": "3",
+    "bar_label": "about 1.3 ms",
+    "zoom_note": "zoomed: only the excess is plotted, the whole day is 86,400 s",
+    "year": "2015",
+    "source": "source: measured record of Earth's rotation, Delta T series; full reference in the description"
+  },
+  "chart": {
+    "axis_min": 0,
+    "axis_max": 3,
+    "orientation": "vertical",
+    "colour": "amber",
+    "unit_key": "axis_title",
+    "zoomed_label": "zoom_note",
+    "data_row": "F-42, A2.21",
+    "bars": [
+      {
+        "id": "excess",
+        "value": 1.3,
+        "label": "bar_label"
+      }
+    ]
+  },
+  "cues": [
+    {
+      "t": 0.0,
+      "anchor": "t",
+      "action": "axis_and_note",
+      "text": [
+        "axis_title",
+        "tick_0",
+        "tick_1",
+        "tick_2",
+        "tick_3",
+        "zoom_note"
+      ],
+      "t_plan": 0.0
+    },
+    {
+      "t": 0.3493,
+      "anchor": "2015",
+      "action": "mark",
+      "text": "year",
+      "t_plan": 0.4
+    },
+    {
+      "t": 1.7893,
+      "anchor": "average",
+      "action": "bar_grow",
+      "dur": 1.2,
+      "t_plan": 1.6,
+      "dur_plan": 1.2
+    },
+    {
+      "t": 3.1493,
+      "anchor": "1.3",
+      "action": "bar_label",
+      "text": [
+        "bar_label",
+        "source"
+      ],
+      "t_plan": 3.2
+    },
+    {
+      "t": 5.8693,
+      "anchor": "86,400",
+      "action": "note_pulse",
+      "args": {
+        "substring": "86,400 s"
+      },
+      "t_plan": 4.8
+    }
+  ],
+  "notes": "Revision shot-60-v6r1 (22 December 2026, maker's state, not accepted; the accepted build 72356bda stands by hash). Built by rev6.py from this file against timing-v6.json. The bar is drawn to 1.3 on the axis 0 to 3 ms and labelled 'about 1.3 ms', the rounded figure the narration speaks (A2.21 gives 1.2562 ms); the axis starts at zero, and the note says only the excess is plotted. The mark '2015' stands under the bar's place and comes in on its word; the bar grows from the word 'average' and is whole before the figure is spoken, the label comes in on '1.3'; '86,400 s' in the note turns amber and the day ring brightens on '86,400'. The source line is the contract draft's working string, names no agency, is set at the credit size, fixed to the screen, whole on the frame the bar's label is whole and stays to the last frame. Gone: the timeline, the year 1820 and 'since around 1820', 'not exactly 86,400 s', 'about 2 ms'.",
+  "finish": {
+    "ground": "G-space",
+    "picture": "rollout",
+    "camera": [
+      {
+        "t": 0,
+        "scale": 1.0,
+        "look": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "cue": 2,
+        "scale": 1.0,
+        "look": [
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "t": "end",
+        "scale": 1.02,
+        "look": [
+          0.1,
+          -0.05
+        ]
+      }
+    ]
+  },
+  "duration_plan": 8.5833,
+  "frames": 206,
+  "timing_sha256": "5319d4d1967738514a8c0c6f633de3493b3ff3bb6d25981728beaa1f21aa0152",
+  "timing": "measured: duration and cue times from timing-v6.json (frames 206 at 24 fps, spoken cues on the start of their anchor word, unspoken cues at their plan offset); t_plan, dur_plan and duration_plan keep the 150-wpm paper values; re-run retime.py after a re-recorded take"
+}
