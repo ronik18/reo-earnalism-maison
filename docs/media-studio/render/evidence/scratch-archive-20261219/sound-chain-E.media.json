@@ -1,0 +1,37 @@
+{
+ "schema": "eav.media-manifest/1",
+ "set": "sound/chain-E",
+ "note": "index of the scratch set archived on 2026-12-19; keys are content-addressed in the private media store; names are relative to the set root",
+ "files": {
+  "placeholder-bed-at-master-level.wav": {
+   "bytes": 203808114,
+   "key": "media/sha256/86/86a52fe95913e32f3e2e3000de799d5595bb86b0d20821d901f692ed3a82fb56.wav",
+   "sha256": "86a52fe95913e32f3e2e3000de799d5595bb86b0d20821d901f692ed3a82fb56"
+  },
+  "placeholder-bed-for-ducker.wav": {
+   "bytes": 152856044,
+   "key": "media/sha256/71/710ed98c6d3228573b86cd602844a0f986d343e19137d927f48d77607d1bf5bd.wav",
+   "sha256": "710ed98c6d3228573b86cd602844a0f986d343e19137d927f48d77607d1bf5bd"
+  },
+  "placeholder-master.score-ducked.wav": {
+   "bytes": 203808114,
+   "key": "media/sha256/21/216626027305c3acd1e7f10bc6fdbf50348efdf84c17194e20798b0e9b81a404.wav",
+   "sha256": "216626027305c3acd1e7f10bc6fdbf50348efdf84c17194e20798b0e9b81a404"
+  },
+  "placeholder-master.wav": {
+   "bytes": 101904078,
+   "key": "media/sha256/32/32dfceece01467090150875350863af6ac2a07619d993c8ff222f17e1f1484a4.wav",
+   "sha256": "32dfceece01467090150875350863af6ac2a07619d993c8ff222f17e1f1484a4"
+  },
+  "placeholder-narration-at-master-level.wav": {
+   "bytes": 203808114,
+   "key": "media/sha256/99/99d366100f28810163fb50996c365e798e43f0a4c981173c66cbf6f686ab0af0.wav",
+   "sha256": "99d366100f28810163fb50996c365e798e43f0a4c981173c66cbf6f686ab0af0"
+  },
+  "placeholder-narration-leveled.wav": {
+   "bytes": 101904114,
+   "key": "media/sha256/4c/4c4f43dab3a64e2fcd72ecb3d02c6f0b6dd0bab4327e2acf7ee091911aa224e7.wav",
+   "sha256": "4c4f43dab3a64e2fcd72ecb3d02c6f0b6dd0bab4327e2acf7ee091911aa224e7"
+  }
+ }
+}

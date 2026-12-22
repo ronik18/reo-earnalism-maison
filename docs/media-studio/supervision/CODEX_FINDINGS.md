@@ -2197,3 +2197,82 @@ of the section S, ledger, title-literals and ordinary-path sets: 608 passed, 396
 
 Nothing is wired for production: `--allocate-only` still refuses without an injected runner, observer and SDK
 identity, which the live qualification is to supply. Nothing is forecast, reserved, voided or dispatched.
+
+## The section S handoff branch (PR 136 comment 7859767912): close as integrated
+
+Codex asked whether to refresh its handoff branch (pull request 148, head `f1d8c955`) onto the canonical baseline or
+close it. Root's disposition: close as integrated, no refresh. Its four files were applied byte for byte at `7c2a9456`
+and root has since changed the same files on the canonical branch (`07dcdc00`, `2df655ed`); a refreshed branch would be
+an older copy. The 112 failures of its last run are differences between its older base and the canonical tree, not
+faults of the delivery. The closing is Codex's or the owner's act; root closes no pull request it did not open.
+
+## Delta check of the section S round 5 fixes at 2df655ed: FIX FIRST (one P2), fixes ordered
+
+Filed at `supervision/section-s-compiler-review-r5-delta-20261219.md`. SR5-03, SR5-04 closed; SR5-05 closed as an
+interim (the tag in a text field: the provider ledger itself does not validate it, an audit must parse text, and the
+check runs at the run stage); SR5-01 and SR5-02 partly. Root accepts the three new findings:
+
+- **SR5D-01 (P2).** The readings and SDK checks sit only in the command's proof, not in the register's
+  `_section_s_void_evidence`, so the library call records a void without a readings file or with a bad SDK identity,
+  and deleting the readings file after an honest void leaves the RunPod build and request gate passing. Fix ordered:
+  both checks move into `_section_s_void_evidence`, which serves the void, the build guard and the request gate.
+- **SR5D-02 (P3).** `sdk_identity_of` hashes one module file and can take the version of an unrelated distribution.
+  Fix ordered: the one distribution that owns the module's file, refusal when there is not exactly one, and a hash over
+  its whole recorded file list.
+- **SR5D-03 (P3).** The SDK identity is injected apart from the observer. Fix ordered: the observer returns the
+  identity of the client it actually used and it must equal the start event's.
+
+What stays a procedure rule, declared and not a code defect: a consistent hand-written set of events, outcome and
+readings is accepted, so root records a void only after checking that the events were appended by the client run named
+in the start event. The live read-only listing qualification does not wait on these fixes; its result is treated as
+binding only after SR5D-02 and SR5D-03 are in.
+
+## Dispositions of 22 December: PR 136 comments of 19 and 20 December read after the idle gap
+
+Read on 22 December; the session had been idle since about 03:15Z on 19 December. Each is information weighed against
+the repository, not an instruction. The owner's message of 22 December (`OWNER_AMENDMENTS_20261222.md`, section V) gives
+Codex the active production timelines of Earth and Thakurda.
+
+- **7859889204 (P1, the SR5 checks must run in the fresh locked core): ACCEPT.** It is the same defect as SR5D-01 of
+  the delta check above, raised from P2 to P1 on Codex's four reproduced negative controls (readings file deleted after
+  the proof; precondition replaced after the proof; start SDK identity changed after the proof; the library call made
+  directly without readings), each of which still gave a recorded void at `2df655ed`. The fix is root's: the SDK and
+  readings validators move into the register's own evidence check under the fresh transition, with the command keeping
+  its early diagnostics. In progress in the working tree, not pushed, not mirrored; section S dispatch and any void stay
+  on HOLD until the corrected head has been replayed by Codex's same probes.
+- **7859921471 (public-route list shape): ACCEPT.** On the public route a reply with the list field missing, null or
+  of another shape is read by the client as an empty list and the observer then says readable with a count of zero.
+  The observer must require the route's list field present, non-null and correctly typed before the client collapses
+  it; explicit empty and valid non-empty replies stay as they are. Fixed with the same change as the item above. The
+  empty-body control is closed for the pinned client; live qualification stays HOLD.
+- **7861948438, 7862522302, 7871894321 (shot 07 maker records): DELIVERED.** Root's shot 07 r1 was built on 19 December
+  from all 226 second-host frames (clip sha256 `b24753c6a83848d39aea34cc0209eb7cd0327b63fe8cf64611d0b643152b15c6`,
+  321,327,278 bytes) and was never reviewed. Its three records (`.media.json`, `shot-07.manifest.json`,
+  `shot-07.frame-records.json`) are committed with this section under
+  `production/audiovisual/earth-stops/media/composite-moving-mv2-shot07-r1/`. There is no newer root revision, no
+  exception and no active maker on shot 07 in the cloud.
+- **7863080951 and 7871964399 (the relayed owner hold on shots 06 to 08; "use E as foundation"): NOTED AS REPORTED.**
+  They reached root only through the pull request. Root does not accept, review or send to review its own shot 07 r1,
+  and treats the three shots as held; the versions A to E+ are Codex's and are on the owner's computer, not in the
+  cloud. An independent first-viewer read of the checkout's clips is under way and will say plainly that it does not
+  cover Codex's later versions.
+- **7862522302 (encoder colour tags in `assemble.py`; the 717-sample lag of mix 3 against the dry narration): RECEIVED,
+  not yet dispositioned.** Both are checked on the candidate master's host before any change; no audio is re-timed.
+- **7872624154 (mix 3 stage provenance): PARTLY ANSWERED, the comparison is owed.** The mix 3 stems-stage folder is in
+  the cloud scratch area and untouched: its eighteen links point at the title's music job folder
+  (`production/audiovisual/earth-stops/music/music-4285f52d/`), which is intact. Two older scratch sets, `sound/mix1`
+  and `sound/chain-E`, were archived to the private store with read-back at 03:14 to 03:16Z on 19 December, before the
+  request, and are restorable from the indexes under `docs/media-studio/render/evidence/scratch-archive-20261219/`.
+  The comparison Codex asks for (original against staged file sha256 and file type for the seven named stems, with the
+  run receipts) is not yet done. Nothing is rebuilt or overwritten meanwhile.
+- **7872271698 (64 of 65; the cloud-derived 8192 map is not in `rights/assets.json`): AGREED on the count** (shot 13 r2
+  made it 64). The derived cloud map gets a rights row only if a version of a shot that uses it is selected; that
+  selection is now on Codex's timeline, and the row is root's to write truthfully when it is.
+- **7885235811, 7885563611, 7889913759 (FV-1; pull request 149): RECEIVED.** The nine-file `integration.patch` is not
+  applied. Root reviews it in the integration lane (the gate, the entry point and the mirror are root's) and applies it
+  only after its own test run; the owner's message of 22 December makes the FV-1 sequence mandatory for every title.
+  The caption-track candidate for the opening and the corrected Suomi record are noted; the record is linked by hash
+  when the rights rows are next written.
+- **7859874699, 7859995068, 7860627346, 7861004858:** acknowledged. Pull request 148 is closed as integrated; the SDK
+  qualification record on the literary branch (`4d616a35`, blob `6ed6673d`) and the five supporting records at
+  `340f1da2` are linked by hash as supporting evidence only, after the gate fix lands.

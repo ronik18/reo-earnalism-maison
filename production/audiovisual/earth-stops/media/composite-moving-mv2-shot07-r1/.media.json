@@ -1,0 +1,24 @@
+{
+ "files": {
+  "shot-07.mov": {
+   "bytes": 321327278,
+   "key": "media/sha256/b2/b24753c6a83848d39aea34cc0209eb7cd0327b63fe8cf64611d0b643152b15c6.mov",
+   "parts": [
+    {
+     "bytes": 134217728,
+     "sha256": "27df2db2229cedfa6be7d5872899316db5b43e8c426e367538e341b46955e2dc"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "720aec796752e032f5e14ee743c816b704436d42c41cde806628509ba860bebc"
+    },
+    {
+     "bytes": 52891822,
+     "sha256": "f8df7fd50cb3d776ace8e8abc32488eb261f219ba6078333d29c2ffe0c932521"
+    }
+   ],
+   "sha256": "b24753c6a83848d39aea34cc0209eb7cd0327b63fe8cf64611d0b643152b15c6"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

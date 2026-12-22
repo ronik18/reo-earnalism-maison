@@ -1,0 +1,477 @@
+# Owner amendments of 22 December 2026
+
+Messages from the owner received in the session on or before 22 December 2026 after section S, each kept word for word.
+Sections I to S are in `OWNER_AMENDMENTS_20261218B.md`; sections G and H are in `OWNER_AMENDMENTS_20261218.md`, which is
+bound by hash and is not edited. How each message is carried out is recorded in `AGENTS.md`, `WORKSTREAMS.json`,
+`supervision/CODEX_FINDINGS.md` and the Earth title's `decisions.jsonl`.
+
+---
+
+## T. Thakurda V2, scene f01s008, shot 4: picture size of the two candidates (owner's answer, recorded 22 December 2026)
+
+Asked by root at the end of its last report of 19 December: "Should Thakurda shot 4's two candidates be generated at
+1344×768 instead of the 1328×1328 named in the criteria?" The owner answered:
+
+```
+Approve 1344 by 768
+```
+
+Root's note (not the owner's words). A size decision only. The two candidates of section S may be generated at 1344 by
+768 in place of the 1328 by 1328 named in section 4, criterion 4, of the literary paper-edit review. Every other term of
+section S stands: exactly one run, exactly two candidates, this shot only; the worst case is forecast and reserved in
+the one shared ledger before dispatch and no ceiling is raised; the plans and the job are re-read by an independent
+reviewer and approved with fresh hashes because the size changes them; it is not media acceptance, not a waiver of the
+frozen contract and not permission to publish. The frozen contract file is not edited.
+
+## U. Storage in the cloud container: clean up first (owner, 22 December 2026, about 04:47 UTC)
+
+Saved word for word.
+
+```
+Could you first cleanup all possible unwanted files to make sufficient storage available?
+```
+
+Root's note (not the owner's words). What was done in the cloud container, in order, each step with a recorded list
+before anything was removed (the lists are kept in the session's scratch area and summarised in the Earth title's
+`decisions.jsonl`):
+
+1. Free space before: 7,002,480,640 bytes (6.52 GiB).
+2. Leftovers with no unique content: 543 tool temp folders (443,759,745 bytes),
+   13 test temp folders (117,724,231 bytes), 9 empty render temp
+   folders, one bytecode cache folder (4,154,956 bytes) and the 8 stray files a
+   worker had left in the container's root folder (73,562 bytes; the owner had been asked about
+   these and this request covers them). Free space after: 7,581,913,088 bytes.
+3. Local copies of 17 superseded media sets of the Earth title (5,561,656,949 bytes by their
+   indexes), none of them used by `assembly/source-rulings.json`. A set's local files were removed only after its index
+   (`.media.json`) was tracked and unchanged in git, every local file matched its index entry by sha256, every stored
+   object (and every part of a split object) was listed in the private store with its size, and nothing in the folder
+   lay outside the index or git. The indexes stay in the repository, so `eav media-pull` restores any set. Sets:
+   `composite-rollout1-rev2b`, `composite-packageC-group1`, `diagram-clips-fix1`, `composite-moving1`, `composite-packageC-g23`, `composite-packageC-shot54`, `composite-packageB-rev2`, `composite-packageB-rev3`, `moving-mv1-run1`, `composite-moving-shot64-final`, `composite-moving-mv2-shot13-r1`, `composite-packageD-r2`, `composite-proofs-fix1`, `composite-packageC-r2`, `composite-packageD-r3`, `composite-packageB`, `composite-shot24-photo`. Free space after: 12,794,241,024 bytes.
+4. Inactive scratch render sets of earlier rounds, by the method of the 19 December storage ruling (move under a scratch
+   push root, `media-push` with read-back at upload, `media-check --sha`, copy of each index to
+   `docs/media-studio/render/evidence/scratch-archive-20261219/`, and only then removal of the files the index names).
+   Sixteen sets were queued; at the time of writing (05:19 UTC) 13 are stored and removed
+   (3,682,898,273 bytes in 304 objects: `render-plates4`, `render-plates2`, `render-plates3`, `render-final6`, `render-final5`, `render-final7`, `render-final8`, `render-final4`, `render-plates2-4k`, `render-mvtime6`, `render-plates1`, `r11`, `render-x7`);
+   the rest follow in the same run and their indexes are committed as they complete. Five sets had been archived the
+   same way on 19 December (`sound-mix1`, `sound-chain-E`, `look`, `r8`, `v1`).
+5. Free space at the time of writing: 16,090,120,192 bytes (14.99 GiB).
+
+Not touched: the clips the assembly uses, every input a rebuild needs (second-host frames, plates, stems, the mix,
+narration, music), the test and render tool folders, the speech-recognition models, git history, and everything on the
+owner's computer. No file was removed whose bytes are not either held and verified in the private store or plainly
+disposable (temp folders and caches); no accepted asset's last recoverable copy was deleted. This follows section P's method for the cloud side; root still deletes nothing on the
+owner's computer.
+
+## V. Maximum-capacity cinematic production sprint: three films, FV-1 discipline, ownership (owner, 22 December 2026, about 04:58 UTC)
+
+Sent with two attachments: `Three-Film-Plan.md` (11,591 bytes, sha256
+`f031ca131e122dc2d49548a162355cf15b4196c0e1fd685afa9777e8396c8017`) and `Earnalism-Three-Film-Plan.zip` (2,125,503 bytes,
+sha256 `97234f862cfca8c534327848b4dbbdb2a858ad3214e1e2db894cdc3d28e69132`). The packet is a private editorial handoff: it
+stays outside this repository and is referenced by these hashes. The message is saved word for word with one
+substitution, marked in square brackets: the absolute path of a file on the owner's computer (section 3 of the message)
+is a private path and is not written into this public repository.
+
+```
+EARNALISM — MAXIMUM-CAPACITY CINEMATIC PRODUCTION SPRINT
+
+Model preference: Fable 5.2 High.
+Use Opus 5.6 High selectively for particularly difficult
+technical or architectural problems, where available.
+
+Act as Earnalism's Executive Creative Director, Cinematic
+Production Director, Animation Director and senior audiovisual
+production specialist.
+
+Our immediate commercial objective is to complete three
+exceptional audiovisual productions and establish a dependable
+pipeline capable of producing future premium content rapidly.
+
+The long-term business target is INR 900,000 monthly YouTube
+revenue. Optimize for audience satisfaction, storytelling,
+retention, originality and sustainable economics. Do not
+assume or guarantee revenue.
+
+I have restored my Claude premium allowance, and my next
+normal weekly reset is expected tomorrow. Verify actual
+availability and maximize productive usage of the available
+included capacity before it resets.
+
+Use all genuinely available premium capabilities that improve
+the work, including advanced reasoning, parallel specialist
+agents, multimodal inspection, creative direction, code
+execution, research, rendering and independent criticism.
+
+Do not manufacture activity to consume allowance.
+Do not purchase credits, enable paid overages or initiate
+additional expenditure.
+
+============================================================
+1. RECONCILE AND START IMMEDIATELY
+============================================================
+
+Use the existing Earnalism repository, production workspace,
+canonical checkpoint, active workstream registry, latest
+approved contracts and Claude–Codex exchange records.
+
+Read the attached Earnalism-Three-Film-Plan.zip and
+Three-Film-Plan.md.
+
+Reconcile their findings with the latest actual production
+state. Historical reports are evidence of earlier states,
+not automatic authority over newer revisions.
+
+Do not restart completed work, regenerate accepted assets,
+duplicate active jobs or interfere with Codex-owned files.
+
+Establish explicit ownership of every active production
+artifact and use isolated working directories or branches.
+
+Keep storage management separate from creative production.
+
+Spend approximately:
+
+45% of available creative effort on The Selfish Giant.
+25% on Thakurda.
+20% on Earth.
+10% on subsequent premium content preparation.
+
+Dynamically redistribute capacity when a workstream becomes
+blocked or reaches diminishing returns.
+
+============================================================
+2. RUN SPECIALIST PRODUCTION WORK IN PARALLEL
+============================================================
+
+Create appropriately sized independent workstreams, subject
+to actual available concurrency.
+
+A. CINEMATIC DIRECTION
+
+Evaluate composition, camera motivation, emotional staging,
+visual hierarchy, shot progression, transitions, lighting,
+environmental realism and audience comprehension.
+
+B. 3D AND MOTION DIRECTION
+
+Use real spatial geometry, physically credible movement,
+occlusion, depth, shadows, atmospheric perspective, material
+response and motivated camera movement where appropriate.
+
+Avoid slideshow-like results, artificial camera glides,
+unmotivated zooming, flat image warping, unstable anatomy,
+repeated backgrounds and unnecessary effects.
+
+C. STORY AND RETENTION
+
+Challenge the opening, dramatic progression, narrative
+clarity, emotional engagement, curiosity, pacing, information
+density, payoff and conclusion.
+
+Make each scene earn its duration.
+
+D. SOUND AND PERFORMANCE
+
+Evaluate emotional delivery, pronunciation, character voice,
+breathing, dramatic pauses, ambience, Foley, music,
+transitions and audiovisual synchronization.
+
+Use silence intentionally. Avoid repetitive musical
+punctuation or music competing with narration.
+
+E. FACTS, AUTHENTICITY AND RIGHTS
+
+Verify scientific claims, primary sources, literary fidelity,
+visual authenticity, historical representation, attribution,
+commercial usage rights and applicable disclosures.
+
+F. INDEPENDENT CRITICISM
+
+Use reviewers who have not created the candidate under
+review. Obtain a fresh viewer response before exposing
+maker explanations or previous findings.
+
+============================================================
+3. THE SELFISH GIANT — PRIMARY PRODUCTION OWNERSHIP
+============================================================
+
+Take creative ownership of completing The Selfish Giant.
+
+Codex owns recovery of the original narration, audio timing
+evidence and deterministic production integration.
+
+Coordinate using the verified handoff mechanism.
+
+The supplied historical narration archive is expected at:
+
+[path on the owner's computer, kept out of the public repository]
+
+Do not assume that the archive has already been verified.
+
+Preserve existing approved sources and reconcile the 15
+historical narration takes and 103 units before conforming
+the final timeline.
+
+The existing 11:19 alternate reading and the approximately
+15:13 historical presentation have different clocks.
+
+Do not interchange them.
+
+Creative priorities:
+
+1. Protect Oscar Wilde's narrative and emotional meaning.
+2. Establish the children's happiness and the garden's
+   importance through visible character interaction.
+3. Make winter and spring feel materially and emotionally
+   distinct.
+4. Preserve Giant and child identity, anatomy and scale.
+5. Ensure trees are occupied when the narration requires it.
+6. Restore the missing spoken question after verifying its
+   original approved performance.
+7. Preserve the distinction between both questions near
+   the conclusion.
+8. Replace explanatory cards with genuine staged action
+   wherever authorized and feasible.
+9. Make the removal of the wall visually meaningful.
+10. Maintain the returning child's identity.
+
+Prioritize the authorized f01s010-4 proof.
+
+Direct the Giant's change of heart in one coherent shot:
+
+The hand stops.
+The child trusts him.
+The palm receives the child's weight.
+The Giant carefully lifts him.
+The child settles onto the branch.
+The branch responds to his weight.
+Snow falls.
+Blossoms appear.
+The bird and music answer the action.
+
+Require a silent-viewing comprehension test before expanding
+production beyond the authorized proof.
+
+Apply existing contracts and approved amendments. Do not
+bypass a frozen reference or authorized production stage.
+
+============================================================
+4. THAKURDA — CINEMATIC RECONSTRUCTION
+============================================================
+
+Act as the creative repair director for the existing Bengali
+film. Codex owns the working production timeline.
+
+Preserve the historical film wherever it remains suitable.
+
+Prioritize the following findings after mapping them to the
+latest verified cut:
+
+- Opening character continuity.
+- Malformed hand movement around 08:11–08:14.
+- Age, facial hair, costume and voice changes around 09:24.
+- Possible excessive spoken repetition around 20:10.
+- Kusum's confrontation around 22:52–22:59.
+- Missing embrace and character discontinuity around 27:15.
+- Final narration, piano decay and logo transition.
+
+Do not reuse the rejected frozen-hand trial as a solution.
+
+Prefer a truthful reaction shot, existing object insert or
+approved clean replacement that preserves story continuity.
+
+Maintain Bengali cultural authenticity, facial expression,
+character relationships, native pronunciation, meaningful
+pauses and the emotional dignity of the original story.
+
+Produce directly usable replacement assets, edit decisions,
+scene directions and reviewable sequences within your
+authorized ownership.
+
+============================================================
+5. EARTH — CINEMATIC AND SCIENTIFIC REFINEMENT
+============================================================
+
+Codex owns the active production timeline.
+
+Independently scrutinize the actual latest material and
+deliver corrections in isolated assets or versioned patches.
+
+Prioritize:
+
+- First 30 seconds and audience curiosity.
+- Opening caption readability.
+- S07 inertia illustration and cloud depth.
+- S24 source fidelity and photographic presentation.
+- S34 weather visualization and disclosure.
+- Outer-core electricity and magnetic field explanation.
+- The 2015 average day-length comparison.
+- Scientific distinction between hypothetical scenarios.
+- Final musical tail and emotional conclusion.
+
+Verify the attached science corrections against authoritative
+sources and the actual recorded narration before adoption.
+
+Ensure visuals demonstrate the explanation instead of
+simply decorating the narration.
+
+============================================================
+6. COMPETITIVE CREATIVE ADVANTAGE
+============================================================
+
+Benchmark against the approved cinematic reference collection
+and appropriate successful educational, documentary,
+literary and animated productions.
+
+Assess observable creative qualities:
+
+- Opening curiosity.
+- Immediate comprehension.
+- Shot composition.
+- Cinematic depth.
+- Motion choreography.
+- Narrative economy.
+- Emotional progression.
+- Sound design.
+- Visual explanation.
+- Memorability.
+- Rewatch motivation.
+- Honest audience packaging.
+
+Study unsuccessful choices and audience criticisms where
+credible evidence is available.
+
+Develop original Earnalism treatments.
+
+Do not copy protected characters, footage, compositions,
+music or distinctive creative assets.
+
+Do not invent competitor retention, advertising revenue or
+private analytics.
+
+============================================================
+7. MANDATORY FV-1 FEEDBACK AND APPROVAL
+============================================================
+
+All three films and all future Earnalism AVs must follow the
+same independent feedback discipline.
+
+The mandatory sequence is:
+
+DRAFT
+-> PRIVATE PROOF
+-> INDEPENDENT FV-1 REVIEW
+-> CORRECTIONS
+-> INDEPENDENT RETEST
+-> AUTHORIZED PRODUCTION EXPANSION
+-> COMPLETE PRIVATE MASTER
+-> FULL-MASTER FV-1 REVIEW
+-> FINAL INDEPENDENT ACCEPTANCE
+-> RELEASE READINESS CHECK.
+
+A rejected or held proof must not progress into unrestricted
+production expansion.
+
+An existing unfinished master may receive bounded corrections
+while held.
+
+Every new revision must have:
+
+- Unique revision identifier.
+- Exact media hash.
+- Applicable contract hash.
+- Source provenance.
+- Timecoded correction record.
+- Prior finding dispositions.
+- Actual visual and audio coverage.
+- Remaining limitations.
+
+Classify every finding as FIXED, OPEN, REGRESSED or UNTESTED.
+
+A maker may never independently approve their own output.
+
+The external FV-1 verdict READY_FOR_INDEPENDENT_REVIEW is an
+intermediate state. Preserve all independent human, rights,
+native-language and final release controls.
+
+If the same issue fails twice, diagnose its cause and change
+the approach. Do not repeatedly generate similar failed
+variants.
+
+============================================================
+8. UTILIZE SURPLUS PREMIUM CAPACITY PRODUCTIVELY
+============================================================
+
+When the three films have active owners and no additional
+parallel action can accelerate their completion, prepare
+future content without consuming additional paid resources.
+
+Develop a production-ready concept backlog across all six
+established Earnalism content lanes.
+
+Prioritize:
+
+- Bharat at the Crossroads.
+- Bicharak.
+- Two additional Earth-related evergreen science films.
+- Original scientifically grounded What If concepts.
+- Historically accurate Forgotten Worlds concepts.
+- Literary and mythology treatments with verified sources.
+
+Prepare scripts, evidence dossiers, shot directions,
+storyboards, sound concepts, reusable original assets,
+thumbnail concepts and production estimates.
+
+Keep unapproved projects in preproduction.
+
+============================================================
+9. EXECUTION AND HANDOFF
+============================================================
+
+Continue all authorized independent work without waiting
+for routine conversational confirmation.
+
+Use actual outputs and verified artifacts as evidence.
+
+Provide Codex with precise, versioned handoffs through the
+existing authorized exchange.
+
+Do not assume that a chat response has reached another
+worker.
+
+Keep progress reports concise. Report completed media,
+resolved findings, newly reviewable cuts, actual costs and
+genuine exceptions.
+
+Preserve financial safeguards, privacy, approved contracts,
+production freezes and release controls.
+
+Do not publish, upload publicly or spend additional money.
+
+Start immediately and maximize the amount of independently
+reviewable, high-quality audiovisual content produced before
+the next allowance reset.
+```
+
+Root's note (not the owner's words). The message sets priority, ownership and method and widens no authority: no
+purchase, no paid overage, no publication, and every contract, freeze, financial safeguard and release control stands.
+How it is read:
+
+- Money. "Do not purchase credits, enable paid overages or initiate additional expenditure." and "Do not publish,
+  upload publicly or spend additional money." During the sprint root makes no paid call at all (no Gemini review, no
+  RunPod job) until the owner says whether the standing review budget of section C may be used inside the sprint.
+  Section S's one run for Thakurda shot 4 stays authorised and undispatched; its prerequisites are unchanged.
+- Ownership. Codex owns the active production timelines of Earth and Thakurda (assembly and cut) and, for The Selfish
+  Giant, the recovery of the original narration, the audio timing evidence and the deterministic integration. Root has
+  creative ownership of completing The Selfish Giant, is the creative repair director for Thakurda and scrutinises Earth
+  independently, delivering "corrections in isolated assets or versioned patches". Root's composite lane, the Earth
+  voice, the rights files, the canonical skill, its mirror and the shared state stay root's. The registry of paths is
+  `WORKSTREAMS.json`; the Earth assembly folder passes to Codex once Codex acknowledges on the pull request, and until
+  then root writes nothing new there.
+- Where root's deliverables live: creative direction in `docs/media-studio/direction/**`, preproduction in
+  `docs/media-studio/preproduction/**`; reviewable media stay in the private store and are referenced by hash.
+- FV-1. The sequence in section 7 of the message is mandatory for the three films and every later one. A maker never
+  approves its own output; READY_FOR_INDEPENDENT_REVIEW is an intermediate state; an automated first viewer is a
+  pre-check and never a person's viewing, a native listener's hearing, a rights clearance or a release decision.
+- Verified on receipt: the Selfish Giant narration takes archive on the owner's computer has the bound size
+  (14,581,760 bytes) and sha256 `2e055e7de13a2484a93bddbf1a4926ca994ceb9678126191662a496d65eeef26` (read-only hash; the
+  recovery itself is Codex's). The packet's own hash list was checked on extraction.

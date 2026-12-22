@@ -1,0 +1,100 @@
+{
+ "files": {
+  "pl-02_0355.png": {
+   "bytes": 1004742,
+   "key": "media/sha256/09/0948b4aaf8165b1c4d9707e6efc42966dff560418e4955c10dc87ce8cd3c6afe.png",
+   "sha256": "0948b4aaf8165b1c4d9707e6efc42966dff560418e4955c10dc87ce8cd3c6afe"
+  },
+  "pl-02_0355_coverage.npy": {
+   "bytes": 8294528,
+   "key": "media/sha256/8d/8d97c4481ff0a6469de34e9bf5e8f595ea6d15d1cc07db3e1f3dac208e408f45.npy",
+   "sha256": "8d97c4481ff0a6469de34e9bf5e8f595ea6d15d1cc07db3e1f3dac208e408f45"
+  },
+  "pl-02_0355_linear.exr": {
+   "bytes": 9426493,
+   "key": "media/sha256/0c/0cedb51fbb81d48923d41dea9b3124cf4c8b2168231bb3dd21a50c68ff99d3ca.exr",
+   "sha256": "0cedb51fbb81d48923d41dea9b3124cf4c8b2168231bb3dd21a50c68ff99d3ca"
+  },
+  "pl-02_0355_surface.exr": {
+   "bytes": 25922568,
+   "key": "media/sha256/12/12aad05e836bc99d43969395082256972a9c2f1cd34a0d173896ac49204ac715.exr",
+   "sha256": "12aad05e836bc99d43969395082256972a9c2f1cd34a0d173896ac49204ac715"
+  },
+  "pl-06_0001.png": {
+   "bytes": 787786,
+   "key": "media/sha256/0b/0b91ff3288f0f074890583b15e65771a6ce3ddbe1728bf75de44daa987ac0976.png",
+   "sha256": "0b91ff3288f0f074890583b15e65771a6ce3ddbe1728bf75de44daa987ac0976"
+  },
+  "pl-07.png": {
+   "bytes": 273165,
+   "key": "media/sha256/e2/e219c92e6a439f5fba2a5da9c5025c985807dba2a3df07e812b3256e5ab5bced.png",
+   "sha256": "e219c92e6a439f5fba2a5da9c5025c985807dba2a3df07e812b3256e5ab5bced"
+  },
+  "pl-07_0001.png": {
+   "bytes": 194393,
+   "key": "media/sha256/1b/1b7e03e54d5756c541e127434c2c3ad46b50b8118f01c96c9d377eba48832731.png",
+   "sha256": "1b7e03e54d5756c541e127434c2c3ad46b50b8118f01c96c9d377eba48832731"
+  },
+  "pl-07_linear.exr": {
+   "bytes": 12912235,
+   "key": "media/sha256/66/6650272fa8ce6a240122821f4a8500b660a723e14d7c7d4975eb91bb1e8ba0c8.exr",
+   "sha256": "6650272fa8ce6a240122821f4a8500b660a723e14d7c7d4975eb91bb1e8ba0c8"
+  },
+  "pl-07_r8a.png": {
+   "bytes": 273165,
+   "key": "media/sha256/e2/e219c92e6a439f5fba2a5da9c5025c985807dba2a3df07e812b3256e5ab5bced.png",
+   "sha256": "e219c92e6a439f5fba2a5da9c5025c985807dba2a3df07e812b3256e5ab5bced"
+  },
+  "pl-07_res.npz": {
+   "bytes": 232244666,
+   "key": "media/sha256/1d/1dc22ad5e2b5644d89f225bcce689a6ae054e2b1a2a5cd85eee5992dd10e7d7f.npz",
+   "sha256": "1dc22ad5e2b5644d89f225bcce689a6ae054e2b1a2a5cd85eee5992dd10e7d7f"
+  },
+  "pl-08.png": {
+   "bytes": 533072,
+   "key": "media/sha256/53/53f0ecaa9305eca0edbeb4f4e0ec80bdb1e1b2b27be8efa468bed3423c9cd700.png",
+   "sha256": "53f0ecaa9305eca0edbeb4f4e0ec80bdb1e1b2b27be8efa468bed3423c9cd700"
+  },
+  "pl-08_res.npz": {
+   "bytes": 232244666,
+   "key": "media/sha256/1b/1b5091d0ee82a76d75b4f72dd8be6400e05b342a09b84a95ec234e82d1cd390a.npz",
+   "sha256": "1b5091d0ee82a76d75b4f72dd8be6400e05b342a09b84a95ec234e82d1cd390a"
+  },
+  "pl-09_0001.png": {
+   "bytes": 967195,
+   "key": "media/sha256/01/018ccb25518e63977b5ac5e2202296b8e9fec37e2b288f9fcbf99b4189f47a87.png",
+   "sha256": "018ccb25518e63977b5ac5e2202296b8e9fec37e2b288f9fcbf99b4189f47a87"
+  },
+  "pl-10_0001.png": {
+   "bytes": 761496,
+   "key": "media/sha256/be/be8f5fced57586322aec46c5b28418cc1a0febe72fa7c61c7d4396a033bd7886.png",
+   "sha256": "be8f5fced57586322aec46c5b28418cc1a0febe72fa7c61c7d4396a033bd7886"
+  },
+  "pl-10_0001_linear.exr": {
+   "bytes": 9464322,
+   "key": "media/sha256/92/928c5ad6e6116657423a07173b82acf3ada06f85778406df50b110be6953c10d.exr",
+   "sha256": "928c5ad6e6116657423a07173b82acf3ada06f85778406df50b110be6953c10d"
+  },
+  "pl-10_0001_surface.exr": {
+   "bytes": 22567771,
+   "key": "media/sha256/73/73b3ed0a99688ffa8ce8f875e297a748e36b8affcef458bb67390b6061f54dd7.exr",
+   "sha256": "73b3ed0a99688ffa8ce8f875e297a748e36b8affcef458bb67390b6061f54dd7"
+  },
+  "pl-13_0001.png": {
+   "bytes": 947762,
+   "key": "media/sha256/0d/0dc286acfa94ee37974ab7272143b68380c7a0cde7993ef5916c53d84db6561f.png",
+   "sha256": "0dc286acfa94ee37974ab7272143b68380c7a0cde7993ef5916c53d84db6561f"
+  },
+  "pl-13_0001_linear.exr": {
+   "bytes": 9256720,
+   "key": "media/sha256/a1/a1d6276d065fd57ac39f0d24f7bba39d269d396a4a53db8a6401f43a08110932.exr",
+   "sha256": "a1d6276d065fd57ac39f0d24f7bba39d269d396a4a53db8a6401f43a08110932"
+  },
+  "pl-13_0001_surface.exr": {
+   "bytes": 25059751,
+   "key": "media/sha256/2a/2a6a1128a097c7fe79f8d81fa57a7e1fd8f5fc57fa106f965183eecb32a3e7a9.exr",
+   "sha256": "2a6a1128a097c7fe79f8d81fa57a7e1fd8f5fc57fa106f965183eecb32a3e7a9"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}
