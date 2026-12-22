@@ -1,6 +1,6 @@
 {
   "scope": "isolated local raw contract database, distinct from app ORM migrations",
-  "database": "maison_contract_e574d5647c1a",
+  "database": "maison_contract_0b3d8f9b4017",
   "postgres_major": 16,
   "user_stub": "CREATE TABLE maison_user (id bigint PRIMARY KEY)",
   "paid_infrastructure": false,
@@ -8,8 +8,8 @@
     {
       "check": "full_handoff_sql_executes_after_real_auth_session_migrations",
       "pass": true,
-      "tables": 56,
-      "declared": 56
+      "tables": 57,
+      "declared": 57
     },
     {
       "check": "new_revision_access_defaults_deny",
