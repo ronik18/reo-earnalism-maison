@@ -74,12 +74,11 @@ Checked locally: `web/test_tt_*.py`, with the design-independent suites run agai
 
 **Not verified:** real phones, Safari, Firefox, a screen with a safe-area inset (a notch or a home bar), and the running pages as the owner would see them (the approval was given on screenshots).
 
+**Done since, on 22 December 2026:** Chromium tests of the home page's shelf and feature pages and of the header menu (`integration_tests/test_tt_scripts.py`); queued and offline notes and offer names and terms now carry the language of their own script (`integration_tests/test_drawn_language.py`); `static/maison/app.js` marks an author line by the server's majority-script rule (`client/app.test.mjs`). The browser tests run in CI's full `manage.py test`; these client changes apply to both designs.
+
 **Before the switch to tt:**
 
 - The confirmed social addresses in `contracts/social-links.json`.
-- Behaviour tests for `static/maison/tt/home.js` (wrap-around, covers not focusable, resize) and for the menu in `static/maison/tt/tt.js` (open, Escape, outside click).
-- `lang` on text the browser draws that is still unmarked: the queued and offline notes (`client/reader.tsx`, `client/recovery.tsx`) and offer names (`client/commerce.tsx`, `client/media-sheets.tsx`).
-- One rule for an author line: `static/maison/app.js` marks it Bengali on any Bengali character, while the server goes by the majority script.
 - A check on a real phone of the on-screen keyboard with a focused field, and of a safe-area inset.
 
 ## Next integration action

@@ -28,6 +28,7 @@ const result = spawnSync(
     "client/contracts.test.mjs",
     "client/worker.test.mjs",
     "client/tt.test.mjs",
+    "client/app.test.mjs",
   ],
   { stdio: "inherit" },
 );
