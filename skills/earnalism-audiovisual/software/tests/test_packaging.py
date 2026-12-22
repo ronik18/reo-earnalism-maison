@@ -712,6 +712,10 @@ def test_fv1_staging_requires_a_new_verified_revision_and_never_delivers(tmp_pat
                    dict(revision="new"), dict(av_sha256="2"*64), dict(av_sha256="3"*64), dict(film="other"), dict(ids=[])]:
         with pytest.raises(ValueError):
             stage(**change)
+    reg["reviews"][0]["av_sha256"] = "7"*64
+    with pytest.raises(ValueError, match="fingerprint conflicts"):
+        stage()
+    reg["reviews"][0]["av_sha256"] = "2"*64
     assert not calls
     assert packaging._fv_digest(stage())
     with pytest.raises(ValueError, match="one pending"):
@@ -723,12 +727,8 @@ def test_fv1_staging_requires_a_new_verified_revision_and_never_delivers(tmp_pat
     assert calls == ["request"]
     assert item["status"] == "REGRESSION_PASSED"
 
-def test_fv1_exchange_stale_dropped_ack_and_idempotent_consumption(tmp_path, monkeypatch):
-    import datetime as dt
-    loop = _fv_loop()
-    rec, _ = fv1_fixture()
-    reg = install_fv1_history(tmp_path, rec)
-    row = reg["reviews"][0]
+
+def _fv_exchange_records(tmp_path, row):
     rid = row["request_id"]
     box, state = tmp_path / "input", tmp_path / "state"
     box.mkdir()
@@ -741,6 +741,90 @@ def test_fv1_exchange_stale_dropped_ack_and_idempotent_consumption(tmp_path, mon
                contract=row["contract_sha256"])
     data = dict(routing=True, requests={rid: req}, receipts={rid: row["receipt_sha256"]},
                 acks={rid: dict(review_sha256=row["review_sha256"], sha256=row["ack_sha256"])})
+    return state, box, data
+
+
+@pytest.mark.parametrize("case", ["positive", "prior", "unknown", "changed", "swap", "link", "bad-call",
+                                  "lost-ack", "wrong-task", "contract", "receipt", "pin", "request", "receipt-bytes"])
+def test_fv1_bind_reviewed_media_preserves_history(tmp_path, monkeypatch, case):
+    from copy import deepcopy
+    loop = _fv_loop()
+    media = tmp_path / "review.mp4"
+    media.write_bytes(b"synthetic reviewed export")
+    rec, _ = fv1_fixture()
+    rec["subject"]["film_sha256"] = loop.sha(media)
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    row, *_ = reg["reviews"]
+    rid = row["request_id"]
+    state, box, data = _fv_exchange_records(tmp_path, row)
+    active = {"media_sha256": row["media_sha256"], "contract_sha256": row["contract_sha256"]}
+    reg["active"] = {"fixture": active}
+    monkeypatch.setattr(loop, "wire", lambda *_: pytest.fail("no outbound side effects"))
+    def fingerprint(src):
+        if case == "swap":
+            src.write_bytes(b"changed during probe")
+        return "6"*64
+    monkeypatch.setattr(loop, "av_pin", fingerprint)
+    if case == "prior":
+        active["media_sha256"] = "5"*64
+    elif case == "changed":
+        media.write_bytes(b"not the same")
+    elif case == "link":
+        alias = tmp_path / "alias"
+        alias.symlink_to(media)
+        media = alias
+    elif case == "unknown":
+        rid = "other"
+    elif case == "contract":
+        active["contract_sha256"] = "5"*64
+    elif case == "receipt":
+        data["receipts"].clear()
+    elif case == "wrong-task":
+        reg["task_id"] = "other"
+    elif case == "pin":
+        active["av_sha256"] = "5"*64
+    elif case == "request":
+        data["requests"].clear()
+    elif case == "lost-ack":
+        data["acks"].clear()
+    elif case == "receipt-bytes":
+        (box / f"RECEIPT-{rid}.txt").write_text("{}")
+    (state / "state.json").write_text(json.dumps(data))
+    baseline = deepcopy(reg)
+    path = tmp_path / "active.json"
+    loop.save(path, None, reg)
+    original = loop.sha(path)
+    argv = ["loop.py", "--register", str(path), "--exchange", str(tmp_path), "--helper-sha", "0"*64,
+            "--run", "test", "--bind-reviewed", rid, "--media", str(media)]
+    if case == "bad-call":
+        argv.append("--advance")
+    monkeypatch.setattr(loop.sys, "argv", argv)
+    if case not in ("positive", "prior"):
+        with pytest.raises(ValueError):
+            loop.main()
+        assert loop.sha(path) == original
+        return
+    loop.main()
+    actual = loop.read(path)
+    packaging.fv1_successor(baseline, actual)
+    assert actual["previous_register_sha256"] == original
+    assert actual["reviews"][0]["av_sha256"] == "6"*64
+    assert actual["findings"] == baseline["findings"]
+    assert actual["active"]["fixture"].get("av_sha256") == ("6"*64 if case == "positive" else None)
+    after = loop.sha(path)
+    loop.main()
+    assert loop.sha(path) == after
+
+
+def test_fv1_exchange_stale_dropped_ack_and_idempotent_consumption(tmp_path, monkeypatch):
+    import datetime as dt
+    loop = _fv_loop()
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec)
+    row = reg["reviews"][0]
+    rid = row["request_id"]
+    state, box, data = _fv_exchange_records(tmp_path, row)
+    req = data["requests"][rid]
     def check(delta=0):
         (state / "state.json").write_text(json.dumps(data))
         now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=delta)

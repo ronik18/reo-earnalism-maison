@@ -1,3 +1,19 @@
+### Earlier review copies without stream fingerprints
+
+After verified intake, run the existing private worker under its existing lock with
+the normal register, exchange, helper digest and actual run ID. Use
+`--bind-reviewed REQUEST_ID --media EXACT_REVIEW_COPY` separately from `--advance`
+and submission. Verify the private owner, direct parent and transport journal first.
+Use the exact bytes received by the reviewer, including the original subtitle track.
+Only supply a reviewed file already available under the storage policy.
+
+The worker verifies the exchange chain, file hash before and after probing, picture
+and sound packets and decoded selectable captions. It adds only a missing fingerprint.
+An imported historical critique without a Mac request can protect against a repeat
+but cannot select an active baseline. The original film, a new proxy or Drive metadata
+cannot stand in for the reviewed copy. Missing copies keep staging on hold.
+Binding never dispatches a request, changes a finding or authorizes release.
+
 ### Review 7946270301, item 3, admission of one private proof
 
 Run `loop.py dispatch --action build --payload FILE --root TITLE` for an

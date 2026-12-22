@@ -273,6 +273,43 @@ def av_pin(media):
     return hashlib.sha256(result.stdout + b"\x00" + captions.stdout).hexdigest()
 
 
+def bind_reviewed(reg, root, rid, media):
+    """Restore a packet fingerprint from exact previously reviewed bytes. Never select a cut."""
+    check(re.fullmatch(r"[a-zA-Z0-9_-]+", rid), "invalid request ID")
+    rows = [r for r in fv.fv1_inventory(reg).values() if r["kind"] == "external" and r["request_id"] == rid]
+    check(len(rows) == 1, "unknown or duplicate review")
+    row = rows[0]
+    state, box = root / "state", root / "input"
+    ledger = read(state / "state.json")
+    receipt = row.get("receipt_sha256")
+    check(ledger["routing"] is True and fv._fv_digest(receipt) and ledger["receipts"].get(rid) == receipt
+          and fv._fv_digest(row.get("ack_sha256"))
+          and ledger["acks"].get(rid, {}).get("sha256") == row["ack_sha256"], "missing delivery chain")
+    review = read(box / f"REVIEW-{rid}.txt", row["review_sha256"])
+    ack = read(state / f"ACK-{rid}.txt", row["ack_sha256"])
+    check(ack["task_id"] == reg["task_id"], "wrong review task")
+    request = None
+    if rid in ledger["requests"]:
+        pin = row.get("request_sha256")
+        check(fv._fv_digest(pin) and ledger["requests"][rid]["sha256"] == pin, "wrong request")
+        request = read(state / f"REQUEST-{rid}.txt", pin)
+    fv.fv1_transport(row, review, request, ack, read(box / f"RECEIPT-{rid}.txt", receipt))
+    check(media.is_file() and media.absolute() == media.resolve() and media.stat().st_size > 0
+          and sha(media) == row["media_sha256"], "wrong reviewed export")
+    targets = [row]
+    active = reg["active"].get(row["film"])
+    if active and active["media_sha256"] == row["media_sha256"]:
+        check(request and active["contract_sha256"] == row["contract_sha256"],
+              "active cut requires the original bound request")
+        targets.append(active)
+    pin = av_pin(media)
+    check(fv._fv_digest(pin) and sha(media) == row["media_sha256"]
+          and all(t.get("av_sha256", pin) == pin for t in targets), "changed media or fingerprint")
+    for target in targets:
+        target.setdefault("av_sha256", pin)
+    return pin
+
+
 def stage(reg, root, helper_sha, run, admission, media, proof_pin):
     """Stage one new request through fv1-review/1. Returns a local receipt only, never a delivery."""
     check(not reg["pending"], "one pending item per review run")
@@ -313,6 +350,9 @@ def stage(reg, root, helper_sha, run, admission, media, proof_pin):
     active = reg["active"].get(proof["film"])
     check(active and active["media_sha256"] == proof["previous_sha256"]
           and active["contract_sha256"] == proof["contract_sha256"], "stale active baseline")
+    check(all(r.get("av_sha256", active.get("av_sha256")) == active.get("av_sha256")
+              for r in earlier if r["media_sha256"] == proof["previous_sha256"]),
+          "active fingerprint conflicts with review history")
     check(active.get("av_sha256") == proof["previous_av_sha256"] and av_pin(media) == proof["av_sha256"]
           and sha(media) == cut, "unverified stream fingerprint or changed media")
     check(not earlier or any(r["media_sha256"] == proof["previous_sha256"]
@@ -541,11 +581,20 @@ def main():
     parser.add_argument("--admission", type=Path)
     parser.add_argument("--proof-pin")
     parser.add_argument("--media", type=Path)
+    parser.add_argument("--bind-reviewed", metavar="REQUEST_ID")
     args = parser.parse_args()
     os.umask(0o077)
     fv.fv1_private_output(args.register, archive=True)
     old = sha(args.register)
     reg = read(args.register, old)
+    if args.bind_reviewed is not None:
+        check(args.media and not args.advance and args.admission is None and args.proof_pin is None,
+              "bind a reviewed export separately from staging and delivery")
+        pin = bind_reviewed(reg, args.exchange, args.bind_reviewed, args.media)
+        save(args.register, old, reg)
+        check(read(args.register) == reg, "register advanced during binding")
+        print(json.dumps(dict(request_id=args.bind_reviewed, av_sha256=pin, register_sha256=sha(args.register))))
+        return
     reconcile(reg, args.exchange, args.helper_sha, args.run, dt.datetime.now(dt.timezone.utc))
     save(args.register, old, reg)
     if args.advance and reg["pending"]:
