@@ -143,6 +143,36 @@ class PlayableReaderTests(PlayFixture, TestCase):
         self.assertEqual(*pages)
 
 
+def arguments(selector):
+    """The selector with each :is()/:has()/:not() cut out, and the lists that were inside them."""
+    outside, inside, depth = "", [], 0
+    for char in re.sub(r":(?:is|has|not)\(", "(", selector):
+        depth -= char == ")"
+        if depth:
+            inside[-1] += char
+        elif char == "(":
+            inside.append("")
+        elif char != ")":
+            outside += char
+        depth += char == "("
+    return outside, inside
+
+
+def split_list(selectors):
+    return [part.strip() for part in re.split(r",(?![^(]*\))", selectors)]
+
+
+def specificity(selector):
+    """(ids, classes, elements); a list inside :is(), :has() or :not() counts as its strongest member."""
+    outside, inside = arguments(selector)
+    outside, pseudo_elements = re.subn(r"::[-\w]+", "", outside)
+    total = [len(re.findall(r"#[-\w]+", outside)), len(re.findall(r"\.[-\w]+|\[[^]]*\]|:[-\w]+", outside)),
+             len(re.findall(r"(?:^|[\s>+~])[a-z][-\w]*", outside)) + pseudo_elements]
+    for group in inside:
+        total = [a + b for a, b in zip(total, max(specificity(part) for part in split_list(group)))]
+    return tuple(total)
+
+
 class ReaderStyleTests(SimpleTestCase):
     def setUp(self):
         self.css = CSS.read_text()
@@ -176,3 +206,41 @@ class ReaderStyleTests(SimpleTestCase):
         narrow = re.search(r"@media \(max-width:899\.98px\)\{(.*?)\n\}", self.plain, re.S)[1]
         self.assertRegex(narrow, r"\.parallel-row\)\{grid-template-columns:minmax\(0,1fr\)\}")
         self.assertNotRegex("".join(re.findall(r"[^{}]*parallel-(?:row|cell)[^{}]*\{[^{}]*\}", narrow)), r"(?<![-\w])order:|column-reverse")
+
+    def test_specificity_counts_the_strongest_member_of_a_list(self):
+        self.assertEqual(specificity("body.a .b :is(.c,.d,#e):hover"), (1, 3, 1))
+        self.assertEqual(specificity("body.a[data-route=reader] .b .c:hover"), (0, 5, 1))
+
+    def test_a_hovered_bar_control_changes_its_fill_and_its_ink_together_in_both_views(self):
+        """The present book view's hover rule holds an id, so a weaker rule here would lose its fill and keep its ink."""
+        bf = re.sub(r"/\*.*?\*/", "", (CSS.parent.parent / "bf/reader.css").read_text(), flags=re.S)
+        present = [selector.strip() for selector in re.findall(r"([^{}]+:hover)\{background:", bf)
+                   if "rd-view-book .reader-toolbar" in selector]
+        self.assertEqual(len(present), 1)
+        controls = set()
+        for prelude, body in re.findall(r"([^{}]+)\{([^{}]*)\}", self.plain):
+            if ".reader-toolbar" not in prelude or ":hover" not in prelude.replace(":not(:hover)", ""):
+                continue
+            self.assertIn("background:var(--tt-gold-on-binding)", body)
+            self.assertIn(";color:var(--tt-ink)", body)
+            for selector in split_list(prelude):
+                self.assertNotIn("rd-view", selector)
+                self.assertGreaterEqual(specificity(selector), specificity(present[0]), selector)
+                controls.update(re.findall(r"\.room-back|\.reader-tool\b(?!bar)|\.format-switch-item|#parallel-toggle", selector))
+        self.assertEqual(controls, {".room-back", ".reader-tool", ".format-switch-item", "#parallel-toggle"})
+
+    def test_the_settings_are_drawn_last_in_the_bar_as_they_are_reached_last(self):
+        rules = [(prelude, body) for prelude, body in re.findall(r"([^{}]+)\{([^{}]*)\}", self.plain) if ".reader-toolbar" in prelude]
+        orders = {name: {value for prelude, body in rules if name in arguments(prelude)[0] + (arguments(prelude)[1] or [""])[-1]
+                         for value in re.findall(r"(?<![-\w])order:(\d+)", body)}
+                  for name in ("#reader-chapters-trigger", "#parallel-toggle", "#reader-view-toggle", "#reader-settings-trigger")}
+        self.assertEqual(set(map(frozenset, orders.values())), {frozenset({"2"})}, orders)
+        for prelude, body in rules:
+            if "#reader-settings-trigger" in prelude:
+                self.assertNotIn("position:", body)
+
+    def test_stacked_the_translation_label_wears_the_tint_of_its_slips(self):
+        tinted = [prelude for prelude, body in re.findall(r"([^{}]+)\{([^{}]*)\}", self.plain) if "var(--tt-gold-line) 16%" in body]
+        self.assertEqual(len(tinted), 1)
+        for part in ("parallel-cell+.parallel-cell", "p.parallel-label+p.parallel-label"):
+            self.assertIn(part, tinted[0])

@@ -15,7 +15,12 @@ body.tt[data-route=reader]:not(.rd-view-book):not(.reader-theme-true_black) .rea
 body.tt[data-route=reader] .reader-toolbar :is(.room-back,.reader-tool,.format-switch-item),body.tt[data-route=reader] .reader-toolbar #parallel-toggle{min-height:44px;padding:0 16px;border:1.5px solid var(--tt-gold-on-binding);border-radius:999px;background:none;color:var(--tt-gold-on-binding);font:500 16px/1.2 var(--tt-f-ui);white-space:nowrap;text-decoration:none}
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-back{padding:0 12px 0 4px;border-color:transparent}
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-back:not(:hover){color:var(--tt-paper)}
-body.tt[data-route=reader] .reader-toolbar :is(.room-back,.reader-tool,.format-switch-item):hover,body.tt[data-route=reader] .reader-toolbar #parallel-toggle:hover,body.tt[data-route=reader] .reader-toolbar .format-switch-item[aria-current],body.tt[data-route=reader] .reader-toolbar #parallel-toggle[aria-pressed=true]{background:var(--tt-gold-on-binding);box-shadow:none;color:var(--tt-ink)}
+body.tt[data-route=reader] .reader-toolbar .format-switch-item[aria-current],body.tt[data-route=reader] .reader-toolbar #parallel-toggle[aria-pressed=true]{background:var(--tt-gold-on-binding);box-shadow:none;color:var(--tt-ink)}
+/* The id inside :is() is needed: bf/reader.css has one in the book view's hover rule, and the fill and the ink must win together.
+   Only where a pointer can hover: after a tap the fill would stay and look like a switch that is on. */
+@media (hover:hover){
+body.tt[data-route=reader] .reader-toolbar :is(.room-back,.reader-tool,.format-switch-item,#parallel-toggle):hover{background:var(--tt-gold-on-binding);box-shadow:none;color:var(--tt-ink)}
+}
 body.tt[data-route=reader] .reader-toolbar .rd-aa-chip{font:600 20px/1 var(--tt-f-display)}
 body.tt[data-route=reader] .reader-toolbar .rd-aa-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 body.tt[data-route=reader] .reader-toolbar .reader-minutes{color:var(--tt-paper-deep)}
@@ -29,6 +34,8 @@ body.tt[data-route=reader] .reader-progress span{background:linear-gradient(var(
 body.tt[data-route=reader] .rd-btn{border-radius:999px}
 
 /* ---------- the page ---------- */
+/* A short preview still fills the window with paper. */
+body.tt[data-route=reader]:not(.rd-view-book){min-height:100vh}
 body.tt[data-route=reader]:not(.rd-view-book):not(.reader-theme-dark):not(.reader-theme-true_black){background-image:repeating-linear-gradient(90deg,var(--tt-grain) 0 1px,transparent 1px 26px),repeating-linear-gradient(0deg,var(--tt-grain-faint) 0 1px,transparent 1px 4px)}
 body.tt[data-route=reader]:not(.rd-view-book) main.room-page{background:none}
 
@@ -55,41 +62,53 @@ body.tt.room-focused[data-route=reader]:not(.rd-view-book):not(.reader-theme-dar
 body.tt.room-focused[data-route=reader]:not(.rd-view-book):not(.reader-theme-dark):not(.reader-theme-true_black) .room-page #reader .button.secondary:not(dialog *){border-color:var(--tt-binding);color:var(--tt-binding)}
 
 @media (max-width:899.98px){
-/* The name and the settings on the first row, everything else on the second. The site's logo gives its room to the title. */
+/* The name and the minutes on the first row and the tools on the second, in the order the keyboard reaches them; settings
+   that are the only tool stay on the first row. The site's logo gives its room to the title. */
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-wrap{flex-wrap:wrap;gap:4px 8px;padding-top:8px;padding-bottom:8px}
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-wrap::after{content:"";order:1;flex:0 0 100%}
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .reader-tools{display:contents}
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar :is(.reader-format-slot,#reader-chapters-trigger,#parallel-toggle,#reader-view-toggle){order:2}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar:has(.format-switch,#parallel-toggle:not([hidden]),#reader-chapters-trigger:not([hidden])) #reader-settings-trigger{order:2}
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar #parallel-toggle{flex:1 0 auto}
 body.tt[data-route=reader] .reader-toolbar :is(.room-logo-mini,.format-switch-item[aria-current]){display:none}
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .reader-minutes{width:auto;white-space:nowrap}
-body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-back{min-width:44px;padding:0 8px 0 0}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-back{justify-content:center;min-width:44px;padding:0}
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-evening-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:19px;white-space:normal}
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-back span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-body.tt[data-route=reader] .reader-toolbar :is(.reader-tool,.format-switch-item),body.tt[data-route=reader] .reader-toolbar #parallel-toggle{padding:0 12px;font-size:15px}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar :is(.reader-tool,.format-switch-item,#parallel-toggle){padding:0 12px;font-size:15px}
+/* The book view shares one row with the title from 640px, so its pills are smaller. */
+body.tt[data-route=reader].rd-view-book .reader-toolbar :is(.reader-tool,.format-switch-item,#parallel-toggle){padding:0 10px;font-size:14px}
 /* One column: the original, then its translation on a tinted slip, with the thread in the margin on the left. */
 body.tt[data-route=reader] #reader[data-parallel=on] .reading-text{padding-left:44px}
 body.tt[data-route=reader] #reader[data-parallel=on] .tt-rd-thread{left:0}
 body.tt[data-route=reader] #reader[data-parallel=on] :is(.parallel-head,.parallel-row){grid-template-columns:minmax(0,1fr)}
 body.tt[data-route=reader] #reader[data-parallel=on] .reading-text p.parallel-label{margin:0 0 4px}
-body.tt[data-route=reader] #reader[data-parallel=on] .reading-text p.parallel-label+p.parallel-label{margin-bottom:24px;padding-left:0;border:0}
+body.tt[data-route=reader] #reader[data-parallel=on] .reading-text p.parallel-label+p.parallel-label{width:fit-content;margin-bottom:24px;padding:4px 12px;border:0;border-radius:2px}
 body.tt[data-route=reader] #reader[data-parallel=on] .parallel-cell>:last-child{margin-bottom:12px}
-body.tt[data-route=reader] #reader[data-parallel=on] .parallel-cell+.parallel-cell{margin-bottom:32px;padding:12px 12px 0;border:0;border-radius:2px;background:color-mix(in srgb,var(--tt-gold-line) 16%,transparent)}
+body.tt[data-route=reader] #reader[data-parallel=on] .parallel-cell+.parallel-cell{margin-bottom:32px;padding:12px 12px 0;border:0;border-radius:2px}
+body.tt[data-route=reader] #reader[data-parallel=on] .parallel-cell+.parallel-cell,body.tt[data-route=reader] #reader[data-parallel=on] .reading-text p.parallel-label+p.parallel-label{background:color-mix(in srgb,var(--tt-gold-line) 16%,transparent)}
 }
 @media (max-width:600px){
 body.tt[data-route=reader] #reader[data-parallel=on] .reading-text{padding-left:22px}
 }
-/* Book view on a phone: with more than the settings to offer, the tools take a row of their own under the title; the settings stay beside it. */
+@media (min-width:640px) and (max-width:899.98px){
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar:has(#reader-view-toggle:not([hidden])) #reader-settings-trigger{order:2}
+}
+/* Book view on a phone: with more than the settings to offer, the tools take a row of their own under the title. */
 @media (max-width:639.98px){
-body.tt[data-route=reader].rd-view-book .reader-toolbar:has(.format-switch,#parallel-toggle:not([hidden]),#reader-chapters-trigger:not([hidden])) .room-wrap{position:relative}
 body.tt[data-route=reader].rd-view-book .reader-toolbar:has(.format-switch,#parallel-toggle:not([hidden]),#reader-chapters-trigger:not([hidden])) .reader-tools{grid-column:1/-1;grid-row:3;justify-self:stretch;margin-top:4px;justify-content:center}
-body.tt[data-route=reader].rd-view-book .reader-toolbar:has(.format-switch,#parallel-toggle:not([hidden]),#reader-chapters-trigger:not([hidden])) #reader-settings-trigger{position:absolute;top:9px;right:16px}
-body.tt[data-route=reader].rd-view-book .reader-toolbar:has(.format-switch,#parallel-toggle:not([hidden]),#reader-chapters-trigger:not([hidden])) :is(.room-evening-title,.rd-where){margin-right:53px}
+}
+@media (max-width:479.98px){
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar :is(.reader-tool,.format-switch-item,#parallel-toggle){padding:0 8px;font-size:14px}
 }
 @media (max-width:379.98px){
-body.tt[data-route=reader] .reader-toolbar :is(.reader-tool,.format-switch-item),body.tt[data-route=reader] .reader-toolbar #parallel-toggle{padding:0 8px;font-size:14px}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar :is(.reader-tool,.format-switch-item,#parallel-toggle),body.tt[data-route=reader].rd-view-book .reader-toolbar :is(.reader-tool,.format-switch-item,#parallel-toggle){padding:0 5px;font-size:13px}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-wrap,body.tt[data-route=reader].rd-view-book .reader-toolbar .reader-tools{column-gap:4px}
 }
-/* With every tool offered, the bar keeps to one row until there is room for the logo too. */
+/* Until there is room for every tool, the title and the logo: smaller pills, a title of two lines, and no logo beside a format switch. */
 @media (min-width:900px) and (max-width:1099.98px){
+body.tt[data-route=reader] .reader-toolbar :is(.reader-tool,.format-switch-item,#parallel-toggle){padding:0 9px;font-size:14px}
+body.tt[data-route=reader] .reader-toolbar .reader-tools{gap:6px}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-evening-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:19px;white-space:normal}
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar:has(.format-switch) .room-logo-mini{display:none}
 }
