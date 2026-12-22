@@ -1,0 +1,125 @@
+--- a/production/audiovisual/earth-stops/assembly/source-rulings.json
++++ b/production/audiovisual/earth-stops/assembly/source-rulings.json
+@@ -87,11 +87,11 @@
+    "reason": "the only stored build of shot 33 and the one the independent review of the fix-pass-2 clips accepted as a clip (docs/media-studio/render/vector/evidence/review-fix2-clips-20261218.md); recorded so the build is named and not chosen by file time"
+   },
+   "38": {
+-   "sha256": "30f32963240119eeb86ec53eed47b67e6f35681332b17d56daf30e51bea112c4",
+-   "folder": "diagram-clips-fix5",
+-   "by": "root (integration owner)",
+-   "at": "2026-12-18T14:36Z",
+-   "reason": "the fix-pass-5 build that the independent re-review accepted as a clip with no High or Medium open (docs/media-studio/render/vector/evidence/review-fix5-A-20261218.md); Lows are tracked and the clip is not re-made. A clip ruling, not a shot or film acceptance."
++   "sha256": "8a52e0fcbbd7bb01712129916bfe09a63ff80d5b21182251f86684c5779f5736",
++   "folder": "diagram-v6-shots-38-60-r1",
++   "by": "root (integration owner), proposed copy for timing v7",
++   "at": "2026-12-22",
++   "reason": "revised clip accepted as a clip by independent review (docs/media-studio/direction/earth/revisions-independent-review-20261222.md). A clip ruling, not a shot or film acceptance."
+   },
+   "44": {
+    "sha256": "9c4d8224fffb9fa99ff6676099ad53a3da37f8012159947e1bd369aabe822fe3",
+@@ -115,11 +115,11 @@
+    "reason": "the fix-pass-5 build that the independent re-review accepted as a clip with no High or Medium open (docs/media-studio/render/vector/evidence/review-fix5-B-20261218.md); Lows are tracked and the clip is not re-made. A clip ruling, not a shot or film acceptance."
+   },
+   "65": {
+-   "sha256": "818ba26863eaf578027e4de225df83d22beeb4b749407965209938ff16a812bf",
+-   "folder": "diagram-clips-fix5",
+-   "by": "root (integration owner)",
+-   "at": "2026-12-18T14:36Z",
+-   "reason": "the fix-pass-5 build that the independent re-review accepted as a clip with no High or Medium open (docs/media-studio/render/vector/evidence/review-fix5-B-20261218.md); Lows are tracked and the clip is not re-made. A clip ruling, not a shot or film acceptance."
++   "sha256": "dd8477ee61910f1b402ebf8d4060cd71b76e84aee00ae6482536250294ddad6f",
++   "folder": "composite-openend-r1",
++   "by": "root (integration owner), proposed copy for timing v7",
++   "at": "2026-12-22",
++   "reason": "revised clip accepted as a clip by independent review (docs/media-studio/direction/earth/revisions-independent-review-20261222.md). A clip ruling, not a shot or film acceptance."
+   },
+   "20": {
+    "sha256": "7b4b474dde8e777a6c74d493b968e0bbf63e6ca4a7d1d2d3cf83ca956fa560dc",
+@@ -171,18 +171,18 @@
+    "reason": "the round 2 build of shot 59 on the moving plate, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md). A clip ruling, not a shot or film acceptance."
+   },
+   "3": {
+-   "sha256": "86c06c1c5e7efaf98dd85a6bf48fc6586a891506f649e963829fb7bd833a13fb",
+-   "folder": "composite-packageD-r4",
+-   "by": "root (integration owner)",
+-   "at": "2026-12-18T19:41Z",
+-   "reason": "the tidy-pass build of shot 03, accepted as a clip by the independent narrow re-check (docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md); it replaces eef10ab4...21fd. A clip ruling, not a shot or film acceptance."
++   "sha256": "4ec416dd41d62a05f799c63898c606117b404fc86d54edc297a1fef36d029637",
++   "folder": "composite-openend-r1",
++   "by": "root (integration owner), proposed copy for timing v7",
++   "at": "2026-12-22",
++   "reason": "revised clip accepted as a clip by independent review (docs/media-studio/direction/earth/revisions-independent-review-20261222.md). A clip ruling, not a shot or film acceptance."
+   },
+   "4": {
+-   "sha256": "fe711c87464b697de2943010ac82b870173ada0c12b9a9e247c0a2800e25de0f",
+-   "folder": "composite-packageD",
+-   "by": "root (integration owner)",
+-   "at": "2026-12-18T18:06Z",
+-   "reason": "the package D build of shot 04, accepted as a clip by the independent review with Lows only (docs/media-studio/render/composite/evidence/review-packageD-20261218.md). A clip ruling, not a shot or film acceptance."
++   "sha256": "e2288605ce672b2baaac9e709dfe76c363330105dc0cce6a9fdfced55f07f455",
++   "folder": "composite-openend-r2",
++   "by": "root (integration owner), proposed copy for timing v7",
++   "at": "2026-12-22",
++   "reason": "revised clip accepted as a clip by independent review (production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)). A clip ruling, not a shot or film acceptance."
+   },
+   "53": {
+    "sha256": "6b98e2df7d31ff64120726d04a15917e7924efa4e2ca01c01a84b0998b16fce7",
+@@ -192,18 +192,18 @@
+    "reason": "the package D build of shot 53 (the held Earth with the returning question), accepted as a clip by the independent review with Lows only (docs/media-studio/render/composite/evidence/review-packageD-20261218.md). A clip ruling, not a shot or film acceptance."
+   },
+   "1": {
+-   "sha256": "8a018dcb664fa0b6f1ec81b1c86e5f5df28d1723917f70fc2f2bf328f29c50b2",
+-   "folder": "composite-moving3",
+-   "by": "root (integration owner)",
+-   "at": "2026-12-18T19:01Z",
+-   "reason": "the round 2 build of shot 01 on the moving plate, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md). A clip ruling, not a shot or film acceptance."
++   "sha256": "65a0a7a38c794b896bddb676ea3a8933fad0d7d9db1c5c55c745ff6e2ce64b01",
++   "folder": "composite-openend-r1",
++   "by": "root (integration owner), proposed copy for timing v7",
++   "at": "2026-12-22",
++   "reason": "revised clip accepted as a clip by independent review (docs/media-studio/direction/earth/revisions-independent-review-20261222.md). A clip ruling, not a shot or film acceptance."
+   },
+   "37": {
+-   "sha256": "9b0e500c7555589bd81fef315a115e5633008231000d1961b16294dddf294ea3",
+-   "folder": "composite-moving3",
+-   "by": "root (integration owner)",
+-   "at": "2026-12-18T19:01Z",
+-   "reason": "the round 2 build of shot 37 on the moving plate, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md). A clip ruling, not a shot or film acceptance."
++   "sha256": "f32c4497dfc8c85ce41f3eb43ec391f283d615fb138bfd990569054764daf792",
++   "folder": "composite-v6-shot37-r2",
++   "by": "root (integration owner), proposed copy for timing v7",
++   "at": "2026-12-22",
++   "reason": "revised clip accepted as a clip by independent review (production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)). A clip ruling, not a shot or film acceptance."
+   },
+   "61": {
+    "sha256": "1abdb66880cebf21b71f337898bc24b6769b04e5462ed9cde297be50b1a4545d",
+@@ -213,11 +213,11 @@
+    "reason": "the round 2 build of shot 61 on the moving plate, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md). A clip ruling, not a shot or film acceptance."
+   },
+   "2": {
+-   "sha256": "0fa17223878cc2cf48e46eb5b646f5ae9d0fc56ec29374431db3c2cf9f6b2aad",
+-   "folder": "composite-packageD-r4",
+-   "by": "root (integration owner)",
+-   "at": "2026-12-18T19:41Z",
+-   "reason": "the tidy-pass build of shot 02, accepted as a clip by the independent narrow re-check with one new Low (docs/media-studio/render/composite/evidence/packageD-recheck-r4-20261218.md); it replaces b759d60f...62fe. A clip ruling, not a shot or film acceptance."
++   "sha256": "c01c4799347fc091102e8702e352b80bcd80640451d999959fc4ff66950c2442",
++   "folder": "composite-openend-r2",
++   "by": "root (integration owner), proposed copy for timing v7",
++   "at": "2026-12-22",
++   "reason": "revised clip accepted as a clip by independent review (production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)). A clip ruling, not a shot or film acceptance."
+   },
+   "57": {
+    "sha256": "a11a0349586723eb9336ae59671e7cc73c8d378bef3035d1f4bd29300a555c8b",
+@@ -351,6 +351,13 @@
+    "by": "root (integration owner)",
+    "at": "2026-12-19T03:03Z",
+    "reason": "revision 2 build on MV-2 file numbers 39 to 180, accepted as a clip by the independent delta re-check (docs/media-studio/render/composite/evidence/review-shot13-r2-20261219.md). A clip ruling, not a shot or film acceptance."
++  },
++  "60": {
++   "sha256": "d8f00e483b738e5dc0a6a9799aa67ca97c7a36b8ac3eae7ee8492dd3223734a7",
++   "folder": "diagram-v7-shot60-r1",
++   "by": "root (integration owner), proposed copy for timing v7",
++   "at": "2026-12-22",
++   "reason": "revised clip accepted as a clip by independent review (production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)). A clip ruling, not a shot or film acceptance."
+   }
+  },
+  "colour": {

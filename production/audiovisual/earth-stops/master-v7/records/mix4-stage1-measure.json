@@ -1,0 +1,440 @@
+{
+ "master_24bit_vs_16bit_difference_rms_dbfs": -101.2,
+ "files": {
+  "mix4stage1-master.wav": {
+   "sha256": "987c1169878452d5a17de91a2470756f9d7a5f3320a9ae9b6e20eb935829f63a",
+   "bytes": 103032078
+  },
+  "mix4stage1-master-24bit.wav": {
+   "sha256": "be3cde9dfe64fbe3b3a37041e649fb72bc1b7068bccdc6f4ab9ac87f62f20e7e",
+   "bytes": 154548044
+  },
+  "mix4stage1-narration-at-master-level.wav": {
+   "sha256": "fe335e419cef8709af907a37befe39e8f0b1ba0de699696f3c79f62985a6ae4f",
+   "bytes": 206064114
+  },
+  "mix4stage1-bed-at-master-level.wav": {
+   "sha256": "717ca2a2ef1b5f9b2f4d8fa0b7fd3a2675c656746c29ac8c41718d921dae63d5",
+   "bytes": 206064114
+  },
+  "mix4stage1-fx-at-master-level.wav": {
+   "sha256": "e777ce1f833c1701739a831dbbec80b89cf1f65f52442245bd0c70b29a8edbde",
+   "bytes": 206064114
+  },
+  "mix4stage1-music-at-master-level.wav": {
+   "sha256": "8c2a7c766744a22c8abbe53af0e3cf2fb814b819e2119580b58cadeb4961a4e7",
+   "bytes": 206064114
+  }
+ },
+ "loudness": {
+  "master": {
+   "lufs": -14.0,
+   "true_peak": -2.4,
+   "lra": 2.5
+  },
+  "master_16bit_gated": {
+   "lufs": -14.0,
+   "true_peak": -2.4,
+   "lra": 2.5
+  },
+  "narration": {
+   "lufs": -14.0,
+   "true_peak": -4.4,
+   "lra": 2.5
+  },
+  "bed_with_effects": {
+   "lufs": -38.3,
+   "true_peak": -11.3,
+   "lra": 17.7
+  },
+  "music_only": {
+   "lufs": -43.9,
+   "true_peak": -13.6,
+   "lra": 17.4
+  },
+  "effects_only": {
+   "lufs": -29.0,
+   "true_peak": -11.6,
+   "lra": 6.1
+  }
+ },
+ "contract_thresholds_read": {
+  "max_wer": 0.03,
+  "integrated_target": -14.0,
+  "integrated_tolerance": 1.0,
+  "max_true_peak": -1.0,
+  "min_short_term": -18.0,
+  "min_margin": 12.0
+ },
+ "narration_short_term": {
+  "floor": -18.0,
+  "windows": 5169,
+  "min_lufs": -18.0,
+  "quietest_moments": [
+   {
+    "window_end_s": 173.4,
+    "lufs": -18.0
+   },
+   {
+    "window_end_s": 183.7,
+    "lufs": -18.0
+   },
+   {
+    "window_end_s": 261.6,
+    "lufs": -18.0
+   },
+   {
+    "window_end_s": 527.8,
+    "lufs": -18.0
+   },
+   {
+    "window_end_s": 35.0,
+    "lufs": -17.9
+   }
+  ]
+ },
+ "margin": {
+  "threshold_lu": 12.0,
+  "windows": 5169,
+  "min_lu": 13.9,
+  "windows_below": 0,
+  "worst_10_moments_3s_window_end_s": [
+   {
+    "t_s": 394.2,
+    "margin_lu": 13.9
+   },
+   {
+    "t_s": 183.8,
+    "margin_lu": 14.0
+   },
+   {
+    "t_s": 261.6,
+    "margin_lu": 14.4
+   },
+   {
+    "t_s": 285.1,
+    "margin_lu": 15.7
+   },
+   {
+    "t_s": 357.5,
+    "margin_lu": 19.2
+   },
+   {
+    "t_s": 505.3,
+    "margin_lu": 19.5
+   },
+   {
+    "t_s": 379.9,
+    "margin_lu": 20.1
+   },
+   {
+    "t_s": 368.6,
+    "margin_lu": 20.4
+   },
+   {
+    "t_s": 520.6,
+    "margin_lu": 20.4
+   },
+   {
+    "t_s": 493.9,
+    "margin_lu": 20.8
+   }
+  ],
+  "music_only_min_lu": 19.5,
+  "worst_10s_windows_mean_lu": [
+   {
+    "from_s": 183.0,
+    "to_s": 193.0,
+    "mean_margin_lu": 23.89
+   },
+   {
+    "from_s": 503.0,
+    "to_s": 513.0,
+    "mean_margin_lu": 25.22
+   },
+   {
+    "from_s": 373.0,
+    "to_s": 383.0,
+    "mean_margin_lu": 25.27
+   },
+   {
+    "from_s": 348.0,
+    "to_s": 358.0,
+    "mean_margin_lu": 26.0
+   },
+   {
+    "from_s": 393.0,
+    "to_s": 403.0,
+    "mean_margin_lu": 26.3
+   },
+   {
+    "from_s": 493.0,
+    "to_s": 503.0,
+    "mean_margin_lu": 26.5
+   },
+   {
+    "from_s": 363.0,
+    "to_s": 373.0,
+    "mean_margin_lu": 27.39
+   },
+   {
+    "from_s": 513.0,
+    "to_s": 523.0,
+    "mean_margin_lu": 27.55
+   },
+   {
+    "from_s": 133.0,
+    "to_s": 143.0,
+    "mean_margin_lu": 28.02
+   },
+   {
+    "from_s": 213.0,
+    "to_s": 223.0,
+    "mean_margin_lu": 28.07
+   }
+  ]
+ },
+ "ducking": {
+  "method": "ducking gain of mix.duck_and_master = ducked score over the bed given to it, plus 12 dB (its fixed score gain), 50 ms RMS frames, only where the bed is above -85 dBFS; entry = gain falling through -10 dB, exit = rising through -10 dB",
+  "design": "19 dB, 150 ms ramps, 300 ms bridge, 150 ms hold",
+  "frames_with_bed": 9944,
+  "frames_ducked_over_10db": 9216,
+  "share_of_bed_time_ducked": 0.927,
+  "steady_depth_db_median_of_ducked_frames": -19.0,
+  "deepest_db": -19.0,
+  "entries": 100,
+  "exits": 100,
+  "entry_depth_db_deepest_within_3s": {
+   "n": 100,
+   "min": -19.0,
+   "median": -19.0,
+   "max": -19.0
+  },
+  "entry_ramp_s_10_to_90_percent": {
+   "n": 100,
+   "min": 0.0,
+   "median": 0.0,
+   "max": 0.3
+  },
+  "exit_depth_db_before": {
+   "n": 100,
+   "min": -19.0,
+   "median": -19.0,
+   "max": -19.0
+  },
+  "exit_ramp_s_90_to_10_percent": {
+   "n": 100,
+   "min": 0.0,
+   "median": 0.1,
+   "max": 1.55
+  },
+  "shallowest_entries": [
+   {
+    "t_s": 334.35,
+    "depth_db": -19.0
+   },
+   {
+    "t_s": 34.5,
+    "depth_db": -19.0
+   },
+   {
+    "t_s": 37.6,
+    "depth_db": -19.0
+   },
+   {
+    "t_s": 48.35,
+    "depth_db": -19.0
+   },
+   {
+    "t_s": 67.6,
+    "depth_db": -19.0
+   }
+  ],
+  "slowest_exit_ramps": [
+   {
+    "t_s": 183.55,
+    "ramp_s": 1.55
+   },
+   {
+    "t_s": 261.3,
+    "ramp_s": 1.55
+   },
+   {
+    "t_s": 10.1,
+    "ramp_s": 0.1
+   },
+   {
+    "t_s": 14.85,
+    "ramp_s": 0.1
+   },
+   {
+    "t_s": 16.0,
+    "ramp_s": 0.1
+   }
+  ],
+  "narration_speech_spans_by_audiocheck": 81
+ },
+ "masking_2_5khz": {
+  "method": "0.5 s power mean of 2-5 kHz band power, bed (music and effects) minus narration, both at master level, frames where the narration band is within 30 dB of its 95th percentile",
+  "frames_considered": 4514,
+  "median_bed_minus_narration_db": -48.7,
+  "worst_10_moments": [
+   {
+    "t_s": 343.1,
+    "bed_minus_narration_db": -0.9,
+    "narration_band_dbfs": -51.4,
+    "bed_band_dbfs": -52.4
+   },
+   {
+    "t_s": 493.6,
+    "bed_minus_narration_db": -3.2,
+    "narration_band_dbfs": -49.0,
+    "bed_band_dbfs": -52.2
+   },
+   {
+    "t_s": 452.6,
+    "bed_minus_narration_db": -3.3,
+    "narration_band_dbfs": -41.9,
+    "bed_band_dbfs": -45.1
+   },
+   {
+    "t_s": 78.0,
+    "bed_minus_narration_db": -3.7,
+    "narration_band_dbfs": -43.6,
+    "bed_band_dbfs": -47.2
+   },
+   {
+    "t_s": 182.2,
+    "bed_minus_narration_db": -4.2,
+    "narration_band_dbfs": -38.9,
+    "bed_band_dbfs": -43.1
+   },
+   {
+    "t_s": 392.6,
+    "bed_minus_narration_db": -7.5,
+    "narration_band_dbfs": -32.5,
+    "bed_band_dbfs": -40.0
+   },
+   {
+    "t_s": 518.0,
+    "bed_minus_narration_db": -8.3,
+    "narration_band_dbfs": -45.0,
+    "bed_band_dbfs": -53.3
+   },
+   {
+    "t_s": 88.7,
+    "bed_minus_narration_db": -9.0,
+    "narration_band_dbfs": -39.2,
+    "bed_band_dbfs": -48.2
+   },
+   {
+    "t_s": 438.4,
+    "bed_minus_narration_db": -9.8,
+    "narration_band_dbfs": -53.6,
+    "bed_band_dbfs": -63.5
+   },
+   {
+    "t_s": 240.6,
+    "bed_minus_narration_db": -10.2,
+    "narration_band_dbfs": -38.0,
+    "bed_band_dbfs": -48.2
+   }
+  ],
+  "reading": "no contract threshold; a bed within about 12 dB of the narration in this band at a moment is where consonants may be masked: NEEDS A LISTENER"
+ },
+ "silence": {
+  "frames_100ms_below_minus70dbfs_runs_of_0.3s_or_more": [
+   {
+    "from_s": 31.9,
+    "to_s": 33.4,
+    "length_s": 1.5,
+    "min_frame_dbfs": -84.5
+   },
+   {
+    "from_s": 104.1,
+    "to_s": 104.4,
+    "length_s": 0.3,
+    "min_frame_dbfs": -73.4
+   },
+   {
+    "from_s": 114.7,
+    "to_s": 116.3,
+    "length_s": 1.6,
+    "min_frame_dbfs": -84.5
+   },
+   {
+    "from_s": 172.1,
+    "to_s": 173.6,
+    "length_s": 1.5,
+    "min_frame_dbfs": -85.7
+   },
+   {
+    "from_s": 233.6,
+    "to_s": 233.9,
+    "length_s": 0.3,
+    "min_frame_dbfs": -74.3
+   },
+   {
+    "from_s": 339.5,
+    "to_s": 340.5,
+    "length_s": 1.0,
+    "min_frame_dbfs": -86.7
+   },
+   {
+    "from_s": 441.8,
+    "to_s": 443.3,
+    "length_s": 1.5,
+    "min_frame_dbfs": -82.1
+   },
+   {
+    "from_s": 526.6,
+    "to_s": 536.6,
+    "length_s": 10.0,
+    "min_frame_dbfs": -200.0
+   }
+  ],
+  "digital_zero_samples_runs_over_0.1s": 1
+ },
+ "clipping": {
+  "samples_abs_ge_0.9999": 0,
+  "peak_dbfs": -2.47,
+  "true_peak_dbtp": -2.4
+ },
+ "tail": {
+  "master_seconds": 536.625,
+  "last_sample_above_minus70dbfs_s": 526.85,
+  "last_narration_sample_above_minus60dbfs_s": 526.598,
+  "last_music_sample_above_minus70dbfs_s": 523.766,
+  "last_second_rms_dbfs_per_second_final_10_s": [
+   -22.5,
+   -87.2,
+   -126.7,
+   -200.0,
+   -200.0,
+   -200.0,
+   -200.0,
+   -200.0,
+   -200.0,
+   -200.0
+  ],
+  "last_sample_abs": 0.0,
+  "first_sample_abs": 0.0
+ },
+ "moments": {
+  "three_loudest_music_only_3s_windows": [
+   {
+    "window_end_s": 505.5,
+    "lufs": -35.6
+   },
+   {
+    "window_end_s": 373.4,
+    "lufs": -38.3
+   },
+   {
+    "window_end_s": 394.4,
+    "lufs": -38.3
+   }
+  ],
+  "quietest_narration_window_end_s": 173.4
+ }
+}
