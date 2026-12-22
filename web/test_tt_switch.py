@@ -159,8 +159,8 @@ class ParityHelperTests(TTPageCase):
 
     def test_named_template_must_be_the_one_the_tt_render_used(self):
         with self.assertRaises(AssertionError) as raised:
-            self.assert_parity("/en/pass/", template="web/tt/pass.html")
-        self.assertIn("web/tt/pass.html", str(raised.exception))
+            self.assert_parity("/en/pass/", template="web/tt/does_not_exist.html")
+        self.assertIn("web/tt/does_not_exist.html", str(raised.exception))
         directory = fixture_dir_holding(self, "web/tt/pass.html", "{% extends 'web/pass.html' %}")
         with self.settings(TEMPLATES=with_extra_dir(directory)):
             self.assert_parity("/en/pass/", template="web/tt/pass.html")

@@ -724,3 +724,20 @@ STRINGS.update({
     "now_on_shelf": ("Now on the shelf", "এখন তাকে"),
     "footer_tagline": ("Good books. Wider horizons. A Reo Enterprise venture.", "ভালো বই। প্রসারিত দিগন্ত। রিও এন্টারপ্রাইজের একটি উদ্যোগ।"),
 })
+# The Thread and Tongues shell (templates/web/tt/shell.html): follow strip, tab bar and footer.
+STRINGS.update({
+    "strip_line": ("Good books. Wider horizons.", "ভালো বই। প্রসারিত দিগন্ত।"),
+    "follow_us": ("Follow us", "আমাদের অনুসরণ করুন"),
+    "follow_nav_label": ("Follow Earnalism", "আর্নালিজম অনুসরণ করুন"),
+    "social_subscribe": ("Subscribe", "সাবস্ক্রাইব করুন"),
+    "social_follow": ("Follow", "অনুসরণ করুন"),
+    "social_link_label": ("Earnalism on {name}", "{name}-এ আর্নালিজম"),
+    "social_subscribe_label": ("Subscribe to Earnalism on {name}", "{name}-এ আর্নালিজম সাবস্ক্রাইব করুন"),
+    "tabs_label": ("Sections", "বিভাগ"),
+    "tab_you": ("You", "আপনি"),
+    "footer_refunds": ("Refunds", "অর্থ ফেরত"),
+    "footer_open_in": ("Open in {countries}.", "{countries}-এ খোলা।"),
+    "footer_copyright": ("© {year} Earnalism", "© {year} আর্নালিজম"),
+    "footer_operator": ("operated by Reo Enterprise. Public-domain works and licensed editions keep their own terms.", "পরিচালনায় রিও এন্টারপ্রাইজ। পাবলিক ডোমেইনের রচনা ও লাইসেন্সপ্রাপ্ত সংস্করণের নিজস্ব শর্ত প্রযোজ্য।"),
+    "footer_venture": ("A Reo Enterprise venture.", "রিও এন্টারপ্রাইজের একটি উদ্যোগ।"),
+})

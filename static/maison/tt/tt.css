@@ -9,7 +9,9 @@
    .tt-chip(.is-on) .tt-seg (children, .is-on) .tt-card .tt-tag .tt-field (the control, or a wrapper of one)
    .tt-book3       --r or --l: <span class="tt-book3 tt-book3--r"><span class="tt-book3__body"><span class="tt-book3__pages"></span><img></span></span>
                    set its width on the element; the cover keeps 2:3
-   .tt-rule .tt-progress .tt-p-0..100 .tt-knot   written by {% load thread %}   .tt-vthread  upright thread */
+   .tt-rule .tt-progress .tt-p-0..100 .tt-knot   written by {% load thread %}   .tt-vthread  upright thread
+   .tt-strip .tt-head .tt-nav .tt-foot .tt-tabs   the shell (templates/web/tt/shell.html)
+   --tt-tab-h      height of the phone tab bar without the safe-area inset; 0px where there is no bar */
 
 body.tt{
   --tt-paper:#FBF6EC;--tt-paper-deep:#F1E6D2;--tt-rose-wash:#EBD3CF;--tt-card:#FFFDF7;
@@ -23,6 +25,7 @@ body.tt{
   --tt-f-ui:'DM Sans','Noto Sans Bengali',system-ui,sans-serif;
   --tt-f-read:'Source Serif 4','Noto Serif Bengali',Georgia,serif;
   --tt-f-bn:'Noto Serif Bengali','Cormorant Garamond',serif;
+  --tt-tab-h:0px;
   margin:0;overflow-x:clip;background:var(--tt-paper);color:var(--tt-ink);font:400 17px/1.6 var(--tt-f-ui)
 }
 body.tt *,body.tt ::before,body.tt ::after{box-sizing:border-box}
@@ -33,7 +36,7 @@ body.tt .tt-linen .tt-card:focus-visible,body.tt .tt-linen .tt-field:focus-visib
 
 /* The ground sets the colours of what sits on it. A card or field is paper again, wherever it is placed. */
 body.tt,.tt-card,.tt-field{--tt-accent:var(--tt-binding);--tt-accent-hover:var(--tt-binding-deep);--tt-on-accent:var(--tt-paper);--tt-label:var(--tt-gold-text);--tt-tag-line:var(--tt-line-60)}
-.tt-linen{--tt-accent:var(--tt-gold-on-binding);--tt-accent-hover:var(--tt-thread-light);--tt-on-accent:var(--tt-ink);--tt-label:var(--tt-gold-on-binding);--tt-tag-line:var(--tt-gold-on-binding)}
+.tt-linen,.tt-strip{--tt-accent:var(--tt-gold-on-binding);--tt-accent-hover:var(--tt-thread-light);--tt-on-accent:var(--tt-ink);--tt-label:var(--tt-gold-on-binding);--tt-tag-line:var(--tt-gold-on-binding)}
 
 .tt-wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
 .tt-laid{background-image:repeating-linear-gradient(90deg,var(--tt-grain) 0 1px,transparent 1px 26px),repeating-linear-gradient(0deg,var(--tt-grain-faint) 0 1px,transparent 1px 4px)}
@@ -112,6 +115,106 @@ body.tt{font-size:16px}
 .tt-seg>*{padding:0 12px;font-size:14.5px}
 .tt-book3--r .tt-book3__body,.tt-book3--l .tt-book3__body,.tt-book3--r:hover .tt-book3__body,.tt-book3--l:hover .tt-book3__body{transform:none}
 }
+/* ---------- the shell ---------- */
+/* Pages in the present design sit on plain paper here: no fibre overlay, in any member theme. */
+body.tt.room.bf[class]:not(.room-focused){background:var(--tt-paper)}
+body.tt:not(.room-focused)::before{content:none}
+body.tt .room-logo-mini{box-sizing:content-box}
+/* The sticky strip and the tab bar must not cover what the keyboard or a link lands on. */
+body.tt :focus-visible,body.tt :target{scroll-margin-top:72px;scroll-margin-bottom:calc(var(--tt-tab-h) + 16px + env(safe-area-inset-bottom))}
+
+.tt-logo{display:block;width:330px;max-width:100%;aspect-ratio:1126/293;overflow:hidden}
+.tt-logo>img{display:block;width:124.33%;max-width:none;height:auto;margin:-8.526% 0 0 -6.838%}
+
+.tt-strip{position:sticky;top:0;z-index:40;background:var(--tt-binding-deep);color:var(--tt-paper)}
+.tt-strip__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:8px;padding-bottom:8px}
+.tt-strip__line{font:italic 400 21px/1.6 var(--tt-f-display);color:var(--tt-accent)}
+.tt-follow{display:flex;align-items:center;gap:8px}
+.tt-follow__label{margin-right:8px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--tt-paper-deep)}
+.tt-soc{display:flex;flex:none;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;border:1.5px solid var(--tt-accent);border-radius:999px;color:var(--tt-accent);font:600 15px/1.6 var(--tt-f-ui);text-decoration:none;transition:background-color .25s,color .25s,transform .25s}
+.tt-soc>svg{width:21px;height:21px}
+.tt-soc--pill{width:auto;padding:0 16px 0 12px}
+.tt-soc--pill>svg{width:24px;height:24px}
+.tt-soc--pill,.tt-soc:hover{background-color:var(--tt-accent);color:var(--tt-on-accent)}
+.tt-soc:hover{transform:translateY(-2px)}
+.tt-soc--pill:hover{background-color:var(--tt-accent-hover)}
+
+.tt-head{position:relative;z-index:30;background-color:var(--tt-paper)}
+.tt-head__top{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:16px}
+.tt-head__home{display:block;min-width:0}
+.tt-head__end{display:flex;flex:none;align-items:center;gap:24px}
+.tt-head .tt-btn{font:600 17px/1.6 var(--tt-f-ui);white-space:nowrap}
+.tt-install{min-height:54px;padding:12px 16px}
+.tt-install::before{content:"";flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A0B14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A0B14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E") center/contain no-repeat}
+.tt-head__link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--tt-accent);text-underline-offset:4px}
+.tt-head__link:hover{color:var(--tt-accent-hover)}
+.tt-account,.tt-menu-btn{display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1.5px solid var(--tt-accent);border-radius:50%;background:var(--tt-accent);color:var(--tt-on-accent)}
+.tt-account:hover,.tt-menu-btn:hover{border-color:var(--tt-accent-hover);background:var(--tt-accent-hover);color:var(--tt-on-accent)}
+.tt-account>svg,.tt-menu-btn>svg{width:24px;height:24px}
+.tt-menu-btn,.tt-nav>.tt-nav__extra{display:none}
+.tt-nav{display:flex;flex-wrap:wrap;gap:0 32px;margin-top:16px;border-top:1px solid var(--tt-ink-30);border-bottom:1px solid var(--tt-ink-30)}
+.tt-nav__a,.tt-nav__extra{color:var(--tt-ink);font:500 18px/1.6 var(--tt-f-ui);text-decoration:none}
+.tt-nav__a{min-width:44px;padding:12px 0 8px;border-bottom:3px solid transparent}
+.tt-nav__a:hover{border-bottom-color:var(--tt-line-60)}
+.tt-nav__a[aria-current]{border-bottom-color:var(--tt-gold-line);color:var(--tt-accent);font-weight:600}
+
+/* app.css lays out bare footer, h2 and p elements, so each is set again here. */
+.tt-foot{display:block;max-width:none;margin:72px 0 0;padding:0 0 48px;border:0;color:var(--tt-ink-soft);font-size:15px}
+.tt-foot__cols{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:32px 48px;padding-top:32px;padding-bottom:32px}
+.tt-foot__cols::before,.tt-foot__bar{border-top:1px solid var(--tt-ink-30)}
+.tt-foot__cols::before{content:"";flex:0 0 100%}
+.tt-foot__brand{flex:1 1 300px;min-width:0}
+.tt-foot__brand>.tt-logo{width:380px}
+.tt-foot p{margin:0;max-width:none;color:inherit}
+.tt-foot__brand>p{margin-top:12px;max-width:44ch}
+.tt-foot h2{margin:0;font:600 15px/1.6 var(--tt-f-ui);color:var(--tt-ink)}
+.tt-foot ul{margin:0;padding:0;list-style:none}
+.tt-foot li>a{display:flex;align-items:center;min-width:44px;min-height:44px;margin:0}
+.tt-foot__hint{max-width:24ch}
+.tt-foot__bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;padding-top:16px}
+.tt-foot__bar strong{font-weight:600;color:var(--tt-ink)}
+
+.tt-tabs{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:space-around;padding:0 4px env(safe-area-inset-bottom);border-top:1px solid var(--tt-ink-30);background:var(--tt-paper);box-shadow:0 -12px 24px -18px var(--tt-ink-50)}
+.tt-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:60px;height:56px;border-top:3px solid transparent;color:var(--tt-ink-soft);font:400 13px/1.4 var(--tt-f-ui);text-decoration:none}
+.tt-tab>svg{width:24px;height:24px}
+.tt-tab[aria-current]{border-top-color:var(--tt-gold-line);color:var(--tt-accent);font-weight:600}
+/* The reading page has its own bar and no site header or strip (boards desktop-reader and phone-reader). */
+body.tt[data-route=reader] :is(.tt-strip,.tt-head){display:none}
+
+@media (max-width:899.98px){
+body.tt:not(.room-focused){--tt-tab-h:57px}
+body.tt:not(.room-focused)>main{padding-bottom:calc(var(--tt-tab-h) + env(safe-area-inset-bottom))}
+.tt-strip--bare,.tt-strip__line,.tt-follow__label{display:none}
+.tt-strip__in{padding:8px 12px}
+.tt-follow{flex:1;justify-content:space-between;gap:4px}
+.tt-soc>svg{width:20px;height:20px}
+.tt-soc--pill{padding:0 12px 0 8px;font-size:14.5px}
+.tt-soc--pill>svg{width:24px;height:24px}
+.tt-head{border-bottom:1px solid var(--tt-ink-30)}
+.tt-head>.tt-wrap{padding-left:16px;padding-right:16px}
+.tt-head__top{gap:12px;padding:12px 0}
+.tt-head__home>.tt-logo{width:206px}
+.tt-head__end{gap:8px}
+.tt-head__link,.tt-head__end>.tt-head__start,.tt-head__end>.tt-install--member{display:none}
+.tt-head .tt-install{gap:0;width:46px;min-height:46px;padding:0;font-size:0}
+.tt-install::before{width:22px;height:22px}
+.tt-account,.tt-menu-btn{display:flex;width:46px;height:46px}
+.tt-account{background:none;color:var(--tt-accent)}
+.tt-menu-btn{border-radius:2px}
+.tt-nav{display:none}
+.tt-nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;max-height:calc(100dvh - 72px);margin:0;padding:8px 16px 24px;overflow-y:auto;border-top:0;background:var(--tt-paper);box-shadow:0 24px 30px -22px var(--tt-ink-50)}
+.tt-nav__a,.tt-nav>.tt-nav__extra{display:flex;align-items:center;min-height:48px;padding:0;border-bottom:1px solid var(--tt-line-35)}
+.tt-nav__a[aria-current]{border-bottom:3px solid var(--tt-gold-line)}
+.tt-nav>.tt-btn{min-height:56px;margin-top:16px;border:0;color:var(--tt-on-accent)}
+.tt-foot__cols{gap:24px 48px}
+.tt-foot{padding-bottom:calc(24px + var(--tt-tab-h) + env(safe-area-inset-bottom))}
+.tt-tabs{display:flex}
+}
+@media (max-width:379.98px){
+.tt-soc--pill{width:44px;padding:0}
+.tt-soc--pill>span{display:none}
+}
+
 /* Stillness, asked for by the device or in the member's settings. */
 @media (prefers-reduced-motion:reduce){
 body.tt *,body.tt ::before,body.tt ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

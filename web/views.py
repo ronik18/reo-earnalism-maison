@@ -18,6 +18,7 @@ from billing.founding import founding_plans_open, founding_prices
 from core.api import DomainError
 from .design import active_design, apply_preview, resolve_template, shell_template
 from .i18n import catalogue, text
+from .social import social_links
 
 
 def trusted_territory(request):
@@ -83,7 +84,7 @@ def context(request, locale, **extra):
         except ObjectDoesNotExist:
             pass
     return {
-        "design": design, "shell_template": shell_template(design),
+        "design": design, "shell_template": shell_template(design), "social_links": social_links(),
         "auth_bootstrap":{"mode":extra.get("auth_mode","sign-in"),"return_path":safe_return(request.POST.get("return_to",request.GET.get("return_to")),locale),"email":extra.get("values",{}).get("email","")},
         "india_first_launch": bool(getattr(django_settings, "INDIA_FIRST_LAUNCH_ENABLED", False)),
         "adult_only_signup": __import__("accounts.enrollment", fromlist=["account_mode"]).account_mode(getattr(request, "territory", None)) == "adult_only",

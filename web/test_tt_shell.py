@@ -1,0 +1,237 @@
+"""The tt shell: the follow strip, header, navigation, footer and phone tab bar around every page of the new design."""
+import json
+import re
+import tempfile
+from datetime import date
+from html import unescape
+from pathlib import Path
+from unittest import mock
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.test import SimpleTestCase, override_settings
+from django.utils.html import strip_tags
+
+from .social import social_links
+from .test_tt_thread import colour_offences, declarations
+from .tt_testing import TTPageCase, sign_in
+
+STATIC = Path(settings.BASE_DIR) / "static/maison"
+READER = "/en/read/20000000-0000-4000-8000-000000000001/40000000-0000-4000-8000-000000000001/"
+SAMPLE = {"youtube": "https://www.youtube.com/@sample", "instagram": "https://www.instagram.com/sample/",
+          "facebook": "https://www.facebook.com/sample/", "x": "https://x.com/sample",
+          "linkedin": "https://www.linkedin.com/company/sample/", "threads": "https://www.threads.com/@sample"}
+# bf/bf.js is the bf menu script; tt/tt.js does its work for the tt header, whose navigation is #tt-nav.
+DROPPED = ("bf.js", "bf-nav")
+
+
+class SocialLinkTests(SimpleTestCase):
+    def test_only_confirmed_https_links_on_their_own_host_are_returned(self):
+        links = social_links({"youtube": "https://www.youtube.com/@x", "instagram": "", "facebook": "http://facebook.com/x",
+                              "x": "https://evil.example/x", "linkedin": "https://www.linkedin.com/company/x/", "threads": "javascript:alert(1)"})
+        self.assertEqual([link["key"] for link in links], ["youtube", "linkedin"])
+        self.assertEqual(links[0]["action"], "Subscribe")
+        self.assertEqual(links[1], {"key": "linkedin", "name": "LinkedIn", "url": "https://www.linkedin.com/company/x/", "action": "Follow"})
+
+    def test_order_is_fixed_whatever_the_order_given(self):
+        links = social_links(dict(reversed(SAMPLE.items())))
+        self.assertEqual([link["key"] for link in links], ["youtube", "instagram", "facebook", "x", "linkedin", "threads"])
+
+    def test_look_alike_hosts_and_values_that_are_not_addresses_are_refused(self):
+        for value in ("https://x.com.evil.example/a", "https://x.com@evil.example/a", "https://notx.com/a", "https://[x.com/a",
+                      "HTTPS//x.com/a", None, 7, ["https://x.com/a"]):
+            with self.subTest(value=value):
+                self.assertEqual(social_links({"x": value}), [])
+
+    def test_shipped_contract_confirms_no_address_yet(self):
+        contract = json.loads((Path(settings.BASE_DIR) / "contracts/social-links.json").read_text())
+        self.assertEqual(contract, {"schema": "social-links/v1", "confirmed": "", "links": dict.fromkeys(SAMPLE, "")})
+        self.assertEqual(social_links(), [])
+
+    def test_missing_or_malformed_contract_gives_no_links(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "social-links.json"
+            with mock.patch("web.social.CONTRACT", path):
+                self.assertEqual(social_links(), [])
+                for body in (b"{", b"[]", b'{"links": []}', b'"x"', b"\xff"):
+                    path.write_bytes(body)
+                    with self.subTest(body=body):
+                        self.assertEqual(social_links(), [])
+                path.write_text(json.dumps({"links": SAMPLE}))
+                self.assertEqual(len(social_links()), 6)
+
+
+@override_settings(MAISON_DESIGN="tt")
+class ShellTests(TTPageCase):
+    def setUp(self):
+        super().setUp()
+        self.member = get_user_model().objects.create_user("tt-shell@example.test", "Local-Shell-2026", is_verified=True)
+
+    def html(self, url="/en/pass/", links=None, **headers):
+        with mock.patch("web.views.social_links", return_value=social_links(links or {})):
+            response = self.client.get(url, **headers)
+        self.assertEqual(response.status_code, 200, url)
+        self.assertIn("web/tt/shell.html", [template.name for template in response.templates])
+        return response.content.decode()
+
+    def part(self, html, opening, closing):
+        self.assertIn(opening, html)
+        start = html.index(opening)
+        return html[start:html.index(closing, start)]
+
+    def header(self, html):
+        return self.part(html, "<header", "</header>")
+
+    def tabs(self, html):
+        return self.part(html, '<nav class="tt-tabs" aria-label="Sections">', "</nav>")
+
+    def test_shell_keeps_every_hook_of_the_bf_shell(self):
+        for url in ("/en/pass/", "/en/learn/", READER):
+            for user in (None, self.member):
+                with self.subTest(url=url, user=user):
+                    self.assert_parity(url, user=user, dropped=DROPPED, template="web/tt/shell.html")
+
+    def test_no_inline_styles(self):
+        self.assert_policy_clean(self.html(links=SAMPLE))
+        self.assert_policy_clean(self.html(READER))
+
+    def test_body_keeps_the_present_classes_and_adds_tt(self):
+        self.assertRegex(self.html(), r'<body [^>]*data-tt="shell"[^>]*class="room maison bf tt theme-light"')
+        self.assertRegex(self.html(READER), r'<body [^>]*class="room maison bf tt theme-light room-focused bf-stage')
+
+    def test_stylesheets_load_in_order_with_tt_last(self):
+        names = re.findall(r'<link rel="stylesheet" href="/static/maison/([^"?]+)', self.html())
+        self.assertEqual(names[:5], ["fonts/typography.css", "app.css", "room/room.css", "bf/bf.css", "tt/tt.css"])
+
+    def test_guest_sees_sign_in_and_start_and_member_sees_vault(self):
+        header = self.header(self.html())
+        self.assertIn('href="/en/sign-in/?return_to=', header)
+        self.assertIn('href="/en/sign-up/?return_to=', header)
+        self.assertNotIn('href="/en/vault/"', header)
+        sign_in(self.client, self.member)
+        header = self.header(self.html())
+        self.assertIn('href="/en/vault/"', header)
+        self.assertIn('href="/en/settings/"', header)
+        self.assertNotIn("/en/sign-up/", header)
+        self.assertNotIn("/en/sign-in/", header)
+
+    def test_sign_in_page_does_not_offer_start_reading_twice(self):
+        self.assertNotIn("/en/sign-up/", self.header(self.html("/en/sign-in/")))
+
+    def test_navigation_order_and_current_page(self):
+        nav = self.part(self.html("/en/explore/?format=audio"), '<nav class="tt-nav" id="tt-nav" aria-label="Main">', "</nav>")
+        links = re.findall(r'<a class="tt-nav__a" href="([^"]+)"([^>]*)>([^<]+)</a>', nav)
+        self.assertEqual([label for _, _, label in links], ["Library", "Read", "Listen", "Watch", "Learn", "Earnalism Pass"])
+        self.assertEqual([label for _, state, label in links if 'aria-current="page"' in state], ["Listen"])
+
+    def test_store_app_reader_gets_no_pass_link_in_header_or_tab_bar(self):
+        html = self.html("/en/learn/", HTTP_USER_AGENT="Mozilla/5.0 EarnalismApp/1.0")
+        self.assertNotIn("/en/pass/", self.header(html))
+        self.assertNotIn("/en/pass/", self.tabs(html))
+        self.assertNotIn("/en/pass/", self.part(html, "<footer", "</footer>"))
+        self.assertIn("/en/pass/", self.header(self.html("/en/learn/")))
+
+    def current_tabs(self, url):
+        tabs = re.findall(r'<a class="tt-tab" href="[^"]+"([^>]*)>(.*?)</a>', self.tabs(self.html(url)), re.S)
+        self.assertEqual([strip_tags(body).strip() for _, body in tabs], ["Library", "Listen", "Learn", "Vault", "You"])
+        return [strip_tags(body).strip() for state, body in tabs if 'aria-current="page"' in state]
+
+    def test_tab_bar_marks_the_current_section_and_is_absent_on_focused_pages(self):
+        self.assertEqual(self.current_tabs("/en/learn/"), ["Learn"])
+        self.assertEqual(self.current_tabs("/en/explore/"), ["Library"])
+        self.assertEqual(self.current_tabs("/en/explore/?format=audio"), ["Listen"])
+        self.assertEqual(self.current_tabs("/en/series/"), ["Library"])
+        self.assertEqual(self.current_tabs("/en/pass/"), [])
+        self.assertNotIn('aria-label="Sections"', self.html(READER))
+        sign_in(self.client, self.member)
+        self.assertEqual(self.current_tabs("/en/vault/"), ["Vault"])
+        self.assertEqual(self.current_tabs("/en/settings/"), ["You"])
+
+    def test_tab_bar_sends_a_guest_through_sign_in_and_back(self):
+        tabs = self.tabs(self.html("/en/learn/"))
+        self.assertIn('href="/en/sign-in/?return_to=/en/vault/"', tabs)
+        self.assertIn('href="/en/sign-in/?return_to=/en/settings/"', tabs)
+        sign_in(self.client, self.member)
+        tabs = self.tabs(self.html("/en/learn/"))
+        self.assertIn('href="/en/vault/"', tabs)
+        self.assertIn('href="/en/settings/"', tabs)
+        self.assertNotIn("sign-in", tabs)
+
+    def test_strip_without_confirmed_links_has_no_empty_anchor(self):
+        html = self.html()
+        self.assertNotIn('href=""', html)
+        self.assertNotIn('aria-label="Follow Earnalism"', html)
+        self.assertNotIn("Follow us", re.sub(r"<script.*?</script>", "", html, flags=re.S))
+        self.assertIn('<div class="tt-strip tt-strip--bare">', html)
+        self.assertIn("Good books. Wider horizons.", html)
+
+    def test_external_links_open_safely(self):
+        html = self.html(links=SAMPLE)
+        strip = self.part(html, '<nav class="tt-follow" aria-label="Follow Earnalism">', "</nav>")
+        anchors = re.findall(r"<a [^>]*>", strip)
+        self.assertEqual(len(anchors), 6)
+        for anchor, name in zip(anchors, ("YouTube", "Instagram", "Facebook", "X", "LinkedIn", "Threads")):
+            self.assertIn('target="_blank" rel="noopener"', anchor)
+            self.assertRegex(anchor, f'aria-label="[^"]*Earnalism on {name}"')
+        # The one link with words on it is named by those words too.
+        self.assertIn('aria-label="Subscribe to Earnalism on YouTube"', anchors[0])
+        footer = self.part(html, "<footer", "</footer>")
+        for url in SAMPLE.values():
+            self.assertIn(f'<a href="{url}" target="_blank" rel="noopener">', footer)
+
+    def test_every_icon_used_by_the_shell_is_in_the_sprite_once(self):
+        html = self.html(links=SAMPLE)
+        symbols = re.findall(r'<symbol id="([^"]+)"', html)
+        self.assertEqual(len(symbols), len(set(symbols)))
+        self.assertLessEqual(set(re.findall(r'<use href="#([^"]+)"', html)), set(symbols))
+        self.assertLessEqual(set(re.findall(r'<symbol id="([^"]+)"', (Path(settings.BASE_DIR) / "templates/web/shell_bf.html").read_text())), set(symbols))
+
+    def test_copyright_bar_names_the_operator_and_the_current_year(self):
+        footer = self.part(self.html(), "<footer", "</footer>")
+        words = " ".join(unescape(strip_tags(footer)).split())
+        self.assertIn(f"© {date.today().year} Earnalism · operated by Reo Enterprise. "
+                      "Public-domain works and licensed editions keep their own terms.", words)
+        self.assertIn("A Reo Enterprise venture.", words)
+
+    def test_footer_names_the_open_countries_only_where_the_page_has_them(self):
+        self.assertRegex(self.part(self.html("/en/"), "<footer", "</footer>"), r"<p>Open in [A-Z][^<]+\.</p>")
+        self.assertNotIn("Open in ", self.part(self.html(), "<footer", "</footer>"))
+
+    def test_install_control_and_hint_are_there_once_and_hidden(self):
+        html = self.html()
+        self.assertEqual(html.count("data-install-app"), 1)
+        self.assertRegex(html, r'<button type="button" class="[^"]*" data-install-app hidden>Install the app</button>')
+        self.assertRegex(html, r'<p class="[^"]*" data-install-ios hidden>On iPhone, tap Share, then Add to Home Screen\.</p>')
+
+    def test_logo_is_the_official_file_with_its_full_text_and_size(self):
+        self.assertIn('<img src="/static/maison/logo.png" alt="Earnalism — Where Learning Becomes Earning — A Reo Enterprise venture" width="1400" height="500">',
+                      self.header(self.html()))
+
+
+class ShellStyleTests(SimpleTestCase):
+    def setUp(self):
+        self.css = (STATIC / "tt/tt.css").read_text()
+        self.phone = "".join(re.findall(r"@media \(max-width:899\.98px\)\{(.*?)\n\}", self.css, re.S))
+
+    def test_tab_bar_height_is_a_property_only_where_the_bar_shows(self):
+        self.assertEqual(declarations(self.css, "body.tt")["--tt-tab-h"], "0px")
+        self.assertEqual(declarations(self.css, ".tt-tabs")["display"], "none")
+        self.assertIn("--tt-tab-h", declarations(self.phone, "body.tt:not(.room-focused)"))
+        self.assertEqual(declarations(self.phone, ".tt-tabs")["display"], "flex")
+
+    def test_nothing_hides_behind_the_tab_bar(self):
+        inset = "env(safe-area-inset-bottom)"
+        self.assertIn(inset, declarations(self.css, ".tt-tabs")["padding"])
+        for selector in ("body.tt:not(.room-focused)>main", ".tt-foot"):
+            value = declarations(self.phone, selector)["padding-bottom"]
+            self.assertIn("var(--tt-tab-h)", value, selector)
+            self.assertIn(inset, value, selector)
+
+    def test_strip_is_a_burgundy_ground_and_is_left_out_on_a_phone_without_links(self):
+        self.assertEqual(declarations(self.css, ".tt-strip")["--tt-accent"], "var(--tt-gold-on-binding)")
+        self.assertEqual(declarations(self.phone, ".tt-strip--bare")["display"], "none")
+
+    def test_menu_script_switches_at_the_same_width_as_the_styles(self):
+        script = (STATIC / "tt/tt.js").read_text()
+        self.assertIn("(min-width:900px)", script)
+        self.assertEqual(colour_offences(self.css), [])
