@@ -1,0 +1,86 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-22",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "assets": [
+  {
+   "status": "PROPOSED",
+   "ease": "both",
+   "head": 12,
+   "tail": 12,
+   "id": "THK-F1-W3-mansion-v2",
+   "repair": "F1",
+   "source": "stills/stills-ed96d9b7-c2of4/f01s010-16--c1.png",
+   "source_sha256": "ff1a3df99f4e5daff69e20c464f07999a9039ce1069b2264f6a8205b9558c483",
+   "box0": [
+    0,
+    6,
+    1344,
+    762
+   ],
+   "box1": [
+    26,
+    20.6,
+    1318,
+    747.35
+   ],
+   "j_in": 348,
+   "j_out": 431,
+   "words": "Nayanjor debt family",
+   "note": "the still the direction named (scene 10 shot 16); no person"
+  },
+  {
+   "status": "PROPOSED",
+   "ease": "both",
+   "head": 12,
+   "tail": 12,
+   "id": "THK-F5-S9-kusum-tears",
+   "repair": "F5,F5-F",
+   "source": "clip-sources/f01s023-10-r2.png",
+   "source_sha256": "cd61f22aab58c6e7c12d387b162db2d23d041aafcbec779840f483a31533c366",
+   "box0": [
+    0,
+    6,
+    1344,
+    762
+   ],
+   "box1": [
+    100,
+    30,
+    1250,
+    676.875
+   ],
+   "j_in": 32763,
+   "j_out": 32827,
+   "words": "j shot 9: tearful large dark eyes upon my face",
+   "note": "the still the later adoption gives shot 9; change together with S10 (64e2de60) in one edit"
+  },
+  {
+   "status": "PROPOSED",
+   "ease": "both",
+   "head": 12,
+   "tail": 12,
+   "id": "THK-RF-0824-tobacco-tin",
+   "repair": "R-FACES",
+   "source": "stills/stills-ed96d9b7-c1of4/f01s008-6--c1.png",
+   "source_sha256": "3784b57354e9d6da924c442857652d488253a0fbd47a3d27062715de6263a8cb",
+   "box0": [
+    0,
+    180,
+    900,
+    686.25
+   ],
+   "box1": [
+    18,
+    190,
+    882,
+    676
+   ],
+   "j_in": 12115,
+   "j_out": 12188,
+   "words": "বেশ ভাই, বেশ তামাক।",
+   "note": "object insert in place of the white-bearded profile; no face"
+  }
+ ]
+}
