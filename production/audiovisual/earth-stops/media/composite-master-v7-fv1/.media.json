@@ -1,0 +1,98 @@
+{
+ "files": {
+  "shot-18.manifest.json": {
+   "bytes": 7475,
+   "key": "media/sha256/c4/c4fb8c00645d9f0846eeacf0f86b138e09b783fe602e25aa87d5a36e72f98393.json",
+   "sha256": "c4fb8c00645d9f0846eeacf0f86b138e09b783fe602e25aa87d5a36e72f98393"
+  },
+  "shot-18.mov": {
+   "bytes": 51089741,
+   "key": "media/sha256/66/66acf72b1183c7b993273bd3f4266f56c2aa1601c49da081aa2cea5ba003fc59.mov",
+   "sha256": "66acf72b1183c7b993273bd3f4266f56c2aa1601c49da081aa2cea5ba003fc59"
+  },
+  "shot-18.record.json": {
+   "bytes": 1119,
+   "key": "media/sha256/9c/9ca3113a2238b3283c0d1bf1115d43a6eb98d1cbf70e92e63322dc9f50a9b37e.json",
+   "sha256": "9ca3113a2238b3283c0d1bf1115d43a6eb98d1cbf70e92e63322dc9f50a9b37e"
+  },
+  "shot-19.frame-records.json": {
+   "bytes": 143939,
+   "key": "media/sha256/46/46cf508d890623fb3e0d7721be523fae46770b58b036f2e63ee4df125125d6ae.json",
+   "sha256": "46cf508d890623fb3e0d7721be523fae46770b58b036f2e63ee4df125125d6ae"
+  },
+  "shot-19.manifest.json": {
+   "bytes": 10655,
+   "key": "media/sha256/22/22811bf80e22c79074cd64521042f2a5b6697464211e9ac1bde29bd87e340890.json",
+   "sha256": "22811bf80e22c79074cd64521042f2a5b6697464211e9ac1bde29bd87e340890"
+  },
+  "shot-19.mov": {
+   "bytes": 229621856,
+   "key": "media/sha256/b6/b66b53692c35634bdeaeaf7aee622971de0e2cf7e80648458ed74a5c9127ad53.mov",
+   "sha256": "b66b53692c35634bdeaeaf7aee622971de0e2cf7e80648458ed74a5c9127ad53"
+  },
+  "shot-19.record.json": {
+   "bytes": 638,
+   "key": "media/sha256/6a/6ae44dc952638cad58d9560571d176ecbb478ef8e14388aaf4194cac336a4bbf.json",
+   "sha256": "6ae44dc952638cad58d9560571d176ecbb478ef8e14388aaf4194cac336a4bbf"
+  },
+  "shot-54.frame-records.json": {
+   "bytes": 184819,
+   "key": "media/sha256/9c/9ccc2cafaa299307a45a040138a8e2632b1965be2bd0d5cae76d6ae9119bd902.json",
+   "sha256": "9ccc2cafaa299307a45a040138a8e2632b1965be2bd0d5cae76d6ae9119bd902"
+  },
+  "shot-54.manifest.json": {
+   "bytes": 10281,
+   "key": "media/sha256/b8/b87b38b28f9dab27df3ee8c46a562ec9b8f4334b167f722461126e0f85758ed0.json",
+   "sha256": "b87b38b28f9dab27df3ee8c46a562ec9b8f4334b167f722461126e0f85758ed0"
+  },
+  "shot-54.mov": {
+   "bytes": 418426626,
+   "key": "media/sha256/44/4474b85433213aa0aadd22dff62ab65bdd97fcdc32cd0eef3d961f1a4a7668a8.mov",
+   "parts": [
+    {
+     "bytes": 134217728,
+     "sha256": "284aa6b197a74fadef0e571ba1090727c14a3a250d952c04bfd05022378560ee"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "0713cf6e8e07092c38fc7bc54d31a4e930ba8a361dc3485965926bb7d6459e5d"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "b623af5d5f5812894f500c66732b71f35fbeb246a2e8b93c798637e7089b8976"
+    },
+    {
+     "bytes": 15773442,
+     "sha256": "3dc5fefd27987032220b56bfe004f446bf13406c537d3d3268679e86279acc65"
+    }
+   ],
+   "sha256": "4474b85433213aa0aadd22dff62ab65bdd97fcdc32cd0eef3d961f1a4a7668a8"
+  },
+  "shot-54.record.json": {
+   "bytes": 544,
+   "key": "media/sha256/cd/cdff568ae2135258bfb038d833415058e2ef7d7a7ed770b8cbc64d488d52daa9.json",
+   "sha256": "cdff568ae2135258bfb038d833415058e2ef7d7a7ed770b8cbc64d488d52daa9"
+  },
+  "shot-65-finished.mp4": {
+   "bytes": 51788932,
+   "key": "media/sha256/5e/5ee6810a0cfd985b5017aa0b20ee10b3ddd3102446e2c2ac5413fb9cd95bc1ed.mp4",
+   "sha256": "5ee6810a0cfd985b5017aa0b20ee10b3ddd3102446e2c2ac5413fb9cd95bc1ed"
+  },
+  "shot-65.frame-records.json": {
+   "bytes": 44011,
+   "key": "media/sha256/aa/aaac0407dab48c3ffa846cb8d0b4b0d87a1cd11d44d792a4008545807de87fe7.json",
+   "sha256": "aaac0407dab48c3ffa846cb8d0b4b0d87a1cd11d44d792a4008545807de87fe7"
+  },
+  "shot-65.manifest.json": {
+   "bytes": 9931,
+   "key": "media/sha256/94/94cfdde375d9344e707aa53f98d1d9bb8c8dd441e318f5b6e93f3e330ad01b7e.json",
+   "sha256": "94cfdde375d9344e707aa53f98d1d9bb8c8dd441e318f5b6e93f3e330ad01b7e"
+  },
+  "shot-65.record.json": {
+   "bytes": 588,
+   "key": "media/sha256/9c/9c4c84b71aa21160547819239bb2b58959fbfdfaba8d61fd94090f5aadb9df2a.json",
+   "sha256": "9c4c84b71aa21160547819239bb2b58959fbfdfaba8d61fd94090f5aadb9df2a"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}
