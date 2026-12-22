@@ -1,6 +1,135 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 1295563,
+      "path": "anchor-boy-plain--c1.png",
+      "sha256": "c65b69995c85c26346184c5e71cb3f0dd9783c757bff8f1be923b03479736b3c"
+    },
+    {
+      "bytes": 1299945,
+      "path": "anchor-boy-plain--c2.png",
+      "sha256": "dce5bc52dfafb4996f800801209ba6ecf2ed138542556754980ccb9f6a064cfe"
+    },
+    {
+      "bytes": 1283586,
+      "path": "anchor-boy-plain--c3.png",
+      "sha256": "f21da7d9ba8a2c3f2b7e0baeff37cbaf867f00b1d0cabcfc5f89eb321409afba"
+    },
+    {
+      "bytes": 1345229,
+      "path": "anchor-giant-primeopen--c1.png",
+      "sha256": "22addd4783f9473cb47c66534740e485f2a76efe49c5dca29aeb62caf576b417"
+    },
+    {
+      "bytes": 1320565,
+      "path": "anchor-giant-primeopen--c2.png",
+      "sha256": "eff0ed52dbaf7b39dbe66563a1b097e2b72e2b719c8c116067dae85c891539aa"
+    },
+    {
+      "bytes": 1324572,
+      "path": "anchor-giant-primeopen--c3.png",
+      "sha256": "d324032ce054678398e9766fc32fee735c2dfad4627ff3a5c11bd299c2e7164e"
+    },
+    {
+      "bytes": 1172210,
+      "path": "anchor-gianthand-back--c1.png",
+      "sha256": "e0425e5b7eeb1c35055c3c97e605092f403e2458e977eba62610b97b11136376"
+    },
+    {
+      "bytes": 1256869,
+      "path": "anchor-gianthand-back--c2.png",
+      "sha256": "07f1b37c0818dae0dcfb1db9cab288544ca0fcc5ef292bc9ab4ff1e6a8664a06"
+    },
+    {
+      "bytes": 1239798,
+      "path": "anchor-gianthand-back--c3.png",
+      "sha256": "267dd4cbd93946bbb18ebcb655513442489f2fe2f9357ef7ee502bab45b6016b"
+    },
+    {
+      "bytes": 1247742,
+      "path": "anchor-gianthand-palm--c1.png",
+      "sha256": "efb5bc68e4a31720a83f5f4b84f261310814e1c5bf8a23ef570709c801de8074"
+    },
+    {
+      "bytes": 1322304,
+      "path": "anchor-gianthand-palm--c2.png",
+      "sha256": "b7cd6c711ddc3965fb31a887f7d698a516a56f3a357f0b6d787588b15a304bc0"
+    },
+    {
+      "bytes": 1158193,
+      "path": "anchor-gianthand-palm--c3.png",
+      "sha256": "56d1ffe9d9e485ebb96cfb84d658731458fbd99f45dd69b46bf9749adb031acb"
+    },
+    {
+      "bytes": 1400770,
+      "path": "anchor-gianthand-shotview--c1.png",
+      "sha256": "2e5963d94d7d40c985ba25f195e1c85b3bdaf180d4f16e01089ef8241acbcb9b"
+    },
+    {
+      "bytes": 1447853,
+      "path": "anchor-gianthand-shotview--c2.png",
+      "sha256": "0bc84919cb67e8f740d747c9bb2130f2c0784f4333c16b56f1b6664c63761c46"
+    },
+    {
+      "bytes": 1419002,
+      "path": "anchor-gianthand-shotview--c3.png",
+      "sha256": "d02c2602ad7a1cf6719a4a91fb05c400437740dd58794f410730ed800b479a84"
+    },
+    {
+      "bytes": 1376999,
+      "path": "anchor-scale-palmseat--c1.png",
+      "sha256": "2294ae4953da8a160f9d9fab38f062a71483ba743209c30b1f833ac3562ac3fd"
+    },
+    {
+      "bytes": 1489075,
+      "path": "anchor-scale-palmseat--c2.png",
+      "sha256": "bf84adb01dcd9cc64ddb598221a9d95d79106e3202709787f5deafaab7b1f9b1"
+    },
+    {
+      "bytes": 1416612,
+      "path": "anchor-scale-palmseat--c3.png",
+      "sha256": "69baa9f50e57192ebf39798142bb38a63f60043ede91e0640e4e051ac08d5871"
+    },
+    {
+      "bytes": 44781,
+      "path": "inputs.zip",
+      "sha256": "7d62e7898aef5132393ca91d4aa0548545867c1c2ce0030d4d2beb90060228d8"
+    },
+    {
+      "bytes": 4172,
+      "path": "manifest.json",
+      "sha256": "24375436390afdfb1845bdfb2865a889f46fb22fa7f1db2c91f2e7675bb37871"
+    },
+    {
+      "bytes": 1600998,
+      "path": "plate-corner-winter-day--c1.png",
+      "sha256": "d3f5df5b9953d1cfa8552f801fcdad98b76416eb4b42d83560c4782392f6e115"
+    },
+    {
+      "bytes": 1639793,
+      "path": "plate-corner-winter-day--c2.png",
+      "sha256": "03c5d39e5a295b46500de3139ca0c4f765f91f90df4919f095a1b55e45cf907d"
+    },
+    {
+      "bytes": 1555210,
+      "path": "plate-corner-winter-day--c3.png",
+      "sha256": "ed40b752b6f06b984839ea24b33800ea9b80a47715302218fe1e17daaef765d5"
+    },
+    {
+      "bytes": 5199,
+      "path": "progress.jsonl",
+      "sha256": "ef2cbf7d5bc180986391bc5fdd0d4587b6efd46bfee6149bf52aa2e219cb1b5d"
+    },
+    {
+      "bytes": 6515,
+      "path": "sessions.jsonl",
+      "sha256": "5f4a987cf82a4a9d57e4e485e2de3b4a8cc65da7884c83827b950c3f6758db3b"
+    }
+  ],
+  "finished_at": "2026-12-22T07:57:18+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 44781,
@@ -8,13 +137,26 @@
     "sha256": "7d62e7898aef5132393ca91d4aa0548545867c1c2ce0030d4d2beb90060228d8"
   },
   "job_id": "sheets-selfish-giant-lift-20261222",
+  "modal_contacted_at": "2026-12-22T07:17:09+00:00",
   "pending_run_id": "sheets-selfish-giant-lift-20261222#1",
   "provider_key": "sheets-selfish-giant-lift-20261222#1",
   "r2_prefix": "gpu-jobs/the-selfish-giant/sheets-selfish-giant-lift-20261222/run-1/",
   "requested_at": "2026-12-22T06:28:12+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": null,
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "pod_id": "334foxixsg7mnb",
+    "run_id": "sheets-selfish-giant-lift-20261222#1",
+    "seconds": 2365.0483638980004,
+    "status": "ok",
+    "usd": 1.386838082274633
+  },
   "running_at": "2026-12-22T07:17:00+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 2365.0483638980004,
+  "status": "done",
   "title_root": "production/audiovisual/selfish-giant-ref",
+  "usd": 1.386838082274633,
   "worst_case_usd": 7.455744
 }
