@@ -18,6 +18,7 @@ from .tt_testing import TTPageCase, sign_in
 TEMPLATE = "web/tt/play.html"
 STATIC = Path(settings.BASE_DIR) / "static/maison"
 MINI = "body.tt #persistent-media:has(.player-mini):not(:has(.play-story.pl-full))"
+DOCKED = "body.tt:has(.player-mini):not(:has(.play-story.pl-full))"
 
 
 def split_list(selectors):
@@ -154,20 +155,58 @@ class PlayStyleTests(SimpleTestCase):
 
     def test_mini_player_clears_the_tab_bar_and_safe_area(self):
         """The rules are in tt/player.css: the shell loads it on every page, and the mini player follows the listener there."""
+        clear = "calc(var(--tt-tab-h) + env(safe-area-inset-bottom))"
         phone = self.phone(self.player)
-        self.assertEqual(declarations(phone, MINI)["bottom"], "calc(var(--tt-tab-h) + env(safe-area-inset-bottom))")
-        page = declarations(phone, "body.tt:has(.player-mini):not(:has(.play-story.pl-full))")
-        self.assertEqual(page["padding-bottom"], "calc(var(--tt-mini-h) + env(safe-area-inset-bottom))")
-        # The bar measures 165px at 390 and 320 wide.
-        self.assertGreaterEqual(int(page["--tt-mini-h"].removesuffix("px")), 180)
+        self.assertEqual(declarations(phone, MINI)["bottom"], clear)
         # Above 900px its place is the present one.
         self.assertNotIn("bottom", declarations(self.player, MINI))
+        # It is the last block of the page and sticks to the foot of the window, so the page grows by its real height,
+        # whatever it shows; below it the page keeps only the room of the tab bar.
+        self.assertEqual(declarations(self.player, MINI)["position"], "sticky")
+        self.assertEqual(declarations(phone, DOCKED)["padding-bottom"], clear)
+        shell = (Path(settings.BASE_DIR) / "templates/web/tt/shell.html").read_text()
+        self.assertLess(max(shell.index("</main>"), shell.index("</footer>"), shell.index('class="tt-tabs"')),
+                        shell.index('<div id="persistent-media">'))
         # bf/player.css loads later and places the bar with an id and two classes at most.
         bf = (STATIC / "bf/player.css").read_text()
         placed = [part for parts, body in self.rules(bf) if re.search(r"(?:^|;)\s*(?:inset|bottom)\s*:", body)
                   for part in parts if part.startswith("#persistent-media:has(.pl-audio)")]
         self.assertTrue(placed)
         self.assertGreater(specificity(MINI), max(map(specificity, placed)))
+
+    def test_every_control_of_the_mini_player_is_a_44px_target(self):
+        def size(value):
+            return int(value.removesuffix("px"))
+        # The deck's sizes come from bf/player.css, at every width it names.
+        sizes = {".pl-rnd": [], ".pl-play": []}
+        for parts, body in self.rules((STATIC / "bf/player.css").read_text()):
+            for part in parts:
+                button = re.search(r"\.player-mini \.pl-deck (\.pl-(?:rnd|play))$", part)
+                if button:
+                    sizes[button[1]] += [size(value) for value in re.findall(r"(?:^|;)(?:width|height):(\d+px)", body)]
+        for button, found in sizes.items():
+            self.assertGreaterEqual(len(found), 4, button)
+            self.assertGreaterEqual(min(found), 44, button)
+        # The tools' and the conflict buttons' come from tt/player.css, the slider's from its own test.
+        for selector in ("body.tt #persistent-media .pl-tools button", "body.tt #persistent-media .player-mini .pl-conflict button"):
+            self.assertGreaterEqual(size(declarations(self.player, selector)["min-height"]), 44, selector)
+
+    def test_the_mini_player_is_a_burgundy_ground(self):
+        """Its ground tokens are those of .tt-linen: the focus ring and the conflict buttons read them."""
+        linen, dock = declarations((STATIC / "tt/tt.css").read_text(), ".tt-linen"), declarations(self.player, MINI)
+        for name in ("--tt-accent", "--tt-accent-hover", "--tt-on-accent", "--tt-label", "--tt-tag-line"):
+            self.assertEqual(dock[name], linen[name], name)
+        self.assertEqual(dock["--tt-accent"], "var(--tt-gold-on-binding)")
+        button = declarations(self.player, "body.tt #persistent-media .player-mini .pl-conflict button")
+        self.assertEqual((button["color"], button["border"]), ("var(--tt-accent)", "1.5px solid var(--tt-accent)"))
+
+    def test_play_styles_leave_the_mini_player_alone(self):
+        """The docked story has no .pl-full, so it looks the same whether or not this stylesheet is loaded."""
+        own = re.compile(r"#story-island(?:$|>\.pl-full\b|>h1\b|>\.eyebrow$|>\.pass-panel\b|:not\(:has\(>\.pl\)\))")
+        for parts, _ in self.rules(self.play):
+            for part in parts:
+                if "#story-island" in part:
+                    self.assertRegex(part, own)
 
     def test_play_styles_stay_on_the_player_and_its_own_page(self):
         """After a walk to another page this stylesheet is still loaded."""
@@ -191,6 +230,6 @@ class PlayStyleTests(SimpleTestCase):
         self.assertRegex(self.player, r"\n" + re.escape("body.tt :is(#persistent-media,main) .pl-wave{") + r"[^}]*height:44px")
 
     def test_bengali_titles_have_room_for_their_signs(self):
-        for selector in ("body.tt #story-island>h1:lang(bn)", "body.tt #story-island .pl-titles h1:lang(bn)",
-                         "body.tt #story-island .pl-watch-info h1:lang(bn)"):
+        for selector in ("body.tt #story-island>h1:lang(bn)", "body.tt #story-island>.pl-full .pl-titles h1:lang(bn)",
+                         "body.tt #story-island>.pl-full .pl-watch-info h1:lang(bn)"):
             self.assertGreaterEqual(float(declarations(self.play, selector)["line-height"]), 1.3)

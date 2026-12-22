@@ -2,7 +2,7 @@
    Loaded by the shell on every page: the mini player outlives the page that opened it. The page around the full player is
    tt/play.css. bf/player.css is loaded after this file and still lays the player out, so each rule here holds an id.
    --tt-weave   the bookcloth weave of .tt-linen, for grounds the client draws and no class can be put on
-   --tt-mini-h  room kept under a page for the mini player on a phone */
+   --tt-mini-h  about how high the mini player is, to stop a focused link short of it */
 body.tt{--tt-weave:repeating-linear-gradient(0deg,var(--tt-weave-light) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,var(--tt-weave-dark) 0 1px,transparent 1px 3px)}
 
 /* ---------- the scrubber: a thread, tied where the listener is ---------- */
@@ -22,7 +22,17 @@ body.tt :is(#persistent-media,main) .pl-rnd:hover:enabled{background:var(--tt-go
 }
 
 /* ---------- the mini player on any other page ---------- */
-body.tt #persistent-media:has(.player-mini):not(:has(.play-story.pl-full)){border-color:var(--tt-gold-line);background:var(--tt-weave) var(--tt-binding);color:var(--tt-paper)}
+/* It is the last block of the page and sticks to the foot of the window, so the page is always longer by its real height:
+   with a status line or the choice between two places it is much higher. (.pl-conflict twice: it outranks the status line.) On a short page the auto margin sends it down. */
+body.tt:has(.player-mini):not(:has(.play-story.pl-full)){--tt-mini-h:144px;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+body.tt:has(.player-mini .pl-status:not(:empty)):not(:has(.play-story.pl-full)){--tt-mini-h:176px}
+body.tt:has(.player-mini .pl-conflict.pl-conflict):not(:has(.play-story.pl-full)){--tt-mini-h:400px}
+body.tt:has(.player-mini):not(:has(.play-story.pl-full))>*{flex-shrink:0}
+body.tt:has(.player-mini):not(:has(.play-story.pl-full))>:is(main,footer){width:100%}
+body.tt:has(.player-mini):not(:has(.play-story.pl-full))>:not(#persistent-media) :is(:focus-visible,:target){scroll-margin-bottom:calc(var(--tt-tab-h) + var(--tt-mini-h) + 16px + env(safe-area-inset-bottom))}
+body.tt #persistent-media :focus-visible{scroll-margin:0}
+/* The same ground as .tt-linen. */
+body.tt #persistent-media:has(.player-mini):not(:has(.play-story.pl-full)){--tt-accent:var(--tt-gold-on-binding);--tt-accent-hover:var(--tt-thread-light);--tt-on-accent:var(--tt-ink);--tt-label:var(--tt-gold-on-binding);--tt-tag-line:var(--tt-gold-on-binding);position:sticky;left:auto;right:auto;width:calc(100% - 2*var(--bf-gutter));margin-top:auto;border-color:var(--tt-gold-line);background:var(--tt-weave) var(--tt-binding);color:var(--tt-paper)}
 body.tt #persistent-media .player-mini .player-bar-title{font:600 20px/1.3 var(--tt-f-display);color:var(--tt-paper)}
 /* One line: time, thread, time left. The thread keeps its distance from the edge, for the knot. */
 body.tt #persistent-media .player-mini .pl-scrub{display:flex;align-items:center;gap:24px}
@@ -30,11 +40,20 @@ body.tt #persistent-media .player-mini .pl-times{display:contents}
 body.tt #persistent-media .player-mini .pl-times>span{color:var(--tt-paper-deep);font-size:14px}
 body.tt #persistent-media .player-mini .pl-times>span:first-child{order:-1}
 body.tt #persistent-media .player-mini .pl-wave{flex:1;min-width:0}
+body.tt #persistent-media .player-mini .pl-conflict{margin:8px 0;padding:12px 16px;border:1px solid var(--tt-accent);background:none}
+body.tt #persistent-media .player-mini .pl-conflict button{min-height:44px;margin:8px 8px 0 0;padding:0 16px;border:1.5px solid var(--tt-accent);border-radius:999px;background:none;color:var(--tt-accent);font:500 16px/1.2 var(--tt-f-ui)}
+body.tt #persistent-media .player-mini .pl-conflict button:disabled{opacity:.55;cursor:default}
+@media (hover:hover){
+body.tt #persistent-media .player-mini .pl-conflict button:hover:enabled{background:var(--tt-accent);color:var(--tt-on-accent)}
+}
 body.tt #persistent-media .pl-tools button{min-height:44px;color:var(--tt-gold-on-binding)}
 
 @media (max-width:899.98px){
 /* On the tab bar, across the screen, both clear of the home indicator. */
-body.tt #persistent-media:has(.player-mini):not(:has(.play-story.pl-full)){left:0;right:0;bottom:calc(var(--tt-tab-h) + env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:0}
-body.tt:has(.player-mini):not(:has(.play-story.pl-full)){--tt-mini-h:192px;padding-bottom:calc(var(--tt-mini-h) + env(safe-area-inset-bottom))}
-body.tt:has(.player-mini):not(:has(.play-story.pl-full)) :is(:focus-visible,:target){scroll-margin-bottom:calc(var(--tt-tab-h) + var(--tt-mini-h) + 16px + env(safe-area-inset-bottom))}
+body.tt #persistent-media:has(.player-mini):not(:has(.play-story.pl-full)){width:100%;max-width:none;bottom:calc(var(--tt-tab-h) + env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:0}
+body.tt:has(.player-mini):not(:has(.play-story.pl-full)){--tt-mini-h:176px;padding-bottom:calc(var(--tt-tab-h) + env(safe-area-inset-bottom))}
+body.tt:has(.player-mini .pl-status:not(:empty)):not(:has(.play-story.pl-full)){--tt-mini-h:208px}
+body.tt:has(.player-mini .pl-conflict.pl-conflict):not(:has(.play-story.pl-full)){--tt-mini-h:min(632px,80dvh)}
+/* The dock is between the footer and the tab bar now. */
+body.tt:has(.player-mini):not(:has(.play-story.pl-full))>.tt-foot{padding-bottom:24px}
 }
