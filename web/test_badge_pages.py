@@ -18,6 +18,11 @@ from web.i18n import STRINGS
 PASSWORD = "Badge-Passphrase-2026-xq"
 SVG = "{http://www.w3.org/2000/svg}"
 FORBIDDEN = ("certificate", "শংসাপত্র")
+# Fixed track ids for the page tests. A track's emblem is a pure function of its id and there are only 165 emblems,
+# so two random ids share one about once in 165 runs. These two differ in motif, accent and beads:
+# peaks / #3A0C18 / diamonds and waves / #7A5A1E / dashes.
+TRACK_ID = uuid.UUID("00000000-0000-4000-8000-000000000001")
+OTHER_TRACK_ID = uuid.UUID("00000000-0000-4000-8000-000000000006")
 
 
 def svg_texts(svg):
@@ -115,8 +120,8 @@ class BadgePageTests(TestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_user("badge-owner@example.test", PASSWORD, is_verified=True, display_name="Asha")
         self.user.request_territory = "IN"
-        self.track = Track.objects.create(title="Reading বিচারক", locale="bn", description="Fixture", access="free", published=True)
-        self.other_track = Track.objects.create(title="Second track", locale="en", description="Fixture", access="free", published=True)
+        self.track = Track.objects.create(id=TRACK_ID, title="Reading বিচারক", locale="bn", description="Fixture", access="free", published=True)
+        self.other_track = Track.objects.create(id=OTHER_TRACK_ID, title="Second track", locale="en", description="Fixture", access="free", published=True)
         for track in (self.track, self.other_track):
             for n in (1, 2):
                 services.complete_lesson(self.user, Lesson.objects.create(track=track, title=f"Lesson {n}", ordinal=n).pk)
@@ -230,9 +235,9 @@ class BadgePageTests(TestCase):
         self.issue()
         self.issue(track=self.other_track)
         specs = {c.track_id: badge_module.emblem_spec(c.track_id) for c in Certificate.objects.all()}
-        self.assertEqual(len(specs), 2)
-        first, second = specs.values()
-        self.assertNotEqual(first, second)
+        self.assertEqual(set(specs), {TRACK_ID, OTHER_TRACK_ID})
+        first, second = specs[TRACK_ID], specs[OTHER_TRACK_ID]
+        self.assertNotEqual(first, second, "the fixed track ids must map to different emblems; pick two that do")
         svgs = [Client().get(f"/en/badges/{c.pk}/badge.svg").content.decode() for c in Certificate.objects.order_by("track__title")]
         strip = lambda svg: re.sub(r"<text.*?</text>|<title>.*?</title>|<desc>.*?</desc>|aria-label=\"[^\"]*\"|-[0-9a-f]{8}", "", svg)
         self.assertNotEqual(strip(svgs[0]), strip(svgs[1]))
