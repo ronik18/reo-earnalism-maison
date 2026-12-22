@@ -571,9 +571,9 @@ function Reader({ boot }: { boot: Boot }) {
           setCompletion(finished);
           preferenceVersion.current = prefs.version;
           queue.current!.rebase(readerKeys(prefs));
-          // A setting changed before the load finished stays as the reader set it (it is still to be saved).
-          const unsaved = Object.fromEntries(
-            queue.current!.dirty().map((key) => [key, (latestPreferences.current as Record<string, unknown>)[key]]),
+          // A setting changed before the load finished stays as the reader set it, whether or not it is saved yet.
+          const chosen = Object.fromEntries(
+            queue.current!.changed().map((key) => [key, (latestPreferences.current as Record<string, unknown>)[key]]),
           );
           const loaded = {
             ...prefs,
@@ -581,7 +581,7 @@ function Reader({ boot }: { boot: Boot }) {
               prefs.reader_line_height,
               boot.content_locale === "bn" ? 1.8 : 1.5,
             ),
-            ...unsaved,
+            ...chosen,
           } as Partial<Preferences>;
           latestPreferences.current = loaded;
           setPreferences(loaded);
@@ -1246,6 +1246,7 @@ function Reader({ boot }: { boot: Boot }) {
     const next = { ...latestPreferences.current, [key]: value };
     latestPreferences.current = next;
     setPreferences(next);
+    queue.current!.note(readerKeys(next)); // this tab's own from now, not only once the debounce sends it
     saver.current?.schedule(next);
   }
   const hasSwitchSheet = fullReader && !!boot.player_url;

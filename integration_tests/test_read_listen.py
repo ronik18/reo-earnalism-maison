@@ -40,6 +40,7 @@ from django.utils import timezone
 
 from integration_tests.live_server import DrainingLiveServerTestCase
 from integration_tests.test_film_playback import browser_prerequisites
+from accounts.models import Preferences
 from library import storage
 from library.models import Asset, Edition, Paragraph, Revision, Rights, TimingMap, Unit, Work
 from library.sentences import split_sentences
@@ -598,6 +599,42 @@ class ReadListenBrowserTests(DrainingLiveServerTestCase):
         sheet.get_by_role('radio', name=label).click()
         sheet.get_by_role('button', name='Close').click()
         page.wait_for_timeout(250)
+
+    def test_theme_chosen_while_preferences_load_is_not_reverted(self):
+        """A slow GET /me/preferences answers with the old theme after the reader has picked another one. The pick
+        must stay on screen and be saved, whether the answer lands before or after the debounced save."""
+        for when in ('before the save is sent', 'after the save is stored'):
+            with self.subTest(when):
+                Preferences.objects.update_or_create(user=self.user, defaults={'reader_theme': 'true_black'})
+                page = self.context()
+                self.sign_in(page)
+                held = []
+
+                def hold_first_load(route):
+                    if route.request.method == 'GET' and not held:
+                        held.append((route, route.fetch()))  # fetched now: the values from before the pick
+                    else:
+                        route.fallback()
+
+                page.route('**/api/v1/me/preferences', hold_first_load)
+                page.goto(f'/en/read/{self.edition.pk}/{self.unit1.pk}/')
+                deadline = time.monotonic() + 15
+                while not held and time.monotonic() < deadline:
+                    page.wait_for_timeout(50)
+                self.assertTrue(held, 'the reader must ask for the saved preferences')
+                route, stale = held[0]
+                page.locator('#reader-settings-trigger').click()
+                choice = page.locator('dialog.media-sheet[open]').get_by_role('radio', name='Light')
+                if when == 'after the save is stored':
+                    with page.expect_response(lambda r: r.request.method == 'PATCH' and r.url.endswith('/me/preferences')):
+                        choice.click()
+                else:
+                    choice.click()
+                with page.expect_response(lambda r: r.url.endswith('/me/preferences') and r.request.method == 'GET'):
+                    route.fulfill(response=stale)
+                page.wait_for_timeout(1000)  # past the save debounce, so a late revert or a lost save shows
+                self.assertIn('reader-theme-light', page.evaluate('() => document.body.className'))
+                self.assertEqual(Preferences.objects.get(user=self.user).reader_theme, 'light')
 
     def test_reader_themes_header_seam_and_axe(self):
         violations, seams = {}, {}
