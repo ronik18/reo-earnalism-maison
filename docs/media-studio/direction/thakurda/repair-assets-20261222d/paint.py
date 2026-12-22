@@ -71,11 +71,13 @@ for x, y in ((659, 508), (727, 458), (1003, 600), (1071, 542)):
     cv2.circle(hl, ((x - 3) * S, (y - 3) * S), int(2.6 * S), 255, -1, cv2.LINE_AA)
 h = cv2.resize(hl, (1344, 768), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255
 out = out * (1 - h) + 235 * h
-b = np.zeros((768 * S, 1344 * S), np.uint8)
-cv2.circle(b, (924 * S, 240 * S), 17 * S, 255, -1, cv2.LINE_AA)                  # bindi between the brows
-b = cv2.resize(b, (1344, 768), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255
-out = out * (1 - b) + np.array([8, 9, 14], np.float32) * b
-cv2.imwrite("stills/f01s023-s10-graded.png", np.clip(out + 0.5, 0, 255).astype(np.uint8))
+base = out
+for name, y in (("f01s023-s10-graded", 240), ("f01s023-s10-graded-v3", 205)):     # C-06: bindi clear of the brow tip
+    b = np.zeros((768 * S, 1344 * S), np.uint8)
+    cv2.circle(b, (924 * S, y * S), 17 * S, 255, -1, cv2.LINE_AA)                # bindi between the brows
+    b = cv2.resize(b, (1344, 768), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255
+    out = base * (1 - b) + np.array([8, 9, 14], np.float32) * b
+    cv2.imwrite(f"stills/{name}.png", np.clip(out + 0.5, 0, 255).astype(np.uint8))
 
 # C-03: the glazed door, its frame, handle and lock are covered with the room's own curtain, mirrored
 im = load("stills/stills-ed96d9b7-c1of4/f01s008-6--c1.png", "3784b573")

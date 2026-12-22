@@ -52,3 +52,18 @@ The late values in `master-v7/records/captions-chapters-check-v7.json` describe 
 - Drivers and specs: `render/vector/rev8.py`, `render/vector/shots-v7/shot-41.json` and `shot-65.json`,
   `render/composite/rev8.py`, `rev8_card.py`, `shots-v7/fv1/`.
 - Only single frames were looked at by the maker; motion, timing against sound and the joins are untested.
+
+## Shot 19 again, after the retest (`fv1-fixes-retest-20261222.md`)
+
+New clip `composite-master-v7-fv2/shot-19.mov`, sha256
+`861a1a0e6ae4eda76a3e5b0469ca316abfe4e23b2c2bc30367a166b944353721` (279 frames). It replaces the fv1 shot 19, which is
+kept. Not accepted; to be retested with its joins. Use with the new shot 18.
+
+- N-1: the section and its poleward arrows stand on a bordered dark panel, and the arrows are drawn closer to the
+  section, so nothing moves over the real Earth. The panel fades in as the held picture from shot 18 dissolves out.
+- N-2: "relative to the land" is under the section; "night side lightened" stands apart from the credit again.
+- N-3: the held picture is erased below y 862, which removes the left-over caption pixels. Frame 0 is otherwise as in
+  the fv1 clip, on shot 18's last picture.
+- New clearance waiver, in the record: the panel lies over the lit planet; it is drawn by the driver, so the engine does
+  not check it. The earlier sea-disc waiver remains.
+- Driver and spec: `render/composite/rev9_19.py`, `shots-v7/fv2/shot-19.json`. The maker looked at single frames only.
