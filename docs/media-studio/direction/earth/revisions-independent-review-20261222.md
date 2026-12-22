@@ -351,3 +351,274 @@ oe2, so the cut is as reviewed.
   Cases 1 and 2; the cut from shot 03 onto the slate and the step into shot 05; Case 1's stop on "dead".
 - Variant B (not rebuilt). Shots 01, 03 and 65 (unchanged; their round-one findings stand as classed). A 10-bit display, a
   delivery encode, a real phone, a cold viewer.
+
+## 12. Shot 37 r2 retest and shot 60 v7 first review (22 December 2026)
+
+Same reviewer, same rules as sections 1 to 11: I made neither clip, changed nothing, made no paid call, and looked at the
+encoded clips at full size, at 480 wide and frame by frame before opening the makers' record. For shot 60 the brief, the
+word times, the ledger rows and the contract rows were read after the blind look; the makers' record last (12.6).
+
+### 12.1 Verdicts
+
+| clip | file | sha256 | frames | verdict |
+|---|---|---|---|---|
+| shot 37 r2 | `production/audiovisual/earth-stops/media/composite-v6-shot37-r2/shot-37.mov` | `f32c4497…64daf792` (verified) | 191 | **ACCEPT AS A CLIP**: RV-01 and RV-02 fixed; three new lows |
+| shot 60 v7 r1 | `production/audiovisual/earth-stops/media/diagram-v7-shot60-r1/shot-60-finished.mp4` | `d8f00e48…223734a7` (verified) | 306 | **ACCEPT AS A CLIP**: every mark is to scale and matches ledger row F-44; five lows; the tag and the plan's numbers table stay the owner's |
+
+ACCEPT AS A CLIP means fit to go into the timeline owner's cut for the whole-film review. It is not acceptance of a film,
+of timing v7, of contract v5 or of the narration, and it leaves the owner's questions in 12.5 open.
+
+### 12.2 What was checked
+
+- Both files: sha256 against the values given; every frame decoded (191 and 306); format read (shot 37: ProRes HQ, 10-bit
+  4:2:2, bt709; shot 60: h264 High, 8-bit 4:2:0, bt709). Mean luma, frame-to-frame difference and luma steps on every frame.
+- Shot 37 r2: every frame compared pixel by pixel with r1 (`744e0d45…`); the cut-away measured (centre, radii, mark runs
+  on every second frame from 24 to 60 and at 70 to 190, ring pixels on every frame, labels on every frame); the same
+  frames scaled to 480 wide; the cuts against accepted shot 36 (`cd49a049…`) and shot 38 (`8a52e0fc…`).
+- Shot 60 v7: the axis, ticks and every bar measured on the last frame; every element's first and whole frame measured on
+  all 306 frames; the second beat stepped frame by frame from 190 to 268; the last frame at 480 wide; the cuts against
+  accepted shot 59 (`7bc5ebfd…`) and shot 61 (`1abdb668…`), both hashes verified; strings read against the brief
+  (`docs/media-studio/direction/earth/shot-60-brief-v7-20261222.md`); values against ledger rows F-42 and F-44 and
+  arithmetic A2.22 (`docs/media-studio/flagship/earth-stops/sources.md`) and the fact check's table; word times from
+  `production/audiovisual/earth-stops/timing/timing-v7.json` (generator) and the brief's recogniser column.
+
+### 12.3 Shot 37 r2
+
+**Blind look.** The cut-away is larger and now carries two things a phone can see: two white bars with dark gaps that
+travel, up on the left and down on the right of the bright centre, and a teal ring that passes behind the centre and in
+front of it. The caption has moved out of the panel to below it, in grey. The planet, the tag, the credit and the printed
+sentence look as before.
+
+**Measurements.**
+
+| item | r1 | r2 |
+|---|---|---|
+| panel / cut-away across | 293 px panel, 224 px disc (56 px at 480) | 303 px panel (x 1518 to 1820), about 285 px disc; 71 px at 480 |
+| inner core / liquid band edge (radius) | | 25.5 px / about 77 px, centre (1668, 556) |
+| flow marks | about 5 x 20 px | two columns 18 px wide at 43 px either side of the centre, inside a fixed 115 px window (y 499 to 614); pieces about 49 px long with 8 px gaps (57 px period) |
+| mark motion | | 2.5 px a frame, left column up, right column down, no jump over a period; 0.6 px a frame at 480 |
+| marks at 480 wide | about 1 px | 4.5 px wide, luma 245 against about 125 for the liquid; the travelling gap is 1 to 2 px, luma 37 to 100 |
+| marks fade in | from about 27, whole 36 | 27 to 35 ("flowing" 29.3 to 37.0) |
+| ring | in front of the centre on both arcs | half-width 52 px on the centre line (teal from x 1612 to 1725), 9 px stroke, colour (46, 182, 170); far arc hidden behind the centre and seen in the liquid either side; near arc in front, crossing the centre's lower face at y 570 to 578 |
+| ring draws on | 80 to 95 | first teal 82, near arc from 88, closed 92 ("electric" 81.1 to 90.7) |
+| "electric currents" + leader | whole 87 to 190 (104) | first 79, whole 86 to 190 (105 frames) |
+| arrow + "magnetic field" | first 147, whole 155 to 190 (36) | first 147, whole 154 to 190 (37 frames, 1.54 s; "magnetic" 163.7); the arrow is now about 26 px tall and reads |
+| caption "schematic, not to scale" | white, inside the panel | grey (174, 184, 197), under the panel, ascender height 30 px, x-height 25 px; contrast about 10 to 1 |
+| mean luma, largest step | | 43.6 to 47.2; 0.05 (no flicker; frame difference 3.47, sd 0.11, no spike) |
+
+**Is the planet side really unchanged?** Yes. On all 191 frames every pixel that differs from r1 by more than 2 of 255
+lies inside one box, x 1482 to 1821, y 406 to 925 (the panel, its caption and the two labels). Left of x 1480 the largest
+difference on any frame is 0. The footage, tag, credit, printed sentence and spin (2.54 px a frame) are r1's.
+
+**Do the marks read as flow at phone size, frames 27 to 60?** By measurement and stepped frames, yes: at 480 wide the
+bars are 4.5 px wide at full contrast and the dark gap moves about one pixel every second frame, opposite ways on the two
+sides, from frame 34 on. The directions and the places (vertical, either side of the centre) are those of shot 38's
+"columns". What weakens it is the proportion, not the size: each column is lit for 49 px in every 57, so most of the
+time it is a solid white bar of fixed length with one small notch travelling through it. Whether that reads as "flowing"
+or as "two posts" at speed is for a person; I could not play it (UNTESTED at speed).
+
+**The "H".** It happens in a still: from frame 92 the two bars and the ring's near arc make an H with a dot, and before
+that a bar, a dot and a bar. Stepping frames, the notches keep moving and the shape never settles into a letter for more
+than the eye's own pause. It is an aesthetic weakness and not a scientific misdirection: nothing false is drawn (no field
+lines, no wrong cause, no claimed pattern beyond "moves in the liquid band"), and up-on-one-side, down-on-the-other
+agrees with shot 38. RV-29.
+
+**Frames 80 to 95: where the ring is.** Plainly in the liquid outer core: its centre line is 52 px out, about midway
+between the inner core's edge (25.5 px) and the band's edge (about 77 px). The far arc is hidden by the centre and shows
+as teal in the liquid on both sides (x 1638 to 1704 above the centre line); the near arc is in front of the centre's lower
+face. No cream lozenge is left. It agrees with the narration (currents in the outer core, driven by the flow, the field
+named by label only) and with shot 38's layer shares. Two small things: the ring is drawn in front of the flow bars on
+both arcs although its far arc is behind the centre (only seen enlarged), and RV-27 below.
+
+**Cuts.** 36 to 37: 11.4 to 46.9, +35.5 (r1: +34.9; the larger cut-away). 37 to 38: 43.6 to 15.4, -28.3 (r1: -27.2).
+Shot 38 opens on the same cut-away, centred and bare, with the same proportions; marks and ring are gone at the cut and
+shot 38 builds "liquid iron" and its cyan columns afresh. Both cuts are as reviewed in section 4; the size of the
+36 to 37 step is still for a person at speed.
+
+**Round-one findings that touched shot 37, classed.**
+
+| finding | class | evidence |
+|---|---|---|
+| RV-01 flow marks and cut-away too small for a phone | **FIXED** by measurement and stepped frames (27 to 60 and on to 190); UNTESTED at speed | marks 4.5 px wide at 480, disc 71 px, moving gap visible |
+| RV-02 ring in front of and hugging the inner core | **FIXED** | frames 82 to 190: far arc hidden, near arc in front, centre line 52 px out in a 25.5 to 77 px band |
+| RV-03 "magnetic field" short, tiny arrow | **OPEN**, narrowed | arrow fixed (about 26 px tall); label whole 37 frames (154 to 190), one more than r1; the timing is E6R-19's |
+| RV-04 no word for "liquid iron" or "flow" in the inset | OPEN, left by the maker | frames 0 to 190 |
+| RV-05 teal is current here, cyan is flow in shot 38 | OPEN, narrowed | the flow is now white and in shot 38's places; ring (46, 182, 170) against shot 38's cyan (133, 253, 254) |
+| RV-06 Earth turns under "Today" with no time-lapse label | OPEN, unchanged | identical pixels to r1 |
+| RV-07 words on screen, seven ragged lines | OPEN, unchanged | the same strings as r1, frames 0 to 190 |
+| RV-08, RV-09 | UNTESTED here | shot 38's own; shot 38 was not rebuilt |
+| E6R-19 (timing of the last label), E6R-18 | OPEN / UNTESTED, as in section 7 | needs the sound |
+
+**New findings, shot 37 r2.**
+
+| id | severity | frames | finding and measurement |
+|---|---|---|---|
+| RV-27 | low | 79 to 190 | The leader of "electric currents" ends on a dot at about (1668, 577), where the near arc crosses the face of the inner core: 20 px below the core's centre, inside its 25.5 px disc. The dot is whole on frame 86 and the near arc reaches it on frame 92. At 480 wide the leader points at the cream centre with a 2 to 3 px teal line under its end, so the label can be read as naming the solid centre. An end on the ring's side, in the liquid band, would say what the contract draft asks ("drawn in the outer core, where the flow is"). |
+| RV-28 | low | 79 to 190 | The grey caption and the label stack as one block: "not to scale" ends at y 798 and "electric currents" starts at y 811, a 42 px pitch against the caption's own 53 px. They are told apart by ink and by side only. At 480 wide: "schematic, / not to scale / electric currents". |
+| RV-29 | low (look) | 34 to 190 | The flow marks are heavy: two opaque white bars, 18 px wide in a 115 px window, the same white as the labels and the leader, covering about a quarter of the liquid band's face, lit 49 px in every 57. With the ring a still reads as an H. Shorter pieces with longer gaps, or arrowheads as in shot 38, would carry "flow" with less weight. No scientific fault. |
+
+### 12.4 Shot 60 v7 r1
+
+**Blind look.** A small globe with a dashed ring and a dot at the left; a zoomed chart: title "excess over 86,400 s,
+milliseconds", axis 0 to 3, one amber bar under "about 1.3 ms" with "2015" beneath it, the note "zoomed: only the excess
+is plotted, the whole day is 86,400 s", a grey source line. Late in the shot a dashed line runs right along zero, six ticks
+and "2020 to 2025" arrive, then five small grey-blue bars hang under the line and "slightly shorter" comes in below the
+years. The corner tag reads "In 2015" throughout. First impressions: clear and calm; the second beat is small and late;
+the tag still says 2015 while the later years are shown; nothing says what happened between 2015 and 2020.
+
+**Scale and values (last frame; the camera's slow push has enlarged the chart by about 2.7 per cent by then).** Axis ticks
+0, 1, 2, 3 at y 718, 550, 382, 215: 167.7 px for one millisecond.
+
+| mark | measured | in ms | ledger (F-42, F-44, A2.22) | result |
+|---|---|---|---|---|
+| 2015 bar (x 740 to 791) | top edge 499.5, 218.5 px | 1.30 | about 1.3 (1.26 computed) | to scale |
+| 2020 slot (tick at x 1057) | tick, no bar | 0 | -0.005 (0.8 px at this scale; the zero row is 3 px) | honest at this scale; see RV-31 |
+| 2021 (x 1090 to 1126) | 29.5 px below the row | -0.176 | -0.18 | within 1 px |
+| 2022 (x 1142 to 1177) | 41.5 px | -0.247 | -0.25 | within 1 px |
+| 2023 (x 1193 to 1229) | 12.5 px | -0.075 | -0.08 | within 1 px |
+| 2024 (x 1244 to 1280) | 16.5 px | -0.098 | -0.10 | within 1 px |
+| 2025 (x 1296 to 1331) | 12.5 px | -0.075 | -0.08 | within 1 px |
+
+The five bars are to the same scale as the 2015 bar, with no magnification and no inset; one pixel is 0.006 ms. The later
+bars are 36 to 37 px wide and the 2015 bar 52 px; the values are carried by height and depth only, so this does not
+mislead. The axis has no ticks below zero; the title and unit cover both directions.
+
+**The questions on accuracy.**
+
+- *2020.* A tick with nothing under it. That is the true picture of 0.005 ms on this axis. A cold viewer cannot tell
+  "zero" from "no value", and the label beside it counts 2020 among the "slightly shorter" years (true by the ledger:
+  -0.005 from the monthly series, -0.004 from the daily one). RV-31.
+- *2016 to 2019.* Nothing is drawn for them, which is a truthful omission in the drawing's own terms: the row is dashed
+  and unticked there, solid and ticked under the years that are plotted. But nothing on screen says years are left out,
+  and those years were not near zero: +1.34, +1.03, +0.69 and +0.39 ms, the first of them above 2015 itself. The gap is
+  also not a count of years: from the 2015 bar's centre to the 2020 tick is 291.5 px, 5.67 of the later group's 51.4 px
+  pitches for five years. So the picture does not assert zero for those years, and it does not rule that reading out.
+  RV-30.
+- *"Today", "now", trend, cause, forecast.* None is written or drawn: no arrow, no fitted line, no cause, nothing after
+  2025, no word for the present. The layout does imply that the excess fell between 2015 and 2020; that is true. The five
+  bars show no direction among themselves and none is suggested. The next sentence (shot 61, tag "Today") speaks of the
+  spin slowing on average and makes no claim about the present length of day.
+- *"Several years since then".* Supported by what is drawn: five visible bars under the line, in a group named
+  "2020 to 2025".
+- *"Shorter than that".* On the chart "shorter" is below zero on an axis titled "excess over 86,400 s", so the picture
+  fixes the meaning as shorter than 86,400 s.
+
+**Legibility at 480 wide.** The bars are 9 px wide and 8, 11, 3 to 4, 4 to 5 and 3 to 4 px deep, luma about 155 on a
+ground of 7: a cold viewer can tell "a little under the line" at once. Which year is which cannot be told at any size:
+there are no year marks on the bars, only the range; and five bars stand beside a label for six years. The dashed part of
+the row is about 1 px with luma up to 85: faint. "2020 to 2025": digit height 46 px (11 px at 480), white. "slightly
+shorter": 45 px ascender (11 px), grey-blue (138, 160, 184). Source line: capital height 32 px (the 'Source and credit'
+minimum is 25.9), x-height 25 px, luma 184 on 8, about 10 to 1; I could read it in the 480-wide picture. It is whole from
+frame 77 to the last frame and never covered.
+
+**Timing against the words** (shot frames; word starts are the brief's recogniser column / timing v7's generator).
+
+| element | first seen | whole | word | word starts | my reading |
+|---|---|---|---|---|---|
+| tag "In 2015" | 0 | 0 to 305 | "In" | 4 / 3 | with the word |
+| title, axis, note | 2 to 7 | 11 | | | under "In 2015" |
+| mark "2015" | 7 | 15 to 17 | "2015" | 10 / 9 | follows by a quarter second |
+| bar grows | 42 | 69 | "average" | not in the brief / 43.6 | on the word |
+| "about 1.3 ms", source line | 71 | 78 / 77 | "1.3" | 73 / 76 | on the word |
+| "86,400 s" turns amber; the day ring brightens (peak luma 87 to 170) | 134 | 146 | "86,400" | 134 / 138 | on the word |
+| "2020 to 2025", ticks, dashed row, solid row | 197 | 204 (row drawn 200 to 209) | "but" | 200 / 201 | on the word |
+| "slightly shorter" | 251 | 258 to 305 (48 frames) | "slightly" | 269 / 268 | 11 frames early |
+| five bars | 256 | full depth 268 to 305 (38 frames) | "slightly" | 269 / 268 | on the word |
+
+The maker's cue frames are confirmed to within one or two frames. *A label that precedes its word:* not a problem here.
+"slightly shorter" comes in under "has averaged", inside the same clause, 0.46 s before it is heard; it gives nothing away
+that the bars are not already showing, and it is whole for 2.0 s. What is tight is the other end: RV-32.
+
+**Pacing.** Counting every visible change, the longest stretch with none is frames 78 to 134, 2.3 s (start to start,
+71 to 134: 2.6 s). If the cue at 134 is not counted, it is frames 78 to 197: 119 frames, 4.96 s. Both are under the
+6.0 s rule. Which would the eye count: the cue at 134 changes two things at once, the amber on "86,400 s" in the note and
+the brightening of the dashed day ring round the globe, both on the spoken number. It is a weak change (no new shape, no
+movement) but a real one, and I would count it. Through the whole shot the camera also pushes slowly (the axis moves
+20 px left, the globe 30 px) and the globe turns a little (about 6 px in 24 frames on its lit side, the push included), so
+the frame is never dead.
+
+**Cuts.** 59 to 60: 40.8 to 8.5, -32.3; the frame holds only the tag and the small globe until the chart fades in on
+frames 2 to 13, with "In 2015" heard on frames 4 to 13. 60 to 61: 20.0 to 39.1, +19.1, six frames after the last word
+ends. The tag goes "Today", "In 2015", "Today" across the two cuts, in the same place and style. The globe of shot 60 is
+half in night with city lights between two fully lit full-disc shots; that is as in the two v6 builds of this shot on
+disk and is not new. Both cuts work on paper; the first is as large as the film's other cuts into a diagram
+(37 to 38: -28.3) and is for a person at speed.
+
+**Strings, word for word.** "In 2015"; "excess over 86,400 s, milliseconds"; "0", "1", "2", "3"; "about 1.3 ms";
+"zoomed: only / the excess is plotted, / the whole day / is 86,400 s"; "2015"; "2020 to 2025"; "slightly shorter";
+"source: measured record of Earth's rotation, Delta T series; / full reference in the description". The source line is the
+brief's exactly. No agency name, no initials, no personal name. The brief's other orders are met: "2015" stays under its
+bar from frame 15 to the end; the later group stands 236 px clear of the 2015 bar; the years are named; nothing reads as
+the present; no join to shot 63.
+
+**Against contract v4 row es14 and the v5 draft (named, not ruled on).**
+
+- *v4 (frozen).* It asks for a bar "about 2 ms", the mark "since around 1820" and the tag "Today". The picture has none
+  of the three. The first two are the figures the fact check found wrong; a picture that met the row would be untrue.
+- *v5 draft, must_show.* Met as written for shot 60: bar to 1.3 labelled "about 1.3 ms", the note, the mark "2015" for as
+  long as the bar is up, a source line from the frame the label is complete (78; the line is whole on 77) to the last
+  frame at the stated size, readable at 480 and never covered, no agency; the later years apart from the 2015 bar, F-44's
+  values only, named 2020 to 2025, never shown as the present. Not met: "The corner tag 'Today' on every shot (59 to
+  63)": the tag is "In 2015".
+- *must_not_show, both versions.* "Any figure on screen that is not listed in the section 'On-screen numbers and their
+  rows (R-A2)'" of the plan: the plan's table has "about 2 ms, 86,400 s, 2015, around 1820" and the axis 0 to 3. Not in
+  it: "about 1.3 ms" and "2020 to 2025" (and the words "slightly shorter" and the source line, which are not figures).
+  The v5 draft's own shot 60 item (no "about 2 ms", no 1820, no "not exactly 86,400 s") is met.
+- *Is the picture truthful with them?* Yes. "about 1.3 ms" is F-42's figure and the bar is drawn to it; "2020 to 2025"
+  and the bars are F-44's. "In 2015" is true of the bar it stands over; "Today" would not be (2015 is not today, and the
+  ledger records 2026 so far as longer than 86,400 s again). One wrinkle for the owner with the tag question: RV-33.
+  The ledger itself records that row R-A3 is not met for these figures (one institution); that is not a picture question.
+
+**Findings, shot 60 v7 r1.**
+
+| id | severity | frames | finding and measurement |
+|---|---|---|---|
+| RV-30 | low | 200 to 305 | The stretch for 2016 to 2019 is an unlabelled gap: 236 px of dashed zero row that draws on from the 2015 bar to the later group (frames 200 to 209), with no break mark and no words, on a spacing that is not a year scale (5.67 pitches for five years). Those years averaged +1.34, +1.03, +0.69 and +0.39 ms. The drawing does not say they were zero, but a row running along zero between the two groups lets it be read so, and at 480 wide the dashes all but vanish. A break mark on the row, or the later group set off without a joining row, would close it. A new mark or string is the plan's and the owner's. |
+| RV-31 | low | 198 to 305 | 2020 is a tick with no bar (0.8 px at this scale). Honest, but it reads as missing or as zero, and the label counts it as "slightly shorter". Five bars beside "2020 to 2025" can also be taken as one year per bar from 2020 to 2024. |
+| RV-32 | low | 268 to 305 | The finished second beat (five bars at full depth with both labels) holds for 38 frames, 1.58 s, of which the last six follow the last word. It passes the 1.5 s reading rule by two frames. This is the new information of the longer line; the timing is the timeline owner's (v7 is proposed). |
+| RV-33 | low | 197 to 305 | For 109 frames the corner tag "In 2015" stands over a picture that also shows 2020 to 2025. Nothing false is said, since the group carries its own label, but the tag then names only part of the frame. |
+| RV-34 | low | 251 to 305 | "slightly shorter" starts 41 px right of the end of the source line's first row and shares rows 815 to 826 with it (10 px apart at 480). Both stay legible and differ in size and ink; the corner is crowded while the lower third of the frame is empty. |
+
+Not a finding, noted: the globe carries no credit and no time-lapse line; it is the same globe as in both v6 builds of
+this shot, and whether the contract's credit item reaches this small view is for the contract's owner. The background
+grain (frame-to-frame 4.1 of 255 on empty ground) is the same as on accepted shot 38.
+
+### 12.5 Open with the owner or another owner (not ruled on here)
+
+- The corner tag "In 2015" on shot 60 against 'Today' in contract v4 and the v5 draft (and RV-33).
+- The plan's numbers table: "about 1.3 ms" and "2020 to 2025" are not in it; "slightly shorter" and the source line are
+  new strings.
+- A break mark or words for 2016 to 2019 (RV-30), if wanted, is a new on-screen mark.
+- Timing v7 is proposed; RV-32 and RV-03 are timing questions.
+- Row R-A3 for the day-length figures, as the ledger records.
+
+### 12.6 The makers' record, read last
+
+`docs/media-studio/direction/earth/revisions-37-38-60-20261222.md`, the sections "Shot 37, revision 2" and "Shot 60 for
+timing v7". Its cue tables, its scale, its strings and its pacing counts agree with my measurements. Differences:
+
+- Shot 37, mark size: the record gives 18 x 34 px (4.5 x 8.6 px at 480). On the clip each piece is lit for about 49 px
+  along its column with 8 px gaps (about 12 px at 480); 34 px is presumably the straight part without the round ends. The
+  "heavy" in the record's own list of weaknesses is therefore a little heavier than its table says.
+- Shot 37, planet side: the record says the largest mean pixel difference is 0.016 of 255 on the frames compared; I find
+  no differing pixel left of x 1480 on any of the 191 frames.
+- Shot 37, ring: the record gives first 80, whole 95; I see the first teal on 82 and the ring closed on 92. "magnetic
+  field": 36 whole frames in the record, 37 by my threshold.
+- Shot 60, scale: the record gives 163.33 px a millisecond and bars of 29.4, 40.8, 13.1, 16.3 and 13.1 px; on the last
+  frame I measure 167.7 px and 29.5, 41.5, 12.5, 16.5, 12.5. The difference is the camera's push (about 2.7 per cent by
+  the last frame); in milliseconds the two agree.
+- Cut steps differ from the record's by 0.2 to 0.7 of 255 (36 to 37: +35.5 against +35.29; 37 to 38: -28.3 against
+  -27.62; 59 to 60: -32.3 against -31.8; 60 to 61: +19.1 against +18.6): a decoding difference, not a picture difference.
+- The record lists as known weaknesses what I found as RV-28, RV-29, RV-31, RV-34 and the early label. It does not
+  mention RV-27 (where the leader ends), RV-30 (the gap is unlabelled and not a year scale) or RV-33 (the tag over the
+  later years).
+
+### 12.7 Not inspected
+
+- **Sound: neither clip carries any.** Cues were checked against word times on paper only; whether "slightly shorter" is
+  heard as shorter than 86,400 s, and whether the last labels of either shot have time enough, need a listener.
+- **Playback at speed by a person**: whether shot 37's marks read as flowing or as two posts; the "H"; the steps at
+  36 to 37 and 59 to 60; whether the second beat of shot 60 can be taken in before the cut.
+- **A real phone and a cold viewer.** 480 wide here is a scaled picture on a desk, enlarged for measuring.
+- A 10-bit display, a delivery encode, the description's reference text, the narration take, timing v7 as a whole, and
+  shots 38, 59 and 61 beyond their first or last frames.
