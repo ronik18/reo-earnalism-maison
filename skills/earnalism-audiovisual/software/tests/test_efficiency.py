@@ -169,11 +169,78 @@ class EfficiencyTests(unittest.TestCase):
             result = simulate(j, (prior, live))
             self.assertEqual("INCUMBENT", result["action"])
             self.assertTrue(result["independent_check_required"])
-            self.assertFalse(e.result_matches(j, result, dict(live, output_sha256=H), prior,
-                                              verified={e.digest(prior)}))
+            self.assertTrue(e.result_matches(j, result, dict(live, output_sha256=H), prior,
+                                             verified={e.digest(prior)}))
             self.assertEqual("HOLD", simulate(j, (prior, dict(live, paid_api=True)))["action"])
             self.assertEqual("RECOMMEND", simulate(j, (prior, live), fixture(j, "qualified"))["action"])
         self.assertEqual("HOLD", simulate(j, (prior, dict(live, capabilities=[])))["action"])
+
+    def test_incumbent_is_fallback_only_even_when_premium(self):
+        for task in ("implementation", "classification", "evidence_collection"):
+            j = job(task)
+            premium, live = fixture(j, "existing", "premium_model")
+            self.assertEqual("HOLD", simulate(j, (premium, live))["action"])
+            prior = dict(premium, status="incumbent")
+            self.assertEqual("INCUMBENT", simulate(j, (prior, live))["action"])
+            self.assertEqual("RECOMMEND", simulate(j, (prior, live), fixture(j, "mid", cost=2))["action"])
+            self.assertEqual("HOLD", simulate(j, (prior, dict(live, cash_fallback=True)))["action"])
+
+    def test_lowest_fallback_tier_must_be_unambiguous(self):
+        for task in ("implementation", "classification"):
+            j = job(task)
+            a, b, c = fixture(j, "a"), fixture(j, "b", "premium_model"), fixture(j, "c")
+            for r, _ in (a, b, c):
+                r["status"] = "incumbent"
+            self.assertEqual("a", simulate(j, b, a)["reason"])
+            self.assertEqual("HOLD", simulate(j, a, c, b)["action"])
+            c[0]["tier"] = "premium_model"
+            self.assertEqual("a", simulate(j, a, b, c)["reason"])
+
+    def test_failed_worker_alias_cannot_be_a_fallback(self):
+        j = job("implementation")
+        r, live = fixture(j, "old")
+        prior = dict(r, id="alias", status="incumbent")
+        prior.pop("noninferior")
+        self.assertEqual("HOLD", simulate(j, (dict(prior, noninferior=False), live))["action"])
+        for update in (dict(demoted_by="defect"), dict(hard_failures=1), dict(status="disqualified"),
+                       dict(noninferior=False)):
+            bad = dict(r, **update)
+            self.assertEqual("HOLD", simulate(j, (bad, live), (prior, live))["action"])
+        self.assertEqual("HOLD", simulate(j, (r, live), (prior, live), failures=["old"])["action"])
+        unrelated = dict(r, task="classification", demoted_by="other")
+        self.assertEqual("INCUMBENT", simulate(j, (unrelated, live), (prior, live))["action"])
+        self.assertEqual("INCUMBENT", simulate(j, (r, live), (dict(prior, effort="low"),
+                         dict(live, effort="low")), failures=["old"])["action"])
+
+    def test_incumbent_identity_is_checked_without_promotion(self):
+        j = job("implementation")
+        r, live = fixture(j)
+        prior = dict(r, status="incumbent")
+        decision = simulate(j, (prior, live))
+        served = dict(live, output_sha256=H)
+        def matches(d, s):
+            return e.result_matches(j, d, s, prior, verified={e.digest(prior)})
+        self.assertTrue(matches(decision, served))
+        for k, wrong in (("model", "other"), ("effort", "max"), ("packet", H), ("paid_api", True),
+                         ("provider", "other"), ("actor", "maker"), ("output_sha256", None)):
+            self.assertFalse(matches(decision, {**served, k: wrong}), k)
+        self.assertFalse(matches(dict(decision, action="RECOMMEND"), served))
+        self.assertFalse(matches(dict(decision, independent_check_required=False), served))
+        self.assertFalse(e.result_matches(j, decision, served, prior))
+
+    def test_incumbents_can_be_unmeasured_but_known_failures_block(self):
+        j = job("classification")
+        r, live = fixture(j)
+        for field in ("material_misses", "hard_failures"):
+            missing = dict(r)
+            del missing[field]
+            self.assertEqual("HOLD", simulate(j, (missing, live))["action"])
+            missing["status"] = "incumbent"
+            self.assertEqual("INCUMBENT", simulate(j, (missing, live))["action"])
+            for value in (1, -1, False, "0"):
+                self.assertEqual("HOLD", simulate(j, ({**missing, field: value}, live))["action"])
+        self.assertEqual("INCUMBENT", simulate(j, (dict(r, status="incumbent", material_misses=None,
+                                                         hard_failures=None), live))["action"])
 
     def test_reserved_tasks_stay_reserved_even_with_valid_lessons(self):
         with patch.object(e.intelligence, "load", return_value=[]), patch.object(

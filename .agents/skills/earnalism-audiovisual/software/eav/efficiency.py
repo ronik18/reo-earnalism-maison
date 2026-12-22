@@ -100,6 +100,17 @@ def _bound(job):
     _need(rebuilt == job, "stale lesson, invalid fields or incompatible task")
 
 
+def _identity(route):
+    return tuple(route.get(k) for k in ("provider", "model", "effort"))
+
+
+def _failed(route):
+    return (bool(route.get("demoted_by")) or route.get("status") == "disqualified"
+            or (route.get("noninferior") is not None and route["noninferior"] is not True)
+            or any(v is not None and (type(v) is not int or v != 0)
+                   for v in (route.get("material_misses"), route.get("hard_failures"))))
+
+
 def _eligible(job, route, live, verified):
     """Evidence hashes are maintained separately by integration. A prompt cannot assert its own eligibility."""
     task = job["task"]
@@ -109,11 +120,12 @@ def _eligible(job, route, live, verified):
             or route.get("procedure") != job["inputs"]["procedure"]
             or route.get("rubric") != job["inputs"].get("rubric")):
         return False
-    if (route.get("demoted_by") or route.get("tier") not in LEVELS
-            or any(type(route.get(k)) is not int or route[k] != 0 for k in ("material_misses", "hard_failures"))
+    if (_failed(route) or route.get("tier") not in LEVELS
             or (task in JUDGEMENT and route["tier"] != "premium_model")):
         return False
     if route["status"] == "qualified":
+        if any(route.get(field) is None for field in ("material_misses", "hard_failures")):
+            return False
         evidence = [route.get(k) for k in ("plan", "blind_results", "noninferiority", "review", "held_out", "ledger")]
         if (not all(_pin(v) for v in evidence) or len(set(evidence)) != len(evidence)
                 or route.get("noninferior") is not True or route.get("served_model") != route.get("model")
@@ -178,13 +190,20 @@ def select(job, routes=(), runtime=None, *, verified=frozenset(), failures=(), d
         tiers[prior["tier"]] += 1
         if tiers[prior["tier"]] >= 2:
             floor = max(floor, LEVELS.index(prior["tier"]) + 1)
+    # An alias cannot rehabilitate a failed provider, model and effort for the same task.
+    blocked = {_identity(r) for r in routes if r.get("task") == task and digest(r) in verified
+               and (r["id"] in failures or _failed(r)) and all(_text(x) for x in _identity(r))}
     eligible = [r for r in routes if _eligible(job, r, runtime.get(r["id"]), verified)
-                and LEVELS.index(r["tier"]) >= floor and r["id"] not in failures
-                and (task in SPECIAL or floor == 2 or r["tier"] != "premium_model")]
+                and LEVELS.index(r["tier"]) >= floor and _identity(r) not in blocked
+                and (r["status"] == "incumbent" or task in SPECIAL or floor == 2 or r["tier"] != "premium_model")]
     incumbents = [r for r in eligible if r["status"] == "incumbent"]
     eligible = [r for r in eligible if r["status"] == "qualified"]
-    if not eligible and len(incumbents) == 1:
-        current = incumbents[0]
+    if not eligible and incumbents:
+        lowest = min(LEVELS.index(r["tier"]) for r in incumbents)
+        pool = [r for r in incumbents if LEVELS.index(r["tier"]) == lowest]
+        if len(pool) != 1:
+            return answer("HOLD", "ambiguous lowest incumbent tier")
+        current = pool[0]
         return dict(answer("INCUMBENT", current["id"]), route_sha256=digest(current), model=current["model"],
                     provider=current["provider"], effort=current["effort"], independent_check_required=True)
     if not eligible:
@@ -200,7 +219,10 @@ def select(job, routes=(), runtime=None, *, verified=frozenset(), failures=(), d
 def result_matches(job, decision, served, route, *, verified=frozenset()):
     """Identity check only. Even an exact match is not an independent verdict."""
     _bound(job)
-    return (decision.get("action") == "RECOMMEND" and route.get("status") == "qualified"
+    matched = ((decision.get("action") == "RECOMMEND" and route.get("status") == "qualified")
+               or (decision.get("action") == "INCUMBENT" and route.get("status") == "incumbent"
+                   and decision.get("independent_check_required") is True))
+    return (matched
             and decision.get("route_sha256") == digest(route)
             and digest(route) in verified and decision.get("reason") == route["id"]
             and _eligible(job, route, served, verified)
