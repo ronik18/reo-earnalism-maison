@@ -56,3 +56,7 @@ S10 v2 `b731b1e8` and tin v2 `2f86242a` (`repair-assets-20261222d/`); S9 stays `
 | C-07, new, low | OPEN | The mirrored curtain is symmetrical about a bright slit above the lid, and the mirrored post ends without a foot at the floor. Accept for a 3-second insert |
 
 No earlier finding REGRESSED. B-05 (S10 to K1) is OPEN and UNTESTED with the darker S10. B-03, C-02, C-04, C-05 and every register row stand as above.
+
+**Retest of S10 v3 `d57b138e` (22 December 2026, same reviewer and limits).** C-06 **FIXED** (asset level): the bindi sits clear above both brows at frames 12 and 101, as in S9.
+No regression: 114 frames, none repeated; compared frame by frame with v2 at 640x360, only the bindi area differs beyond encoding noise.
+S9 `d26b09bb` + S10 v3: **CURE**; use v3 in place of v2. C-08 (low) and B-05 stay OPEN; no motion, sound or join was seen.
