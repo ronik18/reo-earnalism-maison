@@ -53,3 +53,18 @@ Every frame 122-242 was looked at, enlarged. Frames 0-121 and 243-419 were compa
 ## What the next proof must show
 
 Frames 207-217 only, enlarged one by one: either cloth down to the finger or a whole foot with toes, no hollow under the hem, and no return of GP-31.
+
+## Proof-e retest (same reviewer and limits: stills only, not watched in real time)
+
+Clip sha256 `886e1de14651215d0c23207fa3db0215ce92e2f5b404a34632a892fb077ad173`: verified. **Verdict: HOLD.** Changed frames confirmed: every visible difference from proof-d (over 30 pixels at threshold 14) lies in 153-170 and 183-232, inside the maker's 150-172 and 180-242; outside them one pixel differs (174). All 86 frames of the two ranges were looked at enlarged; the maker's README was read after a first look. He is clothed in all of them; only head, hands, shins and feet are bare.
+
+| Finding | Class | Evidence and smallest fix |
+|---|---|---|
+| GP-27 | **FIXED at 188-219, REGRESSED at 220-225** (high; dignity rule) | 205-219: two whole feet with ankle, heel and toes; no lump, no hollow. 180-187: the finger still hides the toes, as in proof-d; acceptable. **220-225 (widest 221-224):** the front hem stays lifted while he strides, so the camera looks in under the skirt to its grey inside behind his shins. It is cloth and nothing is exposed, but proof-d had the hem down here. *Fix:* let the hem fall to the finger and ankles as he steps, from about 219 to 226. |
+| GP-32 | **FIXED** | 164-170: the hand rises to the thumb tip in steps. |
+| GP-33 | **OPEN (low), reduced** | 154-156 the lap is still a full dome; folds now show over the knees. |
+| GP-34 | **OPEN (low), shorter** | Hem notched by the fingertips at 227-230 only. |
+| GP-36 new | **OPEN (medium), regression** | 221-225: his near hand vanishes behind the sleeve, comes up beside his ear, then drops to his chest at 226-227. The maker says "as in proof-d"; it is not: there the hand passed from hip to chest. *Fix:* restore proof-d's hand path. |
+| GP-37 new | **OPEN (low)** | 220-222: the near foot hangs in the air above the finger that should carry him. *Fix:* keep it planted until the far foot meets the bough (about 225). |
+
+Do not use 220-225 as control pictures. `f166-seat-d` and `f206-d` come from proof-d's rig; 206 no longer matches this clip. The next proof needs only 217-230 re-rendered and rechecked. The palm proof (G1) is still not affected.
