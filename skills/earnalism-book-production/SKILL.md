@@ -35,13 +35,6 @@ a Bengali edition, translated whole with meaning and context intact to
 Draft the translation packet in the same cycle as the original. Each translation
 is its own exact edition with its own clearance and owner approval.
 
-Every title is produced in both languages (owner standing rule, 22 December
-2026): a new Bengali title gets an English edition and a new English title gets
-a Bengali edition, translated whole with meaning and context intact to
-[the translation standard](https://github.com/ronik18/reo-earnalism-maison/blob/main/docs/TRANSLATION_STANDARD.md).
-Draft the translation packet in the same cycle as the original. Each translation
-is its own exact edition with its own clearance and owner approval.
-
 Private R2 upload/state/completion and managed signed Stream TUS intake handle
 eligible prepared media. `python manage.py verify_media_asset` verifies actual
 processing; already-uploaded Stream has a separate source-manifest route. None
