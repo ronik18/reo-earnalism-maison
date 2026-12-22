@@ -1,10 +1,10 @@
 {
  "schema": "eav.asset-rights/1",
  "title": "earth-stops",
- "script": "script-v7.5.md",
+ "script": "script-v7.7.md",
  "drafted_at": "2026-12-17T20:43:00Z",
  "drafted_by": "independent reader (first draft)",
- "note": "First draft, not a clearance and not legal advice. Music and sound are not made: there is deliberately no music or sound row and no none_used entry, so those gates hold. See rights/assets-disclosure-notes.md for what is open and who can close it. Reconciled on 18 December 2026 with script v7.5 and the takes selected in takes-v5.json; no status was raised by that. MIGRATION 2026-12-18: see schema_migration. Still not a clearance and not legal advice.",
+ "note": "First draft, not a clearance and not legal advice. Music and sound are not made: there is deliberately no music or sound row and no none_used entry, so those gates hold. See rights/assets-disclosure-notes.md for what is open and who can close it. Reconciled on 18 December 2026 with script v7.5 and the takes selected in takes-v5.json; no status was raised by that. MIGRATION 2026-12-18: see schema_migration. Still not a clearance and not legal advice. 22 December 2026: script row moved to v7.7, narration master v7 and its new takes added (PROPOSED); the v5 take and master rows stay because the current mix uses master v5. No status was raised.",
  "none_used": {},
  "assets": [
   {
@@ -3189,6 +3189,381 @@
    }
   },
   {
+   "id": "p08-s44-t01",
+   "kind": "voice",
+   "used_in": [
+    "narration passage p08 (script v7.7): the corrected sentence joined into master v7"
+   ],
+   "source_url": "https://elevenlabs.io/app/voice-library",
+   "sha256": "95eb4a446057ef29a905280e0ddbf18d2b047ead9f0e791fbfdb4aacbae3af19",
+   "generation_record": {
+    "path": "rights/generation/voice-p08-s44-t01.json",
+    "sha256": "a4c569060bec5482a5acc5b2873514bb1f59c3bb05228bbfd0147d702a4b239f"
+   },
+   "selection_record": {
+    "path": "voice/takes-20261217/takes-v7.json",
+    "sha256": "e00ddc74ed5989f48e3ecdf4a162a684ef5e4337a3f763308dd3ac1b72aa636d"
+   },
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence_evidence": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
+   "ai_generated": true,
+   "notes": "One ElevenLabs generation of one sentence (59 included plan credits, 22 December 2026; no purchase or overage). Synthetic voice. Nothing is cleared: no entitlement decision, rights review or terms reading is recorded.",
+   "origin": "ai_generated",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "licence_documents_on_catalogue": [
+    {
+     "catalogue_id": "provider-elevenlabs-terms",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "sha256": "5b6309429280c1f2671d9de6380c8974fdb5ba87a613e1f5e606680b525a50cd",
+     "snapshot_at": "2026-12-18T04:36:50Z",
+     "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/5b6309429280c1f2671d9de6380c8974fdb5ba87a613e1f5e606680b525a50cd",
+     "catalogue_status": "ORIGIN_TEXT_VERIFIED (production/audiovisual/compliance/evidence-catalog-20261218.json); private bytes not on every host"
+    },
+    {
+     "catalogue_id": "provider-elevenlabs-voice-library-addendum",
+     "url": "https://elevenlabs.io/vla",
+     "sha256": "01858838406a4a67db553865fc081c67c715a69991c547804212daf06529fa5a",
+     "snapshot_at": "2026-12-18T04:36:54Z",
+     "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/01858838406a4a67db553865fc081c67c715a69991c547804212daf06529fa5a",
+     "catalogue_status": "ORIGIN_TEXT_VERIFIED (production/audiovisual/compliance/evidence-catalog-20261218.json); private bytes not on every host"
+    },
+    {
+     "catalogue_id": "provider-elevenlabs-publishing-help",
+     "url": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+     "sha256": "085cd0e72e56b91c6982278ca94052834c06347d07e5138a0c2672b06320ccdb",
+     "snapshot_at": "2026-12-18T04:36:54Z",
+     "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/085cd0e72e56b91c6982278ca94052834c06347d07e5138a0c2672b06320ccdb",
+     "catalogue_status": "ORIGIN_TEXT_VERIFIED (production/audiovisual/compliance/evidence-catalog-20261218.json); private bytes not on every host"
+    }
+   ],
+   "generation": {
+    "provider": "ElevenLabs",
+    "model": "eleven_v4",
+    "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+    "version": null,
+    "actual_plan": null,
+    "at": null,
+    "at_source": null,
+    "logged_at": null,
+    "logged_in": "decisions.jsonl (kind narration_generation or narration, 22 December 2026)",
+    "open": "model version string, the plan in force at generation, the generation time, and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   }
+  },
+  {
+   "id": "p12-s71-t02",
+   "kind": "voice",
+   "used_in": [
+    "narration passage p12 (script v7.7): the corrected sentence joined into master v7"
+   ],
+   "source_url": "https://elevenlabs.io/app/voice-library",
+   "sha256": "e9195867f680fc047fda257ff6ec5371d107256475c8e6b9c5894400c68ad8de",
+   "generation_record": {
+    "path": "rights/generation/voice-p12-s71-t02.json",
+    "sha256": "d04f7168988b4f8800246623b4ec8b10b54ece45f64dc33450b1c2033ff03448"
+   },
+   "selection_record": {
+    "path": "voice/takes-20261217/takes-v7.json",
+    "sha256": "e00ddc74ed5989f48e3ecdf4a162a684ef5e4337a3f763308dd3ac1b72aa636d"
+   },
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence_evidence": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
+   "ai_generated": true,
+   "notes": "One ElevenLabs generation of one sentence (77 included plan credits, 22 December 2026; no purchase or overage). Synthetic voice. Nothing is cleared: no entitlement decision, rights review or terms reading is recorded.",
+   "origin": "ai_generated",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "licence_documents_on_catalogue": [
+    {
+     "catalogue_id": "provider-elevenlabs-terms",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "sha256": "5b6309429280c1f2671d9de6380c8974fdb5ba87a613e1f5e606680b525a50cd",
+     "snapshot_at": "2026-12-18T04:36:50Z",
+     "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/5b6309429280c1f2671d9de6380c8974fdb5ba87a613e1f5e606680b525a50cd",
+     "catalogue_status": "ORIGIN_TEXT_VERIFIED (production/audiovisual/compliance/evidence-catalog-20261218.json); private bytes not on every host"
+    },
+    {
+     "catalogue_id": "provider-elevenlabs-voice-library-addendum",
+     "url": "https://elevenlabs.io/vla",
+     "sha256": "01858838406a4a67db553865fc081c67c715a69991c547804212daf06529fa5a",
+     "snapshot_at": "2026-12-18T04:36:54Z",
+     "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/01858838406a4a67db553865fc081c67c715a69991c547804212daf06529fa5a",
+     "catalogue_status": "ORIGIN_TEXT_VERIFIED (production/audiovisual/compliance/evidence-catalog-20261218.json); private bytes not on every host"
+    },
+    {
+     "catalogue_id": "provider-elevenlabs-publishing-help",
+     "url": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+     "sha256": "085cd0e72e56b91c6982278ca94052834c06347d07e5138a0c2672b06320ccdb",
+     "snapshot_at": "2026-12-18T04:36:54Z",
+     "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/085cd0e72e56b91c6982278ca94052834c06347d07e5138a0c2672b06320ccdb",
+     "catalogue_status": "ORIGIN_TEXT_VERIFIED (production/audiovisual/compliance/evidence-catalog-20261218.json); private bytes not on every host"
+    }
+   ],
+   "generation": {
+    "provider": "ElevenLabs",
+    "model": "eleven_v4",
+    "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+    "version": null,
+    "actual_plan": null,
+    "at": null,
+    "at_source": null,
+    "logged_at": null,
+    "logged_in": "decisions.jsonl (kind narration_generation or narration, 22 December 2026)",
+    "open": "model version string, the plan in force at generation, the generation time, and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   }
+  },
+  {
+   "id": "p08-t07",
+   "kind": "voice",
+   "used_in": [
+    "narration passage p08 (script v7.7), selected in takes-v7.json and placed in narration master v7"
+   ],
+   "source_url": null,
+   "sha256": "10c3b94a6b6810d5d2b31d71962849642933210a5ef58f72dea02816a29cc9c5",
+   "licence": "No licence of its own: a deterministic join of ElevenLabs takes listed in dependencies. The takes' terms and the voice owner's conditions apply to it; none is read here.",
+   "licence_evidence": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
+   "ai_generated": false,
+   "notes": "A join in PCM of an earlier take and one corrected sentence; no gain. Synthetic voice throughout. File is private media outside git.",
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "p08-t05",
+    "p08-s44-t01"
+   ],
+   "creation": {
+    "tool": "voice/join_pickups_v7.py",
+    "tool_version": "sha256:0e4eeac64ca4ea8b6d31711d46c202b980fbb6efb0a7d6614941929abade5459",
+    "at": "2026-12-22T09:24:00Z",
+    "at_source": "written_at of the master record",
+    "upstream_dependencies": [
+     "p08-t05",
+     "p08-s44-t01"
+    ],
+    "receipt": {
+     "path": "voice/joins-v7.json",
+     "sha256": "cdc3115aa1adb13e5f478cb82c0d87b75a0a4a06e70b4c8b20304db635d33b6e"
+    },
+    "narration": {
+     "selection": {
+      "path": "voice/takes-20261217/takes-v7.json",
+      "sha256": "e00ddc74ed5989f48e3ecdf4a162a684ef5e4337a3f763308dd3ac1b72aa636d"
+     },
+     "timing": {
+      "path": "timing/timing-v7.json",
+      "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+     },
+     "verification": {
+      "path": "voice/takes-20261217/narration-verification-v7.json",
+      "sha256": "8198d48e9fe5982ce2ea1328ed5e1d1e6299a273571147799911f1e02148e22c"
+     }
+    },
+    "verification": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no independent reviewer other than the producer has verified this creation",
+      "no person has heard the new sentence, the joins or the master"
+     ],
+     "asset_sha256": "10c3b94a6b6810d5d2b31d71962849642933210a5ef58f72dea02816a29cc9c5",
+     "upstream_sha256": {
+      "p08-t05": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a",
+      "p08-s44-t01": "95eb4a446057ef29a905280e0ddbf18d2b047ead9f0e791fbfdb4aacbae3af19"
+     }
+    }
+   }
+  },
+  {
+   "id": "p12-t04",
+   "kind": "voice",
+   "used_in": [
+    "narration passage p12 (script v7.7), selected in takes-v7.json and placed in narration master v7"
+   ],
+   "source_url": null,
+   "sha256": "faf2084e2f7f45fe95a152a830769b7eca77e0a4dd47f326a988e722c7bc979c",
+   "licence": "No licence of its own: a deterministic join of ElevenLabs takes listed in dependencies. The takes' terms and the voice owner's conditions apply to it; none is read here.",
+   "licence_evidence": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
+   "ai_generated": false,
+   "notes": "A join in PCM of an earlier take and one corrected sentence; no gain. Synthetic voice throughout. File is private media outside git.",
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "p12-t02",
+    "p12-s71-t02"
+   ],
+   "creation": {
+    "tool": "voice/join_pickups_v7.py",
+    "tool_version": "sha256:0e4eeac64ca4ea8b6d31711d46c202b980fbb6efb0a7d6614941929abade5459",
+    "at": "2026-12-22T09:24:00Z",
+    "at_source": "written_at of the master record",
+    "upstream_dependencies": [
+     "p12-t02",
+     "p12-s71-t02"
+    ],
+    "receipt": {
+     "path": "voice/joins-v7.json",
+     "sha256": "cdc3115aa1adb13e5f478cb82c0d87b75a0a4a06e70b4c8b20304db635d33b6e"
+    },
+    "narration": {
+     "selection": {
+      "path": "voice/takes-20261217/takes-v7.json",
+      "sha256": "e00ddc74ed5989f48e3ecdf4a162a684ef5e4337a3f763308dd3ac1b72aa636d"
+     },
+     "timing": {
+      "path": "timing/timing-v7.json",
+      "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+     },
+     "verification": {
+      "path": "voice/takes-20261217/narration-verification-v7.json",
+      "sha256": "8198d48e9fe5982ce2ea1328ed5e1d1e6299a273571147799911f1e02148e22c"
+     }
+    },
+    "verification": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no independent reviewer other than the producer has verified this creation",
+      "no person has heard the new sentence, the joins or the master"
+     ],
+     "asset_sha256": "faf2084e2f7f45fe95a152a830769b7eca77e0a4dd47f326a988e722c7bc979c",
+     "upstream_sha256": {
+      "p12-t02": "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77",
+      "p12-s71-t02": "e9195867f680fc047fda257ff6ec5371d107256475c8e6b9c5894400c68ad8de"
+     }
+    }
+   }
+  },
+  {
+   "id": "voice-narration-master-v7",
+   "kind": "voice",
+   "used_in": [
+    "whole narration (12 passages, script v7.7): narration master v7 (PROPOSED), laid as timing-v7; not yet mixed into any film"
+   ],
+   "source_url": null,
+   "sha256": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7",
+   "licence": "No licence of its own: a deterministic join of ElevenLabs takes listed in dependencies. The takes' terms and the voice owner's conditions apply to it; none is read here.",
+   "licence_evidence": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
+   "ai_generated": false,
+   "notes": "PROPOSED, not in any mix (the current mix uses master v5). Synthetic voice: ElevenLabs, model eleven_v4, Voice Library professional voice Magellan; included plan credits only, the two corrected sentences 59 and 77 credits, title total 8,890 of 11,700; no purchase. The plan in force at each generation is not recorded (creator tier was read from the account on 18 December, after the first takes). The producer verified the words with two recognisers; no person has listened. commercial_use stays unverified.",
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "p01-t01",
+    "p02-t01",
+    "p03-t02",
+    "p04-t02",
+    "p05-t01",
+    "p06-t03",
+    "p07-t03",
+    "p08-t07",
+    "p09-t02",
+    "p10-t01",
+    "p11-t01",
+    "p12-t04"
+   ],
+   "creation": {
+    "tool": "voice/build_narration_master_v7.py",
+    "tool_version": "sha256:e02977c02e6da39020f63f30cf3c5b151f5687addfd46fdcaf84aab2abdaa719",
+    "at": "2026-12-22T09:24:00Z",
+    "at_source": "written_at of the master record",
+    "upstream_dependencies": [
+     "p01-t01",
+     "p02-t01",
+     "p03-t02",
+     "p04-t02",
+     "p05-t01",
+     "p06-t03",
+     "p07-t03",
+     "p08-t07",
+     "p09-t02",
+     "p10-t01",
+     "p11-t01",
+     "p12-t04"
+    ],
+    "receipt": {
+     "path": "voice/narration-master-v7.json",
+     "sha256": "8da693a181b542e6438a89eb6ab0e82ef05d4f0e0682ca18ded0ebfe948f0837"
+    },
+    "narration": {
+     "selection": {
+      "path": "voice/takes-20261217/takes-v7.json",
+      "sha256": "e00ddc74ed5989f48e3ecdf4a162a684ef5e4337a3f763308dd3ac1b72aa636d"
+     },
+     "timing": {
+      "path": "timing/timing-v7.json",
+      "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+     },
+     "verification": {
+      "path": "voice/takes-20261217/narration-verification-v7.json",
+      "sha256": "8198d48e9fe5982ce2ea1328ed5e1d1e6299a273571147799911f1e02148e22c"
+     }
+    },
+    "verification": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no independent reviewer other than the producer has verified this creation",
+      "no person has heard the new sentence, the joins or the master"
+     ],
+     "asset_sha256": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7",
+     "upstream_sha256": {
+      "p01-t01": "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17",
+      "p02-t01": "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0",
+      "p03-t02": "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58",
+      "p04-t02": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897",
+      "p05-t01": "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3",
+      "p06-t03": "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a",
+      "p07-t03": "445d15407b1f4f3a34724c831b94ab24120500a83f52fb809ba1a91ee0d12e56",
+      "p08-t07": "10c3b94a6b6810d5d2b31d71962849642933210a5ef58f72dea02816a29cc9c5",
+      "p09-t02": "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd",
+      "p10-t01": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465",
+      "p11-t01": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad",
+      "p12-t04": "faf2084e2f7f45fe95a152a830769b7eca77e0a4dd47f326a988e722c7bc979c"
+     }
+    }
+   }
+  },
+  {
    "id": "model-elevenlabs-v4",
    "kind": "model",
    "used_in": [
@@ -3250,13 +3625,13 @@
    }
   },
   {
-   "id": "script-earth-stops-v7.5",
+   "id": "script-earth-stops-v7.7",
    "kind": "script",
    "used_in": [
-    "the narration text and the on-screen words of the whole film (script v7.5)"
+    "the narration text and the on-screen words of the whole film (script v7.7, PROPOSED)"
    ],
    "source_url": null,
-   "sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50",
+   "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
    "licence": "No third-party licence: text commissioned and directed by Earnalism and largely machine-drafted. Whether copyright subsists in it, and who holds it, is open (rights/script-clearance.json, ownership: HOLD). The owner's 18 December authorisation is authority to proceed, not a declaration of ownership.",
    "licence_evidence": {
     "path": "rights/script-commission.json",
@@ -3271,7 +3646,7 @@
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
    "dependencies": [],
-   "notes": "Added in the 2026-12-18 migration because the publication contract needs the exact script hash in the used-asset graph. The provider, model, version, plan and generation times of the drafting sessions are not recorded in one place (rights/script-clearance-v2.md and v3.md hold what is known), so the model-generation provenance the contract wants is open. Script originality and facts are decided in rights/script-clearance.json, not here.",
+   "notes": "22 December 2026: this row replaces script-earth-stops-v7.5 (sha256 838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50), whose script is superseded; script v7.7 is PROPOSED. Factual verification of v7.7 is HOLD (rights/script-clearance.json). The owner's authorisation to proceed named here was given on 18 December, before the changes. EARLIER ROW NOTE, kept word for word: Added in the 2026-12-18 migration because the publication contract needs the exact script hash in the used-asset graph. The provider, model, version, plan and generation times of the drafting sessions are not recorded in one place (rights/script-clearance-v2.md and v3.md hold what is known), so the model-generation provenance the contract wants is open. Script originality and facts are decided in rights/script-clearance.json, not here.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -3281,7 +3656,7 @@
      "open": [
       "the named, hash-bound review of this commercial editorial use is not recorded"
      ],
-     "asset_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50",
+     "asset_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
      "licence_sha256": "64b38d2bd7419d5b4ef9cf80cce1b3d3feba08b73a8265f46403d7f187d1f15c",
      "rights_scope_sha256": null,
      "licence_url": null,
@@ -3297,7 +3672,7 @@
      "open": [
       "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
      ],
-     "asset_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50",
+     "asset_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
      "licence_sha256": "64b38d2bd7419d5b4ef9cf80cce1b3d3feba08b73a8265f46403d7f187d1f15c",
      "rights_scope_sha256": null
     },
@@ -3309,7 +3684,7 @@
      "open": [
       "the named bounded third-party-risk review is not recorded"
      ],
-     "asset_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50",
+     "asset_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
      "licence_sha256": "64b38d2bd7419d5b4ef9cf80cce1b3d3feba08b73a8265f46403d7f187d1f15c",
      "rights_scope_sha256": null
     },
@@ -3321,7 +3696,7 @@
      "open": [
       "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
      ],
-     "asset_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50",
+     "asset_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
      "licence_sha256": "64b38d2bd7419d5b4ef9cf80cce1b3d3feba08b73a8265f46403d7f187d1f15c",
      "rights_scope_sha256": null,
      "result": "not_claimed"

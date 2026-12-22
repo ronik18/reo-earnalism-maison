@@ -1,0 +1,28 @@
+{
+ "schema": "earth-stops.voice-take-record/1",
+ "what": "One API generation of the narration voice (one corrected sentence). Written by a records worker for root from the title's own files; nothing here comes from the provider's current account state.",
+ "take": "p12-s71-t02",
+ "passage": "p12",
+ "provider": "ElevenLabs",
+ "model": "eleven_v4",
+ "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+ "flow_id": "WIUHhYFCUWvvEyVuucFD",
+ "revision": null,
+ "revision_note": "no model version string is recorded in any file of the title",
+ "output_file": "voice/takes-20261217/p12-s71-t02.mp3",
+ "output_sha256": "e9195867f680fc047fda257ff6ec5371d107256475c8e6b9c5894400c68ad8de",
+ "output_bytes": 217789,
+ "duration_s": 12.513,
+ "credits": 77,
+ "session_id": "TzSg9C2Qxn9YjIqx6eXC",
+ "node_id": "3uYjUnH6MTNLXXPHUstm",
+ "generation_id": "YBP505lCBRLoExg4dgRr",
+ "generated_at": null,
+ "text": "the day-length sentence of owner section AI",
+ "values_come_from": "voice/takes-20261217/takes-v7.json (sha256 e00ddc74ed5989f48e3ecdf4a162a684ef5e4337a3f763308dd3ac1b72aa636d) and the pickup records of 22 December",
+ "not_recorded": [
+  "generated_at",
+  "model version string",
+  "plan in force when the take was generated"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "schema": "earth-stops.voice-take-record/1",
+ "what": "One API generation of the narration voice (one corrected sentence). Written by a records worker for root from the title's own files; nothing here comes from the provider's current account state.",
+ "take": "p08-s44-t01",
+ "passage": "p08",
+ "provider": "ElevenLabs",
+ "model": "eleven_v4",
+ "voice_id": "CJlEMfhTiz6ruIfdcWB8",
+ "flow_id": "WIUHhYFCUWvvEyVuucFD",
+ "revision": null,
+ "revision_note": "no model version string is recorded in any file of the title",
+ "output_file": "voice/takes-20261217/p08-s44-t01.mp3",
+ "output_sha256": "95eb4a446057ef29a905280e0ddbf18d2b047ead9f0e791fbfdb4aacbae3af19",
+ "output_bytes": 140884,
+ "duration_s": 7.706,
+ "credits": 59,
+ "session_id": "Pj7ZQlwRHu3GAAqIeLEi",
+ "node_id": "Hea2vr6vw9suwQVoOQS9",
+ "generation_id": "lp6Tx7vyGr7GghTRk5YI",
+ "generated_at": null,
+ "text": "the new sentence of p08 only (passages-v7.json; timing sentence S44)",
+ "values_come_from": "voice/takes-20261217/takes-v7.json (sha256 e00ddc74ed5989f48e3ecdf4a162a684ef5e4337a3f763308dd3ac1b72aa636d) and the pickup records of 22 December",
+ "not_recorded": [
+  "generated_at",
+  "model version string",
+  "plan in force when the take was generated"
+ ]
+}

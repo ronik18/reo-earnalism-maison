@@ -17,7 +17,7 @@ what was run or read; or not checked, with the reason). The reader edits no cont
 | `production/audiovisual/earth-stops/prove/contract-v5.json` (draft) | see `contract-v5-change-record-20261222.md`, "Files"; it changes if the maker is re-run |
 | `production/audiovisual/earth-stops/prove/make_contract_v5.py`, `test_contract_v5.py`, `compare_contract_v4_v5.py` | compute on the day |
 | `production/audiovisual/earth-stops/prove/contract-v5-change-record-20261222.md`, `contract-v5-reopens-20261222.md` | compute on the day |
-| `docs/media-studio/direction/earth/science-corrections-review-20261222.md` | `11340a1205c983ab7a4c14acf0f581a15b7af7d076e3a5c400c12cabe493c93f` |
+| `docs/media-studio/direction/earth/science-corrections-review-20261222.md` | `366e7d8420343fee2e4247a6e39e7c5f26f769853a19b8c16c3756c7973ae3ca` |
 | `docs/media-studio/OWNER_AMENDMENTS_20261222.md`, sections V, X and AI | compute on the day (the file is still being added to) |
 | `docs/media-studio/flagship/earth-stops/script-v7.7.md` and its checker, `sources.md` | compute on the day |
 

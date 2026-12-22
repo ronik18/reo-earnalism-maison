@@ -94,8 +94,16 @@ def configure(version):
         OVERRIDES = HERE / "timing-overrides-v6.json"
         CARD_MS, CARD_FRAMES = 8000, 192
         return
+    if version == "7":      # script v7.7 (the longer day-length line, 22 Dec 2026), takes-v7.json, narration master v7
+        VERSION, NAME, PASSAGES, READING = "7", "timing-v7", "passages-v8.json", "script-v7.7-reading.md"
+        SCRIPT_NEW, N_WORDS = "script-v7.7.md", 1362
+        TAKE = json.loads((TAKES / "takes-v7.json").read_text(encoding="utf-8"))["selected"]
+        OUT_JSON, OUT_REPORT = HERE / "timing-v7.json", HERE / "timing-v7-report.md"
+        OVERRIDES = HERE / "timing-overrides-v7.json"
+        CARD_MS, CARD_FRAMES = 8000, 192
+        return
     if version != "2":
-        raise SystemExit(f"STOP: no timing version {version!r} (1, 2, 3, 4, 5 or 6)")
+        raise SystemExit(f"STOP: no timing version {version!r} (1, 2, 3, 4, 5, 6 or 7)")
     VERSION, NAME, PASSAGES, READING = "2", "timing-v2", "passages-v2.json", "script-v7.1-reading.md"
     SCRIPT_NEW, N_WORDS = "script-v7.1.md", 1395
     TAKE = json.loads((TAKES / "takes-v2.json").read_text(encoding="utf-8"))["selected"]
@@ -249,8 +257,14 @@ def load_checker():
     return mod
 
 
+def take_audio(pid):
+    """The take's audio file: the mp3, or the PCM wav where the take was joined in PCM (from version 7)."""
+    p = TAKES / f"{pid}-{take(pid)}.mp3"
+    return p if p.is_file() else p.with_suffix(".wav")
+
+
 def analyse_take(pid):
-    mp3 = TAKES / f"{pid}-{take(pid)}.mp3"
+    mp3 = take_audio(pid)
     probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(mp3)],
                            capture_output=True, text=True, check=True).stdout.strip()
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-f", "s16le", "-ac", "1", "-ar", "44100", "-"],
@@ -275,12 +289,14 @@ def load_inputs():
     files = [EARTH / "direction-manifest-v4.md", EARTH / READING, EARTH / "script-v7.md",
              EARTH / "check-manifest.py", VOICE / PASSAGES, TAKES / "takes.json"]
     if SCRIPT_NEW:
-        files += [EARTH / SCRIPT_NEW, TAKES / {"3": "takes-v3.json", "4": "takes-v4.json", "5": "takes-v5.json", "6": "takes-v6.json"}.get(VERSION, "takes-v2.json")]
-    files += [TAKES / f"{p}-{take(p)}.scribe.json" for p in pids] + [TAKES / f"{p}-{take(p)}.mp3" for p in pids]
+        files += [EARTH / SCRIPT_NEW, TAKES / {"3": "takes-v3.json", "4": "takes-v4.json", "5": "takes-v5.json", "6": "takes-v6.json", "7": "takes-v7.json"}.get(VERSION, "takes-v2.json")]
+    files += [TAKES / f"{p}-{take(p)}.scribe.json" for p in pids] + [take_audio(p) for p in pids]
     if VERSION == "5":
         files.append(HERE / "timing-v4.json")           # the report compares against it
     if VERSION == "6":
         files.append(HERE / "timing-v5.json")
+    if VERSION == "7":
+        files += [HERE / "timing-v6.json", VOICE / "narration-master-v7.json"]
     overrides = None
     if OVERRIDES.is_file():
         files.append(OVERRIDES)
@@ -672,7 +688,7 @@ def report(inp, doc, aux, R):
     pf = lambda ok: "PASS" if ok else "FAIL"
     L.append("# Earth stops: the shot plan re-timed to the measured narration (" + NAME + ")")
     L.append("")
-    L.append(("Written by `make_timing.py` from the 12 takes of takes-v6.json (17 December 2026; passages 8 and 12 joined with the pickups of 22 December) " if VERSION == "6" else "Written by `make_timing.py` from the 12 takes of 17 December 2026 ") + "and `direction-manifest-v4.md`; every figure below is computed, "
+    L.append(("Written by `make_timing.py` from the 12 takes of takes-v6.json (17 December 2026; passages 8 and 12 joined with the pickups of 22 December) " if VERSION == "6" else "Written by `make_timing.py` from the 12 takes of takes-v7.json (passages 8 and 12 joined in PCM, as narration master v7 lays them) " if VERSION == "7" else "Written by `make_timing.py` from the 12 takes of 17 December 2026 ") + "and `direction-manifest-v4.md`; every figure below is computed, "
              "none typed. Word times are the generator's own alignment (not an independent hearing). " + NO_PLAN_RULE)
     L.append("")
     L.append("## Master length")
@@ -777,6 +793,8 @@ def report(inp, doc, aux, R):
         L += against_v5(doc)
         mv3 = {e["shot"]: (e["clip_start_frame"] + 1, e["clip_start_frame"] + e["frames"]) for e in R["moving_clips"]["MV-3"]["shots"]}
         L += for_the_maker(doc, mv3)
+    if VERSION == "7":
+        L += against_v6(inp, doc)
     L.append("## Not determined or to note")
     L.append("")
     stop_plan, stop_meas = R["mv1_stop"]
@@ -811,6 +829,33 @@ def against_v5(doc):
     L += [f"| {n['shot']:02d} | {o['start_frame']} | {n['start_frame']} | {o['end_frame']} | {n['end_frame']} | {o['frames']} | {n['frames']} |"
           for o, n in rows if o["frames"] != n["frames"]]
     L.append("")
+    return L
+
+
+def against_v6(inp, doc):
+    """Version 7's comparison: every shot whose start, end or length changes, and the master's own passage layout."""
+    old = json.loads((HERE / "timing-v6.json").read_text(encoding="utf-8"))
+    master = json.loads((VOICE / "narration-master-v7.json").read_text(encoding="utf-8"))
+    rows = list(zip(old["shots"], doc["shots"]))
+    off = [q["id"] for q, m in zip(doc["passages"], master["layout"]) if (q["start_ms"], q["kept_ms"]) != (m["start_ms"], m["kept_ms"])]
+    if off or doc["totals"]["master_frames"] != master["master_frames"]:
+        raise SystemExit(f"STOP: timing v7 does not lay the narration as master v7 does (passages {off}, "
+                         f"{doc['totals']['master_frames']} against {master['master_frames']} frames)")
+    same = [n["shot"] for o, n in rows if (o["start_frame"], o["end_frame"]) == (n["start_frame"], n["end_frame"])]
+    moves = {}
+    for o, n in rows:
+        if o["frames"] == n["frames"] and o["start_frame"] != n["start_frame"]:
+            moves.setdefault(n["start_frame"] - o["start_frame"], []).append(n["shot"])
+    L = ["## Against timing v6 (script v7.6): what the longer day-length line moves", "",
+         f"- Total {old['totals']['master_frames']} frames in v6, {doc['totals']['master_frames']} in v7: "
+         f"{doc['totals']['master_frames'] - old['totals']['master_frames']:+d}. Passage starts and kept lengths equal narration master v7's layout.",
+         f"- Shots that keep both frames ({len(same)}): {same[0]:02d} to {same[-1]:02d}."]
+    L += [f"- Same length, start {d:+d} frames: shots " + ", ".join(f"{s:02d}" for s in shots) + "." for d, shots in sorted(moves.items())]
+    L += ["", "| Shot | v6 start | v7 start | v6 end | v7 end | v6 frames | v7 frames |", "|---|---|---|---|---|---|---|"]
+    L += [f"| {n['shot']:02d} | {o['start_frame']} | {n['start_frame']} | {o['end_frame']} | {n['end_frame']} | {o['frames']} | {n['frames']} |"
+          for o, n in rows if o["frames"] != n["frames"]]
+    L += [""] + [f"- Recorded start: shot {o['shot']:02d} at frame {o['frame']} (computed {o['computed_frame']}): {o['reason']}"
+                 for o in doc.get("shot_start_overrides", [])] + [""]
     return L
 
 
@@ -861,7 +906,7 @@ def build(inp=None):
     R = rules(inp, doc, aux)
     doc["moving_clips"] = R["moving_clips"]
     lines = report(inp, doc, aux, R)
-    limit = 200 if VERSION == "6" else 140 if VERSION == "5" else 120
+    limit = 200 if VERSION in ("6", "7") else 140 if VERSION == "5" else 120
     if len(lines) >= limit:
         raise SystemExit(f"STOP: the report has {len(lines)} lines, limit is under {limit}")
     return dumps(doc) + "\n", "\n".join(lines) + "\n", doc, R

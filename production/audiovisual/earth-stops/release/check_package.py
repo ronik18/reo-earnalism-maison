@@ -250,8 +250,14 @@ def check_credits(desc: str, asset_files: list[Path], problems: Problems) -> lis
     return lines
 
 
+def chapters_file(release: Path) -> str:
+    """The package's current chapter list: version 2 where it exists, else version 1."""
+    return "chapters-v2.json" if (release / "chapters-v2.json").is_file() else "chapters-v1.json"
+
+
 def check_chapters(release: Path, desc: str, timing_path, contract_path, problems: Problems) -> None:
-    doc = read_json(release / "chapters-v1.json", problems, "chapters")
+    name = chapters_file(release)
+    doc = read_json(release / name, problems, "chapters")
     if doc is None:
         return
     mc = load_module(HERE / "make_chapters.py", "make_chapters_for_check")
@@ -261,7 +267,7 @@ def check_chapters(release: Path, desc: str, timing_path, contract_path, problem
     from_desc = [f"{a} {b}" for a, b in CHAPTER_LINE_RE.findall(desc)]
     from_json = [f"{c.get('label')} {c.get('title')}" for c in ch]
     if from_desc != from_json:
-        problems.add("chapters", "the chapter lines of the description differ from chapters-v1.json")
+        problems.add("chapters", "the chapter lines of the description differ from " + name)
     if timing_path is not None and contract_path is not None:
         timing = read_json(timing_path, problems, "chapters")
         contract = read_json(contract_path, problems, "chapters")
@@ -272,7 +278,7 @@ def check_chapters(release: Path, desc: str, timing_path, contract_path, problem
                 problems.add("chapters", f"cannot re-derive the chapters from the timing file: {e}")
             else:
                 if [(c["start_s"], c["title"]) for c in again["chapters"]] != [(c.get("start_s"), c.get("title")) for c in ch]:
-                    problems.add("chapters", "chapters-v1.json is not what make_chapters.py derives from the timing file")
+                    problems.add("chapters", name + " is not what make_chapters.py derives from the timing file")
                 if again["film_end_s"] != doc.get("film_end_s"):
                     problems.add("chapters", "film_end_s differs from the timing file")
 
@@ -375,7 +381,7 @@ def check_leaks(files: dict[str, str], forbidden: list[str], problems: Problems)
 def run(release: Path, script: Path, sources: Path, assets: list[Path], timing, contract, labels: Path,
         forbidden: list[str]) -> Problems:
     problems = Problems()
-    for need in ("description-youtube-v1.md", "titles-and-thumbnail-v1.md", "chapters-v1.json"):
+    for need in ("description-youtube-v1.md", "titles-and-thumbnail-v1.md", chapters_file(release)):
         if not (release / need).is_file():
             problems.add("files", f"missing {need}")
     desc = paste_block(release, problems)
@@ -411,7 +417,7 @@ def main(argv=None) -> int:
     ap.add_argument("--sources", type=Path, default=SCRIPT_DIR / "sources.md")
     ap.add_argument("--assets", type=Path, action="append",
                     help="rights file with an assets list; repeatable (default: rights/assets.json, sound/music-rights-draft-v1.json)")
-    ap.add_argument("--timing", type=Path, default=TITLE_ROOT / "timing" / "timing-v5.json")
+    ap.add_argument("--timing", type=Path, default=TITLE_ROOT / "timing" / "timing-v7.json")
     ap.add_argument("--contract", type=Path, default=TITLE_ROOT / "prove" / "contract-v3.json")
     ap.add_argument("--labels", type=Path, default=HERE / "source-labels-v1.json")
     ap.add_argument("--forbidden-names-file", type=Path, default=None,

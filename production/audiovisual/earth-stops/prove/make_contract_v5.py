@@ -19,7 +19,7 @@ v5['version'] = 5
 
 AM = "docs/media-studio/OWNER_AMENDMENTS_20261222.md"
 REVIEW = "docs/media-studio/direction/earth/science-corrections-review-20261222.md"
-REVIEW_SHA = "11340a1205c983ab7a4c14acf0f581a15b7af7d076e3a5c400c12cabe493c93f"
+REVIEW_SHA = "366e7d8420343fee2e4247a6e39e7c5f26f769853a19b8c16c3756c7973ae3ca"
 # The owner's own words (sections X and V of the amendments file of 22 December 2026), word for word.
 X_DAY = "Longer line (Recommended)"   # section AI, which replaced section X for this sentence
 X_FIELD = "Reviewer's line (Recommended)"
@@ -176,7 +176,11 @@ v5['notes'] = v5['notes'] + [
      "asks); the ban on field lines in es09 is not lifted for shots 37 and 38; no tolerance is added for the retimed "
      "shots. Provisional until the freeze, and to be checked by the independent reader: script-v7.7.md is still a "
      "proposal; the class of the day-length sentence (recorded D) and the ledger rows for the 2015 mean and the "
-     "field-origin pages. The plan of the three shots under "
+     "field-origin pages. The narration this draft is written against is master v7 (audio sha256 "
+     "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7, record voice/narration-master-v7.json sha256 "
+     "8da693a181b542e6438a89eb6ab0e82ef05d4f0e0682ca18ded0ebfe948f0837), laid by timing/timing-v7.json (sha256 "
+     "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207), 12,879 frames at 24 per second; both are PROPOSED. "
+     "The plan of the three shots under "
      "this version is a plan amendment still to be written; where it and this contract differ, the contract wins.")]
 v5['supersedes'] = {"version": 4, "sha256": v4['frozen']['sha256'],  # the frozen content hash, as v4 named v3
                     "reason": ("Two narration sentences of the Earth flagship change on the owner's choices of wording of 22 "

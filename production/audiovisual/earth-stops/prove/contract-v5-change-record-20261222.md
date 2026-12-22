@@ -29,6 +29,15 @@ is not independent. The independent read of the field sentence and of the 2015 f
    shots 03 and 04 (es02 requires 'Today'), no tag on shot 65 (es15 requires 'Today' on 64 and 65 and refuses a shot with
    no tag). es01, es02 and es15 are equal to frozen v4 in this draft. Using variant A needs those three rows changed;
    keeping the contract's tags needs nothing.
+   The independent clip review (`revisions-independent-review-20261222.md` section 6) recommends variant A and does not
+   decide it, and names what else a new version would have to say for it: es02's caption 'Earth held still for the
+   question' is late in shot 03 (from frame 140) and absent from shot 04 (move it or drop it); the question bar leaves at
+   the stop (es01); shot 04 can then no longer count as plate seconds, so R-D4 has to be recounted; and RV-11 (shot 01's
+   turning Earth carries no disclosure for its first 3 s and no time-lapse label at its start and end, against lane rule
+   R5) is the rule owner's to decide. None of this is in the draft.
+4. **The narration and timing the draft is written against** (PROPOSED): narration master v7, audio sha256
+   `e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7`, and `timing/timing-v7.json`, sha256
+   `0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207`, 12,879 frames; both are named in the draft's note.
 3. **R-A3 is not met for the day-length figures (F-42, F-44).** R-A3 asks support "according to its class"; class D stands
    on class S constants, and a leaned-on class S claim needs two independent sources or one NASA, NIST or NOAA reference
    constant. The constants are the US Naval Observatory's alone and no exception is recorded. First choice, no rule change:
@@ -64,7 +73,7 @@ is forbidden instead. `prove-check` lists seven changes to frozen standards, so 
 ## Evidence
 
 - `docs/media-studio/direction/earth/science-corrections-review-20261222.md`,
-  sha256 `11340a1205c983ab7a4c14acf0f581a15b7af7d076e3a5c400c12cabe493c93f` (23,459 bytes), including its section
+  sha256 `366e7d8420343fee2e4247a6e39e7c5f26f769853a19b8c16c3756c7973ae3ca` (23,893 bytes), including its section
   "First-hand re-read after hosts were allowed".
 - R1: the US Naval Observatory's Delta T file, read first-hand, gives 67.6439 s (1 January 2015) and 68.1024 s
   (1 January 2016): (68.1024 − 67.6439) × 1000 ÷ 365 = 1.2562 ms, which rounds to 1.3 ms. The statement about 1820 is
@@ -300,7 +309,7 @@ in R-CLASSES and R-A5 do differ in text, in the words shown above and nowhere el
 ## What the contract checker says
 
 `python3 -B -m eav.cli prove-check --root production/audiovisual/earth-stops --contract 5` (run from
-`skills/earnalism-audiovisual/software`): `contract v5 (draft, sha256 6d94c618a51a): 7 problem(s)`, exit 1. The seven
+`skills/earnalism-audiovisual/software`): `contract v5 (draft, sha256 7916e5425d1a): 7 problem(s)`, exit 1. The seven
 are R-CLASSES, R-A1, R-A2, R-A5, R-C4, scene es09 and scene es14, each marked "a relaxation: prove-freeze needs
 --owner-quote with the owner's own words". The checker names every change to a frozen standard and cannot tell a
 stricter wording from a looser one (its own documentation says so); v4's freeze recorded three such lines.
@@ -363,7 +372,7 @@ a relaxation in form; the owner's choice in section X is the authority for it.
 
 | File | Role |
 |---|---|
-| `contract-v5.json` | the draft (file sha256 `8aa9af065dc97112e353ca249e5f1a4fcb6af9d452f40ca20d8bba5b8c1d2282`, canonical content hash beginning `6d94c618a51a`, `supersedes.at` 2026-12-22T09:06:51Z) |
+| `contract-v5.json` | the draft (file sha256 `374a0a12acae821ca7b5ade68e45fde894bc5e44063a0dc928e178b9801769eb`, canonical content hash beginning `7916e5425d1a`, `supersedes.at` 2026-12-22T10:03:28Z) |
 | `make_contract_v5.py` | the maker: builds v5 from v4 and asserts everything else equal |
 | `test_contract_v5.py` | tests of the draft and the maker |
 | `compare_contract_v4_v5.py` | the mechanical comparison |

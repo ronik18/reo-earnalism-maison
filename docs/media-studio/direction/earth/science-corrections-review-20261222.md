@@ -2,6 +2,11 @@
 
 Independent fact-check of the packet's `science.md` and `Earth-pickups.csv` against sources and the recorded narration (script v7.5, captions v5). Advice only: nothing else was changed, and this is not an approval.
 
+Correction added 22 December 2026 (review finding E6R-06): this is not an independent check of the adopted sentences. Its
+writer also drafted the line adopted for the magnetic field, so it is the drafter's own check against first-hand sources.
+The word "Independent" above is left as written and must not be relied on. The independent read of the field sentence and of
+the 2015 figure is `v6-independent-review-20261222.md`, part 1.
+
 **Result.** One correction is needed: S71, the day-length sentence. Its "about two milliseconds" is wrong for 2015, and its "not exactly 86,400 seconds since around 1820" is contradicted by the measured record. The magnetic-field rewrite is correct and recommended, but optional. The weather pickup should not be adopted as worded.
 
 | # | Item | Verdict | Class | Smallest change |

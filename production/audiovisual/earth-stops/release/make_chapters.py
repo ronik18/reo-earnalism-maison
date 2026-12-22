@@ -27,9 +27,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 TITLE_ROOT = HERE.parent
-DEFAULT_TIMING = TITLE_ROOT / "timing" / "timing-v5.json"
+DEFAULT_TIMING = TITLE_ROOT / "timing" / "timing-v7.json"
 DEFAULT_CONTRACT = TITLE_ROOT / "prove" / "contract-v3.json"
-DEFAULT_OUT = HERE / "chapters-v1.json"
+DEFAULT_OUT = HERE / "chapters-v2.json"      # chapters-v1.json (timing v5) is kept as history
 
 STATUS = "DRAFT v1, not reviewed, not approved"
 MIN_CHAPTERS = 3
@@ -153,7 +153,7 @@ def build(timing: dict, contract: dict, made_at: str, titles: dict | None = None
         "schema": "earth-stops.chapters/1",
         "status": STATUS,
         "made_at": made_at,
-        "note": ("Planned times from timing-v5.json (the plan of the assembled film), not measured on a master: "
+        "note": (f"Planned times from {Path((inputs or {}).get('timing', {}).get('path', 'timing-v5.json')).name} (the plan of the assembled film), not measured on a master: "
                  "no master exists. Redo against the master before upload."),
         "inputs": inputs or {},
         "fps": fps,

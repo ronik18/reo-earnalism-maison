@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -395,3 +396,13 @@ def test_v6_words_are_the_v76_passages_and_shots_before_37_keep_v5_frames():
     key = lambda s: (s["start_frame"], s["end_frame"])
     assert [key(s) for s in v5["shots"][:36]] == [key(s) for s in v6["shots"][:36]]
     assert v6["shots"][-1]["frames"] == 192 and len(v6["shots"]) == 65
+
+
+def test_v7_check_agrees_with_written_files_and_only_shot_60_grows_against_v6():
+    here = Path(__file__).resolve().parent.parent
+    r = subprocess.run([sys.executable, "-B", str(here / "make_timing.py"), "--version", "7", "--check"],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    old, new = (json.loads((here / f"timing-{v}.json").read_text()) for v in ("v6", "v7"))
+    grown = [(o["shot"], n["frames"] - o["frames"]) for o, n in zip(old["shots"], new["shots"]) if o["frames"] != n["frames"]]
+    assert grown == [(60, 100)] and new["totals"]["master_frames"] == 12879

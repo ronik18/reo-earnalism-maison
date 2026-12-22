@@ -12,7 +12,7 @@ R-F1 (captions) and R-F2 (truthful title and thumbnail), gates C1, C5 and C7.
 
 ## A. The text to paste (4987 characters; the limit in `skills/earnalism-audiovisual/software/eav/youtube_release.py` is 5,000, and the same file refuses angle brackets)
 
-Updated on 22 December 2026 to script v7.7. CHAPTER TIMES ARE PENDING: the lines in the block are still timing v5's (the old narration) and must be re-timed after timing v7; do not paste them. No call to action, no promise, no figure about earnings or reach.
+Updated on 22 December 2026 to script v7.7. Chapter lines re-timed to timing v7 (PROPOSED), `chapters-v2.json`; they are a plan's times until a master is measured. No call to action, no promise, no figure about earnings or reach.
 
 <!-- PASTE-BEGIN -->
 Not a forecast.
@@ -26,12 +26,12 @@ Chapters
 3:49 Case three: how hot and how cold
 4:19 Case three: the weather
 4:44 Case three: the magnetic field
-5:38 Case three: the sea and the Moon
-6:30 Case three: the satellites
-6:55 Could anything do this?
-7:20 The answer
-8:00 The real Earth today
-8:39 The ending
+5:40 Case three: the sea and the Moon
+6:32 Case three: the satellites
+6:57 Could anything do this?
+7:23 The answer
+8:02 The real Earth today
+8:40 The ending
 
 Synthetic voice; AI-generated music. The Earth views are computer renders from NASA satellite maps, not photographs. One shot is a real photograph: "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth." It shows today's Earth, not a stopped one. Clouds: one fixed NASA map; no animated weather. Polar sea ice: a 2002 composite on a 2004 map, not a measured extent. Time-lapse speeds, insets and schematics are illustrations, not measurements. Script: AI assistance.
 

@@ -568,8 +568,11 @@ def test_the_real_package_passes():
 
 def test_the_real_chapters_equal_what_the_real_inputs_give():
     root = RELEASE.parent
-    timing = json.loads((root / "timing" / "timing-v5.json").read_text())
     contract = json.loads((root / "prove" / "contract-v3.json").read_text())
-    doc = json.loads((RELEASE / "chapters-v1.json").read_text())
-    again = mc.build(timing, contract, doc["made_at"], inputs=doc["inputs"])
-    assert again == doc
+    for name, timing_name in (("chapters-v1.json", "timing-v5.json"), ("chapters-v2.json", "timing-v7.json")):
+        timing = json.loads((root / "timing" / timing_name).read_text())
+        doc = json.loads((RELEASE / name).read_text())
+        again = mc.build(timing, contract, doc["made_at"], inputs=doc["inputs"])
+        assert again == doc
+        assert timing_name in doc["note"]
+    assert cp.chapters_file(RELEASE) == "chapters-v2.json"
