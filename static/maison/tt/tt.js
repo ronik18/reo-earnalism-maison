@@ -1,4 +1,4 @@
-/* Thread and Tongues shell: the Menu button below 900px. No dependency on room.js or app.js.
+/* Thread and Tongues shell, below 900px: the Menu button, and focused fields kept clear of the tab bar. No dependency on room.js or app.js.
    Listens on the document, because the client's page changes replace the header while audio keeps playing. */
 (function () {
   "use strict";
@@ -28,6 +28,15 @@
     var inside = menu.nav.contains(document.activeElement) || document.activeElement === menu.button;
     set(menu, false);
     if (inside) menu.button.focus();
+  });
+  // On the member's own pages: when the text cursor lies across the bottom edge of the window, the browser scrolls only far
+  // enough to show the cursor, and the field stays under the tab bar. Ask again; a field already in view does not move.
+  document.addEventListener("focusin", function (event) {
+    var field = event.target;
+    if (wide.matches || !field.matches(".tt-ac input,.tt-ac textarea")) return;
+    requestAnimationFrame(function () {
+      if (field === document.activeElement) field.scrollIntoView({ block: "nearest" });
+    });
   });
   var close = function (event) { var menu = event.matches && parts(); if (menu) set(menu, false); };
   if (wide.addEventListener) wide.addEventListener("change", close); else wide.addListener(close);

@@ -18,6 +18,10 @@ PALETTE = {
     "#FFFDF7", "#1B050A",  # card paper and button shadow, from the boards
 }
 
+# The only selectors in tt.css that may start outside the design. room.css puts smooth scrolling on html, while the
+# member's own Reduce motion setting is a class on body, so the rule that stops the scroll has to look up from html.
+SCOPE_EXCEPTIONS = {"html:has(body.tt.reduced-motion)"}
+
 
 def build_all():
     # The folder name has hyphens, so the builder is loaded by path.
@@ -186,4 +190,9 @@ class TokenTests(SimpleTestCase):
             if prelude.startswith("@"):
                 continue
             for selector in re.split(r",(?![^()]*\))", prelude):
-                self.assertRegex(selector.strip(), r"^(\.tt-|body\.tt(?![-\w]))")
+                if selector.strip() not in SCOPE_EXCEPTIONS:
+                    self.assertRegex(selector.strip(), r"^(\.tt-|body\.tt(?![-\w]))")
+
+    def test_reduce_motion_also_stops_the_page_scroll(self):
+        for selector in SCOPE_EXCEPTIONS:
+            self.assertEqual(declarations(self.css, selector), {"scroll-behavior": "auto"}, selector)

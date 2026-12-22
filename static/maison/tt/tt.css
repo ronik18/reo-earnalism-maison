@@ -259,4 +259,5 @@ body.tt:not(.reduced-motion) .tt-book3--l:hover .tt-book3__body{transform:rotate
 @media (prefers-reduced-motion:reduce){
 body.tt *,body.tt ::before,body.tt ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+html:has(body.tt.reduced-motion){scroll-behavior:auto}
 body.tt.reduced-motion *,body.tt.reduced-motion ::before,body.tt.reduced-motion ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

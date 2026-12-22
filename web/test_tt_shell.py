@@ -12,6 +12,8 @@ from django.contrib.auth import get_user_model
 from django.test import SimpleTestCase, override_settings
 from django.utils.html import strip_tags
 
+from accounts.models import Preferences
+
 from .social import social_links
 from .test_tt_thread import colour_offences, declarations
 from .tt_testing import TTPageCase, sign_in
@@ -96,6 +98,17 @@ class ShellTests(TTPageCase):
     def test_body_keeps_the_present_classes_and_adds_tt(self):
         self.assertRegex(self.html(), r'<body [^>]*data-tt="shell"[^>]*class="room maison bf tt theme-light"')
         self.assertRegex(self.html(READER), r'<body [^>]*class="room maison bf tt theme-light room-focused bf-stage')
+
+    def test_body_says_when_the_member_asked_for_less_motion(self):
+        # tt.css stops movement, the page scroll included, by the two classes together: body.tt.reduced-motion.
+        sign_in(self.client, self.member)
+        for wanted in (False, True):
+            Preferences.objects.update_or_create(user=self.member, defaults={"reduced_motion": wanted})
+            for url in ("/en/", "/en/pass/", "/en/learn/", "/en/settings/", READER):
+                with self.subTest(url=url, wanted=wanted):
+                    classes = re.search(r'<body [^>]*class="([^"]*)"', self.html(url))[1].split()
+                    self.assertIn("tt", classes)
+                    self.assertEqual("reduced-motion" in classes, wanted)
 
     def test_stylesheets_load_in_order_with_tt_last(self):
         names = re.findall(r'<link rel="stylesheet" href="/static/maison/([^"?]+)', self.html())

@@ -178,10 +178,7 @@ class AccountStyleTests(SimpleTestCase):
         self.assertEqual(colour_offences(self.css), [])
         for prelude in re.findall(r"([^{}@]+)\{(?=[^{}]*\})", re.sub(r"/\*.*?\*/", "", self.css, flags=re.S)):
             for selector in re.split(r",(?![^(]*\))", prelude):
-                self.assertRegex(selector.strip(), r"^(\.tt-ac|body\.tt(?![-\w])|html:has\((\.reduced-motion )?\.tt-ac)")
-
-    def test_a_member_who_asks_for_less_motion_gets_no_smooth_page_scroll(self):
-        self.assertIn("html:has(.tt-ac-settings),html:has(.reduced-motion .tt-ac){scroll-behavior:auto}", self.css)
+                self.assertRegex(selector.strip(), r"^(\.tt-|body\.tt(?![-\w]))")
 
     def test_nothing_sticks_where_the_follow_strip_would_cover_it(self):
         self.assertNotRegex(self.css, r"position:\s*(sticky|fixed)")
