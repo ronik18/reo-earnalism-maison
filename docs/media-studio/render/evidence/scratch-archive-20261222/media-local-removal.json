@@ -1,0 +1,617 @@
+{
+ "what": "local copies of stored media removed (indexes kept); listed before removal",
+ "verified": "index tracked and unchanged against HEAD; every listed file matched sha256 and bytes; eav media-check ok",
+ "folders": [
+  {
+   "folder": "composite-moving-mv2-shot05-r2",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-moving-mv2-shot05-r2/.media.json"
+   ],
+   "objects_removed_locally": 1,
+   "bytes": 141120434,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-moving-mv2-shot05-r2/shot-05.mov"
+   ]
+  },
+  {
+   "folder": "composite-moving-mv2-shot07-r1",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-moving-mv2-shot07-r1/.media.json"
+   ],
+   "objects_removed_locally": 1,
+   "bytes": 321327278,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-moving-mv2-shot07-r1/shot-07.mov"
+   ]
+  },
+  {
+   "folder": "composite-moving-mv2-shot13-r2",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-moving-mv2-shot13-r2/.media.json"
+   ],
+   "objects_removed_locally": 1,
+   "bytes": 202113443,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-moving-mv2-shot13-r2/shot-13.mov"
+   ]
+  },
+  {
+   "folder": "composite-packageB-rev4",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-packageB-rev4/.media.json"
+   ],
+   "objects_removed_locally": 4,
+   "bytes": 400471182,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-packageB-rev4/shot-26.mov",
+    "production/audiovisual/earth-stops/media/composite-packageB-rev4/shot-27.mov",
+    "production/audiovisual/earth-stops/media/composite-packageB-rev4/shot-46.mov",
+    "production/audiovisual/earth-stops/media/composite-packageB-rev4/shot-57-tide.mov"
+   ]
+  },
+  {
+   "folder": "composite-packageB-rev5",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-packageB-rev5/.media.json"
+   ],
+   "objects_removed_locally": 3,
+   "bytes": 306317596,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-packageB-rev5/shot-26.mov",
+    "production/audiovisual/earth-stops/media/composite-packageB-rev5/shot-27.mov",
+    "production/audiovisual/earth-stops/media/composite-packageB-rev5/shot-46.mov"
+   ]
+  },
+  {
+   "folder": "composite-packageB-rev6",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-packageB-rev6/.media.json"
+   ],
+   "objects_removed_locally": 2,
+   "bytes": 164977236,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-packageB-rev6/shot-26.mov",
+    "production/audiovisual/earth-stops/media/composite-packageB-rev6/shot-27.mov"
+   ]
+  },
+  {
+   "folder": "composite-packageC-r3",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-packageC-r3/.media.json"
+   ],
+   "objects_removed_locally": 4,
+   "bytes": 770302965,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-packageC-r3/shot-16.mov",
+    "production/audiovisual/earth-stops/media/composite-packageC-r3/shot-19.mov",
+    "production/audiovisual/earth-stops/media/composite-packageC-r3/shot-49.mov",
+    "production/audiovisual/earth-stops/media/composite-packageC-r3/shot-50.mov"
+   ]
+  },
+  {
+   "folder": "composite-packageC-r4",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-packageC-r4/.media.json"
+   ],
+   "objects_removed_locally": 5,
+   "bytes": 1433412883,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-packageC-r4/shot-08.mov",
+    "production/audiovisual/earth-stops/media/composite-packageC-r4/shot-15.mov",
+    "production/audiovisual/earth-stops/media/composite-packageC-r4/shot-16.mov",
+    "production/audiovisual/earth-stops/media/composite-packageC-r4/shot-19.mov",
+    "production/audiovisual/earth-stops/media/composite-packageC-r4/shot-54.mov"
+   ]
+  },
+  {
+   "folder": "composite-packageC-r5",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-packageC-r5/.media.json"
+   ],
+   "objects_removed_locally": 4,
+   "bytes": 1275386955,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-packageC-r5/shot-08.mov",
+    "production/audiovisual/earth-stops/media/composite-packageC-r5/shot-16.mov",
+    "production/audiovisual/earth-stops/media/composite-packageC-r5/shot-19.mov",
+    "production/audiovisual/earth-stops/media/composite-packageC-r5/shot-54.mov"
+   ]
+  },
+  {
+   "folder": "composite-packageE",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-packageE/.media.json"
+   ],
+   "objects_removed_locally": 5,
+   "bytes": 956981688,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-packageE/shot-36.mov",
+    "production/audiovisual/earth-stops/media/composite-packageE/shot-40.mov",
+    "production/audiovisual/earth-stops/media/composite-packageE/shot-42.mov",
+    "production/audiovisual/earth-stops/media/composite-packageE/shot-43.mov",
+    "production/audiovisual/earth-stops/media/composite-packageE/shot-45.mov"
+   ]
+  },
+  {
+   "folder": "composite-packageE-r2",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-packageE-r2/.media.json"
+   ],
+   "objects_removed_locally": 2,
+   "bytes": 477123456,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-packageE-r2/shot-43.mov",
+    "production/audiovisual/earth-stops/media/composite-packageE-r2/shot-45.mov"
+   ]
+  },
+  {
+   "folder": "composite-proofs-fix4",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-proofs-fix4/.media.json"
+   ],
+   "objects_removed_locally": 3,
+   "bytes": 320370091,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-proofs-fix4/shot-18.mov",
+    "production/audiovisual/earth-stops/media/composite-proofs-fix4/shot-29.mov",
+    "production/audiovisual/earth-stops/media/composite-proofs-fix4/shot-31.mov"
+   ]
+  },
+  {
+   "folder": "composite-rollout-r3",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-rollout-r3/.media.json"
+   ],
+   "objects_removed_locally": 2,
+   "bytes": 204557155,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-rollout-r3/shot-23.mov",
+    "production/audiovisual/earth-stops/media/composite-rollout-r3/shot-56-variant.mov"
+   ]
+  },
+  {
+   "folder": "composite-rollout1-rev2c",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-rollout1-rev2c/.media.json"
+   ],
+   "objects_removed_locally": 1,
+   "bytes": 141744666,
+   "used_by_current_cut": false,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-rollout1-rev2c/shot-56.mov"
+   ]
+  },
+  {
+   "folder": "composite-shot24-photo-rev3",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-shot24-photo-rev3/.media.json"
+   ],
+   "objects_removed_locally": 1,
+   "bytes": 2055318,
+   "used_by_current_cut": false,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-shot24-photo-rev3/shot-24-f0087-3840.png"
+   ]
+  },
+  {
+   "folder": "composite-shot24-photo-rev4",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-shot24-photo-rev4/.media.json"
+   ],
+   "objects_removed_locally": 4,
+   "bytes": 132190859,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-shot24-photo-rev4/shot-24-390.mp4",
+    "production/audiovisual/earth-stops/media/composite-shot24-photo-rev4/shot-24-f0087-3840.png",
+    "production/audiovisual/earth-stops/media/composite-shot24-photo-rev4/shot-24-lossless-frames.tar",
+    "production/audiovisual/earth-stops/media/composite-shot24-photo-rev4/shot-24.mov"
+   ]
+  },
+  {
+   "folder": "composite-shot34-rev1",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-shot34-rev1/.media.json"
+   ],
+   "objects_removed_locally": 1,
+   "bytes": 678816,
+   "used_by_current_cut": false,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-shot34-rev1/shot-34-390.mp4"
+   ]
+  },
+  {
+   "folder": "composite-shot34-rev2b",
+   "index": [
+    "production/audiovisual/earth-stops/media/composite-shot34-rev2b/.media.json"
+   ],
+   "objects_removed_locally": 4,
+   "bytes": 674361305,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/composite-shot34-rev2b/shot-34-390.mp4",
+    "production/audiovisual/earth-stops/media/composite-shot34-rev2b/shot-34-lossless-frames-a.tar",
+    "production/audiovisual/earth-stops/media/composite-shot34-rev2b/shot-34-lossless-frames-b.tar",
+    "production/audiovisual/earth-stops/media/composite-shot34-rev2b/shot-34.mov"
+   ]
+  },
+  {
+   "folder": "diagram-clips-fix2",
+   "index": [
+    "production/audiovisual/earth-stops/media/diagram-clips-fix2/.media.json"
+   ],
+   "objects_removed_locally": 7,
+   "bytes": 611607656,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/diagram-clips-fix2/shot-11-finished.mp4",
+    "production/audiovisual/earth-stops/media/diagram-clips-fix2/shot-12-finished.mp4",
+    "production/audiovisual/earth-stops/media/diagram-clips-fix2/shot-14-finished.mp4",
+    "production/audiovisual/earth-stops/media/diagram-clips-fix2/shot-21-finished.mp4",
+    "production/audiovisual/earth-stops/media/diagram-clips-fix2/shot-33-finished.mp4",
+    "production/audiovisual/earth-stops/media/diagram-clips-fix2/shot-39-finished.mp4",
+    "production/audiovisual/earth-stops/media/diagram-clips-fix2/shot-51-finished.mp4"
+   ]
+  },
+  {
+   "folder": "diagram-clips-fix3",
+   "index": [
+    "production/audiovisual/earth-stops/media/diagram-clips-fix3/.media.json"
+   ],
+   "objects_removed_locally": 2,
+   "bytes": 128907201,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/diagram-clips-fix3/shot-10-finished.mp4",
+    "production/audiovisual/earth-stops/media/diagram-clips-fix3/shot-62-finished.mp4"
+   ]
+  },
+  {
+   "folder": "diagram-clips-fix6",
+   "index": [
+    "production/audiovisual/earth-stops/media/diagram-clips-fix6/.media.json"
+   ],
+   "objects_removed_locally": 3,
+   "bytes": 264715574,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/diagram-clips-fix6/shot-06-finished.mp4",
+    "production/audiovisual/earth-stops/media/diagram-clips-fix6/shot-52-finished.mp4",
+    "production/audiovisual/earth-stops/media/diagram-clips-fix6/shot-63-finished.mp4"
+   ]
+  },
+  {
+   "folder": "diagram-clips-fix7",
+   "index": [
+    "production/audiovisual/earth-stops/media/diagram-clips-fix7/.media.json"
+   ],
+   "objects_removed_locally": 1,
+   "bytes": 106132692,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/diagram-clips-fix7/shot-22-finished.mp4"
+   ]
+  },
+  {
+   "folder": "diagram-clips-fix8",
+   "index": [
+    "production/audiovisual/earth-stops/media/diagram-clips-fix8/.media.json"
+   ],
+   "objects_removed_locally": 1,
+   "bytes": 110419437,
+   "used_by_current_cut": true,
+   "files": [
+    "production/audiovisual/earth-stops/media/diagram-clips-fix8/shot-48-finished.mp4"
+   ]
+  },
+  {
+   "folder": "second-host-evidence-v2-20261218",
+   "index": [
+    "production/audiovisual/earth-stops/media/second-host-evidence-v2-20261218/.media.json"
+   ],
+   "objects_removed_locally": 3,
+   "bytes": 99474695,
+   "used_by_current_cut": false,
+   "files": [
+    "production/audiovisual/earth-stops/media/second-host-evidence-v2-20261218/compliance-r04-primary-evidence-v2.tar",
+    "production/audiovisual/earth-stops/media/second-host-evidence-v2-20261218/mv-3_0430.second-host-qualification.png",
+    "production/audiovisual/earth-stops/media/second-host-evidence-v2-20261218/ref-r04-close_0001.png"
+   ]
+  },
+  {
+   "folder": "shot24-photo-proof",
+   "index": [
+    "production/audiovisual/earth-stops/media/shot24-photo-proof/.media.json"
+   ],
+   "objects_removed_locally": 6,
+   "bytes": 12636876,
+   "used_by_current_cut": false,
+   "files": [
+    "production/audiovisual/earth-stops/media/shot24-photo-proof/A_drift.mp4",
+    "production/audiovisual/earth-stops/media/shot24-photo-proof/A_whole_3840.png",
+    "production/audiovisual/earth-stops/media/shot24-photo-proof/B_native3840_3840.png",
+    "production/audiovisual/earth-stops/media/shot24-photo-proof/B_win5120_down_1920.png",
+    "production/audiovisual/earth-stops/media/shot24-photo-proof/B_win5120_down_3840.png",
+    "production/audiovisual/earth-stops/media/shot24-photo-proof/B_win5120_drift.mp4"
+   ],
+   "kept_local": [
+    "production/audiovisual/earth-stops/media/shot24-photo-proof/source-iss068e051172.jpg",
+    "production/audiovisual/earth-stops/media/shot24-photo-proof/source-iss071e067117.jpg"
+   ]
+  }
+ ],
+ "declined": [
+  [
+   "composite-moving-mv2-shot13-r1",
+   "no local media"
+  ],
+  [
+   "composite-moving-shot64-final",
+   "holds shot(s) [64]"
+  ],
+  [
+   "composite-moving-shot64-r2",
+   "holds shot(s) [64]"
+  ],
+  [
+   "composite-moving1",
+   "holds shot(s) [1]"
+  ],
+  [
+   "composite-moving3",
+   "holds shot(s) [1]"
+  ],
+  [
+   "composite-packageB",
+   "no local media"
+  ],
+  [
+   "composite-packageB-rev2",
+   "no local media"
+  ],
+  [
+   "composite-packageB-rev3",
+   "no local media"
+  ],
+  [
+   "composite-packageC-g23",
+   "no local media"
+  ],
+  [
+   "composite-packageC-group1",
+   "no local media"
+  ],
+  [
+   "composite-packageC-r2",
+   "no local media"
+  ],
+  [
+   "composite-packageC-shot54",
+   "no local media"
+  ],
+  [
+   "composite-packageD",
+   "holds shot(s) [2, 3, 4]"
+  ],
+  [
+   "composite-packageD-r2",
+   "holds shot(s) [3]"
+  ],
+  [
+   "composite-packageD-r3",
+   "holds shot(s) [2]"
+  ],
+  [
+   "composite-packageD-r4",
+   "holds shot(s) [2, 3]"
+  ],
+  [
+   "composite-proofs-fix1",
+   "no local media"
+  ],
+  [
+   "composite-proofs-fix2",
+   "no local media"
+  ],
+  [
+   "composite-rollout1-rev2b",
+   "no local media"
+  ],
+  [
+   "composite-rollout1-shots-23-56",
+   "no local media"
+  ],
+  [
+   "composite-shot24-photo",
+   "no local media"
+  ],
+  [
+   "composite-shot24-photo-rev2",
+   "no local media"
+  ],
+  [
+   "diagram-clips-fix1",
+   "no local media"
+  ],
+  [
+   "diagram-clips-fix4",
+   "no local media"
+  ],
+  [
+   "diagram-clips-fix5",
+   "holds shot(s) [65]"
+  ],
+  [
+   "diagram-clips-rollout2",
+   "holds shot(s) [65]"
+  ],
+  [
+   "diagram-clips-rollout2-rev2",
+   "holds shot(s) [65]"
+  ],
+  [
+   "moving-mv1-run1",
+   "no local media"
+  ],
+  [
+   "moving-mv2-second-host",
+   "input/sound/voice/narration/only-copy class: not a candidate"
+  ],
+  [
+   "moving-mv3-second-host-batches",
+   "input/sound/voice/narration/only-copy class: not a candidate"
+  ],
+  [
+   "music-job-outputs",
+   "input/sound/voice/narration/only-copy class: not a candidate"
+  ],
+  [
+   "narration-master-v4",
+   "input/sound/voice/narration/only-copy class: not a candidate"
+  ],
+  [
+   "narration-master-v5",
+   "input/sound/voice/narration/only-copy class: not a candidate"
+  ],
+  [
+   "plates-1080-round8g",
+   "input/sound/voice/narration/only-copy class: not a candidate"
+  ],
+  [
+   "plates-4k-second-host-20261218",
+   "input/sound/voice/narration/only-copy class: not a candidate"
+  ],
+  [
+   "render-data6",
+   "input/sound/voice/narration/only-copy class: not a candidate"
+  ],
+  [
+   "sound-mix2",
+   "input/sound/voice/narration/only-copy class: not a candidate"
+  ],
+  [
+   "sound-mix3",
+   "input/sound/voice/narration/only-copy class: not a candidate"
+  ],
+  [
+   "sound-mix3-stems",
+   "input/sound/voice/narration/only-copy class: not a candidate"
+  ],
+  [
+   "second-host-20261218",
+   "source imagery (input a rebuild needs)"
+  ],
+  [
+   "shot34-composite",
+   "source photograph (input)"
+  ],
+  [
+   "moving-mv2-reference",
+   "render reference frames"
+  ],
+  [
+   "limb-round12-4k",
+   "PL-07 plate (composite input)"
+  ],
+  [
+   "limb-round12",
+   "PL-07 plate (composite input)"
+  ],
+  [
+   "limb-round10",
+   "plate proof (kept, small)"
+  ],
+  [
+   "render-snapshot-a3e0e564",
+   "render runtime snapshot (rebuild input)"
+  ],
+  [
+   "moving-recipes",
+   "rebuild recipes"
+  ],
+  [
+   "scratch-handover",
+   "briefs and tools (small, kept)"
+  ],
+  [
+   "views-passing",
+   "accepted reference views"
+  ],
+  [
+   "shot24-photo-proof/source-*.jpg",
+   "source photographs, kept as rebuild input"
+  ]
+ ],
+ "total_bytes": 9259387457,
+ "scratch_sets_archived": [
+  {
+   "set": "composite",
+   "bytes": 780788268,
+   "objects": 469,
+   "readback_equal": true,
+   "deleted": true,
+   "index": "docs/media-studio/render/evidence/scratch-archive-20261222/composite.media.json"
+  },
+  {
+   "set": "r8b",
+   "bytes": 173649146,
+   "objects": 86,
+   "readback_equal": true,
+   "deleted": true,
+   "index": "docs/media-studio/render/evidence/scratch-archive-20261222/r8b.media.json"
+  },
+  {
+   "set": "v2",
+   "bytes": 148747794,
+   "objects": 17,
+   "readback_equal": true,
+   "deleted": true,
+   "index": "docs/media-studio/render/evidence/scratch-archive-20261222/v2.media.json"
+  },
+  {
+   "set": "pl07-4k",
+   "bytes": 128159648,
+   "objects": 55,
+   "readback_equal": true,
+   "deleted": true,
+   "index": "docs/media-studio/render/evidence/scratch-archive-20261222/pl07-4k.media.json"
+  }
+ ],
+ "pytest_temp_folders_removed": [
+  "pt-fv1-social",
+  "pt-ss5d",
+  "pt-fv1rev",
+  "pt-fv1-releasegate",
+  "pt-fv1b",
+  "pt-rec-asm",
+  "pt-fv1-release_record",
+  "pt-fv1-title_literals",
+  "pt-v5draft-b",
+  "pt-root-ss5d",
+  "pt-fv1-promo",
+  "pt-fv1-release_integration",
+  "pt-v5draft-a",
+  "pt-fv1base",
+  "pt-gate12a",
+  "pt-fv1-release_origin",
+  "pt-rules12b-title",
+  "pt-fv1-packaging"
+ ],
+ "free_bytes": {
+  "before": 14696673280,
+  "after": 25799847936
+ }
+}

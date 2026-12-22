@@ -1,0 +1,92 @@
+{
+ "schema": "eav.media-manifest/1",
+ "set": "v2",
+ "note": "index of the scratch set archived on 2026-12-22; keys are content-addressed in the private media store; names are relative to the set root",
+ "files": {
+  "dl/sheets-thakurda-20261214-l1of5/outputs.tar": {
+   "bytes": 17776640,
+   "key": "media/sha256/e7/e7d2bf5f2f4c72a1f30c58ade23e8a65e71cb0b4c2a7e85d69f093932b1a4493.tar",
+   "sha256": "e7d2bf5f2f4c72a1f30c58ade23e8a65e71cb0b4c2a7e85d69f093932b1a4493"
+  },
+  "dl/sheets-thakurda-20261214-l2of5/outputs.tar": {
+   "bytes": 18534400,
+   "key": "media/sha256/e3/e349e2dc88b06e1a9da1094ec93e4e6d493fcb95bcb8063435c72211a19edd8b.tar",
+   "sha256": "e349e2dc88b06e1a9da1094ec93e4e6d493fcb95bcb8063435c72211a19edd8b"
+  },
+  "dl/sheets-thakurda-20261214-l3of5/outputs.tar": {
+   "bytes": 19752960,
+   "key": "media/sha256/00/00cd93e1a259f0f1778e2e276faf3bfd7ca58998a15b0ff5435d932b13848bb4.tar",
+   "sha256": "00cd93e1a259f0f1778e2e276faf3bfd7ca58998a15b0ff5435d932b13848bb4"
+  },
+  "dl/sheets-thakurda-20261214-l4of5/outputs.tar": {
+   "bytes": 19517440,
+   "key": "media/sha256/0b/0b2de2ed3e49dfd6dbb7a51752392bf1f9bbd2299232c7e7668e5717075c8693.tar",
+   "sha256": "0b2de2ed3e49dfd6dbb7a51752392bf1f9bbd2299232c7e7668e5717075c8693"
+  },
+  "dl/sheets-thakurda-20261214-l5of5/outputs.tar": {
+   "bytes": 22558720,
+   "key": "media/sha256/72/720ed5d818e06bd179486094044141810bd0fd85400348d27c091a02791c5c33.tar",
+   "sha256": "720ed5d818e06bd179486094044141810bd0fd85400348d27c091a02791c5c33"
+  },
+  "dl/sheets-thakurda-redo-20261215-l1of4/outputs.tar": {
+   "bytes": 18688000,
+   "key": "media/sha256/b5/b54f637c29156891038620dc5bdee8fdfbf63db528ec25b9596a185e2676d0b1.tar",
+   "sha256": "b54f637c29156891038620dc5bdee8fdfbf63db528ec25b9596a185e2676d0b1"
+  },
+  "dl/sheets-thakurda-redo-20261215-l2of4/outputs.tar": {
+   "bytes": 14704640,
+   "key": "media/sha256/48/48d0e899ce2779e21fa8890e1e388f820d34f8130297e5c09faa0b42485eec24.tar",
+   "sha256": "48d0e899ce2779e21fa8890e1e388f820d34f8130297e5c09faa0b42485eec24"
+  },
+  "dl/sheets-thakurda-redo-20261215-l4of4/outputs.tar": {
+   "bytes": 16332800,
+   "key": "media/sha256/d7/d79d618dd511dab27512581fcb94f1db1706aed75b0ce4d9342719e941d4db7c.tar",
+   "sha256": "d79d618dd511dab27512581fcb94f1db1706aed75b0ce4d9342719e941d4db7c"
+  },
+  "view/glory-c1-ocr.jpg": {
+   "bytes": 135867,
+   "key": "media/sha256/71/713922f38604f38cb913fa9dcb0f4f94d52758d573d5f078475746b85bf94ec3.jpg",
+   "sha256": "713922f38604f38cb913fa9dcb0f4f94d52758d573d5f078475746b85bf94ec3"
+  },
+  "view/glory-c2-ocr.jpg": {
+   "bytes": 133491,
+   "key": "media/sha256/54/54b26e0d73f74f3053f9591707c0800472aa4df090d82f7c92ee8c34c35bc562.jpg",
+   "sha256": "54b26e0d73f74f3053f9591707c0800472aa4df090d82f7c92ee8c34c35bc562"
+  },
+  "view/kailas-ev-c2-gate.jpg": {
+   "bytes": 82978,
+   "key": "media/sha256/fb/fb9daf62a8a54d2bce066fc53a2ee182ae3ac3f1f56fb6227746238fb62d221a.jpg",
+   "sha256": "fb9daf62a8a54d2bce066fc53a2ee182ae3ac3f1f56fb6227746238fb62d221a"
+  },
+  "view/kailas-everyday-c2.jpg": {
+   "bytes": 81461,
+   "key": "media/sha256/47/473b50c95edb0036f494427de4f3df4c0817447dd5f281699035aca860c76464.jpg",
+   "sha256": "473b50c95edb0036f494427de4f3df4c0817447dd5f281699035aca860c76464"
+  },
+  "view/kailas-formal-c2.jpg": {
+   "bytes": 81752,
+   "key": "media/sha256/48/486eda0adc34c651fe71ec0525bfb66d2d6312388456ef7e57d9e5beddbb3128.jpg",
+   "sha256": "486eda0adc34c651fe71ec0525bfb66d2d6312388456ef7e57d9e5beddbb3128"
+  },
+  "view/kusum-c3-gate.jpg": {
+   "bytes": 89576,
+   "key": "media/sha256/f7/f7f6478ae10c752c1b5153a08d73dadff9da0d50ef6f64ae3f232dfe2494b545.jpg",
+   "sha256": "f7f6478ae10c752c1b5153a08d73dadff9da0d50ef6f64ae3f232dfe2494b545"
+  },
+  "view/kusum-c3.jpg": {
+   "bytes": 87844,
+   "key": "media/sha256/f7/f74f2a949c9de5c62b038924f0539399264ef1d53d0a4114d1219311e5566d79.jpg",
+   "sha256": "f74f2a949c9de5c62b038924f0539399264ef1d53d0a4114d1219311e5566d79"
+  },
+  "view/narr-r1c3-gate.jpg": {
+   "bytes": 97486,
+   "key": "media/sha256/49/49cd18a0388293e0393e43184d1280daa975f5669e59eb5881f34079510108a1.jpg",
+   "sha256": "49cd18a0388293e0393e43184d1280daa975f5669e59eb5881f34079510108a1"
+  },
+  "view/narrator-r1-c3.jpg": {
+   "bytes": 91739,
+   "key": "media/sha256/95/9565ed8b8906ae5afa59bdf9961db50f66402a6960c9a8e1131c8120fc464562.jpg",
+   "sha256": "9565ed8b8906ae5afa59bdf9961db50f66402a6960c9a8e1131c8120fc464562"
+  }
+ }
+}
