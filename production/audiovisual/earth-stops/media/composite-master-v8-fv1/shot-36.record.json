@@ -1,0 +1,20 @@
+{
+ "shot": 36,
+ "state": "maker's state, not accepted; local, not uploaded",
+ "file": "shot-36.mov",
+ "bytes": 162667862,
+ "sha256": "1becde27cecde0833494703d73c58f0ed1f850d3b38fc6d557953fb6e9ab223a",
+ "replaces_sha256": "cd49a0491024f430227e2837d527b2e5ebda76ed78f711db85c37f7ab3e04a90",
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots-v7/v9/shot-36.json",
+  "sha256": "2baf3a5a99d1a42d40c8593d73b7aa49964ef74411c33dc41988d3b8a3a1a705"
+ },
+ "driver_sha256": "3641514051c4146ce04a05faa47069720cd551b120b80e2869efa621e513bc14",
+ "frame_difference_8bit": {
+  "measured_at": "480x270 grey",
+  "old_max": 24.73,
+  "old_at_frame": 87,
+  "new_max": 0.26
+ },
+ "review": "docs/media-studio/direction/earth/fv1-full-master-review-9b73a0cfa843.md"
+}

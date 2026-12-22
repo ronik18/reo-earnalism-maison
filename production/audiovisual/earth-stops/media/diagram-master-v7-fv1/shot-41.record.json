@@ -1,0 +1,18 @@
+{
+ "shot": 41,
+ "state": "maker's state, not accepted",
+ "file": "shot-41-finished.mp4",
+ "bytes": 102188515,
+ "sha256": "b505065be4f074d774fd9a70215d183d30528720a1d2d3003d58a3c71f5397cd",
+ "spec": {
+  "path": "docs/media-studio/render/vector/shots-v7/shot-41.json",
+  "sha256": "5f0a6faf4c5993df3efa8b1102fb8c445a252ca0297628899185abff8b30b155"
+ },
+ "code": {
+  "rev8.py": "79b2a39429c8024e9fffb51c018e7d51e28b996081fab79781a418d7a22ea5f7",
+  "rollout.py": "346642fb0c13dcbc70070db638827fae4fe1fa47019b722785d64e0e410d2db6",
+  "rollout2.py": "00aaa391b8cc1e71ddf97b113fa599df5b720d39f4aa40ae18402d98507cd5ef",
+  "pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90"
+ },
+ "review": "docs/media-studio/direction/earth/fv1-full-master-review-b74621fb40b5.md"
+}
