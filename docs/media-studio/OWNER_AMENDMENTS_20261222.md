@@ -600,3 +600,29 @@ day, below the provider's allowance; one test picture was made and answered with
 that a paid plan is needed, the work stops there and no plan is changed. The models' terms as the catalogue names them are
 not yet read first-hand, so the licence row of any sheet made this way stays on hold until they are; a candidate may go to
 the FV-1 picture review meanwhile, and is not frozen before the licence row is filled.
+
+## AD. Thakurda: two odd readings in the source text (owner, 22 December 2026)
+
+Root had reported two places where the stored Bengali text looked wrong (about 05:30, "হবে" where "তবে" is expected; about
+27:24, "জানতুম ভাই" where "জানতুম না ভাই" is expected) and that a checker was comparing them with Bengali Wikisource. The
+owner answered, exactly:
+
+```
+Yes, check the line. Read it and see if it makes sense to fix anything which seems odd on the wikisource.
+```
+
+Root's reading (not the owner's words). The owner asks root to read the lines, judge them against the published text and
+correct what is odd where the evidence supports it. It covers a reading that the evidence shows to be an error of the
+followed printing or of its transcription; it does not cover modernised spelling, punctuation or any other difference
+between editions, and it is not a clearance of rights or a general licence to edit the author's text.
+
+Root's judgement, recorded 22 December 2026, 05:55 UTC, on the evidence of
+`docs/media-studio/direction/thakurda/source-check-20261222.md`: both places are corrected. The film's stored text matches
+the গল্প-দশক text on Wikisource word for word at both places, so the film copied its source faithfully; the two later
+collections on Wikisource (গল্পগুচ্ছ and the বিশ্বভারতী রবীন্দ্র-রচনাবলী) both read "করিয়া তবে" and "জানতুম না". At 05:30
+"হবে" does not parse in the sentence and "তবে" does; at 27:24 "জানতুম না" is what the scene needs after "আমি গরীব". Limits
+recorded with the judgement: the page images were not viewed (the image host is not reachable from the session), the two
+later transcriptions are unproofread, and what is spoken at 05:30 has not been verified by a recogniser. The correction is
+made by the title's own rule (named sources saved, `source-compare`, `rebase-source --against`), only the two affected
+sentences are re-recorded, and the record names the printing each corrected word comes from. A native listener confirms
+both pickups before they enter a master.
