@@ -1420,7 +1420,7 @@ function Reader({ boot }: { boot: Boot }) {
             {status}
             {pendingNotes.map((note, index) => (
               <span key={index} className="pending-note">
-                {t("saved_on_device")}: {note}
+                {t("saved_on_device")}: <span lang={scriptLanguage(note)}>{note}</span>
               </span>
             ))}
           </p>
