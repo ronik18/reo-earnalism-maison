@@ -127,7 +127,8 @@ body.tt .tt-au .tt-au-forgot{margin-top:4px;text-align:right}
 .tt-au .password-purpose{margin-top:16px;padding-top:16px;border-top:1px solid var(--tt-line-35)}
 .tt-au .password-purpose+.fine{margin-top:12px}
 .tt-au [data-auth-form]{margin-top:16px}
-.tt-au [data-auth-form]>.tt-btn{width:100%;margin-top:24px}
+.tt-au [data-auth-form]>.tt-btn,.tt-au details>form>.tt-btn{width:100%}
+.tt-au [data-auth-form]>.tt-btn{margin-top:24px}
 body.tt .tt-au :is(#auth-form-status,.auth-assistance [role=status]):not(:empty){margin-top:12px;font-weight:600}
 body.tt .tt-au :is(.notice,.error-notice){margin:0;padding:12px 16px;border:0;border-left:3px solid var(--tt-gold-line);border-radius:0;background:var(--tt-paper-deep);color:var(--tt-ink);box-shadow:none}
 body.tt .tt-au .fine+:is(.notice,.error-notice){margin-top:16px}

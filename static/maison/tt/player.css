@@ -23,7 +23,7 @@ body.tt :is(#persistent-media,main) .pl-rnd:hover:enabled{background:var(--tt-go
 
 /* ---------- the mini player on any other page ---------- */
 /* It is the last block of the page and sticks to the foot of the window, so the page is always longer by its real height:
-   with a status line or the choice between two places it is much higher. (.pl-conflict twice: it outranks the status line.) On a short page the auto margin sends it down. */
+   with a status line or the choice between two places it is much higher. (The rule for the choice comes after the one for the status line; they weigh the same, so the order decides.) On a short page the auto margin sends it down. */
 body.tt:has(.player-mini):not(:has(.play-story.pl-full)){--tt-mini-h:144px;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:max(12px,env(safe-area-inset-bottom))}
 body.tt:has(.player-mini .pl-status:not(:empty)):not(:has(.play-story.pl-full)){--tt-mini-h:176px}
 body.tt:has(.player-mini .pl-conflict.pl-conflict):not(:has(.play-story.pl-full)){--tt-mini-h:400px}

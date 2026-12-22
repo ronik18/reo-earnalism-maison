@@ -18,7 +18,7 @@ from .i18n import STRINGS
 from .middleware import IN_APP_TOKEN
 from .test_tt_library import main, words
 from .test_tt_shell import motion_offences
-from .test_tt_thread import colour_offences
+from .test_tt_thread import colour_offences, declarations
 from .tt_testing import TTPageCase, sign_in
 
 TEMPLATE = "web/tt/auth.html"
@@ -279,6 +279,11 @@ class AuthAnswerTests(AuthCase):
 
 
 class AuthStyleTests(SimpleTestCase):
+    def test_the_google_button_of_sign_up_is_as_wide_as_the_submit_button(self):
+        css = CSS.read_text()
+        for button in (".tt-au [data-auth-form]>.tt-btn", ".tt-au details>form>.tt-btn"):
+            self.assertEqual(declarations(css, button).get("width"), "100%", button)
+
     def test_size_motion_colours_and_scope_keep_the_rules_of_the_design(self):
         css = CSS.read_text()
         self.assertIn(".tt-au", css)

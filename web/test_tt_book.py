@@ -195,6 +195,10 @@ class OtherTongueTests(BookCase):
         self.assertIn(f'href="{url(BN)}"', block)
         self.assertNotIn("AI translation", block)
         self.assertIn("AI translation", html.split(block)[0])
+        # Once, where the present page has it: with the edition's language.
+        for shown in self.both(url(EN)):
+            self.assertEqual(main(shown).count("AI translation"), 1)
+        self.assertIn("English · AI translation", words(html))
 
     def test_no_translation_no_block(self):
         # The fixture's two editions share a work, but neither is a translation: the present link stays, the block does not appear.

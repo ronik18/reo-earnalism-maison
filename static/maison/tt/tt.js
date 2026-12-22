@@ -29,12 +29,12 @@
     set(menu, false);
     if (inside) menu.button.focus();
   });
-  // On the member's own pages: when the text cursor lies across the bottom edge of the window, the browser scrolls only far
+  // On the member's own pages and the account forms: when the text cursor lies across the bottom edge of the window, the browser scrolls only far
   // enough to show the cursor, and the field stays under the tab bar. Ask again; a field already in view, counting the scroll
   // margins tt.css gives a focused element (the strip above, the tab bar below), does not move.
   document.addEventListener("focusin", function (event) {
     var field = event.target;
-    if (wide.matches || !field.matches(".tt-ac input,.tt-ac textarea")) return;
+    if (wide.matches || !field.matches(".tt-ac input,.tt-ac textarea,.tt-au input")) return;
     requestAnimationFrame(function () {
       if (field === document.activeElement) field.scrollIntoView({ block: "nearest" });
     });

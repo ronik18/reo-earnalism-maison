@@ -15,7 +15,8 @@ body.tt[data-route=reader]:not(.rd-view-book):not(.reader-theme-true_black) .rea
 body.tt[data-route=reader] .reader-toolbar :is(.room-back,.reader-tool,.format-switch-item),body.tt[data-route=reader] .reader-toolbar #parallel-toggle{min-height:44px;padding:0 16px;border:1.5px solid var(--tt-gold-on-binding);border-radius:999px;background:none;color:var(--tt-gold-on-binding);font:500 16px/1.2 var(--tt-f-ui);white-space:nowrap;text-decoration:none}
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-back{padding:0 12px 0 4px;border-color:transparent}
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-back:not(:hover){color:var(--tt-paper)}
-body.tt[data-route=reader] .reader-toolbar .format-switch-item[aria-current],body.tt[data-route=reader] .reader-toolbar #parallel-toggle[aria-pressed=true]{background:var(--tt-gold-on-binding);box-shadow:none;color:var(--tt-ink)}
+/* The control in use. The id inside :is() puts this above the present book view's hover rule, which stays on after a tap. */
+body.tt[data-route=reader] .reader-toolbar :is(.format-switch-item[aria-current],#parallel-toggle[aria-pressed=true]){background:var(--tt-gold-on-binding);box-shadow:none;color:var(--tt-ink)}
 /* The id inside :is() is needed: bf/reader.css has one in the book view's hover rule, and the fill and the ink must win together.
    Only where a pointer can hover: after a tap the fill would stay and look like a switch that is on. */
 @media (hover:hover){
@@ -97,6 +98,8 @@ body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar:has(#reader-view-t
 /* Book view on a phone: with more than the settings to offer, the tools take a row of their own under the title. */
 @media (max-width:639.98px){
 body.tt[data-route=reader].rd-view-book .reader-toolbar:has(.format-switch,#parallel-toggle:not([hidden]),#reader-chapters-trigger:not([hidden])) .reader-tools{grid-column:1/-1;grid-row:3;justify-self:stretch;margin-top:4px;justify-content:center}
+/* Nothing is left on the right of the title then, so a column as wide as Back keeps it in the middle. */
+body.tt[data-route=reader].rd-view-book .reader-toolbar:has(.format-switch,#parallel-toggle:not([hidden]),#reader-chapters-trigger:not([hidden])) .room-wrap{grid-template-columns:54px minmax(0,1fr) 54px}
 }
 @media (max-width:479.98px){
 body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar :is(.reader-tool,.format-switch-item,#parallel-toggle){padding:0 8px;font-size:14px}

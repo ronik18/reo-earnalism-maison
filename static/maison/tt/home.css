@@ -1,5 +1,5 @@
 /* The home page of Thread and Tongues (templates/web/tt/home.html). Colours, type and shared pieces come from tt.css.
-   Without home.js the features and the shelf are sideways rows; it adds .is-paged and .is-flow from 900px up.
+   Without home.js the features are two rows of four and the shelf is a sideways row; it adds .is-paged and .is-flow from 900px up.
    Every transition, animation and hover transform is in the no-preference blocks at the end. */
 
 /* The hero alone uses these two faces, so no other page downloads them. The Bengali file holds only the hero line's characters. */

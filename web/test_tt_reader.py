@@ -229,6 +229,21 @@ class ReaderStyleTests(SimpleTestCase):
                 controls.update(re.findall(r"\.room-back|\.reader-tool\b(?!bar)|\.format-switch-item|#parallel-toggle", selector))
         self.assertEqual(controls, {".room-back", ".reader-tool", ".format-switch-item", "#parallel-toggle"})
 
+    def test_the_current_control_keeps_its_own_fill_under_a_pointer_that_stays_after_a_tap(self):
+        """On a touch screen no hover rule of this sheet applies, and the present one, which does, must not win."""
+        bf = re.sub(r"/\*.*?\*/", "", (CSS.parent.parent / "bf/reader.css").read_text(), flags=re.S)
+        [hover] = [selector.strip() for selector in re.findall(r"([^{}]+:hover)\{background:", bf) if "rd-view-book .reader-toolbar" in selector]
+        found = [(prelude.strip(), body) for prelude, body in re.findall(r"([^{}]+)\{([^{}]*)\}", self.plain)
+                 if "[aria-current]" in prelude and "background:" in body]
+        self.assertEqual(len(found), 1)
+        self.assertIn("background:var(--tt-gold-on-binding);box-shadow:none;color:var(--tt-ink)", found[0][1])
+        for selector in split_list(found[0][0]):
+            self.assertGreater(specificity(selector), specificity(hover), selector)
+
+    def test_on_a_phone_the_book_views_title_has_as_much_room_on_each_side(self):
+        columns = re.search(r"rd-view-book \.reader-toolbar:has\([^{]*\.room-wrap\{grid-template-columns:(\S+) minmax\(0,1fr\) (\S+?)[;}]", self.plain)
+        self.assertEqual(columns[1], columns[2])
+
     def test_the_settings_are_drawn_last_in_the_bar_as_they_are_reached_last(self):
         rules = [(prelude, body) for prelude, body in re.findall(r"([^{}]+)\{([^{}]*)\}", self.plain) if ".reader-toolbar" in prelude]
         orders = {name: {value for prelude, body in rules if name in arguments(prelude)[0] + (arguments(prelude)[1] or [""])[-1]

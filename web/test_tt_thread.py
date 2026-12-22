@@ -23,6 +23,23 @@ PALETTE = {
 SCOPE_EXCEPTIONS = {"html:has(body.tt.reduced-motion)"}
 
 
+# Every colour CSS has a name for (CSS Color 4). transparent and currentcolor are not in it: they add no colour of their own.
+NAMED_COLOURS = """
+aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue
+chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey
+darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray
+darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen
+fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender
+lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey
+lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen
+magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen
+mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange
+orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple
+rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray
+slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen
+""".split()
+
+
 def build_all():
     # The folder name has hyphens, so the builder is loaded by path.
     spec = importlib.util.spec_from_file_location("build_thread", BUILDER)
@@ -37,7 +54,11 @@ def colour_offences(css):
     offences = [found for found in re.findall(r"#[0-9A-Fa-f]{3,8}\b", css) if found.upper() not in PALETTE]
     triples = {tuple(int(colour[i:i + 2], 16) for i in (1, 3, 5)) for colour in PALETTE}
     for value in re.findall(r"[{;]\s*[-\w]+\s*:([^;{}]*)", css):
-        offences += re.findall(r"(?<![-\w])(?:white|black|red|gold|gr[ae]y)(?![-\w(])", value, flags=re.I)
+        # A name inside a file address or a quoted font or text is not a colour.
+        plain = re.sub(r"url\([^)]*\)|\"[^\"]*\"|'[^']*'", "", value)
+        offences += re.findall(rf"(?<![-\w])(?:{'|'.join(NAMED_COLOURS)})(?![-\w(])", plain, flags=re.I)
+        # A drawing written into the sheet has its own colours, which may be named too.
+        offences += re.findall(rf"(?:fill|stroke|stop-color|flood-color)=['\"](?:{'|'.join(NAMED_COLOURS)})['\"]", value, flags=re.I)
         offences += re.findall(r"\bhsla?\([^)]*\)", value, flags=re.I)
         for function, arguments in re.findall(r"\b(rgba?)\(([^)]*)\)", value, flags=re.I):
             channels = re.split(r"[\s,/]+", arguments.strip())[:3]
@@ -134,11 +155,18 @@ class TokenTests(SimpleTestCase):
 
     def test_the_palette_check_catches_every_way_of_writing_a_colour(self):
         for value in ("#fff", "#FFFA", "#123456", "#5A142680", "white", "1px solid Black", "red", "gold",
-                      "gray", "grey", "rgb(0,0,0)", "rgba(255, 255, 255, .5)", "rgb(90 20 39)", "hsl(0,0%,0%)"):
+                      "gray", "grey", "rebeccapurple", "2px solid Tomato", "linear-gradient(navy,transparent)",
+                      "url(\"data:image/svg+xml,%3Csvg fill='teal'%3E\")", "rgb(0,0,0)", "rgba(255, 255, 255, .5)", "rgb(90 20 39)", "hsl(0,0%,0%)"):
             with self.subTest(value=value):
                 self.assertTrue(colour_offences(f".tt-x{{color:{value}}}"))
         clean = ".tt-x{color:var(--tt-gold-text);white-space:nowrap;background:rgba(90,20,38,.5) #fbf6ec}"
         self.assertEqual(colour_offences(clean), [])
+        self.assertEqual(colour_offences(".tt-x{color:transparent;fill:currentColor;background:url(thread/red.svg);font-family:'Linen'}"), [])
+
+    def test_every_stylesheet_of_the_design_keeps_to_the_palette(self):
+        for sheet in sorted((STATIC / "tt").glob("*.css")):
+            with self.subTest(sheet=sheet.name):
+                self.assertEqual(colour_offences(sheet.read_text()), [])
 
     def test_focus_ring_is_burgundy_on_light_grounds_and_gold_on_burgundy(self):
         ring = declarations(self.css, "body.tt :focus-visible")

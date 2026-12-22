@@ -15,7 +15,9 @@ from library.models import CatalogCollection, CatalogItem, Edition, Unit
 from reader.models import Completion, Progress
 
 from .test_tt_shell import motion_offences
-from .test_tt_thread import colour_offences
+from . import views
+from .i18n import STRINGS
+from .test_tt_thread import colour_offences, declarations
 from .tt_testing import TTPageCase, _Inventory, add_titles
 
 EN = "20000000-0000-4000-8000-000000000001"
@@ -142,11 +144,15 @@ class ExploreTests(LibraryCase):
 
 
 class SeriesTests(LibraryCase):
+    def heading(self, url):
+        html = main(self.client.get(url).content.decode())
+        return html[html.index("<header"):html.index("</header>")]
+
     def rows(self, user=None):
         html = self.page("/en/series/evening-stories/", user)
         return re.findall(r'<li class="(tt-ep[^"]*)">(.*?)</li>', html, re.S)
 
-    def test_each_row_shows_its_real_state_and_one_action(self):
+    def test_each_row_shows_its_real_state_and_what_can_be_done(self):
         finished, current, unread = self.series()
         self.finish(finished)
         self.place(current)
@@ -154,11 +160,13 @@ class SeriesTests(LibraryCase):
         self.assertEqual([state for state, _ in rows], ["tt-ep is-finished", "tt-ep is-current", "tt-ep is-unread"])
         for _, row in rows:
             self.assertEqual(row.count("tt-ep__do"), 1)
-            self.assertEqual(len(re.findall(r"<a ", row)), 2)  # the title and the one action
+        # The title and the action; an episode with a saved place offers both ways on, as the present page does.
+        self.assertEqual([len(re.findall(r"<a ", row)) for _, row in rows], [2, 3, 2])
         self.assertIn("Finished", rows[0][1])
         self.assertIn("Your knot is here", rows[1][1])
         self.assertIn("tt-knot", rows[1][1])
-        self.assertRegex(rows[1][1], rf'<a class="tt-btn[^"]*tt-ep__do" href="/en/read/{current.pk}/[^"]+">Continue</a>')
+        self.assertRegex(rows[1][1], rf'<a class="tt-btn[^"]*" href="/en/read/{current.pk}/[^"]+">Continue</a>')
+        self.assertIn(f'href="/en/titles/{current.pk}/">Open this edition</a>', rows[1][1])
         self.assertIn(f'href="/en/titles/{unread.pk}/">Open this edition</a>', rows[2][1])
         for word in ("Finished", "knot is here", "Continue"):
             self.assertNotIn(word, words(rows[2][1]))
@@ -171,6 +179,29 @@ class SeriesTests(LibraryCase):
         self.assertEqual(state, "tt-ep is-finished")
         self.assertIn("Finished", row)
         self.assertRegex(row, rf'href="/en/read/{edition.pk}/[^"]+">Continue</a>')
+        self.assertIn(f'href="/en/titles/{edition.pk}/">Open this edition</a>', row)
+
+    def test_an_episode_with_a_saved_place_keeps_every_action_of_the_present_page(self):
+        edition = self.series(1)[0]
+        self.place(edition)
+        words_of = lambda html: sorted(re.findall(r">(Continue|Open this edition)</a>", main(html)))
+        bf, tt = map(words_of, self.both("/en/series/evening-stories/", self.member))
+        self.assertEqual(bf, ["Continue", "Open this edition"])
+        self.assertEqual(tt, bf)
+
+    def test_the_bengali_accent_would_not_repeat_a_bengali_interface(self):
+        """No address gives a Bengali interface today (web.i18n.text answers in English), so it is put in place here."""
+        self.series()
+        real = views.context
+        for url, word in (("/en/series/", "ধারাবাহিক"), ("/en/series/evening-stories/", "ধারাবাহিক"), ("/en/explore/", "গ্রন্থাগার")):
+            with self.subTest(url=url):
+                self.assertEqual(self.heading(url).count(word), 1)
+                with mock.patch("web.templatetags.maison.text", lambda key, locale: STRINGS[key][1]), \
+                        mock.patch("web.views.context", lambda *args, **extra: {**real(*args, **extra), "ui_locale": "bn"}):
+                    head = self.heading(url)
+                self.assertNotIn("tt-lib__bn", head)
+                eyebrow = STRINGS["series" if "series" in url else "explore"][1]
+                self.assertEqual(words(re.search(r'<p class="tt-eyebrow">(.*?)</p>', head, re.S)[1]), eyebrow)
 
     def test_a_guest_sees_no_state(self):
         self.series()
@@ -214,11 +245,10 @@ class LibraryParityTests(LibraryCase):
 
     def test_every_word_of_the_present_pages_is_still_there(self):
         self.series()
-        moved = {"No.", "·"}
         for url in ("/en/explore/", "/en/explore/?format=video", COLLECTION, "/en/series/", "/en/series/evening-stories/", LIST):
             with self.subTest(url=url):
                 bf, tt = (words(main(html)) for html in self.both(url, self.member))
-                self.assertEqual(set(bf.split()) - set(tt.split()) - moved, set())
+                self.assertEqual(set(bf.split()) - set(tt.split()), set())
 
     def test_the_personal_list_hides_its_legend_with_the_new_designs_class(self):
         html = self.page(LIST, self.member)
@@ -235,6 +265,13 @@ class LibraryStyleTests(SimpleTestCase):
         self.assertLessEqual(CSS.stat().st_size, 24 * 1024)
         self.assertEqual(motion_offences(self.css), [])
         self.assertEqual(colour_offences(self.css), [])
+
+    def test_an_episode_title_is_a_44px_target(self):
+        link, title = declarations(self.css, "body.tt .tt-ep__t>a"), declarations(self.css, "body.tt .tt-ep__t")
+        size, leading = map(float, re.search(r"(\d+)px/([\d.]+)", title["font"]).groups())
+        pad = float(re.fullmatch(r"(\d+)px 0", link["padding"])[1])
+        self.assertGreaterEqual(size * leading + 2 * pad, 44)
+        self.assertEqual((link["display"], link["margin"], link["min-width"]), ("inline-block", f"-{pad:.0f}px 0", "44px"))
 
     def test_every_rule_is_scoped(self):
         css = re.sub(r"/\*.*?\*/", "", self.css, flags=re.S)
