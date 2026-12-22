@@ -1001,6 +1001,197 @@ def test_fv1_private_outputs_refused_in_checkout(tmp_path):
     assert not (box / "active.lock").exists()
 
 
+def _fv_packet(root, monkeypatch):
+    from eav import prove
+    loop = _fv_loop()
+    rec, con = fv1_fixture()
+    reg = install_fv1_history(root, rec, repaired=True)
+    monkeypatch.setattr(prove, "governing", lambda folder: con)
+    (root / "rights").mkdir()
+    (root / "rights/assets.json").write_text(json.dumps(dict(title="fixture", producer="fixture-producer")))
+    item = reg["findings"][0]
+    reviewer = item["events"][-1]["by"]
+    item.update(status="RESUBMITTED", events=item["events"][:-2])
+    path = root / packaging.FV1_REGISTER
+    path.parent.chmod(0o700)
+    _fv_write(root, rec, reg)
+    packet = dict(schema="eav.fv1-evidence-batch/1", by=reviewer, register_sha256=loop.sha(path),
+                  contract_sha256=rec["subject"]["contract_sha256"], task_id="test", title_id="fixture", records=[])
+    return loop, rec, reg, packet, path
+
+
+def _fv_run_packet(loop, root, packet):
+    inbox = root / "batch.json"
+    inbox.write_bytes(json.dumps(packet).encode())
+    return loop.evidence_command(["--root", str(root), "--packet", str(inbox), "--proof-pin", loop.sha(inbox)])
+
+
+def _fv_packet_event(root, packet, row):
+    _fv_proof(root, row, row["state"], "A")
+    packet["records"].append(dict(kind=row["state"], record=row, finding="A", next="Check next cut."))
+
+
+def _fv_packet_finish(root, packet, reg):
+    row = reg["reviews"][0]
+    for step in ("INDEPENDENTLY_VERIFIED", "CLOSED"):
+        ev = dict(state=step, request_id=row["request_id"], media_sha256=row["media_sha256"],
+                  response_sha256=row["review_sha256"], by=packet["by"], independent=True, verified=True,
+                  disposition="Synthetic interval checked", detail="Synthetic return only",
+                  at="2026-01-02T00:00:0" + str(len(packet["records"])) + "Z")
+        _fv_packet_event(root, packet, ev)
+
+
+@pytest.mark.parametrize("bad", ["receipt", "maker", "response", "relay", "prior", "task", "contract",
+                                 "evidence", "held", "cut", "verification", "skip", "pending"])
+def test_fv1_bad_return_writes_nothing(tmp_path, monkeypatch, bad):
+    loop, rec, reg, packet, path = _fv_packet(tmp_path, monkeypatch)
+    if bad == "held":
+        reg["reviews"][0]["verdict"] = "REVISE"
+    if bad == "pending":
+        reg["pending"] = ["unmatched"]
+    _fv_write(tmp_path, rec, reg)
+    packet["register_sha256"] = loop.sha(path)
+    if bad == "maker":
+        packet["by"] = "fixture writer"
+    if bad == "relay":
+        packet["by"] = "Private Relay"
+    _fv_packet_finish(tmp_path, packet, reg)
+    row = packet["records"][0]["record"]
+    if bad == "response":
+        row["response_sha256"] = "0"*64
+    if bad == "receipt":
+        row["state"] = packet["records"][0]["kind"] = "RESUBMITTED"
+    if bad == "cut":
+        row["media_sha256"] = "b"*64
+    if bad == "verification":
+        row["verified"] = False
+    if bad == "prior":
+        packet["register_sha256"] = "a"*64
+    if bad == "task":
+        packet["task_id"] = "other"
+    if bad == "contract":
+        packet["contract_sha256"] = "c"*64
+    _fv_proof(tmp_path, row, row["state"], "A")
+    if bad == "evidence":
+        (path.parent / "evidence" / row["proof_sha256"]).unlink()
+    if bad == "skip":
+        packet["records"].pop(0)
+    previous = loop.sha(path)
+    with pytest.raises(ValueError):
+        _fv_run_packet(loop, tmp_path, packet)
+    assert loop.sha(path) == previous and not (path.parent / "history" / previous).exists()
+
+
+def test_fv1_real_writer_requires_explicit_disposition_and_retest(tmp_path, monkeypatch):
+    loop, rec, reg, packet, path = _fv_packet(tmp_path, monkeypatch)
+    _fv_packet_finish(tmp_path, packet, reg)
+    result = _fv_run_packet(loop, tmp_path, packet)
+    assert result["register_sha256"] == loop.sha(path)
+    assert result["worksheet"]["classes"]["A"]["a"*64] == "FIXED"
+    rec["closure"].update(result["worksheet"], register_sha256=loop.sha(path))
+    assert _fv_error(tmp_path, rec) is None
+    with pytest.raises(ValueError, match="stale"):
+        _fv_run_packet(loop, tmp_path, packet)
+    edge = dict(parent_sha256="a"*64, media_sha256="9"*64)
+    _fv_proof(tmp_path, edge, "LINEAGE")
+    packet.update(register_sha256=loop.sha(path), records=[dict(kind="LINEAGE", record=edge)])
+    _fv_packet_event(tmp_path, packet, dict(state="RETEST", by="maker-2", at="2026-01-03T00:00:00Z",
+                                           detail="Confirm carry-forward", media_sha256="9"*64, before_sha256="a"*64))
+    result = _fv_run_packet(loop, tmp_path, packet)
+    assert result["worksheet"]["classes"]["A"]["a"*64] == "FIXED"
+    assert result["worksheet"]["classes"]["A"]["9"*64] == "UNTESTED"
+    reg = json.loads(path.read_bytes())
+    assert reg["lineage"][-1] == edge and reg["findings"][0]["status"] == "RETEST"
+    rec["closure"].update(result["worksheet"], register_sha256=loop.sha(path))
+    assert _fv_error(tmp_path, rec)
+    fork = dict(parent_sha256="a"*64, media_sha256="b"*64)
+    _fv_proof(tmp_path, fork, "LINEAGE")
+    packet.update(register_sha256=loop.sha(path), records=[dict(kind="LINEAGE", record=fork)])
+    with pytest.raises(ValueError, match="share a parent"):
+        _fv_run_packet(loop, tmp_path, packet)
+
+
+def test_fv1_no_defect_import_requires_existing_source(tmp_path, monkeypatch):
+    loop, rec, reg, packet, path = _fv_packet(tmp_path, monkeypatch)
+    item = reg["findings"][0]
+    item.update(status="OPEN", events=item["events"][:1])
+    _fv_write(tmp_path, rec, reg)
+    packet["register_sha256"] = loop.sha(path)
+    _fv_packet_finish(tmp_path, packet, reg)
+    op = packet["records"][0]
+    op["kind"] = "NO_DEFECT"
+    row = op["record"]
+    row.update(state=op["kind"], reviewed_source_sha256="f"*64)
+    _fv_proof(tmp_path, row, op["kind"], "A")
+    with pytest.raises(ValueError, match="NO_DEFECT"):
+        _fv_run_packet(loop, tmp_path, packet)
+    row["reviewed_source_sha256"] = item["review_sha256"]
+    _fv_proof(tmp_path, row, op["kind"], "A")
+    result = _fv_run_packet(loop, tmp_path, packet)
+    rec["closure"].update(result["worksheet"], register_sha256=loop.sha(path))
+    assert _fv_error(tmp_path, rec) is None
+
+
+def test_fv1_authority_import_mints_no_consent_or_attempt(tmp_path, monkeypatch):
+    loop = _fv_loop()
+    rec, con = fv1_fixture()
+    install_fv1_history(tmp_path, rec, repaired=True)
+    fields, payload = _fv_correction(tmp_path, rec)
+    _fv_authority(tmp_path, monkeypatch, rec, con, payload=payload, **fields)
+    fixture = tmp_path / "build.json"
+    fixture.write_text(json.dumps(payload))
+    flags = ["--action", "build", "--payload", str(fixture)]
+    request = loop.dispatch_command(flags)
+    assert request["authorized"] is False
+    path = tmp_path / request["destination"]
+    held = tmp_path / "return.json"
+    path.rename(held)
+    command = flags + ["--root", str(tmp_path), "--authority", str(held), "--proof-pin"]
+    with pytest.raises(ValueError):
+        loop.dispatch_command(command + ["1"*64])
+    fixture.write_text(json.dumps(dict(payload, film_wide=True)))
+    with pytest.raises(ValueError):
+        loop.dispatch_command(command + [loop.sha(held)])
+    assert not path.exists()
+    fixture.write_text(json.dumps(payload))
+    output = loop.dispatch_command(command + [loop.sha(held)])
+    assert output["installed_sha256"] == loop.sha(path) == loop.sha(held)
+    assert not (path.parent.parent / "consumed").exists()
+    assert packaging.fv1_dispatch(tmp_path, "build", payload) == "BOUNDED_CORRECTION"
+    with pytest.raises(ValueError, match="consumed"):
+        packaging.fv1_dispatch(tmp_path, "build", payload)
+
+
+def test_fv1_counts_and_unrelated_edges_cannot_be_imported(tmp_path, monkeypatch):
+    loop, rec, reg, packet, path = _fv_packet(tmp_path, monkeypatch)
+    first, other = reg["reviews"]
+    for bad in (True, -1, 0, 2):
+        other["finding_count"] = bad
+        with pytest.raises(ValueError, match="review count"):
+            packaging.fv1_inventory(reg)
+    other["finding_count"] = 1
+    row = dict(media_sha256=other["media_sha256"], parent_sha256=first["media_sha256"])
+    _fv_proof(tmp_path, row, "LINEAGE")
+    packet["records"] = [dict(kind="LINEAGE", record=row)]
+    with pytest.raises(ValueError, match="reparent"):
+        _fv_run_packet(loop, tmp_path, packet)
+    assert loop.sha(path) == packet["register_sha256"]
+
+
+def test_fv1_pinned_return_refuses_wrong_packet_and_unrelated_closure(tmp_path, monkeypatch):
+    loop, rec, reg, packet, path = _fv_packet(tmp_path, monkeypatch)
+    _fv_packet_finish(tmp_path, packet, reg)
+    inbox = tmp_path / "external-decision.json"
+    inbox.write_text(json.dumps(packet))
+    with pytest.raises(ValueError, match="changed source"):
+        loop.evidence_command(["--root", str(tmp_path), "--packet", str(inbox), "--proof-pin", "0"*64])
+    packet["records"][-1]["record"]["response_sha256"] = "f"*64
+    _fv_proof(tmp_path, packet["records"][-1]["record"], "CLOSED", "A")
+    with pytest.raises(ValueError, match="returned cut"):
+        _fv_run_packet(loop, tmp_path, packet)
+    assert loop.sha(path) == packet["register_sha256"]
+
+
 def test_fv1r02_two_cuts_retest_without_invented_second_repair(tmp_path):
     from copy import deepcopy
     import shutil

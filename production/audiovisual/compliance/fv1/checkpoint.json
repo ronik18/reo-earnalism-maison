@@ -222,5 +222,19 @@
     ],
     "status": "FIX FIRST. Await independent retest and rule 14 rebase. No approval or live activation.",
     "release": false
+  },
+  "evidence_writer": {
+    "basis": "36354d361f47fb3799d6fe372881f9e7197e76d8",
+    "review": 7946270301,
+    "tests": "179 passed, 14 deselected in 2.66s",
+    "status": "Local only. Integration and independent retest held. No grants issued.",
+    "remaining": [
+      2,
+      3,
+      5,
+      12,
+      13
+    ],
+    "release": false
   }
 }

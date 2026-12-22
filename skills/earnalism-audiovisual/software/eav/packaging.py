@@ -686,6 +686,9 @@ def fv1_inventory(register):
         pin = row["review_sha256"]
         _require_fv(_fv_digest(pin) and pin not in reviews and _fv_text(row["film"])
                     and _fv_text(row["revision"]) and isinstance(row["finding_ids"], list), "review index")
+        if "finding_count" in row:
+            _require_fv(type(row["finding_count"]) is int and row["finding_count"] == len(row["finding_ids"]),
+                        "review count differs from its index")
         reviews[pin] = row
         for key in row["finding_ids"]:
             k = _fv_id(key)
@@ -1268,6 +1271,20 @@ def fv1_action_sha256(action, payload):
 
 def fv1_expansion_permission(reader, proof_sha256, contract_sha256, action_sha256, *, action, payload=None):
     """Re-read the frozen proof and independent authority. No status string supplied by a job can opt out."""
+    _require_fv(_fv_digest(action_sha256), "invalid dispatch digest")
+    auth, why = reader.json("prove/fv1/dispatch/" + action_sha256 + ".json", "eav.fv1-dispatch/1")
+    _require_fv(not why and auth, "missing independent dispatch authority")
+    finding = _fv1_check_dispatch(reader, proof_sha256, contract_sha256, action_sha256,
+                                  action=action, payload=payload, auth=auth)
+    if finding is not None:
+        reader.stable()
+        _fv_claim(reader, finding, auth)
+        return "BOUNDED_CORRECTION"
+    return "EXPANSION"
+
+
+def _fv1_check_dispatch(reader, proof_sha256, contract_sha256, action_sha256, *, action, payload, auth):
+    """Validate the same decision at import and dispatch. Only dispatch takes the exclusive claim."""
     from . import prove
     _require_fv(all(_fv_digest(d) for d in (proof_sha256, contract_sha256, action_sha256)), "dispatch pins")
     contract = prove.governing(reader.root)
@@ -1275,8 +1292,7 @@ def fv1_expansion_permission(reader, proof_sha256, contract_sha256, action_sha25
     entry = prove.versions(reader.root)[-1]
     _require_fv(entry["film_sha256"] == proof_sha256 and entry["contract_sha256"] == contract_sha256,
                 "wrong proof or contract")
-    auth, why = reader.json("prove/fv1/dispatch/" + action_sha256 + ".json", "eav.fv1-dispatch/1")
-    _require_fv(not why and auth["action_sha256"] == action_sha256 and auth["action"] == action
+    _require_fv(auth["action_sha256"] == action_sha256 and auth["action"] == action
                 and auth["proof_media_sha256"] == proof_sha256 and auth["contract_sha256"] == contract_sha256
                 and auth["title_id"] == reader.title_id and auth["authorized"] is True
                 and auth["independent"] is True and _fv_signer(auth["by"])
@@ -1304,9 +1320,7 @@ def fv1_expansion_permission(reader, proof_sha256, contract_sha256, action_sha25
         _fv1_sources(reader, reg, None, [entry["by"], reader.producer, *actors])
         _fv_correction_target(payload, finding, auth["limits"])
         _require_fv(fv1_action_sha256(action, payload) == action_sha256, "changed correction bytes")
-        reader.stable()
-        _fv_claim(reader, finding, auth)
-        return "BOUNDED_CORRECTION"
+        return finding
     _require_fv(auth["scope"] == "EXPANSION" and auth["expansion"] is True, "unknown proof scope")
     subject = auth["subject"]
     _require_fv(subject["film_sha256"] == proof_sha256 and subject["version"] == entry["version"]
@@ -1322,7 +1336,7 @@ def fv1_expansion_permission(reader, proof_sha256, contract_sha256, action_sha25
     result = fv1_assess(review, subject, contract, entry["by"], entry["duration_s"], producer=reader.producer)
     _require_fv(result["status"] == FV1_READY and not _fv1_register_check(reader, review, subject, None),
                 "held proof, missing independent retest or incomplete approval")
-    return "EXPANSION"
+    return None
 
 
 def fv1_dispatch(root, action, payload):

@@ -1,3 +1,22 @@
+### Follow-up to review 7946270301, item 5
+
+In a private, isolated single-title workspace, use
+`loop.py evidence --root TITLE --packet BATCH --proof-pin DIGEST`.
+The independent integration owner supplies the authenticated digest separately.
+The operator must validate its origin. The digest alone cannot identify the signer.
+Batch schema `eav.fv1-evidence-batch/1` binds title_id, task_id, by, register_sha256,
+contract_sha256 and ordered records. Each record supplies kind, record, finding and next.
+LINEAGE uses a null finding and must precede the first use of the new cut.
+The writer verifies originals, attachment digests, direct edits and returned decisions,
+then advances the private register atomically. It cannot produce a relay receipt.
+
+`loop.py dispatch --action build --payload FILE` returns the unsigned digest and
+destination. Add `--root TITLE --authority FILE --proof-pin DIGEST` only to import
+an already authorized, independently verified decision. Execution rechecks it and
+consumes the single attempt at dispatch. Import cannot generate or approve work.
+Initial admission, trusted identity, the private relay, staged entry recheck and
+the shared rules rebase require independent resolution. Keep production held.
+
 ### Second review follow-up · PR 136 comment 7946270301
 
 FIX FIRST. Keep integration and dispatch held. Retest the following changes independently.

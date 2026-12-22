@@ -303,9 +303,13 @@ def stage(reg, root, helper_sha, run, admission, media, proof_pin):
     check(not any(r["media_sha256"] == cut or r["revision"] == proof["revision"] for r in earlier),
           "duplicate revision")
     # Catch a second child before any wire side effect, including after a cleared pending flag.
-    edges = reg.get("lineage", []) + list(reg.get("staged", {}).values())
-    check(not any(x.get("parent_sha256") == proof["previous_sha256"] or x["media_sha256"] == cut
-                  for x in edges), "already staged child or forked cut")
+    parents = fv._fv1_parents(dict(lineage=reg.get("lineage", [])))
+    parent = proof["previous_sha256"]
+    check(parents.get(cut, parent) == parent
+          and not any(p == parent and child != cut for child, p in parents.items())
+          and not fv._fv1_descends(parents, parent, cut)
+          and not any(x.get("parent_sha256") == parent or x["media_sha256"] == cut
+                      for x in reg.get("staged", {}).values()), "already staged child or forked cut")
     active = reg["active"].get(proof["film"])
     check(active and active["media_sha256"] == proof["previous_sha256"]
           and active["contract_sha256"] == proof["contract_sha256"], "stale active baseline")
@@ -343,7 +347,181 @@ def stage(reg, root, helper_sha, run, admission, media, proof_pin):
     return req["sha256"]
 
 
+
+def correction_index(reg):
+    """Derive reviewer worksheet fields from immutable sources, including every older cut."""
+    reviews = fv.fv1_inventory(reg)
+    parents = fv._fv1_parents(reg)
+    cuts = {r["media_sha256"] for r in reviews.values()} | set(parents) | set(parents.values())
+    return dict(review_sha256s=sorted(reviews),
+                index={k: r["finding_ids"] for k, r in reviews.items()},
+                classes={i["id"]: fv.fv1_classes(i, reviews[i["review_sha256"]]["media_sha256"], cuts)
+                         for i in reg["findings"]})
+
+
+def apply_evidence(reader, reg, digest, change):
+    """One already authenticated, title-specific return. No authoring signatures or receipt events."""
+    from eav import prove
+    from copy import deepcopy
+    check(change["schema"] == "eav.fv1-evidence-batch/1" and change["register_sha256"] == digest
+          and change["task_id"] == reg["task_id"] and change["title_id"] == reader.title_id == reg["title_id"]
+          and isinstance(change["records"], list) and change["records"], "stale or unbound change")
+    result = deepcopy(reg)
+    reviews = fv.fv1_inventory(result)
+    check(reviews and len({r["film"] for r in reviews.values()}) == 1, "project the reviewed title before writing")
+    items = {i["id"]: i for i in result["findings"]}
+    requests = [r for r in reviews.values() if r["kind"] == "external"]
+    returns = {r["request_id"]: r for r in requests}
+    check(len(returns) == len(requests), "duplicate return")
+    makers = [reader.producer, *reg.get("makers", []), *(v["by"] for v in prove.versions(reader.root))]
+    makers += [e["by"] for i in items.values() for e in i["events"] if e["state"] in ("IN_PROGRESS", "FIX_IMPLEMENTED")]
+    makers += [op["record"]["by"] for op in change["records"] if op["kind"] in ("IN_PROGRESS", "FIX_IMPLEMENTED")]
+    check(all(fv._fv_person(m) for m in makers), "missing maker")
+    owner = fv._fv_signer(change["by"])
+    check(owner and owner not in {fv._fv_person(m) for m in makers}, "independent handoff required")
+    fv._fv1_chain(reader, result)
+    for review in reviews.values():
+        review.setdefault("finding_count", len(review["finding_ids"]))
+    result.setdefault("lineage", [])
+    completed = set()
+    for op in change["records"]:
+        k, row = op["kind"], op["record"]
+        check(fv._fv_digest(row["proof_sha256"]), "missing evidence")
+        if k == "LINEAGE":
+            check(op.get("finding") is None and set(row) == {"parent_sha256", "media_sha256", "proof_sha256"},
+                  "malformed lineage")
+            parents = fv._fv1_parents(result)
+            known = {r["media_sha256"] for r in reviews.values()} | set(parents) | set(parents.values())
+            check(not any((s.get("parent_sha256") == row["parent_sha256"] or s["media_sha256"] == row["media_sha256"])
+                          and (s.get("parent_sha256"), s["media_sha256"]) != (row["parent_sha256"], row["media_sha256"])
+                          for s in result.get("staged", {}).values()), "disagrees with staged revision")
+            check(row["parent_sha256"] in known, "unseen predecessor")
+            check(not any(r["media_sha256"] == row["media_sha256"] for r in reviews.values()),
+                  "cannot reparent a previously reviewed cut")
+            fv._fv1_proof(reader, k, row)
+            result["lineage"].append(row)
+            fv._fv1_parents(result)
+            continue
+        item = items[op["finding"]]
+        check(k == row["state"] and k not in ("OPEN", "RESUBMITTED"), "intake and receipt belong to relay")
+        fv._fv1_proof(reader, k, row, item["id"])
+        parents = fv._fv1_parents(result)
+        origin = reviews[item["review_sha256"]]["media_sha256"]
+        if k in ("RETEST", "FIX_IMPLEMENTED"):
+            check(parents.get(row["media_sha256"]) == row["before_sha256"]
+                  and fv._fv1_descends(parents, row["before_sha256"], origin), "missing direct before/after edge")
+        if k in ("NO_DEFECT", "INDEPENDENTLY_VERIFIED", "CLOSED"):
+            check(not result["pending"] and fv._fv_signer(row["by"]) == owner, "missing independent sign-off")
+            ret = returns.get(row["request_id"])
+            evidence = item["events"][-1] if k == "CLOSED" else row
+            check(ret and ret["media_sha256"] == row["media_sha256"]
+                  and fv._fv1_descends(parents, row["media_sha256"], origin)
+                  and ret["contract_sha256"] == change["contract_sha256"]
+                  and ret["review_sha256"] == evidence.get("response_sha256")
+                  and row.get("response_sha256", ret["review_sha256"]) == ret["review_sha256"]
+                  and ret["verdict"] == "READY_FOR_INDEPENDENT_REVIEW", "unverified returned cut")
+            completed.add(row["request_id"])
+        append(item, row, makers, op["next"])
+    check(change["contract_sha256"] == prove.contract_sha256(prove.governing(reader.root)), "stale contract")
+    for rid in completed or [None]:
+        fv._fv1_sources(reader, result, rid, makers)
+    parents = fv._fv1_parents(result)
+    for item in items.values():
+        fv.fv1_replay(item, makers)
+        fv._fv1_closed_cuts(item, reviews[item["review_sha256"]]["media_sha256"],
+                            parents, returns, change["contract_sha256"])
+    fv.fv1_successor(reg, result)
+    result["next_by_title"] = queue(result)
+    return result
+
+
+def evidence_command(argv):
+    """Offline only. Supply the immutable pin obtained separately from the integration owner."""
+    from eav import releasegate
+    p = argparse.ArgumentParser(description=evidence_command.__doc__)
+    p.add_argument("--root", type=Path, required=True)
+    p.add_argument("--packet", type=Path, required=True)
+    p.add_argument("--proof-pin", required=True)
+    args = p.parse_args(argv)
+    check(fv._fv_digest(args.proof_pin), "reviewed digest required")
+    change = read(args.packet, args.proof_pin)
+    root = args.root.absolute()
+    path = root / fv.FV1_REGISTER
+    check(root == root.resolve() and path == path.resolve() and path.parent.stat().st_mode & 0o077 == 0,
+          "use an isolated private title")
+    fv.fv1_private_output(path)
+    reader = releasegate._Reader(root, None)
+    check(reader.note("rights/assets.json"), "missing producer")
+    rights = read(reader.path("rights/assets.json"), reader.seen["rights/assets.json"])
+    reader.title_id, reader.producer = rights["title"], rights["producer"]
+    check(fv._fv_text(reader.title_id) and fv._fv_person(reader.producer), "missing producer identity")
+    old = sha(path)
+    reg = read(path, old)
+    updated = apply_evidence(reader, reg, old, change)
+    view = correction_index(updated)
+    reader.stable()
+    save(path, old, updated)
+    check(read(path) == updated, "register advanced again, refresh before handoff")
+    return dict(register_sha256=sha(path), worksheet=view)
+
+
+def dispatch_request(action, payload):
+    """An unsigned request for the established independent authority. Never output private payloads."""
+    check(action in ("build", "stage", "provider", "resume", "scene", "assemble", "section_s_start"),
+          "unknown dispatch action")
+    key = fv.fv1_action_sha256(action, payload)
+    return dict(action=action, action_sha256=key, authorized=False, destination=f"prove/fv1/dispatch/{key}.json")
+
+
+def install_dispatch(reader, action, payload, packet, pin):
+    """Install the independently issued, pinned document once. Never mint or consume authority here."""
+    from eav import prove, releasegate
+    check(fv._fv_digest(pin), "missing reviewed authority hash")
+    auth = read(packet, pin)
+    req = dispatch_request(action, payload)
+    rel = req["destination"]
+    fv.fv1_private_output(reader.root / rel)
+    check(auth["schema"] == "eav.fv1-dispatch/1" and auth["authorized"] is True, "unsigned dispatch request")
+    versions = prove.versions(reader.root)
+    check(versions, "initial admission must be reviewed separately")
+    version = versions[-1]
+    fv._fv1_check_dispatch(reader, version["film_sha256"], version["contract_sha256"], req["action_sha256"],
+                           action=action, payload=payload, auth=auth)
+    data = packet.read_bytes()
+    check(hashlib.sha256(data).hexdigest() == pin, "decision changed")
+    reader.stable()
+    releasegate._write_once(reader.root, rel, data)
+    return dict(action_sha256=req["action_sha256"], installed_sha256=pin)
+
+
+def dispatch_command(argv):
+    from eav import releasegate
+    p = argparse.ArgumentParser(description=dispatch_request.__doc__)
+    p.add_argument("--action", required=True)
+    p.add_argument("--payload", type=Path, required=True)
+    p.add_argument("--root", type=Path)
+    p.add_argument("--authority", type=Path)
+    p.add_argument("--proof-pin")
+    args = p.parse_args(argv)
+    payload = read(args.payload)
+    if not any((args.root, args.authority, args.proof_pin)):
+        return dispatch_request(args.action, payload)
+    check(all((args.root, args.authority, args.proof_pin)), "incomplete independent authority")
+    check(args.root.absolute() == args.root.resolve(), "indirect private title")
+    reader = releasegate._Reader(args.root, None)
+    check(reader.note("rights/assets.json"), "missing producer")
+    rights = read(reader.path("rights/assets.json"), reader.seen["rights/assets.json"])
+    reader.title_id, reader.producer = rights["title"], rights["producer"]
+    check(fv._fv_text(reader.title_id) and fv._fv_person(reader.producer), "missing producer identity")
+    return install_dispatch(reader, args.action, payload, args.authority, args.proof_pin)
+
+
 def main():
+    if sys.argv[1:2] in (["evidence"], ["dispatch"]):
+        os.umask(0o077)
+        command = evidence_command if sys.argv[1] == "evidence" else dispatch_command
+        print(json.dumps(command(sys.argv[2:]), ensure_ascii=False, sort_keys=True))
+        return
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("register", "exchange"):
         parser.add_argument("--" + name, type=Path, required=True)
