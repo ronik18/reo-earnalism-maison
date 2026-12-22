@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5939,
+ "body_sha256": "e955062faa0c1ea27ba02a2ffeeace04aa90c08fe3f0af0810f1610a0d12b5c2",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.sg14-a01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The speech exactly matches the text.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Clear and accurate pronunciation throughout.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"Clean natural vocal recording with no artefacts.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pacing and pause durations follow natural syntactic breaks.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"Full reading from beginning to end without cutoff.\"\n    },\n    {\n      \"id\": \"sentence\",\n      \"answer\": \"yes\",\n      \"note\": \"Spoken completely between approximately 47.8s and 60.0s.\"\n    },\n    {\n      \"id\": \"join\",\n      \"answer\": \"yes\",\n      \"note\": \"Audible pause of roughly 0.9 seconds before the next sentence.\"\n    },\n    {\n      \"id\": \"delivery\",\n      \"answer\": \"yes\",\n      \"note\": \"Delivered with a deeper, deliberate, and stern angry tone.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 343,
+  "promptTokenCount": 3224,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1428
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1796
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 790,
+  "totalTokenCount": 4357
+ }
+}

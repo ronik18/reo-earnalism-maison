@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7337,
+ "body_sha256": "0f80954ac77f23eb6df8163784c5a1ff0502a58febfe9b4c20f6ecae20dd6244",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r17-a02#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration matches the text verbatim with no added, omitted, or altered words.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Every word is pronounced clearly and accurately.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is natural and completely free of synthetic artefacts, clicks, or glitches.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pacing is steady and comfortable for a documentary narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are naturally placed at clause and sentence boundaries without unnatural gaps.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Delivery is engaging and appropriately expressive without being melodramatic.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean with no audible noise, hiss, distortion, or room echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording begins before the first word and ends cleanly after the final word.\"\n    },\n    {\n      \"id\": \"n1\",\n      \"answer\": \"yes\",\n      \"note\": \"All numerical values and dates (1,674, 2015, 1.3, 86,400, two thousandths) are recited correctly and clearly.\"\n    },\n    {\n      \"id\": \"j1\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is smooth and continuous with uniform room acoustics, vocal tone, and loudness.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 483,
+  "promptTokenCount": 3706,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1726
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1980
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 874,
+  "totalTokenCount": 5063
+ }
+}

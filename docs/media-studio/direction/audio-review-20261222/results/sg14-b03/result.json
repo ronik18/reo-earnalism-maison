@@ -1,0 +1,89 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "5f7f57f47b6680a0ac00164e6ac2ca25dc3f2d4ff5dd6ac39d5e3670eb3b8a76"
+ },
+ "attempts": [
+  {
+   "key": "gr.sg14-b03#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "132ed52b5f929c921148b5cc95d594f27ec868d26e3cf574b6603f298e5e8107"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 3,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.sg14-b03#1",
+ "identity": "536ebd06b22c627c32c67549e062ff948500ecd79d68f2a133683158252821e7",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "two",
+    "note": "Both instances of 'Who hath dared to wound thee?' are spoken completely. The first occurs from approximately 9.3s to 12.8s, and the second occurs from approximately 26.2s to 28.9s."
+   },
+   {
+    "answer": "yes",
+    "id": "differ",
+    "note": "The two readings differ significantly in delivery. The first reading (approx. 9.3s–12.8s) conveys low, smoldering anger and shock at a deliberate, slow pace with subdued volume and stress placed heavily on 'dared' and 'wound'. The second reading (approx. 26.2s–28.9s) conveys explosive fury and urgency, spoken at a faster pace, noticeably louder, with strong stress across 'Who', 'dared', and 'wound'."
+   },
+   {
+    "answer": "yes",
+    "id": "intent",
+    "note": "A listener can clearly distinguish differing intent: the first sounds like incredulous horror and rising indignation upon discovering the wounds, while the second sounds like a furious, assertive demand for immediate retribution and vengeance."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/sg14-b03/packet.json",
+  "sha256": "552fb93ec43da9b4f0171a5e97797291e0300e4851eb04e75e14d8d11d90631b"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "5f7f57f47b6680a0ac00164e6ac2ca25dc3f2d4ff5dd6ac39d5e3670eb3b8a76",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "c19cc8ef5ac5c965a85bb50916225b19782f6fed26fe28ad34703f91206ef898",
+ "result_sha256": "996272b81cdee87882e42c1bf5ffad4f76b188ea0c24a396eba862e1e422d8f5",
+ "review_id": "sg14-b03",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1209,
+   "text": 681
+  },
+  "output_tokens": 697
+ },
+ "usage_usd": "0.004032",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:49:26Z"
+}

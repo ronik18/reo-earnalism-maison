@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7574,
+ "body_sha256": "a187d8bfea36faf78e67cc9884b0814528528293a1afe9e6a463f8add1a96c4a",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.sg-n04#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"Text matches the script verbatim.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"No synthetic artifacts detected.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are natural throughout.\"\n    },\n    {\n      \"id\": \"feeling\",\n      \"answer\": \"yes\",\n      \"note\": \"Strongest moment at 01:25 with the Giant's gruff dialogue.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 214,
+  "promptTokenCount": 5330,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 4000
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1330
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1165,
+  "totalTokenCount": 6709
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "d1e85dc06d8c2ee0cccb050185012fbd91332ea1beeda53a80848268e07d215d"
+ },
+ "attempts": [
+  {
+   "key": "gr.th-end-c02#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "1d03b686b2b2dcd2d433adb4723fec1de57edb7ac75c3464f42fc333b1cbb1e5"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 3,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.th-end-c02#1",
+ "identity": "3538b2c1e52ae53d93367f6dcbbeaeac6034d1b916c28dd706898fd222328477",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "cut",
+    "note": "Every musical note begins with a natural attack and decays naturally without any abrupt cuts, truncation, or interruptions."
+   },
+   {
+    "answer": "yes",
+    "id": "events",
+    "note": "Piano attacks heard at: 0.0s (decays naturally under speech), 1.4s (decays naturally under speech), and 2.5s (sustains and naturally dies away into silence around 5.5s)."
+   },
+   {
+    "answer": "yes",
+    "id": "word",
+    "note": "The last Bengali word is 'করিতেছিলেন', starting at approximately 1.4s and ending at 2.3s, spoken completely once without truncation or repetition."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/th-end-c02/packet.json",
+  "sha256": "849dece67e3b89a454463b8a5907d8e277a62f62ac6cb11b0e5cc017844c7565"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "d1e85dc06d8c2ee0cccb050185012fbd91332ea1beeda53a80848268e07d215d",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "77912f1afcd082da4b2cf5c424e455d3575fccc5afbe39460fd025bb2e0bcd32",
+ "result_sha256": "d1d86a7d3ce2035156eb834ca697c408de084015418966f0b3403ace834d80f6",
+ "review_id": "th-end-c02",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "b03cf98e93a2abd7913be416a4ac752bc0d6e235800893e76912013f29dfbd75",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 175,
+   "text": 811
+  },
+  "output_tokens": 1167
+ },
+ "usage_usd": "0.005116",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:38:29Z"
+}

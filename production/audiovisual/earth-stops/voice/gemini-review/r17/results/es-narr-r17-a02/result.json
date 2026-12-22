@@ -1,0 +1,130 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "e43c9ab0199226e5cbf5ce54ea3f86da236da909bddc0537ccaae59962ca1aca"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r17-a02#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "330cb6bc3825b7d86ad4b6011ce93ae521d7bba503fcb5d5dd316442cff4aa6b"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 10,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r17-a02#1",
+ "identity": "0ea8cc771043fdd59d8b1ce1bb9b35dfd5e4ea27a225d76b09ca38e657d46d84",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The narration matches the text verbatim with no added, omitted, or altered words."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "Every word is pronounced clearly and accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice is natural and completely free of synthetic artefacts, clicks, or glitches."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pacing is steady and comfortable for a documentary narration."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses are naturally placed at clause and sentence boundaries without unnatural gaps."
+   },
+   {
+    "answer": "yes",
+    "id": "w6",
+    "note": "Delivery is engaging and appropriately expressive without being melodramatic."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The recording is clean with no audible noise, hiss, distortion, or room echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording begins before the first word and ends cleanly after the final word."
+   },
+   {
+    "answer": "yes",
+    "id": "n1",
+    "note": "All numerical values and dates (1,674, 2015, 1.3, 86,400, two thousandths) are recited correctly and clearly."
+   },
+   {
+    "answer": "yes",
+    "id": "j1",
+    "note": "The recording is smooth and continuous with uniform room acoustics, vocal tone, and loudness."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r17-a02/packet.json",
+  "sha256": "e595eee3c65821d57f90c198a07dfaad9a5efd2b40590e3615f387ea484a131b"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "e43c9ab0199226e5cbf5ce54ea3f86da236da909bddc0537ccaae59962ca1aca",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "14b926fdfc45f853d16d70a3a59f63cba4ae3f1c0249b13b1cebf1b15b6ac1ee",
+ "result_sha256": "b1c12cb90f3ac1476578af2ab8a98c3cd7440e89968036874e823a3bc20f0ad8",
+ "review_id": "es-narr-r17-a02",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "f410c8f2d2dc5d45e1d3dbd4a5f9853cd92280d6029404c3cdb1989c22af02ed",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1980,
+   "text": 1726
+  },
+  "output_tokens": 1357
+ },
+ "usage_usd": "0.007869",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:39:02Z"
+}

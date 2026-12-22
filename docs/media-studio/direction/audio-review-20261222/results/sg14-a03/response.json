@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7250,
+ "body_sha256": "f0a8f603780477f56e7ba46aa651b9524ec9a9dc0a63640f5657bde8f6df5de1",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.sg14-a03#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator reads the text accurately word for word with nothing added, omitted, or changed.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words are pronounced clearly and correctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is natural and free of synthetic artefacts, clicks, or glitches.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pausing is natural and appropriate for storytelling at clause and sentence boundaries.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete from the opening word to the final word.\"\n    },\n    {\n      \"id\": \"sentence\",\n      \"answer\": \"yes\",\n      \"note\": \"The sentence is spoken completely and clearly in the same voice, running from approximately 47.7 seconds to 59.6 seconds.\"\n    },\n    {\n      \"id\": \"join\",\n      \"answer\": \"yes\",\n      \"note\": \"The final word 'thee' resolves naturally, followed by an audible pause of approximately 1.0 second before 'For on the palms' begins.\"\n    },\n    {\n      \"id\": \"delivery\",\n      \"answer\": \"yes\",\n      \"note\": \"The question is delivered with audible anger and indignation in a deeper, slower, resonant voice, with strong emphasis placed on 'Who', 'dared', and 'wound'.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 418,
+  "promptTokenCount": 3236,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1450
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1786
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 960,
+  "totalTokenCount": 4614
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6338,
+ "body_sha256": "f8bc9ab421297af6d87900a261322cea2d56c9b375e79f1af0af1e6018d7d24b",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.th-end-c02#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"cut\",\n      \"answer\": \"yes\",\n      \"note\": \"Every musical note begins with a natural attack and decays naturally without any abrupt cuts, truncation, or interruptions.\"\n    },\n    {\n      \"id\": \"events\",\n      \"answer\": \"yes\",\n      \"note\": \"Piano attacks heard at: 0.0s (decays naturally under speech), 1.4s (decays naturally under speech), and 2.5s (sustains and naturally dies away into silence around 5.5s).\"\n    },\n    {\n      \"id\": \"word\",\n      \"answer\": \"yes\",\n      \"note\": \"The last Bengali word is 'করিতেছিলেন', starting at approximately 1.4s and ending at 2.3s, spoken completely once without truncation or repetition.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 217,
+  "promptTokenCount": 986,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 175
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 811
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 950,
+  "totalTokenCount": 2153
+ }
+}

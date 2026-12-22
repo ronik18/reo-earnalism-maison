@@ -1,0 +1,28 @@
+{
+ "body_bytes": 8063,
+ "body_sha256": "25b2f6fb2c986adc323b2c058bb8c1b5dbb0d393e0c89130e497deff9a57499f",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.sg-n02#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"w1\",\n      \"severity\": \"medium\",\n      \"locator\": \"01:52\",\n      \"observation\": \"Narrator says 'have' instead of 'hath'.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"no\",\n      \"note\": \"A word substitution occurs in the dialogue.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Diction and pronunciation are clear throughout.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"Clean recording without synthetic artefacts.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pacing and pausing are natural.\"\n    },\n    {\n      \"id\": \"feeling\",\n      \"answer\": \"yes\",\n      \"note\": \"Conveys mood appropriately; strongest moment at 02:10.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 273,
+  "promptTokenCount": 5609,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 4196
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1413
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1174,
+  "totalTokenCount": 7056
+ }
+}

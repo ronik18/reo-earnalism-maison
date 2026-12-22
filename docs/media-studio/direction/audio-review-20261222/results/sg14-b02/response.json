@@ -1,0 +1,28 @@
+{
+ "body_bytes": 11283,
+ "body_sha256": "93a9e342ecfbea4dc9f154eb05fe79ba9927092f0f12f0cc68fb1bc35df87fda",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.sg14-b02#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\"findings\":[{\"check_id\":\"two\",\"severity\":\"medium\",\"locator\":\"00:27 - 00:29\",\"observation\":\"The second occurrence of the phrase is incomplete; the narrator only speaks 'Who hath' before transitioning to 'cried the Giant', omitting 'dared to wound thee'.\"}],\"answers\":[{\"id\":\"two\",\"answer\":\"no\",\"note\":\"The first occurrence (approx. 00:09 to 00:13) is spoken completely. The second occurrence (approx. 00:27 to 00:29) is truncated and incomplete, uttering only 'Who hath'.\"},{\"id\":\"differ\",\"answer\":\"yes\",\"note\":\"First reading (00:09-00:13): solemn, shocked indignation; slow, measured pace; moderately loud; stress on 'Who', 'dared', and 'thee'. Second reading (00:27-00:29): explosive, enraged; abrupt pace; louder and more guttural; heavy stress on 'Who' and 'hath'.\"},{\"id\":\"intent\",\"answer\":\"yes\",\"note\":\"The voice in the first reading expresses incredulous, protective questioning upon discovering the wounds, whereas the second voice reading conveys urgent, violent rage and intent to enact vengeance.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 278,
+  "promptTokenCount": 1906,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 701
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1205
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 2165,
+  "totalTokenCount": 4349
+ }
+}

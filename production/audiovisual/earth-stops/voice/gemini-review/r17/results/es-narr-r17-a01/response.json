@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6863,
+ "body_sha256": "530f0f526f2c466809972dd6081eb6d3faed8778e07964d3955a5e0801e5317b",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r17-a01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"Matches script text completely.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Clear and accurate pronunciation throughout.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"No synthetic artifacts detected.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"Steady and comfortable narration pace.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses align naturally with phrasing.\"\n    },\n    {\n      \"id\": \"w6\",\n      \"answer\": \"yes\",\n      \"note\": \"Engaged and contextually appropriate delivery.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"Clean recording without noise or distortion.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"Full text captured without cutoffs.\"\n    },\n    {\n      \"id\": \"n1\",\n      \"answer\": \"yes\",\n      \"note\": \"All figures read accurately.\"\n    },\n    {\n      \"id\": \"j1\",\n      \"answer\": \"yes\",\n      \"note\": \"Consistent acoustic environment and tone throughout.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 380,
+  "promptTokenCount": 2961,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1370
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1591
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 880,
+  "totalTokenCount": 4221
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6771,
+ "body_sha256": "b3d58fb0180646aa9df895bed0e3b47ef2a13af721f24d19ee0d56e95ddc26aa",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-end-a01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"tail\",\n      \"answer\": \"yes\",\n      \"note\": \"Following the last spoken word at approximately 00:49, the reverberant musical tail decays cleanly and naturally, becoming inaudible by around 00:51. The remainder of the track from about 00:51 to 01:00 contains clean digital silence with no pulsing, throbbing, fluttering, or repeating patterns.\"\n    },\n    {\n      \"id\": \"compete\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration remains clearly in front of the musical underscore across the entire recording, with proper ducking and vocal clarity maintained throughout all musical swells.\"\n    },\n    {\n      \"id\": \"final\",\n      \"answer\": \"yes\",\n      \"note\": \"The final sentence is spoken completely and with full clarity, starting at approximately 00:44 and ending at approximately 00:49.\"\n    },\n    {\n      \"id\": \"ending\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice concludes with a decisive drop in pitch on 'standstill' at 00:49, supported by a final musical chord and percussion accent that resolves and decays naturally until silence is reached around 00:51, avoiding any abrupt cutoff or unfinished musical progression.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 330,
+  "promptTokenCount": 2388,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1500
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 888
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 937,
+  "totalTokenCount": 3655
+ }
+}

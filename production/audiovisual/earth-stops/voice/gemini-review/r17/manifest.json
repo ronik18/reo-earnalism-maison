@@ -1,0 +1,41 @@
+{
+ "schema": "earth-stops.narration-listening-manifest/1",
+ "round": "r17",
+ "models": [
+  "gemini-3.8-flash"
+ ],
+ "thinking_level": "medium",
+ "rubric_version": "narration-pickup/1",
+ "script": "script-v7.6-reading.md",
+ "checks": {
+  "w1": "Compare the speech with the passage text in SOURCE id=script, word by word. Does the narrator say exactly those words in that order, with no word added, left out or replaced? Answer no if even one word differs, and give a finding for each difference with its time and the words heard.",
+  "w2": "Is every word pronounced correctly and clearly, including names, numbers and technical terms, so that no word could be mistaken for a different word? Give a finding with the time for each word that is not.",
+  "w3": "Is the voice free of synthetic artefacts: metallic or robotic timbre, glitches, clicks, warbling, doubled or swallowed syllables, abrupt changes of voice or loudness?",
+  "w4": "Is the pace comfortable for a general listener of a documentary: clearly neither rushed nor dragging?",
+  "w5": "Are the pauses natural: placed at sentence and clause boundaries, and with no silence longer than about one and a half seconds inside a sentence?",
+  "w6": "Is the delivery engaged and fitted to the meaning (emphasis on the right words, a question sounds like a question), neither flat and monotone nor overacted?",
+  "w7": "Is the recording clean: no noise, hiss, hum, distortion, clipping or echo?",
+  "w8": "Is the recording complete: it starts at the first word of the text and ends after the last word, with no word cut off at the start or the end?",
+  "n1": "Is every number spoken correctly and clearly? Give a finding, with its time, for each number that is wrong or unclear, and say what you heard. If the text holds a year, a decimal or a figure in thousands, check each of them digit by digit.",
+  "j1": "Listen for joins. Does the whole passage sound like one continuous recording by one narrator, with no sentence that differs audibly from the sentences around it in voice, pitch, pace, loudness, tone or room sound? Answer no if any sentence stands out, and give a finding with its start and end time and what differs."
+ },
+ "note": "the two passages with a joined pickup sentence of 22 December 2026. The packet does not say that a sentence was replaced or where. w1 to w8 are the 17 December questions, n1 (numbers) and j1 (joins) are new and have no known-answer control, so their answers are notes only.",
+ "items": [
+  {
+   "review_id": "es-narr-r17-a01",
+   "role": "take",
+   "passage": "p08",
+   "take": "p08-t06",
+   "model": "gemini-3.8-flash",
+   "candidate_sha256": "9236e2bd80ed3eebf646e560cde86a023381fda5371ab52314c62729f2ef9772"
+  },
+  {
+   "review_id": "es-narr-r17-a02",
+   "role": "take",
+   "passage": "p12",
+   "take": "p12-t03",
+   "model": "gemini-3.8-flash",
+   "candidate_sha256": "330cb6bc3825b7d86ad4b6011ce93ae521d7bba503fcb5d5dd316442cff4aa6b"
+  }
+ ]
+}

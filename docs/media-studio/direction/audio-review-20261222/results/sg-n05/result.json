@@ -1,0 +1,105 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "2dbac893aa8a65f43ecf37aff83af2cdf1bf7d617fa85b0403abcd72044da5e5"
+ },
+ "attempts": [
+  {
+   "key": "gr.sg-n05#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "2cf3a75f9ac3dd71c310dd5a9a7a17a0f7a014eab58f5093891c5232c29e6ca1"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 5,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.sg-n05#1",
+ "identity": "6a8ca1540da75f9fd3142db9a0cbaa30855aaeb72b1b920bf0f60f3fc0a39633",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The narration matches the text verbatim."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words are pronounced clearly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "Natural human voice without audio artefacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at phrase and sentence boundaries."
+   },
+   {
+    "answer": "yes",
+    "id": "feeling",
+    "note": "Effective narrative expression; strongest moment is the Giant's wistful lament at 02:08."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/sg-n05/packet.json",
+  "sha256": "8878256f4266aa60e5db9b472388586b31891adbb23f78bedb478118a43af569"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "2dbac893aa8a65f43ecf37aff83af2cdf1bf7d617fa85b0403abcd72044da5e5",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "7172f89dea0e19eafdd5ef6c4cb628403f5211142b598772ba9bb8837bb3c4fc",
+ "result_sha256": "bb1efd418a37a3dcf25ab59a3af0f482aafa6184950e80daa8335baa9d65a279",
+ "review_id": "sg-n05",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "9e11d2cf5093e9024f95a981a9773c0ed673203d9442e0c1761e34f3ae0ab200",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 3666,
+   "text": 1349
+  },
+  "output_tokens": 1212
+ },
+ "usage_usd": "0.008307",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:52:01Z"
+}

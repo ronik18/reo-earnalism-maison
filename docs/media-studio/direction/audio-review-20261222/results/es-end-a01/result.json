@@ -1,0 +1,100 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "3880bfdd1d709911c529e1295fe4a32bfbdf0f3c987dfa7321922f1854e7a038"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-end-a01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "0487fe05a60b7696f5500ccc3049dc329bbe3f9f7165ba09ccf8d5108471ad15"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 4,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-end-a01#1",
+ "identity": "281be692bf2e3e9a49984b8ff66af5d62ff0ea9608e5a0425bf5e1d62c08afa1",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "tail",
+    "note": "Following the last spoken word at approximately 00:49, the reverberant musical tail decays cleanly and naturally, becoming inaudible by around 00:51. The remainder of the track from about 00:51 to 01:00 contains clean digital silence with no pulsing, throbbing, fluttering, or repeating patterns."
+   },
+   {
+    "answer": "yes",
+    "id": "compete",
+    "note": "The narration remains clearly in front of the musical underscore across the entire recording, with proper ducking and vocal clarity maintained throughout all musical swells."
+   },
+   {
+    "answer": "yes",
+    "id": "final",
+    "note": "The final sentence is spoken completely and with full clarity, starting at approximately 00:44 and ending at approximately 00:49."
+   },
+   {
+    "answer": "yes",
+    "id": "ending",
+    "note": "The voice concludes with a decisive drop in pitch on 'standstill' at 00:49, supported by a final musical chord and percussion accent that resolves and decays naturally until silence is reached around 00:51, avoiding any abrupt cutoff or unfinished musical progression."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-end-a01/packet.json",
+  "sha256": "21c4ad3a43d56ee7bc2f48714a92fb817e5be4aee516493393aae8eac8331b06"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "3880bfdd1d709911c529e1295fe4a32bfbdf0f3c987dfa7321922f1854e7a038",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "a1d6e30c7376eecb7f7275d035faec38af68743d167acb4b1a26dd4c50c83861",
+ "result_sha256": "b9e4d9fd8509247b1895b18d1ec396ba92009d7e6b9bd20bdcac65f525b8dee7",
+ "review_id": "es-end-a01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "6664db711b8c61c342f8f5dda9e738081b13405d03be3e2adf1d9fe2add52b8e",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1500,
+   "text": 888
+  },
+  "output_tokens": 1267
+ },
+ "usage_usd": "0.006543",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:39:49Z"
+}

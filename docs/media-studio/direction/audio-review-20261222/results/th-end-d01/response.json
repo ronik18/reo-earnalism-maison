@@ -1,0 +1,28 @@
+{
+ "body_bytes": 9800,
+ "body_sha256": "5b78bc1d05bdf44b26948973307c5487cc7f40c680496320ed3bd64e8e2336fc",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.th-end-d01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"hear\",\n      \"answer\": \"yes\",\n      \"note\": \"একান্তমনে কামনা করিতেছে\"\n    },\n    {\n      \"id\": \"last\",\n      \"answer\": \"yes\",\n      \"note\": \"করিতেছে (ko-ri-te-chhe), end time ~1.8s\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 109,
+  "promptTokenCount": 763,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 175
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 588
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1687,
+  "totalTokenCount": 2559
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "9dbd6525f982d85ccd9a8be7b5889fe1a68af35ae927898e15ee6bd20a4aaed3"
+ },
+ "attempts": [
+  {
+   "key": "gr.th-end-d02#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "6ee8d81b3945cee6325cd4c82ebbcad4f52335f8c7412a500ae5677a334911f0"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 2,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.th-end-d02#1",
+ "identity": "889e70fe172c58f18568cc7df66666917dcf94f4e9b89c3c9ad24634c7eee797",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "hear",
+    "note": "একান্ত মনে কামনা করিতেছিলেন"
+   },
+   {
+    "answer": "yes",
+    "id": "last",
+    "note": "ক-রি-তে-ছি-লেন, 2.1s"
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/th-end-d02/packet.json",
+  "sha256": "099770813e0a55d854e34f352758a97ec0c823f85b348ce56665cf82fdc56335"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "9dbd6525f982d85ccd9a8be7b5889fe1a68af35ae927898e15ee6bd20a4aaed3",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "7f59b65de876c3ae60b5fa3111f93f37d76f301150db7bc1b13a7c3b6b82f45a",
+ "result_sha256": "9a4d365f4a14c2722bc0ecf5333073fdaaedb4726908e38d04b7ac9c278ac08b",
+ "review_id": "th-end-d02",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 175,
+   "text": 612
+  },
+  "output_tokens": 622
+ },
+ "usage_usd": "0.002923",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:50:13Z"
+}

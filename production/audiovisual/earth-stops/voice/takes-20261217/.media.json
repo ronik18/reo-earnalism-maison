@@ -70,6 +70,11 @@
    "key": "media/sha256/be/be7c3243811bc812ce63c2ae12efc799b31075e66de5ba50816d2f1a0ac96b77.mp3",
    "sha256": "be7c3243811bc812ce63c2ae12efc799b31075e66de5ba50816d2f1a0ac96b77"
   },
+  "p08-s44-t01.mp3": {
+   "bytes": 140884,
+   "key": "media/sha256/95/95eb4a446057ef29a905280e0ddbf18d2b047ead9f0e791fbfdb4aacbae3af19.mp3",
+   "sha256": "95eb4a446057ef29a905280e0ddbf18d2b047ead9f0e791fbfdb4aacbae3af19"
+  },
   "p08-t01.mp3": {
    "bytes": 863118,
    "key": "media/sha256/30/3045ecf7e958778a1b9e9c5eca50a3f3712d9162720775a19dc6156144fb18aa.mp3",
@@ -95,6 +100,11 @@
    "key": "media/sha256/cc/cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a.mp3",
    "sha256": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a"
   },
+  "p08-t06.mp3": {
+   "bytes": 877315,
+   "key": "media/sha256/92/9236e2bd80ed3eebf646e560cde86a023381fda5371ab52314c62729f2ef9772.mp3",
+   "sha256": "9236e2bd80ed3eebf646e560cde86a023381fda5371ab52314c62729f2ef9772"
+  },
   "p09-t01.mp3": {
    "bytes": 891121,
    "key": "media/sha256/f9/f9b7973a285c1af2f05ebdb832360bf42bf3158b98713646496ea3283d2a89eb.mp3",
@@ -115,6 +125,11 @@
    "key": "media/sha256/f2/f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad.mp3",
    "sha256": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad"
   },
+  "p12-s71-t01.mp3": {
+   "bytes": 151333,
+   "key": "media/sha256/75/75b6d4e0276f15c55303ad9727595226cb2a8c6336d696d3c6a513733c4f4af4.mp3",
+   "sha256": "75b6d4e0276f15c55303ad9727595226cb2a8c6336d696d3c6a513733c4f4af4"
+  },
   "p12-t01.mp3": {
    "bytes": 1460800,
    "key": "media/sha256/d6/d62aa39b7506751139768cc21754b1d1e34c75df66223ef2c6de2040c6cb976f.mp3",
@@ -124,6 +139,11 @@
    "bytes": 1369684,
    "key": "media/sha256/c4/c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77.mp3",
    "sha256": "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77"
+  },
+  "p12-t03.mp3": {
+   "bytes": 1268107,
+   "key": "media/sha256/33/330cb6bc3825b7d86ad4b6011ce93ae521d7bba503fcb5d5dd316442cff4aa6b.mp3",
+   "sha256": "330cb6bc3825b7d86ad4b6011ce93ae521d7bba503fcb5d5dd316442cff4aa6b"
   }
  },
  "schema": "eav.media-manifest/1"

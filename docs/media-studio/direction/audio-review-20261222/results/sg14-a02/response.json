@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4982,
+ "body_sha256": "0063da8cb46fb38b657ad91506edb80ea3313474c75cf93daef930ea10907083",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.sg14-a02#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"Text matches the script verbatim with no additions or omissions.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"Pronunciation is clear and standard throughout.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"No audible synthetic glitches or digital artifacts detected.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses align naturally with grammatical boundaries.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"Recording begins and ends completely without truncation.\"\n    },\n    {\n      \"id\": \"sentence\",\n      \"answer\": \"yes\",\n      \"note\": \"Spoken completely in uniform voice from 00:48 to 00:59.\"\n    },\n    {\n      \"id\": \"join\",\n      \"answer\": \"yes\",\n      \"note\": \"Natural pause of approximately 1.0 second observed.\"\n    },\n    {\n      \"id\": \"delivery\",\n      \"answer\": \"yes\",\n      \"note\": \"Paced deliberately with clear anger and stress on key terms.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 344,
+  "promptTokenCount": 3238,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1450
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1788
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 552,
+  "totalTokenCount": 4134
+ }
+}

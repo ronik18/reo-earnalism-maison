@@ -1,0 +1,105 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "03a50635de62a47361fd711f63c5cacf491c6d1faffb7ec7a5fce281e873bfec"
+ },
+ "attempts": [
+  {
+   "key": "gr.sg-n01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "296c633a4ff4966e73ea5cf9d32e00777477e4752e6f42dbbbba310ea6188ab6"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 5,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.sg-n01#1",
+ "identity": "0bde4973749ebad170571722bbd02f358a27c62e39d53d5793c5427d1bf25104",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "Text read accurately with no discrepancies."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words pronounced clearly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "No synthetic artifacts detected."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pacing and pauses follow natural boundaries."
+   },
+   {
+    "answer": "yes",
+    "id": "feeling",
+    "note": "Appropriate emotional tone, peak at 00:19."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/sg-n01/packet.json",
+  "sha256": "e4282b3bf0544888f9ec618e3eca5e023493da7ed293ef5af8a6a94f9534f1c6"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "03a50635de62a47361fd711f63c5cacf491c6d1faffb7ec7a5fce281e873bfec",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "c79f316b860868e575c51a194ef7ef29740cb4d735391e3d563183ee486a0686",
+ "result_sha256": "eb1037bc72db42ffc45aa07c6f233dd2d73463c20046b59aa565fc0534750ad7",
+ "review_id": "sg-n01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c9c02a73f15b010ca5701a8e2fabe312ae82ff5038428b048e6d17d4432e7913",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 4252,
+   "text": 1420
+  },
+  "output_tokens": 1253
+ },
+ "usage_usd": "0.008953",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T05:50:46Z"
+}

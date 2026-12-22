@@ -1,0 +1,488 @@
+{
+ "schema": "earth-stops.narration-master/1",
+ "status": "PROPOSED: not in the film; the timeline owner adopts it with a new timing",
+ "file": "media/narration-master-v6/narration-master-v6.wav (private media, outside git)",
+ "sha256": "78e6b314383a3361822418d019f37b45c971b1509bb53b74cb290c387278e056",
+ "bytes": 76674102,
+ "sample_rate_hz": 48000,
+ "bit_depth": 24,
+ "channels": 1,
+ "takes_file": "voice/takes-20261217/takes-v6.json",
+ "takes_sha256": "3b607faa55a60b282455c833511c3a6da93c963bfd08eeb4809c289ce06c4e4f",
+ "timing_basis": "timing/timing-v5.json",
+ "timing_basis_sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+ "layout": [
+  {
+   "id": "p01",
+   "take": "p01-t01",
+   "start_ms": 0,
+   "end_ms": 14930,
+   "kept_ms": 14930,
+   "head_trim_ms": 0,
+   "tail_trim_ms": 30
+  },
+  {
+   "id": "p02",
+   "take": "p02-t01",
+   "start_ms": 15110,
+   "end_ms": 31890,
+   "kept_ms": 16780,
+   "head_trim_ms": 0,
+   "tail_trim_ms": 20
+  },
+  {
+   "id": "p03",
+   "take": "p03-t02",
+   "start_ms": 33390,
+   "end_ms": 114750,
+   "kept_ms": 81360,
+   "head_trim_ms": 0,
+   "tail_trim_ms": 0
+  },
+  {
+   "id": "p04",
+   "take": "p04-t02",
+   "start_ms": 116250,
+   "end_ms": 172070,
+   "kept_ms": 55820,
+   "head_trim_ms": 0,
+   "tail_trim_ms": 20
+  },
+  {
+   "id": "p05",
+   "take": "p05-t01",
+   "start_ms": 173570,
+   "end_ms": 181090,
+   "kept_ms": 7520,
+   "head_trim_ms": 0,
+   "tail_trim_ms": 0
+  },
+  {
+   "id": "p06",
+   "take": "p06-t03",
+   "start_ms": 182090,
+   "end_ms": 258870,
+   "kept_ms": 76780,
+   "head_trim_ms": 0,
+   "tail_trim_ms": 100
+  },
+  {
+   "id": "p07",
+   "take": "p07-t03",
+   "start_ms": 259870,
+   "end_ms": 283780,
+   "kept_ms": 23910,
+   "head_trim_ms": 0,
+   "tail_trim_ms": 10
+  },
+  {
+   "id": "p08",
+   "take": "p08-t06",
+   "start_ms": 284780,
+   "end_ms": 339506,
+   "kept_ms": 54726,
+   "head_trim_ms": 0,
+   "tail_trim_ms": 50
+  },
+  {
+   "id": "p09",
+   "take": "p09-t02",
+   "start_ms": 340506,
+   "end_ms": 391626,
+   "kept_ms": 51120,
+   "head_trim_ms": 0,
+   "tail_trim_ms": 0
+  },
+  {
+   "id": "p10",
+   "take": "p10-t01",
+   "start_ms": 392626,
+   "end_ms": 416456,
+   "kept_ms": 23830,
+   "head_trim_ms": 0,
+   "tail_trim_ms": 10
+  },
+  {
+   "id": "p11",
+   "take": "p11-t01",
+   "start_ms": 417456,
+   "end_ms": 441776,
+   "kept_ms": 24320,
+   "head_trim_ms": 0,
+   "tail_trim_ms": 0
+  },
+  {
+   "id": "p12",
+   "take": "p12-t03",
+   "start_ms": 443276,
+   "end_ms": 522444,
+   "kept_ms": 79168,
+   "head_trim_ms": 0,
+   "tail_trim_ms": 30
+  }
+ ],
+ "master_frames": 12779,
+ "method": "Placement, edge crossfades and checks are those of sound/build_narration_master.py, imported and not edited. Two things differ:\nthe fill is voice/room_tone.py in place of the skill's looped 0.25 s piece, and after the last word the room tone fades to\nsilence over 1.5 s. There is no timing v6: the layout is timing-v5's, with passages 8 and 12 at their new lengths and everything\nafter them moved by the difference; every planned pause, the 2.0 s closing hold and the 192-frame end card are kept.\nWrites DIR/narration-master-v6.wav and voice/narration-master-v6.json. With --takes takes-v5.json nothing moves and no record is\nwritten: that build shows the fill is the only change against narration master v5.\n",
+ "takes": [
+  {
+   "id": "p01",
+   "take": "p01-t01",
+   "file": "p01-t01.mp3",
+   "mp3_sha256": "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17",
+   "start_sample": 0,
+   "end_sample": 716640,
+   "start_ms_timing": 0,
+   "samples": 716640,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240
+  },
+  {
+   "id": "p02",
+   "take": "p02-t01",
+   "file": "p02-t01.mp3",
+   "mp3_sha256": "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0",
+   "start_sample": 725280,
+   "end_sample": 1530720,
+   "start_ms_timing": 15110,
+   "samples": 805440,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240
+  },
+  {
+   "id": "p03",
+   "take": "p03-t02",
+   "file": "p03-t02.mp3",
+   "mp3_sha256": "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58",
+   "start_sample": 1602720,
+   "end_sample": 5508000,
+   "start_ms_timing": 33390,
+   "samples": 3905280,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240
+  },
+  {
+   "id": "p04",
+   "take": "p04-t02",
+   "file": "p04-t02.mp3",
+   "mp3_sha256": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897",
+   "start_sample": 5580000,
+   "end_sample": 8259360,
+   "start_ms_timing": 116250,
+   "samples": 2679360,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240
+  },
+  {
+   "id": "p05",
+   "take": "p05-t01",
+   "file": "p05-t01.mp3",
+   "mp3_sha256": "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3",
+   "start_sample": 8331360,
+   "end_sample": 8692320,
+   "start_ms_timing": 173570,
+   "samples": 360960,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240
+  },
+  {
+   "id": "p06",
+   "take": "p06-t03",
+   "file": "p06-t03.mp3",
+   "mp3_sha256": "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a",
+   "start_sample": 8740320,
+   "end_sample": 12425760,
+   "start_ms_timing": 182090,
+   "samples": 3685440,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240
+  },
+  {
+   "id": "p07",
+   "take": "p07-t03",
+   "file": "p07-t03.mp3",
+   "mp3_sha256": "445d15407b1f4f3a34724c831b94ab24120500a83f52fb809ba1a91ee0d12e56",
+   "start_sample": 12473760,
+   "end_sample": 13621440,
+   "start_ms_timing": 259870,
+   "samples": 1147680,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240
+  },
+  {
+   "id": "p08",
+   "take": "p08-t06",
+   "file": "p08-t06.mp3",
+   "mp3_sha256": "9236e2bd80ed3eebf646e560cde86a023381fda5371ab52314c62729f2ef9772",
+   "start_sample": 13669440,
+   "end_sample": 16296300,
+   "start_ms_timing": 284780,
+   "samples": 2626860,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240
+  },
+  {
+   "id": "p09",
+   "take": "p09-t02",
+   "file": "p09-t02.mp3",
+   "mp3_sha256": "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd",
+   "start_sample": 16344288,
+   "end_sample": 18798048,
+   "start_ms_timing": 340506,
+   "samples": 2453760,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240
+  },
+  {
+   "id": "p10",
+   "take": "p10-t01",
+   "file": "p10-t01.mp3",
+   "mp3_sha256": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465",
+   "start_sample": 18846048,
+   "end_sample": 19989888,
+   "start_ms_timing": 392626,
+   "samples": 1143840,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240
+  },
+  {
+   "id": "p11",
+   "take": "p11-t01",
+   "file": "p11-t01.mp3",
+   "mp3_sha256": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad",
+   "start_sample": 20037888,
+   "end_sample": 21205248,
+   "start_ms_timing": 417456,
+   "samples": 1167360,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240
+  },
+  {
+   "id": "p12",
+   "take": "p12-t03",
+   "file": "p12-t03.mp3",
+   "mp3_sha256": "330cb6bc3825b7d86ad4b6011ce93ae521d7bba503fcb5d5dd316442cff4aa6b",
+   "start_sample": 21277248,
+   "end_sample": 25077299,
+   "start_ms_timing": 443276,
+   "samples": 3800051,
+   "edge_fade_in_samples": 240,
+   "edge_fade_out_samples": 240
+  }
+ ],
+ "checks": {
+  "length_samples": 25558000,
+  "length_s": 532.458333,
+  "length_frames_at_24": 12779.0,
+  "worst_passage_start_error_ms": 0.0,
+  "no_clipped_sample": true,
+  "sample_peak_dbfs": -1.3,
+  "digital_zero_longest_run_ms_before_the_final_fade_ends": 0.17,
+  "silent_after_s": 523.944,
+  "integrated_lufs": -24.7,
+  "true_peak_dbtp": -1.3,
+  "loudness_range_lu": 4.0,
+  "highest_repetition_in_a_filled_gap": 0.055
+ },
+ "room_tone": {
+  "named_gaps": {
+   "0:31": "p03",
+   "1:54": "p04",
+   "2:52": "p05",
+   "7:20": "p12"
+  },
+  "before_master_v5": {
+   "p02": {
+    "from_s": 14.93,
+    "to_s": 15.11,
+    "rms_dbfs": -67.8,
+    "peak_dbfs": -53.8
+   },
+   "p03": {
+    "from_s": 31.89,
+    "to_s": 33.39,
+    "rms_dbfs": -68.0,
+    "peak_dbfs": -53.4,
+    "repetition": 0.991,
+    "at_lag_s": 0.22
+   },
+   "p04": {
+    "from_s": 114.75,
+    "to_s": 116.25,
+    "rms_dbfs": -68.2,
+    "peak_dbfs": -52.9,
+    "repetition": 0.986,
+    "at_lag_s": 0.22
+   },
+   "p05": {
+    "from_s": 172.07,
+    "to_s": 173.57,
+    "rms_dbfs": -68.3,
+    "peak_dbfs": -52.7,
+    "repetition": 0.985,
+    "at_lag_s": 0.22
+   },
+   "p06": {
+    "from_s": 181.09,
+    "to_s": 182.09,
+    "rms_dbfs": -68.9,
+    "peak_dbfs": -55.0,
+    "repetition": 0.977,
+    "at_lag_s": 0.22
+   },
+   "p07": {
+    "from_s": 258.87,
+    "to_s": 259.87,
+    "rms_dbfs": -68.3,
+    "peak_dbfs": -52.7,
+    "repetition": 0.984,
+    "at_lag_s": 0.22
+   },
+   "p08": {
+    "from_s": 283.78,
+    "to_s": 284.78,
+    "rms_dbfs": -69.6,
+    "peak_dbfs": -53.0,
+    "repetition": 0.969,
+    "at_lag_s": 0.22
+   },
+   "p09": {
+    "from_s": 337.37,
+    "to_s": 338.37,
+    "rms_dbfs": -69.0,
+    "peak_dbfs": -54.2,
+    "repetition": 0.974,
+    "at_lag_s": 0.22
+   },
+   "p10": {
+    "from_s": 389.49,
+    "to_s": 390.49,
+    "rms_dbfs": -68.5,
+    "peak_dbfs": -53.2,
+    "repetition": 0.968,
+    "at_lag_s": 0.22
+   },
+   "p11": {
+    "from_s": 414.32,
+    "to_s": 415.32,
+    "rms_dbfs": -68.5,
+    "peak_dbfs": -52.5,
+    "repetition": 0.97,
+    "at_lag_s": 0.22
+   },
+   "p12": {
+    "from_s": 439.64,
+    "to_s": 441.14,
+    "rms_dbfs": -68.1,
+    "peak_dbfs": -53.3,
+    "repetition": 0.991,
+    "at_lag_s": 0.22
+   },
+   "end": {
+    "from_s": 525.59,
+    "to_s": 535.583,
+    "rms_dbfs": -68.1,
+    "peak_dbfs": -53.3,
+    "repetition": 0.999,
+    "at_lag_s": 0.22
+   }
+  },
+  "after": {
+   "p02": {
+    "from_s": 14.93,
+    "to_s": 15.11,
+    "rms_dbfs": -85.4,
+    "peak_dbfs": -74.4
+   },
+   "p03": {
+    "from_s": 31.89,
+    "to_s": 33.39,
+    "rms_dbfs": -85.8,
+    "peak_dbfs": -73.5,
+    "repetition": 0.032,
+    "at_lag_s": 0.967
+   },
+   "p04": {
+    "from_s": 114.75,
+    "to_s": 116.25,
+    "rms_dbfs": -85.5,
+    "peak_dbfs": -71.8,
+    "repetition": 0.034,
+    "at_lag_s": 0.88
+   },
+   "p05": {
+    "from_s": 172.07,
+    "to_s": 173.57,
+    "rms_dbfs": -84.9,
+    "peak_dbfs": -71.9,
+    "repetition": 0.038,
+    "at_lag_s": 0.843
+   },
+   "p06": {
+    "from_s": 181.09,
+    "to_s": 182.09,
+    "rms_dbfs": -85.4,
+    "peak_dbfs": -72.2,
+    "repetition": 0.046,
+    "at_lag_s": 0.747
+   },
+   "p07": {
+    "from_s": 258.87,
+    "to_s": 259.87,
+    "rms_dbfs": -85.6,
+    "peak_dbfs": -72.3,
+    "repetition": 0.043,
+    "at_lag_s": 0.739
+   },
+   "p08": {
+    "from_s": 283.78,
+    "to_s": 284.78,
+    "rms_dbfs": -85.5,
+    "peak_dbfs": -72.5,
+    "repetition": 0.044,
+    "at_lag_s": 0.741
+   },
+   "p09": {
+    "from_s": 339.506,
+    "to_s": 340.506,
+    "rms_dbfs": -84.9,
+    "peak_dbfs": -71.2,
+    "repetition": 0.047,
+    "at_lag_s": 0.717
+   },
+   "p10": {
+    "from_s": 391.626,
+    "to_s": 392.626,
+    "rms_dbfs": -85.2,
+    "peak_dbfs": -72.9,
+    "repetition": 0.051,
+    "at_lag_s": 0.75
+   },
+   "p11": {
+    "from_s": 416.456,
+    "to_s": 417.456,
+    "rms_dbfs": -85.2,
+    "peak_dbfs": -72.2,
+    "repetition": 0.055,
+    "at_lag_s": 0.73
+   },
+   "p12": {
+    "from_s": 441.776,
+    "to_s": 443.276,
+    "rms_dbfs": -86.6,
+    "peak_dbfs": -72.8,
+    "repetition": 0.043,
+    "at_lag_s": 0.949
+   },
+   "end": {
+    "from_s": 522.444,
+    "to_s": 532.458,
+    "rms_dbfs": -91.0,
+    "peak_dbfs": -75.0,
+    "repetition": 0.044,
+    "at_lag_s": 0.982
+   }
+  },
+  "measure": "highest correlation of a gap with itself at lags 0.1 to 1.0 s (room_tone.repetition); limit 0.5"
+ },
+ "not_shown": "no person has listened to the master or its joins"
+}
