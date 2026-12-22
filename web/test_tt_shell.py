@@ -101,6 +101,10 @@ class ShellTests(TTPageCase):
         names = re.findall(r'<link rel="stylesheet" href="/static/maison/([^"?]+)', self.html())
         self.assertEqual(names[:5], ["fonts/typography.css", "app.css", "room/room.css", "bf/bf.css", "tt/tt.css"])
 
+    def test_the_mini_player_styles_are_on_every_page(self):
+        for url in ("/en/", "/en/explore/", "/en/learn/", READER):
+            self.assertRegex(self.html(url), r'<link rel="stylesheet" href="/static/maison/tt/player\.css\?v=\w+">')
+
     def test_guest_sees_sign_in_and_start_and_member_sees_vault(self):
         header = self.header(self.html())
         self.assertIn('href="/en/sign-in/?return_to=', header)
@@ -258,6 +262,14 @@ class ShellStyleTests(SimpleTestCase):
         self.assertEqual(declarations(self.css, ".tt-tabs")["display"], "none")
         self.assertIn("--tt-tab-h", declarations(self.phone, "body.tt:not(.room-focused)"))
         self.assertEqual(declarations(self.phone, ".tt-tabs")["display"], "flex")
+
+    def test_only_unfocused_pages_and_the_player_keep_room_for_the_tab_bar(self):
+        """The same pages as in shell.html, where the player is the one focused page with a tab bar."""
+        self.assertEqual(re.findall(r"([^{}]+)\{--tt-tab-h:57px\}", self.css)[0].strip().split(","),
+                         ["body.tt:not(.room-focused)", "body.tt[data-route=play]", "body.tt[data-route=play-unit]"])
+        shell = (Path(settings.BASE_DIR) / "templates/web/tt/shell.html").read_text()
+        self.assertIn("{% if not focused or request.resolver_match.url_name == 'play' or request.resolver_match.url_name == 'play-unit' %}"
+                      '<nav class="tt-tabs"', shell)
 
     def test_nothing_hides_behind_the_tab_bar(self):
         inset = "env(safe-area-inset-bottom)"
