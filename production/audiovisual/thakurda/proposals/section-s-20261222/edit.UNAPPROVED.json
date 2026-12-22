@@ -3,13 +3,13 @@
   "items": [
     {
       "candidates": 1,
-      "instruction": "the black-moustached neighbour, a man of about 45 with short grey hair, a curled black moustache, a white collared shirt and a beige chadar with maroon border over his left shoulder, in head-and-shoulders close-up, grinning warmly with his mouth open mid-speech as he addresses Kailas babu seated off screen, looking screen-right and slightly up toward the established chouki side, in plain bright daylight. Exactly one visible face; preserve the reference illustration line, palette and identity cues.",
+      "instruction": "the black-moustached neighbour, a man of about 45 with short grey hair, a curled black moustache, a white collared shirt and a beige chadar with maroon border over his left shoulder, in head-and-shoulders close-up, grinning warmly with his mouth open mid-speech as he addresses Kailas babu seated off screen, looking screen-right and slightly up toward the established chouki side, in plain bright daylight. Picture 1 is this man: keep his face, short grey hair, black moustache and costume exactly as in Picture 1, but his head is turned to look screen-right. Behind him is only the plain whitewashed wall of a room in daylight. Exactly one visible face; hands stay out of frame. Keep the illustration line of Picture 1.",
       "key": "f01s008-4",
       "native_size": {
         "height": 768,
         "width": 1344
       },
-      "negative": "extra face, extra person, changed identity, young black-haired neighbour, standing Kailas, slatted chouki, peach chadar, pasted face, vector style, candle, flame, night window, modern wire, letters, watermark, extra limbs, malformed mouth",
+      "negative": "extra face, extra person, changed identity, young black-haired neighbour, standing Kailas, slatted chouki, peach chadar, pasted face, vector style, candle, flame, night window, modern wire, letters, watermark, extra limbs, malformed mouth, night, dark background, dark doorway, looking screen-left, malformed hands",
       "refs": [],
       "seed": 1788442679,
       "source": {
@@ -33,13 +33,13 @@
     },
     {
       "candidates": 1,
-      "instruction": "Kailas babu alone, bald with a white tuft at each ear and a full curled white moustache, wearing the standing-collar white kurta and chadar with two grey stripes over his left shoulder, seated naturally on the established carved chouki, seen waist-up in three-quarter view, the carved chouki's edge in frame, looking screen-left and slightly down toward the neighbours off screen, a quiet, touched half-smile, chin level, in plain bright daylight. Exactly one visible face; preserve the reference illustration line, palette and identity cues.",
+      "instruction": "Kailas babu alone, bald with a white tuft at each ear and a full curled white moustache, wearing the standing-collar white kurta and chadar with two grey stripes over his left shoulder, seated naturally on the established carved chouki, seen waist-up in three-quarter view, the carved chouki's edge in frame, looking screen-left and slightly down toward the neighbours off screen, a quiet, touched half-smile, chin level, in plain bright daylight. Picture 1 is his room and Picture 2 is this man: keep his face, hair, moustache and costume exactly as in Picture 2. Behind him are the whitewashed wall and the iron-barred window of Picture 1, with bright blue daytime sky between its bars. Exactly one visible face; hands stay out of frame. Keep the illustration line of Picture 1.",
       "key": "f01s008-4",
       "native_size": {
         "height": 768,
         "width": 1344
       },
-      "negative": "extra face, extra person, changed identity, young black-haired neighbour, standing Kailas, slatted chouki, peach chadar, pasted face, vector style, candle, flame, night window, modern wire, letters, watermark, extra limbs, malformed mouth",
+      "negative": "extra face, extra person, changed identity, young black-haired neighbour, standing Kailas, slatted chouki, peach chadar, pasted face, vector style, candle, flame, night window, modern wire, letters, watermark, extra limbs, malformed mouth, night, dark window, malformed hands",
       "refs": [
         {
           "ref": "anchor-kailas-everyday"

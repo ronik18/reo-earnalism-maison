@@ -5,7 +5,7 @@
   "check": "Native hashes plus downsampled visual inspection. No temporal or independent acceptance.",
   "criteria": "9aba910a66b6567b4faffda48041c21cd904794351688e97d20ba3fb1f1cfa9a",
   "disposition": "HOLD",
-  "edit_file_sha256": "1cc0bad5f318145c646f7b38d04982ab59afae1885e15da53038ca3fdf1b5829",
+  "edit_file_sha256": "28cd08c5a9c8fd32a2c2dab4e72c4536e425c485d641fa725a8568a42824afc5",
   "forecast": {
     "basis": "Reference arithmetic only. The shared rate is not bound to native 1344x768 or this model revision. Do not reserve on this estimate.",
     "compute": {
@@ -80,7 +80,7 @@
   "paper_sources": "../section-s-20261219/",
   "partial_qualification": "The live zero count and invalid-body control qualify only those paths. No positive live control and no injected allocation driver tested.",
   "plan_approvals": {},
-  "plan_digest": "1436cd19c963d782bc1642295a5d0d47f829067b2074bb95d95e016ce55f2ae9",
+  "plan_digest": "cf5d16e78a4419e81ce12f076adef0d7d560d24c7698fc4892bf3620eb57e2c8",
   "plans": {
     "kailas": {
       "approval": null,
@@ -95,7 +95,7 @@
       "plan_sha256": "7d88eb3335504558cd34e968db7e71db4edaea74964ba06dcc319b724c678bc8",
       "section_s": {
         "baseline_timing_sha256": "4f744c295b461b6c9d1ae00e7f44ff4c6d38cf839971dded3cbed7f484977866",
-        "item_sha256": "320c2cffad65b051aef4b3c63eefc799d5df95940b21c5d1c930538d8249a72d",
+        "item_sha256": "375f14510a9d7a9172ea9f5288cb50eae136cd328518a9f81cdecad440b3837e",
         "principal_ruling": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
         "variant": "kailas"
       },
@@ -127,7 +127,7 @@
       "plan_sha256": "f21722f8fb8354fdd7c0ab0bf4f7f7e5f9099e70538dee47cd5d23466f6dbf38",
       "section_s": {
         "baseline_timing_sha256": "4f744c295b461b6c9d1ae00e7f44ff4c6d38cf839971dded3cbed7f484977866",
-        "item_sha256": "80dd0ef4c8a78c983d06cc0da968392069d7b7d4f7a623f046adfe644b8e029a",
+        "item_sha256": "89f43c78366f374b34cce54fd73212f0526fe2ad5da351888e7ffb4e025952f6",
         "principal_ruling": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
         "variant": "neighbour"
       },
@@ -205,6 +205,69 @@
         1328
       ]
     },
+    "shot4-2c70e10b": {
+      "decision": "NO",
+      "reason": "Black window. Foreground older man and seated man do not provide the specified pair.",
+      "sha256": "2c70e10b49115819e8df557dcb14ab43993353e503144b5e38dd2a230cfda37e",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "shot4-41c33cb1": {
+      "decision": "NO",
+      "reason": "Black scalp hair and second figure.",
+      "sha256": "41c33cb12f183f0f8c4fa95dfaa679031dda6820556a244199c0199adf500716",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "shot4-65999a18": {
+      "decision": "NO",
+      "reason": "Closest neighbour. Rear of head clipped, two faces, scalp too dark. Cropping would not produce a native candidate.",
+      "sha256": "65999a189f68bce74ec8dbf34cc7d2645114380c1318276ab26e4a92420567ab",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "shot4-be1f8d39": {
+      "decision": "NO",
+      "reason": "Black scalp hair, two visible faces and wrong seated staging.",
+      "sha256": "be1f8d39574a64a18d09205ce3fefe5876c2d8c89c0ad1d5b1be45c87e461e66",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "shot4-c9c0069d": {
+      "decision": "NO",
+      "reason": "Two people at an exterior wall, without the required room or seat.",
+      "sha256": "c9c0069de8cc8a103655012e9c6f5edb39cd11529ae86efff06b65c305cf81fe",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "shot4-d301a3ac": {
+      "decision": "NO",
+      "reason": "Black window and a second figure. Wrong staging and costume for either single.",
+      "sha256": "d301a3acb35e7592ae7e04aacbb364dfb174036da3843d02fdfc2ec2ee883a3b",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "shot4-e8f3d7bb": {
+      "decision": "NO",
+      "reason": "Outdoor terrace with two figures. Interior and seated principal absent.",
+      "sha256": "e8f3d7bb26a943fc28a6c43c3040a55c7c4d51a1d8e11db4e46294d80ae8ac6d",
+      "size": [
+        1328,
+        1328
+      ]
+    },
     "shot5-c1": {
       "decision": "HOLD",
       "sha256": "669dbc9d28dea10456f3b871ef0eac5d0f339a7859369a0dd358ca5fe5b23dc4",
@@ -229,6 +292,48 @@
         1328
       ]
     }
+  },
+  "review_fixes": {
+    "changes": [
+      "F1 and F2 exact prompt endings and negatives. Only those two fields changed per item.",
+      "F3 seven additional shot 4 refusals. All eight fail."
+    ],
+    "crop": "Exact local PNG and parent RGB verified. Keep original binary private. No new upload. Verify receipt before building.",
+    "geometry": "DO NOT APPLY geometry.patch. Historical comparison only. Use the integrated native binding.",
+    "independent_read": "docs/media-studio/supervision/section-s-plan-read-20261222.md",
+    "known_defect": "Shot 5 omits the black-haired young man of shot 3. Neither item fixes this.",
+    "nearest_probe": {
+      "method": "sRGB to linear relative luminance, D65 CIE L*. Mean of full frame and medians of fixed interior boxes at native size, top left origin.",
+      "result": {
+        "frame_mean_L": 65.39,
+        "hair_L": 44.21,
+        "hair_box_xywh": [
+          40,
+          208,
+          68,
+          28
+        ],
+        "moustache_L": 6.0,
+        "moustache_box_xywh": [
+          260,
+          539,
+          42,
+          23
+        ]
+      },
+      "scope": "Historical 1328 square negative control only. Verify the prescribed measurement tool separately before the authorised run.",
+      "sha256": "65999a189f68bce74ec8dbf34cc7d2645114380c1318276ab26e4a92420567ab"
+    },
+    "original_items": [
+      "80dd0ef4c8a78c983d06cc0da968392069d7b7d4f7a623f046adfe644b8e029a",
+      "320c2cffad65b051aef4b3c63eefc799d5df95940b21c5d1c930538d8249a72d"
+    ],
+    "paste": "0.85 maximum binds for principal reference. Report the room value separately and inspect figure and seat. No pasted or unchanged figures.",
+    "pr136_comment": 7944583239,
+    "reviewed_parent": "9f44b1b28588916e62cd2c52ad1fe71dac2cdc69",
+    "scope": "Both corrected hashes match the integration and independent readers. Paper scope only. No approval directory, build, budget reservation, allocation or media acceptance created here.",
+    "size_criteria_reported": "ed967c2de13ba03fd9f67f7423d18bf07e8cf55454973540cc791a2d77d3ab14",
+    "tie": "Superior treatment first, neighbour if tied after passing all gates."
   },
   "scope": "ONE paired attempt only after independent approval, model pins, route qualification, single canonical reservation. HOLD."
 }
