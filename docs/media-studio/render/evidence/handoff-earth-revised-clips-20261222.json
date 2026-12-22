@@ -1,7 +1,7 @@
 {
  "record": "handoff-earth-revised-clips-20261222",
  "at": "2026-12-22T11:52:06Z",
- "status": "ENVELOPE_PREPARED",
+ "status": "DELIVERED_AWAITING_RECEIVER_CONFIRMATION",
  "what": "8 revised Earth clips and a plain-text MANIFEST.txt, each a separate object (no zip) so the receiver can pull one at a time; each clip accepted as a clip by independent review, not acceptance of a film",
  "member_count_with_manifest": 9,
  "total_bytes": 1221610288,
@@ -66,5 +66,14 @@
  "ciphertext_b64_bytes": 9123,
  "link_expires_utc": "2026-12-23T11:49:43Z",
  "self_test": "ok",
- "received": "not yet: counts only on the receiver sha256 confirmation"
+ "received": {
+  "placed_by": "root (owner section AG)",
+  "placed_at": "2026-12-22T12:30:58Z",
+  "where": "the timeline owner's private receipt folder on the owner's computer, a new subfolder for this delivery",
+  "read_back": "all eight clips and the manifest read back there by sha256 and byte count, each equal to the member list above",
+  "free_space_kib_before": 3811460,
+  "free_space_kib_after": 2602684,
+  "receiver_confirmation": "not yet: a delivery counts as received only on the receiver's own sha256 confirmation",
+  "note": "the receiving computer's free space is under the renderer's guard level; capacity there is the receiver's lane"
+ }
 }

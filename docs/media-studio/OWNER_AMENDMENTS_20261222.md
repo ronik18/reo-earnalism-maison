@@ -928,3 +928,165 @@ Root's reading (not the owner's words), kept narrow.
 3. Section S is isolated: it does not hold up the Earth, Thakurda repair, Selfish Giant or FV-1 work, and an unchanged blocker is not brought back to the owner.
 
 It widens no authority: one run, two candidates, 1344 by 768, shot 4 of f01s008 only; no ceiling raised, no purchase, no duplicate job, no new provider.
+
+## Section AL. Owner mandate, 22 December 2026 (final 30% premium allowance execution)
+
+Received in the session at about 12:25 UTC on 22 December 2026, while the Earth clips' hand-off was being completed. The owner's words:
+
+```
+EARNALISM — FINAL 30% PREMIUM ALLOWANCE EXECUTION MANDATE
+
+Approximately 30% of my Claude Fable allowance remains.
+The next normal weekly reset is expected tomorrow.
+
+Effective immediately, prioritize completing actual films
+and concentrate the remaining allowance on the highest-value
+creative and production decisions.
+
+Deadline: 22 December 2026, 23:59 Asia/Kolkata.
+
+Do not compromise cinematic quality, factual accuracy,
+originality, safety, legal compliance, independent review,
+financial controls or release requirements.
+
+Do not guarantee completion without evidence.
+
+FIRST: PRODUCE A COMPACT COMPLETION FORECAST
+
+Using actual completed work, remaining dependencies,
+observed execution times and available usage evidence,
+return a concise assessment covering:
+
+1. Actual remaining deliverables per film.
+2. Estimated critical-path execution time.
+3. Work that needs Fable reasoning.
+4. Work that Codex or deterministic tools can complete.
+5. External dependencies.
+6. Whether EOD completion remains achievable.
+7. Confidence and assumptions.
+
+Do not spend more than one short planning pass on this.
+Continue implementation immediately.
+
+REMAINING ALLOWANCE ALLOCATION
+
+Earth: 15 percentage points.
+Thakurda: 7 percentage points.
+The Selfish Giant: 4 percentage points.
+Independent acceptance and integration: 3 points.
+Emergency reserve: 1 point.
+
+Treat these as planning budgets where usage is observable.
+Never fabricate remaining allowance or token estimates.
+
+EARTH — ABSOLUTE FIRST PRIORITY
+
+The eight revised clips 01, 02, 03, 04, 37, 38, 60 and 65
+have received individual clip acceptance.
+
+Complete their handoff to Codex through the existing
+authorized private mechanism as soon as the Mac connection
+is available.
+
+Confirm actual receipt and hashes.
+
+Prioritize:
+
+- Contract V5 independent disposition and freeze.
+- Narration V7 and timing reconciliation.
+- Revised clip integration support.
+- Music retiming and sound review.
+- Resolution of remaining substantive visual findings.
+- Full private master completion.
+- Independent complete audiovisual review.
+- Final remaining release evidence.
+
+Do not regenerate accepted clips without a substantiated
+new defect.
+
+THAKURDA — SECOND PRIORITY
+
+Complete the currently executable creative corrections,
+particularly the held response, identity continuity,
+emotional transitions and native narration defects.
+
+Keep Section S isolated from unrelated repairs.
+
+Resolve its remaining safety-critical findings without
+unnecessary general engineering expansion.
+
+Preserve the one-run, two-candidate authorization and every
+existing dispatch safeguard.
+
+THE SELFISH GIANT — THIRD PRIORITY
+
+Perform targeted creative corrections only.
+
+Prioritize GP-01, GP-02, GP-03, GP-16 and GP-17.
+
+Correct the child's supported weight transfer, finger
+movement, head rotation, clothing, geometry and continuity.
+
+Coordinate recording and freezing of the independently
+qualified boy C2 reference.
+
+Prepare the next authorized lift proof for independent
+silent-viewing assessment.
+
+Avoid generic regeneration and repeated failed approaches.
+
+PREMIUM CAPACITY OPTIMIZATION
+
+- Delegate deterministic implementation to Codex.
+- Use existing scripts for rendering and validation.
+- Use premium reasoning for difficult creative decisions,
+  independent criticism and substantive corrections.
+- Reuse verified evidence.
+- Read only changed records during routine execution.
+- Avoid repeated large-context reconstruction.
+- Avoid duplicate or competing agents.
+- Avoid premium agents waiting on rendering processes.
+- Suspend new film concepts and unrelated architecture work.
+- Do not consume allowance simply because it is available.
+
+FV-1
+
+The external ChatGPT FV-1 automation has recorded repeated
+execution failures.
+
+Do not assume that an active schedule proves successful
+independent review.
+
+Where supported by the existing contract, coordinate
+independent reciprocal review with Codex while the external
+exchange is unavailable.
+
+Preserve all required external and human review gates.
+Do not grant yourself acceptance authority.
+
+DELIVERY
+
+At each meaningful milestone report only:
+
+Film | New playable output | Remaining P0 blockers |
+Independent verdict | Forecast | Next executable action.
+
+Continue unblocked work autonomously.
+
+Before any applicable allowance exhaustion, save a compact,
+hash-bound continuation checkpoint and deliver remaining
+execution instructions through the authorized handoff.
+
+No additional expenditure or publication.
+
+Start now.
+```
+
+Root's reading (not the owner's words), kept narrow.
+
+1. It sets priority, pace and how the principal's allowance is spent; it widens no authority. Every threshold, gate, cap, review and release rule stands. "No additional expenditure or publication." is read as section V was: no purchase and no new paid compute beyond what earlier sections already authorise and reserve in the one ledger; nothing new is started on a paid provider for this mandate without an existing authority that names it.
+2. Order: Earth, then Thakurda, then The Selfish Giant. Later-content preparation and architecture work that does not serve these three films are suspended.
+3. The allowance points are planning budgets. The session cannot read the owner's allowance figure, so none is written or estimated in repository files; where usage is observable it is reported in chat only.
+4. Reports at milestones use the owner's six columns. A forecast is given with its assumptions and is never a promise.
+5. FV-1: a schedule that exists is not a review that happened. While the outside exchange is failing, reviews are done reciprocally between the two agents where the contract allows it, each by the one who did not make the work, and every outside and human gate stays open until it is really met.
+6. Before the principal's allowance runs out, `docs/media-studio/CONTINUATION.md` is brought up to date with hashes and the remaining instructions are posted to the other workstream on the pull request.
