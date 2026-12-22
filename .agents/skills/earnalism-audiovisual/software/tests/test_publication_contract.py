@@ -2013,6 +2013,19 @@ class RC10ContractTests(unittest.TestCase):
         got = result(s)
         self.assertTrue(any("UK is not an assigned ISO 3166-1 alpha-2 code" in o for g in got["gates"].values() for o in g["open"]))
 
+    def test_rc12_06_a_territory_of_the_wrong_type_is_a_named_hold_not_a_caught_exception(self):
+        for bad in ([["IN"]], [{"a": 1}], ["IN", 7], "IN"):
+            with self.subTest(bad=bad):
+                s = build()
+                s["metadata"]["destinations"][0]["distribution"].update(scope="RESTRICTED", territories=bad)
+                got = result(s)
+                gate = got["gates"]["regions.eligibility"]
+                self.assertEqual(gate["status"], "HOLD")
+                self.assertTrue(any("destination territory" in o for o in gate["open"]), gate["open"])
+                text = json.dumps(got, default=str)
+                self.assertNotIn("TypeError", text)
+                self.assertNotIn("unhashable", text)
+
 
 def load_tests(loader, tests, pattern):
     """CR6ContractTests inherits the helpers of CR5EvidenceContentTests; only its own tests are added to the run."""

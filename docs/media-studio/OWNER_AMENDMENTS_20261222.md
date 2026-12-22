@@ -795,3 +795,14 @@ This supersedes section X's choice for 08:03 only; the 04:51 line of section X s
 factual verification of the added clause is recorded separately with first-hand source rows, the affected sentence
 alone is re-recorded with included plan credits and verified, and the script, timing, captions, shot 60 and the
 contract draft follow. No threshold, spending, rights or release authority changes.
+
+
+## Section AJ. Owner instruction, 22 December 2026 (freeing space on the owner's computer)
+
+Told that the disk of the owner's computer was nearly full, that root had stopped its delivery there and deleted nothing, and asked whether the owner could check or have Codex free space, the owner answered, word for word:
+
+> Free up the necessary space on your own without interrupting or removing other job's required files on the Mac and then continue efficiently.
+
+Root's reading, kept narrow. For this shortage root may itself remove disposable material on the owner's computer, which the earlier rule (root deletes nothing there) did not allow. The limits of owner section P stay: a recorded list before anything goes, the bytes reclaimed and the free space afterwards; nothing a running job needs; no user files, downloads, credentials, models, source media, accepted or frozen assets, manifests, logs, checkpoints or last recoverable copies; no broad recursive cleanup and nothing chosen by age or name alone. It is not a standing licence to manage that computer: Codex still owns its capacity, and root's ordinary rule returns once the shortage is over.
+
+What root found (read-only): the fall of about 2.5 GiB in half an hour matches one orphaned temporary pack file of about 2.8 GB left in Codex's repository clone by a git fetch that ended without finishing, with three smaller ones beside it (about 3.1 GB in all). No process had them open, no git process was running and no lock file was present. Root's attempt to remove those four files was refused by the session's own safety check, because they lie inside another worker's repository; root did not work around the refusal, removed nothing, and put the exact action back to the owner.

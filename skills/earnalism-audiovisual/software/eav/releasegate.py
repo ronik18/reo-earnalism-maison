@@ -30,7 +30,7 @@ CLEARANCE_SCHEMA = "eav.script-clearance/1"
 ASSETS_SCHEMA = "eav.asset-rights/1"
 DISCLOSURE_SCHEMA = "eav.disclosure/1"
 NARRATION_SCHEMA = "eav.narration-verification/1"
-RULES = 12                      # allowlist: every PASS needs a registered, hash-bound review record (rules 12: a quotation exempts only a ledger-bound capture, hedges read in camelCase and digit joins, no field name is exempt in a value, ISO territories); older decisions are stale
+RULES = 13                      # allowlist: every PASS needs a registered, hash-bound review record (rules 13: a hedge counts in any reading of the text; a quotation exempts only inside quotation marks); older decisions are stale
 POLICY = "contracts/publication-policy.json"
 REPO = "@repo/"
 GATES = ("prove.verdict", "script.facts", "script.originality", "script.ownership", "assets.rights", "voice.licence",
@@ -360,6 +360,10 @@ def _asset_problems(reader, row):
     for where, why in publication_contract.tripwire(_scan_view(row))[:6]:
         status, opens = "HOLD", opens + [f"{ident}: {where}: {why}, which cannot sit under a PASS"]
     ev = row.get("licence_evidence")
+    for field, value in (("licence_evidence.fetched_at", ev.get("fetched_at") if isinstance(ev, dict) else None),
+                         ("licence_read_at", row.get("licence_read_at"))):          # RC12-05: nothing was read tomorrow
+        if publication_contract.after_clock(value, reader.now):
+            status, opens = "HOLD", opens + [f"{ident}: {field} is later than the decision clock"]
     if not isinstance(ev, dict) or not _SHA.match(str(ev.get("sha256"))) or not reader.note(str(ev.get("path") or "")):
         status, opens = "HOLD", opens + [f"{ident}: the licence page as read is not on file with its hash"]
     elif reader.seen[ev["path"]] != ev["sha256"]:
@@ -1236,7 +1240,8 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
     reader.manifest_index = _manifest_index(root)
     # RC11-01: the captured sources a quotation may rest on come from the asset ledger, read before any review is judged
     _ledger, _why = reader.json("rights/assets.json", ASSETS_SCHEMA)
-    reader.captures = publication_contract.capture_bindings(_ledger.get("assets") if isinstance(_ledger, dict) else None)
+    reader.captures = publication_contract.capture_bindings(_ledger.get("assets") if isinstance(_ledger, dict) else None,
+                                                          reader.now)
     gates = [_prove_gate(reader, root, film_sha)]
 
     # the script: five separate decisions; the owner's approval of the wording is editorial_approval only
