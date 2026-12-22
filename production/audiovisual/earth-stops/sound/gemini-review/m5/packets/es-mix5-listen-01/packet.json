@@ -1,0 +1,67 @@
+{
+ "schema": "eav.gemini-review-packet/1",
+ "review_id": "es-mix5-listen-01",
+ "kind": "media",
+ "title": "The full soundtrack (narration, music and effects) of an English science documentary, with the text the narrator was given",
+ "candidate": {
+  "path": "take.mp3",
+  "sha256": "c45a37ac4e7cba7165a198bac2ebf5fc577c8f5dd3a00d3bb47587c793a6d347",
+  "role": "audio",
+  "mime_type": "audio/mpeg"
+ },
+ "sources": [
+  {
+   "id": "script",
+   "tier": "primary",
+   "path": "script.md",
+   "sha256": "69f5ad3dd22797f31a7d5d886be5cce7fa1046214bdd63d6244968676b2d2a62"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "m1",
+   "ask": "Compare the speech with the text in SOURCE id=script, word by word over the whole recording (headings and the file's introductory paragraph are not spoken; numerals may be read as words). Does the narrator say exactly those words in that order, with no word added, left out, repeated or replaced? Answer no if even one word differs, and give a finding for each difference with the words heard against the words of the text. Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "n1",
+   "ask": "Is every number, unit and name spoken exactly as the text has it? Listen to each one. Answer no if any differs, with a finding for each. Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "n2",
+   "ask": "Near 291 s: in the note write word for word what the narrator says from 286 s to 300 s as you hear it, without completing from the text. Answer yes if it matches the text, no if not."
+  },
+  {
+   "id": "n3",
+   "ask": "Near 486 s: in the note write word for word what the narrator says from 483 s to 501 s as you hear it, without completing from the text. Answer yes if it matches the text, no if not."
+  },
+  {
+   "id": "m2",
+   "ask": "Is every spoken word easily intelligible over the music and sound effects? Answer no if at any moment the music or an effect masks a word, with a finding for each. Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "m3",
+   "ask": "Is the recording free of audible defects: a click or pop, a dropout, clipping or distortion, pumping, an abrupt start or end of a musical or sound element, hum or rumble? Give a finding for each fault. Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "j1",
+   "ask": "Are the joins clean: no audible change of voice, tone, level or room sound between one stretch of narration and the next, and no audible splice, including around 291 s and 486 s to 500 s? Give a finding for each audible join. Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "m4",
+   "ask": "Does the music rise and fall naturally at each pause in the speech, with no sudden jump, dip, cut or surge, and is the balance of music to narration comfortable throughout? Give a finding for each fault. Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "t1",
+   "ask": "At about 488.7 s a short tick sound effect may be placed under the narration. Listen from 486 s to 491 s. Answer yes if any tick there is unobtrusive and covers no word, no if it masks a word or sounds like a fault, unclear if you hear no tick. In the note say what you hear and at what time."
+  },
+  {
+   "id": "d1",
+   "ask": "Is the pace comfortable for a general listener of a documentary, neither rushed nor dragging, with natural pauses, over the whole film? Give a finding for each stretch that is not. Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "d2",
+   "ask": "Is the delivery engaged and fitted to the meaning (emphasis, questions sounding like questions, weight at the turning points and the ending), neither flat nor overacted? Give a finding for each weak stretch. Give times in seconds from the start of this recording."
+  }
+ ],
+ "economy_allowed": false
+}

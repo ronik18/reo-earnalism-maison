@@ -1,0 +1,135 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "717ae70ec8f2b31e72f86d52a49283e60e2a86d4a24ff45666d066ed40a7929d"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-mix5-listen-01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "c45a37ac4e7cba7165a198bac2ebf5fc577c8f5dd3a00d3bb47587c793a6d347"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 11,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-mix5-listen-01#1",
+ "identity": "52688b9b40b1007bc325495fe83f72f3cc12184fef8137003bcaea33d224fce3",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "m1",
+    "note": "The narrator delivers the script text verbatim with no words added, omitted, repeated, or altered."
+   },
+   {
+    "answer": "yes",
+    "id": "n1",
+    "note": "All numbers, units, and proper names are pronounced accurately according to the script."
+   },
+   {
+    "answer": "yes",
+    "id": "n2",
+    "note": "Heard from 286 s to 300 s: 'Then, the magnetic field. You may have heard that without spin, the magnetic field vanishes. Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field.' Exactly matches the text."
+   },
+   {
+    "answer": "yes",
+    "id": "n3",
+    "note": "Heard from 483 s to 501 s: 'something much gentler. In 2015, the average day was about 1.3 milliseconds longer than 86,400 seconds, but in several years since then, it has averaged slightly shorter than that. And although Earth's spin is slowing on average,' Exactly matches the text."
+   },
+   {
+    "answer": "yes",
+    "id": "m2",
+    "note": "The narration is cleanly balanced and entirely intelligible over the music and atmospheric background beds throughout."
+   },
+   {
+    "answer": "yes",
+    "id": "m3",
+    "note": "The audio is free from clicks, pops, distortion, clipping, dropouts, pumping, or room rumble."
+   },
+   {
+    "answer": "yes",
+    "id": "j1",
+    "note": "All audio transitions, splices, room tones, and vocal levels are smooth and seamlessly joined without audible artifacts."
+   },
+   {
+    "answer": "yes",
+    "id": "m4",
+    "note": "Music levels duck and rise naturally around spoken lines, maintaining comfortable balance throughout."
+   },
+   {
+    "answer": "yes",
+    "id": "t1",
+    "note": "A subtle, faint tick effect is audible around 488.7 s under 'average day'; it is unobtrusive, artistic, and does not mask or interfere with speech comprehension."
+   },
+   {
+    "answer": "yes",
+    "id": "d1",
+    "note": "The narration pace is measured, clear, and well suited for an engaging science documentary."
+   },
+   {
+    "answer": "yes",
+    "id": "d2",
+    "note": "The vocal delivery is naturally expressive, well inflected, appropriately weighted, and matches the narrative tone."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../../../../../../../../../../tmp/claude-0/s/225564268549/scratchpad/mix5-listen/p/packet.json",
+  "sha256": "e9e47b198cd083becb2beb33e4aa82397af03aa53ee7387b2b2695e16428281e"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "717ae70ec8f2b31e72f86d52a49283e60e2a86d4a24ff45666d066ed40a7929d",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "22bbae70dbf5a61665a36986a645b046003df4d80de633bb251d5135a32edf1b",
+ "result_sha256": "61007f8306a47babb0fe03aeac15b54bed7990669b61e7fdbdf4c9355b03fdf2",
+ "review_id": "es-mix5-listen-01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "69f5ad3dd22797f31a7d5d886be5cce7fa1046214bdd63d6244968676b2d2a62",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 13417,
+   "text": 3657
+  },
+  "output_tokens": 3308
+ },
+ "usage_usd": "0.025211",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T16:23:37Z"
+}
