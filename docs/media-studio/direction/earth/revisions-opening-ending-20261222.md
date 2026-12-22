@@ -7,6 +7,10 @@ changed. Durations are timing v5's: no frame count changed.
 Answers the first-viewer review `first-viewer-review-20261222.md`: E4 (shots 03 and 04), E12 (shots 01 and 02), E16 (shots 64 and
 65), and the dwell notes for shots 03 and 04. E23 (shot 64) was not attempted (section 7).
 
+**Second pass (oe2), same day: sections 11 to 14.** After the independent review of these builds
+(`revisions-independent-review-20261222.md`) shots 02 and 04 were rebuilt in the review's tag variant; shots 01, 03 and 65 were
+not touched. Sections 1 to 10 are the first pass as handed over and are left as written.
+
 ## 1. The builds
 
 All under `production/audiovisual/earth-stops/media/`. Each clip has `shot-NN.manifest.json` and `shot-NN.frame-records.json`
@@ -260,3 +264,173 @@ into 65), once without sound, at full size and at phone size, and class each fin
    unchanged.
 8. **For the contract's owner, not the reviewer**: the tag variant (section 2), the bar leaving at the stop (es01), the caption
    and held globe of es02 and plan row 04, rule R5 in shot 01, the plate-seconds count (R-D4) without shot 04.
+
+## 11. Second pass (oe2): shots 02 and 04
+
+Maker's hand-over of the corrections. **Nothing here is accepted either**: the oe2 clips have been seen by their maker only, in
+stills and by measurement, not in motion.
+
+**The director's ruling after the review.** The review's tag variant (section 2's first folder, "variant A") is the one for the
+cut. The contract-tag variant ("B") is kept only as the contract-literal comparison and gets no further work: the reviewer found
+that B, by following the frozen wording, names in its tag a case the picture does not show. A's departures from contract v4 go to
+the contract's owner as one item at the v5 freeze (section 13). Until then every A clip is **accepted as a clip pending a
+contract decision**, nothing more. Review verdicts: 01, 03, 04 and 65 (A) accept as a clip; 02 (A) fix first.
+
+| Shot | Frames | `composite-openend-r2/` sha256 | Revises |
+|---|---|---|---|
+| 02 | 107 | `shot-02.mov` c01c4799347fc091102e8702e352b80bcd80640451d999959fc4ff66950c2442 | oe1 76c28ef3… (`composite-openend-r1`) |
+| 04 | 218 | `shot-04.mov` e2288605ce672b2baaac9e709dfe76c363330105dc0cce6a9fdfced55f07f455 | oe1 f65e11f2… (`composite-openend-r1`) |
+
+Unchanged and checked byte for byte after this pass: shot 01 (65a0a7a3…), shot 03 A (4ec416dd…), shot 65 A (dd8477ee…), and the
+two oe1 clips that oe2 revises (kept, not overwritten). `openend.py` is unchanged (its hash is the one in the oe1 manifests), so
+those manifests still describe the code that made them.
+
+Checked after the render: each file's sha256 equals its manifest's; 107 and 218 frames decoded, one frame record a frame; ProRes
+422 HQ, yuv422p10le, BT.709, limited range, 24 fps, 1920x1080, as before; every pixel away from the overlays equals the picture
+under them before encoding. Stored privately with `media-push` (8 files) and confirmed with `media-check --sha` ("8 manifest
+entr(ies) present in R2", "ok"). Frame counts are timing v5's.
+
+### Shot 02 (RV-13 medium, RV-16 low)
+
+RV-13: "(arrows: schematic)" stood 16 frames. It now belongs to the block above it and arrives with it: the block
+"air and sea: / still moving east / (arrows: schematic)" is cued on the spoken "and" of "and the air" (frame 58).
+
+| | oe1 | oe2 |
+|---|---|---|
+| "air and sea: still moving east" (6 words) at full strength | 37 frames (1.54 s) | 44 frames (1.83 s), frames 63 to 106 |
+| "(arrows: schematic)" (2 words) at full strength | 16 frames (0.67 s) | 44 frames (1.83 s), the same frames |
+| the block's 8 words | never whole together for more than 16 frames | 44 frames: 4.4 words a second |
+| "ground: stopped" at full strength | 71 frames | 71 frames |
+| text blocks at once (the lane's count) | 3 at most | 3 at most |
+
+- **A departure from the instruction, stated.** The instruction was to bring the line in with line 2 at frame 70. At frame 70 the
+  eight words would have had 37 frames (5.2 words a second). The review's own RV-16 asks for the cue on "and the air", about
+  frame 58, so both findings are met by the one earlier cue. The cue is a spoken word of the shot ("and", 2.42 s); nothing was
+  moved by hand, and the retiming log is empty.
+- **Found in this pass's proof stills, and fixed.** With the line at the size of the lines above it, the cloud leader ran through
+  its right end (by the same geometry it did so in oe1 too, while the line showed). The line is now set at the disclosure size (the size of the two
+  disclosure units on the right, 32 against 35) and 2 px higher; over the 51 frames on which both show, the leader comes no
+  nearer than 13.9 px. The spec carries this as a rule (10 px or more) and the check fails below it.
+- **At 480 wide** (the maker's own look at a reduction of frame 80): the left column is three lines of status, the disclosure
+  line and the panel; the disclosure reads at the size of the right-hand units. It is one line more than oe1 showed for most of
+  the shot, and the same picture oe1 showed on frames 91 to 106. The maker does not find it too crowded; that is the reviewer's
+  to say. **If it is, the alternative is the review's own second option: drop the line**, because the panel's "schematic" label
+  and shot 01's carried disclosure stay on screen. That is a disclosure decision and is not taken here.
+- **Declared: the line names arrows that are not there yet.** The three arrows arrive on "sea" (frame 79), so the line is whole
+  about 14 frames before the first arrow starts to draw (frame 78) and 22 before the arrows are whole. If that reads oddly the other alternative is to bring the arrows in on the same
+  word; the arrows were left on "sea" because the narration names the sea there.
+- **Declared: RV-12 is not better.** By a viewer's count the left column's texts now stand together from frame 58 instead of 70.
+- Cuts: frame 0 is identical to oe1's (mean difference 0.0), so the 01 to 02 cut is as reviewed. The last frame differs from
+  oe1's only in the disclosure line; the luma step into shot 03 is -5.8 (was -5.8).
+
+Judged by the maker on: frames 60, 66, 80, 100 and 106 at full size, and frame 80 reduced to 480 wide.
+
+### Shot 04 (RV-20 low, RV-21 low)
+
+**RV-20.** In oe1 the two moving Earths were slowed by mixing two rendered frames at whatever phase the rate gave, so a pure
+frame (sharp) stood beside a half mix (soft). Each Earth is now sampled in time the same way on every frame:
+
+- Case 1 (the ground stops): a pair of neighbouring frames at a fixed quarter-frame phase, the reviewer's proposal. Every frame
+  is the same 75/25 mix; no frame is pure and none is a half mix.
+- Case 2 (a slow fade): the rate changes on every frame, so no fixed phase exists. Three neighbouring frames are mixed with
+  quadratic B-spline weights, whose spread in time is the same at every phase (and whose weights are never negative).
+- Case 3 (no spin left): one rendered frame, as before.
+
+The edge measure (mean absolute difference of neighbouring luma values in a 500 px box on each Earth, on the **encoded** clips;
+the scale differs from the reviewer's, the alternation is the same one):
+
+| | oe1 | oe2 |
+|---|---|---|
+| Case 1, frames 150 to 153 | 11.49, 10.40, 11.42, 10.40 | 10.71, 10.71, 10.71, 10.70 |
+| Case 1, mean and largest frame-to-frame step, frames 80 to 217 | 0.602, 1.197 | 0.006, 0.068 |
+| Case 2, frames 150 to 153 | 10.68, 11.24, 10.48, 11.84 | 10.55, 10.64, 10.47, 10.65 |
+| Case 2, mean and largest frame-to-frame step, frames 115 to 217 | 0.537, 1.353 | 0.091, 0.191 |
+| Case 3, frames 180 to 217 | 11.64 on every frame | 11.64 on every frame |
+
+What this cost, declared:
+
+- Every frame of Cases 1 and 2 is now a mix, so both are evenly a little softer than Case 3 (10.7 and 10.5 against 11.6 on this
+  measure). It is a standing difference between a still Earth and two moving ones, not a pulse. In oe1 every second frame was
+  this soft.
+- Case 2 keeps a small residue (a mean step of 0.9 per cent of the measure from frame to frame, against 4.9 before): the
+  three-frame mix is equal in spread, not identical in content.
+- Case 1's ground comes to rest on frame 78 (oe1: 75). The quarter phase needs the clouds to drift exactly half a rendered frame
+  a film frame, and that fits MV-1's last frame only from frame 78. The brake still falls inside the spoken "dead" (frames 73.6
+  to 92.8). The cloud drift after the stop is 0.50 rendered frame a film frame (oe1: 0.49).
+- Case 2 ends its fade a quarter of a degree short of Case 3's pose (rendered frame 282, not 283), because a three-frame mix
+  centred on 283 would draw in the first braking frame.
+- Mixed frames can double fine detail. Neighbouring rendered frames differ by 0.25 degree (about 1.2 px at the disc's centre at
+  this size; the outer two of Case 2's three by twice that, at small weights); the maker saw no doubling in 2x crops of frames
+  150 to 153. **Not watched in motion**: whether any pulse or doubling is
+  seen at speed is the reviewer's.
+
+**RV-21.** The near-black opening was a fault, not an intended dip: the rings and the heading were cued on the spoken "Three"
+(frame 4) with the lane's fade, so the cut landed on the tag alone. Both are now whole on frame 0.
+
+| | oe1 | oe2 |
+|---|---|---|
+| mean luma, frames 0 to 8 | 1.0 rising to 2.2 | 2.4 on every frame |
+| luma step at the 03 to 04 cut | -27.0 | -25.6 |
+| "Three cases" at full strength | 51 frames | 60 frames (it leaves where it left) |
+
+The step down at the cut stays, in kind: the shot opens on a dark slate of three empty rings by design, and each Earth arrives
+on its spoken word. Only the ramp after the cut is gone.
+
+**The 04 to 05 cut.** The last frame's mean luma is 25.1 in both builds; the step into shot 05's first frame is +37.9 in both,
+by the maker's measure on the encoded clips (the reviewer measured +38.5 on oe1). Unchanged in kind.
+
+Nothing else moved: the tag, the three case tiles and their frames (all three together for the same hold as oe1), the arrows,
+the credit unit and every string are oe1's, and a test pins it.
+
+Judged by the maker on: frames 0, 60, 79 and 217 at half size, and 2x crops of frames 150 to 153 of both encodes.
+
+## 12. Each remaining low finding of the review on these five shots
+
+| Finding | Where | Disposition |
+|---|---|---|
+| RV-10 | 01, title fold | **Needs a person's viewing** at speed. Left: shot 01 stays byte for byte this round. If it pops, the fold is lengthened by 6 frames. |
+| RV-11 | 01, no disclosure in the first 3 s; no time-lapse label in the first 3.4 s and the last 2.2 s | **Needs a contract decision** (lane rule R5; section 13). Left: shot 01 stays byte for byte. Holding the time-lapse label to frame 250 is a small change once decided. |
+| RV-12 | 01 and 02, texts by a viewer's count | **Left, with the reason**: the two disclosure units are carried from shot 01 into 02 and must match at the cut, so merging them is one change to both shots and waits on RV-11's decision about the same units. In 02 the count is no lower in oe2 (section 11). |
+| RV-13 | 02 (medium) | **Fixed now** (section 11). |
+| RV-15 | 02, no tag after the stop | **Needs a contract decision** (es01; section 13). |
+| RV-16 | 02, six words in 1.54 s | **Fixed now**: cued on "and the air"; 44 frames. |
+| RV-18 | 03, the sky's turn | **Needs a person's viewing**: "against the stars" or the Earth drifting. Left. |
+| RV-19 | 02 to 03, clouds freeze on the cut | **Left, with the reason**: none needed with the review's tag, which is the one for the cut; 'The question' is whole by frame 6. |
+| RV-20 | 04, sharp and soft frames | **Fixed now** by measurement; in motion it **needs a person's viewing**. |
+| RV-21 | 04, near-black opening | **Fixed now**: a fault, not a dip. |
+| RV-22 | 04, credit lines 3 px apart; Cases 1 and 3 alike in a still | **Left, with the reason**: the credit unit ends at the title-safe floor with the caption zone under it and the case tiles above it, so more leading means moving the Earth row, which this round was told not to disturb. Cases 1 and 3 differ by motion by design: **a person's viewing**. |
+| RV-25 | 65, 49 words in 7.1 s | **Needs a person**: the rights owner's decision whether a card readable on pause is enough. |
+| RV-26 | 65, text over shot 64's labels for 11 frames | **Needs a person's viewing** at speed; a dip through black is the alternative. |
+| RV-14, RV-17, RV-23, RV-24 | contract-tag variant only | No work: that variant is kept as the comparison only. |
+
+## 13. What the owner is asked at the v5 freeze
+
+One item, for the contract's owner. The maker and the reviewer do not decide any of it.
+
+| Row | Contract v4 says | The clips for the cut show | Asked |
+|---|---|---|---|
+| es01 (shot 02) | the case tag reads 'Case 1: the ground stops'; the question bar stays until the stop | 'Today' carried from shot 01 and leaving as the ground stops; no tag after it (RV-15); the bar fades as the ground brakes | Accept the review's tags and the bar's exit for shot 02? |
+| es02 (shots 03, 04) | the case tag on both shots reads 'Today' | 'The question' on both | Accept 'The question'? |
+| es15 (shot 65) | the corner tag 'Today' on shots 64 and 65; no shot without a corner tag | no tag on the credits card | Accept the card without a tag? |
+| es02 and plan row 04 | the caption 'Earth held still for the question' with the held globe on both shots | the caption arrives late in shot 03 and is absent from shot 04, where it would be false beside two Earths that turn | Accept the caption moved in 03 and dropped from 04? |
+| R-D4 (plate-seconds count) | a plate shot counts when the rendered planet fills a third of the frame | shot 04's three small Earths reach a third only once all three are on screen | May shot 04 leave the plate count, or count from that frame? |
+| lane rule R5 (RV-11) | a rendered Earth carries its disclosure while it is on screen | shot 01 has no disclosure for its first 3 s, and no time-lapse label for its first 3.4 s and last 2.2 s | Accept the clean opening, or hold the labels longer? |
+
+## 14. Second pass: generator, tests, review request
+
+- `docs/media-studio/render/composite/openend2.py` is new and holds everything of this pass; it patches the first pass inside a
+  context and puts it back, so `openend.py` is byte for byte the file the standing builds name. Specs:
+  `shots/shot-02-oe2.json`, `shots/shot-04-oe2.json`. The checks it adds fail a build when: a moving Earth's mix differs from
+  frame to frame, a mixed frame reaches past the plate's frames or into the wrong part of the brake, two consecutive frames are
+  the same, the rings or the heading are not whole on frame 0, the disclosure or the line above it stands under 40 frames, or
+  the cloud leader comes within 10 px of the disclosure.
+- Tests: `tests/test_openend2.py`, 24 passed. The whole lane suite after this pass: 25 failed, 620 passed, 4 skipped; the 25
+  failures are, name for name, the ones the suite had before the first pass (none is in these files), and the passes rose by this
+  pass's 24 and by other work in the lane.
+- No paid call, no GPU job, no generator model.
+
+For the independent retest (a reviewer who did not make these): class RV-13, RV-16, RV-20 and RV-21 as FIXED, OPEN or REGRESSED
+on the two oe2 clips, watched in motion at full size and at phone size, in sequence with their neighbours (01, **02**, 03,
+**04**, then the accepted 05). To look for: the disclosure line read in time, and whether it reads oddly ahead of its arrows;
+the left column's crowding at 480 wide; any pulse or doubling in Cases 1 and 2; Case 3 looking crisper than the other two; the
+ground's stop in Case 1 three frames later than before; the cut from shot 03 onto the slate.

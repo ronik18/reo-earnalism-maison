@@ -1,0 +1,318 @@
+{
+ "shot": 2,
+ "kind": "pkgd-moving",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 1: the ground stops",
+ "plan_row": "02: same render continues, the ground brakes and stops dead at 'stops'; the cloud layer keeps moving east over the stopped ground (air) and the schematic ocean arrows keep pointing east (sea); labels 'ground: stopped' [stops] and 'air and sea: still moving east' [air]; a human-scale schematic inset in the lower-left corner labelled 'schematic' [ground]: a figure on a ground bar at the equator, the bar stops dead [stops] and the figure keeps moving east over it; schematic ocean arrows carry on east [sea]; an arrow from the label to the moving cloud layer [not]; the question bar stays; no label points at a glint (direction-manifest-v4.md row 02, amendment 1 item 2-03, contract v4 es01). MV-1 file numbers 252-358 (timing v5: 107 frames), the render used 1:1; the stop is in the render itself (spin 6 deg/s to 11.76 s, linear to rest at 11.96 s, the cloud shell keeps 6 deg/s).",
+ "cues": [
+  {
+   "t": 0.6,
+   "anchor": "t",
+   "action": "inset"
+  },
+  {
+   "t": 1.302,
+   "anchor": "stops",
+   "action": "stops"
+  },
+  {
+   "t": 2.4,
+   "anchor": "and",
+   "action": "air"
+  },
+  {
+   "t": 3.302,
+   "anchor": "sea",
+   "action": "sea"
+  },
+  {
+   "t": 3.942,
+   "anchor": "not",
+   "action": "not"
+  }
+ ],
+ "duration": 4.4583,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "source": {
+  "clip": "MV-1",
+  "file_first": 252,
+  "size": [
+   1920,
+   1080
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-1.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ]
+  },
+  "admission": "MV-1 frames as rendered (no batch manifest for this range; sha256 computed)"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph",
+  "cloud drift: time-lapse illustration, not a model"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1808,
+   224
+  ],
+  "align": "right",
+  "lead_k": 1.12,
+  "gap_after": [
+   3
+  ],
+  "gap_px": 22,
+  "lines": [
+   "rendered from",
+   "satellite data,",
+   "not a live view",
+   "or a photograph",
+   "cloud drift:",
+   "time-lapse",
+   "illustration,",
+   "not a model"
+  ]
+ },
+ "cloud_rate_deg_per_s": 6.0,
+ "elements": [
+  {
+   "id": "bar",
+   "type": "text",
+   "text_cue": false,
+   "role": "credit",
+   "lines": [
+    "What Would Happen If",
+    "Earth Stopped Rotating?"
+   ],
+   "xy": [
+    112,
+    212
+   ],
+   "colour": "#F3EFE6",
+   "attached": "panel",
+   "panel": true,
+   "pad": 15,
+   "lead_k": 1.2,
+   "out": "@stops+0.0:0.3"
+  },
+  {
+   "id": "ground",
+   "type": "text",
+   "cue": "stops",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "ground: stopped"
+   ],
+   "xy": [
+    110,
+    330
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "groundleader",
+   "type": "leader",
+   "cue": "stops",
+   "from": [
+    496,
+    320
+   ],
+   "to_geo": {
+    "lon": -45.77,
+    "lat": -12.22
+   }
+  },
+  {
+   "id": "air",
+   "type": "text",
+   "cue": "air",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "air and sea:",
+    "still moving east"
+   ],
+   "xy": [
+    110,
+    400
+   ],
+   "colour": "#F3EFE6",
+   "attached": "leader",
+   "lead_k": 1.2
+  },
+  {
+   "id": "airleader",
+   "type": "cloudleader",
+   "cue": "air",
+   "from": [
+    486,
+    430
+   ],
+   "cloud": {
+    "file": 350,
+    "px": [
+     770,
+     640
+    ]
+   }
+  },
+  {
+   "id": "seaschem",
+   "type": "text",
+   "text_cue": false,
+   "role": "credit",
+   "lines": [
+    "(arrows: schematic)"
+   ],
+   "xy": [
+    110,
+    514
+   ],
+   "colour": "#AEB8C6",
+   "tag_label": true,
+   "cue": "air"
+  },
+  {
+   "id": "sea1",
+   "type": "geoarrow",
+   "cue": "sea",
+   "done": "w:not",
+   "lat": -12.0,
+   "lon0": -30.0,
+   "lon1": -8.0,
+   "colour": "#5BB8F0",
+   "width": 7,
+   "head": 28
+  },
+  {
+   "id": "sea2",
+   "type": "geoarrow",
+   "cue": "sea",
+   "done": "w:not",
+   "lat": -19.0,
+   "lon0": -30.0,
+   "lon1": -8.0,
+   "colour": "#5BB8F0",
+   "width": 7,
+   "head": 28
+  },
+  {
+   "id": "sea3",
+   "type": "geoarrow",
+   "cue": "sea",
+   "done": "w:not",
+   "lat": -26.0,
+   "lon0": -26.0,
+   "lon1": -6.0,
+   "colour": "#5BB8F0",
+   "width": 7,
+   "head": 28
+  },
+  {
+   "id": "stake",
+   "type": "stake",
+   "cue": "inset",
+   "stop": "stops",
+   "scale": 2.8,
+   "box": [
+    98,
+    560,
+    562,
+    905
+   ],
+   "bar": [
+    114,
+    842,
+    546,
+    874
+   ],
+   "figure": {
+    "x0": 166,
+    "speed_px_s": 56,
+    "feet_y": 842,
+    "height": 168
+   },
+   "tick_px": 46,
+   "brake_s": 0.2,
+   "colour_bar": "#6F7B8D",
+   "colour_tick": "#AEB8C6",
+   "arrow_px": 60
+  },
+  {
+   "id": "schem",
+   "type": "text",
+   "cue": "inset",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "schematic"
+   ],
+   "xy": [
+    120,
+    612
+   ],
+   "colour": "#AEB8C6",
+   "tag_label": true
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted. Revision oe1 of shot 02 for review docs/media-studio/direction/earth/first-viewer-review-20261222.md finding E12.",
+  "The carried overlays of shot 01 (revision oe1) fade over the first ten frames; the inset arrives after them, at 0.6 s, so the figure is seen moving with the ground before the ground stops.",
+  "'ground: stopped', 'air and sea: still moving east' and '(arrows: schematic)' are one block; the schematic marking of the new ocean arrows is kept there (earlier finding R02-03) without its own leader.",
+  "The figure inset is drawn by openend.draw_stake_scaled (pkgd.draw_stake with the figure scaled 2.8 times).",
+  "oe2: the status block's second and third lines arrive together on the spoken 'and' of 'and the air'; the disclosure '(arrows: schematic)' is therefore on screen before the arrows it names, which arrive on 'sea'."
+ ],
+ "plain_hyphen": true,
+ "revision": "oe2",
+ "revises": "shots/shot-02-oe1.json (build 76c28ef3d80e4abee2cd0b4a704744bdd13cd532c2e18eba3e85ed93f2df0176, review variant); the accepted build stays shots/shot-02.json",
+ "findings": [
+  "E12 (shot 02 part): no 'Case 1' tag, no title chip at the stop, no 'arrows: schematic' leader, a larger figure inset on screen before the stop, three text blocks at most",
+  "RV-13 (independent review of oe1): '(arrows: schematic)' stood 16 frames; it now arrives with 'air and sea: still moving east' as the third line of one block",
+  "RV-16 (same review): that block is cued on the spoken 'and' of 'and the air' (0.29 s earlier than before), so its eight words stand longer",
+  "seen in the proof stills of this pass: the cloud leader ran through the right end of '(arrows: schematic)'; the line is set at the disclosure size (credit role) and now stands clear of it"
+ ],
+ "tags": {
+  "review": [
+   {
+    "text": "Today",
+    "out": "cue:stops",
+    "fade_s": 0.3
+   }
+  ],
+  "contract": [
+   {
+    "text": "Case 1: the ground stops"
+   }
+  ]
+ },
+ "contract_departures": [
+  {
+   "variant": "review",
+   "contract": "contract-v4.json es01 must_show: \"The case tag for shot 02 reads 'Case 1: the ground stops'\"",
+   "build": "the tag 'Today' carries over from shot 01 and leaves as the ground stops; no 'Case 1' tag (review E12)"
+  },
+  {
+   "variant": "both",
+   "contract": "contract-v4.json es01 must_show: the question bar 'that stays until the stop'",
+   "build": "the bar stands until the stop word and fades over the 0.3 s in which the ground brakes (review E12: remove the title chip)"
+  },
+  {
+   "variant": "both",
+   "contract": "review E12 asks for the inset at about a third of the frame width",
+   "build": "the inset is 464 px wide (24.2 per cent), from the title-safe edge to 24 px short of the planet: MV-1 is used 1:1 and the planet's visible edge comes to x 587 beside it, so a wider panel would cover the planet or break the 24 px clearance"
+  }
+ ],
+ "declared_rule_departures": [],
+ "min_full_frames": {
+  "seaschem": 40,
+  "air": 40
+ },
+ "leader_clear_px": 10
+}
