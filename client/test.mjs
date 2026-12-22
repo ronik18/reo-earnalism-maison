@@ -27,6 +27,7 @@ const result = spawnSync(
     ...Object.values(bundles),
     "client/contracts.test.mjs",
     "client/worker.test.mjs",
+    "client/tt.test.mjs",
   ],
   { stdio: "inherit" },
 );

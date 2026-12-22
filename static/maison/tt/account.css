@@ -126,12 +126,14 @@ body.tt .tt-ac .unit-list>li>.actions+.fine{margin-top:8px}
 .tt-ac-settings .notice>button{margin-right:12px}
 .tt-ac-settings .notice .actions>*{margin-top:0}
 .tt-ac-settings code{font-size:16px;overflow-wrap:anywhere}
-/* The support card has no h2: its summary is the heading, in the heading column. */
-.tt-ac-settings summary{float:left;display:flex;align-items:flex-start;width:234px;min-height:44px;margin-left:-266px;padding:0;color:var(--tt-ink);font:600 28px/1.15 var(--tt-f-display);cursor:pointer}
-.tt-ac-settings summary:lang(bn){font-size:25px;line-height:1.3}
-.tt-ac-settings summary:hover{color:var(--tt-accent);text-decoration:underline;text-underline-offset:4px}
-.tt-ac-settings summary::before{content:"+";flex:none;width:24px;color:var(--tt-accent)}
+.tt-ac-settings summary{display:flex;align-items:center;min-height:44px;padding:0;color:var(--tt-accent);font-weight:600;cursor:pointer}
+.tt-ac-settings summary::before{content:"+";flex:none;width:24px;font-size:22px}
 .tt-ac-settings details[open]>summary::before{content:"\2212"}
+/* The support card has no h2: its summary, and no other, is the card's heading, in the heading column. */
+.tt-ac .support-form>summary{float:left;align-items:flex-start;width:234px;margin-left:-266px;color:var(--tt-ink);font:600 28px/1.15 var(--tt-f-display)}
+.tt-ac .support-form>summary:lang(bn){font-size:25px;line-height:1.3}
+.tt-ac .support-form>summary:hover{color:var(--tt-accent);text-decoration:underline;text-underline-offset:4px}
+.tt-ac .support-form>summary::before{color:var(--tt-accent);font-size:inherit}
 /* The links to the notices sit under the last card, in the same column (the shell writes them). */
 .tt-ac .account-legal-links{display:flex;flex-wrap:wrap;gap:0 24px;max-width:1240px;margin:24px auto 0;padding:0 32px;border:0}
 .tt-ac .account-legal-links>a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;font-weight:600;text-underline-offset:4px}
@@ -147,6 +149,6 @@ body.tt .tt-ac #vault-items>article{gap:16px;padding:16px}
 .tt-ac #create-list-form>*{flex:1 1 100%}
 .tt-ac #account-island>section,.tt-ac #account-settings-form,body.tt .tt-ac-settings>:is(section,form),body.tt .tt-ac .support-form{padding:24px 20px}
 body.tt .tt-ac-settings :is(#account-island>section,section)>h2{float:none;width:auto;margin:0 0 12px}
-.tt-ac-settings summary{float:none;align-items:center;width:auto;margin:0;font-size:24px}
+.tt-ac .support-form>summary{float:none;align-items:center;width:auto;margin:0;font-size:24px}
 .tt-ac .account-legal-links{padding:0 20px}
 }

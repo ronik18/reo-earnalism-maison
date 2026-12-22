@@ -180,6 +180,21 @@ class AccountStyleTests(SimpleTestCase):
             for selector in re.split(r",(?![^(]*\))", prelude):
                 self.assertRegex(selector.strip(), r"^(\.tt-|body\.tt(?![-\w]))")
 
+    def test_only_the_support_cards_summary_is_set_as_a_heading(self):
+        # client/account.tsx draws another summary, for the recovery code, inside the authenticator card.
+        heading = {"float", "width", "margin", "margin-left", "font", "font-size", "line-height", "text-decoration"}
+        support, others = {}, {}
+        for prelude, body in re.findall(r"([^{}]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", self.css, flags=re.S)):
+            for selector in map(str.strip, prelude.split(",")):
+                if re.search(r"summary(:[-\w]+(\(\w+\))?)?$", selector) and "::" not in selector:
+                    found = support if selector.startswith(".tt-ac .support-form>summary") else others
+                    found.setdefault(selector, {}).update(line.split(":", 1) for line in body.split(";") if line)
+        self.assertEqual(set(support), {".tt-ac .support-form>summary" + end for end in ("", ":lang(bn)", ":hover")})
+        self.assertLessEqual({"float", "width", "font"}, set(support[".tt-ac .support-form>summary"]))
+        self.assertEqual(set(others), {".tt-ac-settings summary"})
+        self.assertEqual(heading & set(others[".tt-ac-settings summary"]), set())
+        self.assertEqual(others[".tt-ac-settings summary"]["color"], "var(--tt-accent)")
+
     def test_nothing_sticks_where_the_follow_strip_would_cover_it(self):
         self.assertNotRegex(self.css, r"position:\s*(sticky|fixed)")
 
