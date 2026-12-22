@@ -1,0 +1,80 @@
+{
+ "schema": "earth-stops.timing-record.rd1-shot60/1",
+ "number": 1,
+ "written_at": "2026-12-22T15:55:48Z",
+ "finding": "case (a): the timing report row reads the plan cue list of direction-manifest-v4 row 60, not the revised clip; the revised clip meets the 6.0 s limit. Limit unchanged; timing-v7.json and timing-v7-report.md not edited.",
+ "rule_measures": "planned cue spacing per non-MOVING shot, from the shot start through non-highlight cues placed on word starts to the shot end; not the picture",
+ "inputs": {
+  "production/audiovisual/earth-stops/timing/timing-v7.json": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207",
+  "production/audiovisual/earth-stops/timing/timing-v7-report.md": "d5ae8d566b1b2846adcb2efc32114deebe233ca66c38305377b1a196c4fcf793",
+  "production/audiovisual/earth-stops/media/diagram-v7-shot60-r1/shot-60-finished.mp4": "d8f00e483b738e5dc0a6a9799aa67ca97c7a36b8ac3eae7ee8492dd3223734a7",
+  "production/audiovisual/earth-stops/media/diagram-v7-shot60-r1/shot-60.manifest.json": "725a5a9be8c3a7e931a51334df9e9ef66ec99d0edb17fdddb7a18d48156780de"
+ },
+ "old_reading": {
+  "worst_s": 7.01,
+  "shot": 60,
+  "from": "last placed cue (\"86,400\", 491.28 s) to the shot end 498.29 s; cues \"estimate\" and \"1820\" are no longer spoken and were dropped"
+ },
+ "revised_clip_cues": {
+  "worst_s": 2.72,
+  "without_pulse_s": 5.28,
+  "between_clip_s": [
+   3.04,
+   8.32
+  ]
+ },
+ "picture_measurement": {
+  "method": "all 306 frames decoded; pixel counts per element region at 1920x1080; the slowly turning globe inset excluded",
+  "changes_first_to_last_frame": {
+   "year mark 2015": [
+    6,
+    12
+   ],
+   "bar grows": [
+    43,
+    76
+   ],
+   "label about 1.3 ms": [
+    75,
+    99
+   ],
+   "source line": [
+    75,
+    76
+   ],
+   "86,400 turns amber": [
+    141,
+    144
+   ],
+   "later axis and 2020 to 2025": [
+    200,
+    203
+   ],
+   "slightly shorter": [
+    255,
+    258
+   ],
+   "later bars": [
+    256,
+    266
+   ]
+  },
+  "longest_run_without_a_discrete_change": {
+   "frames": [
+    145,
+    199
+   ],
+   "seconds": 2.33
+  },
+  "if_the_86400_highlight_is_not_counted": {
+   "frames": [
+    100,
+    199
+   ],
+   "seconds": 4.17
+  },
+  "limit_s": 6.0,
+  "note": "the globe inset turns throughout, so no frame run is wholly still"
+ },
+ "record_to_change": "the rd1 row for version 7 should read the revised cue list for shot 60 (shot-60.manifest.json); with it shot 60 is 5.28 s and the film's worst is 5.28 s (shot 60)"
+}

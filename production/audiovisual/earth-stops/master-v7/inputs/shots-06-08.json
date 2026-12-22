@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.master-v7.input-rows/1",
- "note": "The timeline owner's selected builds of shots 06 to 08. Fill every null, then run run_master.py. file is an absolute path on this machine to the received clip; evidence is a repository path to the independent clip review that accepted exactly this sha256. The cloud's older accepted builds of 06 (fffd1c9ea7d1) and 08 (c3a7673eed0e) are not the selected versions; root's shot 07 r1 (b24753c6) is unreviewed and is not to be used.",
+ "note": "The timeline owner's selected builds of shots 06 to 08. Fill every null, then run run_master.py. file is an absolute path on this machine to the received clip; evidence is a repository path to the independent clip review that accepted exactly this sha256. Stated by the coordinator on 22 December: the timeline owner's selected 06 (fffd1c9e...b51a, 258 frames) and 08 (c3a7673e...c8ca, 234 frames) are byte-identical to the cloud's accepted clips; shot 07 comes as H.264 High 4:4:4 Predictive 10-bit (yuv444p10le) bt709 tv .mov, 226 frames, in versions E and E+ (no selection is recorded here). Root's shot 07 r1 (b24753c6) is unreviewed and is not to be used.",
  "rows": [
   {"shot": 6, "frames_required": 258, "file": null, "sha256": null, "bytes": null, "frames": null, "accepted_by": null, "evidence": null},
   {"shot": 7, "frames_required": 226, "file": null, "sha256": null, "bytes": null, "frames": null, "accepted_by": null, "evidence": null},
