@@ -1136,3 +1136,96 @@ Root's reading (not the owner's words), kept narrow.
 1. It approves freezing contract version 5 with the seven named changes and nothing beyond them. Contract version 4 and earlier are not edited.
 2. It is an approval of the contract's wording. It is not acceptance of the film, not factual verification, not a rights clearance and not permission to publish. The owner was told with the request that the day-length figures stand on a recorded exception and that the script file still calls itself proposed.
 3. The freeze command runs only on the draft whose independent re-read said it was ready, after the two bookkeeping items of that re-read are in and the tests pass again; the frozen hashes are recorded in the title's decisions.
+
+
+## Section AO. Owner decision, 22 December 2026 (unblock the Earth version 7 private master)
+
+Received in the session at about 15:30 UTC, after root had reported that the private master lacked shots 06 to 08 and
+had asked whether the cloud's own versions might stand in. The owner's message, word for word:
+
+```
+OWNER DECISION — UNBLOCK EARTH V7 PRIVATE MASTER
+
+I confirm Claude as the sole assembler of the Earth V7
+private master under section AM, subject to confirming
+there is no existing competing assembly.
+
+I have directed Codex to immediately recover and deliver
+the complete production-quality shots 06–08.
+
+E remains the approved creative foundation.
+E+ is my preferred refinement candidate subject to
+independent review and contract V5 compliance.
+
+Do not interpret this as cinematic acceptance.
+
+Proceed in parallel:
+
+1. Complete the independent assessment of your cloud
+   shot 07 build as an emergency alternative candidate.
+
+2. Do not substitute the cloud version automatically.
+   Compare it against the E/E+ creative requirements,
+   including resolution, depth, atmospheric realism,
+   motion, label hierarchy and adjacent-shot continuity.
+
+3. If Codex's exact selected assets remain unavailable,
+   prepare a private alternative 05–09 sequence using
+   qualified existing cloud assets for independent
+   comparison only.
+
+4. Continue everything independent of shots 06–08:
+
+   - Mix 4 perceptual listening and word verification.
+   - Shot 60 timing-rule reconciliation.
+   - Shot 60 tick synchronization correction.
+   - Caption and chapter verification.
+   - Scientific evidence and rights completion.
+   - Release package preparation.
+   - End-to-end assembly preflight.
+   - Final independent FV-1 reviewer preparation.
+
+5. On receipt of Codex's clips, verify hashes, decoded
+   frames, provenance and independent acceptance.
+
+6. Update the three required master input records only
+   with verified evidence.
+
+7. Build the complete private master immediately once
+   every mandatory input qualifies.
+
+8. Submit that exact master for independent full-length
+   FV-1 review with sound, picture, captions, music and
+   real-time transition assessment.
+
+9. Incorporate verified defects and retest.
+
+Never build the final master around a slate, an
+unreviewed substitute or a reduced-quality proxy.
+
+Conserve remaining Fable capacity by avoiding repeated
+status checks and concentrate on actual deliverables.
+
+No additional expenditure or publication.
+
+Continue immediately.
+```
+
+Root's reading (not the owner's words), kept narrow.
+
+1. Root is the one assembler of this private master. The other workstream's owner confirmed on the pull request
+   (comment 7956890038, 15:32 UTC) that it has started no competing assembly, that its selected shots 06 and 08 are the
+   clips already in the cloud, and that it is preparing a private hand-off of shot 07 (E the foundation, E+ the
+   preferred candidate). The transfer is registered in `docs/media-studio/WORKSTREAMS.json`.
+2. The cloud's shot 07 is an emergency alternative only. It is never put into the master automatically. It is judged by
+   an independent reviewer against the named attributes (resolution, depth, atmospheric realism, motion, label
+   hierarchy, adjacent-shot continuity); a private 05 to 09 sequence from qualified cloud clips may be built for
+   comparison only and is labelled as that.
+3. The master's three input rows (shots 06, 07, 08) are filled only from verified evidence: hashes read back, frames
+   decoded, provenance recorded, and an independent acceptance covering 05 to 09. Until then the master is not built.
+   No slate, no unreviewed substitute, no reduced-quality proxy.
+4. The parallel items are worked by delegated workers and existing scripts; periodic status reports stop, and the owner
+   hears at milestones and on a real block.
+5. It is not cinematic acceptance, and it widens no authority: no purchase, no paid compute beyond the already
+   authorised Gemini review budget, no publication. The whole-film review is by a reviewer who did not assemble the
+   master, and its READY verdict would still be an intermediate state.

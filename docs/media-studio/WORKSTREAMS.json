@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-22T06:08Z",
+ "updated_at": "2026-12-22T15:33:15Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -55,7 +55,14 @@
     "reservation_authority": "provider ledger, managed-GPU part of the pilot envelope; none reserved now"
    },
    "handoff": "none",
-   "integration": "on the work branch"
+   "integration": "on the work branch",
+   "transfers": [
+    {
+     "at": "2026-12-22T15:33:15Z",
+     "what": "Assembly of the Earth version 7 private master (this one master: plan, edit list, assembly run, master check) is root's, by owner sections AM and AO; the other writer confirmed on the pull request (comment 7956890038) that it has started no competing assembly. Root works in production/audiovisual/earth-stops/master-v7/** and its own scratch; the tools under production/audiovisual/earth-stops/assembly/** stay WS-E's files and are not edited there: the changes the plan needs are kept as patches under master-v7/patches/ and applied to a working copy. WS-E delivers shot 07 (E the foundation, E+ the preferred candidate) through the private hand-off; the whole-film review is by a reviewer who did not assemble the master.",
+     "authority": "owner sections AM, AO"
+    }
+   ]
   },
   {
    "id": "WS-A2",
@@ -351,7 +358,14 @@
    ],
    "gpu": null,
    "handoff": "PR 136 comment 7821247811; branch codex/earth-support-20261217 at c35e2391; dispositions in supervision/CODEX_FINDINGS.md",
-   "integration": "not integrated; the integration owner places accepted assets in docs/media-studio/render/assets.md and the private store"
+   "integration": "not integrated; the integration owner places accepted assets in docs/media-studio/render/assets.md and the private store",
+   "transfers": [
+    {
+     "at": "2026-12-22T15:33:15Z",
+     "what": "Assembly of the Earth version 7 private master (this one master: plan, edit list, assembly run, master check) is root's, by owner sections AM and AO; the other writer confirmed on the pull request (comment 7956890038) that it has started no competing assembly. Root works in production/audiovisual/earth-stops/master-v7/** and its own scratch; the tools under production/audiovisual/earth-stops/assembly/** stay WS-E's files and are not edited there: the changes the plan needs are kept as patches under master-v7/patches/ and applied to a working copy. WS-E delivers shot 07 (E the foundation, E+ the preferred candidate) through the private hand-off; the whole-film review is by a reviewer who did not assemble the master.",
+     "authority": "owner sections AM, AO"
+    }
+   ]
   },
   {
    "id": "WS-F",
