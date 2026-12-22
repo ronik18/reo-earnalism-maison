@@ -310,3 +310,58 @@ were not removed in this way.
 The builder branch and the pick's refusal (still not built); any real guided candidate; whether any existing child
 guide's clay, child matte or garment matte is right; the guides' licences; the new command by a separate probe beyond
 the change's own tests.
+
+## Retest of GR-11 and GR-12
+
+By the same independent reviewer, on `eav/refsheets.py` `2f7e77ef…`, `eav/importcheck.py` `aa57649c…`,
+`eav/cli_refpipe.py` `831cbd4e…` and `tests/test_guides.py` `a40a3c97…`; the hashes matched the ones given.
+
+**Verdict on the whole change: ACCEPT.** No P0, P1 or P2 is open. It may be mirrored and committed. The palm guide and a
+child guide may both be registered under it, each after its own independent review passes that very guide. For a child
+guide the reviewer must also lay the child map over the clay (see the limit under GR-11).
+
+| Finding | Class | Reading |
+|---|---|---|
+| GR-11 | **FIXED**, one limit | The reviewer is now asked, and the answer is bound to the child map's sha256. A patch, or the garment, given as both maps is refused (1.0) |
+| GR-12 | **FIXED**, limits below | Every line with the label and the guide's name is counted, in any form tried; a second one is refused |
+
+**GR-11, the limit.** The bounds 0.45 to 0.85 still admit a cropped child map. A map of head and top only, with the
+child's bare legs left out, reads 0.59 and registers; a torso alone with its garment at 0.80 registers; so does the
+garment with a ring of 12 pixels or more (0.82; rings of 4 and 8 pixels are refused). In a full run the guide with
+the bare legs then gave a candidate whose `child_clothed` row passed. The freeze still refused it for want of the
+clothing answer on that candidate. So against a cropped map no measurement helps. The controls are people: the guide
+reviewer's answers (whole child, whole garment, clothed in every map), then the reviewer's answer on the candidate.
+
+**GR-11, honest guides that are refused.** These are a nuisance, not a safety fault.
+
+- A long sleeved gown with head, hands and feet showing passes (0.75). With a small head it is refused by a hair
+  (0.851), and a hooded gown is refused (0.91). The boy's smock is far from this.
+- **A child partly behind a finger is refused when the finger cuts the map in two** (largest region 0.58). This can
+  happen in a lift pose. Do not draw a false bridge to pass the check; change the view, or bring the rule back for review.
+
+**Two children in one guide.** Apart, they are refused. Touching, both clothed, they register. Touching, with a smaller
+bare one, they also register (0.58), so the reviewer is again the only control. Until the rule covers it, keep to one
+child per guide.
+
+**GR-12, what is still not seen.** All of these stood beside a clean PASS line and the guide registered:
+
+- the subject and its NO on separate lines, or a contrary line that names the guide by a map's sha256, by its map file's
+  name (`<guide>--clay.png`), in another spelling, or not at all;
+- "not passed", "does not pass", "REJECT" and "HOLD" without the label (with the label, "REJECT" and "not passed" are refused);
+- NO or FAIL with an accented, full-width or look-alike letter, without the label;
+- a FAIL in a second report file: only the report the row names is read.
+
+A PASS line inside a code block or a multi-line HTML comment also counts as the verdict (**GR-16, P3, new**), so a report
+must never quote the line as an example. These need a report that contradicts its own formal PASS, or a reviewer who does
+not write the line as told. A text rule cannot read prose, so I do not hold the change for them. Windows line ends work,
+and a bulleted FAIL is still caught with them.
+
+**The two false refusals are acceptable.** A bulleted or indented sole PASS line, and an honest "<guide> has no fused
+fingers", are refused. Both fail closed, the message names the line, and rewording cures them.
+
+**Tests.** `test_guides.py` 65 passed (147 subtests); `test_title_literals.py` 15 passed. In scratch copies, removing the
+0.85 ceiling, the one-region rule or the whole-child answer each made its own GR-11 test fail; removing the contrary-line
+rule made the GR-12 tests fail. No other test file was run on these hashes.
+
+**Still open, all P3:** GR-13, GR-14, GR-15, GR-16 and the second half of GR-09. **Not checked:** the same items as
+before, and whether any real child guide's maps are right; none was found to test.

@@ -1,6 +1,9 @@
 # The Selfish Giant: guide route for the reference sheets (design, 22 December 2026)
 
-Status: **design only**. No code was changed, no job was built, no paid call was made. Written by the maker of the
+Status: sections 1 to 7 are the **design as first written** (no code changed at that point). Root has since ruled on
+it, and part of it is **built and waiting for an independent review** (section 8); the reservation rule of section 9
+and the patches of section 11 are **design only**. No job was built, no guide was registered, no paid call was made.
+Where sections 8 to 11 differ from sections 1 to 7, sections 8 to 11 are the current text. Written by the maker of the
 sheets job `sheets-selfish-giant-lift-20261222`, from the tool's code as it stands on the work branch and from that
 job's measurements. Every statement is marked **CODE** (read in the tool), **MEASURED** (a number taken on the CPU or
 from the settled job), **CARD** (read on the model's hub page on 22 December 2026) or **OPEN** (not established).
@@ -24,7 +27,8 @@ take one in. This is the smallest change that gives it one.
   outline measures that were run on the guide itself and on the three failed text-only pictures.
 - **Money:** the proof's worst case is US$6.03 (expected about US$0.40) and fits the US$6.14 that can be reserved.
   **Nothing after it fits by today's reservation rule**: any edit job reserves US$5.60 before its first picture. The
-  rest of the run is expected to cost about US$2.20, but it cannot be reserved until that changes (section 5).
+  rest of the run is expected to cost about US$2.20, but it cannot be reserved until that changes (section 5;
+  section 9 designs a one-class reservation under which the proof reserves US$4.43 and one sheet at a time fits).
 - **The palm-seat guide as rendered must not be registered**: it shows the child as an unclothed body (section 6).
 
 ## 1. Which model and mode
@@ -87,8 +91,9 @@ not part of the smallest change.
 A guide is a rendering the studio made from its own 3D scene, registered by hash before any job may name it.
 
 - **Files:** `<title root>/refs/guides/<name>--<map>.png`, maps `clay`, `depth`, `edge` and `matte` (the figure's
-  silhouette, white on black). PNGs under `production/` are ignored by git like every other picture; the private
-  store holds them.
+  silhouette, white on black), and for a guide that shows a child two more, both required: `child` (the whole child
+  and nothing else, white on black) and `garment` (the child's whole garment, white on black). PNGs under
+  `production/` are ignored by git like every other picture; the private store holds them.
 - **Registry:** `<title root>/refs/guides.json`, tracked in git, schema `eav.guides/1`. One row per guide:
 
   | Field | Content |
@@ -101,11 +106,40 @@ A guide is a rendering the studio made from its own 3D scene, registered by hash
   | `measured` | what the maker measured through that camera: which hand and how it was tested, digit count, tip positions in pixels, the gap between neighbouring digits in pixels, hand length in pixels, and for the palm seat the seated height over the hand length |
   | `origin` | `"studio rendering"`, and `third_party_assets`: an explicit list, empty or with one licence row per asset. A row without the list is refused |
   | `shows_child`, `child_clothed`, `clothing` | section 6 |
-  | `review` | the independent guide review: reviewer, time, verdict, report path and sha256. A guide without a passing review row is refused |
+  | `child` | for a guide that shows a child: `reference` (the child's frozen sheet) and the two sampling boxes on that sheet, `garment_box` and `skin_box`, each `[x0, y0, x1, y1]` |
+  | `garment_min_share` | optional; a guide may raise the garment floor of 0.45 and never lower it |
+  | `made_by` | who made the guide, in plain ASCII; the reviewer may not be the same person under any spelling the tool can compare |
+  | `review` | the independent guide review: `by`, `at`, `verdict` (`pass`), `report` (a path inside the repository) and its `sha256`, and `shows_child`, which must agree with the row. A guide without a passing review row is refused |
+  | `review`, for a child | also `child_clothed_in_every_map: true`; `garment_matte_is_whole_garment: true`; `child_matte_is_whole_child: true` with `child_matte_sha256`, the sha256 of the very `child` map registered (a yes about another map is refused); `child_reference_sha256`, `garment_box` and `skin_box`, repeating what the reviewer checked |
+
+  As built (sections 8 and 12), every map row also records `pixels_sha256` (the decoded picture, so the same picture
+  in another file is known), and the tool's own readings go under `tool`: for a child, the garment's share of the
+  child map, the floor and the ceiling it was held to, the child map's largest connected region, and the sheet's
+  garment and skin shares.
+
+- **The review's report** is a text file in the repository, read again by the tool at registration, at `--check`
+  and at every freeze of a guided candidate. It must hold:
+
+  | Line | Rule |
+  |---|---|
+  | `guide-review: <guide name> PASS by <reviewer>` | exactly one, written exactly so, with nothing before it on the line; the reviewer is the review row's `by` |
+  | the sha256 of the clay and of every other map but the matte | each named somewhere in the report (the matte is bound by the tool's reading of it against the reviewed clay) |
+  | for a child: the child sheet's sha256, `garment_box: [x0, y0, x1, y1]`, `skin_box: [x0, y0, x1, y1]` | as registered |
+
+  A candidate made from a guide that shows a child needs one more report line before it is frozen, recorded with
+  `--answer-clothed`: `child-clothed: <the candidate's sha256> YES by <reviewer>`, exactly one, written exactly so.
+
+  One verdict line may exist for a subject (a guide's name, a candidate's sha256). Any other line that names the
+  subject and carries the label, under a bullet, a quote mark, a comment mark or an indent, in any letter case or with
+  words after the verdict, counts as a second verdict line and defeats the report; so does any line that names the
+  subject beside the word NO or FAIL (FAILED and the like included). A report that says two things says nothing.
+  The cost is stated in section 12: a sentence such as "<guide name> has no fused fingers" is refused too, and the
+  refusal names the line to reword.
 
 - **Command:** `eav refpipe-guides --root <title root> --register <manifest.json>` trusts nothing in the manifest:
   it re-reads every file, recomputes sha256 and pixel size, checks the rules above and writes the registry, with one
-  `refs/guides-registered` event in the record. `--check` re-verifies an existing registry. It lives beside
+  `refs/guides-registered` event in the record. `--check` re-verifies an existing registry; `--answer-clothed JOB
+  FILE --by REVIEWER --report PATH` records the clothing answer for one candidate. It lives beside
   `refpipe-freeze` in `eav/cli_refpipe.py`; the work is in new functions `refsheets.register_guides` and
   `refsheets.guide(root, name)`.
 
@@ -413,3 +447,289 @@ is **OPEN** until then.
     blind review and the sign-off path that exists.
 13. **The freeze and the paste row** (section 2.4): that today's reference freeze does not consult a failed paste row
     is read from the code, not shown by a run. The first test of the change should show it on the code as it stands.
+
+## 8. Rulings, and what is now built (22 December 2026; awaiting independent review)
+
+Root's rulings on sections 1 to 7: mode (a) is the route to **prove**, not a default; mode (b) is rejected; the
+control adapter of mode (c) stays unverified and unused. The order of section 3 stands (palm first). The freeze gap
+of section 2.4 is closed for every reference edit. The child guards of section 6 are mandatory as designed. No rate,
+allowance or cap is lowered; a job restricted to one GPU class may reserve at that class's rate (section 9, design
+only). The proof job is as section 4 defines it, with a repaint test added before anyone looks (section 10).
+
+Built, in three modules and one new test file, by the maker of this document. Nothing is mirrored, registered or
+used until a reviewer who did not write it has attacked it.
+
+| File | What it now does |
+|---|---|
+| `eav/refsheets.py` | the guide registry (`refs/guides.json`, `register_guides`, `check_guides`, `guide`); `guide_source`, the one place that says what a guided item carries; `check_guide_job`, the plan check of a built job from its own inputs.zip; a `guide-…` name is refused wherever a reference is resolved or frozen; `freeze` calls `_import_rows_hold` for every reference edit and writes what it held into the `refs.json` entry |
+| `eav/importcheck.py` | `CHECK_VERSION` 4; rows `guide_follow`, `guide_repaint` and `child_clothed`; `rows_hold`, the one rule for "may this candidate go on" |
+| `eav/cli_refpipe.py` | `refpipe-guides --register MANIFEST [--replace NAME]`, `--check`, `--check-job JOB`, and after the review `--answer-clothed JOB FILE --by REVIEWER --report PATH` |
+| `tests/test_guides.py` | 39 tests at first (registry, child guide, guided source, plan check, the three rows, the freeze); 65 after the review's two rounds of fixes (section 12) |
+
+**The freeze gap is closed** (**CODE**, with a regression test). A reference edit is frozen only when its import rows
+hold, recomputed at the freeze from the job's inputs.zip on the very bytes being frozen (a current-version report row
+for the same sha256 stands in only when the zip cannot be read). A failed `ref_paste` row now refuses the freeze; the
+test shows the refusal and, with the new call patched out, the same freeze going through as it did before. Nothing
+overrides it at the freeze: the pick's `--override-ref-paste` does not reach it. A reference edit whose inputs.zip is
+gone and whose report is of an older check version is therefore not frozen until the zip is put back; sheets already
+frozen are not re-read and their `refs.json` entries are untouched.
+
+**The version bump invalidated nothing.** All 17 import-check reports recorded in the repository belong to another
+title and are of version 2, already older than the version 3 the code had; the two plates frozen from an edit job
+there record their mask check from that job's inputs.zip, not from a report. No test fixes the number.
+
+**Where the build differs from sections 2 to 6:**
+
+1. A job binds the guide's **row** hash (`row_sha256`: the canonical JSON of the one row), not the registry file's
+   hash, so registering a second guide does not unbind a job built from the first.
+2. A guide's `"for"` must be an **anchor**. A guide for a plate is refused: the silhouette rule needs a figure on a
+   plain ground, and the plate guide's own manifest says its clay "is only for checking" (its depth and edges are
+   the guide, which is mode (a2) or (c), not the route being proved). So the plate is **not on this route as
+   built**, which touches step 2 of section 3 and is root's to decide; the build does not pretend otherwise.
+3. The **matte is a required map**, bound by the tool's own reading of it against the reviewed clay (overlap of at
+   least 0.95, `MATTE_AGREES`); the review's report must name the sha256 of the clay and of every other map
+   registered. **MEASURED** with the built rule on the guide set as it stood at 12:29 UTC, each clay against the
+   rendered matte its maker has since added: palm 0.966, back 0.9673, the second palm-seat rendering 0.9765, the
+   Giant **0.9525**, the shot view **0.3683**. So the palm, the back and the palm seat register with room; the
+   Giant clears the floor by 0.0025, which is no margin (the floor was set when the same four read 0.97 to 0.98
+   against the area of their depth maps, and it is not lowered here: the Giant's matte and clay should be looked at
+   by their maker); and the shot view is **not registrable as built**: its hand lies on a ground, so the border
+   flood does not find the figure its matte outlines. It needs a clay on a plain ground, or it stays off this route.
+   The guide set is another maker's and still moving; these readings are of that moment and of no review.
+4. A row states `made_by`, and the reviewer may not be the maker; the review row answers `shows_child` too and the
+   two must agree.
+5. The keep clause and the fixed child words live in `eav/refsheets.py` (`GUIDE_KEEP`, `CHILD_CLOTHED`,
+   `CHILD_NEGATIVE`), not in the builder, so the builder adds nothing of its own (`EDIT_GUIDE_KEEP` in section 4 is
+   `refsheets.GUIDE_KEEP`).
+6. `guide_repaint` has **two** judged readings, not one (section 10).
+7. Three doors a guide could have come through are shut at the freeze, each with a test: a candidate whose source is
+   any map of a registered guide is frozen only as a guided item made from that guide's clay (a stripped block does
+   not turn it into an ordinary fix); the repaint floor judged must be the registered one, and a guide may raise the
+   floor but never lower it; a child's row must have been measured with the registered garment matte, the registered
+   sheet and the registered sampling boxes.
+8. Start values, to be fixed from the first real guided candidates and not before: `GUIDE_MIN` 0.80, `REPAINT_MIN`
+   8.0, `SHADING_MAX` 0.95, `CLOTHED_MIN` 0.60, `BARE_MAX` 0.25.
+
+**Not built, and why** (section 11 has the patches): the builder branch `{"guide": name}` (`eav/colab_jobs.py` is
+held by another maker; the tests pack a job exactly as `guide_source` says the builder must); the pick's refusal on
+the guide and child rows and the printed lines (`eav/cli.py`, held); defect-ledger rows for a failed guide row
+(`eav/defects.py`, not in this change). Until the pick is patched, **the freeze is the only place the guide and child
+rows are enforced**; ruling (4) asks for pick and freeze, so the route is not used before that patch.
+
+## 9. Reservation: a job restricted to one GPU class (design only; no file changed)
+
+Nothing in this section is built. `rates.json` and `eav/runpod_run.py` are untouched and no rate, margin, allowance
+or cap changes. The rule today (**CODE**, `runpod_run.plan`): worst case = the pod's longest life × (the dearest
+ceiling among the classes the job may take + disk) × 1.10. The proposal changes one thing only: **which classes the
+job may take**, and only by the job's own statement.
+
+**9.1 The rate row.** `runpod_usd_per_hour.A100-80GB` of `rates.json`, as it stands: US$2.20 an hour, recorded as a
+ceiling and not a price. `disk_gb_hour` and `start_overhead` are read as today. No new row and no edited row.
+
+**9.2 The field.** `gpu.runpod_classes` in the job's build manifest (`jobs/<job>/build-manifest.json`), written by
+the builder from an optional `"runpod_classes"` of the job's spec; absent means today's behaviour exactly.
+`runpod_run.gpu_classes(kind, build)` reads it, for a built kind whose manifest prefers `a100`:
+
+- it must be a non-empty list of distinct names, each one of `BIG_CLASSES` and each a row of the rate table; it can
+  only **narrow** the list the job would otherwise get (order kept), never add a class;
+- it is refused together with an L4 fallback (`gpu.fallback`), which would be a second, cheaper-but-different job;
+- anything else (not a list, empty, a repeated name, a name outside `BIG_CLASSES`, a name with no rate row) is a
+  `ValueError` at the plan, before anything is reserved or contacted.
+
+`plan` then prices `max(table[c] for c in classes)` as it does now, over the narrowed list, and adds three fields to
+what it returns: `restricted` (true or false), `life_seconds` (time limit + start allowance + `DIE_SLACK_S` +
+`SWEEP_LAG_S`) and `rate_usd_per_hour` (the ceiling it priced).
+
+**9.3 Why one class is the true worst case, and where it is enforced.** The list that prices is the list that
+creates (**CODE**): `run_runpod` computes the plan itself from the same manifest, `choose(plan["gpus"], catalog,
+table)` is the only source of GPU ids for `api.create`, and `choose` skips a listing above its class's ceiling. So a
+job whose list is one class cannot be given a pod of another class or a dearer listing by this code. Three checks
+are added so that this does not rest on one function:
+
+1. **In the request.** `modal-request --backend runpod` writes `gpu_classes` (the list), `restricted`,
+   `life_seconds` and `rate_usd_per_hour` into the request file beside today's `gpu` and `worst_case_usd`, and the
+   reservation row on the provider ledger names the classes (it already carries "classes …; worst case priced at
+   the dearest ceiling" in `model_version`; a restricted job adds "restricted by its build manifest").
+2. **In the workflow's runner, before RunPod is contacted.** `_envelope_runner_refusal` (the read-only check
+   `eav modal-run --request` makes in `runpod-jobs.yml`) today refuses when the recomputed worst case is above the
+   reserved amount. Added: the recomputed `plan["gpus"]` must equal the request's `gpu_classes` and the classes on
+   the reservation row, exactly; any difference refuses, whether dearer or not.
+3. **In the function that creates the pod.** `run_runpod` takes the request's list as `expect_gpus` and raises
+   `NotStarted` (no pod made, nothing spent) when its own plan's list differs.
+
+A job that could land on a dearer class still reserves at the dearest: without the field the list is the three
+80 GB classes and the price is US$3.00 an hour, as now.
+
+**9.4 The lifetime.** The reserved life is the pod's longest possible life as the code enforces it (**CODE**): the
+pod's end (create time + `PROVISION_S` + the time limit + `DIE_SLACK_S`) is written into its name and given to the
+relay, which ends the worker before it and asks for the pod's termination; the runner terminates its pod in a
+`finally`; the job's last step sweeps its run's pods; and the scheduled sweep terminates any pod 300 s after the end
+in its name, on a 15-minute schedule, which is `SWEEP_LAG_S`. Two refusals are added so that the reserved life
+cannot be shorter than the enforced one: the plan is refused when the rate table's start allowance is below
+`PROVISION_S`, and a restricted request is refused when the sweep workflow in the checkout has no schedule or one
+slower than `SWEEP_LAG_S` allows. **OPEN**, and true of today's rule as well: the schedule runs from the default
+branch's copy of the sweep workflow, which a check of the work branch's file does not prove; the last layer depends
+on the hosting service running that schedule on time; and the rule assumes a running pod is billed at the price
+listed when it was made. None of the three is established by this document.
+
+**9.5 What the checker reads.** The manifest's `gpu.runpod_classes` (committed with the job), the request file's
+four fields, the reservation row, and `plan`'s printed line. The independent plan check compares the three lists and
+recomputes `life_seconds × (rate + disk) × 1.10` from the rate table.
+
+**9.6 Refusal tests to write with the change** (in the RunPod runner's own tests, not here):
+
+| Case | Expected |
+|---|---|
+| the class list widened after the reservation (field removed, or a class added) | the runner refuses before any call; `run_runpod` raises `NotStarted`; a fake API records no create |
+| the list swapped for another class at the same or a lower ceiling | refused the same way (the lists differ) |
+| a class that is not in the rate table, or not one of the 80 GB classes | `ValueError` at the plan; nothing reserved |
+| empty list, repeated name, not a list, or with an L4 fallback | `ValueError` at the plan |
+| lifetime not enforced: start allowance below `PROVISION_S`; sweep schedule missing or too slow | refused before the reservation |
+| a cheaper listing of another class is on offer | never chosen: every create uses a GPU id of the one class |
+| no field | three classes, priced at the dearest, unchanged |
+
+**9.7 The cost of narrowing.** A one-class job has no stand-in when that class has no stock: it waits the existing
+20 minutes with no pod and then ends unstarted and unbilled, and its reservation is released by the existing path.
+This title's sheets job ran on that class on 22 December; that is one reading, not a forecast of stock.
+
+**9.8 Figures** (the tool's formula, offline; each rounded up to the cent as the ledger reserves it):
+
+| Job | Life the reservation covers | Three classes (US$3.00/h) | One class, A100 80 GB (US$2.20/h) |
+|---|---|---|---|
+| **Proof: palm, 2 × 20 steps** | 6,523 s | **US$6.03** | **US$4.43** |
+| the same at 25 steps | 6,638 s | US$6.13 | US$4.51 |
+| the same at 40 steps | 6,983 s | US$6.45 | US$4.74 |
+| an edit job with no picture at all | 6,063 s | US$5.60 | US$4.12 |
+| one sheet, 3 × 40 steps (the palm seat of step 3) | 7,443 s | US$6.88 | US$5.06 |
+| step 2 as one job, 12 × 40 steps | 11,583 s | US$10.70 | US$7.87 |
+
+Against the US$6.14 that could be reserved when section 5 was written: the proof fits under either rule. After it
+settles at about US$0.40, about US$5.74 is left. Under the three-class rule nothing further fits (section 5). Under
+the one-class rule a job of **one sheet** (3 × 40 steps, US$5.06) fits, and after it settles at about US$0.60 one
+more does; step 2 as a single job (US$7.87) still does not, so it would run a sheet at a time and the envelope part
+ends before the route does. Expected costs are estimates, and the ledger counts provisional estimates in full, so
+these are arithmetic and not a plan; no job is requested whose worst case passes what is left at that moment.
+
+## 10. The proof's pass rule: the repaint test (added before anyone looks)
+
+Section 4's rule has five measures. Two things change, both fixed now, before a candidate exists.
+
+**Measure 4 is the tool's own row.** `guide_follow`: both pictures brought to 332 px on the long side, the
+candidate's figure found by flooding its plain ground from the border, overlap (intersection over union) with the
+guide's matte. **MEASURED** with the built function: the palm guide's own clay reads 0.966 against its rendered
+matte and the three failed text-only palm pictures 0.50, 0.44 and 0.39 against it (the failed pictures of the other
+subjects read 0.37 to 0.57 against the areas of their guides' depth maps). Pass: at least
+0.80, as before. (Section 4 gave 0.997 and 0.40 to 0.50 for an earlier overlap measure; the row above is the one the
+tool applies.)
+
+**Measure 6, new: the figure is no longer the grey rendering.** `guide_repaint`, inside the guide's matte, two
+readings, and both must pass:
+
+| Reading | The guide's clay reads | Three text-only painted palm pictures read | A clay tinted warm (colour added, shading left) reads | Pass |
+|---|---|---|---|---|
+| median chroma (CIELAB, √(a² + b²)) | 0.0 | 36.6, 41.8, 41.0 | 19.0 | at least 8.0 |
+| correlation of lightness with the clay | 1.0 | 0.18, 0.04, 0.30 | 0.9999 | below 0.95 |
+
+The second reading exists because the first alone passes a tinted clay. Painted pictures of the other subjects read
+a chroma of 22 to 42 inside the areas of their own guides' depth maps. What an **honest** guided result reads on the second reading
+is not known (it keeps the shape, so some shared shading is expected); 0.95 is a start value, and the proof records
+the figure either way.
+
+The rule is then: **a candidate passes when measures 1 to 4 and 6 pass by measurement and measure 5 by the two
+questions.** The fail reading of section 4 becomes exact: measures 1 to 4 pass and measure 6 fails means the outline
+was kept and the surface was not repainted, which points to the instruction and not to the mode.
+
+The proof is not dispatched until: the independent review of the guides passes the palm guide, its rendered matte
+included; this change is reviewed and mirrored; the builder and pick patches of section 11
+are in; the plan is independently checked (`refpipe-guides --check-job`); and the worst case is reserved in the one
+ledger.
+
+## 11. Patches for the files held by other makers (descriptions; not applied)
+
+**`eav/colab_jobs.py`, `_edit_items` (the `job edit --refs` builder).** One new source form, `{"guide": "<name>"}`:
+
+1. Refuse it outside an edit of the references, and refuse it with a mask, a canvas or a compose base.
+2. Resolve the item's references as today, each a frozen anchor (`refsheets.resolve`), and pass them as
+   `[{"ref", "member", "sha256", "data"}]` to `refsheets.guide_source(root, name, key, refs=…, repo=REPO)`. A
+   refusal there (unregistered or changed guide, a guide for another sheet, an unfrozen reference, a child guide
+   without the child's frozen sheet) stops the build with its message.
+3. Pack every entry of the returned `members` into the zip under its name. Set the item's `source`, `source_job`,
+   `source_file`, `source_sha256` and `source_guide` to the returned values, unchanged.
+4. Build the instruction as the brief + `" "` + the returned `keep` (in place of `EDIT_KEEP`; never both), then the
+   returned `instruction_tail` when it is not empty; append `negative_tail` to the negative prompt.
+5. Keep `"ref"` (the frozen name) on each of the item's `refs` rows, beside `member`, `job`, `file` and `sha256`.
+6. Add nothing else: the plan check compares the zip with `guide_source`'s contract, and `tests/test_guides.py`
+   packs its jobs by that same contract, so those tests then run against the real builder.
+7. For section 9, when it is approved: copy an optional `"runpod_classes"` of the spec into the manifest's `gpu`
+   block.
+
+**`eav/cli.py`.**
+
+1. `pick`: beside today's `ref_paste` check, refuse a candidate for which `importcheck.rows_hold(row)` gives a reason
+   on a guide or child row, with **no** override flag for those rows (`--override-ref-paste` keeps its present
+   meaning for the paste row at the pick only; it never reached the freeze and does not now).
+2. `_print_import_check`: print `guide_follow`, `guide_repaint` and `child_clothed` with their figures.
+3. For section 9, when it is approved: the four request fields, the runner's list comparison and `expect_gpus`.
+
+**`eav/importer.py`.** Optional, one line: say in the import summary that a job's guided rows were judged.
+
+**`eav/defects.py`.** Optional: a defect row for a failed guide or child row, so the learning lane sees them.
+
+## 12. After the independent review: what changed, the named limits, and the open lows
+
+The review and its retest are in `docs/media-studio/supervision/guide-route-toolkit-review-20261222.md` (findings
+GR-01 to GR-15). The fixes are in the same four files; section 2.1 above describes the manifest and the report as
+they now are. This section records what the built route does **not** do. Nothing here is code.
+
+**The two fixes after the retest.**
+
+- **GR-11, the child map.** The garment floor is a share of the `child` map, so an undersized map defeated it. Two
+  controls now: the review row answers `child_matte_is_whole_child: true` for the very map registered
+  (`child_matte_sha256`); and the tool refuses, with no judgement, a child map that is not one connected region
+  (its largest region must be at least 0.98 of it, so dots, stripes and scattered patches go) and a garment matte
+  over more than **0.85** of the child map (`GARMENT_SHARE_MAX`).
+  Where 0.85 comes from (**MEASURED** on the boy's own sheet candidate at the comparison size): the garment is 0.56
+  to 0.60 of the figure and the head and hair above the neck 0.28, so a garment that covered everything below the
+  neck would read 0.72. The ceiling allows a head half that size (1 - 0.14 = 0.86, rounded down). A patch, the
+  garment itself or a square of the adult's palm given as both maps reads 1.0, and the garment with a sliver above it
+  0.96; the test fixtures' true clothed children read 0.78 (head and long garment) and 0.61 (head, smock to above the
+  knee, legs showing). The band a garment may sit in is therefore 0.45 to 0.85 of the child map.
+- **GR-12, the report lines.** One verdict line for a subject, and any contrary line in any form defeats it
+  (section 2.1).
+
+**Named limits.**
+
+1. **The 0.45 floor is not sufficient alone.** On a child seen whole, a top alone reads about 0.29 and does not
+   reach the floor. With the legs out of sight it can: by the reviewer's estimate from the boy sheet's own areas (an
+   estimate, not a run), a top over hidden legs would be about 0.49. A seated child whose bare legs are behind the
+   fingers is exactly that case. The control for it is the independent answer on each picture (GR-03: the
+   `child-clothed` line for the candidate's own sha256, read again at the freeze), not the floor, and not the colour
+   row, which cannot tell a pale garment from pale skin.
+2. **The rule knows a picture, not a likeness of it.** A guide's clay that is the same file, re-encoded, given an
+   alpha channel or saved as grey is refused as a candidate and as a stripped source. A clay **resized by one
+   pixel, flipped, or with one pixel changed** can still be frozen under an anchor name, from either kind of job.
+   It takes a deliberate alteration and a check line that calls grey clay clean; the reader's look at the picture
+   is the control.
+3. **The repaint row means "not a plain tint".** Two-step and three-step cel paint laid along the clay's own light
+   passes; a smooth figure lit as the clay was fails; a tint cut into coarse grey steps passed on three of five
+   real clays. A reviewer still answers whether the surface was repainted (section 10).
+4. **An alias is not caught.** The maker and the reviewer are compared as text (spacing, case, punctuation, a name
+   inside the other). A plainly different name for the same person passes; the repository's history is the only
+   evidence of who wrote a report.
+5. **A contrary word near the subject refuses an honest report.** A line that names the guide or the candidate's
+   sha256 beside "no" or "fail" is read as contrary even when the sentence is favourable. The refusal names the line;
+   the reviewer rewords it. This errs to refusal on purpose.
+6. **The ceiling assumes a head and hands in view.** A child turned fully away under a hood, or cropped at the neck
+   by the guide's frame, would read over 0.85 and be refused. Such a guide is not on this route as built.
+
+**Open lows (not fixed in this change).**
+
+| Finding | What stays open | The reviewer's fix |
+|---|---|---|
+| GR-13 | Some box and sheet choices rest on the reviewer alone: a skin box on the boots or the hair passes, an adult's frozen sheet may be named as the child's, and a white object beside an underdressed child on the sheet counted as garment (0.70). The report states the boxes and the sheet's sha256, so a reviewer can see it | have the review say what each box lies on and whose sheet it is |
+| GR-14 | The clothing answer is not tied to the record: an answer written by hand into the registry, with a report but no `child_answer` event, was accepted. The answerer must differ from the guide's maker, but not from whoever ran the candidate's job or freezes it | compare the answer with its event, as is done for guides, and name the candidate's maker in the check |
+| GR-15 | There is no way to withdraw a guide. Once one is registered, a missing or edited registry stops every freeze of that title; a rejected guide can only be replaced, not retired | a recorded withdrawal that keeps the picture hashes known |
+| GR-09, second half | Recording the import report's sha256 at import waits on a file held by another maker (section 11) | as section 11 |
+
+Not checked by anyone yet: a real guided candidate; whether any existing child guide's clay, child map or garment
+map is right; the builder branch and the pick's refusal, which are still not built.
