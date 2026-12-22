@@ -1,7 +1,7 @@
 {
  "schema": "earth-stops.narration-listening-manifest/1",
  "round": "r18",
- "status": "STOPPED after the controls, 22 December 2026: c03 answered wrongly; a01, a02 and m01 not sent. See reading.json",
+ "status": "COMPLETE, 22 December 2026: controls c01 and c02 right, c03 wrong; a01, a02 and m01 then sent once each for w1, n1 and j1 only, on root's ruling. See reading.json",
  "models": [
   "gemini-3.8-flash"
  ],
@@ -100,5 +100,10 @@
  "removed_before_sending": {
   "w6": "Is the delivery engaged and fitted to the meaning (emphasis on the right words, a question sounds like a question), neither flat and monotone nor overacted?",
   "why": "22 December 2026: root ordered that affect and emotional delivery stay HOLD and are not asked of the model, which failed that control earlier. Removed from all six packets before any request."
- }
+ },
+ "asked_of_a01_a02_m01": [
+  "w1",
+  "n1",
+  "j1"
+ ]
 }

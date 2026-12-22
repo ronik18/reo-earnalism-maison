@@ -1,0 +1,95 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "107f07c8748336c3506aeaffb6e7fe4be67d45498136f6e1f41d99b9d26c2f53"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r18-a01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "f0f76dfc1e04b8e01cfdd92b93e4e845906b53805ca21824b14afb44c038e947"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 3,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r18-a01#1",
+ "identity": "23bd8cda8d5e8b2ef6a19b275908c164a38db31b4ed6576e4155a0c9d813eece",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The narration matches the provided script verbatim with no omissions, additions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "n1",
+    "note": "All numbers (30,000, 243, and 59) are spoken clearly and accurately."
+   },
+   {
+    "answer": "yes",
+    "id": "j1",
+    "note": "The recording sounds continuous and consistent in tone, acoustics, and delivery throughout."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r18-a01/packet.json",
+  "sha256": "116bf9995b283e9c01175c7045cda0473228f1105255ce21e2b1246d578b80cb"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "107f07c8748336c3506aeaffb6e7fe4be67d45498136f6e1f41d99b9d26c2f53",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "da9cb304e69dcca414bbfaca4a1b46a6a830b610bc423f640df95a44350a384e",
+ "result_sha256": "b62fc4701343a02b03845d8bb4e7803f9ece7cabbd03a4e9464b8f6da7be818c",
+ "review_id": "es-narr-r18-a01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "b3018e0477c69bfefda26a5037867d8839dae142ce635ac8096a6c589c1aacb2",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 1369,
+   "text": 1006
+  },
+  "output_tokens": 1137
+ },
+ "usage_usd": "0.006045",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T10:02:21Z"
+}

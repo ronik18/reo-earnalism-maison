@@ -1,0 +1,28 @@
+{
+ "body_bytes": 13527,
+ "body_sha256": "ad87fa236270754558073f699c552a3464260ba9d5b507a6bd619f315926609d",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r18-m01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator accurately reads the provided script word for word without additions, omissions, or substitutions.\"\n    },\n    {\n      \"id\": \"n1\",\n      \"answer\": \"yes\",\n      \"note\": \"All figures, decimals, years, and numerical quantities are spoken clearly and correctly throughout the recording.\"\n    },\n    {\n      \"id\": \"j1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration is consistent in voice, tone, acoustic environment, pace, and recording quality from start to finish.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 173,
+  "promptTokenCount": 15960,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2544
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 13416
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 2222,
+  "totalTokenCount": 18355
+ }
+}

@@ -212,7 +212,17 @@
                 ],
                 "record": "production/audiovisual/earth-stops/voice/gemini-review/narration-listening-20261217.json",
                 "record_sha256": "64f47171f1960e181e4fe4439a32e8e62f51b21ab66e46aefd5658ec67da65fe",
-                "note": "known-answer controls on the Earth narration, 17 Dec 2026 (panel.relied_on_for); other modalities have no record and are refused until a control is run"
+                "note": "known-answer controls on the Earth narration, 17 Dec 2026 (panel.relied_on_for); other modalities have no record and are refused until a control is run",
+                "added_entries": [
+                 {
+                  "date": "2026-12-22",
+                  "control": "background loop in a pause (check r1)",
+                  "outcome": "failed",
+                  "result": "production/audiovisual/earth-stops/voice/gemini-review/r18/results/es-narr-r18-c03/result.json",
+                  "result_sha256": "0c45447c81e48ca542991717a6f4ce0490a2094646d0ee29f10333ef738a42d1",
+                  "note": "answered yes to a pause at -60.4 dBFS that repeats every 0.22 s (correlation 0.98): this model is not relied on for room tone, loops or any low-level background; those are measured. Same round: the word and number control and one large join control (4 dB and two semitones) were answered rightly, which says nothing about a small step at a join."
+                 }
+                ]
               }
             }
           },

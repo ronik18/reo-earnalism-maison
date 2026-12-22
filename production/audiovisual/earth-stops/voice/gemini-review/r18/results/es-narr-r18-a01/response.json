@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6433,
+ "body_sha256": "da6196b95c7a854a8cb4e39fdd06a51ba1b79c3e8b8500952c713ee5db707a03",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r18-a01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration matches the provided script verbatim with no omissions, additions, or substitutions.\"\n    },\n    {\n      \"id\": \"n1\",\n      \"answer\": \"yes\",\n      \"note\": \"All numbers (30,000, 243, and 59) are spoken clearly and accurately.\"\n    },\n    {\n      \"id\": \"j1\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording sounds continuous and consistent in tone, acoustics, and delivery throughout.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 171,
+  "promptTokenCount": 2375,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1006
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 1369
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 966,
+  "totalTokenCount": 3512
+ }
+}
