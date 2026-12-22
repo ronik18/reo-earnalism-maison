@@ -14,6 +14,7 @@ from django.utils.html import strip_tags
 
 from accounts.models import Preferences
 
+from .design import PREVIEW_COOKIE
 from .social import social_links
 from .test_tt_thread import colour_offences, declarations
 from .tt_testing import TTPageCase, sign_in
@@ -23,6 +24,20 @@ READER = "/en/read/20000000-0000-4000-8000-000000000001/40000000-0000-4000-8000-
 SAMPLE = {"youtube": "https://www.youtube.com/@sample", "instagram": "https://www.instagram.com/sample/",
           "facebook": "https://www.facebook.com/sample/", "x": "https://x.com/sample",
           "linkedin": "https://www.linkedin.com/company/sample/", "threads": "https://www.threads.com/@sample"}
+
+
+def contract_faults(contract):
+    """What is wrong with a social links contract: its keys, or an address that is filled in and would not be shown."""
+    if not isinstance(contract, dict) or set(contract) != {"schema", "confirmed", "links"}:
+        return ["keys"]
+    faults = [] if contract["schema"] == "social-links/v1" else ["schema"]
+    if not isinstance(contract["confirmed"], str):
+        faults.append("confirmed")
+    links = contract["links"]
+    if not isinstance(links, dict) or set(links) != set(SAMPLE):
+        return [*faults, "links"]
+    shown = {link["key"] for link in social_links(links)}
+    return faults + [key for key, url in links.items() if url != "" and key not in shown]
 
 
 class SocialLinkTests(SimpleTestCase):
@@ -43,10 +58,21 @@ class SocialLinkTests(SimpleTestCase):
             with self.subTest(value=value):
                 self.assertEqual(social_links({"x": value}), [])
 
-    def test_shipped_contract_confirms_no_address_yet(self):
-        contract = json.loads((Path(settings.BASE_DIR) / "contracts/social-links.json").read_text())
-        self.assertEqual(contract, {"schema": "social-links/v1", "confirmed": "", "links": dict.fromkeys(SAMPLE, "")})
-        self.assertEqual(social_links(), [])
+    def test_shipped_contract_holds_only_addresses_that_would_be_shown(self):
+        contract = json.loads((Path(settings.BASE_DIR) / "contracts/social-links.json").read_text(encoding="utf-8"))
+        self.assertEqual(contract_faults(contract), [])
+
+    def test_contract_check_passes_empty_and_good_addresses_and_names_a_bad_one(self):
+        good = {"schema": "social-links/v1", "confirmed": "2026-12-22", "links": SAMPLE}
+        self.assertEqual(contract_faults(good), [])
+        self.assertEqual(contract_faults({**good, "links": dict.fromkeys(SAMPLE, "")}), [])
+        for value in ("http://x.com/sample", "https://evil.example/sample", "x.com/sample", " ", None):
+            with self.subTest(value=value):
+                self.assertEqual(contract_faults({**good, "links": {**SAMPLE, "x": value}}), ["x"])
+        for changed, fault in (({"schema": "social-links/v2"}, "schema"), ({"confirmed": None}, "confirmed"), ({"note": ""}, "keys"),
+                               ({"links": {**SAMPLE, "tiktok": ""}}, "links"), ({"links": {"x": ""}}, "links")):
+            with self.subTest(changed=changed):
+                self.assertEqual(contract_faults({**good, **changed}), [fault])
 
     def test_missing_or_malformed_contract_gives_no_links(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -240,6 +266,21 @@ class ShellTests(TTPageCase):
     def test_logo_is_the_official_file_with_its_full_text_and_size(self):
         self.assertIn('<img src="/static/maison/logo.png" alt="Earnalism — Where Learning Becomes Earning — A Reo Enterprise venture" width="1400" height="500">',
                       self.header(self.html()))
+
+
+class SocialLinkReadTests(TTPageCase):
+    def test_contract_is_read_only_where_the_new_design_shows_it(self):
+        staff = get_user_model().objects.create_user("tt-preview@example.test", "Local-Shell-2026", is_verified=True, is_staff=True)
+        preview = self.client_class()
+        sign_in(preview, staff)
+        preview.cookies[PREVIEW_COOKIE] = "tt"
+        for setting, client, shows in (("bf", self.client, False), ("tt", self.client, True), ("bf", preview, True)):
+            with self.subTest(setting=setting, preview=client is preview), override_settings(MAISON_DESIGN=setting), \
+                    mock.patch("web.views.social_links", return_value=social_links(SAMPLE)) as read:
+                response = client.get("/en/")
+                self.assertEqual(response.context["design"], "tt" if shows else "bf")
+                self.assertEqual(read.called, shows)
+                self.assertEqual(len(response.context["social_links"]), len(SAMPLE) if shows else 0)
 
 
 def motion_offences(css):
