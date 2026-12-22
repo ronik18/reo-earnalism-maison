@@ -342,6 +342,27 @@ def edition_creators(edition_id):
     return Edition.objects.filter(pk=edition_id).values_list("work__creators", flat=True).first() or []
 
 
+def _new_title_context(request, locale, edition, more_titles, paired, audio_ready, film_ready, sample):
+    """What only the Thread and Tongues book page shows. The present design never pays for it."""
+    from library.services import translation_marks
+    from .pairs import other_tongue
+    territory = trusted_territory(request)
+    tongue = other_tongue(edition["edition_id"], territory)
+    detailed = _with_reading_details(translation_marks(more_titles, territory=territory) + ([tongue] if tongue else []))
+
+    def mode_url(mode):
+        """The Play story address for one mode. It names the mode only when the player would have to choose."""
+        play = reverse("web:play", args=[locale, edition["edition_id"]]) + (f"?mode={mode}" if audio_ready and film_ready else "")
+        if request.user.is_authenticated:
+            return play
+        if mode == "audio" and sample.get("audio"):
+            return reverse("web:play-preview", args=[locale, edition["edition_id"]])
+        return reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": play})
+    return {"other_tongue": detailed.pop() if tongue else None, "more_titles": detailed,
+            "other_editions": [card for card in paired if not tongue or card["edition_id"] != tongue["edition_id"]],
+            "listen_url": mode_url("audio") if audio_ready else None, "watch_url": mode_url("film") if film_ready else None}
+
+
 @require_GET
 @domain_view
 def title(request, locale, identifier):
@@ -400,7 +421,12 @@ def title(request, locale, identifier):
     creators = edition_creators(edition["edition_id"])
     # A one-part story whose only unit is named after the book needs no Contents list.
     single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
-    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, more_titles=more_titles, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready or draft_film, play_url=play_url, play_funnel_format=play_format, funnel_events=[funnel_event("title_viewed", edition["edition_id"])] if edition["published_at"] else None, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+    values = {"more_titles": more_titles}
+    if active_design(request) == "tt":
+        values = _new_title_context(request, locale, edition, more_titles, paired, audio_ready, film_ready, sample)
+        if draft_film:
+            values["watch_url"] = play_url
+    return page(request, locale, "web/title.html", **values, formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready or draft_film, play_url=play_url, play_funnel_format=play_format, funnel_events=[funnel_event("title_viewed", edition["edition_id"])] if edition["published_at"] else None, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
 
 
 READ_CHARS_PER_MINUTE = 900  # The one Python estimate: title length, preview ending. The reader toolbar's own copy is client/state.ts minutesRemaining.

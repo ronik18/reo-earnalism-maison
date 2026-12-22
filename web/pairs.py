@@ -1,4 +1,4 @@
-"""The two-language pair the Thread and Tongues home page opens with."""
+"""An edition and its translation: the pair the Thread and Tongues home page opens with, and the other side of one book."""
 
 
 def translation_pair(cards: list[dict], territory: str) -> tuple[dict, dict] | None:
@@ -22,3 +22,15 @@ def translation_pair(cards: list[dict], territory: str) -> tuple[dict, dict] | N
             mark = {"kind": "translation", "method": edition.translation_method, "credit": edition.translation_credit}
             return card, {**available[edition.pk], "translation_mark": mark}
     return None
+
+
+def other_tongue(edition_id, territory: str) -> dict | None:
+    """The edition on the other side of a translation as a catalogue card: the translation of an original, with its
+    `translation_mark`, or the original of a translation. None when there is none available in `territory`."""
+    from library.models import Edition
+    from library.services import catalog_cards_for
+    pair = translation_pair([{"edition_id": str(edition_id)}], territory)
+    if pair:
+        return pair[1]
+    original = Edition.objects.filter(translations=edition_id, live_revision__isnull=False).first()
+    return catalog_cards_for([original], territory=territory)[original.pk] if original else None

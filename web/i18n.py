@@ -834,6 +834,11 @@ STRINGS.update({
     "tt_episodes_none_help": ("Try another content language or return to the library.", "অন্য ভাষায় খুঁজুন অথবা সংগ্রহে ফিরে যান।"),
     "tt_your_knot": ("Your knot is here", "আপনার গিঁট এখানে"),
 })
+# The Thread and Tongues book page (templates/web/tt/title.html).
+STRINGS.update({
+    "tt_about_edition": ("About this edition", "এই সংস্করণ সম্পর্কে"),
+    "tt_other_tongue": ("The other tongue", "অন্য ভাষায়"),
+})
 # The Thread and Tongues shell (templates/web/tt/shell.html): follow strip, tab bar and footer.
 STRINGS.update({
     "strip_line": ("Good books. Wider horizons.", "ভালো বই। প্রসারিত দিগন্ত।"),
