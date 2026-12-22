@@ -8021,7 +8021,7 @@
     "title": "the-selfish-giant",
     "month": "2026-12",
     "units": 0.0,
-    "state": "reserved",
+    "state": "settled",
     "forecast_units": 4.846387499999999,
     "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
     "root": "selfish-giant-ref",
@@ -8029,7 +8029,9 @@
     "colab_units": 0.0,
     "runner": "modal",
     "moved_to_modal_at": "2026-12-22T06:28:12+00:00",
-    "modal_runs_issued": 1
+    "modal_runs_issued": 1,
+    "usd": 1.386838,
+    "cu_equivalent": 13.87
   },
   {
     "modal_spend": "2026-11",
