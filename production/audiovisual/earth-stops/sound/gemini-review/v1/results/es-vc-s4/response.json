@@ -1,0 +1,28 @@
+{
+ "body_bytes": 8126,
+ "body_sha256": "123dc2a15b5059e7018b95a85f2c3b7be2ed1a077bfae5782f6488370d1f5e9b",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-vc-s4#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"k1\",\n      \"answer\": \"yes\",\n      \"note\": \"All animated diagrams and rotating views move continuously without unexpected freezes.\"\n    },\n    {\n      \"id\": \"k2\",\n      \"answer\": \"yes\",\n      \"note\": \"There are no sudden blank or black dropouts during scenes.\"\n    },\n    {\n      \"id\": \"k3\",\n      \"answer\": \"yes\",\n      \"note\": \"No compression artifacts, scrambling, tearing, or digital corruption were observed.\"\n    },\n    {\n      \"id\": \"k4\",\n      \"answer\": \"yes\",\n      \"note\": \"All on-screen text, values (such as 23 h 56 min, 2.14 × 10^29 J, 360 million years), and labels correspond accurately to the spoken narration.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 230,
+  "promptTokenCount": 4953,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 4095
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 858
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1257,
+  "totalTokenCount": 6440
+ }
+}

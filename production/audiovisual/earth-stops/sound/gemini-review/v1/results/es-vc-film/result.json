@@ -1,0 +1,99 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "03ad3490fb767baf594670e3bc7fe40894dfa39143549038f58f4ebd753e53e7"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-vc-film#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "clip.mp4",
+  "role": "video",
+  "sha256": "a7b1ebe7319086da494c86ebaef9cefba8fb0ec8852ebdca733de55ab79607b2"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 5,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-vc-film#1",
+ "identity": "12f41a2862a9617347783309146375470138a792da078ece54393a2f397d4dfa",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "k2",
+    "note": "There are no sudden blank frame dropouts within any scene."
+   },
+   {
+    "answer": "yes",
+    "id": "k3",
+    "note": "The video stream is free of digital artifacts, corrupted macroblocks, or tearing."
+   },
+   {
+    "answer": "yes",
+    "id": "k4",
+    "note": "All on-screen numbers, labels, units, and directions match the narrator's statements."
+   },
+   {
+    "answer": "yes",
+    "id": "n1",
+    "note": "On-screen text, labels, and diagrams are clearly readable and do not suffer from overlapping."
+   },
+   {
+    "answer": "yes",
+    "id": "n2",
+    "note": "Transitions between scenes and visual segments proceed smoothly without flickering, jumps, or mismatches with the narration."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-vc-film/packet.json",
+  "sha256": "2c8feb743f74c3b97b172fe64921a0ac503449a6223e615fead20549db192e2e"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "03ad3490fb767baf594670e3bc7fe40894dfa39143549038f58f4ebd753e53e7",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "57acf29a9d539206127e03f673826c9243be0a58f67d7d323cf21994ae1f2ebe",
+ "result_sha256": "b8205768a1920e23f15e1a4429c21c78669984355b66065f87eda60f3b880d72",
+ "review_id": "es-vc-film",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 916,
+   "video": 48859
+  },
+  "output_tokens": 972
+ },
+ "usage_usd": "0.040977",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T18:40:06Z"
+}

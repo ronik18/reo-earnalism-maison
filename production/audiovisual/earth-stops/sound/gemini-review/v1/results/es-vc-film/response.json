@@ -1,0 +1,28 @@
+{
+ "body_bytes": 4891,
+ "body_sha256": "b145fac8af2e6f42c940b41b57499523bc1989d43b05eb9478dd2207bfd35878",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-vc-film#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"k2\",\n      \"answer\": \"yes\",\n      \"note\": \"There are no sudden blank frame dropouts within any scene.\"\n    },\n    {\n      \"id\": \"k3\",\n      \"answer\": \"yes\",\n      \"note\": \"The video stream is free of digital artifacts, corrupted macroblocks, or tearing.\"\n    },\n    {\n      \"id\": \"k4\",\n      \"answer\": \"yes\",\n      \"note\": \"All on-screen numbers, labels, units, and directions match the narrator's statements.\"\n    },\n    {\n      \"id\": \"n1\",\n      \"answer\": \"yes\",\n      \"note\": \"On-screen text, labels, and diagrams are clearly readable and do not suffer from overlapping.\"\n    },\n    {\n      \"id\": \"n2\",\n      \"answer\": \"yes\",\n      \"note\": \"Transitions between scenes and visual segments proceed smoothly without flickering, jumps, or mismatches with the narration.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 258,
+  "promptTokenCount": 49775,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48859
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 916
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 714,
+  "totalTokenCount": 50747
+ }
+}

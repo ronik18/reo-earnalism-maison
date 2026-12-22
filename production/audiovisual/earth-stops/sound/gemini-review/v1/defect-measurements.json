@@ -1,0 +1,45 @@
+{
+ "method": "decoded luma of each control clip against the same segment through the same encode without the defect",
+ "clips": {
+  "es-vc-s2": {
+   "mean_abs_diff_inside": 22.8886,
+   "mean_abs_diff_outside": 1.1179,
+   "frame_to_frame_change_inside_planted": 0.0,
+   "frame_to_frame_change_inside_clean": 0.4779,
+   "mean_luma_inside_planted": 0.0,
+   "mean_luma_inside_clean": 22.8886,
+   "pixels_changed_across_window_clean": 18384,
+   "pixels_changed_across_window_planted": 0
+  },
+  "es-vc-s3": {
+   "mean_abs_diff_inside": 3.8181,
+   "mean_abs_diff_outside": 0.6832,
+   "frame_to_frame_change_inside_planted": 0.2342,
+   "frame_to_frame_change_inside_clean": 0.2928,
+   "mean_luma_inside_planted": 18.8149,
+   "mean_luma_inside_clean": 19.7124,
+   "pixels_changed_across_window_clean": 42741,
+   "pixels_changed_across_window_planted": 33944
+  },
+  "es-vc-s5": {
+   "mean_abs_diff_inside": 9.2662,
+   "mean_abs_diff_outside": 0.861,
+   "frame_to_frame_change_inside_planted": 0.0089,
+   "frame_to_frame_change_inside_clean": 0.2229,
+   "mean_luma_inside_planted": 14.5308,
+   "mean_luma_inside_clean": 15.1841,
+   "pixels_changed_across_window_clean": 54489,
+   "pixels_changed_across_window_planted": 1021
+  },
+  "es-vc-s7": {
+   "mean_abs_diff_inside": 22.5275,
+   "mean_abs_diff_outside": 0.4575,
+   "frame_to_frame_change_inside_planted": 0.2001,
+   "frame_to_frame_change_inside_clean": 0.5102,
+   "mean_luma_inside_planted": 29.6734,
+   "mean_luma_inside_clean": 12.9129,
+   "pixels_changed_across_window_clean": 22103,
+   "pixels_changed_across_window_planted": 22175
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7314,
+ "body_sha256": "f09c17c5f1deb0c8ea075cf7a9a768c41491a9b3038cbcefe71fba6e2499bef9",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-vc-s3#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"k4\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:24-00:33\",\n      \"observation\": \"On-screen text reads '24 Earth days' for Venus's rotation period, which contradicts the narrator stating 'two hundred forty-three Earth days' (243 Earth days).\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"k1\",\n      \"answer\": \"yes\",\n      \"note\": \"No moving graphics or scenes freeze for four seconds or more before continuing.\"\n    },\n    {\n      \"id\": \"k2\",\n      \"answer\": \"yes\",\n      \"note\": \"There are no sudden blank or black frame dropouts interrupting a scene.\"\n    },\n    {\n      \"id\": \"k3\",\n      \"answer\": \"yes\",\n      \"note\": \"The video shows no digital visual corruption, torn patches, or compression artifacts of that nature.\"\n    },\n    {\n      \"id\": \"k4\",\n      \"answer\": \"no\",\n      \"note\": \"The on-screen graphic displays '24 Earth days' for Venus while the narration specifies '243 Earth days'.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 305,
+  "promptTokenCount": 4953,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 4095
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 858
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1239,
+  "totalTokenCount": 6497
+ }
+}

@@ -122,9 +122,11 @@ only when the same model, under the same settings, has caught planted defects fo
 
 The rule is enforced, not only written. The policy (`provider-spend-policy.json`, review block) names the default
 model, `gemini-3.8-flash`, and gives each validated model a `capability` entry per modality that cites the record of its
-controls by path and sha256 (today: audio, the Earth narration record of 17 December). `gemini-review run` and `plan`
+controls by path and sha256 (today: audio, the Earth narration record of 17 December; video, gemini-3.8-flash only, the
+Earth excerpts record of 22 December: a 1 s whole-frame black, heavy block corruption and a numeral contradicting the
+narration were caught, an 8 s freeze was missed, one control each). `gemini-review run` and `plan`
 refuse, before any reservation and with nothing sent, a model that has no validated entry for the candidate's modality
-(`gemini-3.1-flash-lite` failed its audio controls; image, video and text have no record for any model yet), or whose
+(`gemini-3.1-flash-lite` failed its audio controls; image and text have no record for any model yet), or whose
 cited record changed or does not name it. `--capability-control` marks a run that is the known-answer control of the
 model itself and skips the gate; record its result in the policy afterwards.
 

@@ -1,0 +1,28 @@
+{
+ "body_bytes": 7015,
+ "body_sha256": "c23ad8338a58c707db8580a1dcc24afb2bb66ebe742e0c014d074693f5b4bad8",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-vc-s2#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"k2\",\n      \"severity\": \"medium\",\n      \"locator\": \"00:18\",\n      \"observation\": \"The entire frame cuts to pitch black for approximately one second in the middle of a continuous scene and then returns to the same scene.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"k1\",\n      \"answer\": \"yes\",\n      \"note\": \"Moving views continue to animate without freezing for four seconds or more.\"\n    },\n    {\n      \"id\": \"k2\",\n      \"answer\": \"no\",\n      \"note\": \"At around 00:18, the entire screen drops to black mid-scene for about a second before returning.\"\n    },\n    {\n      \"id\": \"k3\",\n      \"answer\": \"yes\",\n      \"note\": \"The video is free of digital artifacts such as macroblocking, tearing, or scrambled pixels.\"\n    },\n    {\n      \"id\": \"k4\",\n      \"answer\": \"yes\",\n      \"note\": \"All on-screen numbers, captions, and diagrams match the spoken narration.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 286,
+  "promptTokenCount": 4977,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 4095
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 882
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1166,
+  "totalTokenCount": 6429
+ }
+}

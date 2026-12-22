@@ -201,6 +201,17 @@
             },
             "source": "version from models.get on 17 Dec 2026; response_model_version is the model's own name, as gemini-3.1-flash-lite reports, and is confirmed or refuted by the first response (a different value settles unknown and stops)",
             "capability": {
+              "video": {
+                "status": "validated",
+                "relied_on_for": [
+                  "k2",
+                  "k3",
+                  "k4"
+                ],
+                "record": "production/audiovisual/earth-stops/sound/gemini-review/v1/video-controls-20261222.json",
+                "record_sha256": "3236ea9e3967ac6e82f6f4b48cc71d7526adb34c22820e50197a3fdfae66762c",
+                "note": "known-answer controls on the Earth v7 master, 22 Dec 2026, one per check: a 1 s whole-frame black (k2), 2.5 s heavy block corruption (k3), a large on-screen numeral contradicting the narration (k4). An 8 s frozen picture (k1) was missed: freezes are measured, not relied on to this model. Nothing is claimed for hearing, sync, motion, fine detail or subtler defects"
+              },
               "audio": {
                 "status": "validated",
                 "relied_on_for": [

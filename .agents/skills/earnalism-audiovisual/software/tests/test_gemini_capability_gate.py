@@ -28,8 +28,12 @@ def test_a_model_without_a_record_for_the_modality_is_refused():
     rv = shipped()
     for model in (LITE, "gemini-3.5-flash-lite", "gemini-4-neon"):
         assert "no passing capability record for audio" in gr.capability_problem(rv, model, "audio"), model
-    for role in ("image", "video", "script"):          # no control has been run for these yet, on any model
+    for role in ("image", "script"):                   # no control has been run for these yet, on any model
         assert gr.capability_problem(rv, VALIDATED, role), role
+    # video: controls run 22 Dec 2026 on the default model only; the missed freeze check (k1) is not relied on
+    assert gr.capability_problem(rv, VALIDATED, "video") is None
+    assert rv["models"][VALIDATED]["capability"]["video"]["relied_on_for"] == ["k2", "k3", "k4"]
+    assert gr.capability_problem(rv, HYDROGEN, "video")
 
 
 def test_a_changed_or_missing_record_no_longer_counts():

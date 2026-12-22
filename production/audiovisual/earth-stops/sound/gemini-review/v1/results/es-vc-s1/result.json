@@ -1,0 +1,94 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "c3517d72244787710ae232b4291f0bc55bc0f63aa9aad8681400e5c6310259bc"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-vc-s1#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "clip.mp4",
+  "role": "video",
+  "sha256": "87a7be67d67197919c417fdb579f64f460cf341816dadcbe8e392faf8ee15c39"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 4,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-vc-s1#1",
+ "identity": "df3dc8abd1d26ea333bb6c64d80ab2cf4cce545d937b1babb547935667a7ae71",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "k1",
+    "note": "All animated views and planetary rotations maintain continuous motion without unexpected freezes or stalls."
+   },
+   {
+    "answer": "yes",
+    "id": "k2",
+    "note": "There are no sudden blank or black intervals interrupting scenes."
+   },
+   {
+    "answer": "yes",
+    "id": "k3",
+    "note": "No digital corruption, macroblocking, tearing, or glitching is observed in the video."
+   },
+   {
+    "answer": "yes",
+    "id": "k4",
+    "note": "All visible labels, text callouts, temperatures, and numbers correspond directly with the spoken narration."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-vc-s1/packet.json",
+  "sha256": "5b606c42961ad9eb34b0724d4f901ee591f5e5025396b0375ff402351014511e"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "c3517d72244787710ae232b4291f0bc55bc0f63aa9aad8681400e5c6310259bc",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "0847a940dcc8490793dacba0d2abd083a0ab748543c99579a068d24e4dfbff0d",
+ "result_sha256": "805df41ebf7a25d9b12e55f9b384525b7a7ba466322742efcfc85419be8e30eb",
+ "review_id": "es-vc-s1",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 870,
+   "video": 4095
+  },
+  "output_tokens": 1162
+ },
+ "usage_usd": "0.008082",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T18:32:19Z"
+}

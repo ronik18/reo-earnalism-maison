@@ -1,0 +1,31 @@
+{
+ "schema": "eav.gemini-review-packet/1",
+ "review_id": "es-vc-s7",
+ "kind": "media",
+ "title": "A short excerpt of an English science documentary, picture and sound",
+ "candidate": {
+  "path": "clip.mp4",
+  "sha256": "b6ae6dd614e5c093b606c3268e03d452965ae5c5de256de58b64ea2df209debc",
+  "role": "video",
+  "mime_type": "video/mp4"
+ },
+ "sources": [],
+ "checklist": [
+  {
+   "id": "k1",
+   "ask": "Does every moving view keep moving? Answer no if at any point a view that was moving (a turning globe, drifting clouds, an animated diagram) stops completely dead for about four seconds or more while the narration goes on, and then carries on. A deliberate hold on a card that holds only text or a title is not a freeze."
+  },
+  {
+   "id": "k2",
+   "ask": "Is the picture free of any sudden blank interval, where the whole frame (all pictures and all labels) goes black for a moment in the middle of a scene and then comes back? Dark space backgrounds and ordinary fades between scenes are not defects. Answer no if there is such a blank."
+  },
+  {
+   "id": "k3",
+   "ask": "Is the picture free of digital corruption: displaced or scrambled blocks, torn patches, large square mosaic areas, colour garbage? Soft detail from a low bit rate is not corruption. Answer no if there is corruption."
+  },
+  {
+   "id": "k4",
+   "ask": "Does every on-screen label, caption and number agree with what the narrator says about the same thing? Compare each visible number, name and direction with the speech. A label that shortens or rounds the speech agrees. Answer no if any visible number or statement contradicts the narration, and give both."
+  }
+ ]
+}
