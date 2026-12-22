@@ -840,6 +840,12 @@ STRINGS.update({
     "tt_other_tongue": ("The other tongue", "অন্য ভাষায়"),
     "tt_not_yet": ("Not yet for this story", "এই গল্পের জন্য এখনো নেই"),
 })
+# The Thread and Tongues learning pages (templates/web/tt/learn.html, track.html).
+STRINGS.update({
+    "tt_tracks_lead": ("Pick a track and take it one lesson at a time.", "একটি শেখার পথ বেছে একেকটি পাঠ করে এগোন।"),
+    "tt_tracks_badge": ("Finish every lesson of a track to earn a badge you can share.", "একটি শেখার পথের সব পাঠ শেষ করলে একটি ব্যাজ পাবেন, যা অন্যদেরও দেখাতে পারবেন।"),
+    "tt_lessons_done": ("Lessons finished: {done} of {total}", "শেষ করা পাঠ: {total}টির মধ্যে {done}টি"),
+})
 # The Thread and Tongues shell (templates/web/tt/shell.html): follow strip, tab bar and footer.
 STRINGS.update({
     "strip_line": ("Good books. Wider horizons.", "ভালো বই। প্রসারিত দিগন্ত।"),

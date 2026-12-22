@@ -1052,13 +1052,27 @@ def pass_page(request, locale):
                 commerce_bootstrap=bootstrap)
 
 
+def _lessons_done(request, tracks):
+    """How many lessons the member has finished in each of these tracks, counted as the track page counts them. Only the new design shows it."""
+    if active_design(request) != "tt" or not request.user.is_authenticated or not tracks:
+        return {}
+    from learning.models import LessonCompletion
+    from learning.services import completion_is_current
+    done = {}
+    for record in LessonCompletion.objects.filter(user=request.user, lesson__track_id__in=[track["track_id"] for track in tracks]).select_related("lesson__quiz"):
+        if completion_is_current(record, record.lesson):
+            track_id = str(record.lesson.track_id)
+            done[track_id] = done.get(track_id, 0) + 1
+    return done
+
+
 @require_GET
 @domain_view
 def learn(request, locale):
     request.user.request_territory = trusted_territory(request)
     from learning.services import tracks_page
     result=tracks_page(request,request.user,request.GET.get("content_locale") or None)
-    return page(request, locale, "web/learn.html", tracks=result["items"], next_cursor=result["next_cursor"], active_nav="learn", allow_index=not django_settings.LOCAL and not request.GET)
+    return page(request, locale, "web/learn.html", tracks=result["items"], lessons_done=_lessons_done(request, result["items"]), next_cursor=result["next_cursor"], active_nav="learn", allow_index=not django_settings.LOCAL and not request.GET)
 
 
 @require_GET
@@ -1071,7 +1085,9 @@ def track(request, locale, track_id):
     from learning.classroom import is_teacher
     earned = data.get("certificate") or {}
     badge_state = {"badge_id": earned.get("certificate_id"), "eligible": bool(earned.get("eligible"))}
-    return page(request, locale, "web/track.html", track=data, badge=badge_state, questions=result["items"], next_cursor=result["next_cursor"], active_nav="learn", teacher=is_teacher(request.user))
+    done = sum(item["completed"] for item in data["lessons"])
+    next_lesson_id = next((item["lesson_id"] for item in data["lessons"] if not item["completed"]), None) if done else None
+    return page(request, locale, "web/track.html", track=data, lessons_done=done, next_lesson_id=next_lesson_id, badge=badge_state, questions=result["items"], next_cursor=result["next_cursor"], active_nav="learn", teacher=is_teacher(request.user))
 
 
 def _require_reviewer(user):
@@ -1301,7 +1317,7 @@ def interview(request, locale):
     request.user.request_territory = trusted_territory(request)
     from learning.services import tracks_page
     result = tracks_page(request,request.user,request.GET.get("content_locale") or None,kind="sde_interview")
-    return page(request, locale, "web/learn.html", tracks=result["items"], next_cursor=result["next_cursor"], interview=True, active_nav="learn")
+    return page(request, locale, "web/learn.html", tracks=result["items"], lessons_done=_lessons_done(request, result["items"]), next_cursor=result["next_cursor"], interview=True, active_nav="learn")
 
 
 def catalog_payload(request, locale, endpoint, api_path=None, **kwargs):
