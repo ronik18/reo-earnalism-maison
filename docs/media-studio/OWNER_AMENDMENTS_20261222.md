@@ -667,3 +667,22 @@ edited, and the new contract version that the source correction needs records th
 credits only, no purchase, top-up, overage or usage-based billing; the account's usage is read before the batch and no
 figure of it is written; one generation per take; each take's credits are logged; a native listener confirms both
 pickups before they enter a master; it is not media acceptance and covers no other sentence, title or provider.
+
+## AG. Hand-off files into the other owner's receipt folder on the owner's computer (owner, 22 December 2026)
+
+Root reported that the corrected Earth narration had not reached Codex because the delivery worker's access to the
+owner's computer was refused, that so far this session had only read from that computer, and asked: "May I write the
+five narration files into Codex's receipt folder on your Mac?" The owner answered, exactly:
+
+```
+may I write the five files into Codex's receipt folder on your Mac => Allowed permanently, Don't ask again.
+```
+
+Root's reading (not the owner's words). Root may, without asking again, write hand-off files (media and their manifests
+that one workstream owes the other) into the other owner's private receipt folder on the owner's computer, and read
+their hashes back to confirm. It is a permission to add files in that one place. Unchanged: root deletes, moves and
+overwrites nothing on the owner's computer (section P); free space is read first and the storage guard's level is
+respected; no private path of that computer, signed link, key or store name goes into a repository file, a comment or a
+log; "Never treat an upload attempt as a confirmed durable copy."; a delivery is reported as received only when the
+receiver confirms it by sha256. Where the established sealed route (links encrypted to the receiver's one-time
+certificate, ciphertext only on the pull request) does the job without a write on that computer, root prefers it.
