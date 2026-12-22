@@ -3,7 +3,9 @@ import {
   adoptBody,
   adoptPageAssets,
   internalPageURL,
+  landedElsewhere,
   preservePlayer,
+  sameDesign,
   trustedIslandModule,
   sameShellBuild,
   LatestNavigation,
@@ -36,7 +38,8 @@ export async function navigatePage(url: URL, pop = false) {
         response.status,
         response.headers.get("Content-Type") || "",
       ) ||
-      (response.redirected && new URL(response.url).pathname !== url.pathname)
+      !sameDesign(document.body, next.body) ||
+      landedElsewhere(response, url)
     ) {
       location.assign(url);
       return;

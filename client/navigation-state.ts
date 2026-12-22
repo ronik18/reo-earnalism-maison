@@ -29,6 +29,26 @@ export function preservePlayer(
   );
 }
 
+/** Whether a redirect took the request to another page, or another site, than the one asked for. */
+export function landedElsewhere(
+  response: Pick<Response, "redirected" | "url">,
+  asked: URL,
+): boolean {
+  if (!response.redirected) return false;
+  const landed = new URL(response.url);
+  return landed.origin !== asked.origin || landed.pathname !== asked.pathname;
+}
+/**
+ * Whether both pages have the same design's frame around them: the body of the newer one says data-tt="shell". The two
+ * frames have their own scripts, which start once with the document, so a page in the other one has to be loaded whole.
+ */
+export function sameDesign(
+  current: Pick<HTMLElement, "dataset">,
+  next: Pick<HTMLElement, "dataset">,
+): boolean {
+  return current.dataset.tt === next.dataset.tt;
+}
+
 type PageBody = Pick<HTMLElement, "className" | "lang" | "dataset">;
 /**
  * The body element stays while audio plays, so these follow the page: its class list (theme, route state, motion),
@@ -143,7 +163,12 @@ export async function adoptPageAssets(
   const settled = (node: HTMLElement) =>
     new Promise<void>((resolve) => {
       node.addEventListener("load", () => resolve(), { once: true });
-      node.addEventListener("error", () => resolve(), { once: true });
+      const failed = () => {
+        // Left in the head it would count as loaded, and never be asked for again.
+        node.remove();
+        resolve();
+      };
+      node.addEventListener("error", failed, { once: true });
     });
 
   let last: HTMLLinkElement | undefined,

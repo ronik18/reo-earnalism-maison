@@ -1910,7 +1910,7 @@ test("Every buyable Pass card carries its market's tax, price-lock and seller li
 });
 import "./settings-state.test.ts";
 
-import { adoptPageAssets, siteAsset } from "./navigation-state";
+import { adoptPageAssets, landedElsewhere, sameDesign, siteAsset } from "./navigation-state";
 {
   const PAGE = "https://example.test/en/explore/",
     BUNDLE = "https://example.test/static/maison/dist/shell-ABC123.js",
@@ -1998,8 +1998,49 @@ import { adoptPageAssets, siteAsset } from "./navigation-state";
       const current = page([css("app.css")]), work = adopt(current, page([css("app.css"), css("gone.css")]), { patience: 20 });
       if (fail) current.find("gone.css").listeners.error();
       (await work)();
-      assert.equal(current.find("gone.css").media, "");
+      // A sheet that is only slow applies when it arrives; one that failed is taken away.
+      if (fail) assert.deepEqual(current.names(), ["app.css"]);
+      else assert.equal(current.find("gone.css").media, "");
     }
+  });
+
+  test("A style sheet or script that failed is asked for again on the next visit", async () => {
+    const current = page([css("app.css")]), next = page([css("app.css"), css("tt/learn.css")], [css("tt/home.js")]);
+    const first = adopt(current, next);
+    current.find("learn.css").listeners.error();
+    current.find("home.js").listeners.error();
+    (await first)();
+    assert.deepEqual([current.names(), current.names("script")], [["app.css"], []]);
+    const second = adopt(current, next);
+    assert.equal(await waits(second), true, "asks again, and waits");
+    current.find("learn.css").listeners.load();
+    current.find("home.js").listeners.load();
+    (await second)();
+    assert.deepEqual([current.names(), current.names("script")], [["app.css", "tt/learn.css"], ["tt/home.js"]]);
+  });
+
+  test("A style sheet that fails after the page stopped waiting is taken away then", async () => {
+    const current = page([css("app.css")]), work = adopt(current, page([css("app.css"), css("slow.css")]), { patience: 5 });
+    (await work)();
+    current.find("slow.css").listeners.error();
+    assert.deepEqual(current.names(), ["app.css"]);
+  });
+
+  test("An answer from another path or another origin is not put in place of the page", () => {
+    const asked = new URL(PAGE + "?format=audio");
+    assert.equal(landedElsewhere({ redirected: false, url: asked.href }, asked), false);
+    assert.equal(landedElsewhere({ redirected: true, url: PAGE + "?format=audio&page=1" }, asked), false);
+    assert.equal(landedElsewhere({ redirected: true, url: "https://example.test/en/sign-in/" }, asked), true);
+    assert.equal(landedElsewhere({ redirected: true, url: "https://evil.test/en/explore/" }, asked), true);
+    assert.equal(landedElsewhere({ redirected: true, url: "http://example.test/en/explore/" }, asked), true);
+  });
+
+  test("A page in the other design's shell is loaded whole", () => {
+    const body = (tt?: string) => ({ dataset: tt === undefined ? {} : { tt } });
+    assert.equal(sameDesign(body(), body()), true);
+    assert.equal(sameDesign(body("shell"), body("shell")), true);
+    assert.equal(sameDesign(body("shell"), body()), false);
+    assert.equal(sameDesign(body(), body("shell")), false);
   });
 
   test("The player's style sheets stay on every page", async () => {
