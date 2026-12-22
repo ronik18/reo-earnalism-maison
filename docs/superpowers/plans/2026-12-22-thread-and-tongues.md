@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-22-thread-and-tongues-design.md` (the design record), with the boards in `design-review/prototypes/thread-and-tongues/` and `DESIGN.md`.
 
-**Status:** Draft for the owner's decision, 22 December 2026. The home page and its hero are approved. The inner pages and the phone layouts are drawn but not yet approved, so Tasks 5 to 13 wait for decision 1 in the design record. Nothing is built.
+**Status:** Tasks 1 to 14 built on 22 December 2026, switched off. The owner approved the home page and its hero, and later that day the inner pages and phone layouts as built. Task 15, the switch, is the owner's and is not done.
 
 ## Global Constraints
 
@@ -367,7 +367,7 @@ Work on a new branch from `main` after pull request 140 merges, one pull request
 
 ## Limits
 
-- The inner pages and phone layouts are not yet approved; a change to a board changes its task.
+- The inner pages and phone layouts were approved as built on 22 December 2026; a later change to one is a new change, not part of this plan.
 - The social addresses are unconfirmed, so the follow strip and the follow section ship empty until the owner supplies them.
 - The boards were checked by eye in a desktop browser at 1440 px and 390 px. Nothing has been tried on a real phone.
 - The two hero fonts' package versions and file sizes are read from the registry in Task 4; if a file exceeds the 70 KB budget it is subset to the characters the hero uses.

@@ -51,7 +51,7 @@ Scale (rem): 0.875 · 1 · 1.125 · 1.375 · 1.75 · 2.5 · 3.75 · 5.25 (displa
 
 ## Thread and Tongues (22 December 2026)
 
-The owner asked for this direction and refined it on 22 December 2026; the full record, with what is approved, is `docs/superpowers/specs/2026-12-22-thread-and-tongues-design.md`. The owner has approved the home page on a desktop screen and its hero. The twelve inner pages, and the phone layouts of every page (home included), are built from drawings that still await the owner's approval, which is required before `MAISON_DESIGN=tt`. It is built beside the present design and shown only where `MAISON_DESIGN` is `tt`, or to a staff member who previews it. Everything above still holds in it, except what the owner's decisions add or change:
+The owner asked for this direction and refined it on 22 December 2026; the full record, with what is approved, is `docs/superpowers/specs/2026-12-22-thread-and-tongues-design.md`. The owner approved the home page on a desktop screen and its hero, and on 22 December 2026 the twelve inner pages and the phone layouts, after a PDF of 19 pages of the built site (desktop beside phone, test books, motion off). The switch to `MAISON_DESIGN=tt` is a separate decision and has not been made. It is built beside the present design and shown only where `MAISON_DESIGN` is `tt`, or to a staff member who previews it. Everything above still holds in it, except what the owner's decisions add or change:
 
 | Topic | Rule above | Decision of 22 December 2026 |
 |---|---|---|

@@ -12,9 +12,9 @@ Boards: `design-review/prototypes/thread-and-tongues/` (see its README). The own
 | Home page, desktop | **Approved**: "Approved for the Home Page" |
 | Hero headline | **Approved**: sample 6, "Words on the line" ("Use this as the final Hero Header design on the home page.") |
 | App icon "Emblem and name" | **Approved and shipped** (commit `b9916b9d`) |
-| Twelve inner pages, desktop | Drawn on the owner's request. **Not yet approved.** |
-| Phone layouts, home and twelve inner pages | Drawn on the owner's request. **Not yet approved.** |
-| Build | Not started. Nothing on the live site has changed. |
+| Twelve inner pages, desktop | **Approved**, 22 December 2026 ("Approve all pages"), after a PDF of 19 pages of the built site (desktop beside phone, test books, motion off) |
+| Phone layouts, home and twelve inner pages | **Approved**, 22 December 2026 ("Approve all pages"), after a PDF of 19 pages of the built site (desktop beside phone, test books, motion off) |
+| Build | Built behind `MAISON_DESIGN`, which stays `bf`. The switch to `tt` is a separate decision of the owner and has not been made. |
 
 ## The idea
 
@@ -66,7 +66,7 @@ In order:
 
 On a phone the three hero tags hang at two heights so all three fit, the spread stacks, the eight features form a two-column grid, the device set splits into two rows and the follow buttons sit in two rows of three.
 
-## Inner pages (drawn, awaiting approval)
+## Inner pages (approved as built, 22 December 2026)
 
 | Board | Site pages it covers | What it shows |
 |---|---|---|
@@ -98,7 +98,7 @@ Checkout, classroom, badge, interview question pages, password reset, the contac
 
 ## Decisions for the owner
 
-1. **Approve the inner pages (canvas row 7) and the phone layouts (row 8), or name changes.** Until then only the shared header and footer and the home page can be built.
+1. **Approve the inner pages and the phone layouts.** Done: approved by the owner on 22 December 2026 from the built pages.
 2. **Confirm the six account addresses** for YouTube, Instagram, Facebook, X, LinkedIn and Threads. The ones on the boards are placeholders. A link without a confirmed address is left out.
 3. **The learning-series shelf** added to the home page on 10 December is not on the approved home board. Recommendation: keep it, between the shelf carousel and the install section. The essay "Read a page, not a feed." and the four steps are replaced by the new sections.
 4. **Feature labels** on the home page ("Free", "Earnalism Pass", "Coming soon") will follow what is true on the day, which may differ from the board.

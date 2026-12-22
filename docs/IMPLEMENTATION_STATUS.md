@@ -66,17 +66,16 @@ Local evidence (PostgreSQL 16 container): `web accounts core` 794 tests OK (51 s
 
 Built on branch `claude/hopeful-dijkstra-v18fjf`: the Thread and Tongues design (`docs/superpowers/specs/2026-12-22-thread-and-tongues-design.md`) for every reader-facing page family: home, library, book, reader, play page, Pass, Learn, sign-in, vault and account, contact and the legal pages, offline, the error pages and the page for closed regions. Checkout, the staff review page and a few smaller pages keep the present layout inside the new header and footer. Its templates are in `templates/web/tt/` and its stylesheets in `static/maison/tt/`.
 
-**Approval.** The owner has approved the home page on a desktop screen and its hero. The twelve inner pages, and the phone layouts of every page (home included), are built from drawings that still await the owner's approval, which is required before `MAISON_DESIGN=tt`.
+**Approval.** The owner approved the home page on a desktop screen and its hero, and on 22 December 2026 the twelve inner pages and the phone layouts of every page ("Approve all pages"), after a PDF of 19 pages of the built site (desktop beside phone, test books, motion off). This is approval of the look, not of the switch.
 
-**Production still serves the present design (`MAISON_DESIGN=bf`, the default).** Only the owner switches it, with `MAISON_DESIGN=tt`, once that approval is given; until then a staff member can preview it. Switching also changes the service worker, so that the offline page keeps its look without a network; under `bf` the worker's code and its rules for which files it keeps are unchanged.
+**Production still serves the present design (`MAISON_DESIGN=bf`, the default).** Only the owner switches it, with `MAISON_DESIGN=tt`; until then a staff member can preview it. Switching also changes the service worker, so that the offline page keeps its look without a network; under `bf` the worker's code and its rules for which files it keeps are unchanged.
 
 Checked locally: `web/test_tt_*.py`, with the design-independent suites run again under the new design (`web/test_tt_rerun.py`), and `e2e/local/run-tt-pages.sh`, a Chromium pass over every page at 1440, 390 and 320 pixels: no sideways scrolling, console errors or policy reports, no axe violations at WCAG 2.2 AA, 120-character titles, narration that plays on from page to page, and the offline page with the network cut. The full suite (PostgreSQL 16 container) ran 3,092 tests with 55 skipped and 3 environment-only failures: two assert PostgreSQL 17 or 18, and one needs the Python Playwright package, which is not installed here. The skips include the Python browser tests, for the same reason. That full run was made on the work committed at `4e84e1aa`, before the fix commits `9dd1c2ba` and `0066bb18` and the merge of main; it has not been repeated since. On the merged head `ce588d30` the `web` suite ran 936 tests, OK.
 
-**Not verified:** real phones, Safari, Firefox, a screen with a safe-area inset (a notch or a home bar), and the owner's review of the built pages.
+**Not verified:** real phones, Safari, Firefox, a screen with a safe-area inset (a notch or a home bar), and the running pages as the owner would see them (the approval was given on screenshots).
 
 **Before the switch to tt:**
 
-- The owner's approval of the inner pages and of the phone layouts.
 - The confirmed social addresses in `contracts/social-links.json`.
 - Behaviour tests for `static/maison/tt/home.js` (wrap-around, covers not focusable, resize) and for the menu in `static/maison/tt/tt.js` (open, Escape, outside click).
 - `lang` on text the browser draws that is still unmarked: the queued and offline notes (`client/reader.tsx`, `client/recovery.tsx`) and offer names (`client/commerce.tsx`, `client/media-sheets.tsx`).
