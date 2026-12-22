@@ -1438,3 +1438,9 @@ Root's reading (not the owner's words), kept narrow.
 6. It widens no spending authority: no paid overage, no purchased credits, no billable interface, no raised limit.
    The session's own usage figure is not written to the repository (owner instruction "Keep figures out"); counts of
    workers, tool calls and elapsed time are.
+
+## AQ. One Gemini listen of Earth mix 5 (22 December 2026)
+
+Asked "May I use the existing Gemini review budget for one listen of Earth mix 5?", the owner answered: "Allow Gemini listen"
+
+Reading: one quality review of mix 5 through `eav gemini-review` and the shared ledger, inside the unchanged US$8 soft and US$10 hard month limits and the US$2 final-master reserve. No other paid call, no purchase, no publication.
