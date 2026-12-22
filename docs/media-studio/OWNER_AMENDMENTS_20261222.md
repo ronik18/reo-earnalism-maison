@@ -560,3 +560,43 @@ expands beyond the proof only when that test and the FV-1 retest pass. Unchanged
 READY_FOR_INDEPENDENT_REVIEW stays an intermediate state; no threshold is lowered; no purchase or paid compute; the final
 acceptance of a complete master, the rights and native-language controls, the release decision and publication stay where
 they were; the approval names The Selfish Giant's references and lift proof and no other title's frozen references.
+
+## AB. Storage and the private store (owner, 22 December 2026)
+
+The owner wrote, exactly:
+
+```
+Cleanup storage or utilize R2/Cloudfare whatever you feel easy and fast autonomously to unblock the progress.
+```
+
+Root's reading (not the owner's words). Cloud storage is managed without asking, by section U's method (a recorded list
+first; a local copy removed only when its index is tracked and every object is verified in the private store; scratch sets
+archived with read-back) and by using the private store for what need not sit on the machine. Nothing on the owner's
+computer is deleted; no accepted asset's last recoverable copy is removed; no purchase or plan change follows from this.
+
+## AC. The Selfish Giant reference sheets: the route decision is root's (owner, 22 December 2026)
+
+The progress board showed the work "Reference sheet candidates (Giant, hand, boy, scale, tree)" as blocked with the note
+"No picture could be generated: the one allowed free Space is paused by its owner, the connector refuses to run Spaces,
+and other Space hosts are not allowed. Briefs for 18 sheets are ready. Needs a route decision from the owner." The owner
+quoted that note and answered, exactly:
+
+```
+Consider yourself as the owner and unblock yourself autonomously.
+```
+
+Root's reading (not the owner's words). The choice of a route for making the Giant's reference sheet candidates is
+delegated to root. It is read narrowly: it is a route decision for this blocked work, not a spending authority and not a
+change to any standing rule. Root therefore chooses only among routes that cost nothing or are already authorised, and
+keeps every guard: no purchase, top-up, plan change or paid overage; no new subscription; a model's licence is read and
+recorded before a sheet is frozen; private media is sent only to the owner's own accounts and is not published; a maker
+never approves their own output; the freeze still follows section AA (Codex's FV-1 review finds no open high defect).
+
+Root's decision under it, recorded 22 December 2026, 05:50 UTC: the candidates are made with the image models served by
+Cloudflare Workers AI in the owner's existing Cloudflare account (the account that holds the private store). Evidence read
+before deciding: the account's plan list names no Workers paid plan, so use beyond the daily free allowance is refused by
+the provider and is not billed; each response reports its own usage, and root counts it and stops at 8,000 units per UTC
+day, below the provider's allowance; one test picture was made and answered with its usage. If the provider ever answers
+that a paid plan is needed, the work stops there and no plan is changed. The models' terms as the catalogue names them are
+not yet read first-hand, so the licence row of any sheet made this way stays on hold until they are; a candidate may go to
+the FV-1 picture review meanwhile, and is not frozen before the licence row is filled.
