@@ -329,3 +329,106 @@ only as whole source sentences, merely attributed."
 ## Not covered in this round
 
 The other workers' uncommitted files, the mirror (still rules 13), any legal question, and whether a real reader reads.
+
+# Third re-check (superset build) (22 December 2026)
+
+Same reviewer role, author of none of the fixes. Object: the uncommitted `eav/releasegate.py` (sha256 c4457c94…) and
+`eav/publication_contract.py` (23f8136a…) with their six test files. All eight hashes matched the list given, and the six
+files re-read at the end of the review were unchanged. Baseline: the committed rules 13 gate at c49a06d6. Nothing here is
+legal advice or a clearance.
+
+## Verdict: ACCEPT
+
+No rules 13 hold was lost in this round. The build may be committed. The points in section 4 do not block that; they are
+conditions before any title relies on an excerpt or comes near a PASS. Acceptance of the gate is not acceptance of any film.
+
+## 1. The findings
+
+| Finding | Class | Reviewer's reproduction |
+|---|---|---|
+| RC14-08 carriage return | FIXED | all seven strings filed last round hold again through the whole gate, with a read signed |
+| RC14-09 straddled quotation | FIXED | `… are subject". To counsel.` holds; the plain attributed quotation still passes |
+| RC14-10 excerpt binding | FIXED for bound excerpts; what it leaves is RC14-14 and RC14-15 | section 3 |
+| RC14-11 who read it | OPEN as a named limit; the filed spellings are fixed | `producer`, `the-producer`, `root`, `role-pr0ducer` hold, as does a `read_at` before the newest review; `maker`, `coordinator`, `main-session`, `root2` pass; role `owner` still needs no words of the owner |
+| RC14-12 what the list omits | OPEN in part, low | fixed: keys over empty containers are listed, a PDF that decodes as text must be opened. Left: a one- or two-word key over an object shows only in the place pointer; an uncited binary is covered by hash only |
+| RC14-13 fixture name | FIXED | with a random name, or `abc_tbd_9`, put back in `test_release_record.py`, its own new test fails |
+
+## 2. The superset claim
+
+**True by construction for the wording checks; true by inspection, not by construction, for the rest of the gate.**
+
+- The kept functions were compared with the commit by syntax tree, not through the pin test. Ten names are identical apart from
+  the suffix. The eleventh, `_negative_in_path_r13`, was compared by eye: rules 13 names it without the leading underscore, and
+  its body is the same. Every shared table and pattern they use has the same value as in the commit.
+- The rules 14 exemption takes nothing from what rules 13 reads: each side strips its own quotations from the original text, and
+  the rules 13 side gets every verbatim quotation, as before.
+- `tripwire` is one loop with the OR inside. The new key checks come first, but each only adds a reason.
+- `releasegate.py`: the wording list, the excerpt route, the file-name classes, the binary handling and the read record run after
+  all rules 13 judgements and can only turn PASS into HOLD. "Not relied on" (an old contract, a file of a gate not at PASS) decides
+  what is listed for reading; it never removes a rules 13 check.
+- A record or manifest with a repeated key is now refused. A missing record or attestation is itself a hold, so no PASS comes of
+  it. One side effect: a record whose last repeated value said FAIL now gives HOLD where rules 13 gave FAIL. Neither can publish.
+- This part rests on reading the difference and on the title comparison below. A later change to `releasegate.py` is not
+  protected by the pin.
+
+**Reviewer's own differential, against the real rules 13 modules, new generators and seeds:**
+
+| Input | Number | Held by rules 13 | Lost |
+|---|---|---|---|
+| hold strings altered with about 45 separators, look-alikes, full-width letters and case (three checks each) | 42,000 | 39,886 positive checks | **0** |
+| JSON objects and registered records made from them | 21,000 | not counted | **0** |
+| bases of one to three quotations, exempted sets differing between the rules | 21,000 | 19,201 | **0** |
+| whole fixture titles, one or two changes each, real read signed | 450 | 258 | **0** |
+
+Of the 450 titles, 258 hold under both, 101 are new holds, 91 pass under both; no gate was looser and none raised an exception.
+
+## 3. Excerpts
+
+Held, as they should be: a range off by one; text without its line break; a wrong hash; a source outside the title, by absolute
+path, by `../` or through a link; plain text under `excerpts/`; an excerpt whose source changed or was deleted later; a log whose
+earlier lines were edited. A hold word inside a bound excerpt cited by a review still holds.
+A link inside the title and an `@repo/` source are followed, and the list names the path as written.
+
+Passing with a signed read:
+
+- **RC14-14 (MEDIUM; condition before a title relies on an excerpt). A condition cut at a line end.** Source line 1 "The estate
+  clears the text for commercial use", line 2 "subject to payment of the fee.": an excerpt of line 1 passes. The list says "lines 1
+  to 1 of 2", so the reader is told that something is left out, not what. Repair: list the first non-blank line before and after the
+  excerpt as "left out, follows", or refuse an excerpt that does not end where a sentence or a record ends.
+- For a live log, the prefix hash is deliberate, but the list then says only "lines 2 to 2", and a later line "approval withdrawn"
+  neither shows nor voids the read. Repair: for logs also show how many lines followed when the excerpt was made.
+- **RC14-15 (LOW). A look-alike of a bound excerpt.** The same record with **invented** text passes when saved outside `excerpts/`
+  as `.txt` or `.md`, inside a JSON list, one level down in a JSON object, or under `Excerpts/` as `.txt`. The gate compares
+  nothing, but the reader sees a source, a sha256 and line numbers. Repair: refuse any relied-on file that carries
+  `eav.excerpt/1` and was not checked as an excerpt.
+- **The trimmed copy outside `excerpts/`, or an excerpt of a trimmed copy.** Lets through a true sentence without its
+  condition, or simply a false text. This is the oldest reliance of the gate: it cannot know that a file on disk is all of what
+  someone wrote. Rules 13 allowed the same. It is serious in effect and small as a change. The read does **not** cure it: the
+  reader sees only the copy. Only a capture made by someone other than the producer, or a reader who opens the source, does.
+
+## 4. The three stated limits
+
+| Limit | Grade | Reason, and when it stops being acceptable |
+|---|---|---|
+| `read_at` is compared only with `reviewed_at` | acceptable | the list hash already binds the content; the date is a consistency check |
+| the reader is judged by spelling | acceptable while every real title is HOLD | no spelling rule can show who read. Before a first PASS the procedure must: the reader files the record, and an `owner` record cites the owner's own words by path and sha256 |
+| a trimmed copy outside `excerpts/` | acceptable while every real title is HOLD | before a first PASS, each document that a PASS rests on needs a recorded capture (who, when, from where, whole or part), and the reader should open the source for ownership, licence and legal release |
+
+None is a blocker for committing the gate. The second and third are conditions of the first real release, not paperwork after it.
+
+**Should rules 14 be cut down?** Not needed: no rules 13 hold was lost. The kept rules 13 functions are the right design. If a
+later round does lose one, freeze the wording additions rather than extend the spellings further: each yields little, and the
+read step is what covers wording no list can foresee.
+
+## 5. Runs
+
+- One file per run, all passed: wording corpus 17 (561 subtests), releasegate 85 (60), publication-contract 84 (222),
+  release-origin 145 (453), release-integration 6, release-record 16, title-literals 15; the real title's release tests 77.
+- Real title, in memory on a records-only copy: HOLD on 11 of 11, nothing relied on, empty wording list, no quotation exempted.
+- The 11 known false holds are unchanged.
+- Not repeated this round: the fuzz of altered title records (0 exceptions last round on the earlier revision) and the size of
+  the full reading list, whose finding stands (the long working documents must become excerpts before anyone is asked to sign).
+
+## Not covered in this round
+
+The mirror copies, the other workers' uncommitted files, any legal question, and whether a real reader reads.

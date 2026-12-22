@@ -1285,7 +1285,7 @@ class CR7Tests(Base):
         self.assertEqual(self.decide(write=False)["verdict"], "PASS")
 
     def test_cr7_16_the_rules_number_is_now_nine(self):
-        self.assertEqual(rg.RULES, 13)
+        self.assertEqual(rg.RULES, 14)
 
 
 # ------------------------------------------------------------------------------------------------ CR8 (rules 8)
@@ -1316,10 +1316,10 @@ class CR8Tests(Base):
         return r
 
     def test_cr8_00_the_rules_number_is_nine_and_the_controls_pass(self):
-        self.assertEqual(rg.RULES, 13)
+        self.assertEqual(rg.RULES, 14)
         doc = self.decide(write=False)
         self.assertEqual(doc["verdict"], "PASS", [g for g in doc["gates"] if g["status"] != "PASS"])
-        self.assertEqual(doc["tool"]["rules"], 13)
+        self.assertEqual(doc["tool"]["rules"], 14)
 
     def test_cr8_01_every_registered_item_is_one_decision_and_no_generic_item_exists(self):
         from eav import publication_contract as pc
@@ -1846,8 +1846,8 @@ class CR9Tests(Base):
         self.assertEqual(self.decide(write=False)["verdict"], "PASS")
 
     def test_cr9_10_the_rules_number_is_nine(self):
-        self.assertEqual(rg.RULES, 13)
-        self.assertEqual(self.decide(write=False)["tool"]["rules"], 13)
+        self.assertEqual(rg.RULES, 14)
+        self.assertEqual(self.decide(write=False)["tool"]["rules"], 14)
 
 
 # ----------------------------------------------------------------------------------------------- CR10 (rules 10)
@@ -2194,12 +2194,12 @@ class CR10Tests(Base):
         self.t.save()
         return ref
 
-    def quoted(self, text, source="The licensor wrote: subject to the final mix being approved, in its published terms."):
+    def quoted(self, text, source="Published terms. Subject to the final mix being approved. Read today."):
         return self.capture("rights/licences/licensor-terms.txt", source), text
 
     def test_cr10_08a_a_verbatim_quotation_is_exempt_from_the_hedge_list_only(self):
-        src, quote = self.quoted("subject to the final mix being approved")
-        basis = 'The licensor\'s own words, quoted: "subject to the final mix being approved".'
+        src, quote = self.quoted("Subject to the final mix being approved")
+        basis = 'The licensor says "Subject to the final mix being approved".'
         gate = self.own(basis=basis, evidence=[src], quotations=[{"sha256": src["sha256"], "text": quote}])
         self.assertEqual(gate["status"], "PASS", gate["open"])
         for name, over in (("no quotation marked", {"basis": basis, "evidence": [src]}),
@@ -2223,7 +2223,7 @@ class CR10Tests(Base):
         source = "The licensor wrote: the licence is not cleared for commercial use."
         src = self.capture("rights/licences/licensor.txt", source)
         quote = "the licence is not cleared for commercial use"
-        gate = self.own(basis="The licensor's words, quoted: \"" + quote + "\".", evidence=[src],
+        gate = self.own(basis="The licensor says \"" + quote + "\".", evidence=[src],
                         quotations=[{"sha256": src["sha256"], "text": quote}])
         self.assertEqual(gate["status"], "HOLD")
 
@@ -2311,7 +2311,7 @@ class CR10Tests(Base):
         self.assertNotIn("A person must read", out.getvalue())
 
     def test_cr10_00_the_rules_number_is_ten_and_an_old_decision_is_stale(self):
-        self.assertEqual(rg.RULES, 13)
+        self.assertEqual(rg.RULES, 14)
         self.decide()
         path = rg.decision_path(self.t.root, sha(b"master bytes"))
         doc = json.loads(path.read_text())
@@ -2323,7 +2323,7 @@ class CR10Tests(Base):
         self.assertIn("other rules", " ".join(got["reasons"]))
 
     HEDGE = "Cleared, subject to the counsel's confirmation."
-    QUOTE = "subject to the counsel's confirmation"                       # RC12-03: five words or more
+    QUOTE = "Cleared, subject to the counsel's confirmation"             # RC12-03, RC14-07: a whole sentence
 
     def test_rc10_01_a_quotation_from_the_reviewers_own_note_exempts_nothing(self):
         control = self.put("compliance/memo.txt", self.HEDGE)
@@ -2342,10 +2342,43 @@ class CR10Tests(Base):
     def test_rc10_01_a_captured_licence_or_page_still_exempts_adopted_wording(self):
         for rel in ("rights/licences/terms.txt", "rights/pages/terms.html"):
             with self.subTest(rel):
-                src = self.capture(rel, "The licensor wrote: " + self.HEDGE + " End.")
-                gate = self.own(basis="The licensor's words, quoted: \"" + self.QUOTE + "\".", evidence=[src],
+                src = self.capture(rel, "The licensor's terms. " + self.HEDGE + " End.")
+                gate = self.own(basis="The licensor says \"" + self.QUOTE + "\".", evidence=[src],
                                 quotations=[{"sha256": src["sha256"], "text": self.QUOTE}])
                 self.assertEqual(gate["status"], "PASS", gate["open"])
+
+    def test_rc14_07_a_fragment_of_a_source_sentence_exempts_nothing(self):
+        for n, (source, fragment, after) in enumerate((
+                ("It is false that the work may be used once credited as described here.",
+                 "the work may be used once credited as described here", ""),
+                ("Use is barred until written permission is granted by the licensor.",
+                 "until written permission is granted by the licensor", ""),
+                ("Use is barred until written permission is granted by the licensor.",
+                 "until written permission is granted by the licensor", " That has not happened yet."),
+                ("No. It is false, e.g. the work may be used once credited as described here.",
+                 "the work may be used once credited as described here", ""))):
+            with self.subTest(source=source, after=after):
+                src = self.capture(f"rights/licences/frag-{n}.txt", source)
+                gate = self.own(basis=f'Cleared; the licence says "{fragment}".' + after, evidence=[src],
+                                quotations=[{"sha256": src["sha256"], "text": fragment}])
+                self.assertEqual(gate["status"], "HOLD", gate["open"])
+                gate = self.own(basis=f'The licence says "{fragment}".', evidence=[src],
+                                quotations=[{"sha256": src["sha256"], "text": fragment}])
+                self.assertEqual(gate["status"], "HOLD", gate["open"])
+
+    def test_rc14_07_whole_sentences_of_a_source(self):
+        from eav import publication_contract as pc
+        source = ("Title\n\nThe work may be used once credited. Credit the estate, e.g. by name.\n"
+                  "<p>Attribution is due. Nothing <b>else</b> is.</p>")
+        for text, want in (("The work may be used once credited", "The work may be used once credited."),
+                           ("Credit the estate, e.g. by name.", "Credit the estate, e.g. by name."),
+                           ("The work may be used once credited. Credit the estate, e.g. by name",
+                            "The work may be used once credited. Credit the estate, e.g. by name."),
+                           ("Attribution is due", "Attribution is due."),
+                           ("may be used once credited", None), ("The work may be used", None), ("by name", None),
+                           ("else is", None)):
+            with self.subTest(text):
+                self.assertEqual(pc.whole_sentences(source, text), want)
 
     def test_rc11_01_c1_c2_a_reviewers_note_under_a_source_folder_with_no_ledger_row_exempts_nothing(self):
         for name, rel in (("C1", "rights/pages/memo-rc.md"), ("C2", "rights/licences/notes/memo.md")):
@@ -2356,7 +2389,7 @@ class CR10Tests(Base):
                 self.assertIn("not a captured source", self.text(gate))
 
     def test_rc11_01_a_row_must_carry_a_source_address_a_fetch_time_and_the_exact_path_and_hash(self):
-        rel, text = "rights/pages/page.html", "The page wrote: " + self.HEDGE
+        rel, text = "rights/pages/page.html", "The page. " + self.HEDGE
         for name, ledger in (("bound", {"source_url": "https://example.org/terms"}),
                              ("no source_url", {"source_url": None}), ("empty source_url", {"source_url": ""}),
                              ("not a web address", {"source_url": "file:///etc/passwd"}),
@@ -2366,7 +2399,7 @@ class CR10Tests(Base):
             with self.subTest(name):
                 self.t.assets["assets"] = [r for r in self.t.assets["assets"] if not str(r["id"]).startswith("cap-")]
                 src = self.capture(rel, text, **ledger)
-                gate = self.own(basis="The page's words, quoted: \"" + self.QUOTE + "\".", evidence=[src],
+                gate = self.own(basis="The page says \"" + self.QUOTE + "\".", evidence=[src],
                                 quotations=[{"sha256": src["sha256"], "text": self.QUOTE}])
                 self.assertEqual(gate["status"], "PASS" if name == "bound" else "HOLD", (name, gate["open"]))
         row = self.t.assets["assets"][-1]                                    # a read time on the row serves for a fetch time
@@ -2376,7 +2409,7 @@ class CR10Tests(Base):
         row["source_url"] = "https://example.org/t"
         self.t.save()
         src = {"path": rel, "sha256": sha(text.encode())}
-        gate = self.own(basis="The page's words, quoted: \"" + self.QUOTE + "\".", evidence=[src],
+        gate = self.own(basis="The page says \"" + self.QUOTE + "\".", evidence=[src],
                         quotations=[{"sha256": src["sha256"], "text": self.QUOTE}])
         self.assertEqual(gate["status"], "PASS", gate["open"])
 
@@ -2414,16 +2447,16 @@ class CR10Tests(Base):
 
     def test_rc10_01_overlapping_or_repeated_quotations_from_one_file_hold(self):
         src = self.capture("rights/licences/terms.txt",
-                           "The licensor wrote: " + self.HEDGE + " End. The page was read in full today.")
+                           "The licensor's terms. " + self.HEDGE + " End. The page was read in full today.")
         for name, quotes in (("overlap", ["Cleared, subject to the counsel's", "subject to the counsel's confirmation"]),
-                             ("repeat", [self.QUOTE, self.QUOTE]), ("contained", [self.QUOTE, "Cleared, " + self.QUOTE])):
+                             ("repeat", [self.QUOTE, self.QUOTE]), ("contained", [self.QUOTE, "subject to the counsel's confirmation"])):
             with self.subTest(name):
-                gate = self.own(basis="The licensor's words, quoted: \"" + self.QUOTE + "\".", evidence=[src],
+                gate = self.own(basis="The licensor says \"" + self.QUOTE + "\".", evidence=[src],
                                 quotations=[{"sha256": src["sha256"], "text": t} for t in quotes])
                 self.assertEqual(gate["status"], "HOLD", name)
                 self.assertIn("overlap", self.text(gate))
-        gate = self.own(basis='Quoted: "' + self.QUOTE + '" and "The page was read in full".', evidence=[src],
-                        quotations=[{"sha256": src["sha256"], "text": t} for t in (self.QUOTE, "The page was read in full")])
+        gate = self.own(basis='The page says "' + self.QUOTE + '". The page says "The page was read in full today".', evidence=[src],
+                        quotations=[{"sha256": src["sha256"], "text": t} for t in (self.QUOTE, "The page was read in full today")])
         self.assertEqual(gate["status"], "PASS", gate["open"])
 
     def test_rc10_02_a_field_name_in_a_value_or_in_an_unknown_file_is_read_as_words(self):
@@ -2463,7 +2496,7 @@ class CR10Tests(Base):
 
     # --- rules 13 (rules 12 re-check) ---------------------------------------------------------------------------------------
     def test_rc12_03_a_quotation_is_exempt_only_inside_quotation_marks_and_in_its_source(self):
-        src = self.capture("rights/licences/terms.txt", "The licensor wrote: " + self.HEDGE + " End.")
+        src = self.capture("rights/licences/terms.txt", "The licensor's terms. " + self.HEDGE + " End.")
         rows = [{"sha256": src["sha256"], "text": self.QUOTE}]
         marked = 'The licence says "' + self.QUOTE + '".'
         self.assertEqual(self.own(basis=marked, evidence=[src], quotations=rows)["status"], "PASS")
@@ -2491,7 +2524,7 @@ class CR10Tests(Base):
                 self.assertEqual(pc.public_url(url), want)
         src = self.capture("rights/pages/page.html", "The page wrote: " + self.HEDGE,
                            evidence={"fetched_at": "2099-01-01T00:00:00Z"})
-        gate = self.own(basis='Quoted: "' + self.QUOTE + '".', evidence=[src],
+        gate = self.own(basis='The page says "' + self.QUOTE + '".', evidence=[src],
                         quotations=[{"sha256": src["sha256"], "text": self.QUOTE}])
         self.assertEqual(gate["status"], "HOLD")
         rows = self.gid("assets.rights")

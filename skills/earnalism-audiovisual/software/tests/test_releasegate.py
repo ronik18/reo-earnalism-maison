@@ -163,6 +163,11 @@ MODEL_MUSIC = {"ai_generated": True, "origin": "ai_generated", "ownership_claim"
                "attribution_reason": "the licence asks for none on audio", "restrictions": "none stated in the licence as read"}
 
 
+def wording_read_done():
+    """A patcher that stands for a valid rights/wording-read.json, for tests of other gate rules."""
+    return mock.patch.object(rg, "_wording_read_problem", lambda reader, listing: None)
+
+
 class Title:
     """A title root inside a small repository, with records that give PASS on every gate."""
 
@@ -263,6 +268,9 @@ class Base(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.t = Title(self.tmp.name)
+        # Rules 14: the person's read of the wording is taken as done here, as the contract layer is below; WordingReadTests
+        # exercises the real step.
+        self.read_checks = wording_read_done(); self.read_checks.start(); self.addCleanup(self.read_checks.stop)
         # Focused legacy-gate unit tests isolate the additional contract contributions.
         # Real coupled eleven-gate/package verification is exercised in test_release_integration.
         self.policy_root = mock.patch.object(rg, "_TRUSTED_REPO", self.t.repo)
@@ -286,6 +294,364 @@ class Base(unittest.TestCase):
 
     def verify(self):
         return rg.verify_decision(rg.decision_path(self.t.root, sha(b"master bytes")), self.t.film)
+
+
+class WordingReadTests(Base):
+    """Rules 14: a PASS only where someone other than the producer has read the exact wording it rests on."""
+
+    def setUp(self):
+        super().setUp()
+        self.read_checks.stop()
+
+    def record(self, digest, **over):
+        doc = {"schema": rg.WORDING_READ_SCHEMA, "title_id": "demo", "list_sha256": digest, "opened": [], "reader": "role-reader",
+               "reader_role": "independent-reviewer", "producer": "role-producer", "read_at": "2026-12-17T11:30:00Z",
+               "verdict": "no unresolved condition found"}
+        doc.update(over)
+        self.t.write(rg.WORDING_READ, json.dumps(doc))
+
+    def digest(self):
+        return self.decide(write=False)["wording_read_list"]["sha256"]
+
+    def assert_not_read(self, doc):
+        self.assertEqual(doc["verdict"], "HOLD")
+        self.assertEqual([g["id"] for g in doc["gates"] if g["status"] != "HOLD"], [])
+        self.assertTrue(any(o.startswith(rg.NOT_READ) for g in doc["gates"] for o in g["open"]))
+
+    def test_without_a_record_every_gate_holds_and_with_one_the_title_passes(self):
+        doc = self.decide(write=False)
+        self.assert_not_read(doc)
+        self.assertTrue(all(any(o.startswith(rg.NOT_READ) for o in g["open"]) for g in doc["gates"]))
+        listed = doc["wording_read_list"]
+        self.assertEqual(listed["count"], len(listed["entries"]))
+        texts = {e["text"] for e in listed["entries"]}
+        for text in ("synthetic test basis, not a real review", "none stated in the licence as read", "PASS",
+                     "rendered, not photographed"):
+            self.assertIn(text, texts)
+        self.record(listed["sha256"])
+        doc = self.decide()
+        self.assertEqual(doc["verdict"], "PASS", [g["open"] for g in doc["gates"] if g["status"] != "PASS"])
+        self.assertEqual(doc["wording_read_list"], listed)                     # the record is not part of what it reads
+        self.assertIn(rg.WORDING_READ, doc["evidence_sha256"])
+        self.assertTrue(self.verify()["ok"], self.verify()["reasons"])
+
+    def test_a_record_that_is_not_an_independent_read_of_this_list_holds(self):
+        digest = self.digest()
+        self.record(digest)
+        self.assertEqual(self.decide(write=False)["verdict"], "PASS")
+        for name, over in (("another list", {"list_sha256": "0" * 64}), ("the producer", {"reader": "role-producer"}),
+                           ("the producer in capitals", {"reader": "Role-Producer"}), ("a name", {"reader": "A Person"}),
+                           ("no role", {"reader_role": ""}), ("another producer", {"producer": "role-other"}),
+                           ("another title", {"title_id": "other"}), ("no zone", {"read_at": "2026-12-17T11:30"}),
+                           ("read tomorrow", {"read_at": "2026-12-19T00:00:00Z"}), ("another verdict", {"verdict": "PASS"}),
+                           ("padded verdict", {"verdict": "no unresolved condition found "}), ("an extra key", {"note": "x"})):
+            with self.subTest(name):
+                self.record(digest, **over)
+                self.assert_not_read(self.decide(write=False))
+
+    def test_any_change_to_a_listed_string_voids_the_record(self):
+        def change(name):
+            if name == "row note":
+                self.t.assets["assets"][0]["notes"] = "read again"
+            elif name == "restrictions":
+                self.t.assets["assets"][2]["restrictions"] += "."
+            elif name == "disclosure":
+                self.t.disclosure["synthetic_or_altered_picture"] += " "
+            else:
+                self.t.write("rights/review.md", "review, edited")
+            self.t.save()
+        for name in ("row note", "restrictions", "disclosure", "a cited prose file"):
+            with self.subTest(name):
+                before = self.digest()
+                self.record(before)
+                self.assertEqual(self.decide(write=False)["verdict"], "PASS")
+                change(name)
+                self.assertNotEqual(self.digest(), before)
+                self.assert_not_read(self.decide(write=False))
+
+    def test_the_step_only_adds_holds(self):
+        self.t.clearance["ownership"]["status"] = "HOLD"
+        self.t.clearance["factual_verification"]["status"] = "FAIL"
+        self.t.save()
+        unread = self.decide(write=False)
+        self.record(unread["wording_read_list"]["sha256"])
+        read = self.decide(write=False)
+        rank = {"PASS": 0, "HOLD": 1, "FAIL": 2}
+        for a, b in zip(unread["gates"], read["gates"]):
+            self.assertGreaterEqual(rank[a["status"]], rank[b["status"]], a["id"])
+            self.assertEqual([o for o in a["open"] if not o.startswith(rg.NOT_READ)], b["open"], a["id"])
+        self.assertEqual(read["verdict"], "FAIL")
+        self.assertEqual(unread["verdict"], "FAIL")
+
+    # ---- RC14-01: the list is what a PASS relies on ----------------------------------------------------------------------
+    def listed(self):
+        return self.decide(write=False)["wording_read_list"]
+
+    def read_and_pass(self, **over):
+        listed = self.listed()
+        self.record(listed["sha256"], opened=listed["opened_required"], **over)
+        doc = self.decide()
+        self.assertEqual(doc["verdict"], "PASS", [g["open"] for g in doc["gates"] if g["status"] != "PASS"])
+        return doc
+
+    def test_logs_the_decision_and_the_read_itself_do_not_void_a_read(self):
+        log = self.t.root / "decisions.jsonl"
+        log.write_text('{"note": "first job"}\n')
+        self.t.write("docs/heartbeat.json", "{}")
+        listed = self.read_and_pass()["wording_read_list"]
+        with open(log, "a") as handle:
+            handle.write('{"note": "release decided and wording read; not cleared, awaiting counsel"}\n')
+        self.t.write("docs/heartbeat.json", '{"beat": 2}')
+        self.assertEqual(self.listed(), listed)
+        self.assertEqual(self.decide()["verdict"], "PASS")
+        self.assertEqual(self.listed(), listed)                                # nor does writing the decision, twice
+        self.assertFalse([f for f in listed["files"] if "decisions" in f or "heartbeat" in f or f == rg.WORDING_READ])
+
+    def test_a_live_log_cited_whole_holds_and_an_excerpt_file_is_listed_with_its_text(self):
+        line = '{"note": "editorial approval of the wording"}\n'
+        self.t.write("decisions.jsonl", line)
+        evidence = self.t.clearance["editorial_approval"]["evidence"]
+        evidence.append("decisions.jsonl")
+        self.t.save()
+        doc = self.decide(write=False)
+        regions = [g for g in doc["gates"] if g["id"] == "regions.eligibility"][0]
+        self.assertEqual(regions["status"], "HOLD")
+        self.assertTrue(any("decisions.jsonl is a live log" in o for o in regions["open"]), regions["open"])
+        self.assertNotIn("decisions.jsonl", doc["wording_read_list"]["files"])
+        self.excerpt("rights/excerpts/approval.json", "decisions.jsonl", 1, 1, line)
+        evidence[-1] = "rights/excerpts/approval.json"
+        self.t.save()
+        listed = self.read_and_pass()["wording_read_list"]
+        texts = [e["text"] for e in listed["entries"]]
+        self.assertIn(line, texts)                                             # the text, not only its hash
+        self.assertIn("excerpt of decisions.jsonl, lines 1 to 1", texts)
+        with open(self.t.root / "decisions.jsonl", "a") as handle:
+            handle.write('{"note": "a later entry"}\n')                       # the log grows: the lines are still there
+        self.assertEqual(self.listed(), listed)
+        self.t.write("decisions.jsonl", line.replace("approval", "refusal of approval"))
+        self.assert_excerpt_refused("rights/excerpts/approval.json")
+
+    # ---- RC14-10: an excerpt is bound to its source -----------------------------------------------------------------------
+    def excerpt(self, rel, src, first, last, text, **over):
+        doc = {"schema": rg.EXCERPT_SCHEMA, "source": src, "source_sha256": sha((self.t.root / src).read_bytes()),
+               "first_line": first, "last_line": last, "text": text}
+        doc.update(over)
+        self.t.write(rel, json.dumps(doc))
+
+    def assert_excerpt_refused(self, rel):
+        doc = self.decide(write=False)
+        regions = self.gate(doc, "regions.eligibility")
+        self.assertEqual(regions["status"], "HOLD")
+        self.assertTrue(any(rel + " is not a bound excerpt" in o for o in regions["open"]), regions["open"])
+        self.assertNotEqual(doc["verdict"], "PASS")
+
+    def test_an_excerpt_not_bound_to_its_source_is_not_relied_on(self):
+        first, rest = "The estate clears the text for commercial use.\n", "The fee was paid in full.\n"
+        self.t.write("rights/letter.txt", first + rest)
+        rel = "rights/excerpts/letter.json"
+        self.t.clearance["editorial_approval"]["evidence"].append(rel)
+        self.t.save()
+        self.excerpt(rel, "rights/letter.txt", 1, 1, first)
+        listed = self.read_and_pass()["wording_read_list"]
+        self.assertIn("excerpt of rights/letter.txt, lines 1 to 1 of 2", [e["text"] for e in listed["entries"]])
+        for name, args, over in (
+                ("other text", (1, 1, first.replace("clears", "cleared")), {}), ("part of a line", (1, 1, "The estate"), {}),
+                ("other lines", (2, 2, first), {}), ("past the end", (1, 3, first + rest), {}), ("line zero", (0, 1, first), {}),
+                ("another sha", (1, 1, first), {"source_sha256": "0" * 64}),
+                ("prefix sha of a file that is no log", (1, 1, first), {"source_sha256": sha(first.encode())}),
+                ("no source", (1, 1, first), {"source": "rights/none.txt"}), ("itself", (1, 1, first), {"source": rel}),
+                ("outside", (1, 1, first), {"source": "../../../x"}), ("an extra key", (1, 1, first), {"note": "x"}),
+                ("a number as text", (1, 1, first), {"first_line": "1"})):
+            with self.subTest(name):
+                self.excerpt(rel, "rights/letter.txt", *args, **over)
+                self.assert_excerpt_refused(rel)
+        self.excerpt(rel, "rights/letter.txt", 1, 1, first)
+        self.t.write("rights/letter.txt", first + "This is subject to payment of the fee.\n")     # the source changes
+        self.assert_excerpt_refused(rel)
+        bare = "rights/excerpts/letter.txt"                                    # a bare copy in the excerpts folder
+        self.t.write(bare, first)
+        self.t.clearance["editorial_approval"]["evidence"][-1] = bare
+        self.t.save()
+        self.assert_excerpt_refused(bare)
+
+    # ---- RC14-11, RC14-12 --------------------------------------------------------------------------------------------------
+    def test_no_spelling_of_the_producer_reads_and_no_read_predates_what_it_read(self):
+        digest = self.digest()
+        for reader in ("producer", "the-producer", "x-role-producer", "producer-role", "role-pr0ducer", "r0le_producer",
+                       "producer.role", "root", "role-root", "role"):
+            with self.subTest(reader):
+                self.record(digest, reader=reader)
+                self.assert_not_read(self.decide(write=False))
+        self.assertEqual(self.listed()["newest_record_at"], "2026-12-17T11:00:00+00:00")
+        self.record(digest, read_at="2026-12-17T10:59:59Z")
+        doc = self.decide(write=False)
+        self.assert_not_read(doc)
+        self.assertTrue(any("read_at predates" in o for g in doc["gates"] for o in g["open"]))
+
+    def test_keys_over_empty_containers_and_a_pdf_that_decodes_are_shown(self):
+        self.cite(b'{"declined": [], "refused_by": {}}', "rights/note.json")
+        self.assertLessEqual({"declined", "refused_by"}, {e["text"] for e in self.listed()["entries"]})
+        raw = b"%PDF-1.4\nstream of plain bytes\n"
+        self.cite(raw, "rights/terms-note")
+        listed = self.listed()
+        self.assertEqual(listed["opened_required"], [sha(raw)])
+        self.assertLessEqual({raw.decode(), "not text: open it; sha256 " + sha(raw)}, {e["text"] for e in listed["entries"]})
+
+    def test_only_the_contract_in_force_is_listed(self):
+        for n in (1, 2):
+            self.t.write(f"prove/contract-v{n}.json", json.dumps({"note": f"contract wording {n}"}))
+        patch = mock.patch.object(prove, "governing", return_value={"version": 2})
+        patch.start()
+        self.addCleanup(patch.stop)
+        listed = self.read_and_pass()["wording_read_list"]
+        self.assertIn("prove/contract-v2.json", listed["files"])
+        self.assertNotIn("prove/contract-v1.json", listed["files"])
+        self.t.write("prove/contract-v1.json", json.dumps({"note": "an older text, edited"}))
+        self.assertEqual(self.listed(), listed)
+        self.t.write("prove/contract-v2.json", json.dumps({"note": "the contract in force, edited"}))
+        self.assertNotEqual(self.listed()["sha256"], listed["sha256"])
+        self.assert_not_read(self.decide(write=False))
+
+    def test_a_superseded_record_cited_whole_holds(self):
+        for n in (1, 2):
+            self.t.write(f"prove/contract-v{n}.json", json.dumps({"note": f"contract wording {n}"}))
+        patch = mock.patch.object(prove, "governing", return_value={"version": 2})
+        patch.start()
+        self.addCleanup(patch.stop)
+        evidence = self.t.clearance["editorial_approval"]["evidence"]
+        for rel in ("rights/script-clearance-v1.md", "rights/record-superseded.json", "prove/contract-v1.json"):
+            with self.subTest(rel):
+                if not rel.startswith("prove/"):
+                    self.t.write(rel, json.dumps({"note": "an older record"}))
+                evidence.append(rel)
+                self.t.save()
+                doc = self.decide(write=False)
+                gate = [g for g in doc["gates"] if g["id"] == "regions.eligibility"][0]
+                self.assertEqual(gate["status"], "HOLD")
+                self.assertTrue(any(rel + " is a superseded record" in o for o in gate["open"]), gate["open"])
+                self.assertNotIn(rel, doc["wording_read_list"]["files"])
+                evidence.pop()
+
+    def test_any_change_to_any_relied_on_file_is_noticed(self):
+        listed = self.read_and_pass()["wording_read_list"]
+        for entry in listed["entries"]:
+            self.assertTrue({place.split("#")[0] for place in entry["at"]} <= set(listed["files"]), entry)
+        self.assertEqual(len({e["text"] for e in listed["entries"]}), listed["count"])       # each distinct string once
+        self.assertEqual(sorted(listed["gates"]), sorted(rg.GATES))
+        self.assertIn("rights/script-clearance.json", listed["files"])                        # the clearance in force
+        changed = 0
+        for rel in sorted(listed["files"]):
+            path = self.t.repo / rel[len(rg.REPO):] if rel.startswith(rg.REPO) else self.t.root / rel
+            raw = path.read_bytes()
+            path.write_bytes(raw + b" ")
+            try:
+                self.assertNotEqual(self.decide(write=False)["verdict"], "PASS", rel)
+                changed += 1
+            finally:
+                path.write_bytes(raw)
+        self.assertEqual(changed, len(listed["files"]))
+        self.assertEqual(self.decide(write=False)["verdict"], "PASS")
+
+    def test_a_gate_that_is_not_at_pass_lists_nothing(self):
+        self.t.clearance["ownership"]["status"] = "HOLD"
+        self.t.save()
+        listed = self.listed()
+        self.assertNotIn("script.ownership", listed["gates"])
+        self.verdict = "ACCEPTANCE PENDING"
+        for rel in ("rights/assets.json", "rights/script-clearance.json", "voice/narration-verification.json",
+                    "rights/disclosure.json"):
+            (self.t.root / rel).unlink()
+        doc = self.decide(write=False)
+        self.assertEqual([g["id"] for g in doc["gates"] if g["status"] == "PASS"], [])
+        self.assertEqual(doc["wording_read_list"]["count"], 0)
+        self.assertFalse(any(o.startswith(rg.NOT_READ) for g in doc["gates"] for o in g["open"]))
+
+    # ---- RC14-02: nothing cited passes unread ----------------------------------------------------------------------------
+    def cite(self, raw, name="rights/counsel-note"):
+        (self.t.root / name).write_bytes(raw)
+        evidence = self.t.clearance["editorial_approval"]["evidence"]
+        if name not in evidence:
+            evidence.append(name)
+        self.t.save()
+
+    def test_text_in_another_encoding_holds_and_names_the_file(self):
+        words = "Cleared, subject to counsel."
+        for label, raw in (("utf-16", words.encode("utf-16")), ("utf-16 without a mark", words.encode("utf-16-le")),
+                           ("latin-1", "Refus\u00e9 by the licensor.".encode("latin-1")),
+                           ("a wrong byte-order mark", b"\xff\xfe" + words.encode()), ("unknown bytes", b"\x81\x00\x9d")):
+            with self.subTest(label):
+                self.cite(raw)
+                doc = self.decide(write=False)
+                regions = [g for g in doc["gates"] if g["id"] == "regions.eligibility"][0]
+                self.assertEqual(regions["status"], "HOLD")
+                self.assertTrue(any("rights/counsel-note" in o and "wording cannot be read" in o for o in regions["open"]),
+                                regions["open"])
+
+    def test_cited_binary_evidence_has_to_be_opened_by_name(self):
+        for label, raw in (("pdf", b"%PDF-1.7\n\x81\x00 licence"), ("png", b"\x89PNG\r\n\x1a\n\x00\x00 shot")):
+            with self.subTest(label):
+                self.cite(raw)
+                listed = self.listed()
+                self.assertEqual(listed["opened_required"], [sha(raw)])
+                self.assertIn("not text: open it; sha256 " + sha(raw), [e["text"] for e in listed["entries"]])
+                for opened in ([], [sha(b"other")], [sha(raw), sha(b"other")]):
+                    self.record(listed["sha256"], opened=opened)
+                    self.assert_not_read(self.decide(write=False))
+                self.read_and_pass()
+                (self.t.root / "rights/counsel-note").write_bytes(raw + b"!")
+                self.assert_not_read(self.decide(write=False))
+
+    # ---- RC14-06: who read it, and no hidden values ----------------------------------------------------------------------
+    def test_the_reader_is_not_the_producer_under_another_spelling(self):
+        digest = self.digest()
+        for name, over in (("separator", {"reader": "role_producer"}), ("dot", {"reader": "role-producer."}),
+                           ("glued", {"reader": "RoleProducer"}), ("numbered", {"reader": "role-producer-2"}),
+                           ("producer role", {"reader_role": "producer"}), ("free role", {"reader_role": "editor"}),
+                           ("opened missing", {"opened": None})):
+            with self.subTest(name):
+                self.record(digest, **over)
+                self.assert_not_read(self.decide(write=False))
+
+    def test_a_repeated_key_never_hides_a_value(self):
+        digest = self.digest()
+        self.record(digest)
+        body = (self.t.root / rg.WORDING_READ).read_text()
+        for first in ('"verdict": "conditions found"', '"reader": "role-producer"'):
+            with self.subTest(first):
+                (self.t.root / rg.WORDING_READ).write_text("{" + first + ", " + body[1:])
+                self.assert_not_read(self.decide(write=False))
+        self.cite(b'{"approved": "no", "approved": "yes"}', "rights/note.json")
+        doc = self.decide(write=False)
+        regions = [g for g in doc["gates"] if g["id"] == "regions.eligibility"][0]
+        self.assertEqual(regions["status"], "HOLD")
+        self.assertTrue(any("rights/note.json" in o and "duplicate key" in o for o in regions["open"]), regions["open"])
+
+    def test_a_repeated_key_in_a_ledger_the_gate_relies_on_holds(self):
+        self.t.write("prove/tests.jsonl", '{"result": "FAIL", "result": "PASS"}\n')
+        doc = self.decide(write=False)
+        gate = [g for g in doc["gates"] if g["id"] == "prove.verdict"][0]
+        self.assertEqual(gate["status"], "HOLD")
+        self.assertTrue(any("prove/tests.jsonl is not strict JSON" in o for o in gate["open"]), gate["open"])
+
+    def test_bare_values_reach_the_reader_with_their_keys(self):
+        self.cite(b'{"clear": false, "seats": 0, "territory": null, "the licensor agreed": {"by": "role-x"}}',
+                  "rights/note.json")
+        texts = {e["text"] for e in self.listed()["entries"]}
+        self.assertLessEqual({"clear: false", "seats: 0", "territory: null", "the licensor agreed"}, texts)
+
+    def test_an_open_list_on_a_row_holds_even_when_the_wording_was_read(self):
+        for name, more in (("open", {"open": ["plan in force not recorded"]}),
+                           ("generation.open", {"generation": {"open": ["entitlement not recorded"]}}),
+                           ("not a list", {"open": "one thing"})):
+            with self.subTest(name):
+                row = self.t.assets["assets"][0]
+                row.pop("open", None), row.pop("generation", None)
+                row.update(more)
+                self.t.save()
+                self.record(self.digest())
+                gate = self.gate(self.decide(write=False), "assets.rights")
+                self.assertEqual(gate["status"], "HOLD")
+                self.assertIn("list is not empty", " ".join(gate["open"]))
 
 
 class DecideTests(Base):

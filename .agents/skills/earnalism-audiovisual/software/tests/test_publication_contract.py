@@ -737,7 +737,6 @@ class FixtureTitleTests(unittest.TestCase):
 
     def test_the_fixed_title_id_passes_the_wording_check(self):
         self.assertEqual(pc.tripwire({"schema": pc.REVIEW_SCHEMA, "title_id": FIXTURE_TITLE}, hedge=True), [])
-        self.assertEqual([DiskReader().title_id for _ in range(2)], [FIXTURE_TITLE] * 2)
         self.assertEqual(build()["reader"].title_id, FIXTURE_TITLE)
 
     def test_a_title_id_that_reads_as_a_hold_word_is_refused(self):
@@ -830,6 +829,8 @@ class FullPublicationIntegrationTests(unittest.TestCase):
         (self.root/'contracts/publication-policy.json').write_text(json.dumps({'whitelist':['IN','US','GB','SG','PH','TH']}))
         trust = patch.object(rg,'_TRUSTED_REPO',self.root)
         trust.start(); self.addCleanup(trust.stop)
+        from tests.test_releasegate import wording_read_done       # rules 14; test_releasegate.WordingReadTests
+        read = wording_read_done(); read.start(); self.addCleanup(read.stop)
         self.title = SimpleNamespace(root=self.root,repo=self.root,film=self.film)
         self.contract = install_contract(self.title,self.meta,'channel_01')
     def canonical_decision(self):

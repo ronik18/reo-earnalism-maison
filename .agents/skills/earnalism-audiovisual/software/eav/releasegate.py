@@ -30,7 +30,7 @@ CLEARANCE_SCHEMA = "eav.script-clearance/1"
 ASSETS_SCHEMA = "eav.asset-rights/1"
 DISCLOSURE_SCHEMA = "eav.disclosure/1"
 NARRATION_SCHEMA = "eav.narration-verification/1"
-RULES = 13                      # allowlist: every PASS needs a registered, hash-bound review record (rules 13: a hedge counts in any reading of the text; a quotation exempts only inside quotation marks); older decisions are stale
+RULES = 14                      # allowlist: every PASS needs a registered, hash-bound review record (rules 14: a PASS needs the exact wording read by a person or independent reviewer; open lists hold); older decisions are stale
 POLICY = "contracts/publication-policy.json"
 REPO = "@repo/"
 GATES = ("prove.verdict", "script.facts", "script.originality", "script.ownership", "assets.rights", "voice.licence",
@@ -104,6 +104,10 @@ class _Reader:
     def __init__(self, root: Path, repo):
         self.root, self.repo, self.seen = Path(root).resolve(), Path(repo).resolve() if repo is not None else None, {}
         self.signatures = {}
+        self.context = frozenset(GATES)   # the gates whose judgement is being made; rules 14: each file read is theirs
+        self.used = {}                    # path -> the gates that read it (only a PASS gate's files are wording to read)
+        self.cited = set()                # paths cited as evidence (a cited file that is not text has to be opened)
+        self.in_force = None              # the contract version in force, as a path under the title
         self.film_sha = None          # the exact master's sha256, set by _compute; platform checks bind to it
         self.unchecked = set()        # evidence cited by a decision that is not a record of a registered schema (CR6-09)
         self.title_id = None          # the id the title declares (rights/assets.json "title"); never the folder name
@@ -116,6 +120,7 @@ class _Reader:
         self.sha_owners = {}          # sha256 -> the ids of the asset rows that claim it (CR9-05)
         self.hash_only_rows = set()   # rows whose bytes are deliberately not held: recorded, and they hold (CR8-05)
         self.asset_kinds = {}         # asset id or sha256 -> kind (the uses a review of that asset has to cover, rules 10)
+        self.exempted = set()         # (item, source sha256, text) verified quotations (rules 14)
         self.captures = {}            # sha256 -> the licence/page paths an asset row binds to a source_url and a fetch time (RC11-01)
         self.distribution_territories = None   # "worldwide" or the territories of the destinations (set by the contract layer)
         self.relied_cites = {}        # (record path, item) -> the files that record cites (person_must_read)
@@ -124,6 +129,19 @@ class _Reader:
         self.dup_ids = set()          # asset row ids that appear more than once (CR10-01)
         self.clause_files = {}        # row id -> the licence page and every file its reviews cite (person_must_read)
         self.label_page = None        # the platform-label page, when one is required (person_must_read)
+
+    @contextmanager
+    def for_gates(self, *gates):
+        before, self.context = self.context, frozenset(gates)
+        try:
+            yield
+        finally:
+            self.context = before
+
+    def cite(self, rel, artifact=False):
+        """`artifact`: a file reference of the publication contract, where audio and video are the work itself."""
+        if not (artifact and isinstance(rel, str) and rel.lower().endswith(_AV)):
+            self.cited.add(rel)
 
     @staticmethod
     def signature(path):
@@ -148,6 +166,7 @@ class _Reader:
         if p is None:
             return False
         before = self.signature(p)
+        self.used.setdefault(rel, set()).update(self.context)
         if rel in self.seen:
             if self.signatures[rel] != (str(p), before):
                 raise Refused("evidence changed during verification; retry with stable records")
@@ -173,9 +192,10 @@ class _Reader:
             raw = self.path(rel).read_bytes()
             if hashlib.sha256(raw).hexdigest() != self.seen[rel]:
                 raise Refused("JSON evidence changed while it was being read")
-            doc = json.loads(raw)
+            from .publication_contract import _strict_pairs
+            doc = json.loads(raw, object_pairs_hook=_strict_pairs)     # RC14-06: a duplicate key hides a value
         except (OSError, ValueError, RecursionError):
-            return None, f"{rel} is not readable JSON"
+            return None, f"{rel} is not readable JSON (or repeats a key)"
         if not isinstance(doc, dict) or doc.get("schema") != schema:
             return None, f"{rel} is not a {schema} record"
         self.parsed.add(rel)
@@ -277,6 +297,8 @@ def _decision(reader, block, name, src, subject=None, synthetic=False):
     else:
         for rel in evidence:
             name_or_path = rel.get("path") if isinstance(rel, dict) else rel
+            if isinstance(name_or_path, str):
+                reader.cite(name_or_path)
             if not isinstance(name_or_path, str) or not reader.note(name_or_path) \
                     or (isinstance(rel, dict) and reader.seen.get(name_or_path) != rel.get("sha256")):
                 status, opens = "HOLD", opens + [f"{name}: evidence {rel} does not exist"]
@@ -348,6 +370,11 @@ def _asset_problems(reader, row):
     missing = [k for k in ASSET_FIELDS if k not in row]
     if missing:
         status, opens = "HOLD", [f"{ident}: missing {', '.join(missing)}"]
+    generation = row.get("generation")
+    for name, listed in (("open", row.get("open")),                  # rules 14 (L5): an open item cannot sit under a PASS
+                         ("generation.open", generation.get("open") if isinstance(generation, dict) else None)):
+        if listed not in (None, [], ""):
+            status, opens = "HOLD", opens + [f"{ident}: its {name} list is not empty"]
     use = row.get("commercial_use")
     if use == "no":
         return "FAIL", opens + [f"{ident}: its licence does not allow commercial use"]
@@ -360,6 +387,9 @@ def _asset_problems(reader, row):
     for where, why in publication_contract.tripwire(_scan_view(row))[:6]:
         status, opens = "HOLD", opens + [f"{ident}: {where}: {why}, which cannot sit under a PASS"]
     ev = row.get("licence_evidence")
+    for ref in (ev, row.get("generation_record"), row.get("generating_script")):
+        if isinstance(ref, dict) and isinstance(ref.get("path"), str):
+            reader.cite(ref["path"])
     for field, value in (("licence_evidence.fetched_at", ev.get("fetched_at") if isinstance(ev, dict) else None),
                          ("licence_read_at", row.get("licence_read_at"))):          # RC12-05: nothing was read tomorrow
         if publication_contract.after_clock(value, reader.now):
@@ -514,7 +544,8 @@ def _manifest_index(root):
                 p = Path(dirpath, MANIFEST_NAME)
                 if p.is_symlink() or p.stat().st_size > 8 * 1024 * 1024:
                     continue
-                doc = json.loads(p.read_bytes())
+                from .publication_contract import _strict_pairs
+                doc = json.loads(p.read_bytes(), object_pairs_hook=_strict_pairs)
                 files = doc.get("files")
             except (OSError, ValueError, RecursionError, AttributeError):
                 continue
@@ -536,6 +567,8 @@ def _manifest_index(root):
 
 def _bound_file(reader, ident, what, entry):
     """Open items when `entry` ({path, sha256}) is not a file on record with that hash, still unchanged."""
+    if isinstance(entry, dict) and isinstance(entry.get("path"), str):
+        reader.cite(entry["path"])
     if not isinstance(entry, dict) or not _SHA.match(str(entry.get("sha256"))) or not reader.note(str(entry.get("path") or "")):
         return [f"{ident}: {what} is not on file with its hash"]
     if reader.seen[entry["path"]] != entry["sha256"]:
@@ -1125,11 +1158,18 @@ def _prove_gate(reader, root, film_sha):
     from . import prove
     evidence = []
     folder = root / "prove"
+    try:
+        in_force = f"contract-v{prove.governing(root)['version']}.json"
+    except Exception:                              # noqa: BLE001 - unknown: every version is treated as relied on
+        in_force = None
+    reader.in_force = None if in_force is None else "prove/" + in_force
     for p in sorted(folder.glob("contract-v*.json")) + [folder / n for n in (
             "versions.json", "tests.jsonl", "gates.jsonl", "scores.jsonl", "defects.jsonl")]:
         rel = p.relative_to(root).as_posix()
-        if reader.note(rel):
-            evidence.append(rel)
+        superseded = in_force is not None and p.name.startswith("contract-v") and p.name != in_force
+        with reader.for_gates(*(() if superseded else ("prove.verdict",))):
+            if reader.note(rel):
+                evidence.append(rel)
     try:
         entries = [e for e in prove.versions(root) if e.get("film_sha256") == film_sha]
         if not entries:
@@ -1142,6 +1182,259 @@ def _prove_gate(reader, root, film_sha):
         return _gate("prove.verdict", "PASS", evidence, [])
     reasons = [str(r) for r in (v.get("reasons") or [])][:12] or [f"the contract's verdict is {word}"]
     return _gate("prove.verdict", "FAIL" if word == "REJECTED" else "HOLD", evidence, reasons)
+
+
+WORDING_READ = "rights/wording-read.json"
+WORDING_READ_SCHEMA = "eav.wording-read/1"
+WORDING_READ_KEYS = ("schema", "title_id", "list_sha256", "opened", "reader", "reader_role", "producer", "read_at", "verdict")
+WORDING_READ_VERDICT = "no unresolved condition found"
+READER_ROLES = ("owner", "independent-reviewer", "rights-reviewer", "legal-counsel")     # closed: never a producer role
+NOT_READ = "wording not read by a person or independent reviewer"
+# the gate's own judgement ledgers, read whole; any other log is relied on only as an excerpt file a record cites by hash
+_OWN_LEDGERS = ("prove/tests.jsonl", "prove/gates.jsonl", "prove/scores.jsonl", "prove/defects.jsonl",
+                "rights/publication-events.jsonl")
+_LIVE_NAMES = ("heartbeat.json", "checkpoint.json", "task_ledger.json", "live_status.md")
+_OLD_CLEARANCE = re.compile(r"(?:^|/)(?:script-clearance-v\d[^/]*|[^/]*superseded[^/]*)$", re.IGNORECASE)
+_CONTRACT_FILE = re.compile(r"(?:^|/)prove/contract-v\d+\.json$")
+_AV = (".mp4", ".mov", ".mkv", ".webm", ".m4a", ".mp3", ".wav", ".flac", ".ogg", ".aac")
+_TEXTUAL = (".txt", ".md", ".html", ".htm", ".json", ".jsonl", ".csv", ".tsv", ".srt", ".vtt", ".xml", ".yaml", ".yml", ".py")
+_MAGIC = (b"%PDF", b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a", b"PK\x03\x04", b"ID3", b"\xff\xfb",
+          b"\xff\xf3", b"\xff\xf2", b"fLaC", b"OggS", b"\x1aE\xdf\xa3", b"RIFF", b"II*\x00", b"MM\x00*",
+          b"\x00\x01\x00\x00", b"OTTO", b"wOFF", b"wOF2", b"\x1f\x8b")
+
+
+def _strings(node, pointer=""):
+    """What a parsed document says, with JSON pointers: every string; every other value as "key: value"; a wordy key over a
+    list or an object by itself."""
+    stack = [(node, pointer, "")]
+    while stack:
+        cur, at, name = stack.pop()
+        if isinstance(cur, str):
+            yield at, cur
+        elif isinstance(cur, dict):
+            for key, value in reversed(list(cur.items())):
+                where = at + "/" + str(key).replace("~", "~0").replace("/", "~1")
+                if isinstance(value, (dict, list)) and (not value or len(re.findall(r"[A-Za-z]+", str(key))) >= 3):
+                    yield where, str(key)
+                stack.append((value, where, str(key)))
+        elif isinstance(cur, list):
+            stack.extend((value, f"{at}/{i}", name) for i, value in reversed(list(enumerate(cur))))
+        else:
+            yield at, f"{name}: {json.dumps(cur)}"
+
+
+def _free_text(value):
+    """Everything but what cannot carry wording: a bare sha256 and a date or date-time (both are still bound by file hash)."""
+    from .publication_contract import read_time
+    return _SHA.fullmatch(value) is None and not (value[:4].isdigit() and read_time(value) is not None)
+
+
+EXCERPT_SCHEMA = "eav.excerpt/1"
+EXCERPT_KEYS = ("schema", "source", "source_sha256", "first_line", "last_line", "text")
+
+
+def _is_log(name):
+    return name.endswith(".jsonl") or name.rsplit("/", 1)[-1] in _LIVE_NAMES
+
+
+def _excerpt(reader, rel, doc):
+    """RC14-10: an excerpt is relied on only as {schema, source, source_sha256, first_line, last_line, text} whose text is,
+    byte for byte, those lines of that source. source_sha256 is the source file's; for a live log it may be that of its
+    bytes up to last_line, so that later entries do not void it. (entries, False, None) or ([], False, why not)."""
+    no = [], False, (f"{rel} is not a bound excerpt ({EXCERPT_SCHEMA}: {', '.join(EXCERPT_KEYS)}) whose text is exactly those "
+                     "lines of a source with that sha256")
+    if not isinstance(doc, dict) or set(doc) != set(EXCERPT_KEYS) or doc["schema"] != EXCERPT_SCHEMA:
+        return no
+    source, first, last, text = doc["source"], doc["first_line"], doc["last_line"], doc["text"]
+    if not (isinstance(source, str) and isinstance(text, str) and type(first) is int and type(last) is int) or source == rel:
+        return no
+    path = reader.path(source)
+    if path is None:
+        return no
+    raw = path.read_bytes()
+    lines = raw.splitlines(keepends=True)
+    if not 1 <= first <= last <= len(lines) or text.encode("utf-8", "surrogatepass") != b"".join(lines[first - 1:last]):
+        return no
+    whole = hashlib.sha256(raw).hexdigest()
+    log = _is_log(source.lower())
+    if doc["source_sha256"] != whole and not (log and doc["source_sha256"] == hashlib.sha256(b"".join(lines[:last])).hexdigest()):
+        return no
+    where = f"excerpt of {source}, lines {first} to {last}" + ("" if log else f" of {len(lines)}")
+    return [("/source", where), ("/text", text)], False, None
+
+
+def _said(reader, rel):
+    """What one relied-on file gives the reader: ([(pointer, text)], needs opening, why it cannot be relied on or None)."""
+    from .publication_contract import MAX_EVIDENCE_BYTES, _strict_json
+    path, name, cited = reader.path(rel), rel.lower(), rel in reader.cited
+    own = rel in _OWN_LEDGERS
+    if "excerpts" in rel.split("/")[:-1]:
+        try:
+            doc = _strict_json(path.read_bytes().decode("utf-8-sig")) if path.stat().st_size <= MAX_EVIDENCE_BYTES else None
+        except (ValueError, RecursionError):
+            doc = None
+        return _excerpt(reader, rel, doc)
+    if not own and _is_log(name):
+        return [], False, (f"{rel} is a live log and cannot be relied on whole; cite the lines needed as a bound excerpt "
+                           f"({EXCERPT_SCHEMA} under an excerpts/ folder)")
+    if _OLD_CLEARANCE.search(rel) or (_CONTRACT_FILE.search(rel) and reader.in_force not in (None, rel)):
+        return [], False, (f"{rel} is a superseded record and cannot be relied on whole; cite the lines needed as a bound "
+                           f"excerpt ({EXCERPT_SCHEMA} under an excerpts/ folder)")
+    size, textual = path.stat().st_size, name.endswith(_TEXTUAL)
+    if not textual and not cited and (name.endswith(_AV) or size > MAX_EVIDENCE_BYTES):
+        return [], False, None                                  # the work's own bytes, bound by the file hash
+    if size > MAX_EVIDENCE_BYTES and not own:
+        if textual:
+            return [], False, f"{rel} is too large to be read; cite an excerpt"
+        head = path.read_bytes()[:16]
+        binary = head.startswith(_MAGIC) or head[4:8] == b"ftyp"
+        return [], binary, None if binary else f"{rel} is too large to be read; cite an excerpt"
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+        text = None if "\x00" in text else text
+    except UnicodeDecodeError:
+        text = None
+    if text is None:
+        if raw.startswith(_MAGIC) or raw[4:8] == b"ftyp":
+            return [], cited, None
+        if cited or textual:
+            return [], False, f"{rel} is not UTF-8 text nor a recognised binary format, so its wording cannot be read"
+        return [], False, None
+    # RC14-12: bytes of a binary format have to be opened even when they happen to decode; the text is listed as well
+    binary = cited and (name.endswith(".pdf") or raw.startswith(_MAGIC) or raw[4:8] == b"ftyp")
+    if not name.endswith((".json", ".jsonl")):
+        return [("", text)] if text.strip() else [], binary, None
+    try:
+        if name.endswith(".jsonl"):
+            docs = [(f"/{i}", _strict_json(line)) for i, line in enumerate(text.splitlines()) if line.strip()]
+        else:
+            docs = [("", _strict_json(text))]
+    except (ValueError, RecursionError):
+        return [], False, f"{rel} is not strict JSON (a repeated key or a malformed value), so it could hide wording"
+    if any(isinstance(doc, dict) and doc.get("schema") == EXCERPT_SCHEMA for _base, doc in docs):
+        return _excerpt(reader, rel, docs[0][1] if len(docs) == 1 else None)
+    return [(at, v) for base, doc in docs for at, v in _strings(doc, base) if _free_text(v)], binary, None
+
+
+def _wording_list(reader, gates):
+    """Rules 14: the wording the PASS gates rest on. Holds (in `gates`) every PASS gate that relies on a file whose wording
+    cannot be read, then lists, for the gates still at PASS, each distinct string once with its places, the text of cited
+    prose, one line for each cited binary file, and the sha256 of every file relied on. A gate that is not at PASS relies on
+    nothing, so nothing of it is listed. The publication policy's words and the read record are not the title's wording."""
+    said = {}
+    for g in gates:
+        if g["status"] != "PASS":
+            continue
+        for rel in sorted(reader.seen):
+            if rel in (REPO + POLICY, WORDING_READ) or g["id"] not in reader.used.get(rel, ()):
+                continue
+            if rel not in said:
+                said[rel] = _said(reader, rel)
+            if said[rel][2]:
+                g["status"], g["open"] = "HOLD", g["open"] + [said[rel][2]]
+    passing = {g["id"] for g in gates if g["status"] == "PASS"}
+    files, places, opened, per_gate = {}, {}, set(), {g: set() for g in passing}
+    newest = None
+    for rel in sorted(reader.seen):
+        mine = passing & reader.used.get(rel, set())
+        if not mine or rel == WORDING_READ:
+            continue
+        files[rel] = reader.seen[rel]
+        if rel == REPO + POLICY:
+            continue
+        strings, binary, _ = said[rel]
+        dated = _newest_time(reader, rel)
+        newest = dated if newest is None or (dated is not None and dated > newest) else newest
+        if binary:
+            opened.add(reader.seen[rel])
+            strings = [("", "not text: open it; sha256 " + reader.seen[rel])] + strings
+        for at, value in strings:
+            value = value.encode("utf-8", "backslashreplace").decode("utf-8")
+            places.setdefault(value, []).append(rel + ("#" + at if at else ""))
+            for gid in mine:
+                per_gate[gid].add(value)
+    entries = [{"text": text, "at": sorted(places[text])} for text in sorted(places)]
+    raw = json.dumps({"entries": entries, "files": files}, sort_keys=True, ensure_ascii=True, separators=(",", ":"))
+    return {"sha256": hashlib.sha256(raw.encode("ascii")).hexdigest() if files else None, "count": len(entries),
+            "gates": {g: len(per_gate[g]) for g in GATES if g in per_gate}, "opened_required": sorted(opened),
+            "files": files, "entries": entries, "newest_record_at": newest.isoformat() if newest else None}
+
+
+def _newest_time(reader, rel):
+    """The newest reviewed_at a relied-on JSON file carries; None when it has none. Review times only: the gate refuses one
+    later than its clock, so the answer does not move with the clock, and the other "at" fields may lie ahead of a read."""
+    from . import publication_contract as pc
+    path = reader.path(rel)
+    if not rel.lower().endswith((".json", ".jsonl")) or path.stat().st_size > pc.MAX_EVIDENCE_BYTES:
+        return None
+    try:
+        text = path.read_bytes().decode("utf-8-sig")
+        stack = [json.loads(x) for x in (text.splitlines() if rel.lower().endswith(".jsonl") else [text]) if x.strip()]
+    except (ValueError, RecursionError):
+        return None
+    newest = None
+    while stack:
+        cur = stack.pop()
+        if isinstance(cur, list):
+            stack.extend(cur)
+        elif isinstance(cur, dict):
+            at = pc._review_time(cur.get("reviewed_at"))
+            if at is not None and (newest is None or at > newest):
+                newest = at
+            stack.extend(v for v in cur.values() if isinstance(v, (dict, list)))
+    return newest
+
+
+def _reader_is_producer(reader_id, producer_id):
+    """RC14-11: the same identity under the spellings the gate can know: case, separators, look-alike letters and digits,
+    one inside the other, the same words in another order, or a name that says producer or root."""
+    from .publication_contract import _CONFUSABLE_CASED
+    def words(value):
+        value = value.translate(_CONFUSABLE_CASED).casefold()
+        return [value.translate(str.maketrans({"0": "o", "1": one, "3": "e", "5": "s"})) for one in ("l", "i")]
+    for mine, theirs in zip(words(reader_id), words(producer_id)):
+        a, b = re.sub(r"[\W_]", "", mine), re.sub(r"[\W_]", "", theirs)
+        parts = re.split(r"[\W_]+", mine)
+        if not a or a in b or b in a or "producer" in a or "root" in parts or \
+                sorted(filter(None, parts)) == sorted(filter(None, re.split(r"[\W_]+", theirs))):
+            return True
+    return False
+
+
+def _wording_read_problem(reader, listing):
+    """None when rights/wording-read.json says a person or independent reviewer read exactly this list, opened every file in
+    it that is not text and found no unresolved condition; otherwise why not."""
+    from . import publication_contract as pc
+    doc, why = reader.json(WORDING_READ, WORDING_READ_SCHEMA)
+    if doc is None:
+        return why
+    if set(doc) != set(WORDING_READ_KEYS):
+        return f"{WORDING_READ} must have exactly the keys {', '.join(WORDING_READ_KEYS)}"
+    if not _text(reader.title_id) or doc["title_id"] != reader.title_id:
+        return "the record is for another title"
+    if doc["list_sha256"] != listing["sha256"]:
+        return "the record names another wording list (the wording changed since it was read)"
+    opened = doc["opened"]
+    if not isinstance(opened, list) or not all(isinstance(x, str) for x in opened) \
+            or sorted(set(opened)) != listing["opened_required"]:
+        return "opened must name exactly the sha256 of every listed file that is not text"
+    if not all(isinstance(doc[k], str) and pc._ROLE.match(doc[k]) for k in ("reader", "reader_role", "producer")):
+        return "reader, reader_role and producer must be role identifiers (letters, digits, . _ : -), not names"
+    if _reader_is_producer(doc["reader"], doc["producer"]):
+        return "reader and producer are the same"
+    if doc["reader_role"] not in READER_ROLES:
+        return f"reader_role must be one of {', '.join(READER_ROLES)}"
+    if not _text(reader.producer) or doc["producer"] != reader.producer:
+        return "the record does not name the producer the title declares"
+    at = pc._review_time(doc["read_at"])
+    if at is None or at < pc.MIN_REVIEW_DATE or at > reader.now + pc.REVIEW_SKEW:
+        return "read_at is missing, has no zone, is before 2026-01-01 or is later than the decision clock"
+    if listing["newest_record_at"] and at < pc._review_time(listing["newest_record_at"]):
+        return f"read_at predates a record it read ({listing['newest_record_at']})"
+    if doc["verdict"] != WORDING_READ_VERDICT:
+        return f"the reader's verdict is not {WORDING_READ_VERDICT!r}"
+    return None
 
 
 DECISION_LIMITS = [
@@ -1182,7 +1475,8 @@ def _malformed(title_root, film_path, repo_root, exc):
             "verdict": "HOLD", "regions": regions, "gates": gates, "disclosure": None, "attribution": [], "publication": {},
             "evidence_sha256": dict(sorted(reader.seen.items())), "records_relied_on": [], "unchecked_evidence": [],
             "hash_only_evidence": [], "limits": list(DECISION_LIMITS), "tool": {"module": "eav.releasegate", "rules": RULES},
-            "person_must_read": []}
+            "person_must_read": [], "exempted_quotations": [],
+            "wording_read_list": {"sha256": None, "count": 0, "gates": {}, "opened_required": [], "files": {}, "entries": [], "newest_record_at": None}}
 
 
 def _must_read(reader):
@@ -1228,6 +1522,9 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
     reader.note(REPO + POLICY)
     reader.note(film_rel)
     film_sha = reader.seen[film_rel]
+    script_gates = ("script.facts", "script.originality", "script.ownership", "regions.eligibility", "narration.verification")
+    block_gates = {"factual_verification": "script.facts", "originality": "script.originality",
+                   "ownership": "script.ownership"}
     reader.film_sha = film_sha
     from . import publication_contract
     instant = publication_contract._time(now) if isinstance(now, str) else now
@@ -1246,7 +1543,8 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
 
     # the script: five separate decisions; the owner's approval of the wording is editorial_approval only
     src = "rights/script-clearance.json"
-    clearance, why = reader.json(src, CLEARANCE_SCHEMA)
+    with reader.for_gates(*script_gates):
+        clearance, why = reader.json(src, CLEARANCE_SCHEMA)
     decisions = {}
     script_sha = None
     script_open = []
@@ -1255,15 +1553,18 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
     else:
         script = clearance.get("script") if isinstance(clearance.get("script"), dict) else {}
         script_sha = script.get("sha256")
-        if not reader.note(str(script.get("path") or "")) or reader.seen[script["path"]] != script_sha:
+        with reader.for_gates(*script_gates):
+            held = reader.note(str(script.get("path") or ""))
+        if not held or reader.seen[script["path"]] != script_sha:
             script_open = ["the script file is not the one the clearance record names by hash"]
             script_sha = None
         elif not reader.path(script["path"]).read_bytes().strip():          # CR8-06: nothing was cleared
             script_open = ["the script file is empty, so nothing was cleared"]
             script_sha = None
         for name in CLEARANCE_DECISIONS:
-            decisions[name] = _decision(reader, clearance.get(name), name, src,
-                                        {"decision": name, "script_sha256": script_sha, "regions": active})
+            with reader.for_gates(block_gates.get(name, "regions.eligibility")):
+                decisions[name] = _decision(reader, clearance.get(name), name, src,
+                                            {"decision": name, "script_sha256": script_sha, "regions": active})
     for gid, name in (("script.facts", "factual_verification"), ("script.originality", "originality"),
                       ("script.ownership", "ownership")):
         status, opens = decisions.get(name, ("HOLD", []))
@@ -1291,7 +1592,12 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
                 reader.twins[str(row.get("id"))] = (twin, why)
             reader.sha_owners.setdefault(row["sha256"], set()).add(
                 twin if "same_asset_as" in row and why is None else str(row.get("id")))
-    judged = [(row, *_asset_problems(reader, row)) for row in rows]
+    judged = []
+    for row in rows:
+        kind = row.get("kind") if isinstance(row, dict) else None
+        gate = kind + ".licence" if kind in ("voice", "music", "sound") else "assets.rights"
+        with reader.for_gates(gate, "regions.eligibility"):
+            judged.append((row, *_asset_problems(reader, row)))
 
     def kind_gate(gid, kinds, may_be_absent):
         if assets is None:
@@ -1301,9 +1607,11 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
         if not mine:
             stated = may_be_absent and all(isinstance(none_used.get(k), str) and none_used[k].strip() for k in kinds)
             if stated:                    # rules 7: "none is used" is a claim too; a registered review of the master backs it
-                verdict, reasons = _decision(reader, {"status": "PASS", "by": "the none_used record", "at": "recorded", "open": [],
-                                                      "evidence": assets.get("none_used_review")}, "none_used", asrc,
-                                             {"decision": "none_used", "master_sha256": film_sha}, synthetic=True)
+                with reader.for_gates(gid):
+                    verdict, reasons = _decision(reader, {"status": "PASS", "by": "the none_used record", "at": "recorded",
+                                                          "open": [], "evidence": assets.get("none_used_review")},
+                                                 "none_used", asrc,
+                                                 {"decision": "none_used", "master_sha256": film_sha}, synthetic=True)
                 return _gate(gid, verdict, [asrc], reasons)
             return _gate(gid, "HOLD", [asrc], [f"no {' or '.join(kinds)} row, and the record does not state that none is used"])
         return _gate(gid, _worst([s for s, _ in mine]), [asrc], opens)
@@ -1320,6 +1628,7 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
 
     # narration: two recognisers on the selected takes AND a recorded hearing
     nsrc = "voice/narration-verification.json"
+    reader.context = frozenset(("narration.verification",))
     narr, why = reader.json(nsrc, NARRATION_SCHEMA)
     if narr is None:
         gates.append(_gate("narration.verification", "HOLD", [nsrc], [why]))
@@ -1364,6 +1673,7 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
 
     # disclosure and credits, checked against the assets record
     dsrc = "rights/disclosure.json"
+    reader.context = frozenset(("disclosure.attribution",))
     disc, why = reader.json(dsrc, DISCLOSURE_SCHEMA)
     disclosure, attribution = None, []
     if disc is None:
@@ -1428,6 +1738,7 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
         attribution = [str(c) for c in credits]
         gates.append(_gate("disclosure.attribution", status, [dsrc, asrc], opens))
 
+    reader.context = frozenset(GATES)            # the contract layer: what it reads is every gate's (over-inclusion only)
     # regions: the policy's active list, each needs the script's legal and editorial decisions and every asset there
     legal, legal_open = decisions.get("legal_release", ("HOLD", ["legal_release: no decision recorded"]))
     editorial, editorial_open = decisions.get("editorial_approval", ("HOLD", ["editorial_approval: no decision recorded"]))
@@ -1467,10 +1778,19 @@ def _compute_body(title_root, film_path, repo_root=None, now=None) -> dict:
         g["status"] = _worst([g["status"], addition["status"]])
         g["evidence"] = sorted(set(g["evidence"] + addition["evidence"]))
         g["open"] = list(dict.fromkeys(g["open"] + addition["open"]))
+    wording = _wording_list(reader, gates)           # rules 14: after every read; this step can only add a hold
+    problem = _wording_read_problem(reader, wording) if wording["files"] else None
+    if problem is not None:
+        for g in gates:
+            if g["status"] == "PASS":
+                g["status"] = "HOLD"
+                g["open"] = g["open"] + [f"{NOT_READ}: {problem}; wording_read_list sha256 {wording['sha256']}"]
     reader.stable()
     order = {g: i for i, g in enumerate(GATES)}
     gates.sort(key=lambda g: order[g["id"]])
     return {"schema": SCHEMA, "title": root.name, "person_must_read": _must_read(reader),
+            "wording_read_list": wording,
+            "exempted_quotations": [{"item": i, "source_sha256": h, "text": t} for i, h, t in sorted(reader.exempted)],
             "film": {"path": film_rel, "sha256": film_sha, "bytes": film.stat().st_size},
             "verdict": verdict_of(gates, regions), "regions": regions, "gates": gates, "disclosure": disclosure,
             "attribution": attribution, "publication": extra["publication"],
@@ -2025,6 +2345,9 @@ def cmd(args) -> int:
             print(f"  - {entry['kind']}: {entry['id']}" + (" (" + ", ".join(entry["files"][:3]) + ")" if entry["files"] else ""))
         if len(read) > 10:
             print(f"  ... and {len(read) - 10} more in person_must_read")
+    wording = doc.get("wording_read_list") or {}
+    print(f"Wording to be read: {wording.get('count')} string(s), by gate {wording.get('gates')}, "
+          f"{len(wording.get('opened_required') or [])} file(s) to open, list sha256 {wording.get('sha256')} ({WORDING_READ}).")
     print("Website regions are not a social geofence; actual destination scope is checked separately.")
     print("A PASS is not publication consent or a worldwide legal guarantee.")
     return 0 if doc["verdict"] == "PASS" else 1

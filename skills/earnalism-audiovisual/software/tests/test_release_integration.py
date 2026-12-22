@@ -8,6 +8,7 @@ from unittest.mock import patch
 from eav import release_record, releasegate as rg
 from tests import test_release_record as wsd
 from tests.test_publication_contract import install_contract, NOW
+from tests.test_releasegate import wording_read_done
 
 
 class RealGateTests(unittest.TestCase):
@@ -24,6 +25,7 @@ class RealGateTests(unittest.TestCase):
         self.fixture = install_contract(self.t, self.meta, self.channel, film_path=self.film)
         self.policy = patch.object(rg, "_TRUSTED_REPO", self.root.resolve())
         self.policy.start(); self.addCleanup(self.policy.stop)
+        read = wording_read_done(); read.start(); self.addCleanup(read.stop)    # rules 14; test_releasegate.WordingReadTests
 
     def decide(self):
         return rg.decide(self.root, self.film, repo_root=self.root, now=NOW.isoformat())
