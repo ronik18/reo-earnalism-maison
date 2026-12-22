@@ -115,3 +115,36 @@ class TTPageCase(TestCase):
     def assert_policy_clean(self, html):
         """style-src 'self': no style attribute and no style element."""
         self.assertEqual(_Inventory(html).inline_styles, [])
+
+
+def add_titles(count, locale="en"):
+    """More live editions with a cover, a summary and one short chapter each: the pilot fixtures hold only two."""
+    import uuid
+    from datetime import timedelta
+    from django.utils import timezone
+    from library.management.commands.seed_local_pilot import original_cover
+    from library.models import Asset, Edition, Paragraph, Revision, Rights, Unit, Work
+    from library.services import asset_path, digest, prepare_reader_package
+    cover, now, editions = original_cover(), timezone.now(), []
+    for number in range(1, count + 1):
+        work = Work.objects.create(slug="extra-" + uuid.uuid4().hex, title=f"Extra {number}", house="golpo", creators=["A Writer"])
+        edition = Edition.objects.create(work=work, slug=work.slug + "-" + locale, locale=locale)
+        revision = Revision.objects.create(edition=edition, title=f"Extra story {number}", description=f"What happens in story {number}.",
+                                           access_policy={"reader": "free"})
+        unit = Unit.objects.create(revision=revision, ordinal=1, title="One")
+        paragraph = Paragraph.objects.create(unit=unit, ordinal=1, text="A short line. " * 200)
+        prepare_reader_package(unit, [paragraph]).save()
+        asset = uuid.uuid4()
+        path = asset_path(f"revisions/{revision.pk}/{asset}.png")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(cover)
+        Asset.objects.create(id=asset, revision=revision, kind="cover", state="ready", storage_key=f"revisions/{revision.pk}/{asset}.png",
+                             sha256=digest(cover), bytes=len(cover), content_type="image/png")
+        Rights.objects.create(revision=revision, format="reader", action="read", territories=["IN"], starts_at=now - timedelta(days=1),
+                              ends_at=now + timedelta(days=30), approved=True, test_only=True)
+        revision.state, revision.published_at = "live", now
+        revision.save()
+        edition.live_revision = revision
+        edition.save()
+        editions.append(edition)
+    return editions

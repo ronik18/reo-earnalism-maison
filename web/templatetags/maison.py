@@ -85,6 +85,12 @@ def lang_attr(value):
 
 
 @register.filter
+def script_lang(value):
+    """The language of the text's own script, for an attribute that only carries it: "bn", "en" or "" when unclear."""
+    return script_language(value) or ""
+
+
+@register.filter
 def cover_src(url, width):
     """A reviewed width of a public cover rendition URL; other URLs are unchanged."""
     from library.cover_renditions import rendition_url

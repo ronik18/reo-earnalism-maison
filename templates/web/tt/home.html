@@ -1,0 +1,66 @@
+{% extends 'web/tt/shell.html' %}{% load static maison %}
+{% block scripts %}<link rel="stylesheet" href="{% static 'maison/tt/home.css' %}?v={% asset_version 'maison/tt/home.css' %}">
+<script src="{% static 'maison/tt/home.js' %}?v={% asset_version 'maison/tt/home.js' %}" defer></script>{% endblock %}
+{% block main_class %}room-home tt-home{% endblock %}
+{% block content %}
+{% if request.user.is_authenticated %}<section class="tt-member room-member" aria-label="{% ui 'tt_your_reading' %}" hidden><div class="tt-wrap"><p class="tt-eyebrow">{% ui 'tt_welcome_back' %}</p><h2 class="tt-h2">{% ui 'tt_member_heading' %}</h2>
+  <div id="home-island"><p role="status">{% ui 'loading' %}</p><a href="{% url 'web:vault' ui_locale %}">{% ui 'vault' %}</a></div></div></section>{% endif %}
+
+<section class="tt-hero tt-laid" id="tt-hero" aria-labelledby="h-home"><h1 id="h-home"><span class="tt-hero__line" lang="bn">এক গল্প, দুই ভাষা।</span>
+  <span class="tt-hang tt-hang--1"><span class="tt-hang__card">{% ui 'tt_hero_tag_1' %}</span></span>
+  <span class="tt-hang tt-hang--2"><span class="tt-hang__card">{% ui 'tt_hero_tag_2' %}</span></span>
+  <span class="tt-hang tt-hang--3"><span class="tt-hang__card">{% ui 'tt_hero_tag_3' %}</span></span></h1></section>
+
+{% if spread %}<section class="tt-spread" id="tt-spread" aria-label="{% if pair %}{% ui 'tt_spread_label' %}{% else %}{% ui 'tt_spread_label_one' %}{% endif %}">
+  <div class="tt-half tt-half--paper"><div class="tt-half__in">
+    {% include 'web/tt/includes/spread_half.html' with side=spread.0 turn='r' button='tt-btn--primary' %}</div></div>
+  <div class="tt-half tt-half--linen tt-linen"><div class="tt-half__in{% if not pair %} tt-half__in--soon{% endif %}">
+    {% if pair %}{% include 'web/tt/includes/spread_half.html' with side=spread.1 turn='l' button='tt-btn--gold' %}{% else %}<div class="tt-half__head"><h2 class="tt-h2">{% ui 'tt_more_translations' %}</h2></div><p class="tt-half__text">{% ui 'tt_more_translations_body' %}</p><div class="tt-half__act"><a class="tt-btn tt-btn--gold" href="{% url 'web:explore' ui_locale %}">{% ui 'tt_explore_library' %}</a></div>{% endif %}</div></div>
+</section>{% endif %}
+<p class="tt-knotline tt-wrap"><strong>{% ui 'tt_knot_lead' %}</strong> {% ui 'tt_knot_line' %}</p>
+
+<section class="tt-features tt-wrap" id="tt-features" aria-labelledby="h-ways">
+  <div class="tt-sechead"><div><h2 class="tt-h2" id="h-ways">{% ui 'tt_features_title' %}</h2><p>{% ui 'tt_features_intro' %}</p></div>
+    <div class="tt-turn" data-tt-controls hidden><span aria-live="polite" data-page-1="{% ui 'tt_features_page_1' %}" data-page-2="{% ui 'tt_features_page_2' %}">{% ui 'tt_features_page_1' %}</span>
+      <button class="tt-round" type="button" data-tt-turn="0" aria-label="{% ui 'tt_features_previous' %}" hidden><svg aria-hidden="true" focusable="false"><use href="#i-back"></use></svg></button>
+      <button class="tt-round" type="button" data-tt-turn="1" aria-label="{% ui 'tt_features_next' %}" hidden><svg aria-hidden="true" focusable="false"><use href="#i-next"></use></svg></button></div></div>
+  <div class="tt-index" data-tt-controls hidden>{% for feature in home_features %}<button type="button" data-tt-page="{% if forloop.counter0 < 4 %}0{% else %}1{% endif %}" aria-pressed="{% if forloop.counter0 < 4 %}true{% else %}false{% endif %}"><span class="tt-index__n">0{{ forloop.counter }}</span><span class="tt-index__t">{{ feature.name }}</span><span class="tt-index__s">{{ feature.tag }}</span></button>{% endfor %}</div>
+  <div class="tt-line"><ul class="tt-line__row" tabindex="0" aria-label="{% ui 'tt_features_row' %}">{% for feature in home_features %}{% with body='tt_feature_'|add:feature.key|add:'_body' %}<li class="tt-feature{% if feature.key == 'watch' and not video_on %} tt-feature--soon{% endif %}"><span class="tt-feature__knot"><svg aria-hidden="true" focusable="false"><use href="#i-{{ feature.icon }}"></use></svg></span><div class="tt-feature__card tt-laid"><p class="tt-feature__n"><span>0{{ forloop.counter }}</span><i aria-hidden="true"> · </i><span class="tt-feature__tag">{{ feature.tag }}</span></p>
+      <h3>{% if feature.key == 'read' %}<a href="{% url 'web:explore' ui_locale %}?format=reader">{{ feature.name }}</a>{% elif feature.key == 'listen' %}<a href="{% url 'web:explore' ui_locale %}?format=audio">{{ feature.name }}</a>{% elif feature.key == 'learn' %}<a href="{% url 'web:learn' ui_locale %}">{{ feature.name }}</a>{% else %}{{ feature.name }}{% endif %}{% if feature.key == 'languages' %}<span class="tt-feature__more">{% ui 'tt_feature_languages_more' %}</span>{% endif %}</h3><p class="tt-feature__body">{% ui body %}</p></div></li>{% endwith %}{% endfor %}</ul></div>
+</section>
+
+<section class="tt-shelf" id="tt-shelf" aria-labelledby="h-wall"><div class="tt-wrap">
+  <div class="tt-sechead"><h2 class="tt-h2" id="h-wall">{% ui 'tt_shelf_title' %}</h2><a href="{% url 'web:explore' ui_locale %}">{% if cards|length > 1 %}{% ui 'tt_see_all' n=cards|length %} <span class="tt-wide">{% ui 'tt_editions' %}</span>{% else %}{% ui 'tt_explore_library' %}{% endif %}</a></div>
+  {% if home_shelf %}<ul class="tt-row" tabindex="0" aria-label="{% ui 'tt_shelf_row' %}">{% for card in home_shelf %}<li>{% include 'web/tt/includes/cover_card.html' with flow='1' sizes='(max-width: 899px) 136px, 220px' %}</li>{% endfor %}</ul>
+  <div class="tt-detail{% if request.user.is_authenticated or not reader_sample_available %}{% if not audio_sample %} tt-detail--bare{% endif %}{% endif %}" data-tt-detail><button class="tt-round" type="button" data-tt-step="-1" aria-label="{% ui 'tt_shelf_previous' %}" hidden><svg aria-hidden="true" focusable="false"><use href="#i-back"></use></svg></button>
+    <div><div class="tt-detail__say" aria-live="polite" data-tt-say hidden><p class="tt-eyebrow" data-say="kicker"></p><h3 class="tt-h2" data-say="title"></h3><p class="tt-detail__by" data-say="author"></p><p class="tt-detail__text" data-say="summary"></p></div>
+      <p class="tt-detail__first" lang="{{ featured.locale }}">{{ featured.title }}</p><p class="tt-detail__act"><a class="tt-btn tt-btn--primary" data-tt-open data-first="{{ featured.edition_id }}" href="{% if not request.user.is_authenticated and reader_sample_available %}{% url 'web:reader-start' ui_locale featured.edition_id %}{% else %}{% url 'web:title' ui_locale featured.edition_id %}{% endif %}" data-label="{% ui 'view_edition' %}">{% if not request.user.is_authenticated and reader_sample_available %}{% ui 'preview' %}{% else %}{% ui 'view_edition' %}{% endif %}</a>{% if audio_sample %}<a class="tt-btn tt-btn--ghost" data-tt-listen href="{% url 'web:play-preview' ui_locale featured.edition_id %}">{% ui 'listen_sample' %}</a>{% endif %}</p></div>
+    <button class="tt-round" type="button" data-tt-step="1" aria-label="{% ui 'tt_shelf_next' %}" hidden><svg aria-hidden="true" focusable="false"><use href="#i-next"></use></svg></button></div>
+  {% else %}<ul class="tt-row tt-row--soon"><li><span class="tt-cover"><span class="tt-cover__art"><span class="tt-ph tt-linen" aria-hidden="true"><span>The Selfish Giant</span></span></span><span class="tt-cover__t">The Selfish Giant</span> <span class="tt-cover__a">Oscar Wilde</span> <span class="tt-cover__m">{% ui 'tt_shelf_soon' %}</span></span></li><li><span class="tt-cover"><span class="tt-cover__art"><span class="tt-ph tt-linen" aria-hidden="true"><span lang="bn">বিচারক</span></span></span><span class="tt-cover__t" lang="bn">বিচারক</span> <span class="tt-cover__a" lang="bn">রবীন্দ্রনাথ ঠাকুর</span> <span class="tt-cover__m">{% ui 'tt_shelf_soon' %}</span></span></li></ul>{% endif %}
+</div></section>
+
+<section class="tt-learn tt-wrap" id="tt-learn" aria-labelledby="h-learn">
+  <div class="tt-sechead"><div><p class="tt-eyebrow">{% ui 'tt_learn_eyebrow' %}</p><h2 class="tt-h2" id="h-learn">{% ui 'tt_learn_title' %}</h2><p>{% ui 'tt_learn_intro' %}</p></div><a href="{% url 'web:learn' ui_locale %}">{% ui 'tt_learn_all' %}</a></div>
+  {% if learn_cards %}<ul class="tt-row" tabindex="0" aria-label="{% ui 'tt_learn_row' %}">{% for card in learn_cards %}<li><a class="tt-cover" href="{{ card.url }}"><span class="tt-cover__art">{% include 'web/tt/includes/cover.html' with plain='1' sizes='(max-width: 899px) 136px, 180px' %}</span><span class="tt-cover__t" lang="{{ card.locale }}">{{ card.title }}</span> <span class="tt-cover__m">{% if card.locale == 'bn' %}{% ui 'tt_bengali' %}{% else %}{% ui 'tt_english' %}{% endif %} · {% if card.lesson_count == 1 %}{% ui 'tt_lesson' %}{% else %}{% ui 'tt_lessons' n=card.lesson_count %}{% endif %}{% if card.free %} · {% ui 'free' %}{% endif %}</span></a></li>{% endfor %}</ul>
+  {% else %}<p class="tt-learn__soon">{% ui 'tt_learn_soon' %}</p>{% endif %}
+</section>
+
+{% if not request.in_app %}<section class="tt-get tt-laid" id="tt-install" aria-labelledby="h-install"><div class="tt-wrap">
+  <p class="tt-eyebrow">{% ui 'tt_install_eyebrow' %}</p><h2 class="tt-h2" id="h-install">{% ui 'tt_install_title' %}</h2><p class="tt-get__intro">{% ui 'tt_install_intro' %}</p>
+  <ul class="tt-devices">{% for device in home_devices %}{% with name='tt_device_'|add:device.key %}<li>{% include 'web/tt/includes/device.html' %}<b>{% ui name %}</b> <span class="tt-devices__on">{% with on=name|add:'_on' %}{% ui on %}{% endwith %}</span></li>{% endwith %}{% endfor %}</ul>
+  <ul class="tt-steps"><li><b>{% ui 'tt_step_android' %}</b><p>{% ui 'tt_step_android_do' %}</p></li><li><b>{% ui 'tt_step_ios' %}</b><p>{% ui 'tt_step_ios_do' %}</p></li><li><b>{% ui 'tt_step_desktop' %}</b><p>{% ui 'tt_step_desktop_do' %}</p></li></ul>
+  <div class="tt-get__act"><button type="button" class="tt-btn tt-btn--primary tt-install" data-install-app hidden>{% ui 'install_app' %}</button><p data-install-ios hidden>{% ui 'install_ios_hint' %}</p><p>{% ui 'tt_install_note' %}</p></div>
+</div></section>{% endif %}
+
+{% if social_links %}<section class="tt-thread tt-linen" id="tt-follow" aria-labelledby="h-follow"><div class="tt-wrap">
+  <div class="tt-sechead"><h2 class="tt-h2 tt-foil" id="h-follow">{% ui 'tt_follow_title' %}</h2><p>{% ui 'tt_follow_intro' %}</p></div>
+  <ul class="tt-domes">{% for link in social_links %}<li><a class="tt-dome{% if link.key == 'youtube' %} tt-dome--gold{% endif %}" href="{{ link.url }}" target="_blank" rel="noopener"><span class="tt-dome__cap"><svg aria-hidden="true" focusable="false"><use href="#i-{{ link.key }}"></use></svg></span><b>{{ link.name }}</b> <span class="tt-dome__do">{{ link.action }}</span></a></li>{% endfor %}</ul>
+</div></section>{% endif %}
+
+<section class="tt-open tt-wrap" id="tt-open" aria-labelledby="h-open">
+  <div><p class="tt-eyebrow">{% if free_access %}{% ui 'tt_open_free' %}{% else %}{% ui 'tt_open_eyebrow' %}{% endif %}</p><h2 class="tt-h2" id="h-open">{% ui 'tt_open_title' %}</h2></div>
+  <div><ul><li>{% ui 'tt_open_point_1' %}</li><li>{% ui 'tt_open_point_2' %}</li><li>{% ui 'tt_open_point_3' %}</li></ul>
+    {% if request.user.is_authenticated %}<a class="tt-btn tt-btn--primary" href="{% url 'web:vault' ui_locale %}">{% ui 'vault' %}</a>{% else %}<a class="tt-btn tt-btn--primary" href="{% url 'web:sign-up' ui_locale %}?return_to={% url 'web:explore' ui_locale %}">{% ui 'start_reading_free' %}</a>{% endif %}</div>
+</section>
+{% endblock %}
+{% block bootstrap %}{% if request.user.is_authenticated %}{% island_script 'home' %}{% endif %}{% endblock %}

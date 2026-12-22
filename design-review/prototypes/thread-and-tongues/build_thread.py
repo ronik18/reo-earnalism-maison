@@ -37,6 +37,8 @@ def _curve(y, width, steps):
 
 def build_all():
     hero = _curve(lambda x: 104 + 62 * math.cos((x - 1200) / 1200 * math.pi / 2), 2400, 96)
+    # On a phone the same line hangs deeper over its 390 px, then runs level to the edges of a wider screen.
+    hero_phone = _curve(lambda x: 24 + 30 * math.exp(-((x - 450) / 150) ** 2), 900, 60)
     strand = _curve(lambda x: 8, 1200, 40)
     knot = yarn.knot_points(32, 28, 20, 36)
     return {
@@ -44,6 +46,7 @@ def build_all():
             lambda x: 36 + 5 * math.sin(x / 2400 * math.pi * 6), 2400, 96))),
         "rule-knot.svg": _svg(2400, 58, yarn.wave_knot(2400, 44, 15, 5.5, "k", .3)[0]),
         "hero-line.svg": _svg(2400, 240, yarn.thread("h", 6.5, hero)),
+        "hero-line-phone.svg": _svg(900, 90, yarn.thread("p", 5.5, hero_phone)),
         "seam-knot.svg": _svg(2400, 160, yarn.wave_knot(2400, 100, 36, 9.5, "s")[0]),
         "strand.svg": _svg(1200, 16, yarn.thread("t", 4.5, strand, fuzz=1.3)),
         "knot.svg": _svg(64, 64, yarn.thread("n", 8, knot, fuzz=1.0, hair=False)),

@@ -18,6 +18,7 @@ from billing.founding import founding_plans_open, founding_prices
 from core.api import DomainError
 from .design import active_design, apply_preview, resolve_template, shell_template
 from .i18n import catalogue, text
+from .pairs import translation_pair
 from .social import social_links
 
 
@@ -214,6 +215,47 @@ def _learn_cards(request, locale):
     return cards
 
 
+HOME_FEATURES = (("read", "book"), ("listen", "head"), ("languages", "globe"), ("learn", "learn"), ("watch", "play"),
+                 ("vault", "vault"), ("devices", "devices"), ("free", "check"))
+HOME_SHELF_SIZE = 8
+HOME_HERO_FONTS = {"hind-siliguri-bengali-600-normal.woff2", "bodoni-moda-latin-600-italic.woff2"}
+HOME_DEVICES = ("phone", "tablet", "notebook", "laptop", "desktop")
+
+
+def _home_features(free_access_available):
+    """The eight feature cards of the home page. A tag says what the reader needs today, never what is planned."""
+    from django.utils.html import format_html
+    tags = {"read": text("free", "en"), "listen": text("tt_tag_free_now" if free_access_available else "pass", "en"),
+            "languages": format_html('<span lang="bn">{}</span> {}', "বাংলা", text("tt_tag_and_english", "en")),
+            "learn": text("tt_tag_free_guides", "en"),
+            "watch": text("free" if django_settings.FEATURES.get("video") else "coming_soon", "en"),
+            "vault": text("tt_tag_free_account", "en"), "devices": text("tt_tag_free_account", "en"), "free": text("tt_tag_no_card", "en")}
+    return [{"key": key, "icon": icon, "name": text(f"tt_feature_{key}_name", "en"), "tag": tags[key]} for key, icon in HOME_FEATURES]
+
+
+def _with_reading_details(cards):
+    """Copies of the cards with their summary, reading minutes and number of parts, in one query for all of them."""
+    from django.db.models import Count, Sum
+    from django.db.models.functions import Length
+    from library.models import Edition
+    rows = {str(row["pk"]): row for row in Edition.objects.filter(pk__in=[card["edition_id"] for card in cards]).annotate(
+        chars=Sum(Length("live_revision__units__paragraphs__text")), parts=Count("live_revision__units", distinct=True))
+        .values("pk", "live_revision__description", "chars", "parts")} if cards else {}
+    empty = {"live_revision__description": "", "chars": 0, "parts": 0}
+    return [{**card, "summary": row["live_revision__description"] or "", "minutes": read_minutes(row["chars"] or 0), "parts": row["parts"]}
+            for card in cards for row in [rows.get(str(card["edition_id"]), empty)]]
+
+
+def _home_devices(cards):
+    """Five device pictures. Each shows a different real cover, or two when there are enough; with fewer than five covers, none."""
+    covered = [card for card in cards if card.get("cover")]
+    count = len(HOME_DEVICES)
+    if len(covered) < count:
+        return [{"key": key, "covers": []} for key in HOME_DEVICES]
+    return [{"key": key, "covers": covered[index::count][:2] if len(covered) >= 2 * count else [covered[index]]}
+            for index, key in enumerate(HOME_DEVICES)]
+
+
 @require_GET
 @domain_view
 def home(request, locale):
@@ -224,7 +266,19 @@ def home(request, locale):
     featured = cards[0] if cards else None
     sample = public_preview_data(request, featured) if featured else {}
     countries = active_countries()
-    return page(request, "en", "web/home.html", cards=cards, featured=featured, reader_sample_available=bool(sample.get("units")),
+    pair = translation_pair(cards, trusted_territory(request))
+    # One query for the shelf and the spread together. The spread is the pair, or the featured edition alone.
+    spread = list(pair) if pair else [featured] if featured else []
+    detailed = _with_reading_details(cards[:HOME_SHELF_SIZE] + spread)
+    home_shelf, spread = detailed[:len(detailed) - len(spread)], detailed[len(detailed) - len(spread):]
+    for side in spread:
+        # A guest is sent to the reader only where a free preview opens; otherwise to the edition's own page.
+        readable = "reader" in side["formats"] and (request.user.is_authenticated or bool(
+            (sample if side["edition_id"] == featured["edition_id"] else public_preview_data(request, side)).get("units")))
+        side["read_url"] = reverse("web:reader-start", args=["en", side["edition_id"]]) if readable else None
+    free_listening = getattr(django_settings, "FREE_ACCESS_ENABLED", False) and trusted_territory(request) in django_settings.MAISON_PUBLICATION_TERRITORIES
+    return page(request, "en", "web/home.html", pair=tuple(spread) if pair else None, spread=spread, home_shelf=home_shelf,
+                home_features=_home_features(free_listening), video_on=bool(django_settings.FEATURES.get("video")), home_devices=_home_devices(cards), cards=cards, featured=featured, reader_sample_available=bool(sample.get("units")),
                 audio_sample=sample.get("audio") if django_settings.FEATURES.get("audio") else None, allow_index=not django_settings.LOCAL,
                 shelf=cards[:4], carousel=carousel_links(cards, "en", request.user.is_authenticated), learn_cards=_learn_cards(request, "en"),
                 open_countries=", ".join(countries[:-1]) + (" and " + countries[-1] if len(countries) > 1 else "".join(countries)))
@@ -1617,7 +1671,8 @@ def service_worker(request):
     if theme.is_dir():
         names += ["maison/peacock/"+path.relative_to(theme).as_posix() for path in theme.rglob("*.svg")]
         names += ["maison/peacock/tokens.css","maison/peacock/maison-theme.css"]
-    names += ["maison/fonts/"+path.name for path in (root/"fonts").glob("*.woff2")]
+    # The two faces of the home hero stay with the home page: no other page, and no offline copy, downloads them.
+    names += ["maison/fonts/"+path.name for path in (root/"fonts").glob("*.woff2") if path.name not in HOME_HERO_FONTS]
     names += ["maison/art/"+path.name for path in (root/"art").iterdir() if path.suffix in {".webp",".jpg"}]
     digest=hashlib.sha256(str(getattr(django_settings,"STATIC_RELEASE_ID","")).encode())
     assets=[]

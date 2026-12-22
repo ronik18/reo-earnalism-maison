@@ -11,7 +11,7 @@ from django.test import SimpleTestCase
 STATIC = Path(settings.BASE_DIR) / "static/maison"
 THREAD = STATIC / "tt/thread"
 BUILDER = Path(settings.BASE_DIR) / "design-review/prototypes/thread-and-tongues/build_thread.py"
-NAMES = ("rule", "rule-knot", "hero-line", "seam-knot", "strand", "knot")
+NAMES = ("rule", "rule-knot", "hero-line", "hero-line-phone", "seam-knot", "strand", "knot")
 PALETTE = {
     "#FBF6EC", "#F1E6D2", "#EBD3CF", "#5A1426", "#3A0C18", "#2A0B14", "#5E4148", "#7A5A1E", "#E9D29A", "#B58D3F",
     "#B5852F", "#E2C078", "#FFF0C6", "#6E4A1C",  # thread
