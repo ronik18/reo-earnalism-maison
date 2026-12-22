@@ -5,6 +5,7 @@ guardian/parent child-account route refuses for every caller in every territory.
 """
 import uuid
 from django.conf import settings
+from django.http import HttpRequest
 from django.test import TestCase, override_settings
 from core.api import DomainError
 from core.models import AuditEvent, OperationReceipt
@@ -110,6 +111,15 @@ class GuardianRouteRefusedTests(TestCase):
         self.assertEqual(response.json()['code'], 'child_accounts_unavailable')
         self.assertIn('adults 18 or older', response.json()['detail'])
 
+    def sign_in(self, user):
+        # force_login alone is signed out again by DeviceSessionMiddleware: the browser must hold the device cookie.
+        self.client.force_login(user)
+        request = HttpRequest()
+        request.session = self.client.session
+        services.bind_device(request, user)
+        request.session.save()
+        self.client.cookies[getattr(settings, 'DEVICE_COOKIE_NAME', '__Host-earnalism_device')] = request._maison_device_cookie
+
     def test_guardian_routes_refuse_in_every_territory_even_when_reenabled(self):
         parent = User.objects.create_user('parent@example.test', PASS, is_verified=True)
         ids = {'a': uuid.uuid4(), 'p': uuid.uuid4()}
@@ -117,7 +127,7 @@ class GuardianRouteRefusedTests(TestCase):
         with self.settings(GUARDIAN_AUTHORIZATION_ENABLED=True, GUARDIAN_AUTHORIZATION_POLICIES=STALE, INDIA_FIRST_LAUNCH_ENABLED=True):
             for territory in territories:
                 for signed_in in (False, True):
-                    if signed_in:self.client.force_login(parent)
+                    if signed_in:self.sign_in(parent)
                     else:self.client.logout()
                     for template in GUARDIAN_PATHS:
                         path = '/api/v1/' + template.format(**ids)
@@ -126,7 +136,11 @@ class GuardianRouteRefusedTests(TestCase):
                                 kwargs = {'content_type': 'application/json'} if method == 'post' else {}
                                 data = {'jurisdiction': territory, 'purpose': 'account_processing', 'notice_version': 'india-parent-v1',
                                         'method': 'india-parent-electronic-v1', 'parent_declared_adult': True, 'guardian_permission': True, **NOTICE} if method == 'post' else None
-                                self.assert_refused(getattr(self.client, method)(path, data, HTTP_CF_IPCOUNTRY=territory, **kwargs))
+                                response = getattr(self.client, method)(path, data, HTTP_CF_IPCOUNTRY=territory, **kwargs)
+                                # The signed-in half must really reach the route as the parent, not as a guest.
+                                user = response.wsgi_request.user
+                                self.assertEqual(user.pk if user.is_authenticated else None, parent.pk if signed_in else None)
+                                self.assert_refused(response)
         self.assertFalse(GuardianAuthorization.objects.exists())
         self.assertFalse(OperationReceipt.objects.filter(kind__startswith='guardian.').exists())
         self.assertFalse(User.objects.filter(guardian_managed=True).exists())
