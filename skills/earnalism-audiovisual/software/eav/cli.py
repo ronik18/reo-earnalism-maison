@@ -6098,27 +6098,14 @@ def _section_s_run_of(rec, job_id):
 
 
 def _section_s_recheck_void(rec, register, ledger):
-    """R4-02: at request time the void under the RunPod replacement is still what it was when it was recorded. The
-    register's own check (colab_jobs._section_s_void_evidence: outcome file, dispatch event, folder, progress and the
-    pinned ledger entry) is called as it is, under the ledger lock, while the voided job has no close event (that
-    check refuses a closed job by design). Once the voided job was closed (only at zero units, see _end_job) the
-    narrowest check left is made here from the pinned ledger: its one entry is reserved, or settled at exactly 0."""
-    void = register["runs"][0]
+    """R4-02, SR5E-01: at request time the void under the RunPod replacement is still what it was when it was recorded.
+    The register's own full check (colab_jobs._section_s_void_recheck: readings, outcome file, events, folder, progress
+    and the pinned ledger entry) runs under the ledger lock, also after the voided job was closed at exactly 0 units.
+    The start mark runs the same check again (mark_section_s_attempt_started)."""
     try:
         pinned = colab_jobs._section_s_void_ledger(rec, ledger)
         with pinned.locked():
-            if any(e.get("stage") == "job" and e.get("result") in ("closing", "closed")
-                   and (e.get("detail") or {}).get("job_id") == void["job_id"] for e in rec.data.get("events", [])):
-                entries = [e for e in pinned._load() if e.get("job_id") == void["job_id"]]
-                if (len(entries) != 1 or entries[0].get("state") not in ("reserved", "settled")
-                        or (entries[0]["state"] == "settled" and entries[0].get("units") != 0)):
-                    raise ValueError("the voided job has no ledger entry, or a positive or unknown settlement")
-            else:
-                prior = next((p for p in colab_jobs._section_s_prior_jobs(rec) if p["job_id"] == void["job_id"]), None)
-                if prior is None:
-                    raise ValueError("the voided job's built packet is not found")
-                colab_jobs._section_s_void_evidence(rec, prior, void.get("dispatcher"), void.get("void_evidence"),
-                                                    pinned)
+            colab_jobs._section_s_void_recheck(rec, register, pinned)
     except (ValueError, OSError, KeyError, TypeError) as e:
         raise Stop(f"the void under section S job {register['runs'][-1]['job_id']} no longer verifies against the "
                    f"pinned ledger: {e}. Nothing was requested.",
@@ -6316,7 +6303,7 @@ def _section_s_void_proof(rec, job_id, outcome_rel):
     try:
         path = jobs._section_s_root_file(rec, outcome_rel)
         data = path.read_bytes()
-        body = json.loads(data)
+        body = jobs._section_s_strict_json(data)
     except (ValueError, OSError) as e:
         raise _void_refuse(f"the outcome file {outcome_rel} cannot be read ({e})") from None
     if (not isinstance(body, dict) or body.get("job_id") != job_id or body.get("authority_sha256") != authority

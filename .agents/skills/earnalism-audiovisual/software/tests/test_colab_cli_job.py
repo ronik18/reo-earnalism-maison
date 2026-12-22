@@ -670,6 +670,15 @@ class SectionSAllocationTests(unittest.TestCase):
             self.allocate(observed_identity=drifting)
         self.assertEqual(self.calls,[])
 
+    def test_an_identity_that_changes_after_the_sixth_request_writes_no_close_and_no_outcome(self):
+        def identity():
+            return sdk_fixture() if len(self.calls) < 6 else {"version":"other","sha256":"1"*64}
+        with self.assertRaisesRegex(self.mod.Refused,"SDK identity changed"):
+            self.allocate(observed_identity=identity)
+        self.assertEqual(len(self.calls),6)
+        self.assertEqual(self.events("section_s_allocation_close"),[])
+        self.no_output()
+
     def test_main_without_an_sdk_identity_refuses_with_zero_calls(self):
         argv=["--root",str(self.rec.root),"--job",self.built["job_id"],"--allocate-only","--dispatcher","fixture"]
         self.assertEqual(self.mod.main(argv,allocation_runner=self.runner,allocation_listing_observer=self.observer,
@@ -765,7 +774,8 @@ class SectionSAllocationTests(unittest.TestCase):
 class ExistingClientObserverTests(unittest.TestCase):
     """Dependency-free fake SDK controls; no authentication or HTTP/provider calls."""
     class TypedReply:
-        def __init__(self): self.assignments = []
+        model_fields = {"assignments": None}   # typed, as the pinned client's models are: it says which fields it was given
+        def __init__(self): self.assignments, self.model_fields_set = [], {"assignments"}
 
     def client(self, reply):
         expected = self.TypedReply
@@ -926,13 +936,49 @@ class ExistingClientObserverTests(unittest.TestCase):
         class Plain:
             def __init__(self): pass
         class Listed:
-            def __init__(self): self.assignments = ["synthetic"]
+            model_fields = {"assignments": None}
+            def __init__(self): self.assignments, self.model_fields_set = ["synthetic"], {"assignments"}
         for name, schema, reply in (("default list", Defaulted, Defaulted()), ("no list field", Plain, Plain()),
                                     ("another type", Listed, Plain()), ("sdk dropped the entry", Listed, Listed())):
             with self.subTest(shape=name):
                 client = self.client(None)
                 client._issue_request = lambda **kwargs: reply
                 client.list_assignments = lambda schema=schema, client=client: (client._issue_request(schema=schema), [])[1]
+                self.assert_unreadable(mod.observe_existing_client(client, purpose="fixture"))
+
+    def test_a_listing_request_that_raised_and_was_swallowed_is_unreadable(self):
+        mod = load_script(); client = self.client(None)
+        good, calls = self.TypedReply(), []
+        def issue(**kwargs):
+            calls.append(1)
+            if len(calls) == 1:
+                raise RuntimeError("route A failed")
+            return good
+        client._issue_request = issue
+        def list_assignments():
+            try:
+                client._issue_request(schema=self.TypedReply)
+            except RuntimeError:
+                pass
+            return client._issue_request(schema=self.TypedReply).assignments
+        client.list_assignments = list_assignments
+        self.assert_unreadable(mod.observe_existing_client(client, purpose="fixture"))
+        self.assertEqual(len(calls), 2)
+
+    def test_an_untyped_schema_whose_list_defaults_to_empty_is_unreadable(self):
+        import dataclasses
+        mod = load_script()
+        @dataclasses.dataclass
+        class Data:
+            assignments: list = dataclasses.field(default_factory=list)
+        class Plain:
+            def __init__(self, assignments=None): self.assignments = assignments or []
+        for schema in (Data, Plain):
+            with self.subTest(schema=schema.__name__):
+                client = self.client(None)
+                reply = schema()   # built from an empty object: the list is a default, not the reply's own data
+                client._issue_request = lambda **kwargs: reply
+                client.list_assignments = lambda client=client, schema=schema: client._issue_request(schema=schema).assignments
                 self.assert_unreadable(mod.observe_existing_client(client, purpose="fixture"))
 
     def test_settings_store_present_refuses_without_sdk_request_or_mutation(self):

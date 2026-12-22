@@ -3055,6 +3055,20 @@ def section_s_reading_hash(reading):
                                      ensure_ascii=False, allow_nan=False).encode()).hexdigest()
 
 
+def _section_s_strict_json(raw):
+    """The evidence files' parse: a duplicate key (a reader sees both values, the parser would keep the last) and a
+    document nested too deeply to parse are ValueError."""
+    def unique(pairs):
+        found = dict(pairs)
+        if len(found) != len(pairs):
+            raise ValueError("duplicate key in the document")
+        return found
+    try:
+        return json.loads(raw, object_pairs_hook=unique)
+    except RecursionError:
+        raise ValueError("the document is nested too deeply to parse") from None
+
+
 def section_s_readings_rel(outcome_rel):
     """The readings file's title-relative path: beside the outcome file, in the same directory."""
     if not isinstance(outcome_rel, str) or not outcome_rel:
@@ -3318,10 +3332,14 @@ def mark_section_s_attempt_started(record, job_id, dispatcher):
         pinned = record.data.get("ledger")
         if not isinstance(pinned, str) or not pinned:
             raise ValueError("section_s start requires the pinned ledger")
-        section_s_reservation(record, Ledger((record.root / pinned).resolve()), job_id)
-        register = json.loads(json.dumps(register))
-        register["runs"][-1].update(state="attempt_started", dispatcher=dispatcher)
-        _section_s_save_register(record, register, "attempt_started")
+        ledger = Ledger((record.root / pinned).resolve())
+        with ledger.locked():   # held across the checks and the transition: no settlement can interleave
+            section_s_reservation(record, ledger, job_id)
+            if run["route"] == "runpod":   # SR5E-01: the last step before the request decides, on the whole evidence
+                _section_s_void_recheck(record, register, ledger)
+            register = json.loads(json.dumps(register))
+            register["runs"][-1].update(state="attempt_started", dispatcher=dispatcher)
+            _section_s_save_register(record, register, "attempt_started")
         return True
 
 
@@ -3496,7 +3514,7 @@ def _section_s_void_sdk_and_readings(record, job_id, outcome_rel, start, recorde
         raise ValueError("section_s void: the SDK file hash is not 64 lowercase hex characters")
     keys = {"schema", "job_id", "start_id", "precondition", "attempts", "closing"}
     try:
-        kept = json.loads(_section_s_root_file(record, section_s_readings_rel(outcome_rel)).read_bytes())
+        kept = _section_s_strict_json(_section_s_root_file(record, section_s_readings_rel(outcome_rel)).read_bytes())
     except (ValueError, OSError) as e:
         raise ValueError(f"section_s void: the allocation readings file beside {outcome_rel} cannot be read ({e})") from None
     if (not isinstance(kept, dict) or set(kept) != keys or kept["schema"] != SECTION_S_READINGS_SCHEMA
@@ -3530,7 +3548,7 @@ def _section_s_void_sdk_and_readings(record, job_id, outcome_rel, start, recorde
             raise ValueError(f"section_s void: the observed time of {what} differs from its event's time")
 
 
-def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None):
+def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None, *, allow_zero_close=False):
     ledger = _section_s_void_ledger(record, ledger)
     _section_s_ledger_check(record, ledger)
     try:
@@ -3545,9 +3563,16 @@ def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None):
             or entries[0]["units"] < 0
             or (entries[0]["state"] == "settled" and entries[0]["units"] > 0)):
         raise ValueError("section_s void has missing ledger evidence or positive settlement")
-    if any(e.get("stage") == "job" and e.get("result") in ("closing", "closed", "superseding", "superseded")
-           and (e.get("detail") or {}).get("job_id") == prior["job_id"] for e in record.data.get("events", [])):
-        raise ValueError("section_s closed/superseded job cannot be voided")
+    ended = [e for e in record.data.get("events", []) if e.get("stage") == "job"
+             and e.get("result") in ("closing", "closed", "superseding", "superseded")
+             and (e.get("detail") or {}).get("job_id") == prior["job_id"]]
+    # SR5E-01: only the re-check of an already recorded void may see the voided job closed, and only at exactly 0 units
+    # (the ledger entry above is already not settled above 0); a void is never recorded for an ended job.
+    if ended and not (allow_zero_close and all(e["result"] in ("closing", "closed")
+                                               and type(e["detail"].get("units")) in (int, float)
+                                               and e["detail"]["units"] == 0 for e in ended)):
+        raise ValueError("section_s closed/superseded job cannot be voided (a positive or unknown settlement, or a "
+                         "close above 0 units)")
     if not isinstance(dispatcher, str) or not dispatcher.strip() or not isinstance(ref, dict) or set(ref) != {"path", "sha256"}:
         raise ValueError("section_s void requires dispatcher and hash-bound outcome evidence")
     dispatches = [e["detail"] for e in record.data.get("events", [])
@@ -3564,7 +3589,7 @@ def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None):
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != ref["sha256"]:
         raise ValueError("section_s void outcome evidence hash mismatch")
-    outcome = json.loads(raw)
+    outcome = _section_s_strict_json(raw)
     fixed = {"schema": "eav.section-s-allocation-outcome/1", "authority_sha256": _SECTION_S_AUTHORITY,
              "job_id": prior["job_id"], "input_zip_sha256": prior["inputs_sha256"], "dispatcher": dispatcher,
              "outcome": "NO_GPU_NO_MODEL", "gpu_allocated": False, "model_loaded": False,
@@ -3653,6 +3678,30 @@ def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None):
            and (e.get("detail") or {}).get("job_id") == prior["job_id"] for e in record.data.get("events", [])):
         raise ValueError("section_s runtime/attempt may exist; never void")
     return {"dispatcher": dispatcher, "evidence": dict(ref)}
+
+
+def _section_s_void_recheck(record, register, ledger):
+    """SR5E-01: the recorded void under a RunPod replacement, checked whole (the one full validator, the void event and
+    the register agreeing), with the voided job possibly closed at exactly 0 units. Used by the request gate and, under
+    the title lock, by the start mark. The caller holds the ledger lock. Read only; ValueError refuses."""
+    void = register["runs"][0]
+    if len(register["runs"]) < 2 or void["state"] != "void":
+        raise ValueError("section_s RunPod run has no void run before it")
+    prior = next((p for p in _section_s_prior_jobs(record) if p["job_id"] == void["job_id"]), None)
+    if prior is None:
+        raise ValueError("the voided job's built packet is not found")
+    voids = [e["detail"] for e in record.data.get("events", []) if e.get("stage") == "job"
+             and e.get("result") == "section_s_void" and (e.get("detail") or {}).get("job_id") == void["job_id"]]
+    if (len(voids) != 1 or voids[0].get("authority_sha256") != _SECTION_S_AUTHORITY
+            or voids[0].get("input_zip_sha256") != prior["inputs_sha256"]):
+        raise ValueError("section_s prior run is not explicitly void")
+    if void.get("void_evidence") != voids[0].get("evidence") or void.get("dispatcher") != voids[0].get("dispatcher"):
+        raise ValueError("section_s void register and audit evidence differ")
+    try:
+        _section_s_void_evidence(record, prior, void.get("dispatcher"), void.get("void_evidence"), ledger,
+                                 allow_zero_close=True)
+    except (OSError, KeyError, TypeError, AttributeError) as error:   # a gone or unreadable file is a refusal too
+        raise ValueError(f"section_s void evidence cannot be read: {error}") from None
 
 
 def record_section_s_void(record, job_id, dispatcher, evidence, *, ledger=None):

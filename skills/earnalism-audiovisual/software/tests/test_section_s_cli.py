@@ -1166,6 +1166,85 @@ class SectionSVoidCommandTests(RunFixture):
                 with self.assertRaisesRegex(cli.Stop, pattern):
                     gate()
 
+    # ---- SR5E-01: the last checks before dispatch run the one full validator too
+    def voided_with_replacement(self):
+        rel = self.honest()
+        cli.cmd_section_s_void(self.args())
+        second = self.case.build("section-s-fallback", route="runpod", record=Record.load(self.rec.root))
+        return rel, second["job_id"]
+
+    def close_voided_at_zero(self):
+        cli._end_job(argparse.Namespace(root=self.rec.root, ledger=None, job_id=self.job_id, units=0.0, group=False,
+                                        reason="never ran"), "close")
+
+    def gate(self, job_id):
+        return cli._modal_job(Record.load(self.rec.root), job_id, self.ledger, "runpod", "request")
+
+    def test_a_voided_job_closed_at_zero_keeps_the_full_evidence_check_at_request_and_at_the_mark(self):
+        rel, second = self.voided_with_replacement()
+        self.close_voided_at_zero()
+        self.assertEqual(self.gate(second)["job_id"], second)   # the honest closed-at-zero control still passes
+        outcome, readings = self.rec.root / rel, self.readings_path(rel)
+        kept = {p: p.read_bytes() for p in (self.rec.path, outcome, readings)}
+        for name, damage in (
+                ("readings deleted", readings.unlink),
+                ("outcome deleted", outcome.unlink),
+                ("start SDK hash changed", lambda: self.change("section_s_colab_start", 0, sdk_sha256="e" * 64)),
+                ("attempt 6 GPU_ALLOCATED", lambda: self.change("section_s_allocation_attempt", 5,
+                                                                outcome="GPU_ALLOCATED", gpu_allocated=True))):
+            with self.subTest(case=name):
+                for path, data in kept.items():
+                    path.write_bytes(data)
+                damage()
+                before = self.snapshot_bytes()
+                with self.assertRaisesRegex(cli.Stop, "no longer verifies"):
+                    self.gate(second)
+                with self.assertRaisesRegex(cli.Stop, "was not marked started"):
+                    cli._section_s_mark_started(self.rec.root, second)
+                self.assertEqual(self.states(), ["void", "built"])
+                self.assertEqual(self.snapshot_bytes()[1:], before[1:])
+        for path, data in kept.items():
+            path.write_bytes(data)
+        cli._section_s_mark_started(self.rec.root, second)
+        self.assertEqual(self.states(), ["void", "attempt_started"])
+
+    def test_a_close_above_zero_units_still_refuses_the_request(self):
+        _, second = self.voided_with_replacement()
+        self.close_voided_at_zero()
+        self.change("closed", 0, units=1.5)
+        with self.assertRaisesRegex(cli.Stop, "no longer verifies"):
+            self.gate(second)
+
+    def test_readings_deleted_between_the_gate_and_the_start_mark_leave_the_run_built(self):
+        rel, second = self.voided_with_replacement()
+        self.assertEqual(self.gate(second)["job_id"], second)
+        self.readings_path(rel).unlink()
+        before = self.snapshot_bytes()
+        with self.assertRaisesRegex(cli.Stop, "was not marked started.*readings file"):
+            cli._section_s_mark_started(self.rec.root, second)
+        self.assertEqual(self.states(), ["void", "built"])
+        self.assertEqual(self.snapshot_bytes()[1:], before[1:])
+
+    # ---- SR5E-06: the readings and outcome files are parsed strictly
+    def test_a_duplicate_key_or_a_too_deep_document_is_a_clean_refusal(self):
+        rel = self.honest()
+        path = self.readings_path(rel)
+        original = path.read_text()
+        path.write_text(original.replace('"assignment_count": 0', '"assignment_count": 1, "assignment_count": 0', 1))
+        self.refused("duplicate key")
+        path.write_text("[" * 100000 + "]" * 100000)
+        self.refused("nested too deeply")
+        path.write_text(original)
+        outcome = self.rec.root / rel
+        good = outcome.read_text()
+        outcome.write_text(good.replace('"gpu_allocated": false', '"gpu_allocated": true, "gpu_allocated": false', 1))
+        self.refused("duplicate key")
+        outcome.write_text("[" * 100000 + "]" * 100000)
+        self.refused("nested too deeply")
+        outcome.write_text(good)
+        cli.cmd_section_s_void(self.args())
+        self.assertEqual(self.states(), ["void"])
+
     # ---- SR5-02: the SDK identity in the start event and the outcome file
     def test_the_start_event_and_outcome_carry_the_sdk_identity_and_agree(self):
         rel = self.honest()

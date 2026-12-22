@@ -554,16 +554,16 @@ def _listed_length(reply, schema):
     declared = getattr(schema, "model_fields", None)
     if declared is None:
         declared = getattr(schema, "__fields__", None)
-    typed = isinstance(declared, dict)
-    names = [n for n in _LISTING_FIELDS if n in (declared if typed else getattr(reply, "__dict__", {}))]
+    if not isinstance(declared, dict):   # a schema that cannot say which fields were given cannot prove an empty list
+        return None
+    names = [n for n in _LISTING_FIELDS if n in declared]
     if len(names) != 1:
         return None
-    if typed:
-        given = getattr(reply, "model_fields_set", None)
-        if given is None:
-            given = getattr(reply, "__fields_set__", None)
-        if given is None or names[0] not in given:
-            return None
+    given = getattr(reply, "model_fields_set", None)
+    if given is None:
+        given = getattr(reply, "__fields_set__", None)
+    if given is None or names[0] not in given:
+        return None
     value = getattr(reply, names[0], None)
     return len(value) if isinstance(value, list) else None
 
@@ -590,7 +590,11 @@ def observe_existing_client(client, *, purpose):
                     original = client._issue_request
                     replies = []  # listed lengths (or None) only, never response objects
                     def checked(*args, **kwargs):
-                        reply = original(*args, **kwargs)
+                        try:
+                            reply = original(*args, **kwargs)
+                        except BaseException:   # a failed request the client swallows still makes the reading unreadable
+                            replies.append(None)
+                            raise
                         replies.append(_listed_length(reply, kwargs.get("schema")))
                         return reply
                     if callable(original):
@@ -761,6 +765,8 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
         previous = ended
     sleep(60)
     close = observe("close", previous + timedelta(seconds=60))
+    if current_sdk() != sdk:   # read again after the last request and the closing listing, before anything closes
+        raise Refused("the SDK identity changed since the start event; no close and no outcome")
     closed_at = close["at"] if close else utc()
     empty = bool(close and close["empty"])
     with jobs._section_s_lock(record):
