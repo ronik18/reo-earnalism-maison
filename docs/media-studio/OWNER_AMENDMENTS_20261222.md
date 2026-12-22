@@ -1456,3 +1456,31 @@ Reading: one whole-film quality review of the v7 private master through `eav gem
 Asked "May I also send Gemini the planted-defect test clips needed to validate a video model?", the owner answered: "Allow video controls"
 
 Reading: the known-answer control requests needed to validate a model for video, then the one whole-film review of section AR, through `eav gemini-review` and the shared ledger, inside the unchanged month limits. No other paid call, no purchase, no publication.
+
+## AT. Freeze of Earth contract version 6 (22 December 2026, owner)
+
+Asked "Do you approve freezing contract version 6, which changes only the end-card credit row?", after being told that the card row asks for fewer credits on the card itself than before (they move to the video description), the owner answered: "Approve freeze v6"
+
+Reading: approval of the contract's wording only; not acceptance of the film, rights clearance or permission to publish.
+
+## AU. Three-film final cinematic production sprint (owner message, sent after section AT)
+
+Saved word for word:
+
+> EARNALISM — THREE-FILM FINAL CINEMATIC PRODUCTION SPRINT
+>
+> Act as Executive Creative Director and Principal Production Architect for Earth, Thakurda and The Selfish Giant. Our immediate commercial objective is to complete all three exceptional, independently reviewed audiovisual productions at the earliest achievable time. Maintain three concurrent production workstreams. Read only the latest relevant checkpoints, owner amendments, production decisions, independent findings and Codex handoffs. Reconcile newer local evidence before acting. Do not restart completed work, duplicate assignments or regenerate accepted assets without a verified reason. Avoid unrelated infrastructure and architecture expansion.
+>
+> 1. EARTH — PRIMARY CREATIVE AND MASTER OWNERSHIP. Continue from private master V7, hash b74621fb40b5. Complete all substantiated FV-1 corrections, prioritizing: Shots 18–19 atmospheric lighting and cutaway readability. Shots 33–35 physically meaningful atmospheric circulation. Shots 39–41 magnetic-field and planetary explanations. Shot 54 visual hierarchy and labels. Repetitive Arctic imagery and visual variety. Cinematic depth, realistic lighting and purposeful motion. Transitions, narration delivery and emotional pacing. Music continuity, silence intervals and sound design. Mobile and laptop legibility. Reconcile the older caption findings against actual V7.1 embedded captions before repeating corrections. Complete the proposed V6 end-card correction through the required independent and owner approval process. Preserve the frozen contract until legitimately superseded. The latest Gemini review is advisory. Its missed freeze control prevents treating it as motion acceptance. Build the corrected complete private master as soon as mandatory inputs qualify. Submit that exact master for independent audiovisual review.
+>
+> 2. THAKURDA — PARALLEL CREATIVE REPAIR. Codex owns the timeline and corrected cut. Prioritize immediate confirmation of both sealed repair deliveries and resolve missing assets through the existing authorized private channel. Continue independent creative corrections for: Historical and character identity continuity. Bengali authenticity, pronunciation and emotional delivery. F1, F2, F3, F5, F6 and F7 remaining defects. Reaction shots, gestures, clothing and period accuracy. Music transitions and narrative continuity. Review corrected sequences progressively as Codex produces them. Do not wait for the entire film. Keep Section S isolated from all unaffected production.
+>
+> 3. THE SELFISH GIANT — DEDICATED ANIMATION PRODUCTION. Continue Proof C without repeating Proof B. Preserve verified GP-01, GP-02, GP-03 and G4b improvements. Resolve GP-17 and GP-27 completely. Ensure: Anatomically credible movement. Natural voluntary weight transfer. Child dignity and unambiguous clothing geometry. Physically believable contact and articulation. Expressive faces and emotional readability. Cinematic lighting, depth and purposeful camera movement. Clear cause-and-effect storytelling. Complete independent regression checks and the required silent comprehension assessment. Coordinate immediately with Codex for original narration, timing, sound integration and the synchronized scene. Expand production only as the applicable proof qualifies.
+>
+> 4. MODEL AND EXECUTION EFFICIENCY. Use Fable High for difficult creative direction, original visual solutions, scientific ambiguity and persistent defects. Explicitly select Sonnet 5.6 Medium for suitable new workers and Haiku for simple extraction where available. Use independent Opus 5.6 reviewers where qualified. Use scripts for rendering, validation, encoding and monitoring. Never assume an agent can hear or watch media. Record actual model, effort and perceptual coverage. Do not consume premium reasoning waiting for renders.
+>
+> 5. MANDATORY QUALITY AND FV-1 LOOP. Every applicable deliverable must pass: Playable candidate → independent review → timecoded findings → corrections → revised candidate → independent retest. Maintain stable finding IDs and exact media hashes. If a correction fails twice for the same reason, identify the underlying cause and change the approach. Preserve 90/100 minimum, 80% per dimension, the higher 95/100 creative ambition and every stricter frozen requirement. No open critical or high defects. No maker self-approval. No fabricated viewing or listening. No weakened standards. Continue permitted reciprocal independent reviews during external automation failure. Preserve mandatory human, native-language, rights, financial and release controls. No additional paid API calls, purchases, overages, unauthorized generation or publication.
+>
+> 6. DELIVERY. Report only meaningful milestones: Film | New playable media | Corrections incorporated | Independent verdict | Remaining blockers | Next action | Evidence-based ETA. Continue all unblocked production autonomously. Prioritize completed cinematic media over reporting. Execute immediately.
+
+Reading: priority and method for the three films; it widens no authority. "Fable High" cannot be selected from inside the session for the principal; the owner's /model picker does that. "No additional paid API calls" ends further Gemini requests under sections AR and AS.

@@ -1060,5 +1060,14 @@
   "reason": "The end card row asked for credit wording that the card no longer carries (finding M-01); it now names the card's own lines and keeps the cloud-estimate disclosure. No pass mark, gate, scorecard figure, budget figure, rejection criterion or requirement row changes.",
   "by": "root",
   "at": "2026-12-22T19:44:26Z"
+ },
+ "frozen": {
+  "at": "2026-12-22T19:50:21Z",
+  "by": "root (integration owner), after the independent read of 22 December 2026 (contract-v6-read; its one change applied, not re-read)",
+  "sha256": "cb154d4773c6e2a0d84808ee1fe39bab1d01ae92fa1ec9d81d1baaaabe6acd24",
+  "relaxations": [
+   "scene es15 changed: must_show [\"Today's Earth turning with a slow pull-back, and the text 'braking ends when … -> [\"Today's Earth turning with a slow pull-back, and the text 'braking ends when …"
+  ],
+  "owner_quote": "Asked \"Do you approve freezing contract version 6, which changes only the end-card credit row?\", the owner answered: \"Approve freeze v6\" (docs/media-studio/OWNER_AMENDMENTS_20261222.md, section AT)"
  }
 }
