@@ -41,3 +41,18 @@
 - **S9 slot 32763-32827 is right on paper.** Shot 9 runs 29.714-32.417 s in every plan revision that has this shot order; scene 23 starts at 22:15.416 in j, which gives frame 32763 and 65 frames, ending just before S10 at 32828. Confirm the real picture cut on j.
 - W3 (348-431, 84 frames) and the tin (12115-12188, 74 frames) also match their stated times.
 - **F1:** OPEN; the title collage is UNTESTED. **F5:** OPEN; the smiling-elder cut depends on K1 and K2a. **F5-F:** UNTESTED; the animated take is not here. **R-FACES:** OPEN. No row is REGRESSED, because nothing is in a cut.
+
+## Retest of the second pass (22 December 2026, same reviewer and same limits)
+S10 v2 `b731b1e8` and tin v2 `2f86242a` (`repair-assets-20261222d/`); S9 stays `d26b09bb`. Hashes match; 114 and 98 frames decoded, slots 90 and 74 unchanged, glides clean (mean difference at most 2.5, worst block 3.7, no repeat). Slot-first and slot-last frames seen at 1920x1080; no motion, sound or join seen. CURE = the stated fault is gone and no high defect is added.
+
+| Item | Status | What the frames show |
+|---|---|---|
+| **S9 + S10 v2** | **CURE** | Bindi, tears, dark room and brown skin now carry across the cut (mean brightness 44 to 39, was 44 to 103). The angry look is kept |
+| C-01 | **FIXED** (asset level) | No longer reads as two girls. Longer face, visible earring and a different drawing remain: low |
+| C-06, new, **medium** | OPEN | The bindi touches the tip of her right eyebrow on every frame and reads as one joined mark; S9's sits clear above the brows. Move it up about 35 pixels on the still, re-render before the master |
+| C-08, new, low | OPEN | Tears are flat, even tubes, plainer than S9's; a small lit patch of wall is left beside her neck (12, 101). Accept or tidy with C-06 |
+| **Tin v2** | **CURE** (wrong face at 08:24 only) | Door, handle and lock are gone; tin and leaf unchanged |
+| C-03 | **FIXED** (asset level) | Nothing modern seen at 12 or 85 |
+| C-07, new, low | OPEN | The mirrored curtain is symmetrical about a bright slit above the lid, and the mirrored post ends without a foot at the floor. Accept for a 3-second insert |
+
+No earlier finding REGRESSED. B-05 (S10 to K1) is OPEN and UNTESTED with the darker S10. B-03, C-02, C-04, C-05 and every register row stand as above.
