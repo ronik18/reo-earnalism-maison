@@ -52,11 +52,15 @@ class _Files(MutableMapping):
         return len(self.names)
 
 
+FIXTURE_TITLE = 'fixture-title'
+
+
 class DiskReader:
     """Fixture writer delegating every evaluation read to the REAL releasegate reader."""
     def __init__(self, root=None, repo=None):
         self.temporary = TemporaryDirectory(prefix='eav-publication-test-') if root is None else None
-        self.root = Path(root or self.temporary.name)
+        # the title id is the folder's name, and the gate reads it as words: never a random name (it could spell "tbd")
+        self.root = Path(root or Path(self.temporary.name) / FIXTURE_TITLE)
         self.root.mkdir(parents=True, exist_ok=True)
         self.repo = Path(repo or self.root)
         self.files = _Files(self.root)
@@ -725,6 +729,23 @@ class PublicationContractTests(unittest.TestCase):
         got=result(state)['gates']['prove.verdict']
         self.assertEqual(got['status'],'HOLD')
         self.assertTrue(any('canonical capability policy' in x for x in got['open']))
+
+
+class FixtureTitleTests(unittest.TestCase):
+    """A title id is read as wording, so a fixture's must not come from a random folder name (a CI flake: tempfile's
+    letters once spelt a hold word). The gate holding on such an id is intended and stays."""
+
+    def test_the_fixed_title_id_passes_the_wording_check(self):
+        self.assertEqual(pc.tripwire({"schema": pc.REVIEW_SCHEMA, "title_id": FIXTURE_TITLE}, hedge=True), [])
+        self.assertEqual([DiskReader().title_id for _ in range(2)], [FIXTURE_TITLE] * 2)
+        self.assertEqual(build()["reader"].title_id, FIXTURE_TITLE)
+
+    def test_a_title_id_that_reads_as_a_hold_word_is_refused(self):
+        for suffix in ("ab_tbd_9", "x7wip_a2"):
+            with self.subTest(suffix), TemporaryDirectory() as tmp:
+                got = result(build(root=Path(tmp) / ("eav-publication-test-" + suffix)))
+                opens = [o for gate in got["gates"].values() if gate["status"] != "PASS" for o in gate["open"]]
+                self.assertTrue(any("/title_id" in o for o in opens), opens[:5])
 
 
 class EndCardCreditTests(unittest.TestCase):

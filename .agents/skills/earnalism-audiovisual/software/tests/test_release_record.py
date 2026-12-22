@@ -16,7 +16,8 @@ class RecordTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name) / "fixture-title"      # a folder name can be a title id, so never a random one
+        self.root.mkdir()
         self.film = self.root / "film.mp4"
         self.film.write_bytes(b"synthetic-film-fixture")
         self.sha = hashlib.sha256(self.film.read_bytes()).hexdigest()
@@ -84,6 +85,10 @@ class RecordTests(unittest.TestCase):
         out.update(decision)
         out["publication"]["package_sha256"] = hashlib.sha256(self.rights.read_bytes()).hexdigest()
         return out
+
+    def test_the_fixture_folder_has_a_fixed_name(self):
+        # other suites borrow this root, and its folder name is their title id: a random name could spell a hold word
+        self.assertEqual(self.root.name, "fixture-title")
 
     def test_current_acceptance_derives_repeatable_private_plan(self):
         record = self.build()
