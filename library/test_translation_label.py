@@ -2,16 +2,20 @@
 import hashlib
 import io
 import json
+import re
 import tempfile
 from pathlib import Path
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.db import IntegrityError, transaction
+from django.http import HttpRequest
 from django.test import TestCase, override_settings
 
+from accounts.services import bind_device
 from operations.book_source import SOURCE_SCHEMA, read_source_bytes, validate_manifest
 
 from .models import Edition
@@ -39,8 +43,14 @@ class TranslationLabelTests(TestCase):
         call_command('seed_local_pilot', stdout=io.StringIO())
         self.en = Edition.objects.get(pk='20000000-0000-4000-8000-000000000001')
         self.bn = Edition.objects.get(pk='20000000-0000-4000-8000-000000000002')
-        user = get_user_model().objects.create_user('translation-reader@example.test', 'Translation-Reader-47')
-        self.client.force_login(user)
+        self.user = get_user_model().objects.create_user('translation-reader@example.test', 'Translation-Reader-47', is_verified=True)
+        # force_login alone is signed out again by DeviceSessionMiddleware: the browser must hold the device cookie.
+        self.client.force_login(self.user)
+        request = HttpRequest()
+        request.session = self.client.session
+        bind_device(request, self.user)
+        request.session.save()
+        self.client.cookies[settings.DEVICE_COOKIE_NAME] = request._maison_device_cookie
 
     def translate(self, method='ai', credit='', model='claude-sonnet-5-5'):
         self.en.translated_from = self.bn
@@ -56,6 +66,11 @@ class TranslationLabelTests(TestCase):
             reader = self.client.get(reader['Location'])
         self.assertEqual(title.status_code, 200)
         self.assertEqual(reader.status_code, 200)
+        for page in (title, reader):
+            # Both pages must be the signed-in reader's own, or the labels were only checked for a guest.
+            body = re.search(r'<body\b[^>]*>', page.content.decode()).group(0)
+            self.assertIn('data-member="true"', body)
+            self.assertIn(f'data-member-id="{self.user.public_id}"', body)
         return title.content.decode(), reader.content.decode()
 
     def test_ai_translation_is_labelled_on_title_and_reader(self):
