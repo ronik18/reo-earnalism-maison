@@ -1229,3 +1229,212 @@ Root's reading (not the owner's words), kept narrow.
 5. It is not cinematic acceptance, and it widens no authority: no purchase, no paid compute beyond the already
    authorised Gemini review budget, no publication. The whole-film review is by a reviewer who did not assemble the
    master, and its READY verdict would still be an intermediate state.
+
+
+## Section AP. Owner mandate, 22 December 2026 (permanent model efficiency and quality preservation)
+
+Received in the session at about 16:05 UTC. The owner's message, word for word:
+
+```
+EARNALISM — PERMANENT MODEL EFFICIENCY AND
+QUALITY-PRESERVATION MANDATE
+
+Effective immediately, optimize the audiovisual production
+pipeline for maximum completed, independently accepted
+cinematic content per unit of model usage and expenditure.
+
+Our audiovisual quality, scientific accuracy, storytelling,
+cultural authenticity, emotional depth, cinematic motion,
+audio quality, factual verification, rights compliance and
+FV-1 acceptance requirements remain unchanged.
+
+Implement this as a permanent reusable capability within
+the existing Earnalism audiovisual production skill.
+
+Do not interrupt or restart the three existing P0 films.
+Implement improvements incrementally alongside production.
+
+1. MODEL ROUTING
+
+Prefer deterministic offline execution wherever possible.
+
+Routine implementation, file verification, caption alignment,
+media processing, rendering, encoding, monitoring and
+regression testing must use existing tools and scripts.
+
+For routine model-assisted work prefer, where available:
+
+- Claude Sonnet 5.6 Medium.
+- GPT-6.2 Sol Medium.
+- Sol Light or Haiku for simple classification and monitoring.
+
+Reserve premium models for:
+
+- Original cinematic direction.
+- Difficult storytelling decisions.
+- Scientific ambiguity.
+- Challenging visual reconstruction.
+- Persistent production defects.
+- Complex architectural failures.
+- Independent high-stakes creative criticism.
+
+Use Fable 5.2 High and GPT-6.3 Astra Pro/Ultra selectively.
+
+Try intermediate reasoning effort before maximum effort
+when appropriate.
+
+Use actual supported model-routing mechanisms. If the
+current application cannot switch models autonomously,
+record that limitation and provide the shortest required
+manual model-switch instruction.
+
+Never claim a model switch that did not occur.
+
+2. PERMANENT PRODUCTION INTELLIGENCE
+
+Convert verified creative and technical learnings into
+reusable assets:
+
+- Creative direction templates.
+- Cinematic shot specifications.
+- 3D camera and lighting presets.
+- Character continuity references.
+- Physical motion constraints.
+- Audio mixing and synchronization rules.
+- Scientific visualization rules.
+- Defect detection and regression tests.
+- Approved prompt templates.
+- Reference benchmark records.
+- Language-specific quality criteria.
+- Rights and provenance checks.
+
+Use established production evidence and existing defects
+to improve repeatability.
+
+Avoid repeatedly asking premium models to rediscover
+previously validated decisions.
+
+3. QUALITY QUALIFICATION
+
+Build a representative regression benchmark using existing
+Earth, Thakurda and Selfish Giant evidence.
+
+Include previously discovered critical visual, audio,
+scientific, narrative and compliance defects.
+
+Qualify economical models independently for each task type.
+
+Compare blind results against validated reference findings.
+
+Do not grant a lower-cost model authority over a task
+category where it misses material defects.
+
+Escalate failed categories to a stronger qualified model.
+
+Initially run these comparisons using available existing
+evidence without additional paid generation.
+
+4. TOKEN EFFICIENCY
+
+Avoid:
+
+- Repeated full-repository analysis.
+- Repeated unchanged checkpoint reads.
+- Duplicate agent assignments.
+- Idle premium monitoring.
+- Regeneration of accepted assets.
+- Repeated successful tests on unchanged inputs.
+- Large conversational status reports.
+- Premium reasoning for deterministic commands.
+
+Use concise task-specific context, incremental evidence,
+cached results, hashes and structured handoffs.
+
+Measure actual usage where observable.
+
+Track cost per accepted shot, cost per accepted minute,
+first-pass acceptance, defect escape rate, rework and
+elapsed production time.
+
+Optimize total cost per accepted deliverable.
+
+5. AUTONOMOUS CONTINUATION
+
+When premium model allowance becomes constrained or
+exhausted, continue all qualified work through economical
+models and deterministic tools wherever supported.
+
+Isolate tasks genuinely requiring premium intelligence.
+
+Do not place an entire film or unrelated workstream on hold
+because one premium-model-dependent task is unavailable.
+
+Do not enable paid overages, purchase credits, switch to
+billable APIs or exceed existing financial authorizations.
+
+6. MANDATORY INDEPENDENT FV-1
+
+Preserve all existing production approval gates.
+
+Every applicable proof and complete master must undergo
+independent review.
+
+No self-approval.
+No fabricated viewing or listening.
+No quality threshold reduction.
+No concealed unresolved defects.
+No publication without required release clearance.
+
+Ensure the selected model has actual access to the media
+and the perceptual capabilities required for its assigned
+review.
+
+When those capabilities are unavailable, retain the
+affected review hold and continue independent work.
+
+7. CURRENT PRIORITIES
+
+Continue in parallel:
+
+Earth — complete the 06–08 handoff and private master.
+
+Thakurda — implement qualified repairs and independently
+verify remaining defects.
+
+The Selfish Giant — resolve character motion and reference
+geometry before production expansion.
+
+Keep implementation proportional to immediate production
+benefit. Do not divert the remaining P0 production window
+into another extensive architecture project.
+
+Report the actual model used, completed media, measurable
+quality results, usage savings where verifiable and any
+remaining genuine exceptions.
+
+Proceed immediately.
+```
+
+Root's reading (not the owner's words), kept narrow.
+
+1. It changes who does the work, not what passes. No quality, accuracy, rights or review requirement moves, and the
+   three P0 films are not interrupted or restarted.
+2. Routing that is actually available here: a newly started worker can be given a cheaper model when it is started
+   (the session's agent tool takes a model name), and that is now the default for routine work; scripts and existing
+   tools come before any model. What is not available: a worker that is already running keeps the model it started
+   with, and the principal session cannot change its own model. The shortest manual instruction, when the owner wants
+   the principal session itself on a cheaper model, is the session's model picker (the `/model` command). The models
+   of the other workstream are chosen there, not here. No switch is reported unless it happened; each worker's actual
+   model is recorded with its hand-back where the session can read it.
+3. A cheaper model gets authority over a task category only after it has been compared blind against validated
+   findings from existing evidence and missed nothing material; a category it fails goes back to a stronger model.
+   Until a category is qualified, a cheaper model may do the work but its output is checked as before. No paid
+   generation is used for these comparisons at first.
+4. Independent review of a proof or a master stays with a reviewer that can actually see and hear the media it
+   judges; where it cannot, the row stays on hold.
+5. The capability lives in the existing skill (`skills/earnalism-audiovisual/references/model-routing.md`, the
+   intelligence ledger and `docs/media-studio/MODEL_ALLOCATION.yaml`); no second programme, registry or ledger.
+   It is built in small steps beside production.
+6. It widens no spending authority: no paid overage, no purchased credits, no billable interface, no raised limit.
+   The session's own usage figure is not written to the repository (owner instruction "Keep figures out"); counts of
+   workers, tool calls and elapsed time are.

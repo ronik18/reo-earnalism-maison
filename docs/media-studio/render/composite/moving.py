@@ -145,11 +145,28 @@ def alpha_of(spec, e, t):
     if e.get("morph_in"):
         m = next(q for q in spec["elements"] if q["id"] == e["morph_in"])
         return xfade_bar(morph_state(spec, m, t)[1]) * fade_out(spec, e.get("out"), t)
-    return fade_in(spec, e.get("cue"), t) * fade_out(spec, e.get("out"), t)
+    return fade_in(spec, e.get("cue"), t - arrival_delay(e)) * fade_out(spec, e.get("out"), t)
 
 
-def sweep(spec, a0, a1, t):
+def arrival_delay(e) -> float:
+    """Seconds an element enters after its cue (`delay_s`, 0 unless the spec gives it): two elements of one cue are staggered so that they do
+    not arrive in the same frame (look spec 7: at most one new element in any 0.4 s). The cue itself stays on its word."""
+    return float(e.get("delay_s") or 0.0)
+
+
+def arrivals(spec) -> list:
+    """The times something new arrives: every cue, and every element that enters `delay_s` after its cue."""
+    ts = {round(float(c["t"]), 4) for c in spec["cues"]}
+    ts |= {round(cue(spec, e["cue"]) + arrival_delay(e), 4) for e in spec["elements"] if e.get("cue") and arrival_delay(e) > 0}
+    return sorted(ts)
+
+
+def sweep(spec, a0, a1, t, seconds=None):
+    """0..1 progress of a drawn path from its cue a0 to a1 (a cue or word, or "end" for the shot's last frame); with `seconds` (a path's
+    `sweep_s`) the draw takes that long from the cue instead, so a path cued on the shot's last word is whole before the cut."""
     t0 = cue(spec, a0)
+    if seconds:
+        return P.ease((t - t0) / max(float(seconds), 1e-6))
     t1 = int(spec["frames"]) / FPS if a1 == "end" else word_t(spec, a1)
     return P.ease((t - t0) / max(t1 - t0, 1e-6))
 
@@ -372,7 +389,7 @@ def geo_arrow(cv, spec, e, t, i):
     if a <= 0.003:
         return
     pts = path_points(spec, e, i)
-    g = sweep(spec, e["cue"], e["done"], t) if e.get("done") else 1.0
+    g = sweep(spec, e["cue"], e["done"], t, e.get("sweep_s")) if e.get("done") else 1.0
     a = fade_out(spec, e.get("out"), t) if e.get("done") else a
     if e.get("shrink"):                      # the arrow stands whole and shortens at its cue (shot 61, [slowing]): a schematic change, no figure
         sh_ = e["shrink"]
@@ -662,6 +679,25 @@ def text_prims(spec: dict, t: float) -> list:
     return out
 
 
+def group_box(spec, live, t):
+    """The box of a panel that stands behind several elements. As built so far (no `panel_grow_s`): the box of every member on screen, so it
+    takes a later member's lines in one step. With `panel_grow_s` on a member the box moves from the earlier members' box to the larger one
+    over that many seconds, eased, starting when that member starts to fade in (cue minus LEAD): nothing grows in one frame (look spec 7)."""
+    pad = max(e.get("pad", 16) for e, _ in live)
+    if not any(e.get("panel_grow_s") for e, _ in live):
+        return panel_box([p for e, _ in live for p in element_prims(spec, e, t)], pad)
+    order = sorted((e for e, _ in live), key=lambda e: cue(spec, e.get("cue")) if e.get("cue") else -1.0)
+    held = element_prims(spec, order[0], t)
+    box = panel_box(held, pad)
+    for e in order[1:]:
+        held = held + element_prims(spec, e, t)
+        full = panel_box(held, pad)
+        grow = float(e.get("panel_grow_s") or 0.0)
+        g = 1.0 if grow <= 0 or not e.get("cue") else P.ease((t - (cue(spec, e["cue"]) - RU.LEAD)) / grow)
+        box = tuple(b0 + (b1 - b0) * g for b0, b1 in zip(box, full))
+    return box
+
+
 def _panel_colour(spec, eid):
     return K.INK2 if eid == "unit" else next((e.get("colour", K.INK) for e in spec["elements"] if e["id"] == eid), K.INK)
 
@@ -685,7 +721,7 @@ def panels(spec, t):
         live = [(e, alpha_of(spec, e, t)) for e in es]
         live = [(e, a) for e, a in live if a >= 0.003]
         if live:
-            out.append((g, panel_box([p for e, _ in live for p in element_prims(spec, e, t)], max(e.get("pad", 16) for e, _ in live)), max(a for _, a in live)))
+            out.append((g, group_box(spec, live, t), max(a for _, a in live)))
     return out
 
 
@@ -894,9 +930,12 @@ def densest(spec: dict) -> dict:
 @plain_hyphen_for
 def timing_problems(spec: dict) -> list:
     out = []
-    ts = sorted(float(c["t"]) for c in spec["cues"])
+    ts = arrivals(spec) if any(arrival_delay(e) > 0 for e in spec["elements"]) else sorted(float(c["t"]) for c in spec["cues"])
     if any(b - a < RU.EVENT_GAP - 1e-9 for a, b in zip(ts, ts[1:])):
         out.append("two arrivals closer than 0.4 s (look spec 7)")
+    for e in text_elements(spec):
+        if arrival_delay(e) > 0 and cue(spec, e["cue"]) + arrival_delay(e) > int(spec["frames"]) / FPS - RU.TAIL_TEXT + 1e-9:
+            out.append(f"{e['id']} enters {arrival_delay(e)} s after its cue and is not whole for {RU.READ_S} s before the end")
     for c in spec["cues"]:
         if c.get("word_t") is not None and c["t"] > c["word_t"] + RU.FRAME_TOL:
             out.append(f"cue {c['action']} is later than its word")
@@ -1111,6 +1150,16 @@ def integrity(spec: dict, frames=None) -> dict:
     return {"free_pixels": n, "differing_pixels": bad, "max_diff": mx}
 
 
+def clip_record_path(path: Path) -> str:
+    """The clip's path as a record may hold it in a public repository: relative to the repository when the clip is built inside it, the bare file
+    name otherwise (a build folder's own path is never written)."""
+    p = Path(path).resolve()
+    try:
+        return p.relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return p.name
+
+
 @plain_hyphen_for
 def build(spec: dict, out_dir: Path) -> dict:
     errs = check(spec)
@@ -1147,7 +1196,7 @@ def build(spec: dict, out_dir: Path) -> dict:
     numbers = [r["input_number"] for r in records]
     sfile = ROOT / spec["source"]["shot_file"]
     wb = window_box(spec)
-    m = {"shot": n, "clip": str(path), "clip_sha256": C.sha256(path), "frames": npf, "fps": FPS, "size": [W, H],
+    m = {"shot": n, "clip": clip_record_path(path), "clip_sha256": C.sha256(path), "frames": npf, "fps": FPS, "size": [W, H],
          "wall_seconds": round(time.time() - t0, 1),
          "source": {"clip": spec["source"]["clip"], "size": spec["source"]["size"], "window": spec["source"].get("window") or {"zoom": 1.0, "origin": [0, 0]},
                     "window_box_source_px": [round(v, 3) for v in wb], "resampling": "none (1:1)" if is_identity(spec) else "Lanczos (PIL), one pass, window box",

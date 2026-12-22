@@ -1,0 +1,312 @@
+{
+ "shot": 7,
+ "frames": 226,
+ "frames_expected": 226,
+ "integrity_after_encoding": {
+  "max_diff_code_values": 15,
+  "mean_diff_code_values": 0.3446,
+  "p99.9_worst_frame": 4.0
+ },
+ "block_boundary_ratio": {
+  "limb_left_band": {
+   "before_encode": {
+    "8": 1.052,
+    "16": 1.039
+   },
+   "after_encode": {
+    "8": 1.052,
+    "16": 1.039
+   }
+  },
+  "limb_right_band": {
+   "before_encode": {
+    "8": 1.003,
+    "16": 1.016
+   },
+   "after_encode": {
+    "8": 1.002,
+    "16": 1.015
+   }
+  },
+  "dark_sky_left": {
+   "before_encode": {
+    "8": 1.145,
+    "16": 1.333
+   },
+   "after_encode": {
+    "8": 1.147,
+    "16": 1.336
+   }
+  }
+ },
+ "legal_black_Y64_10bit": {
+  "below_64_free_of_overlays": 505200,
+  "below_64_under_or_near_overlays": 0,
+  "below_64_total": 505200,
+  "below_64_max_per_frame": 2253,
+  "min_luma": 62,
+  "outside_20_984_worst_frame_percent": 0.0,
+  "outside_20_984_worst_frame": 0,
+  "refusal": []
+ },
+ "input_continuity": {
+  "first": 1,
+  "last": 226,
+  "count": 226,
+  "consecutive": true,
+  "distinct": true
+ },
+ "revision": "shot-07-r2",
+ "clip": "production/audiovisual/earth-stops/media/composite-moving-mv2-shot07-r2/shot-07.mov",
+ "clip_sha256": "67da4bb922e5dc847a3a378ae0a32d07a378204184a0ec69b6dfc8a03333a943",
+ "whole_rule": "an element is whole on a frame when its strength is 0.96 or more; shown at 0.05 or more. Builder: its alpha (a drawn path: the drawn share times its alpha). Pixels: on the pixels the element covers, the share of the way from the plate to the element's colour, on the decoded clip.",
+ "whole_table_builder": [
+  {
+   "element": "ground: stopped",
+   "cue": "stopped",
+   "word_frame": 17.8,
+   "entry_frame": 17.8,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 16,
+   "first_whole_frame": 23,
+   "last_whole_frame": 71,
+   "frames_whole": 49,
+   "seconds_whole": 2.042,
+   "whole_to_the_cut": false
+  },
+  {
+   "element": "air: drifting east, illustrative",
+   "cue": "they",
+   "word_frame": 36.0,
+   "entry_frame": 36.0,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 34,
+   "first_whole_frame": 41,
+   "last_whole_frame": 115,
+   "frames_whole": 75,
+   "seconds_whole": 3.125,
+   "whole_to_the_cut": false
+  },
+  {
+   "element": "east arrow on the equator",
+   "cue": "east",
+   "word_frame": 61.9,
+   "entry_frame": 61.9,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 63,
+   "first_whole_frame": 78,
+   "last_whole_frame": 200,
+   "frames_whole": 123,
+   "seconds_whole": 5.125,
+   "whole_to_the_cut": false
+  },
+  {
+   "element": "the ground's old speed",
+   "cue": "grounds",
+   "word_frame": 79.2,
+   "entry_frame": 79.2,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 77,
+   "first_whole_frame": 85,
+   "last_whole_frame": 225,
+   "frames_whole": 141,
+   "seconds_whole": 5.875,
+   "whole_to_the_cut": true
+  },
+  {
+   "element": "1,674 km/h",
+   "cue": "kmh",
+   "word_frame": 123.4,
+   "entry_frame": 123.4,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 122,
+   "first_whole_frame": 129,
+   "last_whole_frame": 225,
+   "frames_whole": 97,
+   "seconds_whole": 4.042,
+   "whole_to_the_cut": true
+  },
+  {
+   "element": "time-lapse: about 1,400 times real speed",
+   "cue": "kmh",
+   "word_frame": 123.4,
+   "entry_frame": 135.4,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 134,
+   "first_whole_frame": 141,
+   "last_whole_frame": 225,
+   "frames_whole": 85,
+   "seconds_whole": 3.542,
+   "whole_to_the_cut": true
+  },
+  {
+   "element": "equator line",
+   "cue": "equator",
+   "word_frame": 208.8,
+   "entry_frame": 208.8,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 210,
+   "first_whole_frame": 216,
+   "last_whole_frame": 225,
+   "frames_whole": 10,
+   "seconds_whole": 0.417,
+   "whole_to_the_cut": true
+  }
+ ],
+ "whole_table_pixels_of_the_encoded_clip": [
+  {
+   "element": "ground: stopped",
+   "cue": "stopped",
+   "word_frame": 17.8,
+   "entry_frame": 17.8,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 16,
+   "first_whole_frame": 23,
+   "last_whole_frame": 71,
+   "frames_whole": 49,
+   "seconds_whole": 2.042,
+   "whole_to_the_cut": false
+  },
+  {
+   "element": "air: drifting east, illustrative",
+   "cue": "they",
+   "word_frame": 36.0,
+   "entry_frame": 36.0,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 34,
+   "first_whole_frame": 41,
+   "last_whole_frame": 115,
+   "frames_whole": 75,
+   "seconds_whole": 3.125,
+   "whole_to_the_cut": false
+  },
+  {
+   "element": "east arrow on the equator",
+   "cue": "east",
+   "word_frame": 61.9,
+   "entry_frame": 61.9,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": null,
+   "first_whole_frame": 78,
+   "last_whole_frame": 200,
+   "frames_whole": 123,
+   "seconds_whole": 5.125,
+   "whole_to_the_cut": false
+  },
+  {
+   "element": "the ground's old speed",
+   "cue": "grounds",
+   "word_frame": 79.2,
+   "entry_frame": 79.2,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 78,
+   "first_whole_frame": 85,
+   "last_whole_frame": 225,
+   "frames_whole": 141,
+   "seconds_whole": 5.875,
+   "whole_to_the_cut": true
+  },
+  {
+   "element": "1,674 km/h",
+   "cue": "kmh",
+   "word_frame": 123.4,
+   "entry_frame": 123.4,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 124,
+   "first_whole_frame": 129,
+   "last_whole_frame": 225,
+   "frames_whole": 97,
+   "seconds_whole": 4.042,
+   "whole_to_the_cut": true
+  },
+  {
+   "element": "time-lapse: about 1,400 times real speed",
+   "cue": "kmh",
+   "word_frame": 123.4,
+   "entry_frame": 135.4,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": 137,
+   "first_whole_frame": 141,
+   "last_whole_frame": 225,
+   "frames_whole": 85,
+   "seconds_whole": 3.542,
+   "whole_to_the_cut": true
+  },
+  {
+   "element": "equator line",
+   "cue": "equator",
+   "word_frame": 208.8,
+   "entry_frame": 208.8,
+   "cue_minus_word_frames": 0.0,
+   "first_shown_frame": null,
+   "first_whole_frame": 216,
+   "last_whole_frame": 225,
+   "frames_whole": 10,
+   "seconds_whole": 0.417,
+   "whole_to_the_cut": true
+  }
+ ],
+ "first_shown_frames_builder": [
+  [
+   16,
+   [
+    "gnd"
+   ]
+  ],
+  [
+   34,
+   [
+    "air"
+   ]
+  ],
+  [
+   63,
+   [
+    "east"
+   ]
+  ],
+  [
+   77,
+   [
+    "old"
+   ]
+  ],
+  [
+   122,
+   [
+    "fig"
+   ]
+  ],
+  [
+   134,
+   [
+    "lapse"
+   ]
+  ],
+  [
+   210,
+   [
+    "equator"
+   ]
+  ]
+ ],
+ "panel_steps": {
+  "gnd": {
+   "largest_edge_move_px": 0.0,
+   "frame": 15
+  },
+  "air": {
+   "largest_edge_move_px": 0.0,
+   "frame": 34
+  },
+  "oldspeed": {
+   "largest_edge_move_px": 14.26,
+   "frame": 123
+  },
+  "lapse": {
+   "largest_edge_move_px": 0.0,
+   "frame": 133
+  }
+ },
+ "look_spec_7_findings_left": []
+}
