@@ -59,13 +59,13 @@
     "basis": "Qwen-Image-Edit-2511, NF4 transformer + CPU offload on L4; ~58 GB download"
   },
   "sheets": {
-    "s_per_step": 10.0,
+    "s_per_step": 1.668,
     "units_per_hour": 3.2,
     "steps": 50,
     "decode_s": 1500,
     "export_s": 120,
-    "source": "FORECAST 2026-12-14: the edit row's per-step rate, decode and export copied for Qwen-Image (reference-v1 sheets and plates) at its pinned 50 steps; replace with the first measured run",
-    "basis": "unmeasured; edit rate as forecast (14 Dec 2026)"
+    "source": "MEASURED 14-15 Dec 2026, recorded 22 Dec 2026: s_per_step is the slowest picture on record, 83.4 s at the pinned 50 steps (1328x1328, bf16, NVIDIA A100-SXM4-80GB in Colab): anchor-narrator-default--c1 of sheets-thakurda-redo-20261215-l1of4 and anchor-mini-default--c1 of sheets-kabuliwala-20261215-l1of5, each the first picture of its job. All 228 pictures of the 21 sheets jobs on that card took 69.7 to 83.4 s (model.seconds_per_image in each title's record.json: 5 Thakurda legs of 14 Dec and 3 of 15 Dec, 3 Selfish Giant legs, 5 Kabuliwala legs, 5 Bharat chapter 1 legs); the 96 GB RTX PRO 6000 Blackwell was faster on 15-16 Dec (159 pictures in 17 jobs, 44.3 to 51.3 s). It replaces the 14 Dec forecast of 10 s a step (500 s a picture) copied from the edit row. NOT measured: decode_s and export_s keep that forecast's allowance (1500 s and 120 s), because no sheets job has run on RunPod and a fresh pod's download and load of this model is unmeasured; units_per_hour is unchanged",
+    "basis": "Qwen-Image (reference-v1 sheets and plates), bf16, 50 steps: per-picture time measured on an A100 80 GB (slowest of 228 pictures, 14-15 Dec 2026); the load and export allowances are the 14 Dec forecast, not measurements"
   },
   "film_clips": {
     "clip_s_hd": 900,

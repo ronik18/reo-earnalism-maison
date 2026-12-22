@@ -8017,6 +8017,21 @@
     "root": "earth-stops"
   },
   {
+    "job_id": "sheets-selfish-giant-lift-20261222",
+    "title": "the-selfish-giant",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 4.846387499999999,
+    "edition_id": "55a3f5e3-f713-40b2-a873-942cd97bb1b7",
+    "root": "selfish-giant-ref",
+    "reserved_units": 4.846387499999999,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-22T06:28:12+00:00",
+    "modal_runs_issued": 1
+  },
+  {
     "modal_spend": "2026-11",
     "rows": [
       {
@@ -11102,6 +11117,15 @@
         "status": "ok",
         "backend": "runpod",
         "settled_at": "2026-12-17T06:07:58.671501+00:00"
+      },
+      {
+        "run_id": "sheets-selfish-giant-lift-20261222#1",
+        "job_id": "sheets-selfish-giant-lift-20261222",
+        "usd": 7.455744083333333,
+        "seconds": 0.0,
+        "at": "2026-12-22T06:28:12+00:00",
+        "status": "pending",
+        "backend": "runpod"
       }
     ]
   }

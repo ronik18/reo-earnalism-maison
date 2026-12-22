@@ -1,0 +1,19 @@
+{
+  "backend": "runpod",
+  "colab_units": 0.0,
+  "gpu": "A100-80GB+H100-80GB+H200",
+  "inputs": {
+    "bytes": 44781,
+    "key": "media/sha256/7d/7d62e7898aef5132393ca91d4aa0548545867c1c2ce0030d4d2beb90060228d8.zip",
+    "sha256": "7d62e7898aef5132393ca91d4aa0548545867c1c2ce0030d4d2beb90060228d8"
+  },
+  "job_id": "sheets-selfish-giant-lift-20261222",
+  "pending_run_id": "sheets-selfish-giant-lift-20261222#1",
+  "provider_key": "sheets-selfish-giant-lift-20261222#1",
+  "r2_prefix": "gpu-jobs/the-selfish-giant/sheets-selfish-giant-lift-20261222/run-1/",
+  "requested_at": "2026-12-22T06:28:12+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "status": "requested",
+  "title_root": "production/audiovisual/selfish-giant-ref",
+  "worst_case_usd": 7.455744
+}

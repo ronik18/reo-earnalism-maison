@@ -3533,6 +3533,20 @@
       },
       "path": "sheets/sheets-selfish-giant-redo2-20261216-l2of2/plate-garden-winter-day--c3.png",
       "sha256": "56ef3d753666bab5441378346c6b5d54e6ab9c26f92a8f6cf676209df093e955"
+    },
+    {
+      "bytes": 34951,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 4.846387499999999,
+        "inputs_zip": "jobs/sheets-selfish-giant-lift-20261222/inputs.zip",
+        "job_id": "sheets-selfish-giant-lift-20261222",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-selfish-giant-lift-20261222/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-selfish-giant-lift-20261222/sheets.ipynb",
+      "sha256": "cf24eb7d345f2ff8fdc08ce83d58fe1144903a6ec91a9887d398bc7b70661dac"
     }
   ],
   "created_at": "2026-12-14T15:13:00.723585+00:00",
@@ -4855,6 +4869,26 @@
       },
       "result": "exchange_collected",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-22T06:27:23.464735+00:00",
+      "detail": {
+        "forecast_units": 4.846387499999999,
+        "job_id": "sheets-selfish-giant-lift-20261222",
+        "kind": "sheets"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-22T06:27:23.474512+00:00",
+      "detail": {
+        "job_id": "sheets-selfish-giant-lift-20261222",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
