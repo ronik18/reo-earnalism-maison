@@ -26,7 +26,7 @@ Four lanes ran in parallel; root Integration owns final contracts, combined test
 
 The first technical journey passes: bounded guest preview -> signup -> queued local verification delivery -> explicit confirmation -> sign-in -> full Reader -> signed package/hash verification -> first progress v0/v1 -> replay/conflict -> annotation -> independent completion -> Vault -> resume -> logout denial. Original test-only editions are used; no commercial-launch-title clearance is inferred.
 
-The full54-table reference SQL executes in a separate audit database. Actual application migrations own49 database tables including framework tables. These counts describe different scopes; they are not a claim of full ORM parity.
+The full reference SQL executes in a separate audit database; its table count is taken from the SQL itself and recorded in `docs/evidence/contract-postgresql.json`. Actual application migrations own a different set of database tables, including framework tables. The two describe different scopes; they are not a claim of full ORM parity.
 
 The target remains one Django application, PostgreSQL and direct object delivery. The local first slice currently uses dependency-free JavaScript. This is a known gap against the approved React/TypeScript islands, not an approved substitution; see APPROVED_BASELINE.md. Real R2/CDN/Stream, email/merchant adapters, trusted production territory, offline devices, production restore/failover/load and commercial launch content remain pending. Mobile emulation did not produce reliable acceptance evidence; physical/mobile and assistive-technology checks stay open.
 
