@@ -451,40 +451,81 @@ def _request_reading(reading):
 
 
 # SR5-02: what counts as a readable EMPTY listing depends on the installed SDK. An HTTP 200 with an empty body that the SDK
-# turns into [] is unreadable (see observe_existing_client and its test); an empty typed object is read as a verified empty
-# list because this code cannot tell it from one without guessing. LIVE_QUALIFICATION_MUST_SHOW: on the exact SDK recorded
+# turns into [] is unreadable (see observe_existing_client and its test), and so is a typed reply that was not explicitly
+# given its route's list field (_listed_length); only an explicit list is read as a verified listing. LIVE_QUALIFICATION_MUST_SHOW: on the exact SDK recorded
 # in the start event (sdk_version, sdk_sha256), an HTTP 200 with an empty body yields readable false, and a real empty
 # account yields readable true with count 0. Until that is recorded, the SDK identity is only evidence, not qualification.
 LIVE_QUALIFICATION_MUST_SHOW = "empty-body HTTP 200 on the exact recorded SDK yields readable false"
 
 
+def _recorded_paths(dist):
+    """The relative paths a distribution's RECORD lists (read from the RECORD text itself: dist.files drops listed files
+    that are absent, which would hide an unreadable .py file)."""
+    import csv
+    text = dist.read_text("RECORD")
+    if not isinstance(text, str):
+        return []
+    return [row[0] for row in csv.reader(text.splitlines()) if row and row[0]]
+
+
 def sdk_identity_of(client):
-    """(version, sha256) of the SDK the listing observer actually imported: the loaded module that defines the client's
-    class (its __file__ is hashed) and the version its top-level package reports (__version__, else the installed
-    distribution's metadata). None when either cannot be determined: the caller refuses to start."""
+    """{"version", "sha256"} of the ONE installed distribution that owns the module defining the client's class, or None.
+    The owner is found by file path through importlib.metadata's file records (never by the top-level package name): exactly
+    one distribution must list the module's file, otherwise None (zero or two owners). The version is that distribution's
+    own. The sha256 is a digest over the distribution's whole recorded file list: sorted relative paths, each with the
+    file's sha256 (regenerable __pycache__ and .pyc entries and unlisted or absent non-.py files are left out); an
+    unreadable listed .py file gives None. A change to any module of the distribution, a base class included, changes it."""
     import hashlib
-    import importlib.metadata
+    import importlib.metadata as md
     import inspect
     module = inspect.getmodule(type(client))
     path = getattr(module, "__file__", None)
     if module is None or not isinstance(path, str) or not path:
         return None
-    top = sys.modules.get(module.__name__.partition(".")[0], module)
-    version = getattr(top, "__version__", None) or getattr(module, "__version__", None)
-    if not isinstance(version, str) or not version.strip():
-        try:
-            for dist in importlib.metadata.packages_distributions().get(top.__name__, []):
-                version = importlib.metadata.version(dist)
-                break
-        except Exception:
-            version = None
     try:
-        digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
-    except OSError:
+        target = Path(path).resolve()
+        owners = []
+        for dist in md.distributions():
+            for entry in _recorded_paths(dist):
+                try:
+                    if Path(dist.locate_file(entry)).resolve() == target:
+                        owners.append(dist)
+                        break
+                except OSError:
+                    continue
+        if len(owners) != 1:
+            return None
+        dist = owners[0]
+        version = dist.version
+        if not isinstance(version, str) or not version.strip():
+            return None
+        lines = []
+        for rel in sorted(set(_recorded_paths(dist))):
+            entry = rel
+            if "__pycache__/" in rel or rel.endswith(".pyc"):
+                continue
+            file = Path(dist.locate_file(entry))
+            try:
+                digest = hashlib.sha256(file.read_bytes()).hexdigest()
+            except OSError:
+                if rel.endswith(".py"):
+                    return None
+                continue
+            lines.append(f"{rel}\0{digest}\n")
+        if not lines:
+            return None
+        return {"version": version, "sha256": hashlib.sha256("".join(lines).encode()).hexdigest()}
+    except Exception:
         return None
-    if not isinstance(version, str) or not version.strip():
-        return None
-    return {"version": version, "sha256": digest}
+
+
+def make_listing_observer(client):
+    """The production listing observer for one existing client: calls observe_existing_client(client) and carries the
+    SDK identity of that same client object as `sdk_identity()`, which allocate_section_s reads before any request."""
+    def observer(*, purpose):
+        return observe_existing_client(client, purpose=purpose)
+    observer.sdk_identity = lambda: sdk_identity_of(client)
+    return observer
 
 
 def _sdk_identity_checked(provider):
@@ -498,6 +539,33 @@ def _sdk_identity_checked(provider):
             or not re.fullmatch(r"[0-9a-f]{64}", found["sha256"])):
         raise Refused("the SDK version and file hash cannot be determined; no start or request")
     return dict(found)
+
+
+_LISTING_FIELDS = ("runtimes", "assignments")   # the public route's list field and the tunnel route's
+
+
+def _listed_length(reply, schema):
+    """How many entries a typed listing reply EXPLICITLY carried, or None when it cannot be read as a listing: the reply is
+    of the requested schema, that schema has exactly one of the route's list fields, the reply was given that field (not
+    filled in by a default: the SDK's public model defaults `runtimes` to None and ignores unknown keys, so {}, null and an
+    unrelated object would otherwise collapse to []) and its value is a list."""
+    if reply is None or not isinstance(schema, type) or not isinstance(reply, schema):
+        return None
+    declared = getattr(schema, "model_fields", None)
+    if declared is None:
+        declared = getattr(schema, "__fields__", None)
+    typed = isinstance(declared, dict)
+    names = [n for n in _LISTING_FIELDS if n in (declared if typed else getattr(reply, "__dict__", {}))]
+    if len(names) != 1:
+        return None
+    if typed:
+        given = getattr(reply, "model_fields_set", None)
+        if given is None:
+            given = getattr(reply, "__fields_set__", None)
+        if given is None or names[0] not in given:
+            return None
+    value = getattr(reply, names[0], None)
+    return len(value) if isinstance(value, list) else None
 
 
 def observe_existing_client(client, *, purpose):
@@ -520,18 +588,19 @@ def observe_existing_client(client, *, purpose):
             try:
                 if getattr(client, "settings_store", object()) is None:
                     original = client._issue_request
-                    replies = []  # booleans only, never response objects
+                    replies = []  # listed lengths (or None) only, never response objects
                     def checked(*args, **kwargs):
                         reply = original(*args, **kwargs)
-                        schema = kwargs.get("schema")
-                        replies.append(reply is not None and isinstance(schema, type) and isinstance(reply, schema))
+                        replies.append(_listed_length(reply, kwargs.get("schema")))
                         return reply
                     if callable(original):
                         client._issue_request = checked
                         installed = True
                         assigned = client.list_assignments()
-                        # SDK may normalize HTTP200 empty-body/None to []; that is unreadable.
-                        if replies and all(replies) and isinstance(assigned, list):
+                        # SDK may normalize HTTP200 empty-body/None or a missing list to []; that is unreadable, and
+                        # so is an empty result over a reply that did list something.
+                        if (replies and all(n is not None for n in replies) and isinstance(assigned, list)
+                                and (assigned or not any(replies))):
                             result.update(readable=True, assignment_count=len(assigned))
             except BaseException:
                 result.update(readable=False, assignment_count=None)
@@ -564,7 +633,17 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
     clock, sleep = clock or (lambda: datetime.now(timezone.utc)), sleep or time.sleep
     if not callable(runner) or not callable(listing_observer) or not isinstance(dispatcher, str) or not dispatcher.strip():
         raise Refused("qualified injected allocation and listing capabilities plus dispatcher required")
-    sdk = _sdk_identity_checked(sdk_identity if callable(sdk_identity) else (lambda: None))   # SR5-02: before any request
+    # SR5-02/SR5D-03: the identity is the one the listing observer reports for the client it actually uses
+    # (listing_observer.sdk_identity()); a separately injected `sdk_identity` is kept only as a source that observed value is
+    # compared against (it must be equal), never as the identity itself. Checked before any request, and again before each one.
+    own = getattr(listing_observer, "sdk_identity", None)
+    def current_sdk():
+        found = _sdk_identity_checked(own if callable(own) else (lambda: None))
+        if sdk_identity is not None:
+            if not callable(sdk_identity) or _sdk_identity_checked(sdk_identity) != found:
+                raise Refused("the injected SDK identity differs from the one the listing observer's client reports")
+        return found
+    sdk = current_sdk()
     def utc():
         value = clock()
         if not isinstance(value, datetime) or value.utcoffset() != timedelta(0):
@@ -625,6 +704,8 @@ def allocate_section_s(record, ledger, job_id, dispatcher, *, runner, listing_ob
         began = utc()
         if began < previous + (timedelta(seconds=210) if number > 1 else timedelta(0)):
             raise Refused("allocation times backwards or next request less than210s after confirmation")
+        if current_sdk() != sdk:
+            raise Refused("the SDK identity changed since the start event; no request")
         with jobs._section_s_lock(record):
             preflight()
             starts = seen("section_s_colab_start")

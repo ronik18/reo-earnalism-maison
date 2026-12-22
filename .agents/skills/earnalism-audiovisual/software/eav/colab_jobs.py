@@ -3467,6 +3467,69 @@ def _section_s_void_ledger(record, ledger):
     return ledger
 
 
+def _section_s_void_sdk_and_readings(record, job_id, outcome_rel, start, recorded, close, outcome):
+    """SR5-01/SR5-02/SR5D-01, in the one function that serves the recorded void, the RunPod build guard and the request
+    gate. (1) The SDK identity: the start event and the outcome file both carry sdk_version (non-empty) and sdk_sha256 (64
+    lowercase hex), equal. (2) The eight readings the client kept beside the outcome file: each hash is recomputed with
+    section_s_reading_hash and must equal the event's and the outcome file's evidence_sha256; each reading is a readable
+    listing with zero assignments; each observed_at equals its event's time and the outcome file's entry. Anything missing,
+    extra, unreadable or unequal raises ValueError."""
+    def utc(value):
+        try:
+            at = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            if at.utcoffset() is None or at.utcoffset().total_seconds() != 0:
+                raise ValueError()
+            return at
+        except (ValueError, TypeError, AttributeError):
+            raise ValueError("section_s allocation evidence needs UTC timestamps") from None
+    def sha(value):
+        return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+    for key in ("sdk_version", "sdk_sha256"):
+        a, b = start.get(key), outcome.get(key)
+        if not isinstance(a, str) or not a.strip():
+            raise ValueError(f"section_s void: the start event has no {key}")
+        if not isinstance(b, str) or not b.strip():
+            raise ValueError(f"section_s void: the outcome file has no {key}")
+        if a != b:
+            raise ValueError(f"section_s void: the outcome file's {key} differs from the start event's")
+    if not sha(start["sdk_sha256"]):
+        raise ValueError("section_s void: the SDK file hash is not 64 lowercase hex characters")
+    keys = {"schema", "job_id", "start_id", "precondition", "attempts", "closing"}
+    try:
+        kept = json.loads(_section_s_root_file(record, section_s_readings_rel(outcome_rel)).read_bytes())
+    except (ValueError, OSError) as e:
+        raise ValueError(f"section_s void: the allocation readings file beside {outcome_rel} cannot be read ({e})") from None
+    if (not isinstance(kept, dict) or set(kept) != keys or kept["schema"] != SECTION_S_READINGS_SCHEMA
+            or kept["job_id"] != job_id or kept["start_id"] != start.get("start_id")):
+        raise ValueError("section_s void: the allocation readings file is malformed or names another job or start")
+    if not isinstance(kept["attempts"], list) or len(kept["attempts"]) != 6:
+        raise ValueError("section_s void: the allocation readings file does not hold exactly six attempt readings")
+    pre, rows, closing = outcome.get("precondition_observation"), outcome["attempts"], outcome["closing_observation"]
+    if not isinstance(pre, dict) or set(pre) != {"at", "evidence_sha256"}:
+        raise ValueError("section_s void: the outcome file has no precondition_observation")
+    wanted = [("the preliminary reading", kept["precondition"], start.get("precondition_at"),
+               start.get("precondition_evidence_sha256"), pre["evidence_sha256"], pre["at"])]
+    for n, (reading, event, row) in enumerate(zip(kept["attempts"], recorded, rows), 1):
+        wanted.append((f"attempt {n}'s reading", reading, event.get("at"), event.get("evidence_sha256"),
+                       row.get("evidence_sha256"), row.get("at")))
+    wanted.append(("the closing reading", kept["closing"], close.get("at"), close.get("evidence_sha256"),
+                   closing.get("evidence_sha256"), closing.get("at")))
+    for what, reading, at, event_hash, file_hash, file_at in wanted:
+        if (not isinstance(reading, dict) or set(reading) != {"schema", "observed_at", "readable", "assignment_count"}
+                or reading["schema"] != SECTION_S_LISTING_SCHEMA or reading["readable"] is not True
+                or type(reading["assignment_count"]) is not int or reading["assignment_count"] != 0):
+            raise ValueError(f"section_s void: {what} is not a readable account-wide listing with zero assignments")
+        try:
+            digest = section_s_reading_hash(reading)
+        except (TypeError, ValueError):
+            raise ValueError(f"section_s void: {what} cannot be serialised") from None
+        if not (digest == event_hash == file_hash):
+            raise ValueError(f"section_s void: the hash of {what} does not equal the recorded evidence_sha256 of the "
+                             "event and of the outcome file")
+        if utc(reading["observed_at"]) != utc(at) or utc(reading["observed_at"]) != utc(file_at):
+            raise ValueError(f"section_s void: the observed time of {what} differs from its event's time")
+
+
 def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None):
     ledger = _section_s_void_ledger(record, ledger)
     _section_s_ledger_check(record, ledger)
@@ -3570,6 +3633,7 @@ def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None):
             or close.get("confirmation") != "POST_REQUEST_ASSIGNMENT_LIST_EMPTY"
             or (utc(closing.get("at")) - last).total_seconds() < 60):
         raise ValueError("section_s closing observation differs or is less than60s after final confirmation")
+    _section_s_void_sdk_and_readings(record, prior["job_id"], ref["path"], start, recorded, close, outcome)
     if any(a.get("kind") in ("edit", "model_pin_receipt", "generation_attempt_receipt")
            and (a.get("meta") or {}).get("job_id") == prior["job_id"] for a in record.data.get("artifacts", [])):
         raise ValueError("section_s output/receipt already recorded; never void")

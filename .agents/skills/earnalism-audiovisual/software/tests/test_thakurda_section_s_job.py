@@ -808,18 +808,24 @@ class SectionSOneRunTests(unittest.TestCase):
         identity = {"job_id": first["job_id"], "authority_sha256": jobs._SECTION_S_AUTHORITY,
                     "input_zip_sha256": sha, "dispatcher": dispatcher, "route": "colab", "allocation_only": True,
                     "start_id": "synthetic-one-start", "client_sha256": client_sha}
+        def reading(at):   # the stored listing reading whose hash is the event's evidence (SR5-01)
+            return {"schema": jobs.SECTION_S_LISTING_SCHEMA, "observed_at": at, "readable": True, "assignment_count": 0}
+        pre_reading = reading((start - timedelta(seconds=1)).isoformat())
         attempts = [{"attempt": i + 1, "started_at": (start + timedelta(seconds=242*i)).isoformat(),
                      "request_ended_at": (start + timedelta(seconds=242*i+2)).isoformat(),
-                     "at": (start + timedelta(seconds=242*i+32)).isoformat(),
-                     "evidence_sha256": digest(f"synthetic observation {i}".encode()), **flags} for i in range(6)]
-        closing = {"at": (start + timedelta(seconds=242*5+92)).isoformat(),
-                   "evidence_sha256": digest(b"synthetic closing observation")}
+                     "at": (start + timedelta(seconds=242*i+32)).isoformat(), **flags} for i in range(6)]
+        attempt_readings = [reading(a["at"]) for a in attempts]
+        for a, r in zip(attempts, attempt_readings):
+            a["evidence_sha256"] = jobs.section_s_reading_hash(r)
+        closing_at = (start + timedelta(seconds=242*5+92)).isoformat()
+        close_reading = reading(closing_at)
+        closing = {"at": closing_at, "evidence_sha256": jobs.section_s_reading_hash(close_reading)}
         body = {"schema": "eav.section-s-allocation-outcome/1", "authority_sha256": jobs._SECTION_S_AUTHORITY,
                 "job_id": first["job_id"], "input_zip_sha256": sha, "dispatcher": dispatcher,
                 "outcome": "NO_GPU_NO_MODEL", **flags, "start_id": identity["start_id"], "client_sha256": client_sha,
                 "sdk_version": "9.8.7-fixture", "sdk_sha256": digest(b"synthetic sdk file"),
-                "precondition_observation": {"at": (start - timedelta(seconds=1)).isoformat(),
-                                             "evidence_sha256": digest(b"synthetic preliminary observation")},
+                "precondition_observation": {"at": pre_reading["observed_at"],
+                                             "evidence_sha256": jobs.section_s_reading_hash(pre_reading)},
                 "attempts": attempts, "closing_observation": closing}
         if event:
             self.rec.event("job", "section_s_colab_start", {**identity, "started_at": start.isoformat(),
@@ -834,6 +840,9 @@ class SectionSOneRunTests(unittest.TestCase):
                     "assignments_empty": True, "confirmation": "POST_REQUEST_ASSIGNMENT_LIST_EMPTY"})
         if mutate: mutate(body)
         path = self.rec.root / "prove/void-outcome.json"; write_json(path, body)
+        write_json(path.with_name(jobs.SECTION_S_READINGS_NAME), {
+            "schema": jobs.SECTION_S_READINGS_SCHEMA, "job_id": first["job_id"], "start_id": identity["start_id"],
+            "precondition": pre_reading, "attempts": attempt_readings, "closing": close_reading})
         return {"path": path.relative_to(self.rec.root).as_posix(), "sha256": digest(path.read_bytes())}
 
     def test_full_runtime_cells_close_outputs_and_preflight_refusal_never_marks_attempt(self):

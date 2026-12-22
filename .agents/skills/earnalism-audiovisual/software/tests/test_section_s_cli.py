@@ -574,8 +574,7 @@ class SectionSVoidCommandTests(RunFixture):
             self.sleep(2)
             return {"returned_assignment": False, "evidence_sha256": None}
         return self.mod.allocate_section_s(rec or self.rec, self.ledger, self.job_id, "fixture-dispatcher",
-                                           runner=runner, listing_observer=lambda **kw: self.snapshot(),
-                                           sdk_identity=self.client.sdk_fixture,
+                                           runner=runner, listing_observer=self.client.observed(lambda **kw: self.snapshot()),
                                            clock=lambda: self.now, sleep=self.sleep)
 
     def honest(self):
@@ -1040,6 +1039,133 @@ class SectionSVoidCommandTests(RunFixture):
         self.change("section_s_allocation_attempt", 2, evidence_sha256="0" * 64)
         self.refused("evidence_sha256 differs|does not equal the recorded evidence_sha256")
 
+    # ---- SR5D-01: the register's own locked core checks again, whatever the command's proof saw
+    def void_with_drift_after_the_proof(self, drift, pattern):
+        """The honest command, with one fact changed after its proof and before the register's locked core: it refuses
+        with no void event, no register transition and the ledger untouched."""
+        real, seen = cli._section_s_void_proof, []
+        def proof(*args):
+            checked = real(*args)
+            drift()
+            seen.append(self.snapshot_bytes())
+            return checked
+        with patch.object(cli, "_section_s_void_proof", proof), self.assertRaisesRegex(cli.Stop, pattern) as caught:
+            cli.cmd_section_s_void(self.args())
+        self.assertIn("Nothing was recorded", str(caught.exception))
+        self.assertEqual(len(seen), 1, "the command's own proof must have passed")
+        self.assert_no_void(seen[0])
+
+    def assert_no_void(self, before):
+        now = self.snapshot_bytes()
+        self.assertEqual(json.loads(now[0]), json.loads(before[0]))
+        self.assertEqual(now[1:], before[1:])
+        events = json.loads(now[0])["events"]
+        self.assertEqual([e for e in events if e["result"] == "section_s_void"], [])
+        self.assertEqual(self.states(), ["built"])
+
+    def test_drift_control_honest_command_to_core_records_the_void(self):
+        self.honest()
+        real = cli._section_s_void_proof
+        with patch.object(cli, "_section_s_void_proof", lambda *a: real(*a)):
+            cli.cmd_section_s_void(self.args())
+        self.assertEqual(self.states(), ["void"])
+
+    def test_readings_deleted_after_the_proof_record_no_void(self):
+        rel = self.honest()
+        self.void_with_drift_after_the_proof(lambda: self.readings_path(rel).unlink(), "readings file .* cannot be read")
+
+    def test_a_non_empty_precondition_reading_after_the_proof_records_no_void(self):
+        rel = self.honest()
+        self.void_with_drift_after_the_proof(
+            lambda: self.edit_readings(rel, lambda k: k["precondition"].update(assignment_count=1)),
+            "the preliminary reading is not a readable account-wide listing with zero")
+
+    def test_a_reading_hash_or_time_drift_after_the_proof_records_no_void(self):
+        rel = self.honest()
+        original = self.readings_path(rel).read_text()
+        def later():
+            self.edit_readings(rel, lambda k: k["attempts"][2].update(
+                observed_at=self.iso_shift(k["attempts"][2]["observed_at"], 1)))
+        self.void_with_drift_after_the_proof(later, "hash of attempt 3's reading does not equal")
+        self.readings_path(rel).write_text(original)
+
+    def test_a_reading_time_that_differs_is_refused_by_the_core_itself(self):
+        rel = self.honest()
+        self.edit_readings(rel, lambda k: k["attempts"][2].update(
+            observed_at=self.iso_shift(k["attempts"][2]["observed_at"], 1)))
+        self.resync_hashes(rel)
+        self.assert_library_void_refuses(rel, "observed time of attempt 3's reading differs")
+
+    def test_the_start_events_sdk_identity_changed_after_the_proof_records_no_void(self):
+        self.honest()
+        original = self.rec.path.read_text()
+        for field, value in (("sdk_version", "0.0.0-other"), ("sdk_sha256", "e" * 64)):
+            with self.subTest(field=field):
+                self.rec.path.write_text(original)
+                self.rec = Record.load(self.rec.root)
+                self.void_with_drift_after_the_proof(
+                    lambda: self.change("section_s_colab_start", 0, **{field: value}), f"{field} differs")
+
+    def assert_library_void_refuses(self, rel, pattern):
+        evidence = {"path": rel, "sha256": hashlib.sha256((self.rec.root / rel).read_bytes()).hexdigest()}
+        before = self.snapshot_bytes()
+        with self.assertRaisesRegex(ValueError, pattern):
+            jobs.record_section_s_void(Record.load(self.rec.root), self.job_id, "fixture-dispatcher", evidence,
+                                       ledger=self.ledger)
+        self.assert_no_void(before)
+
+    def test_the_library_void_without_a_readings_file_is_refused(self):
+        rel = self.honest()
+        self.readings_path(rel).unlink()
+        self.assert_library_void_refuses(rel, "readings file .* cannot be read")
+
+    def test_the_library_void_with_a_bad_sdk_identity_is_refused(self):
+        rel = self.honest()
+        path = self.rec.root / rel
+        record, outcome = self.rec.path.read_text(), path.read_text()
+        for name, start, body, pattern in (
+                ("blank", " ", " ", "no sdk_version|no sdk_sha256"),
+                ("not hex", "Z" * 64, "Z" * 64, "64 lowercase hex"),
+                ("unequal", None, "b" * 64, "differs from the start event")):
+            with self.subTest(case=name):
+                self.rec.path.write_text(record)
+                data = json.loads(outcome)
+                data["sdk_sha256"] = body
+                path.write_text(json.dumps(data, indent=2) + "\n")
+                if start is not None:
+                    self.change("section_s_colab_start", 0, sdk_sha256=start)
+                self.rec = Record.load(self.rec.root)
+                self.assert_library_void_refuses(rel, pattern)
+
+    def test_after_an_honest_void_deleted_or_edited_readings_stop_the_runpod_build_and_the_request_gate(self):
+        rel = self.honest()
+        cli.cmd_section_s_void(self.args())
+        path = self.readings_path(rel)
+        original = path.read_text()
+        for name, damage, pattern in (
+                ("deleted", path.unlink, "readings file .* cannot be read"),
+                ("edited", lambda: self.edit_readings(rel, lambda k: k["closing"].update(assignment_count=1)),
+                 "closing reading is not a readable")):
+            with self.subTest(case=name, stage="build"):
+                path.write_text(original)
+                damage()
+                with self.assertRaisesRegex(ValueError, pattern):
+                    self.case.build("section-s-fallback", route="runpod", record=Record.load(self.rec.root))
+                self.assertEqual(self.states(), ["void"])
+        path.write_text(original)
+        second = self.case.build("section-s-fallback", route="runpod", record=Record.load(self.rec.root))
+        gate = lambda: cli._modal_job(Record.load(self.rec.root), second["job_id"], self.ledger, "runpod", "request")
+        self.assertEqual(gate()["job_id"], second["job_id"])
+        for name, damage, pattern in (
+                ("deleted", path.unlink, "readings file .* cannot be read"),
+                ("edited", lambda: self.edit_readings(rel, lambda k: k["closing"].update(assignment_count=1)),
+                 "closing reading is not a readable")):
+            with self.subTest(case=name, stage="request"):
+                path.write_text(original)
+                damage()
+                with self.assertRaisesRegex(cli.Stop, pattern):
+                    gate()
+
     # ---- SR5-02: the SDK identity in the start event and the outcome file
     def test_the_start_event_and_outcome_carry_the_sdk_identity_and_agree(self):
         rel = self.honest()
@@ -1095,7 +1221,7 @@ class SectionSVoidCommandTests(RunFixture):
         def runner(argv, *, env_overrides):
             raise RuntimeError("raw error")
         result = self.mod.allocate_section_s(self.rec, self.ledger, self.job_id, "fixture-dispatcher", runner=runner,
-                                             listing_observer=lambda **kw: self.snapshot(), sdk_identity=self.client.sdk_fixture,
+                                             listing_observer=self.client.observed(lambda **kw: self.snapshot()),
                                              clock=lambda: self.now, sleep=self.sleep)
         self.assertEqual(result["outcome"], "UNKNOWN")
         found = self.status()
@@ -1127,7 +1253,7 @@ class SectionSVoidCommandTests(RunFixture):
         def runner(argv, *, env_overrides):
             raise TimeoutError("raw timeout")
         result = self.mod.allocate_section_s(self.rec, self.ledger, self.job_id, "fixture-dispatcher", runner=runner,
-                                             listing_observer=lambda **kw: self.snapshot(), sdk_identity=self.client.sdk_fixture,
+                                             listing_observer=self.client.observed(lambda **kw: self.snapshot()),
                                              clock=lambda: self.now, sleep=self.sleep)
         self.assertEqual(result["outcome"], "UNKNOWN")
         before = self.snapshot_bytes()

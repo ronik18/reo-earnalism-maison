@@ -6344,71 +6344,12 @@ def _section_s_void_proof(rec, job_id, outcome_rel):
         if row.get("evidence_sha256") != event["evidence_sha256"]:
             raise _void_refuse(f"the outcome file's attempt {n} evidence_sha256 differs from the recorded "
                                "allocation event")
-    _void_check_sdk(start, body)
-    _void_check_readings(rec, job_id, outcome_rel, start, close, attempts, body)
-    return dispatcher, {"path": outcome_rel, "sha256": hashlib.sha256(data).hexdigest()}
-
-
-def _void_check_sdk(start, body):
-    """SR5-02: the start event and the outcome file both carry the SDK's version string (non-empty) and the sha256 of the
-    SDK file the listing observer imported (64 lowercase hex), and they agree."""
-    import re
-    for key in ("sdk_version", "sdk_sha256"):
-        a, b = start.get(key), body.get(key)
-        if not isinstance(a, str) or not a.strip():
-            raise _void_refuse(f"the start event has no {key}")
-        if not isinstance(b, str) or not b.strip():
-            raise _void_refuse(f"the outcome file has no {key}")
-        if a != b:
-            raise _void_refuse(f"the outcome file's {key} differs from the start event's")
-    if not re.fullmatch(r"[0-9a-f]{64}", start["sdk_sha256"]):
-        raise _void_refuse("the SDK file hash is not 64 lowercase hex characters")
-
-
-def _void_check_readings(rec, job_id, outcome_rel, start, close, attempts, body):
-    """SR5-01: the eight listing readings the client kept beside the outcome file. Each hash is recomputed from the stored
-    reading with colab_jobs.section_s_reading_hash (the client's own serialisation) and must equal the event's and the
-    outcome file's evidence_sha256; each reading's observed time must equal its event's time; each reading is a readable
-    listing with zero assignments. A missing, extra, unreadable or unequal reading refuses."""
-    from eav import colab_jobs as jobs
-    keys = {"schema", "job_id", "start_id", "precondition", "attempts", "closing"}
+    # early diagnostics only: the same validator runs again inside the register's locked core, which decides
     try:
-        rel = jobs.section_s_readings_rel(outcome_rel)
-        kept = json.loads(jobs._section_s_root_file(rec, rel).read_bytes())
-    except (ValueError, OSError) as e:
-        raise _void_refuse(f"the allocation readings file beside {outcome_rel} cannot be read ({e})") from None
-    if (not isinstance(kept, dict) or set(kept) != keys or kept["schema"] != jobs.SECTION_S_READINGS_SCHEMA
-            or kept["job_id"] != job_id or kept["start_id"] != start.get("start_id")):
-        raise _void_refuse("the allocation readings file is malformed or names another job or start")
-    if not isinstance(kept["attempts"], list) or len(kept["attempts"]) != 6:
-        raise _void_refuse("the allocation readings file does not hold exactly six attempt readings")
-    pre = body.get("precondition_observation")
-    wanted = [("the preliminary reading", kept["precondition"], start.get("precondition_at"),
-               start.get("precondition_evidence_sha256"),
-               pre.get("evidence_sha256") if isinstance(pre, dict) else None,
-               pre.get("at") if isinstance(pre, dict) else None)]
-    for n, (reading, event) in enumerate(zip(kept["attempts"], attempts), 1):
-        row = body["attempts"][n - 1]
-        wanted.append((f"attempt {n}'s reading", reading, event.get("at"), event.get("evidence_sha256"),
-                       row.get("evidence_sha256"), row.get("at")))
-    wanted.append(("the closing reading", kept["closing"], close.get("at"), close.get("evidence_sha256"),
-                   (body.get("closing_observation") or {}).get("evidence_sha256"),
-                   (body.get("closing_observation") or {}).get("at")))
-    for what, reading, at, event_hash, file_hash, file_at in wanted:
-        if (not isinstance(reading, dict) or set(reading) != {"schema", "observed_at", "readable", "assignment_count"}
-                or reading["schema"] != jobs.SECTION_S_LISTING_SCHEMA or reading["readable"] is not True
-                or type(reading["assignment_count"]) is not int or reading["assignment_count"] != 0):
-            raise _void_refuse(f"{what} is not a readable account-wide listing with zero assignments")
-        try:
-            digest = jobs.section_s_reading_hash(reading)
-        except (TypeError, ValueError):
-            raise _void_refuse(f"{what} cannot be serialised") from None
-        if not (digest == event_hash == file_hash):
-            raise _void_refuse(f"the hash of {what} does not equal the recorded evidence_sha256 of the event and of the "
-                               "outcome file")
-        seen = _void_time(reading["observed_at"], what)
-        if seen != _void_time(at, f"{what}'s event") or seen != _void_time(file_at, f"{what}'s outcome entry"):
-            raise _void_refuse(f"the observed time of {what} differs from its event's time")
+        jobs._section_s_void_sdk_and_readings(rec, job_id, outcome_rel, start, attempts, close, body)
+    except ValueError as e:
+        raise _void_refuse(str(e)) from None
+    return dispatcher, {"path": outcome_rel, "sha256": hashlib.sha256(data).hexdigest()}
 
 
 def cmd_section_s_void(args):

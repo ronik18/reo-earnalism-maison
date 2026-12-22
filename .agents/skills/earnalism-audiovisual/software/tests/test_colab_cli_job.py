@@ -449,6 +449,16 @@ def sdk_fixture():
     return dict(SDK_FIXTURE)
 
 
+def observed(function, identity=sdk_fixture):
+    """A listing observer that also reports the SDK identity of the (synthetic) client it uses, as
+    make_listing_observer does for a real client. identity None gives an observer with no identity."""
+    def observer(**kw):
+        return function(**kw)
+    if identity is not None:
+        observer.sdk_identity = identity
+    return observer
+
+
 class SectionSAllocationTests(unittest.TestCase):
     """Synthetic qualified observer contracts only: no actual Colab/SDK/provider called."""
     def setUp(self):
@@ -472,8 +482,9 @@ class SectionSAllocationTests(unittest.TestCase):
         return {"returned_assignment":False,"evidence_sha256":None}
     def allocate(self, **kw):
         return self.mod.allocate_section_s(self.rec,self.ledger,self.built["job_id"],"synthetic-dispatcher",
-            runner=kw.pop("runner",self.runner),listing_observer=kw.pop("listing_observer",self.observer),
-            sdk_identity=kw.pop("sdk_identity",sdk_fixture),
+            runner=kw.pop("runner",self.runner),
+            listing_observer=observed(kw.pop("listing_observer",self.observer),kw.pop("observed_identity",sdk_fixture)),
+            sdk_identity=kw.pop("sdk_identity",None),
             clock=kw.pop("clock",self.clock),sleep=kw.pop("sleep",self.sleep),**kw)
     def events(self, result):
         return [e["detail"] for e in self.rec.data["events"] if e["stage"]=="job" and e["result"]==result]
@@ -634,10 +645,30 @@ class SectionSAllocationTests(unittest.TestCase):
                               ("extra key",lambda:{"version":"1","sha256":"a"*64,"x":1}),
                               ("version not a string",lambda:{"version":1,"sha256":"a"*64})]:
             with self.subTest(case=name),self.assertRaisesRegex(self.mod.Refused,"SDK version and file hash"):
-                self.allocate(sdk_identity=provider)
+                self.allocate(observed_identity=provider)
         self.assertEqual(self.calls,[]);self.assertEqual(self.listings,[])
         self.assertEqual(self.events("section_s_colab_start"),[]);self.assertEqual(self.events("section_s_dispatch"),[])
         self.no_output()
+
+    def test_an_injected_identity_that_differs_from_the_observed_clients_is_refused_and_an_equal_one_passes(self):
+        fake={"version":"fake","sha256":"0"*64}
+        with self.assertRaisesRegex(self.mod.Refused,"injected SDK identity differs"):
+            self.allocate(sdk_identity=lambda:dict(fake))
+        with self.assertRaisesRegex(self.mod.Refused,"injected SDK identity differs"):
+            self.allocate(sdk_identity="not callable")
+        self.assertEqual(self.calls,[]);self.assertEqual(self.listings,[]);self.assertEqual(self.events("section_s_colab_start"),[])
+        self.assertEqual(self.allocate(sdk_identity=sdk_fixture)["outcome"],"NO_GPU_CONFIRMED")
+        start=self.events("section_s_colab_start")[0]
+        self.assertEqual((start["sdk_version"],start["sdk_sha256"]),(SDK_FIXTURE["version"],SDK_FIXTURE["sha256"]))
+
+    def test_an_identity_that_changes_after_the_start_refuses_before_the_next_request(self):
+        state={"n":0}
+        def drifting():
+            state["n"]+=1
+            return sdk_fixture() if state["n"]<=1 else {"version":"other","sha256":"1"*64}
+        with self.assertRaisesRegex(self.mod.Refused,"SDK identity changed"):
+            self.allocate(observed_identity=drifting)
+        self.assertEqual(self.calls,[])
 
     def test_main_without_an_sdk_identity_refuses_with_zero_calls(self):
         argv=["--root",str(self.rec.root),"--job",self.built["job_id"],"--allocate-only","--dispatcher","fixture"]
@@ -700,7 +731,7 @@ class SectionSAllocationTests(unittest.TestCase):
         stale=Record.load(self.rec.root)
         self.allocate(runner=lambda *a,**k:None)
         with self.assertRaisesRegex(self.mod.Refused,"already started"):
-            self.mod.allocate_section_s(stale,self.ledger,self.built["job_id"],"fixture",runner=self.runner,listing_observer=self.observer,sdk_identity=sdk_fixture)
+            self.mod.allocate_section_s(stale,self.ledger,self.built["job_id"],"fixture",runner=self.runner,listing_observer=observed(self.observer))
         self.assertEqual(len(self.events("section_s_colab_start")),1)
 
     def test_reservation_settled_during_wait_blocks_second_request(self):
@@ -724,7 +755,7 @@ class SectionSAllocationTests(unittest.TestCase):
             first=pool.submit(self.allocate,runner=runner);self.assertTrue(ready.wait(3))
             try:
                 with self.assertRaisesRegex(self.mod.Refused,"already started"):
-                    self.mod.allocate_section_s(stale,self.ledger,self.built["job_id"],"fixture",runner=self.runner,listing_observer=self.observer,sdk_identity=sdk_fixture)
+                    self.mod.allocate_section_s(stale,self.ledger,self.built["job_id"],"fixture",runner=self.runner,listing_observer=observed(self.observer))
             finally:release.set()
             self.assertEqual(first.result(timeout=3)["outcome"],"UNKNOWN")
         self.assertEqual(len(self.events("section_s_colab_start")),1)
@@ -793,31 +824,116 @@ class ExistingClientObserverTests(unittest.TestCase):
         self.assertEqual(out.getvalue(), ""); self.assertEqual(err.getvalue(), "")
         self.assertIs(client._issue_request, broken)
 
-    def test_sdk_identity_comes_from_the_loaded_module_and_fails_closed(self):
-        import types
+    def make_dist(self, root, name, version, files):
+        """A synthetic installed distribution: its files and a dist-info with a RECORD listing them (and extras)."""
+        info = Path(root) / f"{name}-{version}.dist-info"; info.mkdir()
+        (info / "METADATA").write_text(f"Metadata-Version: 2.1\nName: {name}\nVersion: {version}\n")
+        listed = []
+        for rel, text in files.items():
+            path = Path(root) / rel; path.parent.mkdir(parents=True, exist_ok=True); path.write_text(text); listed.append(rel)
+        (info / "RECORD").write_text("".join(f"{r},,\n" for r in listed) + f"{info.name}/METADATA,,\n{info.name}/RECORD,,\n")
+        return info
+
+    def identity(self, root, rel, name="eav_fake_sdk_pkg", extra_path=()):
+        import importlib, types
         from unittest.mock import patch
         mod = load_script()
+        module = types.ModuleType(name); module.__file__ = str(Path(root) / rel)
+        cls = type("FakeClient", (), {"__module__": name})
+        importlib.invalidate_caches()
+        with patch.dict(sys.modules, {name: module}), patch.object(sys, "path", [str(root), *extra_path, *sys.path]):
+            return mod.sdk_identity_of(cls())
+
+    def test_sdk_identity_is_the_owning_distributions_version_and_whole_file_list_digest(self):
         with tempfile.TemporaryDirectory() as tmp:
-            source = Path(tmp) / "fake_sdk_module.py"; source.write_bytes(b"# a synthetic SDK file\n")
-            def client_of(version):
-                module = types.ModuleType("eav_fake_sdk_pkg"); module.__file__ = str(source)
-                if version is not None: module.__version__ = version
-                cls = type("FakeClient", (), {"__module__": "eav_fake_sdk_pkg"})
-                return module, cls()
-            module, client = client_of("3.1.4")
-            with patch.dict(sys.modules, {"eav_fake_sdk_pkg": module}):
-                self.assertEqual(mod.sdk_identity_of(client),
-                                 {"version": "3.1.4", "sha256": hashlib.sha256(source.read_bytes()).hexdigest()})
-            module, client = client_of(None)   # no version attribute and no installed distribution of that name
-            with patch.dict(sys.modules, {"eav_fake_sdk_pkg": module}):
-                self.assertIsNone(mod.sdk_identity_of(client))
-            module, client = client_of("3.1.4"); source.unlink()   # the file cannot be read
-            with patch.dict(sys.modules, {"eav_fake_sdk_pkg": module}):
-                self.assertIsNone(mod.sdk_identity_of(client))
-            self.assertIsNone(mod.sdk_identity_of(object()))   # builtins have no file
+            self.make_dist(tmp, "fakesdk", "3.1.4", {"fakepkg/client.py": "class C: pass\n", "fakepkg/base.py": "class B: pass\n"})
+            first = self.identity(tmp, "fakepkg/client.py")
+            self.assertEqual(first["version"], "3.1.4"); self.assertRegex(first["sha256"], r"^[0-9a-f]{64}$")
+            self.assertEqual(self.identity(tmp, "fakepkg/client.py"), first)
+            (Path(tmp) / "fakepkg/base.py").write_text("class B: changed = 1\n")   # a base-class module of the same distribution
+            self.assertNotEqual(self.identity(tmp, "fakepkg/client.py")["sha256"], first["sha256"])
+            (Path(tmp) / "fakepkg/base.py").write_text("class B: pass\n")
+            self.assertEqual(self.identity(tmp, "fakepkg/client.py"), first)
+            (Path(tmp) / "fakepkg/base.py").unlink()   # a listed .py file that cannot be read
+            self.assertIsNone(self.identity(tmp, "fakepkg/client.py"))
+
+    def test_a_namespace_package_gives_the_owning_distributions_version_never_anothers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.make_dist(tmp, "aaa-other", "9.9", {"nspkg/other.py": "x = 1\n"})
+            self.make_dist(tmp, "zzz-client", "1.2", {"nspkg/client.py": "y = 1\n"})
+            self.assertEqual(self.identity(tmp, "nspkg/client.py", name="nspkg")["version"], "1.2")
+            self.assertEqual(self.identity(tmp, "nspkg/other.py", name="nspkg")["version"], "9.9")
+
+    def test_zero_or_two_owning_distributions_give_no_identity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.make_dist(tmp, "fakesdk", "3.1.4", {"fakepkg/client.py": "z = 1\n"})
+            (Path(tmp) / "unowned.py").write_text("q = 1\n")
+            self.assertIsNone(self.identity(tmp, "unowned.py"))                # zero owners
+            self.make_dist(tmp, "fakesdk2", "3.1.5", {"fakepkg/client.py": "z = 1\n"})
+            self.assertIsNone(self.identity(tmp, "fakepkg/client.py"))         # two owners
+        import types
+        self.assertIsNone(load_script().sdk_identity_of(object()))             # builtins have no file
+
+    def test_make_listing_observer_reports_the_identity_of_its_own_client(self):
+        mod = load_script(); client = self.client(self.TypedReply())
+        observer = mod.make_listing_observer(client)
+        self.assertEqual(observer.sdk_identity(), mod.sdk_identity_of(client))
+        self.assertTrue(observer(purpose="prestart")["readable"])
 
     def test_the_empty_body_case_is_marked_for_live_qualification(self):
         self.assertIn("empty-body", load_script().LIVE_QUALIFICATION_MUST_SHOW)
+
+    @staticmethod
+    def route_client(route, body):
+        """A synthetic SDK client for one route. The reply models behave as the pinned SDK's pydantic models do: the public
+        one defaults `runtimes` to None and ignores unknown keys; the tunnel one requires a list `assignments`."""
+        field = {"public": "runtimes", "tunnel": "assignments"}[route]
+        class Reply:
+            model_fields = {field: None}
+            def __init__(self, data):
+                if route == "tunnel" and not isinstance(data.get(field), list):
+                    raise ValueError("validation error")
+                if data.get(field) is not None and not isinstance(data[field], list):
+                    raise ValueError("validation error")
+                self.model_fields_set = {k for k in data if k == field}
+                setattr(self, field, data.get(field))
+        class Client:
+            settings_store = None
+            def __init__(self):
+                self._issue_request = lambda **kwargs: None if body is None else kwargs["schema"](body)
+            def list_assignments(self):
+                value = self._issue_request(schema=Reply)
+                return list(getattr(value, field) or []) if value else []
+        return Client()
+
+    def test_only_an_explicit_route_list_is_readable_on_both_routes(self):
+        mod = load_script()
+        for route, field, other in (("public", "runtimes", "assignments"), ("tunnel", "assignments", "runtimes")):
+            for name, body, count in (("explicit empty", {field: []}, 0), ("one entry", {field: ["synthetic"]}, 1),
+                                      ("explicit empty with extras", {field: [], "extra": 1}, 0),
+                                      ("empty body", None, None), ("empty object", {}, None), ("null list", {field: None}, None),
+                                      ("unrelated object", {"message": "synthetic"}, None), ("wrong route", {other: []}, None),
+                                      ("wrong type", {field: "none"}, None)):
+                with self.subTest(route=route, shape=name):
+                    result = mod.observe_existing_client(self.route_client(route, body), purpose="fixture")
+                    self.assertEqual((result["readable"], result["assignment_count"]), (count is not None, count))
+
+    def test_a_reply_filled_by_defaults_an_unrelated_type_or_a_dropped_entry_is_unreadable(self):
+        mod = load_script()
+        class Defaulted:   # a typed empty object the schema built by default
+            model_fields = {"runtimes": None}
+            def __init__(self): self.runtimes, self.model_fields_set = [], set()
+        class Plain:
+            def __init__(self): pass
+        class Listed:
+            def __init__(self): self.assignments = ["synthetic"]
+        for name, schema, reply in (("default list", Defaulted, Defaulted()), ("no list field", Plain, Plain()),
+                                    ("another type", Listed, Plain()), ("sdk dropped the entry", Listed, Listed())):
+            with self.subTest(shape=name):
+                client = self.client(None)
+                client._issue_request = lambda **kwargs: reply
+                client.list_assignments = lambda schema=schema, client=client: (client._issue_request(schema=schema), [])[1]
+                self.assert_unreadable(mod.observe_existing_client(client, purpose="fixture"))
 
     def test_settings_store_present_refuses_without_sdk_request_or_mutation(self):
         mod = load_script(); client = self.client(self.TypedReply())
