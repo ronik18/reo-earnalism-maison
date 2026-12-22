@@ -110,9 +110,14 @@ def _eligible(job, route, live, verified):
             or route.get("rubric") != job["inputs"].get("rubric")):
         return False
     if (route.get("demoted_by") or route.get("tier") not in LEVELS
-            or any(type(route.get(k)) is not int or route[k] != 0 for k in ("material_misses", "hard_failures"))
             or (task in JUDGEMENT and route["tier"] != "premium_model")):
         return False
+    for field in ("material_misses", "hard_failures"):
+        value = route.get(field)
+        if value is None and route["status"] == "incumbent":
+            continue  # No comparison yet. Never manufacture a measured zero.
+        if type(value) is not int or value != 0:
+            return False
     if route["status"] == "qualified":
         evidence = [route.get(k) for k in ("plan", "blind_results", "noninferiority", "review", "held_out", "ledger")]
         if (not all(_pin(v) for v in evidence) or len(set(evidence)) != len(evidence)
@@ -180,7 +185,7 @@ def select(job, routes=(), runtime=None, *, verified=frozenset(), failures=(), d
             floor = max(floor, LEVELS.index(prior["tier"]) + 1)
     eligible = [r for r in routes if _eligible(job, r, runtime.get(r["id"]), verified)
                 and LEVELS.index(r["tier"]) >= floor and r["id"] not in failures
-                and (task in SPECIAL or floor == 2 or r["tier"] != "premium_model")]
+                and (r["status"] == "incumbent" or task in SPECIAL or floor == 2 or r["tier"] != "premium_model")]
     incumbents = [r for r in eligible if r["status"] == "incumbent"]
     eligible = [r for r in eligible if r["status"] == "qualified"]
     if not eligible and len(incumbents) == 1:
@@ -200,7 +205,10 @@ def select(job, routes=(), runtime=None, *, verified=frozenset(), failures=(), d
 def result_matches(job, decision, served, route, *, verified=frozenset()):
     """Identity check only. Even an exact match is not an independent verdict."""
     _bound(job)
-    return (decision.get("action") == "RECOMMEND" and route.get("status") == "qualified"
+    matched = ((decision.get("action") == "RECOMMEND" and route.get("status") == "qualified")
+               or (decision.get("action") == "INCUMBENT" and route.get("status") == "incumbent"
+                   and decision.get("independent_check_required") is True))
+    return (matched
             and decision.get("route_sha256") == digest(route)
             and digest(route) in verified and decision.get("reason") == route["id"]
             and _eligible(job, route, served, verified)
