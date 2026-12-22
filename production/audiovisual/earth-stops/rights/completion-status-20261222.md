@@ -136,7 +136,7 @@ Records on other branches are linked by hash as background only; they are not in
 - NASA cloud composite (`nasa-cloud-2048`): shots 1, 2, 3, 4, 5, 13, 23, 26, 27, 29, 31, 37, 53, 56, 59, 61, 64, 65.
 - No cloud layer: shots 8, 15, 16, 18, 19, 36, 40, 42, 43, 45, 46, 49, 50, 54, 57.
 - Photograph (24) and composite (34): no map. Shot 7 has no accepted clip.
-- The derived 8192 cloud map is used by no selected clip and has no row. If a version of shots 06 to 08 that uses it is selected, it needs one first.
+- CORRECTED later on 22 December: the derived 8192 cloud map is used by shot 07 E+, which private master v7 carries. Its row is `derived-cloud-estimate-8192` (on hold). The counts at the top of this report and the hashes of `disclosure.json` and `assets.json` in it predate that row and this correction.
 - Basis: the committed shot files under docs/media-studio/render/shots and composite/shots (layers.clouds and maps.clouds); the 4K plates and motion frames rendered on the second host are taken to follow the same shot files and were not re-rendered here.
 
 ## Mix

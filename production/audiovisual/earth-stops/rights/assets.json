@@ -422,7 +422,7 @@
    ],
    "attribution": "Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).",
    "ai_generated": false,
-   "notes": "Blue Marble cloud composite, 2048x1024 grey TIFF, 2,687,040 bytes, about 20 km per pixel. It is a composite of two days of visible imagery and a third day of thermal infrared over the poles (NASA's own description), so the poles read as cloud. Bytes and sha256 re-fetched and re-hashed by the reader 2026-12-17 (equal to the render ledger). Commercial use: the page allows use without permission if no NASA endorsement is conveyed; it speaks of US copyright only, so regions is US until other regions are cleared. licence_evidence is the reader's transcript of the page with its hash (notes file section 1), not the page bytes. STATUS: this 2048 map is what is in use today. The 8192 file on eoimages.gsfc.nasa.gov was unreachable when recorded; a finer cloud source is under evaluation by the render lane, and this row stays as it is until a different file is actually used. MIGRATION 2026-12-18 (merged gate schema): Codex (nasa-cloud-composite record): this raw 2048x1024 cloud composite is what the shader uses today; NASA describes it as two days of visible imagery plus a third day of thermal infrared, so exact acquisition dates are not supplied; it is not native 8192 detail. The 8192 cloud-cover estimate (edf908c0...3f09) is an Earnalism-derived candidate of the stopped R04 proof, not accepted and not in the used graph, so it has no row here; if it is ever used it needs its own row described as derived from NASA Blue Marble imagery, never as NASA's cloud product. licence_evidence now points at NASA's media-usage guidelines snapshot 334560d5 (private store convention, bytes not on this host); the first draft's transcript is kept as licence_transcript. regions lists the six active website regions because the route is NASA's published conditions with no territorial limit (Codex's assessment, root's R03 disposition); it is not a clearance and the film's legal_release stays HOLD. commercial_use stays yes on NASA's published conditions only. The reviews are HOLD shells: no named reviewer exists yet.",
+   "notes": "Blue Marble cloud composite, 2048x1024 grey TIFF, 2,687,040 bytes, about 20 km per pixel. It is a composite of two days of visible imagery and a third day of thermal infrared over the poles (NASA's own description), so the poles read as cloud. Bytes and sha256 re-fetched and re-hashed by the reader 2026-12-17 (equal to the render ledger). Commercial use: the page allows use without permission if no NASA endorsement is conveyed; it speaks of US copyright only, so regions is US until other regions are cleared. licence_evidence is the reader's transcript of the page with its hash (notes file section 1), not the page bytes. STATUS: this 2048 map is what is in use today. The 8192 file on eoimages.gsfc.nasa.gov was unreachable when recorded; a finer cloud source is under evaluation by the render lane, and this row stays as it is until a different file is actually used. MIGRATION 2026-12-18 (merged gate schema): Codex (nasa-cloud-composite record): this raw 2048x1024 cloud composite is what the shader uses today; NASA describes it as two days of visible imagery plus a third day of thermal infrared, so exact acquisition dates are not supplied; it is not native 8192 detail. The 8192 cloud-cover estimate (edf908c0...3f09) is an Earnalism-derived candidate of the stopped R04 proof, not accepted and not in the used graph, so it has no row here; if it is ever used it needs its own row described as derived from NASA Blue Marble imagery, never as NASA's cloud product. licence_evidence now points at NASA's media-usage guidelines snapshot 334560d5 (private store convention, bytes not on this host); the first draft's transcript is kept as licence_transcript. regions lists the six active website regions because the route is NASA's published conditions with no territorial limit (Codex's assessment, root's R03 disposition); it is not a clearance and the film's legal_release stays HOLD. commercial_use stays yes on NASA's published conditions only. The reviews are HOLD shells: no named reviewer exists yet. CORRECTION 2026-12-22: the 8192 estimate now has its own row (derived-cloud-estimate-8192, HOLD) and is used by shot 07 E+ in private master v7; the statements above that it has no row and is not in the used graph are out of date.",
    "licence_transcript": {
     "path": "rights/assets-disclosure-notes.md",
     "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
@@ -527,7 +527,9 @@
    "id": "derived-cloud-estimate-8192",
    "kind": "data",
    "used_in": [
-    "shot 07 candidates E and E+ (cloud map, private review only; file names cloud_derived_8192.png / clouds_composite_8192.png)"
+    "shot 07 candidate E+ (sha256 cf0ec58d95d7edd879cad0c0a59f228ff06376dee25169aae7ab7bbf937b1dd5), placed in private master v7 (sha256 b74621fb40b54131daccbf24505f3edecfc90fe7b8e7e78a05602fa2eb8eb064; master-v7/edl/edl-v7-master.json)",
+    "shot 07 candidate E (not selected; private review only)",
+    "reference still ref-r04-close (file names cloud_derived_8192.png / clouds_composite_8192.png)"
    ],
    "source_url": null,
    "sha256": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
@@ -546,7 +548,7 @@
    "regions": [],
    "attribution": "Cloud imagery derived from NASA GSFC BlueMarble2002; Reto Stöckli and Robert Simmon. Modified cloud-cover estimate by Earnalism. No NASA endorsement.",
    "ai_generated": false,
-   "notes": "A DERIVED cloud-cover estimate, 8192x4096 single-channel PNG, 16,539,466 bytes; NOT NASA's original 8192 cloud-only product (not obtained) and not a measured cloud-top-height map. The credit is proposed, not accepted. Source of this row: shot-07.provenance.json as received (sha256 485fa657240b8c71c98519505e3bd440e84585488c0a60322d855b0fda6617aa, local intake folder, not in the repository). The derivation was not rerun and the sources were not fetched for this row.",
+   "notes": "A DERIVED cloud-cover estimate, 8192x4096 single-channel PNG, 16,539,466 bytes; NOT NASA's original 8192 cloud-only product (not obtained) and not a measured cloud-top-height map. The credit is proposed, not accepted. Source of this row: shot-07.provenance.json as received (sha256 485fa657240b8c71c98519505e3bd440e84585488c0a60322d855b0fda6617aa, local intake folder, not in the repository). When the row was made the derivation had not been rerun and the sources had not been fetched; see evidence_checks_20261222 for what was done later that day.",
    "origin": "script_synthesised",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -584,7 +586,7 @@
      "nasa-clear-composite",
      "nasa-cloud-base"
     ],
-    "open": "execution receipt, library versions, creation time and an independent rerun are not recorded"
+    "open": "the original run's creation time, library versions and execution receipt are not on file in the repository (the provenance record names receipt r04-proof-20261218.json, sha256 d2a876f56dd283194fa65d86f8422e9179d1deefadc7a19f40f4a6ad66f73d53; its bytes were not read)"
    },
    "regions_basis": "None: no named reviewer has recorded a scope decision. Not a clearance.",
    "rights_scope": {
@@ -611,10 +613,80 @@
     "rights HOLD: commercial use of the derived map in its final credited and disclosed context is not reviewed",
     "no registered asset_rights review record",
     "the Commons JPEG (US-only public-domain assertion, not shown identical to a NASA file) is not assessed for the other active regions",
-    "the generating script and an execution receipt are not in the repository; derivation not rerun",
-    "the map's bytes are not attested in the repository; retrieval times of the three inputs are not recorded",
-    "final caption or description must say derived estimate and carry the credit; no NASA endorsement review of the final package"
-   ]
+    "the generating script is not in the repository (held privately); the original run's receipt, versions and creation time are not on file; the rerun of 22 December is not byte-identical",
+    "the original retrieval times of the three inputs are not recorded",
+    "private master v7 uses the map (shot 07 E+) and neither its end card (shot 65) nor the draft YouTube description says the clouds there are a derived estimate or carries this row's credit; no NASA endorsement review of the final package"
+   ],
+   "evidence_checks_20261222": {
+    "by": "records worker for root; not a review, no status, commercial_use or region value changed",
+    "provenance_record": {
+     "file": "cloud-composite-provenance-20261218.json",
+     "sha256": "bc45b83a2664e646ff656dd09fcf710db9afd78d052e68c774d27750112b6ae0",
+     "held": "delivered private evidence, a session copy read here; not in the repository"
+    },
+    "script": {
+     "file": "eav-r04-proof-20261218.py",
+     "sha256": "cb6d61f4fe5de25f137baa198a13e827509b59c2e3730d8daf5ed519194bffff",
+     "finding": "bytes read; hash equals creation.tool_version"
+    },
+    "rerun": {
+     "at": "2026-12-22",
+     "method": "the script's derivation lines only (no render), on the three inputs at their recorded sha256; Python 3.13.18, numpy 2.5.3, Pillow 13.0.0",
+     "output_sha256": "b007df0f2383a14de5cebe5baefc0a8cda5c36cd79da5a61994ed382d81fcef1",
+     "result": "not byte-identical; 52 of 33,554,432 pixels differ from edf908c0 by 1 grey level, all others equal"
+    },
+    "map_bytes": "media/second-host-20261218/.media.json (tracked) names clouds_composite_8192.png and the composite JPEG by sha256 and private store key; the local copies re-hashed equal; the store was not read back",
+    "inputs_refetched": [
+     {
+      "id": "nasa-clear-composite",
+      "at": "2026-12-22T18:11:25Z",
+      "http": 200,
+      "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
+      "result": "equal to the recorded input"
+     },
+     {
+      "id": "nasa-cloud-base",
+      "at": "2026-12-22T18:11:25Z",
+      "http": 200,
+      "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
+      "result": "equal to the recorded input"
+     },
+     {
+      "id": "composite-jpeg",
+      "at": "2026-12-22T18:11:25Z",
+      "http": 429,
+      "result": "not re-fetched; upload.wikimedia.org refused (too many requests)"
+     }
+    ],
+    "composite_jpeg_sha1": {
+     "sha1": "2c9fc0c990c5951f2897c10789ad77822f2364eb",
+     "bytes": 10240470,
+     "finding": "the local copy's sha1 and size equal a Commons API answer saved on 17 December (session copy sha256 99ae95dd852ebd473b0a6e1d589d2f42310f3e804a45070081a0c211bd7d4835, not in the repository); the API refused (429) on 22 December"
+    },
+    "pages": [
+     {
+      "url": "https://commons.wikimedia.org/w/index.php?title=File:Land_ocean_ice_cloud_hires.jpg&oldid=1273566804",
+      "at": "2026-12-22T18:11:14Z",
+      "http": 200,
+      "sha256": "7b438ec02b0883749c1eb0270608580ba2fb549eeba58afc2e15fa2f4a7e8307",
+      "finding": "still asserts public domain in the United States only"
+     },
+     {
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "at": "2026-12-22T18:11:26Z",
+      "http": 200,
+      "sha256": "950ad70f8128fad5a2f566dcb050697a54c253aa2a016c3eca56c5ac7b05cad6",
+      "finding": "credit line read: Image by Reto Stöckli (land surface, shallow water, clouds); enhancements by Robert Simmon"
+     },
+     {
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "at": "2026-12-22T18:11:26Z",
+      "http": 200,
+      "sha256": "76caa1e4d2f9b8f39a12e65e1316246b36f2f8911c46f510e8dc21da88c8ac87",
+      "finding": "the first 9,000 characters of the guidelines text equal those of snapshot 334560d5; the page bytes differ (related-article lists among the differences)"
+     }
+    ]
+   }
   },
   {
    "id": "nasa-ice-2048",
@@ -8179,10 +8251,9 @@
     "24": "nasa-iss071e067117",
     "34": "nasa-bm2012-west-8000"
    },
-   "no_accepted_clip": [
-    7
-   ],
-   "derived_8192_cloud_map": "used only by the reference still ref-r04-close; no selected clip uses it, so it has no row"
+   "no_accepted_clip": [],
+   "derived_8192_cloud_map": "CORRECTED 2026-12-22: used by shot 07 E+, which private master v7 carries, and by the reference still ref-r04-close; row derived-cloud-estimate-8192 (HOLD)",
+   "no_accepted_clip_note": "shot 07 was listed here; the sequence review of shots 05 to 09 of 22 December accepted E+ as a clip (picture only)"
   },
   "music_processed_copies": {
    "found_at": "2026-12-22T15:40:03Z",
