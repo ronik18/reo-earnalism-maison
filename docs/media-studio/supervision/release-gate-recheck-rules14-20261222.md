@@ -166,3 +166,166 @@ already (14 readable texts).
 
 The contract layer's own rules, any legal question, the list with a complete publication contract in place, and whether a
 real reader would in fact read what the record says was read.
+
+# Re-check of the rules 14 revision (22 December 2026)
+
+Same reviewer role as above, author of none of the fixes. Object: the uncommitted revision of `eav/releasegate.py` (sha256
+70ea15b3…) and `eav/publication_contract.py` (969062d0…) with their six test files, against the committed rules 13 gate at
+c49a06d6. Everything below was run by the reviewer; the maker's figures are named as such. Nothing here is legal advice or
+a clearance.
+
+## Verdict: FIX FIRST
+
+"Rules 14 never turns a rules 13 HOLD into a PASS" is **false**. Two loosenings were reproduced through the whole gate, with
+a valid wording-read record signed (RC14-08, RC14-09). Both are small, local repairs. The rest of the revision is sound.
+In both cases the string does appear in the wording list, so the reader is the remaining guard; that is no substitute for a
+hold that rules 13 gave without a reader.
+
+## 1. The earlier findings
+
+| Finding | Class | Reviewer's reproduction |
+|---|---|---|
+| RC14-01 list and live logs | FIXED in the gate; the size remains (section 4) | a cited `decisions.jsonl` holds; an uncited log that grows does not void a read; distinct strings once; cited superseded records hold |
+| RC14-02 undecodable files | FIXED | UTF-16 and Latin-1 evidence holds; a cited PDF, PNG, MP4, WAV or DOCX is in `opened_required`; leaving it out of `opened` holds; changing its bytes voids the record |
+| RC14-03 bare carriage return | reported inputs FIXED; the change REGRESSED others (RC14-08) | `"sub-\rject to counsel"`, `"bl-\rocked"`, `"de-\rnied"`, `'n bA\rtbC_'` hold |
+| RC14-04 keys and bare values | FIXED, with the declared limits | `clear: false`, `film: false`, `licensor agreement: false`, `no_permission_from_licensor` reach the list; `commercial_use: false` or `"No"` on a row holds |
+| RC14-05 expiry | FIXED | the two public-domain sentences and "Copyright has expired" pass; "The licence expired.", "The copyright licence expired in 2020.", "The agreement on copyright has expired" hold. Still passing: "The copyright expired; so did the licence." (rules 13 passed it too) |
+| RC14-06 identity, duplicate keys | FIXED as reported; see RC14-11 | `role-producer-2`, a trailing line break, `Owner`, `owner ` and `producer` as role, and a repeated key all hold |
+| RC14-07 quotations | FIXED as reported; the change opened RC14-09 | fragments and "It is false that …" hold |
+
+## 2. New findings
+
+### RC14-08 (HIGH, loosening; blocks). A carriage return beside another invisible character hides a hold word
+
+A review basis with each of these strings is HOLD on `script.ownership` under rules 13 and PASS under the revision:
+
+- `"Cleared\u200bif\rcounsel agrees"`
+- `"Cleared\x0bonce\rcounsel signs"`
+- `"Cleared; valid\x00until\rcounsel signs"`
+- `"The licence is\u00addue to\rbe signed"`
+- `"SUB-\rJECT TO-\nCOUNSEL"`
+
+Negative words are lost too: `"Cleared\x0bhold\rcounsel"` and `"Cleared\u200bnot cleared\rcounsel"`.
+
+Cause: `_fold` now keeps `\r`, and `_tokens` later deletes it. Rules 13 had a reading in which every invisible character,
+`\r` included, was a space, and one in which all were removed. The revision has neither: `_fold(text, " ")` keeps the `\r`,
+and `bare.replace("\r", " ")` has already glued the others. Repair: keep the rules 13 readings as well as the new ones. In a
+scratch trial, adding `_fold(text, " ").replace("\r", " ")`, `_fold(text, " ")` and `bare` with `\r` removed, and the hyphen
+join of the last, took 29 losses in 20,000 generated strings to 0. Add the seven strings to the permanent corpus. The general
+guard is a test that runs the rules 13 readings beside the new ones and requires them to be a subset.
+
+### RC14-09 (HIGH, loosening; blocks). A condition that runs out of a quotation into the next sentence
+
+`The licence says "All of these works are subject". To counsel.` with the quotation verified as a whole source sentence
+("All of these works are subject.") is HOLD under rules 13 and PASS under the revision. The revision removed the rules 13
+check for a hedge that straddles the quotation mark; the new attribution form looks only at the quotation's own sentence.
+The input is contrived, but it is exactly the case that check was written for. Repair: put the straddle check back beside the
+new form. The honest `The licence says "All of these works are subject".` passes under both.
+
+### RC14-10 (MEDIUM; does not block; condition before any title relies on one). An excerpt is not bound to its source
+
+`rights/excerpts/letter.txt` holding "The estate clears the text for commercial use." passes with a signed read, while the
+letter goes on "This is subject to payment of the fee." Neither the decision nor the list names a source, its hash or the
+lines left out. The list does show the excerpt's text, and `list_sha256` covers its bytes, so a later change voids the read.
+- *Is it a hole that rules 13 did not have?* No. Rules 13 also passed a trimmed file cited as evidence, and a quotation
+  checked against a trimmed capture. The reader is not a remedy, though: the reader sees only what the excerpt kept.
+- What is new is that the gate now **tells** the maker to make excerpts, and the maker of the excerpt is the producer.
+- Repair: an excerpt is a small record: source path, source sha256, first and last line, text. The gate checks that the text is
+  those lines of a source with that hash (for an append-only log, that the lines are still there). The list shows "excerpt of X,
+  lines a to b of n", and the read covers whether the omitted part changes it.
+- A log or old record copied whole under another name (`rights/excerpts/decisions-copy.txt`, `decisions.log`,
+  `rights/old-clearance-v3.md`) passes. The rule goes by file name. It is listed in full, so it is a practical limit only.
+
+### RC14-11 (LOW). Who read it is stated, not shown
+
+- With producer `role-producer`, the readers `producer`, `the-producer`, `x-role-producer`, `producer-role`, `role-pr0ducer`
+  and `root` are accepted. The comparison sees only a shared beginning. At least refuse an identity that contains the
+  producer's, or is contained in it.
+- `reader_role: "owner"` is accepted with nothing that shows the owner read anything.
+- `read_at` may be earlier than the master and every review it covers (1 January 2026 passes). Require it to be no earlier
+  than the newest dated review the list relies on.
+- *What the gate can know:* that a record exists, names this exact list and these binaries, uses an allowed role, and does not
+  name the declared producer in the forms it compares. *What it cannot know:* who wrote the file, whether that role read the
+  list, or whether it opened the binaries. Anyone who can write the title folder can write the record, the producer included.
+- The owner's rule is that a maker never approves their own output and that no human verdict is fabricated. The gate cannot
+  enforce either, so the procedure must: a record with role `owner` needs the owner's own words cited (path and sha256, as
+  `owner_words` does for sounds), and an independent reader's record should be filed by that reader, not by root.
+
+### RC14-12 (LOW). Things the list does not show
+
+- A JSON key over an empty container (`{"declined": []}`) is in no entry. A one- or two-word key over an object
+  (`{"refused_by": {…}}`) shows only in the place pointer.
+- A PDF whose bytes happen to be valid UTF-8 is listed as text and is **not** in `opened_required`, so its encoded streams
+  would be "read" as code. A file that starts as a PDF should always have to be opened.
+- An uncited binary, or an uncited file that does not decode, is not named in the list or in `opened`; only its hash is
+  covered. No binary that was *cited* escaped `opened`, except the PDF case above.
+- A nested `{"commercial_use": {"film": false}}` on a row passes and is listed (declared by the maker).
+
+## 3. The differential
+
+Own generators and seeds, against rules 13:
+
+- 28,000 mutated hold strings, 28,000 character-soup strings: 11 lost, all RC14-08 (minimised to the forms above).
+- 18,000 bases with quotations: 20 lost, all RC14-09.
+- 18,000 nested JSON objects, each scanned twice: 0 lost, about 4,500 more holds.
+- 220 mixed titles through both gates (encodings, line ends, duplicate keys, role and status spellings, logs, quotations), with
+  a valid read signed: 0 looser, 132 pass both. This generator did not hit RC14-08 or -09; the direct cases above did.
+
+The maker's 0 lost is explained by the shapes tried, not by a fault in the counting: the two losses need a carriage return
+together with another invisible character, or a hedge cut by a closing quotation mark.
+
+## 4. Is the list an honest reading task?
+
+Reviewer's measurement on a records-only copy of the real title with every gate forced to PASS: 1,626 distinct strings and
+972,854 characters, about 125,000 words; the maker's figures for both are confirmed. The maker's 76 files were not
+reproduced: 38 files are in the reviewer's list, which leaves out the held logs and old records.
+
+It is still RC14-01 in a smaller coat **for this title**. Eight strings carry 742,000 of the characters: one stored web page
+(319,000) and whole working documents, among them two render notes (213,000 and 132,000). That is more than eight hours of
+reading, most of it not about rights. No one should sign it. The gate is not the cause; the citations are. It becomes honest when:
+1. whole working documents are cited as bound excerpts (RC14-10), and the web page as its captured terms text;
+2. the list is shown in order of consequence: rights rows, clearance and disclosure first, then sources, then scripts and code;
+3. the title sets a size it will ask a person to read, and `wording_read_list` states characters as well as strings.
+
+With the eight long strings replaced by excerpts, about 231,000 characters remain, less if the asset rows' repeated wording is
+shortened. That is one long working session, and can be split by gate.
+
+## 5. The CI flake fix (tests only)
+
+- No gate behaviour is loosened: a title id that reads as a hold word is still refused at `/title_id`.
+- In `test_publication_contract.py` the pin works: with the random folder name put back, `FixtureTitleTests` fails every time.
+- In `test_release_record.py` it does not (LOW, RC14-13): with the folder named `abc_tbd_9` that file's 15 tests still pass, and
+  only `FullPublicationIntegrationTests` in the other file fails. A revert to a random name there would bring the flake back
+  unseen. Pin that name as well.
+- No other gate-set test takes a title id from a random name. The releasegate and integration fixtures declare "demo"; the
+  origin tests that use temporary folders do not use the name as a title id, or accept HOLD or FAIL.
+
+## 6. Runs
+
+- One file per run, all passed: wording corpus 10 (552 subtests), publication-contract 84 (222), release-origin 145 (453),
+  release-integration 6, releasegate 82 (38), release-record 15, title-literals 15; the real title's release tests 77.
+- Outside this review: the title's draft contract v5 tests gave 3 failures and 16 passes while another worker was editing that
+  contract. They do not touch the gate.
+- Real title, in memory on a records-only copy: HOLD on 11 of 11, nothing relied on, empty wording list, no quotation exempted.
+- The 11 known false holds are unchanged (each holds under rules 13 and under the revision).
+- Fuzz: 2,192 altered title records, 0 exceptions.
+
+## 7. The proposed sentence for the compliance reference
+
+Not quite true of the code. Three corrections:
+- "each non-text file" should be "each **cited** file that is recognised as binary"; uncited binaries are covered by hash only,
+  and a PDF that decodes as text is not in `opened`.
+- `reader_role` is a closed set (owner, independent-reviewer, rights-reviewer, legal-counsel) and `list_sha256` voids on any
+  change to a relied-on file; both are worth saying.
+- "cited only as excerpt files" is true by file name only, and nothing checks an excerpt against its source.
+
+Suggested: "Rules 14: a PASS also needs rights/wording-read.json (eav.wording-read/1: title_id, list_sha256 of the decision's
+wording_read_list, opened = sha256 of each cited file recognised as binary, reader, reader_role (owner, independent-reviewer,
+rights-reviewer or legal-counsel), producer, read_at, verdict 'no unresolved condition found'); any change to a relied-on file
+voids it; the gate checks the record, not that the reading took place; live logs and superseded records, known by file name,
+hold when cited whole and are cited as excerpt files, which the gate does not compare with their source; a quotation is exempt
+only as whole source sentences, merely attributed."
+
+## Not covered in this round
+
+The other workers' uncommitted files, the mirror (still rules 13), any legal question, and whether a real reader reads.
