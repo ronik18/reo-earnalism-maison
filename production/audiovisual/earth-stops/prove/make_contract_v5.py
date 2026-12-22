@@ -32,15 +32,16 @@ NEW_FIELD = "Liquid iron flowing in Earth's outer core drives electric currents,
 OLD_DAY = ("By 2015 the average day was about two milliseconds longer than 86,400 seconds, and scientists estimate it has not "
            "been exactly 86,400 seconds since around 1820")
 NEW_DAY = "In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds"
-# PROVISIONAL, to be made true before the freeze (see contract-v5-read-request-20261222.md, part C): the script and its checker,
-# the date and count the checker records, and the ledger rows the two passages of R-A5 cite. script-v7.6.md is a proposal on
-# 22 December 2026, no check-script-v7.6.py exists yet, and the ledger has no row yet for the 2015 mean or for the page that
-# carries the field-origin sentence.
+# PROVISIONAL until the freeze (see contract-v5-read-request-20261222.md, part C): the script and its checker, the date and
+# counts the checker records, and the ledger rows the two passages of R-A5 cite. script-v7.6.md is still marked PROPOSED on
+# 22 December 2026; check-script-v7.6.py passes on it, the 2015 figure is row F-42 with arithmetic A2.21 (class D) and the
+# field-origin sentence cites row F-43.
 SCRIPT_OLD, SCRIPT_NEW = "v7.5", "v7.6"
 COUNT_DATE_OLD, COUNT_DATE_NEW = "18 December 2026", "22 December 2026"
 WORDS_OLD, WORDS_NEW = "1,359 spoken words", "1,349 spoken words"
+CLASSES_OLD, CLASSES_NEW = "(S 17, D 22, P 12, M 2)", "(S 16, D 23, P 12, M 2)"   # the day-length sentence: S to D
 A5_ROWS_OLD = "F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5"
-A5_ROWS_NEW = "F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-19.2, F-19.3, F-34, F-20.2, F-20.5"
+A5_ROWS_NEW = "F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-43, F-19.2, F-19.3, F-34, F-20.2, F-20.5"
 WORKING_SOURCE_LINE = "source: measured record of Earth's rotation, Delta T series; full reference in the description"
 
 # 1. the script the fact rows bind (as version 3 did for v7.3 to v7.5): names, checker, date and word count; nothing else
@@ -57,7 +58,8 @@ def walk(o, path=''):
               .replace('check-script-' + SCRIPT_OLD + '.py', 'check-script-' + SCRIPT_NEW + '.py')
               .replace('script ' + SCRIPT_OLD, 'script ' + SCRIPT_NEW)
               .replace('for ' + SCRIPT_OLD + ' on ' + COUNT_DATE_OLD, 'for ' + SCRIPT_NEW + ' on ' + COUNT_DATE_NEW)
-              .replace(WORDS_OLD, WORDS_NEW))
+              .replace(WORDS_OLD, WORDS_NEW)
+              .replace(CLASSES_OLD, CLASSES_NEW))
         if n != o:
             changed_script.append(path)
         return n
@@ -144,8 +146,9 @@ v5['notes'] = v5['notes'] + [
      "this version rests on them and no credit names them. It is not a rights clearance and not an acceptance of any "
      "take or shot. What changed against version 4, in full: (1) the script named (v7.6 for v7.5, with its checker and its "
      "recorded count of 1,349 spoken words; 26 words become 13 in the day-length sentence and 16 become 19 in the "
-     "field-origin sentence) in audience.source, R-CLASSES, R-A1, R-A2, R-A5 and R-C4; (2) R-A5 lists the ledger rows its "
-     "two passages cite in script v7.6 (F-18.5 leaves with the sentence that cited it); (3) scene es09, must_show item " +
+     "field-origin sentence; the class counts move from S 17, D 22 to S 16, D 23 because the day-length figure is derived "
+     "from two Delta T values, ledger row F-42 and arithmetic A2.21) in audience.source, R-CLASSES, R-A1, R-A2, R-A5 and R-C4; (2) R-A5 lists the ledger rows its "
+     "two passages cite in script v7.6 (F-18.5 leaves with the sentence that cited it and F-43, the NASA pages, joins); (3) scene es09, must_show item " +
      str(k9) + ": the plain text line of shot 37 is the new sentence, and the picture of shots 37 and 38 must show flow in "
      "the liquid outer core, then electric currents, then the field, in that order, as cause and effect; must_not_show "
      "item " + str(n9) + " keeps its prohibition word for word and its bracket describes the new line; (4) scene es14, "
@@ -157,16 +160,15 @@ v5['notes'] = v5['notes'] + [
      "requirement rows; the per-century chart of shot 63 (es14 must_show item 4: 1.78 and 1.09 ms per century) and "
      "must_not_show item 1 of es14 (the two charts never presented as one measurement) are untouched, so the long-term "
      "rate stays a separate measurement from the 2015 excess. No pass mark of any row changes: the fields named "
-     "'threshold' in R-CLASSES and R-A5 differ from version 4 only in the script they name, the date and the word count "
-     "of the recorded count, and the list of cited rows; what a result is measured against (zero class X sentences, zero "
+     "'threshold' in R-CLASSES and R-A5 differ from version 4 only in the script they name, the date, the word count and "
+     "class counts of the recorded count, and the list of cited rows; what a result is measured against (zero class X sentences, zero "
      "warning tags, every sentence of the two passages stating its limit or found SUPPORTED) is word for word the same. Not done, because it would make a row easier to pass: R-E5 is not widened "
      "to let the source line of shot 60 name an agency on screen (the full reference, which names the US Naval "
      "Observatory and the IERS Rapid Service/Prediction Center, belongs in the description, as R-E5 allows and R-F3 "
      "asks); the ban on field lines in es09 is not lifted for shots 37 and 38; no tolerance is added for the retimed "
-     "shots. Provisional until the freeze, and to be checked by the independent reader: script-v7.6.md is a proposal "
-     "and check-script-v7.6.py does not exist on 22 December 2026; the class of the day-length sentence (S, or D if it is "
-     "recorded as a derivation from the two Delta T values) and so the class counts in R-CLASSES; the ledger rows R-A5 "
-     "lists, once the rows for the 2015 mean and for the field-origin pages exist. The plan of the three shots under "
+     "shots. Provisional until the freeze, and to be checked by the independent reader: script-v7.6.md is still a "
+     "proposal; the class of the day-length sentence (recorded D) and the ledger rows for the 2015 mean and the "
+     "field-origin pages, which rest on the fact check's reading. The plan of the three shots under "
      "this version is a plan amendment still to be written; where it and this contract differ, the contract wins.")]
 v5['supersedes'] = {"version": 4, "sha256": v4['frozen']['sha256'],  # the frozen content hash, as v4 named v3
                     "reason": ("Two narration sentences of the Earth flagship change on the owner's choices of wording of 22 "
@@ -200,7 +202,7 @@ def back(s):
              .replace('script-' + SCRIPT_NEW + '.md', 'script-' + SCRIPT_OLD + '.md')
              .replace('script ' + SCRIPT_NEW, 'script ' + SCRIPT_OLD)
              .replace('for ' + SCRIPT_NEW + ' on ' + COUNT_DATE_NEW, 'for ' + SCRIPT_OLD + ' on ' + COUNT_DATE_OLD)
-             .replace(WORDS_NEW, WORDS_OLD).replace(A5_ROWS_NEW, A5_ROWS_OLD))
+             .replace(WORDS_NEW, WORDS_OLD).replace(CLASSES_NEW, CLASSES_OLD).replace(A5_ROWS_NEW, A5_ROWS_OLD))
 for rid, fields in CHANGED_REQ.items():
     for f in fields:
         assert back(new_r[rid][f]) == old_r[rid][f], (rid, f)

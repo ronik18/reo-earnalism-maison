@@ -246,3 +246,21 @@ def test_vtt_with_valid_identifiers_or_none_passes_and_ffprobe_counts_the_same_c
     named = re.sub(r"(?m)^(\d+)\n(\d\d:\d\d:\d\d\.\d{3} --> )", r"cue-\1\n\2", _vtt_text())
     rc3, _f3 = _run(tmp_path, named)
     assert rc3 == 0, capsys.readouterr().out
+
+
+def test_v6_written_files_pass_carry_the_two_sentences_and_v5_stays_the_default():
+    try:
+        M.configure(6)
+        timing = P.load_timing(M.TIMING)
+        cues = M.build(timing)
+        assert M.srt(cues) == M.OUT_SRT.read_text(encoding="utf-8")
+        assert M.vtt(cues) == M.OUT_VTT.read_text(encoding="utf-8")
+        problems, stats = C.check(C.parse(M.OUT_SRT.read_text(encoding="utf-8")), M.read_words(), timing)
+        assert problems == [] and stats["cues"] == len(cues)
+        said = " ".join(" ".join(c["lines"]) for c in cues)
+        assert "In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds." in said
+        assert ("Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our "
+                "magnetic field.") in said
+    finally:
+        M.configure(5)
+    assert M.OUT_SRT.name == "earth-stops-v5.en.srt"

@@ -121,11 +121,11 @@ Outside the words listed, each field is character for character v4's (asserted b
 | Path | Words out | Words in | Reason |
 |---|---|---|---|
 | `audience.source` | script-v7.5.md | script-v7.6.md | the script the film speaks |
-| `R-CLASSES.threshold` | script v7.5; script-v7.5.md; "for v7.5 on 18 December 2026 (check-script-v7.5.py)"; 1,359 spoken words | script v7.6; script-v7.6.md; "for v7.6 on 22 December 2026 (check-script-v7.6.py)"; 1,349 spoken words | 26 words become 13 (R1), 16 become 19 (R2): 1,359 − 13 + 3 = 1,349. "77 tagged sentences, 53 factual (S 17, D 22, P 12, M 2), 21 meta, 3 unknown" and "zero class X sentences; zero sentences kept with a warning tag" are unchanged |
+| `R-CLASSES.threshold` | script v7.5; script-v7.5.md; "for v7.5 on 18 December 2026 (check-script-v7.5.py)"; 1,359 spoken words | script v7.6; script-v7.6.md; "for v7.6 on 22 December 2026 (check-script-v7.6.py)"; 1,349 spoken words | 26 words become 13 (R1), 16 become 19 (R2): 1,359 − 13 + 3 = 1,349. "(S 17, D 22, P 12, M 2)" becomes "(S 16, D 23, P 12, M 2)" because the day-length figure is derived (F-42, A2.21); "77 tagged sentences, 53 factual", "21 meta, 3 unknown" and "zero class X sentences; zero sentences kept with a warning tag" are unchanged |
 | `R-CLASSES.procedure` | check-script-v7.5.py | check-script-v7.6.py | the checker of the named script |
 | `R-A1.procedure` | check-script-v7.5.py | check-script-v7.6.py | same |
 | `R-A2.procedure` | check-script-v7.5.py | check-script-v7.6.py | same |
-| `R-A5.threshold` | script v7.5; "F-18.5," in the list of cited rows | script v7.6 | the field-origin sentence no longer cites F-18.5 in script v7.6 (v2 dropped rows from this list the same way) |
+| `R-A5.threshold` | script v7.5; "F-18.5," in the list of cited rows | script v7.6 | the field-origin sentence no longer cites F-18.5 in script v7.6 and cites F-43 instead, which joins the list (v2 dropped rows from this list the same way) |
 | `R-C4.text` | "not spoken in script v7.5" | "not spoken in script v7.6" | the script named |
 
 ### Bookkeeping
@@ -171,7 +171,7 @@ in R-CLASSES and R-A5 do differ in text, in the words shown above and nowhere el
 ## What the contract checker says
 
 `python3 -B -m eav.cli prove-check --root production/audiovisual/earth-stops --contract 5` (run from
-`skills/earnalism-audiovisual/software`): `contract v5 (draft, sha256 1dc53d114d35): 7 problem(s)`, exit 1. The seven
+`skills/earnalism-audiovisual/software`): `contract v5 (draft, sha256 796349598d3c): 7 problem(s)`, exit 1. The seven
 are R-CLASSES, R-A1, R-A2, R-A5, R-C4, scene es09 and scene es14, each marked "a relaxation: prove-freeze needs
 --owner-quote with the owner's own words". The checker names every change to a frozen standard and cannot tell a
 stricter wording from a looser one (its own documentation says so); v4's freeze recorded three such lines.
@@ -208,18 +208,15 @@ One place where v5 asks for less on screen than v4: the mark 'since around 1820'
 is not supported, and it is forbidden by the new item, so a shot that shows it fails. A reader may still call this
 a relaxation in form; the owner's choice in section X is the authority for it.
 
-## Provisional bindings (true only when these exist; see the read request, part C)
+## Provisional bindings (checked again at the freeze; see the read request, part C)
 
-- `script-v7.6.md` is marked PROPOSED and is another worker's file (sha256 at the time of drafting
-  `c310656cd36abb720966918c60b08d723b2ddbf670b512e94699a29b85b5a8bf`). Its day-length sentence is tagged
-  `UNVERIFIED-2015-MEAN`, because the ledger has no row for it yet.
-- `check-script-v7.6.py` does not exist. R-CLASSES, R-A1 and R-A2 name it. `test_contract_v5.py` skips its count test
-  until the file exists.
-- The class counts "S 17, D 22" assume the day-length sentence stays class S. If the ledger records it as a
-  derivation (class D), they become S 16, D 23 and the maker's constants change.
-- The row list in R-A5 follows the tags of `script-v7.6.md` today. New ledger rows for the field-origin pages would
-  change it; `test_contract_v5.py` fails by design when the script's tags and the list disagree.
-- The date "22 December 2026" in R-CLASSES is the date the count is recorded; correct it if the checker runs later.
+- `script-v7.6.md` is still marked PROPOSED (sha256 on 22 December 2026 after the ledger rows were cited:
+  `6077ff24861d9a3d168dd05fc5532a0c84f4529e9549e27991ec0d9088d0e532`). Its day-length sentence cites F-42 and A2.21 (class D) and its field-origin sentence cites F-43; no
+  `UNVERIFIED` tag is left on either.
+- `check-script-v7.6.py` exists and exits 0 with 1,349 spoken words and S 16, D 23, P 12, M 2, the figures in R-CLASSES.
+- The rows F-42 and F-43 in `sources.md` rest on the fact check's reading; the reader of R-A5 verifies them.
+- The row list in R-A5 follows the tags of `script-v7.6.md`; `test_contract_v5.py` fails by design when they disagree.
+- The date "22 December 2026" in R-CLASSES is the date the count is recorded.
 
 ## Pinned files found and left alone
 
@@ -231,22 +228,17 @@ a relaxation in form; the owner's choice in section X is the authority for it.
 - No test pins a list of contract versions or names v4 as "latest". `eav.prove` takes the latest frozen contract as
   governing, so the draft changes no verdict.
 
-## Tests run on the draft (22 December 2026, real results)
+## Tests run on the draft (22 December 2026, after the draft was regenerated)
 
-- `test_contract_v5.py` and `test_contract_v4.py` together: 32 passed, 1 skipped (the count test, no
-  `check-script-v7.6.py`).
-- `skills/earnalism-audiovisual/software/tests/test_prove.py`, `test_prove_freeze_refusals.py`,
-  `test_release_record.py`: 152 passed, 14 subtests passed.
-- `production/audiovisual/earth-stops/release/tests`: 77 passed.
-- `docs/media-studio/render/composite/tests/test_moving.py -k "contract or sentence"`: 10 passed, 77 deselected.
-- `docs/media-studio/check_workstreams.py`: 12 workstreams, no problem.
-- Not run: the rest of the repository's suites.
+- The voice, timing, captions, release, prove and assembly tests of `production/audiovisual/earth-stops`: 343 passed.
+- `compare_contract_v4_v5.py`: scorecard, gates, budget and rejection criteria all equal; no pass mark changed.
+- The skill's `test_prove*` and the composite and vector tests were run on the first draft only, not on this one.
 
 ## Files
 
 | File | Role |
 |---|---|
-| `contract-v5.json` | the draft (file sha256 `57518b144c772c5f8169b3f7f73702380b197a2063ef6358979b5e187f592548`, canonical content hash `1dc53d114d358479a3fd30b6762351a136a2867ecb6a75501243ca6392c66ccd`, `supersedes.at` 2026-12-22T05:39:41Z) |
+| `contract-v5.json` | the draft (file sha256 `9d314a45cdd2e6524ce9fc940a04e2d21cf2418ab964f41aac09e02b1ed10f05`, canonical content hash beginning `796349598d3c`, `supersedes.at` 2026-12-22T06:34:57Z) |
 | `make_contract_v5.py` | the maker: builds v5 from v4 and asserts everything else equal |
 | `test_contract_v5.py` | tests of the draft and the maker |
 | `compare_contract_v4_v5.py` | the mechanical comparison |

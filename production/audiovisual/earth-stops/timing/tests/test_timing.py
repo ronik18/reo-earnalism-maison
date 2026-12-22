@@ -370,3 +370,28 @@ def test_v5_check_agrees_with_written_file(mt):
     assert text == (TIMING / "timing-v5.json").read_text(encoding="utf-8")
     assert rep == (TIMING / "timing-v5-report.md").read_text(encoding="utf-8")
     assert d["totals"]["natural_sentence_gap_s"] == 0.18 and d["totals"]["natural_sentence_gap_measured_s"] == 0.2
+
+
+# --- timing v6 (script v7.6, PROPOSED): two sentences of 22 December 2026, passages 8 and 12 -------------------------
+
+def test_v6_check_agrees_with_written_file_and_matches_the_proposed_master():
+    m = _load()
+    m.configure("6")
+    text, rep, doc, _ = m.build()
+    assert text == (TIMING / "timing-v6.json").read_text(encoding="utf-8")
+    assert rep == (TIMING / "timing-v6-report.md").read_text(encoding="utf-8")
+    master = json.loads((TIMING.parent / "voice/narration-master-v6.json").read_text(encoding="utf-8"))
+    assert doc["totals"]["master_frames"] == master["master_frames"]
+    # The proposed master kept the old takes' edge trims (build_narration_master_v6.layout); make_timing measures the joined
+    # takes afresh, so passage 8 is kept 4 ms longer and passage 12 2 ms longer: at most 6 ms, under a sixth of a frame.
+    for p, q in zip(doc["passages"], master["layout"]):
+        assert p["id"] == q["id"] and abs(p["start_ms"] - q["start_ms"]) <= 6 and abs(p["end_ms"] - q["end_ms"]) <= 6, p["id"]
+
+
+def test_v6_words_are_the_v76_passages_and_shots_before_37_keep_v5_frames():
+    v5, v6 = (json.loads((TIMING / f"timing-v{n}.json").read_text(encoding="utf-8")) for n in (5, 6))
+    passages = json.loads((TIMING.parent / "voice/passages-v7.json").read_text(encoding="utf-8"))["passages"]
+    assert [x for p in passages for x in p["text"].split()] == v6["words"]["text"] and v6["words"]["count"] == 1349
+    key = lambda s: (s["start_frame"], s["end_frame"])
+    assert [key(s) for s in v5["shots"][:36]] == [key(s) for s in v6["shots"][:36]]
+    assert v6["shots"][-1]["frames"] == 192 and len(v6["shots"]) == 65

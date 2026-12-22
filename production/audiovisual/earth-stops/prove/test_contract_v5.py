@@ -25,7 +25,8 @@ CHANGED_REQ = {'R-CLASSES': {'threshold', 'procedure'}, 'R-A1': {'procedure'}, '
                'R-C4': {'text'}}
 BINDING = [('check-script-v7.6.py', 'check-script-v7.5.py'), ('script-v7.6.md', 'script-v7.5.md'), ('script v7.6', 'script v7.5'),
            ('for v7.6 on 22 December 2026', 'for v7.5 on 18 December 2026'), ('1,349 spoken words', '1,359 spoken words'),
-           ('F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-19.2, F-19.3, F-34, F-20.2, F-20.5',
+           ('(S 16, D 23, P 12, M 2)', '(S 17, D 22, P 12, M 2)'),   # the day-length sentence is derived (D)
+           ('F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-43, F-19.2, F-19.3, F-34, F-20.2, F-20.5',
             'F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5')]
 AGENCIES = ['NASA', 'NOAA', 'USGS', 'Geological Survey', 'Naval Observatory', 'USNO', 'IERS', 'NIST']
 
@@ -262,7 +263,7 @@ class ContractV5(unittest.TestCase):
         r = subprocess.run([sys.executable, '-I', '-B', str(checker)], cwd=FLAG, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout[-1500:])
         self.assertIn('spoken words: 1349', r.stdout)
-        self.assertIn('1,349 spoken words, 77 tagged sentences, 53 factual (S 17, D 22, P 12, M 2), 21 meta, 3 unknown',
+        self.assertIn('1,349 spoken words, 77 tagged sentences, 53 factual (S 16, D 23, P 12, M 2), 21 meta, 3 unknown',
                       self.req('R-CLASSES')['threshold'])
 
     def test_11_the_checker_of_contracts_finds_the_draft_valid(self):

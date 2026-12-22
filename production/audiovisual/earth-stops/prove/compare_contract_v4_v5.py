@@ -3,8 +3,8 @@ rejection criterion and requirement row, printed as `equal` or `NOT EQUAL`. Read
    python3 -B production/audiovisual/earth-stops/prove/compare_contract_v4_v5.py [--old PATH] [--new PATH]
 Exit 0 when (a) scorecard, gates, budget and rejection criteria are equal, (b) no requirement row is added, removed, moved or
 changed in id, area, kind or mandatory, and (c) every `threshold`, `procedure` and `text` is either character-for-character
-equal or differs only in the script binding named in BINDING below (the script's version, its checker, the date and word count
-of its recorded count, and the ledger rows R-A5 lists). Anything else is printed as NOT EQUAL and the exit code is 1.
+equal or differs only in the script binding named in BINDING below (the script's version, its checker, the date, word count and
+class counts of its recorded count, and the ledger rows R-A5 lists). Anything else is printed as NOT EQUAL and the exit code is 1.
 This file does not import the maker: the binding it allows is written out here so a reader can check it against the output."""
 import difflib, json, sys
 P = 'production/audiovisual/earth-stops/prove/'
@@ -14,7 +14,8 @@ old, new = json.load(open(old_path, encoding='utf-8')), json.load(open(new_path,
 # The only differences allowed inside a requirement field: new wording -> old wording, applied to the new text before comparing.
 BINDING = [('check-script-v7.6.py', 'check-script-v7.5.py'), ('script-v7.6.md', 'script-v7.5.md'), ('script v7.6', 'script v7.5'),
            ('for v7.6 on 22 December 2026', 'for v7.5 on 18 December 2026'), ('1,349 spoken words', '1,359 spoken words'),
-           ('F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-19.2, F-19.3, F-34, F-20.2, F-20.5',
+           ('(S 16, D 23, P 12, M 2)', '(S 17, D 22, P 12, M 2)'),   # the day-length sentence is derived (D)
+           ('F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-43, F-19.2, F-19.3, F-34, F-20.2, F-20.5',
             'F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5')]
 bad = []
 
@@ -161,6 +162,6 @@ print('\nRESULT: scorecard, gates, budget and rejection criteria: %s' % ('ALL EQ
 print('RESULT: requirement pass marks: %d rows identical, %d fields differ only in the script binding, %d fields differ otherwise' % (
     identical, len(bound), len([b for b in bad if b.startswith('requirement')])))
 print('RESULT: ' + ('no scorecard figure, gate, weight, budget figure or rejection criterion changed, and no requirement pass mark changed '
-                    '(the fields listed as binding differ only in the script they name, its recorded count and the ledger rows cited)'
+                    '(the fields listed as binding differ only in the script they name, its recorded count and class split, and the ledger rows cited)'
                     if not bad else 'DIFFERENCES: ' + '; '.join(bad)))
 sys.exit(1 if bad else 0)

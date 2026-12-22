@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check the Earth-stops caption files against the rules of make_captions.py and R-F1.
 
-    python3 captions/check_captions.py [--srt F] [--vtt F]
+    python3 captions/check_captions.py [--version 5|6] [--srt F] [--vtt F]
+
+Version 5 (script v7.5, timing v5) is the default; version 6 reads script v7.6 and timing v6.
 
 Proves, for the SRT and the VTT: (1) the text equals the script v7.5 reading copy word for word after normalising case,
 curly quotes and spacing (no word added, dropped, reordered or changed; no bracketed tag); (2) at most 2 lines of 42
@@ -164,9 +166,12 @@ def skill_check(text):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("--srt", default=str(M.OUT_SRT))
-    ap.add_argument("--vtt", default=str(M.OUT_VTT))
+    ap.add_argument("--version", type=int, choices=sorted(M.VERSIONS), default=5)
+    ap.add_argument("--srt")
+    ap.add_argument("--vtt")
     a = ap.parse_args(argv)
+    M.configure(a.version)
+    a.srt, a.vtt = a.srt or str(M.OUT_SRT), a.vtt or str(M.OUT_VTT)
     timing = P.load_timing(M.TIMING)
     words = M.read_words()
     rc = 0

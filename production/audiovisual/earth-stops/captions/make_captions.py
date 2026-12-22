@@ -3,6 +3,7 @@
 
     python3 captions/make_captions.py            write captions/earth-stops-v5.en.srt and .vtt
     python3 captions/make_captions.py --check    recompute and compare with the written files (exit 1 on a difference)
+    python3 captions/make_captions.py --version 6 [--check]    the same from timing v6 and script v7.6 (PROPOSED); 5 is the default
 
 Inputs (read only): timing/timing-v5.json (1,359 words, first and last word of the generator's own alignment, on the
 master's clock) and docs/media-studio/flagship/earth-stops/script-v7.5-reading.md.  The caption text is the script's
@@ -28,6 +29,20 @@ import plan as P  # noqa: E402
 READING = P.ROOT / "docs/media-studio/flagship/earth-stops/script-v7.5-reading.md"
 TIMING = P.ROOT / "production/audiovisual/earth-stops/timing/timing-v5.json"      # captions v4 were made from timing-v4.json; those files are kept
 OUT_SRT, OUT_VTT = HERE / "earth-stops-v5.en.srt", HERE / "earth-stops-v5.en.vtt"
+VERSIONS = {5: ("v7.5", "v5"), 6: ("v7.6", "v6")}     # version: (script, timing and caption files)
+VERSION = 5
+
+
+def configure(version):
+    """Point the module at one version's reading script, timing and caption files (the check reads these too)."""
+    global VERSION, READING, TIMING, OUT_SRT, OUT_VTT
+    script, tag = VERSIONS[version]
+    VERSION = version
+    READING = P.ROOT / f"docs/media-studio/flagship/earth-stops/script-{script}-reading.md"
+    TIMING = P.ROOT / f"production/audiovisual/earth-stops/timing/timing-{tag}.json"
+    OUT_SRT, OUT_VTT = HERE / f"earth-stops-{tag}.en.srt", HERE / f"earth-stops-{tag}.en.vtt"
+
+
 LINE_MAX, LINES_MAX = 42, 2
 DUR_MIN, DUR_MAX = 1.0, 7.0
 CPS_MAX = 17.0
@@ -50,8 +65,8 @@ FIXED = [["twenty-nine", "and", "a", "half"], ["a", "half"], ["a", "third"], ["N
 NAMES = {"Newton's", "Kepler's", "Moon", "Sun", "Earth", "Earth's", "Moon's", "Venus", "Mars"}
 
 
-def read_words(reading=READING):
-    lines = Path(reading).read_text(encoding="utf-8").splitlines()
+def read_words(reading=None):
+    lines = Path(reading or READING).read_text(encoding="utf-8").splitlines()
     body = [ln for ln in lines if ln.strip() and not ln.startswith("#")][1:]   # first paragraph is the file's note
     words = " ".join(body).split()
     return words
@@ -166,7 +181,7 @@ def build(timing=None, words=None):
     script = words if words is not None else read_words()
     if script != tw["text"]:
         bad = next(i for i, (a, b) in enumerate(zip(script, tw["text"])) if a != b)
-        raise SystemExit(f"the reading script and timing v5 differ at word {bad + 1}: {script[bad]!r} / {tw['text'][bad]!r}")
+        raise SystemExit(f"the reading script and timing v{VERSION} differ at word {bad + 1}: {script[bad]!r} / {tw['text'][bad]!r}")
     start, end = tw["start_s"], tw["end_s"]
     ranges = segment(script, start, end)
     master = timing["totals"]["master_s"]
@@ -201,7 +216,9 @@ def vtt(cues):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--version", type=int, choices=sorted(VERSIONS), default=5)
     a = ap.parse_args(argv)
+    configure(a.version)
     cues = build()
     s, v = srt(cues), vtt(cues)
     if a.check:
