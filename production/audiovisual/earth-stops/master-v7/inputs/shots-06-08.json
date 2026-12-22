@@ -1,9 +1,36 @@
 {
  "schema": "earth-stops.master-v7.input-rows/1",
- "note": "The timeline owner's selected builds of shots 06 to 08. Fill every null, then run run_master.py. file is an absolute path on this machine to the received clip; evidence is a repository path to the independent clip review that accepted exactly this sha256. Stated by the coordinator on 22 December: the timeline owner's selected 06 (fffd1c9e...b51a, 258 frames) and 08 (c3a7673e...c8ca, 234 frames) are byte-identical to the cloud's accepted clips; shot 07 comes as H.264 High 4:4:4 Predictive 10-bit (yuv444p10le) bt709 tv .mov, 226 frames, in versions E and E+ (no selection is recorded here). Root's shot 07 r1 (b24753c6) is unreviewed and is not to be used.",
+ "note": "The timeline owner's selected builds of shots 06 to 08. Fill every null, then run run_master.py. file is an absolute path on this machine to the received clip; evidence is a repository path to the independent clip review that accepted exactly this sha256. Stated by the coordinator on 22 December: the timeline owner's selected 06 (fffd1c9e...b51a, 258 frames) and 08 (c3a7673e...c8ca, 234 frames) are byte-identical to the cloud's accepted clips; shot 07 comes as H.264 High 4:4:4 Predictive 10-bit (yuv444p10le) bt709 tv .mov, 226 frames, in versions E and E+ (no selection is recorded here). Root's shot 07 r1 (b24753c6) is unreviewed and is not to be used. Rows filled after the independent sequence review of shots 05 to 09: 07 is E+.",
  "rows": [
-  {"shot": 6, "frames_required": 258, "file": null, "sha256": null, "bytes": null, "frames": null, "accepted_by": null, "evidence": null},
-  {"shot": 7, "frames_required": 226, "file": null, "sha256": null, "bytes": null, "frames": null, "accepted_by": null, "evidence": null},
-  {"shot": 8, "frames_required": 234, "file": null, "sha256": null, "bytes": null, "frames": null, "accepted_by": null, "evidence": null}
+  {
+   "shot": 6,
+   "frames_required": 258,
+   "file": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/diagram-clips-fix6/shot-06-finished.mp4",
+   "sha256": "fffd1c9ea7d1e42dbf806ba2d828f4d09228e303e8fb8625aa7b4bda4498b51a",
+   "bytes": 97301990,
+   "frames": 258,
+   "accepted_by": "independent non-maker clip review, 22 December (picture only; sound and real-time playback owed)",
+   "evidence": "docs/media-studio/render/evidence/sequence-review-05-09-20261222.md"
+  },
+  {
+   "shot": 7,
+   "frames_required": 226,
+   "file": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/received-ws-e-shot07-20261222/shot-07-Eplus.mov",
+   "sha256": "cf0ec58d95d7edd879cad0c0a59f228ff06376dee25169aae7ab7bbf937b1dd5",
+   "bytes": 309829298,
+   "frames": 226,
+   "accepted_by": "independent non-maker clip review, 22 December (picture only; sound and real-time playback owed)",
+   "evidence": "docs/media-studio/render/evidence/sequence-review-05-09-20261222.md"
+  },
+  {
+   "shot": 8,
+   "frames_required": 234,
+   "file": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-packageC-r5/shot-08.mov",
+   "sha256": "c3a7673eed0e01062749383dd64a3264b958b1bdabf0a7b71b78e6d68ed9c8ca",
+   "bytes": 271112197,
+   "frames": 234,
+   "accepted_by": "independent non-maker clip review, 22 December (picture only; sound and real-time playback owed)",
+   "evidence": "docs/media-studio/render/evidence/sequence-review-05-09-20261222.md"
+  }
  ]
 }
