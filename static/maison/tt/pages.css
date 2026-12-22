@@ -170,3 +170,71 @@ body.tt .tt-au-side>.tt-h2{font-size:32px}
 body.tt .tt-au .tt-au-pass>input[id][name]{padding-right:16px}
 .tt-au-pass>.tt-au-link{position:static}
 }
+
+/* ---------- Help and system pages: templates/web/tt/privacy.html, terms.html (the refund policy too), contact.html, status.html;
+   <main> carries .tt-hp ----------
+   .tt-hp-head   title and thread   .tt-hp-lead   one paragraph under the title   .tt-hp-cols   the list of headings beside the text
+   .tt-hp-toc   that list   .tt-hp-text   running text, about 70 characters a line   .tt-hp-end   who to write to
+   .tt-hp-state   the card of an error (on bookcloth when the page was not found)   .tt-hp-acts   its actions   .tt-hp-link   a 44px text link
+   contact.html and status.html also carry .tt-ac and load forms.css, for the form that client/support.tsx draws there. */
+body.tt>main.tt-hp{width:auto;max-width:none;min-height:0;margin:0;padding:48px 0 0}
+body.tt :where(.tt-hp) :is(h1,h2,p,ul,section){max-width:none;margin:0;color:inherit}
+.tt-hp>.tt-wrap{max-width:1240px;margin:0 auto}
+body.tt .tt-hp .tt-eyebrow{color:var(--tt-label)}
+body.tt .tt-hp .tt-h1{margin-top:8px;letter-spacing:0;text-wrap:balance}
+body.tt .tt-hp .tt-hp-lead{max-width:56ch;margin-top:12px;color:var(--tt-ink-soft);font-size:19px}
+body.tt .tt-hp .tt-hp-fine{color:var(--tt-ink-soft);font-size:15px}
+.tt-hp-head>.tt-rule{margin:16px -32px 24px}
+.tt-hp-link{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:var(--tt-accent);font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere}
+.tt-hp-link:hover{color:var(--tt-accent-hover)}
+
+.tt-hp-cols{display:grid;grid-template-columns:248px minmax(0,1fr);align-items:start;gap:48px 72px}
+/* It stays in view beside a long text, under the follow strip, and scrolls by itself when it is taller than the window. */
+.tt-hp-toc{position:sticky;top:76px;max-height:calc(100vh - 92px);margin:-8px;padding:8px;overflow-y:auto}
+body.tt .tt-hp-toc>ul{margin-top:12px;padding:0;border-left:3px solid var(--tt-line-35);list-style:none}
+body.tt .tt-hp-toc a[href]{display:flex;align-items:center;min-height:44px;margin-left:-3px;padding:8px 0 8px 16px;border-left:3px solid transparent;color:var(--tt-ink);line-height:1.4;text-decoration:none}
+body.tt .tt-hp-toc a[href]:hover{border-left-color:var(--tt-gold-line);color:var(--tt-accent);text-decoration:underline;text-underline-offset:4px}
+.tt-hp-text{max-width:50ch;overflow-wrap:break-word}
+body.tt .tt-hp .tt-hp-text p{line-height:1.7}
+body.tt .tt-hp .tt-hp-text p+p{margin-top:16px}
+body.tt .tt-hp .tt-hp-text .tt-h3{margin-bottom:12px;letter-spacing:0}
+body.tt .tt-hp .tt-hp-text>section+section{margin-top:48px}
+.tt-hp-end{margin-top:48px;padding-top:24px;border-top:1px solid var(--tt-line-35)}
+/* Out of the layout, not hidden: a hidden live region is not read out when its first message arrives. */
+.tt-hp [role=status]:empty{position:absolute}
+/* The form needs more room than the text above it. */
+.tt-hp-text:has(>#support-island){max-width:904px}
+.tt-hp-text:has(>#support-island)>p{max-width:50ch}
+/* Its heading stands above the form here; in settings (account.css) it has a column of its own beside it. */
+body.tt .tt-hp .support-form{margin:24px 0 0;padding:16px 32px;border:1px solid var(--tt-line-35);border-radius:2px;background:var(--tt-card);box-shadow:8px 18px 30px -22px var(--tt-ink-50)}
+body.tt .tt-hp .support-form[open]{padding-bottom:32px}
+.tt-hp .support-form>summary{display:flex;align-items:center;min-height:48px;padding:0;color:var(--tt-ink);font:600 28px/1.15 var(--tt-f-display);list-style:none;cursor:pointer}
+.tt-hp .support-form>summary:lang(bn){font-size:25px;line-height:1.3}
+.tt-hp .support-form>summary:hover{color:var(--tt-accent);text-decoration:underline;text-underline-offset:4px}
+.tt-hp .support-form>summary::before{content:"+";flex:none;width:28px;color:var(--tt-accent)}
+.tt-hp .support-form[open]>summary::before{content:"\2212"}
+.tt-hp .support-form form button{margin-top:16px}
+
+.tt-hp>.tt-hp-status{max-width:904px}
+.tt-hp-state{padding:48px 32px;overflow:hidden;border:1px solid var(--tt-line-35);border-radius:2px;text-align:center}
+.tt-hp-state.tt-laid{background-color:var(--tt-paper-deep)}
+.tt-hp-state>.tt-rule{margin:0 -32px 24px}
+body.tt .tt-hp .tt-hp-state>.tt-h1{font-size:56px;line-height:1.06}
+body.tt .tt-hp .tt-hp-state>.tt-hp-lead{max-width:44ch;margin:16px auto 0}
+body.tt .tt-hp .tt-linen>:is(.tt-hp-lead,.tt-hp-fine){color:var(--tt-paper-deep)}
+.tt-hp-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;margin:32px 0 16px}
+body.tt .tt-hp-state code{padding:0;background:none;color:inherit;font-size:14px;overflow-wrap:anywhere}
+
+@media (max-width:899.98px){
+body.tt>main.tt-hp{padding-top:32px}
+body.tt .tt-hp .tt-hp-lead{font-size:17px}
+.tt-hp-head>.tt-rule{margin-left:-20px;margin-right:-20px}
+.tt-hp-cols{grid-template-columns:minmax(0,1fr);gap:32px}
+.tt-hp-toc{position:static;max-height:none}
+body.tt .tt-hp .support-form{padding:12px 20px}
+body.tt .tt-hp .support-form[open]{padding-bottom:24px}
+.tt-hp .support-form>summary{font-size:24px}
+body.tt .tt-hp .tt-hp-state>.tt-h1{font-size:34px}
+.tt-hp-state{padding:32px 20px}
+.tt-hp-state>.tt-rule{margin-left:-20px;margin-right:-20px}
+}

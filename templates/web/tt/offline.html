@@ -1,0 +1,2 @@
+{% extends 'web/base.html' %}{% load static maison %}{% block scripts %}<link rel="stylesheet" href="{% static 'maison/tt/forms.css' %}?v={% asset_version 'maison/tt/forms.css' %}">{% endblock %}{% block main_class %}tt-ac{% endblock %}{% block content %}<div class="tt-wrap"><h1 class="tt-h1">{% ui 'offline_library' %}</h1><p class="tt-ac-lead">{% ui 'offline_help' %}</p>
+<div id="downloads-island"><p>{% ui 'loading' %}</p></div></div>{% endblock %}{% block bootstrap %}{{ download_bootstrap|json_script:'downloads-bootstrap' }}{% island_script 'downloads' %}{% endblock %}

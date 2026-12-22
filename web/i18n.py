@@ -846,6 +846,10 @@ STRINGS.update({
     "tt_tracks_badge": ("Finish every lesson of a track to earn a badge you can share.", "একটি শেখার পথের সব পাঠ শেষ করলে একটি ব্যাজ পাবেন, যা অন্যদেরও দেখাতে পারবেন।"),
     "tt_lessons_done": ("Lessons finished: {done} of {total}", "শেষ করা পাঠ: {total}টির মধ্যে {done}টি"),
 })
+# The Thread and Tongues notices (templates/web/tt/privacy.html, terms.html).
+STRINGS.update({
+    "tt_on_this_page": ("On this page", "এই পাতায়"),
+})
 # The Thread and Tongues shell (templates/web/tt/shell.html): follow strip, tab bar and footer.
 STRINGS.update({
     "strip_line": ("Good books. Wider horizons.", "ভালো বই। প্রসারিত দিগন্ত।"),

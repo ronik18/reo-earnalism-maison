@@ -42,6 +42,13 @@ def asset_version(name):
     return hashlib.sha256((Path(settings.BASE_DIR)/'static'/name).read_bytes()).hexdigest()[:12]
 
 
+@register.simple_tag(takes_context=True)
+def active_design(context):
+    """The design for a page rendered outside web.views.page, such as the one for closed regions: "bf" or "tt"."""
+    from web.design import active_design as design_of
+    return design_of(context.get("request"))
+
+
 @register.simple_tag
 def island_script(name):
     """Only named build outputs become executable scripts; book bootstrap stays inert JSON."""

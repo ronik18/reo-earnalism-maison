@@ -1,44 +1,13 @@
 /* The member's own pages of Thread and Tongues (templates/web/tt/vault.html, downloads.html, settings.html); <main> carries .tt-ac.
-   Colours, type and shared pieces come from tt.css.
+   Colours, type and shared pieces come from tt.css; the start of the page, fields, buttons and the list of downloads from forms.css.
 
-   .tt-ac-lead   one line under the heading   .tt-ac-link   a 44px text link   .tt-ac-tabs   the parts of the vault
+   .tt-ac-tabs   the parts of the vault
    .tt-ac-vault .tt-ac-downloads .tt-ac-settings   one page each
    Almost everything inside is drawn by static/maison/app.js (vault), client/account.tsx, billing-history.tsx, recovery.tsx,
    support.tsx (settings) and client/downloads.tsx, with ids and the class names of the present design, so it is styled by those here.
    The button that sends what was filled in is filled, as today. Every other button is an outline: those that act on the account
    (sign out, account deletion, cancelling) so that none is more prominent than before, the rest so that they stay beside the fields.
    Sign out is filled in the present design and an outline here, as on the board. */
-
-/* app.css gives main, headings, paragraphs, lists and form controls a layout of their own; these pages start from nothing. */
-body.tt>main.tt-ac{width:auto;max-width:none;margin:0;padding:48px 0 0}
-body.tt :where(.tt-ac) :is(h1,h2,h3,p,ul,ol,section,details,fieldset){max-width:none;margin:0;color:inherit}
-body.tt :where(.tt-ac) :is(ul,ol,fieldset){min-width:0;padding:0;border:0;list-style:none}
-body.tt .tt-ac .tt-eyebrow{color:var(--tt-label)}
-body.tt .tt-ac .tt-h1{margin-top:8px;letter-spacing:0;text-wrap:balance}
-body.tt .tt-ac .tt-ac-lead{max-width:64ch;margin-top:12px;color:var(--tt-ink-soft);font-size:19px}
-.tt-ac .tt-rule{margin:16px -32px 8px}
-body.tt .tt-ac h2{font:600 28px/1.15 var(--tt-f-display);letter-spacing:0;overflow-wrap:anywhere}
-body.tt .tt-ac h2:lang(bn){font-size:25px;line-height:1.3}
-body.tt .tt-ac h3{font:600 24px/1.2 var(--tt-f-display);letter-spacing:0}
-body.tt .tt-ac :is(.fine,.muted){color:var(--tt-ink-soft);font-size:15px;line-height:1.6}
-/* Out of the layout, not hidden: a hidden live region is not read out when its first message arrives. */
-body.tt .tt-ac [role=status]:empty{position:absolute}
-.tt-ac-link,.tt-ac a:is([href="#sensitive-actions"],[href^="otpauth:"]),.tt-ac .actions>a:not(.button),.tt-ac .unit-list a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:var(--tt-accent);font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere}
-.tt-ac-link:hover{color:var(--tt-accent-hover)}
-
-body.tt .tt-ac :is(button:not(.tt-btn),.button){display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:48px;padding:8px 20px;border:1.5px solid var(--tt-accent);border-radius:2px;background:none;color:var(--tt-accent);font:600 16px/1.5 var(--tt-f-ui);text-decoration:none;cursor:pointer}
-body.tt .tt-ac :is(button:not(.tt-btn),.button):hover:not(:disabled),body.tt .tt-ac form button:not(.tt-btn,[type=button]){background:var(--tt-accent);color:var(--tt-on-accent)}
-body.tt .tt-ac form button:not(.tt-btn,[type=button]):hover:enabled{border-color:var(--tt-accent-hover);background:var(--tt-accent-hover)}
-body.tt .tt-ac button:disabled{opacity:.5;cursor:default}
-.tt-ac .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0}
-
-.tt-ac label:not(.check-label){display:block;max-width:560px;margin-top:16px;font-weight:600;color:var(--tt-ink)}
-body.tt .tt-ac :is(input:not([type=checkbox]),select,textarea){width:100%;min-height:54px;margin:8px 0 0;padding:12px 16px;border:1.5px solid var(--tt-ink-soft);border-radius:2px;background-color:var(--tt-card);color:var(--tt-ink);font:400 17px/1.6 var(--tt-f-ui)}
-body.tt .tt-ac select{padding-right:44px}
-.tt-ac .check-label{display:flex;align-items:flex-start;gap:12px;max-width:560px;min-height:48px;margin:0;padding:12px 0;font-weight:400;line-height:1.5;color:var(--tt-ink);cursor:pointer}
-.tt-ac .check-label>input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--tt-binding)}
-.tt-ac .check-label:has(input:disabled){opacity:.5;cursor:default}
-body.tt .tt-ac .notice{margin-top:16px;padding:12px 16px;border:0;border-left:3px solid var(--tt-gold-line);border-radius:0;background:var(--tt-paper-deep);color:var(--tt-ink);box-shadow:none}
 
 /* ---------- the vault ---------- */
 .tt-ac-tabs{display:flex;flex-wrap:wrap;gap:12px}
@@ -64,32 +33,6 @@ body.tt .tt-ac #vault-items .actions>button:hover:enabled{background:none;color:
 .tt-ac #create-list-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;max-width:760px}
 .tt-ac #create-list-form>label{flex:1 1 280px;margin-top:0}
 body.tt .tt-ac #create-list-form input{min-height:56px}
-
-/* ---------- downloads ---------- */
-.tt-ac .downloads-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.tt-ac .downloads-panel>*{min-width:0}
-body.tt .tt-ac .downloads-panel>.notice{margin:0}
-.tt-ac .downloads-panel>.stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:24px}
-body.tt .tt-ac .downloads-panel>.stack>article{margin:0;padding:24px;border:1px solid var(--tt-line-35);border-radius:2px;background:var(--tt-card)}
-body.tt .tt-ac .downloads-panel>.empty-state{min-height:0;max-width:none;margin:0;padding:24px;border:1px dashed var(--tt-line-60);border-radius:2px;background:none;box-shadow:none}
-body.tt .tt-ac .downloads-panel :is(article,.empty-state,section)>h2+p{margin-top:8px;color:var(--tt-ink-soft)}
-.tt-ac .downloads-panel article>button{margin:16px 12px 0 0}
-body.tt .tt-ac .downloads-panel>section{margin-top:16px;padding-top:24px;border-top:1px solid var(--tt-line-35)}
-.tt-ac .downloads-panel>section>ul{margin-top:12px}
-.tt-ac .downloads-panel>section>ul>li{padding:12px 0;border-top:1px solid var(--tt-line-35)}
-.tt-ac .downloads-panel>section>article{padding:16px 0}
-.tt-ac .downloads-panel>section>article :is(.actions,form>button){margin-top:16px}
-body.tt .tt-ac .downloads-panel>section>article form>p{margin-top:8px}
-.tt-ac .player-panel audio{display:block;width:100%;margin:16px 0}
-.tt-ac .player-panel>h2{margin-top:16px}
-.tt-ac .player-panel>.unit-list{display:flex;flex-wrap:wrap;gap:12px}
-.tt-ac .player-panel>.unit-list>li{padding:0;border:0}
-body.tt .tt-ac .downloads-panel>.reader{max-width:824px;padding:24px 0 0;background:none;color:var(--tt-ink)}
-body.tt .tt-ac .reader>h1{margin:24px 0;font:500 44px/1.08 var(--tt-f-display)}
-body.tt .tt-ac .reader>h1:lang(bn){font-family:var(--tt-f-bn);line-height:1.3}
-.tt-ac .reading-text{font:400 19px/1.7 var(--tt-f-read)}
-.tt-ac .reading-text:lang(bn){font-family:var(--tt-f-bn);line-height:1.85}
-body.tt .tt-ac .reading-text>*+*{margin-top:1em}
 
 /* ---------- settings: each part on its own card, its heading at the left as on the board, what it says and does at the right ---------- */
 .tt-ac #account-island>section,.tt-ac #account-settings-form,body.tt .tt-ac-settings>:is(section,form),body.tt .tt-ac .support-form{display:flow-root;margin:24px 0 0;padding:32px 32px 32px 298px;border:1px solid var(--tt-line-35);border-radius:2px;background:var(--tt-card);box-shadow:8px 18px 30px -22px var(--tt-ink-50)}
@@ -139,12 +82,7 @@ body.tt .tt-ac .unit-list>li>.actions+.fine{margin-top:8px}
 .tt-ac .account-legal-links>a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;font-weight:600;text-underline-offset:4px}
 
 @media (max-width:899.98px){
-body.tt>main.tt-ac{padding-top:32px}
-body.tt .tt-ac .tt-ac-lead{font-size:17px}
-.tt-ac .tt-rule{margin-left:-20px;margin-right:-20px}
 .tt-ac-tabs{gap:8px}
-body.tt .tt-ac h2{font-size:24px}
-body.tt .tt-ac h3{font-size:22px}
 body.tt .tt-ac #vault-items>article{gap:16px;padding:16px}
 .tt-ac #create-list-form>*{flex:1 1 100%}
 .tt-ac #account-island>section,.tt-ac #account-settings-form,body.tt .tt-ac-settings>:is(section,form),body.tt .tt-ac .support-form{padding:24px 20px}
