@@ -2,8 +2,9 @@
 
 The emblem is a pure function of the track id. A gold-foil ring and a paper disc (the Maison palette: ivory,
 dark burgundy, metallic gold) hold a seal whose motif is one of eleven hand-drawn geometric designs, tinted
-with one of five palette accents and ringed with one of three bead patterns. 165 distinct emblems, stable for
-a track whatever its title or who earns it. The logo is never used.
+with one of five palette accents and ringed with one of three bead patterns: 165 looks. The gold ring carries
+an engraved edge of 64 marks that spells out the whole id, so no two tracks share an emblem, and a track's
+emblem is stable whatever its title or who earns it. The logo is never used.
 
 The same markup is inlined in pages (inherits the site fonts, no network request) and served standalone as
 image/svg+xml. Every piece of text is XML-escaped here, wrapped and truncated to fit the disc by estimated
@@ -38,12 +39,41 @@ def _seed(track_id):
 
 
 def emblem_spec(track_id):
-    """The motif, accent and bead pattern for a track. Same id, same emblem, in every process."""
+    """The motif, accent, bead pattern and engraved edge for a track. Same id, same emblem, in every process;
+    different ids, different emblems (the edge alone tells them apart)."""
     digest = _seed(track_id)
     motif = int.from_bytes(digest[0:4], "big") % len(MOTIFS)
     accent = int.from_bytes(digest[4:8], "big") % len(ACCENTS)
     beads = int.from_bytes(digest[8:12], "big") % len(BEADS)
-    return {"motif": MOTIF_NAMES[motif], "accent": ACCENTS[accent], "beads": BEADS[beads]}
+    return {"motif": MOTIF_NAMES[motif], "accent": ACCENTS[accent], "beads": BEADS[beads], "edge": edge_marks(track_id)}
+
+
+# The engraved edge carries the whole 128-bit id, two bits a mark, so two tracks never share an emblem. The id is
+# first passed through a fixed one-to-one scramble (odd multiplications and half-width folds, each reversible), so
+# neighbouring ids do not get neighbouring edges; `edge_track_id` runs it backwards.
+EDGE_MARKS = 64
+_BITS = (1 << 128) - 1
+_MIX = (0x9E3779B97F4A7C15F39CC0605CEDC835, 0xC2B2AE3D27D4EB4F165667B19E3779F9, 0xD6E8FEB86659FD93A0761D6478BD642F)
+
+
+def edge_marks(track_id):
+    """The edge of a track's emblem: 64 digits, each 0 to 3. Different ids always give different edges."""
+    x = uuid.UUID(str(track_id)).int
+    for factor in _MIX:
+        x = (x * factor) & _BITS
+        x ^= x >> 64
+    return "".join(str((x >> (2 * i)) & 3) for i in range(EDGE_MARKS))
+
+
+def edge_track_id(marks):
+    """The track id an edge was engraved from (the reverse of `edge_marks`)."""
+    if len(marks) != EDGE_MARKS or set(marks) - set("0123"):
+        raise ValueError("an edge is 64 digits, each 0 to 3")
+    x = sum(int(digit) << (2 * i) for i, digit in enumerate(marks))
+    for factor in reversed(_MIX):
+        x ^= x >> 64
+        x = (x * pow(factor, -1, 1 << 128)) & _BITS
+    return uuid.UUID(int=x)
 
 
 # ---- motifs: drawn around (0, 0), about 34 units of radius, on a dark accent seal -------------------------
@@ -291,6 +321,21 @@ def _beads(kind):
     return "".join(out)
 
 
+EDGE_R = 232.4  # the middle of the free band of the gold ring, between its inner highlight (226) and its rim line (239)
+EDGE_HALF = (0.8, 2.0, 3.2, 4.4)  # half the length of a mark, by digit; with its round caps the longest spans 227 to 237.8
+
+
+def _edge(marks):
+    """The engraved edge as one path: a radial mark per digit, clockwise from the top, its length set by the digit."""
+    out = []
+    for i, digit in enumerate(marks):
+        a = 2 * math.pi * i / len(marks)
+        sin, cos, half = math.sin(a), math.cos(a), EDGE_HALF[int(digit)]
+        out.append(f"M{CX + (EDGE_R - half) * sin:.1f},{CY - (EDGE_R - half) * cos:.1f}"
+                   f"L{CX + (EDGE_R + half) * sin:.1f},{CY - (EDGE_R + half) * cos:.1f}")
+    return "".join(out)
+
+
 def _text_lines(lines, x, y, size, line_height, **attrs):
     extra = "".join(f' {k.replace("_", "-")}={quoteattr(str(v))}' for k, v in attrs.items())
     out = []
@@ -336,6 +381,7 @@ def render_badge_svg(*, track_id, track_title, display_name="", lessons=0, issue
         f'<circle cx="{CX}" cy="{CY}" r="221" fill="{PAPER_DEEP}"/>',
         f'<circle cx="{CX}" cy="{CY}" r="221" fill="none" stroke="#8C6A2A" stroke-width="1.2"/>',
         f'<circle cx="{CX}" cy="{CY}" r="226" fill="none" stroke="{PAPER}" stroke-opacity=".55" stroke-width="1"/>',
+        f'<path d="{_edge(spec["edge"])}" fill="none" stroke="#8C6A2A" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>',
         f'<g fill="{GOLD_LINE}">{_beads(spec["beads"])}</g>',
         f'<circle cx="{CX}" cy="{CY}" r="196" fill="url(#{shade})" stroke="{GOLD_LINE}" stroke-width="1.6"/>',
         f'<circle cx="{CX}" cy="{CY}" r="190" fill="none" stroke="{GOLD_LINE}" stroke-width=".8" stroke-opacity=".7"/>',

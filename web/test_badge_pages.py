@@ -18,11 +18,23 @@ from web.i18n import STRINGS
 PASSWORD = "Badge-Passphrase-2026-xq"
 SVG = "{http://www.w3.org/2000/svg}"
 FORBIDDEN = ("certificate", "শংসাপত্র")
-# Fixed track ids for the page tests. A track's emblem is a pure function of its id and there are only 165 emblems,
-# so two random ids share one about once in 165 runs. These two differ in motif, accent and beads:
-# peaks / #3A0C18 / diamonds and waves / #7A5A1E / dashes.
-TRACK_ID = uuid.UUID("00000000-0000-4000-8000-000000000001")
-OTHER_TRACK_ID = uuid.UUID("00000000-0000-4000-8000-000000000006")
+# Fixed track ids for the page tests. These two draw the same motif, accent and beads (peaks / #7A5A1E / dots), the
+# case in which two tracks once shared an emblem; only the engraved edge tells them apart.
+TRACK_ID = uuid.UUID("00000000-0000-4000-8000-000000000002")
+OTHER_TRACK_ID = uuid.UUID("00000000-0000-4000-8000-000000000003")
+LOOK = ("motif", "accent", "beads")
+
+
+def drawn_edge(svg):
+    """Read the engraved edge back from a rendered emblem: the one path of 64 radial marks, as its digits."""
+    root = ET.fromstring(svg if "xmlns=" in svg else svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
+    paths = [el.get("d") for el in root.iter(SVG + "path") if el.get("d").count("M") == badge_module.EDGE_MARKS]
+    assert len(paths) == 1, paths
+    digits = []
+    for x1, y1, x2, y2 in re.findall(r"M([\d.]+),([\d.]+)L([\d.]+),([\d.]+)", paths[0]):
+        length = ((float(x2) - float(x1)) ** 2 + (float(y2) - float(y1)) ** 2) ** 0.5
+        digits.append(min(range(4), key=lambda d: abs(2 * badge_module.EDGE_HALF[d] - length)))
+    return "".join(map(str, digits))
 
 
 def svg_texts(svg):
@@ -49,13 +61,46 @@ class EmblemTests(SimpleTestCase):
         self.assertEqual(strip(self.render(track_id=first, track_title="Another title", display_name="Someone else")), strip(a1))
         self.assertNotEqual(strip(self.render(track_id=second)), strip(a1))
 
+    def test_no_two_tracks_share_an_emblem(self):
+        # The edge is the id itself, scrambled one-to-one: reading it back gives the id, so two ids cannot share one.
+        ids = [uuid.UUID(int=0), uuid.UUID(int=1), uuid.UUID(int=2), uuid.UUID(int=2 ** 64), uuid.UUID(int=2 ** 128 - 1),
+               TRACK_ID, OTHER_TRACK_ID] + [uuid.UUID(int=i * 104729 + 1) for i in range(1, 400)]
+        edges = [badge_module.edge_marks(i) for i in ids]
+        for track_id, edge in zip(ids, edges):
+            self.assertRegex(edge, r"^[0-3]{64}$")
+            self.assertEqual(badge_module.edge_track_id(edge), track_id)
+            self.assertEqual(badge_module.emblem_spec(track_id)["edge"], edge)
+        self.assertEqual(len(set(edges)), len(ids))
+        # Neighbouring ids do not get neighbouring edges: about three marks in four differ.
+        differing = sum(a != b for a, b in zip(badge_module.edge_marks(uuid.UUID(int=1)), badge_module.edge_marks(uuid.UUID(int=2))))
+        self.assertGreater(differing, 32)
+        for bad in ("", "0" * 63, "0" * 65, "4" + "0" * 63):
+            with self.assertRaises(ValueError):
+                badge_module.edge_track_id(bad)
+
+    def test_the_drawing_itself_tells_every_track_apart(self):
+        # Two tracks with the same motif, accent and beads: the picture still differs, at full size and small,
+        # and the edge read back from each picture is that track's id.
+        first, second = badge_module.emblem_spec(TRACK_ID), badge_module.emblem_spec(OTHER_TRACK_ID)
+        self.assertEqual([first[k] for k in LOOK], [second[k] for k in LOOK])
+        self.assertNotEqual(first, second)
+        for compact in (False, True):
+            a, b = (self.render(track_id=i, compact=compact, uid="same") for i in (TRACK_ID, OTHER_TRACK_ID))
+            self.assertNotEqual(a, b)  # same title, name and gradient ids: the edge is the only difference
+            self.assertEqual(badge_module.edge_track_id(drawn_edge(a)), TRACK_ID)
+            self.assertEqual(badge_module.edge_track_id(drawn_edge(b)), OTHER_TRACK_ID)
+        for i in range(40):
+            track_id = uuid.UUID(int=i * 104729 + 1)
+            self.assertEqual(drawn_edge(self.render(track_id=track_id)), badge_module.edge_marks(track_id))
+
     def test_ids_spread_over_every_motif_accent_and_bead_pattern(self):
         specs = [badge_module.emblem_spec(uuid.UUID(int=i * 104729 + 1)) for i in range(400)]
         self.assertEqual({s["motif"] for s in specs}, set(badge_module.MOTIF_NAMES))
         self.assertEqual({s["accent"] for s in specs}, set(badge_module.ACCENTS))
         self.assertEqual({s["beads"] for s in specs}, set(badge_module.BEADS))
         self.assertGreaterEqual(len(badge_module.MOTIF_NAMES), 8)
-        self.assertGreater(len({tuple(s.values()) for s in specs}), 100)
+        self.assertGreater(len({tuple(s[k] for k in LOOK) for s in specs}), 100)
+        self.assertEqual(len({s["edge"] for s in specs}), 400)
 
     def test_every_motif_renders_well_formed_svg_with_accessible_name(self):
         seen = set()
@@ -237,10 +282,12 @@ class BadgePageTests(TestCase):
         specs = {c.track_id: badge_module.emblem_spec(c.track_id) for c in Certificate.objects.all()}
         self.assertEqual(set(specs), {TRACK_ID, OTHER_TRACK_ID})
         first, second = specs[TRACK_ID], specs[OTHER_TRACK_ID]
-        self.assertNotEqual(first, second, "the fixed track ids must map to different emblems; pick two that do")
+        self.assertEqual([first[k] for k in LOOK], [second[k] for k in LOOK])  # same motif, accent and beads
+        self.assertNotEqual(first, second)
         svgs = [Client().get(f"/en/badges/{c.pk}/badge.svg").content.decode() for c in Certificate.objects.order_by("track__title")]
         strip = lambda svg: re.sub(r"<text.*?</text>|<title>.*?</title>|<desc>.*?</desc>|aria-label=\"[^\"]*\"|-[0-9a-f]{8}", "", svg)
         self.assertNotEqual(strip(svgs[0]), strip(svgs[1]))
+        self.assertEqual({badge_module.edge_track_id(drawn_edge(svg)) for svg in svgs}, {TRACK_ID, OTHER_TRACK_ID})
         first_id = Certificate.objects.get(track=self.track).pk
         self.assertEqual(Client().get(f"/en/badges/{first_id}/badge.svg").content, Client().get(f"/en/badges/{first_id}/badge.svg").content)
 
