@@ -262,7 +262,7 @@ test("Progress conflicts distinguish an accepted position, own late writes and a
 
 import { recoverNote } from "./queue-state";
 import { IslandLifetime } from "./lifetime-state";
-import { internalPageURL, preservePlayer } from "./navigation-state";
+import { adoptBody, internalPageURL, preservePlayer } from "./navigation-state";
 import { validCheckout, accessGranted } from "./commerce-state";
 test("Queued note retry preserves uncertain payload and IDs; explicit edit creates new IDs", () => {
   const original = {
@@ -331,6 +331,17 @@ test("SSR page disposal retains exactly the live audio island until explicit clo
   assert.equal(removed, "audio");
   assert.equal(lifetime.roots.size, 0);
 });
+test("Persistent navigation takes the next page's route, class, language and member state", () => {
+  const body = (route: string, className: string, lang: string) => ({
+    className,
+    lang,
+    dataset: { route, member: "true", memberId: "m1", offlineEnabled: "false" } as DOMStringMap,
+  });
+  const current = body("listen", "room tt", "en");
+  adoptBody(current, body("reader", "room tt room-focused", "bn"));
+  assert.deepEqual(current, body("reader", "room tt room-focused has-persistent-player", "bn"));
+});
+
 test("Persistent navigation preserves auth boundaries and native hash/external links", () => {
   const base = "https://example.test/en/listen/book/";
   assert.equal(internalPageURL("/bn/explore/", base)?.pathname, "/bn/explore/");

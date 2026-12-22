@@ -29,6 +29,17 @@ export function preservePlayer(
   );
 }
 
+type PageBody = Pick<HTMLElement, "className" | "lang" | "dataset">;
+/** The body element stays while audio plays, so everything a stylesheet or script reads from it has to follow the page. */
+export function adoptBody(current: PageBody, next: PageBody): void {
+  current.className = next.className + " has-persistent-player";
+  current.lang = next.lang;
+  current.dataset.route = next.dataset.route;
+  current.dataset.member = next.dataset.member;
+  current.dataset.memberId = next.dataset.memberId;
+  current.dataset.offlineEnabled = next.dataset.offlineEnabled;
+}
+
 export function trustedIslandModule(
   src: string,
   currentBundleURL: string,

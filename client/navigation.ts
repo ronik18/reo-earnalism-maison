@@ -1,5 +1,6 @@
 import { refreshCatalogue } from "./api";
 import {
+  adoptBody,
   internalPageURL,
   preservePlayer,
   trustedIslandModule,
@@ -84,11 +85,7 @@ export async function navigatePage(url: URL, pop = false) {
       if (node instanceof HTMLScriptElement && node.src) continue;
       document.body.insertBefore(document.importNode(node, true), persistent);
     }
-    document.body.className = next.body.className + " has-persistent-player";
-    document.body.lang = next.body.lang;
-    document.body.dataset.member = next.body.dataset.member;
-    document.body.dataset.memberId = next.body.dataset.memberId;
-    document.body.dataset.offlineEnabled = next.body.dataset.offlineEnabled;
+    adoptBody(document.body, next.body);
     document.documentElement.lang = next.documentElement.lang;
     document.documentElement.dataset.uiLocale =
       next.documentElement.dataset.uiLocale;

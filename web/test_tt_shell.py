@@ -225,6 +225,29 @@ class ShellTests(TTPageCase):
                       self.header(self.html()))
 
 
+def motion_offences(css):
+    """Every rule that moves something for a reader who asked for stillness, by the device or in the member's settings."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", css)
+    offences = []
+
+    def check(rules, still_excluded):
+        for prelude, body in re.findall(r"([^{}]+)\{([^{}]*)\}", rules):
+            for selector in (part.strip() for part in re.split(r",(?![^(]*\))", prelude)):
+                if still_excluded and selector.startswith("body.tt:not(.reduced-motion)"):
+                    continue
+                for name, _, value in (line.strip().partition(":") for line in body.split(";")):
+                    moves = re.match(r"(?:-webkit-)?(?:transition|animation)", name) or (
+                        name in ("transform", "translate", "rotate", "scale") and re.search(r":(?:hover|focus|active)", selector))
+                    if moves and not re.match(r"none\b", value.strip()):
+                        offences.append(f"{selector} {name}")
+    block = r"@media([^{}]*)\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}"
+    for query, rules in re.findall(block, css):
+        check(rules, "prefers-reduced-motion:no-preference" in query.replace(" ", ""))
+    check(re.sub(block, "", css), False)
+    return offences
+
+
 class ShellStyleTests(SimpleTestCase):
     def setUp(self):
         self.css = (STATIC / "tt/tt.css").read_text()
@@ -251,6 +274,8 @@ class ShellStyleTests(SimpleTestCase):
     def test_menu_script_switches_at_the_same_width_as_the_styles(self):
         script = (STATIC / "tt/tt.js").read_text()
         self.assertIn("(min-width:900px)", script)
+
+    def test_colours_come_from_the_palette_only(self):
         self.assertEqual(colour_offences(self.css), [])
 
     def test_components_outrank_the_present_button_and_link_rules(self):
@@ -258,6 +283,19 @@ class ShellStyleTests(SimpleTestCase):
             strong = declarations(self.css, f"body.tt.tt.tt.tt {selector}")
             self.assertTrue(strong, selector)
             self.assertLessEqual(strong.items(), declarations(self.css, selector).items(), selector)
+
+    def test_motion_is_only_for_readers_who_did_not_ask_for_stillness(self):
+        self.assertEqual(motion_offences(self.css), [])
+
+    def test_motion_check_sees_each_kind_of_offence(self):
+        safe = "@media (prefers-reduced-motion:no-preference){body.tt:not(.reduced-motion) .tt-a:hover{transition:color 1s;transform:scale(2)}}"
+        self.assertEqual(motion_offences(safe + ".tt-a{transform:rotate(1deg)}.tt-b{transition:none!important}"), [])
+        for css in (".tt-a{transition:color 1s}", ".tt-a{animation:x 1s}", ".tt-a:hover{transform:scale(2)}", ".tt-a:focus-visible .tt-b{transform:scale(2)}",
+                    "@media (max-width:9px){.tt-a:hover{transform:scale(2)}}", "@media (prefers-reduced-motion:no-preference){.tt-a{transition:color 1s}}"):
+            self.assertEqual(len(motion_offences(safe + css)), 1, css)
+
+    def test_strip_line_is_upright(self):
+        self.assertNotIn("italic", declarations(self.css, ".tt-strip__line")["font"])
 
     def test_hidden_text_is_clipped_not_removed(self):
         rule = declarations(self.css, ".tt-visually-hidden")

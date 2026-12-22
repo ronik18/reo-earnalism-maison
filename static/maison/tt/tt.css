@@ -15,6 +15,8 @@
                    set its width on the element; the cover keeps 2:3
    .tt-rule .tt-progress .tt-p-0..100 .tt-knot   written by {% load thread %}   .tt-vthread  upright thread
    .tt-strip .tt-head .tt-nav .tt-foot .tt-tabs   the shell (templates/web/tt/shell.html)
+   Motion: every transition, animation and hover or focus transform goes in the prefers-reduced-motion:no-preference block near the end,
+                   under body.tt:not(.reduced-motion)
    --tt-tab-h      height of the phone tab bar without the safe-area inset; 0px where there is no bar */
 
 body.tt{
@@ -98,16 +100,14 @@ body.tt.tt.tt.tt form .tt-btn--ghost:hover{background:var(--tt-accent)!important
 
 .tt-book3{display:block;position:relative;width:220px;perspective:1300px}
 .tt-book3::before{content:"";position:absolute;left:4%;right:4%;bottom:-26px;height:40px;background:radial-gradient(closest-side,var(--tt-ink-50),transparent);filter:blur(7px)}
-.tt-book3__body{display:block;position:relative;aspect-ratio:2/3;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.tt-book3__body{display:block;position:relative;aspect-ratio:2/3;transform-style:preserve-3d}
 .tt-book3__body::after{content:"";position:absolute;inset:0;transform:translateZ(-15px);background:var(--tt-ink);border-radius:2px}
 .tt-book3__body>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:2px;transform:translateZ(15px);box-shadow:inset 0 0 0 1px var(--tt-weave-sheen)}
 .tt-book3__pages{position:absolute;top:2%;height:96%;width:28px}
 .tt-book3--r .tt-book3__pages{left:0;transform:translateX(-14px) rotateY(90deg);background:linear-gradient(90deg,var(--tt-binding-deep),var(--tt-ink-soft) 50%,var(--tt-binding-deep))}
 .tt-book3--l .tt-book3__pages{right:0;transform:translateX(14px) rotateY(90deg);background:repeating-linear-gradient(90deg,var(--tt-paper) 0 1.5px,var(--tt-paper-deep) 1.5px 3px)}
 .tt-book3--r .tt-book3__body{transform:rotateY(27deg) rotateX(3deg)}
-.tt-book3--r:hover .tt-book3__body{transform:rotateY(7deg) translateY(-6px)}
 .tt-book3--l .tt-book3__body{transform:rotateY(-27deg) rotateX(3deg)}
-.tt-book3--l:hover .tt-book3__body{transform:rotateY(-7deg) translateY(-6px)}
 
 .tt-rule{display:block;position:relative;height:58px;overflow:hidden}
 .tt-rule>img{position:absolute;top:0;left:calc(50% - 1200px);width:2400px;max-width:none;height:58px;filter:drop-shadow(0 3px 2px var(--tt-ink-30))}
@@ -132,7 +132,7 @@ body.tt{font-size:16px}
 .tt-chip,.tt-seg>*,body.tt.tt.tt.tt main :is(.tt-chip,.tt-seg>*){padding:0 12px}
 body.tt.tt.tt.tt .tt-chip{font-size:15px}
 body.tt.tt.tt.tt .tt-seg>*{font-size:14.5px}
-.tt-book3--r .tt-book3__body,.tt-book3--l .tt-book3__body,.tt-book3--r:hover .tt-book3__body,.tt-book3--l:hover .tt-book3__body{transform:none}
+.tt-book3--r .tt-book3__body,.tt-book3--l .tt-book3__body{transform:none}
 }
 /* ---------- the shell ---------- */
 /* Pages in the present design sit on plain paper here: no fibre overlay, in any member theme. */
@@ -147,15 +147,14 @@ body.tt :focus-visible,body.tt :target{scroll-margin-top:72px;scroll-margin-bott
 
 .tt-strip{position:sticky;top:0;z-index:40;background:var(--tt-binding-deep);color:var(--tt-paper)}
 .tt-strip__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:8px;padding-bottom:8px}
-.tt-strip__line{font:italic 400 21px/1.6 var(--tt-f-display);color:var(--tt-accent)}
+.tt-strip__line{font:400 21px/1.6 var(--tt-f-display);color:var(--tt-accent)}
 .tt-follow{display:flex;align-items:center;gap:8px}
 .tt-follow__label{margin-right:8px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--tt-paper-deep)}
-.tt-soc{display:flex;flex:none;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;border:1.5px solid var(--tt-accent);border-radius:999px;color:var(--tt-accent);font:600 15px/1.6 var(--tt-f-ui);text-decoration:none;transition:background-color .25s,color .25s,transform .25s}
+.tt-soc{display:flex;flex:none;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;border:1.5px solid var(--tt-accent);border-radius:999px;color:var(--tt-accent);font:600 15px/1.6 var(--tt-f-ui);text-decoration:none}
 .tt-soc>svg{width:21px;height:21px}
 .tt-soc--pill{width:auto;padding:0 16px 0 12px}
 .tt-soc--pill>svg{width:24px;height:24px}
 .tt-soc--pill,.tt-soc:hover{background-color:var(--tt-accent);color:var(--tt-on-accent)}
-.tt-soc:hover{transform:translateY(-2px)}
 .tt-soc--pill:hover{background-color:var(--tt-accent-hover)}
 
 .tt-head{position:relative;z-index:30;background-color:var(--tt-paper)}
@@ -235,18 +234,18 @@ body.tt.tt.tt.tt .tt-head .tt-install{font-size:0}
 .tt-soc--pill>span{display:none}
 }
 
-/* Stillness, asked for by the device or in the member's settings. */
+/* Motion, only for a reader who has not asked for stillness, by the device or in the member's settings. */
+@media (prefers-reduced-motion:no-preference){
+body.tt:not(.reduced-motion) .tt-soc{transition:background-color .25s,color .25s,transform .25s}
+body.tt:not(.reduced-motion) .tt-soc:hover{transform:translateY(-2px)}
+body.tt:not(.reduced-motion) .tt-book3__body{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:900px){
+body.tt:not(.reduced-motion) .tt-book3--r:hover .tt-book3__body{transform:rotateY(7deg) translateY(-6px)}
+body.tt:not(.reduced-motion) .tt-book3--l:hover .tt-book3__body{transform:rotateY(-7deg) translateY(-6px)}
+}
+/* Stillness for what the present design's stylesheets and scripts would move. */
 @media (prefers-reduced-motion:reduce){
 body.tt *,body.tt ::before,body.tt ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-.tt-book3--r:hover .tt-book3__body{transform:rotateY(27deg) rotateX(3deg)}
-.tt-book3--l:hover .tt-book3__body{transform:rotateY(-27deg) rotateX(3deg)}
-}
-@media (prefers-reduced-motion:reduce) and (max-width:899.98px){
-.tt-book3--r:hover .tt-book3__body,.tt-book3--l:hover .tt-book3__body{transform:none}
 }
 body.tt.reduced-motion *,body.tt.reduced-motion ::before,body.tt.reduced-motion ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-body.tt.reduced-motion .tt-book3--r:hover .tt-book3__body{transform:rotateY(27deg) rotateX(3deg)}
-body.tt.reduced-motion .tt-book3--l:hover .tt-book3__body{transform:rotateY(-27deg) rotateX(3deg)}
-@media (max-width:899.98px){
-body.tt.reduced-motion .tt-book3--r:hover .tt-book3__body,body.tt.reduced-motion .tt-book3--l:hover .tt-book3__body{transform:none}
-}
