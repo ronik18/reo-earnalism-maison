@@ -391,6 +391,52 @@ class CloseImportSupersedeTests(RunFixture):
         self.assertEqual(self.states(), ["void", "built"])
         self.assertEqual(self.ledger._load()[0]["state"], "settled")
 
+    def test_sr5f_01_closing_the_voided_run_at_zero_units_never_records_that_it_ran(self):
+        import contextlib, io
+        first, second = self.fallback()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli._end_job(self.close_args(first["job_id"], "0"), "close")
+        events = Record.load(self.rec.root).data["events"]
+        closed = [e["detail"] for e in events if e["stage"] == "job" and e["result"] == "closed"
+                  and e["detail"].get("job_id") == first["job_id"]]
+        self.assertEqual(len(closed), 1)
+        self.assertIs(closed[0]["ran"], False)
+        self.assertEqual((closed[0]["units"], closed[0]["imported"]), (0, False))
+        self.assertIn("it never ran", out.getvalue())
+        self.assertNotIn("it ran but", out.getvalue())
+        self.assertEqual(self.states(), ["void", "built"])      # the replacement is not spent by it
+        self.assertEqual(jobs.section_s_status(Record.load(self.rec.root), ledger=self.ledger)["state"], "built")
+
+    def test_sr5f_01_an_interrupted_close_of_the_voided_run_also_finishes_as_never_ran(self):
+        first, second = self.fallback()
+        real = Record.event
+        calls = []
+
+        def interrupted(record, stage, result, detail=None, *a, **k):
+            if stage == "job" and result == "closed":
+                calls.append(detail)
+                raise RuntimeError("interrupted before the final row")
+            return real(record, stage, result, detail, *a, **k)
+        with patch.object(Record, "event", interrupted), self.assertRaises(RuntimeError):
+            cli._end_job(self.close_args(first["job_id"], "0"), "close")
+        self.assertIs(calls[0]["ran"], False)
+        cli._end_job(self.close_args(first["job_id"], "0"), "close")     # the rerun finishes the recorded close
+        closed = [e["detail"] for e in Record.load(self.rec.root).data["events"]
+                  if e["stage"] == "job" and e["result"] == "closed" and e["detail"].get("job_id") == first["job_id"]]
+        self.assertEqual([c["ran"] for c in closed], [False])
+
+    def test_sr5f_01_a_colab_run_closed_without_any_begun_execution_is_not_called_ran(self):
+        # CHANGED for the engineering re-check (SRE-13; was "a run that did run still closes as ran", on a fixture in
+        # which nothing ever began): a Colab run closed with no begun execution on record is not said to have run.
+        # It is still SPENT. The run that did begin is ColabStartMarkTests.test_a_run_that_began_closes_as_ran...
+        first = self.case.build("section-s-first")
+        cli._end_job(self.close_args(first["job_id"]), "close")
+        closed = [e["detail"] for e in Record.load(self.rec.root).data["events"]
+                  if e["stage"] == "job" and e["result"] == "closed"]
+        self.assertEqual([c["ran"] for c in closed], [False])
+        self.assertEqual(self.states(), ["spent"])
+
     def test_r4_01_a_void_run_is_not_closed_before_its_replacement_exists(self):
         first = self.case.build("section-s-first")
         jobs.record_section_s_void(self.rec, first["job_id"], "fixture-dispatcher", self.case.outcome(first),
@@ -573,9 +619,16 @@ class SectionSVoidCommandTests(RunFixture):
         def runner(argv, *, env_overrides):
             self.sleep(2)
             return {"returned_assignment": False, "evidence_sha256": None}
-        return self.mod.allocate_section_s(rec or self.rec, self.ledger, self.job_id, "fixture-dispatcher",
-                                           runner=runner, listing_observer=self.client.observed(lambda **kw: self.snapshot()),
-                                           clock=lambda: self.now, sleep=self.sleep)
+        result = self.mod.allocate_section_s(rec or self.rec, self.ledger, self.job_id, "fixture-dispatcher",
+                                             runner=runner, listing_observer=self.client.observed(lambda **kw: self.snapshot()),
+                                             clock=lambda: self.now, sleep=self.sleep)
+        if self.CONCLUSIVE:   # owner section AK: what makes six refusals conclusive (the driver's reader records and
+            fixture.ak_conclusive(Record.load(self.rec.root), self.job_id)   # that reader's positive control)
+            if rec is None:
+                self.rec = Record.load(self.rec.root)
+        return result
+
+    CONCLUSIVE = True
 
     def honest(self):
         self.result = self.allocate()
@@ -1197,7 +1250,10 @@ class SectionSVoidCommandTests(RunFixture):
                     path.write_bytes(data)
                 damage()
                 before = self.snapshot_bytes()
-                with self.assertRaisesRegex(cli.Stop, "no longer verifies"):
+                # CHANGED for owner section AK: evidence altered to show an ALLOCATION is refused one step earlier,
+                # as an allocated runtime with no termination on record (still a refusal, nothing requested).
+                with self.assertRaisesRegex(cli.Stop, "fallback refused: a Colab runtime of this run is allocated"
+                                            if "GPU_ALLOCATED" in name else "no longer verifies"):
                     self.gate(second)
                 with self.assertRaisesRegex(cli.Stop, "was not marked started"):
                     cli._section_s_mark_started(self.rec.root, second)
@@ -1322,10 +1378,45 @@ class SectionSVoidCommandTests(RunFixture):
         self.assertEqual(found["state"], "HOLD")
         self.assertIn("not empty", found["message"])
 
-    def test_status_after_a_complete_allocation_and_before_any_allocation_is_not_held(self):
+    def test_status_before_any_allocation_is_not_held_and_after_six_refusals_says_where_the_void_stands(self):
+        # CHANGED for owner section AK (was: "... after a complete allocation ... is not held", status "built"). After
+        # six refusals nothing more may be dispatched, so the status holds and says whether the void is complete.
         self.assertEqual(self.status()["message"], "Section S: built")
         self.honest()
-        self.assertEqual(self.status()["message"], "Section S: built")
+        found = self.status()
+        self.assertEqual(found["state"], "HOLD")
+        self.assertIn("six conclusive refusals are on record with the reader's positive control", found["message"])
+        self.assertIn("then the code waits (no further Colab attempt, no RunPod dispatch)", found["message"])
+
+    def test_ak_six_refusals_without_the_readers_control_leave_the_void_pending(self):
+        self.CONCLUSIVE = False
+        self.honest()
+        found = self.status()
+        self.assertEqual(found["state"], "HOLD")
+        self.assertIn("void is PENDING", found["message"])
+        before = self.snapshot_bytes()
+        with self.assertRaisesRegex(cli.Stop, "void is PENDING"):
+            cli.cmd_section_s_void(self.args())
+        self.assertEqual(self.snapshot_bytes(), before)
+        self.assertEqual(self.states(), ["built"])
+        self.assertEqual([r["state"] for r in self.ledger._load()], ["reserved"])
+        fixture.ak_conclusive(Record.load(self.rec.root), self.job_id)
+        cli.cmd_section_s_void(self.args())
+        self.assertEqual(self.states(), ["void"])
+
+    def test_ak_after_a_void_the_shipped_code_waits_at_the_build_and_at_the_request_gate(self):
+        rel, second = self.voided_with_replacement()       # the replacement exists only because the fixture lifts it
+        with patch.object(jobs, "_section_s_fallback_wait", fixture.SHIPPED_WAIT):
+            before = self.snapshot_bytes()
+            with self.assertRaisesRegex(cli.Stop, "the code waits after a void.*Nothing was requested") as caught:
+                self.gate(second)
+            self.assertIn("Report RunPod's eligibility to the owner; dispatch nothing", caught.exception.next_action)
+            with self.assertRaises((cli.Stop, ValueError)):
+                cli._section_s_mark_started(self.rec.root, second)
+            with self.assertRaises(ValueError):       # (the build's own wait: SectionSAKWaitTests in the job tests)
+                self.case.build("section-s-third", route="runpod", record=Record.load(self.rec.root))
+            self.assertEqual(self.snapshot_bytes()[1:], before[1:])
+            self.assertEqual(self.states(), ["void", "built"])
 
     # ---- SR5-04: an UNKNOWN run cannot be voided and cannot fall through to RunPod
     def test_a_timed_out_allocation_is_unknown_cannot_be_voided_and_cannot_reach_runpod(self):
@@ -1358,6 +1449,391 @@ class SectionSVoidCommandTests(RunFixture):
             cli.cmd_status(argparse.Namespace(root=self.rec.root, ledger=None, rates=None))
         self.assertIn("Section S: built", out.getvalue())
         self.assertEqual(self.snapshot_bytes(), before)
+
+
+class ColabStartMarkTests(RunFixture):
+    """The Colab leg in its named order: allocated -> start mark -> stage -> execute -> stop. The allocation events are
+    written by the real allocation client with an injected runner, observer and clock (no provider, no wall clock)."""
+
+    def setUp(self):
+        super().setUp()
+        from tests import test_colab_cli_job as client
+        from datetime import datetime, timedelta, timezone
+        self.client, self.timedelta = client, timedelta
+        self.mod = client.load_script()
+        # the gate reads the clock (the watchdog's end time), and the staging command reads the real one: the
+        # fixture's allocation is therefore dated now
+        self.now = datetime.now(timezone.utc)
+        self.first = self.case.build("section-s-first")
+        self.job_id = self.first["job_id"]
+
+    def sleep(self, seconds):
+        self.now += self.timedelta(seconds=seconds)
+
+    def live(self, **kw):
+        """What the driver records between GPU_ALLOCATED and the mark: proof on record, watchdog armed, identity."""
+        return fixture.ak_live(self.rec.root, self.job_id, self.now, **kw)
+
+    def snapshot(self, **kw):
+        return {"schema": "eav.colab-assignment-list/1", "observed_at": self.now.isoformat(), "readable": True,
+                "assignment_count": 0}
+
+    def allocate(self, answers, dispatcher="fixture-dispatcher"):
+        """Run the client's sequence; `answers` are the runner's answers in order (True, False or an exception)."""
+        left = list(answers)
+
+        def runner(argv, *, env_overrides):
+            self.sleep(2)
+            answer = left.pop(0)
+            if isinstance(answer, BaseException):
+                raise answer
+            return {"returned_assignment": answer, "evidence_sha256": "ab" * 32 if answer else None}
+        return self.mod.allocate_section_s(Record.load(self.rec.root), self.ledger, self.job_id, dispatcher,
+                                           runner=runner, listing_observer=self.client.observed(self.snapshot),
+                                           clock=lambda: self.now, sleep=self.sleep)
+
+    def mark(self, dispatcher="fixture-dispatcher"):
+        return jobs.mark_section_s_colab_started(Record.load(self.rec.root), self.job_id, dispatcher)
+
+    def ready(self):
+        return jobs.section_s_colab_ready(Record.load(self.rec.root), self.job_id)
+
+    def stage_args(self, signed=None):
+        return argparse.Namespace(root=self.rec.root, ledger=None, job_id=self.job_id, signed=signed, account=None,
+                                  bucket=None)
+
+    def stage(self, signed=None):
+        """exchange-stage up to the first step after the section S gate; returns "passed the gate" or the Stop."""
+        class Passed(Exception):
+            pass
+        with patch.object(cli, "_exchange_job", side_effect=Passed), \
+             patch.object(cli, "_refuse_done", return_value=None), \
+             patch.object(mediastore, "push_inputs", side_effect=AssertionError("uploaded before the gate")):
+            try:
+                cli.cmd_exchange_stage(self.stage_args(signed))
+            except Passed:
+                return "passed the gate"
+            except cli.Stop as stop:
+                return stop
+        return "returned"
+
+    def refused_mark(self, pattern, dispatcher="fixture-dispatcher"):
+        before = self.states()
+        with self.assertRaisesRegex(ValueError, pattern):
+            self.mark(dispatcher)
+        self.assertEqual(self.states(), before)
+        with self.assertRaises(ValueError):
+            self.ready()
+
+    def test_allocated_then_marked_then_staging_and_execution_are_open(self):
+        result = self.allocate([False, True])
+        self.assertEqual((result["outcome"], result["attempts"]), ("GPU_ALLOCATED", 2))
+        self.assertEqual(self.states(), ["built"])
+        with self.assertRaisesRegex(ValueError, "state built, not attempt_started"):
+            self.ready()                                   # allocated but not marked: nothing is open yet
+        stop = self.stage()
+        self.assertIsInstance(stop, cli.Stop)
+        self.assertIn("is the section S job and is not staged", str(stop))
+        # CHANGED for owner section AK: an allocation alone no longer opens the mark. Without the runtime's identity
+        # and the armed watchdog there is no generation.
+        self.refused_mark("no generation without a confirmed and uniquely attributable runtime")
+        self.live()
+        allocation = self.mark()
+        self.assertEqual(self.states(), ["attempt_started"])
+        self.assertEqual((allocation["attempt"], allocation["dispatcher"], allocation["evidence_sha256"]),
+                         (2, "fixture-dispatcher", "ab" * 32))
+        self.assertEqual(self.register()["runs"][0]["dispatcher"], "fixture-dispatcher")
+        self.assertEqual(self.ready(), allocation)
+        self.assertEqual(self.stage(), "passed the gate")
+        self.assertEqual(self.stage(signed="two-lines.txt"), "passed the gate")
+        with self.assertRaisesRegex(ValueError, "already started"):
+            self.mark()                                    # the mark is written once
+        self.assertEqual(self.states(), ["attempt_started"])
+
+    def test_staging_is_refused_before_the_mark_in_both_halves_and_nothing_is_uploaded(self):
+        for signed in (None, "two-lines.txt"):
+            with self.subTest(signed=signed):
+                stop = self.stage(signed)
+                self.assertIsInstance(stop, cli.Stop)
+                self.assertIn("not staged", str(stop))
+                self.assertIn("Nothing was uploaded or staged", str(stop))
+        self.assertEqual(self.states(), ["built"])
+
+    def test_no_allocation_on_record_means_no_mark(self):
+        self.refused_mark("exactly one recorded dispatch and one allocation start")
+
+    def test_an_unknown_answer_is_never_marked_started(self):
+        result = self.allocate([RuntimeError("raw provider text")])
+        self.assertEqual(result["outcome"], "UNKNOWN")
+        self.refused_mark("not a confirmed GPU_ALLOCATED")
+        self.assertIsInstance(self.stage(), cli.Stop)
+
+    def test_six_refusals_are_never_marked_started(self):
+        result = self.allocate([False] * 6)
+        self.assertEqual(result["outcome"], "NO_GPU_CONFIRMED")
+        self.refused_mark("allocation was closed")
+
+    def test_another_dispatcher_cannot_mark_the_allocation(self):
+        self.allocate([True])
+        self.live()
+        self.refused_mark("binds another dispatcher", dispatcher="someone-else")
+        self.refused_mark("dispatcher is missing", dispatcher="  ")
+        self.mark()
+
+    def test_evidence_from_another_client_file_or_another_start_is_refused(self):
+        self.allocate([False, True])
+        self.live()
+
+        def edit(result, n, **fields):   # on disk: a record's saved events are never rewritten through Record
+            data = json.loads(self.rec.path.read_text())
+            rows = [e for e in data["events"] if e["stage"] == "job" and e["result"] == result]
+            rows[n]["detail"].update(fields)
+            self.rec.path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+        original = self.rec.path.read_bytes()
+        cases = {
+            "another client file": lambda: edit("section_s_colab_start", 0, client_sha256="c" * 64),
+            "attempt of another start": lambda: edit("section_s_allocation_attempt", 1, start_id="d" * 32),
+            "model already loaded": lambda: edit("section_s_allocation_attempt", 1, model_loaded=True),
+            "no evidence hash": lambda: edit("section_s_allocation_attempt", 1, evidence_sha256=None),
+            "earlier attempt unknown": lambda: edit("section_s_allocation_attempt", 0, outcome="UNKNOWN"),
+            "gap in the numbering": lambda: edit("section_s_allocation_attempt", 1, attempt=3),
+            "another input": lambda: edit("section_s_dispatch", 0, input_zip_sha256="e" * 64),
+        }
+        for name, change in cases.items():
+            with self.subTest(case=name):
+                change()
+                with self.assertRaises(ValueError):
+                    self.mark()
+                self.assertEqual(self.states(), ["built"])
+                self.rec.path.write_bytes(original)
+        self.mark()
+
+    def test_the_runpod_marks_open_nothing_on_colab(self):
+        try:   # the request-file mark of the other route, used on the Colab run: no allocation evidence behind it
+            jobs.mark_section_s_attempt_started(Record.load(self.rec.root), self.job_id, "fixture-dispatcher")
+        except ValueError:
+            pass
+        with self.assertRaises(ValueError):
+            self.ready()
+        self.assertIsInstance(self.stage(), cli.Stop)
+
+    def test_the_replacement_run_is_never_staged_on_colab(self):
+        self.allocate([False] * 6)
+        fixture.ak_conclusive(Record.load(self.rec.root), self.job_id)   # AK: the reader's records and its control
+        jobs.record_section_s_void(Record.load(self.rec.root), self.job_id, "fixture-dispatcher",
+                                   {k: self.allocate_outcome()[k] for k in ("path", "sha256")}, ledger=self.ledger)
+        second = self.case.build("section-s-fallback", route="runpod")
+        with self.assertRaisesRegex(ValueError, "never staged or executed on Colab"):
+            jobs.section_s_colab_ready(Record.load(self.rec.root), second["job_id"])
+        with self.assertRaisesRegex(ValueError, "single registered Colab run"):
+            jobs.mark_section_s_colab_started(Record.load(self.rec.root), second["job_id"], "fixture-dispatcher")
+        self.assertEqual(self.states(), ["void", "built"])
+
+    def allocate_outcome(self):
+        path = self.rec.root / "jobs" / self.job_id / "section-s-allocation-outcome.json"
+        return {"path": path.relative_to(self.rec.root).as_posix(),
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+
+    def test_a_started_colab_run_is_never_voided(self):
+        self.allocate([True])
+        self.live()
+        self.mark()
+        with self.assertRaises((ValueError, cli.Stop)):
+            cli.cmd_section_s_void(argparse.Namespace(root=self.rec.root, ledger=None, job_id=self.job_id, outcome=None))
+        self.assertEqual(self.states(), ["attempt_started"])
+
+    def test_status_names_the_colab_step_order_once_started(self):
+        import contextlib
+        import io
+        self.allocate([True])
+        self.live()
+        self.mark()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli._status_section_s(Record.load(self.rec.root), {"job_id": self.job_id})
+        self.assertIn("Colab attempt STARTED", out.getvalue())
+        # CHANGED for owner section AK (was "ALWAYS stop the session"): the stop names the identified endpoint and is
+        # verified; a session is never stopped by its name alone.
+        self.assertIn("the watchdog is armed, the runtime is identified", out.getvalue())
+        self.assertIn("stops the identified endpoint and verifies it", out.getvalue())
+        self.assertNotIn("no request file", out.getvalue())
+
+    def close(self, units):
+        return cli._end_job(argparse.Namespace(root=self.rec.root, ledger=None, job_id=self.job_id, units=units,
+                                               group=False, reason="ran on Colab"), "close")
+
+    def run_to_the_end(self, terminated=True):
+        """Allocated, armed, identified, marked, begun, ended, stopped and (unless told otherwise) shown gone."""
+        self.allocate([True])
+        reader = self.live()
+        self.mark()
+        root = self.rec.root
+        # SRE-20: the begin step needs the runtime confirmed again (the local entry's endpoint and a fresh listing)
+        jobs.begin_section_s_colab_execution(
+            Record.load(root), self.job_id, "fixture-dispatcher", now=self.now,
+            local_endpoint_sha256=fixture.AK_ENDPOINT,
+            guarded=fixture.ak_guarded(reader, self.now.isoformat(), [fixture.AK_ENDPOINT]))
+        jobs.end_section_s_colab_execution(Record.load(root), self.job_id, exit_code=0, timed_out=False)
+        jobs.record_section_s_stop(Record.load(root), self.job_id, endpoint_sha256=fixture.AK_ENDPOINT,
+                                   reason="after execution", exit_code=0, timed_out=False)
+        if terminated:
+            self.sleep(40)
+            jobs.record_section_s_termination(Record.load(root), self.job_id, via="stop",
+                                              guarded=fixture.ak_guarded(reader, self.now.isoformat()))
+
+    def closed(self):
+        return [e["detail"] for e in Record.load(self.rec.root).data["events"]
+                if e["stage"] == "job" and e["result"] == "closed"]
+
+    def test_a_run_that_began_closes_as_ran_only_once_its_runtime_is_shown_gone_and_within_the_reservation(self):
+        self.run_to_the_end()
+        row = next(r for r in self.ledger._load() if r["job_id"] == self.job_id)
+        with self.assertRaisesRegex((cli.Stop, ValueError), "above the reservation"):      # SRE-05: never settled above
+            self.close(row["forecast_units"] + 0.01)
+        with self.assertRaisesRegex((cli.Stop, ValueError), "0 CU contradicts the recorded GPU allocation"):
+            self.close(0.0)
+        self.assertEqual((self.states(), self.closed()), (["attempt_started"], []))
+        self.assertEqual(next(r for r in self.ledger._load() if r["job_id"] == self.job_id)["state"], "reserved")
+        self.close(1.5)
+        self.assertEqual([c["ran"] for c in self.closed()], [True])
+        self.assertEqual(self.states(), ["spent"])
+        row = next(r for r in self.ledger._load() if r["job_id"] == self.job_id)
+        self.assertEqual((row["state"], row["units"]), ("settled", 1.5))
+
+    def test_a_run_whose_termination_is_not_established_is_never_closed_or_settled(self):
+        # Owner section AK: "If termination cannot be established, retain the financial reservation and classify the
+        # runtime state as unresolved."
+        self.run_to_the_end(terminated=False)
+        self.assertEqual(jobs.section_s_colab_runtime(Record.load(self.rec.root), self.job_id)["unresolved"],
+                         ["STOP_UNCONFIRMED"])
+        with self.assertRaisesRegex((cli.Stop, ValueError), "STOP_UNCONFIRMED|unresolved|termination"):
+            self.close(1.5)
+        self.assertEqual((self.states(), self.closed()), (["attempt_started"], []))
+        self.assertEqual(next(r for r in self.ledger._load() if r["job_id"] == self.job_id)["state"], "reserved")
+        status = jobs.section_s_status(Record.load(self.rec.root), ledger=self.ledger)
+        self.assertEqual(status["state"], "HOLD")
+        self.assertIn("UNRESOLVED", status["message"])
+
+    def test_the_gate_refuses_each_missing_or_wrong_prerequisite_before_generation(self):
+        # Owner section AK, "Before generation, require": identity, reservation, lifetime, tested termination.
+        cases = {
+            "no proof of this watchdog on record": (dict(proof=False), "not proven live on this route"),
+            "the 40 GB card": (dict(receipt={"gpu_memory_mib": 40960}), "the job needs 71680 MiB"),
+            "card memory unread": (dict(receipt={"gpu_memory_mib": None}), "the job needs 71680 MiB"),
+            "no address on the runtime": (dict(receipt={"address_present": False}), "no address for the watchdog"),
+            "watchdog not alive": (dict(receipt={"alive": False}), "no receipt of a live detached process"),
+            "end time moved later": (dict(receipt={"end_epoch": 4102444800.0}), "end time is not the allocation"),
+            "runtime clock off by ten minutes": (dict(receipt={"runtime_now": 0.0}), "clock differs"),
+            "another watchdog source": (dict(receipt={"watchdog_sha256": "7" * 64}), "not proven live"),
+            "two runtimes listed": (dict(endpoints=[fixture.AK_ENDPOINT, "a" * 64]), "uniquely attributable"),
+            "only another runtime listed": (dict(endpoints=["a" * 64]), "IDENTITY_UNCONFIRMED|uniquely attributable"),
+            "no runtime listed": (dict(endpoints=[]), "IDENTITY_UNCONFIRMED|uniquely attributable")}
+        for name, (how, pattern) in cases.items():
+            with self.subTest(case=name):
+                case = type(self)("test_no_allocation_on_record_means_no_mark")
+                case.setUp()
+                self.addCleanup(case.doCleanups)
+                case.allocate([True])
+                case.live(**how)
+                with self.assertRaisesRegex(ValueError, pattern):
+                    case.mark()
+                self.assertEqual(case.states(), ["built"])
+                self.assertIsInstance(case.stage(), cli.Stop)
+        with self.subTest(case="a reservation that does not cover the enforced lifetime"):
+            self.allocate([True])
+            self.live()
+            rows = json.loads(self.ledger.path.read_text())
+            target = rows if isinstance(rows, list) else rows.get("rows") or rows.get("entries")
+            for row in target:
+                if row.get("job_id") == self.job_id:
+                    row["forecast_units"] = row["units"] = 0.2
+            self.ledger.path.write_text(json.dumps(rows))
+            with self.assertRaises(ValueError):
+                self.mark()
+            self.assertEqual(self.states(), ["built"])
+
+    def test_no_staging_once_the_watchdogs_end_time_has_passed(self):
+        self.allocate([True])
+        self.live()
+        self.mark()
+        late = self.now + self.timedelta(hours=2)
+        with self.assertRaisesRegex(ValueError, "0 s are left before the watchdog's end time"):
+            jobs.section_s_colab_ready(Record.load(self.rec.root), self.job_id, now=late)
+        with self.assertRaisesRegex(ValueError, "are left before the watchdog's end time"):
+            jobs.begin_section_s_colab_execution(Record.load(self.rec.root), self.job_id, "fixture-dispatcher",
+                                                 now=self.now + self.timedelta(seconds=950))
+        self.assertEqual(jobs.section_s_colab_runtime(Record.load(self.rec.root), self.job_id)["begun"], False)
+
+
+class ApprovePlansCommandTests(unittest.TestCase):
+    """`eav section-s-approve-plans`: the command reads the request, supplies the pinned ledger and the shot rules,
+    and prints the two plan file hashes; every refusal writes nothing."""
+
+    def setUp(self):
+        self.case = fixture.SectionSPlanApprovalTests()
+        self.case.setUp()
+        self.addCleanup(self.case.doCleanups)
+        self.rec = self.case.rec
+        self.rec.data["ledger"] = LEDGER_REL
+        self.rec._save()
+        self.request_path = self.case.reviewed / "approval-request.json"
+
+    def run_command(self, request=None, raw=None):
+        import contextlib
+        import io
+        self.request_path.write_bytes(raw if raw is not None else json.dumps(request or self.case.request).encode())
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.cmd_section_s_approve_plans(argparse.Namespace(root=self.rec.root, ledger=None,
+                                                               request=str(self.request_path)))
+        return out.getvalue()
+
+    def test_writes_the_plans_and_prints_the_two_hashes_for_the_spec(self):
+        from eav import shotlint
+        with patch.object(shotlint, "lint", return_value=[]):   # the synthetic subjects are not real shots (next test)
+            text = self.run_command()
+        approvals = json.loads(text.splitlines()[-2])
+        self.assertEqual(set(approvals), {"neighbour", "kailas"})
+        for variant, ref in approvals.items():
+            path = self.rec.root / ref["film_dir"] / "shots/f01s008.json"
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), ref["plan_file_sha256"])
+            self.assertIn(ref["plan_file_sha256"], text)
+        self.assertIn("Nothing was built, reserved or started", text)
+        self.assertIn("not a review and not media acceptance", text)
+        self.assertNotIn(str(self.rec.root), text)
+        self.assertIsNone(Record.load(self.rec.root).data.get("section_s_run"))
+
+    def test_refusals_stop_with_nothing_written(self):
+        before = self.case.tree()
+        request = self.case.changed(lambda r: r["approval"].update(by="fixture-maker"))
+        with self.assertRaisesRegex(cli.Stop, "maker .* is named as approver or reviewer.*Nothing was written"):
+            self.run_command(request)
+        with self.assertRaisesRegex(cli.Stop, "cannot be read as JSON"):
+            self.run_command(raw=b"{not json")
+        with self.assertRaisesRegex(cli.Stop, "cannot be read as JSON"):
+            self.run_command(raw=b'{"schema": 1, "schema": 2}')            # a repeated key is not a reviewed request
+        with self.assertRaisesRegex(cli.Stop, "not a regular file"):
+            cli.cmd_section_s_approve_plans(argparse.Namespace(root=self.rec.root, ledger=None,
+                                                               request=str(self.case.reviewed / "missing.json")))
+        self.assertEqual(self.case.tree(), before)
+
+    def test_the_real_shot_rules_run_on_the_candidate_plans(self):
+        """Unpatched: the fixture's synthetic subjects break a real reference-v1 hard rule, so the command refuses
+        them, which shows the rules plan-shots --approve applies are the ones applied here."""
+        before = self.case.tree()
+        with self.assertRaisesRegex(cli.Stop, r"shot rules refuse the plan: V\d"):
+            self.run_command()
+        self.assertEqual(self.case.tree(), before)
+
+    def test_the_shot_rules_of_plan_shots_are_applied(self):
+        from eav import shotlint
+        before = self.case.tree()
+        with patch.object(shotlint, "lint", return_value=[("X9", "a synthetic hard rule"), ("X8?", "a soft note")]):
+            with self.assertRaisesRegex(cli.Stop, "shot rules refuse the plan: X9 a synthetic hard rule"):
+                self.run_command()
+        self.assertEqual(self.case.tree(), before)
+        with patch.object(shotlint, "lint", return_value=[("X8?", "a soft note")]):
+            self.run_command()                                             # a soft note alone does not refuse
 
 
 class EnvelopeTagTests(RunFixture):
@@ -1480,7 +1956,7 @@ class AdoptTests(unittest.TestCase):
         # variant file names are kept. Otherwise fresh bytes make an ordinary pilot folder: no receipts, plain names.
         """R3-04: a raw folder whose job.json lost `section_s` and whose manifest was rehashed to match."""
         if fresh_bytes:   # an ordinary pilot's pictures are not the registered return's bytes
-            self.f.png = fixture.png(fixture.Image.new("RGB", (1328, 1328), (9, 99, 199)))
+            self.f.png = fixture.png(fixture.Image.new("RGB", (1344, 768), (9, 99, 199)))
         def no_receipts(folder):   # an ordinary pilot has no pin or attempt receipt and names its own files
             for name in ("model-pin-receipt.json", "section-s-attempt.json"):
                 (folder / name).unlink()

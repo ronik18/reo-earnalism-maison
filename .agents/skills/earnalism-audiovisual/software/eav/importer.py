@@ -82,6 +82,12 @@ def import_job(record, job: dict, downloaded_dir, ledger, actual_units: float,
             raise ImportHeld(f"a local job used no CU; {actual_units!r} was given")
     else:
         _preflight_ledger(ledger, job_id, actual_units)
+        if section_s_expected:   # owner section AK: nothing of the Colab run settles while its runtime is uncertain,
+            from .colab_jobs import section_s_settle_check   # or above its reservation
+            try:
+                section_s_settle_check(record, ledger, job_id, actual_units)
+            except ValueError as error:
+                raise ImportHeld(str(error)) from None
     if kind not in ("narration", "stills", "music", "retouch", "edit", "reel_clips", "film_clips", "sfx", "sheets"):
         raise ImportHeld(f"unknown job kind: {kind!r}")
     dest = record.root / kind / job_id
@@ -128,8 +134,19 @@ def _job_keys(inputs_zip, kind) -> list:
     return keys
 
 
+def _section_s_native(rows):
+    """(width, height) the built job recorded for its two section S rows. The importer's picture checks follow this
+    recorded size; _section_s_items has already refused a job whose rows do not both declare the one authorised size
+    (colab_jobs.SECTION_S_NATIVE_SIZE, the single definition), so no size is written in this file."""
+    sizes = {(row["native_size"]["width"], row["native_size"]["height"]) for row in rows}
+    if len(sizes) != 1:
+        raise ImportHeld("section_s variants declare different native sizes")
+    return next(iter(sizes))
+
+
 def _section_s_items(data):
     """Declared native sizes only for the hash-bound named exception; never infer a fallback."""
+    from .colab_jobs import _section_s_size_ok
     if not isinstance(data, dict):
         raise ImportHeld("built edit job is not an object")
     rows = data.get("items") or []
@@ -148,11 +165,12 @@ def _section_s_items(data):
     for row in rows:
         size = row.get("native_size")
         if (not isinstance(size, dict) or set(size) != {"width", "height"}
-                or any(type(size[k]) is not int or size[k] != 1328 for k in size)
+                or not _section_s_size_ok(size)
                 or row.get("base") != "f01s008-4" or type(row.get("candidate")) is not int
                 or row["candidate"] != 1 or row.get("canvas") is not None or row.get("mask") is not None
                 or row.get("key") != "f01s008-4--v-" + row["variant"] + "--c1"):
-            raise ImportHeld("section_s invalid native1328 declaration or variant identity")
+            raise ImportHeld("section_s invalid native size declaration (not the one authorised size) or variant "
+                             "identity")
     return rows
 
 
@@ -274,8 +292,12 @@ def _section_s_input_lineage(record, job_id, data, bound_inputs, expected):
         raise ImportHeld("section_s conditioning provenance is unreadable or incomplete") from None
 
 
-def _section_s_png_complete(raw):
-    """Bounded RGB8 scanline proof: Pillow may zero-pad a valid but short IDAT stream."""
+def _section_s_png_complete(raw, size):
+    """Bounded RGB8 scanline proof: Pillow may zero-pad a valid but short IDAT stream. `size` is the (width, height)
+    the built job recorded; a header of any other size is refused."""
+    native_w, native_h = size
+    if type(native_w) is not int or type(native_h) is not int or native_w < 1 or native_h < 1:
+        raise ValueError("recorded native size")
     if raw[:8] != b"\x89PNG\r\n\x1a\n":
         raise ValueError("PNG signature")
     offset, chunks, header, ended = 8, [], None, False
@@ -301,12 +323,12 @@ def _section_s_png_complete(raw):
                 raise ValueError("PNG ending")
             ended = True
         offset = end
-    if not ended or header is None or header[:8] != (1328).to_bytes(4, "big") * 2 or header[8:12] != bytes((8, 2, 0, 0)) or header[12] not in (0, 1):
+    if not ended or header is None or header[:8] != native_w.to_bytes(4, "big") + native_h.to_bytes(4, "big") or header[8:12] != bytes((8, 2, 0, 0)) or header[12] not in (0, 1):
         raise ValueError("native RGB8 PNG header")
     passes = [(0, 0, 1, 1)] if header[12] == 0 else [(0,0,8,8),(4,0,8,8),(0,4,4,8),(2,0,4,4),(0,2,2,4),(1,0,2,2),(0,1,1,2)]
     rows = []
     for x, y, dx, dy in passes:
-        width, height = max(0, (1328 - x + dx - 1) // dx), max(0, (1328 - y + dy - 1) // dy)
+        width, height = max(0, (native_w - x + dx - 1) // dx), max(0, (native_h - y + dy - 1) // dy)
         if width:
             rows.extend([1 + width * 3] * height)
     expected = sum(rows)
@@ -346,9 +368,11 @@ def _section_s_receipts(data, model, build, outputs, present, zip_sha, job_id):
         raise ImportHeld("section_s model/revision/job identity differs from the bound build")
     if model.get("transformer_precision") != "bf16" or model.get("text_encoder_precision") != "bf16":
         raise ImportHeld("section_s returned quantized or mismatching model precision; bf16 required")
+    recorded = _section_s_native(rows)   # the size the built job recorded for both rows
     native = model.get("native_size")
     if (not isinstance(native, dict) or set(native) != {"width", "height"}
-            or any(type(native[k]) is not int or native[k] != 1328 for k in native)):
+            or any(type(native[k]) is not int for k in native)
+            or (native["width"], native["height"]) != recorded):
         raise ImportHeld("section_s returned native size differs from its bound inputs")
     pngs = [row["key"] + ".png" for row in rows]
     receipt_kinds = {"model-pin-receipt.json": "model_pin_receipt",
@@ -396,10 +420,10 @@ def _section_s_receipts(data, model, build, outputs, present, zip_sha, job_id):
         if raw_hashes[name] != outputs[name] or hashlib.sha256(raw).hexdigest() != raw_hashes[name]:
             raise ImportHeld("section_s completed attempt raw output hash mismatch: " + name)
         try:
-            _section_s_png_complete(raw)
+            _section_s_png_complete(raw, recorded)
             with Image.open(io.BytesIO(raw)) as image:
                 image.load()
-                if image.format != "PNG" or image.mode != "RGB" or image.size != (1328, 1328):
+                if image.format != "PNG" or image.mode != "RGB" or image.size != recorded:
                     raise ImportHeld("section_s completed output must be native RGB PNG: " + name)
                 digest = hashlib.sha256(image.tobytes()).hexdigest()
         except (OSError, ValueError, zlib.error) as error:

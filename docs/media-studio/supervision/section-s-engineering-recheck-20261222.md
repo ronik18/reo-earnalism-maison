@@ -646,3 +646,83 @@ longer at hand; my probes of the same cases did show the faults on them).
 The change is strictly safer than the previous bytes, so it may be mirrored and committed as work in progress, marked not
 ready for dispatch. The CPU-only qualification may be prepared: it has no resume, and the fix need not touch the watchdog
 or the arm cell. Root must name its authority. Nothing here approves media, a dispatch or a spend.
+
+# Fifth check (resume route)
+
+22 December 2026. Same reviewer, same rules. **SRE-28: FIXED. Verdict: ACCEPT AFTER FIXES** (one small fix, SRE-29, before
+the real run). Bytes: library `fe8fa4d1…`, driver `10028477…`, driver tests `c2dd6b82…`, job tests `8b7bfa9e…`, client
+`ba1938f9…` unchanged. Watchdog `44609f51…d669` and arm cell `356b9f46…8d26` unchanged.
+
+**The resume.** Eight runs: killed before or after arming; only the other session listed or both; with and without
+`--reconcile` first. After each, the resume, `--execute`, `--stop` and the second line all exited 2. Nothing was armed,
+marked, executed on or stopped, no termination was recorded, and the reservation stayed open.
+
+**A second process.** The recorded token hash, a guess and no token were refused, and so was a replayed token record after
+the start. A second driver racing before the start record: one request in total; the second driver identified its own
+runtime and the first one refused. A foreign token left before the start: the requesting run could no longer identify its
+own runtime, so nothing was generated or stopped (it fails closed).
+
+**SRE-29 (P2, new): the entry is read too late inside the requesting run.** The driver reads the local entry after the arm
+command, up to about three minutes after READY. In a probe the entry was replaced in that gap with both sessions listed:
+the other session was identified, the gate refused because it was not alone, and the clean-up **stopped the other
+session** and recorded a termination, with 1 CU accepted. No path of this tool can replace the entry then; it takes a
+person or another program using the same session name in those minutes. That is why I do not grade it a blocker for these
+bytes. It still breaks "Never terminate an unrelated or unidentified session", and the fix is small: read the entry's
+endpoint hash as soon as `colab new` returns READY, use only that hash for the identity, and treat a later difference as
+not identified. Add this probe as a test.
+
+**The maker's stated limits.**
+
+- *Forging the record file directly*: a **named limit**. The tool must hold through its normal operation and its failure
+  paths. Whoever can write the record could also run the vendor's stop command.
+- *Killed before arming*: confirmed. The reservation stays open and settlement at 0 and 1 CU is refused. The status message
+  says HOLD and not identified. The runtime state reads "live" with no named cause until a later command, or the second
+  line at the end time, records RUNTIME_NEVER_IDENTIFIED. It should say so at once (P3). Only a person can end it.
+
+**Changed tests.** All three tighten or match the rule: AK test 06 now demands exit 2, no call and no identity in two
+sub-cases; the third re-check test now demands the library's refusal and still checks a forged later identity; the
+fixture appends the token record because its allocation records come first. The other 13 AK tests are unchanged, and all
+14 pass. On the previous bytes the three failing-first tests fail, as do the two changed AK 06 sub-cases. Removing the
+resume guard, the token check or the late-token refusal makes the new tests fail.
+
+**Tests**, one file per run, no failure: driver 112, job 129, CLI 122, `test_colab_cli_job` 73, `test_colab_jobs` 148,
+`test_title_literals` 15.
+
+It may be mirrored and committed. The CPU-only qualification may be prepared. Before the real run: SRE-29 fixed and its
+test shown; the live proof on record from the qualification, under an authority root names; and the approvals, forecast
+and reservation the owner's sections S, T and AK require. Nothing here approves media, a dispatch or a spend.
+
+# Sixth check (SRE-29 and the state label)
+
+22 December 2026. Same reviewer, same rules. **Verdict: ACCEPT.** SRE-29 **FIXED**; the P3 on the state label **FIXED**.
+Bytes: library `5d2611e8…`, driver `7cccc80e…`, driver tests `3351dffc…`; job tests `8b7bfa9e…` and client `ba1938f9…`
+unchanged; watchdog `44609f51…` and arm cell `356b9f46…` unchanged.
+
+**Probes.** The local entry was replaced after arming (one or both sessions listed) and during the identity listing. Each
+time: exit 2, no identity, no mark, no stop, no termination, RUNTIME_NEVER_IDENTIFIED, and settlement at 0 and 1 CU
+refused. A requesting run that died now reads as never identified at once, with nothing written.
+
+**Limit 1: the arm command names the session by job name. It does not block a real run.** The vendor's `exec` takes only a
+session name, so the driver cannot close this. I forced a swap between the driver's check and the vendor's read:
+
+- Swap left in place: the watchdog went to the other session and would end it at the end time. This run identified
+  nothing, marked nothing and stopped nothing.
+- Swap undone straight afterwards: this run went on to the start mark with its watchdog on the other session. Only the
+  second line would then bound its own runtime.
+
+Both need another program to take this exact job name within that moment, the second one twice. The tool never does it.
+The vendor's `new` shows no check for an existing name, so the runbook must say: **from the request until the verified
+stop, nobody and nothing else uses this session name in that account or on that computer.** The job's own `exec` has the
+same limit after its re-check.
+
+**Limit 2: liveness by process id. Acceptable.** A reused id only delays the label; every settlement and gate refuses
+either way. A live run wrongly read as dead gives "unresolved", which is the safe side, and the requesting run always
+recognises its own id.
+
+**Tests**, no failure: driver 114 (scratch copy of these bytes, with a faster package lookup), job 129, CLI 122,
+`test_colab_cli_job` 73, `test_colab_jobs` 148, `test_title_literals` 15. Both FifthCheckTests fail on the previous bytes.
+
+It may be mirrored and committed. No engineering finding now blocks the real run. What remains: the CPU-only
+qualification's live proof under an authority root names, the runbook line above, and the approvals, forecast and
+reservation of the owner's sections S, T and AK. Nothing here was tried against the provider, and nothing here approves
+media, a dispatch or a spend.

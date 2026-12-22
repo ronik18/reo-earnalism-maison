@@ -827,15 +827,33 @@ PACKAGES = {"film_clips": ("diffusers", "transformers", "accelerate", "safetenso
 MANIFEST_RESERVE_S = 60
 
 
+# Owner section T ("Approve 1344 by 768", 22 December 2026): the one picture size of the one section S run. It is the
+# size of this named exception and not a switch: every other edit job keeps its own size rule, and nothing reads a
+# size for section S from a spec, a rate row or an environment value except to compare it with this.
+SECTION_S_NATIVE_SIZE = {"width": 1344, "height": 768}
+# The forecast's `edit` row was measured on pictures the edit cell sized to about one megapixel (its
+# `edit_size(..., area=1024 * 1024)`); see _section_s_rate_binding for why the section S size adds no term.
+SECTION_S_RATE_AREA_PX = 1024 * 1024
+
+
+def _section_s_size_ok(size) -> bool:
+    """True only for exactly {"width": 1344, "height": 768} with plain ints (a bool, a float or an extra key is not)."""
+    return (isinstance(size, dict) and set(size) == {"width", "height"}
+            and all(type(size[k]) is int for k in size) and size == SECTION_S_NATIVE_SIZE)
+
+
 # Only the named opt-in job gets these cell changes. The checked-in default template stays byte-identical.
-# Refuse drift rather than silently patching a different upstream cell.
+# Refuse drift rather than silently patching a different upstream cell. @SECTION_S_W@ / @SECTION_S_H@ in the
+# replacement text are filled from SECTION_S_NATIVE_SIZE right after the tuple, so the notebook's own checks cannot
+# drift from the compiler's and the importer's.
 _SECTION_S_CELL_EDITS = (
     (r'''def edit_size(width, height, area=1024 * 1024, multiple=32):
 ''', r'''def section_s_size(item):
     size = item.get("native_size")
     if (not isinstance(size, dict) or set(size) != {"width", "height"}
-            or any(type(size[k]) is not int or size[k] != 1328 for k in size)):
-        raise RuntimeError("section_s requires exact native1328, never rounded")
+            or any(type(size[k]) is not int for k in size)
+            or (size["width"], size["height"]) != (@SECTION_S_W@, @SECTION_S_H@)):
+        raise RuntimeError("section_s requires exact native @SECTION_S_W@x@SECTION_S_H@ (owner section T), never rounded")
     return size["width"], size["height"]
 
 
@@ -939,7 +957,7 @@ def close_section_s_attempt(path, input_sha256, keys):
         file = path.parent / name
         raw = file.read_bytes()
         with Image.open(file) as image:
-            if image.format != "PNG" or image.mode != "RGB" or image.size != (1328, 1328):
+            if image.format != "PNG" or image.mode != "RGB" or image.size != (@SECTION_S_W@, @SECTION_S_H@):
                 raise RuntimeError("section_s cannot close a non-native PNG")
             rgb_hashes[name] = hashlib.sha256(image.tobytes()).hexdigest()
         file_hashes[name] = hashlib.sha256(raw).hexdigest()
@@ -954,6 +972,50 @@ def close_section_s_attempt(path, input_sha256, keys):
     finally:
         tmp.unlink(missing_ok=True)
     return final
+
+
+def section_s_partial_upload(done):
+    """One finished picture is never lost to a cut-off (owner section AK): after each picture but the last, PUT a
+    tar of what exists so far to the exchange's one outputs link, with a manifest that says INCOMPLETE. The complete
+    upload at the end replaces it; an import of the partial one is held. A failure here never stops the job, and
+    nothing of the link is printed."""
+    if globals().get("EXCHANGE") is None or all((OUT_DIR / name).is_file() for name in EXPECTED):
+        return None
+    import io, json, tarfile, urllib.error, urllib.request
+    try:
+        outputs = {}
+        for p in sorted(OUT_DIR.iterdir()):
+            if (p.is_file() and p.name not in ("manifest.json", "inputs.zip", "exchange.json", "done.json",
+                                               "done.json.tmp") + tuple(globals().get("BOOKKEEPING", ()))
+                    and p.suffix != ".ipynb"):
+                outputs[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
+        # the same schema as the last cell's manifest (written in two parts: that cell is found by the whole name)
+        manifest = {"schema": "earnalism.audiovisual-" "outputs.v1", "job_id": JOB_ID, "title": TITLE, "kind": KIND,
+                    "input_zip_sha256": INPUT_ZIP_SHA256, "status": "INCOMPLETE",
+                    "reason": "PARTIAL_UPLOAD after " + done + ": the job was still running or was cut off",
+                    "deadline_seconds": DEADLINE_SECONDS, "outputs": outputs}
+        body = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
+        buffer = io.BytesIO()
+        with tarfile.open(fileobj=buffer, mode="w", format=tarfile.PAX_FORMAT) as tar:
+            info = tarfile.TarInfo("manifest.json")
+            info.size = len(body)
+            tar.addfile(info, io.BytesIO(body))
+            for name in sorted(outputs):
+                tar.add(str(OUT_DIR / name), arcname=name, recursive=False)
+        data = buffer.getvalue()
+        request = urllib.request.Request(EXCHANGE["outputs"]["url"], data=data, method="PUT",
+                                         headers=dict(EXCHANGE["outputs"]["headers"],
+                                                      **{"Content-Length": str(len(data))}))
+        try:
+            with urllib.request.urlopen(request, timeout=600) as reply:
+                status = reply.status
+        except urllib.error.HTTPError as error:
+            status = error.code
+    except Exception as error:
+        print("partial upload after", done, "failed:", type(error).__name__)
+        return None
+    print("partial upload after", done, ": HTTP", status, "(%d bytes, marked INCOMPLETE)" % len(data))
+    return status
 
 
 def edit_size(width, height, area=1024 * 1024, multiple=32):
@@ -1005,10 +1067,10 @@ if PRECISION != "bf16":
 '''),
     (r'''MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELINE,
 ''', r'''MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELINE,
-              "pin_receipt_sha256": PIN_RECEIPT_SHA256, "native_size": {"width": 1328, "height": 1328},
+              "pin_receipt_sha256": PIN_RECEIPT_SHA256, "native_size": {"width": @SECTION_S_W@, "height": @SECTION_S_H@},
 '''),
     (r'''              "output_size": "source size (LANCZOS)",
-''', r'''              "output_size": "native1328; no resizing",
+''', r'''              "output_size": "native @SECTION_S_W@x@SECTION_S_H@; no resizing",
 '''),
     (r'''        width, height = edit_size(*src.size)
     gen = torch.Generator("cpu").manual_seed(item["seed"])
@@ -1017,6 +1079,10 @@ if PRECISION != "bf16":
 '''),
     (r'''        final = fit_back(out, src.size)
 ''', r'''        final = section_s_output(out, (width, height))
+'''),
+    (r'''    record_item(item["key"], item["key"] + ".png", item_s=last, facts=_facts)   # the journal line a resume trusts
+''', r'''    record_item(item["key"], item["key"] + ".png", item_s=last, facts=_facts)   # the journal line a resume trusts
+    section_s_partial_upload(item["key"] + ".png")
 '''),
     (r'''if SECONDS:
 ''', r'''_actual_png = {p.name for p in OUT_DIR.glob("*.png")}
@@ -1043,6 +1109,62 @@ if SECONDS:
             latents = pipe(**call_args).images
 '''),
 )
+_SECTION_S_CELL_EDITS = tuple(
+    (old, new.replace("@SECTION_S_W@", str(SECTION_S_NATIVE_SIZE["width"]))
+             .replace("@SECTION_S_H@", str(SECTION_S_NATIVE_SIZE["height"])))
+    for old, new in _SECTION_S_CELL_EDITS)
+
+
+def section_s_model_manifest_sha256(files: dict) -> str:
+    """One digest for the whole pinned file list (every repository path with its sha256): what the forecast row binds,
+    so a spec whose list differs by one path or one hash from the reviewed pin is refused before anything is reserved."""
+    return hashlib.sha256(json.dumps(files, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _section_s_rate_binding(rates, revision, files):
+    """Refuse, before anything is reserved, a forecast row that does not name the section S size and model.
+
+    Size and the forecast (no silent term). The `edit` row's seconds were measured on pictures the edit cell sized to
+    about one megapixel: its `edit_size(width, height, area=1024 * 1024, multiple=32)` (1,048,576 px). Section S asks
+    for 1344 x 768 = 1,032,192 px, 1.6 per cent fewer, so the measured rows cover it and no size term is added in
+    either direction (a smaller figure is never forecast for it). The row's 10 s per step at 40 steps (400 s a
+    picture) was measured on an L4 and assumed "no faster" on an A100; the A100 runs logged since took 145 to 227 s a
+    picture, so the row is an upper bound on the machine this job asks for. A section S size above the measured
+    area would not be covered by those rows and is refused here rather than forecast by guesswork."""
+    row = rates.get("edit") if isinstance(rates, dict) and isinstance(rates.get("edit"), dict) else {}
+    width, height = SECTION_S_NATIVE_SIZE["width"], SECTION_S_NATIVE_SIZE["height"]
+    if width * height > SECTION_S_RATE_AREA_PX:
+        raise ValueError(f"section_s forecast rate: {width}x{height} is larger than the {SECTION_S_RATE_AREA_PX} px "
+                         "the edit row was measured on; measure a row for it before any reservation")
+    if not _section_s_size_ok(row.get("native_size")):
+        raise ValueError(f"section_s forecast rate must explicitly bind native {width}x{height} (owner section T): "
+                         f"rates.json edit.native_size is {row.get('native_size')!r}")
+    bound = row.get("model_revision")
+    if not isinstance(bound, str) or not re.fullmatch(r"[0-9a-f]{40}", bound):
+        raise ValueError("section_s forecast rate has no model revision: rates.json edit.model_revision is "
+                         f"{bound!r}. It is left empty on purpose and is filled from the approved section S model pin "
+                         "(the pin record of the literary workstream: one 40-hex commit of the edit model with "
+                         "its per-file sha256), never from a branch name or from this spec")
+    if bound != revision:
+        raise ValueError("section_s forecast rate must bind the same model revision as the spec: rates.json "
+                         f"edit.model_revision is {bound} and the spec's section_s.revision is {revision}")
+    # The pin is a revision AND its file list. The compiler cannot read the weights (tens of gigabytes that exist only
+    # on the model host and, later, on the runtime), so it binds the list: the spec's model_files_sha256 must be
+    # exactly the reviewed one, by count and by one digest. The bytes themselves are read back on the runtime by the
+    # job's own first step (verify_section_s_files: every listed file, the list equal to the whole pinned repository)
+    # before the attempt is claimed, a model is loaded or a picture is asked for; a mismatch stops the job there.
+    count, manifest = row.get("model_files"), row.get("model_manifest_sha256")
+    if (type(count) is not int or count < 1 or not isinstance(manifest, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", manifest)):
+        raise ValueError("section_s forecast rate has no model file list binding: rates.json edit.model_files and "
+                         "edit.model_manifest_sha256 are filled from the approved section S model pin together with "
+                         "edit.model_revision")
+    if not isinstance(files, dict) or len(files) != count or section_s_model_manifest_sha256(files) != manifest:
+        raise ValueError("section_s model file list differs from the approved pin: rates.json binds "
+                         f"{count} files with manifest sha256 {manifest}, and the spec's section_s.model_files_sha256 "
+                         f"has {len(files) if isinstance(files, dict) else 0} files with manifest sha256 "
+                         f"{section_s_model_manifest_sha256(files) if isinstance(files, dict) else None}")
 
 
 def _section_s_cell(text):
@@ -1963,8 +2085,10 @@ def _section_s_contract(record, spec: dict):
                 or type(item.get("candidates")) is not int
                 or item["candidates"] != 1 or item.get("mask") is not None or item.get("canvas") is not None
                 or not isinstance(size, dict) or set(size) != {"width", "height"}
-                or any(type(size[k]) is not int or size[k] != 1328 for k in size)):
-            raise ValueError("section_s each variant needs one image, native1328, no mask/canvas")
+                or not _section_s_size_ok(size)):
+            raise ValueError("section_s each variant needs one image, native "
+                             f"{SECTION_S_NATIVE_SIZE['width']}x{SECTION_S_NATIVE_SIZE['height']} exactly (owner "
+                             "section T; no other size), no mask/canvas")
         if item["variant"] == "neighbour":
             if (not isinstance(item.get("source"), dict) or set(item["source"]) != {"derivative"}
                     or item.get("refs") != []):
@@ -2857,9 +2981,8 @@ def _plan(kind: str, record, spec: dict, rates: dict) -> dict:
         section_s = _section_s_contract(record, spec)
         if section_s:
             _cell_source(_TEMPLATES / "edit_cell.py.txt", section_s=True)  # validate source/AST before reserving
-        if section_s and (rates.get("edit", {}).get("native_size") != {"width": 1328, "height": 1328}
-                          or rates.get("edit", {}).get("model_revision") != section_s["revision"]):
-            raise ValueError("section_s forecast rate must explicitly bind native1328 and model revision")
+        if section_s:
+            _section_s_rate_binding(rates, section_s["revision"], section_s["model_files_sha256"])
         items, members = _edit_items(record, spec)
         pilot = spec.get("pilot") if isinstance(spec.get("pilot"), dict) else {}
         placement = edit_placement(spec)   # in job.json only when it is not the default: older jobs build unchanged
@@ -3336,11 +3459,1362 @@ def mark_section_s_attempt_started(record, job_id, dispatcher):
         with ledger.locked():   # held across the checks and the transition: no settlement can interleave
             section_s_reservation(record, ledger, job_id)
             if run["route"] == "runpod":   # SR5E-01: the last step before the request decides, on the whole evidence
+                _section_s_fallback_wait(record)   # owner section AK: after a void the code waits
+                _section_s_refuse_uncertain(record, register["runs"][0]["job_id"], "fallback")
                 _section_s_void_recheck(record, register, ledger)
             register = json.loads(json.dumps(register))
             register["runs"][-1].update(state="attempt_started", dispatcher=dispatcher)
             _section_s_save_register(record, register, "attempt_started")
         return True
+
+
+def _section_s_colab_allocation(record, run, dispatcher=None):
+    """The reviewed allocation client's own evidence that a GPU was allocated to this Colab run, or ValueError.
+
+    Read only. What must be on record for the job: one dispatch event binding this dispatcher, this route and these
+    inputs; one start event written by the client integrated in this tree (client_sha256); attempts numbered from 1
+    with no gap, at most six, every one before the last a confirmed refusal and the last GPU_ALLOCATED with its
+    evidence hash; no close event and no outcome or readings file (those exist only after six refusals)."""
+    job_id = run["job_id"]
+    prior = next((p for p in _section_s_prior_jobs(record) if p["job_id"] == job_id), None)
+    if prior is None or run.get("route") != "colab" or prior.get("route") != "colab":
+        raise ValueError("section_s Colab start needs the registered Colab packet")
+
+    def events(result):
+        return [e.get("detail") or {} for e in record.data.get("events", [])
+                if e.get("stage") == "job" and e.get("result") == result
+                and isinstance(e.get("detail"), dict) and e["detail"].get("job_id") == job_id]
+    dispatches, starts = events("section_s_dispatch"), events("section_s_colab_start")
+    attempts, closes = events("section_s_allocation_attempt"), events("section_s_allocation_close")
+    if len(dispatches) != 1 or len(starts) != 1:
+        raise ValueError("section_s Colab start needs exactly one recorded dispatch and one allocation start "
+                         "(the reviewed allocation client writes them); nothing was allocated on record")
+    identity = {"job_id": job_id, "authority_sha256": _SECTION_S_AUTHORITY,
+                "input_zip_sha256": prior["inputs_sha256"], "dispatcher": dispatches[0].get("dispatcher"),
+                "route": "colab", "allocation_only": True}
+    if (dispatches[0] != identity or not isinstance(identity["dispatcher"], str) or not identity["dispatcher"].strip()
+            or (dispatcher is not None and identity["dispatcher"] != dispatcher)):
+        raise ValueError("section_s Colab start: the dispatch record binds another dispatcher, route or input")
+    client_sha = hashlib.sha256((Path(__file__).resolve().parent.parent / "scripts/colab_cli_job.py").read_bytes()).hexdigest()
+    start = starts[0]
+    if (any(start.get(k) != v for k, v in identity.items()) or start.get("client_sha256") != client_sha
+            or not isinstance(start.get("start_id"), str) or not re.fullmatch(r"[0-9a-f]{32}", start["start_id"])
+            or not isinstance(start.get("sdk_version"), str) or not isinstance(start.get("sdk_sha256"), str)):
+        raise ValueError("section_s Colab start: the allocation start record is not the integrated client's")
+    if closes:
+        raise ValueError("section_s Colab start: the allocation was closed (six requests); nothing is allocated")
+    folder = f"jobs/{job_id}/"
+    for name in ("section-s-allocation-outcome.json", SECTION_S_READINGS_NAME):
+        if _section_s_root_file(record, folder + name).exists():
+            raise ValueError("section_s Colab start: a no-GPU outcome file exists; nothing is allocated")
+    if not 1 <= len(attempts) <= 6 or [a.get("attempt") for a in attempts] != list(range(1, len(attempts) + 1)):
+        raise ValueError("section_s Colab start needs one to six allocation attempts numbered without a gap")
+    for attempt in attempts:
+        if any(attempt.get(k) != v for k, v in identity.items()) or attempt.get("start_id") != start["start_id"] \
+                or attempt.get("client_sha256") != client_sha:
+            raise ValueError("section_s Colab start: an allocation attempt belongs to another start")
+    for attempt in attempts[:-1]:
+        if attempt.get("outcome") != "NO_GPU_CONFIRMED" or attempt.get("gpu_allocated") is not False:
+            raise ValueError("section_s Colab start: an earlier attempt is not a confirmed refusal; reconcile on "
+                             "Colab, never start")
+    last = attempts[-1]
+    if (last.get("outcome") != "GPU_ALLOCATED" or last.get("gpu_allocated") is not True
+            or last.get("evidence_status") != "CONFIRMED" or last.get("model_loaded") is not False
+            or last.get("generation_started") is not False or not isinstance(last.get("evidence_sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", last["evidence_sha256"])):
+        raise ValueError(f"section_s Colab start: the last allocation attempt is {last.get('outcome')}, not a "
+                         "confirmed GPU_ALLOCATED; an unknown answer is reconciled on Colab and never started")
+    return {"job_id": job_id, "start_id": start["start_id"], "attempt": last["attempt"],
+            "dispatcher": identity["dispatcher"], "evidence_sha256": last["evidence_sha256"],
+            "input_zip_sha256": prior["inputs_sha256"], "started_at": last.get("started_at")}
+
+
+def mark_section_s_colab_started(record, job_id, dispatcher, *, now=None):
+    """The Colab leg's start mark: allocated, armed and identified -> THIS -> stage -> execute -> stop.
+
+    Called once, by the allocation driver, after the reviewed client recorded GPU_ALLOCATED, the watchdog was armed on
+    the runtime and the runtime was identified, and before the job is staged or anything executes. It runs the one
+    gate (section_s_colab_gate: allocation, identity, watchdog, its live proof, the reservation that covers the
+    enforced lifetime, no stop, no begin, nothing unresolved), then moves the one Colab run from built to
+    attempt_started under the title lock and the ledger lock. mark_section_s_attempt_started (the RunPod request's
+    mark) opens nothing on Colab: it leaves no allocation evidence."""
+    now = now or datetime.now(timezone.utc)
+    with _section_s_lock(record):
+        register, run = _section_s_registered_job(record, job_id)
+        if run is None or run["route"] != "colab" or len(register["runs"]) != 1:
+            raise ValueError("section_s Colab start needs the single registered Colab run")
+        if run["state"] != "built" or not isinstance(dispatcher, str) or not dispatcher.strip():
+            raise ValueError("section_s Colab attempt is already started, void or spent, or dispatcher is missing")
+        facts = section_s_colab_gate(record, job_id, "mark", now=now, dispatcher=dispatcher)
+        from .budget import Ledger
+        ledger = Ledger((record.root / record.data["ledger"]).resolve())
+        with ledger.locked():   # held across the checks and the transition: no settlement can interleave
+            section_s_reservation(record, ledger, job_id)
+            register = json.loads(json.dumps(register))
+            register["runs"][0].update(state="attempt_started", dispatcher=dispatcher)
+            _section_s_save_register(record, register, "colab_attempt_started")
+        return facts
+
+
+def section_s_colab_ready(record, job_id, *, now=None):
+    """Read only: the gate's facts when this job is the section S Colab run, marked started and still fit to be staged
+    (section_s_colab_gate, stage "stage"); else ValueError saying what is missing. The gate of exchange-stage. The
+    execution's own gate is begin_section_s_colab_execution, which also writes the begin record."""
+    return section_s_colab_gate(record, job_id, "stage", now=now or datetime.now(timezone.utc))
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Owner section AK (22 December 2026): execution and failure recovery of the one Colab run.
+#
+# What the owner requires before generation: a confirmed and uniquely attributable runtime identity, a verified
+# worst-case reservation, an enforceable maximum lifetime, a tested automatic termination independent of the worker,
+# bounded read-only monitoring recovery, and protection against duplicate allocation and execution. An unknown
+# allocation outcome, a timeout, an unreadable listing or an ambiguous answer is never a refusal; a runtime whose
+# termination is not established keeps its reservation and is "unresolved"; nothing is voided, replaced or generated
+# again while that lasts. This block holds the records and the gates. The allocation driver
+# (scripts/colab_section_s_allocate.py) is the only writer of the facts; everything here that decides is read from the
+# record, never from an argument someone can pass.
+#
+# The earlier "no-void provision" (a run dispatched before any positive control could never be voided) is withdrawn.
+# A refusal is conclusive only with four elements: the one known no-capacity answer with the vendor's retries off, a
+# readable empty listing at least 30 s later, a readable empty closing listing, and proof that this same reader counts
+# a runtime that exists. Six complete refusals without that proof leave the void PENDING with the reservation open.
+SECTION_S_PREGEN_S = 900          # from the allocation request to the start of execution: the request itself, arming,
+                                  # identity, the start mark and staging
+SECTION_S_UPLOAD_MARGIN_S = 120   # after the job's own hard stop: its last upload
+SECTION_S_STOP_VERIFY_S = 300     # after the watchdog's end time: the stop and the bounded readings that verify it
+SECTION_S_CLOCK_SKEW_S = 60       # the runtime's clock may differ from the driver's by at most this at arming
+SECTION_S_MIN_GPU_MIB = 70 * 1024   # the job needs about 70 GiB: an ordinary 40 GB card means no generation
+SECTION_S_RATES_KEY = "section_s_colab"
+SECTION_S_APPROVED_ITEMS = {      # the two items of the independent read, by section_s_item_sha256
+    "neighbour": "89f43c78366f374b34cce54fd73212f0526fe2ad5da351888e7ffb4e025952f6",
+    "kailas": "375f14510a9d7a9172ea9f5288cb50eae136cd328518a9f81cdecad440b3837e"}
+SECTION_S_EDIT_SPEC_SHA256 = "28cd08c5a9c8fd32a2c2dab4e72c4536e425c485d641fa725a8568a42824afc5"   # the reviewed file
+SECTION_S_READER_KEYS = ("client_sha256", "sdk_version", "sdk_sha256", "route")
+SECTION_S_GUARDED_SCHEMA = "eav.section-s-guarded-reading/1"
+SECTION_S_ALLOCATION_READER = "section_s_allocation_reader"
+SECTION_S_IDENTITY = "section_s_runtime_identity"
+SECTION_S_ARMED = "section_s_watchdog_armed"
+SECTION_S_SECOND_LINE = "section_s_second_line_armed"
+SECTION_S_STOP = "section_s_colab_stop"
+SECTION_S_TERMINATION = "section_s_runtime_termination"
+SECTION_S_UNRESOLVED = "section_s_unresolved"
+SECTION_S_LISTING_READING = "section_s_listing_reading"
+SECTION_S_MONITORING = "section_s_monitoring"
+SECTION_S_EXEC_BEGIN = "section_s_colab_exec_begin"
+SECTION_S_EXEC_END = "section_s_colab_exec_end"
+# The watchdog's live qualification is its own small CPU-only job with its own reservation. Its records carry neither
+# the section S authority nor a section_s_ name: they are not part of the one run, and the run register stays unused
+# while the qualification is made.
+COLAB_QUAL_END_S = 300            # the qualification watchdog's end time, counted from its allocation request
+COLAB_QUAL_VERIFY_S = 180         # 30 s to settle and at most five readings 30 s apart
+COLAB_QUAL_BEFORE_END_S = 45      # SRE-19: the runtime must still be listed no longer than this before the end time
+SECTION_S_RECHECK_MAX_AGE_S = 120   # SRE-20: the identity re-check before execution is at most this old
+COLAB_QUAL_RESERVED = "colab_qualification_reserved"
+COLAB_QUAL_SETTLED = "colab_qualification_settled"
+COLAB_READER_CONTROL = "colab_reader_control"
+COLAB_READER_CONTROL_SCHEMA = "eav.colab-reader-control/1"
+COLAB_WATCHDOG_PROOF = "colab_watchdog_proof"
+COLAB_WATCHDOG_PROOF_SCHEMA = "eav.colab-watchdog-proof/2"
+COLAB_WATCHDOG_PROOF_RESULT = "WATCHDOG_ENDED_THE_RUNTIME"
+
+
+# SRE-17 and the named limit SRE-27, said once and used in every refusal after an unknown allocation outcome.
+SECTION_S_RUN_TOKEN = "section_s_run_token"   # fourth check: binds the first identity to the run of the request
+SECTION_S_NEVER_IDENTIFIED = (
+    "No runtime of this run was identified at its allocation (the listing never showed this job's own endpoint, the "
+    "driver stopped before the identification, or a request timed out, was cut off or answered in no known way). "
+    "Such a runtime is never stopped by this tool and is never identified afterwards, and no listing, empty or not, "
+    "is recorded as its termination: an empty listing shows that nothing is listed, not that nothing was allocated. "
+    "Nothing here bounds it unless its watchdog was armed. The rule is stop-and-reconcile: the tool stops itself, the "
+    "reservation stays open, nothing is settled, voided, replaced or requested again, and a person reads the "
+    "account's sessions and usage, ends there any runtime of this job, and reports to the owner. The only way out "
+    "of this state is the owner's decision after that check")
+
+
+def _section_s_hex64(value) -> bool:
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def _section_s_utc(value):
+    try:
+        at = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if at.utcoffset() is None or at.utcoffset().total_seconds() != 0:
+            raise ValueError()
+        return at
+    except (ValueError, TypeError, AttributeError):
+        raise ValueError("section_s evidence needs UTC timestamps") from None
+
+
+def _section_s_events_of(record, job_id, result):
+    return [e["detail"] for e in record.data.get("events", [])
+            if e.get("stage") == "job" and e.get("result") == result
+            and isinstance(e.get("detail"), dict) and e["detail"].get("job_id") == job_id]
+
+
+def _section_s_client_sha256() -> str:
+    return hashlib.sha256((Path(__file__).resolve().parent.parent / "scripts/colab_cli_job.py").read_bytes()).hexdigest()
+
+
+def section_s_edit_spec_sha256(spec) -> str:
+    """The sha256 of the spec as the reviewed file writes it, with the two things a build adds taken out again: the
+    job id and the plan approvals. The replacement route is the same reviewed spec, so "runpod" reads as "colab"."""
+    try:
+        body = json.loads(json.dumps(spec))
+    except (TypeError, ValueError):
+        raise ValueError("section_s spec cannot be serialised") from None
+    if not isinstance(body, dict):
+        raise ValueError("section_s spec is not an object")
+    body.pop("job_id", None)
+    if body.get("route") == "runpod":
+        body["route"] = "colab"
+    if isinstance(body.get("section_s"), dict):
+        body["section_s"]["plan_approvals"] = {}
+    text = json.dumps(body, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _section_s_pin_check(spec):
+    """SRE-10: the build and the plan approval take the two reviewed items and the reviewed spec file, and nothing
+    else. ValueError names what differs; nothing was reserved or written."""
+    rows = spec.get("items") if isinstance(spec, dict) else None
+    found = {}
+    for row in rows if isinstance(rows, list) else []:
+        if isinstance(row, dict) and isinstance(row.get("variant"), str):
+            found[row["variant"]] = section_s_item_sha256(row)
+    if found != SECTION_S_APPROVED_ITEMS:
+        raise ValueError("section_s items are not the two approved by the independent read: "
+                         + ", ".join(f"{name} {found.get(name, 'missing')[:12]} (approved {want[:12]})"
+                                     for name, want in sorted(SECTION_S_APPROVED_ITEMS.items()))
+                         + ". Nothing was reserved or written")
+    digest = section_s_edit_spec_sha256(spec)
+    if digest != SECTION_S_EDIT_SPEC_SHA256:
+        raise ValueError(f"section_s edit spec is not the reviewed file: apart from the job id and the plan approvals "
+                         f"it hashes to {digest[:12]}, and the reviewed file is {SECTION_S_EDIT_SPEC_SHA256[:12]}. "
+                         "Nothing was reserved or written")
+
+
+def _section_s_fallback_wait(record):
+    """Owner section AK: "If all six allocations are conclusively refused, preserve the existing evidence-backed void
+    procedure and wait." and "Do not start additional Colab allocation attempts or automatically dispatch RunPod."
+    Every path to the RunPod replacement (its build, its request gate, its start mark) calls this and stops here."""
+    raise ValueError("section_s: by the owner's decision of 22 December 2026 (section AK) the code waits after a void: "
+                     "no further Colab attempt and no RunPod build, request or start by any path. RunPod's eligibility "
+                     "is reported to the owner once the reservations settle; it is not dispatched here")
+
+
+# ---------------------------------------------------------------------------------------- lifetime and reservation
+def section_s_colab_lifetime(deadline_s) -> dict:
+    """The enforced lifetime of the Colab run, in seconds counted from the allocation request: the watchdog's absolute
+    end time, and the time the reservation covers (that end plus the bounded stop-and-verify window)."""
+    if type(deadline_s) is not int or deadline_s <= 0:
+        raise ValueError("section_s lifetime needs the job's hard stop in whole seconds")
+    end = SECTION_S_PREGEN_S + deadline_s + SECTION_S_UPLOAD_MARGIN_S
+    return {"deadline_s": deadline_s, "pregen_s": SECTION_S_PREGEN_S, "upload_margin_s": SECTION_S_UPLOAD_MARGIN_S,
+            "stop_verify_s": SECTION_S_STOP_VERIFY_S, "watchdog_after_request_s": end,
+            "reservation_s": end + SECTION_S_STOP_VERIFY_S}
+
+
+def section_s_colab_reservation(rates, deadline_s) -> dict:
+    """SRE-05: the reservation of the Colab run is the enforced lifetime times a rate for the 80 GB A100 that states
+    its source. rates.json holds both the rate and the figure to reserve (its own entry; the measured A100 rate other
+    jobs use is not touched). ValueError, with nothing reserved, when the entry is missing, the rate has no source, or
+    the stated figure is below lifetime times rate. The caps are the ledger's: no ceiling is raised here."""
+    row = rates.get(SECTION_S_RATES_KEY) if isinstance(rates, dict) else None
+    def number(value):
+        return type(value) in (int, float) and math.isfinite(value) and value > 0
+    if not isinstance(row, dict):
+        raise ValueError(f"section_s Colab reservation: rates.json has no {SECTION_S_RATES_KEY} entry (the rate of "
+                         "Colab's 80 GB A100 with its source, and the units to reserve). Nothing was reserved")
+    rate, status, source = row.get("units_per_hour_a100_80gb"), row.get("rate_status"), row.get("rate_source")
+    if (not number(rate) or status not in ("provisional", "measured")
+            or not isinstance(source, str) or not source.strip()):
+        raise ValueError("section_s Colab reservation: the rate of Colab's 80 GB A100 has no stated source (rates.json "
+                         f"{SECTION_S_RATES_KEY}: units_per_hour_a100_80gb, rate_status provisional or measured, "
+                         "rate_source). Nothing was reserved")
+    life = section_s_colab_lifetime(deadline_s)
+    required = life["reservation_s"] / 3600 * rate
+    stated = row.get("reservation_units")
+    if not number(stated) or stated + 1e-9 < required:
+        raise ValueError(f"section_s Colab reservation of {stated!r} CU is below the enforced lifetime times the rate "
+                         f"({life['reservation_s']} s at {rate:g} CU an hour = {required:.4f} CU). Nothing was reserved")
+    return {**life, "units_per_hour": rate, "rate_status": status, "required_units": round(required, 6),
+            "reserved_units": stated}
+
+
+def _section_s_colab_lifetime_of(record, run) -> dict:
+    """The lifetime block the build wrote into this run's hash-bound build manifest, checked against the constants of
+    this code (a packet built under other limits is not run under these)."""
+    manifest = json.loads(_section_s_root_file(record, run["packet"]["manifest"]["path"]).read_bytes())
+    block = (manifest.get("section_s") or {}).get("colab_lifetime") if isinstance(manifest, dict) else None
+    deadline = manifest.get("deadline_seconds") if isinstance(manifest, dict) else None
+    l4 = (((manifest.get("gpu") or {}).get("l4_settings") or {}).get("deadline_seconds")
+          if isinstance(manifest, dict) else None)
+    if type(deadline) is not int or not isinstance(block, dict):
+        raise ValueError("section_s: the built packet carries no enforced lifetime (owner section AK); it is not run")
+    want = section_s_colab_lifetime(max(deadline, l4 or 0))
+    rate, required = block.get("units_per_hour"), block.get("required_units")
+    if (any(block.get(k) != v for k, v in want.items()) or type(rate) not in (int, float) or rate <= 0
+            or type(required) not in (int, float)
+            or abs(required - want["reservation_s"] / 3600 * rate) > 1e-5):
+        raise ValueError("section_s: the built packet's lifetime differs from the enforced one; it is not run")
+    return dict(block)
+
+
+# ---------------------------------------------------------------------------------------------- reader and readings
+def _section_s_reader(value) -> dict:
+    """The reader's identity (the reviewed client's file hash, the SDK's version and file hash, the API route) when
+    well formed, else ValueError. Two readings are by the same reader only when all four are equal (SRE-14)."""
+    if (not isinstance(value, dict) or set(value) != set(SECTION_S_READER_KEYS)
+            or not _section_s_hex64(value["client_sha256"]) or not _section_s_hex64(value["sdk_sha256"])
+            or not isinstance(value["sdk_version"], str) or not value["sdk_version"].strip()
+            or value["route"] not in ("tunnel", "public")):
+        raise ValueError("section_s reader identity is malformed (client hash, SDK version, SDK hash, API route)")
+    return dict(value)
+
+
+def _section_s_guarded(fact):
+    """A guarded reading as evidence: the reviewed client's reading (readable, a plain count) with one endpoint hash
+    per listed runtime from the same request, and the reader's identity. Returns (time, set of hashes, reader);
+    ValueError for anything else. An unreadable reading is never an empty one."""
+    if (not isinstance(fact, dict) or fact.get("schema") != SECTION_S_GUARDED_SCHEMA
+            or set(fact) != {"schema", "reading", "reading_sha256", "endpoint_sha256s", "reader"}):
+        raise ValueError("section_s guarded reading is malformed")
+    reading, hashes = fact["reading"], fact["endpoint_sha256s"]
+    if (not isinstance(reading, dict) or set(reading) != {"schema", "observed_at", "readable", "assignment_count"}
+            or reading["schema"] != SECTION_S_LISTING_SCHEMA):
+        raise ValueError("section_s guarded reading does not hold the reviewed client's reading")
+    try:
+        digest = section_s_reading_hash(reading)
+    except (TypeError, ValueError):
+        raise ValueError("section_s guarded reading cannot be serialised") from None
+    if digest != fact["reading_sha256"]:
+        raise ValueError("section_s guarded reading hash mismatch")
+    count = reading["assignment_count"]
+    if (reading["readable"] is not True or type(count) is not int or count < 0 or not isinstance(hashes, list)
+            or len(hashes) != count or len(set(hashes)) != count or not all(_section_s_hex64(h) for h in hashes)):
+        raise ValueError("section_s guarded reading is not a readable listing with one endpoint hash per runtime")
+    return _section_s_utc(reading["observed_at"]), set(hashes), _section_s_reader(fact["reader"])
+
+
+def section_s_reader_controls(record) -> list:
+    """Every positive control on record: a guarded reading in which a runtime known to exist (identified by its
+    endpoint hash) was counted. Two sources: the qualification job's control file (hash-bound by its event) and a
+    matched identity of the section S run itself. Read only; anything malformed or changed is simply not a control."""
+    found = []
+    for event in record.data.get("events", []):
+        detail = event.get("detail")
+        if event.get("stage") != "job" or not isinstance(detail, dict):
+            continue
+        try:
+            if event.get("result") == COLAB_READER_CONTROL:
+                ref = detail["control"]
+                raw = _section_s_root_file(record, ref["path"]).read_bytes()
+                if hashlib.sha256(raw).hexdigest() != ref["sha256"]:
+                    continue
+                body = _section_s_strict_json(raw)
+                if (not isinstance(body, dict) or body.get("schema") != COLAB_READER_CONTROL_SCHEMA
+                        or body.get("job_id") != detail.get("job_id")):
+                    continue
+                at, hashes, reader = _section_s_guarded(body["guarded"])
+                endpoint = body["endpoint_sha256"]
+            elif event.get("result") == SECTION_S_IDENTITY and detail.get("matched") is True:
+                at, hashes, reader = _section_s_guarded(detail["guarded"])
+                endpoint = detail["endpoint_sha256"]
+            else:
+                continue
+        except (ValueError, OSError, KeyError, TypeError):
+            continue
+        if _section_s_hex64(endpoint) and endpoint in hashes:
+            found.append({"reader": reader, "observed_at": at, "job_id": detail.get("job_id")})
+    return found
+
+
+def _colab_watchdog_proof_check(body):
+    """The internal consistency of a watchdog proof file; ValueError says what fails. The file says: on this route,
+    with this reader, this watchdog was armed on a runtime that the reader then counted (the control), and after the
+    watchdog's end time the same reader no longer listed that runtime, while the driver had run no stop command."""
+    keys = {"schema", "job_id", "result", "reader", "driver_sha256", "watchdog_sha256", "arm_sha256",
+            "endpoint_sha256", "request_started_at", "end_at", "armed", "control", "before", "after",
+            "driver_stop_commands", "accelerator"}
+    if not isinstance(body, dict) or set(body) != keys or body["schema"] != COLAB_WATCHDOG_PROOF_SCHEMA:
+        raise ValueError("the proof file is malformed")
+    reader = _section_s_reader(body["reader"])
+    armed, endpoint = body["armed"], body["endpoint_sha256"]
+    end_at = _section_s_utc(body["end_at"])
+    if (body["result"] != COLAB_WATCHDOG_PROOF_RESULT or not _section_s_hex64(body["watchdog_sha256"])
+            or not _section_s_hex64(body["driver_sha256"]) or not _section_s_hex64(endpoint)
+            or type(body["driver_stop_commands"]) is not int or body["driver_stop_commands"] != 0
+            or not isinstance(armed, dict) or armed.get("address_present") is not True
+            or armed.get("alive") is not True or armed.get("watchdog_sha256") != body["watchdog_sha256"]
+            or not _section_s_hex64(body["arm_sha256"]) or armed.get("arm_sha256") != body["arm_sha256"]
+            or _section_s_utc(armed.get("end_at")) != end_at or _section_s_utc(body["request_started_at"]) >= end_at):
+        raise ValueError("the proof file does not show an armed watchdog (its source and the arm cell that started "
+                         "it, both by hash) and an untouched driver")
+    control_at, control_hashes, control_reader = _section_s_guarded(body["control"])
+    after_at, after_hashes, after_reader = _section_s_guarded(body["after"])
+    if control_reader != reader or after_reader != reader:
+        raise ValueError("the proof's readings are by another reader")
+    if endpoint not in control_hashes or control_at >= end_at:
+        raise ValueError("the proof's control does not count the runtime before the end time")
+    # SRE-19: a runtime that ended by itself is no proof. A readable listing by the same reader must still hold the
+    # runtime shortly before the end time; only then does its absence afterwards say that the watchdog ended it.
+    before_at, before_hashes, before_reader = _section_s_guarded(body["before"])
+    if (before_reader != reader or endpoint not in before_hashes or before_at < control_at or before_at >= end_at
+            or (end_at - before_at).total_seconds() > COLAB_QUAL_BEFORE_END_S):
+        raise ValueError("the proof does not show the runtime still listed within "
+                         f"{COLAB_QUAL_BEFORE_END_S} s before the end time: a runtime that was gone earlier ended by "
+                         "itself, and that is not proven")
+    window = COLAB_QUAL_VERIFY_S + SECTION_S_STOP_VERIFY_S
+    if endpoint in after_hashes or after_at < end_at or (after_at - end_at).total_seconds() > window:
+        raise ValueError("the proof does not show the runtime gone within the bounded window after the end time")
+    return reader
+
+
+def section_s_watchdog_proof(record, reader, watchdog_sha256, arm_sha256) -> dict:
+    """The recorded live proof that THIS watchdog (by the hash of its source), started by THIS arm cell (by the hash
+    of its template, retries and gap included: SRE-21), ended a runtime on THIS route with THIS reader (client hash,
+    SDK version and hash, API route), or ValueError. It is a prerequisite read from the record (a hash-bound file
+    named by a colab_watchdog_proof event); nothing can be passed in its place."""
+    reader = _section_s_reader(reader)
+    if not _section_s_hex64(watchdog_sha256) or not _section_s_hex64(arm_sha256):
+        raise ValueError("section_s watchdog or arm cell hash is malformed")
+    reasons = []
+    for event in record.data.get("events", []):
+        detail = event.get("detail")
+        if event.get("stage") != "job" or event.get("result") != COLAB_WATCHDOG_PROOF or not isinstance(detail, dict):
+            continue
+        try:
+            ref = detail["proof"]
+            raw = _section_s_root_file(record, ref["path"]).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != ref["sha256"]:
+                raise ValueError("the proof file changed after it was recorded")
+            body = _section_s_strict_json(raw)
+            if _colab_watchdog_proof_check(body) != reader:
+                raise ValueError("the proof is for another reader (client, SDK or API route)")
+            if body["watchdog_sha256"] != watchdog_sha256:
+                raise ValueError("the proof is for another watchdog source")
+            if body["arm_sha256"] != arm_sha256:
+                raise ValueError("the proof is for another arm cell (the command that starts the watchdog)")
+            if body["job_id"] != detail.get("job_id"):
+                raise ValueError("the proof names another job than its event")
+            return {"path": ref["path"], "sha256": ref["sha256"], "job_id": body["job_id"]}
+        except (ValueError, OSError, KeyError, TypeError) as error:
+            reasons.append(str(error))
+    raise ValueError("section_s: the watchdog is not proven live on this route (no matching proof record: "
+                     + ("; ".join(sorted(set(reasons))) if reasons else "none is on record")
+                     + "). Until the CPU-only qualification has recorded one, the stop-and-reconcile rule stands and "
+                     "section S is not dispatched")
+
+
+# ------------------------------------------------------------------------------------------------- runtime state
+def _section_s_first_identity(identities):
+    """The matched FIRST identification of this run's runtime, or None. Only the first identity record counts (third
+    re-check, SRE-28): it is made straight after the allocation, from the entry the allocation request wrote. A later
+    record never makes a runtime identified, so nothing is ever stopped or recorded as ended on a later reading of
+    the local entry."""
+    return identities[0] if identities and identities[0].get("matched") is True else None
+
+
+def _section_s_termination_evidence(record, guarded, identity):
+    """Termination is established only for a runtime that was identified at its allocation (its matched first
+    identity), and only by a readable listing, from the reader that identified it and with a positive control on
+    record, that is not older than that identification and no longer holds its endpoint hash. An exit code or a
+    timeout is not evidence. For a runtime that was NEVER identified nothing is evidence: no listing, empty or not,
+    is its termination, whatever the answer to the request was (SRE-17, SRE-28). ValueError says what is missing."""
+    at, hashes, reader = _section_s_guarded(guarded)
+    if identity is None:
+        raise ValueError(SECTION_S_NEVER_IDENTIFIED)
+    if at < _section_s_guarded(identity.get("guarded"))[0]:
+        raise ValueError("the reading is older than the identification of the runtime: it is not evidence of what "
+                         "came after")
+    if not any(c["reader"] == reader and c["observed_at"] <= at for c in section_s_reader_controls(record)):
+        raise ValueError("no positive control of this reader is on record: its listing is not evidence of absence")
+    if _section_s_reader((identity.get("guarded") or {}).get("reader")) != reader:
+        raise ValueError("the reading is by another reader than the one that identified the runtime")
+    if identity["endpoint_sha256"] in hashes:
+        raise ValueError("the identified runtime is still listed")
+    return at, reader
+
+
+def section_s_colab_runtime(record, job_id) -> dict:
+    """What the record says of the Colab run's runtime. Read only, and derived from the evidence, so a driver killed
+    at any point leaves the right answer behind.
+
+    "unresolved" lists the causes for which a runtime may exist while its termination is not established:
+    ALLOCATION_UNKNOWN (an answer that was neither the known success nor the known refusal, or a timeout),
+    ALLOCATION_NOT_CLOSED (requests were made and the sequence has no close), IDENTITY_UNCONFIRMED (a GPU was
+    allocated and the listing did not show this job's runtime), STOP_UNCONFIRMED (a stop was asked for and no
+    readable listing shows the runtime gone), and any cause the driver recorded itself. A confirmed termination
+    clears them, and a termination exists only for a runtime with a matched FIRST identification ("identity"): a
+    never-identified runtime stays unresolved until the owner decides. "live" is an allocated runtime with no cause
+    against it and no termination: the normal state between the allocation and the stop.
+
+    RUNTIME_NEVER_IDENTIFIED is also DERIVED here, with no record written (fifth check): a GPU was allocated, no
+    identity record exists, and the driver run that made the request (the only one that can identify it; its process
+    id stands in its run-token record) is no longer running. So a requesting run killed between READY and its
+    identity reads as never identified at once, wherever the state is read, and not as "live"."""
+    starts, attempts, closes, identities, armed, stops, begun = [], [], [], [], [], [], []
+    explicit, terminated, tokens = [], None, []
+    for event in record.data.get("events", []):
+        detail = event.get("detail")
+        if event.get("stage") != "job" or not isinstance(detail, dict) or detail.get("job_id") != job_id:
+            continue
+        result = event.get("result")
+        if result == "section_s_colab_start":
+            starts.append(detail)
+        elif result == "section_s_allocation_attempt":
+            attempts.append(detail)
+        elif result == "section_s_allocation_close":
+            closes.append(detail)
+        elif result == SECTION_S_IDENTITY:
+            identities.append(detail)
+        elif result == SECTION_S_ARMED:
+            armed.append(detail)
+        elif result == SECTION_S_STOP:
+            stops.append(detail)
+        elif result == SECTION_S_EXEC_BEGIN:
+            begun.append(detail)
+        elif result == SECTION_S_UNRESOLVED:
+            explicit.append(str(detail.get("cause")))
+        elif result == SECTION_S_RUN_TOKEN:
+            tokens.append(detail)
+        elif result == SECTION_S_TERMINATION and detail.get("confirmed") is True:
+            try:
+                _section_s_termination_evidence(record, detail.get("guarded"), _section_s_first_identity(identities))
+            except (ValueError, KeyError, TypeError, AttributeError):
+                continue   # a termination record without its evidence establishes nothing
+            terminated, explicit = detail, []
+    allocated = [a for a in attempts if a.get("outcome") == "GPU_ALLOCATED"]
+    unknown = [a for a in attempts if a.get("outcome") not in ("GPU_ALLOCATED", "NO_GPU_CONFIRMED")]
+    refused_closed = (bool(starts) and len(closes) == 1 and len(attempts) == 6 and not allocated and not unknown
+                      and all(c.get("assignments_empty") is True for c in closes))
+    possible = (bool(starts) or bool(attempts)) and not refused_closed
+    identity = _section_s_first_identity(identities)
+    causes = []
+    if possible and terminated is None:
+        if unknown:
+            causes.append("ALLOCATION_UNKNOWN")
+        elif not allocated:
+            causes.append("ALLOCATION_NOT_CLOSED")
+        if allocated and identities and identity is None:
+            causes.append("IDENTITY_UNCONFIRMED")
+        if allocated and not identities and tokens and not _section_s_driver_alive(tokens[-1]):
+            causes.append("RUNTIME_NEVER_IDENTIFIED")
+        if stops:
+            causes.append("STOP_UNCONFIRMED")
+    causes += [c for c in explicit if c not in causes]
+    return {"started": bool(starts), "refused_closed": refused_closed,
+            "allocated": allocated[-1] if allocated else None, "identity": identity,
+            "identities": len(identities), "armed": armed[-1] if armed else None, "arms": len(armed),
+            "stops": len(stops), "begun": len(begun), "terminated": terminated, "unresolved": causes,
+            "live": possible and terminated is None and not causes}
+
+
+def _section_s_driver_alive(token) -> bool:
+    """Whether the driver run that left this run-token record is still running on this computer: its own process,
+    or a process of that id that exists. A record without a process id, or a process that is gone, is not alive.
+    (A process id the system gave to another program reads as alive; then the state reads as it did before this
+    check, until a later command records the cause.)"""
+    pid = token.get("driver_pid")
+    if type(pid) is not int or pid <= 0:
+        return False
+    if pid == os.getpid():
+        return True
+    try:
+        os.kill(pid, 0)
+    except PermissionError:
+        return True
+    except (ProcessLookupError, OSError):
+        return False
+    return True
+
+
+def _section_s_refuse_uncertain(record, job_id, action, *, live_ok=False):
+    """The one guard of close, void, fallback, build, settlement, staging, execution and the start mark: ValueError
+    while the runtime state is unresolved (and, unless live_ok, while a runtime is allocated with no termination on
+    record). The reservation stays open in both cases."""
+    state = section_s_colab_runtime(record, job_id)
+    if state["unresolved"]:
+        raise ValueError(f"section_s {action} refused: the Colab runtime state is UNRESOLVED ("
+                         + ", ".join(state["unresolved"]) + "). A runtime may exist and its termination is not "
+                         "established, so the reservation stays open and nothing is closed, voided, replaced, built, "
+                         "staged or executed. "
+                         + (SECTION_S_NEVER_IDENTIFIED if state["identity"] is None else
+                            "Only a recorded termination with its evidence leaves this state (the driver's "
+                            "--reconcile, a read-only guarded listing)"))
+    if state["live"] and not live_ok:
+        raise ValueError(f"section_s {action} refused: a Colab runtime of this run is allocated and no termination is "
+                         "on record; stop it by its identified endpoint and verify (the driver's --stop)")
+    return state
+
+
+def _section_s_colab_job(record, job_id):
+    register, run = _section_s_registered_job(record, job_id)
+    if register is None or run is None or run["route"] != "colab" or len(register["runs"]) != 1:
+        raise ValueError("section_s: this is not the single registered Colab run")
+    return register, run
+
+
+def _section_s_event(record, result, job_id, detail):
+    record.event("job", result, {"job_id": job_id, "authority_sha256": _SECTION_S_AUTHORITY, **detail})
+
+
+def record_section_s_allocation_reader(record, job_id, phase, reader, driver_sha256, watchdog_sha256):
+    """SRE-14: who reads the listing for this allocation, recorded at its start and again at its close (the reviewed
+    client's own start record carries no API route). One record per phase; a second is refused."""
+    if phase not in ("start", "close"):
+        raise ValueError("section_s allocation reader phase is start or close")
+    with _section_s_lock(record):
+        _section_s_colab_job(record, job_id)
+        reader = _section_s_reader(reader)
+        earlier = [d for d in _section_s_events_of(record, job_id, SECTION_S_ALLOCATION_READER)
+                   if d.get("phase") == phase]
+        if earlier:
+            # the start record may be found again only while the client has not started (a refusal before any
+            # request, for example an unreadable preliminary listing), and only for the same reader
+            if (phase == "start" and len(earlier) == 1 and earlier[0].get("reader") == reader
+                    and not _section_s_events_of(record, job_id, "section_s_colab_start")):
+                return
+            raise ValueError(f"section_s allocation reader ({phase}) is already recorded; an allocation is never "
+                             "started twice")
+        _section_s_event(record, SECTION_S_ALLOCATION_READER, job_id, {
+            "phase": phase, "reader": reader, "driver_sha256": driver_sha256, "watchdog_sha256": watchdog_sha256})
+
+
+def record_section_s_run_token(record, job_id, token_sha256, driver_pid=None):
+    """Fourth check (SRE-28, the resume): the driver run that is about to make the allocation request leaves the
+    sha256 of a token it keeps in its own memory only. The identity of this run's runtime is accepted only with that
+    token (record_section_s_identity), so a later process, which cannot know it, can never identify a runtime. It
+    is written before the request and refused once the allocation has started (the reviewed client writes the
+    request's own record and is not changed, so this record stands beside it); when a run ended before any request,
+    the next run's token replaces it. `driver_pid` is that run's process id: the state reader uses it to tell a
+    requesting run that is still working from one that died before its identification."""
+    if not _section_s_hex64(token_sha256):
+        raise ValueError("section_s run token hash is malformed")
+    if driver_pid is not None and (type(driver_pid) is not int or driver_pid <= 0):
+        raise ValueError("section_s run token: the driver's process id is malformed")
+    with _section_s_lock(record):
+        _section_s_colab_job(record, job_id)
+        if (_section_s_events_of(record, job_id, "section_s_colab_start")
+                or _section_s_events_of(record, job_id, "section_s_allocation_attempt")):
+            raise ValueError("section_s run token: the allocation of this run was already started; only the driver "
+                             "run that made the request holds its token")
+        _section_s_event(record, SECTION_S_RUN_TOKEN, job_id, {"token_sha256": token_sha256,
+                                                               "driver_pid": driver_pid})
+
+
+def record_section_s_identity(record, job_id, *, endpoint_sha256, guarded, driver_sha256, run_token=None) -> dict:
+    """SRE-03: the runtime is identified, not counted. `endpoint_sha256` is the hash of the endpoint in the vendor's
+    local entry for this job's session (None when there is none); `guarded` is the listing read with the guarded
+    reader. matched: that hash is among the listed runtimes. sole: it is the only runtime listed. Only the hash is
+    ever recorded. Returns the event detail.
+
+    Fourth check: only the driver run that made the allocation request may write it. `run_token` must be the token
+    whose sha256 that run left on record before its request (record_section_s_run_token); the token itself is never
+    recorded. Without it, or with another, ValueError and nothing is recorded: a resume, or any later process, never
+    identifies a runtime."""
+    with _section_s_lock(record):
+        _, run = _section_s_colab_job(record, job_id)
+        tokens = _section_s_events_of(record, job_id, SECTION_S_RUN_TOKEN)
+        if (not tokens or not isinstance(run_token, str) or not run_token
+                or hashlib.sha256(run_token.encode("utf-8")).hexdigest() != tokens[-1].get("token_sha256")):
+            raise ValueError("section_s identity: a runtime is identified only by the driver run that made its "
+                             "allocation request (that run's token is required, and it exists in that run's memory "
+                             "only); nothing was recorded")
+        allocation = _section_s_colab_allocation(record, run)
+        try:
+            _, hashes, _ = _section_s_guarded(guarded)
+        except ValueError:
+            hashes = None
+        matched = hashes is not None and _section_s_hex64(endpoint_sha256) and endpoint_sha256 in hashes
+        detail = {"start_id": allocation["start_id"], "attempt": allocation["attempt"],
+                  "endpoint_sha256": endpoint_sha256 if _section_s_hex64(endpoint_sha256) else None,
+                  "guarded": guarded, "readable": hashes is not None, "matched": bool(matched),
+                  "sole": bool(matched) and len(hashes) == 1,
+                  "others": (len(hashes) - 1) if matched else (len(hashes) if hashes is not None else None),
+                  "driver_sha256": driver_sha256}
+        _section_s_event(record, SECTION_S_IDENTITY, job_id, detail)
+        return detail
+
+
+def record_section_s_armed(record, job_id, *, receipt, end_at, driver_now, driver_sha256) -> dict:
+    """SRE-01: what the runtime answered when its watchdog was armed (the first command on it, before any download).
+    The receipt's facts are recorded as given, with the clock difference the driver measured; whether they are good
+    enough is decided by the gate, not here."""
+    with _section_s_lock(record):
+        _, run = _section_s_colab_job(record, job_id)
+        allocation = _section_s_colab_allocation(record, run)
+        receipt = receipt if isinstance(receipt, dict) else {}
+        now = receipt.get("runtime_now")
+        skew = round(now - driver_now.timestamp(), 1) if type(now) in (int, float) else None
+        detail = {"start_id": allocation["start_id"], "attempt": allocation["attempt"],
+                  "end_at": end_at.isoformat(), "receipt": bool(receipt),
+                  "receipt_end_epoch": receipt.get("end_epoch"), "pid": receipt.get("pid"),
+                  "alive": receipt.get("alive") is True, "address_present": receipt.get("address_present") is True,
+                  "already_armed": receipt.get("already_armed") is True,
+                  "watchdog_sha256": receipt.get("watchdog_sha256"), "arm_sha256": receipt.get("arm_sha256"),
+                  "gpu_memory_mib": receipt.get("gpu_memory_mib"), "clock_skew_s": skew,
+                  "driver_sha256": driver_sha256}
+        _section_s_event(record, SECTION_S_ARMED, job_id, detail)
+        return detail
+
+
+def record_section_s_second_line(record, job_id, *, pid):
+    """The second line (a detached process on the driver's side, started before the first request) is running. It
+    waits for the allocation, then for the watchdog's end time, and stops the identified endpoint if no termination
+    is on record by then. It is a second line only: the watchdog on the runtime is the first."""
+    with _section_s_lock(record):
+        _section_s_colab_job(record, job_id)
+        _section_s_event(record, SECTION_S_SECOND_LINE, job_id, {"pid": pid})
+
+
+def section_s_colab_preflight(record, job_id, reader, watchdog_sha256, arm_sha256) -> dict:
+    """Before the first allocation request, read only: the single registered Colab run is built and was never started,
+    its packet is unchanged and carries the enforced lifetime, the reader is the integrated client, the watchdog's
+    live proof for this reader and this watchdog source is ON RECORD (a prerequisite, not something to pass), and the
+    open reservation covers the enforced lifetime. ValueError says what is missing; then no request is made."""
+    _, run = _section_s_colab_job(record, job_id)
+    if run["state"] != "built":
+        raise ValueError(f"the section S Colab run is {run['state']}; it is not allocated again")
+    if (_section_s_events_of(record, job_id, "section_s_colab_start")
+            or _section_s_events_of(record, job_id, "section_s_allocation_attempt")):
+        raise ValueError("the allocation of this run was already started; it is never restarted")
+    _section_s_packet(record, run)
+    life = _section_s_colab_lifetime_of(record, run)
+    reader = _section_s_reader(reader)
+    if reader["client_sha256"] != _section_s_client_sha256():
+        raise ValueError("the reader is not the integrated allocation client")
+    proof = section_s_watchdog_proof(record, reader, watchdog_sha256, arm_sha256)
+    from .budget import Ledger
+    pinned = record.data.get("ledger")
+    if not isinstance(pinned, str) or not pinned:
+        raise ValueError("section_s start requires the pinned ledger")
+    reserved = section_s_reservation(record, Ledger((record.root / pinned).resolve()), job_id).get("forecast_units")
+    if type(reserved) not in (int, float) or reserved + 1e-9 < life["required_units"]:
+        raise ValueError(f"the open reservation of {reserved!r} CU does not cover the enforced lifetime "
+                         f"({life['required_units']} CU)")
+    return {"lifetime": life, "proof": proof, "reserved_units": reserved}
+
+
+def record_section_s_stop(record, job_id, *, endpoint_sha256, reason, exit_code, timed_out):
+    """A stop command was run against the identified endpoint. From this record on the run is never marked, staged or
+    executed (SRE-07), and until a termination is recorded its state is unresolved (STOP_UNCONFIRMED)."""
+    with _section_s_lock(record):
+        _section_s_colab_job(record, job_id)
+        identity = section_s_colab_runtime(record, job_id)["identity"]
+        if identity is None or identity["endpoint_sha256"] != endpoint_sha256:
+            raise ValueError("section_s stop record: the endpoint is not the one this run's runtime was identified "
+                             "by at its allocation")
+        _section_s_event(record, SECTION_S_STOP, job_id, {
+            "endpoint_sha256": endpoint_sha256, "reason": reason, "exit_code": exit_code, "timed_out": timed_out})
+
+
+def record_section_s_termination(record, job_id, *, guarded, via) -> dict:
+    """Record that this run's runtime is gone, on evidence only (_section_s_termination_evidence). `via` says what
+    ended it as far as the driver knows (stop, watchdog, reconcile); it is a label, never evidence. ValueError, with
+    nothing recorded, when the evidence does not establish it."""
+    with _section_s_lock(record):
+        _section_s_colab_job(record, job_id)
+        state = section_s_colab_runtime(record, job_id)
+        if not state["started"]:
+            raise ValueError("section_s termination: no allocation of this run was started")
+        at, reader = _section_s_termination_evidence(record, guarded, state["identity"])
+        detail = {"confirmed": True, "via": via, "guarded": guarded, "observed_at": at.isoformat(),
+                  "endpoint_sha256": state["identity"]["endpoint_sha256"], "reader": reader}
+        _section_s_event(record, SECTION_S_TERMINATION, job_id, detail)
+        return detail
+
+
+def record_section_s_unresolved(record, job_id, cause):
+    """The driver's own finding that the runtime state is unresolved (for example MONITORING_LOST). Append only; a
+    later recorded termination clears it."""
+    if not isinstance(cause, str) or not re.fullmatch(r"[A-Z][A-Z0-9_]{2,60}", cause):
+        raise ValueError("section_s unresolved cause is a plain upper-case name")
+    with _section_s_lock(record):
+        _section_s_colab_job(record, job_id)
+        _section_s_event(record, SECTION_S_UNRESOLVED, job_id, {"cause": cause})
+
+
+def record_section_s_listing_reading(record, job_id, guarded, purpose):
+    """A guarded reading kept as a record (bounded monitoring, the fresh listing a pending void waits for). It decides
+    nothing by being recorded."""
+    with _section_s_lock(record):
+        _section_s_colab_job(record, job_id)
+        _section_s_event(record, SECTION_S_LISTING_READING, job_id, {"purpose": purpose, "guarded": guarded})
+
+
+def _section_s_void_control(record, job_id, start, close):
+    """SRE-06: the fourth element of a conclusive refusal. The reader of this allocation (client hash, SDK version and
+    file hash, API route: recorded at its start and at its close, equal to each other and to the client's own start
+    record) must have a positive control on record, and an empty readable listing by that same reader must be later
+    than the control: the closing listing when the control came first, otherwise a fresh one. Without it the void is
+    PENDING: the reservation stays open and nothing else is dispatched."""
+    phases = {}
+    for detail in _section_s_events_of(record, job_id, SECTION_S_ALLOCATION_READER):
+        phases.setdefault(detail.get("phase"), []).append(detail)
+    if set(phases) != {"start", "close"} or any(len(v) != 1 for v in phases.values()):
+        raise ValueError("section_s void is PENDING: the reader of this allocation (client, SDK and API route) is not "
+                         "on record once at its start and once at its close, so its empty listings cannot be tied to "
+                         "a positive control. The reservation stays open and nothing else is dispatched")
+    reader = _section_s_reader(phases["start"][0].get("reader"))
+    if (_section_s_reader(phases["close"][0].get("reader")) != reader
+            or any(reader[k] != start.get(k) for k in ("client_sha256", "sdk_version", "sdk_sha256"))):
+        raise ValueError("section_s void refused: the reader's identity differs between the start record, the close "
+                         "record and the allocation client's own start record")
+    controls = section_s_reader_controls(record)
+    mine = [c for c in controls if c["reader"] == reader]
+    if not mine:
+        raise ValueError("section_s void is PENDING: no positive control of this allocation's reader is on record "
+                         "(the same client hash, SDK version and file hash, and API route must have counted a runtime "
+                         "that exists)" + ("; a control by another client, SDK or route does not count" if controls
+                                           else "")
+                         + ". Six refusals void nothing until then: the reservation stays open and nothing else is "
+                         "dispatched")
+    earliest = min(c["observed_at"] for c in mine)
+    if earliest <= _section_s_utc(close.get("at")):
+        return reader
+    for detail in _section_s_events_of(record, job_id, SECTION_S_LISTING_READING):
+        try:
+            at, hashes, by = _section_s_guarded(detail.get("guarded"))
+        except ValueError:
+            continue
+        if by == reader and not hashes and at > earliest:
+            return reader
+    raise ValueError("section_s void is PENDING: the positive control came after the closing listing, so a fresh "
+                     "readable empty listing by the same reader is needed after it (the driver's --reconcile). The "
+                     "reservation stays open and nothing else is dispatched")
+
+
+def section_s_colab_gate(record, job_id, stage, *, now, dispatcher=None) -> dict:
+    """The one gate of the Colab run's start mark ("mark"), staging ("stage") and execution ("execute"). Read only.
+
+    In the record there must be: the allocation client's confirmed GPU_ALLOCATED; an identity that matched and was the
+    only runtime listed; the watchdog armed on the runtime (alive, its address present, its end time the allocation
+    request plus the enforced lifetime, the runtime's clock within tolerance, the card's memory at least what the job
+    needs); a live proof of that same watchdog on that same route and reader; an open reservation that covers the
+    enforced lifetime; no stop, no termination, no begun execution and no unresolved cause. And `now` must be before
+    the watchdog's end time, with the job's own hard stop and its last upload still fitting for "execute". A missing
+    one means no generation; ValueError says which."""
+    if stage not in ("mark", "stage", "execute"):
+        raise ValueError("section_s gate stage is mark, stage or execute")
+    register, run = _section_s_registered_job(record, job_id)
+    if run is None:
+        raise ValueError("section_s job has no run in the register")
+    if run["route"] != "colab" or len(register["runs"]) != 1:
+        raise ValueError("the section S RunPod replacement is never staged or executed on Colab")
+    wanted = "built" if stage == "mark" else "attempt_started"
+    if run["state"] != wanted:
+        raise ValueError(f"the section S Colab run is in state {run['state']}, not {wanted}: the order is allocated, "
+                         "armed and identified, start mark, stage, execute, stop")
+    _section_s_packet(record, run)
+    allocation = _section_s_colab_allocation(record, run, dispatcher if stage == "mark" else run["dispatcher"])
+    state = _section_s_refuse_uncertain(record, job_id, {"mark": "start mark", "stage": "staging",
+                                                         "execute": "execution"}[stage], live_ok=True)
+    if state["stops"] or state["terminated"] is not None:
+        raise ValueError("section_s: a stop or a termination of this run's runtime is on record; a stopped session is "
+                         "never marked, staged or executed")
+    if state["begun"]:
+        raise ValueError("section_s: an execution of this job was already begun; it is never begun twice")
+    identity = state["identity"]
+    if (identity is None or state["identities"] != 1 or identity.get("sole") is not True
+            or identity.get("start_id") != allocation["start_id"] or identity.get("attempt") != allocation["attempt"]):
+        raise ValueError("section_s: no generation without a confirmed and uniquely attributable runtime: exactly one "
+                         "identity record, matched to this job's endpoint, with no other runtime listed")
+    _, _, reader = _section_s_guarded(identity["guarded"])
+    start = _section_s_events_of(record, job_id, "section_s_colab_start")[0]
+    if (reader["client_sha256"] != _section_s_client_sha256()
+            or any(reader[k] != start.get(k) for k in ("client_sha256", "sdk_version", "sdk_sha256"))):
+        raise ValueError("section_s: the runtime was identified by another reader than the allocation's")
+    life = _section_s_colab_lifetime_of(record, run)
+    armed = state["armed"]
+    request_at = _section_s_utc(allocation["started_at"])
+    end_at = request_at.timestamp() + life["watchdog_after_request_s"]
+    if armed is None or state["arms"] != 1:
+        raise ValueError("section_s: no generation without the watchdog armed on the runtime (exactly one arming "
+                         "record)")
+    memory, skew = armed.get("gpu_memory_mib"), armed.get("clock_skew_s")
+    if (armed.get("receipt") is not True or armed.get("alive") is not True
+            or not _section_s_hex64(armed.get("watchdog_sha256")) or not _section_s_hex64(armed.get("arm_sha256"))
+            or armed.get("start_id") != allocation["start_id"] or type(armed.get("pid")) is not int):
+        raise ValueError("section_s: no generation: the watchdog gave no receipt of a live detached process armed by "
+                         "this allocation")
+    if armed.get("address_present") is not True:
+        raise ValueError("section_s: no generation: the runtime has no address for the watchdog to end it with")
+    if (type(armed.get("receipt_end_epoch")) not in (int, float) or abs(armed["receipt_end_epoch"] - end_at) > 1
+            or abs(_section_s_utc(armed.get("end_at")).timestamp() - end_at) > 1):
+        raise ValueError("section_s: no generation: the watchdog's end time is not the allocation request plus the "
+                         f"enforced lifetime of {life['watchdog_after_request_s']} s")
+    if type(skew) not in (int, float) or abs(skew) > SECTION_S_CLOCK_SKEW_S:
+        raise ValueError("section_s: no generation: the runtime's clock differs from the driver's by more than "
+                         f"{SECTION_S_CLOCK_SKEW_S} s, so the watchdog's end time is not the enforced one")
+    if type(memory) is not int or memory < SECTION_S_MIN_GPU_MIB:
+        raise ValueError(f"section_s: no generation: the card has {memory!r} MiB and the job needs "
+                         f"{SECTION_S_MIN_GPU_MIB} MiB (an 80 GB card); stop the identified endpoint and verify")
+    proof = section_s_watchdog_proof(record, reader, armed["watchdog_sha256"], armed["arm_sha256"])
+    from .budget import Ledger
+    pinned = record.data.get("ledger")
+    if not isinstance(pinned, str) or not pinned:
+        raise ValueError("section_s start requires the pinned ledger")
+    row = section_s_reservation(record, Ledger((record.root / pinned).resolve()), job_id)
+    reserved = row.get("forecast_units")
+    if type(reserved) not in (int, float) or reserved + 1e-9 < life["required_units"]:
+        raise ValueError(f"section_s: no generation: the open reservation of {reserved!r} CU does not cover the "
+                         f"enforced lifetime ({life['required_units']} CU)")
+    if not isinstance(now, datetime) or now.utcoffset() is None:
+        raise ValueError("section_s gate needs the current UTC time")
+    left = end_at - now.timestamp()
+    need = life["deadline_s"] + life["upload_margin_s"] if stage == "execute" else 0
+    if left <= need:
+        raise ValueError(f"section_s: no generation: {max(left, 0):.0f} s are left before the watchdog's end time and "
+                         f"{need} s are needed (the job's own hard stop and its last upload); stop the identified "
+                         "endpoint and verify")
+    return {**allocation, "endpoint_sha256": identity["endpoint_sha256"], "reader": reader,
+            "end_epoch": end_at, "watchdog_sha256": armed["watchdog_sha256"], "proof": proof,
+            "reserved_units": reserved, "lifetime": life}
+
+
+def begin_section_s_colab_execution(record, job_id, dispatcher, *, now, local_endpoint_sha256=None,
+                                    guarded=None) -> dict:
+    """SRE-08: the check and the begin record are one step under the title lock, so two executions cannot both begin.
+    SRE-20: the runtime is checked AGAIN here, straight before the first billable step. `local_endpoint_sha256` is
+    the hash of the endpoint in the vendor's local entry of this job as it is now, and `guarded` a listing read now
+    with the guarded reader: the local entry must still name the identified endpoint (the one the watchdog was armed
+    on), the reading must be by the reader that identified it and no older than SECTION_S_RECHECK_MAX_AGE_S, and it
+    must show that endpoint as the only runtime. Returns the gate's facts; ValueError, with nothing recorded, when
+    the gate refuses, the dispatcher differs, or the re-check is missing or fails."""
+    with _section_s_lock(record):
+        facts = section_s_colab_gate(record, job_id, "execute", now=now)
+        if facts["dispatcher"] != dispatcher:
+            raise ValueError("section_s: the dispatcher differs from the one the allocation recorded")
+        refusal = "section_s: no execution: the runtime was not confirmed again straight before the first billable step"
+        if local_endpoint_sha256 != facts["endpoint_sha256"]:
+            raise ValueError(f"{refusal} (the local session entry of this job is missing or names another endpoint "
+                             "than the identified one the watchdog was armed on)")
+        try:
+            at, hashes, reader = _section_s_guarded(guarded)
+        except (ValueError, KeyError, TypeError):
+            raise ValueError(f"{refusal} (no readable listing; an unreadable listing is never taken as "
+                             "confirmation)") from None
+        if reader != facts["reader"]:
+            raise ValueError(f"{refusal} (the listing was read by another reader than the one that identified the "
+                             "runtime)")
+        if abs((now - at).total_seconds()) > SECTION_S_RECHECK_MAX_AGE_S:
+            raise ValueError(f"{refusal} (the listing is not a fresh one)")
+        if hashes != {facts["endpoint_sha256"]}:
+            raise ValueError(f"{refusal} (the listing does not show the identified endpoint as the only runtime: "
+                             f"{len(hashes)} listed" + ("" if facts["endpoint_sha256"] in hashes else
+                                                        ", this run's not among them") + ")")
+        _section_s_event(record, SECTION_S_EXEC_BEGIN, job_id, {
+            "start_id": facts["start_id"], "dispatcher": dispatcher, "endpoint_sha256": facts["endpoint_sha256"],
+            "begun_at": now.isoformat(), "recheck_reading_sha256": guarded["reading_sha256"],
+            "recheck_at": at.isoformat()})
+        return facts
+
+
+def end_section_s_colab_execution(record, job_id, *, exit_code, timed_out):
+    with _section_s_lock(record):
+        _section_s_colab_job(record, job_id)
+        if len(_section_s_events_of(record, job_id, SECTION_S_EXEC_BEGIN)) != 1:
+            raise ValueError("section_s: no begun execution to end")
+        _section_s_event(record, SECTION_S_EXEC_END, job_id, {"exit_code": exit_code, "timed_out": timed_out})
+
+
+def section_s_settle_check(record, ledger, job_id, units):
+    """Before the Colab run's reservation is settled (close, import): the runtime's termination must be on record when
+    a runtime may have existed, and the units may not pass the reservation (SRE-04, SRE-05). ValueError holds the
+    settlement; the reservation stays open. Other jobs, and the RunPod replacement, are not looked at here."""
+    try:
+        register, run = _section_s_registered_job(record, job_id)
+    except ValueError:
+        return
+    if run is None or run["route"] != "colab":
+        return
+    state = _section_s_refuse_uncertain(record, job_id, "settlement")
+    from .budget import Ledger
+    if not isinstance(ledger, Ledger):
+        raise ValueError("section_s settlement requires its actual canonical ledger")
+    row = next((r for r in ledger._load() if isinstance(r, dict) and r.get("job_id") == job_id), None)
+    reserved = (row or {}).get("forecast_units")
+    if type(units) not in (int, float) or isinstance(units, bool) or not math.isfinite(units) or units < 0:
+        raise ValueError("section_s settlement needs a plain number of units")
+    if type(reserved) not in (int, float) or units > reserved + 1e-9:
+        raise ValueError(f"section_s settlement of {units:g} CU is above the reservation of {reserved!r} CU: the "
+                         "overrun is a financial exception for the owner, not a figure to settle")
+    if units == 0 and (state["allocated"] is not None or state["identity"] is not None):
+        raise ValueError("section_s settlement at 0 CU contradicts the recorded GPU allocation: units accrue from the "
+                         "allocation request; settle what Colab shows")
+
+
+# ----------------------------------------------------------------------------- the watchdog's live qualification
+def colab_qualification_forecast(rates) -> dict:
+    """The forecast of the CPU-only qualification: its hard lifetime at the CPU rate on file (with its source)."""
+    rate = rates.get("units_per_hour_cpu") if isinstance(rates, dict) else None
+    source = rates.get("units_per_hour_cpu_source") if isinstance(rates, dict) else None
+    if (type(rate) not in (int, float) or not math.isfinite(rate) or rate <= 0
+            or not isinstance(source, str) or not source.strip()):
+        raise ValueError("the qualification's forecast needs the CPU rate on file with its source "
+                         "(rates.json units_per_hour_cpu and units_per_hour_cpu_source); nothing was reserved")
+    lifetime = COLAB_QUAL_END_S + COLAB_QUAL_VERIFY_S + SECTION_S_STOP_VERIFY_S
+    return {"lifetime_s": lifetime, "watchdog_after_request_s": COLAB_QUAL_END_S, "units_per_hour": rate,
+            "units": round(lifetime / 3600 * rate, 6), "rate_source": source, "accelerator": "none (CPU runtime)"}
+
+
+_COLAB_QUAL_RESULTS = ("colab_qualification_started", "colab_qualification_allocated", "colab_qualification_armed",
+                       "colab_qualification_identity", "colab_qualification_stop", "colab_qualification_terminated",
+                       "colab_qualification_unresolved", "colab_qualification_failed")
+
+
+def record_colab_qualification(record, job_id, result, detail):
+    """One step of the qualification job, append only. It needs the job's recorded reservation, and it is started at
+    most once: a second start is refused (no duplicate allocation)."""
+    if result not in _COLAB_QUAL_RESULTS or not isinstance(detail, dict):
+        raise ValueError("not a qualification step")
+    with _section_s_lock(record):
+        events = _colab_qual_events(record, job_id)
+        if not any(r == COLAB_QUAL_RESERVED for r, _ in events):
+            raise ValueError("the qualification has no recorded reservation; nothing is started without one")
+        if result == "colab_qualification_started" and any(r == result for r, _ in events):
+            raise ValueError("this qualification was already started; it is never started twice")
+        if result != "colab_qualification_started" and not any(r == "colab_qualification_started" for r, _ in events):
+            raise ValueError("the qualification was not started")
+        record.event("job", result, {"job_id": job_id, **detail})
+
+
+def write_colab_qualification_file(record, job_id, kind, body) -> dict:
+    """Write the qualification's positive-control record ("control") or its watchdog proof ("proof") beside the job,
+    once, and bind it by hash in an event. The body is checked first; a proof that does not show the runtime counted
+    before the end time and gone after it, with no stop command by the driver, is refused and nothing is written."""
+    name, result, key = {"control": ("reader-control.json", COLAB_READER_CONTROL, "control"),
+                         "proof": ("watchdog-proof.json", COLAB_WATCHDOG_PROOF, "proof")}[kind]
+    if not isinstance(body, dict) or body.get("job_id") != job_id:
+        raise ValueError("the qualification file names another job")
+    if kind == "proof":
+        _colab_watchdog_proof_check(body)
+    else:
+        if set(body) != {"schema", "job_id", "endpoint_sha256", "guarded"} \
+                or body["schema"] != COLAB_READER_CONTROL_SCHEMA:
+            raise ValueError("the control file is malformed")
+        _, hashes, _ = _section_s_guarded(body["guarded"])
+        if body["endpoint_sha256"] not in hashes:
+            raise ValueError("the control does not count the runtime it names")
+    with _section_s_lock(record):
+        if not any(r == "colab_qualification_started" for r, _ in _colab_qual_events(record, job_id)):
+            raise ValueError("the qualification was not started")
+        rel = f"jobs/{job_id}/{name}"
+        path = _section_s_root_file(record, rel)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        raw = (json.dumps(body, indent=2, sort_keys=True) + "\n").encode("utf-8")
+        with path.open("xb") as handle:
+            handle.write(raw)
+        ref = {"path": rel, "sha256": hashlib.sha256(raw).hexdigest()}
+        record.event("job", result, {"job_id": job_id, key: ref})
+        return ref
+
+
+def _colab_qual_events(record, job_id):
+    return [(e.get("result"), e["detail"]) for e in record.data.get("events", [])
+            if e.get("stage") == "job" and str(e.get("result", "")).startswith("colab_")
+            and isinstance(e.get("detail"), dict) and e["detail"].get("job_id") == job_id]
+
+
+def reserve_colab_qualification(record, ledger, rates, job_id, dispatcher, *, month=None) -> dict:
+    """Reserve the qualification's forecast as its own ledger row, before any provider contact. The ledger's authority
+    tags are closed to the section S register, so the row is an ordinary one, identified by its job id and by the
+    colab_qualification_reserved event written with it. BudgetExceeded passes through: no cap is raised."""
+    from .budget import Ledger
+    if not isinstance(ledger, Ledger):
+        raise ValueError("the qualification's reservation needs the title's ledger")
+    if not isinstance(job_id, str) or not _SAFE.fullmatch(job_id) or not isinstance(dispatcher, str) \
+            or not dispatcher.strip():
+        raise ValueError("the qualification needs a plain job id and a dispatcher")
+    if _section_s_has_job(record, job_id) or any(
+            (a.get("meta") or {}).get("job_id") == job_id for a in record.data.get("artifacts", [])):
+        raise ValueError("the qualification's job id is already a job of this title")
+    if _colab_qual_events(record, job_id):
+        raise ValueError("this qualification job is already on record; a qualification is never started twice")
+    forecast_ = colab_qualification_forecast(rates)
+    edition_id = (record.data.get("source") or {}).get("edition_id")
+    root = Path(os.path.relpath(record.root.resolve(), ledger.path.parent.resolve())).as_posix()
+    month = month or datetime.now(timezone.utc).strftime("%Y-%m")
+    ledger.reserve(record.data["title_slug"], month, forecast_["units"], job_id, edition_id=edition_id,
+                   root=root if edition_id else None)
+    record.event("job", COLAB_QUAL_RESERVED, {"job_id": job_id, "dispatcher": dispatcher, "month": month,
+                                              "tag": "colab watchdog qualification", **forecast_})
+    return forecast_
+
+
+def colab_qualification_reservation(record, ledger, job_id) -> dict:
+    """The open reservation of a qualification job with its recorded forecast, or ValueError."""
+    reserved = [d for r, d in _colab_qual_events(record, job_id) if r == COLAB_QUAL_RESERVED]
+    row = next((r for r in ledger._load() if isinstance(r, dict) and r.get("job_id") == job_id), None)
+    if len(reserved) != 1 or row is None or row.get("state") != "reserved" \
+            or row.get("forecast_units") != reserved[0].get("units"):
+        raise ValueError("the qualification has no open reservation matching its recorded forecast")
+    return dict(reserved[0])
+
+
+def settle_colab_qualification(record, ledger, job_id):
+    """Settle a qualification whose runtime is recorded as gone, at its full reservation (the worst case: this code
+    reads no figure from the provider). An unresolved qualification is never settled; its reservation stays open."""
+    events = _colab_qual_events(record, job_id)
+    last = [r for r, _ in events if r in ("colab_qualification_terminated", "colab_qualification_unresolved")]
+    if not last or last[-1] != "colab_qualification_terminated":
+        raise ValueError("the qualification's runtime is not recorded as terminated; its reservation stays open")
+    if any(r == COLAB_QUAL_SETTLED for r, _ in events):
+        return
+    reserved = colab_qualification_reservation(record, ledger, job_id)
+    record.event("job", COLAB_QUAL_SETTLED, {"job_id": job_id, "units": reserved["units"],
+                                             "basis": "the full reservation (worst case)"})
+    ledger.settle(job_id, reserved["units"])
+
+
+SECTION_S_PLAN_REQUEST_SCHEMA = "eav.section-s-plan-approval-request/1"
+
+
+def _section_s_name(value):
+    return " ".join(value.split()).casefold() if isinstance(value, str) else ""
+
+
+def _section_s_same_party(one, other) -> bool:
+    """Fail-closed comparison of two declared names: equal, or one contained in the other, after folding case and
+    whitespace ("codex" and "Codex (second pass)" are the same party; choose plainly different names)."""
+    a, b = _section_s_name(one), _section_s_name(other)
+    return bool(a) and bool(b) and (a in b or b in a)
+
+
+def _section_s_unused(record, ledger):
+    """ValueError unless nothing of the one run exists yet: no register, no authority marker, no built packet, no
+    event or artifact carrying the authority, no authority-tagged ledger row. Caller holds the title lock."""
+    if record.data.get("section_s_run") is not None:
+        raise ValueError("the section S run register is not unused (a run is registered)")
+    marker = record.root.resolve() / ".section-s-authority.json"
+    if marker.exists() or marker.is_symlink():
+        raise ValueError("the section S run register is not unused (its authority marker exists)")
+    if _section_s_register(record) is not None or _section_s_prior_jobs(record):
+        raise ValueError("the section S run register is not unused (a built packet is on record)")
+    for event in record.data.get("events", []):
+        detail = event.get("detail") if isinstance(event.get("detail"), dict) else {}
+        if (detail.get("authority_sha256") == _SECTION_S_AUTHORITY or detail.get("section_s_authority") == _SECTION_S_AUTHORITY
+                or (event.get("stage") == "job" and str(event.get("result", "")).startswith("section_s_"))):
+            raise ValueError("the section S run register is not unused (the record holds section S job evidence)")
+    for artifact in record.data.get("artifacts", []):
+        if (artifact.get("meta") or {}).get("section_s_authority") == _SECTION_S_AUTHORITY:
+            raise ValueError("the section S run register is not unused (the record holds a section S packet)")
+    from .budget import Ledger
+    if not isinstance(ledger, Ledger):
+        raise ValueError("the section S plan approval needs the title's pinned ledger")
+    with ledger.locked():
+        if _section_s_ledger_check(record, ledger) or ledger.authority_entries("section_s"):
+            raise ValueError("the section S run register is not unused (an authority-tagged ledger row exists)")
+
+
+def approve_section_s_plans(record, ledger, request, *, base_dir, lint=None):
+    """Write the two approved candidate plan files with their `approved.section_s` binding, from reviewed inputs.
+
+    `request` (schema eav.section-s-plan-approval-request/1) names: the maker of the plans and items; the approval
+    record (by, reviewer, at); optionally the principal ruling; the edit spec file with its sha256; and per variant the
+    candidate directory under the title root, the reviewed item sha256, the reviewed planner input (path, sha256) and
+    the reviewed UNAPPROVED plan (path, file sha256 and plan_sha256, the canonical hash of its shot list). Paths are
+    read relative to `base_dir` (the request file's folder).
+
+    Refused, with nothing written (the title lock's own file aside): a maker named as approver or reviewer, or
+    approver equal to reviewer; any hash that does not match the bytes read; an item that is not the section T size;
+    a plan that already carries an approval; a plan whose shot 4 is not what its planner input asks for; a target
+    that exists; a register that is not unused. The plan is taken as reviewed: it is NOT planned again from the
+    input here (plan-shots does that), and R12/R13 are not re-applied beyond the baseline's own Wan shots.
+
+    After writing, the job compiler's own checks must accept the two files: _section_s_plans against the spec's
+    items, and _section_s_contract on the reviewed spec carrying exactly these approvals (so a spec of another title
+    or film, or one without its model pin, is refused here too). If either refuses, the files written by this call
+    are removed again and the call is refused. The names are declarations: this code compares them, it cannot
+    know who is at the keyboard. It approves nothing by itself: it records the approval the request states.
+
+    `lint` (optional): called with each candidate plan dict; a non-empty list of strings refuses the approval (the
+    CLI passes the reference-v1 shot rules that plan-shots --approve applies)."""
+    from datetime import datetime
+    from . import shotplan
+    if not isinstance(request, dict) or request.get("schema") != SECTION_S_PLAN_REQUEST_SCHEMA:
+        raise ValueError(f"the request is not a {SECTION_S_PLAN_REQUEST_SCHEMA} document")
+    allowed = {"schema", "maker", "approval", "principal_ruling", "spec", "variants"}
+    if set(request) - allowed or not {"maker", "approval", "spec", "variants"} <= set(request):
+        raise ValueError("the request needs maker, approval, spec and variants (and may name principal_ruling); "
+                         "nothing else")
+    makers = request["maker"] if isinstance(request["maker"], list) else [request["maker"]]
+    if not makers or any(not isinstance(m, str) or not m.strip() for m in makers):
+        raise ValueError("the request names no maker (who made the plans and the items)")
+    approval = request["approval"]
+    if (not isinstance(approval, dict) or set(approval) != {"by", "reviewer", "at"}
+            or any(not isinstance(approval[k], str) or not approval[k].strip() for k in approval)):
+        raise ValueError("the approval record needs exactly by, reviewer and at")
+    by, reviewer = approval["by"].strip(), approval["reviewer"].strip()
+    if _section_s_same_party(by, reviewer):
+        raise ValueError("the approver and the reviewer are the same party; the approval needs an independent "
+                         "reviewer")
+    for maker in makers:
+        if _section_s_same_party(maker, by) or _section_s_same_party(maker, reviewer):
+            raise ValueError(f"the maker ({maker.strip()}) is named as approver or reviewer; a maker never approves "
+                             "their own output")
+    try:
+        at = datetime.fromisoformat(approval["at"].replace("Z", "+00:00"))
+    except ValueError:
+        raise ValueError("the approval time is not an ISO date and time") from None
+    if at.tzinfo is None:
+        raise ValueError("the approval time names no time zone")
+    ruling = request.get("principal_ruling")
+    if ruling is not None and ruling != _SECTION_S_RULING:
+        raise ValueError("the principal ruling is not the recorded section S ruling")
+    variants = request["variants"]
+    if not isinstance(variants, dict) or set(variants) != {"neighbour", "kailas"}:
+        raise ValueError("the request needs exactly the neighbour and kailas variants")
+
+    base = Path(base_dir)
+
+    def reviewed(ref, what, keys):
+        if not isinstance(ref, dict) or set(ref) != keys or any(not isinstance(ref[k], str) for k in keys):
+            raise ValueError(f"{what} needs exactly {', '.join(sorted(keys))}")
+        if any(k != "path" and not re.fullmatch(r"[0-9a-f]{64}", ref[k]) for k in keys):
+            raise ValueError(f"{what} carries a hash that is not a sha256")
+        path = Path(ref["path"]) if Path(ref["path"]).is_absolute() else base / ref["path"]
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"{what} is not a regular file")
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != ref["sha256"]:
+            raise ValueError(f"{what} sha256 does not match the reviewed hash")
+        return raw
+
+    spec_raw = reviewed(request["spec"], "the edit spec", {"path", "sha256"})
+    try:
+        spec = json.loads(spec_raw)
+    except ValueError:
+        raise ValueError("the edit spec is not JSON") from None
+    rows = spec.get("items") if isinstance(spec, dict) else None
+    if (not isinstance(rows, list) or len(rows) != 2 or not all(isinstance(i, dict) for i in rows)
+            or {i.get("variant") for i in rows if isinstance(i.get("variant"), str)} != {"neighbour", "kailas"}):
+        raise ValueError("the edit spec does not hold exactly the neighbour and kailas items")
+    items = {i["variant"]: i for i in rows}
+    if not isinstance(spec.get("section_s"), dict):
+        raise ValueError("the edit spec carries no section_s contract (the model revision and its file hashes)")
+    _section_s_pin_check(spec)   # SRE-10: only the reviewed file with the two approved items is ever approved
+
+    with _section_s_lock(record):
+        _section_s_unused(record, ledger)
+        root = record.root.resolve()
+        baseline_dir = _section_s_film_dir(root, "film/film-01")
+        baseline = shotplan.require_approved(baseline_dir, "f01s008")
+        if {"unheard_splits", "wan_over", "hosted_shots", "sketch_shots"} & set(baseline["approved"]):
+            raise ValueError("the baseline approval carries unheard splits, a Wan override or hosted/sketch shots, "
+                             "which this command does not reproduce; approve such a plan through plan-shots")
+        timing_raw = (baseline_dir / "shots/f01s008.timing.json").read_bytes()
+        timing_sha = hashlib.sha256(timing_raw).hexdigest()
+        prepared, seen_dirs = [], set()
+        for variant in ("neighbour", "kailas"):
+            ref = variants[variant]
+            if (not isinstance(ref, dict) or set(ref) != {"film_dir", "item_sha256", "input", "plan"}
+                    or not isinstance(ref["item_sha256"], str)):
+                raise ValueError(f"variant {variant} needs exactly film_dir, item_sha256, input and plan")
+            item = items[variant]
+            if section_s_item_sha256(item) != ref["item_sha256"]:
+                raise ValueError(f"variant {variant}: the spec's item does not match the reviewed item sha256")
+            if not _section_s_size_ok(item.get("native_size")):
+                raise ValueError(f"variant {variant}: the item is not the one authorised size (owner section T)")
+            directory = _section_s_film_dir(root, ref["film_dir"])
+            if directory.resolve() == baseline_dir.resolve() or directory.resolve() in seen_dirs \
+                    or directory.resolve() == root:
+                raise ValueError(f"variant {variant}: the candidate directory is the baseline's, the title root or "
+                                 "the other variant's")
+            seen_dirs.add(directory.resolve())
+            targets = shotplan.paths(directory, "f01s008")
+            timing_target = directory / "shots/f01s008.timing.json"
+            if any(p.exists() or p.is_symlink() for p in (targets["input"], targets["plan"], timing_target)):
+                raise ValueError(f"variant {variant}: a plan file already exists in {ref['film_dir']}; an approved "
+                                 "plan is never overwritten")
+            input_raw = reviewed(ref["input"], f"variant {variant}: the planner input", {"path", "sha256"})
+            plan_raw = reviewed(ref["plan"], f"variant {variant}: the reviewed plan", {"path", "sha256", "plan_sha256"})
+            try:
+                plan = json.loads(plan_raw)
+                json.loads(input_raw)
+            except ValueError:
+                raise ValueError(f"variant {variant}: the plan or the planner input is not JSON") from None
+            if not isinstance(plan, dict) or plan.get("scene_id") != "f01s008" or not isinstance(plan.get("shots"), list):
+                raise ValueError(f"variant {variant}: the reviewed plan is not a plan of scene f01s008")
+            if "approved" in plan:
+                raise ValueError(f"variant {variant}: the reviewed plan already carries an approval; an earlier "
+                                 "approval is never carried into a fresh one")
+            if shotplan.plan_sha256(plan) != ref["plan"]["plan_sha256"]:
+                raise ValueError(f"variant {variant}: the plan's shot list does not match the reviewed plan_sha256")
+            # The compiler lets shot 4's subject, framing and bible_refs differ from the baseline in the input and in
+            # the plan separately; plan-shots would have planned the one from the other, so here they must agree.
+            try:
+                planned, asked = plan["shots"][3], json.loads(input_raw)["shots"][3]
+                same = all(planned.get(k) == asked.get(k) for k in ("subject", "framing", "bible_refs"))
+            except (IndexError, KeyError, TypeError, AttributeError):
+                same = False
+            if not same:
+                raise ValueError(f"variant {variant}: shot 4 of the reviewed plan is not what the reviewed planner "
+                                 "input asks for (subject, framing or bible_refs differ)")
+            refused = list(lint(plan) or []) if lint is not None else []
+            if refused:
+                raise ValueError(f"variant {variant}: the shot rules refuse the plan: " + "; ".join(map(str, refused)))
+            approved = shotplan.approve(plan, by, reviewer, at=at.isoformat(timespec="seconds"),
+                                        input_sha256=hashlib.sha256(input_raw).hexdigest(), timing_sha256=timing_sha)
+            if "wan_shots" in baseline["approved"]:   # the baseline's approval names its Wan shots (R12): so does this
+                if shotplan.wan_shots(plan) != baseline["approved"]["wan_shots"]:
+                    raise ValueError(f"variant {variant}: the plan's Wan shots differ from the approved baseline's")
+                approved["approved"]["wan_shots"] = shotplan.wan_shots(plan)
+            approved["approved"]["section_s"] = {
+                "variant": variant, "item_sha256": ref["item_sha256"], "baseline_timing_sha256": timing_sha,
+                **({"principal_ruling": ruling} if ruling is not None else {})}
+            plan_bytes = (json.dumps(approved, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+            prepared.append((variant, ref["film_dir"], targets, timing_target, input_raw, plan_bytes))
+
+        written, made_dirs = [], []
+
+        def undo():
+            for path in reversed(written):   # only files this call created
+                path.unlink(missing_ok=True)
+            for folder in reversed(made_dirs):   # only folders this call created, and only while empty
+                try:
+                    folder.rmdir()
+                except OSError:
+                    pass
+
+        approvals = {}
+        try:
+            for variant, rel, targets, timing_target, input_raw, plan_bytes in prepared:
+                folder, missing = targets["dir"], []
+                while not folder.exists():
+                    missing.append(folder)
+                    folder = folder.parent
+                for folder in reversed(missing):
+                    folder.mkdir()
+                    made_dirs.append(folder)
+                for path, raw in ((targets["input"], input_raw), (timing_target, timing_raw),
+                                  (targets["plan"], plan_bytes)):
+                    with open(path, "xb") as handle:   # "x": never overwrites, even in a race
+                        written.append(path)
+                        handle.write(raw)
+                        handle.flush()
+                        os.fsync(handle.fileno())
+                approvals[variant] = {"film_dir": rel, "plan_file_sha256": hashlib.sha256(plan_bytes).hexdigest()}
+            _section_s_plans(record, rows, approvals)   # the compiler's own acceptance, on the files as written
+            # and its whole contract on the reviewed spec carrying exactly these approvals: the title and film, the
+            # model pin's shape, the two items and what each is conditioned on (read only; nothing is built)
+            _section_s_contract(record, {**spec, "section_s": {**spec["section_s"], "plan_approvals": approvals}})
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            undo()
+            raise ValueError(f"the approved plans were not written: the job compiler's check refuses them ({error}); "
+                             "the files this call created were removed") from None
+        # No authority key and no job id in this event: the register stays unused until a job is built.
+        record.event("plan", "section_s_plans_approved", {
+            "scene": "f01s008", "shot": 4, "by": by, "reviewer": reviewer, "at": at.isoformat(timespec="seconds"),
+            "maker": [m.strip() for m in makers], "spec_sha256": request["spec"]["sha256"],
+            "baseline_timing_sha256": timing_sha, "principal_ruling": ruling,
+            "variants": {v: {"film_dir": approvals[v]["film_dir"], "plan_file_sha256": approvals[v]["plan_file_sha256"],
+                             "item_sha256": variants[v]["item_sha256"], "input_sha256": variants[v]["input"]["sha256"],
+                             "reviewed_plan_file_sha256": variants[v]["plan"]["sha256"],
+                             "plan_sha256": variants[v]["plan"]["plan_sha256"]} for v in ("neighbour", "kailas")}})
+        return {"plan_approvals": approvals, "baseline_timing_sha256": timing_sha, "by": by, "reviewer": reviewer}
 
 
 def _section_s_has_job(record, job_id):
@@ -3404,6 +4878,8 @@ def mark_section_s_closed(record, job_id):
             return False
         if run["state"] == "void":
             raise ValueError("section_s close marker refuses a void run; use the return marker for contradictory evidence")
+        if run["route"] == "colab":   # SRE-04: an uncertain or live runtime is never closed
+            _section_s_refuse_uncertain(record, job_id, "close")
         if run["state"] == "spent":
             return True
         register = json.loads(json.dumps(register))
@@ -3438,6 +4914,38 @@ def _section_s_allocation_hold(record, register):
     return None
 
 
+def _section_s_runtime_note(record, register):
+    """Owner section AK: one line for the status when the Colab run's runtime state is unresolved, or when six
+    refusals are on record and the void is still pending its positive control. Read only; None otherwise."""
+    run = register["runs"][0]
+    if run.get("route") != "colab":
+        return None
+    state = section_s_colab_runtime(record, run["job_id"])
+    if state["unresolved"]:
+        return ("runtime state UNRESOLVED (" + ", ".join(state["unresolved"]) + "): a runtime may exist and its "
+                "termination is not established. The reservation stays open; close, void, fallback, build, staging "
+                "and execution refuse until a termination is recorded with its evidence"
+                + (". " + SECTION_S_NEVER_IDENTIFIED if state["identity"] is None else ""))
+    if state["live"] and state["identity"] is None:
+        return ("a GPU is allocated and its runtime was NOT identified (the driver stopped between the allocation and "
+                "the identification); "
+                + ("NO watchdog is armed on it" if state["armed"] is None else
+                   "the watchdog record says what was armed on it")
+                + ". Only the driver run that made the request could arm and identify it: a later run of "
+                "--allocate-only arms nothing and identifies nothing, and --stop stops nothing. "
+                + SECTION_S_NEVER_IDENTIFIED)
+    if state["refused_closed"] and run.get("state") == "built":
+        starts = _section_s_events_of(record, run["job_id"], "section_s_colab_start")
+        closes = _section_s_events_of(record, run["job_id"], "section_s_allocation_close")
+        try:
+            _section_s_void_control(record, run["job_id"], starts[0], closes[0])
+        except (ValueError, IndexError, KeyError, TypeError) as error:
+            return str(error)
+        return ("six conclusive refusals are on record with the reader's positive control: the void may be recorded, "
+                "and then the code waits (no further Colab attempt, no RunPod dispatch)")
+    return None
+
+
 def section_s_status(record, *, ledger=None):
     """Read-only status for the existing CLI; never repairs, resets or dispatches anything."""
     from .record import Record
@@ -3466,7 +4974,8 @@ def section_s_status(record, *, ledger=None):
         for run in register["runs"]:
             _section_s_packet(fresh, run)
         states = [run["state"] for run in register["runs"]]
-        held = _section_s_allocation_hold(fresh, register)
+        held = "; ".join(x for x in (_section_s_runtime_note(fresh, register),
+                                     _section_s_allocation_hold(fresh, register)) if x)
         if held:
             return {"state": "HOLD", "message": "Section S HOLD: " + held, "commit_paths": paths}
         return {"state": states[-1], "message": "Section S: " + ", ".join(states), "commit_paths": paths}
@@ -3546,6 +5055,8 @@ def _section_s_void_sdk_and_readings(record, job_id, outcome_rel, start, recorde
                              "event and of the outcome file")
         if utc(reading["observed_at"]) != utc(at) or utc(reading["observed_at"]) != utc(file_at):
             raise ValueError(f"section_s void: the observed time of {what} differs from its event's time")
+    if utc(kept["precondition"]["observed_at"]) > utc(start.get("started_at")):
+        raise ValueError("section_s void: the preliminary reading is later than the allocation's start")
 
 
 def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None, *, allow_zero_close=False):
@@ -3659,6 +5170,7 @@ def _section_s_void_evidence(record, prior, dispatcher, ref, ledger=None, *, all
             or (utc(closing.get("at")) - last).total_seconds() < 60):
         raise ValueError("section_s closing observation differs or is less than60s after final confirmation")
     _section_s_void_sdk_and_readings(record, prior["job_id"], ref["path"], start, recorded, close, outcome)
+    _section_s_void_control(record, prior["job_id"], start, close)   # SRE-06: pending without the reader's control
     if any(a.get("kind") in ("edit", "model_pin_receipt", "generation_attempt_receipt")
            and (a.get("meta") or {}).get("job_id") == prior["job_id"] for a in record.data.get("artifacts", [])):
         raise ValueError("section_s output/receipt already recorded; never void")
@@ -3710,6 +5222,11 @@ def record_section_s_void(record, job_id, dispatcher, evidence, *, ledger=None):
         register, run = _section_s_registered_job(record, job_id)
         if register is None or len(register["runs"]) != 1 or run is None or run["state"] != "built":
             raise ValueError("section_s void requires the single built, never started/spent, registered Colab run")
+        if _section_s_refuse_uncertain(record, job_id, "void")["allocated"] is not None:
+            raise ValueError("section_s void refused: a runtime of this run was allocated. The void covers six "
+                             "conclusive refusals and nothing else; a session that was allocated and ended before any "
+                             "execution is not a void (it is closed at its actual units, which spends the run, or it "
+                             "goes to the owner)")
         _section_s_packet(record, run)
         prior = _section_s_prior_jobs(record)
         if len(prior) != 1 or prior[0]["job_id"] != job_id:
@@ -3741,8 +5258,12 @@ def _section_s_build_guard(record, route, ledger=None):
         if route != "colab":
             raise ValueError("section_s RunPod requires the explicit six-no-GPU/no-model void")
         return
+    for known in register["runs"]:
+        if known["route"] == "colab":
+            _section_s_refuse_uncertain(record, known["job_id"], "build")
     if len(register["runs"]) != 1 or route != "runpod" or register["runs"][0]["state"] != "void":
         raise ValueError("section_s already has a built run; a new id/settle/import cannot release it")
+    _section_s_fallback_wait(record)   # owner section AK: after a void the code waits
     run = register["runs"][0]
     _section_s_packet(record, run)
     if len(prior) != 1 or prior[0]["job_id"] != run["job_id"]:
@@ -3797,6 +5318,7 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     effective_route = route or declared_route or "colab"
     if declared_route is not None and declared_route != effective_route:
         raise ValueError("section_s route arguments disagree")
+    _section_s_pin_check(spec)   # SRE-10: the two approved items and the reviewed file, nothing else
     with _section_s_lock(record):
         _section_s_build_guard(record, effective_route, ledger)
         return _build_job(kind, record, {**spec, "route": effective_route}, ledger, rates, out,
@@ -3881,6 +5403,13 @@ def _build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
                          "(split_film_spec; `job film_clips` splits a scene's spec itself)")
     units = forecast(plan["compute"], rates)    # the slower of the preferred and the fallback run
     gpu = None if kind == "reel_clips" else gpu_plan(kind, spec, min_vram, plan["compute"], rates)
+    if kind == "edit" and plan.get("payload", {}).get("section_s") and spec.get("route", "colab") == "colab":
+        # SRE-05: the one Colab run reserves its enforced lifetime (allocation request to the watchdog's end, plus the
+        # stop-and-verify window) at the 80 GB card's rate, never the job formula's seconds at the measured A100 rate
+        colab_life = section_s_colab_reservation(rates, max(
+            int(gpu["deadline_seconds"]), int(((gpu.get("l4_settings") or {}).get("deadline_seconds")) or 0)))
+        units = colab_life["reserved_units"]
+        plan = {**plan, "section_s_colab_lifetime": colab_life}
     if kind in ROUTE_LEG_KINDS:   # lesson 3: refused here, before the reservation, never at request time
         legs = route_legs(kind, spec, min_vram, plan["compute"], rates)
         if legs:
@@ -4080,6 +5609,8 @@ def _write_notebook_bundle(kind, plan, job_id, title, job_dir: Path, deadline_s:
                                  "instructions": {item["variant"]: {"instruction": item["instruction"],
                                      "sha256": item["instruction_sha256"], "keep_clause": item["keep_clause"]}
                                                   for item in plan["payload"]["items"]}}
+        if plan.get("section_s_colab_lifetime"):
+            manifest["section_s"]["colab_lifetime"] = dict(plan["section_s_colab_lifetime"])
     if gpu:
         manifest["gpu"] = {"preferred": gpu["preferred"], "fallback": gpu["fallback"],
                            "l4_settings": gpu["l4_settings"]}

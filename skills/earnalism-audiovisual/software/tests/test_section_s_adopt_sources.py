@@ -195,7 +195,7 @@ class SectionSAdoptSourceTests(unittest.TestCase):
 
     def test_short_idat_self_consistent_receipts_import_is_held(self):
         # Actual importer, self-consistent receipt hashes; Pillow itself pads the missing scanlines.
-        self.f.png = SectionSPNGCompletenessTests.png(0, b"\0" + b"\x80" * (1328 * 3))
+        self.f.png = SectionSPNGCompletenessTests.png(0, b"\0" + b"\x80" * (1344 * 3))
         folder = self.f.outputs()
         with self.assertRaisesRegex(importer.ImportHeld, "cannot be decoded"):
             self.f.import_actual(folder)
@@ -297,31 +297,31 @@ class SectionSPNGCompletenessTests(unittest.TestCase):
     def png(interlace, pixels):
         def chunk(tag, body):
             return struct.pack(">I", len(body)) + tag + body + struct.pack(">I", zlib.crc32(tag + body) & 0xffffffff)
-        return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1328, 1328, 8, 2, 0, 0, interlace))
+        return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1344, 768, 8, 2, 0, 0, interlace))
                 + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b""))
 
     def test_complete_native_rgb_and_adam7_streams(self):
         from PIL import Image
         for interlace in (0, 1):
             passes = [(0,0,1,1)] if interlace == 0 else [(0,0,8,8),(4,0,8,8),(0,4,4,8),(2,0,4,4),(0,2,2,4),(1,0,2,2),(0,1,1,2)]
-            pixels = b"".join((b"\0" + bytes(((1328-x+dx-1)//dx)*3)) * ((1328-y+dy-1)//dy) for x,y,dx,dy in passes)
+            pixels = b"".join((b"\0" + bytes(((1344-x+dx-1)//dx)*3)) * ((768-y+dy-1)//dy) for x,y,dx,dy in passes)
             raw = self.png(interlace, pixels)
             with self.subTest(interlace=interlace):
-                self.assertIsNone(importer._section_s_png_complete(raw))
+                self.assertIsNone(importer._section_s_png_complete(raw, (1344, 768)))
                 with Image.open(io.BytesIO(raw)) as image:
-                    image.load(); self.assertEqual(image.size, (1328,1328)); self.assertEqual(image.mode, "RGB")
+                    image.load(); self.assertEqual(image.size, (1344, 768)); self.assertEqual(image.mode, "RGB")
 
     def test_short_extra_bad_filter_and_corrupt_streams_refused(self):
-        complete = (b"\0" + bytes(1328*3)) * 1328
-        for kind, pixels in (("one-row", complete[:3985]), ("short", complete[:-1]),
+        complete = (b"\0" + bytes(1344*3)) * 768
+        for kind, pixels in (("one-row", complete[:1 + 1344 * 3]), ("short", complete[:-1]),
                              ("excess", complete+b"x"), ("invalid-filter", b"\5"+complete[1:])):
             with self.subTest(kind=kind), self.assertRaises(ValueError):
-                importer._section_s_png_complete(self.png(0, pixels))
+                importer._section_s_png_complete(self.png(0, pixels), (1344, 768))
         valid = self.png(0, complete)
         for kind, raw in (("truncated", valid[:-1]), ("CRC", valid[:29]+b"BAD!"+valid[33:]),
                           ("trailing", valid+b"junk")):
             with self.subTest(kind=kind), self.assertRaises(ValueError):
-                importer._section_s_png_complete(raw)
+                importer._section_s_png_complete(raw, (1344, 768))
 
 
 if __name__ == "__main__":

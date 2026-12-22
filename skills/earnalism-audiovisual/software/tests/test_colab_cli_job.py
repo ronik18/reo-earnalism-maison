@@ -528,8 +528,18 @@ class SectionSAllocationTests(unittest.TestCase):
         self.assertEqual(body["client_sha256"],starts[0]["client_sha256"])
         self.assertEqual(body["closing_observation"],{k:closed[0][k] for k in ("at","evidence_sha256")})
         from eav import colab_jobs as jobs
+        # CHANGED for owner section AK (the engineering re-check's SRE-06): the client's six refusals alone are no
+        # longer void evidence. They are conclusive only with the reader's records at start and close and that same
+        # reader's positive control; until then the void is PENDING.
+        ref={"path":result["outcome_file"],"sha256":result["sha256"]}
+        with self.assertRaisesRegex(ValueError,"void is PENDING"):
+            jobs._section_s_void_evidence(self.rec,jobs._section_s_prior_jobs(self.rec)[0],"synthetic-dispatcher",ref,self.ledger)
+        from tests import test_thakurda_section_s_job as job_fixture
+        from eav.record import Record
+        job_fixture.ak_conclusive(Record.load(self.rec.root),body["job_id"])
+        self.rec=Record.load(self.rec.root)
         self.assertEqual(jobs._section_s_void_evidence(self.rec,jobs._section_s_prior_jobs(self.rec)[0],
-            "synthetic-dispatcher",{"path":result["outcome_file"],"sha256":result["sha256"]},self.ledger)["dispatcher"],"synthetic-dispatcher")
+            "synthetic-dispatcher",ref,self.ledger)["dispatcher"],"synthetic-dispatcher")
         self.assertEqual(before,self.ledger.path.read_bytes())
         self.assertEqual(self.rec.data["section_s_run"]["runs"][0]["state"],"built")
         self.assertEqual(result["positive_control"],"NOT_YET_OBSERVED")

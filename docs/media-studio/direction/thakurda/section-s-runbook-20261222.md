@@ -481,6 +481,35 @@ GPU under 70 GiB; a failed staging check; a ledger refusal; any cap that would b
 anything that reached a provider. In every such case: stop sessions that are ours by name, change nothing else,
 commit the evidence, report.
 
+### 3.6 The unresolved state, and what the qualification's proof covers (added after the third engineering re-check)
+
+This section replaces "stop sessions that are ours by name" above wherever the two differ.
+
+- The driver stops a runtime, records its termination and lets the run settle only for a runtime it identified at
+  the allocation: the endpoint in the entry the allocation request wrote, found among the listed runtimes. The stop
+  acts on that recorded identity. If the local entry later names another endpoint, nothing is stopped.
+- A runtime that was never identified is never stopped by the driver and never identified afterwards, and no
+  listing, empty or not, is recorded as its termination. This covers a request with no known answer, a request
+  that was cut off, a start with no answered attempt (even when no request left), a driver that stopped before the
+  identification, and a listing that never showed the job's endpoint. Such a runtime is bounded by its watchdog if
+  that was armed, and otherwise by nothing in the code.
+- The state is then UNRESOLVED. The reservation stays open. Nothing is settled at any figure, voided, replaced by
+  the fallback, built or requested a second time. `--stop`, `--reconcile` and the second line say so and name what
+  to check; after an unknown answer the second line ends by itself.
+- **The only way out of an unresolved state is the owner's decision after a person has checked the account**: its
+  sessions (is one of the job's name listed, and is it ended there) and the units used. No code path leads out.
+  The facts go to the owner as one exception; nothing is retried meanwhile.
+- The allocation is refused while the local store of sessions already holds an entry of the job's name, stale or
+  not, or cannot be read. The driver deletes nothing there; a person looks at it first.
+- A runtime is identified only by the driver run that made its allocation request (the library takes the identity
+  only with that run's token, which exists in its memory alone): `--allocate-only` run again later requests,
+  arms and identifies nothing, writes only the start mark when a matched identity is already on record, and
+  otherwise records RUNTIME_NEVER_IDENTIFIED and exits 2, which is the unresolved state above.
+- The proof of the CPU-only qualification stands only while the watchdog's text, the arm cell, the allocation
+  client, the SDK and the route are the ones it was made with. A change to any of them needs a new qualification
+  before the dispatch.
+- From the allocation request until the verified stop, nothing else may use this job's session name (no other person or program, in that account or on that computer).
+
 ## 4. Root's evaluation sheet (after import; root did not make the pictures)
 
 ### 4.1 The predefined rejection criteria, quoted

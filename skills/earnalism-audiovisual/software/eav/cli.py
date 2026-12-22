@@ -157,6 +157,13 @@
                          (the one-time section S exception only: records the void after six confirmed no-GPU Colab
                           attempts (the allocation client's events and outcome file, the pinned ledger's open tagged
                           reservation); refuses, changing nothing, otherwise; builds, starts and settles nothing)
+  python3 -m eav.cli section-s-approve-plans --root <dir> --request <file>
+                         (the one-time section S exception only: writes the two approved candidate plan files of
+                          f01s008 with their approved.section_s binding, from a reviewed request (maker, approver
+                          record, spec sha256, and per variant the item sha256, the planner input and the unapproved
+                          plan with their hashes). Refused, writing nothing, when the maker is named as approver or
+                          reviewer, a hash differs, a target exists or the run register is not unused; the job
+                          compiler's own check must accept the files. It builds, reserves and starts nothing)
   python3 -m eav.cli modal-fetch <job_id> --root <dir> [--into <dir>]
                          (a finished request: download its job folder from private R2, sha256-verified; never imports)
   python3 -m eav.cli modal-settle <job_id> --root <dir> --usd <billed> [--run <run_id>]
@@ -5789,6 +5796,18 @@ def cmd_exchange_stage(args):
                    f"Fetch it once its request is done: {PROG} modal-fetch {args.job_id} --root {rec.root}; or "
                    f"{PROG} status --root {rec.root}")
     known = next((j for j in _jobs(rec) if j["job_id"] == args.job_id), None)
+    if args.job_id in _section_s_ids(rec.data) or (known is not None and _is_section_s_job(rec, known)):
+        # The Colab leg of the one section S run: allocated -> armed and identified -> start mark -> stage -> execute ->
+        # stop. Neither half of staging (the upload, the signed exchange file) happens unless the one gate of owner
+        # section AK holds (colab_jobs.section_s_colab_gate), so nothing can execute without it.
+        try:
+            colab_jobs.section_s_colab_ready(rec, args.job_id)
+        except (ValueError, OSError, KeyError, TypeError) as e:
+            raise Stop(f"job {args.job_id} is the section S job and is not staged: {e}. Nothing was uploaded or "
+                       "staged.", "Order on Colab: allocate with scripts/colab_section_s_allocate.py --allocate-only (it "
+                       "arms the watchdog, identifies the runtime and writes the start mark), then stage, then "
+                       "--execute, which stops the identified endpoint and verifies it. A stopped or unresolved run "
+                       "is never staged") from None
     if known is None or not (_ended(known) or known["unfinished"]):   # superseded/closed keep their own refusal
         _refuse_done(rec, _ledger(rec, args), args.job_id, known["kind"] if known else "<kind>")   # before any upload
     job = _exchange_job(rec, args.job_id)
@@ -6125,6 +6144,11 @@ def _section_s_run_gate(rec, job_id, backend, stage, ledger=None):
     if run["route"] != "runpod":
         raise Stop(f"job {job_id} is the section S Colab run, not the RunPod replacement; it is not run on RunPod. "
                    "Nothing was requested.", "Hold for the owner: the Colab run is dispatched from Colab only")
+    try:   # owner section AK: after a void the code waits; no RunPod request by any path
+        colab_jobs._section_s_fallback_wait(rec)
+        colab_jobs._section_s_refuse_uncertain(rec, register["runs"][0]["job_id"], "fallback")
+    except ValueError as e:
+        raise Stop(f"{e}. Nothing was requested.", "Report RunPod's eligibility to the owner; dispatch nothing")
     want = "attempt_started" if stage == "run" else "built"
     if run["state"] != want:
         raise Stop(f"job {job_id} is the section S RunPod run in state {run['state']}, not {want}; its one attempt is "
@@ -6365,11 +6389,63 @@ def cmd_section_s_void(args):
         jobs.record_section_s_void(rec, job_id, dispatcher, evidence, ledger=ledger)
     except ValueError as e:
         raise _void_refuse(str(e)) from None
-    print(f"Section S void recorded for {job_id}: six confirmed no-GPU attempts and an empty closing listing "
-          f"({evidence['path']}, sha256 {evidence['sha256'][:12]}). The Colab run is void; the RunPod replacement "
-          "may now be built. Nothing was started, settled or released.")
-    print(f"Next: build the RunPod replacement (route runpod); commit {rec.path.name} with "
+    print(f"Section S void recorded for {job_id}: six conclusive refusals (each with an empty listing by a reader "
+          f"that has a positive control on record) and an empty closing listing ({evidence['path']}, sha256 "
+          f"{evidence['sha256'][:12]}). The Colab run is void. Nothing was started, settled or released.")
+    print("Next: WAIT (owner section AK). No further Colab attempt and no RunPod build, request or start: report "
+          f"RunPod's eligibility to the owner once the reservations settle. Commit {rec.path.name} with "
           f"{jobs._section_s_authority_file(rec).name}")
+
+
+def _section_s_plan_lint(rec):
+    """The reference-v1 shot rules plan-shots --approve applies, as a callable for the section S plan approval:
+    the hard codes of shotlint (learned rules included) and the film's hosted-motion cap, against film-01."""
+    pipeline = rec.data.get("pipeline")
+    learned = (learnrules.load(rec.root) or {}).get("lint") or []
+    film_dir = rec.root / "film" / "film-01"
+
+    def lint(sp):
+        linted = shotlint.lint(sp, pipeline=pipeline, learned=learned)
+        if pipeline == motionplan.PIPELINE:
+            linted += [(c, m) for c, m in motionplan.check(_plan_shot_rows(film_dir, sp), orchestra.load_routing())
+                       if c == "M1"]
+        return [f"{c} {m}" for c, m in linted if pipeline == motionplan.PIPELINE and not c.endswith("?")]
+    return lint
+
+
+def cmd_section_s_approve_plans(args):
+    """Write the two approved candidate plans of the one section S run from a reviewed request (colab_jobs.
+    approve_section_s_plans): every check and every refusal is there; this reads the request file, supplies the
+    pinned ledger and the shot rules, and prints the two plan file hashes the edit spec's plan_approvals needs."""
+    rec = _record(args.root)
+    ledger = _ledger(rec, args)   # the pinned ledger only
+    path = Path(args.request)
+    refuse = "Nothing was written, approved, reserved or started."
+    if path.is_symlink() or not path.is_file():
+        raise Stop(f"the request {path.name} is not a regular file. {refuse}", "Pass --request <the reviewed request>")
+    try:
+        raw = path.read_bytes()
+        request = colab_jobs._section_s_strict_json(raw)
+    except (OSError, ValueError) as e:
+        raise Stop(f"the request {path.name} cannot be read as JSON ({e}). {refuse}", "Fix the request file")
+    try:
+        result = colab_jobs.approve_section_s_plans(rec, ledger, request, base_dir=path.resolve().parent,
+                                                    lint=_section_s_plan_lint(rec))
+    except shotplan.NotApproved as e:
+        raise Stop(f"section S plans not approved: {e}. {refuse}", "The baseline plan of f01s008 must be approved "
+                   "and unchanged first") from None
+    except (ValueError, OSError, KeyError, TypeError) as e:
+        raise Stop(f"section S plans not approved: {e}. {refuse}",
+                   "Hold: correct the request with its makers and reviewers; never edit a plan file by hand") from None
+    print(f"Section S: wrote the two approved candidate plans of f01s008 shot 4 (approved by {result['by']} with "
+          f"{result['reviewer']}; request sha256 {hashlib.sha256(raw).hexdigest()}).")
+    for variant in ("neighbour", "kailas"):
+        ref = result["plan_approvals"][variant]
+        print(f"  {variant}: {ref['film_dir']}/shots/f01s008.json  plan_file_sha256 {ref['plan_file_sha256']}")
+    print("Put these two entries, unchanged, into the edit spec's section_s.plan_approvals:")
+    print(json.dumps(result["plan_approvals"], sort_keys=True))
+    print("Nothing was built, reserved or started. This command records the approval its request states; it is not "
+          "a review and not media acceptance.")
 
 
 _SECTION_S_RECEIPT_NAMES = ("section-s-attempt.json", "model-pin-receipt.json")
@@ -7574,11 +7650,13 @@ def _end_job(args, how, job_id=None):
                    "for jobs that never ran)", f"{PROG} status --root {rec.root}, then {PROG} "
                    f"close {job_id} --root {rec.root} --reason \"<what happened>\" once its request has finished")
     ledger = _ledger(rec, args)
+    void_never_ran = False   # SR5F-01: only the voided section S Colab run, which can only close at 0 units
     if how == "close":
         _no_pending_modal(rec, ledger, job_id, "closed")
         if section_s:   # R3-02: a closed section S job has run: spend the register before any CU is settled
             register, run = _section_s_run_of(rec, job_id)
             if run["state"] == "void":   # R4-01, R4-02: a void run never ran
+                void_never_ran = True
                 if len(register["runs"]) < 2:
                     raise Stop(f"job {job_id} is the voided section S Colab run and its RunPod replacement is not "
                                "built yet; closing it now would make the replacement impossible and lose the one "
@@ -7596,6 +7674,9 @@ def _end_job(args, how, job_id=None):
                                "Hold for the owner: units spent on a voided run contradict the six no-GPU attempts")
             if run["state"] != "void":   # a void run never ran; closing it must not spend the replacement
                 try:
+                    if not pending:   # an interrupted close is finished with its recorded units, never re-decided
+                        colab_jobs.section_s_settle_check(
+                            rec, ledger, job_id, budget._check_units(_modal_units(ledger, job_id, args.units)))
                     colab_jobs.mark_section_s_closed(rec, job_id)
                 except ValueError as e:
                     raise Stop(f"job {job_id} is a section S job and its run could not be marked spent: {e}. Nothing "
@@ -7649,7 +7730,13 @@ def _end_job(args, how, job_id=None):
         if req is not None:
             _envelope_release_unstarted(req)
     else:
-        detail = {"job_id": job_id, "units": units, "ran": True, "imported": False, "reason": reason}
+        if void_never_ran and units != 0:   # unreachable past the checks above; never record a contradiction
+            raise Stop(f"job {job_id} is a voided section S run and would close at {units:g} units. Nothing more was "
+                       "recorded.", "Hold for the owner: units spent on a voided run contradict the six no-GPU attempts")
+        # SR5F-01: a voided section S run was never allocated a GPU; its close at 0 units says so (`ran: false`)
+        # SRE-13: nor did a section S Colab run whose execution never began (refused, held, or stopped before it)
+        never_began = void_never_ran or _section_s_never_began(rec, job_id, section_s)
+        detail = {"job_id": job_id, "units": units, "ran": not never_began, "imported": False, "reason": reason}
         if ledger.is_modal_job(job_id):
             detail.update(runner="modal", usd=round(ledger.modal_job_usd(job_id)[0], 6))
             how_much = (f"{_settled_as(ledger, job_id, units)} (CU reservation "
@@ -7660,12 +7747,31 @@ def _end_job(args, how, job_id=None):
                 detail["usd"] = float(usd or 0.0)
                 how_much += f" and US${float(usd or 0.0):.2f} of Modal spend (its recorded forecast)"
         rec.event("job", final, detail)
-        print(f"Closed {job['kind']} job {job_id}: it ran but is not imported; {how_much}. "
-              "Its outputs are not on record.")
+        if void_never_ran:
+            print(f"Closed {job['kind']} job {job_id}: it never ran (the section S Colab run is void: six confirmed "
+                  f"no-GPU attempts); {how_much}. It has no outputs.")
+        elif never_began:
+            print(f"Closed {job['kind']} job {job_id}: no execution of it ever began (the section S Colab run was "
+                  f"refused, held or stopped before generation); {how_much}. It has no outputs, and its one run is "
+                  "spent.")
+        else:
+            print(f"Closed {job['kind']} job {job_id}: it ran but is not imported; {how_much}. "
+                  "Its outputs are not on record.")
         req, key = _envelope_request(rec, job_id)
         if key:
             print(f"Pilot envelope: {key} stays counted at its worst case until the console bill is recorded "
                   f"({PROG} modal-settle).")
+
+
+def _section_s_never_began(rec, job_id, section_s) -> bool:
+    """True for the section S Colab run when no execution of it was ever begun on record (SRE-13)."""
+    if not section_s:
+        return False
+    try:
+        _, run = colab_jobs._section_s_registered_job(rec, job_id)
+        return bool(run) and run["route"] == "colab" and not colab_jobs.section_s_colab_runtime(rec, job_id)["begun"]
+    except (ValueError, KeyError, TypeError):
+        return False
 
 
 def _failed_on_modal(rec, ledger, job) -> bool:
@@ -11437,6 +11543,11 @@ def _status_section_s(rec, j):
         _, run = colab_jobs._section_s_registered_job(rec, j["job_id"])
     except ValueError:
         return
+    if run and run["state"] == "attempt_started" and run["route"] == "colab":
+        print("    SECTION S: Colab attempt STARTED (a GPU was allocated, the watchdog is armed, the runtime is "
+              "identified and the start mark is written). Next: stage, then the driver's --execute, which stops the "
+              "identified endpoint and verifies it; never allocate or execute it a second time")
+        return
     if run and run["state"] == "attempt_started" and not modal_requests.request_path(rec.root, j["job_id"]).is_file():
         print(f"    SECTION S: attempt STARTED, no request file ({modal_requests.request_path(rec.root, j['job_id']).name}); "
               "the one run is used and nothing was sent. Root reconciles this by hand (a finished request may wait "
@@ -14546,6 +14657,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "init-original": lambda a: _grow
             "supersede": cmd_supersede, "close": cmd_close, "retire": cmd_retire,
             "modal-run": cmd_modal_run, "modal-settle": cmd_modal_settle,
             "modal-request": cmd_modal_request, "section-s-void": cmd_section_s_void, "r2-upload": cmd_r2_upload,
+            "section-s-approve-plans": cmd_section_s_approve_plans,
             "modal-fetch": cmd_modal_fetch, "r2-probe": cmd_r2_probe, "modal-replay": cmd_modal_replay,
             "modal-inputs": cmd_modal_inputs,
             "media-push": lambda a: _growth("mediastore", "cmd_media_push", a),
@@ -14858,6 +14970,9 @@ def _parser():
     s.add_argument("--backend", choices=modal_requests.BACKENDS, default="modal",
                    help="the GPU host: modal (the modal-jobs workflow) or runpod (the runpod-jobs workflow; "
                         "references/runpod-route.md); same caps, ledger rows and R2 exchange")
+    s = add("section-s-approve-plans")
+    s.add_argument("--request", required=True, help="the reviewed approval request "
+                   "(schema eav.section-s-plan-approval-request/1); its paths are read relative to its own folder")
     s = add("section-s-void")
     s.add_argument("job_id")
     s.add_argument("--outcome", help="the allocation outcome file the client wrote, relative to the title root "

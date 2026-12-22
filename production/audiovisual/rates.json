@@ -56,7 +56,16 @@
     "decode_s": 1500,
     "export_s": 120,
     "source": "MEASURED 2026-11-26: ~400 s/image at 40 steps on L4 NF4 with offload (first run); A100 int8 assumed no faster until measured",
-    "basis": "Qwen-Image-Edit-2511, NF4 transformer + CPU offload on L4; ~58 GB download"
+    "basis": "Qwen-Image-Edit-2511, NF4 transformer + CPU offload on L4; ~58 GB download",
+    "native_size": {
+      "width": 1344,
+      "height": 768
+    },
+    "native_size_source": "Owner approval 22 Dec 2026 (section T, 'Approve 1344 by 768'): read only by the one Thakurda section S job (f01s008 shot 4, two candidates), which is refused unless this is exactly its size; every other edit job ignores it. 1344x768 = 1,032,192 px is within the about one megapixel (1024x1024 = 1,048,576 px area) the seconds above were measured on, so the figure has no size term.",
+    "model_revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+    "model_files": 35,
+    "model_manifest_sha256": "cac914d30ec83fe0545f72f8168a8e606fddff0f701d7976c715b6891f8cf83c",
+    "model_pin_source": "The section S model pin of the literary workstream (branch codex/literary-v2-20261217, commit 9f44b1b28588916e62cd2c52ad1fe71dac2cdc69, edit.UNAPPROVED.json sha256 1cc0bad5f318145c646f7b38d04982ab59afae1885e15da53038ca3fdf1b5829, section_s.revision and section_s.model_files_sha256): one commit of Qwen/Qwen-Image-Edit-2511 and its 35 files. model_manifest_sha256 is the sha256 of that file list as compact JSON with sorted keys (colab_jobs.section_s_model_manifest_sha256). Read only by the one section S job, whose build is refused unless its spec names this revision and exactly this list; the weights themselves are read back on the runtime before a model is loaded. Checked twice without the weights: by the pin's maker, and on 22 Dec 2026 for this row from the model host's public file list at that commit (exactly these 35 paths; the 24 small files downloaded and equal by sha256 and by git object id; the 11 large files, about 57.7 GB, equal by the host's published sha256 only). Nobody has yet hashed the downloaded weights: the job does that on the runtime. The host showed this commit as the head of main, last changed 23 Dec 2025, which suggests but does not prove that earlier rounds, which resolved main at run time, used the same files."
   },
   "sheets": {
     "s_per_step": 1.668,
@@ -77,6 +86,13 @@
     "export_s": 120,
     "source": "MEASURED 26–27 Nov pilots",
     "basis": "Wan 2.2 TI2V-5B, 121 frames at 24 fps, 24 steps, guidance 5: clip_s_hd is the end-to-end seconds per finished 1280x704 clip on L4 (215 on A100), clip_s_sd per 896x512 clip on L4 (the A100 standard-size clip is unmeasured and forecast at the L4 figure, which is conservative). The forecast is (HD clips x clip_s_hd + SD clips x clip_s_sd) x 1.15 margin + decode_s + export_s; the units rate follows the GPU (min_vram_gib above 24 means A100). decode_s and export_s are ESTIMATES borrowed from stills (pip install, ~33 GB weight download and load; final tar upload), not measured."
+  },
+  "section_s_colab": {
+    "units_per_hour_a100_80gb": 9,
+    "rate_status": "provisional",
+    "rate_source": "No run of ours has measured Colab's 80 GB A100. The figure is the upper end of other users' 2026 measurements for that card (about 7 to 9 compute units an hour), as recorded in the title's decisions.jsonl tooling entry of 14 Dec 2026 and in references/gpu-cost-routing.md. It is used only for the reservation of the one section S Colab run and replaces no measured rate: film_clips.units_per_hour_a100 (4.5, measured on the ordinary A100) stays as it is for every other job.",
+    "reservation_units": 10.2575,
+    "reservation_source": "Owner section AK, 22 Dec 2026: the reservation is the enforced lifetime times the rate. Lifetime 4103 s = 900 s from the allocation request to the start of execution + the job's own hard stop of 2783 s + 120 s for its last upload (the watchdog's absolute end, 3803 s after the request) + 300 s to stop and verify. 4103 s at 9 CU an hour = 10.2575 CU. The build refuses a figure below lifetime times rate; no cap is raised."
   },
   "units_per_hour_cpu": 0.07,
   "units_per_hour_cpu_source": "MEASURED by the owner, 29 Nov 2026: Colab's resources panel on a connected CPU-only runtime showed about 0.07 compute units per hour.",
