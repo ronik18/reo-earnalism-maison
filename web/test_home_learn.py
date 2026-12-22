@@ -3,15 +3,32 @@ import io
 import re
 import tempfile
 
+from django.conf import settings
 from django.core.management import call_command
+from django.http import HttpRequest
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
+from accounts.services import bind_device
 from learning.models import Lesson, Track
 from library.models import Edition
 
 EN = '20000000-0000-4000-8000-000000000001'
 BN = '20000000-0000-4000-8000-000000000002'
+
+
+def sign_in(client, user):
+    """Sign the test client in as `user` on a bound device.
+
+    force_login alone is not enough: DeviceSessionMiddleware signs out a session whose
+    browser does not hold the device cookie, and the page is then rendered for a guest.
+    """
+    client.force_login(user)
+    request = HttpRequest()
+    request.session = client.session
+    bind_device(request, user)
+    request.session.save()
+    client.cookies[getattr(settings, 'DEVICE_COOKIE_NAME', '__Host-earnalism_device')] = request._maison_device_cookie
 
 
 @override_settings(LOCAL=True, MAISON_LOCAL_FIXTURES=True, FREE_ACCESS_ENABLED=True)
@@ -94,8 +111,14 @@ class HomeLearnCardsTests(TestCase):
         from django.contrib.auth import get_user_model
         self.track('Shown')
         user = get_user_model().objects.create_user('member@example.test', 'Learn-Home-Passphrase-2026', is_verified=True)
-        self.client.force_login(user)
-        self.assertEqual([card['title'] for card in self.cards()], ['Shown'])
+        sign_in(self.client, user)
+        response = self.client.get('/en/')
+        self.assertEqual(response.status_code, 200)
+        # The page must be the member's own, or this is only the guest test again.
+        body = re.search(r'<body\b[^>]*>', response.content.decode()).group(0)
+        self.assertIn('data-member="true"', body)
+        self.assertIn(f'data-member-id="{user.public_id}"', body)
+        self.assertEqual([card['title'] for card in response.context['learn_cards']], ['Shown'])
 
     def test_a_paid_track_and_a_track_without_lessons_are_left_out(self):
         self.track('Shown')
