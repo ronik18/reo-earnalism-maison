@@ -524,6 +524,99 @@
    }
   },
   {
+   "id": "derived-cloud-estimate-8192",
+   "kind": "data",
+   "used_in": [
+    "shot 07 candidates E and E+ (cloud map, private review only; file names cloud_derived_8192.png / clouds_composite_8192.png)"
+   ],
+   "source_url": null,
+   "sha256": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
+   "licence": "Derived by Earnalism from a Wikimedia Commons copy of NASA's 2002 Blue Marble land/ocean/ice/cloud composite, NASA's 2048 clear composite and NASA's 2048 cloud_combined. NASA published conditions of use apply to the NASA sources (NASA does not sign licences). The Commons page asserts public domain for the US only. No worldwide or exclusive right is claimed.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "issuer": "NASA",
+    "fetched_at": "2026-12-18T07:02:33Z",
+    "version": "web page capture, no version number published (snapshot sha256 334560d5)",
+    "full_text_verified": true,
+    "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Cloud imagery derived from NASA GSFC BlueMarble2002; Reto Stöckli and Robert Simmon. Modified cloud-cover estimate by Earnalism. No NASA endorsement.",
+   "ai_generated": false,
+   "notes": "A DERIVED cloud-cover estimate, 8192x4096 single-channel PNG, 16,539,466 bytes; NOT NASA's original 8192 cloud-only product (not obtained) and not a measured cloud-top-height map. The credit is proposed, not accepted. Source of this row: shot-07.provenance.json as received (sha256 485fa657240b8c71c98519505e3bd440e84585488c0a60322d855b0fda6617aa, local intake folder, not in the repository). The derivation was not rerun and the sources were not fetched for this row.",
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "nasa-cloud-2048"
+   ],
+   "inputs": [
+    {
+     "id": "composite-jpeg",
+     "file_name": "Land_ocean_ice_cloud_hires.jpg",
+     "sha256": "1b0dad77f8d88b22e027309d091ea2790767db8da9afd60e973191a49c867f2a",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Land_ocean_ice_cloud_hires.jpg",
+     "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Land_ocean_ice_cloud_hires.jpg&oldid=1273566804"
+    },
+    {
+     "id": "nasa-clear-composite",
+     "file_name": "land_ocean_ice_2048.tif",
+     "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
+     "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_2048.tif",
+     "source_page": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/"
+    },
+    {
+     "id": "nasa-cloud-base",
+     "file_name": "cloud_combined_2048.tif",
+     "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
+     "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.tif",
+     "source_page": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/"
+    }
+   ],
+   "creation": {
+    "tool": "eav-r04-proof-20261218.py (held privately, not in the repository)",
+    "tool_version": "sha256:cb6d61f4fe5de25f137baa198a13e827509b59c2e3730d8daf5ed519194bffff",
+    "upstream_dependencies": [
+     "composite-jpeg",
+     "nasa-clear-composite",
+     "nasa-cloud-base"
+    ],
+    "open": "execution receipt, library versions, creation time and an independent rerun are not recorded"
+   },
+   "regions_basis": "None: no named reviewer has recorded a scope decision. Not a clearance.",
+   "rights_scope": {
+    "id": "derived-cloud-estimate-8192-unassessed",
+    "basis": "assessment_coverage",
+    "scope": "LIMITED",
+    "territories": [],
+    "platforms": [
+     "youtube",
+     "instagram"
+    ],
+    "statement": "No scope is established for this derived map. Not an assessment, not a licence and not legal advice.",
+    "review": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no named reviewer has recorded a scope decision"
+     ]
+    }
+   },
+   "open": [
+    "rights HOLD: commercial use of the derived map in its final credited and disclosed context is not reviewed",
+    "no registered asset_rights review record",
+    "the Commons JPEG (US-only public-domain assertion, not shown identical to a NASA file) is not assessed for the other active regions",
+    "the generating script and an execution receipt are not in the repository; derivation not rerun",
+    "the map's bytes are not attested in the repository; retrieval times of the three inputs are not recorded",
+    "final caption or description must say derived estimate and carry the credit; no NASA endorsement review of the final package"
+   ]
+  },
+  {
    "id": "nasa-ice-2048",
    "kind": "data",
    "used_in": "northern sea-ice cover of PL-6 only",
