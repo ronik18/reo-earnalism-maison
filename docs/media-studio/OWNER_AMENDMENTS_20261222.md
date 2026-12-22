@@ -686,3 +686,86 @@ respected; no private path of that computer, signed link, key or store name goes
 log; "Never treat an upload attempt as a confirmed durable copy."; a delivery is reported as received only when the
 receiver confirms it by sha256. Where the established sealed route (links encrypted to the receiver's one-time
 certificate, ciphertext only on the pull request) does the job without a write on that computer, root prefers it.
+
+## AH. P0 production coordination: Colab sign-in done; FV-1 patch retest; section S; parallel production (owner, 22 December 2026)
+
+The owner wrote, exactly:
+
+```
+P0 PRODUCTION COORDINATION — Continue without idle waiting.
+
+I have completed the Colab authentication step on my Mac
+using colab usage. Verify operational accessibility through
+the existing authorized mechanism.
+
+I have instructed Codex to prioritize all thirteen findings
+FV1R-01 through FV1R-13 from your independent adversarial
+review of PR #149.
+
+Retain independent review and integration ownership.
+
+When Codex delivers the revised patch:
+
+1. Independently reproduce and retest every finding.
+2. Verify production dispatch refuses held or rejected proofs.
+3. Verify finding history, revision lineage, reviewer
+   independence, provenance and privacy.
+4. Integrate only after the corrected implementation passes.
+5. Synchronize the skill mirror and canonical checkpoint.
+6. Demonstrate a real authorized FV-1 correction and retest
+   cycle before declaring autonomous operation successful.
+
+For Thakurda Section S:
+
+Reconcile the closed engineering register at 41a1d4c6.
+Coordinate with Codex for live listing qualification,
+updated plan hashes, independent approval, worst-case
+forecast and canonical reservation.
+
+Preserve the existing authorization of exactly one run,
+two candidates, 1344×768, f01s008 shot 4 only.
+
+Independently evaluate both candidates and their timed
+shot 3→4→5 continuity after generation.
+
+Keep the separate shot 7 malformed-hand correction on its
+existing no-generation repair path.
+
+MOST IMPORTANT:
+
+Do not wait idly for Codex.
+
+Maximize the remaining included Fable premium allowance on
+parallel creative production:
+
+- The Selfish Giant reference-sheet evaluation, cinematic
+  direction, character consistency and lift proof.
+- Thakurda emotional staging and visual continuity repairs.
+- Earth v6 independent visual, scientific and audio review.
+- Directly usable corrected production assets and sequences.
+
+Keep each blocked item isolated. Continue every independent
+production action without compromising quality.
+
+Preserve all financial, privacy, rights, independent review
+and release safeguards.
+
+No additional purchases, unauthorized retries or publication.
+
+Proceed immediately.
+```
+
+Root's reading (not the owner's words). (1) The owner's own Colab sign-in step is done; root checks that the stored
+sign-in answers through the existing command on the owner's computer and records that it was read, never a figure of
+the balance. (2) Codex revises its FV-1 patch for the thirteen findings of root's review; root keeps the independent
+review and the integration: every finding is reproduced and retested on the revised patch, production dispatch must
+refuse a held or rejected proof, finding history, revision lineage, reviewer independence, provenance and privacy are
+checked, the patch is integrated with the mirror and the checkpoint only when it passes, and autonomous operation is
+not called successful until one real, authorised correction and retest cycle has run through it. (3) Thakurda section
+S: the closed register is reconciled; the listing of what Colab offers, the plans' fresh hashes, an independent
+approval, the worst-case forecast and the reservation in the one ledger come before any dispatch; the authority stays
+exactly one run, two candidates, 1344 by 768, scene f01s008 shot 4 (sections S and T); root judges both candidates and
+the timed shot 3 to 4 to 5 continuity after generation; the shot 7 hand correction stays on its no-generation path.
+(4) Root does not wait for Codex: independent production work runs in parallel, each blocked item kept apart. It widens
+no authority: no purchase, no retry beyond what is authorised, no publication; spending caps, private media, rights,
+independent review and the release gate stand.
