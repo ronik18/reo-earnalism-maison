@@ -17,8 +17,23 @@ const BOTH = ['home', 'title', 'reader', 'pass', 'learn', 'track', 'lesson', 'qu
 const EN = '20000000-0000-4000-8000-000000000001', BN = '20000000-0000-4000-8000-000000000002';
 
 const pages = Object.entries(SITE.addresses).flatMap(([route, [role]]) => (BOTH.includes(route) ? [role, 'member'] : [role]).map((who) => ({ route, role: who })));
-pages.push({ route: 'title-bengali', role: 'guest' }, { route: 'reader-bengali', role: 'guest' }, { route: 'play-bengali', role: 'member' });
-const address = (on, route) => ({ 'title-bengali': `/en/titles/${BN}/`, 'reader-bengali': `/en/read/${BN}/`, 'play-bengali': `/en/play/${BN}/` })[route] ?? on.addresses[route][1];
+const BENGALI = { 'title-bengali': `/en/titles/${BN}/`, 'reader-bengali': `/en/read/${BN}/`, 'play-bengali': `/en/play/${BN}/`, 'lesson-bengali': '/en/lessons/81000000-0000-4000-8000-000000000002/' };
+for (const route of Object.keys(BENGALI)) for (const role of ['title-bengali', 'reader-bengali'].includes(route) ? ['guest', 'member'] : ['member']) pages.push({ route, role });
+const address = (on, route) => BENGALI[route] ?? on.addresses[route][1];
+// Where an address sends its reader on.
+const LANDS = { 'reader-start': /^\/en\/read\/[-0-9a-f]+\/(?:[-0-9a-f]+\/)?$/, 'reader-bengali': /^\/en\/read\/[-0-9a-f]+\/(?:[-0-9a-f]+\/)?$/ };
+// A guest is asked to sign in first, and comes back to the page afterwards.
+const MEMBERS_ONLY = ['track', 'lesson', 'question'];
+/** Opens a page of the list: it answers as it should, and at its own address. */
+async function visit(page, on, route, role) {
+  const asked = new URL(on.base + address(on, route)), response = await page.goto(asked.href), landed = new URL(page.url());
+  expect(response.status()).toBe(STATUS[route] ?? 200);
+  if (LANDS[route]) expect(landed.pathname).toMatch(LANDS[route]);
+  else if (role === 'guest' && MEMBERS_ONLY.includes(route)) {
+    expect(landed.pathname, `${route} as ${role}`).toBe('/en/sign-in/');
+    expect(landed.searchParams.get('return_to')).toBe(asked.pathname);
+  } else expect(landed.pathname, `${route} as ${role}`).toBe(asked.pathname);
+}
 
 /** A signed-in session per site and role, made once through the real form. Kept on disk: a failed test starts a new worker,
  *  and signing in again for each would meet the site's own limit on sign-ins. */
@@ -39,15 +54,15 @@ async function session(browser, on, role) {
 }
 
 /** A page of the site that keeps a record of everything that went wrong on it. */
-async function open(browser, { on = SITE, role = 'guest', width, workers = 'block' }) {
+async function open(browser, { on = SITE, role = 'guest', width, workers = 'block', refused = false }) {
   const context = await browser.newContext({ viewport: { width, height: width < 900 ? 844 : 900 }, reducedMotion: 'reduce', serviceWorkers: workers, hasTouch: width < 900, isMobile: width < 900,
     storageState: await session(browser, on, role) });
   const page = await context.newPage(), faults = [];
   await context.exposeBinding('policyFault', (_, text) => faults.push(`policy: ${text}`));
   await context.addInitScript(() => addEventListener('securitypolicyviolation', (event) => window.policyFault(`${event.violatedDirective} ${event.blockedURI}`)));
   page.on('console', (message) => {
-    // The browser reports the status of an error page itself as an error.
-    if (message.type() === 'error' && message.location().url !== page.url()) faults.push(`console: ${message.text()} ${message.location().url}`);
+    // The browser reports the status of a page that is meant to answer with one as an error. Nothing else is let by.
+    if (message.type() === 'error' && !(refused && message.location().url === page.url() && message.text().startsWith('Failed to load resource'))) faults.push(`console: ${message.text()} ${message.location().url}`);
   });
   page.on('pageerror', (error) => faults.push(`script: ${error}`));
   page.on('request', (request) => { if (!/^(data|blob):/.test(request.url()) && new URL(request.url()).hostname !== '127.0.0.1') faults.push(`outside: ${request.url()}`); });
@@ -94,9 +109,8 @@ fs.mkdirSync(SHOTS, { recursive: true });
 for (const { route, role } of pages)
   for (const width of [1440, 390])
     test(`${route} as ${role} at ${width}`, async ({ browser }) => {
-      const { context, page, faults } = await open(browser, { role, width });
-      const response = await page.goto(SITE.base + address(SITE, route));
-      expect(response.status()).toBe(STATUS[route] ?? 200);
+      const { context, page, faults } = await open(browser, { role, width, refused: route in STATUS });
+      await visit(page, SITE, route, role);
       await settle(page);
       await page.screenshot({ path: path.join(SHOTS, `${route}-${role}-${width}.png`), fullPage: true });
       expect.soft(await overflow(page), 'sideways scroll').toEqual([]);
@@ -109,10 +123,10 @@ for (const { route, role } of pages)
 
 for (const width of [1440, 390])
   test(`the page for closed regions at ${width}`, async ({ browser }) => {
-    const { context, page, faults } = await open(browser, { width });
+    const { context, page, faults } = await open(browser, { width, refused: true });
     const policy = (await page.request.get(`${SITE.base}/en/privacy/`)).headers()['content-security-policy'];
     await context.route('**/en/closed-region/', (route) => route.fulfill({ status: 403, contentType: 'text/html', headers: { 'content-security-policy': policy }, body: SITE.region }));
-    await page.goto(`${SITE.base}/en/closed-region/`);
+    expect((await page.goto(`${SITE.base}/en/closed-region/`)).status()).toBe(403);
     await settle(page);
     await page.screenshot({ path: path.join(SHOTS, `closed-region-guest-${width}.png`), fullPage: true });
     expect.soft(await overflow(page)).toEqual([]);
@@ -125,7 +139,7 @@ for (const [name, on] of [['ordinary', SITE], ['120-character', LONG]])
   for (const { route, role } of pages)
     test(`${route} as ${role} with ${name} titles fits 320`, async ({ browser }) => {
       const { context, page } = await open(browser, { on, role, width: 320 });
-      await page.goto(on.base + address(on, route));
+      await visit(page, on, route, role);
       await settle(page);
       if (on === LONG) {
         await page.screenshot({ path: path.join(SHOTS, `long-${route}-${role}-320.png`), fullPage: true });
@@ -215,6 +229,59 @@ test('a style sheet that failed is asked for again on the next visit', async ({ 
   await follow(page, 'a[href="/en/explore/"]', '/en/explore/');
   expect(await applied()).toEqual([true]);
   expect(await sameDocument(page)).toBe(true);
+  await context.close();
+});
+
+// ---- What a member's own pages draw in the browser: names and titles in their own language ------------------------
+const marked = async (page, where) => expect.soft(await unmarkedBengali(page), `Bengali outside lang="bn": ${where}`).toEqual([]);
+
+test('a downloaded Bengali title is marked wherever it is listed', async ({ browser }) => {
+  const { context, page, faults } = await open(browser, { role: 'member', width: 1440, workers: 'allow' });
+  await page.goto(SITE.base + BENGALI['title-bengali']);
+  await expect(page.locator('#downloads-island fieldset label')).toHaveCount(2);
+  await marked(page, 'chapters to download');
+  // The fixture's second chapter has no text package.
+  await page.locator('#downloads-island fieldset input').nth(1).uncheck();
+  for (const format of ['Read', 'Listen']) {
+    await page.locator('#downloads-island').getByRole('button', { name: `Download · ${format}`, exact: true }).click();
+    await expect(page.locator('#downloads-island')).toContainText('Available offline');
+    await expect(page.locator('#downloads-island').getByRole('button', { name: `Download · ${format}`, exact: true })).toBeEnabled();
+  }
+  await page.goto(`${SITE.base}/en/vault/downloads/`);
+  await expect(page.locator('#downloads-island article')).toHaveCount(2);
+  await marked(page, 'downloads');
+  await page.locator('#downloads-island article').getByRole('button', { name: 'Listen', exact: true }).click();
+  await expect(page.locator('#downloads-island .player-panel h2')).toHaveText('নদীর খাতা');
+  await marked(page, 'the listening panel');
+  await page.locator('#downloads-island article').getByRole('button', { name: /^(Read|Open)/ }).first().click();
+  await expect(page.locator('#downloads-island .reading-text')).toBeVisible();
+  await marked(page, 'the reading panel');
+  await page.goto(`${SITE.base}/en/`);
+  await expect(page.locator('.downloaded-first li')).toHaveCount(2);
+  await marked(page, 'ready on this device');
+  expect(faults).toEqual([]);
+  await context.close();
+});
+
+test('a note, the book view and a quiz result keep Bengali marked', async ({ browser }) => {
+  const { context, page, faults } = await open(browser, { role: 'member', width: 1440 });
+  await page.goto(SITE.base + BENGALI['reader-bengali']);
+  await page.click('#annotate-selection');
+  await page.fill('#note-text', 'আবার পড়ব');
+  await page.click('#annotation-form button[type=submit]');
+  await expect(page.locator('#annotations blockquote')).toHaveCount(1);
+  await marked(page, 'notes');
+  // An English edition by an author whose name is Bengali.
+  await page.goto(SITE.base + SITE.addresses.reader[1]);
+  await page.getByRole('button', { name: 'Book view' }).click();
+  await expect(page.locator('.rd-flow .rd-by').first()).toHaveText('রবীন্দ্রনাথ ঠাকুর');
+  await marked(page, 'the book view');
+  await page.goto(SITE.base + BENGALI['lesson-bengali']);
+  await page.locator('#quiz-form input').first().check();
+  await page.click('#quiz-form button[type=submit]');
+  await expect(page.locator('#quiz-result')).toContainText('ফিফো মানে');
+  await marked(page, 'the quiz result');
+  expect(faults).toEqual([]);
   await context.close();
 });
 

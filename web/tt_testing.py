@@ -170,13 +170,14 @@ def add_sound(edition_id, audio, seconds, title=None):
     revision, now, milliseconds = services.clone_revision(Edition.objects.get(pk=edition_id).live_revision_id), timezone.now(), int(seconds * 1000)
     revision.title = title or revision.title
     revision.access_policy = {"reader": "free", "audio": "free"}
+    revision.download_policy = {"reader": True, "audio": True}
     revision.rights.update(approved=True)
     revision.save()
-    for action in ("read", "preview"):
+    for action in ("read", "preview", "download"):
         Rights.objects.create(revision=revision, format="audio", action=action, territories=["IN"], starts_at=now - timedelta(days=1),
                               ends_at=now + timedelta(days=30), approved=True, test_only=True)
     first = revision.units.first()
-    evidence = {"media_assets": {}}
+    evidence = {"media_assets": {}, "offline_piece_manifests": {}}
 
     def stored(unit, kind, mark, **fields):
         body = audio + mark  # two files of a revision may not have the same content
@@ -190,6 +191,7 @@ def add_sound(edition_id, audio, seconds, title=None):
         unit.save()
         asset, measured = stored(unit, "audio_chapter", bytes([unit.ordinal]))
         evidence["media_assets"][str(asset.pk)] = measured
+        evidence["offline_piece_manifests"][str(asset.pk)] = storage.prepare_audio_pieces(asset)
         if unit == first:
             paragraphs = list(unit.paragraphs.all())
             step = milliseconds // len(paragraphs)

@@ -1,3 +1,4 @@
+import { scriptLanguage } from "./state";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { mountIsland } from "./lifecycle";
 import { api, errorText, readBootstrap, t, locale } from "./api";
@@ -105,7 +106,7 @@ function QuizIsland({ quiz }: { quiz: Quiz }) {
             data-question-id={question.question_id}
             disabled={busy || !!result || !!submission.current}
           >
-            <legend>
+            <legend lang={scriptLanguage(question.prompt)}>
               {index + 1}. {question.prompt}
             </legend>
             {question.options.map((option) => (
@@ -123,7 +124,7 @@ function QuizIsland({ quiz }: { quiz: Quiz }) {
                     }))
                   }
                 />
-                <span>{option.text}</span>
+                <span lang={scriptLanguage(option.text)}>{option.text}</span>
               </label>
             ))}
           </fieldset>
@@ -145,7 +146,7 @@ function QuizIsland({ quiz }: { quiz: Quiz }) {
             </p>
             {result.result.map((item) => (
               <p key={item.question_id}>
-                {t(item.correct ? "correct" : "incorrect")} · {item.explanation}
+                {t(item.correct ? "correct" : "incorrect")} · <span lang={scriptLanguage(item.explanation || "")}>{item.explanation}</span>
               </p>
             ))}
             <LessonCompletion lessonId={quiz.lesson_id} />

@@ -210,7 +210,7 @@ function Downloads({ boot }: { boot: Boot }) {
                       )
                     }
                   />
-                  {unit.title}
+                  <span lang={boot.locale}>{unit.title}</span>
                 </label>
               ))}
             </fieldset>
@@ -327,7 +327,7 @@ function Downloads({ boot }: { boot: Boot }) {
       {licenses.some(license => !items.some(book => book.license.license_id === license.license_id)) && <section><h2>{say("Other device licenses", "যন্ত্রের অন্যান্য অনুমতি")}</h2><p>{say("A license alone is not a complete local download. Open its title online to download again.", "শুধু অনুমতি থাকলেই সম্পূর্ণ স্থানীয় ডাউনলোড হয় না। আবার ডাউনলোড করতে অনলাইনে বইয়ের পাতা খুলুন।")}</p><ul>{licenses.filter(license => !items.some(book => book.license.license_id === license.license_id)).map(license => <li key={license.license_id}>{t(license.format)} · {license.status === "active" && Date.parse(license.valid_until)>Date.now() ? t("download_again") : t("download_expired")}</li>)}</ul></section>}
       {listening ? (
         <section className="player-panel">
-          <button onClick={() => { audio.current?.pause(); setListening(undefined); }}>{t("close")}</button><h2>{listening.book.title}</h2>
+          <button onClick={() => { audio.current?.pause(); setListening(undefined); }}>{t("close")}</button><h2 lang={listening.book.locale}>{listening.book.title}</h2>
           <audio ref={audio} src={listening.url} controls preload="metadata" />
           <ol className="unit-list">
             {listening.book.license.assets.map((asset, index) => (

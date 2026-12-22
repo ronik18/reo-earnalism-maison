@@ -4,6 +4,8 @@
 // and shown one page per face. Only leaves within two of the open spread hold text (virtualised); a page turn is a
 // transform on one leaf (will-change only while it turns); its shade is opacity only.
 
+import { scriptLanguage } from "./state";
+
 export type ReaderView = "book" | "scroll";
 export const VIEW_KEY = "maison.reader.view";
 
@@ -114,9 +116,12 @@ export function createBook(o: BookOptions) {
   let settleTimer = 0;
   let pending: number | null = null; // a target asked for while a page was turning (the slider, held keys)
 
+  // The author's name may be in another language than the edition.
+  const named = scriptLanguage(o.byline), bylineLang = named ? ` lang="${named}"` : "";
+
   /** The page text: a copy of the reading text without ids, so the page holds no duplicate ids or live anchors. */
   function flowHTML(): string {
-    let h = `<h2 class="rd-t">${esc(o.title)}</h2>${o.byline ? `<p class="rd-by">${esc(o.byline)}</p>` : ""}`;
+    let h = `<h2 class="rd-t">${esc(o.title)}</h2>${o.byline ? `<p class="rd-by"${bylineLang}>${esc(o.byline)}</p>` : ""}`;
     let first = o.locale !== "bn"; // a drop cap splits Bengali conjuncts: none for Bengali
     o.source.querySelectorAll<HTMLElement>("[data-anchor]").forEach((node) => {
       const copy = node.cloneNode(true) as HTMLElement;
@@ -226,7 +231,7 @@ export function createBook(o: BookOptions) {
     flow = flowHTML();
     S.n = measure();
     const n = S.n;
-    const plainCover = `<div class="rd-cover-t" lang="${esc(o.locale)}"><b>${esc(o.bookTitle)}</b>${o.byline ? `<span>${esc(o.byline)}</span>` : ""}</div>`;
+    const plainCover = `<div class="rd-cover-t" lang="${esc(o.locale)}"><b>${esc(o.bookTitle)}</b>${o.byline ? `<span${bylineLang}>${esc(o.byline)}</span>` : ""}</div>`;
     const cover = o.cover && !coverFailed
       ? face("front rd-cover", `<img src="${esc(o.cover.src)}"${o.cover.srcset ? ` srcset="${esc(o.cover.srcset)}" sizes="${S.pw}px"` : ""} width="${S.pw}" height="${S.ph}" alt="" decoding="async">`)
       : face("front rd-cover rd-cover-plain", plainCover);

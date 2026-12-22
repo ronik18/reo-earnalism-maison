@@ -88,6 +88,17 @@ class WholeSiteTests(SiteCase):
                 self.assertEqual(parser.found, [])
         self.assertGreater(seen, 10)  # the fixtures do put Bengali on the pages
 
+    def test_a_bengali_quiz_is_marked_before_the_browser_draws_it(self):
+        for design in ("tt", "bf"):
+            with self.subTest(design=design), override_settings(MAISON_DESIGN=design):
+                client = self.client_class()
+                sign_in(client, self.people["member"])
+                html = client.get("/en/lessons/81000000-0000-4000-8000-000000000002/").content.decode()
+                parser = UnmarkedBengali()
+                parser.feed(html[html.index('id="quiz-form"'):html.index("</form>", html.index('id="quiz-form"'))])
+                self.assertIn("ফিফো", html)
+                self.assertEqual(parser.found, [])
+
 
 class Holders(HTMLParser):
     """For each place a text appears in <main>, the classes and tags from that element up to main. Not in a <select>: the

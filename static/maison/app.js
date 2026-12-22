@@ -77,7 +77,7 @@ window.maisonEnhance = () => {
     if(edition.unavailable) heading.textContent=ui.not_available;
     else {const link=make('a',edition.title);link.href=`/${locale}/titles/${editionId}/`;heading.append(link);}
     if(edition.locale)heading.lang=edition.locale;
-    content.append(heading);if(edition.creators)content.append(make('p',edition.creators.join(', ')));
+    content.append(heading);if(edition.creators){const names=make('p',edition.creators.join(', '));names.lang=/[\u0980-\u09ff]/.test(names.textContent)?'bn':'en';content.append(names);}
     if(edition.unavailable)content.append(make('p',say('This title may have been withdrawn or is unavailable here. Your list membership is preserved.','বইটি প্রত্যাহৃত হয়েছে অথবা এখানে পাওয়া যাচ্ছে না। তালিকায় বইটি রাখা আছে।')));
     if(extraAction)content.append(extraAction);article.append(content);return article;
   }
