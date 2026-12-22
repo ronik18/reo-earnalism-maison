@@ -325,6 +325,8 @@ def search(request, locale):
     shelf_request.GET.pop("limit", None)
     shelves = catalog_payload(shelf_request, content_locale, collection_index)["items"]
     cards = translation_marks(data["items"], territory=trusted_territory(request))
+    if active_design(request) == "tt":
+        cards = _with_reading_details(cards)
     from library.models import Edition
     open_houses = set(Edition.objects.filter(live_revision__state="live").values_list("work__house", flat=True).distinct())
     if shelves:
@@ -1317,7 +1319,10 @@ def collection(request, locale, collection_id):
     from library.views import collection as endpoint
     data=catalog_payload(request,request.GET.get("content_locale"),endpoint,collection_id=collection_id)
     from library.services import translation_marks
-    return page(request,locale,"web/collection.html",collection=data,cards=translation_marks(data["items"],territory=trusted_territory(request)),content_locale=request.GET.get("content_locale", ""),active_nav="explore")
+    cards=translation_marks(data["items"],territory=trusted_territory(request))
+    if active_design(request)=="tt":
+        cards=_with_reading_details(cards)
+    return page(request,locale,"web/collection.html",collection=data,cards=cards,content_locale=request.GET.get("content_locale", ""),active_nav="explore")
 
 
 @require_GET

@@ -813,6 +813,27 @@ STRINGS.update({
     "tt_open_point_2": ("Your place in each edition, on every screen you sign in to", "প্রতিটি সংস্করণে আপনার জায়গা, যে পর্দাতেই সাইন ইন করুন"),
     "tt_open_point_3": ("Saved books and lists in your Vault", "আপনার সংগ্রহে রাখা বই আর তালিকা"),
 })
+# The Thread and Tongues library family (templates/web/tt/search.html, collection.html, list.html, series.html).
+# Most are sentences the present templates hold as text; only tt_your_knot is new to the reader.
+STRINGS.update({
+    "tt_all_languages": ("All languages", "সব ভাষা"),
+    "tt_more_filters": ("More filters", "আরও বাছাই"),
+    "tt_count_one": ("1 edition", "1টি বই"),
+    "tt_count": ("{n} editions", "{n}টি বই"),
+    "tt_count_first_one": ("Showing 1 edition", "প্রথম 1টি বই"),
+    "tt_count_first": ("Showing {n} editions", "প্রথম {n}টি বই"),
+    "tt_last_updated": ("Last updated", "সর্বশেষ হালনাগাদ"),
+    "tt_list_note": ("List changes require a connection. Removing a downloaded file preserves your lists and notes.", "তালিকা বদলাতে ইন্টারনেট দরকার। বইয়ের স্থানীয় ফাইল মুছলেও তালিকা ও নোট থাকে।"),
+    "tt_series_title": ("One story. Many doors.", "একটি গল্প, আরও অনেক দরজা।"),
+    "tt_series_intro": ("Follow a series episode by episode, at your own pace.", "ধারাবাহিকের পর্ব ধরে এগিয়ে চলুন, নিজের গতিতে।"),
+    "tt_series_none": ("A new series is still to come.", "নতুন ধারাবাহিকের অপেক্ষায়।"),
+    "tt_series_none_help": ("There are no released series yet. Explore the library in the meantime.", "এখন কোনো প্রকাশিত ধারাবাহিক নেই। ইতিমধ্যে অন্য বই খুঁজে দেখতে পারেন।"),
+    "tt_series_note": ("Each episode has its own available formats and access. Video requires an internet connection.", "প্রতিটি পর্বের উপলব্ধ মাধ্যম ও অনুমতি আলাদা করে যাচাই করা হয়। ভিডিও দেখতে ইন্টারনেট দরকার।"),
+    "tt_episode": ("Episode {n}", "পর্ব {n}"),
+    "tt_episodes_none": ("No episodes are available on this page.", "এখনো কোনো পর্ব উপলব্ধ নেই।"),
+    "tt_episodes_none_help": ("Try another content language or return to the library.", "অন্য ভাষায় খুঁজুন অথবা সংগ্রহে ফিরে যান।"),
+    "tt_your_knot": ("Your knot is here", "আপনার গিঁট এখানে"),
+})
 # The Thread and Tongues shell (templates/web/tt/shell.html): follow strip, tab bar and footer.
 STRINGS.update({
     "strip_line": ("Good books. Wider horizons.", "ভালো বই। প্রসারিত দিগন্ত।"),
