@@ -11121,11 +11121,12 @@
       {
         "run_id": "sheets-selfish-giant-lift-20261222#1",
         "job_id": "sheets-selfish-giant-lift-20261222",
-        "usd": 7.455744083333333,
-        "seconds": 0.0,
+        "usd": 1.386838082274633,
+        "seconds": 2365.0483638980004,
         "at": "2026-12-22T06:28:12+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-22T07:56:34.627490+00:00"
       }
     ]
   }
