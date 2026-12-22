@@ -509,3 +509,95 @@ file is not in git, so I compared it with my notes of the earlier version and no
 3. The P3 items when convenient.
 4. A short re-check of the changed bytes. A change to the watchdog or the arm cell after the qualification needs a new
    proof.
+
+# Third re-check (SRE-17 to SRE-21)
+
+22 December 2026. Same independent reviewer, same rules: nothing fixed, nothing committed, no network, no Colab call,
+synthetic titles only. Nothing here approves media, a dispatch or a spend.
+
+**Verdict: FIX FIRST.** SRE-19, SRE-20 and SRE-21 are fixed. SRE-17 is fixed for an unknown answer and open for a
+confirmed allocation that was never identified. SRE-18 is fixed for the cases I named, but the later identification can
+stop a runtime this job did not start (new finding SRE-28, a blocker).
+
+**The CPU-only qualification may be prepared on these bytes.** It never uses the later identification, and it refuses a
+local entry that existed before it. Root must still name the authority for it, because it is a Colab allocation.
+The proof stays valid through the changes asked for below only while the watchdog text, the arm cell, the client, the
+SDK and the route stay the same.
+
+All six stated hashes matched: driver `d03ef33e…`, library `25bec179…`, driver tests `b7da600b…`, job tests
+`5dc25b47…`, CLI tests `b7a4e31b…`, client `ba1938f9…` (unchanged).
+
+| Finding | Class | Evidence |
+|---|---|---|
+| SRE-17 | **OPEN in part** | After a timeout or a driver killed in `colab new`, no empty listing closes anything, at once or later. After a READY answer with no identification, one empty listing still does (below). |
+| SRE-18 | **FIXED as named; the fix opens SRE-28** | `--stop` and the second line now end a runtime that missed its first identification. It never opens mark, stage or execute. |
+| SRE-19 | **FIXED** | A runtime gone before the end time gives no proof. The check needs it listed at most 45 s before the end. |
+| SRE-20 | **FIXED** | A changed or missing local entry, a missing runtime, a second runtime, an unreadable or stale listing: nothing is begun. |
+| SRE-21 | **FIXED** | The proof binds the arm cell. The lock and the receipt give the hashes of what runs. |
+
+## SRE-28 (P1, new, blocker): the later identification can stop another session and then record a termination
+
+It trusts whatever endpoint the local entry holds at that moment. It checks neither that the entry came from this job's
+request nor that it agrees with what is already on record. Four probes ran the real driver against the fake provider.
+In each, the stop command named the other session's endpoint, a termination was recorded, "unresolved" was cleared and
+a settlement at 1 CU was accepted.
+
+1. **It contradicts the record.** READY; the first identity record stores this job's own endpoint hash, unmatched
+   because the listing was unreadable. Later the local entry names another runtime and both are listed. `--stop` ended
+   the other one. This job's own runtime was still listed when its termination was recorded.
+2. **The same, unattended.** The second line did it by itself at the end time.
+3. **Stale entry.** An entry of this name existed before the allocation. `--allocate-only` did not refuse it (the
+   qualification does). The request timed out, the old endpoint was live again in another session, and `--stop` ended it.
+4. **Entry replaced after an unknown answer.** Another session under the same name was stopped, while the late runtime of
+   the real request stayed listed.
+
+Each needs an unusual event: an edited or replaced entry, or a reused endpoint. The owner's rule has no such exception:
+"Never terminate an unrelated or unidentified session." Attacks that failed: two runtimes with no local entry; a runtime
+gone between identification and stop (no stop command ran); an entry edited after the stop identity was recorded
+(refused as STOP_TARGET_MISMATCH).
+
+## SRE-17, the open part (P1)
+
+The driver was killed just after READY, or arming failed and the listing lagged through the five identity readings. One
+`--reconcile` with an empty listing then recorded a termination, and a settlement at 1 CU was accepted. When the runtime
+was listed afterwards, `--stop` and the second line both answered "already on record", ran no stop and exited 0. In
+these runs no watchdog was armed, so nothing bounded the runtime. My earlier requirement covered every never-identified
+runtime. The maker's own rule ("nothing is listed yet, not that nothing was allocated") applies here too.
+Whether the provider's listing really lags after READY is not known offline.
+
+## The three choices
+
+- **(a) No code path for a person's check; the second line exits 0 after an unknown answer: accepted.** The second line is
+  started detached with its output discarded and its exit code read by nobody. No other caller exists. The record was
+  byte for byte the same after that exit, and the state stayed ALLOCATION_UNKNOWN.
+- **(b) Wider later identification: rejected** (SRE-28).
+- **(c) A start with no answered attempt counts as unknown: accepted.** It can hold the reservation for ever: three
+  days later every step still refused and no code path led out. That is what "retain the financial reservation" asks. It
+  can also happen when no request left. The way out is the owner's decision, and the runbook should say so.
+
+## Regression, mutants, old schemas
+
+- One file per run in the live tree, no failure: driver tests **102**, job tests **129**, CLI tests **122**,
+  `test_colab_cli_job` **73**, `test_colab_jobs` **148**, `test_title_literals` **15**.
+- The 14 AK failure-path tests pass (scratch copy of the same bytes).
+- 23 single changes on a scratch copy: 20 were caught, among them at least one for each of the five fixes. **The clock-guard
+  test fails without the guard.** Three survived the whole driver test file: the driver's own listing check before a stop
+  identity (harmless, the library refuses it too) and the two schema checks.
+- A /1 proof, with the old body or the new one, was refused. A /1 receipt was read as no receipt: no mark, no
+  generation, and the identified runtime was stopped. The code is right, but **no test covers either refusal** (P3).
+
+## The right course
+
+Keep the plain stop-and-reconcile rule for every runtime without a matched **first** identification, and drop the automatic
+path there. Do not try to repair the later identification a second time. This is mostly removal:
+
+1. Remove the later identification from `--stop` and the second line. With no first identity: no stop command, state
+   unresolved, reservation open, and a person ends the runtime in the account.
+2. Never record a termination for a runtime that was never identified, whatever the answer to the request was.
+3. Refuse `--allocate-only` when a local entry of this job's name already exists, as the qualification does.
+4. Turn probes 1 to 4 and the two SRE-17 runs into tests. Add the two /1 refusal tests.
+
+The automatic path for an identified runtime (watchdog, second line, stop by endpoint, verification) held in every probe and
+should stay. The cost is a named limit: a runtime that was never identified is bounded by its watchdog if that was armed,
+otherwise only by a person. The changed bytes need one short check of these four points. Until then the real run is not
+dispatched.
