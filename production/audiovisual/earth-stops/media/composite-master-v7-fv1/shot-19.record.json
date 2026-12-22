@@ -1,0 +1,16 @@
+{
+ "shot": 19,
+ "state": "maker's state, not accepted",
+ "file": "shot-19.mov",
+ "bytes": 229621856,
+ "sha256": "b66b53692c35634bdeaeaf7aee622971de0e2cf7e80648458ed74a5c9127ad53",
+ "spec": {
+  "path": "docs/media-studio/render/composite/shots-v7/fv1/shot-19.json",
+  "sha256": "9f69217c0547725e8d08e26be39e3463be44d94371e52313047622fb1fa56068"
+ },
+ "driver_sha256": "2f0fe1cb63d17920770243e213cf7bdd3c561dcccbc6f5adbf1a9f642264b2de",
+ "waived_checks": [
+  "frame 22: shape sea (214, 236, 836, 784) is within 24 px of the plate's visible content"
+ ],
+ "review": "docs/media-studio/direction/earth/fv1-full-master-review-b74621fb40b5.md"
+}

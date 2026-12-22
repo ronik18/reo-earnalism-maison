@@ -1,0 +1,2191 @@
+[
+ {
+  "frame": 0,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 0.083333
+   },
+   {
+    "source": "shot 64 continued",
+    "file": "mv-3_0420.png",
+    "number": 420,
+    "png_sha256": "60137140db2618f0a2dc5c61ac5f9f0a802ca25b121555b850e063ccd112aa8b",
+    "weight": 0.916667
+   }
+  ],
+  "pre_encode_frame_sha256": "7f69e46b19faaf1b516942c684e2d151c1c0e1d8db75dd6a9fcadadacf0415a6",
+  "tags": []
+ },
+ {
+  "frame": 1,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 0.166667
+   },
+   {
+    "source": "shot 64 continued",
+    "file": "mv-3_0421.png",
+    "number": 421,
+    "png_sha256": "f2a173d093a7ccc82c8dddfcb363c19eef604cb77487cb9a8e9ef10bf97ae847",
+    "weight": 0.833333
+   }
+  ],
+  "pre_encode_frame_sha256": "432e6560b888d12a8e15bdcc8cbf4dd601417b45bd68fe8429e78844fea30725",
+  "tags": []
+ },
+ {
+  "frame": 2,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 0.25
+   },
+   {
+    "source": "shot 64 continued",
+    "file": "mv-3_0422.png",
+    "number": 422,
+    "png_sha256": "c9a58e8a7bdbf5e0d0a6035d5c1beb65a053e72e4140de31ae2b33ccd4013185",
+    "weight": 0.75
+   }
+  ],
+  "pre_encode_frame_sha256": "1c321e8514a7cfec0e44ec99291b741320558d1a97e69521bc264d63873073a0",
+  "tags": []
+ },
+ {
+  "frame": 3,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 0.333333
+   },
+   {
+    "source": "shot 64 continued",
+    "file": "mv-3_0423.png",
+    "number": 423,
+    "png_sha256": "f16a556de858c2e4c10fbff906b7c7128498abc7be412b2cdfaffae306c45a0f",
+    "weight": 0.666667
+   }
+  ],
+  "pre_encode_frame_sha256": "d2b98200c763a493cbd29a4c02fb4d487a6849e64ea13c12a3574357a2a05d14",
+  "tags": []
+ },
+ {
+  "frame": 4,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 0.416667
+   },
+   {
+    "source": "shot 64 continued",
+    "file": "mv-3_0424.png",
+    "number": 424,
+    "png_sha256": "0084f09c936e5356df2b64e4b86d017307102a9f6d25242d9812fbd9be332a71",
+    "weight": 0.583333
+   }
+  ],
+  "pre_encode_frame_sha256": "1de6a15e805bc7c9fc90a6396a634ec2802ee904a22a72bc2a92d5f81e765fbf",
+  "tags": []
+ },
+ {
+  "frame": 5,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 0.5
+   },
+   {
+    "source": "shot 64 continued",
+    "file": "mv-3_0425.png",
+    "number": 425,
+    "png_sha256": "366a2d2796920bbe286d1ae89e99ea05e49e3374ead0a656e57ad667e8f14710",
+    "weight": 0.5
+   }
+  ],
+  "pre_encode_frame_sha256": "70f7a6c1278fbd49f28dc0df5b06addcc40ff82cc28b01a28651e554f1125fd8",
+  "tags": []
+ },
+ {
+  "frame": 6,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 0.583333
+   },
+   {
+    "source": "shot 64 continued",
+    "file": "mv-3_0426.png",
+    "number": 426,
+    "png_sha256": "29fb0a91c17d09424b0b7c34a21fbb904f7747c1280d5cee7cfb2e8fe08da155",
+    "weight": 0.416667
+   }
+  ],
+  "pre_encode_frame_sha256": "fef0aede77b88fbee3869854688502a4bee60cac688a0c2f53add5f2b113cca0",
+  "tags": []
+ },
+ {
+  "frame": 7,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 0.666667
+   },
+   {
+    "source": "shot 64 continued",
+    "file": "mv-3_0427.png",
+    "number": 427,
+    "png_sha256": "b056b456904ba0b309094a2f514f5b13646fdbb13fa1da08301ea7d6b22e1a74",
+    "weight": 0.333333
+   }
+  ],
+  "pre_encode_frame_sha256": "89d240140a9cfbc48040eb1e69e66b6dcf816ddde5815fcc4cae6d2c027faadb",
+  "tags": []
+ },
+ {
+  "frame": 8,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 0.75
+   },
+   {
+    "source": "shot 64 continued",
+    "file": "mv-3_0428.png",
+    "number": 428,
+    "png_sha256": "56d1f77a63e59be797f07f5fa4c82f4a06de19636623ea9f2e689cbe04e5975b",
+    "weight": 0.25
+   }
+  ],
+  "pre_encode_frame_sha256": "c54d4fc8ae5ed30bd8bd2cf7d5222bca5a96cd28b315c0391523aa5c5b99c38f",
+  "tags": []
+ },
+ {
+  "frame": 9,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 0.833333
+   },
+   {
+    "source": "shot 64 continued",
+    "file": "mv-3_0429.png",
+    "number": 429,
+    "png_sha256": "180a1ec55b24cb97075f8636dd42715287be49485fa2b7f86242067f330cf9be",
+    "weight": 0.166667
+   }
+  ],
+  "pre_encode_frame_sha256": "bb3b176d3f7ab67b3220d7c8b84b49f2867978fd61a925f30a0f5e971e019f92",
+  "tags": []
+ },
+ {
+  "frame": 10,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 0.916667
+   },
+   {
+    "source": "shot 64 continued",
+    "file": "mv-3_0430.png",
+    "number": 430,
+    "png_sha256": "6c96ab9e4d641ce00df6503d505d274ea3dc7ec4c1b5a6dbbe8e43895adf2df7",
+    "weight": 0.083333
+   }
+  ],
+  "pre_encode_frame_sha256": "72b8e949d233344957ab6c292cbe7dc815cfc00d5c15547b3f5a92806e6b857f",
+  "tags": []
+ },
+ {
+  "frame": 11,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c5517e19fdff856c7c733a9a9be739550d9278ee1ea3e99b541b090073a84843",
+  "tags": []
+ },
+ {
+  "frame": 12,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6fd195a8ebd70c6175474587ec813a185b3e98b9169d79d58dad3437b8249ca5",
+  "tags": []
+ },
+ {
+  "frame": 13,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "47ac6e1c611e7cc489d9c5f17f6dfbdbab4c8b829b58c6f65c119a4ea3d1705f",
+  "tags": []
+ },
+ {
+  "frame": 14,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c54b54815cfbae658db03ee564aea915477cb6099f4788b7b0557e609bc7c869",
+  "tags": []
+ },
+ {
+  "frame": 15,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0fa029989564b13a72da99cec43308586da9190c2fee85b49c5676dd34f42110",
+  "tags": []
+ },
+ {
+  "frame": 16,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f9daf56b93aaa8d93a4e1f736d885f4c9e4b9eca4a9b295421ddcf3f25e254aa",
+  "tags": []
+ },
+ {
+  "frame": 17,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c292047e1ef072e3c621b382f08c578f3f57a3bac1411f9e49160a26c3e0392c",
+  "tags": []
+ },
+ {
+  "frame": 18,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "871e750b2ece7d11b0c590ce517ca2e17e55fdcc7592e44e14dd38bb7bfc4066",
+  "tags": []
+ },
+ {
+  "frame": 19,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "42183b4485552ba940791ccf25ca6a2bd0102776459de56e56fcf4b6aeea9020",
+  "tags": []
+ },
+ {
+  "frame": 20,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c4f0470973b638d87fdcccc278ee1cfca65d4031567be198a9b68dcd1de5ddd9",
+  "tags": []
+ },
+ {
+  "frame": 21,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4e88c2acfcaaa2dda99dab1627f0f6ab29ed1bd450c4fb37e0569b312d32e888",
+  "tags": []
+ },
+ {
+  "frame": 22,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9870fe089a347922b1471c5f079d2337346e651905711248386953ed203bbcd4",
+  "tags": []
+ },
+ {
+  "frame": 23,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "253ef2ec00a81c5c36e32c3f1678062c6af5930118adb9990e145ea226ee00b8",
+  "tags": []
+ },
+ {
+  "frame": 24,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "70b611adabcc125af6a06779c3cb265127245e4355b011ae438154dffe58dd46",
+  "tags": []
+ },
+ {
+  "frame": 25,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "fc4c18a1c82b8393ea0a36cbbaee4cf16381fca1eb9033a6fbf0927d952efcbc",
+  "tags": []
+ },
+ {
+  "frame": 26,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ca1639163d4e446727209ef04694b11c5b75c882c365d4cc24089d15a63a63cd",
+  "tags": []
+ },
+ {
+  "frame": 27,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "400955e796d8560cbef38f1ed3b57d4fed65b58855c410892693b99cc0f5af48",
+  "tags": []
+ },
+ {
+  "frame": 28,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "84cdcf81ba65382a0694540b95d64a1fb7b2eebf47b67861f17965a37cd08c7c",
+  "tags": []
+ },
+ {
+  "frame": 29,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "eade45308a9a51f7c63445e966d4c251780e90d378470a5a7903212cc8b6fbd1",
+  "tags": []
+ },
+ {
+  "frame": 30,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "72e7f2fe3fd0afd9bd12275730c8bc013fcb43b1c9f9b03279ee5fce0e563aef",
+  "tags": []
+ },
+ {
+  "frame": 31,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "64c225fddd4383308c229cf27b1f0f9c52c4cdb714b9760b70a142f687d51bc9",
+  "tags": []
+ },
+ {
+  "frame": 32,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c85e48e83e48948613a1a37dede764d547fed21f40a1c891ad7247a33e66d32f",
+  "tags": []
+ },
+ {
+  "frame": 33,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "8348b6a44ab96dd3c664e89808f6d731f337e315a177f639940eb1090619ceb9",
+  "tags": []
+ },
+ {
+  "frame": 34,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e8efda770a5ba23b9de13be0ee78479c465785dd9566dd7044e11a0c43b433ee",
+  "tags": []
+ },
+ {
+  "frame": 35,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "645843cd3f61191eb6465fd8567a4825cf1e8cd5912774e90913321ea3a0c1f9",
+  "tags": []
+ },
+ {
+  "frame": 36,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "3d9cef862f993ad160ac3ed756d11decfabfa8bf44c9cb56bd5efd6b6fcef1ed",
+  "tags": []
+ },
+ {
+  "frame": 37,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "fe0002280730aed2af77389ab98f1ae5d63d27377fd20644ae7bbbfa6c9db371",
+  "tags": []
+ },
+ {
+  "frame": 38,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "32c0e469018923e1ec32f529ea48ddd95cae854a3f5c1b2196b69778accde66c",
+  "tags": []
+ },
+ {
+  "frame": 39,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7951ecf8005754151894e24ff891889878cc8f363b2367322befac6e439d032a",
+  "tags": []
+ },
+ {
+  "frame": 40,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a4c00fc4853ec4d98e5afa901e711b7a56bafe228ff24cd93bb1ed73bffe919e",
+  "tags": []
+ },
+ {
+  "frame": 41,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4dbbcb7cb729ce707bc784b030a21644b801634df6d801127500ba9c3d7eb715",
+  "tags": []
+ },
+ {
+  "frame": 42,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "bc9f9b1bb501ee5fcaff1ce2c509a3852a467c94294001b4a8031274fc30dac8",
+  "tags": []
+ },
+ {
+  "frame": 43,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b9f1af4a9eaa09b148687d8ad4b78c095f7cdd378463f12e08a5e5cf6f9dbc49",
+  "tags": []
+ },
+ {
+  "frame": 44,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "1f1e43a3930895e770633abb0c407019e290de88c811a17214f420e936441446",
+  "tags": []
+ },
+ {
+  "frame": 45,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ae31c95f6c61da80a9824a58d6e4333f75779ec390e3d2df93b9f3138b8187e7",
+  "tags": []
+ },
+ {
+  "frame": 46,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b00f13aed6875ca94e4e345a950ed0a29923e9f9eff67992b658c6ab15682077",
+  "tags": []
+ },
+ {
+  "frame": 47,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "2ace6fb4825ca0f87316c82f40bf29ea0a9d221e9e67c6fe26d4d47b67f5f2d0",
+  "tags": []
+ },
+ {
+  "frame": 48,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7c24570bc2d6a0d7980422bdc634f21f95c4c11921c3eced66ca46d55ddd2046",
+  "tags": []
+ },
+ {
+  "frame": 49,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "22c6b70fb16a4fc34696b678867e9152ecbedfc0425573634448d6271490c7ac",
+  "tags": []
+ },
+ {
+  "frame": 50,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "02fb41b8db7fe551852f818bb91d12f367e511e7c601ed8beb6a30c875f16d9e",
+  "tags": []
+ },
+ {
+  "frame": 51,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0b8919375cc7a4d0c48647d78381a677e996f8a70c7fc944566f81c7346f4828",
+  "tags": []
+ },
+ {
+  "frame": 52,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "1907d0a1c065c3bb263423497132c9bfb3062d6ed060751f84b33ff52b3618a2",
+  "tags": []
+ },
+ {
+  "frame": 53,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4152abac6dbc2af3e07cce0d60d13e613cc487e8ec3e7479717f4ff75d275572",
+  "tags": []
+ },
+ {
+  "frame": 54,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "dfb414bfc310d5ea37b6f80dafbe187d4e9d1a13b1972ca28dadd4c0f2fa5fba",
+  "tags": []
+ },
+ {
+  "frame": 55,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9cdac2c30848a423dd71c5e053abdc897974a1d615a8b24cd13ef9f00fe79d0a",
+  "tags": []
+ },
+ {
+  "frame": 56,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0e86d1ee1cbac1459485c2941d55fd8690104ce2728a97724cf2a81ee3dec5be",
+  "tags": []
+ },
+ {
+  "frame": 57,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b91f076ff6bb03bf8952b65b712d01a652657b43489d8e41792a81d0fd720cd6",
+  "tags": []
+ },
+ {
+  "frame": 58,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e909cdae3be20688dc654e962e94e5df5e69148db7a75094bee087f9c7232e58",
+  "tags": []
+ },
+ {
+  "frame": 59,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ac40f4cfe8c8df87c8689470ec25809de70ac9bb5983028d1de46ccf72d53ea5",
+  "tags": []
+ },
+ {
+  "frame": 60,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6fdd55eb1c154b1630c61f55b0451e7df4e596303f8417c967562aa74344624f",
+  "tags": []
+ },
+ {
+  "frame": 61,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "adbdc10591e1a39ec04d5d34f9123ae64cf6da7e252c826c6e0d69b62be48c76",
+  "tags": []
+ },
+ {
+  "frame": 62,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9f82f9b908e77cd0d8f87773ef6fd1d309a2df2667e6f80654e475c5a7cd7422",
+  "tags": []
+ },
+ {
+  "frame": 63,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "8c31df256e615f22543c0ba9f6390f04caa10083eb84dfcb0bf981f874458ea0",
+  "tags": []
+ },
+ {
+  "frame": 64,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "96356919c0c858c1a2c643d93f8ff73f1aedeecfb4be62b8d5a75a941211215f",
+  "tags": []
+ },
+ {
+  "frame": 65,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f42c4cea2ba0710d03ad8b3b23729157cf4370f4a597722a1794f011498c1ba4",
+  "tags": []
+ },
+ {
+  "frame": 66,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "1dc23e07dc6fa26025be34ac16604a2b6cff9a5b5e6d03506ed14edac64ff906",
+  "tags": []
+ },
+ {
+  "frame": 67,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9e08b3a3ee8c8f027f1da34a5202029c824e64bbf1f00544bf995ec2b21650e7",
+  "tags": []
+ },
+ {
+  "frame": 68,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "04638a6dc963e0884c02a5c47b664c128b0c37b7c48ba3615a044075c9488d49",
+  "tags": []
+ },
+ {
+  "frame": 69,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b9a7ffc7c34b3effc2497c8e591afacd995468b2300ef52e9c01f69ac7478629",
+  "tags": []
+ },
+ {
+  "frame": 70,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6ae74d5ff88045b1c2d27424f5d3116c044160684861658ba8c314f75b5978a6",
+  "tags": []
+ },
+ {
+  "frame": 71,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d256af4785bb8103e94cbd09d4f190e6c2c1bce121a415c465d6d781339ecadb",
+  "tags": []
+ },
+ {
+  "frame": 72,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "1cb9ce29599984efab4dcef8b1c70bb3c26198d7947bc399e71244b4f897813e",
+  "tags": []
+ },
+ {
+  "frame": 73,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "274c32ec3230f15a67177713e7e808b7795f6c6b225add0521bb19c5f2d6c1a1",
+  "tags": []
+ },
+ {
+  "frame": 74,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e2c1eb829237ea40d17cee14644b89eef3b4ced33aed1f3e86d72249ff3d5d46",
+  "tags": []
+ },
+ {
+  "frame": 75,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a597f336130d58c75dd8c6ef3f6452dfa5997c2da4e896bb441e4796f6aacfdb",
+  "tags": []
+ },
+ {
+  "frame": 76,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "49e64f9f7e5616c8fc254e66a26d40aee3066b4f03cf18a03a6570727571dea0",
+  "tags": []
+ },
+ {
+  "frame": 77,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9938b1056626ef6ebfbc407c6e51998fa4857ff87ece71324cd3a6aa2508a737",
+  "tags": []
+ },
+ {
+  "frame": 78,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b69e5d4195eb4d1f30c289540ecc9e19171a282dc307ad03c449c8c647c72f25",
+  "tags": []
+ },
+ {
+  "frame": 79,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c57a8a58c4ce0cb9b350ee60174815ca68e514b30f62f8ccd98d70d73863b3b0",
+  "tags": []
+ },
+ {
+  "frame": 80,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "3ba13cc8348295ddf2455258ddd1e130741cea41554b8a42d255c4bbe5e00c45",
+  "tags": []
+ },
+ {
+  "frame": 81,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "836ce85f8276da3b664c84e6dcdb994ee146db2aef52153b0ff1c63dff10f0bc",
+  "tags": []
+ },
+ {
+  "frame": 82,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ed257075e24310c8202983c9a9af130b72dcff248a4d8975ced5152c52127594",
+  "tags": []
+ },
+ {
+  "frame": 83,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d4715a219c71bf3586ceff3987e229d0466c9215ef93f1cdbf2513b5f57bdb28",
+  "tags": []
+ },
+ {
+  "frame": 84,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4653cb2413abcc6c0a180f9ba4b8b965b2ab74c7b233806e94585e06a7923f13",
+  "tags": []
+ },
+ {
+  "frame": 85,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ee45c8d0b51a6d6ee9c4e9565d9ba8969cc774f7b2e2f677641b76a3218451c3",
+  "tags": []
+ },
+ {
+  "frame": 86,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "2baddf6062094bc5339613733bc44584e68d86954493b8750f5a40883065183f",
+  "tags": []
+ },
+ {
+  "frame": 87,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "57b56d91c15d66b85cef6943e60ad4bce4a2ab346c13ae320678366dc262cf2f",
+  "tags": []
+ },
+ {
+  "frame": 88,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "60467a096471bc3f6ed66ac6de89c44905164ab09f7f4081682c86a2b25c3452",
+  "tags": []
+ },
+ {
+  "frame": 89,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "db82faab4764afd14addc810b10a19022d5642582d70859e0e622a9bd41d32e5",
+  "tags": []
+ },
+ {
+  "frame": 90,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d60a2bdd3fd6a11f3f5ac2e01d18b641bef1416584322a07458accc1500272b3",
+  "tags": []
+ },
+ {
+  "frame": 91,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6a1e05caab52977f0f8df76c33e89a12ae894f11934f52dfcbb4b58270b41949",
+  "tags": []
+ },
+ {
+  "frame": 92,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0b2907ad6c54d5b6eb92fbaab0775e3c848a0b0e0559b43a5c500440cb0368ec",
+  "tags": []
+ },
+ {
+  "frame": 93,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "545f49181021e00ad83a60a2c1de589fc91eca41dfbc9ee8761e43b7d714b955",
+  "tags": []
+ },
+ {
+  "frame": 94,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "71aafe0e0f5705a92b00643710375bb69138e562496a606c4bd010fec6592795",
+  "tags": []
+ },
+ {
+  "frame": 95,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b53dd267e1b14b8b0bc9b67a0a468fbc5cf195086101f785b8df0e9bd5a37e5a",
+  "tags": []
+ },
+ {
+  "frame": 96,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "defaae6595fed0d336345fcd67055a4330aa7850bd05add65f73b28384093c98",
+  "tags": []
+ },
+ {
+  "frame": 97,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d08bf08afca901aefb468f0067435e332b15c214b4f14343c66e05858d1c0951",
+  "tags": []
+ },
+ {
+  "frame": 98,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "f45b79099a016b6f522d5c3094983d39577dd9675b9234a2e43fc3b50293732c",
+  "tags": []
+ },
+ {
+  "frame": 99,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a5fcd540d5d05f1b5c4c247b8b7b3a252c3c9c6adfa60b7dbc19b723dfdc62d3",
+  "tags": []
+ },
+ {
+  "frame": 100,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a70576702c5fe8354bc1a2ab2468831daeec63fbd1224166504ece985f30d229",
+  "tags": []
+ },
+ {
+  "frame": 101,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9e89d68e83b5fbffb36768cbdcb35556e880651294471599c46f853f04403b99",
+  "tags": []
+ },
+ {
+  "frame": 102,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6c41374cbac076fd2feb78ec3a89ebec874eeeb8c248e30314043682c86d29a5",
+  "tags": []
+ },
+ {
+  "frame": 103,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "be5784a10cdf7677e1022f5680a32d2345f3b55e8b3c718eae779d64de9fdfe9",
+  "tags": []
+ },
+ {
+  "frame": 104,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "fb09b944dea693c22b0f653ec241d523f9dac6aea25c02bd40e15b12a008311a",
+  "tags": []
+ },
+ {
+  "frame": 105,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "bfff6966d467f2d7066e5f50a7c8275c37e7142c17b4e37b6ea8e78585828da8",
+  "tags": []
+ },
+ {
+  "frame": 106,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "bfb5b936bcce60c1a03df660393e902f39e5e328bf3e68f668e4fd455715cf0f",
+  "tags": []
+ },
+ {
+  "frame": 107,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "3de8792569d33d222145e0a82e62c7a89d5de735308be4c25611e97dfd0e32a6",
+  "tags": []
+ },
+ {
+  "frame": 108,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b8e3efb1af77a0dc1151a665204ab459174c5bdbffc32290e4ca4103496ad100",
+  "tags": []
+ },
+ {
+  "frame": 109,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "be7126e1877cb93d90311608d189457b6c56dbe3f1f3a00048b1e26b1d9843b7",
+  "tags": []
+ },
+ {
+  "frame": 110,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "76f5664ddef3390ebd7088f6d1b35976c504a8482bce9ca62f2543e28d554fa2",
+  "tags": []
+ },
+ {
+  "frame": 111,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ad9a21199d494b0d764c966bc7045c0bce3a97ed2800aed6f34f4029f30c31d9",
+  "tags": []
+ },
+ {
+  "frame": 112,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "77a8d8d9f329f2fc3854e378bde240fc0aa43fd157c2983248788449b2d62828",
+  "tags": []
+ },
+ {
+  "frame": 113,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "43cf9d678ef52641d5770f3b9ff3c7ed5016e1d8d22c3431058aea532a7cda8b",
+  "tags": []
+ },
+ {
+  "frame": 114,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ed6f84a3c646c75520d8d98f8da8e101a9d409505d080f46b0b0dedfbdc0c843",
+  "tags": []
+ },
+ {
+  "frame": 115,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "1e111fd4b35498d1dd2c61e725ad920eb9010f01309d3601094184da720b64dd",
+  "tags": []
+ },
+ {
+  "frame": 116,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "1411db5c76e51ccf66a23435a340a967d0bc6ea2bd5e6d616ac442171818859f",
+  "tags": []
+ },
+ {
+  "frame": 117,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "22456fb424a6573d73623724e8e412b20d9e0050737a718b7cf9fc17ac6ad8c6",
+  "tags": []
+ },
+ {
+  "frame": 118,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "2bbcfc73372e484e84eac16e7b2615e27714711d9acdbbe92a70bd0d6aa5e2ca",
+  "tags": []
+ },
+ {
+  "frame": 119,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "69b19286d72e052783bfb0d76fabe2155adce47a25de22377e19ae0440f9396f",
+  "tags": []
+ },
+ {
+  "frame": 120,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a68918b8b89349c5e63dae0e1ad67f7c151ae31501bfcca8ef7bdc56a626f737",
+  "tags": []
+ },
+ {
+  "frame": 121,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "366a9acbbd46ecc8bbcae68b5d50d523b6b02bb42bb7d730263af80446e3f845",
+  "tags": []
+ },
+ {
+  "frame": 122,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "fefac921ca5a479ef995fa094d76474938140a6f11888a5b97d47129d4c6b66e",
+  "tags": []
+ },
+ {
+  "frame": 123,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a3258d531bdd168599dcc4dcac09443593351b3719281c3bbead63d5aec7a90b",
+  "tags": []
+ },
+ {
+  "frame": 124,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "00b6103116ef6de6458b7e0090b40bef56db36fb8ceb1476faf5c973a907deac",
+  "tags": []
+ },
+ {
+  "frame": 125,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "14c6a0386f1bd24306ff5c97d78551c6df8d67ac4d0a0532b890b398bf3e7846",
+  "tags": []
+ },
+ {
+  "frame": 126,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "77a84d06e738807f2730d86190b25e11f615575710a2d1283aac2850575b3718",
+  "tags": []
+ },
+ {
+  "frame": 127,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "69894a9c2fd1425b3cf6e63af9458fade7b22a95c43bb126fb9ad8040e28e92d",
+  "tags": []
+ },
+ {
+  "frame": 128,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "fca8ce72ab9473d76f420f0c96eaf8c7f0415b30c1732017d73de3d9d91cab63",
+  "tags": []
+ },
+ {
+  "frame": 129,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "018913db1d60c6453e8788607371692f4471b92b5449260f8bfd810a5b04baf8",
+  "tags": []
+ },
+ {
+  "frame": 130,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a712ff721134a994e02ce9d61be19cc6d1524e4ec99e1f2b7683c83bd242bd54",
+  "tags": []
+ },
+ {
+  "frame": 131,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b0ee07f4d3b6c1626f9afbd6c3301842fe49ca89ffd5476f68be936d49bdc3b6",
+  "tags": []
+ },
+ {
+  "frame": 132,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e328b39a9c0a270148f942c2fb1f93bdc1b337dc5a580c80b792a2929adac1c3",
+  "tags": []
+ },
+ {
+  "frame": 133,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "cc35c962e59db4ee8c4733a96a87179309a8e4b79de31d9d1a3edba4b174421e",
+  "tags": []
+ },
+ {
+  "frame": 134,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "df40c29a92f6afc44a44b1c29b9b7b78204782e6c8a84a4ec1a5f18da2ce3783",
+  "tags": []
+ },
+ {
+  "frame": 135,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ea18c4e83bc3f3d005c3a8542983f51fd27f961b6034f60e3d6988f686383ff0",
+  "tags": []
+ },
+ {
+  "frame": 136,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "732d2e63b13a79170e39a9eb37145b437e1c8eb53d4928560bdd1b8523a452a5",
+  "tags": []
+ },
+ {
+  "frame": 137,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "36866cc790b864c39bfe4c4b07a6581673e6c2a41a3fbb031b9de9a84cd2e243",
+  "tags": []
+ },
+ {
+  "frame": 138,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "56bdf7b49b734190b951a9db3d94da082cc5e4c323ff702b9f69bbb8630fdc43",
+  "tags": []
+ },
+ {
+  "frame": 139,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4d30f94b058c9cdb36442e5922a31ecc86c0f86c9c1b20b90ae42c84736fdbc8",
+  "tags": []
+ },
+ {
+  "frame": 140,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ebefe64571ca8bdd391a6a4a13147ce28610c801d5a1343ff2ce45f6a19bcca1",
+  "tags": []
+ },
+ {
+  "frame": 141,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "78ccde4250329f8ec59c0a6622c9ff712b4b0d100a0df91abbf7a3282ccc1c40",
+  "tags": []
+ },
+ {
+  "frame": 142,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d62c2f08c5c692045f0511ec391373b8258d4e743909c870540ff0613341edeb",
+  "tags": []
+ },
+ {
+  "frame": 143,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "41846187c887a33fb704890761c41f5c17ee1a16d537659852376b288e96fd53",
+  "tags": []
+ },
+ {
+  "frame": 144,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d652b026ceae3b7c9cd610b08c8fc76ce01677ad93280f4901d66f28fd87c7fd",
+  "tags": []
+ },
+ {
+  "frame": 145,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "867ff843f0069954d2f4779abeff15464a7fa99fb355332e0449b4f1708d5fcc",
+  "tags": []
+ },
+ {
+  "frame": 146,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "23a21d0d1af1c0b62428808fc7c86f8ff5912a509ccdb5ad757fc6a01ff8348e",
+  "tags": []
+ },
+ {
+  "frame": 147,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6817ca459f91619ee6c04a721bc270a91faf69b4f4133e07d024f83194212b08",
+  "tags": []
+ },
+ {
+  "frame": 148,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b2bf6bc4f6e9191f777fc7ac4d0f5b3b20a4d1592fa1bd2dfa3c047c33cc7072",
+  "tags": []
+ },
+ {
+  "frame": 149,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "2c706b060e29505502e3a42f02535cf4a8cdcf1778b075d274fc65526e812a7d",
+  "tags": []
+ },
+ {
+  "frame": 150,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d05333198876805518c9fde3bd1a510f4cc273d4619db9a3c16dd2ba3e10d137",
+  "tags": []
+ },
+ {
+  "frame": 151,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e86fd8bd704d7de3efe6dabef1a5d5e601a4e8215787a12803e58e65b11ab98b",
+  "tags": []
+ },
+ {
+  "frame": 152,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a14cdb9dfcf3cfa53a40b40ec9bac4793bd809421d3d803a95d0d545c7b76c89",
+  "tags": []
+ },
+ {
+  "frame": 153,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "1f4fcedc765a24796e1bfd2930f1598798d4c3c9587cdf8ee41b01742364720f",
+  "tags": []
+ },
+ {
+  "frame": 154,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ec725a9ad3303aea16355d557b49f9bf06eca1c4c3a2d5749c7058eb0f178ca9",
+  "tags": []
+ },
+ {
+  "frame": 155,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "0c1a9914d8ea853caaa4c2fc29359cbb2931fcbc8e4e34cd9e922c32bf332c11",
+  "tags": []
+ },
+ {
+  "frame": 156,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a999f862aa016cbfc6a25a59d4fd86c10e8bad05b07c64b28ecd0abf29421938",
+  "tags": []
+ },
+ {
+  "frame": 157,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "5679c2a87cbd333166422b4b02bad32a791cdaaecb54180663c4b2b68dd962b2",
+  "tags": []
+ },
+ {
+  "frame": 158,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c22a5c04612be8ce63df5275d4ca5d34dba2cafd28541be5418301321cc9cae9",
+  "tags": []
+ },
+ {
+  "frame": 159,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "18e7736d3b593ec11c0ca557bb5de6c344a40494ea45ca85b0641de11845f9cb",
+  "tags": []
+ },
+ {
+  "frame": 160,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "61e0a547ff69ac99c8d51db402744b87da3c4d54771645ad90da1991ba9507b8",
+  "tags": []
+ },
+ {
+  "frame": 161,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d94a464730010cdb19a452926d911947fc03be2ac9d04f46e59930f00e18bed4",
+  "tags": []
+ },
+ {
+  "frame": 162,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "88cf73f32d7f902cd9b624ac856ad26bfa199cb4b4dbbfd089b7af479ccbf929",
+  "tags": []
+ },
+ {
+  "frame": 163,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "dc06c4531e6cd889a34c098e1b8542eb5de3bef6b4baedacd5215e97ede8bbb0",
+  "tags": []
+ },
+ {
+  "frame": 164,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "fb4df1b9ab56c4076cc2427edef2b72d3b8e105f337b5acec07b5b90c392e5c6",
+  "tags": []
+ },
+ {
+  "frame": 165,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "9c070f04194fcc709f0a36d06ac9cb8175aac1115d50214952cd69159f297745",
+  "tags": []
+ },
+ {
+  "frame": 166,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "1add786acc5f348d5801dad562eadf606a6bd26f3358eed1ad9dc39d250f23b0",
+  "tags": []
+ },
+ {
+  "frame": 167,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "073dbfb629cbdbbbb24119ca432d81668b4d1b77ca22679414d2a476fc25b99a",
+  "tags": []
+ },
+ {
+  "frame": 168,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "05c225a0c28c0174e2da004d901b43ca8cca7887afe727ee79d53e9ab0d5216d",
+  "tags": []
+ },
+ {
+  "frame": 169,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e140f3ce62e163bffa229f13683e576ae8e1ab0dec22bf4ce73553fd4e9a34a9",
+  "tags": []
+ },
+ {
+  "frame": 170,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "25ef1d185500a1231915cf3a98eb1c93a63cf99913a65dce417a3a6dfce1ff08",
+  "tags": []
+ },
+ {
+  "frame": 171,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "b2ce5208f8d6a6695860f89f792eb4babf1bd311d420e6cb0b74fd432f9acd62",
+  "tags": []
+ },
+ {
+  "frame": 172,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "43eee1791498aa0ca63f0f65586dd9edb61cefbca1e5a80548b903cc4333a8c6",
+  "tags": []
+ },
+ {
+  "frame": 173,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "67c2a2b2c426b375ff79d2f87770564c0bd7808be40a2c07611c0fce6846e5c2",
+  "tags": []
+ },
+ {
+  "frame": 174,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "c5d227697b30e1a87ba032c49e0534ee215361dbe5531f0a0beefc7f8229e37d",
+  "tags": []
+ },
+ {
+  "frame": 175,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "e1b2e9ab2511c24c110a829c5e37a7d67aa0d4960c33d1ce3bdc848e94afcc22",
+  "tags": []
+ },
+ {
+  "frame": 176,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "2383257fc503e79504548a1ceff5befb73c4a96fc15a4f79d210c9141dfa4cc2",
+  "tags": []
+ },
+ {
+  "frame": 177,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ca1bf1de7ed1816e31120755f05616d785af364d8414cde8435a6b43dbec2c40",
+  "tags": []
+ },
+ {
+  "frame": 178,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "2ad012df1153bcf396a7e535467d7fd25bda3ef33363ede93ceec1df54c154b9",
+  "tags": []
+ },
+ {
+  "frame": 179,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "759d267e789d4286a2e816c0fa99c0106b03a38e001e193be11e113321d29dda",
+  "tags": []
+ },
+ {
+  "frame": 180,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "4b345c5046eef3ecb9c7047617b7ccb857e6db8f91dd77ae9d76a906873ce8cc",
+  "tags": []
+ },
+ {
+  "frame": 181,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "36a4c095603cb839d864d8c6ebb3c6898e67cd25fc0ed1f86fe9886dae4c9e03",
+  "tags": []
+ },
+ {
+  "frame": 182,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "ed4e9f4cec9dc87b4b30f611b52e057f0c4d306aabe1b2eeac2e6ad80eced21e",
+  "tags": []
+ },
+ {
+  "frame": 183,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "17fc9c4c9896442610da56e64ed85a75cce1948f17f3cb79901cd0fd3cb19aa6",
+  "tags": []
+ },
+ {
+  "frame": 184,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "d3e0a709607cffffad2bf267081c8e5f037d500454d5bccc21b227bf52b11f42",
+  "tags": []
+ },
+ {
+  "frame": 185,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "a3d9d708c1ef5fdd070b69d07b6df3ed9faf3f75f89ed034a5c014d4ac11327b",
+  "tags": []
+ },
+ {
+  "frame": 186,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "24f42f390641eacf6f01fe7567634cfd51c81e4feb8e7952c9c7fd78e9b0adaf",
+  "tags": []
+ },
+ {
+  "frame": 187,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "6b80de0c0296452ece9564738bf378a055bb3c55a684d92f168910068ff24bf5",
+  "tags": []
+ },
+ {
+  "frame": 188,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "7e1cb6ff4e5fd699a4d5d28fd461686ad06ac4b804004324954cb6ef876dc7d1",
+  "tags": []
+ },
+ {
+  "frame": 189,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "39cdde0718700b82b3018884167b5faf887ae283beef70df8803db2f137380cb",
+  "tags": []
+ },
+ {
+  "frame": 190,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "3660e2fdb6db3dcc078ab953f5204ca271c39fcbb70839a4d1aaadeccaaa7b43",
+  "tags": []
+ },
+ {
+  "frame": 191,
+  "inputs": [
+   {
+    "source": "vector lane scene 65",
+    "weight": 1.0
+   }
+  ],
+  "pre_encode_frame_sha256": "1f56bd4f609fab80a2b9cce7487d5c08de2768476849e1353881ca748d8d3b6a",
+  "tags": []
+ }
+]
