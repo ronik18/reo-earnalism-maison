@@ -77,3 +77,16 @@ This also removes the 4:48 half of E19. The blinking ring at the question is unc
 
 RV-14, 17, 23 and 24 concern a variant that is not in the master. The open rights and source rows
 (R-E1, R-E2, R-A3) are evidence work outside this change list.
+
+## After the retest (v9-retest-20261222.md): captions v7.3
+N9-1: cues 85 and 86 restored (136 cues). Cue 63 starts 0.08 s earlier and cue 62 ends 0.08 s earlier. No word changed.
+Starts over 0.2 s off the voice by onset or bias-corrected recogniser: 0 (cue 1 checked by onset, 0.05 s).
+`check_captions.py --version 7` reports one problem, expected: 136 cues where its generator derives 135; no other.
+Shot 36's plate is now named in `docs/media-studio/flagship/earth-stops/direction-manifest-v4-amendment-12-20261222.md`.
+The next builder names v7.3, not v7.2.
+
+| File | sha256 |
+|---|---|
+| `captions/earth-stops-v7.3.en.srt` | `228a4c1848842f8e43732d6cd14306b9bca1923380304f00c47e1f6c72b715de` |
+| `captions/earth-stops-v7.3.en.vtt` | `3a23fd58a8944ef7ead82fcd2510b59623f8b6270d76a029d2ea988ae1690d87` |
+| `captions/make_captions_v73.py` | `e8b48c77cc7b88423df74f3778136be90a74a59ee59b2ce4f7db2fd6fdf609be` |
