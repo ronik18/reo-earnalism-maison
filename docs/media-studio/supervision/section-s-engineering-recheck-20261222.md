@@ -601,3 +601,48 @@ The automatic path for an identified runtime (watchdog, second line, stop by end
 should stay. The cost is a named limit: a runtime that was never identified is bounded by its watchdog if that was armed,
 otherwise only by a person. The changed bytes need one short check of these four points. Until then the real run is not
 dispatched.
+
+# Fourth check (removal of the later identification)
+
+22 December 2026. Same reviewer, same rules. **Verdict: FIX FIRST.** One blocker is left, on one path: the resume.
+Bytes: library `7b83b285…`, driver `b233b2f2…`, driver tests `4e670b61…`, client `ba1938f9…` unchanged. The watchdog text
+`44609f51…d669` and the arm cell `356b9f46…8d26` did not change.
+
+- **SRE-17: FIXED.** After READY without identification, no listing is a termination. Both open runs now stay without one,
+  and settlement at 0 and at 1 CU is refused.
+- **SRE-28: OPEN.** The four earlier probes are closed: no stop command, no termination, and a stale entry refuses the
+  allocation. `identify_for_stop` and `record_section_s_stop_identity` are gone. But `--allocate-only`, run again after a
+  driver was killed between READY and its identity record, makes the first identification late and by the same means.
+
+Probes of the resume (killed after READY, local entry then replaced by another session's):
+
+| Listed at the resume | Result |
+|---|---|
+| Only the other session | Exit 0. The arm cell ran on it, it was recorded as this run's sole runtime, and the start mark was written. `--execute` then ran the job on it and stopped it; a termination was recorded and 1 CU accepted. |
+| Both | It was identified, then **stopped**. A termination was recorded while this job's own runtime was still listed. |
+| Only the other, killed after arming | The watchdog record was this job's runtime's, the identity was the other's. Marked, executed, stopped. |
+| Only the other, with `--reconcile` run before | The same as the first row: that reading does not block the resume. |
+
+If `--stop` ran first, the resume refused, because RUNTIME_NEVER_IDENTIFIED was on record. The stale-entry check does not
+help here, since the entry is replaced after the request. The resume can also put a watchdog on the other session, which
+would end it at the end time.
+
+**The safe rule.** A resume may finish only what a matched first identity already on record allows, that is, the start mark.
+Without one it runs no arm cell, writes no identity, records RUNTIME_NEVER_IDENTIFIED and exits 2; a person ends the
+runtime in the account. The library should enforce it too: an identity record is accepted only from the driver run
+that made the request. The message "Run --allocate-only again at once" must change with it, and the probes above
+become tests. A kill after the matched identity is safe today: the entry was replaced, the resume kept the recorded
+identity, and `--stop` then refused.
+
+**Other points.** The stop takes the endpoint text only when its sha256 is the recorded one, otherwise STOP_TARGET_MISMATCH
+with no stop command. An equal hash can name another session only if the provider reuses an endpoint. That is a named
+limit, not a code fault. After a request killed before any answer, the second line only polls the record: 501 polls over
+three weeks of fake time gave no command, no listing request, no change to the record and no exit.
+
+**Tests**, one file per run, no failure: driver 108, job 129, CLI 122, `test_colab_cli_job` 73, `test_colab_jobs` 148,
+`test_title_literals` 15. That the new ThirdRecheckTests fail on the previous bytes: **UNTESTED** (those bytes are no
+longer at hand; my probes of the same cases did show the faults on them).
+
+The change is strictly safer than the previous bytes, so it may be mirrored and committed as work in progress, marked not
+ready for dispatch. The CPU-only qualification may be prepared: it has no resume, and the fix need not touch the watchdog
+or the arm cell. Root must name its authority. Nothing here approves media, a dispatch or a spend.
