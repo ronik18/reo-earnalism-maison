@@ -1,10 +1,10 @@
 """Draft contract v5 of earth-stops from frozen v4 (never edits v4). Run from the repository root.
    python3 production/audiovisual/earth-stops/prove/make_contract_v5.py --at $(date -u +%Y-%m-%dT%H:%M:%SZ) [--write] [--out PATH]
 Version 5 (22 December 2026): two narration sentences change on the owner's choices of wording (amendments of 22 December,
-section X): the day-length sentence of passage 12 (shot 60) and the field-origin sentence of passage 8 (shot 37). Contract v4
+sections X and AI): the day-length sentence of passage 12 (shot 60) and the field-origin sentence of passage 8 (shot 37). Contract v4
 names the old wording and the old figures as required on-screen content, so the rows that name them change: scene es09 (the
 plain text line of shot 37 and the order of the picture on shots 37 and 38), scene es14 (the bar of shot 60, its source line,
-and the 1820 timeline, which goes), and the script the fact rows bind (v7.6 for v7.5). Every other part of v4 is asserted
+and the 1820 timeline, which goes), and the script the fact rows bind (v7.7 for v7.5). Every other part of v4 is asserted
 equal. No scorecard figure, gate, budget figure, rejection criterion or pass mark of a requirement changes. The draft is
 not frozen here."""
 import json, sys, hashlib, copy
@@ -21,24 +21,26 @@ AM = "docs/media-studio/OWNER_AMENDMENTS_20261222.md"
 REVIEW = "docs/media-studio/direction/earth/science-corrections-review-20261222.md"
 REVIEW_SHA = "11340a1205c983ab7a4c14acf0f581a15b7af7d076e3a5c400c12cabe493c93f"
 # The owner's own words (sections X and V of the amendments file of 22 December 2026), word for word.
-X_DAY = "Short line (Recommended)"
+X_DAY = "Longer line (Recommended)"   # section AI, which replaced section X for this sentence
 X_FIELD = "Reviewer's line (Recommended)"
 V_SHOW = "Ensure visuals demonstrate the explanation instead of simply decorating the narration."
 V_VERIFY = "Verify the attached science corrections against authoritative sources and the actual recorded narration before adoption."
 OWNER_QUOTES = [X_DAY, X_FIELD, V_SHOW, V_VERIFY]
-# The two sentences, as section X records them (the option the owner chose; not sentences the owner wrote).
+# The two sentences, as sections X and AI record them (the option the owner chose; not sentences the owner wrote).
 OLD_FIELD = "Earth's field comes from its fast spin together with a core of molten iron and nickel"
 NEW_FIELD = "Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field"
 OLD_DAY = ("By 2015 the average day was about two milliseconds longer than 86,400 seconds, and scientists estimate it has not "
            "been exactly 86,400 seconds since around 1820")
-NEW_DAY = "In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds"
+NEW_DAY = ("In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds, "
+           "but in several years since then it has averaged slightly shorter than that")
 # PROVISIONAL until the freeze (see contract-v5-read-request-20261222.md, part C): the script and its checker, the date and
-# counts the checker records, and the ledger rows the two passages of R-A5 cite. script-v7.6.md is still marked PROPOSED on
-# 22 December 2026; check-script-v7.6.py passes on it, the 2015 figure is row F-42 with arithmetic A2.21 (class D) and the
-# field-origin sentence cites row F-43.
-SCRIPT_OLD, SCRIPT_NEW = "v7.5", "v7.6"
+# counts the checker records, and the ledger rows the two passages of R-A5 cite. script-v7.7.md is still marked PROPOSED on
+# 22 December 2026; check-script-v7.7.py passes on it, the 2015 figure is row F-42 with arithmetic A2.21, the later years
+# are row F-44 with A2.22 (class D) and the field-origin sentence cites row F-43. Contract row R-A3 is not met for F-42 and
+# F-44 (one institution); the change that would settle it is proposed in the change record and is NOT made here.
+SCRIPT_OLD, SCRIPT_NEW = "v7.5", "v7.7"
 COUNT_DATE_OLD, COUNT_DATE_NEW = "18 December 2026", "22 December 2026"
-WORDS_OLD, WORDS_NEW = "1,359 spoken words", "1,349 spoken words"
+WORDS_OLD, WORDS_NEW = "1,359 spoken words", "1,362 spoken words"
 CLASSES_OLD, CLASSES_NEW = "(S 17, D 22, P 12, M 2)", "(S 16, D 23, P 12, M 2)"   # the day-length sentence: S to D
 A5_ROWS_OLD = "F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5"
 A5_ROWS_NEW = "F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-43, F-19.2, F-19.3, F-34, F-20.2, F-20.5"
@@ -76,7 +78,7 @@ reqs = v5['requirements']
 def row(rid):
     return [r for r in reqs if r['id'] == rid][0]
 
-# 2. R-A5: the ledger rows its two passages cite (the field-origin sentence no longer cites F-18.5 in script v7.6)
+# 2. R-A5: the ledger rows its two passages cite (the field-origin sentence no longer cites F-18.5 in script v7.7)
 a5 = row('R-A5')
 assert a5['threshold'].count(A5_ROWS_OLD) == 1
 a5['threshold'] = a5['threshold'].replace(A5_ROWS_OLD, A5_ROWS_NEW)
@@ -123,32 +125,38 @@ es14['must_show'][k14] = (
     "(the working string is '" + WORKING_SOURCE_LINE + "'; the exact string is set in the shot spec and in the plan "
     "amendment that carries shot 60 under this version, and no later string may say less); under R-E5, which is unchanged, "
     "the line names no agency on screen; the bar is the average of the year 2015 alone: it carries no other year, and it is "
-    "not joined to the per-century chart of shot 63 by an arrow, a sum or a shared axis (the wording the owner chose with '" +
-    X_DAY + "', " + AM + " section X, speaks of 2015 only)")
+    "not joined to the per-century chart of shot 63 by an arrow, a sum or a shared axis; the mark '2015' stays for as long "
+    "as the bar is on screen, and never only in the corner tag; the sentence the owner chose with '" + X_DAY + "' (" + AM +
+    " section AI) goes on to say that several years since then averaged slightly shorter, and anything drawn for those "
+    "years is kept apart from the 2015 bar, uses only the values of ledger row F-44, names them as 2020 to 2025 and is never "
+    "shown as the present day")
 assert len(es14['must_not_show']) == 8
 es14['must_not_show'].append(
     "On shot 60: a bar labelled 'about 2 ms' or drawn to 2 on the axis, a timeline, a mark or any text for the year 1820 "
     "('since around 1820'), or the text 'not exactly 86,400 s' (the 2015 figure is about 1.3 ms, and the film says nothing "
-    "about when the day last equalled 86,400 s)")
+    "about since when the day had not equalled 86,400 s)")
 
 # 5. one new note (nothing of v4's is replaced) and supersedes
 v5['notes'] = v5['notes'] + [
-    ("The two narration corrections (version 5). Authority: the owner's choices of 22 December 2026 in " + AM + " section X: "
-     "for the day-length line '" + X_DAY + "' and for the magnetic-field line '" + X_FIELD + "'. Those two short answers "
-     "are the owner's own words; the sentences are the options' wording as section X records it. Day length: '" + NEW_DAY +
+    ("The two narration corrections (version 5). Authority: the owner's choices of 22 December 2026 in " + AM + " sections X and AI: "
+     "for the day-length line '" + X_DAY + "' (section AI) and for the magnetic-field line '" + X_FIELD + "' (section X). Those two short answers "
+     "are the owner's own words; the sentences are the options' wording as section X records it for the field line and section AI for the day-length line. Day length: '" + NEW_DAY +
      ".' replaces '" + OLD_DAY + ".' Field origin: '" + NEW_FIELD + ".' replaces '" + OLD_FIELD + ".' The same file, "
      "section V: '" + V_VERIFY + "' and '" + V_SHOW + "' The choices are editorial. The factual verification is a separate "
-     "record, " + REVIEW + " (sha256 " + REVIEW_SHA + "), which describes itself as an independent fact check: the 2015 mean excess of "
+     "record, " + REVIEW + " (sha256 " + REVIEW_SHA + "), written by the drafter of the adopted field-origin line and therefore not an independent read: the 2015 mean excess of "
      "the day is 1.2562 ms from the US Naval Observatory's Delta T file read first-hand (67.6439 s and 68.1024 s), which "
      "rounds to 1.3 ms and not to 2; the statement that the day has not been exactly 86,400 s since around 1820 is not "
      "supported by the measured series and is dropped; the field-origin sentence is carried in every part by two NASA "
      "pages read first-hand. Pages of the US Geological Survey and of NOAA answered 403 and were not read, so nothing in "
-     "this version rests on them and no credit names them. It is not a rights clearance and not an acceptance of any "
-     "take or shot. What changed against version 4, in full: (1) the script named (v7.6 for v7.5, with its checker and its "
-     "recorded count of 1,349 spoken words; 26 words become 13 in the day-length sentence and 16 become 19 in the "
-     "field-origin sentence; the class counts move from S 17, D 22 to S 16, D 23 because the day-length figure is derived "
+     "this version rests on them and no credit names them. The independent read of the field-origin sentence and of the 2015 "
+     "figure is docs/media-studio/direction/earth/v6-independent-review-20261222.md, part 1; the added clause about later "
+     "years (ledger row F-44, arithmetic A2.22) has had no independent read, the R-A7 and R-A5 reads on script v7.7 are owed, "
+     "and contract row R-A3, which is unchanged, is not met for F-42 and F-44. It is not a rights clearance and not an acceptance of any "
+     "take or shot. What changed against version 4, in full: (1) the script named (v7.7 for v7.5, with its checker and its "
+     "recorded count of 1,362 spoken words; the day-length sentence stays at 26 words and the field-origin sentence goes "
+     "from 16 to 19; the class counts move from S 17, D 22 to S 16, D 23 because the day-length figure is derived "
      "from two Delta T values, ledger row F-42 and arithmetic A2.21) in audience.source, R-CLASSES, R-A1, R-A2, R-A5 and R-C4; (2) R-A5 lists the ledger rows its "
-     "two passages cite in script v7.6 (F-18.5 leaves with the sentence that cited it and F-43, the NASA pages, joins); (3) scene es09, must_show item " +
+     "two passages cite in script v7.7 (F-18.5 leaves with the sentence that cited it and F-43, the NASA pages, joins); (3) scene es09, must_show item " +
      str(k9) + ": the plain text line of shot 37 is the new sentence, and the picture of shots 37 and 38 must show flow in "
      "the liquid outer core, then electric currents, then the field, in that order, as cause and effect; must_not_show "
      "item " + str(n9) + " keeps its prohibition word for word and its bracket describes the new line; (4) scene es14, "
@@ -166,18 +174,18 @@ v5['notes'] = v5['notes'] + [
      "to let the source line of shot 60 name an agency on screen (the full reference, which names the US Naval "
      "Observatory and the IERS Rapid Service/Prediction Center, belongs in the description, as R-E5 allows and R-F3 "
      "asks); the ban on field lines in es09 is not lifted for shots 37 and 38; no tolerance is added for the retimed "
-     "shots. Provisional until the freeze, and to be checked by the independent reader: script-v7.6.md is still a "
+     "shots. Provisional until the freeze, and to be checked by the independent reader: script-v7.7.md is still a "
      "proposal; the class of the day-length sentence (recorded D) and the ledger rows for the 2015 mean and the "
-     "field-origin pages, which rest on the fact check's reading. The plan of the three shots under "
+     "field-origin pages. The plan of the three shots under "
      "this version is a plan amendment still to be written; where it and this contract differ, the contract wins.")]
 v5['supersedes'] = {"version": 4, "sha256": v4['frozen']['sha256'],  # the frozen content hash, as v4 named v3
                     "reason": ("Two narration sentences of the Earth flagship change on the owner's choices of wording of 22 "
-                               "December 2026 (" + AM + " section X): the day-length sentence of passage 12 now gives the "
-                               "2015 average as about 1.3 milliseconds and drops the statement about 1820, and the "
+                               "December 2026 (" + AM + " sections X and AI): the day-length sentence of passage 12 now gives the "
+                               "2015 average as about 1.3 milliseconds, adds that several years since averaged slightly shorter and drops the statement about 1820, and the "
                                "field-origin sentence of passage 8 now says that flowing liquid iron drives electric "
                                "currents which make most of the field. Version 4 names the old sentence and the old "
                                "figures as required on-screen content of shots 37 and 60, so version 5 changes scenes "
-                               "es09 and es14 and names script v7.6 in the fact rows. No pass mark, gate, scorecard "
+                               "es09 and es14 and names script v7.7 in the fact rows. No pass mark, gate, scorecard "
                                "figure, budget figure or rejection criterion changes, and nothing is lowered."),
                     "by": "root", "at": at}
 

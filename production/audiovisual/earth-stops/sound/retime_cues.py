@@ -157,6 +157,17 @@ TICKS = [
     (63, [2.0], "first", "1.78 ms per century"), (63, [10.0], "first", "1.09 ms per century"),
 ]
 
+# From timing v6 (script v7.6 on) shot 60 speaks 1.3 milliseconds and no year 1820: its first tick is renamed and its
+# second is dropped. Earlier timing files keep v1's ticks, so the recorded cue sheets still check.
+SHOT60_FROM_V6 = (60, [4.0], "first", "about 1.3 ms")
+
+
+def ticks_for(timing_name):
+    m = re.fullmatch(r"timing-v(\d+)\.json", timing_name)
+    if not m or int(m.group(1)) < 6:
+        return TICKS
+    return [SHOT60_FROM_V6 if t[0] == 60 and t[1] == [4.0] else t for t in TICKS if not (t[0] == 60 and t[1] == [11.6])]
+
 
 # ------------------------------------------------------------------ timing
 class Timing:
@@ -322,7 +333,7 @@ def compute(T):
                 "start": T.at(FW(c["first"])), "end": T.at(FW(c["last"] + 1)), "v1_start": T.v1(FW(c["first"])),
                 "v1_end": T.v1(FW(c["last"] + 1))} for c in spans]
     ticks = []
-    for shot, offs, keep, label in TICKS:
+    for shot, offs, keep, label in ticks_for(T.path.name):
         times = [T.cue_time(shot, o) for o in offs]
         v1t = [T.ps[shot] + o for o in offs]
         i = 0 if keep == "first" else -1

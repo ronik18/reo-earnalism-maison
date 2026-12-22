@@ -4,6 +4,7 @@
     python3 captions/make_captions.py            write captions/earth-stops-v5.en.srt and .vtt
     python3 captions/make_captions.py --check    recompute and compare with the written files (exit 1 on a difference)
     python3 captions/make_captions.py --version 6 [--check]    the same from timing v6 and script v7.6 (PROPOSED); 5 is the default
+    python3 captions/make_captions.py --version 7 [--check]    timing v7 and script v7.7 (PROPOSED), once timing v7 exists
 
 Inputs (read only): timing/timing-v5.json (1,359 words, first and last word of the generator's own alignment, on the
 master's clock) and docs/media-studio/flagship/earth-stops/script-v7.5-reading.md.  The caption text is the script's
@@ -29,7 +30,8 @@ import plan as P  # noqa: E402
 READING = P.ROOT / "docs/media-studio/flagship/earth-stops/script-v7.5-reading.md"
 TIMING = P.ROOT / "production/audiovisual/earth-stops/timing/timing-v5.json"      # captions v4 were made from timing-v4.json; those files are kept
 OUT_SRT, OUT_VTT = HERE / "earth-stops-v5.en.srt", HERE / "earth-stops-v5.en.vtt"
-VERSIONS = {5: ("v7.5", "v5"), 6: ("v7.6", "v6")}     # version: (script, timing and caption files)
+VERSIONS = {5: ("v7.5", "v5"), 6: ("v7.6", "v6"), 7: ("v7.7", "v7")}     # version: (script, timing and caption files)
+STRICT_FROM = 7          # from this version: no two sentences in one cue across a shot cut, and every gap at least GAP_MIN
 VERSION = 5
 
 
@@ -125,7 +127,22 @@ def wrap(words):
     return best[1] if best else None
 
 
-def segment(words, start, end, hold_cap=HOLD_MAX):
+def shots_of(timing):
+    """The shot number of each word, from the timing file's shot table."""
+    out = [None] * len(timing["words"]["text"])
+    for s in timing["shots"]:
+        if s["first_word"]:
+            for k in range(s["first_word"] - 1, s["last_word"]):
+                out[k] = s["shot"]
+    return out
+
+
+def merges_across_cut(words, shot_of, i, j):
+    """True if words[i:j] holds the end of one sentence and the start of the next, and a shot cut lies between them."""
+    return any(words[q][-1] in ".?!" and shot_of[q] != shot_of[q + 1] for q in range(i, j - 1))
+
+
+def segment(words, start, end, hold_cap=HOLD_MAX, shot_of=None):
     """Cue boundaries by dynamic programme.  start/end: per-word seconds.  Returns [(i, j)] half-open word ranges."""
     n = len(words)
     INF = float("inf")
@@ -149,8 +166,14 @@ def segment(words, start, end, hold_cap=HOLD_MAX):
                 continue
             if wrap(words[i:j]) is None:
                 continue
+            if shot_of is not None and merges_across_cut(words, shot_of, i, j):
+                continue
             chars = len(" ".join(words[i:j]))
             disp = min(DUR_MAX, max(speech + hold_cap, DUR_MIN))
+            if shot_of is not None and j < n:      # strict rules: the cue ends GAP_MIN before the next one starts
+                disp = min(disp, start[j] - GAP_MIN - start[i])
+                if disp < DUR_MIN:
+                    continue
             cps = chars / disp
             c = cost[i] + bc + 3.5
             if cps > CPS_MAX:
@@ -175,15 +198,16 @@ def segment(words, start, end, hold_cap=HOLD_MAX):
     return cues[::-1]
 
 
-def build(timing=None, words=None):
+def build(timing=None, words=None, strict=None):
     timing = timing or P.load_timing(TIMING)
+    strict = VERSION >= STRICT_FROM if strict is None else strict
     tw = timing["words"]
     script = words if words is not None else read_words()
     if script != tw["text"]:
         bad = next(i for i, (a, b) in enumerate(zip(script, tw["text"])) if a != b)
         raise SystemExit(f"the reading script and timing v{VERSION} differ at word {bad + 1}: {script[bad]!r} / {tw['text'][bad]!r}")
     start, end = tw["start_s"], tw["end_s"]
-    ranges = segment(script, start, end)
+    ranges = segment(script, start, end, shot_of=shots_of(timing) if strict else None)
     master = timing["totals"]["master_s"]
     cues = []
     for n, (i, j) in enumerate(ranges):
@@ -192,6 +216,8 @@ def build(timing=None, words=None):
         e = end[j - 1] + min(HOLD_MAX, max(0.0, nxt - GAP_MIN - end[j - 1]))
         if e - s < DUR_MIN:                        # extend to the minimum when the next cue allows it
             e = min(s + DUR_MIN, max(e, nxt - GAP_MIN)) if nxt - GAP_MIN - s >= DUR_MIN else e
+        if strict:                                 # the gap rule beats a word time that runs into the next cue
+            e = min(e, (round(nxt * 1000) - round(GAP_MIN * 1000)) / 1000) if n + 1 < len(ranges) else e
         cues.append({"n": n + 1, "start": round(s, 3), "end": round(e, 3), "lines": wrap(script[i:j]),
                      "first_word": i + 1, "last_word": j})
     return cues

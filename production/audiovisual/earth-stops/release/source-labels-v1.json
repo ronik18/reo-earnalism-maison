@@ -1,63 +1,216 @@
 {
  "schema": "earth-stops.source-labels/1",
  "status": "DRAFT v1, not reviewed, not approved",
- "note": "For each F- and P- row the script v7.5 tags cite, the strings the YouTube description must contain. A string is either an address of that row in docs/media-studio/flagship/earth-stops/sources.md, or a piece of that row's own source title or publisher text (matched without regard to case; curly and straight apostrophes are the same). NOAA pages are cited by title and address and by no agency initials: the fail-closed fallback of rights/script-clearance-v2.md section 7, until a lawyer decides. check_package.py refuses a cited row that is missing here, and a string that is not in the row.",
+ "note": "For each F- and P- row the script v7.7 tags cite, the strings the YouTube description must contain. A string is either an address of that row in docs/media-studio/flagship/earth-stops/sources.md, or a piece of that row's own source title or publisher text (matched without regard to case; curly and straight apostrophes are the same). NOAA pages are cited by title and address and by no agency initials: the fail-closed fallback of rights/script-clearance-v2.md section 7, until a lawyer decides. check_package.py refuses a cited row that is missing here, and a string that is not in the row.",
  "labels": {
-  "F-01.3": ["Earth Fact Sheet"],
-  "F-02.2": ["Earth Fact Sheet"],
-  "F-02.3": ["Earth's rotation"],
-  "F-03": ["Earth's rotation"],
-  "F-04.3": ["Earth Fact Sheet"],
-  "F-06.2": ["Equatorial bulge"],
-  "F-07.2": ["Earth Fact Sheet"],
-  "F-08.3": ["Earth Fact Sheet"],
-  "F-10.2": ["Equatorial bulge"],
-  "F-10.3": ["Equatorial bulge"],
-  "F-10.4": ["Is the Earth round?", "https://oceanservice.noaa.gov/facts/earth-round.html"],
-  "F-10.6": ["Earth Facts"],
-  "F-10.7": ["The Resonant Tidal Evolution of the Earth-Moon Distance", "Farhat, Auclair-Desrotour, Boue, Laskar, 2022", "2207.00438"],
-  "F-10.8": ["Tidal acceleration", "Earth's rotation"],
-  "F-13.2": ["Earth Fact Sheet"],
-  "F-15.2": ["Moon Fact Sheet"],
-  "F-15.3": ["Moon Fact Sheet"],
-  "F-17.4": ["The Coriolis Effect", "https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html"],
-  "F-17.5": ["Surface Ocean Currents", "https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html"],
-  "F-17.6": ["What are the trade winds?", "https://oceanservice.noaa.gov/facts/tradewinds.html"],
-  "F-18.3": ["Dynamo theory"],
-  "F-18.4": ["Dynamo theory"],
-  "F-18.5": ["Earth Facts"],
-  "F-19.2": ["Fluid Dynamics of Earth's core", "1905.10416"],
-  "F-19.3": ["Fluid Dynamics of Earth's core", "1905.10416"],
-  "F-20.2": ["Venus"],
-  "F-20.5": ["Mercury Facts"],
-  "F-21.2": ["Gravity, Inertia, and the Two Bulges", "https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html"],
-  "F-21.4": ["Types and Causes of Tidal Cycles", "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html"],
-  "F-21.5": ["NASA Science", "Tides"],
-  "F-22.2": ["Tidal acceleration"],
-  "F-22.3": ["Moon Fact Sheet"],
-  "F-22.6": ["Tidal interactions in stellar and planetary systems", "Barker, 2025", "2504.10941"],
-  "F-22.7": ["A dynamical study on the habitability of terrestrial exoplanets I", "Brasser, Ida, Kokubo, 2012", "1210.1640"],
-  "F-23": ["NASA Explains Why June 30 Will Get Extra Second"],
-  "F-23.7": ["Tidal acceleration"],
-  "F-23.8": ["On the Relation of the Lunar Recession and the Length-of-the-Day", "Maeder & Gueorguiev, 2021", "2110.09037"],
-  "F-25.2": ["Geostationary orbit"],
-  "F-27": ["Rotational energy"],
-  "F-28.2": ["World energy supply and consumption", "Energy Institute Statistical Review 2025"],
-  "F-30": ["Basics of Space Flight, Chapter 3", "Gravity & Mechanics"],
-  "F-30.2": ["Basics of Space Flight, Chapter 3", "Kepler's Laws"],
-  "F-31": ["Sidereal time"],
-  "F-32": ["Ecliptic"],
-  "F-33": ["Basics of Space Flight, Chapter 5", "Types of Orbits"],
-  "F-34": ["Fluid Dynamics of Earth's core", "1905.10416"],
-  "F-35": ["Measurement of the Earth's rotation: 720 BC to AD 2015", "20160404"],
-  "F-36": ["Tidal interactions in stellar and planetary systems", "Barker, 2025", "2504.10941"],
-  "F-38": ["Earth Fact Sheet"],
-  "F-39": ["Top Moon Questions"],
-  "P-01": ["Basics of Space Flight, Chapter 3", "Newton's Principles of Mechanics"],
-  "P-02": ["Galilean invariance", "Coriolis force"],
-  "P-03": ["Angular momentum"],
-  "P-04": ["Coriolis force"],
-  "P-05": ["What are tides?", "https://oceanservice.noaa.gov/facts/tides.html", "Gravity, Inertia, and the Two Bulges", "Gravity Gradients & Tidal Forces"],
-  "P-06": ["Geoid", "Equatorial bulge"]
+  "F-01.3": [
+   "Earth Fact Sheet"
+  ],
+  "F-02.2": [
+   "Earth Fact Sheet"
+  ],
+  "F-02.3": [
+   "Earth's rotation"
+  ],
+  "F-03": [
+   "Earth's rotation"
+  ],
+  "F-04.3": [
+   "Earth Fact Sheet"
+  ],
+  "F-06.2": [
+   "Equatorial bulge"
+  ],
+  "F-07.2": [
+   "Earth Fact Sheet"
+  ],
+  "F-08.3": [
+   "Earth Fact Sheet"
+  ],
+  "F-10.2": [
+   "Equatorial bulge"
+  ],
+  "F-10.3": [
+   "Equatorial bulge"
+  ],
+  "F-10.4": [
+   "Is the Earth round?",
+   "https://oceanservice.noaa.gov/facts/earth-round.html"
+  ],
+  "F-10.6": [
+   "Earth Facts"
+  ],
+  "F-10.7": [
+   "The Resonant Tidal Evolution of the Earth-Moon Distance",
+   "Farhat, Auclair-Desrotour, Boue, Laskar, 2022",
+   "2207.00438"
+  ],
+  "F-10.8": [
+   "Tidal acceleration",
+   "Earth's rotation"
+  ],
+  "F-13.2": [
+   "Earth Fact Sheet"
+  ],
+  "F-15.2": [
+   "Moon Fact Sheet"
+  ],
+  "F-15.3": [
+   "Moon Fact Sheet"
+  ],
+  "F-17.4": [
+   "The Coriolis Effect",
+   "https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html"
+  ],
+  "F-17.5": [
+   "Surface Ocean Currents",
+   "https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html"
+  ],
+  "F-17.6": [
+   "What are the trade winds?",
+   "https://oceanservice.noaa.gov/facts/tradewinds.html"
+  ],
+  "F-18.3": [
+   "Dynamo theory"
+  ],
+  "F-18.4": [
+   "Dynamo theory"
+  ],
+  "F-19.2": [
+   "Fluid Dynamics of Earth's core",
+   "1905.10416"
+  ],
+  "F-19.3": [
+   "Fluid Dynamics of Earth's core",
+   "1905.10416"
+  ],
+  "F-20.2": [
+   "Venus"
+  ],
+  "F-20.5": [
+   "Mercury Facts"
+  ],
+  "F-21.2": [
+   "Gravity, Inertia, and the Two Bulges",
+   "https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html"
+  ],
+  "F-21.4": [
+   "Types and Causes of Tidal Cycles",
+   "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html"
+  ],
+  "F-21.5": [
+   "NASA Science",
+   "Tides"
+  ],
+  "F-22.2": [
+   "Tidal acceleration"
+  ],
+  "F-22.3": [
+   "Moon Fact Sheet"
+  ],
+  "F-22.6": [
+   "Tidal interactions in stellar and planetary systems",
+   "Barker, 2025",
+   "2504.10941"
+  ],
+  "F-22.7": [
+   "A dynamical study on the habitability of terrestrial exoplanets I",
+   "Brasser, Ida, Kokubo, 2012",
+   "1210.1640"
+  ],
+  "F-23": [
+   "NASA Explains Why June 30 Will Get Extra Second"
+  ],
+  "F-23.7": [
+   "Tidal acceleration"
+  ],
+  "F-23.8": [
+   "On the Relation of the Lunar Recession and the Length-of-the-Day",
+   "Maeder & Gueorguiev, 2021",
+   "2110.09037"
+  ],
+  "F-25.2": [
+   "Geostationary orbit"
+  ],
+  "F-27": [
+   "Rotational energy"
+  ],
+  "F-28.2": [
+   "World energy supply and consumption",
+   "Energy Institute Statistical Review 2025"
+  ],
+  "F-30": [
+   "Basics of Space Flight, Chapter 3",
+   "Gravity & Mechanics"
+  ],
+  "F-30.2": [
+   "Basics of Space Flight, Chapter 3",
+   "Kepler's Laws"
+  ],
+  "F-31": [
+   "Sidereal time"
+  ],
+  "F-32": [
+   "Ecliptic"
+  ],
+  "F-33": [
+   "Basics of Space Flight, Chapter 5",
+   "Types of Orbits"
+  ],
+  "F-34": [
+   "Fluid Dynamics of Earth's core",
+   "1905.10416"
+  ],
+  "F-35": [
+   "Measurement of the Earth's rotation: 720 BC to AD 2015",
+   "20160404"
+  ],
+  "F-36": [
+   "Tidal interactions in stellar and planetary systems",
+   "Barker, 2025",
+   "2504.10941"
+  ],
+  "F-38": [
+   "Earth Fact Sheet"
+  ],
+  "F-39": [
+   "Top Moon Questions"
+  ],
+  "P-01": [
+   "Basics of Space Flight, Chapter 3",
+   "Newton's Principles of Mechanics"
+  ],
+  "P-02": [
+   "Galilean invariance",
+   "Coriolis force"
+  ],
+  "P-03": [
+   "Angular momentum"
+  ],
+  "P-04": [
+   "Coriolis force"
+  ],
+  "P-05": [
+   "What are tides?",
+   "https://oceanservice.noaa.gov/facts/tides.html",
+   "Gravity, Inertia, and the Two Bulges",
+   "Gravity Gradients & Tidal Forces"
+  ],
+  "P-06": [
+   "Geoid",
+   "Equatorial bulge"
+  ],
+  "F-42": [
+   "Monthly determinations of Delta T (TT - UT1) since 1973",
+   "US Naval Observatory, IERS Rapid Service/Prediction Center"
+  ],
+  "F-44": [
+   "Monthly determinations of Delta T (TT - UT1) since 1973",
+   "US Naval Observatory, IERS Rapid Service/Prediction Center"
+  ],
+  "F-43": [
+   "Earth's Magnetosphere: Protecting Our Planet from Harmful Space Energy",
+   "NASA Researchers Track Slowly Splitting 'Dent' in Earth's Magnetic Field"
+  ]
  }
 }

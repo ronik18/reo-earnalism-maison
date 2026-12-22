@@ -7,9 +7,41 @@ not edited (v4 file sha256 `2cf38001d1eb385caef7637b6897b0ccb22e406ce0f7d92c8150
 `supersedes.by` says `root`, as in v2 to v4, because root opens and freezes contract versions; the draft is root's
 to adopt or reject.
 
+## Second revision of the draft (22 December 2026, later): script v7.7
+
+The owner chose the longer day-length line (amendments section AI, which replaces section X for that sentence): "In 2015
+the average day was about 1.3 milliseconds longer than 86,400 seconds, but in several years since then it has averaged
+slightly shorter than that." The draft now names script v7.7 (1,362 spoken words; the class counts stay S 16, D 23, P 12,
+M 2). es14 `must_show` item 1 gains two demands (the mark '2015' stays as long as the bar; anything drawn for later years
+is apart from the bar, from row F-44 only, named 2020 to 2025, never shown as the present) and no demand is removed.
+Correction (finding E6R-06): the fact check of 22 December was written by the drafter of the adopted field-origin line and
+is not independent. The independent read of the field sentence and of the 2015 figure is
+`v6-independent-review-20261222.md` part 1; the added clause has had none; R-A7 and R-A5 on v7.7 are owed.
+
+## For the owner at the freeze: two picture decisions and one support rule (none is made in the draft)
+
+1. **Shot 60's corner tag "In 2015" instead of "Today".** es14 `must_show` item 5 (kept from v4) reads "The corner tag
+   'Today' on every shot (59 to 63)", and `must_not_show` item 6 refuses a tag that names a case other than the one the
+   picture shows, or no tag. The shot 60 revision B carries "In 2015" because "Today" beside a 2015 bar reads as the
+   present figure, which it is not. Using it needs item 5 changed to except shot 60 and name "In 2015" there.
+2. **Opening and ending tags, variant A** (`revisions-opening-ending-20261222.md` sections 2 and 10, point 8): no
+   'Case 1' tag on shot 02 (es01 `must_show` requires 'Case 1: the ground stops'), 'The question' instead of 'Today' on
+   shots 03 and 04 (es02 requires 'Today'), no tag on shot 65 (es15 requires 'Today' on 64 and 65 and refuses a shot with
+   no tag). es01, es02 and es15 are equal to frozen v4 in this draft. Using variant A needs those three rows changed;
+   keeping the contract's tags needs nothing.
+3. **R-A3 is not met for the day-length figures (F-42, F-44).** R-A3 asks support "according to its class"; class D stands
+   on class S constants, and a leaned-on class S claim needs two independent sources or one NASA, NIST or NOAA reference
+   constant. The constants are the US Naval Observatory's alone and no exception is recorded. First choice, no rule change:
+   read a second institution's series (the IERS C04 series of the Paris Observatory; its hosts `hpiers.obspm.fr` and
+   `datacenter.iers.org` are refused to this session and need allowing; the two series share observations, which the
+   reader must weigh). Otherwise, a named change to R-A3 the owner sees at freeze, adding to its text: "; or, for a figure
+   derived from a national observatory's measured Earth-orientation series read first-hand, that series alone, where a
+   second product of it gives the same rounded figure and the register says it is one institution". It is a loosening and
+   is therefore not written into `contract-v5.json`.
+
 ## Result in one paragraph
 
-Fifteen paths differ from v4. Ten are content: six requirement fields in five rows (the script named, v7.6 for v7.5),
+Fifteen paths differ from v4. Ten are content: six requirement fields in five rows (the script named, v7.7 for v7.5),
 `audience.source` (the same naming), and four scene items in two scenes (three changed in place, one added). Five are
 bookkeeping: `version`, `supersedes`, the missing `frozen` block, and one added note. No scorecard figure, gate, weight,
 budget figure or rejection criterion differs, no requirement row is added, removed or moved, and no requirement's pass
@@ -42,7 +74,7 @@ is forbidden instead. `prove-check` lists seven changes to frozen standards, so 
 
 ## The two sentences
 
-| | v4 (script v7.5) | v5 (script v7.6, proposed) |
+| | v4 (script v7.5) | v5 (script v7.7, proposed) |
 |---|---|---|
 | R1, passage 12, shot 60 (S71 in the timing file, S73 in the script's change list) | By 2015 the average day was about two milliseconds longer than 86,400 seconds, and scientists estimate it has not been exactly 86,400 seconds since around 1820. | In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds. |
 | R2, passage 8, shot 37 (S44 in the timing file, S46 in the script's change list) | Earth's field comes from its fast spin together with a core of molten iron and nickel. | Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field. |
@@ -120,13 +152,13 @@ Outside the words listed, each field is character for character v4's (asserted b
 
 | Path | Words out | Words in | Reason |
 |---|---|---|---|
-| `audience.source` | script-v7.5.md | script-v7.6.md | the script the film speaks |
-| `R-CLASSES.threshold` | script v7.5; script-v7.5.md; "for v7.5 on 18 December 2026 (check-script-v7.5.py)"; 1,359 spoken words | script v7.6; script-v7.6.md; "for v7.6 on 22 December 2026 (check-script-v7.6.py)"; 1,349 spoken words | 26 words become 13 (R1), 16 become 19 (R2): 1,359 − 13 + 3 = 1,349. "(S 17, D 22, P 12, M 2)" becomes "(S 16, D 23, P 12, M 2)" because the day-length figure is derived (F-42, A2.21); "77 tagged sentences, 53 factual", "21 meta, 3 unknown" and "zero class X sentences; zero sentences kept with a warning tag" are unchanged |
-| `R-CLASSES.procedure` | check-script-v7.5.py | check-script-v7.6.py | the checker of the named script |
-| `R-A1.procedure` | check-script-v7.5.py | check-script-v7.6.py | same |
-| `R-A2.procedure` | check-script-v7.5.py | check-script-v7.6.py | same |
-| `R-A5.threshold` | script v7.5; "F-18.5," in the list of cited rows | script v7.6 | the field-origin sentence no longer cites F-18.5 in script v7.6 and cites F-43 instead, which joins the list (v2 dropped rows from this list the same way) |
-| `R-C4.text` | "not spoken in script v7.5" | "not spoken in script v7.6" | the script named |
+| `audience.source` | script-v7.5.md | script-v7.7.md | the script the film speaks |
+| `R-CLASSES.threshold` | script v7.5; script-v7.5.md; "for v7.5 on 18 December 2026 (check-script-v7.5.py)"; 1,359 spoken words | script v7.7; script-v7.7.md; "for v7.7 on 22 December 2026 (check-script-v7.7.py)"; 1,362 spoken words | the day-length sentence stays at 26 words, the field-origin sentence goes from 16 to 19: 1,359 + 3 = 1,362. "(S 17, D 22, P 12, M 2)" becomes "(S 16, D 23, P 12, M 2)" because the day-length figure is derived (F-42, A2.21); "77 tagged sentences, 53 factual", "21 meta, 3 unknown" and "zero class X sentences; zero sentences kept with a warning tag" are unchanged |
+| `R-CLASSES.procedure` | check-script-v7.5.py | check-script-v7.7.py | the checker of the named script |
+| `R-A1.procedure` | check-script-v7.5.py | check-script-v7.7.py | same |
+| `R-A2.procedure` | check-script-v7.5.py | check-script-v7.7.py | same |
+| `R-A5.threshold` | script v7.5; "F-18.5," in the list of cited rows | script v7.7 | the field-origin sentence no longer cites F-18.5 in script v7.7 and cites F-43 instead, which joins the list (v2 dropped rows from this list the same way) |
+| `R-C4.text` | "not spoken in script v7.5" | "not spoken in script v7.7" | the script named |
 
 ### Bookkeeping
 
@@ -143,19 +175,116 @@ Script: `production/audiovisual/earth-stops/prove/compare_contract_v4_v5.py` (re
 Run from the repository root on 22 December 2026, exit code 0. It prints 110 lines; the lines that are not `equal`:
 
 ```
-binding    requirement R-CLASSES.procedure differs only in the script binding; words out ['check-script-v7.5.py'], words in ['check-script-v7.6.py']
-binding    requirement R-CLASSES.threshold differs only in the script binding; words out ['v7.5', '(docs/media-studio/flagship/earth-stops/script-v7.5.md)', 'v7.5', '18', '(check-script-v7.5.py):', '1,359'], words in ['v7.6', '(docs/media-studio/flagship/earth-stops/script-v7.6.md)', 'v7.6', '22', '(check-script-v7.6.py):', '1,349']
-binding    requirement R-A1.procedure differs only in the script binding; words out ['(check-script-v7.5.py)'], words in ['(check-script-v7.6.py)']
-binding    requirement R-A2.procedure differs only in the script binding; words out ['check-script-v7.5.py'], words in ['check-script-v7.6.py']
-binding    requirement R-A5.threshold differs only in the script binding; words out ['v7.5', 'F-18.5,'], words in ['v7.6']
-binding    requirement R-C4.text differs only in the script binding; words out ['v7.5:'], words in ['v7.6:']
+old: production/audiovisual/earth-stops/prove/contract-v4.json (version 4, frozen True)
+new: production/audiovisual/earth-stops/prove/contract-v5.json (version 5, frozen False)
+
+-- scorecard
+equal      scorecard.threshold (90)
+equal      scorecard.dimension_floor_pct (80)
+equal      scorecard.dimensions: ids and order
+equal      scorecard.dimension source_accuracy (weight 25)
+equal      scorecard.dimension visual_fidelity (weight 20)
+equal      scorecard.dimension motion_continuity (weight 20)
+equal      scorecard.dimension story_learning (weight 15)
+equal      scorecard.dimension voice_music_captions (weight 10)
+equal      scorecard.dimension platform_composition (weight 10)
+equal      scorecard: whole object
+
+-- gates
+equal      gates: ids and order (14)
+equal      gate fact (owner_only False)
+equal      gate rights (owner_only False)
+equal      gate pixels (owner_only False)
+equal      gate defects (owner_only False)
+equal      gate inspected (owner_only False)
+equal      gate regression (owner_only False)
+equal      gate human (owner_only True)
+equal      gate c1 (owner_only False)
+equal      gate c2 (owner_only False)
+equal      gate c3 (owner_only False)
+equal      gate c4 (owner_only False)
+equal      gate c5 (owner_only False)
+equal      gate c6 (owner_only False)
+equal      gate c7 (owner_only True)
+
+-- budget
+equal      budget.colab_cu_max (60)
+equal      budget.hosted_credits_max (11700)
+equal      budget.iterations_max (3)
+equal      budget.modal_usd_max (0)
+equal      budget.wall_hours_max (96)
+
+-- rejection criteria
+equal      rejection criteria: ids and order (16)
+equal      rejection criterion X-C1
+equal      rejection criterion X-C2
+equal      rejection criterion X-C3
+equal      rejection criterion X-C4
+equal      rejection criterion X-C5
+equal      rejection criterion X-C6
+equal      rejection criterion X-C7
+equal      rejection criterion X-EF-H1
+equal      rejection criterion X-EF-H2
+equal      rejection criterion X-EF-H3
+equal      rejection criterion X-EF-H4
+equal      rejection criterion X-EF-H5
+equal      rejection criterion X-EF-H6
+equal      rejection criterion X-EF-H7
+equal      rejection criterion X-FS-1
+equal      rejection criterion X-FS-2
+
+-- other top-level keys
+equal      journey
+equal      production_prompt
+equal      promise
+equal      schema
+equal      section
+equal      section_profiles
+equal      title
+note       version 4 -> 5; supersedes names version 4, sha256 d1501cb7acea (v4 frozen sha256 d1501cb7acea: equal)
+equal      audience.active_regions
+equal      audience.language
+equal      audience.pillar
+equal      audience.source  [differs only in the script binding]
+equal      audience.who
+note       notes: v4 has 13, v5 has 14; the first 13 equal v4: equal
+
+-- requirements
+equal      requirement ids and order (43 rows)
+binding    requirement R-CLASSES.procedure differs only in the script binding; words out ['check-script-v7.5.py'], words in ['check-script-v7.7.py']
+binding    requirement R-CLASSES.threshold differs only in the script binding; words out ['v7.5', '(docs/media-studio/flagship/earth-stops/script-v7.5.md)', 'v7.5', '18', '(check-script-v7.5.py):', '1,359', '17,', '22,'], words in ['v7.7', '(docs/media-studio/flagship/earth-stops/script-v7.7.md)', 'v7.7', '22', '(check-script-v7.7.py):', '1,362', '16,', '23,']
+binding    requirement R-A1.procedure differs only in the script binding; words out ['(check-script-v7.5.py)'], words in ['(check-script-v7.7.py)']
+binding    requirement R-A2.procedure differs only in the script binding; words out ['check-script-v7.5.py'], words in ['check-script-v7.7.py']
+binding    requirement R-A5.threshold differs only in the script binding; words out ['v7.5', 'F-18.5,'], words in ['v7.7', 'F-43,']
+binding    requirement R-C4.text differs only in the script binding; words out ['v7.5:'], words in ['v7.7:']
+equal      38 of 43 requirement rows are identical in every field (text, threshold, procedure, area, kind, mandatory and the rest)
+equal      every row keeps its id, area, kind and mandatory flag
+rows whose fields differ only in the script binding: R-CLASSES.procedure, R-CLASSES.threshold, R-A1.procedure, R-A2.procedure, R-A5.threshold, R-C4.text
+
+-- scenes (required and forbidden on-screen content; no numeric pass mark lives here)
+equal      scene ids and order (15)
+equal      13 of 15 scenes are identical: es01, es02, es03, es04, es05, es06, es07, es08, es10, es11, es12, es13, es15
+equal      scene es09.expectation
 changed    scene es09.must_show: 7 -> 7 items; items changed in place [1]; items added []; items removed 0
 changed    scene es09.must_not_show: 7 -> 7 items; items changed in place [3]; items added []; items removed 0
+equal      scene es14.expectation
 changed    scene es14.must_show: 6 -> 6 items; items changed in place [1]; items added []; items removed 0
 changed    scene es14.must_not_show: 8 -> 9 items; items changed in place []; items added [8]; items removed 0
+
+-- the checker's own list (eav.prove.validate_supersession names every change to a frozen standard, stricter or not)
+  mandatory requirement R-CLASSES changed: threshold "Every factual sentence of script v7.5 (docs/media-studio/flagship/earth-stops/… -> "Every factual…
+  mandatory requirement R-A1 changed: procedure "Script-to-register diff by script (check-script-v7.5.py) and the reviewer list… -> "Script-to-register…
+  mandatory requirement R-A2 changed: procedure "Number audit by script (regex on the narration and on the on-screen text) agai… -> "Number audit by sc…
+  mandatory requirement R-A5 changed: threshold "every sentence of script v7.5 in the sections 'The weather' and 'The magnetic … -> "every sentence of …
+  mandatory requirement R-C4 changed: text "Pronunciation of every unit, number and proper name that is spoken, from the p… -> "Pronunciation of every …
+  scene es09 changed: must_show ["The title 'The magnetic field' over the pole-on stopped globe, then the quest… -> ["The title 'The magnetic field' ov…
+  scene es14 changed: must_show ["Today's Earth turning slowly on the full-disc view, with the label 'time-laps… -> ["Today's Earth turning slowly on t…
+  method_problems: none
+  validate_contract(new): no problem
+
 RESULT: scorecard, gates, budget and rejection criteria: ALL EQUAL
 RESULT: requirement pass marks: 38 rows identical, 6 fields differ only in the script binding, 0 fields differ otherwise
-RESULT: no scorecard figure, gate, weight, budget figure or rejection criterion changed, and no requirement pass mark changed (the fields listed as binding differ only in the script they name, its recorded count and the ledger rows cited)
+RESULT: no scorecard figure, gate, weight, budget figure or rejection criterion changed, and no requirement pass mark changed (the fields listed as binding differ only in the script they name, its recorded count and class split, and the ledger rows cited)
 ```
 
 Printed `equal`: scorecard threshold 90, dimension floor 80 per cent, the six dimensions and weights (25, 20, 20, 15,
@@ -171,7 +300,7 @@ in R-CLASSES and R-A5 do differ in text, in the words shown above and nowhere el
 ## What the contract checker says
 
 `python3 -B -m eav.cli prove-check --root production/audiovisual/earth-stops --contract 5` (run from
-`skills/earnalism-audiovisual/software`): `contract v5 (draft, sha256 796349598d3c): 7 problem(s)`, exit 1. The seven
+`skills/earnalism-audiovisual/software`): `contract v5 (draft, sha256 6d94c618a51a): 7 problem(s)`, exit 1. The seven
 are R-CLASSES, R-A1, R-A2, R-A5, R-C4, scene es09 and scene es14, each marked "a relaxation: prove-freeze needs
 --owner-quote with the owner's own words". The checker names every change to a frozen standard and cannot tell a
 stricter wording from a looser one (its own documentation says so); v4's freeze recorded three such lines.
@@ -210,13 +339,10 @@ a relaxation in form; the owner's choice in section X is the authority for it.
 
 ## Provisional bindings (checked again at the freeze; see the read request, part C)
 
-- `script-v7.6.md` is still marked PROPOSED (sha256 on 22 December 2026 after the ledger rows were cited:
-  `6077ff24861d9a3d168dd05fc5532a0c84f4529e9549e27991ec0d9088d0e532`). Its day-length sentence cites F-42 and A2.21 (class D) and its field-origin sentence cites F-43; no
-  `UNVERIFIED` tag is left on either.
-- `check-script-v7.6.py` exists and exits 0 with 1,349 spoken words and S 16, D 23, P 12, M 2, the figures in R-CLASSES.
-- The rows F-42 and F-43 in `sources.md` rest on the fact check's reading; the reader of R-A5 verifies them.
-- The row list in R-A5 follows the tags of `script-v7.6.md`; `test_contract_v5.py` fails by design when they disagree.
-- The date "22 December 2026" in R-CLASSES is the date the count is recorded.
+- `script-v7.7.md` is marked PROPOSED (sha256 `c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0`). Its day-length sentence cites F-42, F-44, A2.21 and A2.22.
+- `check-script-v7.7.py` exits 0 with 1,362 spoken words and S 16, D 23, P 12, M 2, the figures in R-CLASSES.
+- The row list in R-A5 follows the tags of `script-v7.7.md`; `test_contract_v5.py` fails by design when they disagree.
+- The plan amendment for shots 37, 38 and 60 is still to be written.
 
 ## Pinned files found and left alone
 
@@ -228,17 +354,16 @@ a relaxation in form; the owner's choice in section X is the authority for it.
 - No test pins a list of contract versions or names v4 as "latest". `eav.prove` takes the latest frozen contract as
   governing, so the draft changes no verdict.
 
-## Tests run on the draft (22 December 2026, after the draft was regenerated)
+## Tests run on the draft (22 December 2026, second revision)
 
-- The voice, timing, captions, release, prove and assembly tests of `production/audiovisual/earth-stops`: 343 passed.
-- `compare_contract_v4_v5.py`: scorecard, gates, budget and rejection criteria all equal; no pass mark changed.
-- The skill's `test_prove*` and the composite and vector tests were run on the first draft only, not on this one.
+- `production/audiovisual/earth-stops/prove` tests: 33 passed. `compare_contract_v4_v5.py`: scorecard, gates, budget and
+  rejection criteria all equal; no pass mark changed.
 
 ## Files
 
 | File | Role |
 |---|---|
-| `contract-v5.json` | the draft (file sha256 `9d314a45cdd2e6524ce9fc940a04e2d21cf2418ab964f41aac09e02b1ed10f05`, canonical content hash beginning `796349598d3c`, `supersedes.at` 2026-12-22T06:34:57Z) |
+| `contract-v5.json` | the draft (file sha256 `8aa9af065dc97112e353ca249e5f1a4fcb6af9d452f40ca20d8bba5b8c1d2282`, canonical content hash beginning `6d94c618a51a`, `supersedes.at` 2026-12-22T09:06:51Z) |
 | `make_contract_v5.py` | the maker: builds v5 from v4 and asserts everything else equal |
 | `test_contract_v5.py` | tests of the draft and the maker |
 | `compare_contract_v4_v5.py` | the mechanical comparison |

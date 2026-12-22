@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Check the Earth-stops caption files against the rules of make_captions.py and R-F1.
 
-    python3 captions/check_captions.py [--version 5|6] [--srt F] [--vtt F]
+    python3 captions/check_captions.py [--version 5|6|7] [--srt F] [--vtt F]
 
-Version 5 (script v7.5, timing v5) is the default; version 6 reads script v7.6 and timing v6.
+Version 5 (script v7.5, timing v5) is the default; version 6 reads script v7.6 and timing v6, version 7 script v7.7 and
+timing v7. From version 7 it also refuses two sentences in one cue across a shot cut and a gap under 40 ms.
 
 Proves, for the SRT and the VTT: (1) the text equals the script v7.5 reading copy word for word after normalising case,
 curly quotes and spacing (no word added, dropped, reordered or changed; no bracketed tag); (2) at most 2 lines of 42
@@ -100,9 +101,11 @@ def normalise(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def check(cues, script_words, timing, cps_max=M.CPS_MAX):
+def check(cues, script_words, timing, cps_max=M.CPS_MAX, strict=None):
     """(problems, stats).  problems: [str].  stats: counts and worst figures."""
     problems, slow = [], []
+    strict = M.VERSION >= M.STRICT_FROM if strict is None else strict
+    shot_of = M.shots_of(timing) if strict else None
     spoken = " ".join(normalise(" ".join(c["lines"])) for c in cues).split()
     want = normalise(" ".join(script_words)).split()
     if spoken != want:
@@ -132,8 +135,16 @@ def check(cues, script_words, timing, cps_max=M.CPS_MAX):
         idx += k
         if last >= len(ws):
             continue
+        if strict:
+            if M.merges_across_cut(timing["words"]["text"], shot_of, first, last + 1):
+                problems.append(f"{where}: holds two sentences across a shot cut")
+            if n > 1 and round(c["start"] * 1000) - round(prev_end * 1000) < round(M.GAP_MIN * 1000):
+                problems.append(f"{where}: {(c['start'] - prev_end) * 1000:.0f} ms after the cue before, "
+                                f"under {M.GAP_MIN * 1000:.0f} ms")
         # speech rate: characters over the spoken span (first word start to last word end)
         speech = we[last] - ws[first]
+        if strict and last + 1 < len(ws):     # the gap rule leaves less time where a word time runs into the next word
+            speech = min(speech, ws[last + 1] - M.GAP_MIN - ws[first])
         if cps > cps_max + 1e-6:
             if chars / max(speech, 1e-9) > cps_max:
                 slow.append(f"cue {n}: {cps:.1f} characters/s on screen, {chars / speech:.1f} spoken (the speech itself is faster than {cps_max:g})")

@@ -9,7 +9,7 @@ repository; where the files were silent, the gap is listed below and was not fil
 
 | file | what it is |
 |---|---|
-| `description-youtube-v1.md` | The YouTube description. Section A is the exact paste block (4,999 characters as of 18 December 2026; the upload code's limit is 5,000 and it refuses angle brackets). Section B is the full source list with addresses, which does not fit. Section C lists the judgement calls. |
+| `description-youtube-v1.md` | The YouTube description. Section A is the exact paste block (4,987 characters as of 22 December 2026, updated to script v7.7 with the Delta T reference; chapter times pending timing v7; the upload code's limit is 5,000 and it refuses angle brackets). Section B is the full source list with addresses, which does not fit. Section C lists the judgement calls. |
 | `source-labels-v1.json` | For each of the 56 source rows the script's tags cite, the strings the description must contain; the checker ties each string to the row's own title, publisher or address in `sources.md`. |
 | `titles-and-thumbnail-v1.md` | The working title, four alternatives each checked against a script sentence with its over-claiming risk, and the thumbnail brief (no image). |
 | `chapters-v1.json`, `make_chapters.py` | 14 chapters derived from `timing/timing-v5.json` and the contract's scene list. Rebuild: `python3 -I production/audiovisual/earth-stops/release/make_chapters.py --made-at <UTC time>` from the repository root. |
@@ -23,6 +23,8 @@ platform label), R-F1 (captions), R-E4, gate c7 and X-C7 (publication is the own
 the thumbnail may show.
 
 ## What must be redone when the master exists
+
+Pending since 22 December 2026: the narration changed (script v7.7). `chapters-v1.json` and the chapter lines still carry timing v5's times and are marked pending; `titles-and-thumbnail-v1.md` was not re-read.
 
 1. Chapter times against the master (rebuild `chapters-v1.json`, paste the new lines into the description). They are the
    plan's times from timing v5 (film end 8:55.6); each label is rounded down to a whole second, so a chapter opens up to
@@ -89,3 +91,6 @@ the thumbnail may show.
   endorsement" in the description. I read R-E7 as meaning wording that claims endorsement; a reviewer should confirm.
 - `direction-manifest-v4.md` row 65 (end card, 4.5 s, "via Wikimedia Commons") and row 59 ("rendered from satellite data,
   not a photograph") are older than amendments 5 and 7, which replace the first and exclude the second from shot 24.
+
+PENDING (22 December 2026): `chapters-v1.json` and the chapter lines of the description are timed on timing v5, the
+old narration. They are unchanged here (the package test rebuilds the file from its inputs) and are re-timed after timing v7.

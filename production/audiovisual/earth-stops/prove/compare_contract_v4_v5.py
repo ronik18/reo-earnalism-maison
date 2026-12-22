@@ -12,8 +12,8 @@ old_path = sys.argv[sys.argv.index('--old') + 1] if '--old' in sys.argv else P +
 new_path = sys.argv[sys.argv.index('--new') + 1] if '--new' in sys.argv else P + 'contract-v5.json'
 old, new = json.load(open(old_path, encoding='utf-8')), json.load(open(new_path, encoding='utf-8'))
 # The only differences allowed inside a requirement field: new wording -> old wording, applied to the new text before comparing.
-BINDING = [('check-script-v7.6.py', 'check-script-v7.5.py'), ('script-v7.6.md', 'script-v7.5.md'), ('script v7.6', 'script v7.5'),
-           ('for v7.6 on 22 December 2026', 'for v7.5 on 18 December 2026'), ('1,349 spoken words', '1,359 spoken words'),
+BINDING = [('check-script-v7.7.py', 'check-script-v7.5.py'), ('script-v7.7.md', 'script-v7.5.md'), ('script v7.7', 'script v7.5'),
+           ('for v7.7 on 22 December 2026', 'for v7.5 on 18 December 2026'), ('1,362 spoken words', '1,359 spoken words'),
            ('(S 16, D 23, P 12, M 2)', '(S 17, D 22, P 12, M 2)'),   # the day-length sentence is derived (D)
            ('F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-43, F-19.2, F-19.3, F-34, F-20.2, F-20.5',
             'F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5')]

@@ -264,3 +264,33 @@ def test_v6_written_files_pass_carry_the_two_sentences_and_v5_stays_the_default(
     finally:
         M.configure(5)
     assert M.OUT_SRT.name == "earth-stops-v5.en.srt"
+
+
+def test_strict_rules_refuse_a_merge_across_a_cut_and_a_short_gap():
+    words = "It stops. It does not.".split()
+    timing = {"words": {"text": words, "start_s": [0.0, 0.5, 1.2, 1.6, 2.0], "end_s": [0.4, 1.1, 1.5, 1.9, 2.4]},
+              "totals": {"master_s": 4.0},
+              "shots": [{"shot": 1, "first_word": 1, "last_word": 2}, {"shot": 2, "first_word": 3, "last_word": 5}]}
+    assert M.merges_across_cut(words, M.shots_of(timing), 0, 5) and not M.merges_across_cut(words, M.shots_of(timing), 2, 5)
+    merged = [{"start": 0.0, "end": 2.5, "lines": ["It stops. It does not."]}]
+    assert any("across a shot cut" in p for p in C.check(merged, words, timing, strict=True)[0])
+    assert not any("across a shot cut" in p for p in C.check(merged, words, timing, strict=False)[0])
+    touching = [{"start": 0.0, "end": 1.2, "lines": ["It stops."]}, {"start": 1.2, "end": 2.45, "lines": ["It does not."]}]
+    assert any("ms after the cue before" in p for p in C.check(touching, words, timing, strict=True)[0])
+    assert not any("ms after the cue before" in p for p in C.check(touching, words, timing, strict=False)[0])
+    cues = M.build(timing, words, strict=True)
+    assert [c["last_word"] for c in cues] == [2, 5] and cues[1]["start"] - cues[0]["end"] >= M.GAP_MIN - 1e-9
+
+
+def test_strict_rules_hold_on_the_v6_timing_as_a_rehearsal_for_v7():
+    try:
+        M.configure(6)
+        timing = P.load_timing(M.TIMING)
+        cues = M.build(timing, strict=True)
+        shot_of = M.shots_of(timing)
+        assert not any(M.merges_across_cut(timing["words"]["text"], shot_of, c["first_word"] - 1, c["last_word"]) for c in cues)
+        problems, _ = C.check(C.parse(M.srt(cues)), M.read_words(), timing, strict=True)
+        assert problems == []
+        assert any(" ".join(c["lines"]).endswith("than 86,400 seconds.") for c in cues)
+    finally:
+        M.configure(5)

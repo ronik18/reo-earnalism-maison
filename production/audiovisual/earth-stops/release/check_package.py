@@ -407,7 +407,7 @@ def run(release: Path, script: Path, sources: Path, assets: list[Path], timing, 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--release-dir", type=Path, default=HERE)
-    ap.add_argument("--script", type=Path, default=SCRIPT_DIR / "script-v7.5.md")
+    ap.add_argument("--script", type=Path, default=SCRIPT_DIR / "script-v7.7.md")
     ap.add_argument("--sources", type=Path, default=SCRIPT_DIR / "sources.md")
     ap.add_argument("--assets", type=Path, action="append",
                     help="rights file with an assets list; repeatable (default: rights/assets.json, sound/music-rights-draft-v1.json)")

@@ -14,17 +14,17 @@ REVIEW_SHA = '11340a1205c983ab7a4c14acf0f581a15b7af7d076e3a5c400c12cabe493c93f'
 V4_SHA = '2cf38001d1eb385caef7637b6897b0ccb22e406ce0f7d92c8150424f0775c247'           # the frozen file's bytes
 V4_FROZEN = 'd1501cb7acea9aaea8564a6fc099e598aa92846c9cfcf4125e9c3a54edb021f3'        # its frozen content hash
 OWNER_QUOTES = [
-    "Short line (Recommended)",
+    "Longer line (Recommended)",
     "Reviewer's line (Recommended)",
     "Ensure visuals demonstrate the explanation instead of simply decorating the narration.",
     "Verify the attached science corrections against authoritative sources and the actual recorded narration before adoption."]
 OLD_FIELD = "Earth's field comes from its fast spin together with a core of molten iron and nickel"
 NEW_FIELD = "Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field"
-NEW_DAY = "In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds"
+NEW_DAY = "In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds, but in several years since then it has averaged slightly shorter than that"
 CHANGED_REQ = {'R-CLASSES': {'threshold', 'procedure'}, 'R-A1': {'procedure'}, 'R-A2': {'procedure'}, 'R-A5': {'threshold'},
                'R-C4': {'text'}}
-BINDING = [('check-script-v7.6.py', 'check-script-v7.5.py'), ('script-v7.6.md', 'script-v7.5.md'), ('script v7.6', 'script v7.5'),
-           ('for v7.6 on 22 December 2026', 'for v7.5 on 18 December 2026'), ('1,349 spoken words', '1,359 spoken words'),
+BINDING = [('check-script-v7.7.py', 'check-script-v7.5.py'), ('script-v7.7.md', 'script-v7.5.md'), ('script v7.7', 'script v7.5'),
+           ('for v7.7 on 22 December 2026', 'for v7.5 on 18 December 2026'), ('1,362 spoken words', '1,359 spoken words'),
            ('(S 16, D 23, P 12, M 2)', '(S 17, D 22, P 12, M 2)'),   # the day-length sentence is derived (D)
            ('F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-43, F-19.2, F-19.3, F-34, F-20.2, F-20.5',
             'F-17.4, F-17.5, F-17.6, P-04, F-18.3, F-18.4, F-18.5, F-19.2, F-19.3, F-34, F-20.2, F-20.5')]
@@ -239,12 +239,12 @@ class ContractV5(unittest.TestCase):
             self.assertNotIn(word, added, word)
 
     def test_9_script_binding_against_the_script_on_disk(self):
-        # PROVISIONAL binding. script-v7.6.md is a proposal on 22 December 2026 and another worker owns it. This test fails by
+        # PROVISIONAL binding. script-v7.7.md is a proposal on 22 December 2026 and another worker owns it. This test fails by
         # design when its tags move (for example when the ledger rows for the 2015 mean and the field-origin pages are added):
         # the R-A5 row list in make_contract_v5.py (A5_ROWS_NEW) is then corrected before the freeze.
-        script = FLAG / 'script-v7.6.md'
+        script = FLAG / 'script-v7.7.md'
         if not script.is_file():
-            self.skipTest('script-v7.6.md is not on disk')
+            self.skipTest('script-v7.7.md is not on disk')
         text = script.read_text(encoding='utf-8')
         self.assertIn(NEW_DAY + '.', text)
         self.assertIn(NEW_FIELD + '.', text)
@@ -254,16 +254,16 @@ class ContractV5(unittest.TestCase):
             cited |= {t.strip() for t in tag.split(',') if re.fullmatch(r'[FP]-[0-9.]+', t.strip())}
         listed = re.search(r"\(they cite ([^)]+)\)", self.req('R-A5')['threshold']).group(1)
         self.assertEqual(cited, {t.strip() for t in listed.split(',')},
-                         'R-A5 must list exactly the rows the two passages cite in script v7.6')
+                         'R-A5 must list exactly the rows the two passages cite in script v7.7')
 
     def test_10_the_recorded_count_against_the_checker(self):
-        checker = FLAG / 'check-script-v7.6.py'
+        checker = FLAG / 'check-script-v7.7.py'
         if not checker.is_file():
-            self.skipTest('check-script-v7.6.py does not exist yet: the count and the checker named in R-CLASSES are provisional')
+            self.skipTest('check-script-v7.7.py does not exist yet: the count and the checker named in R-CLASSES are provisional')
         r = subprocess.run([sys.executable, '-I', '-B', str(checker)], cwd=FLAG, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout[-1500:])
-        self.assertIn('spoken words: 1349', r.stdout)
-        self.assertIn('1,349 spoken words, 77 tagged sentences, 53 factual (S 16, D 23, P 12, M 2), 21 meta, 3 unknown',
+        self.assertIn('spoken words: 1362', r.stdout)
+        self.assertIn('1,362 spoken words, 77 tagged sentences, 53 factual (S 16, D 23, P 12, M 2), 21 meta, 3 unknown',
                       self.req('R-CLASSES')['threshold'])
 
     def test_11_the_checker_of_contracts_finds_the_draft_valid(self):

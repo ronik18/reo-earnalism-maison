@@ -10,12 +10,12 @@ no endorsement), R-E5 (no agency as speaker; the description may list source pag
 R-E1 and R-E2 (rights and attribution), R-E3 (the synthetic voice; the platform's label is the owner's decision),
 R-F1 (captions) and R-F2 (truthful title and thumbnail), gates C1, C5 and C7.
 
-## A. The text to paste (4999 characters; the limit in `skills/earnalism-audiovisual/software/eav/youtube_release.py` is 5,000, and the same file refuses angle brackets)
+## A. The text to paste (4987 characters; the limit in `skills/earnalism-audiovisual/software/eav/youtube_release.py` is 5,000, and the same file refuses angle brackets)
 
-Chapter times are the plan of timing-v5 and must be redone against the master. No call to action, no promise, no figure about earnings or reach.
+Updated on 22 December 2026 to script v7.7. CHAPTER TIMES ARE PENDING: the lines in the block are still timing v5's (the old narration) and must be re-timed after timing v7; do not paste them. No call to action, no promise, no figure about earnings or reach.
 
 <!-- PASTE-BEGIN -->
-What would happen if Earth stopped rotating? This film takes three cases: only the ground stops, the spin fades slowly, or no spin is left anywhere. It makes no forecast and claims no way to do it. Where our sources give no answer (heat and cold, the magnetic field), the film says so.
+Not a forecast.
 
 Chapters
 0:00 Standing on the equator
@@ -33,21 +33,20 @@ Chapters
 8:00 The real Earth today
 8:39 The ending
 
-How it was made
-The narration is a synthetic voice. The music is AI-generated. The Earth views are computer renders made by Earnalism from NASA satellite maps, not photographs. One shot is a real photograph: "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth." It shows today's Earth, not a stopped one. Clouds: one fixed NASA map (two days of visible imagery, a third of polar infrared); no animated weather. Polar sea ice: a 2002 composite on a 2004 map, not a measured extent. Time-lapse speeds, insets and anything marked schematic are illustrations, not measurements. The script was developed with AI assistance.
+Synthetic voice; AI-generated music. The Earth views are computer renders from NASA satellite maps, not photographs. One shot is a real photograph: "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth." It shows today's Earth, not a stopped one. Clouds: one fixed NASA map; no animated weather. Polar sea ice: a 2002 composite on a 2004 map, not a measured extent. Time-lapse speeds, insets and schematics are illustrations, not measurements. Script: AI assistance.
 
-Sources (each listed once)
+Sources
 Equator: NASA Earth Fact Sheet; Wikipedia: Galilean invariance, Coriolis force.
 Case one: NASA Science, Basics of Space Flight, Chapter 3: Newton's Principles of Mechanics; Wikipedia: Earth's rotation, Equatorial bulge, Angular momentum.
 Case two: Is the Earth round? https://oceanservice.noaa.gov/facts/earth-round.html ; NASA: Earth Facts; Wikipedia: Tidal acceleration, Geoid; The Resonant Tidal Evolution of the Earth-Moon Distance (Farhat, Auclair-Desrotour, Boue, Laskar, 2022), arXiv 2207.00438.
 Sky: Wikipedia: Ecliptic, Sidereal time; NASA Moon Fact Sheet.
-Heat: NASA: Top Moon Questions.
+Heat: Top Moon Questions.
 Weather: The Coriolis Effect https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html ; Surface Ocean Currents https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html ; What are the trade winds? https://oceanservice.noaa.gov/facts/tradewinds.html
-Magnetic field: Renaud Deguen and Marine Lasbleis, "Fluid Dynamics of Earth's core: geodynamo, inner core dynamics, core formation" (lecture notes, 2019), arXiv:1905.10416 ; Wikipedia: Dynamo theory; NASA: Venus, Mercury Facts.
-Sea and Moon: Gravity, Inertia, and the Two Bulges https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html ; Types and Causes of Tidal Cycles https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html ; What are tides? https://oceanservice.noaa.gov/facts/tides.html ; NASA Science, Basics of Space Flight, Chapter 3: Kepler's Laws, Gravity Gradients & Tidal Forces, Gravity & Mechanics; Tidal interactions in stellar and planetary systems (Barker, 2025), arXiv 2504.10941.
-Satellites: NASA Science, Basics of Space Flight, Chapter 5: Types of Orbits; Wikipedia: Geostationary orbit.
+Magnetic field: Renaud Deguen and Marine Lasbleis, "Fluid Dynamics of Earth's core: geodynamo, inner core dynamics, core formation" (lecture notes, 2019), arXiv:1905.10416 ; Wikipedia: Dynamo theory; NASA: Earth's Magnetosphere: Protecting Our Planet from Harmful Space Energy; NASA Researchers Track Slowly Splitting 'Dent' in Earth's Magnetic Field; Venus, Mercury Facts.
+Sea and Moon: Gravity, Inertia, and the Two Bulges https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html ; Types and Causes of Tidal Cycles https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html ; What are tides? https://oceanservice.noaa.gov/facts/tides.html ; NASA: Kepler's Laws, Gravity Gradients & Tidal Forces, Gravity & Mechanics; Tidal interactions in stellar and planetary systems (Barker, 2025), arXiv 2504.10941.
+Satellites: NASA, Basics of Space Flight, Chapter 5: Types of Orbits; Wikipedia: Geostationary orbit.
 Energy: Wikipedia: Rotational energy; World energy supply and consumption (citing Energy Institute Statistical Review 2025).
-Real Earth: NASA Explains Why June 30 Will Get Extra Second; NASA: Tides; Measurement of the Earth's rotation: 720 BC to AD 2015 (Proc. R. Soc. A 472: 20160404); On the Relation of the Lunar Recession and the Length-of-the-Day (Maeder & Gueorguiev, 2021), arXiv 2110.09037.
+Real Earth: Monthly determinations of Delta T (TT - UT1) since 1973, file deltat.data, US Naval Observatory, IERS Rapid Service/Prediction Center, https://maia.usno.navy.mil/ser7/deltat.data, read 22 December 2026 (file sha256 7396fcfdad33856b5242f288887678d75f3803494fa79394bc02f37eb99efc1e). Rows "2015 1 1 67.6439" and "2016 1 1 68.1024": (68.1024 - 67.6439) x 1000 / 365 = 1.2562 ms, spoken as about 1.3 milliseconds. NASA Explains Why June 30 Will Get Extra Second; NASA: Tides; Measurement of the Earth's rotation: 720 BC to AD 2015 (Proc. R. Soc. A 472: 20160404); On the Relation of the Lunar Recession and the Length-of-the-Day (Maeder & Gueorguiev, 2021), arXiv 2110.09037.
 Ending: A dynamical study on the habitability of terrestrial exoplanets I (Brasser, Ida, Kokubo, 2012), arXiv 1210.1640.
 
 Credits
@@ -58,7 +57,7 @@ Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space 
 Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring.
 Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.
 Narration: synthetic voice "Magellan - Deep Documentary Narrator", generated with ElevenLabs.
-NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.
+NASA does not endorse this film; no other agency listed here reviewed or endorsed it.
 <!-- PASTE-END -->
 
 ## B. Full source list with addresses (does not fit in the description; for the Earnalism page or the first comment, owner's choice)
@@ -114,7 +113,7 @@ them (the ledger's own words, not completed from memory). A row cited in several
 - P-04: Wikipedia, Coriolis force. https://en.wikipedia.org/wiki/Coriolis_force
 
 ### 4:44 Case three: the magnetic field
-- F-18.5: NASA Science, Earth Facts (Magnetosphere). https://science.nasa.gov/earth/facts/
+- F-43: NASA, Earth's Magnetosphere: Protecting Our Planet from Harmful Space Energy; NASA Researchers Track Slowly Splitting 'Dent' in Earth's Magnetic Field. https://science.nasa.gov/science-research/earth-science/earths-magnetosphere-protecting-our-planet-from-harmful-space-energy/ ; https://www.nasa.gov/missions/icon/nasa-researchers-track-slowly-splitting-dent-in-earths-magnetic-field/
 - F-18.3: Wikipedia, Dynamo theory. https://en.wikipedia.org/wiki/Dynamo_theory
 - F-18.4: Wikipedia, Dynamo theory. https://en.wikipedia.org/wiki/Dynamo_theory
 - F-34: arXiv 1905.10416, Fluid Dynamics of Earth's core: geodynamo, inner core dynamics, core formation (Deguen & Lasbleis, 2019), section on geostrophy. https://arxiv.org/pdf/1905.10416
@@ -157,6 +156,7 @@ them (the ledger's own words, not completed from memory). A row cited in several
 - F-36: arXiv 2504.10941 (same paper as F-22.6), Tidal interactions in stellar and planetary systems (Barker, 2025), section 1.3, Eqs. 13 to 16 and the text after Eq. 16; section 1.5. https://arxiv.org/pdf/2504.10941
 
 ### 8:00 The real Earth today
+- F-42, F-44: US Naval Observatory, IERS Rapid Service/Prediction Center, Monthly determinations of Delta T (TT - UT1) since 1973. https://maia.usno.navy.mil/ser7/deltat.data
 - F-23: NASA Goddard / JPL, NASA Explains Why June 30 Will Get Extra Second. https://www.nasa.gov/centers-and-facilities/goddard/nasa-explains-why-june-30-will-get-extra-second
 - F-22.6: arXiv 2504.10941, Tidal interactions in stellar and planetary systems (Barker, 2025 review). https://arxiv.org/abs/2504.10941
 - F-21.5: NASA Science, Tides. https://science.nasa.gov/moon/tides/

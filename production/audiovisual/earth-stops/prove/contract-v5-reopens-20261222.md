@@ -1,5 +1,9 @@
 # What contract v5 reopens downstream (Earth flagship, 22 December 2026)
 
+Update, 22 December 2026, later: the draft now names script v7.7 (owner's longer day-length line, section AI). Read "v7.6" below
+as v7.7 wherever it says what still has to be done; the script clearance record for v7.7 is written (`rights/script-clearance.json`,
+factual verification HOLD, reopened).
+
 Companion to `contract-v5-change-record-20261222.md`. This is a list for root: nothing below was edited by the
 drafting worker. Each row names the file, the place in it, and what has to happen before the row it serves can pass
 under v5. "Owner" is the writer registered for the file set in `docs/media-studio/WORKSTREAMS.json` on this date;

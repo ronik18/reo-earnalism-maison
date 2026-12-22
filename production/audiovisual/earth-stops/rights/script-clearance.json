@@ -1,14 +1,14 @@
 {
  "schema": "eav.script-clearance/1",
  "script": {
-  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.5.md",
-  "sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.7.md",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
  },
  "supersedes": {
-  "path": "rights/script-clearance-v2.md",
-  "script_sha256": "a667b3a8529c93e6929e71f832b82e25d5fa5411bfc7f291f015c4325c70364c"
+  "path": "rights/script-clearance-v7.5-superseded.json",
+  "script_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
  },
- "note": "Third record, 18 Dec 2026, for script v7.5 (v7.4 with the owner's word 'partly' in S43, change C37). Written by the narration worker from the independent S43 read (review-s43-20261218.md) and the owner's authorization of 18 Dec 2026 (OWNER_AMENDMENTS_20261218.md section G, items 1 and 2); every decision stays PASS, HOLD or FAIL on evidence, and an authorization turns no HOLD into PASS. Not legal advice; no worldwide clearance. Human-readable record: rights/script-clearance-v3.md (v1 and v2 kept as history). Second update 18 Dec 2026 04:10Z: S64 supported by Codex's primary-source receipt; factual verification PASS.",
+ "note": "Fourth record, 22 Dec 2026, for script v7.7 (PROPOSED). Sentences S46 (C38) and S73 (C39, C40) changed against v7.5, so factual verification is REOPENED and recorded as HOLD; the other four decisions are carried as HOLD exactly as they stood, their findings being about v7.5 and not re-read for v7.7. Written by the records worker, who also wrote the script change and rows F-44 and A2.22: nothing here is an independent read. Human-readable record: rights/script-clearance-v4.md. The v7.5 record is kept at the path in `supersedes`, unchanged but for a `superseded_by` mark. Not legal advice; no worldwide clearance.",
  "editorial_approval": {
   "status": "HOLD",
   "by": "owner, 17 Dec 2026: \"Approve script v7\" (07:21Z); the S35 sentence (11:46Z); \"Approve v7.2 (Recommended)\" and \"Cut the clause (Recommended)\" (15:41:37Z); \"Drop \\\"surface\\\" (Recommended)\", \"\\\"Together with\\\" (Recommended)\", \"Paraphrase, no name (Recommended)\" (16:15:49Z); \"Approved. Remove the surnames Deguen and Lasbleis from the spoken narration in passage 8.\" with the C36 sentence (19:41:59Z); \"I approve adding the scientifically appropriate qualifier “partly” to the S43 narration\" (owner, 18 Dec 2026, section G item 1); recorded by the independent reader and updated for v7.5",
@@ -22,14 +22,18 @@
    "rights/script-clearance-v2.md",
    "@repo/docs/media-studio/OWNER_AMENDMENTS_20261218.md",
    "@repo/docs/media-studio/flagship/earth-stops/script-v7.5.md",
-   "rights/script-clearance-v3.md"
+   "rights/script-clearance-v3.md",
+   "@repo/docs/media-studio/OWNER_AMENDMENTS_20261222.md",
+   "@repo/docs/media-studio/flagship/earth-stops/script-v7.7.md",
+   "rights/script-clearance-v4.md"
   ],
   "findings": [
    "The 12 spoken sentences that differ between v7.1 and v7.4 (S11, S23, S30, S36, S41, S43, S46, S48, S59, S69, S73, S74) each equal the last owner-approved wording character for character; S48 writes the owner's \"thirty thousand\" as \"30,000\", the script's digit convention. No other spoken word differs.",
    "The 13th changed sentence, S43 (C37), equals the owner's wording of 18 Dec 2026 character for character; no other spoken word differs from v7.4. Editorial approval stays HOLD only for the open C21 punctuation confirmation of v2."
   ],
   "open": [
-   "Record hygiene (does not touch the approved words): production/audiovisual/earth-stops/README.md is stale again (v7.3 called the narration text, contract v2 called not frozen); script-v7.4.md line 3 still says all new words are the proposal's character for character, which is untrue of C33 to C36."
+   "Record hygiene (does not touch the approved words): production/audiovisual/earth-stops/README.md is stale again (v7.3 called the narration text, contract v2 called not frozen); script-v7.4.md line 3 still says all new words are the proposal's character for character, which is untrue of C33 to C36.",
+   "v7.7: the sentences of S46 and S73 are the owner's choices of options put to the owner (OWNER_AMENDMENTS_20261222.md sections X and AI); no approval of the whole v7.7 text is recorded."
   ],
   "standing_authority_records": [
    {
@@ -52,51 +56,23 @@
   ]
  },
  "factual_verification": {
-  "status": "PASS",
-  "by": "independent reader, 17 Dec 2026; independent S43 read, 18 Dec 2026; Codex primary-source receipt for S64, checked by the narration worker, 18 Dec 2026",
-  "at": "2026-12-18T04:10Z",
+  "status": "HOLD",
+  "by": "records worker (not an independent reader); REOPENED for script v7.7",
+  "at": "2026-12-22T09:02Z",
   "evidence": [
-   "rights/script-clearance-v2.md",
-   "rights/script-clearance-v1.md",
-   "@repo/docs/media-studio/flagship/earth-stops/review-v7.2.md",
-   "@repo/docs/media-studio/flagship/earth-stops/review-v7.3-plan-contract.md",
+   "@repo/docs/media-studio/flagship/earth-stops/script-v7.7.md",
    "@repo/docs/media-studio/flagship/earth-stops/sources.md",
-   "@repo/docs/media-studio/flagship/earth-stops/script-v7.4.md",
-   "@repo/docs/media-studio/flagship/earth-stops/review-s43-20261218.md",
-   "@repo/docs/media-studio/flagship/earth-stops/script-v7.5.md",
-   "rights/script-clearance-v3.md",
-   "codex receipt origin/codex/earth-support-20261217 @75b61e88 production/audiovisual/earth-stops-second-host/primary-science-evidence-20261218.json (sha256 8016d6b1...e136)"
+   "@repo/docs/media-studio/direction/earth/v6-independent-review-20261222.md",
+   "rights/script-clearance-v4.md",
+   "rights/script-clearance-v7.5-superseded.json"
   ],
-  "counts": {
-   "factual_sentences": 53,
-   "SUPPORTED": 53,
-   "PARTLY": 0,
-   "UNSUPPORTED": 0,
-   "WRONG": 0,
-   "NOT_OPENED": 0
-  },
-  "reads": {
-   "S48 (C36)": "SUPPORTED, read by this reader against arXiv 1905.10416: \"solving the induction equation with no velocity field indeed shows that spatial variations of the magnetic field would be smoothed out by diffusion on a timescale of ~30 000 years\"",
-   "S41": "SUPPORTED (review-v7.3-plan-contract.md Part 1)",
-   "S11, S46": "SUPPORTED (review-v7.2.md suggested wordings, adopted as C33 and C34; pages re-opened by this reader)",
-   "S23, S30, S36, S59, S69, S73, S74": "SUPPORTED (review-v7.2.md)",
-   "S43 (C37)": "SUPPORTED, independent read of 18 Dec 2026 (review-s43-20261218.md, sha256 59e9811b5ef4ec42bd15883e5f8a11a88b0a00dc9ae53807cd408ad025fb365f) against NOAA rows F-17.4, F-17.5, F-17.6 (re-fetched that day) and P-04; \"partly\" matches the sources, which all name rotation together with another cause; no wording change",
-   "S64": "SUPPORTED on Codex's receipt (the Energy Institute Statistical Review of World Energy 2025, 74th edition, full PDF from its coauthor KPMG's official assets domain, PDF sha256 5f7783c0262fa2186e772a51a4a1efeb2cad1c653da8b3bfb5f6a003888a2822, 5,509,262 bytes; pdf p.15/printed 13 gives Total World 2024 = 592.22 EJ, pdf p.16/printed 14 the six fuel lines; pdf p.71/printed 69 the method). Own check: 199.05+148.60+165.06+30.74+16.03+32.74 = 592.22 EJ; 2.137e29 J / 592.22e18 J = 3.608e8 years (a recomputation from the standard constants gives 2.1368e29 J and 3.608e8), so 'roughly 360 million years' holds. The script says 'the world's total energy supply at the 2024 rate', which is the report's own measure (total energy supply, physical energy content), not electricity, useful energy or the old fossil-equivalent figure. The spoken energy figure is the script's derivation (A2.8, class D); its rigid-body approximation is stated in the receipt.",
-   "S11": "SUPPORTED; additional evidence: the same Codex receipt's corrected primary receipt (fastest wind speed LISTED by NASA, 100 m/s, ratio 4.65; not an observed surface record)",
-   "S46": "SUPPORTED; additional evidence: the same Codex receipt's corrected primary receipt (rotation plus core, qualitative; no working-on-core mechanism)"
-  },
   "open": [
-   "Note for the register (not spoken, not a sentence change): the written step of P-04 in sources.md still leans on F-17.2/F-17.3, which S43 no longer cites (the independent reader's note); for the coordinator.",
-   "Caveats, not defects: the Energy Institute's own host returned 403, so the PDF is its coauthor's distribution and byte identity with the Institute's original is not asserted; the numerator is the script's own derivation (class D), approximate by its stated convention; the PASS binds the exact v7.5 hash and a later wording change reopens it."
-  ],
-  "codex_receipt": {
-   "branch": "origin/codex/earth-support-20261217",
-   "commit": "75b61e88",
-   "path": "production/audiovisual/earth-stops-second-host/primary-science-evidence-20261218.json",
-   "blob_sha256": "8016d6b17281b034c65ca70476093f45287bd2251ddc066e2eebc2678795e136",
-   "bytes": 7718,
-   "copied_into_this_branch": false
-  }
+   "REOPENED: S46 and S73 changed after the PASS of 18 December 2026, which was for script v7.5.",
+   "S46 and the 2015 figure of S73: read independently at first hand and found SUPPORTED (v6-independent-review-20261222.md part 1); that is not a read of the whole script.",
+   "The added clause of S73 (rows F-44, A2.22) has had no independent read.",
+   "Owed: the R-A7 read of the whole final narration by a reader who is not the author, and the R-A5 read of the weather and magnetic-field sections on v7.7.",
+   "Contract row R-A3 is not met for the figures of rows F-42 and F-44: one institution, no recorded exception."
+  ]
  },
  "originality": {
   "status": "HOLD",
@@ -123,7 +99,8 @@
   },
   "open": [
    "Popular treatments of the same question (the Esri/Fraczek article, explainer articles and video transcripts) could not be opened from this container (hosts refused or blocked in v1, not retried); the script was not compared with them.",
-   "v7.5 adds one word (\"partly\") inside S43; it can only break, not lengthen, a shared run, and the run lengths of v2 are not re-computed by a reader for v7.5. Still HOLD."
+   "v7.5 adds one word (\"partly\") inside S43; it can only break, not lengthen, a shared run, and the run lengths of v2 are not re-computed by a reader for v7.5. Still HOLD.",
+   "Carried from the v7.5 record; the sentences changed in v7.6 and v7.7 have not been read for this decision."
   ]
  },
  "ownership": {
@@ -180,7 +157,8 @@
   "open": [
    "The consumer terms say the provider's commercial terms govern use of any API key or console; whether any production session used one rather than the personal plan is not recorded; the owner states it.",
    "Copyright in largely machine-drafted text is unsettled for this script in GB (CDPA s.9(3), s.178) and US (Copyright Office guidance) and unread for IN, SG, PH, TH; a lawyer advises what protection the text has and whether release depends on it. This record does not conclude that the owner or Earnalism holds copyright.",
-   "The owner's authorization of 18 Dec 2026 settles the commissioning and the authority to use; it is not evidence of authorship, subsistence of copyright or clearance in any region. Still HOLD."
+   "The owner's authorization of 18 Dec 2026 settles the commissioning and the authority to use; it is not evidence of authorship, subsistence of copyright or clearance in any region. Still HOLD.",
+   "Carried from the v7.5 record; the sentences changed in v7.6 and v7.7 have not been read for this decision."
   ],
   "owner_authorization": {
    "words": "I confirm that Earnalism has commissioned and directed the development of the Earth flagship script through its AI-assisted production workflow. I authorize its continued development, adaptation, narration, production and commercial use on behalf of Earnalism, subject to independently verified rights and compliance. This is authorization to proceed, not an unsupported declaration of exclusive copyright ownership or automatic worldwide legal clearance.",
@@ -224,7 +202,8 @@
    "Whether the film is an \"SI product\" under NASA's page stays unsettled (no longer decisive for speech, screen or the planned description); NASA's page also encourages a marking that a product is SI-generated (disclosure record).",
    "Ownership of the text is undecided (see ownership); official copyright and content-rule sources for IN, SG, PH and TH could not be opened.",
    "Region-specific rules on synthetic-content disclosure for an educational science film are not checked.",
-   "The owner's authorization of 18 Dec 2026 is 'subject to independently verified rights and compliance'; territories, third-party text findings, NOAA's identification clause and S64's primary source (by hash) still need evidence. All six regions stay HOLD."
+   "The owner's authorization of 18 Dec 2026 is 'subject to independently verified rights and compliance'; territories, third-party text findings, NOAA's identification clause and S64's primary source (by hash) still need evidence. All six regions stay HOLD.",
+   "Carried from the v7.5 record; the sentences changed in v7.6 and v7.7 have not been read for this decision."
   ]
  },
  "evidence_still_needed": [
@@ -234,9 +213,9 @@
   "synthetic-content disclosure rules by region",
   "the independent re-computation of shared runs for v7.5"
  ],
- "decisions_v3": {
+ "decisions_v4": {
   "editorial_approval": "HOLD",
-  "factual_verification": "PASS",
+  "factual_verification": "HOLD",
   "originality": "HOLD",
   "ownership": "HOLD",
   "legal_release": "HOLD"

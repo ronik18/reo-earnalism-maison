@@ -47,3 +47,11 @@ def test_spec_has_the_21_items_in_the_shape_job_music_reads():
         assert set(i) == {"key", "prompt", "seed", "duration_s", "lyrics", "role"}
         assert i["lyrics"] == "[instrumental]" and i["role"] in ("drone", "solo", "phrase") and 0 < i["duration_s"] <= 240
         assert i["key"] == f"{i['key'].rsplit('-', 2)[0]}-{i['role']}-{i['seed']}" and "key of D" in i["prompt"]
+
+
+def test_shot_60_ticks_follow_the_spoken_figure_from_timing_v6():
+    rt = _load("retime_cues")
+    assert rt.ticks_for("timing-v5.json") == rt.TICKS
+    new = [t[3] for t in rt.ticks_for("timing-v7.json") if t[0] == 60]
+    assert new == ["about 1.3 ms"]
+    assert len(rt.ticks_for("timing-v6.json")) == len(rt.TICKS) - 1

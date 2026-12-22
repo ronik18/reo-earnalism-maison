@@ -18,8 +18,8 @@ what was run or read; or not checked, with the reason). The reader edits no cont
 | `production/audiovisual/earth-stops/prove/make_contract_v5.py`, `test_contract_v5.py`, `compare_contract_v4_v5.py` | compute on the day |
 | `production/audiovisual/earth-stops/prove/contract-v5-change-record-20261222.md`, `contract-v5-reopens-20261222.md` | compute on the day |
 | `docs/media-studio/direction/earth/science-corrections-review-20261222.md` | `11340a1205c983ab7a4c14acf0f581a15b7af7d076e3a5c400c12cabe493c93f` |
-| `docs/media-studio/OWNER_AMENDMENTS_20261222.md`, sections V and X | compute on the day (the file is still being added to) |
-| `docs/media-studio/flagship/earth-stops/script-v7.6.md` and its checker, `sources.md` | compute on the day |
+| `docs/media-studio/OWNER_AMENDMENTS_20261222.md`, sections V, X and AI | compute on the day (the file is still being added to) |
+| `docs/media-studio/flagship/earth-stops/script-v7.7.md` and its checker, `sources.md` | compute on the day |
 
 Commands (from the repository root; no file is written in the repository):
 
@@ -47,7 +47,7 @@ python3 -B -m pytest -p no:cacheprovider production/audiovisual/earth-stops/prov
 - [ ] All 43 requirement rows keep id, order, area, kind and mandatory flag; 38 are identical; in the other five the
       six changed fields differ from v4 only in the words the change record lists.
 - [ ] R-CLASSES: the measure ("zero class X sentences; zero sentences kept with a warning tag") is word for word v4's.
-      Say whether dropping to 1,349 words or any change of class count makes the row easier, and why not.
+      Say whether the change to 1,362 words or any change of class count makes the row easier, and why not.
 - [ ] R-A5: the list of cited rows lost F-18.5. Say whether a shorter list makes the hedging read easier (the measure,
       every sentence of the two passages stating its limit or found SUPPORTED, is unchanged).
 - [ ] Scene es09 `must_show` item 1: everything v4 required is still required; the added order (flow, then currents,
@@ -66,12 +66,12 @@ python3 -B -m pytest -p no:cacheprovider production/audiovisual/earth-stops/prov
 
 ## Part C. Provisional bindings (each must be true on the day of the freeze)
 
-- [ ] `script-v7.6.md` is final, carries the two sentences exactly as section X records them, and has no
+- [ ] `script-v7.7.md` is final, carries the two sentences exactly as sections X and AI record them, and has no
       `UNVERIFIED` tag. Record its sha256.
-- [ ] `check-script-v7.6.py` exists and exits 0, and its count line equals the figures in R-CLASSES (spoken words,
+- [ ] `check-script-v7.7.py` exists and exits 0, and its count line equals the figures in R-CLASSES (spoken words,
       tagged sentences, factual by class, meta, unknown). `test_contract_v5.py` then runs its count test instead of
       skipping it.
-- [ ] The date in R-CLASSES ("recorded for v7.6 on …") is the date the count was recorded.
+- [ ] The date in R-CLASSES ("recorded for v7.7 on …") is the date the count was recorded.
 - [ ] The ledger has opened rows for the 2015 figure and for the field-origin pages, and the rows R-A5 lists are
       exactly the rows the two passages cite (the test compares them).
 - [ ] The class of the day-length sentence is settled (S or D), R-A3 is met for it without a new exception or with a
