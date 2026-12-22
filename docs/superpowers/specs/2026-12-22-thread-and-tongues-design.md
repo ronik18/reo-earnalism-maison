@@ -99,7 +99,7 @@ Checkout, classroom, badge, interview question pages, password reset, the contac
 ## Decisions for the owner
 
 1. **Approve the inner pages and the phone layouts.** Done: approved by the owner on 22 December 2026 from the built pages.
-2. **Confirm the six account addresses** for YouTube, Instagram, Facebook, X, LinkedIn and Threads. The ones on the boards are placeholders. A link without a confirmed address is left out.
+2. **Confirm the six account addresses** for YouTube, Instagram, Facebook, X, LinkedIn and Threads. Done: confirmed by the owner on 22 December 2026 as recorded in `skills/earnalism-video/references/SOCIAL_BRAND.json` at commit `f116d0cd`, and filled in `contracts/social-links.json`. The ones on the boards are placeholders. A link without a confirmed address is left out.
 3. **The learning-series shelf** added to the home page on 10 December is not on the approved home board. Recommendation: keep it, between the shelf carousel and the install section. The essay "Read a page, not a feed." and the four steps are replaced by the new sections.
 4. **Feature labels** on the home page ("Free", "Earnalism Pass", "Coming soon") will follow what is true on the day, which may differ from the board.
 5. **When to switch.** The plan builds the new design beside the present one and switches the whole site at once. Before the switch the owner can see the new design on the live site through a preview that only a signed-in staff account gets; readers keep seeing the present design until the owner says go.

@@ -858,6 +858,7 @@ STRINGS.update({
     "social_subscribe": ("Subscribe", "সাবস্ক্রাইব করুন"),
     "social_follow": ("Follow", "অনুসরণ করুন"),
     "social_link_label": ("Earnalism on {name}", "{name}-এ আর্নালিজম"),
+    "tt_new_tab": ("opens in a new tab", "নতুন ট্যাবে খোলে"),
     "social_subscribe_label": ("Subscribe to Earnalism on {name}", "{name}-এ আর্নালিজম সাবস্ক্রাইব করুন"),
     "tabs_label": ("Sections", "বিভাগ"),
     "tab_you": ("You", "আপনি"),

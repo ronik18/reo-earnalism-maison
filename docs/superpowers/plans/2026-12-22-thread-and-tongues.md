@@ -174,7 +174,7 @@ class TokenTests(SimpleTestCase):
 - Consumes: `shell_template(design)`, `TTPageCase`, the thread tags.
 - Produces: `web.social.social_links() -> list[dict]` with keys `key`, `name`, `url`, `action` (`"Subscribe"` for YouTube, `"Follow"` otherwise), in the order youtube, instagram, facebook, x, linkedin, threads. An entry is returned only when its URL starts with `https://` and its host is that network's own. Context key `social_links`.
 - Produces: `tt/shell.html` with the same blocks as `shell_bf.html` (`title`, `description`, `early_theme`, `bootstrap`, `scripts`, `body_class`, `header_class`, `header_tools`, `header_after`, `main_class`, `content`), the same `<body>` data attributes, the icon sprite, the skip link, `#connection-status`, `#main`, `[data-install-app]`, `[data-install-ios]`, and the `focused`, `site_header` and `site_footer` behaviour. It loads `typography.css`, `app.css`, `room.css`, `bf.css`, then `tt.css`, so pages not yet redesigned keep their body styles.
-- Produces: `contracts/social-links.json` = `{"schema": "social-links/v1", "confirmed": "<date and owner's words>", "links": {"youtube": "", "instagram": "", "facebook": "", "x": "", "linkedin": "", "threads": ""}}`. It ships with empty strings until the owner confirms each address (decision 2).
+- Produces: `contracts/social-links.json` = `{"schema": "social-links/v1", "confirmed": {"by", "date", "source", "commit", "words"}, "links": {"youtube", "instagram", "facebook", "x", "linkedin", "threads"}}`. Filled on 22 December 2026 with the six addresses the owner confirmed (decision 2). No address is shown without a complete confirmation.
 
 Shell content: follow strip (sticky, `#3A0C18`; desktop shows "Good books. Wider horizons." and "Follow us"; with no confirmed link the strip shows the line only on desktop and is left out on a phone). Header on laid paper: logo; `Install the app` (hidden until `client/install.ts` reveals it); guests see `Sign in` and `Start reading free`, members see `Vault` and the account link; navigation Library, Read, Listen, Watch, Learn, Earnalism Pass with the present URLs and `aria-current` rules, and no Pass link when `request.in_app`. Below 900 px the navigation is behind the menu button. Footer: logo, `open_countries` sentence where the page has it, columns Library / Help / Follow, then the copyright bar "© {year} Earnalism · operated by Reo Enterprise. Public-domain works and licensed editions keep their own terms." and "A Reo Enterprise venture." Phone tab bar (below 900 px, not on focused pages): Library → `web:explore`, Listen → `web:explore` with `?format=audio`, Learn → `web:learn`, Vault → `web:vault`, You → `web:settings`; a guest's Vault and You go to `web:sign-in` with `return_to`; the current section carries `aria-current="page"`. `<main>` gets bottom padding of the bar height plus `env(safe-area-inset-bottom)`.
 
@@ -346,7 +346,7 @@ class WholeSiteTests(TTPageCase):
 No code. There is no staging service today, so the review uses the staff preview from Task 1; nothing new is provisioned.
 
 - [ ] **Step 1:** After each page task is deployed (production still serves `bf` to everyone), root opens the page with the staff preview on a phone and a laptop and sends the owner the Task 14 screenshots.
-- [ ] **Step 2 (owner):** The owner signs in with a staff account, opens `/en/?design=tt`, reviews every page on their own phone and laptop, and confirms the six account addresses; root records them in `contracts/social-links.json`.
+- [ ] **Step 2 (owner):** The owner signs in with a staff account, opens `/en/?design=tt`, reviews every page on their own phone and laptop. The six account addresses were confirmed on 22 December 2026 and are recorded in `contracts/social-links.json`.
 - [ ] **Step 3 (owner's go-ahead):** Root sets `MAISON_DESIGN=tt` on production and runs `e2e/production`. To go back, set `MAISON_DESIGN=bf`; nothing else changes.
 - [ ] **Step 4:** After two weeks without a rollback, write a separate clean-up plan to remove the `bf` templates and styles and move their tests.
 
@@ -368,6 +368,6 @@ Work on a new branch from `main` after pull request 140 merges, one pull request
 ## Limits
 
 - The inner pages and phone layouts were approved as built on 22 December 2026; a later change to one is a new change, not part of this plan.
-- The social addresses are unconfirmed, so the follow strip and the follow section ship empty until the owner supplies them.
+- The six social addresses were confirmed on 22 December 2026 and are filled in; the follow strip and the follow section show them under `tt` only.
 - The boards were checked by eye in a desktop browser at 1440 px and 390 px. Nothing has been tried on a real phone.
 - The two hero fonts' package versions and file sizes are read from the registry in Task 4; if a file exceeds the 70 KB budget it is subset to the characters the hero uses.

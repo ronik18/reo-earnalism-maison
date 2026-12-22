@@ -54,7 +54,7 @@
 
 {% if social_links %}<section class="tt-thread tt-linen" id="tt-follow" aria-labelledby="h-follow"><div class="tt-wrap">
   <div class="tt-sechead"><h2 class="tt-h2 tt-foil" id="h-follow">{% ui 'tt_follow_title' %}</h2><p>{% ui 'tt_follow_intro' %}</p></div>
-  <ul class="tt-domes">{% for link in social_links %}<li><a class="tt-dome{% if link.key == 'youtube' %} tt-dome--gold{% endif %}" href="{{ link.url }}" target="_blank" rel="noopener"><span class="tt-dome__cap"><svg aria-hidden="true" focusable="false"><use href="#i-{{ link.key }}"></use></svg></span><b>{{ link.name }}</b> <span class="tt-dome__do">{{ link.action }}</span></a></li>{% endfor %}</ul>
+  <ul class="tt-domes">{% for link in social_links %}<li><a class="tt-dome{% if link.key == 'youtube' %} tt-dome--gold{% endif %}" href="{{ link.url }}" target="_blank" rel="noopener"><span class="tt-dome__cap"><svg aria-hidden="true" focusable="false"><use href="#i-{{ link.key }}"></use></svg></span><b>{{ link.name }}</b> <span class="tt-dome__do">{{ link.action }}</span><span class="tt-visually-hidden"> ({% ui 'tt_new_tab' %})</span></a></li>{% endfor %}</ul>
 </div></section>{% endif %}
 
 <section class="tt-open tt-wrap" id="tt-open" aria-labelledby="h-open">

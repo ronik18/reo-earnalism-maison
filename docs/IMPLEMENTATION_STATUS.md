@@ -76,9 +76,10 @@ Checked locally: `web/test_tt_*.py`, with the design-independent suites run agai
 
 **Done since, on 22 December 2026:** Chromium tests of the home page's shelf and feature pages and of the header menu (`integration_tests/test_tt_scripts.py`); queued and offline notes and offer names and terms now carry the language of their own script (`integration_tests/test_drawn_language.py`); `static/maison/app.js` marks an author line by the server's majority-script rule (`client/app.test.mjs`). The browser tests run in CI's full `manage.py test`; these client changes apply to both designs.
 
+**Social accounts confirmed and filled (22 December 2026).** The owner confirmed the six addresses as recorded in `skills/earnalism-video/references/SOCIAL_BRAND.json` at commit `f116d0cd`; they are in `contracts/social-links.json` with that record. `SOCIAL_BRAND.md` and the profile kit agree with it, so no address is held back. The site shows an address only when the contract's confirmation is complete and the address is a plain https account address on that network's own host; the tests also refuse an address that differs from `SOCIAL_BRAND.json`. Each link tells a screen reader that it opens a new tab, with no visible change; the interface is served in English only, so the Bengali wording is kept but not shown. Chromium tests at 1440 and 390 pixels (`integration_tests/test_tt_social.py`) find all six in the follow strip, the home page section and the footer, reachable by keyboard, each at least 44 by 44 pixels. The `bf` design shows none. No social account was opened or changed.
+
 **Before the switch to tt:**
 
-- The confirmed social addresses in `contracts/social-links.json`.
 - A check on a real phone of the on-screen keyboard with a focused field, and of a safe-area inset.
 
 ## Next integration action
