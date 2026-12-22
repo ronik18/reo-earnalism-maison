@@ -77,3 +77,20 @@ opens on shot 64's picture, dissolves, and fades to black.
 - **R-D4.** The section now covers much of the lit view in 18 and 19. If their 23.6 s no longer count, the recorded 43.2 per
   cent falls to about 38.8, still above 35. Recompute it on the next master.
 - **Next:** correct shot 19 (N-1 to N-3), keeping its first frame equal to the new shot 18, then retest 19 and its joins.
+
+## Second retest, shot 19 only, 22 December 2026
+
+Same reviewer, stills and frame measurement only; motion and sync by ear stay UNTESTED. Clip: `composite-master-v7-fv2/shot-19.mov`,
+sha256 `861a1a0e6ae4eda76a3e5b0469ca316abfe4e23b2c2bc30367a166b944353721` (matches); 279 frames, 1920x1080, 24 fps.
+
+- **N-1 FIXED.** A bordered dark panel holds the section, the sea and all four arrows; none touches the real Earth.
+- **N-2 FIXED.** "relative to the land" stands directly under the panel; "night side lightened" is set apart again.
+- **N-3 FIXED.** No leftover dots on frames 0, 8 or 16.
+- **Contract v6 es04** (same words as v5): met on the frames seen. The caption, "relative to the land", the lightened-night credit
+  and the tag are present; the sea moves only inside the inset.
+- **Joins.** Frame 0 holds new shot 18's last picture, with only the text changed; the panel fades in from about frame 12. The cut
+  to shot 20 is the same kind of plain cut as before, checked against shot 20's accepted source clip, as the v7 master is no longer here.
+- **Panel waiver: accepted.** Covering part of the lit Earth is the purpose of the panel, and Australia and Indonesia stay visible.
+- **Regressions:** none found. All text is title-safe and above y 929, and readable at 390 px wide.
+
+**M-02 FIXED. ACCEPT AS CLIP**, used together with the new shot 18. This replaces the SEND BACK above.
