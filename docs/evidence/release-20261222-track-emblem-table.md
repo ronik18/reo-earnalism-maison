@@ -36,12 +36,12 @@
 - **Rollback of the code:** redeploy commit `17d2560c`. The table can stay; that code does not read it.
 - **Rollback of the static release:** set `STATIC_RELEASE_ID` back to `41d0879ef5837e8f1209d349c52bebed4d9ab5073eb84c8093b17dc63419774d` and redeploy. That brings back the missing scripts and the unstyled badge page.
 
-## Test badge (production data, to remove when no longer wanted)
+## Test badge (production data, created and removed the same day)
 
 - **Row:** `maison_certificate.id = 0d8bb42d-273f-4200-9188-4eb13d37d5aa`, `display_name = 'Test badge'`, `lessons_completed = 4`, track `d0f6fe7a-a895-4698-8088-441803742566` (Reading The Selfish Giant), `user_id = 1` (an active staff account), issued 2026-12-22T09:05:20Z. Inserted with one SQL statement through the Neon connector; it was the first certificate in the database. No lesson progress was recorded for the account: the badge is not evidence that the lessons were completed.
 - **Page:** `https://theearnalism.com/en/badges/0d8bb42d-273f-4200-9188-4eb13d37d5aa/` (public to anyone with the link).
 - **First stored look:** drawing the badge created the first `maison_track_emblem` row: that track has look 141 (motif 9, accent 2, bead pattern 0). The other two tracks get theirs when a badge of theirs is first drawn.
-- **Removal:** the owning account withdraws it on the badge page, or `DELETE FROM maison_certificate WHERE id = '0d8bb42d-273f-4200-9188-4eb13d37d5aa';`. The stored look stays with the track either way, which is intended.
+- **Removed** at the owner's instruction ("Remove test badge") at 2026-12-22T09:28:12Z: `DELETE FROM maison_certificate WHERE id = '0d8bb42d-273f-4200-9188-4eb13d37d5aa'` through the Neon connector, one row. Read back: 0 certificates; the badge page and its `badge.svg` answer 404; the track page and the home page answer 200. The stored look stays with the track (`maison_track_emblem` has 1 row, look 141), which is intended: the next real badge on that track draws the same emblem.
 
 ## Claude settings
 
