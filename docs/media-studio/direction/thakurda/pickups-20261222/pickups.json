@@ -1,0 +1,202 @@
+{
+ "schema": "earnalism.direction.narration-pickups/1",
+ "title": "thakurda",
+ "film": "film-01",
+ "date": "2026-12-22",
+ "status": "NOT GENERATED: stopped at the title's ElevenLabs ceiling before any generation; nothing here is media, an acceptance or a clearance",
+ "authority": [
+  "AGENTS.md, owner instruction of 22 December 2026 (OWNER_AMENDMENTS_20261222.md section AD) and the integration owner's judgement recorded there",
+  "AGENTS.md, owner amendment of 17 December 2026 (ElevenLabs credits): a title's own ceiling in its frozen contract (hosted_credits_max) still binds"
+ ],
+ "stop": {
+  "rule": "the pickups may not pass the title's frozen ceiling",
+  "contract": "production/audiovisual/thakurda/prove/contract-v1.json (version 1, frozen 2026-12-16T04:41:34Z, sha256 b484b28f62fa7c9d665aaffde1dc61de5571cfb8308b723e07877569310b49d3; the same file on every remote branch that has it)",
+  "hosted_credits_max": 0,
+  "logged_for_title": {
+   "elevenlabs_credits_before_the_freeze": 35066.0,
+   "elevenlabs_rows_dated": "2026-12-02 to 2026-12-14 (production/audiovisual/elevenlabs-ledger.json, title thakurda)",
+   "elevenlabs_credits_since_the_freeze": 0,
+   "other_hosted_credits": "180 (12 December 2026, allowance-ledger.hosted-credits.json, another provider)",
+   "versions_json_spend": "not recorded for v1 (prove/versions.json spend is empty)"
+  },
+  "remaining_under_ceiling": 0,
+  "need": {
+   "chars_per_take": {
+    "place_1": 184,
+    "place_2": 130
+   },
+   "credits_one_take_each": "314 at 1 credit a character (the rate of batch 1); about 157 at the 0.5 credit a character the ledger records for eleven_v3 since 12 December",
+   "credits_worst_case_two_takes_each": 628,
+   "recogniser": "the connector's transcription also spends credits (the title's earlier check: 567 credits for 15 takes), so it is held by the same ceiling"
+  },
+  "result": "any generation or hosted transcription passes a ceiling of 0: no call was made",
+  "what_lifts_it": "the owner's words setting a hosted-credit figure for this title in a new contract version (the contract's own note: raising a figure after the freeze needs the owner's words). A new version is needed in any case: R-STORY-01 names source.json by content_sha256 0da978c6..., which rebase-source changes, and its list of deviations is closed at freeze."
+ },
+ "account_usage": {
+  "read": "2026-12-22, about 06:00 UTC, ElevenLabs connector usage tool",
+  "covers_the_batch": "yes (worst case above plus the module's floor that is never spent, inside the plan's included credits; no overage recorded)",
+  "figures": "not written (owner, 16 December 2026: keep figures out)"
+ },
+ "places": [
+  {
+   "place": 1,
+   "film_time": "about 05:30 (full cut with the opening, cue 104); 05:05.407 in film-01.srt (cue 97)",
+   "unit": "f01s005-007",
+   "take": "f01s005-t02 (the take holds units f01s005-004 to f01s005-008 segment 0)",
+   "old_sentence": "ছেলে হইতে বৃদ্ধ পর্য্যন্ত সকলকেই দেখা হইবামাত্র তিনি হাসিমুখে প্রিয় সম্ভাষণ করিতেন—যেখানে যাহার যে কেহ আছে সকলেরই কুশলসংবাদ জিজ্ঞাসা করিয়া হবে তাঁহার শিষ্টতা বিরাম লাভ করিত।",
+   "new_sentence": "ছেলে হইতে বৃদ্ধ পর্য্যন্ত সকলকেই দেখা হইবামাত্র তিনি হাসিমুখে প্রিয় সম্ভাষণ করিতেন—যেখানে যাহার যে কেহ আছে সকলেরই কুশলসংবাদ জিজ্ঞাসা করিয়া তবে তাঁহার শিষ্টতা বিরাম লাভ করিত।",
+   "change": "one word: হবে becomes তবে; every other letter and mark as in source.json (revision bde56df5-4291-4a5d-820b-1816ff01d7f2)",
+   "corrected_word_from": [
+    "গল্পগুচ্ছ, Wikisource scan-page transcription, page ৩১১ of the pair the source check lists (c1; unproofread; page image not viewed)",
+    "রবীন্দ্র-রচনাবলী, বিংশ খণ্ড (বিশ্বভারতী), Wikisource scan-page transcription, page ২২৪ of the pair the source check lists (c2; unproofread; page image not viewed)"
+   ],
+   "followed_printing_reads": "হবে (গল্প-দশক, 1895, validated transcription; source check rows a and b)",
+   "original": {
+    "model_id": "eleven_v3",
+    "voice_settings": {},
+    "voice_settings_note": "empty in the plan, the ledger row and the manifest: the model's defaults",
+    "speed": 1.0,
+    "generations_count": 1,
+    "route": "the ElevenLabs connector's speech tool, one generation per take, audio fetched as delivered",
+    "delivered_format": "mp3, 44100 Hz, mono, 128 kb/s",
+    "language": "bn (takes plan); no language parameter is recorded on the generation",
+    "text_normalisation": "none: the text sent is the tagged script file with its outer whitespace stripped (eav.eleven hash rule); no row of specs/spoken-forms.json names this take or a word of this sentence, and no global Bengali spoken form applies",
+    "post_processing": "none recorded (post: null); the take was sliced at pauses into unit pieces (eav.take.slice_take) and joined (eav.passages.join_passages)",
+    "voice_role": "narrator",
+    "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+    "text_sent": "jobs/narration-elevenlabs-4c5a4e84/scripts/f01s005-t02.txt, 456 characters with the tags [warmly] (take start), [amused] (before this sentence) and [wry] (before the next); sha256 of the sent text 17b3439ae9964377c9fd65aaacb276458421ed78bf80dd7d02ce3c43b0f923be",
+    "generation_record": "take-manifest.json of job narration-elevenlabs-4c5a4e84, take f01s005-t02 (round 1, reason first, 456 credits, batch 1, 2 December 2026)",
+    "take_audio_sha256": "8a9232e3a5e40f22ce222c250bbac6c6acf61187ed41bb1b968e2d4ede6bd2a1",
+    "take_duration_s": 38.034,
+    "unit_wav_sha256": "09ee555df7b52bcfde531478f4a6053f9f517cbf3146d658f3d2cba6879b5bad",
+    "unit_wav_duration_s": 14.575,
+    "later_redo_jobs": "none of u1 to u7 replaces unit f01s005-007; u3 and u6 rebuild unit f01s005-008 from the same t02 piece (sha256 3c23542d0e1e...) and a new t03 piece"
+   },
+   "original_measurements": {
+    "sentence_span_in_take_s": [
+     16.163,
+     31.562
+    ],
+    "sentence_speech_duration_s": 15.4,
+    "integrated_loudness_lufs": -17.3,
+    "loudness_range_lu": 2.1,
+    "true_peak_dbtp": -1.7,
+    "pitch_median_hz": 155.7,
+    "pitch_p10_p90_hz": [
+     100.9,
+     248.3
+    ],
+    "speaking_rate": "175 characters and 27 words in 15.40 s: 11.4 characters a second, 1.75 words a second (pauses included)",
+    "unit_wav_alone": {
+     "integrated_loudness_lufs": -17.1,
+     "true_peak_dbtp": -1.7,
+     "pitch_median_hz": 159.4
+    },
+    "tools": "ffmpeg ebur128 (peak=true), silencedetect (-38 dB, 0.12 s), Praat through parselmouth (pitch 60 to 400 Hz)"
+   },
+   "what_the_original_speaks": {
+    "recogniser": "none run. The connector's transcription is held by the ceiling; the two local recogniser models are English only; a free multilingual model could not be fetched (its file host is refused by the session's network settings). speech-check-round1.json has no row for this take.",
+    "text_sent": "হবে",
+    "acoustic_reading": "The consonant between করিয়া and -বে (unit time 12.81 to 12.87 s) is voiced throughout (voiced fraction 1.00) with a level dip of about 7 to 10 dB and no closure or burst. Known ত in the same recording: শিষ্টতা (take 30.11 to 30.19 s) dips about 36 dB with voicing broken (0.28), তাঁহার onset is a silent closure and burst. Known হ in তাঁহার (take 29.50 to 29.60 s): voiced 1.00, dip about 4 dB. The sound is therefore consistent with হবে and not with তবে.",
+    "standing": "an analysis of the waveform by the direction lane, not a recogniser's output and not a person's hearing: NOT VERIFIED BY A LISTENER"
+   },
+   "finding_unit_boundary": {
+    "what": "By the same acoustic reading, unit f01s005-007 ends after ...তাঁহার শিষ্টতা. The words বিরাম লাভ করিত। are at the head of unit f01s005-008 (piece f01s005-008#0, take 30.53 to 31.56 s), followed by the sentence-end pause (take 31.56 to 32.19 s).",
+    "evidence": "take-manifest boundary for 007/008 at 30.44 s on a 0.18 s pause, against 31.09 s expected; the other sentence boundaries of the take sit on pauses of 0.48 to 0.63 s; a 0.63 s pause at 31.56 s; the stretch 30.57 to 31.60 s begins voiced with no fricative and has two voiceless stops (fits বিরাম লাভ করিত), the stretch 29.43 to 30.37 s has two fricatives and two stops (fits তাঁহার শিষ্টতা); the scene timing gives the cue এই জন্য কাহারও a 1.12 s chunk and then a 0.63 s pause (56.613 to 57.735 s, next cue at 58.368 s).",
+    "effect": "in the present cut the cue ...বিরাম লাভ করিত। (cue 97 of film-01.srt) probably ends about 1.1 s before those words do, and the cue এই জন্য কাহারও shows over them",
+    "standing": "NOT VERIFIED BY A LISTENER; ten seconds of listening at 05:30 to 05:36 settles it"
+   },
+   "pickup_request_prepared": {
+    "text": "[amused] ছেলে হইতে বৃদ্ধ পর্য্যন্ত সকলকেই দেখা হইবামাত্র তিনি হাসিমুখে প্রিয় সম্ভাষণ করিতেন—যেখানে যাহার যে কেহ আছে সকলেরই কুশলসংবাদ জিজ্ঞাসা করিয়া তবে তাঁহার শিষ্টতা বিরাম লাভ করিত।",
+    "chars": 184,
+    "sent_text_sha256": "d894aa363526c0406fbb8f85cf69b35dc1a037a301519b8d81b11577f2f1b6c8",
+    "voice_id": "j5PhP1QJv2DvlhRv3mEv",
+    "model_id": "eleven_v3",
+    "settings": {},
+    "generations_count": 1,
+    "max_takes": 2,
+    "note": "A lone sentence is not a take of the takes plan: eleven reserve refuses a script whose words are not the take's. The title's own route is a redo of the whole take f01s005-t02 (round 2 of 3, 456 characters with the corrected word, after rebase-source), from which only this sentence is used. Which of the two is run is the integration owner's and the title owner's choice."
+   },
+   "takes": [],
+   "credits_used": 0,
+   "verdict": "NOT GENERATED"
+  },
+  {
+   "place": 2,
+   "film_time": "about 27:24 (full cut with the opening, cue 500); 27:00.086 in film-01.srt (cue 493)",
+   "unit": "f01s028-003",
+   "take": "f01s028-t02 (the whole take is the old man's speech, segment 1 of the unit; segment 0 is the narrator's lead-in from take f01s028-t01 and is not changed)",
+   "old_sentence": "প্রস্তাবটা শেষ হইবামাত্র বৃদ্ধ আমাকে বক্ষে আলিঙ্গন করিয়া ধরিলেন, এবং আনন্দবেগে বলিয়া উঠিলেন—আমি গরীব—আমার যে এমন সৌভাগ্য হবে তা আমি জানতুম ভাই—আমার কুসুম অনেক পুণ্য করেছে তাই তুমি আজ ধরা দিলে!",
+   "new_sentence": "প্রস্তাবটা শেষ হইবামাত্র বৃদ্ধ আমাকে বক্ষে আলিঙ্গন করিয়া ধরিলেন, এবং আনন্দবেগে বলিয়া উঠিলেন—আমি গরীব—আমার যে এমন সৌভাগ্য হবে তা আমি জানতুম না ভাই—আমার কুসুম অনেক পুণ্য করেছে তাই তুমি আজ ধরা দিলে!",
+   "change": "one word added: জানতুম ভাই becomes জানতুম না ভাই; every other letter and mark as in source.json (revision bde56df5-4291-4a5d-820b-1816ff01d7f2)",
+   "corrected_word_from": [
+    "গল্পগুচ্ছ, Wikisource scan-page transcription, page ৩১৭ of the pair the source check lists (c1; unproofread; page image not viewed)",
+    "রবীন্দ্র-রচনাবলী, বিংশ খণ্ড (বিশ্বভারতী), Wikisource scan-page transcription, page ২৩২ of the pair the source check lists (c2; unproofread; page image not viewed)"
+   ],
+   "followed_printing_reads": "জানতুম ভাই, without না (গল্প-দশক, 1895, validated transcription; source check rows a and b)",
+   "original": {
+    "model_id": "eleven_v3",
+    "voice_settings": {},
+    "voice_settings_note": "empty in the plan, the ledger row and the manifest: the model's defaults",
+    "speed": 1.0,
+    "generations_count": 1,
+    "route": "the ElevenLabs connector's speech tool, one generation per take, audio fetched as delivered",
+    "delivered_format": "mp3, 44100 Hz, mono, 128 kb/s",
+    "language": "bn (takes plan); no language parameter is recorded on the generation",
+    "text_normalisation": "none: the text sent is the tagged script file with its outer whitespace stripped (eav.eleven hash rule); no row of specs/spoken-forms.json names this take or a word of this sentence, and no global Bengali spoken form applies",
+    "post_processing": "none recorded (post: null); the take was sliced at pauses into unit pieces (eav.take.slice_take) and joined (eav.passages.join_passages)",
+    "voice_role": "male-1 (character: কৈলাস বাবু)",
+    "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+    "text_sent": "jobs/narration-elevenlabs-4c5a4e84/scripts/f01s028-t02.txt, 127 characters with the tag [joyfully, through tears]; sha256 of the sent text 9a59a1545b8f75d0581d6c76fe40aba6110f8d3fcacab93ee0b541583f36c9c3",
+    "generation_record": "take-manifest.json of job narration-elevenlabs-4c5a4e84, take f01s028-t02 (round 1, reason first, 127 credits, batch 1, 2 December 2026)",
+    "take_audio_sha256": "e260e040702785e7a5fcfda6a7e17ee2f480ad36686aee323d92ac1fdb795676",
+    "take_duration_s": 9.561,
+    "segment_piece_sha256": "6feb88d640fcf3507f7bd7adfb56e926585a5fef3881ded56d131f637687cf67",
+    "segment_piece_duration_s": 9.52,
+    "unit_wav_sha256": "47aa7afb481014a6fe229724009ebfb9344a2519897aee0b6145dc086ad5df3c",
+    "unit_wav_duration_s": 18.426,
+    "unit_join": "segment 1 starts at 8.906 s of the unit after a 606 ms seam, 40 ms crossfade; the unit is followed by a 1345 ms seam",
+    "later_redo_jobs": "none of u1 to u7 replaces unit f01s028-003"
+   },
+   "original_measurements": {
+    "take_duration_s": 9.561,
+    "integrated_loudness_lufs": -13.2,
+    "loudness_range_lu": 4.0,
+    "true_peak_dbtp": -0.7,
+    "pitch_median_hz": 187.3,
+    "pitch_p10_p90_hz": [
+     127.5,
+     244.1
+    ],
+    "speaking_rate": "101 characters and 21 words in 9.56 s: 10.6 characters a second, 2.20 words a second (pauses included; one pause of 0.91 s at 4.72 s)",
+    "tools": "ffmpeg ebur128 (peak=true), silencedetect (-38 dB, 0.12 s), Praat through parselmouth (pitch 60 to 400 Hz)"
+   },
+   "what_the_original_speaks": {
+    "recogniser": "recorded earlier, not run again: takes/eleven-20261202/speech-check-round1.json (eleven_scribe_v1), verbatim: আমি গরিব। আমার যে এমন সৌভাগ্য হবে তা আমি জানতুম ভাই। আমার কুসুম অনেক পুণ্য করেছে। তাই তুমি আজ ধরা দিলে",
+    "reading": "no না is spoken; one recogniser",
+    "standing": "NOT VERIFIED BY A LISTENER"
+   },
+   "pickup_request_prepared": {
+    "text": "[joyfully, through tears] —আমি গরীব—আমার যে এমন সৌভাগ্য হবে তা আমি জানতুম না ভাই—আমার কুসুম অনেক পুণ্য করেছে তাই তুমি আজ ধরা দিলে!",
+    "chars": 130,
+    "sent_text_sha256": "119faf8864c4c75b8861000b2b67378fd545ef4ef4f687c7e36c94d4562e19a2",
+    "voice_id": "2jEx4hVYePE2ZcBrZfqj",
+    "model_id": "eleven_v3",
+    "settings": {},
+    "generations_count": 1,
+    "max_takes": 2,
+    "note": "This is the whole take, so it fits the takes plan as a redo of f01s028-t02 (round 2 of 3) once the source is rebased."
+   },
+   "takes": [],
+   "credits_used": 0,
+   "verdict": "NOT GENERATED"
+  }
+ ],
+ "not_done": [
+  "no pickup generated, so no take hash, duration, recogniser output or comparison exists",
+  "no hosted transcription (held by the same ceiling); no Gemini call; no other paid call",
+  "no second recogniser: none for Bengali is in the session and the free one could not be fetched",
+  "no native listener has heard anything; both places and the unit-boundary finding wait for one",
+  "nothing under production/audiovisual/thakurda was written; no ledger row, no decisions row"
+ ]
+}
