@@ -92,3 +92,81 @@ body.tt .tt-ps-hero .tt-ps-lead{font-size:19px}
 .tt-ps .tt-card{padding:24px}
 body.tt .tt-ps .tt-ps-free{font-size:64px}
 }
+
+/* ---------- Account pages: templates/web/tt/auth.html; <main> carries .tt-au ----------
+   .tt-au-card   the form beside the burgundy panel   .tt-au-side   that panel, decoration only   .tt-au-lead   one line under the heading
+   .tt-au-pass   the password with its Show button   .tt-au-mail .tt-au-lock   a drawn mark inside a field   .tt-au-link   a 44px text link
+   .tt-au-ways   other ways to sign in   .tt-au-links   to the other account pages
+   includes password_consent.html and client/auth.tsx use the class names of the present design (.fine .check-label .password-purpose
+   .notice .auth-assistance), so those are styled by name here. */
+body.tt>main.tt-au{width:auto;max-width:none;min-height:0;margin:0;padding:0}
+.tt-au>.tt-wrap{padding-top:48px}
+body.tt .tt-au :is(h1,p,section,details){max-width:none;margin:0;color:inherit}
+.tt-au-card{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,11fr);padding:0;overflow:hidden}
+.tt-au-card>section{min-width:0;padding:48px}
+body.tt .tt-au .tt-h1{margin-bottom:24px;font-size:60px;letter-spacing:0}
+body.tt .tt-au :is(.tt-au-lead,.fine){color:var(--tt-ink-soft)}
+body.tt .tt-au .tt-au-lead{margin:-16px 0 24px}
+body.tt .tt-au .fine{font-size:15px;line-height:1.6}
+.tt-au-card>section>.fine{overflow-wrap:anywhere}
+
+.tt-au label:not(.check-label){display:block;margin:16px 0 8px;font:600 17px/1.6 var(--tt-f-ui);color:var(--tt-ink)}
+body.tt .tt-au input:not([type=checkbox]):not([type=radio]){width:100%;min-height:54px;margin:0;padding:12px 16px;border:1.5px solid var(--tt-ink-soft);border-radius:2px;background-color:var(--tt-card);color:var(--tt-ink);font:400 17px/1.6 var(--tt-f-ui)}
+body.tt .tt-au :is(.tt-au-mail,.tt-au-lock)[id][name]{padding-left:48px;background-position:16px center;background-size:22px;background-repeat:no-repeat}
+body.tt .tt-au .tt-au-mail{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E4148' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 5.5h18v13H3zM3.5 6.5L12 13l8.5-6.5'/%3E%3C/svg%3E")}
+body.tt .tt-au .tt-au-lock{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E4148' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M5 11h14v9.5H5zM8 11V7.5a4 4 0 018 0V11'/%3E%3C/svg%3E")}
+.tt-au-pass{position:relative}
+body.tt .tt-au .tt-au-pass>input[id][name]{padding-right:152px}
+.tt-au-pass>.tt-au-link{position:absolute;top:5px;right:16px}
+.tt-au-link,body.tt .tt-au button.tt-au-link{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:2px;background:none;color:var(--tt-accent);font:600 16px/1.6 var(--tt-f-ui);text-decoration:underline;text-underline-offset:4px}
+.tt-au-link:hover,body.tt .tt-au button.tt-au-link:hover{color:var(--tt-accent-hover);text-decoration-thickness:2px}
+body.tt .tt-au .tt-au-forgot{margin-top:4px;text-align:right}
+
+.tt-au .check-label{display:flex;align-items:flex-start;gap:12px;padding:12px 0;font:400 16px/1.5 var(--tt-f-ui);color:var(--tt-ink);cursor:pointer}
+.tt-au .check-label>input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--tt-binding)}
+.tt-au .password-purpose{margin-top:16px;padding-top:16px;border-top:1px solid var(--tt-line-35)}
+.tt-au .password-purpose+.fine{margin-top:12px}
+.tt-au [data-auth-form]{margin-top:16px}
+.tt-au [data-auth-form]>.tt-btn{width:100%;margin-top:24px}
+body.tt .tt-au :is(#auth-form-status,.auth-assistance [role=status]):not(:empty){margin-top:12px;font-weight:600}
+body.tt .tt-au :is(.notice,.error-notice){margin:0;padding:12px 16px;border:0;border-left:3px solid var(--tt-gold-line);border-radius:0;background:var(--tt-paper-deep);color:var(--tt-ink);box-shadow:none}
+body.tt .tt-au .fine+:is(.notice,.error-notice){margin-top:16px}
+body.tt .tt-au .error-notice{border-left-color:var(--tt-binding);background:var(--tt-rose-wash);font-weight:600}
+
+body.tt .tt-au .tt-au-card section>section{margin-top:32px;padding-top:24px;border-top:1px solid var(--tt-line-35)}
+.tt-au-ways{display:grid;gap:12px;margin:12px 0}
+.tt-au details>summary{display:flex;align-items:center;min-height:44px;padding:0;font-weight:600;color:var(--tt-accent);cursor:pointer}
+.tt-au details>summary::before{content:"+";flex:none;width:24px;font-size:22px}
+.tt-au details[open]{padding-bottom:16px}
+.tt-au details[open]>summary::before{content:"\2212"}
+body.tt .tt-au .auth-assistance{margin-top:16px;padding:0;border:0}
+body.tt .tt-au .auth-assistance button{min-height:56px;margin-top:16px;padding:12px 24px;border:1.5px solid var(--tt-accent);border-radius:2px;background:none;color:var(--tt-accent);font:600 17px/1.6 var(--tt-f-ui)}
+body.tt .tt-au .auth-assistance button:hover:not(:disabled){background:var(--tt-accent);color:var(--tt-on-accent)}
+.tt-au-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:16px;padding-top:12px;border-top:1px solid var(--tt-line-35)}
+.tt-au-links>p{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+
+/* In the middle of a short card; beside a long form it stays near the top, where it is seen. */
+.tt-au-side{display:flex;flex-direction:column;min-width:0;padding:48px 0;overflow:hidden}
+.tt-au-side::before,.tt-au-side::after{content:"";flex:1 1 0}
+.tt-au-side::before{max-height:160px}
+.tt-au-side>p{padding:0 48px}
+body.tt .tt-au-side>.tt-au-bn{font:400 24px/1.5 var(--tt-f-bn);color:var(--tt-label)}
+body.tt .tt-au-side>.tt-h2{margin:4px 0 24px;font-size:58px;line-height:1.1}
+
+@media (max-width:899.98px){
+.tt-au>.tt-wrap{padding-top:32px}
+.tt-au-card{grid-template-columns:minmax(0,1fr)}
+.tt-au-card>section{padding:24px}
+body.tt .tt-au .tt-h1{font-size:40px}
+.tt-au label:not(.check-label){font-size:16px}
+.tt-au-side{padding:32px 0}
+.tt-au-side::before,.tt-au-side::after{content:none}
+.tt-au-side>p{padding:0 24px}
+body.tt .tt-au-side>.tt-au-bn{font-size:22px}
+body.tt .tt-au-side>.tt-h2{font-size:32px}
+}
+@media (max-width:479.98px){
+.tt-au-card>section{padding:24px 20px}
+body.tt .tt-au .tt-au-pass>input[id][name]{padding-right:16px}
+.tt-au-pass>.tt-au-link{position:static}
+}
