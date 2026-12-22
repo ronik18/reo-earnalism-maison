@@ -270,6 +270,12 @@ class ShellStyleTests(SimpleTestCase):
         self.css = (STATIC / "tt/tt.css").read_text()
         self.phone = "".join(re.findall(r"@media \(max-width:899\.98px\)\{(.*?)\n\}", self.css, re.S))
 
+    def test_pages_kept_from_the_present_design_have_full_targets_and_do_not_scroll_sideways(self):
+        for link in (".bfp-checkout .text-link", ".bfp-question .narrow>a", ".bfp-classroom .reader-page-controls a", ".pl-page>.pl-back"):
+            rule = declarations(self.css, f"body.tt {link}")
+            self.assertEqual((rule.get("min-width"), rule.get("min-height")), ("44px", "44px"), link)
+        self.assertEqual(declarations(self.css, "body.tt .bfp-review .review-facts code").get("overflow-wrap"), "anywhere")
+
     def test_tab_bar_height_is_a_property_only_where_the_bar_shows(self):
         self.assertEqual(declarations(self.css, "body.tt")["--tt-tab-h"], "0px")
         self.assertEqual(declarations(self.css, ".tt-tabs")["display"], "none")
