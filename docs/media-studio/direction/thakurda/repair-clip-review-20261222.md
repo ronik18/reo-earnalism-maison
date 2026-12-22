@@ -118,3 +118,20 @@ ones this review suggested**, so the reviewer did not make the clip but is not a
 
 INSUFFICIENT EVIDENCE, as before: whether 6.9 s on one close face feels like a stall, sound, and the joins with cut j's own frames.
 F3-I stays open until the cut is reviewed; F3-R (the reply about rain) is untouched.
+
+## Addendum 2, 22 December 2026: the brown-iris invitation clip
+
+`THK-F3-S3-invitation-nohand-browniris`, sha256 `b4e10ac95234331be7174f6cdb6319858546cee56f8d945a7073cb6eeb9e8785`, row F3-I, same
+slot. **Verdict: CURES** its part of F3-I, and the medium eye-colour finding on `3fda50c3…` is **FIXED**. Prefer this clip.
+The recolour was this review's suggestion; another worker made it.
+
+- **Only the irises differ.** The recoloured still differs from the original in 645 pixels, all inside the two iris circles. All
+  189 frames were compared with the same frame of `3fda50c3…`: outside the eyes no pixel differs by more than 15 of 255 (mean at
+  most 1.0), which is encoding noise. Framing, hands (none) and face are unchanged, so the first addendum's other points stand.
+- **Colour.** Dark brown in both eyes on every frame (mean RGB about 87, 47, 35 and 82, 43, 30, varying by at most 2.4 levels
+  over the clip). It reads as the same brown eyes beside the still behind shot 4, at full size and at 400 wide.
+- **Flicker.** None: iris colour moves at most 1.4 levels between frames; largest whole-frame luma step 0.13.
+- **Low, all frames:** the outer rim of each iris is slightly stepped on its right side when enlarged about four times. Not seen at
+  normal size. Accept, or feather the mask by one pixel at any later re-render.
+
+INSUFFICIENT EVIDENCE as before: real-time feel, sound, and the joins with cut j's own frames. F3-I stays open until the cut is reviewed.
