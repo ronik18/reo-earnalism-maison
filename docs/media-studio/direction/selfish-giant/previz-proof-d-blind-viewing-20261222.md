@@ -12,3 +12,5 @@ Viewer: an independent Claude Opus 5.6 sub-agent, given only the clip (sha256 be
 - 208-236 the move to the branch is a slide, then he is suddenly seated; 228-232 smock bunches; 224-248 fingertips overlap branch and smock.
 - 0-48 hand already up near the knee before the offer; 275-419 empty hand and whole Giant nearly frozen.
 - 260-264 snow leaves at once; about 298 pale round blobs read as bubbles; falling flakes read as petals before any blossom; one oversized flower on the fork; bird small and late; 396-419 the raised hand is lost against the blossom.
+
+Correction, 22 December 2026: this viewer was a sub-agent started in the repository, so its context very probably named the story. "Recognised from the pictures alone" is not established, and this was not a blind test.
