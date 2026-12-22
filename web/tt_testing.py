@@ -12,6 +12,9 @@ from django.test import RequestFactory, TestCase, override_settings
 
 from accounts.services import bind_device
 
+# What the tt shell replaces on every page, so no page test has to name it again:
+# tt/tt.js does the work of bf/bf.js, and the site navigation's id is tt-nav where the bf shell has bf-nav.
+SHELL_DROPPED = ("bf.js", "bf-nav")
 ESBUILD_HASH = re.compile(r"-[A-Z0-9]{8}(?=\.js$)")
 
 
@@ -97,12 +100,13 @@ class TTPageCase(TestCase):
 
     def assert_parity(self, url, user=None, dropped=(), template=None):
         """Everything the bf page offers is on the tt page, except items named in `dropped`: an id, a data-* name,
-        a (method, action, field names) form, a script file name without its hash, or an href. Name the page's
+        a (method, action, field names) form, a script file name without its hash, or an href. What the shell itself
+        replaces (SHELL_DROPPED) is always left out. Name the page's
         `template` so that a tt page which was never picked up cannot pass by being compared with itself."""
         bf, tt = (_Inventory(html).items() for html in self.both(url, user))
         if template:
             self.assertIn(template, self.tt_templates, f"The tt render of {url} did not use {template}")
-        lost = {kind: sorted((item for item in found - tt[kind] if item not in dropped), key=repr)
+        lost = {kind: sorted((item for item in found - tt[kind] if item not in (*SHELL_DROPPED, *dropped)), key=repr)
                 for kind, found in bf.items()}
         report = "; ".join(f"{kind}: {', '.join(map(repr, items))}" for kind, items in lost.items() if items)
         if report:

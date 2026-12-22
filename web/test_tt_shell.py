@@ -21,8 +21,6 @@ READER = "/en/read/20000000-0000-4000-8000-000000000001/40000000-0000-4000-8000-
 SAMPLE = {"youtube": "https://www.youtube.com/@sample", "instagram": "https://www.instagram.com/sample/",
           "facebook": "https://www.facebook.com/sample/", "x": "https://x.com/sample",
           "linkedin": "https://www.linkedin.com/company/sample/", "threads": "https://www.threads.com/@sample"}
-# bf/bf.js is the bf menu script; tt/tt.js does its work for the tt header, whose navigation is #tt-nav.
-DROPPED = ("bf.js", "bf-nav")
 
 
 class SocialLinkTests(SimpleTestCase):
@@ -89,7 +87,7 @@ class ShellTests(TTPageCase):
         for url in ("/en/pass/", "/en/learn/", READER):
             for user in (None, self.member):
                 with self.subTest(url=url, user=user):
-                    self.assert_parity(url, user=user, dropped=DROPPED, template="web/tt/shell.html")
+                    self.assert_parity(url, user=user, template="web/tt/shell.html")
 
     def test_no_inline_styles(self):
         self.assert_policy_clean(self.html(links=SAMPLE))
@@ -193,15 +191,34 @@ class ShellTests(TTPageCase):
                       "Public-domain works and licensed editions keep their own terms.", words)
         self.assertIn("A Reo Enterprise venture.", words)
 
+    def test_footer_keeps_the_free_access_in_india_line_on_the_present_condition(self):
+        from .views import context
+        line = "<p>Earnalism · Free access in India · A Reo Enterprise Venture</p>"
+        self.assertNotIn(line, self.html())  # a local build says so instead, as in the bf footer
+
+        def as_in_production(request, locale, **extra):
+            return {**context(request, locale, **extra), "local_build": False, "india_first_launch": launch}
+        with mock.patch("web.views.context", as_in_production):
+            for launch in (True, False):
+                self.assertEqual(self.part(self.html(), "<footer", "</footer>").count(line), int(launch))
+
+    def test_menu_and_account_controls_have_words_for_a_screen_reader(self):
+        sign_in(self.client, self.member)
+        header = self.header(self.html())
+        for words in ("Menu", "Your account"):
+            self.assertIn(f'<span class="tt-visually-hidden">{words}</span>', header)
+
     def test_footer_names_the_open_countries_only_where_the_page_has_them(self):
         self.assertRegex(self.part(self.html("/en/"), "<footer", "</footer>"), r"<p>Open in [A-Z][^<]+\.</p>")
         self.assertNotIn("Open in ", self.part(self.html(), "<footer", "</footer>"))
 
-    def test_install_control_and_hint_are_there_once_and_hidden(self):
+    def test_install_button_is_in_header_and_footer_and_starts_hidden(self):
         html = self.html()
-        self.assertEqual(html.count("data-install-app"), 1)
-        self.assertRegex(html, r'<button type="button" class="[^"]*" data-install-app hidden>Install the app</button>')
-        self.assertRegex(html, r'<p class="[^"]*" data-install-ios hidden>On iPhone, tap Share, then Add to Home Screen\.</p>')
+        self.assertEqual(html.count("data-install-app"), 2)
+        footer = self.part(html, "<footer", "</footer>")
+        for part in (self.header(html), footer):
+            self.assertRegex(part, r'<button type="button" class="[^"]*" data-install-app hidden>Install the app</button>')
+        self.assertRegex(footer, r'<p data-install-ios hidden>On iPhone, tap Share, then Add to Home Screen\.</p>')
 
     def test_logo_is_the_official_file_with_its_full_text_and_size(self):
         self.assertIn('<img src="/static/maison/logo.png" alt="Earnalism — Where Learning Becomes Earning — A Reo Enterprise venture" width="1400" height="500">',
@@ -235,3 +252,14 @@ class ShellStyleTests(SimpleTestCase):
         script = (STATIC / "tt/tt.js").read_text()
         self.assertIn("(min-width:900px)", script)
         self.assertEqual(colour_offences(self.css), [])
+
+    def test_components_outrank_the_present_button_and_link_rules(self):
+        for selector in (".tt-btn", ".tt-btn--primary", ".tt-btn--gold", ".tt-btn--ghost", ".tt-chip", ".tt-chip.is-on", ".tt-seg>*", ".tt-seg>.is-on"):
+            strong = declarations(self.css, f"body.tt.tt.tt.tt {selector}")
+            self.assertTrue(strong, selector)
+            self.assertLessEqual(strong.items(), declarations(self.css, selector).items(), selector)
+
+    def test_hidden_text_is_clipped_not_removed(self):
+        rule = declarations(self.css, ".tt-visually-hidden")
+        self.assertEqual((rule["position"], rule["clip-path"]), ("absolute", "inset(50%)"))
+        self.assertNotIn("display", rule)

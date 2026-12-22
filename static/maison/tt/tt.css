@@ -6,6 +6,10 @@
    .tt-laid        laid-paper grain   .tt-linen  burgundy bookcloth (ink turns to paper)   .tt-foil  gilt lettering, large type only
    .tt-eyebrow .tt-h1 .tt-h2 .tt-h3   type roles
    .tt-btn         with --primary --gold --ghost --block
+                   .tt-btn, .tt-chip and .tt-seg look the same on <a>, <button> and submit buttons anywhere under body.tt: their
+                   look is repeated under body.tt.tt.tt.tt, which outranks the button and link rules of room.css and bf/pages.css.
+                   To change their font, colours, border or size on a page, use that same prefix (sizes: with main)
+   .tt-visually-hidden   text only a screen reader gets
    .tt-chip(.is-on) .tt-seg (children, .is-on) .tt-card .tt-tag .tt-field (the control, or a wrapper of one)
    .tt-book3       --r or --l: <span class="tt-book3 tt-book3--r"><span class="tt-book3__body"><span class="tt-book3__pages"></span><img></span></span>
                    set its width on the element; the cover keeps 2:3
@@ -53,22 +57,36 @@ body.tt,.tt-card,.tt-field{--tt-accent:var(--tt-binding);--tt-accent-hover:var(-
 .tt-h3{margin:0;font:600 28px/1.15 var(--tt-f-display)}
 .tt-h1:lang(bn),.tt-h2:lang(bn),.tt-h3:lang(bn),.tt-h1 :lang(bn),.tt-h2 :lang(bn),.tt-h3 :lang(bn){line-height:1.3}
 
-.tt-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:12px 24px;border:1.5px solid transparent;border-radius:2px;background:none;font:600 17px/1.6 var(--tt-f-ui);text-align:center;text-decoration:none;cursor:pointer}
-.tt-btn--primary{background:var(--tt-accent);color:var(--tt-on-accent);box-shadow:0 10px 20px -12px var(--tt-ink-65)}
-.tt-btn--primary:hover{background:var(--tt-accent-hover);color:var(--tt-on-accent)}
-.tt-btn--gold{background:var(--tt-gold-on-binding);color:var(--tt-ink);box-shadow:0 10px 20px -12px var(--tt-ink-65)}
-.tt-btn--gold:hover{background:var(--tt-thread-light);color:var(--tt-ink)}
-.tt-btn--ghost{border-color:var(--tt-accent);color:var(--tt-accent)}
-.tt-btn--ghost:hover{background:var(--tt-accent);color:var(--tt-on-accent)}
+.tt-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:12px 24px;text-align:center;text-decoration:none;cursor:pointer}
+.tt-btn,body.tt.tt.tt.tt .tt-btn{border:1.5px solid transparent;border-radius:2px;background:none;font:600 17px/1.6 var(--tt-f-ui)}
+.tt-btn--primary,body.tt.tt.tt.tt .tt-btn--primary{background:var(--tt-accent);color:var(--tt-on-accent);box-shadow:0 10px 20px -12px var(--tt-ink-65)}
+.tt-btn--primary:hover,body.tt.tt.tt.tt .tt-btn--primary:hover{background:var(--tt-accent-hover);color:var(--tt-on-accent)}
+.tt-btn--gold,body.tt.tt.tt.tt .tt-btn--gold{background:var(--tt-gold-on-binding);color:var(--tt-ink);box-shadow:0 10px 20px -12px var(--tt-ink-65)}
+.tt-btn--gold:hover,body.tt.tt.tt.tt .tt-btn--gold:hover{background:var(--tt-thread-light);color:var(--tt-ink)}
+.tt-btn--ghost,body.tt.tt.tt.tt .tt-btn--ghost{border-color:var(--tt-accent);color:var(--tt-accent)}
+.tt-btn--ghost:hover,body.tt.tt.tt.tt .tt-btn--ghost:hover{background:var(--tt-accent);color:var(--tt-on-accent)}
 .tt-btn--block{display:flex;width:100%}
 .tt-btn:disabled{opacity:.5;cursor:default}
 
-.tt-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--tt-accent);border-radius:999px;background:none;color:var(--tt-accent);font:500 16px/1.6 var(--tt-f-ui);text-decoration:none;white-space:nowrap;cursor:pointer}
-.tt-chip.is-on{background:var(--tt-accent);color:var(--tt-on-accent)}
+.tt-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.tt-chip,body.tt.tt.tt.tt .tt-chip{border:1.5px solid var(--tt-accent);border-radius:999px;background:none;color:var(--tt-accent);font:500 16px/1.6 var(--tt-f-ui)}
+.tt-chip.is-on,body.tt.tt.tt.tt .tt-chip.is-on{background:var(--tt-accent);color:var(--tt-on-accent)}
 
 .tt-seg{display:inline-flex;flex-wrap:wrap;gap:4px;max-width:100%;padding:4px;border:1.5px solid var(--tt-accent);border-radius:28px}
-.tt-seg>*{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--tt-accent);font:500 16px/1.6 var(--tt-f-ui);text-align:center;text-decoration:none;cursor:pointer}
-.tt-seg>.is-on{background:var(--tt-accent);color:var(--tt-on-accent)}
+.tt-seg>*{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;text-align:center;text-decoration:none;cursor:pointer}
+.tt-seg>*,body.tt.tt.tt.tt .tt-seg>*{border:0;border-radius:999px;background:none;color:var(--tt-accent);font:500 16px/1.6 var(--tt-f-ui)}
+.tt-seg>.is-on,body.tt.tt.tt.tt .tt-seg>.is-on{background:var(--tt-accent);color:var(--tt-on-accent)}
+/* Sizes inside a page. Then colours in a form: room.css paints submit buttons with !important, so theirs are set the same way. */
+body.tt.tt.tt.tt main .tt-btn{min-height:56px;padding:12px 24px}
+body.tt.tt.tt.tt main :is(.tt-chip,.tt-seg>*){min-height:44px;padding:0 16px}
+body.tt.tt.tt.tt form .tt-btn--primary,body.tt.tt.tt.tt form .tt-chip.is-on,body.tt.tt.tt.tt form .tt-seg>.is-on{background:var(--tt-accent)!important;border-color:var(--tt-accent)!important;color:var(--tt-on-accent)!important}
+body.tt.tt.tt.tt form .tt-btn--primary:hover{background:var(--tt-accent-hover)!important;border-color:var(--tt-accent-hover)!important}
+body.tt.tt.tt.tt form .tt-btn--gold{background:var(--tt-gold-on-binding)!important;border-color:var(--tt-gold-on-binding)!important;color:var(--tt-ink)!important}
+body.tt.tt.tt.tt form .tt-btn--gold:hover{background:var(--tt-thread-light)!important}
+body.tt.tt.tt.tt form :is(.tt-btn--ghost,.tt-chip:not(.is-on),.tt-seg>:not(.is-on)){background:none!important;border-color:var(--tt-accent)!important;color:var(--tt-accent)!important}
+body.tt.tt.tt.tt form .tt-btn--ghost:hover{background:var(--tt-accent)!important;color:var(--tt-on-accent)!important}
+
+.tt-visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .tt-card{padding:24px;border:1px solid var(--tt-line-35);border-radius:2px;background-color:var(--tt-card);color:var(--tt-ink);box-shadow:8px 18px 30px -22px var(--tt-ink-50)}
 .tt-tag{display:inline-block;padding:0 8px;border:1px solid var(--tt-tag-line);border-radius:999px;color:var(--tt-label);font:600 12.5px/1.6 var(--tt-f-ui);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
@@ -111,8 +129,9 @@ body.tt{font-size:16px}
 .tt-h1{font-size:40px;line-height:1.06}
 .tt-h2{font-size:30px}
 .tt-h3{font-size:24px}
-.tt-chip{font-size:15px;padding:0 12px}
-.tt-seg>*{padding:0 12px;font-size:14.5px}
+.tt-chip,.tt-seg>*,body.tt.tt.tt.tt main :is(.tt-chip,.tt-seg>*){padding:0 12px}
+body.tt.tt.tt.tt .tt-chip{font-size:15px}
+body.tt.tt.tt.tt .tt-seg>*{font-size:14.5px}
 .tt-book3--r .tt-book3__body,.tt-book3--l .tt-book3__body,.tt-book3--r:hover .tt-book3__body,.tt-book3--l:hover .tt-book3__body{transform:none}
 }
 /* ---------- the shell ---------- */
@@ -143,7 +162,7 @@ body.tt :focus-visible,body.tt :target{scroll-margin-top:72px;scroll-margin-bott
 .tt-head__top{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:16px}
 .tt-head__home{display:block;min-width:0}
 .tt-head__end{display:flex;flex:none;align-items:center;gap:24px}
-.tt-head .tt-btn{font:600 17px/1.6 var(--tt-f-ui);white-space:nowrap}
+.tt-head .tt-btn{white-space:nowrap}
 .tt-install{min-height:54px;padding:12px 16px}
 .tt-install::before{content:"";flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A0B14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A0B14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E") center/contain no-repeat}
 .tt-head__link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--tt-accent);text-underline-offset:4px}
@@ -170,7 +189,7 @@ body.tt :focus-visible,body.tt :target{scroll-margin-top:72px;scroll-margin-bott
 .tt-foot h2{margin:0;font:600 15px/1.6 var(--tt-f-ui);color:var(--tt-ink)}
 .tt-foot ul{margin:0;padding:0;list-style:none}
 .tt-foot li>a{display:flex;align-items:center;min-width:44px;min-height:44px;margin:0}
-.tt-foot__hint{max-width:24ch}
+.tt-foot__install>*{margin-bottom:32px}
 .tt-foot__bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;padding-top:16px}
 .tt-foot__bar strong{font-weight:600;color:var(--tt-ink)}
 
@@ -196,7 +215,8 @@ body.tt:not(.room-focused)>main{padding-bottom:calc(var(--tt-tab-h) + env(safe-a
 .tt-head__home>.tt-logo{width:206px}
 .tt-head__end{gap:8px}
 .tt-head__link,.tt-head__end>.tt-head__start,.tt-head__end>.tt-install--member{display:none}
-.tt-head .tt-install{gap:0;width:46px;min-height:46px;padding:0;font-size:0}
+.tt-head .tt-install{gap:0;width:46px;min-height:46px;padding:0}
+body.tt.tt.tt.tt .tt-head .tt-install{font-size:0}
 .tt-install::before{width:22px;height:22px}
 .tt-account,.tt-menu-btn{display:flex;width:46px;height:46px}
 .tt-account{background:none;color:var(--tt-accent)}
@@ -205,7 +225,7 @@ body.tt:not(.room-focused)>main{padding-bottom:calc(var(--tt-tab-h) + env(safe-a
 .tt-nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;max-height:calc(100dvh - 72px);margin:0;padding:8px 16px 24px;overflow-y:auto;border-top:0;background:var(--tt-paper);box-shadow:0 24px 30px -22px var(--tt-ink-50)}
 .tt-nav__a,.tt-nav>.tt-nav__extra{display:flex;align-items:center;min-height:48px;padding:0;border-bottom:1px solid var(--tt-line-35)}
 .tt-nav__a[aria-current]{border-bottom:3px solid var(--tt-gold-line)}
-.tt-nav>.tt-btn{min-height:56px;margin-top:16px;border:0;color:var(--tt-on-accent)}
+.tt-nav>.tt-btn{min-height:56px;margin-top:16px}
 .tt-foot__cols{gap:24px 48px}
 .tt-foot{padding-bottom:calc(24px + var(--tt-tab-h) + env(safe-area-inset-bottom))}
 .tt-tabs{display:flex}

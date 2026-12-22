@@ -26,16 +26,18 @@ function target() {
 function env(opts: { ua?: string; standalone?: boolean; platform?: string; touch?: number } = {}) {
   const button = { hidden: true, textContent: INSTALL_TEXT };
   const hint = { hidden: true, textContent: INSTALL_IOS_TEXT };
+  const buttons = [button];
+  const hints = [hint];
   const doc = Object.assign(target(), {
-    querySelector(selector: string) {
-      return selector === "[data-install-app]" ? button : selector === "[data-install-ios]" ? hint : null;
+    querySelectorAll(selector: string) {
+      return selector === "[data-install-app]" ? buttons : selector === "[data-install-ios]" ? hints : [];
     },
   });
   const win = Object.assign(target(), {
     navigator: { userAgent: opts.ua ?? CHROME_ANDROID, platform: opts.platform ?? "", maxTouchPoints: opts.touch ?? 0, standalone: opts.standalone },
     matchMedia: (query: string) => ({ matches: !!opts.standalone && query.includes("standalone") }),
   });
-  return { win, doc, button, hint };
+  return { win, doc, button, hint, buttons, hints };
 }
 function promptEvent() {
   let resolve: (value: { outcome: string }) => void = () => {};
@@ -171,4 +173,30 @@ test("install: ios hint reads a real navigator whose fields are prototype getter
   (win as { navigator: unknown }).navigator = new RealNavigator();
   installApp(win as never, doc as never);
   assert.equal(hint.hidden, false);
+});
+
+test("install: every button on the page is revealed, either one opens the prompt, and all hide after install", async () => {
+  for (const tapped of [0, 1]) {
+    const { win, doc, buttons } = env();
+    buttons.push({ hidden: true, textContent: "" });
+    installApp(win as never, doc as never);
+    const p = promptEvent();
+    win.fire("beforeinstallprompt", p.event);
+    assert.deepEqual(buttons, Array(2).fill({ hidden: false, textContent: INSTALL_TEXT }));
+    doc.fire("click", click(buttons[tapped]));
+    doc.fire("click", click(buttons[1 - tapped]));
+    assert.equal(p.calls.prompt, 1, "the other button does not open a second prompt");
+    win.fire("appinstalled");
+    assert.deepEqual(buttons.map((b) => b.hidden), [true, true]);
+    p.finish();
+    await new Promise((r) => setTimeout(r, 0));
+    assert.deepEqual(buttons.map((b) => b.hidden), [true, true]);
+  }
+});
+
+test("install: every ios hint on the page is revealed", () => {
+  const { win, doc, hints } = env({ ua: SAFARI_IPHONE });
+  hints.push({ hidden: true, textContent: "" });
+  installApp(win as never, doc as never);
+  assert.deepEqual(hints, Array(2).fill({ hidden: false, textContent: INSTALL_IOS_TEXT }));
 });
