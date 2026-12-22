@@ -37,3 +37,8 @@
 ## What this means
 - Ready for the timeline as assets: S10-v4 (with S9 `d26b09bb`), W4-v2, S8-v2 with S6-v2, NB13-v2, S15-v2. The earlier conditions on these clips still apply (B-06, B-07, and all the canon clips of F6 together).
 - Not ready: W1-v2, K1-v2, K2a-v2. Every row still needs the repaired cut reviewed with sound and in real time.
+
+## Retest of W1-v3 `bb9dc040` (22 December 2026, same reviewer and limits)
+**CURE** (its part of F1). Compared with v1 on all 115 frames at 640x360: only the painted areas differ, about 1.4 per cent of the picture; no repeated frame. Seen by eye at 12 and 102.
+- **E-01 FIXED, B-09 FIXED for W1** (asset level): the tiled eave is whole again, the wire stub, grey smudge and both switch plates are gone, and the lamp chains are intact. The W1-v2 regression is cleared. Use v3 in place of v1 and v2.
+- **E-06, new, low, OPEN:** a small grey-blue smudge under the upper eave's brace (12, about x 640, y 290), a faint dark peak above its tiles (x 598, y 170), and one thin line still running along the wall moulding at top (x 740-900), which reads as part of the moulding. Accept for a dim 4-second shot. The lamp that both hangs and stands is unchanged (part of B-09, low): accept.
