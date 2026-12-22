@@ -421,6 +421,43 @@ def _fv_person(name):
     return "".join(c for c in folded if c.isalnum())
 
 
+# Pipeline transports may create intake events. They can never sign independent decisions.
+_FV_SYSTEM = frozenset(_fv_person(s) for s in (
+    "private relay", "relay", "intake", "external-chat", "pipeline", "system", "worker",
+    "automation", "fv1-worker", "fv1-review", "fv1-drive-1", "scheduled worker", "maker",
+))
+
+
+def _fv_signer(name):
+    key = _fv_person(name)
+    return "" if key in _FV_SYSTEM else key
+
+
+def fv1_private_output(path, *, archive=False):
+    """Reject the source checkout, worktrees, nested repositories and redirected writes."""
+    import subprocess
+    path = Path(path).absolute()
+    real = path.resolve()
+    here = Path(__file__).resolve().parents[4]
+    _require_fv(not path.is_symlink() and not real.is_relative_to(here)
+                and all(p.parts[-2:] != ("production", "audiovisual") for p in real.parents),
+                "private FV-1 output in the production tree")
+    for root in real.parents:
+        if not (root / ".git").exists():
+            continue
+        # Keep the existing private, ignored handoff journal usable. No player or
+        # new journal, tracked path, checkout with a remote or production copy qualifies.
+        _require_fv(archive and path.is_file() and not (root / "production").exists()
+                    and not (root / "skills").exists() and not (root / ".git").is_file(),
+                    "private FV-1 output inside a repository")
+        git = ["git", "--no-lazy-fetch", "-C", str(root)]
+        rel = str(real.relative_to(root))
+        _require_fv(not subprocess.check_output(git + ["remote"]).strip()
+                    and subprocess.run(git + ["check-ignore", "--quiet", "--", rel]).returncode == 0
+                    and not subprocess.check_output(git + ["ls-files", "--", str(real.parent.relative_to(root))]).strip(),
+                    "private register must stay outside any shared repository")
+
+
 def _fv_id(key):
     # Finding keys are opaque, not people. Preserve significant slashes and punctuation.
     return unicodedata.normalize("NFKC", key).strip().casefold() if _fv_text(key) else ""
@@ -477,7 +514,7 @@ def fv1_assess(record, subject, contract, maker, duration, *, producer, now=None
               and "" not in authors,
               "maker list must include both registrant and rights producer")
         first = record["blind"]
-        viewer = _fv_person(first["viewer_id"])
+        viewer = _fv_signer(first["viewer_id"])
         check(viewer and viewer not in authors and first.get("fresh_independent") is True
               and first.get("scope") == "full_export"
               and first.get("sha256") == subject["film_sha256"] and first.get("schema") == FV1
@@ -517,7 +554,7 @@ def fv1_assess(record, subject, contract, maker, duration, *, producer, now=None
               and record["full_av"] is True and record["uninspected"] == [], "missing actual device or AV coverage")
         if (subject["contract_sha256"] == FV1_TH_A or
                 record["language"].casefold().split("-")[0] in ("bn", "bengali", "bangla", "বাংলা")):
-            check(_fv_text(record.get("native_listener")) and _fv_person(record["native_listener"]) not in authors,
+            check(_fv_signer(record.get("native_listener")) and _fv_person(record["native_listener"]) not in authors,
                   "independent native Bengali listening")
         check(all(record["gates"].get(key) is True for key in
                   (*sections.COMMON_IDS, *(g["id"] for g in profile["hard_gates"]))), "unverified common or section gate")
@@ -566,13 +603,13 @@ def fv1_assess(record, subject, contract, maker, duration, *, producer, now=None
         if not isinstance(rows, list) or not rows:
             raise ValueError("no independent panel")
         for row in rows:
-            name = _fv_person(row["by"])
+            name = _fv_signer(row["by"])
             check(name and name not in panel | authors and row["independent"] is True and row["full_av"] is True
                   and row["qualified"] is True and row["sha256"] == subject["film_sha256"], "independent full AV panel")
             panel.add(name)
             if set(row["scores"]) != set(dims) or not all(_fv_num(v) and 0 <= v <= 10 for v in row["scores"].values()):
                 raise ValueError("absent or invalid independent scores")
-        check(_fv_person(record["critic"]) in panel, "independent critic")
+        check(_fv_signer(record["critic"]) in panel, "independent critic")
         pair = record["comparison"]
         check(_fv_digest(pair["baseline_sha256"]) and pair["baseline_sha256"] != subject["film_sha256"]
               and _fv_text(pair["approval_evidence"]) and pair["best_approved"] is True
@@ -747,6 +784,8 @@ def fv1_replay(item, makers, *, until=None):
             fixed, sent = event, None
             baseline = event["media_sha256"]
             outputs.add(baseline)
+        if state in ("NO_DEFECT", "INDEPENDENTLY_VERIFIED", "CLOSED"):
+            _require_fv(_fv_signer(event["by"]), "a pipeline actor cannot sign for a reviewer")
         if state == "NO_DEFECT":
             _require_fv(_fv_digest(event["media_sha256"]) and _fv_text(event["request_id"])
                         and event["request_id"] not in requests and _fv_text(event["disposition"])
@@ -811,6 +850,7 @@ def _fv1_parents(register):
         child, parent = edge["media_sha256"], edge["parent_sha256"]
         _require_fv(_fv_digest(child) and _fv_digest(parent) and child not in parents
                     and _fv_digest(edge["proof_sha256"]), "ambiguous cut lineage")
+        _require_fv(parent not in parents.values(), "two revisions share a parent")
         parents[child] = parent
     for cut in parents:
         seen = set()
@@ -863,12 +903,12 @@ def fv1_closure(record, subject, register, pin, *, now=None):
     _require_fv(not authors.intersection({_fv_person(record["blind"]["viewer_id"]),
                                         *(_fv_person(r["by"]) for r in record["panel"])}), "maker on review panel")
     critics = {_fv_person(row["by"]) for row in record["panel"]} - authors
-    _require_fv(_fv_person(closure["by"]) in critics, "independent final disposition required")
+    _require_fv(_fv_signer(closure["by"]) in critics, "independent final disposition required")
     language = record["language"].casefold().replace("_", "-").split("-")[0]
     bengali = subject["contract_sha256"] == FV1_TH_A or language in ("bn", "bangla", "bengali", "বাংলা")
     for kind in ("human_av", "listening", "compliance", *(("native",) if bengali else ())):
         row = closure[kind]
-        name = _fv_person(row["by"])
+        name = _fv_signer(row["by"])
         _require_fv(name and name not in authors and row["human"] is True and row["qualified"] is True
                     and row["complete"] is True and row["media_sha256"] == subject["film_sha256"]
                     and row["subject"] == subject and row["language"] == record["language"]
@@ -977,6 +1017,10 @@ def fv1_successor(previous, current):
                     and item["events"][:len(old["events"])] == old["events"]
                     and all(item["evidence"].get(k) == v for k, v in old["evidence"].items()),
                     "finding disappeared or history rewritten")
+    for key, old in previous.get("staged", {}).items():
+        batch = current.get("staged", {}).get(key)
+        _require_fv(batch and all(batch.get(k) == v for k, v in old.items()),
+                    "staged revision disappeared or changed")
     edges = previous.get("lineage", [])
     _require_fv(current.get("lineage", [])[:len(edges)] == edges, "rewritten cut lineage")
 
@@ -1012,7 +1056,19 @@ def _fv1_local(row, source, register):
                 "local findings must match source order")
 
 
-def _fv1_sources(reader, register, final_id):
+def _fv1_transcription(raw, source, makers):
+    """Require an independent verbatim index. Ambiguous prose needs a structured return."""
+    signer = _fv_signer(source["by"])
+    _require_fv(signer and signer not in {_fv_person(x) for x in makers}, "maker or system transcription")
+    # A reviewer can return numbered lines. No guessing about headers or the number
+    # of issues in an unstructured paragraph, and no skipping inconvenient lines.
+    lines = [line for line in raw.decode("utf-8").splitlines() if line.strip()]
+    _require_fv(lines and all(re.fullmatch(str(i) + r"[.)][ \t]+\S.*", line)
+                              for i, line in enumerate(lines, 1))
+                and source.get("findings") == lines, "unstructured, omitted or rewritten prose findings")
+
+
+def _fv1_sources(reader, register, final_id, makers=()):
     folder = reader.root / "prove/fv1/reviews"
     _require_fv(folder.resolve() == folder and folder.is_dir(), "missing private review archive")
     pins = {r["review_sha256"] for r in register["reviews"]}
@@ -1034,7 +1090,7 @@ def _fv1_sources(reader, register, final_id):
             ack = _fv1_wire(reader, row, "ack")
             fv1_transport(row, source, request, ack, _fv1_wire(reader, row, "receipt"))
             _require_fv(ack["task_id"] == register["task_id"], "different exchange")
-            if row["request_id"] == final_id:
+            if final_id is not None and row["request_id"] == final_id:
                 _require_fv(request and ack["status"] == "RECEIVED", "held retest")
         else:
             _require_fv(row["kind"] == "local", "unknown review kind")
@@ -1045,6 +1101,9 @@ def _fv1_sources(reader, register, final_id):
                             and reader.seen["prove/fv1/evidence/" + row["index_sha256"]] == row["index_sha256"]
                             and source["review_sha256"] == digest and source["independent"] is True
                             and _fv_person(source["by"]), "unbound local transcription")
+                writers = [e["by"] for item in register["findings"] for e in item["events"]
+                           if e["state"] in ("IN_PROGRESS", "FIX_IMPLEMENTED")]
+                _fv1_transcription(data, source, [*makers, *writers, reader.producer])
             _fv1_local(row, source, register)
 
 
@@ -1092,7 +1151,7 @@ def _fv1_register_check(reader, record, subject, instant):
         _require_fv(_fv_text(register["task_id"]) and _fv_text(register["title_id"])
                     and register["title_id"] == reader.title_id, "wrong title or unbound exchange")
         _fv1_chain(reader, register)
-        _fv1_sources(reader, register, record["closure"]["final_request_id"])
+        _fv1_sources(reader, register, record["closure"]["final_request_id"], record["makers"])
         _fv1_provenance(reader, subject)
         comp = record["comparison"]
         _fv1_blob(reader, comp["baseline_sha256"])
@@ -1118,13 +1177,96 @@ def _fv1_register_check(reader, record, subject, instant):
         return "incomplete FV-1 history: " + str(exc)[:120]
 
 
+def fv1_action_payload(action, payload):
+    """Sign logical image names and the selected bytes. A mount path is not evidence."""
+    if action != "build" or payload.get("kind") != "film_clips":
+        return payload
+    spec = payload["spec"]
+    if "art_dir" not in spec and "depth_stills" not in spec:
+        return payload
+    from . import colab_jobs
+    items = colab_jobs._film_items(spec)
+    files = colab_jobs._film_files(spec, items)
+    portable = {k: v for k, v in spec.items() if k not in ("art_dir", "depth_stills")}
+    portable["depth_stills"] = sorted(colab_jobs.film_depth_stills(spec))
+    _require_fv("input_sha256" not in payload, "unexpected transport override")
+    return dict(payload, spec=portable,
+                input_sha256={k: hashlib.sha256(v).hexdigest() for k, v in files.items()})
+
+
+def _fv_title(root):
+    """Resolve a chapter to its enclosing production title even if the chapter lacks a proof."""
+    for directory in reversed((root, *root.parents)):
+        if directory.parent.parts[-2:] == ("production", "audiovisual"):
+            return directory
+    # A standalone private proof (including its children) stays protected. A scratch
+    # project with no FV-1 evidence outside the production tree is not a live title.
+    return next((p for p in reversed((root, *root.parents))
+                 if (p / "prove/fv1").exists() or (p / "prove/fv1").is_symlink()), None)
+
+
+def _fv_correction_target(payload, finding, limits):
+    """Only a single named shot of the reviewed scene, never a scene pack or a second output."""
+    spec = payload["spec"]
+    kind = payload["kind"]
+    _require_fv(kind in ("stills", "film_clips") and isinstance(spec, dict)
+                and not any(k in spec for k in ("scenes", "film_wide", "depth_stills", "sfx"))
+                and not any(payload.get(k) is not None for k in ("redo", "chunk", "replace"))
+                and not payload.get("film_wide") and isinstance(spec.get("items"), list)
+                and len(spec["items"]) == 1, "only a single-shot build can be a correction")
+    shot = spec["items"][0]
+    scene = spec["scene"]
+    _require_fv(isinstance(scene, str) and re.fullmatch(r"f[0-9]+s[0-9]+", scene)
+                and isinstance(shot, dict) and type(shot.get("shot")) is int and shot["shot"] > 0,
+                "missing scene or shot")
+    number = shot["shot"]
+    key = f"{scene}-{number}"
+    _require_fv(shot["key"] == key and shot.get("scene", scene) == scene
+                and finding.get("scene", scene) == scene
+                and (finding["shot"] == key or (finding.get("scene") == scene and
+                     str(finding["shot"]) == str(number))), "different correction target")
+    for obj in (shot, spec):
+        _require_fv(type(obj.get("candidates", 1)) is int and obj.get("candidates", 1) == 1,
+                    "one correction candidate only")
+    _require_fv(isinstance(limits, dict) and type(limits.get("candidates")) is int
+                and limits == dict(kind=kind, key=key, candidates=1), "unbound correction limits")
+
+
+def _fv_claim(reader, finding, auth):
+    """Burn the attempt before handing control to the builder. Never retry an uncertain build."""
+    # A changed seed, action digest, register digest or authority cannot mint another attempt.
+    key = json.dumps([reader.title_id, finding["review_sha256"], finding["id"]],
+                     ensure_ascii=False, separators=(",", ":")).encode()
+    folder = reader.root / "prove/fv1/consumed"
+    folder.mkdir(mode=0o700, exist_ok=True)
+    _require_fv(folder.resolve() == folder and folder.is_dir(), "indirect attempt store")
+    file = folder / (hashlib.sha256(key).hexdigest() + ".json")
+    data = json.dumps(dict(finding=finding["id"], review_sha256=finding["review_sha256"],
+                           authority=auth["proof_sha256"], action=auth["action_sha256"])).encode()
+    try:
+        fd = os.open(file, os.O_CREAT | os.O_WRONLY | os.O_EXCL, 0o600)
+    except FileExistsError as exc:
+        raise ValueError("correction attempt already consumed") from exc
+    with os.fdopen(fd, "wb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    for parent in (folder, folder.parent):
+        fd = os.open(parent, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+
 def fv1_action_sha256(action, payload):
+    payload = fv1_action_payload(action, payload)
     raw = json.dumps([action, payload], sort_keys=True, ensure_ascii=False, separators=(",", ":"),
                      allow_nan=False, default=os.fspath).encode()
     return hashlib.sha256(raw).hexdigest()
 
 
-def fv1_expansion_permission(reader, proof_sha256, contract_sha256, action_sha256, *, action):
+def fv1_expansion_permission(reader, proof_sha256, contract_sha256, action_sha256, *, action, payload=None):
     """Re-read the frozen proof and independent authority. No status string supplied by a job can opt out."""
     from . import prove
     _require_fv(all(_fv_digest(d) for d in (proof_sha256, contract_sha256, action_sha256)), "dispatch pins")
@@ -1137,14 +1279,14 @@ def fv1_expansion_permission(reader, proof_sha256, contract_sha256, action_sha25
     _require_fv(not why and auth["action_sha256"] == action_sha256 and auth["action"] == action
                 and auth["proof_media_sha256"] == proof_sha256 and auth["contract_sha256"] == contract_sha256
                 and auth["title_id"] == reader.title_id and auth["authorized"] is True
-                and auth["independent"] is True and _fv_person(auth["by"])
+                and auth["independent"] is True and _fv_signer(auth["by"])
                 and _fv_person(auth["by"]) not in {_fv_person(entry["by"]), _fv_person(reader.producer)},
                 "no current independent dispatch authority")
     _fv1_proof(reader, "DISPATCH", auth)
     if auth["scope"] == "BOUNDED_CORRECTION":
-        _require_fv(action != "assemble" and auth["expansion"] is False and type(auth["attempts"]) is int
-                    and auth["attempts"] == 1 and _fv_text(auth["limits"]) and auth["finding_ids"]
-                    and isinstance(auth["finding_ids"], list), "unbounded correction")
+        _require_fv(action == "build" and auth["expansion"] is False and type(auth["attempts"]) is int
+                    and auth["attempts"] == 1 and isinstance(payload, dict) and "title_child" not in payload
+                    and isinstance(auth["finding_ids"], list) and len(auth["finding_ids"]) == 1, "unbounded correction")
         reg, why = reader.json(FV1_REGISTER, FV1_REGISTER_SCHEMA)
         _require_fv(not why and reg["title_id"] == reader.title_id and auth["register_sha256"] == reader.seen[FV1_REGISTER],
                     "correction register")
@@ -1157,6 +1299,13 @@ def fv1_expansion_permission(reader, proof_sha256, contract_sha256, action_sha25
         eligible = {i["id"] for i in reg["findings"] if i["status"] in ("OPEN", "REOPENED", "IN_PROGRESS")
                     and _fv1_descends(parents, proof_sha256, reviews[i["review_sha256"]]["media_sha256"])}
         _require_fv(set(auth["finding_ids"]) <= eligible, "unrelated or closed correction")
+        finding, = (i for i in reg["findings"] if i["id"] == auth["finding_ids"][0])
+        fv1_replay(finding, [entry["by"], reader.producer])
+        _fv1_sources(reader, reg, None, [entry["by"], reader.producer, *actors])
+        _fv_correction_target(payload, finding, auth["limits"])
+        _require_fv(fv1_action_sha256(action, payload) == action_sha256, "changed correction bytes")
+        reader.stable()
+        _fv_claim(reader, finding, auth)
         return "BOUNDED_CORRECTION"
     _require_fv(auth["scope"] == "EXPANSION" and auth["expansion"] is True, "unknown proof scope")
     subject = auth["subject"]
@@ -1179,23 +1328,35 @@ def fv1_expansion_permission(reader, proof_sha256, contract_sha256, action_sha25
 def fv1_dispatch(root, action, payload):
     """Before reservation, upload, execution and full assembly. Offline preproduction has no spend authority."""
     from . import prove, releasegate
-    root = Path(root).resolve()
-    if not (root / "prove").exists() and root.parent.parts[-2:] != ("production", "audiovisual"):
-        return  # pre-contract development only, outside the production tree
+    supplied = Path(root).absolute()
+    actual = supplied.resolve()
+    root = _fv_title(actual)
+    scope = _fv_title(supplied)
+    _require_fv(scope is None or (root is not None and scope.resolve() == root),
+                "FV-1 HOLD before dispatch: redirected title")
+    if root is None:
+        return  # development outside the production tree with no private proof
+    if root != actual:
+        payload = dict(payload, title_child=actual.relative_to(root).as_posix())
+    key = None
     try:
+        key = fv1_action_sha256(action, payload)
         reader = releasegate._Reader(root, None)
         _require_fv(reader.note("rights/assets.json"), "missing title or producer")
         rights = json.loads(reader.path("rights/assets.json").read_bytes())
         reader.title_id, reader.producer = rights["title"], rights["producer"]
         _require_fv(_fv_text(reader.title_id) and _fv_person(reader.producer), "invalid title or producer")
-        entry = prove.versions(root)[-1]
+        versions = prove.versions(root)
+        _require_fv(versions, "initial proof needs an independently bound production authority")
+        entry = versions[-1]
         permission = fv1_expansion_permission(reader, entry["film_sha256"], entry["contract_sha256"],
-                                              fv1_action_sha256(action, payload), action=action)
+                                              key, action=action, payload=payload)
         reader.stable()
         return permission
     except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError,
             RecursionError, prove.Refused, releasegate.Refused) as exc:
-        raise ValueError("FV-1 HOLD before dispatch: " + str(exc)[:120]) from exc
+        note = f" {action} action_sha256={key}" if key else ""
+        raise ValueError("FV-1 HOLD before dispatch: " + str(exc)[:120] + note) from exc
 
 
 def fv1_contribution(reader, film_sha, publication, now=None):

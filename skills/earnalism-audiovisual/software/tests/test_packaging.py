@@ -717,6 +717,10 @@ def test_fv1_staging_requires_a_new_verified_revision_and_never_delivers(tmp_pat
     with pytest.raises(ValueError, match="one pending"):
         stage()
     assert calls == ["request"]
+    reg["pending"] = []
+    with pytest.raises(ValueError, match="forked cut"):
+        stage(revision="fork")
+    assert calls == ["request"]
     assert item["status"] == "REGRESSION_PASSED"
 
 def test_fv1_exchange_stale_dropped_ack_and_idempotent_consumption(tmp_path, monkeypatch):
@@ -832,14 +836,169 @@ def test_fv1r01_expansion_and_exact_correction_are_different(tmp_path, monkeypat
     item.update(events=item["events"][:1], status="OPEN")
     _fv_write(tmp_path, rec, reg)
     rec["comparison"]["no_regression"] = False
-    fields = dict(scope="BOUNDED_CORRECTION", attempts=1, limits="single caption correction only",
-                  expansion=False, finding_ids=["A"], register_sha256=rec["closure"]["register_sha256"])
-    _fv_authority(tmp_path, monkeypatch, rec, con, **fields)
-    assert packaging.fv1_dispatch(tmp_path, "build", {}) == "BOUNDED_CORRECTION"
+    fields, payload = _fv_correction(tmp_path, rec)
+    _fv_authority(tmp_path, monkeypatch, rec, con, payload=payload, **fields)
+    assert packaging.fv1_dispatch(tmp_path, "build", payload) == "BOUNDED_CORRECTION"
     for override in (dict(attempts=2), dict(expansion=True), dict(finding_ids=["absent"]), dict(attempts=True)):
-        _fv_authority(tmp_path, monkeypatch, rec, con, **{**fields, **override})
+        _fv_authority(tmp_path, monkeypatch, rec, con, payload=payload, **{**fields, **override})
         with pytest.raises(ValueError):
-            packaging.fv1_dispatch(tmp_path, "build", {})
+            packaging.fv1_dispatch(tmp_path, "build", payload)
+
+
+def _fv_correction(root, rec):
+    path = root / packaging.FV1_REGISTER
+    reg = json.loads(path.read_bytes())
+    rec["comparison"]["no_regression"] = False
+    item = reg["findings"][0]
+    item.update(events=item["events"][:1], status="OPEN", scene="f01s008")
+    _fv_write(root, rec, reg)
+    fields = dict(scope="BOUNDED_CORRECTION", attempts=1, expansion=False, finding_ids=["A"],
+                  limits=dict(kind="stills", key="f01s008-1", candidates=1),
+                  register_sha256=rec["closure"]["register_sha256"])
+    payload = dict(kind="stills", spec=dict(scene="f01s008",
+                   items=[dict(key="f01s008-1", shot=1, candidates=1, seed=3)]))
+    return fields, payload
+
+
+@pytest.mark.parametrize("attack", ["wide", "scene", "other", "multi", "batch", "depth", "sfx", "limit",
+                                    "free", "bool", "duplicate", "child", "assemble", "chunk", "resume"])
+def test_fv1_held_build_scope_fails_before_claim(tmp_path, monkeypatch, attack):
+    rec, con = fv1_fixture()
+    install_fv1_history(tmp_path, rec, repaired=True)
+    fields, payload = _fv_correction(tmp_path, rec)
+    spec = payload["spec"]
+    row = spec["items"][0]
+    action = attack if attack in ("assemble", "resume") else "build"
+    if attack == "wide":
+        payload["kind"] = fields["limits"]["kind"] = "film_clips"
+        spec["scenes"] = ["f01s008", "f01s009"]
+    if attack == "other":
+        row.update(shot=2, key="f01s008-2")
+        fields["limits"]["key"] = row["key"]
+    if attack == "scene":
+        spec["scene"] = "f01s009"
+        row["key"] = fields["limits"]["key"] = "f01s009-1"
+    if attack == "multi":
+        spec["items"].append(dict(row))
+    if attack == "batch":
+        row["candidates"] = 2
+    if attack == "depth":
+        spec["depth_stills"] = ["other.png"]
+    if attack == "sfx":
+        spec["sfx"] = ["extra"]
+    if attack == "limit":
+        fields["limits"]["candidates"] = 2
+    if attack == "free":
+        fields["limits"] = "only this one"
+    if attack == "bool":
+        fields["limits"]["candidates"] = True
+    if attack == "duplicate":
+        fields["finding_ids"].append("A")
+    if attack == "chunk":
+        payload["chunk"] = {}
+    root = tmp_path / "chapter" if attack == "child" else tmp_path
+    _fv_authority(tmp_path, monkeypatch, rec, con, action=action, payload=payload, **fields)
+    with pytest.raises(ValueError, match="FV-1 HOLD"):
+        packaging.fv1_dispatch(root, action, payload)
+    assert not (tmp_path / "prove/fv1/consumed").exists()
+
+
+def test_fv1_single_atomic_claim_even_with_new_authorities(tmp_path, monkeypatch):
+    import concurrent.futures
+    rec, con = fv1_fixture()
+    install_fv1_history(tmp_path, rec, repaired=True)
+    fields, payload = _fv_correction(tmp_path, rec)
+    _fv_authority(tmp_path, monkeypatch, rec, con, payload=payload, **fields)
+
+    def try_once(_):
+        try:
+            return packaging.fv1_dispatch(tmp_path, "build", payload)
+        except ValueError as exc:
+            assert "consumed" in str(exc)
+            return "HELD"
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        assert sorted(pool.map(try_once, range(3))) == ["BOUNDED_CORRECTION", "HELD", "HELD"]
+    for seed in (4, 5, 6):
+        payload["spec"]["items"][0]["seed"] = seed
+        _fv_authority(tmp_path, monkeypatch, rec, con, payload=payload, **fields)
+        assert try_once(seed) == "HELD"
+    assert len(list((tmp_path / "prove/fv1/consumed").iterdir())) == 1
+
+
+def test_fv1_nested_title_inherits_and_cannot_reroute(tmp_path):
+    root = tmp_path / "production/audiovisual/film"
+    sub = root / "chapters/1"
+    sub.mkdir(parents=True)
+    outside = tmp_path / "other"
+    outside.mkdir()
+    (sub / "link").symlink_to(outside)
+    for p in (root, sub, sub / "link"):
+        with pytest.raises(ValueError, match="FV-1 HOLD"):
+            packaging.fv1_dispatch(p, "build", {})
+    assert packaging.fv1_dispatch(outside, "build", {}) is None
+
+
+def test_fv1_selected_input_digest_portable(tmp_path):
+    def on(mount, content):
+        mount.mkdir(exist_ok=True)
+        (mount / "f01s008-1.png").write_bytes(content)
+        return dict(kind="film_clips", spec=dict(art_dir=str(mount), depth_stills=["f01s008-1.png"]))
+    first = on(tmp_path / "one", b"fixture")
+    second = on(tmp_path / "two", b"fixture")
+    key = packaging.fv1_action_sha256("build", first)
+    assert packaging.fv1_action_sha256("build", second) == key
+    assert str(tmp_path) not in json.dumps(packaging.fv1_action_payload("build", first))
+    on(tmp_path / "one", b"changed")
+    assert packaging.fv1_action_sha256("build", first) != key
+
+
+@pytest.mark.parametrize("proxy", ["private relay", "INTAKE", "External-\u200bChat", "ｅｘｔｅｒｎａｌ.chat"])
+def test_fv1_pipeline_cannot_verify_or_close(tmp_path, proxy):
+    from copy import deepcopy
+    rec, _ = fv1_fixture()
+    reg = install_fv1_history(tmp_path, rec, repaired=True)
+    for step in (-1, -2):
+        item = deepcopy(reg["findings"][0])
+        item["events"][step]["by"] = proxy
+        with pytest.raises(ValueError):
+            packaging.fv1_replay(item, rec["makers"])
+    assert not packaging._fv_signer(proxy)
+
+
+def test_fv1_transcription_exact_and_independent():
+    lines = [f"{i}. observation {i}" for i in range(1, 6)]
+    data = "\n".join(lines).encode()
+    for by, rows in [("Editor", lines), ("private relay", lines), ("Second", lines[:1]),
+                     ("Second", lines[::-1]), ("Second", lines + ["extra"])]:
+        with pytest.raises(ValueError):
+            packaging._fv1_transcription(data, dict(by=by, findings=rows), ["editor"])
+    packaging._fv1_transcription(data, dict(by="Second", findings=lines), ["editor"])
+
+
+def test_fv1_fork_is_not_a_linear_retest():
+    edges = [dict(media_sha256=x*64, parent_sha256="d"*64, proof_sha256="c"*64) for x in "ab"]
+    with pytest.raises(ValueError, match="share a parent"):
+        packaging._fv1_parents(dict(lineage=edges))
+
+
+def test_fv1_private_outputs_refused_in_checkout(tmp_path):
+    import importlib.util
+    repo = Path(__file__).resolve().parents[4]
+    spec = importlib.util.spec_from_file_location("held_viewer", repo / "production/audiovisual/compliance/fv1/player.py")
+    player = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(player)
+    box = tmp_path / "public"
+    box.mkdir(mode=0o700)
+    (box / ".git").mkdir()
+    media = tmp_path / "in.mp4"
+    media.write_bytes(b"inert")
+    with pytest.raises(ValueError, match="repository"):
+        player.build(media, "a"*64, "", "", "", "", box / "page.html")
+    with pytest.raises(ValueError, match="repository"):
+        _fv_loop().save(box / "active.json", None, {})
+    assert not (box / "active.json").exists() and not (box / "page.html").exists()
+    assert not (box / "active.lock").exists()
 
 
 def test_fv1r02_two_cuts_retest_without_invented_second_repair(tmp_path):

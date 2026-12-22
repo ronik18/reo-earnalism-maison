@@ -34,7 +34,14 @@ def parse_srt(text):
 
 def build(media, expected, title, language, lang, audience, output, captions=None, expected_cues=None, full_export=False):
     media = Path(media).resolve(strict=True)
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "skills/earnalism-audiovisual/software"))
+    try:
+        from eav.packaging import fv1_private_output
+    finally:
+        sys.path.pop(0)
     path = Path(output)
+    fv1_private_output(path)
     if path.suffix.lower() != '.html' or path.is_symlink() or path.resolve() == media:
         raise ValueError('Use a separate HTML output')
     if media.suffix.lower() != '.mp4':

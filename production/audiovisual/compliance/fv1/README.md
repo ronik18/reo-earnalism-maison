@@ -1,3 +1,18 @@
+### Second review follow-up · PR 136 comment 7946270301
+
+FIX FIRST. Keep integration and dispatch held. Retest the following changes independently.
+
+- 1. The patch includes synthetic job fixtures without exempting production.
+- 4. Bind the actual selected media bytes across hosts.
+- 6. Bound corrections to one exact shot, scene, item and candidate. Exclusive consumption is local only. No permission for cross-host dispatch.
+- 7. Resolve child roots to the parent title.
+- 8. Hold free prose without verbatim numbered independent evidence.
+- 9–11. Reject reserved actor aliases and forks and protect private evidence.
+- 5 remains partial. Digest and count checks do not confer signing authority. Complete lifecycle writers remain outstanding.
+- 2, 3, 12, 13 remain open. Resolve the private relay, named dated independent grants and Colab entry-time validation. Wait for rule 14 and owner hashes before replaying on rule 15.
+
+Local synthetic results (overlapping runs) {"critical1": "161 passed, 14 deselected in 2.49s", "corrections2": "43 passed, 132 deselected in 1.03s", "loopback": "6 passed in 4.12s", "matrix": "407 passed, 6 deselected, 121 subtests passed in 107.79s (0:01:47)"}
+
 # FV-1 integration handoff
 
 Reviewed against `2bee65622bc18c4371babc785178d48306f04d6b`. The WS-F contribution extends the

@@ -6,7 +6,7 @@
  mobile/node_modules/
 +
 +# Private FV-1 responses, reviewer identity and evidence
-+/production/audiovisual/*/prove/fv1/
++/production/audiovisual/**/prove/fv1/
 --- a/docs/media-studio/CHECKPOINT.json
 +++ b/docs/media-studio/CHECKPOINT.json
 @@ -1,4 +1,5 @@
@@ -327,10 +327,10 @@
 +    with pytest.raises(releasegate.Refused, match="FV-1"):
 +        packaging.manual_export(tmp_path, tmp_path/"film.mp4", decision_path=tmp_path/"release"/"old.json",
 +                                metadata={"title": "title"}, account_id="acc")
-
-
+ 
+ 
  def test_fv1_one_frame_does_not_establish_playback():
-@@ -1055,3 +1065,37 @@
+@@ -1214,3 +1224,66 @@
              packaging.fv1_replay(item, rec["makers"])
      retry[2].update(method_difference="Change key timing instead of replacing frames")
      assert packaging.fv1_replay(item, rec["makers"]) == "FIX_IMPLEMENTED"
@@ -354,7 +354,7 @@
 +    repo = Path(__file__).resolve().parents[4]
 +    subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
 +    (tmp_path / ".gitignore").write_bytes((repo / ".gitignore").read_bytes())
-+    for name in ("production-one", "production-two", "production-three"):
++    for name in ("production-one", "production-two", "production-three", "series/chapter"):
 +        for path in ("register.json", "history/old", "reviews/viewer", "sources/cut.json", "evidence/owner"):
 +            assert subprocess.run(["git", "check-ignore", "--quiet", f"production/audiovisual/{name}/prove/fv1/{path}"],
 +                                  cwd=tmp_path).returncode == 0
@@ -368,3 +368,106 @@
 +    ref = json.loads((skill.parents[1] / "docs/media-studio/CHECKPOINT.json").read_text())["fv1"]
 +    assert set(ref) == {"handoff", "status"} and (skill.parents[1] / ref["handoff"]).is_file()
 +    assert "required" in ref["status"].lower()
++
++
++def fv1_job_fixture(patches, root):
++    """Only for these fake, temporary job tests. Issue real synthetic records per exact action."""
++    import threading
++    base = Path(root).resolve()
++    assert base.parent.parts[-2:] == ("production", "audiovisual")
++    assert (base.parent.parent.parent / ".git").is_dir()
++    assert not (base.parent.parent.parent / ".git/HEAD").exists()
++    rights = base / "rights/assets.json"
++    if (base / "prove/fv1").exists() or rights.exists():
++        assert json.loads(rights.read_bytes()) == dict(title="fixture", producer="fixture-producer")
++    original = packaging.fv1_dispatch
++    test_lock = threading.Lock()
++
++    def dispatch(path, action, payload):
++        if Path(path).resolve() != base:
++            return original(path, action, payload)
++        # Simulate the other writer for the fixture title only. The actual dispatcher
++        # still reads and checks the proof, authority, review evidence and action hash.
++        with test_lock, pytest.MonkeyPatch.context() as phase:
++            record, contract = fv1_fixture()
++            install_fv1_history(base, record)
++            _fv_authority(base, phase, record, contract, action=action, payload=payload)
++            result = original(path, action, payload)
++            assert result == "EXPANSION"
++            return result
++
++    patches.setattr(packaging, "fv1_dispatch", dispatch)
+--- a/skills/earnalism-audiovisual/software/tests/test_modal_run.py
++++ b/skills/earnalism-audiovisual/software/tests/test_modal_run.py
+@@ -620,6 +620,12 @@
+         if not outside:
+             (self.d / ".git").mkdir(exist_ok=True)
+         self.root = self.titles / "selfish-giant"
++        if not outside:
++            from pytest import MonkeyPatch
++            from tests.test_packaging import fv1_job_fixture
++            test_approval = MonkeyPatch()
++            self.addCleanup(test_approval.undo)
++            fv1_job_fixture(test_approval, self.root)
+         src = self.d / "src.json"
+         src.write_text(json.dumps(SOURCE))
+         rates = self.d / "rates.json"
+--- a/skills/earnalism-audiovisual/software/tests/test_film_jobs.py
++++ b/skills/earnalism-audiovisual/software/tests/test_film_jobs.py
+@@ -21,8 +21,11 @@
+ 
+ 
+ @pytest.fixture
+-def title(tmp_path):
+-    return Title(tmp_path, rates={**BASE_RATES, **FILM_RATES})
++def title(tmp_path, monkeypatch):
++    from tests.test_packaging import fv1_job_fixture
++    title = Title(tmp_path, rates={**BASE_RATES, **FILM_RATES})
++    fv1_job_fixture(monkeypatch, title.root)
++    return title
+ 
+ 
+ def _ready(t, sids=None, specs=True):
+--- a/skills/earnalism-audiovisual/software/tests/test_redo_units.py
++++ b/skills/earnalism-audiovisual/software/tests/test_redo_units.py
+@@ -48,6 +48,11 @@
+         self.rates.write_text(json.dumps(RATES), encoding="utf-8")
+         # the Modal caps modal-request reads, from the rates.json beside the ledger
+         self.root.parent.mkdir(parents=True, exist_ok=True)
++        from pytest import MonkeyPatch
++        from tests.test_packaging import fv1_job_fixture
++        test_approval = MonkeyPatch()
++        self.addCleanup(test_approval.undo)
++        fv1_job_fixture(test_approval, self.root)
+         (self.root.parent / "rates.json").write_text(json.dumps({"modal_month_cap_usd": 42.5,
+                                                                  "modal_title_cap_usd": 6.0}), encoding="utf-8")
+ 
+--- a/skills/earnalism-audiovisual/software/tests/test_orchestrate.py
++++ b/skills/earnalism-audiovisual/software/tests/test_orchestrate.py
+@@ -627,6 +627,10 @@
+ r2 = FakeR2()
+ r2.store = DirStore(sys.argv[1])
+ modal_requests.default_opener = lambda: r2
++if sys.argv[2] in ("job", "modal-request"):
++    from pytest import MonkeyPatch
++    from tests.test_packaging import fv1_job_fixture
++    fv1_job_fixture(MonkeyPatch(), sys.argv[sys.argv.index("--root") + 1])
+ cli._detach_stdin()
+ sys.exit(cli.main(sys.argv[2:]))
+ """
+@@ -641,12 +645,14 @@
+     return runner
+ 
+ 
+-def test_two_titles_share_ledger_under_cap(tmp_path):
++def test_two_titles_share_ledger_under_cap(tmp_path, monkeypatch):
+     """Two titles on one ledger, run in two threads through the real CLI (modal-request writes the request and the
+     pending row under the ledger lock). The caps allow one job's worst case only: exactly one is requested."""
+     spec = lambda sid: json.dumps({"scene": sid, "items": [
+         {"key": f"{sid}-1", "prompt": "a quiet room with a lamp", "seed": 1, "candidates": 2}]})
+     probe = Title(tmp_path / "probe", "probe")      # the same film-wide build elsewhere: its worst case sets the caps
++    from tests.test_packaging import fv1_job_fixture
++    fv1_job_fixture(monkeypatch, probe.root)
+     _ready_scenes(probe, spec=spec)
+     assert run("job", "stills", "--root", probe.root, "--film", 1, "--rates", probe.rates, "--film-wide",
+                "--job-id", "probe-stills-f01")[0] == 0

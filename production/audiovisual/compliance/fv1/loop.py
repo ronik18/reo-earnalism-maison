@@ -35,6 +35,7 @@ def read(file, pin=None):
 
 def save(path, previous, data):
     """Compare under a per-register lock. A stale worker may not erase newer findings."""
+    fv.fv1_private_output(path, archive=True)
     check(not path.is_symlink() and path.parent.stat().st_mode & 0o077 == 0, "private register required")
     with path.with_suffix(".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -97,6 +98,7 @@ def ingest(reg, source, pin, req, now):
     check(req["id"] == rid and source["contract_sha256"] == req["contract_sha256"]
           and source["cut_sha256"] == req["cut_sha256"] and source["media_id"] == req["media_id"],
           "unbound review")
+    row["finding_count"] = len(row["finding_ids"])
     fv.fv1_external(row, source)
     new = []
     for n, (key, raw) in enumerate(zip(row["finding_ids"], source[field])):
@@ -300,6 +302,10 @@ def stage(reg, root, helper_sha, run, admission, media, proof_pin):
     earlier = [r for r in reg["reviews"] if r["kind"] == "external" and r["film"] == proof["film"]]
     check(not any(r["media_sha256"] == cut or r["revision"] == proof["revision"] for r in earlier),
           "duplicate revision")
+    # Catch a second child before any wire side effect, including after a cleared pending flag.
+    edges = reg.get("lineage", []) + list(reg.get("staged", {}).values())
+    check(not any(x.get("parent_sha256") == proof["previous_sha256"] or x["media_sha256"] == cut
+                  for x in edges), "already staged child or forked cut")
     active = reg["active"].get(proof["film"])
     check(active and active["media_sha256"] == proof["previous_sha256"]
           and active["contract_sha256"] == proof["contract_sha256"], "stale active baseline")
@@ -328,6 +334,7 @@ def stage(reg, root, helper_sha, run, admission, media, proof_pin):
           and all(saved[k] == proof[k] for k in ("film", "revision", "media_id", "format", "contract_sha256")),
           "staged request binding")
     reg.setdefault("staged", {})[req["id"]] = {
+        "parent_sha256": proof["previous_sha256"],
         "ids": proof["ids"], "proof_sha256": proof_pin, "request_sha256": req["sha256"],
         "source_provenance_sha256": proof["source_provenance_sha256"], "coverage": proof["coverage"],
         "limitations": proof["limitations"],
@@ -348,6 +355,7 @@ def main():
     parser.add_argument("--media", type=Path)
     args = parser.parse_args()
     os.umask(0o077)
+    fv.fv1_private_output(args.register, archive=True)
     old = sha(args.register)
     reg = read(args.register, old)
     reconcile(reg, args.exchange, args.helper_sha, args.run, dt.datetime.now(dt.timezone.utc))
