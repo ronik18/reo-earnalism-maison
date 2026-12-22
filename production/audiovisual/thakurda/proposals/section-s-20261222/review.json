@@ -1,0 +1,234 @@
+{
+  "attempt_started": false,
+  "authority": "S, T, AH. 1344x768 only, no fallback, no extra candidate.",
+  "canonical": "8346cc90f49f2ca68a24bdb67443ddda372fb4ef",
+  "check": "Native hashes plus downsampled visual inspection. No temporal or independent acceptance.",
+  "criteria": "9aba910a66b6567b4faffda48041c21cd904794351688e97d20ba3fb1f1cfa9a",
+  "disposition": "HOLD",
+  "edit_file_sha256": "1cc0bad5f318145c646f7b38d04982ab59afae1885e15da53038ca3fdf1b5829",
+  "forecast": {
+    "basis": "Reference arithmetic only. The shared rate is not bound to native 1344x768 or this model revision. Do not reserve on this estimate.",
+    "compute": {
+      "decode_s": 1500,
+      "export_s": 120,
+      "gpu": "a100",
+      "items": 2,
+      "kind": "edit",
+      "steps": 40,
+      "takes": 1
+    },
+    "cu": 3.4787500000000002,
+    "hourly": 4.5,
+    "margin": 1.15,
+    "qualified": false,
+    "rates_sha256": "63e2f2f579fa661db49d33997a31c0354ba0ac44066034bccfeef758d5d2cf68",
+    "seconds": 2783.0
+  },
+  "geometry_patch_sha256": "c5406743e4086570753b0ee0964e988a839db4a44aa83b16e039e6e31ded7cf6",
+  "integrator_base": "2bee65622bc18c4371babc785178d48306f04d6b",
+  "listing": {
+    "allocation": false,
+    "control": {
+      "assignment_count": null,
+      "observed_at": "2026-12-22T07:34:56.891680+00:00",
+      "readable": false,
+      "schema": "eav.colab-assignment-list/1"
+    },
+    "observer_sha256": "ba1938f90c8a4a2f3b0764115ab1cfdf82ae131b0de417fe4f1acd4137333cb5",
+    "result": {
+      "assignment_count": 0,
+      "observed_at": "2026-12-22T07:34:58.501700+00:00",
+      "readable": true,
+      "schema": "eav.colab-assignment-list/1"
+    },
+    "sdk": {
+      "sha256": "5cfa6929c7abda92e4c23ebb8e8ad45b4bd1110eaa3a9af4b5bd89827eb46c05",
+      "version": "0.8.1"
+    }
+  },
+  "listing_with_vendor_file_control": {
+    "allocation": false,
+    "control": {
+      "assignment_count": null,
+      "observed_at": "2026-12-22T08:05:26.834863+00:00",
+      "readable": false,
+      "schema": "eav.colab-assignment-list/1"
+    },
+    "observer_sha256": "ba1938f90c8a4a2f3b0764115ab1cfdf82ae131b0de417fe4f1acd4137333cb5",
+    "result": {
+      "assignment_count": 0,
+      "observed_at": "2026-12-22T08:05:27.525022+00:00",
+      "readable": true,
+      "schema": "eav.colab-assignment-list/1"
+    },
+    "sdk": {
+      "sha256": "5cfa6929c7abda92e4c23ebb8e8ad45b4bd1110eaa3a9af4b5bd89827eb46c05",
+      "version": "0.8.1"
+    },
+    "state_files_unchanged": true
+  },
+  "literary": "4d616a35624c2f7c19526259ad5a4c11cd4e3e75",
+  "observations": {
+    "conditioning": "Warm candle and dark window in both room and anchor references must not transfer. Inspected stills only, neither shot 4 alternative exists yet.",
+    "shot1": "Both the standing version and the slatted bed, peach-edged seated version fail continuity.",
+    "shot3": "Two distinct men on a mat. The older has white facial hair. Neither is the isolated black moustache and grey hair speaker.",
+    "shot4": "Round 5 has black hair and a youthful face. No reuse.",
+    "shot5": "Five visitors from behind lack hair detail and cannot bridge eye-lines alone. Keep held.",
+    "shot7": "No generation. Packet appears unsupported. Hand and edge continuity still need a controlled repair.",
+    "shot9": "White moustache and different identity. Do not substitute."
+  },
+  "paper_sources": "../section-s-20261219/",
+  "partial_qualification": "The live zero count and invalid-body control qualify only those paths. No positive live control and no injected allocation driver tested.",
+  "plan_approvals": {},
+  "plan_digest": "1436cd19c963d782bc1642295a5d0d47f829067b2074bb95d95e016ce55f2ae9",
+  "plans": {
+    "kailas": {
+      "approval": null,
+      "change_set": [
+        "04 subject, framing and bible_refs only",
+        "08 G1 phrase only",
+        "approved fidelity appendix"
+      ],
+      "fresh_plan_file_sha256": null,
+      "input_sha256": "c5462eb57d10f879e26eef1e9e84d74963d7e65d5d2827dff463b76e0a00adb2",
+      "paper_plan_bytes": "865b2257704a757f85d62ce43aa41bfb71e5723cbd5617316ad040f24dd97b70",
+      "plan_sha256": "7d88eb3335504558cd34e968db7e71db4edaea74964ba06dcc319b724c678bc8",
+      "section_s": {
+        "baseline_timing_sha256": "4f744c295b461b6c9d1ae00e7f44ff4c6d38cf839971dded3cbed7f484977866",
+        "item_sha256": "320c2cffad65b051aef4b3c63eefc799d5df95940b21c5d1c930538d8249a72d",
+        "principal_ruling": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
+        "variant": "kailas"
+      },
+      "shot_span_seconds": [
+        [
+          10.248,
+          15.489
+        ],
+        [
+          15.489,
+          19.163
+        ],
+        [
+          19.163,
+          23.629
+        ]
+      ]
+    },
+    "neighbour": {
+      "approval": null,
+      "change_set": [
+        "04 subject, framing and bible_refs only",
+        "08 G1 phrase only",
+        "approved fidelity appendix"
+      ],
+      "fresh_plan_file_sha256": null,
+      "input_sha256": "ff38ad0b02add51ece98042550011b2f05e4b8b66c5ef24244b38444deec26d9",
+      "paper_plan_bytes": "f302d2f75302328c61b34f2ec0b632deea52d8a6e2cad714ba0254770c1271cf",
+      "plan_sha256": "f21722f8fb8354fdd7c0ab0bf4f7f7e5f9099e70538dee47cd5d23466f6dbf38",
+      "section_s": {
+        "baseline_timing_sha256": "4f744c295b461b6c9d1ae00e7f44ff4c6d38cf839971dded3cbed7f484977866",
+        "item_sha256": "80dd0ef4c8a78c983d06cc0da968392069d7b7d4f7a623f046adfe644b8e029a",
+        "principal_ruling": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
+        "variant": "neighbour"
+      },
+      "shot_span_seconds": [
+        [
+          10.248,
+          15.489
+        ],
+        [
+          15.489,
+          19.163
+        ],
+        [
+          19.163,
+          23.629
+        ]
+      ]
+    }
+  },
+  "reservation": false,
+  "reuse": {
+    "anchor0b7": {
+      "decision": "CONDITIONING_ONLY",
+      "sha256": "0b7f0e29b716ea34855473ec46955267c9512de8a7aab232cc6bcecb63bf5fbe",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "crop014e": {
+      "decision": "CONDITIONING_ONLY",
+      "sha256": "014e6dd906502fb53e987f9275f528defcd0b84c8febd9e42275914e4956aeb7",
+      "size": [
+        265,
+        320
+      ]
+    },
+    "rooma48": {
+      "decision": "CONDITIONING_ONLY",
+      "sha256": "a48d434b007cfae234d8704fed36f2a2a163f6b10c89de830ff7c079d763f59d",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "round5-shot4": {
+      "decision": "NO",
+      "sha256": "49e06eab62ec028fe3871c6a158a2bcf289b45dc1ca2954ad9686d0ad7a400d8",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "shot1-a74": {
+      "decision": "NO",
+      "sha256": "a74ed6cfe2f7cce0d1a83279ab546944dfe4cce43b3a249fdf1c637a17f0b524",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "shot1-ba4": {
+      "decision": "NO",
+      "sha256": "ba407fad49f337b8c32282bac7d3b25b6623bd3f92ce5f9096306d3857886e40",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "shot3-c1": {
+      "decision": "HOLD",
+      "sha256": "0e202be74821b58f09c0c22553ca9fa0c8a48e08644d2313b45e0ab0695433b6",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "shot5-c1": {
+      "decision": "HOLD",
+      "sha256": "669dbc9d28dea10456f3b871ef0eac5d0f339a7859369a0dd358ca5fe5b23dc4",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "shot7-c1": {
+      "decision": "HOLD",
+      "sha256": "85995263faed3c62a3547bed859c7c7da5de9266bd32f5ec5ac4da50339068b9",
+      "size": [
+        1328,
+        1328
+      ]
+    },
+    "shot9-c1": {
+      "decision": "HOLD",
+      "sha256": "81b12c89cbe053855fe6e0119e24f990ef1b0b7b2167ccb28444347eb2ec4744",
+      "size": [
+        1328,
+        1328
+      ]
+    }
+  },
+  "scope": "ONE paired attempt only after independent approval, model pins, route qualification, single canonical reservation. HOLD."
+}

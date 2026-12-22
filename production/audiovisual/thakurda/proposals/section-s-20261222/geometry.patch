@@ -1,0 +1,292 @@
+--- a/skills/earnalism-audiovisual/software/eav/colab_jobs.py
++++ b/skills/earnalism-audiovisual/software/eav/colab_jobs.py
+@@ -834,8 +834,8 @@
+ ''', r'''def section_s_size(item):
+     size = item.get("native_size")
+     if (not isinstance(size, dict) or set(size) != {"width", "height"}
+-            or any(type(size[k]) is not int or size[k] != 1328 for k in size)):
+-        raise RuntimeError("section_s requires exact native1328, never rounded")
++            or any(type(v) is not int for v in size.values()) or (size["width"], size["height"]) != (1344, 768)):
++        raise RuntimeError("section_s requires exact native1344x768, never rounded")
+     return size["width"], size["height"]
+
+
+@@ -939,7 +939,7 @@
+         file = path.parent / name
+         raw = file.read_bytes()
+         with Image.open(file) as image:
+-            if image.format != "PNG" or image.mode != "RGB" or image.size != (1328, 1328):
++            if image.format != "PNG" or image.mode != "RGB" or image.size != (1344, 768):
+                 raise RuntimeError("section_s cannot close a non-native PNG")
+             rgb_hashes[name] = hashlib.sha256(image.tobytes()).hexdigest()
+         file_hashes[name] = hashlib.sha256(raw).hexdigest()
+@@ -1005,10 +1005,10 @@
+ '''),
+     (r'''MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELINE,
+ ''', r'''MODEL_INFO = {"repo": MODEL_REPO, "revision": revision, "pipeline": EDIT_PIPELINE,
+-              "pin_receipt_sha256": PIN_RECEIPT_SHA256, "native_size": {"width": 1328, "height": 1328},
++              "pin_receipt_sha256": PIN_RECEIPT_SHA256, "native_size": {"width": 1344, "height": 768},
+ '''),
+     (r'''              "output_size": "source size (LANCZOS)",
+-''', r'''              "output_size": "native1328; no resizing",
++''', r'''              "output_size": "native1344x768; no resizing",
+ '''),
+     (r'''        width, height = edit_size(*src.size)
+     gen = torch.Generator("cpu").manual_seed(item["seed"])
+@@ -1963,8 +1963,8 @@
+                 or type(item.get("candidates")) is not int
+                 or item["candidates"] != 1 or item.get("mask") is not None or item.get("canvas") is not None
+                 or not isinstance(size, dict) or set(size) != {"width", "height"}
+-                or any(type(size[k]) is not int or size[k] != 1328 for k in size)):
+-            raise ValueError("section_s each variant needs one image, native1328, no mask/canvas")
++                or any(type(v) is not int for v in size.values()) or (size["width"], size["height"]) != (1344, 768)):
++            raise ValueError("section_s each variant needs one image, native1344x768, no mask/canvas")
+         if item["variant"] == "neighbour":
+             if (not isinstance(item.get("source"), dict) or set(item["source"]) != {"derivative"}
+                     or item.get("refs") != []):
+@@ -2857,9 +2857,9 @@
+         section_s = _section_s_contract(record, spec)
+         if section_s:
+             _cell_source(_TEMPLATES / "edit_cell.py.txt", section_s=True)  # validate source/AST before reserving
+-        if section_s and (rates.get("edit", {}).get("native_size") != {"width": 1328, "height": 1328}
++        if section_s and (rates.get("edit", {}).get("native_size") != {"width": 1344, "height": 768}
+                           or rates.get("edit", {}).get("model_revision") != section_s["revision"]):
+-            raise ValueError("section_s forecast rate must explicitly bind native1328 and model revision")
++            raise ValueError("section_s forecast rate must explicitly bind native1344x768 and model revision")
+         items, members = _edit_items(record, spec)
+         pilot = spec.get("pilot") if isinstance(spec.get("pilot"), dict) else {}
+         placement = edit_placement(spec)   # in job.json only when it is not the default: older jobs build unchanged
+--- a/skills/earnalism-audiovisual/software/eav/importer.py
++++ b/skills/earnalism-audiovisual/software/eav/importer.py
+@@ -148,11 +148,11 @@
+     for row in rows:
+         size = row.get("native_size")
+         if (not isinstance(size, dict) or set(size) != {"width", "height"}
+-                or any(type(size[k]) is not int or size[k] != 1328 for k in size)
++                or any(type(v) is not int for v in size.values()) or (size["width"], size["height"]) != (1344, 768)
+                 or row.get("base") != "f01s008-4" or type(row.get("candidate")) is not int
+                 or row["candidate"] != 1 or row.get("canvas") is not None or row.get("mask") is not None
+                 or row.get("key") != "f01s008-4--v-" + row["variant"] + "--c1"):
+-            raise ImportHeld("section_s invalid native1328 declaration or variant identity")
++            raise ImportHeld("section_s invalid native1344x768 declaration or variant identity")
+     return rows
+
+
+@@ -301,12 +301,12 @@
+                 raise ValueError("PNG ending")
+             ended = True
+         offset = end
+-    if not ended or header is None or header[:8] != (1328).to_bytes(4, "big") * 2 or header[8:12] != bytes((8, 2, 0, 0)) or header[12] not in (0, 1):
++    if not ended or header is None or header[:8] != (1344).to_bytes(4, "big") + (768).to_bytes(4, "big") or header[8:12] != bytes((8, 2, 0, 0)) or header[12] not in (0, 1):
+         raise ValueError("native RGB8 PNG header")
+     passes = [(0, 0, 1, 1)] if header[12] == 0 else [(0,0,8,8),(4,0,8,8),(0,4,4,8),(2,0,4,4),(0,2,2,4),(1,0,2,2),(0,1,1,2)]
+     rows = []
+     for x, y, dx, dy in passes:
+-        width, height = max(0, (1328 - x + dx - 1) // dx), max(0, (1328 - y + dy - 1) // dy)
++        width, height = max(0, (1344 - x + dx - 1) // dx), max(0, (768 - y + dy - 1) // dy)
+         if width:
+             rows.extend([1 + width * 3] * height)
+     expected = sum(rows)
+@@ -348,7 +348,7 @@
+         raise ImportHeld("section_s returned quantized or mismatching model precision; bf16 required")
+     native = model.get("native_size")
+     if (not isinstance(native, dict) or set(native) != {"width", "height"}
+-            or any(type(native[k]) is not int or native[k] != 1328 for k in native)):
++            or any(type(v) is not int for v in native.values()) or (native["width"], native["height"]) != (1344, 768)):
+         raise ImportHeld("section_s returned native size differs from its bound inputs")
+     pngs = [row["key"] + ".png" for row in rows]
+     receipt_kinds = {"model-pin-receipt.json": "model_pin_receipt",
+@@ -399,7 +399,7 @@
+             _section_s_png_complete(raw)
+             with Image.open(io.BytesIO(raw)) as image:
+                 image.load()
+-                if image.format != "PNG" or image.mode != "RGB" or image.size != (1328, 1328):
++                if image.format != "PNG" or image.mode != "RGB" or image.size != (1344, 768):
+                     raise ImportHeld("section_s completed output must be native RGB PNG: " + name)
+                 digest = hashlib.sha256(image.tobytes()).hexdigest()
+         except (OSError, ValueError, zlib.error) as error:
+--- a/skills/earnalism-audiovisual/software/tests/test_thakurda_section_s_job.py
++++ b/skills/earnalism-audiovisual/software/tests/test_thakurda_section_s_job.py
+@@ -36,7 +36,7 @@
+ }
+ RATES = {"edit": {"s_per_step": 1.0, "units_per_hour": 3.2,
+                   "units_per_hour_a100": 4.5, "decode_s": 30, "export_s": 20,
+-                  "native_size": {"width": 1328, "height": 1328}, "model_revision": PIN}}
++                  "native_size": {"width": 1344, "height": 768}, "model_revision": PIN}}
+
+
+ def digest(data):
+@@ -97,7 +97,7 @@
+                  "box": [2, 3, 12, 15], "rgb_sha256": digest(crop.tobytes()),
+                  "path": "specs/neighbour-crop.png", "sha256": digest(child.read_bytes())}
+         common = {"key": "f01s008-4", "candidates": 1, "steps": 40, "true_cfg_scale": 4.0,
+-                  "seed": 1788442679, "negative": "extra people", "native_size": {"width": 1328, "height": 1328}}
++                  "seed": 1788442679, "negative": "extra people", "native_size": {"width": 1344, "height": 768}}
+         self.spec = {"target": "film-01", "min_vram_gib": 70, "gpu_fallback": "none",
+                      "section_s": {"revision": PIN, "model_files_sha256": {"model_index.json": "1" * 64},
+                                    "plan_approvals": {}},
+@@ -223,7 +223,7 @@
+         self.assertEqual(rows[0]["source_derivative"], self.spec["items"][0]["source"]["derivative"])
+         self.assertEqual(rows[0]["refs"], [])
+         self.assertEqual(rows[1]["refs"][0]["ref"], "anchor-kailas-everyday")
+-        self.assertTrue(all(x["native_size"] == {"width": 1328, "height": 1328} for x in rows))
++        self.assertTrue(all(x["native_size"] == {"width": 1344, "height": 768} for x in rows))
+         with tempfile.TemporaryDirectory() as tmp, patch.object(jobs, "built_from", return_value=None):
+             result = jobs._write_notebook_bundle("edit", plan, "section-s-fixture", "thakurda", Path(tmp) / "job", 1000, 70)
+             nb = json.loads(Path(result["notebook"]).read_text())
+@@ -351,10 +351,10 @@
+         self.source, self.helpers = runtime_helpers()
+
+     def test_exact_native_size_no_rounding_or_upscale(self):
+-        size = self.helpers["section_s_size"]({"native_size": {"width": 1328, "height": 1328}})
+-        self.assertEqual(size, (1328, 1328))
++        size = self.helpers["section_s_size"]({"native_size": {"width": 1344, "height": 768}})
++        self.assertEqual(size, (1344, 768))
+         self.assertEqual(self.helpers["section_s_output"](Image.new("RGB", size), size).size, size)
+-        for actual in [(1024, 1024), (1312, 1328), (1344, 1344)]:
++        for actual in [(1328, 1328), (768, 1344), (1024, 1024), (1312, 1328), (1344, 1344)]:
+             with self.subTest(actual=actual), self.assertRaises(RuntimeError):
+                 self.helpers["section_s_output"](Image.new("RGB", actual), size)
+         with self.assertRaises(RuntimeError):
+@@ -394,7 +394,7 @@
+             out.mkdir()
+             expected = {"model_index.json": digest((model / "model_index.json").read_bytes())}
+             rows = [{"key": "f01s008-4--v-" + v + "--c1", "variant": v, "base": "f01s008-4", "candidate": 1,
+-                     "native_size": {"width": 1328, "height": 1328}, "instruction": "fixture instruction",
++                     "native_size": {"width": 1344, "height": 768}, "instruction": "fixture instruction",
+                      "instruction_sha256": digest(b"fixture instruction"), "keep_clause": ""}
+                     for v in ("neighbour", "kailas")]
+             calls = []
+@@ -432,7 +432,7 @@
+
+     def test_runtime_refuses_four_images_wrong_variant_or_extra_key(self):
+         rows = [{"key": "f01s008-4--v-" + v + "--c1", "variant": v, "base": "f01s008-4", "candidate": 1,
+-                 "native_size": {"width": 1328, "height": 1328}, "instruction": "fixture instruction",
++                 "native_size": {"width": 1344, "height": 768}, "instruction": "fixture instruction",
+                      "instruction_sha256": digest(b"fixture instruction"), "keep_clause": ""}
+                     for v in ("neighbour", "kailas")]
+         validate = self.helpers["section_s_items"]
+@@ -496,7 +496,7 @@
+                 scope = {**self.helpers, "OUT_DIR": out, "INPUT_ZIP_SHA256": "a" * 64,
+                          "EXPECTED": ["a.png", "b.png"], "item": item, "todo": [item],
+                          "IMAGES": {} if missing_ref else {"ref.png": "reference"}, "first": "source",
+-                         "width": 1328, "height": 1328, "gen": "generator", "STEP_HOOK": {}, "pipe": pipe,
++                         "width": 1344, "height": 768, "gen": "generator", "STEP_HOOK": {}, "pipe": pipe,
+                          "_receipt": "fixture pin bytes", "SECTION_S_PREEXISTING": False,
+                          "SECTION_S_GENERATION_BEGAN": False, "SECTION_S_MODEL_LOAD_BEGAN": False,
+                          "_append": lambda name, row: records.append((name, row))}
+@@ -520,11 +520,11 @@
+         with tempfile.TemporaryDirectory() as tmp:
+             root = Path(tmp); path = root / "section-s-attempt.json"; keys = ["a.png", "b.png"]
+             self.helpers["claim_section_s_attempt"](path, "a" * 64, keys)
+-            (root / keys[0]).write_bytes(png(Image.new("RGB", (1328, 1328), "white")))
++            (root / keys[0]).write_bytes(png(Image.new("RGB", (1344, 768), "white")))
+             with self.assertRaises(FileNotFoundError):
+                 self.helpers["close_section_s_attempt"](path, "a" * 64, keys)
+             self.assertEqual(json.loads(path.read_text())["state"], "STARTED_OUTCOME_REQUIRES_RECONCILIATION")
+-            (root / keys[1]).write_bytes(png(Image.new("RGB", (1328, 1328), "blue")))
++            (root / keys[1]).write_bytes(png(Image.new("RGB", (1344, 768), "blue")))
+             closed = self.helpers["close_section_s_attempt"](path, "a" * 64, keys)
+             self.assertEqual(closed["state"], "COMPLETE")
+             for name in keys:
+@@ -561,7 +561,7 @@
+             self.members = {name: z.read(name) for name in z.namelist()}
+         self.data = json.loads(self.members["job.json"])
+         self.zip_sha = digest(Path(self.job["inputs_zip"]).read_bytes())
+-        self.png = png(Image.new("RGB", (1328, 1328), (200, 180, 160)))
++        self.png = png(Image.new("RGB", (1344, 768), (200, 180, 160)))
+         self.sequence = 0
+
+     def rewrite_job(self, mutate):
+@@ -598,12 +598,12 @@
+         # Same MODEL_INFO shape as the pinned runtime cell; every execution value here is synthetic.
+         model = {"repo": jobs.EDIT_REPO, "revision": PIN, "pipeline": jobs.EDIT_PIPELINE,
+                  "pin_receipt_sha256": digest((folder / "model-pin-receipt.json").read_bytes()),
+-                 "native_size": {"width": 1328, "height": 1328},
++                 "native_size": {"width": 1344, "height": 768},
+                  "diffusers": "0.37.0", "diffusers_pin": "diffusers==0.37.0",
+                  "licences": {jobs.EDIT_REPO: "apache-2.0"}, "gpu": "synthetic-fixture-no-GPU",
+                  "vram_gib": 80.0, "transformer_precision": "bf16", "transformer_kept_bf16": [],
+                  "text_encoder_precision": "bf16", "vae_decode": "float32",
+-                 "offload": "enable_model_cpu_offload", "output_size": "native1328; no resizing",
++                 "offload": "enable_model_cpu_offload", "output_size": "native1344x768; no resizing",
+                  "torch": "synthetic-not-loaded", "cuda": "synthetic-not-loaded",
+                  "seconds_per_image": {key: 1.0 for key in keys},
+                  "peak_vram_gib": {key: 1.0 for key in keys}, "model_load_s": 1.0}
+@@ -626,9 +626,9 @@
+         self.assertFalse((self.rec.root / "edit" / self.job_id).exists())
+         self.assertNotEqual(self.ledger._load()[0]["state"], "settled")
+
+-    def test_native1328_imports_end_to_end_and_receipts_are_never_candidates(self):
++    def test_native1344x768_imports_end_to_end_and_receipts_are_never_candidates(self):
+         expected = importer._edit_sizes(self.job["inputs_zip"])
+-        self.assertEqual({size for size, _ in expected.values()}, {(1328, 1328)})
++        self.assertEqual({size for size, _ in expected.values()}, {(1344, 768)})
+         artifacts = self.import_actual(self.outputs())
+         self.assertEqual(sorted(a["kind"] for a in artifacts),
+                          ["edit", "edit", "generation_attempt_receipt", "model_pin_receipt"])
+@@ -639,7 +639,7 @@
+         self.assertEqual(self.ledger._load()[0]["state"], "settled")
+         for name in image_names:
+             with Image.open(self.rec.root / "edit" / self.job_id / name) as image:
+-                self.assertEqual(image.size, (1328, 1328))
++                self.assertEqual(image.size, (1344, 768))
+
+     def test_missing_malformed_or_unbound_native_declaration_never_falls_back(self):
+         for mode in ("missing", "malformed", "unbound", "foreign-job"):
+@@ -748,7 +748,7 @@
+         original = self.png
+         for mode in ("L", "RGBA"):
+             with self.subTest(mode=mode):
+-                self.png = png(Image.new(mode, (1328, 1328)))
++                self.png = png(Image.new(mode, (1344, 768)))
+                 self.held(self.outputs())
+         self.png = original
+         def truncate(folder):
+@@ -898,7 +898,7 @@
+                     for name in attempt["outputs"]:
+                         self.assertEqual(attempt["output_sha256"][name], digest((out / name).read_bytes()))
+                         with Image.open(out / name) as image:
+-                            self.assertEqual(image.size, (1328, 1328))
++                            self.assertEqual(image.size, (1344, 768))
+                             self.assertEqual(attempt["output_rgb_sha256"][name], digest(image.tobytes()))
+                     self.assertEqual(json.loads((out / "manifest.json").read_text())["status"], "COMPLETE")
+
+--- a/skills/earnalism-audiovisual/software/tests/test_section_s_adopt_sources.py
++++ b/skills/earnalism-audiovisual/software/tests/test_section_s_adopt_sources.py
+@@ -195,7 +195,7 @@
+
+     def test_short_idat_self_consistent_receipts_import_is_held(self):
+         # Actual importer, self-consistent receipt hashes; Pillow itself pads the missing scanlines.
+-        self.f.png = SectionSPNGCompletenessTests.png(0, b"\0" + b"\x80" * (1328 * 3))
++        self.f.png = SectionSPNGCompletenessTests.png(0, b"\0" + b"\x80" * (1344 * 3))
+         folder = self.f.outputs()
+         with self.assertRaisesRegex(importer.ImportHeld, "cannot be decoded"):
+             self.f.import_actual(folder)
+@@ -297,22 +297,22 @@
+     def png(interlace, pixels):
+         def chunk(tag, body):
+             return struct.pack(">I", len(body)) + tag + body + struct.pack(">I", zlib.crc32(tag + body) & 0xffffffff)
+-        return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1328, 1328, 8, 2, 0, 0, interlace))
++        return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1344, 768, 8, 2, 0, 0, interlace))
+                 + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b""))
+
+     def test_complete_native_rgb_and_adam7_streams(self):
+         from PIL import Image
+         for interlace in (0, 1):
+             passes = [(0,0,1,1)] if interlace == 0 else [(0,0,8,8),(4,0,8,8),(0,4,4,8),(2,0,4,4),(0,2,2,4),(1,0,2,2),(0,1,1,2)]
+-            pixels = b"".join((b"\0" + bytes(((1328-x+dx-1)//dx)*3)) * ((1328-y+dy-1)//dy) for x,y,dx,dy in passes)
++            pixels = b"".join((b"\0" + bytes(((1344-x+dx-1)//dx)*3)) * ((768-y+dy-1)//dy) for x,y,dx,dy in passes)
+             raw = self.png(interlace, pixels)
+             with self.subTest(interlace=interlace):
+                 self.assertIsNone(importer._section_s_png_complete(raw))
+                 with Image.open(io.BytesIO(raw)) as image:
+-                    image.load(); self.assertEqual(image.size, (1328,1328)); self.assertEqual(image.mode, "RGB")
++                    image.load(); self.assertEqual(image.size, (1344,768)); self.assertEqual(image.mode, "RGB")
+
+     def test_short_extra_bad_filter_and_corrupt_streams_refused(self):
+-        complete = (b"\0" + bytes(1328*3)) * 1328
++        complete = (b"\0" + bytes(1344*3)) * 768
+         for kind, pixels in (("one-row", complete[:3985]), ("short", complete[:-1]),
+                              ("excess", complete+b"x"), ("invalid-filter", b"\5"+complete[1:])):
+             with self.subTest(kind=kind), self.assertRaises(ValueError):
