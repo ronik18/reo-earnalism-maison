@@ -106,6 +106,13 @@ CREATE TABLE maison_pass_interest (
     updated_at timestamptz NOT NULL
 );
 
+-- The look (motif, accent and bead pattern) given to a learning track's badge emblem; web migration 0001.
+-- track_id is the track's id without a foreign key. UNIQUE (look) is what keeps two tracks from one look.
+CREATE TABLE maison_track_emblem (
+    track_id uuid PRIMARY KEY,
+    look smallint NOT NULL UNIQUE CHECK (look >= 0)
+);
+
 CREATE TABLE maison_work (
     id uuid PRIMARY KEY,
     slug varchar(160) NOT NULL UNIQUE CHECK (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
