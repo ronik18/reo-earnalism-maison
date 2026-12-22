@@ -50,7 +50,7 @@ limit, a crop window of at least 2,560 px where cloud fills it, which a full-fra
 of the plate, not of any finished shot. The thumbnail frame must be cut from the master after the master is
 accepted, never from the plate file.
 Second choice, if the owner wants the thought experiment itself: the stopped globe of shots 3, 4 and 53 (plate PL-2,
-caption "Earth held still for the question"); the caption must then stay in the frame, because the picture is a
+caption on shot 03 "Earth held still", contract v5); the caption must then stay in the frame, because the picture is a
 globe held still for the question and not an event.
 
 Text, at most four words, in Inter (the film's own font, rights rows `font-inter-*`, SIL OFL 1.1):

@@ -3780,7 +3780,18 @@
    "dependencies": [],
    "notes": "The model and code licence only. commercial_use stays unverified here for the same reason as the stems: the Apache-2.0 declaration is a receipt for the Work, and nothing read says it covers the outputs; the owner's 18 December authorisation (section G item 3) is authority to use such music, not a rights finding.",
    "licence_read_at": "2026-12-18T12:00:01Z",
-   "licence_read_note": "the card bytes were read in full by a records worker in the session that recorded this row, between the fetch (licence_evidence.fetched_at) and this time"
+   "licence_read_note": "the card bytes were read in full by a records worker in the session that recorded this row, between the fetch (licence_evidence.fetched_at) and this time",
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ]
   },
   {
    "id": "music-ace-step-still-drone",
@@ -3970,6 +3981,26 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ],
+   "processed_copy_finding": {
+    "file_read_by_mixes_3_and_4": "still-drone-2026121700.wav",
+    "sha256_of_that_file": "e5110ba5185998a4a39b1d194aba932f36a20d631cd89f25290d693f91999e0b",
+    "sha256_of_generator_output_on_this_row": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060",
+    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
+    "transformation_record_on_file": null,
+    "found_at": "2026-12-22T15:40:03Z",
+    "status": "open: the step that made this copy has no record; the row still pins the generator output"
    }
   },
   {
@@ -4161,7 +4192,18 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
-   }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ]
   },
   {
    "id": "music-ace-step-round-drone",
@@ -4351,7 +4393,18 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
-   }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ]
   },
   {
    "id": "music-ace-step-cold-drone",
@@ -4544,7 +4597,18 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
-   }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ]
   },
   {
    "id": "music-ace-step-deep-drone",
@@ -4733,7 +4797,18 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
-   }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ]
   },
   {
    "id": "music-ace-step-tide-drone",
@@ -4922,7 +4997,18 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
-   }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ]
   },
   {
    "id": "music-ace-step-warm-drone",
@@ -5111,7 +5197,18 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
-   }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ]
   },
   {
    "id": "music-ace-step-still-solo",
@@ -5300,7 +5397,18 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
-   }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ]
   },
   {
    "id": "music-ace-step-dry-phrase",
@@ -5490,7 +5598,18 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
-   }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ]
   },
   {
    "id": "music-ace-step-dry-solo",
@@ -5680,6 +5799,26 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ],
+   "processed_copy_finding": {
+    "file_read_by_mixes_3_and_4": "dry-solo-2026121711.wav",
+    "sha256_of_that_file": "3f1ae454e026e90f1549a23e984da2827f04584b4b715a0efc9deb672611b6da",
+    "sha256_of_generator_output_on_this_row": "fd77e33b09c1ba9a6c3208ebddec84383427037b4567739f404a6b6067984b0e",
+    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 86.13 Hz",
+    "transformation_record_on_file": null,
+    "found_at": "2026-12-22T15:40:03Z",
+    "status": "open: the step that made this copy has no record; the row still pins the generator output"
    }
   },
   {
@@ -5870,6 +6009,26 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ],
+   "processed_copy_finding": {
+    "file_read_by_mixes_3_and_4": "round-solo-2026121721.wav",
+    "sha256_of_that_file": "69e5c8fec5e39aeffe085f2bae22222c8622d910cbaecb159efa188adcefe93d",
+    "sha256_of_generator_output_on_this_row": "d5306452ced16610039cdbf3c054c260b30f1bb1a911579f29ea6ed084d78e8c",
+    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
+    "transformation_record_on_file": null,
+    "found_at": "2026-12-22T15:40:03Z",
+    "status": "open: the step that made this copy has no record; the row still pins the generator output"
    }
   },
   {
@@ -6061,6 +6220,26 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ],
+   "processed_copy_finding": {
+    "file_read_by_mixes_3_and_4": "cold-phrase-2026121732.wav",
+    "sha256_of_that_file": "7561fae9099cd57b3b4c01fa98cc530db7fd3a6aa2aa3da576814ce5f44720b1",
+    "sha256_of_generator_output_on_this_row": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc",
+    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 86.13 Hz",
+    "transformation_record_on_file": null,
+    "found_at": "2026-12-22T15:40:03Z",
+    "status": "open: the step that made this copy has no record; the row still pins the generator output"
    }
   },
   {
@@ -6250,6 +6429,26 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ],
+   "processed_copy_finding": {
+    "file_read_by_mixes_3_and_4": "deep-solo-2026121741.wav",
+    "sha256_of_that_file": "0ff03cbf1ae7c1e5bffb9cee2816cc32308ee539d64ead4d1603169fb57b79a9",
+    "sha256_of_generator_output_on_this_row": "37e793fb8498e92b7f3d70d61ca095f37fe314ccd49c1725b546feda0bd38725",
+    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
+    "transformation_record_on_file": null,
+    "found_at": "2026-12-22T15:40:03Z",
+    "status": "open: the step that made this copy has no record; the row still pins the generator output"
    }
   },
   {
@@ -6439,7 +6638,18 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
-   }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ]
   },
   {
    "id": "music-ace-step-round-phrase",
@@ -6628,6 +6838,26 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ],
+   "processed_copy_finding": {
+    "file_read_by_mixes_3_and_4": "round-phrase-2026121722.wav",
+    "sha256_of_that_file": "b770f5e6ccdc950fae23e3b6cff5479ca444bb6a34de58cfb4957d2d96f62abe",
+    "sha256_of_generator_output_on_this_row": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236",
+    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
+    "transformation_record_on_file": null,
+    "found_at": "2026-12-22T15:40:03Z",
+    "status": "open: the step that made this copy has no record; the row still pins the generator output"
    }
   },
   {
@@ -6817,7 +7047,18 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
-   }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ]
   },
   {
    "id": "music-ace-step-warm-solo",
@@ -7006,6 +7247,26 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ],
+   "processed_copy_finding": {
+    "file_read_by_mixes_3_and_4": "warm-solo-2026121761.wav",
+    "sha256_of_that_file": "d70880f24fca67e83d65b4e9852eda55a37067ee5ae58dc18efbd5342c911d99",
+    "sha256_of_generator_output_on_this_row": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b",
+    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
+    "transformation_record_on_file": null,
+    "found_at": "2026-12-22T15:40:03Z",
+    "status": "open: the step that made this copy has no record; the row still pins the generator output"
    }
   },
   {
@@ -7195,7 +7456,18 @@
       "no named reviewer has recorded this scope decision for the stem"
      ]
     }
-   }
+   },
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/release-evidence-20261219",
+     "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+     "repo_file": "production/audiovisual/compliance/earth-music-terms-methods-20261219.json",
+     "git_blob": "b7b28f47d4f10256af7875ec207b4f100b82af2b",
+     "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
+   ]
   },
   {
    "id": "sound-synth-interface-tick",
@@ -7617,6 +7889,17 @@
      "text": "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring.",
      "placement": "end_card"
     }
+   ],
+   "supporting_evidence_by_hash": [
+    {
+     "branch": "codex/earth-support-20261217",
+     "commit": "627bed21045a4329e0ade529fdabc51fb911fb1d",
+     "repo_file": "production/audiovisual/earth-stops-second-host/nasa-suomi2012-whole-disc-conditions-20261218.json",
+     "git_blob": "15e2427ad068dad22188ab5face63e391be0e559",
+     "sha256": "43770063f76d84a5e4d16d21b2c693fa1871832ebc1a331aef821cf871e3c466",
+     "linked_at": "2026-12-22T15:40:03Z",
+     "role": "background record on another branch"
+    }
    ]
   }
  ],
@@ -7650,6 +7933,232 @@
     "sound-synth rows: creation.at, creation.receipt, rebuild_check; creation.verification is a HOLD shell"
    ],
    "unchanged_by_design": "no commercial_use value was raised; no reviewer, decision, entitlement, date of a review or hash of a review was invented; every verification and rights_reviews shell is HOLD with nobody named"
+  }
+ },
+ "updates_20261222": {
+  "made_at": "2026-12-22T15:40:03Z",
+  "made_by": "records worker for root; nothing here is a review, and no status, commercial_use or region value was changed",
+  "revised_clips": {
+   "record": "@repo/docs/media-studio/render/evidence/handoff-earth-revised-clips-20261222.json",
+   "clips": [
+    {
+     "shot": 1,
+     "clip": "shot-01.mov",
+     "clip_sha256": "65a0a7a38c794b896bddb676ea3a8933fad0d7d9db1c5c55c745ff6e2ce64b01",
+     "asset_rows": [
+      "render-earth-views",
+      "derived-day-8192-jan",
+      "derived-water-mask",
+      "nasa-cloud-2048",
+      "font-inter-* (six rows, per the text drawn)"
+     ],
+     "note": "MV-1 frames from file 1, with overlay"
+    },
+    {
+     "shot": 2,
+     "clip": "shot-02.mov",
+     "clip_sha256": "c01c4799347fc091102e8702e352b80bcd80640451d999959fc4ff66950c2442",
+     "asset_rows": [
+      "render-earth-views",
+      "derived-day-8192-jan",
+      "derived-water-mask",
+      "nasa-cloud-2048",
+      "font-inter-* (six rows, per the text drawn)"
+     ],
+     "note": "MV-1 frames from file 252, with overlay"
+    },
+    {
+     "shot": 3,
+     "clip": "shot-03.mov",
+     "clip_sha256": "4ec416dd41d62a05f799c63898c606117b404fc86d54edc297a1fef36d029637",
+     "asset_rows": [
+      "render-earth-views",
+      "derived-day-8192-jan",
+      "derived-water-mask",
+      "nasa-cloud-2048",
+      "font-inter-* (six rows, per the text drawn)"
+     ],
+     "note": "the still PL-2 view (MV-1 file 358) over an invented star field drawn by the composite script"
+    },
+    {
+     "shot": 4,
+     "clip": "shot-04.mov",
+     "clip_sha256": "e2288605ce672b2baaac9e709dfe76c363330105dc0cce6a9fdfced55f07f455",
+     "asset_rows": [
+      "render-earth-views",
+      "derived-day-8192-jan",
+      "derived-water-mask",
+      "nasa-cloud-2048",
+      "font-inter-* (six rows, per the text drawn)"
+     ],
+     "note": "small Earths reduced from MV-1 frames, with overlay"
+    },
+    {
+     "shot": 37,
+     "clip": "shot-37.mov",
+     "clip_sha256": "f32c4497dfc8c85ce41f3eb43ec391f283d615fb138bfd990569054764daf792",
+     "asset_rows": [
+      "render-earth-views",
+      "derived-day-8192-jan",
+      "derived-water-mask",
+      "nasa-cloud-2048",
+      "font-inter-* (six rows, per the text drawn)",
+      "render-vector-diagrams"
+     ],
+     "note": "MV-3 frames from file 70, revision shot-37-v6r2, with overlay and drawn inset"
+    },
+    {
+     "shot": 38,
+     "clip": "shot-38-finished.mp4",
+     "clip_sha256": "8a52e0fcbbd7bb01712129916bfe09a63ff80d5b21182251f86684c5779f5736",
+     "asset_rows": [
+      "render-vector-diagrams",
+      "font-inter-* (six rows, per the text drawn)"
+     ],
+     "note": "drawn picture, no map"
+    },
+    {
+     "shot": 60,
+     "clip": "shot-60-finished.mp4",
+     "clip_sha256": "d8f00e483b738e5dc0a6a9799aa67ca97c7a36b8ac3eae7ee8492dd3223734a7",
+     "asset_rows": [
+      "render-vector-diagrams",
+      "font-inter-* (six rows, per the text drawn)"
+     ],
+     "note": "drawn chart, no map"
+    },
+    {
+     "shot": 65,
+     "clip": "shot-65-finished.mp4",
+     "clip_sha256": "dd8477ee61910f1b402ebf8d4060cd71b76e84aee00ae6482536250294ddad6f",
+     "asset_rows": [
+      "render-vector-diagrams",
+      "font-inter-* (six rows, per the text drawn)",
+      "render-earth-views",
+      "derived-day-8192-jan",
+      "derived-water-mask",
+      "nasa-cloud-2048"
+     ],
+     "note": "end card; reached by a dissolve from the MV-3 picture of shot 64"
+    }
+   ]
+  },
+  "cloud_map_by_globe_shot": {
+   "basis": "the committed shot files under docs/media-studio/render/shots and composite/shots (layers.clouds and maps.clouds); the 4K plates and motion frames rendered on the second host are taken to follow the same shot files and were not re-rendered here",
+   "nasa-cloud-2048": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    13,
+    23,
+    26,
+    27,
+    29,
+    31,
+    37,
+    53,
+    56,
+    59,
+    61,
+    64,
+    65
+   ],
+   "no_cloud_layer": [
+    8,
+    15,
+    16,
+    18,
+    19,
+    36,
+    40,
+    42,
+    43,
+    45,
+    46,
+    49,
+    50,
+    54,
+    57
+   ],
+   "photograph_or_composite_no_map": {
+    "24": "nasa-iss071e067117",
+    "34": "nasa-bm2012-west-8000"
+   },
+   "no_accepted_clip": [
+    7
+   ],
+   "derived_8192_cloud_map": "used only by the reference still ref-r04-close; no selected clip uses it, so it has no row"
+  },
+  "music_processed_copies": {
+   "found_at": "2026-12-22T15:40:03Z",
+   "finding": "seven of the eighteen used stem files under music/music-4285f52d are notch-filtered 32-bit copies, not the generator outputs; the mix 3, mix 4 and mix 5 stage 1 records pin the copies, these rows and the run manifest pin the outputs; the outputs are intact in media/music-job-outputs/music-4285f52d-outputs.tar",
+   "stems": [
+    {
+     "row": "music-ace-step-cold-phrase",
+     "file_read_by_mixes_3_and_4": "cold-phrase-2026121732.wav",
+     "sha256_of_that_file": "7561fae9099cd57b3b4c01fa98cc530db7fd3a6aa2aa3da576814ce5f44720b1",
+     "sha256_of_generator_output_on_this_row": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc",
+     "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 86.13 Hz",
+     "transformation_record_on_file": null
+    },
+    {
+     "row": "music-ace-step-deep-solo",
+     "file_read_by_mixes_3_and_4": "deep-solo-2026121741.wav",
+     "sha256_of_that_file": "0ff03cbf1ae7c1e5bffb9cee2816cc32308ee539d64ead4d1603169fb57b79a9",
+     "sha256_of_generator_output_on_this_row": "37e793fb8498e92b7f3d70d61ca095f37fe314ccd49c1725b546feda0bd38725",
+     "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
+     "transformation_record_on_file": null
+    },
+    {
+     "row": "music-ace-step-dry-solo",
+     "file_read_by_mixes_3_and_4": "dry-solo-2026121711.wav",
+     "sha256_of_that_file": "3f1ae454e026e90f1549a23e984da2827f04584b4b715a0efc9deb672611b6da",
+     "sha256_of_generator_output_on_this_row": "fd77e33b09c1ba9a6c3208ebddec84383427037b4567739f404a6b6067984b0e",
+     "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 86.13 Hz",
+     "transformation_record_on_file": null
+    },
+    {
+     "row": "music-ace-step-round-phrase",
+     "file_read_by_mixes_3_and_4": "round-phrase-2026121722.wav",
+     "sha256_of_that_file": "b770f5e6ccdc950fae23e3b6cff5479ca444bb6a34de58cfb4957d2d96f62abe",
+     "sha256_of_generator_output_on_this_row": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236",
+     "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
+     "transformation_record_on_file": null
+    },
+    {
+     "row": "music-ace-step-round-solo",
+     "file_read_by_mixes_3_and_4": "round-solo-2026121721.wav",
+     "sha256_of_that_file": "69e5c8fec5e39aeffe085f2bae22222c8622d910cbaecb159efa188adcefe93d",
+     "sha256_of_generator_output_on_this_row": "d5306452ced16610039cdbf3c054c260b30f1bb1a911579f29ea6ed084d78e8c",
+     "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
+     "transformation_record_on_file": null
+    },
+    {
+     "row": "music-ace-step-still-drone",
+     "file_read_by_mixes_3_and_4": "still-drone-2026121700.wav",
+     "sha256_of_that_file": "e5110ba5185998a4a39b1d194aba932f36a20d631cd89f25290d693f91999e0b",
+     "sha256_of_generator_output_on_this_row": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060",
+     "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
+     "transformation_record_on_file": null
+    },
+    {
+     "row": "music-ace-step-warm-solo",
+     "file_read_by_mixes_3_and_4": "warm-solo-2026121761.wav",
+     "sha256_of_that_file": "d70880f24fca67e83d65b4e9852eda55a37067ee5ae58dc18efbd5342c911d99",
+     "sha256_of_generator_output_on_this_row": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b",
+     "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
+     "transformation_record_on_file": null
+    }
+   ]
+  },
+  "mix": {
+   "mix4_record": "master-v7/records/mix4-record.json",
+   "mix4_record_sha256": "ac762db09dbace50f90dcaf811c6ab6e2cbe7a51913f6d3a862f48618ef50eff",
+   "mix5": "being cut by another worker; only its stage 1 record was on file (master-v7/records/mix5-stage1-record.json); no final mix 5 record or output hash",
+   "composition": "the music is AI-generated stems arranged, processed and mixed by Earnalism (AI-assisted); no exclusive human authorship or exclusive ownership is claimed",
+   "mix5_stage1_record_sha256": "ad520df1b954d3bd7b77f443dcfdc749e4cbe1c42ffe1eb16cd28c814f450e7d"
   }
  }
 }

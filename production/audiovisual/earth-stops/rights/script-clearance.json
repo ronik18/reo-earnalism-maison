@@ -58,7 +58,7 @@
  "factual_verification": {
   "status": "HOLD",
   "by": "records worker (not an independent reader); REOPENED for script v7.7",
-  "at": "2026-12-22T09:02Z",
+  "at": "2026-12-22T15:40:03Z",
   "evidence": [
    "@repo/docs/media-studio/flagship/earth-stops/script-v7.7.md",
    "@repo/docs/media-studio/flagship/earth-stops/sources.md",
@@ -71,7 +71,18 @@
    "S46 and the 2015 figure of S73: read independently at first hand and found SUPPORTED (v6-independent-review-20261222.md part 1); that is not a read of the whole script.",
    "The added clause of S73 (rows F-44, A2.22) has had no independent read.",
    "Owed: the R-A7 read of the whole final narration by a reader who is not the author, and the R-A5 read of the weather and magnetic-field sections on v7.7.",
-   "Contract row R-A3 is not met for the figures of rows F-42 and F-44: one institution, no recorded exception."
+   "R-A3 for F-42 and F-44: sources.md pass 13 records the principal's exception of 22 December 2026 (one institution's series read first-hand, cross-checked against IERS C04 read second-hand, row F-45, partly overlapping observations). F-42 and F-44 stand on that exception, not on two independent first-hand sources; F-45 is not 'opened' and no sentence cites it; the independent register review R-A3 asks for has not read the exception."
+  ],
+  "supporting_evidence_by_hash": [
+   {
+    "branch": "codex/release-evidence-20261219",
+    "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+    "repo_file": "production/audiovisual/compliance/ws-e-existing-source-index-20261219.json",
+    "git_blob": "03fff53f17cb3d81784670f9895e81259566a041",
+    "sha256": "b8549cfab291003d42e8de4842445d59f59883defc7ed57883146a56dd9d1cee",
+    "linked_at": "2026-12-22T15:40:03Z",
+    "role": "background record on another branch"
+   }
   ]
  },
  "originality": {
@@ -101,6 +112,17 @@
    "Popular treatments of the same question (the Esri/Fraczek article, explainer articles and video transcripts) could not be opened from this container (hosts refused or blocked in v1, not retried); the script was not compared with them.",
    "v7.5 adds one word (\"partly\") inside S43; it can only break, not lengthen, a shared run, and the run lengths of v2 are not re-computed by a reader for v7.5. Still HOLD.",
    "Carried from the v7.5 record; the sentences changed in v7.6 and v7.7 have not been read for this decision."
+  ],
+  "supporting_evidence_by_hash": [
+   {
+    "branch": "codex/release-evidence-20261219",
+    "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+    "repo_file": "production/audiovisual/compliance/earth-script-originality-comparison-20261219.json",
+    "git_blob": "b62cd882a18b1ff4dc776ebd869350b5bd8137b8",
+    "sha256": "2795dd2f28e8dc1cbcb765002df385556edd7b301467d1a2966578038827c2ee",
+    "linked_at": "2026-12-22T15:40:03Z",
+    "role": "background record on another branch"
+   }
   ]
  },
  "ownership": {
@@ -204,6 +226,17 @@
    "Region-specific rules on synthetic-content disclosure for an educational science film are not checked.",
    "The owner's authorization of 18 Dec 2026 is 'subject to independently verified rights and compliance'; territories, third-party text findings, NOAA's identification clause and S64's primary source (by hash) still need evidence. All six regions stay HOLD.",
    "Carried from the v7.5 record; the sentences changed in v7.6 and v7.7 have not been read for this decision."
+  ],
+  "supporting_evidence_by_hash": [
+   {
+    "branch": "codex/release-evidence-20261219",
+    "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
+    "repo_file": "production/audiovisual/compliance/regional-copyright-captures-20261219.json",
+    "git_blob": "42304cf568918d33bb2e000915eb7069cba0a7cf",
+    "sha256": "cbdc8373e0f3a43890e1f7145989d7fc7a7c6a3d3a98b850e7faab2876eee436",
+    "linked_at": "2026-12-22T15:40:03Z",
+    "role": "background record on another branch"
+   }
   ]
  },
  "evidence_still_needed": [

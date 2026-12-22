@@ -10,7 +10,7 @@ no endorsement), R-E5 (no agency as speaker; the description may list source pag
 R-E1 and R-E2 (rights and attribution), R-E3 (the synthetic voice; the platform's label is the owner's decision),
 R-F1 (captions) and R-F2 (truthful title and thumbnail), gates C1, C5 and C7.
 
-## A. The text to paste (4987 characters; the limit in `skills/earnalism-audiovisual/software/eav/youtube_release.py` is 5,000, and the same file refuses angle brackets)
+## A. The text to paste (4997 characters; the limit in `skills/earnalism-audiovisual/software/eav/youtube_release.py` is 5,000, and the same file refuses angle brackets)
 
 Updated on 22 December 2026 to script v7.7. Chapter lines re-timed to timing v7 (PROPOSED), `chapters-v2.json`; they are a plan's times until a master is measured. No call to action, no promise, no figure about earnings or reach.
 
@@ -33,7 +33,7 @@ Chapters
 8:02 The real Earth today
 8:40 The ending
 
-Synthetic voice; AI-generated music. The Earth views are computer renders from NASA satellite maps, not photographs. One shot is a real photograph: "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth." It shows today's Earth, not a stopped one. Clouds: one fixed NASA map; no animated weather. Polar sea ice: a 2002 composite on a 2004 map, not a measured extent. Time-lapse speeds, insets and schematics are illustrations, not measurements. Script: AI assistance.
+Synthetic voice; AI-generated music. Earth views are computer renders from NASA satellite maps, except one 2012 satellite composite and one real photograph: "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth." Both show today's Earth, not a stopped one. Clouds: one fixed NASA map; no animated weather. Polar sea ice: a 2002 composite on a 2004 map, not a measured extent. Time-lapse speeds, insets and schematics are illustrations, not measurements. Script: AI assistance.
 
 Sources
 Equator: NASA Earth Fact Sheet; Wikipedia: Galilean invariance, Coriolis force.

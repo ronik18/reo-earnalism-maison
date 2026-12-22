@@ -9,11 +9,12 @@ repository; where the files were silent, the gap is listed below and was not fil
 
 | file | what it is |
 |---|---|
-| `description-youtube-v1.md` | The YouTube description. Section A is the exact paste block (4,987 characters as of 22 December 2026, updated to script v7.7 with the Delta T reference; chapter lines at timing v7; the upload code's limit is 5,000 and it refuses angle brackets). Section B is the full source list with addresses, which does not fit. Section C lists the judgement calls. |
+| `description-youtube-v1.md` | The YouTube description. Section A is the exact paste block (4,997 characters as of 22 December 2026, updated to script v7.7 with the Delta T reference; chapter lines at timing v7; the upload code's limit is 5,000 and it refuses angle brackets). Section B is the full source list with addresses, which does not fit. Section C lists the judgement calls. |
 | `source-labels-v1.json` | For each of the 56 source rows the script's tags cite, the strings the description must contain; the checker ties each string to the row's own title, publisher or address in `sources.md`. |
 | `titles-and-thumbnail-v1.md` | The working title, four alternatives each checked against a script sentence with its over-claiming risk, and the thumbnail brief (no image). |
 | `chapters-v2.json`, `chapters-v1.json`, `make_chapters.py` | 14 chapters derived from `timing/timing-v7.json` (v1: timing v5, history) and the contract's scene list. Rebuild: `python3 -I production/audiovisual/earth-stops/release/make_chapters.py --made-at <UTC time>` from the repository root. |
 | `instagram-adaptation-plan-v1.md` | A plan for one 9:16 teaser (about 51 s, letterboxed, no crop), the closing card, and caption text. No file is rendered. |
+| `synthetic-disclosure-v7.md`, `package-v7-prepared.json` | The prepared (not decided) synthetic-content statement, with the website-list versus social-distribution note; the file hashes of the prepared text with the master hash pending. |
 | `check_package.py`, `tests/test_check_package.py` | The fail-closed checker and its 77 tests (one passing package, a failing variant per check, the required-credit cases, and two tests on the real draft). Every `required_credits` string with placement `description` of a row the film uses must appear in the description word for word, and the refusal names the row; an unused row is not demanded. Run `python3 -I production/audiovisual/earth-stops/release/check_package.py`. `--forbidden-names-file` takes a file kept outside the repository, one name per line, which must appear nowhere in this folder. |
 
 Contract rows that govern the package (`prove/contract-v3.json`, frozen 18 December 2026 07:58:50 UTC): R-F2 (title and
@@ -37,7 +38,7 @@ Since 22 December 2026 (script v7.7) the chapter lines follow `chapters-v2.json`
    by title and address). Where the full list with addresses lives (a page, the first comment) is the owner's decision;
    no such page exists in the repository.
 5. The Instagram teaser's cut points, closing card and phone viewing; the platform labels (below).
-6. Re-run the checker and the tests; the description is 1 character under the limit, so any line added must replace one (the night-lights credit line was added on 18 December 2026 by trimming three sentences of the introduction: a duplicate sentence on what the film separates, a duplicate on drawn diagrams and generated stars, and a longer opening sentence on the unanswered questions; the credits block still carries the same content). The NOAA-initials exemption now covers a line that is word for word either the `attribution` or a description `required_credits` string of a row whose origin is `third_party_published_conditions`, and nothing else.
+6. Re-run the checker and the tests; the description is 3 characters under the limit, so any line added must replace one (the night-lights credit line was added on 18 December 2026 by trimming three sentences of the introduction: a duplicate sentence on what the film separates, a duplicate on drawn diagrams and generated stars, and a longer opening sentence on the unanswered questions; the credits block still carries the same content). The NOAA-initials exemption now covers a line that is word for word either the `attribution` or a description `required_credits` string of a row whose origin is `third_party_published_conditions`, and nothing else.
 
 ## Gaps: evidence I could not find or that is not settled (most important first)
 
