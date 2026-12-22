@@ -64,13 +64,15 @@ Local evidence (PostgreSQL 16 container): `web accounts core` 794 tests OK (51 s
 
 ## 22 December 2026: Thread and Tongues, built beside the present design
 
-Built on branch `claude/hopeful-dijkstra-v18fjf`: the approved Thread and Tongues design (`docs/superpowers/specs/2026-12-22-thread-and-tongues-design.md`) for every reader-facing page family: home, library, book, reader, play page, Pass, Learn, sign-in, vault and account, contact and the legal pages, offline, the error pages and the page for closed regions. Checkout, the staff review page and a few smaller pages keep the present layout inside the new header and footer. Its templates are in `templates/web/tt/` and its stylesheets in `static/maison/tt/`.
+Built on branch `claude/hopeful-dijkstra-v18fjf`: the Thread and Tongues design (`docs/superpowers/specs/2026-12-22-thread-and-tongues-design.md`) for every reader-facing page family: home, library, book, reader, play page, Pass, Learn, sign-in, vault and account, contact and the legal pages, offline, the error pages and the page for closed regions. Checkout, the staff review page and a few smaller pages keep the present layout inside the new header and footer. Its templates are in `templates/web/tt/` and its stylesheets in `static/maison/tt/`.
 
-**Production still serves the present design (`MAISON_DESIGN=bf`, the default).** Only the owner switches it, with `MAISON_DESIGN=tt`; until then a staff member can preview it. Switching also changes the service worker, so that the offline page keeps its look without a network; under `bf` the worker is byte for byte what it was.
+**Approval.** The owner has approved the home page on a desktop screen and its hero. The twelve inner pages, and the phone layouts of every page (home included), are built from drawings that still await the owner's approval, which is required before `MAISON_DESIGN=tt`.
 
-Checked locally: `web/test_tt_*.py`, with the design-independent suites run again under the new design (`web/test_tt_rerun.py`), and `e2e/local/run-tt-pages.sh`, a Chromium pass over every page at 1440, 390 and 320 pixels: no sideways scrolling, console errors or policy reports, no axe violations at WCAG 2.2 AA, 120-character titles, narration that plays on from page to page, and the offline page with the network cut.
+**Production still serves the present design (`MAISON_DESIGN=bf`, the default).** Only the owner switches it, with `MAISON_DESIGN=tt`, once that approval is given; until then a staff member can preview it. Switching also changes the service worker, so that the offline page keeps its look without a network; under `bf` the worker's code and its rules for which files it keeps are unchanged.
 
-**Not verified:** real phones, Safari, Firefox, a screen with a safe-area inset (a notch or a home bar), and the owner's review of the pages.
+Checked locally: `web/test_tt_*.py`, with the design-independent suites run again under the new design (`web/test_tt_rerun.py`), and `e2e/local/run-tt-pages.sh`, a Chromium pass over every page at 1440, 390 and 320 pixels: no sideways scrolling, console errors or policy reports, no axe violations at WCAG 2.2 AA, 120-character titles, narration that plays on from page to page, and the offline page with the network cut. The full suite (PostgreSQL 16 container) ran 3,092 tests with 55 skipped and 3 environment-only failures: two assert PostgreSQL 17 or 18, and one needs the Python Playwright package, which is not installed here. The skips include the Python browser tests, for the same reason.
+
+**Not verified:** real phones, Safari, Firefox, a screen with a safe-area inset (a notch or a home bar), and the owner's review of the built pages.
 
 ## Next integration action
 
