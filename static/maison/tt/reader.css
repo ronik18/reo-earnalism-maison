@@ -1,0 +1,95 @@
+/* Thread and Tongues: the reading page (templates/web/tt/reader.html; boards desktop-reader and phone-reader).
+   Loaded after bf/reader.css, which still draws both views of the text, and only dresses what is around the text:
+   the bar, the thread down the margin, the language labels, the notes and the ways on.
+   Not set here: the text's typeface, size, leading, colour and measure (app.css, room.css and the reader's settings)
+   and the colours of the reading themes (bf/reader.css --rd-*).
+   The book view keeps its desk and its clear bar; the rules under :not(.rd-view-book) are the scroll view's. */
+
+/* Labels and lines that follow the reading theme: gold ink on the light papers, pale gold on the dark ones. */
+body.tt[data-route=reader]{--tt-rd-label:var(--tt-ink-soft);--tt-rd-line:var(--tt-line-60)}
+body.tt[data-route=reader]:is(.reader-theme-dark,.reader-theme-true_black){--tt-rd-label:var(--tt-gold-on-binding);--tt-rd-line:var(--tt-gold-line);--tt-accent:var(--tt-gold-on-binding)}
+body.tt[data-route=reader] dialog{--tt-accent:var(--tt-binding)}
+
+/* ---------- the bar ---------- */
+body.tt[data-route=reader]:not(.rd-view-book):not(.reader-theme-true_black) .reader-toolbar.room-evening{background:var(--tt-binding-deep);border-bottom-color:var(--tt-binding-deep);color:var(--tt-paper)}
+body.tt[data-route=reader] .reader-toolbar :is(.room-back,.reader-tool,.format-switch-item),body.tt[data-route=reader] .reader-toolbar #parallel-toggle{min-height:44px;padding:0 16px;border:1.5px solid var(--tt-gold-on-binding);border-radius:999px;background:none;color:var(--tt-gold-on-binding);font:500 16px/1.2 var(--tt-f-ui);white-space:nowrap;text-decoration:none}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-back{padding:0 12px 0 4px;border-color:transparent}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-back:not(:hover){color:var(--tt-paper)}
+body.tt[data-route=reader] .reader-toolbar :is(.room-back,.reader-tool,.format-switch-item):hover,body.tt[data-route=reader] .reader-toolbar #parallel-toggle:hover,body.tt[data-route=reader] .reader-toolbar .format-switch-item[aria-current],body.tt[data-route=reader] .reader-toolbar #parallel-toggle[aria-pressed=true]{background:var(--tt-gold-on-binding);box-shadow:none;color:var(--tt-ink)}
+body.tt[data-route=reader] .reader-toolbar .rd-aa-chip{font:600 20px/1 var(--tt-f-display)}
+body.tt[data-route=reader] .reader-toolbar .rd-aa-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.tt[data-route=reader] .reader-toolbar .reader-minutes{color:var(--tt-paper-deep)}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-evening-title{text-align:start;font-weight:600}
+body.tt[data-route=reader] .reader-toolbar :focus-visible,body.tt[data-route=reader] .reader-toolbar .room-logo-mini:focus-visible::after{outline-color:var(--tt-gold-on-binding)}
+/* On the dark bar the logo's paper plate reaches its ring, with no gap between them. */
+body.tt[data-route=reader] .reader-toolbar .room-logo-mini::before{inset:1px 0 2px}
+/* How far: the reader's own progress line, drawn as a strand. Its shading runs across it, so stretching it is safe. */
+body.tt[data-route=reader] .reader-toolbar>.reader-progress{height:4px}
+body.tt[data-route=reader] .reader-progress span{background:linear-gradient(var(--tt-thread-edge),var(--tt-thread) 25%,var(--tt-thread-ply) 55%,var(--tt-thread) 80%,var(--tt-thread-edge))}
+body.tt[data-route=reader] .rd-btn{border-radius:999px}
+
+/* ---------- the page ---------- */
+body.tt[data-route=reader]:not(.rd-view-book):not(.reader-theme-dark):not(.reader-theme-true_black){background-image:repeating-linear-gradient(90deg,var(--tt-grain) 0 1px,transparent 1px 26px),repeating-linear-gradient(0deg,var(--tt-grain-faint) 0 1px,transparent 1px 4px)}
+body.tt[data-route=reader]:not(.rd-view-book) main.room-page{background:none}
+
+/* The thread runs down the margin where the present design has a double rule, and between the columns when two
+   languages are side by side. The knot holds at the height the eye reads at, so it slides down the thread as the text
+   moves. It needs 18px on each side of the thread: the gutters below are 22px or more. */
+body.tt[data-route=reader]:not(.rd-view-book) #reader:not([data-parallel=on]) .reading-text::before,body.tt[data-route=reader]:not(.rd-view-book) #reader:not([data-parallel=on]) .reading-text::after{content:none}
+body.tt[data-route=reader] .reading-text{position:relative}
+body.tt[data-route=reader] .tt-rd-thread{position:absolute;top:0;bottom:0;left:0;opacity:.8;pointer-events:none}
+body.tt[data-route=reader].rd-view-book .tt-rd-thread{display:none}
+body.tt[data-route=reader] .tt-rd-thread>.tt-knot{display:block;position:sticky;top:40vh;max-width:none;margin-left:-14px}
+body.tt[data-route=reader] #reader[data-parallel=on] .tt-rd-thread{left:calc(50% - 2px)}
+
+/* Two languages: whose words each column holds. */
+body.tt[data-route=reader] #reader[data-parallel=on] .reading-text{margin-top:32px}
+body.tt[data-route=reader] #reader .reading-text p.parallel-label{border-bottom:0;padding-bottom:0;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tt-rd-label)}
+
+/* ---------- after the text ---------- */
+body.tt[data-route=reader] #reader .unit-navigation a{padding:8px 24px;border:1.5px solid currentColor;border-radius:2px;text-decoration:none}
+body.tt[data-route=reader] #reader .unit-navigation a:hover{text-decoration:underline}
+body.tt[data-route=reader] #reader .annotation-list h2{font:600 28px/1.15 var(--tt-f-display)}
+body.tt[data-route=reader] #reader .annotation-list article{margin-top:16px;padding:16px 24px;border:1px solid var(--tt-rd-line);border-radius:2px;background:color-mix(in srgb,currentColor 4%,transparent)}
+body.tt.room-focused[data-route=reader]:not(.rd-view-book):not(.reader-theme-dark):not(.reader-theme-true_black) .room-page #reader .button:not(.secondary):not(dialog *){border-color:var(--tt-binding);background:var(--tt-binding);color:var(--tt-paper)}
+body.tt.room-focused[data-route=reader]:not(.rd-view-book):not(.reader-theme-dark):not(.reader-theme-true_black) .room-page #reader .button.secondary:not(dialog *){border-color:var(--tt-binding);color:var(--tt-binding)}
+
+@media (max-width:899.98px){
+/* The name and the settings on the first row, everything else on the second. The site's logo gives its room to the title. */
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-wrap{flex-wrap:wrap;gap:4px 8px;padding-top:8px;padding-bottom:8px}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-wrap::after{content:"";order:1;flex:0 0 100%}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .reader-tools{display:contents}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar :is(.reader-format-slot,#reader-chapters-trigger,#parallel-toggle,#reader-view-toggle){order:2}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar #parallel-toggle{flex:1 0 auto}
+body.tt[data-route=reader] .reader-toolbar :is(.room-logo-mini,.format-switch-item[aria-current]){display:none}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .reader-minutes{width:auto;white-space:nowrap}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-back{min-width:44px;padding:0 8px 0 0}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-evening-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:19px;white-space:normal}
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar .room-back span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.tt[data-route=reader] .reader-toolbar :is(.reader-tool,.format-switch-item),body.tt[data-route=reader] .reader-toolbar #parallel-toggle{padding:0 12px;font-size:15px}
+/* One column: the original, then its translation on a tinted slip, with the thread in the margin on the left. */
+body.tt[data-route=reader] #reader[data-parallel=on] .reading-text{padding-left:44px}
+body.tt[data-route=reader] #reader[data-parallel=on] .tt-rd-thread{left:0}
+body.tt[data-route=reader] #reader[data-parallel=on] :is(.parallel-head,.parallel-row){grid-template-columns:minmax(0,1fr)}
+body.tt[data-route=reader] #reader[data-parallel=on] .reading-text p.parallel-label{margin:0 0 4px}
+body.tt[data-route=reader] #reader[data-parallel=on] .reading-text p.parallel-label+p.parallel-label{margin-bottom:24px;padding-left:0;border:0}
+body.tt[data-route=reader] #reader[data-parallel=on] .parallel-cell>:last-child{margin-bottom:12px}
+body.tt[data-route=reader] #reader[data-parallel=on] .parallel-cell+.parallel-cell{margin-bottom:32px;padding:12px 12px 0;border:0;border-radius:2px;background:color-mix(in srgb,var(--tt-gold-line) 16%,transparent)}
+}
+@media (max-width:600px){
+body.tt[data-route=reader] #reader[data-parallel=on] .reading-text{padding-left:22px}
+}
+/* Book view on a phone: with more than the settings to offer, the tools take a row of their own under the title; the settings stay beside it. */
+@media (max-width:639.98px){
+body.tt[data-route=reader].rd-view-book .reader-toolbar:has(.format-switch,#parallel-toggle:not([hidden]),#reader-chapters-trigger:not([hidden])) .room-wrap{position:relative}
+body.tt[data-route=reader].rd-view-book .reader-toolbar:has(.format-switch,#parallel-toggle:not([hidden]),#reader-chapters-trigger:not([hidden])) .reader-tools{grid-column:1/-1;grid-row:3;justify-self:stretch;margin-top:4px;justify-content:center}
+body.tt[data-route=reader].rd-view-book .reader-toolbar:has(.format-switch,#parallel-toggle:not([hidden]),#reader-chapters-trigger:not([hidden])) #reader-settings-trigger{position:absolute;top:9px;right:16px}
+body.tt[data-route=reader].rd-view-book .reader-toolbar:has(.format-switch,#parallel-toggle:not([hidden]),#reader-chapters-trigger:not([hidden])) :is(.room-evening-title,.rd-where){margin-right:53px}
+}
+@media (max-width:379.98px){
+body.tt[data-route=reader] .reader-toolbar :is(.reader-tool,.format-switch-item),body.tt[data-route=reader] .reader-toolbar #parallel-toggle{padding:0 8px;font-size:14px}
+}
+/* With every tool offered, the bar keeps to one row until there is room for the logo too. */
+@media (min-width:900px) and (max-width:1099.98px){
+body.tt[data-route=reader]:not(.rd-view-book) .reader-toolbar:has(.format-switch) .room-logo-mini{display:none}
+}
