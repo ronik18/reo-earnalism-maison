@@ -1,0 +1,3 @@
+{% extends 'web/base.html' %}{% load static maison thread %}{% block scripts %}<link rel="stylesheet" href="{% static 'maison/tt/account.css' %}?v={% asset_version 'maison/tt/account.css' %}">{% endblock %}{% block main_class %}tt-ac{% endblock %}{% block content %}<div class="tt-wrap tt-ac-downloads">
+<div><h1 class="tt-h1">{% ui 'downloads' %}</h1><p class="tt-ac-lead">{% ui 'offline_revoke_limit' %}</p>{% thread_rule knot="right" %}</div>
+<div id="downloads-island"><p role="status">{% ui 'loading' %}</p></div></div>{% endblock %}{% block bootstrap %}{{ download_bootstrap|json_script:'downloads-bootstrap' }}{% island_script 'downloads' %}{% endblock %}
