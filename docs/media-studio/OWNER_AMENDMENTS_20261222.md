@@ -1450,3 +1450,9 @@ Reading: one quality review of mix 5 through `eav gemini-review` and the shared 
 Asked "May I run one Gemini review of the finished Earth master within the existing budget?", the owner answered: "Allow master review"
 
 Reading: one whole-film quality review of the v7 private master through `eav gemini-review` and the shared ledger, inside the unchanged US$8 soft and US$10 hard month limits; the final-master reserve may be used for it. Advisory: not a person's viewing, rights clearance or release approval. No other paid call, no purchase, no publication.
+
+## AS. Planted-defect controls for Gemini video review (22 December 2026)
+
+Asked "May I also send Gemini the planted-defect test clips needed to validate a video model?", the owner answered: "Allow video controls"
+
+Reading: the known-answer control requests needed to validate a model for video, then the one whole-film review of section AR, through `eav gemini-review` and the shared ledger, inside the unchanged month limits. No other paid call, no purchase, no publication.
