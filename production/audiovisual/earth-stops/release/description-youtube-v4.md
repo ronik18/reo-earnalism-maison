@@ -1,15 +1,8 @@
-# YouTube description, draft v3
+# YouTube description, draft v4
 
-DRAFT v3, not reviewed, not approved; v1 and v2 are kept unchanged. Nothing is published, uploaded or scheduled.
-Changes from v2, 22 December 2026, all in the paste block, so that every rights row's attribution is word for word:
-added the attribution of rows `derived-cloud-estimate-8192` (replacing the reworded cloud credit) and
-`render-earth-views` / `render-vector-diagrams` (one shared line, replacing "Stars are generated; diagrams are drawn.").
-Shortened to stay within the limit: the cloud prose now says "from a composite" (the satellite composite wording moved
-there from the old credit); "file deltat.data" (the address still names the file); 'Rows "2015 1 1 67.6439" and
-"2016 1 1 68.1024":' is now "2015:" (values and arithmetic kept); "milliseconds" is now "ms"; the closing line is now
-"No agency listed here reviewed or endorsed this film." (the cloud credit itself also says "No NASA endorsement.").
+DRAFT v4: v3 with the wording fixes 1 to 3 of `description-youtube-v3-review-20261222.md`; its fix 4 ("et al.") was not applied because the source check needs every author. To stay within the limit, after that review: the heading line "Chapters" removed, "Time-lapse speeds" is "Time-lapses", "one ... one" is "a ... a", "spoken as about" is "said about"; these four are not reviewed. Nothing is published.
 
-Check: `python3 -B release/check_package_v3.py`. `package-v8-prepared.json` still names v2.
+Check: `python3 -B release/check_package_v4.py`.
 
 Governing rows of the frozen contract `prove/contract-v3.json`: R-F3 (sources listed from opened rows, illustrative
 parts stated), R-E6 (the complete reference of the lecture notes), R-E7 (shot 24's caption, the NASA courtesy line,
@@ -17,14 +10,13 @@ no endorsement), R-E5 (no agency as speaker; the description may list source pag
 R-E1 and R-E2 (rights and attribution), R-E3 (the synthetic voice; the platform's label is the owner's decision),
 R-F1 (captions) and R-F2 (truthful title and thumbnail), gates C1, C5 and C7.
 
-## A. The text to paste (4993 characters; limit 5,000)
+## A. The text to paste (4999 characters; limit 5,000)
 
 Updated on 22 December 2026 to script v7.7. Chapter lines re-timed to timing v7 (PROPOSED), `chapters-v2.json`; they are a plan's times until a master is measured. No call to action, no promise, no figure about earnings or reach.
 
 <!-- PASTE-BEGIN -->
 Not a forecast.
 
-Chapters
 0:00 Standing on the equator
 0:14 The question, exactly
 0:33 Case one: the ground stops
@@ -40,12 +32,12 @@ Chapters
 8:02 The real Earth today
 8:40 The ending
 
-Synthetic voice; AI-generated music. Earth views are computer renders from NASA satellite maps, except one 2012 satellite composite and one real photograph: "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth." Both show today's Earth, not a stopped one. Clouds: fixed NASA maps, one shot estimated from a 2002 composite; no animated weather. Polar sea ice: a 2002 composite on a 2004 map, not a measured extent. Time-lapse speeds, insets and schematics are illustrations, not measurements. Script: AI assistance.
+Synthetic voice; AI-generated music. Earth views are computer renders from NASA satellite maps, except a 2012 satellite composite and a real photograph: "NASA photograph from the ISS, 8 May 2024 — an orbital sunset on today’s rotating Earth." Both show today's Earth, not a stopped one. Clouds: fixed NASA maps, one shot estimated from a 2002 composite; no animated weather. Polar sea ice: a 2002 composite on a 2004 map, not a measured extent. Time-lapses, insets and schematics are illustrations, not measurements. Script: AI assistance.
 
 Sources
 Equator: NASA Earth Fact Sheet; Wikipedia: Galilean invariance, Coriolis force.
 Case one: NASA Science, Basics of Space Flight, Chapter 3: Newton's Principles of Mechanics; Wikipedia: Earth's rotation, Equatorial bulge, Angular momentum.
-Case two: Is the Earth round? https://oceanservice.noaa.gov/facts/earth-round.html ; NASA: Earth Facts; Wikipedia: Tidal acceleration, Geoid; The Resonant Tidal Evolution of the Earth-Moon Distance (Farhat et al., 2022), arXiv 2207.00438.
+Case two: Is the Earth round? https://oceanservice.noaa.gov/facts/earth-round.html ; NASA: Earth Facts; Wikipedia: Tidal acceleration, Geoid; The Resonant Tidal Evolution of the Earth-Moon Distance (Farhat, Auclair-Desrotour, Boue, Laskar, 2022), arXiv 2207.00438.
 Sky: Wikipedia: Ecliptic, Sidereal time; NASA Moon Fact Sheet.
 Heat: Top Moon Questions.
 Weather: The Coriolis Effect https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html ; Surface Ocean Currents https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html ; What are the trade winds? https://oceanservice.noaa.gov/facts/tradewinds.html
@@ -53,7 +45,7 @@ Magnetic field: Renaud Deguen and Marine Lasbleis, "Fluid Dynamics of Earth's co
 Sea and Moon: Gravity, Inertia, and the Two Bulges https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html ; Types and Causes of Tidal Cycles https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html ; What are tides? https://oceanservice.noaa.gov/facts/tides.html ; NASA: Kepler's Laws, Gravity Gradients & Tidal Forces, Gravity & Mechanics; Tidal interactions in stellar and planetary systems (Barker, 2025), arXiv 2504.10941.
 Satellites: NASA, Basics of Space Flight, Chapter 5: Types of Orbits; Wikipedia: Geostationary orbit.
 Energy: Wikipedia: Rotational energy; World energy supply and consumption (citing Energy Institute Statistical Review 2025).
-Real Earth: Monthly determinations of Delta T (TT - UT1) since 1973, US Naval Observatory, IERS Rapid Service/Prediction Center, https://maia.usno.navy.mil/ser7/deltat.data, read 22 Dec 2026. 1 Jan 2016 minus 1 Jan 2015: (68.1024 - 67.6439) x 1000 / 365 = 1.2562 ms, spoken as about 1.3 ms. NASA Explains Why June 30 Will Get Extra Second; NASA: Tides; Measurement of the Earth's rotation: 720 BC to AD 2015 (Proc. R. Soc. A 472: 20160404); On the Relation of the Lunar Recession and the Length-of-the-Day (Maeder & Gueorguiev, 2021), arXiv 2110.09037.
+Real Earth: Monthly determinations of Delta T (TT - UT1) since 1973, US Naval Observatory, IERS Rapid Service/Prediction Center, https://maia.usno.navy.mil/ser7/deltat.data, read 22 Dec 2026. 1 Jan 2016 minus 1 Jan 2015: (68.1024 - 67.6439) x 1000 / 365 = 1.2562 ms, said about 1.3 ms. NASA Explains Why June 30 Will Get Extra Second; NASA: Tides; Measurement of the Earth's rotation: 720 BC to AD 2015 (Proc. R. Soc. A 472: 20160404); On the Relation of the Lunar Recession and the Length-of-the-Day (Maeder & Gueorguiev, 2021), arXiv 2110.09037.
 Ending: A dynamical study on the habitability of terrestrial exoplanets I (Brasser, Ida, Kokubo, 2012), arXiv 1210.1640.
 
 Credits
@@ -93,7 +85,7 @@ them (the ledger's own words, not completed from memory). A row cited in several
 - F-08.3: NASA NSSDCA, Earth Fact Sheet. https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
 - F-10.2: Wikipedia, Equatorial bulge. https://en.wikipedia.org/wiki/Equatorial_bulge
 - F-10.4: Is the Earth round? https://oceanservice.noaa.gov/facts/earth-round.html
-- F-10.7: arXiv 2207.00438, The Resonant Tidal Evolution of the Earth-Moon Distance (Farhat et al., 2022), Tables D.1 and D.2. https://arxiv.org/pdf/2207.00438
+- F-10.7: arXiv 2207.00438, The Resonant Tidal Evolution of the Earth-Moon Distance (Farhat, Auclair-Desrotour, Boue, Laskar, 2022), Tables D.1 and D.2. https://arxiv.org/pdf/2207.00438
 - F-10.8: Wikipedia, Tidal acceleration; Earth's rotation. https://en.wikipedia.org/wiki/Tidal_acceleration ; https://en.wikipedia.org/wiki/Earth%27s_rotation
 - F-10.6: NASA Science, Earth Facts (Structure). https://science.nasa.gov/earth/facts/
 - F-10.3: Wikipedia, Equatorial bulge. https://en.wikipedia.org/wiki/Equatorial_bulge
