@@ -1,10 +1,11 @@
 """Learning badge emblems: one deterministic inline-SVG medallion per track.
 
-The emblem is a pure function of the track id. A gold-foil ring and a paper disc (the Maison palette: ivory,
+The emblem is a pure function of the track id and the track's look. A gold-foil ring and a paper disc (the Maison palette: ivory,
 dark burgundy, metallic gold) hold a seal whose motif is one of eleven hand-drawn geometric designs, tinted
-with one of five palette accents and ringed with one of three bead patterns: 165 looks. The gold ring carries
-an engraved edge of 64 marks that spells out the whole id, so no two tracks share an emblem, and a track's
-emblem is stable whatever its title or who earns it. The logo is never used.
+with one of five palette accents and ringed with one of three bead patterns: 165 looks. Pages draw a track
+in the look stored for it (web.emblems), which no other track has. The gold ring carries an engraved edge of
+64 marks that spells out the whole id, so no two tracks share an emblem even without a stored look, and a
+track's emblem is stable whatever its title or who earns it. The logo is never used.
 
 The same markup is inlined in pages (inherits the site fonts, no network request) and served standalone as
 image/svg+xml. Every piece of text is XML-escaped here, wrapped and truncated to fit the disc by estimated
@@ -38,13 +39,30 @@ def _seed(track_id):
     return hashlib.sha256(str(uuid.UUID(str(track_id))).encode("ascii")).digest()
 
 
-def emblem_spec(track_id):
-    """The motif, accent, bead pattern and engraved edge for a track. Same id, same emblem, in every process;
-    different ids, different emblems (the edge alone tells them apart)."""
+def natural_look(track_id):
+    """The look the id alone picks: a number below `looks()` that stands for one motif, accent and bead pattern."""
     digest = _seed(track_id)
     motif = int.from_bytes(digest[0:4], "big") % len(MOTIFS)
     accent = int.from_bytes(digest[4:8], "big") % len(ACCENTS)
     beads = int.from_bytes(digest[8:12], "big") % len(BEADS)
+    return (motif * len(ACCENTS) + accent) * len(BEADS) + beads
+
+
+def looks():
+    return len(MOTIFS) * len(ACCENTS) * len(BEADS)
+
+
+def look_parts(look):
+    """(motif, accent, beads) positions of a look."""
+    pair, beads = divmod(look % looks(), len(BEADS))
+    return divmod(pair, len(ACCENTS)) + (beads,)
+
+
+def emblem_spec(track_id, look=None):
+    """The motif, accent, bead pattern and engraved edge for a track. Same id, same emblem, in every process;
+    different ids, different emblems (the edge alone tells them apart). `look` is the look stored for the track
+    (web.emblems gives every track its own); without one the id picks it."""
+    motif, accent, beads = look_parts(natural_look(track_id) if look is None else look)
     return {"motif": MOTIF_NAMES[motif], "accent": ACCENTS[accent], "beads": BEADS[beads], "edge": edge_marks(track_id)}
 
 
@@ -345,14 +363,14 @@ def _text_lines(lines, x, y, size, line_height, **attrs):
 
 
 def render_badge_svg(*, track_id, track_title, display_name="", lessons=0, issued_label="", lessons_label="",
-                     badge_word="Badge", track_locale="en", compact=False, standalone=False, uid=None):
+                     badge_word="Badge", track_locale="en", compact=False, standalone=False, uid=None, look=None):
     """The badge as one `<svg>` string.
 
     compact: seal and ring only, for small sizes (no text). standalone: adds the XML namespace, a fixed pixel size,
     <title>/<desc>, and the font stack on the root, so the file renders on its own. Inline copies take `uid`
-    (any short string unique on the page) so gradient ids do not clash.
+    (any short string unique on the page) so gradient ids do not clash. look: the track's stored look, if it has one.
     """
-    spec = emblem_spec(track_id)
+    spec = emblem_spec(track_id, look)
     accent = spec["accent"]
     title = _control_free(track_title) or badge_word
     name = _control_free(display_name)
@@ -429,6 +447,7 @@ def render_for_data(data, *, ui_locale="en", standalone=False, compact=False, ui
     lessons_completed, issued_at), with its labels from the interface catalogue."""
     from django.utils import timezone
     from django.utils.dateformat import format as date_format
+    from .emblems import track_look
     from .i18n import text
     lessons = int(data.get("lessons_completed") or 0)
     issued = data.get("issued_at")
@@ -437,4 +456,4 @@ def render_for_data(data, *, ui_locale="en", standalone=False, compact=False, ui
         lessons_label=text("badge_lessons_one", ui_locale) if lessons == 1 else text("badge_lessons_many", ui_locale).format(n=lessons),
         issued_label=date_format(timezone.localtime(issued), "j M Y") if issued else "",
         badge_word=text("badge", ui_locale), track_locale=data.get("track_locale") or "en",
-        standalone=standalone, compact=compact, uid=uid)
+        standalone=standalone, compact=compact, uid=uid, look=track_look(data["track_id"]))

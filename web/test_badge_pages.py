@@ -1,4 +1,5 @@
 """Learning badges: one emblem per track, a public page and image for each issued badge, and no 'certificate' wording anywhere."""
+import math
 import re
 import unicodedata
 import uuid
@@ -8,18 +9,21 @@ from pathlib import Path
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.db import IntegrityError, connection, transaction
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 
 from learning import services
 from learning.models import Certificate, Lesson, Track
 from web import badge as badge_module
+from web import emblems
+from web.models import TrackEmblem
 from web.i18n import STRINGS
 
 PASSWORD = "Badge-Passphrase-2026-xq"
 SVG = "{http://www.w3.org/2000/svg}"
 FORBIDDEN = ("certificate", "শংসাপত্র")
-# Fixed track ids for the page tests. These two draw the same motif, accent and beads (peaks / #7A5A1E / dots), the
-# case in which two tracks once shared an emblem; only the engraved edge tells them apart.
+# Fixed track ids for the page tests. Left to their ids, these two draw the same motif, accent and beads
+# (peaks / #7A5A1E / dots): the case in which two tracks once shared an emblem.
 TRACK_ID = uuid.UUID("00000000-0000-4000-8000-000000000002")
 OTHER_TRACK_ID = uuid.UUID("00000000-0000-4000-8000-000000000003")
 LOOK = ("motif", "accent", "beads")
@@ -92,6 +96,48 @@ class EmblemTests(SimpleTestCase):
         for i in range(40):
             track_id = uuid.UUID(int=i * 104729 + 1)
             self.assertEqual(drawn_edge(self.render(track_id=track_id)), badge_module.edge_marks(track_id))
+
+    def test_looks_are_given_out_to_resemble_each_other_as_little_as_possible(self):
+        total = badge_module.looks()
+        self.assertEqual(total, 165)
+        self.assertEqual(sorted(badge_module.look_parts(look) for look in range(total)),
+                         [(m, a, b) for m in range(11) for a in range(5) for b in range(3)])
+        ids = [uuid.UUID(int=i * 104729 + 1) for i in range(total + 1)]
+        for track_id in ids[:20]:
+            self.assertEqual(sorted(emblems.look_order(track_id)), list(range(total)))
+            self.assertEqual(emblems.look_order(track_id)[0], badge_module.natural_look(track_id))
+            # With nothing taken a track keeps the look its id picks, and it is the look that gets drawn.
+            self.assertEqual(emblems.choose_look(track_id, ()), badge_module.natural_look(track_id))
+            spec = badge_module.emblem_spec(track_id)
+            self.assertEqual(spec, badge_module.emblem_spec(track_id, badge_module.natural_look(track_id)))
+        given = []
+        for track_id in ids[:total]:
+            look = emblems.choose_look(track_id, given)
+            self.assertNotIn(look, given)
+            self.assertEqual(look, emblems.choose_look(track_id, given))
+            given.append(look)
+            motifs = [badge_module.look_parts(g)[0] for g in given]
+            pairs = [badge_module.look_parts(g)[:2] for g in given]
+            # Motifs, and motif-and-accent pairs, are used evenly: none twice before every one has been used once.
+            self.assertLessEqual(max(map(motifs.count, motifs)) - min(motifs.count(m) for m in range(11)), 1)
+            self.assertLessEqual(max(map(pairs.count, pairs)), -(-len(given) // 55))
+        self.assertEqual(len({badge_module.look_parts(g)[0] for g in given[:11]}), 11)
+        # A motif that returns comes in a clearly different colour, never in a second dark burgundy (first 33 tracks).
+        rgb = lambda accent: [int(badge_module.ACCENTS[accent][i:i + 2], 16) for i in (1, 3, 5)]
+        for motif in range(11):
+            used = [rgb(badge_module.look_parts(g)[1]) for g in given[:33] if badge_module.look_parts(g)[0] == motif]
+            self.assertEqual(len(used), 3)
+            self.assertGreaterEqual(min(math.dist(a, b) for i, a in enumerate(used) for b in used[i + 1:]), 55)
+        self.assertEqual(len({badge_module.look_parts(g)[:2] for g in given[:55]}), 55)
+        self.assertEqual(sorted(given), list(range(total)))
+        self.assertIsNone(emblems.choose_look(ids[total], given))
+        # A stored look is what gets drawn, whatever the id would have picked; the edge stays the id's.
+        other = (badge_module.natural_look(TRACK_ID) + 15) % total
+        drawn, natural = badge_module.emblem_spec(TRACK_ID, other), badge_module.emblem_spec(TRACK_ID)
+        self.assertNotEqual(drawn["motif"], natural["motif"])
+        self.assertEqual(drawn["edge"], natural["edge"])
+        self.assertIn(dict(badge_module.MOTIF_FUNCS)[drawn["motif"]](drawn["accent"]), self.render(track_id=TRACK_ID, look=other))
+        self.assertNotIn(dict(badge_module.MOTIF_FUNCS)[natural["motif"]](natural["accent"]), self.render(track_id=TRACK_ID, look=other))
 
     def test_ids_spread_over_every_motif_accent_and_bead_pattern(self):
         specs = [badge_module.emblem_spec(uuid.UUID(int=i * 104729 + 1)) for i in range(400)]
@@ -276,20 +322,98 @@ class BadgePageTests(TestCase):
         self.assertIn(f'href="/en/badges/{earned.pk}/"', page)
         self.assertNotIn(f'action="/en/tracks/{self.track.pk}/badge/"', page)
 
+    def drawn_motif(self, svg, spec):
+        return dict(badge_module.MOTIF_FUNCS)[spec["motif"]](spec["accent"]) in svg and f'<circle r="46" fill="{spec["accent"]}"/>' in svg
+
     def test_two_tracks_have_different_emblems_on_their_badge_pages(self):
         self.issue()
         self.issue(track=self.other_track)
         specs = {c.track_id: badge_module.emblem_spec(c.track_id) for c in Certificate.objects.all()}
         self.assertEqual(set(specs), {TRACK_ID, OTHER_TRACK_ID})
         first, second = specs[TRACK_ID], specs[OTHER_TRACK_ID]
-        self.assertEqual([first[k] for k in LOOK], [second[k] for k in LOOK])  # same motif, accent and beads
+        self.assertEqual([first[k] for k in LOOK], [second[k] for k in LOOK])  # left to their ids: the same look
         self.assertNotEqual(first, second)
+        self.assertFalse(TrackEmblem.objects.exists())  # a look is given when the emblem is first drawn
+        by_track = {c.track_id: Client().get(f"/en/badges/{c.pk}/badge.svg").content.decode() for c in Certificate.objects.all()}
+        stored = dict(TrackEmblem.objects.values_list("track_id", "look"))
+        self.assertEqual(set(stored), {TRACK_ID, OTHER_TRACK_ID})
+        drawn = {track_id: badge_module.emblem_spec(track_id, look) for track_id, look in stored.items()}
+        self.assertNotEqual(drawn[TRACK_ID]["motif"], drawn[OTHER_TRACK_ID]["motif"])  # not just another edge: another motif
+        for track_id, svg in by_track.items():
+            self.assertTrue(self.drawn_motif(svg, drawn[track_id]))
+            self.assertFalse(self.drawn_motif(svg, drawn[OTHER_TRACK_ID if track_id == TRACK_ID else TRACK_ID]))
+        # The track page draws the same look, small, and drawing again changes nothing.
+        page = self.client.get(f"/en/tracks/{OTHER_TRACK_ID}/").content.decode()
+        self.assertTrue(self.drawn_motif(page, drawn[OTHER_TRACK_ID]))
+        self.assertEqual(dict(TrackEmblem.objects.values_list("track_id", "look")), stored)
         svgs = [Client().get(f"/en/badges/{c.pk}/badge.svg").content.decode() for c in Certificate.objects.order_by("track__title")]
         strip = lambda svg: re.sub(r"<text.*?</text>|<title>.*?</title>|<desc>.*?</desc>|aria-label=\"[^\"]*\"|-[0-9a-f]{8}", "", svg)
         self.assertNotEqual(strip(svgs[0]), strip(svgs[1]))
         self.assertEqual({badge_module.edge_track_id(drawn_edge(svg)) for svg in svgs}, {TRACK_ID, OTHER_TRACK_ID})
         first_id = Certificate.objects.get(track=self.track).pk
         self.assertEqual(Client().get(f"/en/badges/{first_id}/badge.svg").content, Client().get(f"/en/badges/{first_id}/badge.svg").content)
+
+    def test_the_database_keeps_two_tracks_from_one_look(self):
+        self.assertEqual(emblems.track_look(TRACK_ID), badge_module.natural_look(TRACK_ID))
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            TrackEmblem.objects.create(track_id=OTHER_TRACK_ID, look=badge_module.natural_look(TRACK_ID))
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            TrackEmblem.objects.create(track_id=TRACK_ID, look=7)
+        # A request that loses the race for a look reads again and takes another.
+        real, calls = emblems.choose_look, []
+
+        def taken_first(track_id, taken):
+            calls.append(set(taken))
+            return badge_module.natural_look(TRACK_ID) if len(calls) == 1 else real(track_id, taken)
+        emblems.choose_look = taken_first
+        try:
+            second = emblems.track_look(OTHER_TRACK_ID)
+        finally:
+            emblems.choose_look = real
+        self.assertEqual(len(calls), 2)
+        self.assertNotEqual(second, badge_module.natural_look(TRACK_ID))
+        self.assertEqual(emblems.track_look(OTHER_TRACK_ID), second)
+        self.assertEqual(TrackEmblem.objects.count(), 2)
+
+    def test_a_track_that_is_gone_gives_its_look_back_and_an_unknown_track_gets_none(self):
+        gone = uuid.UUID("00000000-0000-4000-8000-000000000099")
+        TrackEmblem.objects.create(track_id=gone, look=badge_module.natural_look(TRACK_ID))
+        self.assertIsNone(emblems.track_look(uuid.UUID("00000000-0000-4000-8000-000000000098")))
+        self.assertTrue(TrackEmblem.objects.filter(track_id=gone).exists())
+        self.assertEqual(emblems.track_look(TRACK_ID), badge_module.natural_look(TRACK_ID))
+        self.assertEqual(list(TrackEmblem.objects.values_list("track_id", flat=True)), [TRACK_ID])
+
+    def test_the_emblem_is_still_drawn_when_no_look_can_be_stored(self):
+        self.issue()
+        earned = Certificate.objects.get()
+        natural = badge_module.emblem_spec(TRACK_ID)
+        # Every look taken by other tracks: this one draws the look its id picks, and stores nothing.
+        others = Track.objects.bulk_create(Track(title=f"Filler {n}", locale="en", description="Fixture", access="free", published=True)
+                                           for n in range(badge_module.looks() - 1))
+        TrackEmblem.objects.bulk_create(TrackEmblem(track_id=t.pk, look=n) for n, t in enumerate([self.other_track] + others))
+        with self.assertLogs("web.emblems", level="WARNING"):
+            svg = Client().get(f"/en/badges/{earned.pk}/badge.svg")
+        self.assertEqual(svg.status_code, 200)
+        self.assertTrue(self.drawn_motif(svg.content.decode(), natural))
+        self.assertFalse(TrackEmblem.objects.filter(track_id=TRACK_ID).exists())
+        self.assertEqual(badge_module.edge_track_id(drawn_edge(svg.content.decode())), TRACK_ID)
+        # The database refusing: the same, the failure is logged, and the request's transaction is still usable.
+        TrackEmblem.objects.all().delete()
+        real = emblems.choose_look
+
+        def refuse(track_id, taken):
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT 1 FROM maison_no_such_table")
+        emblems.choose_look = refuse
+        try:
+            with self.assertLogs("web.emblems", level="WARNING"):
+                page = Client().get(f"/en/badges/{earned.pk}/")
+        finally:
+            emblems.choose_look = real
+        self.assertEqual(page.status_code, 200)
+        self.assertTrue(self.drawn_motif(page.content.decode(), natural))
+        self.assertFalse(TrackEmblem.objects.exists())
+        self.assertTrue(Track.objects.filter(pk=TRACK_ID).exists())
 
 
 class NoCertificateWordingTests(TestCase):
