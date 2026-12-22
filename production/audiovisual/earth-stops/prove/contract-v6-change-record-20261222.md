@@ -44,3 +44,7 @@ so adding it there means shortening other text; that edit was not made.
 ## Before a freeze
 
 An independent read of the draft, the card change (or the owner's decision on it), and the owner's approval.
+
+## Revision after the independent read (contract-v6-read-20261222.md)
+
+The row now ends with a fifth word-for-word line from `docs/media-studio/render/vector/shots-v7/shot-65.json`, 'Some clouds estimated from a satellite composite (NASA Blue Marble 2002; Reto Stöckli, Robert Simmon), modified by Earnalism.', and the clause 'and the card also says ...' is dropped. This supersedes the quoted draft row and the 'Proposed card change' above, which is now made. The card row asks for fewer items than version 5 (no Blue Marble or night-lights credit by name, no 'from satellite data'); those stay in the description credits.
