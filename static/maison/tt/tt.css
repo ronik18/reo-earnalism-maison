@@ -26,10 +26,14 @@ body.tt{
   margin:0;overflow-x:clip;background:var(--tt-paper);color:var(--tt-ink);font:400 17px/1.6 var(--tt-f-ui)
 }
 body.tt *,body.tt ::before,body.tt ::after{box-sizing:border-box}
-body.tt a:not([class]){color:var(--tt-binding)}
-body.tt a:not([class]):hover{color:var(--tt-binding-deep)}
-body.tt .tt-linen a:not([class]){color:var(--tt-gold-on-binding)}
-body.tt :focus-visible{outline:3px solid var(--tt-gold-line);outline-offset:3px}
+body.tt a:not([class]){color:var(--tt-accent)}
+body.tt a:not([class]):hover{color:var(--tt-accent-hover)}
+body.tt :focus-visible{outline:3px solid var(--tt-accent);outline-offset:3px}
+body.tt .tt-linen .tt-card:focus-visible,body.tt .tt-linen .tt-field:focus-visible{outline-color:var(--tt-gold-on-binding)}
+
+/* The ground sets the colours of what sits on it. A card or field is paper again, wherever it is placed. */
+body.tt,.tt-card,.tt-field{--tt-accent:var(--tt-binding);--tt-accent-hover:var(--tt-binding-deep);--tt-on-accent:var(--tt-paper);--tt-label:var(--tt-gold-text);--tt-tag-line:var(--tt-line-60)}
+.tt-linen{--tt-accent:var(--tt-gold-on-binding);--tt-accent-hover:var(--tt-thread-light);--tt-on-accent:var(--tt-ink);--tt-label:var(--tt-gold-on-binding);--tt-tag-line:var(--tt-gold-on-binding)}
 
 .tt-wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
 .tt-laid{background-image:repeating-linear-gradient(90deg,var(--tt-grain) 0 1px,transparent 1px 26px),repeating-linear-gradient(0deg,var(--tt-grain-faint) 0 1px,transparent 1px 4px)}
@@ -39,39 +43,33 @@ body.tt :focus-visible{outline:3px solid var(--tt-gold-line);outline-offset:3px}
 .tt-foil{background:linear-gradient(100deg,var(--tt-gold-on-binding),var(--tt-thread-light) 28%,var(--tt-thread-ply) 52%,var(--tt-thread-light) 74%,var(--tt-gold-on-binding));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 }
 
-.tt-eyebrow{margin:0;font:600 14px/1.6 var(--tt-f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tt-gold-text)}
+.tt-eyebrow{margin:0;font:600 14px/1.6 var(--tt-f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tt-label)}
 .tt-eyebrow:lang(bn){font-size:15px;letter-spacing:.02em}
-.tt-linen .tt-eyebrow{color:var(--tt-gold-on-binding)}
 .tt-h1{margin:0;font:500 72px/1.02 var(--tt-f-display)}
 .tt-h2{margin:0;font:500 44px/1.08 var(--tt-f-display)}
 .tt-h3{margin:0;font:600 28px/1.15 var(--tt-f-display)}
 .tt-h1:lang(bn),.tt-h2:lang(bn),.tt-h3:lang(bn),.tt-h1 :lang(bn),.tt-h2 :lang(bn),.tt-h3 :lang(bn){line-height:1.3}
 
 .tt-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:12px 24px;border:1.5px solid transparent;border-radius:2px;background:none;font:600 17px/1.6 var(--tt-f-ui);text-align:center;text-decoration:none;cursor:pointer}
-.tt-btn--primary{background:var(--tt-binding);color:var(--tt-paper);box-shadow:0 10px 20px -12px var(--tt-ink-65)}
-.tt-btn--primary:hover{background:var(--tt-binding-deep);color:var(--tt-paper)}
+.tt-btn--primary{background:var(--tt-accent);color:var(--tt-on-accent);box-shadow:0 10px 20px -12px var(--tt-ink-65)}
+.tt-btn--primary:hover{background:var(--tt-accent-hover);color:var(--tt-on-accent)}
 .tt-btn--gold{background:var(--tt-gold-on-binding);color:var(--tt-ink);box-shadow:0 10px 20px -12px var(--tt-ink-65)}
 .tt-btn--gold:hover{background:var(--tt-thread-light);color:var(--tt-ink)}
-.tt-btn--ghost{border-color:var(--tt-binding);color:var(--tt-binding)}
-.tt-btn--ghost:hover{background:var(--tt-binding);color:var(--tt-paper)}
-.tt-linen .tt-btn--ghost{border-color:var(--tt-gold-on-binding);color:var(--tt-gold-on-binding)}
-.tt-linen .tt-btn--ghost:hover{background:var(--tt-gold-on-binding);color:var(--tt-ink)}
+.tt-btn--ghost{border-color:var(--tt-accent);color:var(--tt-accent)}
+.tt-btn--ghost:hover{background:var(--tt-accent);color:var(--tt-on-accent)}
 .tt-btn--block{display:flex;width:100%}
 .tt-btn:disabled{opacity:.5;cursor:default}
 
-.tt-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--tt-binding);border-radius:999px;background:none;color:var(--tt-binding);font:500 16px/1.6 var(--tt-f-ui);text-decoration:none;white-space:nowrap}
-.tt-chip.is-on{background:var(--tt-binding);color:var(--tt-paper)}
-.tt-linen .tt-chip{border-color:var(--tt-gold-on-binding);color:var(--tt-gold-on-binding)}
-.tt-linen .tt-chip.is-on{background:var(--tt-gold-on-binding);color:var(--tt-ink)}
+.tt-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--tt-accent);border-radius:999px;background:none;color:var(--tt-accent);font:500 16px/1.6 var(--tt-f-ui);text-decoration:none;white-space:nowrap;cursor:pointer}
+.tt-chip.is-on{background:var(--tt-accent);color:var(--tt-on-accent)}
 
-.tt-seg{display:inline-flex;gap:4px;max-width:100%;padding:4px;border:1.5px solid var(--tt-binding);border-radius:999px}
-.tt-seg>*{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--tt-binding);font:500 16px/1.6 var(--tt-f-ui);text-decoration:none;white-space:nowrap}
-.tt-seg>.is-on{background:var(--tt-binding);color:var(--tt-paper)}
+.tt-seg{display:inline-flex;flex-wrap:wrap;gap:4px;max-width:100%;padding:4px;border:1.5px solid var(--tt-accent);border-radius:28px}
+.tt-seg>*{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--tt-accent);font:500 16px/1.6 var(--tt-f-ui);text-align:center;text-decoration:none;cursor:pointer}
+.tt-seg>.is-on{background:var(--tt-accent);color:var(--tt-on-accent)}
 
 .tt-card{padding:24px;border:1px solid var(--tt-line-35);border-radius:2px;background-color:var(--tt-card);color:var(--tt-ink);box-shadow:8px 18px 30px -22px var(--tt-ink-50)}
-.tt-tag{display:inline-block;padding:0 8px;border:1px solid var(--tt-line-60);border-radius:999px;color:var(--tt-gold-text);font:600 12.5px/1.6 var(--tt-f-ui);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.tt-tag{display:inline-block;padding:0 8px;border:1px solid var(--tt-tag-line);border-radius:999px;color:var(--tt-label);font:600 12.5px/1.6 var(--tt-f-ui);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .tt-tag:lang(bn){letter-spacing:.02em}
-.tt-linen .tt-tag{border-color:var(--tt-gold-on-binding);color:var(--tt-gold-on-binding)}
 
 .tt-field{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 16px;border:1.5px solid var(--tt-ink-soft);border-radius:2px;background:var(--tt-card);color:var(--tt-ink);font:400 17px/1.6 var(--tt-f-ui)}
 .tt-field>input,.tt-field>select{flex:1;min-width:0;min-height:44px;border:0;background:none;color:inherit;font:inherit}
@@ -98,9 +96,8 @@ body.tt :focus-visible{outline:3px solid var(--tt-gold-line);outline-offset:3px}
 .tt-vthread{display:block;flex:none;width:4px;min-height:32px;border-radius:2px;background:repeating-linear-gradient(160deg,var(--tt-thread) 0 2.5px,var(--tt-thread-ply) 2.5px 5px);box-shadow:0 0 0 .5px var(--tt-thread-edge)}
 
 /* The progress line: strand up to --tt-p, the knot there, a dotted line for the rest. */
-.tt-progress{--tt-p:0%;--tt-rest:var(--tt-gold-text);display:block;position:relative;height:32px}
-.tt-linen .tt-progress{--tt-rest:var(--tt-gold-on-binding)}
-.tt-progress__rest{position:absolute;top:23px;left:var(--tt-p);right:0;border-top:2px dotted var(--tt-rest)}
+.tt-progress{--tt-p:0%;display:block;position:relative;height:32px}
+.tt-progress__rest{position:absolute;top:23px;left:var(--tt-p);right:0;border-top:2px dotted var(--tt-label)}
 .tt-progress__done{position:absolute;top:16px;left:0;width:var(--tt-p);height:16px;background:url(thread/strand.svg) left center/1200px 16px repeat-x}
 .tt-progress__knot{position:absolute;top:0;left:var(--tt-p);width:32px;height:32px;transform:translateX(calc(var(--tt-p) * -1));background:url(thread/knot.svg) center/32px 32px no-repeat}
 .tt-p-0{--tt-p:0%}.tt-p-5{--tt-p:5%}.tt-p-10{--tt-p:10%}.tt-p-15{--tt-p:15%}.tt-p-20{--tt-p:20%}.tt-p-25{--tt-p:25%}.tt-p-30{--tt-p:30%}.tt-p-35{--tt-p:35%}.tt-p-40{--tt-p:40%}.tt-p-45{--tt-p:45%}.tt-p-50{--tt-p:50%}.tt-p-55{--tt-p:55%}.tt-p-60{--tt-p:60%}.tt-p-65{--tt-p:65%}.tt-p-70{--tt-p:70%}.tt-p-75{--tt-p:75%}.tt-p-80{--tt-p:80%}.tt-p-85{--tt-p:85%}.tt-p-90{--tt-p:90%}.tt-p-95{--tt-p:95%}.tt-p-100{--tt-p:100%}

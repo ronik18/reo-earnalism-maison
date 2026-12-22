@@ -27,6 +27,34 @@ def build_all():
     return module.build_all()
 
 
+def colour_offences(css):
+    """Every colour in the stylesheet that is not written as a palette colour."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    offences = [found for found in re.findall(r"#[0-9A-Fa-f]{3,8}\b", css) if found.upper() not in PALETTE]
+    triples = {tuple(int(colour[i:i + 2], 16) for i in (1, 3, 5)) for colour in PALETTE}
+    for value in re.findall(r"[{;]\s*[-\w]+\s*:([^;{}]*)", css):
+        offences += re.findall(r"(?<![-\w])(?:white|black|red|gold|gr[ae]y)(?![-\w(])", value, flags=re.I)
+        offences += re.findall(r"\bhsla?\([^)]*\)", value, flags=re.I)
+        for function, arguments in re.findall(r"\b(rgba?)\(([^)]*)\)", value, flags=re.I):
+            channels = re.split(r"[\s,/]+", arguments.strip())[:3]
+            if not all(c.isdigit() for c in channels) or tuple(map(int, channels)) not in triples:
+                offences.append(f"{function}({arguments})")
+    return offences
+
+
+def declarations(css, selector):
+    """The declarations of every top-level rule that lists this selector, the later ones winning."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    while "@" in css:
+        css = re.sub(r"@[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", css)
+    found = {}
+    for prelude, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        if selector in [part.strip() for part in prelude.split(",")]:
+            found.update((name.strip(), value.strip()) for name, _, value in
+                         (line.partition(":") for line in body.split(";")) if value)
+    return found
+
+
 def render(source, **context):
     return Template(source).render(Context(context))
 
@@ -82,6 +110,10 @@ class ThreadTagTests(SimpleTestCase):
             html = render("{% load thread %}{% thread_rule knot=knot %}", knot=knot)
             self.assertIn("/tt/thread/rule-knot.svg?v=", html)
 
+    def test_rule_refuses_an_unknown_knot_position(self):
+        with self.assertRaises(ValueError):
+            render("{% load thread %}{% thread_rule knot='middle' %}")
+
     def test_knot_is_decorative_and_versioned(self):
         html = render("{% load thread %}{% thread_knot %}")
         self.assertRegex(html, r'src="/static/maison/tt/thread/knot\.svg\?v=[0-9a-f]{12}"')
@@ -94,7 +126,54 @@ class TokenTests(SimpleTestCase):
 
     def test_stylesheet_fits_its_budget_and_uses_only_the_palette(self):
         self.assertLessEqual(len(self.css.encode()), 24_000)
-        self.assertLessEqual(set(re.findall(r"#[0-9A-Fa-f]{6}\b", self.css.upper())), PALETTE)
+        self.assertEqual(colour_offences(self.css), [])
+
+    def test_the_palette_check_catches_every_way_of_writing_a_colour(self):
+        for value in ("#fff", "#FFFA", "#123456", "#5A142680", "white", "1px solid Black", "red", "gold",
+                      "gray", "grey", "rgb(0,0,0)", "rgba(255, 255, 255, .5)", "rgb(90 20 39)", "hsl(0,0%,0%)"):
+            with self.subTest(value=value):
+                self.assertTrue(colour_offences(f".tt-x{{color:{value}}}"))
+        clean = ".tt-x{color:var(--tt-gold-text);white-space:nowrap;background:rgba(90,20,38,.5) #fbf6ec}"
+        self.assertEqual(colour_offences(clean), [])
+
+    def test_focus_ring_is_burgundy_on_light_grounds_and_gold_on_burgundy(self):
+        ring = declarations(self.css, "body.tt :focus-visible")
+        self.assertEqual((ring["outline"], ring["outline-offset"]), ("3px solid var(--tt-accent)", "3px"))
+        for light in ("body.tt", ".tt-card", ".tt-field"):
+            self.assertEqual(declarations(self.css, light)["--tt-accent"], "var(--tt-binding)", light)
+        self.assertEqual(declarations(self.css, ".tt-linen")["--tt-accent"], "var(--tt-gold-on-binding)")
+        # A card or field that is itself focused on linen has its ring on the linen, outside it.
+        for outer in ("body.tt .tt-linen .tt-card:focus-visible", "body.tt .tt-linen .tt-field:focus-visible"):
+            self.assertEqual(declarations(self.css, outer)["outline-color"], "var(--tt-gold-on-binding)", outer)
+
+    def test_components_take_their_colours_from_the_ground_they_sit_on(self):
+        paper, linen = declarations(self.css, ".tt-card"), declarations(self.css, ".tt-linen")
+        ground = ("--tt-accent", "--tt-accent-hover", "--tt-on-accent", "--tt-label", "--tt-tag-line")
+        for name in ground:
+            self.assertNotEqual(paper[name], linen[name], name)
+        for selector, name, value in (
+                ("body.tt a:not([class])", "color", "var(--tt-accent)"),
+                (".tt-eyebrow", "color", "var(--tt-label)"),
+                (".tt-tag", "color", "var(--tt-label)"),
+                (".tt-chip", "color", "var(--tt-accent)"),
+                (".tt-chip.is-on", "color", "var(--tt-on-accent)"),
+                (".tt-btn--ghost", "color", "var(--tt-accent)"),
+                (".tt-btn--primary", "background", "var(--tt-accent)"),
+                (".tt-btn--primary", "color", "var(--tt-on-accent)"),
+                (".tt-seg>*", "color", "var(--tt-accent)"),
+                (".tt-seg>.is-on", "background", "var(--tt-accent)"),
+                (".tt-progress__rest", "border-top", "2px dotted var(--tt-label)")):
+            self.assertEqual(declarations(self.css, selector)[name], value, f"{selector} {name}")
+        # One mechanism only: no linen override that would also reach a card placed on the linen.
+        self.assertNotRegex(self.css, r"\.tt-linen \.tt-(btn|chip|seg|tag|eyebrow|progress)")
+
+    def test_segments_can_wrap_on_a_narrow_phone(self):
+        self.assertEqual(declarations(self.css, ".tt-seg")["flex-wrap"], "wrap")
+        self.assertNotIn("white-space", declarations(self.css, ".tt-seg>*"))
+
+    def test_chip_and_segment_buttons_show_a_pointer(self):
+        for selector in (".tt-chip", ".tt-seg>*"):
+            self.assertEqual(declarations(self.css, selector)["cursor"], "pointer", selector)
 
     def test_every_five_percent_step_exists(self):
         for step in range(0, 101, 5):
