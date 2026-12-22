@@ -73,3 +73,15 @@ def test_every_form_difference_in_the_stored_reports_is_one_quantity_written_two
         walk(report)
         assert rows, name
         assert [r for r in rows if not vn.is_form(*r)] == [], name
+
+
+@pytest.mark.parametrize("script,heard,expected", [
+    ("In 2015 the average day", "In twenty fifteen the average day", "year"),
+    ("In 2015 the average day", "In twenty fifty the average day", "content"),
+    ("In 2015 the average day", "In twenty sixteen the average day", "content"),
+    ("In 2015 the average day", "In nineteen fifteen the average day", "content"),
+    ("It took 2015 days", "It took twenty fifteen days", "content"),
+])
+def test_a_year_heard_as_its_two_halves_is_not_a_different_number(script, heard, expected):
+    diffs, _ = vn.differences(script, heard)
+    assert {d["class"] for d in diffs} == {expected}

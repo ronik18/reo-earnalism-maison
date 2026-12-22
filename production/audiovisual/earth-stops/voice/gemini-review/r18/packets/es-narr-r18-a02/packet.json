@@ -1,0 +1,66 @@
+{
+ "schema": "eav.gemini-review-packet/1",
+ "review_id": "es-narr-r18-a02",
+ "kind": "media",
+ "title": "One narration take of an English science documentary, with the text the narrator was given",
+ "candidate": {
+  "path": "take.mp3",
+  "sha256": "c6b5f74915935e509a745e227f80f326c9a51d1025702b1d5aa0adeae955310d",
+  "role": "audio",
+  "mime_type": "audio/mpeg"
+ },
+ "sources": [
+  {
+   "id": "script",
+   "tier": "primary",
+   "path": "script.md",
+   "sha256": "a7f6476aeeab1a9097b0a3faba6e4705f9b33d1ae9e998d360e3d37baece90a2"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "w1",
+   "ask": "Compare the speech with the passage text in SOURCE id=script, word by word. Does the narrator say exactly those words in that order, with no word added, left out or replaced? Answer no if even one word differs, and give a finding for each difference with its time and the words heard."
+  },
+  {
+   "id": "w2",
+   "ask": "Is every word pronounced correctly and clearly, including names, numbers and technical terms, so that no word could be mistaken for a different word? Give a finding with the time for each word that is not."
+  },
+  {
+   "id": "w3",
+   "ask": "Is the voice free of synthetic artefacts: metallic or robotic timbre, glitches, clicks, warbling, doubled or swallowed syllables, abrupt changes of voice or loudness?"
+  },
+  {
+   "id": "w4",
+   "ask": "Is the pace comfortable for a general listener of a documentary: clearly neither rushed nor dragging?"
+  },
+  {
+   "id": "w5",
+   "ask": "Are the pauses natural: placed at sentence and clause boundaries, and with no silence longer than about one and a half seconds inside a sentence?"
+  },
+  {
+   "id": "w6",
+   "ask": "Is the delivery engaged and fitted to the meaning (emphasis on the right words, a question sounds like a question), neither flat and monotone nor overacted?"
+  },
+  {
+   "id": "w7",
+   "ask": "Is the recording clean: no noise, hiss, hum, distortion, clipping or echo?"
+  },
+  {
+   "id": "w8",
+   "ask": "Is the recording complete: it starts at the first word of the text and ends after the last word, with no word cut off at the start or the end?"
+  },
+  {
+   "id": "n1",
+   "ask": "Is every number spoken correctly and clearly? Check each year, decimal and figure in thousands digit by digit, and give a finding, with its time and what you heard, for each number that is wrong, unclear, swallowed or could be taken for another figure."
+  },
+  {
+   "id": "j1",
+   "ask": "Listen for joins. Does the whole recording sound like one continuous recording by one narrator, with no sentence that differs audibly from the sentences around it in voice, pitch, pace, loudness, tone or room sound? Answer no if any sentence stands out, and give a finding with its start and end time and what differs."
+  },
+  {
+   "id": "r1",
+   "ask": "Listen to the background in the pauses. Is it free of any pulse, repeating pattern, loop, hiss step or abrupt change? Answer no if you hear one, and give a finding with its time."
+  }
+ ]
+}

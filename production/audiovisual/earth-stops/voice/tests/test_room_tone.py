@@ -65,3 +65,25 @@ def test_the_end_fades_to_silence_and_nothing_before_it_changes():
     assert np.all(y[end:] == 0) and np.any(y[end - 4800:end] != 0)
     parts = [rt.rms_db(y[a:a + 14400]) for a in range(rt.SR, end, 14400)]
     assert parts == sorted(parts, reverse=True)
+
+
+@pytest.mark.parametrize("offset", [0.0, 4.8e-5, -2e-4])
+def test_a_constant_offset_does_not_raise_the_fill(offset):
+    """E6R-13: the takes carry an offset of about 5e-5, which the first version matched instead of the noise under it."""
+    rng = np.random.default_rng(11)
+    quiet = rng.standard_normal(rt.SR) * 10 ** (-98 / 20)
+    x = np.concatenate([rng.standard_normal(rt.SR) * 0.06, quiet, rng.standard_normal(rt.SR) * 0.06]) + offset
+    y = rt.Tone().fill(x.astype(np.float32), 2 * rt.SR)
+    assert rt.rms_db(y) == pytest.approx(-98, abs=1.0)
+    assert abs(float(np.mean(y))) < 1e-7
+    assert rt.repetition(y)[0] < LIMIT
+
+
+def test_the_decay_of_a_word_is_not_part_of_the_floor():
+    rng = np.random.default_rng(12)
+    n = rt.SR // 2
+    quiet = rng.standard_normal(n) * 10 ** (-98 / 20)
+    quiet[:3600] += rng.standard_normal(3600) * 10 ** (-75 / 20)       # 75 ms of tail, then the room
+    speech = rng.standard_normal(rt.SR) * 0.06
+    level, _ = rt.profile(np.concatenate([speech, quiet, speech, quiet, speech]))
+    assert level == pytest.approx(-98, abs=1.0)

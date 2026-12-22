@@ -14,10 +14,12 @@ NOT-RECORDED, which is never a pass.
 For each passage and recogniser the differences from the script are listed after the toolkit's
 normalisation (eav.audiocheck.normalise). A difference is classed:
   form       both sides are a number, a unit or a spelling variant of the same words
+  year       a four-digit year of the script after in, by, since or around, heard as its two spoken halves ("in 2015",
+             "twenty fifteen"); the same halves only, so 2015 heard as "twenty fifty" stays content
   homophone  two spellings of one sound (HOMOPHONES below); a recogniser cannot tell them apart
   name       a proper name no recogniser knows (NAMES below): unverified by this check, for a listener
   content    anything else
-form and homophone are never counted; every one is printed so a person can read them.
+form, year and homophone are never counted; every one is printed so a person can read them.
 Verdict per passage: DEFECT when both recognisers hear the same content difference; ONE-RECOGNISER
 when only one does (settled by a targeted re-make or a listener, never by silence); NAME-CHECK when
 the only open differences are names; CLEAN otherwise.
@@ -157,6 +159,20 @@ def is_form(a, b):
     return x.replace(" ", "").replace("-", "") == y.replace(" ", "").replace("-", "")
 
 
+YEAR_BEFORE = {"in", "by", "since", "around"}
+
+
+def is_year(script, heard, before):
+    """True when a four-digit year of the script, after a word that takes a year, was heard as its two spoken halves.
+
+    Kept apart from is_form: without that word before it "twenty twenty" may be two numbers, and is_form says so."""
+    t = heard.split()
+    if before not in YEAR_BEFORE or not re.fullmatch(r"1[1-9]\d\d|20\d\d", script) or not 2 <= len(t) <= 4:
+        return False
+    first, last = int(script[:2]), int(script[2:])
+    return last >= 10 and any(_cardinal(t[:i]) == first and _cardinal(t[i:]) == last for i in range(1, len(t)))
+
+
 def differences(script, heard):
     a, b = normalise(script), normalise(heard)
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
@@ -168,6 +184,8 @@ def differences(script, heard):
         ctx = " ".join(a[max(0, i1 - 3):i1]) + " [" + s + "] " + " ".join(a[i2:i2 + 3])
         if is_form(s, h):
             cls = "form"
+        elif is_year(s, h, a[i1 - 1] if i1 else ""):
+            cls = "year"
         elif {s, h} in HOMOPHONES:
             cls = "homophone"
         elif s and set(s.split()) <= NAMES:
@@ -203,7 +221,9 @@ def sentence_times(text, words):
 VERSIONS = {"2": ("passages-v2.json", "takes-v2.json", "narration-verification-v2.json", "script-v7.1-reading.md"),
             "3": ("passages-v4.json", "takes-v3.json", "narration-verification-v3.json", "script-v7.3-reading.md"),
             "4": ("passages-v5.json", "takes-v4.json", "narration-verification-v4.json", "script-v7.4-reading.md"),
-            "5": ("passages-v6.json", "takes-v5.json", "narration-verification-v5.json", "script-v7.5-reading.md")}
+            "5": ("passages-v6.json", "takes-v5.json", "narration-verification-v5.json", "script-v7.5-reading.md"),
+            # version 7 (22 Dec 2026): the passages joined in PCM are wav files; the recognisers heard the built master
+            "7": ("passages-v8.json", "takes-v7.json", "narration-verification-v7.json", "script-v7.7-reading.md")}
 
 
 def main(argv=None):
@@ -240,6 +260,8 @@ def main(argv=None):
         row["names_unverified"] = sorted(names)
         row["content_differences_heard_by_both"] = sorted(both)
         mp3 = TAKES / f"{pid}-{take}.mp3"
+        if not mp3.exists():
+            mp3 = mp3.with_suffix(".wav")
         scribe = TAKES / f"{pid}-{take}.scribe.json"
         if mp3.exists():
             row["lufs_i"], row["lra_lu"], row["peak_dbfs"] = loudness(mp3)

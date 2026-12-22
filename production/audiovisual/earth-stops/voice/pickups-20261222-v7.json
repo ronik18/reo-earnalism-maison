@@ -1,0 +1,648 @@
+{
+ "schema": "earth-stops.narration-pickups/2",
+ "written_at": "2026-12-22T09:56:11Z",
+ "status": "PROPOSED: not in the film. Script v7.7, timing v7, captions v7, shot 60 and the mix are not made here.",
+ "authority": "owner's choice of the longer line, 22 December 2026 (section AI); narration credits amendment of 17 December 2026",
+ "take": {
+  "id": "p12-s71-t02",
+  "file": "p12-s71-t02.mp3",
+  "sha256": "e9195867f680fc047fda257ff6ec5371d107256475c8e6b9c5894400c68ad8de",
+  "bytes": 217789,
+  "duration_s": 12.513,
+  "credits": 77,
+  "session_id": "TzSg9C2Qxn9YjIqx6eXC",
+  "node_id": "3uYjUnH6MTNLXXPHUstm",
+  "generation_id": "YBP505lCBRLoExg4dgRr",
+  "text": "the day-length sentence of owner section AI",
+  "transcript_file": "p12-s71-t02.scribe.json",
+  "why": "the owner chose the longer line on 22 December 2026 (section AI); one generation, usage read first (covers the take)",
+  "status": "USED in p12-t04",
+  "defect": null
+ },
+ "credits": {
+  "this_round": 77,
+  "title_total": 8890,
+  "title_ceiling": 11700,
+  "generations": 1,
+  "usage_read": "usage read at 2026-12-22 08:57 UTC, before the generation; it covers the take; included plan credits only"
+ },
+ "corrections_to_v6_records": [
+  {
+   "at": "2026-12-22T09:56:11Z",
+   "records": [
+    "voice/pickups-20261222.json",
+    "voice/takes-20261217/takes-v6.json"
+   ],
+   "says": "joined with no gain; mp3 128k mono; difference about -49.5 dB RMS",
+   "correction": "False. The mp3 encode of the joins scaled them by about 0.95: takes p08-t06 and p12-t03, and passages 8 and 12 of master v6, are 0.45 dB lower than their sources, and most of the quoted difference is that level change. They are also a second lossy generation. Found by the independent review (E6R-11). Both takes are replaced by p08-t07 and p12-t04.",
+   "why_not_edited": "both records are cited by hash (timing v6, the independent review), so they stand as written"
+  },
+  {
+   "at": "2026-12-22T09:56:11Z",
+   "records": [
+    "voice/narration-master-v6.json",
+    "voice/pickups-20261222.json"
+   ],
+   "says": "the fill lies at the take's own level, about -85 dBFS",
+   "correction": "False. That figure was the constant offset of the takes; their noise lies at -97 to -101 dBFS (E6R-13). Master v6 is superseded by master v7.",
+   "why_not_edited": "as above"
+  }
+ ],
+ "superseded_by": {
+  "voice/narration-master-v6.json": "voice/narration-master-v7.json",
+  "voice/pickups-20261222.json": "this file",
+  "voice/takes-20261217/takes-v6.json": "voice/takes-20261217/takes-v7.json",
+  "voice/passages-v7.json": "voice/passages-v8.json"
+ },
+ "joins": {
+  "record": "voice/joins-v7.json",
+  "gain_db": 0.0,
+  "why_no_gain": "each new sentence lies within 1 LU of both neighbours",
+  "in_master": {
+   "p08": {
+    "take": "p08-t07",
+    "passage_start_sample": 13669440,
+    "master_join_1_samples": [
+     13986682,
+     13987162
+    ],
+    "master_join_2_samples": [
+     14354842,
+     14355322
+    ],
+    "master_new_sentence_sound_samples": [
+     13989802,
+     14345674
+    ],
+    "outside_the_new_sentence_against_master_v5_max_difference": [
+     0.0,
+     0.0
+    ],
+    "click_check": {
+     "join_1": {
+      "peak_dbfs_within_20_ms": -80.3,
+      "largest_step": 3.528594970703125e-05,
+      "largest_step_inside_the_new_sentence": 0.16071832180023193
+     },
+     "join_2": {
+      "peak_dbfs_within_20_ms": -83.8,
+      "largest_step": 2.3365020751953125e-05,
+      "largest_step_inside_the_new_sentence": 0.16071832180023193
+     }
+    }
+   },
+   "p12": {
+    "take": "p12-t04",
+    "passage_start_sample": 21277440,
+    "master_join_1_samples": [
+     23312578,
+     23313058
+    ],
+    "master_join_2_samples": [
+     23911138,
+     23911618
+    ],
+    "master_new_sentence_sound_samples": [
+     23314354,
+     23905186
+    ],
+    "outside_the_new_sentence_against_master_v5_max_difference": [
+     0.0,
+     0.0
+    ],
+    "click_check": {
+     "join_1": {
+      "peak_dbfs_within_20_ms": -57.0,
+      "largest_step": 0.0004425048828125,
+      "largest_step_inside_the_new_sentence": 0.20328617095947266
+     },
+     "join_2": {
+      "peak_dbfs_within_20_ms": -82.9,
+      "largest_step": 2.9206275939941406e-05,
+      "largest_step_inside_the_new_sentence": 0.20328617095947266
+     }
+    }
+   }
+  },
+  "note": "the -57 dBFS within 20 ms of join 1 in passage 12 is the onset of the new word \"In\", which begins 27 ms after the crossfade, not a click"
+ },
+ "master": {
+  "sha256": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7",
+  "samples": 25758000,
+  "seconds": 536.625,
+  "frames_at_24": 12879,
+  "record": "voice/narration-master-v7.json",
+  "record_sha256": "8da693a181b542e6438a89eb6ab0e82ef05d4f0e0682ca18ded0ebfe948f0837",
+  "against_v6": {
+   "frames": 100,
+   "passage_8_kept_ms": [
+    54730,
+    54730
+   ],
+   "passage_12_kept_ms": [
+    79170,
+    83350
+   ]
+  }
+ },
+ "room_tone": {
+  "take_floor_dbfs": {
+   "p01": -100.9,
+   "p02": -97.2,
+   "p03": -97.9,
+   "p04": -97.8,
+   "p05": -99.0,
+   "p06": -99.2,
+   "p07": -97.5,
+   "p08": -100.3,
+   "p09": -99.5,
+   "p10": -100.2,
+   "p11": -100.1,
+   "p12": -97.0
+  },
+  "fill_noise_dbfs": {
+   "v5": {
+    "p02": -68.0,
+    "p03": -68.7,
+    "p04": -68.9,
+    "p05": -69.5,
+    "p06": -70.2,
+    "p07": -70.3,
+    "p08": -72.1,
+    "p09": -71.5,
+    "p10": -71.0,
+    "p11": -69.9,
+    "p12": -68.9,
+    "end": -69.0
+   },
+   "v6": {
+    "p02": -85.3,
+    "p03": -85.8,
+    "p04": -85.5,
+    "p05": -84.9,
+    "p06": -85.4,
+    "p07": -85.6,
+    "p08": -85.5,
+    "p09": -84.9,
+    "p10": -85.2,
+    "p11": -85.2,
+    "p12": -86.6,
+    "end": -91.0
+   },
+   "v7": {
+    "p02": -97.1,
+    "p03": -97.9,
+    "p04": -97.8,
+    "p05": -99.0,
+    "p06": -99.1,
+    "p07": -97.5,
+    "p08": -100.3,
+    "p09": -99.5,
+    "p10": -100.2,
+    "p11": -100.1,
+    "p12": -97.0,
+    "end": -101.4
+   }
+  },
+  "highest_repetition_v7": 0.054,
+  "limit": 0.5,
+  "note": "the fill carries no constant offset; the takes carry about 5e-5 and meet it through the 5 ms edge crossfades"
+ },
+ "recognisers": {
+  "what_was_heard": "the whole of master v7, 0 to 526.63 s, every passage, by two recogniser models on this machine. Not a person, and not delivery, pronunciation quality or feeling.",
+  "windows": "cut only in sentence gaps of 0.25 s or more, at most 24 s long",
+  "verdicts": "12 of 12 passages CLEAN (narration-verification-v7.json)",
+  "rule_added": "a year after in, by, since or around heard as its two halves (\"twenty fifteen\") is class year in verify_narration.py; before that rule passage 12 would read ONE-RECOGNISER",
+  "word_error": {
+   "whisper-small.en": {
+    "p08": {
+     "script_words": 134,
+     "raw_word_error_rate": 0.007462686567164179,
+     "words_wrong_after_ruling_out_spelling_forms_years_and_homophones": 0,
+     "rate": 0.0,
+     "content_differences": []
+    },
+    "p12": {
+     "script_words": 235,
+     "raw_word_error_rate": 0.02127659574468085,
+     "words_wrong_after_ruling_out_spelling_forms_years_and_homophones": 0,
+     "rate": 0.0,
+     "content_differences": []
+    },
+    "whole_master": {
+     "script_words": 1370,
+     "raw_word_error_rate": 0.035036496350364967,
+     "words_wrong_after_ruling_out_spelling_forms_years_and_homophones": 0,
+     "rate": 0.0,
+     "content_differences": []
+    }
+   },
+   "parakeet-tdt-0.6b-v2": {
+    "p08": {
+     "script_words": 134,
+     "raw_word_error_rate": 0.06716417910447761,
+     "words_wrong_after_ruling_out_spelling_forms_years_and_homophones": 0,
+     "rate": 0.0,
+     "content_differences": []
+    },
+    "p12": {
+     "script_words": 235,
+     "raw_word_error_rate": 0.08085106382978724,
+     "words_wrong_after_ruling_out_spelling_forms_years_and_homophones": 0,
+     "rate": 0.0,
+     "content_differences": []
+    },
+    "whole_master": {
+     "script_words": 1370,
+     "raw_word_error_rate": 0.06715328467153285,
+     "words_wrong_after_ruling_out_spelling_forms_years_and_homophones": 0,
+     "rate": 0.0,
+     "content_differences": []
+    }
+   }
+  },
+  "word_error_note": "the raw rate counts \"km h\" for \"kilometres an hour\" and numbers in words as errors; the ruled-out classes are listed one by one in the verification file",
+  "new_sentence_alone": {
+   "whisper": "In 2015, the average day was about 1.3 milliseconds longer than 86,400 seconds, but in several years since then, it has averaged slightly shorter than that.",
+   "parakeet": "In 2015, the average day was about 1.3 milliseconds longer than 86,400 seconds, but in several years since then, it has averaged slightly shorter than that."
+  },
+  "windows_with_the_corrected_sentences": {
+   "p08": {
+    "whisper": "Then the magnetic field. You may have heard that without spin, the magnetic field vanishes. Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field. Rotation also helps organize the liquid iron into columns along the axis.",
+    "parakeet": "Then the magnetic field. You may have heard that without spin the magnetic field vanishes. Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field. Rotation also helps organize the liquid iron into columns along the axis."
+   },
+   "p12": {
+    "whisper": "In 2015, the average day was about 1.3 milliseconds longer than 86,400 seconds, but in several years since then, it has averaged slightly shorter than that. And although Earth's spin is slowing on average, the length of any single day cannot be forecast exactly.",
+    "parakeet": "In twenty fifteen the average day was about one point three milliseconds longer than eighty six thousand four hundred seconds, but in several years since then it has averaged slightly shorter than that. And although Earth's spin is slowing on average, the length of any single day cannot be forecast exactly."
+   }
+  },
+  "word_starts_in_master_s": {
+   "p08": [
+    [
+     "Liquid",
+     291.34
+    ],
+    [
+     "iron",
+     291.9
+    ],
+    [
+     "flowing",
+     292.38
+    ],
+    [
+     "in",
+     292.78
+    ],
+    [
+     "Earth's",
+     293.02
+    ],
+    [
+     "outer",
+     293.42
+    ],
+    [
+     "core",
+     293.74
+    ],
+    [
+     "drives",
+     294.14
+    ],
+    [
+     "electric",
+     294.54
+    ],
+    [
+     "currents,",
+     295.1
+    ],
+    [
+     "and",
+     295.98
+    ],
+    [
+     "those",
+     296.14
+    ],
+    [
+     "currents",
+     296.46
+    ],
+    [
+     "make",
+     297.02
+    ],
+    [
+     "most",
+     297.26
+    ],
+    [
+     "of",
+     297.5
+    ],
+    [
+     "our",
+     297.66
+    ],
+    [
+     "magnetic",
+     297.82
+    ],
+    [
+     "field",
+     298.54
+    ]
+   ],
+   "p12": [
+    [
+     "In",
+     485.7
+    ],
+    [
+     "twenty",
+     485.94
+    ],
+    [
+     "fifteen",
+     486.26
+    ],
+    [
+     "the",
+     487.06
+    ],
+    [
+     "average",
+     487.22
+    ],
+    [
+     "day",
+     487.78
+    ],
+    [
+     "was",
+     488.02
+    ],
+    [
+     "about",
+     488.26
+    ],
+    [
+     "one",
+     488.58
+    ],
+    [
+     "point",
+     488.9
+    ],
+    [
+     "three",
+     489.22
+    ],
+    [
+     "milliseconds",
+     489.46
+    ],
+    [
+     "longer",
+     490.42
+    ],
+    [
+     "than",
+     490.9
+    ],
+    [
+     "eighty",
+     491.14
+    ],
+    [
+     "six",
+     491.54
+    ],
+    [
+     "thousand",
+     491.78
+    ],
+    [
+     "four",
+     492.26
+    ],
+    [
+     "hundred",
+     492.5
+    ],
+    [
+     "seconds,",
+     492.9
+    ],
+    [
+     "but",
+     493.86
+    ],
+    [
+     "in",
+     494.1
+    ],
+    [
+     "several",
+     494.34
+    ],
+    [
+     "years",
+     494.82
+    ],
+    [
+     "since",
+     495.14
+    ],
+    [
+     "then",
+     495.46
+    ],
+    [
+     "it",
+     495.78
+    ],
+    [
+     "has",
+     495.94
+    ],
+    [
+     "averaged",
+     496.1
+    ],
+    [
+     "slightly",
+     496.74
+    ],
+    [
+     "shorter",
+     497.14
+    ],
+    [
+     "than",
+     497.62
+    ],
+    [
+     "that.",
+     497.78
+    ]
+   ]
+  },
+  "word_starts_note": "Parakeet token times, resolution about 0.08 s; for the captions and shot 60 where the generator's word times are not acoustic (E6R-15)"
+ },
+ "meters": {
+  "neighbours": {
+   "p08-t07": {
+    "before2": {
+     "text": "Then the magnetic field.",
+     "sound_s": 1.66,
+     "lufs": -21.7,
+     "pitch_hz": 117.9,
+     "pitch_sd_st": 5.08,
+     "wpm_as_written": 145
+    },
+    "before": {
+     "text": "You may have heard that without spin the magneti",
+     "sound_s": 3.8,
+     "lufs": -24.3,
+     "pitch_hz": 105.1,
+     "pitch_sd_st": 5.32,
+     "wpm_as_written": 174
+    },
+    "new": {
+     "text": "Liquid iron flowing in Earth's outer core drives",
+     "sound_s": 7.41,
+     "lufs": -23.4,
+     "pitch_hz": 105.5,
+     "pitch_sd_st": 4.14,
+     "wpm_as_written": 154
+    },
+    "after": {
+     "text": "Rotation also helps organise the liquid iron int",
+     "sound_s": 4.84,
+     "lufs": -24.1,
+     "pitch_hz": 97.6,
+     "pitch_sd_st": 5.68,
+     "wpm_as_written": 149
+    },
+    "after2": {
+     "text": "A calculation in scientific lecture notes sugges",
+     "sound_s": 10.82,
+     "lufs": -24.5,
+     "pitch_hz": 104.0,
+     "pitch_sd_st": 4.32,
+     "wpm_as_written": 144
+    },
+    "gap_before_s": 0.606,
+    "gap_after_s": 0.552,
+    "new_syllables_per_s": 3.91,
+    "spectrum_correlation": {
+     "new_before": 0.974,
+     "new_after": 0.981,
+     "before_after": 0.971,
+     "after_after2": 0.984
+    }
+   },
+   "p12-t04": {
+    "before2": {
+     "text": "None of this is a forecast.",
+     "sound_s": 1.76,
+     "lufs": -22.8,
+     "pitch_hz": 101.0,
+     "pitch_sd_st": 4.73,
+     "wpm_as_written": 205
+    },
+    "before": {
+     "text": "The real Earth is doing something much gentler.",
+     "sound_s": 2.36,
+     "lufs": -25.1,
+     "pitch_hz": 96.2,
+     "pitch_sd_st": 3.8,
+     "wpm_as_written": 204
+    },
+    "new": {
+     "text": "In 2015 the average day was about 1.3 millisecon",
+     "sound_s": 12.31,
+     "lufs": -24.5,
+     "pitch_hz": 114.2,
+     "pitch_sd_st": 5.13,
+     "wpm_as_written": 127
+    },
+    "after": {
+     "text": "And although Earth's spin is slowing on average,",
+     "sound_s": 6.36,
+     "lufs": -24.9,
+     "pitch_hz": 116.2,
+     "pitch_sd_st": 4.58,
+     "wpm_as_written": 170
+    },
+    "after2": {
+     "text": "Tidal flows in the oceans are the main brake, an",
+     "sound_s": 5.36,
+     "lufs": -24.9,
+     "pitch_hz": 94.8,
+     "pitch_sd_st": 4.74,
+     "wpm_as_written": 213
+    },
+    "gap_before_s": 0.48,
+    "gap_after_s": 0.451,
+    "new_syllables_per_s": 3.98,
+    "spectrum_correlation": {
+     "new_before": 0.96,
+     "new_after": 0.985,
+     "before_after": 0.959,
+     "after_after2": 0.972
+    }
+   }
+  },
+  "syllables": "counted by hand: 29 and 49; the review counted 4.2 and 4.75 a second beside passage 8, 4.1 and 4.35 beside passage 12",
+  "checks": {
+   "samples": 25758000,
+   "seconds": 536.625,
+   "frames_at_24": 12879.0,
+   "integrated_lufs": -24.6,
+   "true_peak_dbtp": -1.3,
+   "loudness_range_lu": 4.0,
+   "clipped_samples": 0,
+   "worst_passage_start_error_ms": 0.0,
+   "digital_zero_longest_run_ms_before_the_final_fade_ends": 0.33,
+   "silent_from_sample": 25350250,
+   "unchanged_passages_largest_difference_from_v5_and_v6": 0.0,
+   "highest_repetition_in_a_filled_gap": 0.054,
+   "passage_lufs": {
+    "p01": -24.1,
+    "p02": -24.6,
+    "p03": -25.7,
+    "p04": -24.6,
+    "p05": -23.6,
+    "p06": -24.4,
+    "p07": -24.2,
+    "p08": -24.1,
+    "p09": -24.7,
+    "p10": -24.6,
+    "p11": -24.2,
+    "p12": -24.6
+   }
+  }
+ },
+ "gemini": {
+  "status": "PREPARED, NOT SENT",
+  "manifest": "voice/gemini-review/r18/manifest.json",
+  "packets": "two passages, the whole master, three known-answer controls (words and numbers, joins, room tone)"
+ },
+ "not_checked": [
+  "no person has heard the new sentence, the joins or the master",
+  "no paid review was sent",
+  "the factual status of the added clause is decided elsewhere",
+  "no timing v7: the layout follows make_timing's rules on timing v6 and must be confirmed by it"
+ ],
+ "proposed_decisions_row": {
+  "kind": "narration_generation",
+  "what": "One take of the longer day-length sentence (p12-s71-t02, 77 credits, title total 8,890 of 11,700); passages 8 and 12 joined in PCM; room tone at the real floor; narration master v7 sha256 e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7.",
+  "outcome": "proposed; a person's listen is owed",
+  "evidence": "production/audiovisual/earth-stops/voice/pickups-20261222-v7.json",
+  "authority": "owner's choice of the longer line, 22 December 2026 (section AI); narration credits amendment of 17 December 2026"
+ }
+}
