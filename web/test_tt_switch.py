@@ -1,15 +1,17 @@
 """The design switch: the setting and the staff preview choose the shell and page templates; under "bf" nothing changes."""
+import os
+import subprocess
+import sys
 import tempfile
 from hashlib import sha256
 from pathlib import Path
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.core.exceptions import ImproperlyConfigured
 from django.http import HttpResponse
 from django.test import RequestFactory, TestCase, override_settings
 
-from .design import active_design, apply_preview, resolve_template, shell_template, validate_design
+from .design import active_design, apply_preview, resolve_template, shell_template
 from .tt_testing import TTPageCase, sign_in
 
 # templates/web/base.html as it was before it became the chooser; the bf shell is that file, moved.
@@ -59,9 +61,11 @@ class DesignSwitchTests(TestCase):
             self.assertEqual(self.client.get("/en/pass/").content.decode(), "tt pass page")
 
     def test_unknown_design_stops_startup(self):
-        with self.assertRaises(ImproperlyConfigured):
-            validate_design("blue")
-        self.assertEqual(validate_design("tt"), "tt")
+        # The real settings module, in a fresh process: the check there is what stops a mistyped deployment.
+        check = subprocess.run([sys.executable, "manage.py", "check"], cwd=settings.BASE_DIR, capture_output=True,
+                               text=True, timeout=60, env={**os.environ, "MAISON_ENV": "test", "MAISON_DESIGN": "blue"})
+        self.assertNotEqual(check.returncode, 0)
+        self.assertIn("ImproperlyConfigured: MAISON_DESIGN", check.stderr)
 
     def test_bf_shell_is_byte_identical_to_the_old_base(self):
         shell = Path(settings.BASE_DIR) / "templates/web/shell_bf.html"
@@ -144,6 +148,22 @@ class ParityHelperTests(TTPageCase):
         for item in lost:
             self.assertIn(repr(item), str(raised.exception))
         self.compare("<body><main></main></body>", dropped=lost)
+
+    def test_losing_one_of_two_identical_forms_is_reported(self):
+        form = '<form method="post" action="/en/remove/"><input name="id"></form>'
+        self.both = lambda url, user=None: (f"<main>{form}{form}</main>", f"<main>{form}</main>")
+        with self.assertRaises(AssertionError) as raised:
+            self.assert_parity("/en/")
+        self.assertIn(repr(("post", "/en/remove/", ("id",))), str(raised.exception))
+        self.assert_parity("/en/", dropped=[("post", "/en/remove/", ("id",))])
+
+    def test_named_template_must_be_the_one_the_tt_render_used(self):
+        with self.assertRaises(AssertionError) as raised:
+            self.assert_parity("/en/pass/", template="web/tt/pass.html")
+        self.assertIn("web/tt/pass.html", str(raised.exception))
+        directory = fixture_dir_holding(self, "web/tt/pass.html", "{% extends 'web/pass.html' %}")
+        with self.settings(TEMPLATES=with_extra_dir(directory)):
+            self.assert_parity("/en/pass/", template="web/tt/pass.html")
 
     def test_policy_check_fails_on_inline_style_only(self):
         self.assert_policy_clean('<link rel="stylesheet" href="x.css"><p class="style">ok</p>')

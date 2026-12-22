@@ -3,6 +3,7 @@ new page obeys the content security policy. Not a test module itself."""
 import io
 import re
 import tempfile
+from collections import Counter
 from html.parser import HTMLParser
 
 from django.conf import settings
@@ -52,7 +53,8 @@ class _Inventory(HTMLParser):
             self._form = None
 
     def items(self):
-        forms = {(method, action, tuple(sorted(names))) for method, action, names in self.forms}
+        # Counted, not a set: losing one of two identical forms is still a loss.
+        forms = Counter((method, action, tuple(sorted(names))) for method, action, names in self.forms)
         return {"ids": self.ids, "data attributes": self.data, "forms": forms,
                 "scripts": self.scripts, "links in main": self.links}
 
@@ -87,16 +89,21 @@ class TTPageCase(TestCase):
             with override_settings(MAISON_DESIGN=design):
                 responses.append(client.get(url))
         bf, tt = responses
+        self.tt_templates = [template.name for template in tt.templates]
         self.assertEqual(bf.status_code, tt.status_code, url)
         # Two empty redirects would pass every parity check while comparing nothing.
         self.assertNotIn(bf.status_code, range(300, 400), url)
         return bf.content.decode(), tt.content.decode()
 
-    def assert_parity(self, url, user=None, dropped=()):
+    def assert_parity(self, url, user=None, dropped=(), template=None):
         """Everything the bf page offers is on the tt page, except items named in `dropped`: an id, a data-* name,
-        a (method, action, field names) form, a script file name without its hash, or an href."""
+        a (method, action, field names) form, a script file name without its hash, or an href. Name the page's
+        `template` so that a tt page which was never picked up cannot pass by being compared with itself."""
         bf, tt = (_Inventory(html).items() for html in self.both(url, user))
-        lost = {kind: sorted(found - tt[kind] - set(dropped), key=repr) for kind, found in bf.items()}
+        if template:
+            self.assertIn(template, self.tt_templates, f"The tt render of {url} did not use {template}")
+        lost = {kind: sorted((item for item in found - tt[kind] if item not in dropped), key=repr)
+                for kind, found in bf.items()}
         report = "; ".join(f"{kind}: {', '.join(map(repr, items))}" for kind, items in lost.items() if items)
         if report:
             self.fail(f"The tt page at {url} lost {report}")

@@ -1,6 +1,5 @@
 """Which design a request is served: "bf" (the present one) or "tt" (the new one, built beside it)."""
 from django.conf import settings
-from django.core.exceptions import ImproperlyConfigured
 from django.template import TemplateDoesNotExist
 from django.template.loader import get_template
 
@@ -9,12 +8,6 @@ PREVIEW_SECONDS = 12 * 60 * 60
 DESIGNS = ("bf", "tt")
 BF_SHELL = "web/shell_bf.html"
 TT_SHELL = "web/tt/shell.html"
-
-
-def validate_design(value: str) -> str:
-    if value not in DESIGNS:
-        raise ImproperlyConfigured("MAISON_DESIGN must be bf or tt")
-    return value
 
 
 def _is_staff(request) -> bool:
