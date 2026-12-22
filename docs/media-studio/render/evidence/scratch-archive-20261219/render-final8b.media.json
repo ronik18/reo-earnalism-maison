@@ -1,0 +1,25 @@
+{
+ "files": {
+  "ref-r03_0001.png": {
+   "bytes": 265135,
+   "key": "media/sha256/50/50de5c63f80fb0969af7b4e83643f3f9c14a99c55ba88a0d8d4b9a856472eeb2.png",
+   "sha256": "50de5c63f80fb0969af7b4e83643f3f9c14a99c55ba88a0d8d4b9a856472eeb2"
+  },
+  "ref-r03_0001_coverage.npy": {
+   "bytes": 8294528,
+   "key": "media/sha256/5d/5dc25c2a59d460aa16ca9ab1827ea1e54d3023b81e5313eb4b2a2210ac6582bc.npy",
+   "sha256": "5dc25c2a59d460aa16ca9ab1827ea1e54d3023b81e5313eb4b2a2210ac6582bc"
+  },
+  "ref-r03_0001_linear.exr": {
+   "bytes": 21740881,
+   "key": "media/sha256/23/23a029c97e03d441aba7ead41a6abb086e37aed6263efa54b24c141990c4a47c.exr",
+   "sha256": "23a029c97e03d441aba7ead41a6abb086e37aed6263efa54b24c141990c4a47c"
+  },
+  "ref-r03_0001_surface.exr": {
+   "bytes": 25210577,
+   "key": "media/sha256/ef/ef24ff51349d8b95a8a567613cbbf60a1c6b8b3f15eeda45fb3756205ca87cac.exr",
+   "sha256": "ef24ff51349d8b95a8a567613cbbf60a1c6b8b3f15eeda45fb3756205ca87cac"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}
