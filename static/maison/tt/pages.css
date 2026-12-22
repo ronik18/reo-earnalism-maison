@@ -4,7 +4,7 @@
    ---------- Earnalism Pass: templates/web/tt/pass.html; <main> carries .tt-ps ----------
    .tt-ps-hero   the burgundy band   .tt-ps-lead   its one line   .tt-ps-acts   a row of actions   .tt-ps-link   a 44px text link
    .tt-ps-body   what follows (--narrow: the paid states)   .tt-ps-pair   today beside the reference values
-   .tt-ps-now    today, on gold   .tt-ps-card   a card on deep paper   .tt-ps-refs   reference values, or other services' prices
+   .tt-ps-now    today, on gold   .tt-ps-card   a card on deep paper   .tt-ps-refs   columns: the reference values, or the other services
    .tt-ps-ask    the question about the Pass   .tt-ps-billing   earlier agreements
    client/commerce.tsx and includes/residence_form.html use the class names of the present design (.offer-card .button .notice .fine
    .empty-state .choice-card), so those are styled by name here. */

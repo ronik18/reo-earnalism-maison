@@ -1,4 +1,4 @@
-"""The Earnalism Pass page of the Thread and Tongues design: in every state it says and offers exactly what the present page does."""
+"""The Earnalism Pass page of the Thread and Tongues design: in every state the same lines, prices, actions and forms as the present page."""
 import json
 import re
 from collections import Counter
@@ -34,14 +34,18 @@ BLOCKS = {"a", "article", "aside", "button", "div", "fieldset", "form", "h1", "h
 
 
 class _Said(HTMLParser):
-    """What the page tells and offers a reader, in countable pieces: each line of text with the element that holds it, each
-    accessible name, each link with its words, each form, field and button with everything that decides what it sends."""
+    """What the page tells and offers a reader, in countable pieces.
+    text: each line of text and each accessible name, how often it is said; not where.
+    controls: each link, form, field, button and element with an id, by its tag and its KEPT attributes. A link, button or label
+    also carries the words inside it, and a label the value of the field inside it, so words cannot move to another action.
+    articles: the whole text of each article in order, so a price stays with its heading and its note."""
     KEPT = ("href", "rel", "target", "action", "method", "id", "type", "name", "value", "checked", "required", "disabled", "hidden",
             "novalidate", "role", "aria-live", "aria-labelledby")
+    WORDED = ("a", "button", "label", "article")
 
     def __init__(self, html):
         super().__init__()
-        self.text, self.controls, self._line = Counter(), Counter(), ""
+        self.text, self.controls, self.articles, self._line, self._open = Counter(), Counter(), Counter(), "", []
         self.feed(html)
         self.close()
         self.flush()
@@ -58,15 +62,43 @@ class _Said(HTMLParser):
             self.flush()
         if attrs.get("aria-label"):
             self.text["named: " + attrs["aria-label"]] += 1
-        if tag in ("a", "form", "input", "select", "textarea", "button", "fieldset") or tag != "main" and "id" in attrs:
-            self.controls[(tag, tuple((name, attrs[name]) for name in self.KEPT if name in attrs))] += 1
+        kept = tuple((name, attrs[name]) for name in self.KEPT if name in attrs)
+        if tag in self.WORDED:
+            self._open.append((tag, kept, []))
+        elif tag in ("form", "input", "select", "textarea", "fieldset") or tag != "main" and "id" in attrs:
+            self.controls[(tag, kept)] += 1
+        if tag == "input":
+            for _, _, inside in self._open:
+                inside.append(f"[{attrs.get('name')}={attrs.get('value')}]")
 
     def handle_endtag(self, tag):
         if tag in BLOCKS:
             self.flush()
+        if tag in self.WORDED:
+            _, kept, inside = self._open.pop()
+            said = " ".join(" ".join(inside).split())
+            if tag == "article":
+                self.articles[said] += 1
+            else:
+                self.controls[(tag, kept, said)] += 1
 
     def handle_data(self, data):
         self._line += data
+        for _, _, inside in self._open:
+            inside.append(data)
+
+
+def actions(html):
+    """Each link, in order, with its words."""
+    return [(href, words(inside)) for href, inside in re.findall(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', html, re.S)]
+
+
+def emphasis(html, holder):
+    """The words of each action in the first `holder` element, in order, with how strongly it is drawn, in either design."""
+    row = re.search(rf'<div class="{holder}">(.*?)</div>', html, re.S)[1]
+    drawn = {"button": "primary", "button secondary": "outlined", "text-link": "text",
+             "tt-btn tt-btn--gold": "primary", "tt-btn tt-btn--ghost": "outlined", "tt-ps-link": "text"}
+    return [(words(inside), drawn[look]) for look, inside in re.findall(r'<a class="([^"]+)"[^>]*>(.*?)</a>', row, re.S)]
 
 
 def bootstrap(html):
@@ -117,7 +149,8 @@ class PassCase(TTPageCase):
             return super().both(url, user)
 
     def same(self, user=None, territory="IN", url=URL):
-        """The tt page in this state, once it is shown to say and offer exactly what the bf page does."""
+        """The main element of the tt page in this state, once its lines, accessible names, controls with their words, articles and
+        commerce bootstrap are shown to be those of the bf page. The order on the page is free."""
         self.territory = territory
         self.assert_parity(url, user=user, template=TEMPLATE)
         bf, tt = self.both(url, user)
@@ -125,6 +158,7 @@ class PassCase(TTPageCase):
         said, says = _Said(main(bf)), _Said(main(tt))
         self.assertEqual(says.text, said.text)
         self.assertEqual(says.controls, said.controls)
+        self.assertEqual(says.articles, said.articles)
         self.assertEqual(bootstrap(tt), bootstrap(bf))
         self.assert_policy_clean(tt)
         self.assertEqual(tt.count("<h1"), 1)
@@ -135,12 +169,13 @@ class PassCase(TTPageCase):
 
 class ThreeReadersTests(PassCase):
     def test_guest_member_and_store_app_reader_each_get_their_own_actions(self):
-        hrefs = lambda html: re.findall(r'<a [^>]*href="([^"]+)"', html)
         with override_settings(FREE_ACCESS_ENABLED=True):
-            guest = hrefs(self.same())
-            self.assertEqual(guest, ["/en/sign-up/?return_to=/en/explore/", "/en/sign-in/?return_to=/en/explore/", "/en/explore/",
-                                     "/en/sign-in/?return_to=/en/pass/"])
-            self.assertEqual(hrefs(self.same(self.member())), ["/en/explore/", "/en/explore/", "/en/settings/"])
+            self.assertEqual(actions(self.same()), [
+                ("/en/sign-in/?return_to=/en/explore/", "Sign in"), ("/en/sign-up/?return_to=/en/explore/", "Create a free account"),
+                ("/en/explore/", "Browse the library"), ("/en/sign-in/?return_to=/en/pass/", "Sign in to answer")])
+            self.assertEqual(actions(self.same(self.member())), [
+                ("/en/explore/", "Continue for free"), ("/en/explore/", "Browse the library"),
+                ("/en/settings/", "Billing history and existing agreements")])
         self.open_india()
         self.open_market("US")
         for free in (True, False):
@@ -154,7 +189,7 @@ class ThreeReadersTests(PassCase):
         self.assertIn("Membership is managed on the web", tt)
         self.assertEqual(_Said(main(tt)).text, _Said(main(bf)).text)
         self.assertEqual(_Said(main(tt)).controls, _Said(main(bf)).controls)
-        self.assertEqual(re.findall(r'<a [^>]*href="([^"]+)"', main(tt)), ["/en/explore/"])
+        self.assertEqual(actions(main(tt)), [("/en/explore/", "Explore")])
         self.assertNotRegex(main(tt), r"₹|INR|USD|GBP|Paddle|Razorpay|Founding")
         self.assertIsNone(bootstrap(tt))
         self.assertNotIn('href="/en/pass/', tt)
@@ -170,6 +205,14 @@ class FreePassTests(PassCase):
             self.assertIn(STRINGS[key][0], html)
         self.assertEqual(words(html).count("Planned reference · not charged"), 2)
         self.assertNotIn("commerce-island", html)
+
+    def test_the_reader_is_steered_to_the_same_action_as_on_the_present_page(self):
+        for user, first in ((None, "Sign in"), (self.member(), "Continue for free")):
+            bf, tt = self.both(URL, user)
+            steps = emphasis(main(tt), "tt-ps-acts")
+            self.assertEqual(steps, emphasis(main(bf), "actions"))
+            self.assertEqual(steps[0], (first, "primary"))
+            self.assertEqual([drawn for _, drawn in steps].count("primary"), 1)
 
     def test_the_place_to_return_to_is_kept_and_never_a_foreign_one(self):
         from urllib.parse import quote

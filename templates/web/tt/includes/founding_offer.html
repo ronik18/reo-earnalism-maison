@@ -1,6 +1,6 @@
 {% load maison %}{# India's founding offer. Prices come from the offers, the other services' from PASS_ANCHORS with their sources. #}<div class="tt-card tt-laid tt-ps-card" role="group" aria-labelledby="founding-offer-text">
 <p id="founding-offer-text" class="tt-ps-offer">{% ui 'founding_offer' month=founding_prices.month year=founding_prices.year %}</p>
 <p>{% ui 'pass_in_prepaid' month=founding_prices.month year=founding_prices.year %}</p>
-<div class="tt-ps-refs" role="group" aria-label="{% ui 'founding_anchors_title' %}">{% for a in anchors %}<article><h2>{{ a.name }}</h2><p class="tt-ps-other"><span>{{ a.price }}</span></p><p class="tt-ps-fine">{% ui 'founding_anchor_source' %}: <a class="tt-ps-link" href="{{ a.source_url }}" rel="noopener">{{ a.name }}</a></p></article>{% endfor %}</div>
+<div class="tt-ps-refs" role="group" aria-label="{% ui 'founding_anchors_title' %}">{% for a in anchors %}<article><h2>{{ a.name }}</h2><p><span>{{ a.price }}</span></p><p class="tt-ps-fine">{% ui 'founding_anchor_source' %}: <a class="tt-ps-link" href="{{ a.source_url }}" rel="noopener">{{ a.name }}</a></p></article>{% endfor %}</div>
 {% if request.user.is_authenticated %}<p class="tt-ps-fine"><a class="tt-ps-link" href="{% url 'web:settings' ui_locale %}">{% ui 'pass_account_link' %}</a></p>{% endif %}
 </div>
