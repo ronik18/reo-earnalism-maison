@@ -1,17 +1,15 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-22T05:19:37Z",
+  "heartbeat_at": "2026-12-22T05:30:49Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "2df655edbe12efdde6eacb091469dad5d2e5ef2c",
+  "head_when_written": "496bca44d51085d4ccb244b067aafde9bb3c30d1",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-19T02:21Z",
-  "next_package": "(2026-12-19T02:21Z) Earth: shot 13 build and review; MV-2 200-226 then shot 07; whole-film rehearsal; rules 11 narrow re-check; section S void-proof tightening and combined re-check",
-  "next_step": "(2026-12-19T02:21Z) verify and store MV-2 200-226 on delivery; review 13; build and review 07; keep the owner questions open",
+  "checkpoint_at": "2026-12-22T05:28Z",
+  "next_package": "(2026-12-22T05:28Z) The sprint's caveats (section Z): Selfish Giant reference repair and lift proof on no-cost compute; new Earth contract version for the two lines; Thakurda direction to Codex; Codex hand-over acknowledgement; gate rules 12; section S fix",
+  "next_step": "(2026-12-22T05:28Z) obtain Codex's acknowledgement of the Earth and Thakurda timeline hand-over; answer the first-viewer holds; independent read of the new Earth contract version",
   "agents_running": [
-    "Shot 13 clip build from MV-2 files 39-180 (pass message; not verifiable)",
-    "Rules 11 build for the release gate (pass message)",
-    "Codex: MV-2 frames 200-226 on the second host; section S owed items"
+    "As stated by the coordinator, not observable from files: Selfish Giant direction; a 3D blocking previsualisation of the lift shot; Thakurda repair direction; Earth independent first-viewer scrutiny; two Earth narration pickups; audio reviews with the review tool capped at US$1.00; an adversarial review of Codex's FV-1 patch; release-gate rules 12; the section S fix with Codex's two reproduced items"
   ],
   "package_status_counts": {
     "VERIFIED": 5,

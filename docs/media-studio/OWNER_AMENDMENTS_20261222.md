@@ -475,3 +475,88 @@ How it is read:
 - Verified on receipt: the Selfish Giant narration takes archive on the owner's computer has the bound size
   (14,581,760 bytes) and sha256 `2e055e7de13a2484a93bddbf1a4926ca994ceb9678126191662a496d65eeef26` (read-only hash; the
   recovery itself is Codex's). The packet's own hash list was checked on extraction.
+
+## W. Review budget in the sprint (owner's answer, 22 December 2026)
+
+Asked by root at the end of its report on the sprint's start: "May this sprint use the already-authorised Gemini review
+budget to hear audio?" The owner answered:
+
+```
+Use Gemini review budget
+```
+
+Root's note (not the owner's words). The US$8 soft and US$10 hard month limits, the US$2 final-master reserve and the one
+shared ledger are unchanged. No other paid call is covered.
+
+## X. Two Earth narration corrections (owner's choices, 22 December 2026)
+
+For the day-length line at 08:03, asked which replacement to record and audition, the owner chose:
+
+```
+Short line (Recommended)
+```
+
+That is the sentence "In 2015 the average day was about 1.3 milliseconds longer than 86,400 seconds.", with the "since
+around 1820" claim dropped.
+
+For the magnetic-field line at 04:51, asked whether to replace it, the owner chose:
+
+```
+Reviewer's line (Recommended)
+```
+
+That is the sentence "Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of
+our magnetic field."
+
+Root's note (not the owner's words). These are editorial choices of wording. Factual verification is the separate record
+`direction/earth/science-corrections-review-20261222.md`: the US Naval Observatory delta-T file was read first-hand
+(67.6439 and 68.1024 give 1.2562 ms), NASA's pages were read first-hand for the origin of the field, and the USGS and NOAA
+pages answered 403 and were not read, so no credit names them. Contract v4 names the old wording as required on-screen
+content, so the change goes into a new contract version; ledger row F-23 and the factual PASS for that passage are
+reopened until the new record is bound.
+
+## Y. Network hosts for first-hand source reading (owner's approval, 22 December 2026)
+
+On the environment's approval card the owner allowed three hosts for first-hand source reading: `www.usgs.gov`,
+`maia.usno.navy.mil` and `www.noaa.gov`. This is recorded from the approval and its result, not from a typed message.
+
+## Z. Autonomous corrective action (owner, 22 December 2026)
+
+Saved word for word.
+
+```
+Take all necessary corrective actions in parallel for the caveats and autonomously so that the final AV gets approved by the FV1 Execution Feedback review cycle.
+```
+
+Root's reading (not the owner's words). The caveats are those root reported the same hour: no record authorises the
+f01s010-4 proof of The Selfish Giant and no reference of the Giant, the boy or the garden is frozen; the 08:11 hand in
+Thakurda is scene f01s008 shot 7, separate from the shot 4 run; the Earth timeline hand-over is unacknowledged; the
+canonical state files are stale; the Thakurda cut hash in the packet is not linked to cut j; the two Earth lines need a
+contract version, new takes and rebuilt shots. Root acts on each without asking again: reference repair and the lift
+proof for The Selfish Giant on compute that costs nothing, each judged by a reviewer who did not make it; a new Earth
+contract version for the two corrected lines, frozen after an independent read; direction and replacement specifications
+to Codex for Thakurda; refreshed records. It widens no spending authority (no purchase, no paid compute; Gemini review
+only, inside its budget), does not let a maker approve their own output, does not make READY_FOR_INDEPENDENT_REVIEW an
+acceptance, and leaves the release decision, publication and rights clearance where they were.
+
+## AA. The Selfish Giant: reference freeze and silent viewing run through FV-1 (owner, 22 December 2026)
+
+Root had told the owner: "Two things will come back to you rather than be decided by me: freezing the Giant's reference
+sheets once an independent review finds clean candidates, and a person's silent viewing of the lift proof before
+production expands. The earlier Thakurda sheets were frozen on your sign-off, so I am treating the Giant's the same way."
+The owner answered, exactly:
+
+```
+Pass it on to the Codex and run it through the FV1 execution review pipeline and make progress autonomously.
+```
+
+Root's reading (not the owner's words). For The Selfish Giant the two decisions no longer wait for the owner. (1) A
+reference sheet is frozen when Codex's FV-1 review, made by a reviewer who did not make the sheet and before seeing the
+maker's notes, finds no open high defect against the skill's sheet criteria; the freeze record names the candidate by
+hash, the review by hash and this section as authority. (2) The silent-viewing comprehension test of the lift proof is run
+inside the same FV-1 pipeline by a viewer who has not seen the direction; its record says who or what viewed it (a model's
+viewing is recorded as a model's viewing and is never written as a person's), what was shown and what was not. Production
+expands beyond the proof only when that test and the FV-1 retest pass. Unchanged: a maker never approves their own output;
+READY_FOR_INDEPENDENT_REVIEW stays an intermediate state; no threshold is lowered; no purchase or paid compute; the final
+acceptance of a complete master, the rights and native-language controls, the release decision and publication stay where
+they were; the approval names The Selfish Giant's references and lift proof and no other title's frozen references.

@@ -7,7 +7,16 @@ checked while writing is marked "not verified". No account balance, key, bucket 
 
 ## 1. Where things are
 
-- **Twelfth pass, records update 2 (2026-12-19T02:21Z; newest; read this one first; the 00:44Z bullet below it is older where they differ).** Detail: `P0_CRITICAL_PATH.md` section 4b.
+- **22 December pass (2026-12-22T05:28Z; newest; read this one first; everything below is older where it differs).** Detail: `P0_CRITICAL_PATH.md` section 4b.
+  1. **Head.** `496bca44`, local and remote. Uncommitted: other workers' skill software, direction and preproduction folders, ledger rows, and this pass's files.
+  2. **Board.** 64 of 65 accepted as clips; 07 not accepted (r1 `b24753c6` unreviewed, superseded by Codex's versions, REPORTED). No film accepted. Owner hold on shots 06 to 08 (REPORTED: it reached root only through the pull request, comment c7863080951): perceived resolution, richness and 3D below the bar; no sequence acceptance, freeze or publication.
+  3. **Ownership.** Codex now owns the active Earth and Thakurda timelines under the owner's 22 December message; the hand-over is unacknowledged (no Codex comment after the mandate, per today's reconciliation).
+  4. **Owner since 19 December:** sections T (1344 by 768), U (cleanup), V (sprint), W (review budget), X (two Earth lines), Y (three hosts), Z (autonomous corrective action), AA (the Giant's reference freeze and silent viewing run through Codex's FV-1 review).
+  5. **Sprint.** Finished (stated): state reconciliation; the Earth science-corrections review; a preproduction backlog of nine concepts; records commit `5e2c5363` and pull-request comment 7938213191. Running (stated, not observable): Selfish Giant direction; a 3D blocking previsualisation of the lift shot; Thakurda repair direction; Earth independent first-viewer scrutiny; two Earth narration pickups; audio reviews with the review tool capped at US$1.00; an adversarial review of Codex's FV-1 patch; release-gate rules 12; the section S fix with Codex's two reproduced items.
+  6. **Holds.** Release gate and rights HOLD; section S unspent and undispatched; The Selfish Giant preparation only.
+  7. **Estimate.** No candidate-master date is given until Codex acknowledges the timeline hand-over and the first-viewer holds on the Earth and Thakurda excerpts are answered.
+
+- **Twelfth pass, records update 2 (2026-12-19T02:21Z; OLDER than the 22 December pass above; the 00:44Z bullet below it is older where they differ).** Detail: `P0_CRITICAL_PATH.md` section 4b.
   1. **Head.** `06a2b25b`, local and remote. Disk 3.1G free at 02:21Z; makers' floor 2.5 GB.
   2. **Board.** 63 of 65 accepted as clips (520.24 s); 07 and 13 no clip and never reviewed. New: 05 rev 2, 16 round 5; round 5 deltas of 19, 54, 08 replace round 4 builds. No film accepted.
   3. **MV-2.** 1 to 199 held and stored; 200 to 226 the one remaining batch (second host, Codex). 13 is buildable (files 39 to 180); 07 needs 200 to 226.
@@ -258,19 +267,21 @@ If a worker's session is gone: read its brief, `git status --short` for its fold
 
 **Eligible for Codex now (proposal, the integration owner confirms each):** the 3840 plates (except PL-7, PL-8) and R04 on the second host (already taken, whole stills only); compliance implementation and evidence (WS-F, owner instruction H; taken); deterministic re-timing of the diagram and composite lanes after timing v5 (`retime.py --check`, composite `--check`); the caption checker fixes E3-08b and E3-09b; sound-model licence receipts; documentation and evidence indexes; reproducing the render snapshot and data from recipes; storing finished moving-clip runs in the media store. **Not eligible:** contract v3 decisions and freeze; the release gate module before the hand-over commit named in `WORKSTREAMS.json` (after it, Codex writes it and the principal reviews); any acceptance verdict or independent review of Codex's own output; the single provider ledger and `rates.json`; the owner's decisions; whole-clip moving renders on a second host until root has compared a two-frame proof (package P5 is a conditional offer, not an admission); shared state files, the canonical skill and its mirror.
 
-## 10. Next executable actions (at most 12; brought up to date at 2026-12-19T02:21Z, 19 December, records update 2)
+## 10. Next executable actions (at most 12; brought up to date at 2026-12-22T05:28Z, 22 December)
 
-1. Shot 13: build the clip from MV-2 files 39 to 180, then one independent review. Owner: a maker, then a reviewer.
-2. MV-2 frames 200 to 226: Codex renders on the second host; root verifies by hash, decoded pixels and pins, stores privately. Then shot 07 (build, then independent review; a maker, then a reviewer).
-3. Release gate: rules 11 (two P2 and one P3 of the narrow re-check) is being built; it gets its own narrow re-check (reviewer). Root integrates and writes the disposition. A PASS is necessary, never sufficient.
-4. Section S (shot 4): root tightens the void proof and runs one combined independent re-check; the owner gives the Colab sign-in step and the picture-size answer; then forecast and a tagged reservation (root). Nothing is dispatched before then.
-5. The Selfish Giant: Codex implements the narration-proof export (PR 142); root reviews. No excerpt is approved.
-6. Whole-film rehearsal on current inputs once 07 and 13 have clips (assembly worker; a rehearsal is not a master); then the candidate master.
-7. Whole-film independent review, R-D4 on the master, R04 movement on MV-3 footage, then the release gate on the exact master hash (root with reviewers).
-8. Owner (a person): listen and real-time viewing (mix, emotional delivery, the viewing list including S05-02, S05-03, S05-08, R5-16-01, D08-3); the four open questions (picture size, Colab sign-in, the eight stray files, the release decision with the standing publication authorisation).
-9. Keep this file, `CHECKPOINT.json`, `LIVE_STATUS.md` and section 4b current at each milestone.
+1. Codex: acknowledge the Earth and Thakurda timeline hand-over (the `assembly/` claim passes only then). Root: keep the request open on the pull request.
+2. Root: new Earth contract version for the two corrected lines (section X), independent read, freeze; then new takes (after it), rebuilt shots 37, 38 and 60, F-23 rebound (maker, then reviewer).
+3. Root and reviewers: Earth independent first-viewer scrutiny; answer the first-viewer holds on the Earth and Thakurda excerpts without telling viewers the findings.
+4. Root: The Selfish Giant reference repair and the lift proof on compute that costs nothing, each judged by a reviewer who did not make it; direction and the silent-viewing test (WS-A5).
+5. Root: Thakurda repair direction and replacement specifications to Codex, keyed to the j-era shot ids.
+6. Root: section S fix with Codex's two reproduced items, independent re-check; fresh plan and job hashes for 1344 by 768; the owner's Colab sign-in; forecast and tagged reservation (nothing dispatched before).
+7. Root: release-gate rules 12 and its independent re-check; adversarial review of Codex's FV-1 patch, then apply in root's lane with the mirror.
+8. Codex: Earth mix provenance comparison, the 717-sample lag and the encoder colour tags (received, not dispositioned).
+9. Audio reviews only inside the Gemini budget (review tool capped at US$1.00 for this sprint).
+10. Section AA passed to Codex in pull-request comment 7938417319 (not yet acknowledged); root sends candidates and the previsualisation by hash when the makers finish; Codex: FV-1 review of the Giant's reference candidates and the silent-viewing test of the lift proof (freeze only with no open high defect).
+11. Owner (a person): listen and real-time viewing; the release decision with the standing publication authorisation.
 
-(The 00:44Z list, which this replaces, is OLDER and is superseded where it differs. The ninth-pass list, brought up to date at 14:59Z, follows and is OLDER; it is superseded where it differs.)
+(The 19 December 02:21Z list is superseded by the list above and kept in git history. The 00:44Z list, which this replaces, is OLDER and is superseded where it differs. The ninth-pass list, brought up to date at 14:59Z, follows and is OLDER; it is superseded where it differs.)
 
 ### 10 (older, ninth pass at 14:59Z). Next executable actions
 
