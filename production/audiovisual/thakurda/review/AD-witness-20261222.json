@@ -1,0 +1,35 @@
+{
+  "authority": "Owner AD and AF and direct instruction, 22 December 2026",
+  "edition": "গল্পগুচ্ছ scan, pp. 311 and 317, Bengali Wikisource. Publication year unconfirmed. Scan transcriptions are unproofread. No image comparison claimed.",
+  "pages": [
+    {
+      "page": "https://bn.wikisource.org/wiki/%E0%A6%AA%E0%A6%BE%E0%A6%A4%E0%A6%BE:%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA%E0%A6%97%E0%A7%81%E0%A6%9A%E0%A7%8D%E0%A6%9B_-_%E0%A6%B0%E0%A6%AC%E0%A7%80%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0.pdf/%E0%A7%A9%E0%A7%A7%E0%A7%A7",
+      "revision": "1356313",
+      "html_sha256": "c2933b5d98597e68badc08636429a9ca79c79cf518615b9f7def7be2ebbb60ac"
+    },
+    {
+      "page": "https://bn.wikisource.org/wiki/%E0%A6%AA%E0%A6%BE%E0%A6%A4%E0%A6%BE:%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA%E0%A6%97%E0%A7%81%E0%A6%9A%E0%A7%8D%E0%A6%9B_-_%E0%A6%B0%E0%A6%AC%E0%A7%80%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0.pdf/%E0%A7%A9%E0%A7%A7%E0%A7%AD",
+      "revision": "1356337",
+      "html_sha256": "97bb813db0e7ed0cf6cb08892008d18c4e5b129cf1fc7aaf8438f085ad1e2779"
+    }
+  ],
+  "compared_text_sha256": "574855e48e5adbc8f4651118d7d021a60de3da7fe8e5a7e0ef1af851dd419756",
+  "scope": "Two page excerpts only. Whole comparison differs. Both changes match with six letters of context in this printing. No other changes authorized. Original and corrected versions preserved separately.",
+  "readings": [
+    {
+      "unit": "f01s005-007",
+      "old": "করিয়া হবে",
+      "new": "করিয়া তবে",
+      "page": 311
+    },
+    {
+      "unit": "f01s028-003",
+      "old": "জানতুম ভাই",
+      "new": "জানতুম না ভাই",
+      "page": 317
+    }
+  ],
+  "rebase_sha256": "87a79cb5b1a25c5b45c9a1c20df511ac03050346d8a2e61eab1cc7f34fb3fe28",
+  "reader_changed": false,
+  "release": false
+}

@@ -1,0 +1,134 @@
+{
+  "status": "HOLD",
+  "scope": "Deterministic voice-only splices. Private auditions in memory. Never substitute them for adopted narration or a full mix.",
+  "units": [
+    "f01s005-007",
+    "f01s005-008",
+    "f01s028-003"
+  ],
+  "format": "signed 16-bit mono little-endian 48 kHz listening copies in RAM. 64-bit float edit. No master, score or transfer.",
+  "pickups": [
+    [
+      "p1-f01s005-sentence-t01.mp3",
+      "43d912b518fa22765c9e932881076ccef186b7bd8e18c61f0907267ff873376b",
+      253733
+    ],
+    [
+      "p2-f01s028-003-seg1-t02.mp3",
+      "9d3e006ae2e635d881b91579379da0eb75af2dba60bc91faf3b79e1e2f9effc8",
+      196055
+    ]
+  ],
+  "sources": [
+    [
+      "f01s005-006",
+      "narration-elevenlabs-4c5a4e84",
+      "b914649789f8cfb34aae700f4400aa5accaee860d07ae3a6c5d6b65d7406096f"
+    ],
+    [
+      "f01s005-007",
+      "narration-elevenlabs-4c5a4e84",
+      "09ee555df7b52bcfde531478f4a6053f9f517cbf3146d658f3d2cba6879b5bad"
+    ],
+    [
+      "f01s005-008",
+      "narration-elevenlabs-4c5a4e84-u6",
+      "b72ec65cbcdef3e24169bbf225314aea5e1696682a495d928d65bd4502368803"
+    ],
+    [
+      "f01s028-003",
+      "narration-elevenlabs-4c5a4e84",
+      "47aa7afb481014a6fe229724009ebfb9344a2519897aee0b6145dc086ad5df3c"
+    ],
+    [
+      "f01s028-004",
+      "narration-elevenlabs-4c5a4e84-u2",
+      "c32a484549b00cf5ca8b2033e1964540c1cd5c6c74679f2cda585831329bb3ac"
+    ]
+  ],
+  "cuts": {
+    "A": {
+      "samples": 1379376,
+      "sha256": "97df50e62d42000bc754bd43d6a23db4e4f9676bb3824eb80d78adca8887087c",
+      "seconds": 28.737,
+      "peak": 0.819422
+    },
+    "B": {
+      "samples": 1170288,
+      "sha256": "ccde6b732a8fe4bf72a93dbecfba6bed7151965979b260d732edcb1a6b932390",
+      "seconds": 24.381,
+      "peak": 0.876601
+    },
+    "baseA": {
+      "samples": 1417873,
+      "sha256": "4e6d3b4764c7c10ec825d432ee5ab36b76eab3ab1df59f6e2dcbe757b89488bc",
+      "seconds": 29.539020833333332,
+      "peak": 0.820744
+    },
+    "baseB": {
+      "samples": 1170288,
+      "sha256": "3fea81fd733b0ff94c7aa6d4c0e667c43300c167d2fd1e052449fa2f21c6142d",
+      "seconds": 24.381,
+      "peak": 0.917633
+    }
+  },
+  "insert_1": {
+    "replaces": [
+      699601,
+      53760
+    ],
+    "entry_original_ms": 270,
+    "trim_ms": 95,
+    "exit_blend_samples": 96,
+    "gain_db": -0.6,
+    "untouched_tail": {
+      "samples": 380256,
+      "sha256": "8bd245c4ef1998925003db3b9907bc42f80d1fb3dcedb638d5b1615548bf1ded",
+      "seconds": 7.922,
+      "peak": 0.750366
+    },
+    "change_samples": -38497,
+    "possible_edge": "The supplied file has a voiced last 10 ms. Check করিত by ear before adoption."
+  },
+  "insert_2": {
+    "quiet_cuts": [
+      [
+        299520,
+        322560,
+        576,
+        -77.41023379240146,
+        0.0006295940256677568
+      ],
+      [
+        59520,
+        84960,
+        576,
+        -72.28861182081714,
+        0.0007647532038390636
+      ]
+    ],
+    "offset": 427488,
+    "lead_trim_samples": 4800,
+    "gain_db": -0.3,
+    "remaining_pause_samples": 41040,
+    "protected_start": {
+      "samples": 427488,
+      "sha256": "ad1b70b7901b4c02f8bb69e8802bfa2796ae8d76c2abcf4e28d5edd75e0c79a7",
+      "seconds": 8.906,
+      "peak": 0.849609
+    },
+    "protected_next": {
+      "samples": 221280,
+      "sha256": "f4f03c2cce60812236f9d64265023beb4c3d67a5718cda47447f1b2a3035ee0c",
+      "seconds": 4.61,
+      "peak": 0.612568
+    },
+    "duration_delta": 0,
+    "voice_rate_change": false
+  },
+  "finding_1": "The first 1.12 seconds of 008 complete the previous sentence. The new voice edit is 38,497 samples shorter. Re-cue from the actual media. Check prominent breaths and the sentence ending against the original.",
+  "finding_2": "The pauses lose 1.010 seconds in total. The next narrator entrance stays fixed. The new dialogue was perceived as inconsistent with the elderly speaker. Same role in prior take metadata. Hold for character direction and qualified native comparison with 17:38 and the original ending.",
+  "independent_scope": "Read-only local audio critic heard both corrected readings without a distinct click or overlap. No human or native-language signoff.",
+  "native_review": "Use L7 and L9b on the existing native-listener sheet. Hear both changes and neighboring joins blind at normal speed, then check wording, captions and continuity. Record the independent response against these exact hashes. Retest the actual final mix.",
+  "release": false
+}

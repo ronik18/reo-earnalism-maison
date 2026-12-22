@@ -482502,6 +482502,56 @@
       },
       "path": "edit/edit-thakurda-v2-f01s008-round5-20261217/f01s008-4--c1.png",
       "sha256": "49e06eab62ec028fe3871c6a158a2bcf289b45dc1ca2954ad9686d0ad7a400d8"
+    },
+    {
+      "bytes": 56018,
+      "kind": "source_previous",
+      "meta": {
+        "revision_id": "bde56df5-4291-4a5d-820b-1816ff01d7f2"
+      },
+      "path": "source-bde56df5-4291-4a5d-820b-1816ff01d7f2.json",
+      "sha256": "16b9e37bb6c12aa4825b3acbdb48ca3c174d42cb851a503e56bfea61e40b44ac"
+    },
+    {
+      "bytes": 56847,
+      "kind": "source",
+      "meta": {
+        "rebased_from": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+        "revision_id": "b3ab6231-2569-5acb-a7db-54e55e110080"
+      },
+      "path": "source.json",
+      "sha256": "2ccdcfd7e63599351ad2e42d8faded051c9d4c1ad949f33634889506621c5990"
+    },
+    {
+      "bytes": 19263,
+      "kind": "source_rebase",
+      "meta": {
+        "new_revision_id": "b3ab6231-2569-5acb-a7db-54e55e110080",
+        "old_revision_id": "bde56df5-4291-4a5d-820b-1816ff01d7f2"
+      },
+      "path": "rebases/bde56df5-4291-4a5d-820b-1816ff01d7f2-to-b3ab6231-2569-5acb-a7db-54e55e110080.json",
+      "sha256": "87a79cb5b1a25c5b45c9a1c20df511ac03050346d8a2e61eab1cc7f34fb3fe28"
+    },
+    {
+      "bytes": 116277,
+      "kind": "plan",
+      "meta": {
+        "films": 1,
+        "rebased_to": "b3ab6231-2569-5acb-a7db-54e55e110080",
+        "series": false
+      },
+      "path": "plan.json",
+      "sha256": "bc231364eabc1e62afbd7ce6a4e8ad4a34bc3ad1d7c1b881c844c58f034a6769"
+    },
+    {
+      "bytes": 1541,
+      "kind": "included_credit_receipt",
+      "meta": {
+        "adoption": false,
+        "job_id": "thakurda-AD-AF-20261222"
+      },
+      "path": "jobs/thakurda-AD-AF-20261222/included-credits.json",
+      "sha256": "3e874d21527f1a6e787ad42edfb69beeb4575cf61eaeea9c0f718382c7828c41"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -532390,18 +532440,449 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-22T07:06:42.422398+00:00",
+      "detail": {
+        "anchor_mapping": [
+          {
+            "new_unit_id": "f391a512-a5d1-58f9-92ae-c9b4e536a2c7",
+            "old_unit_id": "56704ee3-26a0-4fce-8770-29e0b0d76069",
+            "paragraphs": [
+              {
+                "new_anchor_id": "78f74f2a-0ca0-5307-8744-fcc249ba249b",
+                "old_anchor_id": "5ae3f322-1885-471d-9d78-efc3631102e8",
+                "ordinal": 1,
+                "position": 1
+              },
+              {
+                "new_anchor_id": "4ef09c7a-e972-562a-9e6a-c633dff40543",
+                "old_anchor_id": "aaff1ef0-27fb-4531-9af2-d68ad1a36ba4",
+                "ordinal": 2,
+                "position": 2
+              },
+              {
+                "new_anchor_id": "6bf49b27-c7ec-5bed-93e9-d94c3360dec2",
+                "old_anchor_id": "f4a18f34-cfc5-4d6f-866d-54bfc9e7bf38",
+                "ordinal": 3,
+                "position": 3
+              },
+              {
+                "new_anchor_id": "bae6e532-f7d6-5f91-a82f-fa6a109dc410",
+                "old_anchor_id": "d685e2f4-f9d0-47b9-b8cc-b1d35c0b0f01",
+                "ordinal": 4,
+                "position": 4
+              },
+              {
+                "new_anchor_id": "3a224b96-2bfd-5436-bcab-396a40fb2feb",
+                "old_anchor_id": "58d7e9da-73e5-4d57-9d8e-0b8abbab653c",
+                "ordinal": 5,
+                "position": 5
+              },
+              {
+                "new_anchor_id": "e080ad81-a5a6-583e-8995-7dfe4c409d0d",
+                "old_anchor_id": "2a214ffa-775f-4c26-b987-244a04f7f986",
+                "ordinal": 6,
+                "position": 6
+              },
+              {
+                "new_anchor_id": "ce3a1d1f-5d93-5957-923b-9e416ca70bf2",
+                "old_anchor_id": "63bb6032-4455-49ea-93bd-6e7bc6d27935",
+                "ordinal": 7,
+                "position": 7
+              },
+              {
+                "new_anchor_id": "76861472-0e83-599f-8c05-2090ec8b88f0",
+                "old_anchor_id": "3c758678-cb63-4020-8cc2-27e8faee7e8f",
+                "ordinal": 8,
+                "position": 8
+              },
+              {
+                "new_anchor_id": "8ae46ea3-323d-52a0-907f-92c02a13b0c0",
+                "old_anchor_id": "ed3d4e55-dbf0-48e3-bcf0-ec7a47f87876",
+                "ordinal": 9,
+                "position": 9
+              },
+              {
+                "new_anchor_id": "c0f13b37-5ad6-5a57-bc9a-1b4a34b6999f",
+                "old_anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+                "ordinal": 10,
+                "position": 10
+              },
+              {
+                "new_anchor_id": "dce33351-3a83-51e7-97a0-989a6dcc5dff",
+                "old_anchor_id": "c9a1d81e-55d4-4c58-a8b3-089e529e0c39",
+                "ordinal": 11,
+                "position": 11
+              },
+              {
+                "new_anchor_id": "0eadcc9c-eeae-5932-84fc-acd728e4acf0",
+                "old_anchor_id": "173eed26-0686-4fbb-87b3-e1c73d410634",
+                "ordinal": 12,
+                "position": 12
+              },
+              {
+                "new_anchor_id": "e630e0ed-fc5c-5c53-a1da-f92c033f5e5d",
+                "old_anchor_id": "74d0f9fb-534f-4712-aed3-e2c91997af58",
+                "ordinal": 13,
+                "position": 13
+              },
+              {
+                "new_anchor_id": "2653cabf-d334-55a6-8556-b085fe8dcf3d",
+                "old_anchor_id": "f276b75f-ace1-4e02-99a6-119b7bf688b7",
+                "ordinal": 14,
+                "position": 14
+              },
+              {
+                "new_anchor_id": "662d0070-0616-5f14-8a6f-ac016735614b",
+                "old_anchor_id": "cb731e7b-dde4-4fba-a5fb-f662a3f5f6bd",
+                "ordinal": 15,
+                "position": 15
+              },
+              {
+                "new_anchor_id": "1a7a972e-f777-525a-a969-e8fa10a3701e",
+                "old_anchor_id": "659bdad0-a740-4347-b86b-3f2cd1d3058c",
+                "ordinal": 16,
+                "position": 16
+              },
+              {
+                "new_anchor_id": "20206993-3255-52dd-adb2-7b3041df25e2",
+                "old_anchor_id": "3a378869-2907-494d-861b-3568dafe1d3c",
+                "ordinal": 17,
+                "position": 17
+              },
+              {
+                "new_anchor_id": "484d04b9-1eb0-5431-8af0-0f5ba2bb4df5",
+                "old_anchor_id": "6b2f9663-0ec6-4acd-b7cc-99f8c14905ec",
+                "ordinal": 18,
+                "position": 18
+              },
+              {
+                "new_anchor_id": "9a7f9eca-277d-51b2-b431-0bcc0ce87b36",
+                "old_anchor_id": "c1cf40a4-736f-400c-a67c-67c21f6c866f",
+                "ordinal": 19,
+                "position": 19
+              },
+              {
+                "new_anchor_id": "7db164f2-2049-5565-b9e0-1debc16b5fbd",
+                "old_anchor_id": "f31f18bd-e30b-487d-8af7-e974a6974b55",
+                "ordinal": 20,
+                "position": 20
+              },
+              {
+                "new_anchor_id": "cae17e2f-1a5f-55f1-88f6-575b7244b147",
+                "old_anchor_id": "c8566b6b-1bcf-433a-ab53-01bc679f31c6",
+                "ordinal": 21,
+                "position": 21
+              },
+              {
+                "new_anchor_id": "8da8810c-7618-5ef1-b60d-538f88a0780e",
+                "old_anchor_id": "147a31fb-630d-4ced-9565-adbeee75ab65",
+                "ordinal": 22,
+                "position": 22
+              },
+              {
+                "new_anchor_id": "1e823fee-c4ed-5009-aa3a-54a3097d2fe3",
+                "old_anchor_id": "23d04155-b1fc-454c-8299-ea71b691fd02",
+                "ordinal": 23,
+                "position": 23
+              },
+              {
+                "new_anchor_id": "e99a03c1-cb0f-5368-91cb-c2ade39a2d82",
+                "old_anchor_id": "c72bb354-1597-489f-9fc2-e9eb07bd0023",
+                "ordinal": 24,
+                "position": 24
+              },
+              {
+                "new_anchor_id": "601a47bb-e62b-5254-8e91-1ac113451b09",
+                "old_anchor_id": "2ed5e2aa-e325-4997-ac05-1a375a20f6d9",
+                "ordinal": 25,
+                "position": 25
+              },
+              {
+                "new_anchor_id": "843e7542-ba80-576d-ba9f-24145d932e5e",
+                "old_anchor_id": "a0294b59-54f4-49bf-a6c9-8532edfb5b06",
+                "ordinal": 26,
+                "position": 26
+              },
+              {
+                "new_anchor_id": "acf87270-7c6f-5edd-b72c-aaba9fb3952c",
+                "old_anchor_id": "e45f1cb0-a5c3-4ab1-9cd1-818fc3a63bbe",
+                "ordinal": 27,
+                "position": 27
+              },
+              {
+                "new_anchor_id": "9a6b89df-ae43-5751-9e63-a5d922e6a94f",
+                "old_anchor_id": "20102906-6af2-4103-adfd-5106aab384f6",
+                "ordinal": 28,
+                "position": 28
+              },
+              {
+                "new_anchor_id": "9e3304cc-663d-56af-8671-41aca9064b87",
+                "old_anchor_id": "2f6b3225-82f1-4b5d-9bee-ca5ee7139f38",
+                "ordinal": 29,
+                "position": 29
+              },
+              {
+                "new_anchor_id": "9bafa077-e1c9-5404-a1b3-32aeda355c54",
+                "old_anchor_id": "40fb62f4-8c76-427f-bc1f-f3043f6cbf2e",
+                "ordinal": 30,
+                "position": 30
+              },
+              {
+                "new_anchor_id": "e307a326-274d-535c-97e0-d6c6a9e890ce",
+                "old_anchor_id": "4a0ffceb-fe88-47fd-812c-c14b19214a5e",
+                "ordinal": 31,
+                "position": 31
+              },
+              {
+                "new_anchor_id": "7ff43fb5-e178-574e-8b07-396d3908a2d3",
+                "old_anchor_id": "d22f8438-8e98-4c09-9356-13dcefd56886",
+                "ordinal": 32,
+                "position": 32
+              },
+              {
+                "new_anchor_id": "5d99608e-6131-51a5-a8c7-9b8c1a2b6e01",
+                "old_anchor_id": "e446f1ad-7894-40a1-9654-2b328ee7bd79",
+                "ordinal": 33,
+                "position": 33
+              },
+              {
+                "new_anchor_id": "dbf7ac94-b63b-5f3f-9ee5-c738ca45563c",
+                "old_anchor_id": "d9004c70-9d93-4490-899f-708764fde167",
+                "ordinal": 34,
+                "position": 34
+              },
+              {
+                "new_anchor_id": "551d6d76-c6f0-5cab-bff9-ef0ccb051289",
+                "old_anchor_id": "bc6730d4-f036-48f5-bc06-6923a25c6c78",
+                "ordinal": 35,
+                "position": 35
+              },
+              {
+                "new_anchor_id": "50ef216d-1e01-5e43-b417-772acb175510",
+                "old_anchor_id": "e8d6aef2-42c3-461b-9eb4-2fc31a0630b4",
+                "ordinal": 36,
+                "position": 36
+              },
+              {
+                "new_anchor_id": "2b8b648b-54f5-5243-a7a5-1067fa5f4048",
+                "old_anchor_id": "00c27c99-6be9-4547-b963-df313d930949",
+                "ordinal": 37,
+                "position": 37
+              },
+              {
+                "new_anchor_id": "9abced7c-92c9-590d-a63d-b085e8d4bdd3",
+                "old_anchor_id": "8e6bd13c-3960-4a3e-9165-e23b44369c79",
+                "ordinal": 38,
+                "position": 38
+              },
+              {
+                "new_anchor_id": "a94a3d5f-f548-511e-bdff-096d9334bb4a",
+                "old_anchor_id": "31ae04e6-ebf0-4cd8-8471-746e632c2a76",
+                "ordinal": 39,
+                "position": 39
+              },
+              {
+                "new_anchor_id": "50320f9b-80d9-5d25-9b42-a74ed4c1d3e1",
+                "old_anchor_id": "da7ed997-3d30-4b9c-976e-1276f3bf59a6",
+                "ordinal": 40,
+                "position": 40
+              },
+              {
+                "new_anchor_id": "4cc18580-3ca9-5316-953c-e4605a120997",
+                "old_anchor_id": "e2748ea2-d30c-4fe5-8a82-89b62467ed33",
+                "ordinal": 41,
+                "position": 41
+              },
+              {
+                "new_anchor_id": "13ff0655-1dc1-5248-8483-f732c8ff5a43",
+                "old_anchor_id": "4cb994b5-fb53-4bd9-8ebd-a644a09b85c7",
+                "ordinal": 42,
+                "position": 42
+              },
+              {
+                "new_anchor_id": "0112246a-3607-53d4-b2e8-7d016d022bea",
+                "old_anchor_id": "a335e90b-c5a2-494c-b1bf-ff8eb7870c02",
+                "ordinal": 43,
+                "position": 43
+              },
+              {
+                "new_anchor_id": "1c39d3c4-57e9-5f95-8f1b-5a70445b151e",
+                "old_anchor_id": "f6c3bdd6-4979-4fdd-81ed-b51ccca2b8f5",
+                "ordinal": 44,
+                "position": 44
+              },
+              {
+                "new_anchor_id": "ac696aff-60d5-5116-9952-e37f574ca16a",
+                "old_anchor_id": "bda7db59-da2e-49ec-a3f6-3e76e0705738",
+                "ordinal": 45,
+                "position": 45
+              },
+              {
+                "new_anchor_id": "d909dea4-0106-5dbd-bcb3-81ed9354501f",
+                "old_anchor_id": "af1e07f7-0a70-4dca-9a6a-a2a0fe9305ac",
+                "ordinal": 46,
+                "position": 46
+              },
+              {
+                "new_anchor_id": "c591cb68-243c-56f6-9d56-0bf74defe628",
+                "old_anchor_id": "6d9d7731-3cad-4ca0-897d-dab89d93a384",
+                "ordinal": 47,
+                "position": 47
+              },
+              {
+                "new_anchor_id": "8f51f56c-56ed-573f-b8cf-471e64580f51",
+                "old_anchor_id": "198ec137-4e0c-4356-8b63-0454ea5cc69e",
+                "ordinal": 48,
+                "position": 48
+              },
+              {
+                "new_anchor_id": "4602fb31-706a-54bb-85c1-db3828c4d66f",
+                "old_anchor_id": "5b09708b-8da9-4a77-9613-90e66b052065",
+                "ordinal": 49,
+                "position": 49
+              },
+              {
+                "new_anchor_id": "6c7e9692-e40d-5d05-a785-e9197bd07707",
+                "old_anchor_id": "cedca682-fe03-4962-87d9-8730e224d9f4",
+                "ordinal": 50,
+                "position": 50
+              },
+              {
+                "new_anchor_id": "2b7b82c7-30ba-5566-ac59-89138202d85b",
+                "old_anchor_id": "8fad718c-4f1c-4aff-b225-584093d084ba",
+                "ordinal": 51,
+                "position": 51
+              },
+              {
+                "new_anchor_id": "3df3132f-04ed-52e5-a38f-15055c6cd151",
+                "old_anchor_id": "888a0192-ea26-44f0-bd6a-cce931361c09",
+                "ordinal": 52,
+                "position": 52
+              },
+              {
+                "new_anchor_id": "7f4f8f19-606a-51e5-888f-bcb982907795",
+                "old_anchor_id": "e38b051a-b632-41e7-b862-42e20e837054",
+                "ordinal": 53,
+                "position": 53
+              },
+              {
+                "new_anchor_id": "c5bf6812-014c-57fe-9651-460e0efb1c3b",
+                "old_anchor_id": "b7f13567-9853-42b3-b37c-3a9a8c297cb7",
+                "ordinal": 54,
+                "position": 54
+              },
+              {
+                "new_anchor_id": "b16b862e-025e-5048-b67d-53a34a201ee6",
+                "old_anchor_id": "9640a46e-1353-4cc6-b576-dc25c7c8592f",
+                "ordinal": 55,
+                "position": 55
+              },
+              {
+                "new_anchor_id": "54a10304-608b-5e78-96ec-c82d30371b28",
+                "old_anchor_id": "da8706aa-6d72-4318-8599-9ae37c91b761",
+                "ordinal": 56,
+                "position": 56
+              },
+              {
+                "new_anchor_id": "066af296-6f60-551c-997e-8919bd65dab5",
+                "old_anchor_id": "3c3358e5-1b98-4e41-a7b1-90ff9ab92e09",
+                "ordinal": 57,
+                "position": 57
+              }
+            ],
+            "unit": 1
+          }
+        ],
+        "changed_paragraphs": [
+          {
+            "new_anchor_id": "c0f13b37-5ad6-5a57-bc9a-1b4a34b6999f",
+            "new_text": "\u0987\u09b9\u09be\u0993 \u09a6\u09c7\u0996\u09be \u0997\u09bf\u09af\u09bc\u09be\u099b\u09c7 \u0986\u09ae\u09bf \u09ac\u09cd\u09af\u09a4\u09c0\u09a4 \u0986\u09b0 \u0995\u09c7\u09b9 \u0995\u09c8\u09b2\u09be\u09b8 \u09ac\u09be\u09ac\u09c1\u09b0 \u0989\u09aa\u09b0 \u09b0\u09be\u0997 \u0995\u09b0\u09bf\u09a4 \u09a8\u09be\u0964 \u0995\u09be\u09b0\u09a3, \u098f\u09a4 \u09ac\u09a1\u09bc \u09a8\u09bf\u09b0\u09c0\u09b9 \u09b2\u09cb\u0995 \u09b8\u099a\u09b0\u09be\u099a\u09b0 \u09a6\u09c7\u0996\u09be \u09af\u09be\u09af\u09bc \u09a8\u09be\u0964 \u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09be\u0995\u09b0\u09cd\u09ae\u09cd\u09ae\u09c7 \u09b8\u09c1\u0996\u09c7 \u09a6\u09c1\u0983\u0996\u09c7 \u09aa\u09cd\u09b0\u09a4\u09bf\u09ac\u09c7\u09b6\u09c0\u09a6\u09c7\u09b0 \u09b8\u09b9\u09bf\u09a4 \u09a4\u09be\u0981\u09b9\u09be\u09b0 \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u09af\u09cb\u0997 \u099b\u09bf\u09b2\u0964 \u099b\u09c7\u09b2\u09c7 \u09b9\u0987\u09a4\u09c7 \u09ac\u09c3\u09a6\u09cd\u09a7 \u09aa\u09b0\u09cd\u09af\u09cd\u09af\u09a8\u09cd\u09a4 \u09b8\u0995\u09b2\u0995\u09c7\u0987 \u09a6\u09c7\u0996\u09be \u09b9\u0987\u09ac\u09be\u09ae\u09be\u09a4\u09cd\u09b0 \u09a4\u09bf\u09a8\u09bf \u09b9\u09be\u09b8\u09bf\u09ae\u09c1\u0996\u09c7 \u09aa\u09cd\u09b0\u09bf\u09af\u09bc \u09b8\u09ae\u09cd\u09ad\u09be\u09b7\u09a3 \u0995\u09b0\u09bf\u09a4\u09c7\u09a8\u2014\u09af\u09c7\u0996\u09be\u09a8\u09c7 \u09af\u09be\u09b9\u09be\u09b0 \u09af\u09c7 \u0995\u09c7\u09b9 \u0986\u099b\u09c7 \u09b8\u0995\u09b2\u09c7\u09b0\u0987 \u0995\u09c1\u09b6\u09b2\u09b8\u0982\u09ac\u09be\u09a6 \u099c\u09bf\u099c\u09cd\u099e\u09be\u09b8\u09be \u0995\u09b0\u09bf\u09af\u09bc\u09be \u09a4\u09ac\u09c7 \u09a4\u09be\u0981\u09b9\u09be\u09b0 \u09b6\u09bf\u09b7\u09cd\u099f\u09a4\u09be \u09ac\u09bf\u09b0\u09be\u09ae \u09b2\u09be\u09ad \u0995\u09b0\u09bf\u09a4\u0964 \u098f\u0987 \u099c\u09a8\u09cd\u09af \u0995\u09be\u09b9\u09be\u09b0\u0993 \u09b8\u09b9\u09bf\u09a4 \u09a4\u09be\u0981\u09b9\u09be\u09b0 \u09a6\u09c7\u0996\u09be \u09b9\u0987\u09b2\u09c7 \u098f\u0995\u099f\u09be \u09b8\u09c1\u09a6\u09c0\u09b0\u09cd\u0998 \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8\u09cb\u09a4\u09cd\u09a4\u09b0\u09ae\u09be\u09b2\u09be\u09b0 \u09b8\u09c3\u09b7\u09cd\u099f\u09bf \u09b9\u0987\u09a4; \u09ad\u09be\u09b2 \u09a4? \u09b6\u09b6\u09bf \u09ad\u09be\u09b2 \u0986\u099b\u09c7? \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09ac\u09a1\u09bc \u09ac\u09be\u09ac\u09c1 \u09ad\u09be\u09b2 \u0986\u099b\u09c7\u09a8? \u09ae\u09a7\u09c1\u09b0 \u099b\u09c7\u09b2\u09c7\u099f\u09bf\u09b0 \u099c\u09cd\u09ac\u09b0 \u09b9\u09af\u09bc\u09c7\u099b\u09bf\u09b2 \u09b6\u09c1\u09a8\u09c7 \u099b\u09bf\u09b2\u09c1\u09ae \u09b8\u09c7 \u098f\u0996\u09a8 \u09ad\u09be\u09b2 \u0986\u099b\u09c7 \u09a4? \u09b9\u09b0\u09bf\u099a\u09b0\u09a3 \u09ac\u09be\u09ac\u09c1\u0995\u09c7 \u0985\u09a8\u09c7\u0995\u0995\u09be\u09b2 \u09a6\u09c7\u0996\u09bf\u09a8\u09bf \u09a4\u09be\u0981\u09b0 \u0985\u09b8\u09c1\u0996 \u09ac\u09bf\u09b8\u09c1\u0996 \u0995\u09bf\u099b\u09c1 \u09b9\u09af\u09bc \u09a8\u09bf? \u09a4\u09cb\u09ae\u09be\u09a6\u09c7\u09b0 \u09b0\u09be\u0996\u09be\u09b2\u09c7\u09b0 \u0996\u09ac\u09b0 \u0995\u09bf? \u09ac\u09be\u09a1\u09bc\u09bf\u09b0 \u098f\u0981\u09af\u09bc\u09be\u09b0\u09be \u09b8\u0995\u09b2\u09c7 \u09ad\u09be\u09b2 \u0986\u099b\u09c7\u09a8? \u0987\u09a4\u09cd\u09af\u09be\u09a6\u09bf\u0964",
+            "old_anchor_id": "91cdcab3-7174-4af5-8a00-8beeec730835",
+            "old_text": "\u0987\u09b9\u09be\u0993 \u09a6\u09c7\u0996\u09be \u0997\u09bf\u09af\u09bc\u09be\u099b\u09c7 \u0986\u09ae\u09bf \u09ac\u09cd\u09af\u09a4\u09c0\u09a4 \u0986\u09b0 \u0995\u09c7\u09b9 \u0995\u09c8\u09b2\u09be\u09b8 \u09ac\u09be\u09ac\u09c1\u09b0 \u0989\u09aa\u09b0 \u09b0\u09be\u0997 \u0995\u09b0\u09bf\u09a4 \u09a8\u09be\u0964 \u0995\u09be\u09b0\u09a3, \u098f\u09a4 \u09ac\u09a1\u09bc \u09a8\u09bf\u09b0\u09c0\u09b9 \u09b2\u09cb\u0995 \u09b8\u099a\u09b0\u09be\u099a\u09b0 \u09a6\u09c7\u0996\u09be \u09af\u09be\u09af\u09bc \u09a8\u09be\u0964 \u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09be\u0995\u09b0\u09cd\u09ae\u09cd\u09ae\u09c7 \u09b8\u09c1\u0996\u09c7 \u09a6\u09c1\u0983\u0996\u09c7 \u09aa\u09cd\u09b0\u09a4\u09bf\u09ac\u09c7\u09b6\u09c0\u09a6\u09c7\u09b0 \u09b8\u09b9\u09bf\u09a4 \u09a4\u09be\u0981\u09b9\u09be\u09b0 \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u09af\u09cb\u0997 \u099b\u09bf\u09b2\u0964 \u099b\u09c7\u09b2\u09c7 \u09b9\u0987\u09a4\u09c7 \u09ac\u09c3\u09a6\u09cd\u09a7 \u09aa\u09b0\u09cd\u09af\u09cd\u09af\u09a8\u09cd\u09a4 \u09b8\u0995\u09b2\u0995\u09c7\u0987 \u09a6\u09c7\u0996\u09be \u09b9\u0987\u09ac\u09be\u09ae\u09be\u09a4\u09cd\u09b0 \u09a4\u09bf\u09a8\u09bf \u09b9\u09be\u09b8\u09bf\u09ae\u09c1\u0996\u09c7 \u09aa\u09cd\u09b0\u09bf\u09af\u09bc \u09b8\u09ae\u09cd\u09ad\u09be\u09b7\u09a3 \u0995\u09b0\u09bf\u09a4\u09c7\u09a8\u2014\u09af\u09c7\u0996\u09be\u09a8\u09c7 \u09af\u09be\u09b9\u09be\u09b0 \u09af\u09c7 \u0995\u09c7\u09b9 \u0986\u099b\u09c7 \u09b8\u0995\u09b2\u09c7\u09b0\u0987 \u0995\u09c1\u09b6\u09b2\u09b8\u0982\u09ac\u09be\u09a6 \u099c\u09bf\u099c\u09cd\u099e\u09be\u09b8\u09be \u0995\u09b0\u09bf\u09af\u09bc\u09be \u09b9\u09ac\u09c7 \u09a4\u09be\u0981\u09b9\u09be\u09b0 \u09b6\u09bf\u09b7\u09cd\u099f\u09a4\u09be \u09ac\u09bf\u09b0\u09be\u09ae \u09b2\u09be\u09ad \u0995\u09b0\u09bf\u09a4\u0964 \u098f\u0987 \u099c\u09a8\u09cd\u09af \u0995\u09be\u09b9\u09be\u09b0\u0993 \u09b8\u09b9\u09bf\u09a4 \u09a4\u09be\u0981\u09b9\u09be\u09b0 \u09a6\u09c7\u0996\u09be \u09b9\u0987\u09b2\u09c7 \u098f\u0995\u099f\u09be \u09b8\u09c1\u09a6\u09c0\u09b0\u09cd\u0998 \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8\u09cb\u09a4\u09cd\u09a4\u09b0\u09ae\u09be\u09b2\u09be\u09b0 \u09b8\u09c3\u09b7\u09cd\u099f\u09bf \u09b9\u0987\u09a4; \u09ad\u09be\u09b2 \u09a4? \u09b6\u09b6\u09bf \u09ad\u09be\u09b2 \u0986\u099b\u09c7? \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09ac\u09a1\u09bc \u09ac\u09be\u09ac\u09c1 \u09ad\u09be\u09b2 \u0986\u099b\u09c7\u09a8? \u09ae\u09a7\u09c1\u09b0 \u099b\u09c7\u09b2\u09c7\u099f\u09bf\u09b0 \u099c\u09cd\u09ac\u09b0 \u09b9\u09af\u09bc\u09c7\u099b\u09bf\u09b2 \u09b6\u09c1\u09a8\u09c7 \u099b\u09bf\u09b2\u09c1\u09ae \u09b8\u09c7 \u098f\u0996\u09a8 \u09ad\u09be\u09b2 \u0986\u099b\u09c7 \u09a4? \u09b9\u09b0\u09bf\u099a\u09b0\u09a3 \u09ac\u09be\u09ac\u09c1\u0995\u09c7 \u0985\u09a8\u09c7\u0995\u0995\u09be\u09b2 \u09a6\u09c7\u0996\u09bf\u09a8\u09bf \u09a4\u09be\u0981\u09b0 \u0985\u09b8\u09c1\u0996 \u09ac\u09bf\u09b8\u09c1\u0996 \u0995\u09bf\u099b\u09c1 \u09b9\u09af\u09bc \u09a8\u09bf? \u09a4\u09cb\u09ae\u09be\u09a6\u09c7\u09b0 \u09b0\u09be\u0996\u09be\u09b2\u09c7\u09b0 \u0996\u09ac\u09b0 \u0995\u09bf? \u09ac\u09be\u09a1\u09bc\u09bf\u09b0 \u098f\u0981\u09af\u09bc\u09be\u09b0\u09be \u09b8\u0995\u09b2\u09c7 \u09ad\u09be\u09b2 \u0986\u099b\u09c7\u09a8? \u0987\u09a4\u09cd\u09af\u09be\u09a6\u09bf\u0964",
+            "ordinal": 10,
+            "position": 10,
+            "unit": 1
+          },
+          {
+            "new_anchor_id": "54a10304-608b-5e78-96ec-c82d30371b28",
+            "new_text": "\u09aa\u09cd\u09b0\u09b8\u09cd\u09a4\u09be\u09ac\u099f\u09be \u09b6\u09c7\u09b7 \u09b9\u0987\u09ac\u09be\u09ae\u09be\u09a4\u09cd\u09b0 \u09ac\u09c3\u09a6\u09cd\u09a7 \u0986\u09ae\u09be\u0995\u09c7 \u09ac\u0995\u09cd\u09b7\u09c7 \u0986\u09b2\u09bf\u0999\u09cd\u0997\u09a8 \u0995\u09b0\u09bf\u09af\u09bc\u09be \u09a7\u09b0\u09bf\u09b2\u09c7\u09a8, \u098f\u09ac\u0982 \u0986\u09a8\u09a8\u09cd\u09a6\u09ac\u09c7\u0997\u09c7 \u09ac\u09b2\u09bf\u09af\u09bc\u09be \u0989\u09a0\u09bf\u09b2\u09c7\u09a8\u2014\u0986\u09ae\u09bf \u0997\u09b0\u09c0\u09ac\u2014\u0986\u09ae\u09be\u09b0 \u09af\u09c7 \u098f\u09ae\u09a8 \u09b8\u09cc\u09ad\u09be\u0997\u09cd\u09af \u09b9\u09ac\u09c7 \u09a4\u09be \u0986\u09ae\u09bf \u099c\u09be\u09a8\u09a4\u09c1\u09ae \u09a8\u09be \u09ad\u09be\u0987\u2014\u0986\u09ae\u09be\u09b0 \u0995\u09c1\u09b8\u09c1\u09ae \u0985\u09a8\u09c7\u0995 \u09aa\u09c1\u09a3\u09cd\u09af \u0995\u09b0\u09c7\u099b\u09c7 \u09a4\u09be\u0987 \u09a4\u09c1\u09ae\u09bf \u0986\u099c \u09a7\u09b0\u09be \u09a6\u09bf\u09b2\u09c7! \u09ac\u09b2\u09bf\u09a4\u09c7 \u09ac\u09b2\u09bf\u09a4\u09c7 \u09ac\u09c3\u09a6\u09cd\u09a7\u09c7\u09b0 \u099a\u0995\u09cd\u09b7\u09c1 \u09a6\u09bf\u09af\u09bc\u09be \u099c\u09b2 \u09aa\u09a1\u09bc\u09bf\u09a4\u09c7 \u09b2\u09be\u0997\u09bf\u09b2\u0964",
+            "old_anchor_id": "da8706aa-6d72-4318-8599-9ae37c91b761",
+            "old_text": "\u09aa\u09cd\u09b0\u09b8\u09cd\u09a4\u09be\u09ac\u099f\u09be \u09b6\u09c7\u09b7 \u09b9\u0987\u09ac\u09be\u09ae\u09be\u09a4\u09cd\u09b0 \u09ac\u09c3\u09a6\u09cd\u09a7 \u0986\u09ae\u09be\u0995\u09c7 \u09ac\u0995\u09cd\u09b7\u09c7 \u0986\u09b2\u09bf\u0999\u09cd\u0997\u09a8 \u0995\u09b0\u09bf\u09af\u09bc\u09be \u09a7\u09b0\u09bf\u09b2\u09c7\u09a8, \u098f\u09ac\u0982 \u0986\u09a8\u09a8\u09cd\u09a6\u09ac\u09c7\u0997\u09c7 \u09ac\u09b2\u09bf\u09af\u09bc\u09be \u0989\u09a0\u09bf\u09b2\u09c7\u09a8\u2014\u0986\u09ae\u09bf \u0997\u09b0\u09c0\u09ac\u2014\u0986\u09ae\u09be\u09b0 \u09af\u09c7 \u098f\u09ae\u09a8 \u09b8\u09cc\u09ad\u09be\u0997\u09cd\u09af \u09b9\u09ac\u09c7 \u09a4\u09be \u0986\u09ae\u09bf \u099c\u09be\u09a8\u09a4\u09c1\u09ae \u09ad\u09be\u0987\u2014\u0986\u09ae\u09be\u09b0 \u0995\u09c1\u09b8\u09c1\u09ae \u0985\u09a8\u09c7\u0995 \u09aa\u09c1\u09a3\u09cd\u09af \u0995\u09b0\u09c7\u099b\u09c7 \u09a4\u09be\u0987 \u09a4\u09c1\u09ae\u09bf \u0986\u099c \u09a7\u09b0\u09be \u09a6\u09bf\u09b2\u09c7! \u09ac\u09b2\u09bf\u09a4\u09c7 \u09ac\u09b2\u09bf\u09a4\u09c7 \u09ac\u09c3\u09a6\u09cd\u09a7\u09c7\u09b0 \u099a\u0995\u09cd\u09b7\u09c1 \u09a6\u09bf\u09af\u09bc\u09be \u099c\u09b2 \u09aa\u09a1\u09bc\u09bf\u09a4\u09c7 \u09b2\u09be\u0997\u09bf\u09b2\u0964",
+            "ordinal": 56,
+            "position": 56,
+            "unit": 1
+          }
+        ],
+        "kept": "stills and music (text-independent: scene ids and still keys unchanged)",
+        "narration_stale": true,
+        "new_content_sha256": "865a854e80218f4ee0583507ea3efcb7f58865587628dba726e5ca96efbc215f",
+        "new_export_sha256": "2ccdcfd7e63599351ad2e42d8faded051c9d4c1ad949f33634889506621c5990",
+        "new_revision_id": "b3ab6231-2569-5acb-a7db-54e55e110080",
+        "old_content_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+        "old_export_sha256": "16b9e37bb6c12aa4825b3acbdb48ca3c174d42cb851a503e56bfea61e40b44ac",
+        "old_revision_id": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+        "plan_changed_scenes": [
+          "f01s005",
+          "f01s028"
+        ],
+        "plan_changed_voice_units": [
+          "f01s005-007",
+          "f01s028-003"
+        ],
+        "reason": "Owner AD and AF. Private audiovisual draft only. Compare \u0997\u09b2\u09cd\u09aa\u0997\u09c1\u099a\u09cd\u099b pp.311 and 317. Two readings in scenes 5 and 28. Reader unchanged. All adoption, rights, listening and release holds preserved.",
+        "source_comparison": {
+          "compared_with": {
+            "file": "galpaguchchha-311-317.txt",
+            "name": "\u0997\u09b2\u09cd\u09aa\u0997\u09c1\u099a\u09cd\u099b, Rabindranath Tagore, scan pages 311 and 317, date unconfirmed. Bengali Wikisource transcriptions 1356313 and 1356337, read 2026-12-22. Two excerpts only, unproofread.",
+            "sha256": "574855e48e5adbc8f4651118d7d021a60de3da7fe8e5a7e0ef1af851dd419756",
+            "url": "https://bn.wikisource.org/w/index.php?oldid=1356313"
+          },
+          "file": "review/source-comparison-b3ab6231-2569-5acb-a7db-54e55e110080.json",
+          "sha256": "0099a7ee4fdf31be3d3ef8db05eae61814aa628e936fe7ef63aa409ead02b4fa"
+        },
+        "stale_narration_jobs": [
+          "narration-775c2abc-r2",
+          "narration-90d5e987",
+          "narration-90d5e987-u1",
+          "narration-elevenlabs-4c5a4e84",
+          "narration-elevenlabs-4c5a4e84-u1",
+          "narration-elevenlabs-4c5a4e84-u2",
+          "narration-elevenlabs-4c5a4e84-u3",
+          "narration-elevenlabs-4c5a4e84-u4",
+          "narration-elevenlabs-4c5a4e84-u5",
+          "narration-elevenlabs-4c5a4e84-u6",
+          "narration-elevenlabs-4c5a4e84-u7"
+        ],
+        "superseded_narration_jobs": []
+      },
+      "result": "ok",
+      "stage": "rebase_source"
+    },
+    {
+      "at": "2026-12-22T07:10:02.439464+00:00",
+      "detail": {
+        "included_credits": 641,
+        "job_id": "thakurda-AD-AF-20261222",
+        "ledger": "jobs/thakurda-AD-AF-20261222/included-credits.json",
+        "settle_again": false,
+        "sha256": "3e874d21527f1a6e787ad42edfb69beeb4575cf61eaeea9c0f718382c7828c41"
+      },
+      "result": "recorded",
+      "stage": "narration_credits"
     }
   ],
   "ledger": "../allowance-ledger.json",
   "pipeline": "reference-v1",
   "schema": "earnalism.audiovisual_record.v1",
   "source": {
-    "content_sha256": "0da978c62a9775c659d34b72f77155eb4fead4166592dd257c5be2c66b7c32c4",
+    "content_sha256": "865a854e80218f4ee0583507ea3efcb7f58865587628dba726e5ca96efbc215f",
     "edition_id": "96b09e3c-11ee-41d0-bcfa-44c8a4549b73",
-    "export_sha256": "16b9e37bb6c12aa4825b3acbdb48ca3c174d42cb851a503e56bfea61e40b44ac",
+    "export_sha256": "2ccdcfd7e63599351ad2e42d8faded051c9d4c1ad949f33634889506621c5990",
     "language": "bn",
     "public_domain_evidence": true,
-    "revision_id": "bde56df5-4291-4a5d-820b-1816ff01d7f2",
+    "revision_id": "b3ab6231-2569-5acb-a7db-54e55e110080",
     "rights": {
       "reader": [
         "preview",
