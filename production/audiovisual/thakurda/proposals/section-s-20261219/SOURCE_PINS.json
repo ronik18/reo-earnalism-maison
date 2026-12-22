@@ -1,0 +1,72 @@
+{
+  "schema": "eav.thakurda-section-s-public-source-pins/1",
+  "review_baseline_head": "734f6992723716c3ac16a4a81c550aba19ccbaca",
+  "canonical_source_ref": "89df5eb9",
+  "public_sources": [
+    {
+      "path": "production/audiovisual/thakurda/jobs/edit-thakurda-v2-f01s008-round5-20261217/edit.ipynb",
+      "sha256": "7dc751bea798c96e3102087af4a429a610f364b7832b2c41e673f9376a203098",
+      "git_blob": "3046dbc2d25917f32529561690eb693e204eb830",
+      "ref": "89df5eb9"
+    },
+    {
+      "path": "production/audiovisual/thakurda/film/film-01/shots/f01s008.input.json",
+      "sha256": "e26300ada97a8ca177b77c1470a99ee0544c4c369f8001d67fc5f50ec3fa2f7f",
+      "git_blob": "0168abffcfe84328f6d12791c2b66103b023c20e",
+      "ref": "89df5eb9"
+    },
+    {
+      "path": "production/audiovisual/thakurda/specs/v2-f01s008/rows.json",
+      "sha256": "dbaee95e03fee0e71e28b15da7314af39d58361eb0a7dd462250a52fe64a13cb",
+      "git_blob": "47ca40f92380ced6cb20dbe2fbc0e4dd556802db",
+      "ref": "89df5eb9"
+    },
+    {
+      "path": "production/audiovisual/thakurda/specs/world-bible.json",
+      "sha256": "e9431d1712dcbbcb0ad9c724672b0a8e5487a9a07d3ba16d9f97d5b46f97e240",
+      "git_blob": "00d6b7391db37a435e0e7b64dddb37cd3b23de22",
+      "ref": "89df5eb9"
+    },
+    {
+      "path": "production/audiovisual/thakurda/plan.json",
+      "sha256": "192f87972f47b12c8de58ee5979c286c1ecce0df498c1aa86041818e3acc75e7",
+      "git_blob": "2773b30c321c89422bfe9a4122dff804cdb1bf18",
+      "ref": "89df5eb9"
+    }
+  ],
+  "planner_sources": [
+    {
+      "path": "skills/earnalism-audiovisual/software/eav/shotplan.py",
+      "ref": "89df5eb9",
+      "sha256": "59edba157925ce7268e7433d819f70c7ee510fbefbca1c4dec6a598978902304"
+    },
+    {
+      "path": "skills/earnalism-audiovisual/software/eav/callouts.py",
+      "ref": "89df5eb9",
+      "sha256": "4dd72ee72d20f827fdd8b0be19822a1a64160603977b0024f42c2784d9929d97"
+    }
+  ],
+  "authority": {
+    "path": "docs/media-studio/OWNER_AMENDMENTS_20261218B.md",
+    "sha256": "0344361dfc7feaf4b5022276bbc14753d73baac3e93465686308fc17fa169c31",
+    "section": "S",
+    "body_read_from_current_private_capture": true
+  },
+  "criteria_source": {
+    "path": "docs/media-studio/supervision/literary-paper-edit-review-20261218.md",
+    "sha256": "488a03eea792e906d51861a688603c61a2def79060ad7843917d5babc6a077d1",
+    "section": 4
+  },
+  "source_identity_validation": "Prepared source copy hashes checked against pinned guarded inputs/rows. Latest public branch CAS and unchanged source/ref binding must be rechecked by integration owner; this preparation did not mutate or fetch branch state.",
+  "raw_capture_policy": "No raw HF/model/source captures, media or private machine paths included.",
+  "correction_authority": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
+  "G1_actual_title_decisions_base": {
+    "path": "production/audiovisual/thakurda/decisions.jsonl",
+    "source_head": "734f6992723716c3ac16a4a81c550aba19ccbaca",
+    "source_git_blob": "e9717b7b4d5aa5c52f430cfaa6f89fb34e1bdc43",
+    "source_sha256": "b7d5959a2b846770ad2d5e5b709c0e7653e6da1b8dff1af48c03f40869011faa",
+    "append_only_candidate_sha256": "f3765fcdf7993a4558aae842e157317be8012502763e029c09f35b2337e461ed",
+    "edit_id": "G1-7852639719"
+  },
+  "preservation": "All18refs/fixedcriteria/defaultapprovedplan remain unchanged; optionalG1onlydefaultinputpatch isprivate/notinpublicset. Proposal8other shotsandalltimings unchanged; explicitshot8phrase+shot4/fidelitychangesonly."
+}

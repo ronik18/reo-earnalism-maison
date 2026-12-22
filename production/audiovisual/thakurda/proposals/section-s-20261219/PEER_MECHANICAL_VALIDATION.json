@@ -1,0 +1,75 @@
+{
+  "schema": "eav.peer-paper-mechanical-validation/1",
+  "recorded_utc": "2026-12-18T20:17:35.852634+00:00",
+  "actor_role": "Codex separate peer mechanical checker",
+  "status": "HISTORICAL_PEER_CHECK_OF_PREVIOUS_734HASHES; CORRECTED_HASHES_NEED_SAME_REVIEWER_REPEAT",
+  "assertions": [
+    "A_NEIGHBOUR guarded input reproduces exact candidate",
+    "A_NEIGHBOUR guarded rows reproduce exact candidate",
+    "A_NEIGHBOUR rejects subject drift",
+    "A_NEIGHBOUR rejects framing drift",
+    "A_NEIGHBOUR rejects bible_refs drift",
+    "A_NEIGHBOUR rejects beats drift",
+    "A_NEIGHBOUR carries no inherited approval",
+    "A_NEIGHBOUR exact timing and other nine shots preserved",
+    "A_NEIGHBOUR exactly one image and one declared seed",
+    "B_KAILAS guarded input reproduces exact candidate",
+    "B_KAILAS guarded rows reproduce exact candidate",
+    "B_KAILAS rejects subject drift",
+    "B_KAILAS rejects framing drift",
+    "B_KAILAS rejects bible_refs drift",
+    "B_KAILAS rejects beats drift",
+    "B_KAILAS carries no inherited approval",
+    "B_KAILAS exact timing and other nine shots preserved",
+    "B_KAILAS exactly one image and one declared seed",
+    "A only exact crop conditioning",
+    "B exact identity and room only",
+    "fixed criteria exact bytes",
+    "all candidate and supporting prepared JSON parses"
+  ],
+  "assertion_count": 22,
+  "planners": [
+    {
+      "candidate": "A_NEIGHBOUR",
+      "input_sha256": "2ca7ab82c1a753424dac77567d3e937c9e147c03e79e24b6cd3125cc3cd586ce",
+      "rows_sha256": "605c64adb3fe981cb7edcce677f4d7d72e2f0b0943eb230ac19a309e7c7a3c49",
+      "plan_file_sha256": "614ffc87a4063c5da9e834a7de90354243eb9ef59bf7fe119f473d1edfa29401",
+      "canonical_plan_shots_sha256": "b6c414d05e5710a5c49054fc9e1393f3c7a2360856d67c60a08a4b9e5b76c436",
+      "pure_plan_equals_prepared_file": true,
+      "pure_check_findings": [],
+      "full_cli_executed": false,
+      "approval": "PENDING"
+    },
+    {
+      "candidate": "B_KAILAS",
+      "input_sha256": "11e6946a1178beea1328d667de17374ebb7c4f6ed9b91e9db44029cc23ac423f",
+      "rows_sha256": "167069ab86eecb679053f8c9cbf1b622ad33aee9e56c3182d95bc9a8b2e64e14",
+      "plan_file_sha256": "99d4ea9abd7ff40f9189357286a795a2de09c33988799d18cac957ab8bc6ba7d",
+      "canonical_plan_shots_sha256": "6c976866ff5eb7fe33fc8dd669161b3d79090d1f9d8e7b5d67cd0ab7693721e5",
+      "pure_plan_equals_prepared_file": true,
+      "pure_check_findings": [],
+      "full_cli_executed": false,
+      "approval": "PENDING"
+    }
+  ],
+  "planner_source_sha256": "59edba157925ce7268e7433d819f70c7ee510fbefbca1c4dec6a598978902304",
+  "callouts_source_sha256": "4dd72ee72d20f827fdd8b0be19822a1a64160603977b0024f42c2784d9929d97",
+  "self_check_distinction": "PREPARATION_VALIDATION.json and PLANNER_EXECUTION_CHECKS.json remain original implementer self-check records; this is a separate repeat of mechanical assertions, not principal/root/owner approval.",
+  "pending": [
+    "Independent source-fidelity and emotional/cinematic plan review",
+    "Actual native shot3→4→5 strip, conditioning bytes and frame review",
+    "Full caller-specific plan-shots Record/scene-timing/heard/shared-policy/orchestration/reference checks",
+    "Fresh chosen-plan approval with actual author and independent reviewer; no prior approved block inherited",
+    "Actual runtime route qualification and conservative forecast/reservation"
+  ],
+  "provider_calls": 0,
+  "generation_dispatches": 0,
+  "media_reads_or_decodes": 0,
+  "model_loads": 0,
+  "corrected_hash_review": {
+    "status": "PENDING",
+    "authority": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
+    "requested_review_source": "docs/media-studio/supervision/literary-section-s-plan-review-20261218.md",
+    "no_current_peer_approval_from_this_writer": true
+  }
+}

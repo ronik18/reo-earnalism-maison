@@ -1,0 +1,172 @@
+{
+  "schema": "eav.reference-reuse-proposal/1",
+  "at": "2026-12-17T15:17:31.229349+00:00",
+  "base_commit": "98d286b4126402da4e84574dfc9f4d5e84d9200f",
+  "input_brief_sha256": {
+    "production/audiovisual/selfish-giant-ref/specs/sheets-redo-in.json": "7750735e4cab6954f749a1b66eb9f0a1044fb7a1f6f370a991ba79c7867d185d"
+  },
+  "scope": "First Codex native inspection of6previously reviewed boy/old-Giant reference images. Historical review records are preserved, not replayed as new learning incidents. Rankings select review inputs only, never production picks.",
+  "reviews": [
+    {
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-boy-default--c1.png",
+      "sha256": "2e0eae51dc00bcb310780527295f09e2d6358da04f4d89a3c540fe3c6c2b5f0c",
+      "observed_dimensions": [
+        1328,
+        1328
+      ],
+      "inspection": "Actual native still viewed by Codex this cycle; no temporal/audio review",
+      "review_ranking": "CONDITIONAL_IDENTITY_INPUT",
+      "observation": "Front-facing fair-curly-haired child, round cheeks, round-neck white long smock and bare feet are present. The room/post remains in the background and a short ankle band shows below the hem. This agrees with the recorded low-severity brief deviations; no high defect was established in this inspection.",
+      "next_action": "Prefer for a bounded local background/hem proof or isolated identity conditioning, subject to review. Keep the face, hair, hands and original bytes unchanged; no automatic approval.",
+      "earlier_record_reviewer": "canon-subagent-sg-20261216",
+      "earlier_record_verdict": "defect",
+      "earlier_record_unchanged": true,
+      "new_clean_verdict": false,
+      "selected_or_frozen": false
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-boy-default--c2.png",
+      "sha256": "e633e2624c5a8c5722e36a3eaf94e515b4152c6a031ae64b34dffbbf857ca6ec",
+      "observed_dimensions": [
+        1328,
+        1328
+      ],
+      "inspection": "Actual native still viewed by Codex this cycle; no temporal/audio review",
+      "review_ranking": "ALTERNATE_IDENTITY_INPUT",
+      "observation": "Fair curly hair and long white smock are present; three-quarter pose, room framing and visible lower-ankle skin remain. This is not a replacement clean verdict for the prior record.",
+      "next_action": "Retain as a secondary angle; compare continuity with the front view and chosen shot before reuse.",
+      "earlier_record_reviewer": "canon-subagent-sg-20261216",
+      "earlier_record_verdict": "defect",
+      "earlier_record_unchanged": true,
+      "new_clean_verdict": false,
+      "selected_or_frozen": false
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-boy-default--c3.png",
+      "sha256": "01dff41288107a71f5f2aa352ce9c3410ecf000cd4194a2bc63b474eb68ece8d",
+      "observed_dimensions": [
+        1328,
+        1328
+      ],
+      "inspection": "Actual native still viewed by Codex this cycle; no temporal/audio review",
+      "review_ranking": "ALTERNATE_IDENTITY_INPUT",
+      "observation": "Near-front fair-haired child in a long white smock; room-corner background and ankle gap remain. This inspection does not establish a clean hand-anatomy reference.",
+      "next_action": "Retain for reciprocal comparison with candidate1; do not regenerate from the prior low flags alone.",
+      "earlier_record_reviewer": "canon-subagent-sg-20261216",
+      "earlier_record_verdict": "defect",
+      "earlier_record_unchanged": true,
+      "new_clean_verdict": false,
+      "selected_or_frozen": false
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-old--c1.png",
+      "sha256": "73aa0dcd72167cd7d89bb7254210fb816ad4367ec97fd46e7bd71b62c8122c50",
+      "observed_dimensions": [
+        1328,
+        1328
+      ],
+      "inspection": "Actual native still viewed by Codex this cycle; no temporal/audio review",
+      "review_ranking": "ALTERNATE_OLD_STATE_INPUT",
+      "observation": "Old stooped white-haired, white-bearded Giant with grey shawl and brown tunic is present; both open hands are visible. Sleeves differ in colour from the tunic body. Prime-to-old face continuity still needs an agreed comparison.",
+      "next_action": "Retain as an alternate old state, preserving the older review and source hash. Arms held out in a still alone do not establish their exact depth plane.",
+      "earlier_record_reviewer": "canon-subagent-sg-20261216",
+      "earlier_record_verdict": "defect",
+      "earlier_record_unchanged": true,
+      "new_clean_verdict": false,
+      "selected_or_frozen": false
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-old--c2.png",
+      "sha256": "2f50051b6dd4d937115f50cf6eda55b95496974b5a81d34d860075e1833a1127",
+      "observed_dimensions": [
+        1328,
+        1328
+      ],
+      "inspection": "Actual native still viewed by Codex this cycle; no temporal/audio review",
+      "review_ranking": "PREFERRED_OLD_STATE_REVIEW_INPUT",
+      "observation": "Old stooped Giant with white beard/hair, grey shawl and brown tunic; two open hands show five digits each on this full-size still. No high defect was established here. Facial continuity with the chosen prime Giant and the gentle/tired emotional direction remain unaccepted.",
+      "next_action": "Prioritise for reciprocal old-state identity review before a new generation. This is a ranking for review, not a pick, frozen anchor or motion acceptance.",
+      "earlier_record_reviewer": "canon-subagent-sg-20261216",
+      "earlier_record_verdict": "defect",
+      "earlier_record_unchanged": true,
+      "new_clean_verdict": false,
+      "selected_or_frozen": false
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo-20261215-l1of3/anchor-giant-old--c3.png",
+      "sha256": "20f81872690174c52cdc1ec6228f5ce5fcdc186d6cfc49978b7794ec7a97867b",
+      "observed_dimensions": [
+        1328,
+        1328
+      ],
+      "inspection": "Actual native still viewed by Codex this cycle; no temporal/audio review",
+      "review_ranking": "ALTERNATE_OLD_STATE_INPUT",
+      "observation": "White-bearded old Giant and two open hands are present. Sleeves contrast with the tunic body; some overlapping finger linework warrants close review. No prior hand/face flag is cleared by this report.",
+      "next_action": "Preserve as an alternate; candidate2 offers clearer review input. Do not silently replace the canonical review or waive a visible defect.",
+      "earlier_record_reviewer": "canon-subagent-sg-20261216",
+      "earlier_record_verdict": "defect",
+      "earlier_record_unchanged": true,
+      "new_clean_verdict": false,
+      "selected_or_frozen": false
+    }
+  ],
+  "preservation_sha256": {
+    "production/audiovisual/selfish-giant-ref/record.json": "b7aa3ad5a7c6dcee4b07e8b8d9bac61fb2f495d6d4a1d6276a1ed166a20c1671",
+    "production/audiovisual/selfish-giant-ref/source.json": "1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf",
+    "production/audiovisual/selfish-giant-ref/plan.json": "bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
+    "production/audiovisual/selfish-giant-ref/review/still-review.json": "0be99790258f22c213eaaca6c0f09b10d8fd77b1aa498612d9f1ccdd67f86e32",
+    "production/audiovisual/selfish-giant-ref/learning/defects.jsonl": "003b1f20c50cbedc21b13009d6058d373aaa614a17c846b202f977191a68a979",
+    "production/audiovisual/selfish-giant-ref/learning/rules.json": "c815823c4dc545670b2766b04b0ae49ab4f896c7a78dfc31908354ac0f5fa9dc"
+  },
+  "bounded_next_proof": {
+    "status": "PRIVATE_CPU_PROOFS_EXECUTED_NOT_ACCEPTED",
+    "candidate_sha256": "2e0eae51dc00bcb310780527295f09e2d6358da04f4d89a3c540fe3c6c2b5f0c",
+    "purpose": "One local CPU background/hem-only repair proof, using an explicit mask and a new derivative hash; original face/identity/hair/hands unchanged.",
+    "provider_calls": 0,
+    "GPU_jobs": 0,
+    "provider_budget_usd": 0,
+    "required_evidence": [
+      "Exact source and mask hashes, explicit changed regions, exact pixels outside the approved mask and source originals unchanged.",
+      "Actual native-size inspection of silhouette, white-cloth seam, outline, feet and background; reject visible patch or canon drift even if outside pixels match.",
+      "Reciprocal review before promotion; no source pick, freeze, job reservation or full-scene quality inference."
+    ],
+    "limitations": "A retained/rejected. B is conditional review input only, with hem/outline and reciprocal review pending. No production import, pick, freeze or accepted-positive calibration.",
+    "initial_attempts_max": 1,
+    "cpu_variants_created": 2,
+    "bounded_scope_revision": "One initial prototype and one deterministic mask-construction correction after visible rejection, within authorised free CPU work; no production iteration, provider budget or quality gate changed.",
+    "hem_modified": false,
+    "recipe_path": "production/audiovisual/selfish-giant-ref/review/background-proof-recipe.py",
+    "variants": [
+      {
+        "candidate_sha256": "abb71d57f8c34c7dc04701eb281424ee373eec52890bf59bccae48a86f788e3d",
+        "mask_sha256": "a95278ad0e59414f8e12e28722f7356f3ada6ce17366f6d615015f612330dc29",
+        "outside_mask_changed_pixels": 0,
+        "visual_verdict": "REJECTED_VISIBLE_MASK_DEFECTS",
+        "elapsed_seconds": 2.329219
+      },
+      {
+        "candidate_sha256": "64345d92c5c3672fbedf6cd7862cf10e897f502d838532c6ffd9e053746def80",
+        "mask_sha256": "606585450fe5e5d477168afe0ff90db98f633ca2f4e2393e88b54e5018d8db3e",
+        "outside_mask_changed_pixels": 0,
+        "visual_verdict": "CONDITIONAL_REVIEW_INPUT_NOT_ACCEPTED",
+        "elapsed_seconds": 2.33568
+      }
+    ],
+    "recipe_sha256": "003680fd724d8c49c0ab7a449de96a9f781af3ecad1741a20e43ba8a3399241b",
+    "reproducibility_checks": {
+      "candidate_reproduced_by_hash": true,
+      "mask_reproduced_by_hash": true,
+      "outside_exact": true,
+      "wrong_source_refused": true,
+      "checkout_output_refused": true,
+      "overwrite_refused": true,
+      "source_unchanged": true,
+      "historical_metadata_unchanged": true
+    }
+  },
+  "LC03": "OPEN;no full-film/native-motion/listening/rights acceptance;zero provider allocations and unfrozen contract unchanged",
+  "previous_reviews_or_learning_changed": false,
+  "source_media_changed": false,
+  "paid_calls": 0,
+  "publishing": false
+}

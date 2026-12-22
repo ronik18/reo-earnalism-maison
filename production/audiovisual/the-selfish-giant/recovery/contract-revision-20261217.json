@@ -1,0 +1,48 @@
+{
+  "schema": "eav.literary-contract-revision/1",
+  "review_source": "b3a61bc4e1c17ab08f89ff411fa97adac39b5a6a",
+  "dispositions": {
+    "LC-01": "CLOSED AS RECORDS in principal reciprocal review cd3f487b8fe98fe1aa309fb9da1b4e9135dba39b, as already recorded in reciprocal_review_scope:15distinctcheckablebeats, sourceparagraph/anchorrefs,3inputpins and readonlyvalidator. This is not audiovisual acceptance or freeze authority.",
+    "LC-02": "REOPENED by LR-01/LR-07: draft corrected to house film -16+/-1LUFS,<=-1.5dBTP,>=15dB residual voice margin,16-18dB voice/music and named house QC gates. Reciprocal review and actual-master evidence remain OPEN; prior closure is historical, not current acceptance.",
+    "LC-03": "OPEN: dated matrix carries22historicalholds+24restrictedplanninginputs(23HOLD+1pose-only); sensitivity recomputed at G4 rate. Proposed14CU bounded proof remains unaccepted with exact-route timing/readiness unverified; full-film zero allocations and UNFROZEN state unchanged.",
+    "LC-04": "Firstrelease landscape package mandatory;60s/120sverticalreels separatelytrackedWS-D/F3,notwaived andnotafull15sceneverticalfilm.",
+    "LC-05": "Profiletextunchanged;BengalinotapplicabletopinnedEnglish-onlysource;Englishfullsource/voicebank/listeningtestexplicit.",
+    "LC-06": "NoapprovedAVbaselineexists;L01/L02carryartisticcomparisonweight,notmotion/audioevidence.",
+    "LC-07": "Bothrightsproceduresrequirecurrentrelease-gatePASSfortheexactmasterandrightsrecords.",
+    "LC-08": "CORRECTED, reciprocal review pending: H2/H3 name R-source validator plus complete narration/plot comparison; H5 names R-speech-error plus full listening. No automatic acceptance or threshold change."
+  },
+  "source_inputs": "Hash pins and complete32paragraph/15scene fragment binding validated.",
+  "schema_problems": [],
+  "threshold": 90,
+  "dimension_floor": 80,
+  "frozen": false,
+  "budget_authorisation_changed": false,
+  "provider_calls": 0,
+  "tests": {
+    "input_mutation_checks_passed": 7,
+    "seconds": 0.02
+  },
+  "programme_short_form_obligation": "Still tracked, not delivered or silently dropped.",
+  "reciprocal_review_source": "cd3f487b8fe98fe1aa309fb9da1b4e9135dba39b",
+  "reciprocal_review_scope": "Principal first-hand corrected draft review: LC-01, LC-02, LC-04 through LC-07 CLOSED; LC-03 OPEN. Source comparison reproduced, not a rights or AV verdict.",
+  "current_review_disposition": {
+    "at": "2026-12-18T03:27:21.490511+00:00",
+    "reviewed_head": "a0ae406b471cc9a36df05ecc3b65de90b45b7c41",
+    "findings": [
+      "LR-01",
+      "LR-03",
+      "LR-05",
+      "LR-07"
+    ],
+    "prior_reciprocal_review_scope": "Historical receipt retained above; LC-02 reopened and LC-03 stays open. Other prior closures are not audiovisual acceptance.",
+    "draft_frozen": false,
+    "provider_calls": 0,
+    "budget_authorisation_changed": false
+  },
+  "record_alignment": {
+    "at": "2026-12-18T06:39:58.442418+00:00",
+    "finding": "LR2-05",
+    "review_comment": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7830342676",
+    "scope": "LC-01 current disposition now matches historical reciprocal_review_scope; LC-02 remains reopened and LC-03 open, draft UNFROZEN. LC-04 toLC-07 had no contradictory awaiting-review text and are unchanged."
+  }
+}

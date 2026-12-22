@@ -1,0 +1,389 @@
+{
+  "schema": "eav.recovered-reference-review/1",
+  "at": "2026-12-17T14:47:31.607898+00:00",
+  "base_commit": "4fa3c5529c980f39b4a8d987dc97799156ecc2d3",
+  "canonical_settlement_commit": "7065ea81",
+  "settlement_present_in_branch_ancestry": true,
+  "scope": "All18recovered sheets from the two redo2 legs and the Frost redo3 job,1328x1328 each, actual hash-verified stills inspected. Not a GPU run, score, freeze, owner pick or full audiovisual acceptance.",
+  "inputs_sha256": {
+    "production/audiovisual/selfish-giant-ref/specs/sheets-redo2-in.json": "986fac7162043fcc190cd7e4bf753e3bc2e84e19361a859423110ddd412d02dc",
+    "production/audiovisual/selfish-giant-ref/specs/sheets-redo3-frost-in.json": "f4255dda5dacf998c8d2a62764258137a1467bc7451de39a28a488fa7036c39e"
+  },
+  "count": 18,
+  "reviews": [
+    {
+      "path": "sheets/sheets-selfish-giant-redo3-frost-20261216/anchor-frost-default--c1.png",
+      "sha256": "0d25c9c55bb0be73e9e6d0e8830b99563c3e9541dec75c6fc6b241ce1e26d739",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "medium",
+          "kind": "off_canon",
+          "detail": "Both ears are long and pointed rather than the requested small rounded human ears, visible on either side of the head.",
+          "source": "review"
+        },
+        {
+          "severity": "medium",
+          "kind": "object",
+          "detail": "The staff-length brush has a second dark pointed end at the ground as well as the upper brush head, rather than one fine single-ended brush.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo3-frost-20261216/anchor-frost-default--c2.png",
+      "sha256": "bb2493e53622d64ac465e51c8a1977a607d74b8b0f1ade7b39c0ef0168cf0a39",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "medium",
+          "kind": "off_canon",
+          "detail": "Both ears are long pointed elf-like ears rather than the requested small rounded human ears.",
+          "source": "review"
+        },
+        {
+          "severity": "medium",
+          "kind": "object",
+          "detail": "A second small brush-like tuft appears at the lower end of the long handle; the upper head is broad, not the specified single fine brush tip.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo3-frost-20261216/anchor-frost-default--c3.png",
+      "sha256": "5a7a827963bac5a96941bd29b79589ed366a6a36e25576f77674857bc591b520",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "medium",
+          "kind": "off_canon",
+          "detail": "Both ears are long and pointed rather than the requested small rounded human ears.",
+          "source": "review"
+        },
+        {
+          "severity": "medium",
+          "kind": "object",
+          "detail": "The long handle ends in another dark pointed tuft at ground level; a broad upper brush head with a ferrule-like collar does not meet the requested bristles tied straight onto a plain handle.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l1of2/anchor-children-default--c1.png",
+      "sha256": "f307c5bebb8f41b75dc71be3ae98b564b33af953b0791e1ff23320b9995fb3be",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "medium",
+          "kind": "composition",
+          "detail": "Five children and the intended three-girl/two-boy hair/cap split are present, improving the earlier bald/capped-girl issue. Figures face three-quarter right rather than straight forward, and the far-side hands of the girls are hidden; not the requested all-hands-visible anatomy reference.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l1of2/anchor-children-default--c2.png",
+      "sha256": "61cbc70efe836a0836089416191a3fba56d36bda39da3fb5db56ed571ed1eb31",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "low",
+          "kind": "composition",
+          "detail": "Hair/costume split is substantially present, but figures turn three-quarter right. Some far-side hands show only narrow slivers beside the skirts, insufficient for a confident all-ten-hands reference inspection.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l1of2/anchor-children-default--c3.png",
+      "sha256": "9fbaf86a7a838aabbb1015116777bd74a4d93242d4e01202d3b725690e645e9a",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "low",
+          "kind": "composition",
+          "detail": "Hair/costume split is substantially present, but figures face three-quarter right instead of front. Several far-side girl hands are only narrow edge views; this is a conditional identity/costume reference, not complete hand-anatomy evidence.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l1of2/anchor-giant-prime--c1.png",
+      "sha256": "f25bb695a8ec3cbe5073304be8c104faf7d1048b01fc697bee61280960e75356",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "medium",
+          "kind": "off_canon",
+          "detail": "Hands and large forearms are clasped in front of the belt, despite the positive brief explicitly requiring both hands hidden behind the back.",
+          "source": "review"
+        },
+        {
+          "severity": "low",
+          "kind": "object",
+          "detail": "A dark fastening/clasp is present at the neckline despite the negative brief excluding neck clasps.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l1of2/anchor-giant-prime--c2.png",
+      "sha256": "5134777a422c1d4a0e3e5d168f1b32692eef6a22644e0f451df2a8764da35d9e",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "medium",
+          "kind": "off_canon",
+          "detail": "Both hands and large forearms are visibly clasped in front of the waist, not hidden behind the back as explicitly requested.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l1of2/anchor-giant-prime--c3.png",
+      "sha256": "411d922b15a93ccd0f3aad48f22a1607d482e30a115c1168860d06c923eeb0e4",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "medium",
+          "kind": "off_canon",
+          "detail": "Large hands/forearms are held in front of the belt rather than out of sight behind the body.",
+          "source": "review"
+        },
+        {
+          "severity": "medium",
+          "kind": "composition",
+          "detail": "The upper background is a large black field rather than the requested plain pale ground/background.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l1of2/plate-garden-spring-day--c1.png",
+      "sha256": "a1dcfbca283d4b58da571b103f8876a63330db46dee601b9324e223010b16732",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "low",
+          "kind": "off_canon",
+          "detail": "The garden has blossom rows and an empty central lawn, but the requested tall square keep is not distinctly present behind the two round towers. Exact twelve-tree count is not certified from the overlapping rear trunks in this candidate.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l1of2/plate-garden-spring-day--c2.png",
+      "sha256": "6228fa558d1f4d4fdadf5d3dcf82f9cd334d189d99be3ea7840ccd74692aa089",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "low",
+          "kind": "off_canon",
+          "detail": "The two round towers and blossoming tree rows are present, but the requested additional tall square keep is not distinctly shown. Foreground blossom branches extend beyond the frame despite the full-tree framing brief.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l1of2/plate-garden-spring-day--c3.png",
+      "sha256": "876cf4108bdb484fd83a4d323981aab89d782d730414409d283c682d9b435cf0",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "low",
+          "kind": "off_canon",
+          "detail": "The castle uses divided decorative arched windows rather than plain slit windows, and no distinct tall square keep is established. Foreground blossom canopies are cut by the side edges.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l2of2/plate-castle-day--c1.png",
+      "sha256": "cdf94221492141c1a0c38a5da835a3b6b16acb473e6c568504bcfb70739ee95d",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "medium",
+          "kind": "off_canon",
+          "detail": "Orange fruit and planted fruiting beds are visible outside the garden wall along the road; the location brief requires an unplanted grassy verge and leafy treetops without fruit.",
+          "source": "review"
+        },
+        {
+          "severity": "low",
+          "kind": "composition",
+          "detail": "The additional tall square keep is not distinctly established behind the two round towers.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l2of2/plate-castle-day--c2.png",
+      "sha256": "0e76ac7ccae11c7dd00f5042c5004c5692952ae4b809b7df9196280708c5fc50",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "medium",
+          "kind": "off_canon",
+          "detail": "Orange and green fruit are clearly visible on the tree above the wall, contrary to the explicit leaf-only/no-fruit brief.",
+          "source": "review"
+        },
+        {
+          "severity": "low",
+          "kind": "composition",
+          "detail": "The requested distinct tall square keep is not established in this view.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l2of2/plate-castle-day--c3.png",
+      "sha256": "3278baa24c5803ed250238ac8fe28e42c469d1df181f98a2668dd2e6e21b17ed",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "medium",
+          "kind": "off_canon",
+          "detail": "Orange fruit appears in the tree above the wall and in the planted border outside it, contrary to the no-fruit/unplanted-verge brief.",
+          "source": "review"
+        },
+        {
+          "severity": "low",
+          "kind": "composition",
+          "detail": "The requested distinct tall square keep is not established in this view.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l2of2/plate-garden-winter-day--c1.png",
+      "sha256": "3c389b9c99f1f64e356351df75010d46d07ebf2a402ac14cbeba259c5b956234",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "medium",
+          "kind": "off_canon",
+          "detail": "Pink and tan swollen buds/dots remain on multiple winter branches, despite the explicit bare-branch/no-buds/no-coloured-dots requirement.",
+          "source": "review"
+        },
+        {
+          "severity": "low",
+          "kind": "composition",
+          "detail": "Castle window divisions and silhouette need a common frozen location layout; a distinct tall square keep is not established.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l2of2/plate-garden-winter-day--c2.png",
+      "sha256": "49eb8c73df0cc9dd995366696005b14a6dc9027a4fcb7603ea1d8d9d36bb9262",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "low",
+          "kind": "off_canon",
+          "detail": "The winter trees appear bare without the obvious coloured buds of candidate1, an improvement. The castle still has a divided decorative central window rather than the specified plain slits, and no distinct tall square keep is established.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    },
+    {
+      "path": "sheets/sheets-selfish-giant-redo2-20261216-l2of2/plate-garden-winter-day--c3.png",
+      "sha256": "56ef3d753666bab5441378346c6b5d54e6ab9c26f92a8f6cf676209df093e955",
+      "width": 1328,
+      "height": 1328,
+      "verdict": "defect",
+      "defects": [
+        {
+          "severity": "low",
+          "kind": "off_canon",
+          "detail": "Bare snowy garden and two round towers are present. The central decorative divided window and absence of a distinct tall square keep remain off the location brief; this is a conditional winter-plate input only.",
+          "source": "review"
+        }
+      ],
+      "qualifier": "Actual full still inspected; no motion, rights or independent production acceptance"
+    }
+  ],
+  "defects_by_severity": {
+    "medium": 15,
+    "low": 12
+  },
+  "recording": "Existing eav.stillreview.put/save and defectmap.learn helpers; exact hashes independently matched the canonical artifact record and private CAS before recording. No private paths in this report.",
+  "learning_outcomes": {
+    "learned": 27
+  },
+  "unclassified": 0,
+  "all_prior_reviews_preserved": true,
+  "learning_append_only": true,
+  "record_plan_source_rules_unchanged": {
+    "production/audiovisual/selfish-giant-ref/record.json": "b7aa3ad5a7c6dcee4b07e8b8d9bac61fb2f495d6d4a1d6276a1ed166a20c1671",
+    "production/audiovisual/selfish-giant-ref/plan.json": "bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
+    "production/audiovisual/selfish-giant-ref/source.json": "1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf",
+    "production/audiovisual/selfish-giant-ref/learning/rules.json": "c815823c4dc545670b2766b04b0ae49ab4f896c7a78dfc31908354ac0f5fa9dc"
+  },
+  "clean_candidates": 0,
+  "frost_redo3_outcome": "All three candidates remain off brief: pointed ears and two-ended/staff-like brushes. Job completion/settlement did not establish reference acceptance. No rerun requested.",
+  "preservation": "Preserve every recovered original by hash. Children2/3 and winter2/3 are conditional inputs for reciprocal inspection, not clean or selected. Do not auto-promote even a corrected isolated still to accepted acting motion.",
+  "next_free_work": [
+    "Inspect earlier boy/old-Giant sheets and choose an agreed spatial/location baseline for reciprocal review; do not blindly propagate the new sheet traits into existing footage.",
+    "For Frost, propose local deterministic ear/brush treatment or a controlled reference edit under the frozen profile, preserving originals; use a bounded proof and independent inspection before any paid dispatch.",
+    "Derive the LC03 pilot estimate from a verified route and exact proposed inputs after reference/contract review, not from an assumed accepted-yield."
+  ],
+  "paid_calls": 0,
+  "jobs_dispatched": 0,
+  "reservation_or_spend_rows_changed": false,
+  "freeze_or_pick": false,
+  "scene_accepted": false,
+  "full_film_accepted": false,
+  "LC03": "OPEN;zero allocations/UNFROZEN;no paid job requested"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "PROPOSED_CURRENT_UPSTREAM_PIN_NOT_HISTORICAL_RUN_REVISION_NOT_APPROVED",
+  "fetched_at": "2026-12-18T20:03:03.290711+00:00",
+  "repo": "Qwen/Qwen-Image-Edit-2511",
+  "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+  "sources": [
+    {
+      "url": "https://huggingface.co/api/models/Qwen/Qwen-Image-Edit-2511",
+      "sha256": "4a89c42b70526c113bcff42360f04a0b6edf59d06aca7bb4f22a9465ea84b4f4",
+      "snapshot_location_class": "PRIVATE_PUBLIC_SOURCE_CAPTURE_NOT_INCLUDED"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511/raw/6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9/README.md",
+      "sha256": "9724c194bef2a6d821090f0cd65774962e8f77e3acbfb2a7cbbdd58c92049902",
+      "snapshot_location_class": "PRIVATE_PUBLIC_SOURCE_CAPTURE_NOT_INCLUDED"
+    }
+  ],
+  "licence_card_tag": "apache-2.0",
+  "limitations": [
+    "No proof round5 ran this revision.",
+    "Apache-2.0 card tag concerns model licensing; no blanket generated-output/third-party/exclusive-rights clearance inferred.",
+    "Exact revised runner must actually consume and record preapproved revision, not resolve mutable main at run time."
+  ],
+  "model_or_weight_downloads": 0
+}

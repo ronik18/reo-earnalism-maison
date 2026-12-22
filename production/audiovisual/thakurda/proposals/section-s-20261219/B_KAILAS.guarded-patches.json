@@ -1,0 +1,130 @@
+{
+  "status": "PROPOSED_NOT_APPLIED",
+  "expected_input_sha256": "e26300ada97a8ca177b77c1470a99ee0544c4c369f8001d67fc5f50ec3fa2f7f",
+  "expected_rows_sha256": "dbaee95e03fee0e71e28b15da7314af39d58361eb0a7dd462250a52fe64a13cb",
+  "input_patch": [
+    {
+      "op": "test",
+      "path": "/shots/3/beats",
+      "value": [
+        5,
+        5
+      ]
+    },
+    {
+      "op": "test",
+      "path": "/shots/3/subject",
+      "value": "the grey-haired neighbour with the curled black moustache and beige chadar, grinning warmly, mouth open mid-greeting, over his shoulder Kailas babu, who smiles down kindly from his chouki, in plain bright daylight"
+    },
+    {
+      "op": "replace",
+      "path": "/shots/3/subject",
+      "value": "Kailas babu alone, bald with a white tuft at each ear and a full curled white moustache, wearing the standing-collar white kurta and chadar with two grey stripes over his left shoulder, seated naturally on the established carved chouki, seen waist-up in three-quarter view, the carved chouki's edge in frame, looking screen-left and slightly down toward the neighbours off screen, a quiet, touched half-smile, chin level, in plain bright daylight"
+    },
+    {
+      "op": "test",
+      "path": "/shots/3/framing",
+      "value": "medium shot"
+    },
+    {
+      "op": "replace",
+      "path": "/shots/3/framing",
+      "value": "medium close-up"
+    },
+    {
+      "op": "test",
+      "path": "/shots/3/bible_refs",
+      "value": [
+        "kailas",
+        "neighbours"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/shots/3/bible_refs",
+      "value": [
+        "kailas"
+      ]
+    },
+    {
+      "op": "test",
+      "path": "/fidelity",
+      "value": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, (no named person, no lad: the bible's neighbours are men of 30 to 60); the plain framed portrait stands for the ancestors (no bible ref: the bible's nayanjor_babus group is imagined memory only and is not drawn as a single face; the portrait is an addition to Kailas babu's room that the owner may veto); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 8) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 8 (29.4-35.45 s in the 13 Dec গুরুতরো take; was beat 9 of the take behind the 5 Dec approval) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review aa520f9b0f7b0a8ea (read-only) fixes applied: Wan at 1280x704 with mock-solemn gesture actions, no boy, no garland or flowers, a tight row of backs instead of a crowd, a neighbour close-up on the quoted line. Version 2 paper edit (16 Dec 2026, reference-v1): shot 1 close-up with the subject reworded (learned rule L102); shot 5 shows the two standing men from behind (V2); shot 7 is a glide, drift 0.03 / -0.04, the bundle tucked under his arm, no Wan (the reference pipeline refuses Wan), and the beat is split at 34.524 s as the final replan says (specs/replan-reference-v1/final-replan.md): shot 7 to 34.52 s, new shot 8 the pleased smile of Kailas babu to 35.70 s, old shots 8 and 9 are now 9 and 10; the cut is estimated and not yet heard by a listener (an unheard split, open before any film cut); neighbours in shots 3, 4, 7 and 9 are named by the visible traits of the frozen neighbours sheet; independent plan review 16 Dec 2026 fixes: plain bright daylight in every subject, the portrait hung beside the window, the man who brings the tobacco is the elder neighbour with the cream chadar and he is the one who speaks in shot 9."
+    },
+    {
+      "op": "replace",
+      "path": "/fidelity",
+      "value": "Checked against the scene text and f01s005-f01s007 (his whitewashed room, brass hookah and white-sheeted chouki; daylight): Kailas babu appears in everyday dress; the neighbours are a loose group with no single face, (no named person, no lad: the bible's neighbours are men of 30 to 60); the plain framed portrait stands for the ancestors (no bible ref: the bible's nayanjor_babus group is imagined memory only and is not drawn as a single face; the portrait is an addition to Kailas babu's room that the owner may veto); his poverty is told by an almost empty tobacco box, not by a person; the only Wan shot (shot 7, beat 8) is the peak: the gift of tobacco, with both figures already in frame and no touch. Beat 8 (29.4-35.45 s in the 13 Dec গুরুতরো take; was beat 9 of the take behind the 5 Dec approval) has no 0.15 s pause at -38 dB, so the Wan shot is its R1 answer. The text frames only habit, so all shots are present-layer, daylight, no lamps. Cuts that fall on rows the timing file marks split 'position' rest on word positions estimated at an even rate, so those pictures may sit up to about 1 s off their words. Independent review aa520f9b0f7b0a8ea (read-only) fixes applied: Wan at 1280x704 with mock-solemn gesture actions, no boy, no garland or flowers, a tight row of backs instead of a crowd, a neighbour close-up on the quoted line. Version 2 paper edit (16 Dec 2026, reference-v1): shot 1 close-up with the subject reworded (learned rule L102); shot 5 shows the two standing men from behind (V2); shot 7 is a glide, drift 0.03 / -0.04, the bundle tucked under his arm, no Wan (the reference pipeline refuses Wan), and the beat is split at 34.524 s as the final replan says (specs/replan-reference-v1/final-replan.md): shot 7 to 34.52 s, new shot 8 the pleased smile of Kailas babu to 35.70 s, old shots 8 and 9 are now 9 and 10; the cut is estimated and not yet heard by a listener (an unheard split, open before any film cut); neighbours in shots 3, 7 and 9 are named by the visible traits of the frozen neighbours sheet; independent plan review 16 Dec 2026 fixes: plain bright daylight in every subject, the portrait hung beside the window, the man who brings the tobacco is the elder neighbour with the cream chadar and he is the one who speaks in shot 9. Section S paper edit: shot 4 shows the person named, receiving the neighbourhood's address, as a plan choice; this alternative supersedes the 16 December \"neighbour close-up on the quoted line\"."
+    },
+    {
+      "op": "test",
+      "path": "/shots/7/subject",
+      "value": "Kailas babu seated on the white-sheeted chouki, drawing himself up, eyebrows lifted, breaking into a pleased smile, in plain bright daylight"
+    },
+    {
+      "op": "replace",
+      "path": "/shots/7/subject",
+      "value": "Kailas babu seated on the white-sheeted chouki, drawing himself up, eyebrows raised, breaking into a pleased smile, in plain bright daylight"
+    }
+  ],
+  "rows_patch": [
+    {
+      "op": "test",
+      "path": "/shots/3/key",
+      "value": "f01s008-4"
+    },
+    {
+      "op": "test",
+      "path": "/shots/3/subject",
+      "value": "the grey-haired neighbour with the curled black moustache and beige chadar, grinning warmly, mouth open mid-greeting, over his shoulder Kailas babu, who smiles down kindly from his chouki, in plain bright daylight"
+    },
+    {
+      "op": "replace",
+      "path": "/shots/3/subject",
+      "value": "Kailas babu alone, bald with a white tuft at each ear and a full curled white moustache, wearing the standing-collar white kurta and chadar with two grey stripes over his left shoulder, seated naturally on the established carved chouki, seen waist-up in three-quarter view, the carved chouki's edge in frame, looking screen-left and slightly down toward the neighbours off screen, a quiet, touched half-smile, chin level, in plain bright daylight"
+    },
+    {
+      "op": "test",
+      "path": "/shots/3/framing",
+      "value": "medium shot"
+    },
+    {
+      "op": "replace",
+      "path": "/shots/3/framing",
+      "value": "medium close-up"
+    },
+    {
+      "op": "test",
+      "path": "/shots/3/cast",
+      "value": [
+        "kailas-everyday",
+        "neighbours-default"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/shots/3/cast",
+      "value": [
+        "kailas-everyday"
+      ]
+    },
+    {
+      "op": "test",
+      "path": "/shots/7/key",
+      "value": "f01s008-8"
+    },
+    {
+      "op": "test",
+      "path": "/shots/7/subject",
+      "value": "Kailas babu seated on the white-sheeted chouki, drawing himself up, eyebrows lifted, breaking into a pleased smile, in plain bright daylight"
+    },
+    {
+      "op": "replace",
+      "path": "/shots/7/subject",
+      "value": "Kailas babu seated on the white-sheeted chouki, drawing himself up, eyebrows raised, breaking into a pleased smile, in plain bright daylight"
+    }
+  ],
+  "base_ref": "734f6992723716c3ac16a4a81c550aba19ccbaca",
+  "correction_authority": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
+  "default_adoption": "PROPOSAL_ONLY; default approved plan unchanged; current734inputguards include explicitG1change, do not apply twice after any separateG1adoption"
+}

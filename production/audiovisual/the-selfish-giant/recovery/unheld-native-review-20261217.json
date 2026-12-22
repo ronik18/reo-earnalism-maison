@@ -1,0 +1,556 @@
+{
+  "schema": "eav.unheld-native-review/1",
+  "at": "2026-12-17T20:08:26.308941+00:00",
+  "base_commit": "83179f2a35ff2762bd74cdf20a6bf211d306e805",
+  "source_content_sha256": "8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
+  "inputs_sha256": {
+    "plan.json": "bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
+    "specs/stills-film-01-r9.json": "c5df485a2894873845cc8a250deed679972088224f46458377c8354302426b1f",
+    "recovery/remediation-matrix-20261217.csv": "b61ce7218f8899ce23aafb98470d5eb0b4bb8dcc41b21d3535f848f642ba9ac0",
+    "prove/contract-v1.json": "4898021e03188be538059d229212cb3a3828acf87f480580b53e3ae0c907901e"
+  },
+  "scope": "Thirty-eight unheld mapped slots inspected natively; sixty mapped slots have observations including earlier held/replay records. Two historical unheld originals remain missing; new replays do not alias their hashes. Still-reuse assessment only, not audiovisual acceptance.",
+  "rows": [
+    {
+      "key": "f01s001-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s001-1--c3.png",
+      "sha256": "777893f53294f88d82128cd229936aa166f2cf3bb46b83fba6b5d378ea9b48ec",
+      "inspection": "Original native1344x768still viewed by Codex; not a contact-sheet, motion or audio review",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "Five schoolchildren run through an open stone-wall garden gate carrying satchels, with spring blossom and flowers. The arrival/play-space beat is legible; full bodies are in frame. No conspicuous extra limb or clipped head was established in this still.",
+      "action": "Keep as a conditional opening-arrival input. Check final cast/location canon, style continuity and actual running motion before reuse; no new pick.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s001-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s001-2--c2.png",
+      "sha256": "540f2f68a90b8ae08fb8bd75841f9f186b72490821154b1fd30cf274655207fe",
+      "inspection": "Original native1344x768still viewed by Codex; not a contact-sheet, motion or audio review",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "An unoccupied wide garden with blossom trees, grass, small flowers and a stone wall establishes the refuge. The visible trees do not establish the exact total of twelve; off-frame/occluded trees cannot be counted as missing from the entire garden.",
+      "action": "Preserve for comparison against the approved garden reference. Verify the source count in the complete composition/sequence without inventing a false still-count failure; no automatic acceptance.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s001-3",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s001-3--c2.png",
+      "sha256": "16a89a6affac172bf8a6f75108871c606d1ebae5a2300a608da246c85533139d",
+      "inspection": "Original native1344x768still viewed by Codex; not a contact-sheet, motion or audio review",
+      "historical_hold": false,
+      "verdict": "HOLD_FOR_SPECIFIC_STILL_REVIEW",
+      "observation": "An autumn fruit close-up has yellow leaves, orange-gold fruit, two small birds and a castle beyond. Autumn is explicitly requested by this shot brief, so the season is not a source deviation. Fruit reads unusually spherical/citrus-like; an unmistakable peach cleft/fuzz is not established by this image.",
+      "action": "Retain the original; independently resolve botanical readability and garden/castle continuity before a motion input. No regeneration or background edit authorised by this observation.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s001-4",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s001-4--c1.png",
+      "sha256": "b0d91b9d77ffbe59088b4c005f52ad1d9b3d8012ab90bfcb0d4be17c31470782",
+      "inspection": "Original native1344x768still viewed by Codex; not a contact-sheet, motion or audio review",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "Seven schoolchildren stand under blossom branches with perched birds; several faces/gazes tilt upward, while the group is largely presented frontally. The listening pause is plausible as a static composition, but hearing the birds and a natural pause in play require temporal/audio evidence.",
+      "action": "Preserve as a conditional source-beat input. Compare cast and place against the new references, then judge motion, listening expression, sound and timing on actual footage.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s002-3",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s002-3--c1.png",
+      "sha256": "0e40ec127881d29b78d28f0166448849970e994481f05d620a903cbe0c789972",
+      "inspection": "Original native 1344x768 still viewed by Codex in the actual 17:42 scheduled cycle; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "A steep overhead view shows small children on grass beside blossom trees and an intact stone boundary. It can support the Giant-height viewpoint, but the projected scale and period-cap silhouettes still need the agreed world/cast comparison. The partly cropped peripheral child is not by itself an extra-limb defect.",
+      "action": "Preserve for the source POV beat; verify garden geometry/cast/costume and actual motion before any pick.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s004-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s004-1--c1.png",
+      "sha256": "9ffeb9485bbdeba454db1a335b9d5d08a58c9f15eb6a8f0ef45e3c3d765957f6",
+      "inspection": "Original native 1344x768 still viewed by Codex in the actual 17:42 scheduled cycle; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "HOLD_BOARD_ORIENTATION_REVIEW",
+      "observation": "The gate is closed and a blank wooden board faces the viewer. The requested rear crossbars are not visible, so the requested back-of-sign view is not established. A clean empty board is not proof that the source notice has been communicated.",
+      "action": "Retain as a potential controlled typography plate after an independently reviewed source-faithful shot adjustment; verify exact notice text and perspective. No edit, replan approval or new generation performed.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s004-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s004-2--c3.png",
+      "sha256": "e207a01376e5cf6dc243a3dc75f72f3fdc2cdd660045505fe4db6728c5179adb",
+      "inspection": "Original native 1344x768 still viewed by Codex in the actual 17:42 scheduled cycle; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "HOLD_SEASON_AND_ACTION_REVIEW",
+      "observation": "Four unhappy children stand/sit along a stony road outside the wall. Sadness and exclusion read clearly. The written brief requests spring hedgerows, while the image mixes an orange hedge, bare trees and pink blossom; this is not a clean brief match. A pebble-kicking action cannot be certified from the standing pose.",
+      "action": "Resolve seasonal continuity against the whole scene and inspect movement; do not call the source chronology conclusively wrong from this one frame. Preserve as a conditional exclusion-beat input rather than automatically rerolling it.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s004-3",
+      "source_path": "stills/selfish-giant-stills-film-01-house/f01s004-3.png",
+      "sha256": "8f9cfe295c30711579afd39e215c1d54b8e2ea0a9e70313cd26f45366ae39115",
+      "inspection": "Original native 1344x768 still viewed by Codex in the actual 17:42 scheduled cycle; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "Six children walk beside a high wall and a castle with blossom above it, matching the house brief\u2019s after-lessons wall-walk. Expressions vary from wistful to gently smiling, and character/location continuity with the other frames remains unaccepted.",
+      "action": "Preserve for reciprocal sequence review. Natural walking, emotional progression, voice/sound and final-size quality require actual footage; no still-only scene acceptance.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s005-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s005-1--c1.png",
+      "sha256": "1dcc3b6142b65f63166ee63d4e3971f95604fe050d7ce6e58f0b0de0129cb210",
+      "inspection": "Original native 1344x768 still viewed by Codex during the manual Gemini-QA continuation; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "HOLD_SEASON_BOUNDARY_COMPOSITION",
+      "observation": "Spring flowers, green meadow and a bird read clearly in the foreground, with a grey castle and bare winter trees beyond. However snow lies visibly in front of the wall and spills toward the foreground path. The requested sharp wall-boundary separation of spring outside and winter only inside is not established from this view.",
+      "action": "Preserve the original as a composition input; resolve the garden boundary in a controlled scene layout before a motion pick. Do not automatically regenerate the whole setting.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s005-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s005-2--c3.png",
+      "sha256": "7fe8f98afd89542a6b25a368689fe63b7b2fc4b901967de1e604c18bcd02bd0c",
+      "inspection": "Original native 1344x768 still viewed by Codex during the manual Gemini-QA continuation; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "An empty enclosed garden has bare dark trees, frosty branches, grey sky and snow-covered grass. The winter and absence of children are legible. This frame alone cannot identify the tree species, establish the shared garden geography or demonstrate silence and atmosphere through sound.",
+      "action": "Retain conditionally for the winter-interior beat; compare the location to accepted garden references and inspect actual camera motion and audio before acceptance.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s005-3",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s005-3--c1.png",
+      "sha256": "79c40847195f54dbeacc7571eb5af48ff35f747e98cd2fa30c071cd92f81d883",
+      "inspection": "Original native 1344x768 still viewed by Codex during the manual Gemini-QA continuation; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "HOLD_FLOWER_EMOTIONAL_BEAT",
+      "observation": "The small pale flower is open and largely upright beside a large dark vertical timber or trunk. Frost and grass read clearly, but the specified drooping head and sadness are not established, and the warm sunlight differs from the cold pale cue. The close crop does not settle whether the timber is the intended post.",
+      "action": "Keep as a source image; develop a faithful controlled droop/withdrawal beat and verify it in sequence against the text. No image edit or motion was made.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s005-6",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s005-6--c1.png",
+      "sha256": "4c762e1865b767d8d97ff5a493323daa4dd44cda5023e7aa5d1d242d33d8670c",
+      "inspection": "Original native 1344x768 still viewed by Codex during the manual Gemini-QA continuation; not motion/audio review",
+      "historical_hold": false,
+      "verdict": "HOLD_FROST_CANON_AND_WIND_ACTION",
+      "observation": "The three winter figures are distinct: white-cloaked Snow, a small silver figure with a usable fine paintbrush, and a large grey-furred bearded North Wind. The Frost figure has pointed ears and a conspicuous wing; Snow also has a pointed ear. North Wind holds his fur and does not visibly establish the requested puffed-cheek blowing action. Canon matching remains unresolved.",
+      "action": "Preserve the useful brush and grouping evidence, but reconcile ear/wing identity against the approved character references and the actual Wind action before any pick. No further paid retry is requested.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s003-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s003-2--c2.png",
+      "sha256": "8a82d08ad60a1b8f32000a35df9ac9044da5d83a8f3f5ba1097a899deaced9a9",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_WALL_BUILDING_ACTION",
+      "observation": "The Giant holds one grey block on an upturned hand while the other hand is beside his beard; he is not lifting the stone with both hands onto the wall as specified. Blossom trees, masonry and the scale difference to children are legible. The smiling, rounded character rendering also needs consistency review against the final approved Giant and sequence.",
+      "action": "Preserve the masonry/scale composition. Resolve a controlled two-hand lifting pose and character continuity before a motion pick; no image edit or paid retry.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s005-4",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s005-4--c1.png",
+      "sha256": "8fb7c9704d293e0f1b97e0b2f693bbf2f91f6b3fe41912a10f7316d4fe601795",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_FROST_IDENTITY_AND_TOOL",
+      "observation": "Both winter figures and a bare frost-covered tree are clearly visible. Snow has a sweeping white cloak. The small figure has pale human-looking skin and a grey long garment, and raises a wide rectangular brush rather than an established fine paintbrush; silver sprite identity and painting contact are not established. The readable winter environment can remain a reference input.",
+      "action": "Compare to the approved Frost sheet, preserving the useful Snow and location material. Resolve identity, brush and the actual branch-painting action before any pick; do not infer motion from the raised tool.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s006-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s006-1--c1.png",
+      "sha256": "e60155ec07602dfb3cffc18d10ca9aa74b661e5cc987d91e495304cdf2a9ff27",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_HAIL_ROOF_ACTION",
+      "observation": "An angular adult figure in a dark grey hood crouches on a slate roof above an icy garden. The adult face and storm setting read, but the visible roof slates are intact and no cracking/flying slate action or frosted breath is established in this still. White pellets alone do not demonstrate the narrated roof damage.",
+      "action": "Retain as a conditional character/environment input; bind the approved Hail identity and prove roof-impact action in a controlled shot. No automatic regeneration of the whole setting.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s006-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s006-2--c2.png",
+      "sha256": "a6610a052effe6a00acd510a3deaf60f10b195f34d8830af5dfeae7555855310",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_HAIL_CHARACTER_CONTINUITY",
+      "observation": "A smiling youthful, large-eyed hooded figure runs through a snowy garden, with a spray behind. Its face and apparent age differ conspicuously from the angular adult on the roof in f01s006-1. A single running pose does not establish the requested circular path or continuous motion.",
+      "action": "Hold the character mismatch; reuse winter-location information only as appropriate. Lock the approved adult Hail reference and review an actual running/circular-action candidate before accepting the shot.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s006-3",
+      "source_path": "stills/selfish-giant-stills-film-01-r10/f01s006-3--c1.png",
+      "sha256": "9b43a5f4a2fba081f99288b91ca7b1b0c9b5f4fe12f881a8c6fcc484a4b4dcdc",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "The bearded Giant sits wrapped in brown material beside a tall castle window, looking toward an entirely snowy garden; a hearth glows behind him. The puzzled or weary waiting beat and winter contrast are readable. Giant identity, performance and continuity with the final references still require sequence review.",
+      "action": "Preserve as a conditional interior/winter input. Check facial acting, eyeline and actual footage; no still-only motion or scene acceptance.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s007-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s007-1--c3.png",
+      "sha256": "34a95b2d3c95b480b02d83587c3e0d377ae538c2c3780ea3bc50d423b9509025",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "A russet-clothed woman holds a basket of golden fruit beside warm autumn foliage, while bare trees appear beyond a high stone wall. The seasonal contrast and fruit-bearing character read. This frame does not demonstrate handing fruit over hedges or the complete route past the garden.",
+      "action": "Retain the autumn character/environment input for source-faithful sequence planning. Check approved identity, boundary geography and actual fruit-giving action before any pick.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s007-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s007-2--c3.png",
+      "sha256": "7a8001bd6176a3669fc7bb86f403525454e0447aba8ae8e6f67bdb5a1aef07d3",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_WINTER_CAST_AND_RING_ACTION",
+      "observation": "Four figures appear in snow, but the central hooded Hail looks youthful rather than the angular adult roof figure; the small Frost has pointed ears and no visible fine paintbrush. North Wind is not visibly puffing his cheeks or blowing, and his arms do not close a hand-in-hand ring.",
+      "action": "Preserve useful setting information but hold the character/action mismatch. Lock the four approved identities and controlled ring interaction before motion; no paid retry requested.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s007-4",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s007-4--c2.png",
+      "sha256": "689fbe839a542856235c7f2458bb1c2a8cb996f165a81dcb110adda424064bd2",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_LINNET_SPECIES_FIDELITY",
+      "observation": "The bird is on a snowy stone windowsill with an open beak, but has a vivid yellow chest and orange cheek patches rather than an established linnet appearance. The opened BTO Linnet reference describes predominantly streaky brown plumage, with grey head and pink forehead/chest patches in males. This image does not establish the source-named bird.",
+      "action": "Preserve the window/lighting layout; use a verified linnet reference to resolve species appearance. Check actual song identity and beak/audio synchronization in the eventual clip; an open beak in a still is not listening evidence. Primary identification reference: https://www.bto.org/learn/about-birds/birdfacts/linnet (opened17December2026).",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s007-5",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s007-5--c2.png",
+      "sha256": "4cd66a592c75e0417dac77838317bbd8f7d233ea9f90e1d247d3ba6d2097c60b",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "An open casement frames bare snowy trees and a snow-topped wall; warm pale light falls across the empty stone sill. The quiet winter-to-spring transition composition is readable. A single frame does not establish drifting snow, changing light or silence.",
+      "action": "Preserve the empty-window composition and check location continuity, motivated motion and actual sound before a pick.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s008-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s008-1--c3.png",
+      "sha256": "249a9fcf2c15110628ad857613400ab78bdb91929f154f00d93785f9f0c1669c",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "A low arched opening at the base of a stone wall has loose blocks, pink blossom and a short trail of impressions through green grass. It establishes a possible child entry. The impressions and opening scale still require close review against the approved child/location and actual movement.",
+      "action": "Retain the entry layout; verify child-scale access and readable footprints in the sequence without replacing original bytes or claiming a motion pass.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s008-3",
+      "source_path": "stills/selfish-giant-stills-film-01-house/f01s008-3.png",
+      "sha256": "0ee8220cfd6a36a1a43dbdf1b996cc6f0e5bcfb423fd5b9c1a598c0cf9a7b45d",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "Three children stand below pink-blossomed trees with birds and small flowers, backed by a grey castle. Spring return and shared delight read in the frame; branch movement, birdsong and cast/location continuity remain untested. The view does not establish a complete garden tree count.",
+      "action": "Preserve as a conditional spring-return input. Check approved cast, native acting and sound in footage; no inference of whole-scene acceptance from the still.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s008-5",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s008-5--c2.png",
+      "sha256": "d22a05afca475a2c53e1ce36f58fe00a3104854852f6643643353f5ab831e1d7",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_BOY_CANON_AND_GARMENT",
+      "observation": "The solitary blond child stands distressed beneath bare snowy branches, but the garment ends around the knees rather than the specified ankle-length smock and the hair reads short and largely straight. A walking/crying sequence is not established by this standing pose.",
+      "action": "Hold for comparison with the frozen boy sheet and source-bound wardrobe. Preserve useful winter framing; develop the controlled action without silently accepting a different boy.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s009-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r10/f01s009-1--c1.png",
+      "sha256": "af6d61e20c4b58818e9d0af8770335acffe0973cc0880323e5fe093ef1854160",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_POSE_REFERENCE_ONLY",
+      "observation": "A solitary barefoot blond boy reaches with both arms toward a twig under a strongly bending frost-covered tree. The unreachable-branch relationship is legible. Hair, face and garment proportions differ from the preceding boy image, so identity continuity is unresolved.",
+      "action": "Preserve the reach/branch composition as a pose reference only. Bind the accepted boy and wardrobe before generating or picking motion; no accepted image or scene.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s009-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s009-2--c2.png",
+      "sha256": "fcd4a59d322264bedb3a7f26bc88b23e194c568f29aedaa1743e4ea9f3115084",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_SOURCE_PLACEMENT",
+      "observation": "The Giant and three children share a castle window area; the children sit on its stone sill/wall beside him rather than in peach-tree branches outside as specified. This changes the discovery composition and cannot be silently substituted for the source beat.",
+      "action": "Preserve the Giant expression as a possible isolated reference input; correct the spatial composition under the approved scene plan before any pick.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s009-3",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s009-3--c2.png",
+      "sha256": "9df21cf5d467277f222568805a431f36f199a6420c1a3a3e13b00acd01ae93e7",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_GIANT_IDENTITY_CONTINUITY",
+      "observation": "The hand-on-chest remorse portrait is readable, but the Giant has conspicuous amber eyes whereas the neighbouring f01s009-2 Giant has blue-green eyes; the look also shifts between the two frames. The final approved identity has not been established by this pair.",
+      "action": "Compare with the frozen Giant sheet and retain at most qualifying expression/pose information. Resolve eye/face continuity in the controlled candidate before a motion pick.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s009-4",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s009-4--c1.png",
+      "sha256": "382fa411bdac966486e33fa63290a84813a49d74315b103823592915e99facdb",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_SOURCE_TREE_PLACEMENT",
+      "observation": "Three children sit on top of a high stone wall in front of the castle, with blossom around them. They are not sitting in the peach-tree branches as the shot brief specifies.",
+      "action": "Keep the architecture reference if useful, but hold this as a narrative substitution; preserve the approved source-bound placement in a revised composition.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s010-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s010-1--c2.png",
+      "sha256": "0732ced2ccfb358e1fc20e6288f44fbda6e1fd8b418c1735ec01a85048fc10c3",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_NARRATIVE_SEQUENCE_AND_POSE",
+      "observation": "The Giant stands in an open doorway with two children approaching beside him. It does not show the solitary soft descent/open-hand door action specified, and the approaching children complicate the intended fright-before-reconciliation sequence.",
+      "action": "Preserve door/scale information only. Reconcile staging and the children's chronology in a controlled composition before motion; no silent narrative substitution.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s010-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s010-2--c2.png",
+      "sha256": "7b8c09986f427e0b95454e030bd26de57be4a00f9ea3796c1219e72790784cf5",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "Children run forward from the Giant and castle doorway, with snow returning over blossom trees. The flight and season-return premise reads; some expressions are surprise or smiles rather than clearly sustained fright.",
+      "action": "Retain as a conditional flight composition. Verify approved cast, frightened performance, anatomy, winter transition and actual running motion before any pick.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s010-5",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s010-5--c2.png",
+      "sha256": "4ebf2a6567c8912d928ede975d44dc004c1109b4b5cba8c0613e96623436a0c4",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_BOY_WARDROBE_AND_INTERACTION",
+      "observation": "A barefoot blond boy sits on a blossomed branch and raises a hand to the Giant's beard while the Giant closes his eyes. The boy wears a short belted garment rather than the ankle-length plain smock; this frame does not yet show both arms round the neck or the cheek kiss.",
+      "action": "Preserve useful tenderness and branch staging as reference information. Resolve canonical wardrobe and prove the actual embrace/kiss with controlled motion before acceptance.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s011-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s011-1--c1.png",
+      "sha256": "0b84daec3e640185a241c2a6074f4355428a7a997b3f3c62f19633aaf503822c",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_POST_DEMOLITION_WALL_CONTINUITY",
+      "observation": "Villagers with baskets approach an intact arched entrance; a horse/rider enters it. The wall remains high and continuous rather than broken open as required for the post-demolition discovery. A market cart and shared looking-in reaction are not established.",
+      "action": "Retain appropriate villagers/road material only. Correct the source-bound open-wall geography and reaction beat before a sequence pick.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s011-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s011-2--c3.png",
+      "sha256": "574bdba2d6cf647f3e8a70a97c7339f896ef878f1a0f3b4d41f25f225cf18832",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_ANATOMY_VISIBILITY",
+      "observation": "The Giant laughs seated on grass with children on or beside his legs. The main playful beat reads, but the far arm/hand is obscured by the seated children, so the requested clear two-arm attachment cannot be independently established from this frame.",
+      "action": "Preserve the expressive composition, but resolve the anatomy visibility/occlusion under the frozen character and minute-review rules before accepting a motion candidate. No extra limb is alleged without evidence.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s011-3",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s011-3--c2.png",
+      "sha256": "344568ddfb755f6d78accf0d57468781304ac0883c73be1c5f98a6b7b0f17b3a",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "The Giant waves beside an open gate while children wave nearby in spring blossom. The goodbye beat and friendly scale relationship are legible. The children are not visibly walking out in this static pose.",
+      "action": "Retain conditionally for farewell staging; check final cast, hand details, direction of exit and natural waving/walking in the actual shot.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s012-1",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s012-1--c1.png",
+      "sha256": "0937954a4eecd973ccb3ebf28e7eedf443914450a2d6d1cfb35d9821313b3cbe",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "CONDITIONAL_STILL_REUSE",
+      "observation": "The youthful brown-bearded Giant bends toward a group of schoolchildren who face him, one gesturing near the mouth. Question-and-answer staging is readable, though the requested head-shaking/shrugging cannot be verified from a still.",
+      "action": "Preserve as a conditional dialogue composition. Check cast continuity, eye lines, actual gestures and narration synchronization before a pick.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s014-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s014-2--c3.png",
+      "sha256": "255fc4a0a0d8ac2465e1f39397166f35f31d14c06d26e6ba51588b35add261b0",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_HARD_EDGED_LIGHT_AND_BOY_CANON",
+      "observation": "A golden tree with white blossom and round pale fruit stands in snow, but a conspicuous hard-edged trapezoid of yellow light encloses the tree and boy. The boy's short garment also differs from the ankle-length smock. The edge reads as a local lighting patch rather than a resolved cinematic magical glow.",
+      "action": "Preserve tree/environment information; resolve lighting-boundary quality and canonical boy clothing in a controlled candidate. Inspect the complete patch/transition, not only out-of-mask equality.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s015-2",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s015-2--c3.png",
+      "sha256": "e8a183c62d0511b6ef656c14de0da22aded2637b56bc3f628a665b6824fa2ee5",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_BOY_AND_TREE_CONTINUITY",
+      "observation": "The smiling barefoot curly-haired boy wears a knee-length pale garment. The tree has warm brown branches rather than the clearly golden treatment in f01s014-2. A final canonical boy, ankle-length smock and consistent magical tree are not established across these adjacent beats.",
+      "action": "Preserve the expression as conditional reference information. Lock the approved child/wardrobe and golden-tree appearance; inspect the actual final encounter and audio before acceptance.",
+      "accepted_for_motion_or_release": false
+    },
+    {
+      "key": "f01s015-3",
+      "source_path": "stills/selfish-giant-stills-film-01-r9/f01s015-3--c2.png",
+      "sha256": "a9dc162dea8ef4befb306884d424e5a39055ad353f4d1b1450dcfbe291c88c0f",
+      "inspection": "Original native 1344x768 still viewed by Codex; no motion/audio/full-film inspection",
+      "historical_hold": false,
+      "verdict": "HOLD_FINAL_ENCOUNTER_CANON_AND_EYELINE",
+      "observation": "The elderly white-bearded Giant kneels in a grey shawl before the boy beside a golden white-blossomed tree. The kneeling arrangement is readable, but the boy again has a short smock and largely straight hair. The Giant's head is raised rather than bowed; his gaze needs a precise mutual-eyeline check.",
+      "action": "Preserve the useful old-Giant staging. Resolve the child canon, wardrobe, bowed-head/eyeline performance and source-bound encounter under the frozen reference before any pick.",
+      "accepted_for_motion_or_release": false
+    }
+  ],
+  "unheld_slots_reviewed_here": 38,
+  "previous_held_slots_reviewed": 22,
+  "mapped_slots_now_have_native_observations": 60,
+  "total_mapped_slots": 62,
+  "remaining_unheld_slots_for_native_review": 2,
+  "counter_scope": "Native mapped-still observation coverage only; never programme or film completion.",
+  "thresholds_or_contract_changed": false,
+  "old_matrix_picks_holds_and_source_bytes_changed": false,
+  "new_pick_freeze_or_accepted_positive_calibration": false,
+  "motion_audio_or_full_film_accepted": false,
+  "rights_or_release_approved": false,
+  "new_provider_calls": 0,
+  "new_GPU_jobs": 0,
+  "batches": [
+    {
+      "at": "2026-12-17T17:50:41.937224+00:00",
+      "scheduled_trigger": "2026-12-17T17:42:16.061Z",
+      "keys": [
+        "f01s002-3",
+        "f01s004-1",
+        "f01s004-2",
+        "f01s004-3"
+      ],
+      "new_native_images": 4,
+      "input_brief_pins": {
+        "specs/stills-film-01-r9.json": "c5df485a2894873845cc8a250deed679972088224f46458377c8354302426b1f",
+        "specs/stills-film-01-house.json": "125c504136b7187f0b4c73a58df7857d9e26c530ff9af9b79b212583f48e951f"
+      },
+      "no_image_mutation": true,
+      "new_clean_or_pick": 0
+    },
+    {
+      "at": "2026-12-17T18:20:03.572342+00:00",
+      "execution_kind": "Manual continuation while principal cloud Gemini review was running",
+      "keys": [
+        "f01s005-1",
+        "f01s005-2",
+        "f01s005-3",
+        "f01s005-6"
+      ],
+      "new_native_images": 4,
+      "no_image_mutation": true,
+      "new_clean_or_pick": 0,
+      "input_brief_pins": {
+        "specs/stills-film-01-r9.json": "c5df485a2894873845cc8a250deed679972088224f46458377c8354302426b1f"
+      }
+    },
+    {
+      "at": "2026-12-17T19:59:19.181519+00:00",
+      "execution_kind": "Manual offline literary continuation while exact-head Gemini CI runs",
+      "keys": [
+        "f01s003-2",
+        "f01s005-4",
+        "f01s006-1",
+        "f01s006-2"
+      ],
+      "new_native_images": 4,
+      "no_image_mutation": true,
+      "new_clean_or_pick": 0,
+      "input_brief_pins": {
+        "specs/stills-film-01-r9.json": "c5df485a2894873845cc8a250deed679972088224f46458377c8354302426b1f"
+      }
+    },
+    {
+      "at": "2026-12-17T20:03:53.739500+00:00",
+      "execution_kind": "Manual offline literary continuation while exact-head Gemini CI runs",
+      "keys": [
+        "f01s006-3",
+        "f01s007-1",
+        "f01s007-2",
+        "f01s007-4"
+      ],
+      "new_native_images": 4,
+      "no_image_mutation": true,
+      "new_clean_or_pick": 0,
+      "input_brief_pins": {
+        "specs/stills-film-01-r9.json": "c5df485a2894873845cc8a250deed679972088224f46458377c8354302426b1f"
+      }
+    },
+    {
+      "at": "2026-12-17T20:05:51.982682+00:00",
+      "execution_kind": "Manual offline literary continuation while exact-head Gemini CI runs",
+      "keys": [
+        "f01s007-5",
+        "f01s008-1",
+        "f01s008-3",
+        "f01s008-5",
+        "f01s009-1",
+        "f01s009-2",
+        "f01s009-3",
+        "f01s009-4"
+      ],
+      "new_native_images": 8,
+      "no_image_mutation": true,
+      "new_clean_or_pick": 0,
+      "input_brief_pins": {
+        "specs/stills-film-01-r9.json": "c5df485a2894873845cc8a250deed679972088224f46458377c8354302426b1f",
+        "specs/stills-film-01-house.json": "125c504136b7187f0b4c73a58df7857d9e26c530ff9af9b79b212583f48e951f"
+      }
+    },
+    {
+      "at": "2026-12-17T20:08:26.308941+00:00",
+      "execution_kind": "Manual offline literary continuation while exact-head Gemini CI runs",
+      "keys": [
+        "f01s010-1",
+        "f01s010-2",
+        "f01s010-5",
+        "f01s011-1",
+        "f01s011-2",
+        "f01s011-3",
+        "f01s012-1",
+        "f01s014-2",
+        "f01s015-2",
+        "f01s015-3"
+      ],
+      "new_native_images": 10,
+      "no_image_mutation": true,
+      "new_clean_or_pick": 0,
+      "input_brief_pins": {
+        "specs/stills-film-01-r9.json": "c5df485a2894873845cc8a250deed679972088224f46458377c8354302426b1f"
+      }
+    }
+  ]
+}

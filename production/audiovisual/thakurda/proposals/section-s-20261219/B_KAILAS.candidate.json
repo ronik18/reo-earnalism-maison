@@ -1,0 +1,45 @@
+{
+  "id": "B_KAILAS",
+  "status": "PAPER_CANDIDATE_PREPARED_NOT_DISPATCHED",
+  "shot": "f01s008-4",
+  "subject": "Kailas babu alone, bald with a white tuft at each ear and a full curled white moustache, wearing the standing-collar white kurta and chadar with two grey stripes over his left shoulder, seated naturally on the established carved chouki, seen waist-up in three-quarter view, the carved chouki's edge in frame, looking screen-left and slightly down toward the neighbours off screen, a quiet, touched half-smile, chin level, in plain bright daylight",
+  "framing": "medium close-up",
+  "conditioning": [
+    {
+      "role": "identity",
+      "ref": "anchor-kailas-everyday",
+      "sha256": "0b7f0e29b716ea34855473ec46955267c9512de8a7aab232cc6bcecb63bf5fbe"
+    },
+    {
+      "role": "room geometry and carved chouki continuity; carried defects must not propagate",
+      "ref": "plate-kailas-room-day",
+      "sha256": "a48d434b007cfae234d8704fed36f2a2a163f6b10c89de830ff7c079d763f59d"
+    }
+  ],
+  "conditioning_must_not_expand": true,
+  "prompt": "Kailas babu alone, bald with a white tuft at each ear and a full curled white moustache, wearing the standing-collar white kurta and chadar with two grey stripes over his left shoulder, seated naturally on the established carved chouki, seen waist-up in three-quarter view, the carved chouki's edge in frame, looking screen-left and slightly down toward the neighbours off screen, a quiet, touched half-smile, chin level, in plain bright daylight. Exactly one visible face; preserve the reference illustration line, palette and identity cues.",
+  "negative": "extra face, extra person, changed identity, young black-haired neighbour, standing Kailas, slatted chouki, peach chadar, pasted face, vector style, candle, flame, night window, modern wire, letters, watermark, extra limbs, malformed mouth",
+  "parameters_proposed_not_approved": {
+    "model": "Qwen/Qwen-Image-Edit-2511",
+    "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+    "native_width": 1328,
+    "native_height": 1328,
+    "steps": 40,
+    "true_cfg_scale": 4.0,
+    "seed": 1788442679,
+    "images": 1,
+    "precision": "bf16",
+    "min_vram_gib": 70
+  },
+  "parameter_basis": "40 steps/CFG4/non-negative seed are existing compiler defaults/r5 seed; reusing seed is a proposal, not qualified historical geometry or run approval. Native1328 requires a reviewed route fix; current edit route generates square1024.",
+  "principal_corrections": {
+    "source": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7852639719",
+    "status": "APPLIED_TO_PAPER_ONLY_NOT_APPROVED",
+    "ids": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ]
+  }
+}

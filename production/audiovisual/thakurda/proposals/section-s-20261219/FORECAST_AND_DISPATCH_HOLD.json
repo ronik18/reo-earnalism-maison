@@ -1,0 +1,23 @@
+{
+  "schema": "eav.thakurda-section-s-public-dispatch-readiness/1",
+  "status": "HOLD_NOT_A_JOB_PACKET_OR_RESERVATION",
+  "native_geometry_proposed": [
+    1328,
+    1328
+  ],
+  "native_geometry_runtime_qualified": false,
+  "worst_case_forecast": "UNKNOWN_PENDING_QUALIFIED_NATIVE_GEOMETRY_RUNTIME_AND_RATE",
+  "conditions": [
+    "Independent paper/source/continuity review and fresh approval hashes",
+    "Principal-owned existing-route revision, geometry, conditioning-derivative and paired-variant representation fixes",
+    "Exact pinned model/runtime and actual native decode verification",
+    "Conservative two-image worst-case forecast including cold load/decode/export/disk/cleanup",
+    "Canonical ledger verification and reservation within unchanged existing authorized ceilings before dispatch",
+    "Colab first; failover only if no GPU was allocated and no model was loaded; no started run is re-dispatched on another host",
+    "No overlap or interference with active Earth or The Selfish Giant jobs"
+  ],
+  "one_run_guard": "Exactly one run of two named alternatives under sectionS; first actual candidate image consumes the exception. Unknown outcomes reconcile; no automatic resubmission, extra seed, reroll, pilot or release-check image. If only one image is returned, the exception is still spent and the missing alternative is not generated later.",
+  "reservation": "NONE",
+  "generation_dispatches": 0,
+  "account_balances": "NOT_INCLUDED_NOT_VERIFIED_BY_THIS_RECORD"
+}

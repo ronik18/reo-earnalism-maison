@@ -1,0 +1,39 @@
+{
+  "schema": "eav.section-s-paper-approval/1",
+  "at": "2026-12-18T21:33:56.457090+00:00",
+  "principal_comment_url": "https://github.com/ronik18/reo-earnalism-maison/pull/142#issuecomment-7853188046",
+  "principal_comment_id": 7853188046,
+  "principal_comment_body_sha256": "6c8c692fad5f425e67082d85b4b48dadb3314329da6dce3544ff2f2f616bc8c4",
+  "principal_record_commit": "62861c8b",
+  "paper_source_commit": "9d13f1fd301eed12f2d712e3b8379ca2fa715d58",
+  "disposition": "PAPER_PLANS_APPROVED_ONLY",
+  "plans": {
+    "A_NEIGHBOUR": {
+      "path": "proposals/section-s-20261219/A_NEIGHBOUR.plan.UNAPPROVED.json",
+      "sha256": "f302d2f75302328c61b34f2ec0b632deea52d8a6e2cad714ba0254770c1271cf"
+    },
+    "B_KAILAS": {
+      "path": "proposals/section-s-20261219/B_KAILAS.plan.UNAPPROVED.json",
+      "sha256": "865b2257704a757f85d62ce43aa41bfb71e5723cbd5617316ad040f24dd97b70"
+    }
+  },
+  "unchanged_proposal_filenames": "Historical UNAPPROVED names retained to preserve exact approved bytes; this hash-bound record supersedes their prior pending status.",
+  "not_authorized": [
+    "media acceptance",
+    "A/B selection",
+    "default plan adoption",
+    "reference qualification",
+    "GPU allocation",
+    "reservation",
+    "generation",
+    "publication"
+  ],
+  "before_dispatch": [
+    "Principal adversarial compiler/importer review, full skill tests, mirror sync and integration",
+    "Confirmed final instructions with hashes, pin, parameters and bounded worst-case Colab+RunPod forecast",
+    "Principal forecast check against title cap and shared policy, then canonical ledger reservation"
+  ],
+  "default_inputs_rows_approved_plan_changed": false,
+  "provider_calls": 0,
+  "media_changed": false
+}

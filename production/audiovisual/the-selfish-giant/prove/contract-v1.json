@@ -1,0 +1,568 @@
+{
+  "schema": "eav.prove-contract/1",
+  "version": 1,
+  "title": "The Selfish Giant",
+  "production_prompt": "Premium production Version 2: source-faithful cinematic recovery, with new hashes for new files.",
+  "audience": {
+    "language": "en",
+    "description": "General literary viewers; platform audience classification pending."
+  },
+  "promise": "An emotionally concrete, coherent and source-faithful cinematic telling of Wilde’s story.",
+  "journey": [
+    "Garden joy",
+    "Exclusion and lasting winter",
+    "The boy and the Giant’s change",
+    "Shared garden and old age",
+    "Source-faithful final return and resolution"
+  ],
+  "requirements": [
+    {
+      "id": "R-ref-L01",
+      "area": "reference",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "meets or exceeds reference L01 for: mood, naturalistic light and contemplative posture; art direction, not the look of any particular novel's characters",
+      "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+      "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+    },
+    {
+      "id": "R-ref-L02",
+      "area": "reference",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "meets or exceeds reference L02 for: quiet interior composition, everyday gesture and period atmosphere",
+      "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+      "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+    },
+    {
+      "id": "R-source",
+      "area": "fact",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Use the exact recorded edition and all 32 source paragraphs; no invented quotation or plot.",
+      "threshold": "Exact source.json, source content and plan.json hashes in the three PIN notes; zero unintended omission or altered meaning.",
+      "procedure": "Run recovery/validate_contract_inputs.py on this title to verify the three frozen input pins, all scene paragraph references and source fragments. Compare the complete narration/rendered story with those pinned inputs; a changed plan/source requires a reviewed contract version."
+    },
+    {
+      "id": "R-cast",
+      "area": "consistency",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "Preserve identity, age, relationships, props and seasonal continuity.",
+      "threshold": "No wrong character, anatomy, location or season.",
+      "procedure": "Native-size review of all 62 slots, the 22 historical holds, 24 additional restricted planning inputs (23 HOLD verdicts plus one pose-only reference) and three cross-scene substitutions; compare to approved bible and the dated recovery matrix. Conditional still reuse is not acceptance."
+    },
+    {
+      "id": "R-motion",
+      "area": "animation",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "Show natural native acting wherever character action or emotion carries the story.",
+      "threshold": "No camera pan substituted for acting or temporal identity drift.",
+      "procedure": "Full temporal playback of every shot, transition and complete master, recorded by independent reviewer with timecodes."
+    },
+    {
+      "id": "R-audio",
+      "area": "narration",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "Preserve qualifying narration, pronunciation, expressive delivery, speaker distinctions and source alignment.",
+      "threshold": "No clipped words, omission, distracting artifact or unintended silence.",
+      "procedure": "Complete English listen-through of all takes and final master against the pinned source and current voice bank; zero clipped/omitted words and wrong proper names. Also run the separately quantified R-speech-error check; an ASR score never substitutes for listening."
+    },
+    {
+      "id": "R-score",
+      "area": "sound",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Use verified licensed score, motivated Foley and ambience with clear narration.",
+      "threshold": "Integrated -16 LUFS +/-1; true peak <= -1.5 dBTP; narration-only short-term >= -18 LUFS; voice >=15 dB over all non-voice sound per scene; cue voice-over-music target 17 dB, permitted range 16-18 dB during speech.",
+      "procedure": "Run eav audio-check and eav qc on the exact complete master plus final-level voice and bed stems. Retain per-scene cue records and residual-margin measurements; use 3s short-term windows at least half speech for the additional narration floor. Apply house film R10 and the cue/margin gates, not the science-contract -14 LUFS target. Complete listening remains mandatory."
+    },
+    {
+      "id": "R-pixels",
+      "area": "integrity",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Keep frozen originals immutable and preserve all pixels outside authorised masks and boxes exactly.",
+      "threshold": "Zero outside-pixel changes, including alpha/mode; no stale report.",
+      "procedure": "Hash originals/derivatives; current import/check line and adversarial freeze/mask regressions."
+    },
+    {
+      "id": "R-rights",
+      "area": "rights",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Clear the actual audiovisual adaptation, voice, visuals, score, attribution and disclosures for applicable jurisdictions and destinations.",
+      "threshold": "No unresolved material rights or accuracy issue.",
+      "procedure": "Run eav release-gate on the exact registered master with current hash-bound rights/script-clearance.json, rights/assets.json and rights/disclosure.json and applicable territory records. Require PASS; Reader/audiobook permission or editorial approval is not audiovisual release clearance."
+    },
+    {
+      "id": "R-review",
+      "area": "visual",
+      "kind": "subjective",
+      "mandatory": true,
+      "text": "Inspect the exact complete master against the frozen Stories That Stay rubric.",
+      "threshold": "At least 90 overall and 80 per dimension, all hard gates pass and zero critical/high defects.",
+      "procedure": "Independent full audiovisual playback at native resolution plus the owner viewer gate; no stills, unit tests or self-scores as substitutes."
+    },
+    {
+      "id": "R-delivery",
+      "area": "platform",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Deliver the landscape master, accurate English captions, truthful metadata, thumbnail and credits for this first literary release.",
+      "threshold": "Landscape export and caption rows pass; truthful title/thumbnail and credits pass principal visual review.",
+      "procedure": "Run R-export and R-captions objective checks, then inspect captions and thumbnail at mobile viewing size and verify metadata/credits against the actual film. No publication without applicable authority."
+    },
+    {
+      "id": "R-version",
+      "area": "integrity",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Register every new master and replayed derivative under its own actual hash.",
+      "threshold": "Never alias a reassembly to either missing historical master.",
+      "procedure": "Verify bytes and hashes; preserve historical records unchanged."
+    },
+    {
+      "id": "R-ST-H1",
+      "area": "rights",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Edition, translation and adaptation rights are cleared for each jurisdiction.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "Run eav release-gate on the exact registered master with current hash-bound rights/script-clearance.json, rights/assets.json and rights/disclosure.json and applicable territory records. Require PASS; Reader/audiobook permission or editorial approval is not audiovisual release clearance."
+    },
+    {
+      "id": "R-ST-H2",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Alignment with the source text is exact where the title requires it.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "Apply R-source: run recovery/validate_contract_inputs.py against the three pinned inputs, then compare the complete final-master narration and depicted story with all 32 pinned source paragraphs. Retain the exact-master source comparison and resolve every meaning-changing deviation; input validation alone is not audiovisual acceptance."
+    },
+    {
+      "id": "R-ST-H3",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "No invented quotation or plot change unless it is labelled and authorised.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "Apply R-source: run recovery/validate_contract_inputs.py to bind all source fragments and scene beats, then compare every narrated quotation and depicted plot event in the exact final master with the pinned source. An invented quotation or changed event remains HOLD unless explicitly labelled and authorised; retain the narration comparison and independent whole-film source review."
+    },
+    {
+      "id": "R-ST-H4",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "No wrong relationship, location, prop or person; no overacting.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "Independent source, audiovisual and rights review bound to the exact final master and frozen contract."
+    },
+    {
+      "id": "R-ST-H5",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "No unintended narration omission; narration and character dialogue are told apart.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "Apply R-speech-error: run eav audio-check and retain the normalized source/master speech comparison and word edit-distance report. Independently listen through the complete exact master, checking every discrepancy, unintended omission and distinction between narration and character dialogue; WER <=3% alone cannot pass an omission or replace listening."
+    },
+    {
+      "id": "R-ST-H6",
+      "area": "story",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Bengali and English pronunciation and pacing are tested separately, with the current voice bank; approved audio and protected soundtracks are not replaced.",
+      "threshold": "Pass with actual evidence; no approved deviation.",
+      "procedure": "This pinned source is English only (source.language=en), so Bengali pronunciation is NOT APPLICABLE to this title, without changing the profile text. Test English pronunciation, pacing and narration/dialogue distinctions against the current approved voice bank, exact source and full listen-through; zero unintended omission or wrong name. R-speech-error is an additional measurement."
+    },
+    {
+      "id": "R-speech-error",
+      "area": "narration",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Master speech transcription is checked against the complete pinned English source.",
+      "threshold": "WER <=3% after the house audio-check normalization; every meaning-changing discrepancy or unintended omission remains HOLD regardless of the percentage.",
+      "procedure": "Run eav audio-check and retain both normalized texts and word edit-distance report. Listen to all differences; use the same case/punctuation/number normalization as the frozen Earth contract, not a new normalization chosen to lower WER."
+    },
+    {
+      "id": "R-captions",
+      "area": "captions",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "English SRT/VTT matches the narration and is independently reviewed.",
+      "threshold": "Caption timing within 200ms of actual speech; zero unintended text differences or omitted spoken words; <=2 lines, <=42 visible characters per line, 1-7s per cue, English <=20 characters/s; captions on by default and muxed as a track (burned in only on request); mobile legibility reviewed.",
+      "procedure": "Run eav qc on the exact captioned master, retain its captions check of the actual SRT/VTT, and inspect the muxed caption track. Diff caption text against verified narration, check onset/offset timing and view the complete captioned master at mobile size; ASR-only or a static thumbnail does not pass."
+    },
+    {
+      "id": "R-export",
+      "area": "platform",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "Landscape release master uses the existing film export format with a bounded story duration.",
+      "threshold": "MP4, H.264 yuv420p,1920x1080 or larger,16:9,24fps,AAC48kHz,faststart; duration900–960seconds including cards.",
+      "procedure": "Run ffprobe on the actual master and inspect MP4 faststart atom ordering. The proposed900–960s window is based on893.04s of recovered raw takes and the prior912.840604s technical records; do not stretch, pad or omit story merely to meet it."
+    },
+    {
+      "id": "R-vertical-followup",
+      "area": "platform",
+      "kind": "subjective",
+      "mandatory": false,
+      "text": "Prepare one or two independently composed60s/120s vertical story reels as a separately planned follow-up, not a second15-scene vertical master.",
+      "threshold": "A separate reviewed contract and budget before vertical production or acceptance.",
+      "procedure": "Retain the programme’s short-form obligation under WS-D/F3; this first landscape-master contract does not waive it or claim it delivered."
+    },
+    {
+      "id": "R-house-film",
+      "area": "integrity",
+      "kind": "objective",
+      "mandatory": true,
+      "text": "The exact master passes existing house film, narration, temporal, sound and safety gates in addition to the Stories That Stay acceptance bar.",
+      "threshold": "Current exact-cut film-score >=80 and current-take narration score >=80; no stale/missing/not_run QC gate. R1: no >6s without new subject/action/composition (a glide alone adds none). R2: shots >=max(ceil(narration_seconds/6), beats); normally 4-8s, up to12s only for performed action; non-Wan <=6s. R3: one peak per scene at70-85%, planted beforehand, >=4s on screen. R4: every visible sound source heard, matching day/night ambience and J/L-cut at each scene join. R10: <=3 flashes/s and >25% luminance jumps only at deliberate cuts. Music-only peak bus <-80 dBFS for the 0.4s peak silence. No exact digital-zero run >50ms except the existing final1.6s fade-tail exemption; no unintended silence.",
+      "procedure": "Run plan-shots validation, current narration score, film-score and eav qc on the exact master, with current shot plans/cues/captions. Retain new_info, sound_on_picture, captions, margin, peak_silence, digital_zero, flashes and all other QC verdicts; missing evidence is HOLD. Independently inspect the R2 minimum/beat count, motivated peak, visible sound, ambience, J/L-cuts and unintended silence where code is advisory. Do not lower gates or use score overrides to claim unreviewed acceptance. House references: film-recipe.md section4 R1-R5/R10 and section8; SKILL.md QC table. These >=80 technical scores do not replace >=90 Stories That Stay/80 dimension floors or full independent playback."
+    }
+  ],
+  "rejection_criteria": [
+    {
+      "id": "X-C1",
+      "text": "Source ledger and rights: Every fact, edition or translation, permission, territory and platform rule is in a ledger; evidence, reconstruction, myth or tradition, illustration and counterfactual are told apart; no metric, citation or approval is invented."
+    },
+    {
+      "id": "X-C2",
+      "text": "Canon and fidelity: Geography, physics, culture, chronology, characters and objects match their source; where the source text or audio is fixed it is exact; pronunciation, captions and audio timing are checked."
+    },
+    {
+      "id": "X-C3",
+      "text": "Visual craft: Full-frame, phone-size and edge crops are inspected; light and materials are coherent; identities and scale stay continuous; movement is native, not a pan over a still; no visible patch, halo, seam, ghost, warped hand or geography, jitter, flicker or abrupt cut in the decoded motion."
+    },
+    {
+      "id": "X-C4",
+      "text": "Repair and freeze: A heal is used only on a small isolated defect on a flat, evenly lit, low-texture ground; a lossless plate edit leaves every pixel outside its permitted mask exactly equal; frozen approved pixels and assets are untouched; every rejected candidate has a defect-ledger row; masks and diagnostic files are never delivery candidates; a lossy export gets its own motion check and no pixel-identity claim."
+    },
+    {
+      "id": "X-C5",
+      "text": "Audio and captions: The approved soundtrack is kept; narration is intelligible, expressive and correctly pronounced; the mix is meaningful; captions are source-bound and in sync; the complete playback of both output compositions is heard, and an automatic speech transcript alone never accepts audio."
+    },
+    {
+      "id": "X-C6",
+      "text": "Financial, security and operational safety: Credentials stay in their custody and out of commits; private analytics stay out of the repository; calls are idempotent; every cap holds under parallel reservations and retries; provider waits are bounded; a paid call has its approval first."
+    },
+    {
+      "id": "X-C7",
+      "text": "Release: The exact candidate was reviewed end to end by a person, not by snippets, scores, CI or model agreement; the platform check and the rights check passed; the destination and time are authorised and the returned platform identity is verified; a held or unverified artifact is never published. The release decision is the owner's."
+    },
+    {
+      "id": "X-ST-H1",
+      "text": "Stories That Stay: Edition, translation and adaptation rights are cleared for each jurisdiction."
+    },
+    {
+      "id": "X-ST-H2",
+      "text": "Stories That Stay: Alignment with the source text is exact where the title requires it."
+    },
+    {
+      "id": "X-ST-H3",
+      "text": "Stories That Stay: No invented quotation or plot change unless it is labelled and authorised."
+    },
+    {
+      "id": "X-ST-H4",
+      "text": "Stories That Stay: No wrong relationship, location, prop or person; no overacting."
+    },
+    {
+      "id": "X-ST-H5",
+      "text": "Stories That Stay: No unintended narration omission; narration and character dialogue are told apart."
+    },
+    {
+      "id": "X-ST-H6",
+      "text": "Stories That Stay: Bengali and English pronunciation and pacing are tested separately, with the current voice bank; approved audio and protected soundtracks are not replaced."
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "f01s001",
+      "must_show": [
+        "After school the children play in the Giant’s lovely garden: soft grass, twelve peach trees with spring blossom, birdsong and shared joy establish the refuge.",
+        "Source paragraphs: p.1 [1e7fad4b-9022-47be-ba5d-cc2821902afd]; p.2 [5743532d-24a8-4645-8add-1232d8b57674]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No exclusion wall newly erected yet; no wrong fruit species or hostile Giant in this opening refuge."
+      ]
+    },
+    {
+      "scene": "f01s002",
+      "must_show": [
+        "The adult Giant returns to his castle after seven years with the Cornish ogre and finds the children playing in his garden.",
+        "Source paragraphs: p.3 [1548aa54-7670-4eac-ba98-e84c5331a2c6]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No elderly Giant, invented battle or companion introduced as present in the garden."
+      ]
+    },
+    {
+      "scene": "f01s003",
+      "must_show": [
+        "The Giant angrily drives the children out, claims the garden for himself and builds a high enclosing wall and notice-board.",
+        "Source paragraphs: p.4 [df377a8a-5e91-48d4-905f-bbeacb41bab3]; p.5 [a8018d7a-bd1f-43c4-b9d7-feeff408bd80]; p.6 [f9c87634-bdd8-4f1a-92a4-fc523623a007]; p.7 [5134267e-f5e8-4b37-9884-fadc281fea1f]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No physical harm to children or friendly invitation before his later change of heart."
+      ]
+    },
+    {
+      "scene": "f01s004",
+      "must_show": [
+        "The completed notice reads TRESPASSERS WILL BE PROSECUTED; the excluded children try the dusty, stony road and remember the beautiful garden beyond the high wall.",
+        "Source paragraphs: p.8 [34935aa5-6fd8-4557-b316-11eaae35fd51]; p.9 [254b8735-784e-4fe6-8ef8-3afbd8aeac06]; p.10 [d18ba0a1-110c-4fe3-b2ea-0e6437a48cfe]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No happy play inside the closed garden; no invented notice text or soft green playground substituted for the hard road."
+      ]
+    },
+    {
+      "scene": "f01s005",
+      "must_show": [
+        "Spring blooms elsewhere while the empty garden stays winter: the flower retreats at the notice, Snow cloaks the grass, Frost silvers the trees and the fur-wrapped North Wind roars and topples chimney-pots.",
+        "Source paragraphs: p.11 [7234811e-8f61-482e-a8dc-59025eef56d5]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No children returning yet, summer inside the garden, or Frost substituted for the North Wind’s source action."
+      ]
+    },
+    {
+      "scene": "f01s006",
+      "must_show": [
+        "Grey-clad Hail rattles the castle roof and races through the winter garden; the Giant watches his cold white garden from the window and wonders why Spring is late.",
+        "Source paragraphs: p.11 [7234811e-8f61-482e-a8dc-59025eef56d5]; p.12 [35ee97cb-0c97-4801-958b-736fe7dedccf]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No warm garden, spring blossom inside it, or hostile weather redirected at children."
+      ]
+    },
+    {
+      "scene": "f01s007",
+      "must_show": [
+        "Summer and fruit-bearing Autumn pass elsewhere but the garden remains Winter; one morning the Giant hears a linnet at his open bedroom window as Hail and North Wind stop and perfume arrives, then rises to look.",
+        "Source paragraphs: p.13 [b9815e05-8b6b-4e6d-b275-b806d02c7d89]; p.14 [05051903-f904-4b80-8497-50a78f7af568]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No actual royal orchestra in the garden or the boy already in the Giant’s arms."
+      ]
+    },
+    {
+      "scene": "f01s008",
+      "must_show": [
+        "Children have crept through a hole in the wall into the trees; blossoms, birds and flowers return around them, but the farthest corner remains frozen around a tiny crying boy who cannot climb.",
+        "Source paragraphs: p.15 [2f3c4a11-e33f-4cd4-8762-d3dd96043ae4]; p.16 [1c4d6204-db23-4c7a-a65a-352873cd9e82]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No Giant lifting the child yet, all-winter/all-spring garden flattening, or the lonely boy lost among the returning group."
+      ]
+    },
+    {
+      "scene": "f01s009",
+      "must_show": [
+        "The tree bends its branches but the tiny boy cannot reach; at the window the Giant recognises his selfishness and resolves to help the boy and remove the wall.",
+        "Source paragraphs: p.16 [1c4d6204-db23-4c7a-a65a-352873cd9e82]; p.17 [3a0288b0-2e39-49e1-8e76-803ae50620cd]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No successful climb without help or completed wall demolition before the Giant goes outside."
+      ]
+    },
+    {
+      "scene": "f01s010",
+      "must_show": [
+        "The Giant quietly enters the garden; frightened children flee and Winter returns, but the tear-blinded boy stays. The Giant gently lifts him into the tree, blossom and birds appear, the boy embraces and kisses him, the children return with Spring, and the Giant knocks down the wall with his great axe.",
+        "Source paragraphs: p.18 [cb9f7685-e3b0-4d53-a4b5-6edd144d3ab6]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No dropping or frightening the boy during the lift, kiss without contact, unchanged winter after reconciliation, or axe used against a person."
+      ]
+    },
+    {
+      "scene": "f01s011",
+      "must_show": [
+        "At noon market-goers see the Giant playing with the children in the beautiful garden; at evening the children say goodbye and he asks for the little boy who kissed him.",
+        "Source paragraphs: p.18 [cb9f7685-e3b0-4d53-a4b5-6edd144d3ab6]; p.19 [ff8dd922-34db-4281-bc48-032c374f96ad]; p.20 [34ac476d-f3fb-4dba-a19b-3128593b838f]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No night market substituted for the stated noon, boy still visibly present when the Giant asks where he is, or premature elderly Giant."
+      ]
+    },
+    {
+      "scene": "f01s012",
+      "must_show": [
+        "The children do not know where the boy lives; they return after school each day and the kind Giant plays with them, but the boy remains absent and the Giant longs for his first little friend.",
+        "Source paragraphs: p.21 [44a15cd7-9493-4003-8904-2ba2c3e6d268]; p.22 [6c3719b9-cf3c-427f-b5e8-d46922162168]; p.23 [93b5721a-e8fc-494e-8529-8a76f9c0284e]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No invented address, immediate reunion or happy resolution of the Giant’s longing in this interval."
+      ]
+    },
+    {
+      "scene": "f01s013",
+      "must_show": [
+        "Years pass: the Giant is old and feeble, seated in a huge armchair watching children play. On a winter morning he looks out while dressing and accepts Winter as sleeping Spring.",
+        "Source paragraphs: p.24 [6d2fbb5c-feb4-4b89-bab7-116118ab1f85]; p.25 [32d7ef30-e007-4b34-9371-e55776258dda]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No active young Giant substituted for old age, summer substituted for the winter morning, or cross-scene childhood filler hiding the ageing beat."
+      ]
+    },
+    {
+      "scene": "f01s014",
+      "must_show": [
+        "In the farthest winter corner the Giant sees the returning boy beneath a tree with white blossoms, golden branches and silver fruit. He goes out joyfully, then sees nail marks in the boy’s palms and feet and becomes angry on the boy’s behalf.",
+        "Source paragraphs: p.26 [6afc736a-2a4c-4346-9d96-b44bfe9a2ab7]; p.27 [d80b93f0-2ed2-4e4b-a2f5-1e4f85680445]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No ordinary summer orchard, wrong fruit colour, wounds moved to another character or gratuitous graphic injury."
+      ]
+    },
+    {
+      "scene": "f01s015",
+      "must_show": [
+        "The boy calls the marks the wounds of Love; the Giant kneels in awe and hears the invitation to Paradise. That afternoon the children find the Giant dead beneath the tree, covered in white blossoms; the ending is quiet and source-faithful.",
+        "Source paragraphs: p.28 [518717c7-efb9-4472-a116-4b0b9754cfd5]; p.29 [ef1659f6-6cae-4d9b-997e-0ffee86205ef]; p.30 [63d15f5e-3a88-4b59-9109-a6dc8e50e6b6]; p.31 [d2378984-52b0-49d1-95fa-716e845c1cd4]; p.32 [0b7ac488-4277-4fe1-bb1e-87aa33997c12]. Split fragments are those of the hash-pinned plan."
+      ],
+      "must_not_show": [
+        "No literal revenge killing, child’s death, invented rescue or replacement of the story’s final death with a different plot."
+      ]
+    }
+  ],
+  "scorecard": {
+    "threshold": 90,
+    "dimension_floor_pct": 80,
+    "dimensions": [
+      {
+        "id": "source_accuracy",
+        "name": "Domain and source accuracy",
+        "weight": 25
+      },
+      {
+        "id": "visual_fidelity",
+        "name": "Visual fidelity and craft",
+        "weight": 20
+      },
+      {
+        "id": "motion_continuity",
+        "name": "Actual motion, camera and continuity",
+        "weight": 20
+      },
+      {
+        "id": "story_learning",
+        "name": "Storytelling, learning and emotion",
+        "weight": 15
+      },
+      {
+        "id": "voice_music_captions",
+        "name": "Voice, music and caption quality",
+        "weight": 10
+      },
+      {
+        "id": "platform_composition",
+        "name": "Platform composition and readability",
+        "weight": 10
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "fact",
+      "name": "Factual and source verification",
+      "owner_only": false
+    },
+    {
+      "id": "rights",
+      "name": "Copyright and commercial-use compliance",
+      "owner_only": false
+    },
+    {
+      "id": "pixels",
+      "name": "Pixel preservation and freeze guarantees",
+      "owner_only": false
+    },
+    {
+      "id": "defects",
+      "name": "No open critical audiovisual defect",
+      "owner_only": false
+    },
+    {
+      "id": "inspected",
+      "name": "Complete rendered master inspected",
+      "owner_only": false
+    },
+    {
+      "id": "regression",
+      "name": "Required regression and GPU tests passed",
+      "owner_only": false
+    },
+    {
+      "id": "human",
+      "name": "Human viewer acceptance",
+      "owner_only": true
+    },
+    {
+      "id": "c1",
+      "name": "C1 Source ledger and rights",
+      "owner_only": false
+    },
+    {
+      "id": "c2",
+      "name": "C2 Canon and fidelity",
+      "owner_only": false
+    },
+    {
+      "id": "c3",
+      "name": "C3 Visual craft",
+      "owner_only": false
+    },
+    {
+      "id": "c4",
+      "name": "C4 Repair and freeze",
+      "owner_only": false
+    },
+    {
+      "id": "c5",
+      "name": "C5 Audio and captions",
+      "owner_only": false
+    },
+    {
+      "id": "c6",
+      "name": "C6 Financial, security and operational safety",
+      "owner_only": false
+    },
+    {
+      "id": "c7",
+      "name": "C7 Release",
+      "owner_only": true
+    }
+  ],
+  "budget": {
+    "iterations_max": 1,
+    "colab_cu_max": 0,
+    "modal_usd_max": 0,
+    "hosted_credits_max": 0,
+    "wall_hours_max": 0
+  },
+  "frozen": null,
+  "section": "stories-that-stay",
+  "section_profiles": {
+    "version": 1,
+    "sha256": "b4f26322adb844f4e772a1f32d47cf25e986f9cab6374aeb43ab01a0c597de5b"
+  },
+  "notes": [
+    "No approved audiovisual baseline of this title is accessible: both historical masters are missing and prior QC is technical only. L01 and L02 are the frozen artistic comparison references; they support still attributes only, not motion/audio acceptance. Compare against a later actually approved baseline only under a reviewed contract version.",
+    "These are uncalibrated starting values, not predictors of audience performance. No set of films has been scored against them. A still comparison supports still attributes only: motion and audio stay unverified without footage and a complete playback.",
+    "DRAFT ONLY. Principal independent review and freeze pending. Contract v1 governs production Version 2 because this title has no earlier contract.",
+    "Zero provider budgets permit offline preparation only. Before freeze, principal must reconcile an actual bounded remediation estimate with existing reservation authority; no cap increase or spend is authorised by this draft.",
+    "No approved deviations. Historical technical QC is not retrospective cinematic acceptance.",
+    "Historical masters remain absent. 59 of 62 selected original slots recovered; two new CPU replay candidates cover the remaining three slots conditionally, without historical hash aliases.",
+    "PIN source.json SHA256 1678c011244158c54a1ae4d00536da37d6745fe0f316f5417ce56bbab3c1a8cf",
+    "PIN source.content_sha256 SHA256 8431612b87bf77f609c4f2f6944d185fa7ea69709b10d6be259e85f27c8165d4",
+    "PIN plan.json SHA256 bfaa3b53d2eacc1040b78fd5a0df496b3824b7e7edd43d7b8a51022a6f32e450",
+    "LC-03 remains OPEN: provider budgets and wall_hours_max are zero in this unfrozen draft until review of the historical22 holds and24additional restricted planning inputs (23HOLD+1pose-only), source-complete native-motion planning, bounded estimate, title-CU allocation and principal reconciliation. No paid dispatch or freeze is authorised.",
+    "The independently composed short-form obligation remains programme work under WS-D/F3. First-release scope is the landscape master, with unchanged cinematic/source/rights hard gates; this is not a quality waiver.",
+    "LC-02 REOPENED by LR-01/LR-07: house film figures and omitted gates corrected in this draft; reciprocal review and exact-master measured/listening evidence remain OPEN. LC-03 remains OPEN. Schema validity and zero allocations are not production acceptance or freeze readiness."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema": "eav.import-check/1",
-  "check_version": 2,
+  "check_version": 3,
   "job": "edit-thakurda-reffix-release2-20261216",
   "ref_min": 0.4,
   "candidates": [
@@ -50,6 +50,26 @@
         }
       },
       "source_sha256": "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6",
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 85596,
+          "boundary_pairs": 1804,
+          "seam_excess_p95": 0.0,
+          "core_px": 85475,
+          "source_detail_rms": 9.509495572791554,
+          "candidate_detail_rms": 9.39950831867995,
+          "detail_ratio": 0.98873023167117
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
       "black_bands": {
         "verdict": "pass",
         "sides": {}
@@ -101,6 +121,26 @@
         }
       },
       "source_sha256": "3e8f25e7e08840b8ca0573e3addedfa8f342a5745139ed82c57e632a8b58d0b6",
+      "patch_inside": {
+        "verdict": "review",
+        "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+        "flags": [],
+        "measures": {
+          "changed_px": 85525,
+          "boundary_pairs": 1804,
+          "seam_excess_p95": 0.0,
+          "core_px": 85475,
+          "source_detail_rms": 9.509495572791554,
+          "candidate_detail_rms": 9.16444562127389,
+          "detail_ratio": 0.9646446940885319
+        },
+        "version": 1,
+        "limits": {
+          "seam_excess_p95": 12,
+          "detail_ratio_low": 0.35,
+          "detail_ratio_high": 2.5
+        }
+      },
       "black_bands": {
         "verdict": "pass",
         "sides": {}
