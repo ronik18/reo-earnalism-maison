@@ -185,6 +185,33 @@ class EfficiencyTests(unittest.TestCase):
             self.assertEqual("RECOMMEND", simulate(j, (prior, live), fixture(j, "mid", cost=2))["action"])
             self.assertEqual("HOLD", simulate(j, (prior, dict(live, cash_fallback=True)))["action"])
 
+    def test_lowest_fallback_tier_must_be_unambiguous(self):
+        for task in ("implementation", "classification"):
+            j = job(task)
+            a, b, c = fixture(j, "a"), fixture(j, "b", "premium_model"), fixture(j, "c")
+            for r, _ in (a, b, c):
+                r["status"] = "incumbent"
+            self.assertEqual("a", simulate(j, b, a)["reason"])
+            self.assertEqual("HOLD", simulate(j, a, c, b)["action"])
+            c[0]["tier"] = "premium_model"
+            self.assertEqual("a", simulate(j, a, b, c)["reason"])
+
+    def test_failed_worker_alias_cannot_be_a_fallback(self):
+        j = job("implementation")
+        r, live = fixture(j, "old")
+        prior = dict(r, id="alias", status="incumbent")
+        prior.pop("noninferior")
+        self.assertEqual("HOLD", simulate(j, (dict(prior, noninferior=False), live))["action"])
+        for update in (dict(demoted_by="defect"), dict(hard_failures=1), dict(status="disqualified"),
+                       dict(noninferior=False)):
+            bad = dict(r, **update)
+            self.assertEqual("HOLD", simulate(j, (bad, live), (prior, live))["action"])
+        self.assertEqual("HOLD", simulate(j, (r, live), (prior, live), failures=["old"])["action"])
+        unrelated = dict(r, task="classification", demoted_by="other")
+        self.assertEqual("INCUMBENT", simulate(j, (unrelated, live), (prior, live))["action"])
+        self.assertEqual("INCUMBENT", simulate(j, (r, live), (dict(prior, effort="low"),
+                         dict(live, effort="low")), failures=["old"])["action"])
+
     def test_incumbent_identity_is_checked_without_promotion(self):
         j = job("implementation")
         r, live = fixture(j)
