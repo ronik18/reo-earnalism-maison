@@ -1,0 +1,28 @@
+{
+ "body_bytes": 11272,
+ "body_sha256": "9b28f18001db77165c06d417441d57931bc5e7073cd37f5594125b9019edb573",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r18-c02#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"j1\",\n      \"severity\": \"high\",\n      \"locator\": \"00:06 - 00:14\",\n      \"observation\": \"The sentence 'Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field' is delivered by a distinctly different voice/speaker with different pitch, timbre, and character from the surrounding narration.\"\n    },\n    {\n      \"check_id\": \"w3\",\n      \"severity\": \"high\",\n      \"locator\": \"00:06 - 00:14\",\n      \"observation\": \"Abrupt change of narrator voice between sentences at 00:06 and switching back at 00:14.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narration follows the script text word for word with no additions, omissions, or substitutions.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, including scientific terms, are pronounced clearly and accurately.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"no\",\n      \"note\": \"There is an abrupt change of voice between 00:06 and 00:14.\"\n    },\n    {\n      \"id\": \"w4\",\n      \"answer\": \"yes\",\n      \"note\": \"The pace is steady, natural, and appropriate for documentary narration.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries without excessive silence.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The audio is clean without audible noise, hiss, distortion, or clipping.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording begins before the first word and concludes after the final word without clipping.\"\n    },\n    {\n      \"id\": \"n1\",\n      \"answer\": \"yes\",\n      \"note\": \"The figure '30,000' is clearly and accurately pronounced as 'thirty thousand'.\"\n    },\n    {\n      \"id\": \"j1\",\n      \"answer\": \"no\",\n      \"note\": \"A different speaker narrates the sentence from 00:06 to 00:14, breaking the continuity of the take.\"\n    },\n    {\n      \"id\": \"r1\",\n      \"answer\": \"yes\",\n      \"note\": \"The background during pauses is silent and consistent, free of loops, pulses, or hiss steps.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 671,
+  "promptTokenCount": 2382,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 779
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1603
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1483,
+  "totalTokenCount": 4536
+ }
+}

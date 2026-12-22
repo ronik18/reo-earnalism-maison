@@ -1,0 +1,143 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "f7236f88f3e365a9a2f1d46328633212762b07d2709a15c15e4ec0435221dedc"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-narr-r18-c02#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "4f84f8e64300738a72e2429cb121c806e2b3ae98238bec38d076682c2462bb17"
+ },
+ "counts": {
+  "answer_no": 2,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 2,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-narr-r18-c02#1",
+ "identity": "c28d4eb3762167e4d23532d3fc801bdc443d457d5807cebb2851144201982a69",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The narration follows the script text word for word with no additions, omissions, or substitutions."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words, including scientific terms, are pronounced clearly and accurately."
+   },
+   {
+    "answer": "no",
+    "id": "w3",
+    "note": "There is an abrupt change of voice between 00:06 and 00:14."
+   },
+   {
+    "answer": "yes",
+    "id": "w4",
+    "note": "The pace is steady, natural, and appropriate for documentary narration."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at clause and sentence boundaries without excessive silence."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The audio is clean without audible noise, hiss, distortion, or clipping."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording begins before the first word and concludes after the final word without clipping."
+   },
+   {
+    "answer": "yes",
+    "id": "n1",
+    "note": "The figure '30,000' is clearly and accurately pronounced as 'thirty thousand'."
+   },
+   {
+    "answer": "no",
+    "id": "j1",
+    "note": "A different speaker narrates the sentence from 00:06 to 00:14, breaking the continuity of the take."
+   },
+   {
+    "answer": "yes",
+    "id": "r1",
+    "note": "The background during pauses is silent and consistent, free of loops, pulses, or hiss steps."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "j1",
+    "locator": "00:06 - 00:14",
+    "observation": "The sentence 'Liquid iron flowing in Earth's outer core drives electric currents, and those currents make most of our magnetic field' is delivered by a distinctly different voice/speaker with different pitch, timbre, and character from the surrounding narration.",
+    "severity": "high"
+   },
+   {
+    "check_id": "w3",
+    "locator": "00:06 - 00:14",
+    "observation": "Abrupt change of narrator voice between sentences at 00:06 and switching back at 00:14.",
+    "severity": "high"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-narr-r18-c02/packet.json",
+  "sha256": "37c8c5b45f4299b0b3090472fdebc4e3eb77e3e68d1f89f7fd7f40753156a3c3"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "f7236f88f3e365a9a2f1d46328633212762b07d2709a15c15e4ec0435221dedc",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "4d0624fb4b27abf5b4aa42e1098207bfcdc8d7bc638f04fbc7cd9b716b772972",
+ "result_sha256": "d0e89e763e44c51cd233b8e0fd470268458d8a3ab7e3c00520c56f06b6251c12",
+ "review_id": "es-narr-r18-c02",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "script",
+   "sha256": "c183308052e50b005128c0abe1b7167639dfbf3b61f8064bd8085ca1ba6e1206",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 779,
+   "text": 1603
+  },
+  "output_tokens": 2154
+ },
+ "usage_usd": "0.009864",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-22T10:00:08Z"
+}

@@ -1,7 +1,7 @@
 {
  "schema": "earth-stops.narration-listening-manifest/1",
  "round": "r18",
- "status": "PREPARED, NOT SENT: root orders it",
+ "status": "STOPPED after the controls, 22 December 2026: c03 answered wrongly; a01, a02 and m01 not sent. See reading.json",
  "models": [
   "gemini-3.8-flash"
  ],
@@ -16,7 +16,6 @@
   "w3": "Is the voice free of synthetic artefacts: metallic or robotic timbre, glitches, clicks, warbling, doubled or swallowed syllables, abrupt changes of voice or loudness?",
   "w4": "Is the pace comfortable for a general listener of a documentary: clearly neither rushed nor dragging?",
   "w5": "Are the pauses natural: placed at sentence and clause boundaries, and with no silence longer than about one and a half seconds inside a sentence?",
-  "w6": "Is the delivery engaged and fitted to the meaning (emphasis on the right words, a question sounds like a question), neither flat and monotone nor overacted?",
   "w7": "Is the recording clean: no noise, hiss, hum, distortion, clipping or echo?",
   "w8": "Is the recording complete: it starts at the first word of the text and ends after the last word, with no word cut off at the start or the end?",
   "n1": "Is every number spoken correctly and clearly? Check each year, decimal and figure in thousands digit by digit, and give a finding, with its time and what you heard, for each number that is wrong, unclear, swallowed or could be taken for another figure.",
@@ -29,7 +28,7 @@
  },
  "derivation": "each take.mp3 is one 128 kbit/s mono mp3 encode of samples of master v7 (c01: of master v5), made for the reviewer only; nothing is spliced or gained except what a control states",
  "order": "send the controls c01 to c03 first with --capability-control; a check whose control is not answered no stays a note. The packets of a01, a02 and m01 do not say which sentence is new.",
- "limits": "advice, not acceptance and not a listen by a person; delivery (w4 to w6) and tone across the film (m1) have no control",
+ "limits": "advice, not acceptance and not a listen by a person; pace and pauses (w4, w5) and tone across the film (m1) have no control in this round",
  "items": [
   {
    "review_id": "es-narr-r18-a01",
@@ -97,5 +96,9 @@
    ],
    "defect": "the skill's 0.22 s loop in the gap between the two paragraphs, at -60 dBFS"
   }
- ]
+ ],
+ "removed_before_sending": {
+  "w6": "Is the delivery engaged and fitted to the meaning (emphasis on the right words, a question sounds like a question), neither flat and monotone nor overacted?",
+  "why": "22 December 2026: root ordered that affect and emotional delivery stay HOLD and are not asked of the model, which failed that control earlier. Removed from all six packets before any request."
+ }
 }

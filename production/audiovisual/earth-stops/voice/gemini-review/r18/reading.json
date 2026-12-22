@@ -1,0 +1,65 @@
+{
+ "schema": "earth-stops.narration-listening-reading/1",
+ "round": "r18",
+ "date": "2026-12-22",
+ "model": "gemini-3.8-flash",
+ "thinking_level": "medium",
+ "verdict": "STOPPED: the reviewer failed its capability control for this round. No reading of master v7 exists.",
+ "controls": [
+  {
+   "review_id": "es-narr-r18-c01",
+   "result_sha256": "0f8f50830c8f2cf303112b17349806393a18832c0002ba01d82e4a8ffb0413f0",
+   "counted_usd": "0.008163",
+   "control_answered": "right",
+   "reading": "w1 and n1 answered no. All three differences found, at 00:04, 00:07 and 00:11. j1 answered yes on the older recording."
+  },
+  {
+   "review_id": "es-narr-r18-c02",
+   "result_sha256": "d0e89e763e44c51cd233b8e0fd470268458d8a3ab7e3c00520c56f06b6251c12",
+   "counted_usd": "0.009864",
+   "control_answered": "right",
+   "reading": "j1 answered no, naming the planted sentence at 00:06 to 00:14; w3 also no for the same defect. The planted change is large (4 dB and two semitones), so this does not show that a small step would be heard."
+  },
+  {
+   "review_id": "es-narr-r18-c03",
+   "result_sha256": "0c45447c81e48ca542991717a6f4ce0490a2094646d0ee29f10333ef738a42d1",
+   "counted_usd": "0.004778",
+   "control_answered": "WRONG",
+   "reading": "r1 answered yes (\"Background silence is uniform\"). The defect is in the file sent: the pause at 8.3 to 9.9 s measures -60.4 dBFS and repeats every 0.22 s with a correlation of 0.98."
+  }
+ ],
+ "not_sent": [
+  "es-narr-r18-a01 (passage 8)",
+  "es-narr-r18-a02 (passage 12)",
+  "es-narr-r18-m01 (whole master)"
+ ],
+ "why_not_sent": "root's stop rule: if any control is answered wrongly, stop, send nothing else and do not retry with the same model",
+ "retries": 0,
+ "cost_usd": {
+  "round_counted": "0.022805",
+  "month_counted_before": "1.458749",
+  "month_counted_after": "1.481554",
+  "open_reservations": "0",
+  "source": "the shared provider ledger; no account figure"
+ },
+ "what_this_means": {
+  "words_and_numbers": "one control right. No answer was asked for on v7; the two speech recognisers remain the evidence.",
+  "joins": "one large control right. No answer was asked for on v7; the meters and the click check remain the evidence.",
+  "background_of_the_pauses": "this model did not hear a loop at -60 dBFS, so its yes on r1 is worth nothing at or below that level. The v7 fills are quieter still (-97.0 to -100.3 dBFS). They are covered by the repetition and level measurement (voice/room_tone.py), not by this model."
+ },
+ "not_judged_by_the_model": [
+  "every word of v7",
+  "the joins of passages 8 and 12",
+  "level and tone across the joins",
+  "the fills at 0:31, 1:54, 2:52 and 7:20",
+  "the pace of the field line",
+  "the pitch step at the day line",
+  "intelligibility",
+  "affect and emotional delivery (HOLD; w6 was removed before sending)"
+ ],
+ "for_root": [
+  "Whether passages 8, 12 and the master may be sent for the words and joins only, with r1 dropped, is a change to the stop rule and root's decision.",
+  "The policy's capability entry for this model should say that it failed a background-loop control at -60 dBFS."
+ ],
+ "limits": "advisory evidence only: not a listen by a person and not an acceptance. One control for each check is thin."
+}

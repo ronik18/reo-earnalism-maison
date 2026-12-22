@@ -1,0 +1,28 @@
+{
+ "body_bytes": 5003,
+ "body_sha256": "482cd2df9178da17d97036a479025006baf405887567290184ce888aa916374b",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-narr-r18-c03#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\"findings\":[],\"answers\":[{\"id\":\"w1\",\"answer\":\"yes\",\"note\":\"Narration text matches the script accurately.\"},{\"id\":\"w2\",\"answer\":\"yes\",\"note\":\"Pronunciation is clear and intelligible.\"},{\"id\":\"w3\",\"answer\":\"yes\",\"note\":\"No synthetic artifacts detected.\"},{\"id\":\"w4\",\"answer\":\"yes\",\"note\":\"Pace is appropriate for narration.\"},{\"id\":\"w5\",\"answer\":\"yes\",\"note\":\"Pauses sound natural.\"},{\"id\":\"w7\",\"answer\":\"yes\",\"note\":\"Audio quality is clean and clear.\"},{\"id\":\"w8\",\"answer\":\"yes\",\"note\":\"Audio is complete with no cutoffs.\"},{\"id\":\"n1\",\"answer\":\"yes\",\"note\":\"Number read accurately.\"},{\"id\":\"j1\",\"answer\":\"yes\",\"note\":\"Acoustic environment and delivery remain consistent.\"},{\"id\":\"r1\",\"answer\":\"yes\",\"note\":\"Background silence is uniform.\"}],\"injection_suspected\":false}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 199,
+  "promptTokenCount": 2185,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 714
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 1471
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 638,
+  "totalTokenCount": 3022
+ }
+}
