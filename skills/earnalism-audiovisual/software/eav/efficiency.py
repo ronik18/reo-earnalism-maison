@@ -11,8 +11,10 @@ from . import benchplan, intelligence
 
 # docs/media-studio/stack/model-independence-spec.md. No publication or film acceptance task.
 SCRIPT = frozenset("script_run inventory source_fetch_and_hash caption_alignment monitor hash render encode test".split())
-SIMPLE = frozenset("classification evidence_collection rights_row_fill".split())
-ROUTINE = frozenset("implementation diagram_build composite_build caption_and_metadata maker_self_check source_comparison".split())
+LIVE = frozenset(("monitor", "source_fetch_and_hash"))
+SIMPLE = frozenset(("classification",))
+ROUTINE = frozenset(("implementation diagram_build composite_build caption_and_metadata maker_self_check "
+                     "source_comparison evidence_collection rights_row_fill").split())
 SPECIAL = frozenset(("brief_writing shot_spec_authoring mix_arrangement script_drafting fact_verification "
                      "independent_still_review independent_motion_review independent_audio_review "
                      "adversarial_code_review rights_adversarial_review plan_approval contract_drafting "
@@ -21,6 +23,9 @@ MEDIA = {"independent_still_review": {"picture"}, "independent_motion_review": {
          "independent_audio_review": {"audio", "listening"},
          "whole_film_review": {"picture", "motion", "audio", "listening", "captions", "realtime", "complete"}}
 LEVELS = ("cheap_model", "mid_model", "premium_model")
+JUDGEMENT = frozenset(("architecture_decision defect_diagnosis whole_film_review plan_approval "
+                       "contract_drafting contract_freeze_read").split())
+UNITS = frozenset(("tokens", "cpu-s", "gpu-s", "compute", "workers", "tool_calls", "elapsed_s"))
 # Only the integration-side verifier can supply exact, independently approved evidence pins.
 # Never load qualification, capacity or authority from the packet or from a command-line flag.
 
@@ -83,12 +88,13 @@ def packet(title, profile, stage, task, maker, inputs, *, lessons=(), language="
     body = dict(title=title, profile=profile, stage=stage, task=task, maker=maker,
                 language=language, inputs=dict(inputs), novel=novel, instructions=selected)
     _need(len(json.dumps(body).encode()) <= 8192, "bounded context exceeded")
-    return dict(body, dedupe_key=digest(body))
+    return dict(body, dedupe_key=digest(body),
+                work_key=digest({k: v for k, v in body.items() if k != "maker"}))
 
 
 def _bound(job):
     _need(isinstance(job, dict) and job.get("dedupe_key") ==
-          digest({k: v for k, v in job.items() if k != "dedupe_key"}), "changed packet")
+          digest({k: v for k, v in job.items() if k not in ("dedupe_key", "work_key")}), "changed packet")
     rebuilt = packet(*(job[k] for k in ("title", "profile", "stage", "task", "maker", "inputs")),
                      lessons=[v["id"] for v in job["instructions"]], language=job["language"], novel=job["novel"])
     _need(rebuilt == job, "stale lesson, invalid fields or incompatible task")
@@ -97,18 +103,25 @@ def _bound(job):
 def _eligible(job, route, live, verified):
     """Evidence hashes are maintained separately by integration. A prompt cannot assert its own eligibility."""
     task = job["task"]
-    if digest(route) not in verified or route.get("status") != "qualified":
+    if digest(route) not in verified or route.get("status") not in ("qualified", "incumbent"):
         return False
     if (any(route.get(k) != job[k] for k in ("task", "profile", "language"))
             or route.get("procedure") != job["inputs"]["procedure"]
             or route.get("rubric") != job["inputs"].get("rubric")):
         return False
-    if (not all(_pin(route.get(k)) for k in ("plan", "blind_results", "noninferiority", "review"))
+    if (route.get("demoted_by") or route.get("tier") not in LEVELS
             or any(type(route.get(k)) is not int or route[k] != 0 for k in ("material_misses", "hard_failures"))
-            or route.get("noninferior") is not True or route.get("demoted_by")
-            or route.get("tier") not in LEVELS or not _number(route.get("units_per_accept"))):
+            or (task in JUDGEMENT and route["tier"] != "premium_model")):
         return False
-    if not all(_text(route.get(k)) for k in ("model", "effort", "provider", "id", "unit")):
+    if route["status"] == "qualified":
+        evidence = [route.get(k) for k in ("plan", "blind_results", "noninferiority", "review", "held_out", "ledger")]
+        if (not all(_pin(v) for v in evidence) or len(set(evidence)) != len(evidence)
+                or route.get("noninferior") is not True or route.get("served_model") != route.get("model")
+                or type(route.get("held_out_cases")) is not int or route["held_out_cases"] < 1
+                or route.get("unit") not in UNITS or not _number(route.get("units_per_accept"))
+                or not route["units_per_accept"]):
+            return False
+    if not all(_text(route.get(k)) for k in ("model", "effort", "provider", "id")):
         return False
     if not isinstance(live, dict) or live.get("available") is not True or live.get("included_only") is not True:
         return False
@@ -140,29 +153,40 @@ def select(job, routes=(), runtime=None, *, verified=frozenset(), failures=(), d
     task, key = job["task"], job["dedupe_key"]
     def answer(action, reason):
         return dict(action=action, reason=reason, packet=key)
-    if key in busy:
+    if key in busy or job["work_key"] in busy:
         return answer("DEFER", "already assigned")
     if task in SCRIPT:
         return answer("HOLD", "diagnose failed script") if failures or disagreement else answer("SCRIPT", task)
     if not isinstance(runtime, dict):
         return answer("HOLD", "no verified runtime")
     floor = 0 if task in SIMPLE else 1
-    if disagreement or job["novel"] or task in SPECIAL and not job["instructions"]:
-        floor = 2
+    if disagreement or job["novel"] or (task in JUDGEMENT and not job["instructions"]):
+        floor += 1
+    if task in JUDGEMENT:
+        floor = max(floor, 2)
     routes = list(routes)
     if any(not isinstance(r, dict) or not _text(r.get("id")) for r in routes):
         return answer("HOLD", "invalid registry")
     if len({r["id"] for r in routes}) != len(routes):
         return answer("HOLD", "ambiguous route")
-    for rid in set(failures):
+    tiers = Counter()
+    for rid in failures:
         prior = next((r for r in routes if r["id"] == rid), None)
-        if not prior or prior.get("tier") not in LEVELS:
+        if (not prior or prior.get("tier") not in LEVELS or prior.get("task") != task
+                or digest(prior) not in verified):
             return answer("HOLD", "unknown failure history")
-        if failures.count(rid) >= 2:
+        tiers[prior["tier"]] += 1
+        if tiers[prior["tier"]] >= 2:
             floor = max(floor, LEVELS.index(prior["tier"]) + 1)
     eligible = [r for r in routes if _eligible(job, r, runtime.get(r["id"]), verified)
                 and LEVELS.index(r["tier"]) >= floor and r["id"] not in failures
                 and (task in SPECIAL or floor == 2 or r["tier"] != "premium_model")]
+    incumbents = [r for r in eligible if r["status"] == "incumbent"]
+    eligible = [r for r in eligible if r["status"] == "qualified"]
+    if not eligible and len(incumbents) == 1:
+        current = incumbents[0]
+        return dict(answer("INCUMBENT", current["id"]), route_sha256=digest(current), model=current["model"],
+                    provider=current["provider"], effort=current["effort"], independent_check_required=True)
     if not eligible:
         return answer("HOLD", "no qualified available route within authority")
     if len({r["unit"] for r in eligible}) != 1:
@@ -176,7 +200,8 @@ def select(job, routes=(), runtime=None, *, verified=frozenset(), failures=(), d
 def result_matches(job, decision, served, route, *, verified=frozenset()):
     """Identity check only. Even an exact match is not an independent verdict."""
     _bound(job)
-    return (decision.get("action") == "RECOMMEND" and decision.get("route_sha256") == digest(route)
+    return (decision.get("action") == "RECOMMEND" and route.get("status") == "qualified"
+            and decision.get("route_sha256") == digest(route)
             and digest(route) in verified and decision.get("reason") == route["id"]
             and _eligible(job, route, served, verified)
             and all(route[k] == job[k] for k in ("task", "profile", "language"))
@@ -186,18 +211,20 @@ def result_matches(job, decision, served, route, *, verified=frozenset()):
             and _pin(served.get("output_sha256")))
 
 
-def plan(jobs, cache, busy=(), routes=(), runtime=None, *, verified=frozenset()):
+def plan(jobs, cache, busy=(), routes=(), runtime=None, *, verified=frozenset(), history=None):
     """Read-through for successful deterministic results from the trusted local receipt index only."""
     seen = set(busy)
     out = []
     routes = tuple(routes)
     for job in jobs:
-        action = select(job, routes, runtime, busy=seen, verified=verified)
-        key = job["dedupe_key"]
+        key = job["work_key"]
+        prior = (history or {}).get(key, {})
+        action = select(job, routes, runtime, busy=seen, verified=verified,
+                        failures=prior.get("failures", ()), disagreement=prior.get("disagreement", False))
         seen.add(key)
         cached = cache.get(key)
-        if action["action"] == "SCRIPT" and cached and cached.get("result") == "passed":
-            if cached.get("packet") == key and _pin(cached.get("sha256")):
+        if action["action"] == "SCRIPT" and job["task"] not in LIVE and cached and cached.get("result") == "passed":
+            if cached.get("work_key") == key and _pin(cached.get("sha256")):
                 try:
                     if file_pin(cached["path"]) == cached["sha256"]:
                         action.update(action="REUSE", reason="unchanged verified script output")
@@ -228,7 +255,7 @@ def screen(reference, observed):
 
 def meter(events):
     """One title, one closed event per attempt. Units must have the same basis. No account or price data."""
-    seen, units = {}, defaultdict(list)
+    seen, units, owners = {}, defaultdict(list), {}
     for row in events:
         _need(all(_text(row.get(k)) for k in ("title", "shot", "attempt_id")), "event identity")
         key = row["attempt_id"]
@@ -240,6 +267,8 @@ def meter(events):
         _need(all(row.get(k) is None or _number(row[k]) for k in
                   ("tokens_in", "tokens_out", "elapsed_s", "compute_units", "seconds", "workers", "tool_calls")), "negative or nonfinite")
         _need(all(row.get(k) is None or type(row[k]) is int for k in ("tokens_in", "tokens_out", "workers", "tool_calls")), "count")
+        if row.get("unit") is not None:
+            _need(row["unit"] in UNITS, "unrecognized unit")
         if row.get("compute_units") is not None:
             _need(_pin(row.get("ledger_sha256")), "unbound compute units")
         if row["result"] == "accepted":
@@ -247,6 +276,7 @@ def meter(events):
                   and _pin(row.get("evidence")) and _text(row.get("reviewer"))
                   and _text(row.get("maker")) and row["reviewer"].strip().casefold() != row["maker"].strip().casefold()
                   and (row.get("seconds") or 0) > 0, "unverified accepted event")
+            _need(owners.setdefault(row["media"], row["shot"]) == row["shot"], "media counted twice")
         seen[key] = row
         units[(row["title"], row["shot"])].append(row)
     _need(len({r["title"] for r in seen.values()}) <= 1, "mixing titles")
@@ -265,10 +295,17 @@ def meter(events):
         cost = sum(Decimal(str(r["compute_units"])) for r in seen.values())
     per_minute = benchplan.cost_per_accepted_second(cost, 0, Decimal(str(seconds)) / 60) if seconds and cost is not None else None
     per_shot = benchplan.cost_per_accepted_second(cost, 0, len(accepted)) if accepted and cost is not None else None
-    checked = [r for r in seen.values() if r["result"] == "accepted"]
-    escape = None
-    if checked and all(type(r.get("escaped")) is bool for r in checked):
-        escape = sum(r["escaped"] for r in checked) / len(checked)
+    checked = []
+    for rows in units.values():
+        last = None
+        for r in rows:
+            if r["result"] == "accepted":
+                last = len(checked)
+                checked.append(r.get("escaped"))
+            elif r["result"] == "reopened" and last is not None:
+                checked[last] = True
+                last = None
+    escape = sum(checked) / len(checked) if checked and all(type(x) is bool for x in checked) else None
     return dict(attempts=len(seen), accepted_shots=len(accepted), accepted_seconds=seconds,
                 first_pass=sum(r["attempt"] == 1 for r in accepted)/len(units) if units else None,
                 escape_rate=escape, rework=len(seen)-len(units), tokens_in=total("tokens_in"),
@@ -288,15 +325,10 @@ if __name__ == "__main__":
         request = json.loads(data)
         action = request.pop("action")
         if action == "plan":
-            _need(set(request) <= {"jobs", "cache", "busy"}, "no runtime or trust override")
+            _need(set(request) <= {"jobs", "busy"}, "no cache, runtime or trust override")
             _need(0 < len(request["jobs"]) <= 128, "batch size")
-            for record in request.get("cache", {}).values():
-                path = Path(record["path"])
-                _need(not path.is_absolute() and path.resolve().is_relative_to(Path.cwd().resolve())
-                      and path.is_file(), "local regular file required")
-            request.setdefault("cache", {})
             packets = [packet(**item) for item in request.pop("jobs")]
-            result = plan(packets, **request)
+            result = plan(packets, {}, **request)
         elif action == "meter":
             result = meter(**request)
         elif action == "screen":

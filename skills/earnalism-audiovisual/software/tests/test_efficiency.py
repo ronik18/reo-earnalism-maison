@@ -1,5 +1,9 @@
 """Offline negative and routing controls. No fixtures below grant live model authority."""
 import unittest
+from unittest.mock import patch
+import json
+import subprocess
+import sys
 from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -19,7 +23,8 @@ def job(task="inventory", **kwargs):
 def fixture(j, name="economical", tier="mid_model", cost=1):
     r = dict(status="qualified", id=name, model=name + "-version", tier=tier,
              task=j["task"], profile=j["profile"], language=j["language"], units_per_accept=cost,
-             procedure=H, rubric=H, plan=H, blind_results=J, noninferiority=H, review=J, noninferior=True,
+             procedure=H, rubric=H, plan=H, blind_results=J, noninferiority="c"*64, review="d"*64, noninferior=True,
+             held_out="e"*64, held_out_cases=8, ledger="f"*64, served_model=name + "-version",
              provider="fixture", effort="medium", unit="compute", hard_failures=0, material_misses=0,
              capabilities=sorted(e.MEDIA.get(j["task"], ())), capability_test=H)
     runtime = dict(model=r["model"], effort=r["effort"], provider=r["provider"], actor="critic",
@@ -47,11 +52,11 @@ class EfficiencyTests(unittest.TestCase):
 
     def test_cached_script_requires_actual_output(self):
         j = job()
-        k = j["dedupe_key"]
+        k = j["work_key"]
         with TemporaryDirectory() as root:
             file = Path(root) / "index"
             file.write_bytes(b"first")
-            cache = {k: dict(packet=k, path=file, sha256=e.file_pin(file), result="passed")}
+            cache = {k: dict(work_key=k, path=file, sha256=e.file_pin(file), result="passed")}
             self.assertEqual(["REUSE", "DEFER"], [x["action"] for x in e.plan([j, j], cache)])
             self.assertEqual("DEFER", e.plan([j], cache, [k])[0]["action"])
             for field in ("source", "procedure", "contract", "media", "captions", "mix", "rubric"):
@@ -62,9 +67,42 @@ class EfficiencyTests(unittest.TestCase):
             file.unlink()
             self.assertEqual("SCRIPT", e.plan([j], cache)[0]["action"])
 
+    def test_cli_never_trusts_self_attested_cache(self):
+        j = job("test")
+        spec = {k: j[k] for k in ("title", "profile", "task", "stage", "maker", "inputs")}
+        with TemporaryDirectory() as directory:
+            out = Path(directory) / "failed"
+            out.write_text("FAILED 3 tests")
+            key = j["work_key"]
+            cache = {key: dict(work_key=key, path=str(out), sha256=e.file_pin(out), result="passed")}
+            request = dict(action="plan", jobs=[spec], cache=cache)
+            run = subprocess.run([sys.executable, "-B", "-m", "eav.efficiency"],
+                                 input=json.dumps(request), cwd=Path(__file__).resolve().parents[1],
+                                 capture_output=True, text=True)
+            self.assertEqual(2, run.returncode)
+            self.assertEqual("HOLD", json.loads(run.stdout)["action"])
+
+    def test_live_state_cannot_be_cached(self):
+        for name in ("monitor", "source_fetch_and_hash"):
+            j = job(name)
+            k = j["work_key"]
+            cache = {k: dict(work_key=k, path=__file__, sha256=e.file_pin(__file__), result="passed")}
+            self.assertEqual("SCRIPT", e.plan([j], cache)[0]["action"])
+
+    def test_two_makers_one_assignment(self):
+        first = job()
+        other = e.packet("example", first["profile"], "review", "inventory", "second", PINS)
+        self.assertNotEqual(first["dedupe_key"], other["dedupe_key"])
+        k = first["work_key"]
+        self.assertEqual(k, other["work_key"])
+        self.assertEqual("DEFER", e.plan([first, other], {})[1]["action"])
+        self.assertEqual("DEFER", e.select(other, busy=[k])["action"])
+        cache = {k: dict(work_key=k, path=__file__, sha256=e.file_pin(__file__), result="passed")}
+        self.assertEqual("REUSE", e.plan([other], cache)[0]["action"])
+
     def test_no_cached_acceptance(self):
         j = job("whole_film_review")
-        self.assertEqual("HOLD", e.plan([j], {j["dedupe_key"]: {"result": "passed"}})[0]["action"])
+        self.assertEqual("HOLD", e.plan([j], {j["work_key"]: {"result": "passed"}})[0]["action"])
         with self.assertRaises(ValueError):
             job("whole_film_review", inputs={k: v for k, v in PINS.items() if k != "mix"})
 
@@ -110,8 +148,52 @@ class EfficiencyTests(unittest.TestCase):
         j = job("classification")
         r, live = fixture(j)
         other = fixture(j, "other")
-        self.assertEqual("HOLD", simulate(j, (dict(r, unit="seconds"), live), other)["action"])
+        self.assertEqual("HOLD", simulate(j, (dict(r, unit="gpu-s"), live), other)["action"])
         self.assertEqual("HOLD", simulate(j, (dict(r, hard_failures=False), live))["action"])
+
+    def test_thin_qualification(self):
+        j = job("classification")
+        r, live = fixture(j)
+        for k, value in (("review", H), ("held_out_cases", 0), ("held_out_cases", True),
+                         ("held_out", J), ("served_model", "other"), ("ledger", None),
+                         ("units_per_accept", 0), ("unit", "currency")):
+            self.assertEqual("HOLD", simulate(j, (dict(r, **{k: value}), live))["action"], k)
+
+    def test_no_lessons_does_not_force_premium(self):
+        for task in ("adversarial_code_review", "fact_verification", "shot_spec_authoring", "independent_still_review"):
+            j = job(task)
+            self.assertEqual("RECOMMEND", simulate(j, fixture(j))["action"])
+            r, live = fixture(j)
+            prior = dict(r, status="incumbent")
+            prior.pop("blind_results")
+            result = simulate(j, (prior, live))
+            self.assertEqual("INCUMBENT", result["action"])
+            self.assertTrue(result["independent_check_required"])
+            self.assertFalse(e.result_matches(j, result, dict(live, output_sha256=H), prior,
+                                              verified={e.digest(prior)}))
+            self.assertEqual("HOLD", simulate(j, (prior, dict(live, paid_api=True)))["action"])
+            self.assertEqual("RECOMMEND", simulate(j, (prior, live), fixture(j, "qualified"))["action"])
+        self.assertEqual("HOLD", simulate(j, (prior, dict(live, capabilities=[])))["action"])
+
+    def test_reserved_tasks_stay_reserved_even_with_valid_lessons(self):
+        with patch.object(e.intelligence, "load", return_value=[]), patch.object(
+                e.intelligence, "query", return_value=[dict(id="fixture")]):
+            for task in e.JUDGEMENT:
+                j = job(task, lessons=["fixture"])
+                mid, live = fixture(j)
+                for status in ("qualified", "incumbent"):
+                    self.assertEqual("HOLD", simulate(j, (dict(mid, status=status), live))["action"], task)
+                self.assertEqual("RECOMMEND", simulate(j, fixture(j, tier="premium_model"))["action"])
+
+    def test_history_follows_the_work_and_counts_by_tier(self):
+        j = job("implementation")
+        pairs = [fixture(j, key) for key in ("a", "b", "c")] + [fixture(j, "hard", "premium_model", 4)]
+        routes = [r for r, live in pairs]
+        runtime = {r["id"]: live for r, live in pairs}
+        for record in (dict(failures=["a", "b"]), dict(disagreement=True)):
+            result = e.plan([j], {}, routes=routes, runtime=runtime, verified=set(map(e.digest, routes)),
+                            history={j["work_key"]: record})
+            self.assertEqual("hard", result[0]["reason"])
 
     def test_review_requires_the_opened_mix_and_captions(self):
         j = job("whole_film_review")
@@ -182,6 +264,12 @@ class EfficiencyTests(unittest.TestCase):
         c = dict(a, attempt_id="3", attempt=3, result="reopened", tokens_in=None)
         reopened = e.meter([a, b, c])
         self.assertEqual(0, reopened["accepted_seconds"])
+        self.assertEqual(1, reopened["escape_rate"])
+        self.assertEqual(0.5, e.meter([a, b, c, dict(b, attempt_id="4", attempt=4)])["escape_rate"])
+        with self.assertRaises(ValueError):
+            e.meter([a, b, dict(b, attempt_id="5", attempt=1, shot="08")])
+        with self.assertRaises(ValueError):
+            e.meter([dict(a, unit="session-usd")])
         self.assertIsNone(reopened["units_per_minute"])
         self.assertIsNone(reopened["tokens_in"])
         for bad in (dict(b, reviewer="maker"), dict(b, reviewed=H), dict(b, tokens_in=True),
