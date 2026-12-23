@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { queued, recoverQueuedNote, flushQueue } from "./queue";
 import { type QueuedWrite } from "./queue-state";
 import { t, errorText } from "./api";
+import { scriptLanguage } from "./state";
 export function QueueRecovery({ member }: { member: string }) {
   const [rows, setRows] = useState<QueuedWrite[]>([]),
     [status, setStatus] = useState("");
@@ -66,6 +67,7 @@ function PendingNote({
   const annotation = row.operation.annotation as Record<string, unknown>,
     [editing, setEditing] = useState(false),
     [note, setNote] = useState(String(annotation.note_text || ""));
+  const shown = String(annotation.note_text || t("highlight_pending"));
   function exportNote() {
     const url = URL.createObjectURL(
       new Blob(
@@ -91,7 +93,7 @@ function PendingNote({
   }
   return (
     <article>
-      <p>{String(annotation.note_text || t("highlight_pending"))}</p>
+      <p lang={scriptLanguage(shown)}>{shown}</p>
       <p>{t(row.blocked ? "note_needs_review" : "saved_on_device")}</p>
       <div className="actions">
         <button onClick={() => onAction("retry")}>{t("retry")}</button>
@@ -119,6 +121,7 @@ function PendingNote({
           <label>
             {t("note")}
             <textarea
+              lang={scriptLanguage(note)}
               value={note}
               onChange={(event) => setNote(event.target.value)}
               required

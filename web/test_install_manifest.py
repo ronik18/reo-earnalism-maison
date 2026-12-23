@@ -10,6 +10,7 @@ from django.conf import settings
 from django.test import SimpleTestCase, TestCase
 
 ICONS = Path(settings.BASE_DIR) / 'static/maison/icons'
+PAPER = (251, 246, 236)  # #FBF6EC, the logo's own paper
 
 
 class ManifestTests(SimpleTestCase):
@@ -26,8 +27,38 @@ class ManifestTests(SimpleTestCase):
         self.assertTrue({'192x192', '512x512'} <= sizes)
         for icon in manifest['icons']:
             self.assertEqual(icon['type'], 'image/png')
-            self.assertEqual(icon.get('purpose', 'any'), 'any', 'no maskable entry without a maskable file')
+            self.assertIn(icon['purpose'], ('any', 'maskable'))
             self.assertTrue((ICONS / icon['src']).is_file(), icon['src'])
+
+    def test_app_icons_are_the_emblem_and_name_set_not_the_tab_icons(self):
+        """Owner's pick, 22 December 2026. The tab icons (icon-192, icon-512) stay the emblem alone."""
+        entries = {(icon['src'], icon['sizes'], icon['purpose']) for icon in self.manifest()['icons']}
+        self.assertEqual(entries, {('app-icon-192.png', '192x192', 'any'), ('app-icon-512.png', '512x512', 'any'),
+                                   ('app-icon-maskable-512.png', '512x512', 'maskable')})
+
+    def test_every_manifest_icon_is_an_opaque_png_of_its_declared_size_on_paper(self):
+        from PIL import Image
+        for icon in self.manifest()['icons']:
+            with Image.open(ICONS / icon['src']) as image:
+                size = tuple(int(n) for n in icon['sizes'].split('x'))
+                self.assertEqual((image.format, image.size, image.mode), ('PNG', size, 'RGB'), icon['src'])
+                for corner in ((0, 0), (size[0] - 1, 0), (0, size[1] - 1), (size[0] - 1, size[1] - 1)):
+                    self.assertEqual(image.getpixel(corner), PAPER, icon['src'])
+
+    def test_maskable_icon_keeps_its_artwork_inside_the_safe_zone(self):
+        """A launcher may crop a maskable icon to the centred circle of 80% of its width; nothing may sit outside it."""
+        from PIL import Image
+        with Image.open(ICONS / 'app-icon-maskable-512.png') as image:
+            size = image.size[0]
+            centre, radius = (size - 1) / 2, 0.4 * size
+            pixels = image.load()
+            inked = 0
+            for y in range(size):
+                for x in range(size):
+                    if max(abs(a - b) for a, b in zip(pixels[x, y], PAPER)) > 12:
+                        inked += 1
+                        self.assertLessEqual((x - centre) ** 2 + (y - centre) ** 2, radius ** 2, (x, y))
+            self.assertGreater(inked, size * size // 20, 'the icon is not blank')
 
     def test_manifest_start_url_carries_attribution(self):
         manifest = self.manifest()

@@ -72,6 +72,7 @@ import {
   radioKeyTarget,
   stepLeading,
   leadingFloor,
+  scriptLanguage,
 } from "./state";
 interface Boot {
   edition_id: string;
@@ -571,9 +572,9 @@ function Reader({ boot }: { boot: Boot }) {
           setCompletion(finished);
           preferenceVersion.current = prefs.version;
           queue.current!.rebase(readerKeys(prefs));
-          // A setting changed before the load finished stays as the reader set it (it is still to be saved).
-          const unsaved = Object.fromEntries(
-            queue.current!.dirty().map((key) => [key, (latestPreferences.current as Record<string, unknown>)[key]]),
+          // A setting changed before the load finished stays as the reader set it, whether or not it is saved yet.
+          const chosen = Object.fromEntries(
+            queue.current!.changed().map((key) => [key, (latestPreferences.current as Record<string, unknown>)[key]]),
           );
           const loaded = {
             ...prefs,
@@ -581,7 +582,7 @@ function Reader({ boot }: { boot: Boot }) {
               prefs.reader_line_height,
               boot.content_locale === "bn" ? 1.8 : 1.5,
             ),
-            ...unsaved,
+            ...chosen,
           } as Partial<Preferences>;
           latestPreferences.current = loaded;
           setPreferences(loaded);
@@ -1246,6 +1247,7 @@ function Reader({ boot }: { boot: Boot }) {
     const next = { ...latestPreferences.current, [key]: value };
     latestPreferences.current = next;
     setPreferences(next);
+    queue.current!.note(readerKeys(next)); // this tab's own from now, not only once the debounce sends it
     saver.current?.schedule(next);
   }
   const hasSwitchSheet = fullReader && !!boot.player_url;
@@ -1419,7 +1421,7 @@ function Reader({ boot }: { boot: Boot }) {
             {status}
             {pendingNotes.map((note, index) => (
               <span key={index} className="pending-note">
-                {t("saved_on_device")}: {note}
+                {t("saved_on_device")}: <span lang={scriptLanguage(note)}>{note}</span>
               </span>
             ))}
           </p>
@@ -1482,8 +1484,8 @@ function Reader({ boot }: { boot: Boot }) {
               {notes.length ? (
                 notes.map((note) => (
                   <article key={note.annotation_id}>
-                    <blockquote>{note.quoted_text}</blockquote>
-                    {note.note_text ? <p>{note.note_text}</p> : null}
+                    <blockquote lang={boot.content_locale}>{note.quoted_text}</blockquote>
+                    {note.note_text ? <p lang={scriptLanguage(note.note_text)}>{note.note_text}</p> : null}
                     <button
                       onClick={() =>
                         jump({
@@ -1800,7 +1802,7 @@ function Reader({ boot }: { boot: Boot }) {
               onChange={(e) => selectParagraph(e.target.value)}
             >
               {paragraphs.current.map((p, index) => (
-                <option key={p.anchor} value={p.anchor}>
+                <option key={p.anchor} value={p.anchor} lang={boot.content_locale}>
                   {index + 1}. {p.text.slice(0, 90)}
                 </option>
               ))}

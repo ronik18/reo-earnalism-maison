@@ -16,6 +16,7 @@ import {
   formatMoney,
   type RazorpayCheckout,
 } from "./commerce-state";
+import { scriptLanguage } from "./state";
 interface Offer {
   offer_id: string;
   version: number;
@@ -354,8 +355,8 @@ function Commerce() {
           const card = offerCard(offer, bootstrap.offer_terms);
           return (
           <article className="offer-card" key={offer.offer_id}>
-            <h2>{offer.name}</h2>
-            <p>{offer.terms_summary}</p>
+            <h2 lang={scriptLanguage(offer.name)}>{offer.name}</h2>
+            <p lang={scriptLanguage(offer.terms_summary)}>{offer.terms_summary}</p>
             {offer.price ? (
               <p className="offer-price">
                 {formatMoney(offer.price, locale, {

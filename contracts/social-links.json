@@ -1,0 +1,18 @@
+{
+  "schema": "social-links/v1",
+  "confirmed": {
+    "by": "owner",
+    "date": "2026-12-22",
+    "source": "skills/earnalism-video/references/SOCIAL_BRAND.json",
+    "commit": "f116d0cdb5157f50a222092465494ac4ed1143fd",
+    "words": "I confirm the six official Earnalism social account addresses exactly as recorded in skills/earnalism-video/references/SOCIAL_BRAND.json at commit f116d0cdb5157f50a222092465494ac4ed1143fd."
+  },
+  "links": {
+    "youtube": "https://www.youtube.com/@theearnalism",
+    "instagram": "https://www.instagram.com/theearnalism/",
+    "facebook": "https://www.facebook.com/theearnalism/",
+    "x": "https://x.com/theearnalism",
+    "linkedin": "https://www.linkedin.com/company/theearnalism/",
+    "threads": "https://www.threads.com/@theearnalism"
+  }
+}

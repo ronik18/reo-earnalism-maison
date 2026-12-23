@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { api, errorText, t } from "./api";
-import { validReturnPath, splitTitleSlot } from "./state";
+import { validReturnPath, splitTitleSlot, scriptLanguage } from "./state";
 
 export function MediaSheet({ open, title, onClose, children, className = "" }: { open: boolean; title: string; onClose: () => void; children: ReactNode; className?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -65,7 +65,7 @@ export function PreviewBoundary({ editionId, format, authenticated, freeAccess =
   return <MediaSheet open={open} title={t("preview_end")} onClose={onClose}>
     <p>{t("preview_boundary_help")}</p>
     {!online ? <p className="notice">{t(freeAccess ? "free_preview_offline" : "preview_offline")}</p> : !authenticated ? <a className="button" href={validReturnPath(signInUrl)}>{t("sign_in")}</a> : freeAccess ? <><p>{t("free_preview_help")}</p><button onClick={onRetry}>{t("continue_free_access")}</button></> : <>
-      {entitled ? <><p>{t("preview_access_retry")}</p><button onClick={onRetry}>{t("retry")}</button></> : offers === undefined ? <p role="status">{t("loading")}</p> : offers.length ? <><p>{t("preview_offer_help")}</p><ul>{offers.map(offer => <li key={offer.offer_id}><strong>{offer.name}</strong><p>{offer.terms_summary}</p></li>)}</ul><a className="button" href={validReturnPath(passUrl)}>{t("view_available_offers")}</a></> : <p>{t("preview_no_offer")}</p>}
+      {entitled ? <><p>{t("preview_access_retry")}</p><button onClick={onRetry}>{t("retry")}</button></> : offers === undefined ? <p role="status">{t("loading")}</p> : offers.length ? <><p>{t("preview_offer_help")}</p><ul>{offers.map(offer => <li key={offer.offer_id}><strong lang={scriptLanguage(offer.name)}>{offer.name}</strong><p lang={scriptLanguage(offer.terms_summary)}>{offer.terms_summary}</p></li>)}</ul><a className="button" href={validReturnPath(passUrl)}>{t("view_available_offers")}</a></> : <p>{t("preview_no_offer")}</p>}
       <p role="status">{status}</p>{status ? <button type="button" onClick={() => setAttempt(value => value + 1)}>{t("retry")}</button> : null}
     </>}
     <div className="actions"><button onClick={onClose}>{t("keep_preview")}</button><a className="button secondary" href={validReturnPath(titleUrl)}>{t("back_to_title")}</a></div>

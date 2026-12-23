@@ -381,7 +381,8 @@ def text(key, locale="en"):
 
 
 def catalogue(locale):
-    return {key: text(key, locale) for key in STRINGS}
+    """What the client scripts may read, sent with every page. The home page's own words (tt_) are only in its markup."""
+    return {key: text(key, locale) for key in STRINGS if not key.startswith("tt_")}
 
 STRINGS["download_chapters"] = ("Choose up to 10 chapters per download", "প্রতি ডাউনলোডে সর্বাধিক ১০টি অধ্যায় বেছে নিন")
 
@@ -708,7 +709,7 @@ STRINGS.update({"episode":("Episode","Episode"),"next_episode_in":("Next episode
                 "cancel_autoplay":("Cancel","Cancel"),"previously":("Previously","Previously"),"skip_recap":("Skip recap","Skip recap"),
                 "watched":("Watched","Watched"),"read_the_story":("Read the story","Read the story"),
                 "hear_full_narration":("Hear the full narration","Hear the full narration"),"play_episode":("Play","Play")})
-# The B+F site header and footer (templates/web/base.html) and the home shelf label.
+# The B+F site header and footer (templates/web/shell_bf.html) and the home shelf label.
 STRINGS.update({
     "nav_main": ("Main", "প্রধান"),
     "nav_home_label": ("Earnalism home", "আর্নালিজম হোম"),
@@ -723,4 +724,147 @@ STRINGS.update({
     "start_reading_free": ("Start reading free", "বিনামূল্যে পড়া শুরু করুন"),
     "now_on_shelf": ("Now on the shelf", "এখন তাকে"),
     "footer_tagline": ("Good books. Wider horizons. A Reo Enterprise venture.", "ভালো বই। প্রসারিত দিগন্ত। রিও এন্টারপ্রাইজের একটি উদ্যোগ।"),
+})
+# The Thread and Tongues home page (templates/web/tt/home.html).
+STRINGS.update({
+    "tt_hero_tag_1": ("One story,", "এক গল্প,"),
+    "tt_hero_tag_2": ("two tongues,", "দুই ভাষা,"),
+    "tt_hero_tag_3": ("one thread.", "এক সুতো।"),
+    "tt_your_reading": ("Your reading", "আপনার পড়া"),
+    "tt_welcome_back": ("Welcome back", "আবার স্বাগতম"),
+    "tt_member_heading": ("Your evening, a little deeper.", "আপনার সন্ধ্যা, আরেকটু গভীর।"),
+    "tt_spread_label": ("One story in two languages", "এক গল্প, দুই ভাষায়"),
+    "tt_spread_label_one": ("Now on the shelf", "এখন তাকে"),
+    "tt_read_in_english": ("Read in English", "ইংরেজিতে পড়ুন"),
+    "tt_more_translations": ("More stories are being translated.", "আরও গল্পের অনুবাদ চলছে।"),
+    "tt_more_translations_body": ("Each one is released when it is ready, with the original beside it.", "প্রস্তুত হলে প্রতিটি প্রকাশ পাবে, পাশে থাকবে মূল লেখা।"),
+    "tt_explore_library": ("Explore the library", "লাইব্রেরি ঘুরে দেখুন"),
+    "tt_minutes": ("{n} min", "{n} মিনিট"),
+    "tt_part": ("1 part", "১টি অংশ"),
+    "tt_parts": ("{n} parts", "{n}টি অংশ"),
+    "tt_knot_lead": ("The knot is your place.", "গিঁটটাই আপনার জায়গা।"),
+    "tt_knot_line": ("Sign in, and it is kept for each edition and format and follows you from screen to screen.", "সাইন ইন করলে প্রতিটি সংস্করণে, পড়া আর শোনায় আলাদা করে, তা মনে থাকে, আর এক পর্দা থেকে আরেক পর্দায় সঙ্গে যায়।"),
+    "tt_features_title": ("Everything on the thread", "সুতোয় গাঁথা সবকিছু"),
+    "tt_features_intro": ("Eight things the reading room does for you.", "পাঠকক্ষ আপনার জন্য যে আটটি কাজ করে।"),
+    "tt_features_page_1": ("01 to 04 of 08", "০৮টির ০১ থেকে ০৪"),
+    "tt_features_page_2": ("05 to 08 of 08", "০৮টির ০৫ থেকে ০৮"),
+    "tt_features_previous": ("Earlier features", "আগের সুবিধা"),
+    "tt_features_next": ("Later features", "পরের সুবিধা"),
+    "tt_tag_free_now": ("Free now", "এখন বিনামূল্যে"),
+    "tt_tag_and_english": ("and English", "ও ইংরেজি"),
+    "tt_tag_free_guides": ("Free guides", "বিনামূল্যের নির্দেশিকা"),
+    "tt_tag_free_account": ("Free account", "বিনামূল্যের অ্যাকাউন্ট"),
+    "tt_tag_no_card": ("No card", "কার্ড লাগে না"),
+    "tt_feature_read_name": ("Read", "পড়ুন"),
+    "tt_feature_read_body": ("Pages that turn like paper, with highlights and notes that follow you.", "কাগজের মতো ওলটানো পাতা, সঙ্গে আপনার দাগ আর নোট।"),
+    "tt_feature_listen_name": ("Listen", "শুনুন"),
+    "tt_feature_listen_body": ("Stories told aloud, chapter by chapter, with speed control and a sleep timer. Come from the page and it opens at your chapter.", "অধ্যায় ধরে শোনা গল্প, গতি আর ঘুমের টাইমার সহ। পাতা থেকে এলে আপনার অধ্যায়েই খোলে।"),
+    "tt_feature_languages_name": ("Two languages", "দুই ভাষা"),
+    "tt_feature_languages_more": (", one library", ", এক লাইব্রেরি"),
+    "tt_feature_languages_body": ("Bengali and English classics on one shelf. Every edition keeps its own reading place.", "এক তাকে বাংলা আর ইংরেজি ক্লাসিক। প্রতিটি সংস্করণ নিজের পড়ার জায়গা মনে রাখে।"),
+    "tt_feature_learn_name": ("Learn", "শিখুন"),
+    "tt_feature_learn_body": ("Guides that take you through a classic one lesson at a time, with notes and a quick check of what stuck.", "একেকটি পাঠে একটি ক্লাসিক, সঙ্গে নোট আর ছোট্ট যাচাই।"),
+    "tt_feature_watch_name": ("Watch", "দেখুন"),
+    "tt_feature_watch_body": ("Short video lessons with adjustable speed and subtitles.", "ছোট ভিডিও পাঠ, গতি বদলানো যায়, সাবটাইটেল সহ।"),
+    "tt_feature_vault_name": ("Your Vault", "আপনার সংগ্রহ"),
+    "tt_feature_vault_body": ("What you are reading, what you have saved and the lists you make, kept together in your Vault.", "যা পড়ছেন, যা রেখে দিয়েছেন আর আপনার তালিকা, সব এক জায়গায়।"),
+    "tt_feature_devices_name": ("Every device", "সব যন্ত্রে"),
+    "tt_feature_devices_body": ("Your progress follows you to every device you sign in to: phone, tablet and laptop.", "যে যন্ত্রেই সাইন ইন করুন, আপনার অগ্রগতি সঙ্গে থাকে: ফোন, ট্যাবলেট, ল্যাপটপ।"),
+    "tt_feature_free_name": ("Free to start", "শুরু বিনামূল্যে"),
+    "tt_feature_free_body": ("Reading stays free. Open a free preview now, then sign in free to finish the story and keep your place.", "পড়া বিনামূল্যেই থাকবে। এখনই নমুনা খুলুন, তারপর গল্প শেষ করতে আর জায়গা রাখতে বিনামূল্যে সাইন ইন করুন।"),
+    "tt_shelf_title": ("Turn through the shelf", "তাক ঘুরে দেখুন"),
+    "tt_shelf_soon": ("Arriving soon", "শীঘ্রই আসছে"),
+    "tt_see_all": ("See all {n}", "সব {n}টি দেখুন"),
+    "tt_editions": ("editions", "সংস্করণ"),
+    "tt_shelf_row": ("Books on the shelf, scrolls sideways", "তাকের বই, পাশে সরে"),
+    "tt_shelf_previous": ("Previous book", "আগের বই"),
+    "tt_shelf_next": ("Next book", "পরের বই"),
+    "tt_bengali": ("Bengali", "বাংলা"),
+    "tt_english": ("English", "ইংরেজি"),
+    "tt_learn_eyebrow": ("Learning series", "শেখার ধারাবাহিক"),
+    "tt_learn_title": ("Learn one idea at a time.", "একবারে একটি ভাবনা শিখুন।"),
+    "tt_learn_intro": ("Free reading guides. Pick a series and take it one lesson at a time.", "বিনামূল্যের পাঠ নির্দেশিকা। একটি ধারাবাহিক বেছে একেকটি পাঠ করে এগোন।"),
+    "tt_learn_row": ("Learning series, scrolls sideways", "শেখার ধারাবাহিক, পাশে সরে"),
+    "tt_learn_soon": ("Learning series · Arriving soon", "শেখার ধারাবাহিক · শীঘ্রই আসছে"),
+    "tt_learn_all": ("See every series", "সব ধারাবাহিক দেখুন"),
+    "tt_lesson": ("1 lesson", "১টি পাঠ"),
+    "tt_lessons": ("{n} lessons", "{n}টি পাঠ"),
+    "tt_install_eyebrow": ("No app store needed", "অ্যাপ স্টোর লাগে না"),
+    "tt_install_title": ("One reading room, on every screen you own.", "একটিই পাঠকক্ষ, আপনার সব পর্দায়।"),
+    "tt_install_intro": ("Install Earnalism straight from this page. It opens full screen like any app, stays up to date by itself, and once you sign in your knot follows you from one screen to the next.", "এই পাতা থেকেই আর্নালিজম ইনস্টল করুন। অন্য অ্যাপের মতো পুরো পর্দায় খোলে, নিজে থেকেই হালনাগাদ থাকে, আর সাইন ইন করলে আপনার গিঁট এক পর্দা থেকে আরেক পর্দায় সঙ্গে যায়।"),
+    "tt_device_phone": ("Phone", "ফোন"), "tt_device_phone_on": ("Android and iPhone", "অ্যান্ড্রয়েড ও আইফোন"),
+    "tt_device_tablet": ("Tablet", "ট্যাবলেট"), "tt_device_tablet_on": ("Android and iPad", "অ্যান্ড্রয়েড ও আইপ্যাড"),
+    "tt_device_notebook": ("Notebook", "নোটবুক"), "tt_device_notebook_on": ("Chromebook and small laptops", "ক্রোমবুক ও ছোট ল্যাপটপ"),
+    "tt_device_laptop": ("Laptop", "ল্যাপটপ"), "tt_device_laptop_on": ("Windows and Mac", "উইন্ডোজ ও ম্যাক"),
+    "tt_device_desktop": ("Desktop", "ডেস্কটপ"), "tt_device_desktop_on": ("Any large screen", "যেকোনো বড় পর্দা"),
+    "tt_step_android": ("Android · Chrome", "অ্যান্ড্রয়েড · ক্রোম"),
+    "tt_step_android_do": ("Tap Install the app when it shows, or use the Chrome menu, then confirm once.", "ইনস্টল বোতাম দেখালে চাপুন, নয়তো ক্রোমের মেনু থেকে, তারপর একবার নিশ্চিত করুন।"),
+    "tt_step_ios": ("iPhone and iPad · Safari", "আইফোন ও আইপ্যাড · সাফারি"),
+    "tt_step_ios_do": ("Tap Share, then Add to Home Screen.", "শেয়ার চাপুন, তারপর হোম স্ক্রিনে যোগ করুন।"),
+    "tt_step_desktop": ("Laptop and desktop · Chrome or Edge", "ল্যাপটপ ও ডেস্কটপ · ক্রোম বা এজ"),
+    "tt_step_desktop_do": ("Use the install icon in the address bar, or the button here when it shows.", "ঠিকানা ঘরের ইনস্টল চিহ্ন, বা এখানে বোতাম দেখালে সেটি ব্যবহার করুন।"),
+    "tt_install_note": ("Free. Takes a few seconds. One account on every screen.", "বিনামূল্যে। কয়েক সেকেন্ড লাগে। সব পর্দায় একই অ্যাকাউন্ট।"),
+    "tt_follow_title": ("Follow the thread.", "সুতো ধরে চলুন।"),
+    "tt_follow_intro": ("New editions and readings, wherever you already are. One tap to subscribe or follow.", "আপনি যেখানেই থাকুন, নতুন সংস্করণ আর পাঠ। এক চাপে সাবস্ক্রাইব বা অনুসরণ।"),
+    "tt_open_free": ("Free while we open our doors", "দরজা খোলার এই সময়ে বিনামূল্যে"),
+    "tt_open_eyebrow": ("Your reading room", "আপনার পাঠকক্ষ"),
+    "tt_open_title": ("Make room for another chapter.", "আরেকটি অধ্যায়ের জায়গা রাখুন।"),
+    "tt_open_point_1": ("No payment card, no subscription", "পেমেন্ট কার্ড নয়, সাবস্ক্রিপশন নয়"),
+    "tt_open_point_2": ("Your place in each edition, on every screen you sign in to", "প্রতিটি সংস্করণে আপনার জায়গা, যে পর্দাতেই সাইন ইন করুন"),
+    "tt_open_point_3": ("Saved books and lists in your Vault", "আপনার সংগ্রহে রাখা বই আর তালিকা"),
+})
+# The Thread and Tongues library family (templates/web/tt/search.html, collection.html, list.html, series.html).
+# Most are sentences the present templates hold as text; only tt_your_knot is new to the reader.
+STRINGS.update({
+    "tt_all_languages": ("All languages", "সব ভাষা"),
+    "tt_more_filters": ("More filters", "আরও বাছাই"),
+    "tt_count_one": ("1 edition", "1টি বই"),
+    "tt_count": ("{n} editions", "{n}টি বই"),
+    "tt_count_first_one": ("Showing 1 edition", "প্রথম 1টি বই"),
+    "tt_count_first": ("Showing {n} editions", "প্রথম {n}টি বই"),
+    "tt_last_updated": ("Last updated", "সর্বশেষ হালনাগাদ"),
+    "tt_list_note": ("List changes require a connection. Removing a downloaded file preserves your lists and notes.", "তালিকা বদলাতে ইন্টারনেট দরকার। বইয়ের স্থানীয় ফাইল মুছলেও তালিকা ও নোট থাকে।"),
+    "tt_series_title": ("One story. Many doors.", "একটি গল্প, আরও অনেক দরজা।"),
+    "tt_series_intro": ("Follow a series episode by episode, at your own pace.", "ধারাবাহিকের পর্ব ধরে এগিয়ে চলুন, নিজের গতিতে।"),
+    "tt_series_none": ("A new series is still to come.", "নতুন ধারাবাহিকের অপেক্ষায়।"),
+    "tt_series_none_help": ("There are no released series yet. Explore the library in the meantime.", "এখন কোনো প্রকাশিত ধারাবাহিক নেই। ইতিমধ্যে অন্য বই খুঁজে দেখতে পারেন।"),
+    "tt_series_note": ("Each episode has its own available formats and access. Video requires an internet connection.", "প্রতিটি পর্বের উপলব্ধ মাধ্যম ও অনুমতি আলাদা করে যাচাই করা হয়। ভিডিও দেখতে ইন্টারনেট দরকার।"),
+    "tt_episode": ("Episode {n}", "পর্ব {n}"),
+    "tt_episodes_none": ("No episodes are available on this page.", "এখনো কোনো পর্ব উপলব্ধ নেই।"),
+    "tt_episodes_none_help": ("Try another content language or return to the library.", "অন্য ভাষায় খুঁজুন অথবা সংগ্রহে ফিরে যান।"),
+    "tt_your_knot": ("Your knot is here", "আপনার গিঁট এখানে"),
+})
+# The Thread and Tongues book page (templates/web/tt/title.html).
+STRINGS.update({
+    "tt_about_edition": ("About this edition", "এই সংস্করণ সম্পর্কে"),
+    "tt_other_tongue": ("The other tongue", "অন্য ভাষায়"),
+    "tt_not_yet": ("Not yet for this story", "এই গল্পের জন্য এখনো নেই"),
+})
+# The Thread and Tongues learning pages (templates/web/tt/learn.html, track.html).
+STRINGS.update({
+    "tt_tracks_lead": ("Pick a track and take it one lesson at a time.", "একটি শেখার পথ বেছে একেকটি পাঠ করে এগোন।"),
+    "tt_tracks_badge": ("Finish every lesson of a track to earn a badge you can share.", "একটি শেখার পথের সব পাঠ শেষ করলে একটি ব্যাজ পাবেন, যা অন্যদেরও দেখাতে পারবেন।"),
+    "tt_lessons_done": ("Lessons finished: {done} of {total}", "শেষ করা পাঠ: {total}টির মধ্যে {done}টি"),
+})
+# The Thread and Tongues notices (templates/web/tt/privacy.html, terms.html).
+STRINGS.update({
+    "tt_on_this_page": ("On this page", "এই পাতায়"),
+})
+# The Thread and Tongues shell (templates/web/tt/shell.html): follow strip, tab bar and footer.
+STRINGS.update({
+    "strip_line": ("Good books. Wider horizons.", "ভালো বই। প্রসারিত দিগন্ত।"),
+    "follow_us": ("Follow us", "আমাদের অনুসরণ করুন"),
+    "follow_nav_label": ("Follow Earnalism", "আর্নালিজম অনুসরণ করুন"),
+    "social_subscribe": ("Subscribe", "সাবস্ক্রাইব করুন"),
+    "social_follow": ("Follow", "অনুসরণ করুন"),
+    "social_link_label": ("Earnalism on {name}", "{name}-এ আর্নালিজম"),
+    "tt_new_tab": ("opens in a new tab", "নতুন ট্যাবে খোলে"),
+    "social_subscribe_label": ("Subscribe to Earnalism on {name}", "{name}-এ আর্নালিজম সাবস্ক্রাইব করুন"),
+    "tabs_label": ("Sections", "বিভাগ"),
+    "tab_you": ("You", "আপনি"),
+    "footer_refunds": ("Refunds", "অর্থ ফেরত"),
+    "footer_open_in": ("Open in {countries}.", "{countries}-এ খোলা।"),
+    "footer_copyright": ("© {year} Earnalism", "© {year} আর্নালিজম"),
+    "footer_operator": ("operated by Reo Enterprise. Public-domain works and licensed editions keep their own terms.", "পরিচালনায় রিও এন্টারপ্রাইজ। পাবলিক ডোমেইনের রচনা ও লাইসেন্সপ্রাপ্ত সংস্করণের নিজস্ব শর্ত প্রযোজ্য।"),
+    "footer_venture": ("A Reo Enterprise venture.", "রিও এন্টারপ্রাইজের একটি উদ্যোগ।"),
 })

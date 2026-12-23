@@ -16,7 +16,9 @@ from django.views.decorators.http import require_GET, require_POST, require_http
 
 from billing.founding import founding_plans_open, founding_prices
 from core.api import DomainError
+from .design import active_design, apply_preview, resolve_template, shell_template
 from .i18n import catalogue, text
+from .social import social_links
 
 
 def trusted_territory(request):
@@ -74,6 +76,7 @@ def context(request, locale, **extra):
     locale = "en"
     funnel_events = extra.pop("funnel_events", None)
     funnel_on = funnel_enabled(request)
+    design = active_design(request)
     prefs = None
     if request.user.is_authenticated:
         try:
@@ -81,6 +84,7 @@ def context(request, locale, **extra):
         except ObjectDoesNotExist:
             pass
     return {
+        "design": design, "shell_template": shell_template(design), "social_links": social_links() if design == "tt" else [],
         "auth_bootstrap":{"mode":extra.get("auth_mode","sign-in"),"return_path":safe_return(request.POST.get("return_to",request.GET.get("return_to")),locale),"email":extra.get("values",{}).get("email","")},
         "india_first_launch": bool(getattr(django_settings, "INDIA_FIRST_LAUNCH_ENABLED", False)),
         "adult_only_signup": __import__("accounts.enrollment", fromlist=["account_mode"]).account_mode(getattr(request, "territory", None)) == "adult_only",
@@ -111,7 +115,8 @@ def page(request, locale, template, status=200, **extra):
     values = context(request, locale, **extra)
     from .seo import page_meta
     values["meta"] = page_meta(request, values, template)
-    response = render(request, template, values, status=status)
+    response = render(request, resolve_template(template, values["design"]), values, status=status)
+    apply_preview(request, response)
     # Local first implementation. Shared caching is qualified separately by Lane D.
     response["Cache-Control"] = "private, no-store, max-age=0"
     response["Referrer-Policy"] = "strict-origin-when-cross-origin"
@@ -209,6 +214,69 @@ def _learn_cards(request, locale):
     return cards
 
 
+HOME_FEATURES = (("read", "book"), ("listen", "head"), ("languages", "globe"), ("learn", "learn"), ("watch", "play"),
+                 ("vault", "vault"), ("devices", "devices"), ("free", "check"))
+HOME_SHELF_SIZE = 8
+HOME_HERO_FONTS = {"hind-siliguri-bengali-600-normal.woff2", "bodoni-moda-latin-600-italic.woff2"}
+HOME_DEVICES = ("phone", "tablet", "notebook", "laptop", "desktop")
+
+
+def _home_features(free_access_available):
+    """The eight feature cards of the home page. A tag says what the reader needs today, never what is planned; a feature
+    that is switched off is `soon`: it says Coming soon and the page gives it no link."""
+    from django.utils.html import format_html
+    soon = {key for key, flag in (("listen", "audio"), ("watch", "video")) if not django_settings.FEATURES.get(flag)}
+    tags = {"read": text("free", "en"), "listen": text("tt_tag_free_now" if free_access_available else "pass", "en"),
+            "languages": format_html('<span lang="bn">{}</span> {}', "বাংলা", text("tt_tag_and_english", "en")),
+            "learn": text("tt_tag_free_guides", "en"),
+            "watch": text("free", "en"),
+            "vault": text("tt_tag_free_account", "en"), "devices": text("tt_tag_free_account", "en"), "free": text("tt_tag_no_card", "en")}
+    return [{"key": key, "icon": icon, "name": text(f"tt_feature_{key}_name", "en"), "soon": key in soon,
+             "tag": text("coming_soon", "en") if key in soon else tags[key]} for key, icon in HOME_FEATURES]
+
+
+def _with_reading_details(cards):
+    """Copies of the cards with their summary, reading minutes and number of parts, in one query for all of them."""
+    from django.db.models import Count, Sum
+    from django.db.models.functions import Length
+    from library.models import Edition
+    rows = {str(row["pk"]): row for row in Edition.objects.filter(pk__in=[card["edition_id"] for card in cards]).annotate(
+        chars=Sum(Length("live_revision__units__paragraphs__text")), parts=Count("live_revision__units", distinct=True))
+        .values("pk", "live_revision__description", "chars", "parts")} if cards else {}
+    empty = {"live_revision__description": "", "chars": 0, "parts": 0}
+    return [{**card, "summary": row["live_revision__description"] or "", "minutes": read_minutes(row["chars"] or 0), "parts": row["parts"]}
+            for card in cards for row in [rows.get(str(card["edition_id"]), empty)]]
+
+
+def _home_devices(cards):
+    """Five device pictures. Each shows a different real cover, or two when there are enough; with fewer than five covers, none."""
+    covered = [card for card in cards if card.get("cover")]
+    count = len(HOME_DEVICES)
+    if len(covered) < count:
+        return [{"key": key, "covers": []} for key in HOME_DEVICES]
+    return [{"key": key, "covers": covered[index::count][:2] if len(covered) >= 2 * count else [covered[index]]}
+            for index, key in enumerate(HOME_DEVICES)]
+
+
+def _new_home_context(request, cards, featured, sample):
+    """What only the Thread and Tongues home page shows. The present design never pays for it."""
+    from .pairs import translation_pair
+    territory = trusted_territory(request)
+    pair = translation_pair(cards, territory)
+    # One query for the shelf and the spread together. The spread is the pair, or the featured edition alone.
+    spread = list(pair) if pair else [featured] if featured else []
+    detailed = _with_reading_details(cards[:HOME_SHELF_SIZE] + spread)
+    home_shelf, spread = detailed[:len(detailed) - len(spread)], detailed[len(detailed) - len(spread):]
+    for side in spread:
+        # A guest is sent to the reader only where a free preview opens; otherwise to the edition's own page.
+        readable = "reader" in side["formats"] and (request.user.is_authenticated or bool(
+            (sample if side["edition_id"] == featured["edition_id"] else public_preview_data(request, side)).get("units")))
+        side["read_url"] = reverse("web:reader-start", args=["en", side["edition_id"]]) if readable else None
+    free_listening = getattr(django_settings, "FREE_ACCESS_ENABLED", False) and territory in django_settings.MAISON_PUBLICATION_TERRITORIES
+    return {"pair": tuple(spread) if pair else None, "spread": spread, "home_shelf": home_shelf,
+            "home_features": _home_features(free_listening), "home_devices": _home_devices(cards)}
+
+
 @require_GET
 @domain_view
 def home(request, locale):
@@ -219,7 +287,8 @@ def home(request, locale):
     featured = cards[0] if cards else None
     sample = public_preview_data(request, featured) if featured else {}
     countries = active_countries()
-    return page(request, "en", "web/home.html", cards=cards, featured=featured, reader_sample_available=bool(sample.get("units")),
+    new_design = _new_home_context(request, cards, featured, sample) if active_design(request) == "tt" else {}
+    return page(request, "en", "web/home.html", **new_design, cards=cards, featured=featured, reader_sample_available=bool(sample.get("units")),
                 audio_sample=sample.get("audio") if django_settings.FEATURES.get("audio") else None, allow_index=not django_settings.LOCAL,
                 shelf=cards[:4], carousel=carousel_links(cards, "en", request.user.is_authenticated), learn_cards=_learn_cards(request, "en"),
                 open_countries=", ".join(countries[:-1]) + (" and " + countries[-1] if len(countries) > 1 else "".join(countries)))
@@ -256,6 +325,8 @@ def search(request, locale):
     shelf_request.GET.pop("limit", None)
     shelves = catalog_payload(shelf_request, content_locale, collection_index)["items"]
     cards = translation_marks(data["items"], territory=trusted_territory(request))
+    if active_design(request) == "tt":
+        cards = _with_reading_details(cards)
     from library.models import Edition
     open_houses = set(Edition.objects.filter(live_revision__state="live").values_list("work__house", flat=True).distinct())
     if shelves:
@@ -269,6 +340,27 @@ def edition_creators(edition_id):
     # Same source as the catalog cards' creators (Work.creators); edition_detail keeps its closed API shape.
     from library.models import Edition
     return Edition.objects.filter(pk=edition_id).values_list("work__creators", flat=True).first() or []
+
+
+def _new_title_context(request, locale, edition, more_titles, paired, audio_ready, film_ready, sample):
+    """What only the Thread and Tongues book page shows. The present design never pays for it."""
+    from library.services import translation_marks
+    from .pairs import other_tongue
+    territory = trusted_territory(request)
+    tongue = other_tongue(edition["edition_id"], territory)
+    detailed = _with_reading_details(translation_marks(more_titles, territory=territory) + ([tongue] if tongue else []))
+
+    def mode_url(mode):
+        """The Play story address for one mode. It names the mode only when the player would have to choose."""
+        play = reverse("web:play", args=[locale, edition["edition_id"]]) + (f"?mode={mode}" if audio_ready and film_ready else "")
+        if request.user.is_authenticated:
+            return play
+        if mode == "audio" and sample.get("audio"):
+            return reverse("web:play-preview", args=[locale, edition["edition_id"]])
+        return reverse("web:sign-in", args=[locale]) + "?" + urlencode({"return_to": play})
+    return {"other_tongue": detailed.pop() if tongue else None, "more_titles": detailed,
+            "other_editions": [card for card in paired if not tongue or card["edition_id"] != tongue["edition_id"]],
+            "listen_url": mode_url("audio") if audio_ready else None, "watch_url": mode_url("film") if film_ready else None}
 
 
 @require_GET
@@ -329,7 +421,14 @@ def title(request, locale, identifier):
     creators = edition_creators(edition["edition_id"])
     # A one-part story whose only unit is named after the book needs no Contents list.
     single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
-    return page(request, locale, "web/title.html", formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, more_titles=more_titles, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready or draft_film, play_url=play_url, play_funnel_format=play_format, funnel_events=[funnel_event("title_viewed", edition["edition_id"])] if edition["published_at"] else None, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
+    values = {"more_titles": more_titles}
+    if active_design(request) == "tt":
+        values = _new_title_context(request, locale, edition, more_titles, paired, audio_ready, film_ready, sample)
+        if draft_film:
+            values["watch_url"] = play_url
+        # Only what the present page also calls "Coming soon": this title has the format, but nothing of it can be played.
+        values["soon_formats"] = set() if play_ready else MEDIA_FORMATS & set(edition["formats"])
+    return page(request, locale, "web/title.html", **values, formats=title_formats, length=length, teacher=is_teacher(request.user), edition=edition, text_source=_text_source(edition["edition_revision_id"]),  creators=creators, translation=edition_translation(edition["edition_id"]), units=units, show_contents=not single_unit_is_book, reader_access=reader_access, reader_action_available=reader_access or edition["preview_available"], paired_editions=paired, back_cover=back_cover, active_nav="explore", download_bootstrap=download_bootstrap, audio_available=audio_ready, video_available=film_ready or draft_film, play_url=play_url, play_funnel_format=play_format, funnel_events=[funnel_event("title_viewed", edition["edition_id"])] if edition["published_at"] else None, allow_index=not django_settings.LOCAL and bool(edition["published_at"]))
 
 
 READ_CHARS_PER_MINUTE = 900  # The one Python estimate: title length, preview ending. The reader toolbar's own copy is client/state.ts minutesRemaining.
@@ -953,13 +1052,27 @@ def pass_page(request, locale):
                 commerce_bootstrap=bootstrap)
 
 
+def _lessons_done(request, tracks):
+    """How many lessons the member has finished in each of these tracks, counted as the track page counts them. Only the new design shows it."""
+    if active_design(request) != "tt" or not request.user.is_authenticated or not tracks:
+        return {}
+    from learning.models import LessonCompletion
+    from learning.services import completion_is_current
+    done = {}
+    for record in LessonCompletion.objects.filter(user=request.user, lesson__track_id__in=[track["track_id"] for track in tracks]).select_related("lesson__quiz"):
+        if completion_is_current(record, record.lesson):
+            track_id = str(record.lesson.track_id)
+            done[track_id] = done.get(track_id, 0) + 1
+    return done
+
+
 @require_GET
 @domain_view
 def learn(request, locale):
     request.user.request_territory = trusted_territory(request)
     from learning.services import tracks_page
     result=tracks_page(request,request.user,request.GET.get("content_locale") or None)
-    return page(request, locale, "web/learn.html", tracks=result["items"], next_cursor=result["next_cursor"], active_nav="learn", allow_index=not django_settings.LOCAL and not request.GET)
+    return page(request, locale, "web/learn.html", tracks=result["items"], lessons_done=_lessons_done(request, result["items"]), next_cursor=result["next_cursor"], active_nav="learn", allow_index=not django_settings.LOCAL and not request.GET)
 
 
 @require_GET
@@ -972,7 +1085,9 @@ def track(request, locale, track_id):
     from learning.classroom import is_teacher
     earned = data.get("certificate") or {}
     badge_state = {"badge_id": earned.get("certificate_id"), "eligible": bool(earned.get("eligible"))}
-    return page(request, locale, "web/track.html", track=data, badge=badge_state, questions=result["items"], next_cursor=result["next_cursor"], active_nav="learn", teacher=is_teacher(request.user))
+    done = sum(item["completed"] for item in data["lessons"])
+    next_lesson_id = next((item["lesson_id"] for item in data["lessons"] if not item["completed"]), None) if done else None
+    return page(request, locale, "web/track.html", track=data, lessons_done=done, next_lesson_id=next_lesson_id, badge=badge_state, questions=result["items"], next_cursor=result["next_cursor"], active_nav="learn", teacher=is_teacher(request.user))
 
 
 def _require_reviewer(user):
@@ -1202,7 +1317,7 @@ def interview(request, locale):
     request.user.request_territory = trusted_territory(request)
     from learning.services import tracks_page
     result = tracks_page(request,request.user,request.GET.get("content_locale") or None,kind="sde_interview")
-    return page(request, locale, "web/learn.html", tracks=result["items"], next_cursor=result["next_cursor"], interview=True, active_nav="learn")
+    return page(request, locale, "web/learn.html", tracks=result["items"], lessons_done=_lessons_done(request, result["items"]), next_cursor=result["next_cursor"], interview=True, active_nav="learn")
 
 
 def catalog_payload(request, locale, endpoint, api_path=None, **kwargs):
@@ -1248,7 +1363,10 @@ def collection(request, locale, collection_id):
     from library.views import collection as endpoint
     data=catalog_payload(request,request.GET.get("content_locale"),endpoint,collection_id=collection_id)
     from library.services import translation_marks
-    return page(request,locale,"web/collection.html",collection=data,cards=translation_marks(data["items"],territory=trusted_territory(request)),content_locale=request.GET.get("content_locale", ""),active_nav="explore")
+    cards=translation_marks(data["items"],territory=trusted_territory(request))
+    if active_design(request)=="tt":
+        cards=_with_reading_details(cards)
+    return page(request,locale,"web/collection.html",collection=data,cards=cards,content_locale=request.GET.get("content_locale", ""),active_nav="explore")
 
 
 @require_GET
@@ -1612,9 +1730,19 @@ def service_worker(request):
     if theme.is_dir():
         names += ["maison/peacock/"+path.relative_to(theme).as_posix() for path in theme.rglob("*.svg")]
         names += ["maison/peacock/tokens.css","maison/peacock/maison-theme.css"]
-    names += ["maison/fonts/"+path.name for path in (root/"fonts").glob("*.woff2")]
+    # The two faces of the home hero stay with the home page: no other page, and no offline copy, downloads them.
+    names += ["maison/fonts/"+path.name for path in (root/"fonts").glob("*.woff2") if path.name not in HOME_HERO_FONTS]
     names += ["maison/art/"+path.name for path in (root/"art").iterdir() if path.suffix in {".webp",".jpg"}]
+    versioned={"maison/app.css","maison/app.js","maison/peacock/maison-theme.css"}
     digest=hashlib.sha256(str(getattr(django_settings,"STATIC_RELEASE_ID","")).encode())
+    # What the offline page loads in the new design. By the setting alone: browsers share one worker script, so a staff
+    # preview cookie must not decide what it keeps.
+    if django_settings.MAISON_DESIGN=="tt":
+        shell={"maison/room/room.css","maison/bf/bf.css","maison/tt/tt.css","maison/tt/player.css","maison/tt/forms.css","maison/tt/tt.js"}
+        names += [*shell,"maison/room/handmade-paper.webp"]
+        names += ["maison/tt/thread/"+path.name for path in (root/"tt/thread").glob("*.svg")]
+        versioned |= shell
+        digest.update(b"tt")
     assets=[]
     for name in sorted(set(names)):
         if not name.startswith("maison/") or ".." in name.split("/"):
@@ -1623,7 +1751,7 @@ def service_worker(request):
         content_hash=hashlib.sha256(raw).hexdigest()
         digest.update(name.encode());digest.update(content_hash.encode())
         url=static(name)
-        if name in {"maison/app.css","maison/app.js","maison/peacock/maison-theme.css"}:url+="?v="+content_hash[:12]
+        if name in versioned:url+="?v="+content_hash[:12]
         assets.append(url)
     assets += ["/en/offline/"]
     source=(root/"offline-worker.js").read_text()

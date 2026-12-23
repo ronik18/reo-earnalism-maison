@@ -1,0 +1,241 @@
+/* Pages of Thread and Tongues that share one stylesheet of at most 24 KB. Each family has its own prefix and its own section.
+   Colours, type and shared pieces come from tt.css.
+
+   ---------- Earnalism Pass: templates/web/tt/pass.html; <main> carries .tt-ps ----------
+   .tt-ps-hero   the burgundy band   .tt-ps-lead   its one line   .tt-ps-acts   a row of actions   .tt-ps-link   a 44px text link
+   .tt-ps-body   what follows (--narrow: the paid states)   .tt-ps-pair   today beside the reference values
+   .tt-ps-now    today, on gold   .tt-ps-card   a card on deep paper   .tt-ps-refs   columns: the reference values, or the other services
+   .tt-ps-ask    the question about the Pass   .tt-ps-billing   earlier agreements
+   client/commerce.tsx and includes/residence_form.html use the class names of the present design (.offer-card .button .notice .fine
+   .empty-state .choice-card), so those are styled by name here. */
+
+/* app.css gives main, headings, paragraphs and form controls a layout of their own; this page starts from nothing. */
+body.tt>main.tt-ps{width:auto;max-width:none;margin:0;padding:0}
+body.tt :where(.tt-ps) :is(h1,h2,h3,p,section,fieldset){margin:0;color:inherit}
+body.tt :where(.tt-ps) :is(h2,p){max-width:none}
+body.tt :where(.tt-ps) :is(fieldset,legend){min-width:0;padding:0;border:0}
+body.tt .tt-ps .tt-eyebrow{color:var(--tt-label)}
+body.tt .tt-ps :is(.tt-h1,.tt-h3){letter-spacing:0;overflow-wrap:anywhere;text-wrap:balance}
+.tt-ps-link,.tt-ps #commerce-island a:not(.button){display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:var(--tt-accent);font-weight:600;text-underline-offset:4px}
+.tt-ps-link:hover,.tt-ps #commerce-island a:not(.button):hover{color:var(--tt-accent-hover)}
+.tt-ps-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+
+.tt-ps-hero{overflow:hidden;text-align:center}
+.tt-ps-hero>.tt-wrap{padding-top:72px}
+body.tt .tt-ps-hero .tt-h1{margin-top:8px;font-size:86px}
+.tt-ps-hero p:not(.tt-eyebrow){max-width:52ch;margin:16px auto 0;color:var(--tt-paper-deep)}
+body.tt .tt-ps-hero .tt-ps-lead{font-size:21px;line-height:1.5}
+.tt-ps-hero .tt-ps-acts{justify-content:center;margin-top:32px}
+.tt-ps-hero>.tt-rule{margin:32px 0 8px}
+
+.tt-ps-body{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;margin-top:72px}
+.tt-ps-body--narrow{gap:24px;max-width:904px}
+.tt-ps-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tt-ps .tt-card{padding:32px}
+.tt-ps-card{background-color:var(--tt-paper-deep)}
+.tt-ps-now{border-color:var(--tt-gold-text);background-image:linear-gradient(140deg,var(--tt-thread-light),var(--tt-gold-on-binding) 45%,var(--tt-thread-ply))}
+body.tt .tt-ps .tt-ps-now>.tt-eyebrow{color:var(--tt-binding-deep)}
+body.tt .tt-ps .tt-ps-free{margin:8px 0 16px;font:600 84px/1 var(--tt-f-display)}
+.tt-ps-refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;margin-bottom:24px}
+body.tt .tt-ps-refs h2{font:600 17px/1.6 var(--tt-f-ui)}
+body.tt .tt-ps .tt-ps-amount{color:var(--tt-ink-soft)}
+.tt-ps-amount>s{font:600 60px/1.1 var(--tt-f-display);text-decoration-thickness:2px}
+body.tt .tt-ps :is(.tt-ps-fine,.fine){color:var(--tt-ink-soft);font-size:15px}
+body.tt .tt-ps .tt-ps-choice{margin-top:12px;color:var(--tt-accent);font-weight:600}
+
+/* The question. client/pass-interest.ts takes hidden away once it can save an answer. */
+.tt-ps-ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px 48px;padding:32px 0;border-top:1px solid var(--tt-line-35);border-bottom:1px solid var(--tt-line-35)}
+.tt-ps-ask[hidden]{display:none}
+body.tt .tt-ps-ask .tt-h3+p{margin-top:8px}
+.tt-ps-ask label,.tt-ps .choice-card{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.tt-ps input:is([type=radio],[type=checkbox]){flex:none;width:20px;height:20px;margin:0;accent-color:var(--tt-binding)}
+.tt-ps-ask form>label{margin-top:8px;padding-top:8px;border-top:1px solid var(--tt-line-35)}
+.tt-ps-ask form>.tt-btn{margin-top:16px}
+body.tt .tt-ps-ask form>.tt-ps-fine{margin-top:12px}
+
+/* ---------- the paid states ---------- */
+body.tt .tt-ps .tt-ps-offer{margin-bottom:12px;font:600 28px/1.3 var(--tt-f-display)}
+.tt-ps .tt-ps-offer~.tt-ps-refs{margin:24px 0 12px;padding-top:24px;border-top:1px solid var(--tt-line-35)}
+body.tt .tt-ps .notice{margin:0;padding:12px 16px;border:0;border-left:3px solid var(--tt-gold-line);border-radius:0;background:var(--tt-paper-deep);color:var(--tt-ink);box-shadow:none}
+.tt-ps .notice>a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+body.tt .tt-ps .empty-state{min-height:0;max-width:none;margin:0;padding:0;border:0;background:none;box-shadow:none;text-align:left}
+body.tt .tt-ps :is(.empty-state,.offer-card,.residence-form,#commerce-island section) h2{font:600 28px/1.15 var(--tt-f-display)}
+body.tt .tt-ps .empty-state>:is(p,div,.button){margin-top:16px}
+body.tt .tt-ps #commerce-island{margin:0}
+/* Out of the layout, not hidden: a hidden live region is not read out when its first message arrives. */
+.tt-ps #commerce-island [role=status]:empty,.tt-ps #residence-status:empty{position:absolute}
+.tt-ps #commerce-island>section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.tt-ps #commerce-island>section>:not(.offer-card){grid-column:1/-1}
+body.tt .tt-ps .offer-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:0;padding:24px;border:1px solid var(--tt-line-35);border-radius:2px;background:var(--tt-card);color:var(--tt-ink)}
+/* Prices stand on the line; Cormorant's own figures hang below it. Set after the font shorthands, which reset it. */
+body.tt .tt-ps .offer-price{font:600 44px/1.1 var(--tt-f-display)}
+body.tt .tt-ps :is(.tt-ps-amount>s,.tt-ps-offer,.offer-price){font-variant-numeric:lining-nums}
+.tt-ps .offer-card>p:empty{display:none}
+.tt-ps .offer-card>button{margin-top:auto}
+.tt-ps #commerce-island>section>section{display:grid;justify-items:start;gap:12px;overflow-wrap:anywhere}
+.tt-ps .choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:16px 0}
+body.tt .tt-ps .choice-card{min-height:56px;margin:0;padding:12px 16px;border:1.5px solid var(--tt-line-60);border-radius:2px;background:var(--tt-card);color:var(--tt-ink);box-shadow:none}
+body.tt .tt-ps .choice-card:has(input:checked){border-color:var(--tt-accent);box-shadow:inset 0 0 0 1px var(--tt-accent)}
+.tt-ps .residence-form a{display:inline-flex;align-items:center;min-height:44px;color:var(--tt-accent)}
+body.tt .tt-ps .residence-form :is(legend+p,#residence-status,.actions){margin:12px 0 0}
+body.tt .tt-ps :is(.button,#commerce-island button){display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 24px;border:1.5px solid var(--tt-accent);border-radius:2px;background:var(--tt-accent);color:var(--tt-on-accent);font:600 17px/1.6 var(--tt-f-ui);text-decoration:none;cursor:pointer}
+body.tt .tt-ps :is(.button,#commerce-island button):hover:not(:disabled){border-color:var(--tt-accent-hover);background:var(--tt-accent-hover)}
+body.tt .tt-ps :is(.button,#commerce-island button):disabled{opacity:.5;cursor:default}
+
+@media (max-width:899.98px){
+.tt-ps-hero>.tt-wrap{padding-top:48px}
+body.tt .tt-ps-hero .tt-h1{font-size:46px}
+body.tt .tt-ps-hero .tt-ps-lead{font-size:19px}
+.tt-ps-body{gap:32px;margin-top:48px}
+.tt-ps-body--narrow{gap:24px}
+.tt-ps-pair,.tt-ps-ask{grid-template-columns:minmax(0,1fr)}
+.tt-ps .tt-card{padding:24px}
+body.tt .tt-ps .tt-ps-free{font-size:64px}
+}
+
+/* ---------- Account pages: templates/web/tt/auth.html; <main> carries .tt-au ----------
+   .tt-au-card   the form beside the burgundy panel   .tt-au-side   that panel, decoration only   .tt-au-lead   one line under the heading
+   .tt-au-pass   the password with its Show button   .tt-au-mail .tt-au-lock   a drawn mark inside a field   .tt-au-link   a 44px text link
+   .tt-au-ways   other ways to sign in   .tt-au-links   to the other account pages
+   includes password_consent.html and client/auth.tsx use the class names of the present design (.fine .check-label .password-purpose
+   .notice .auth-assistance), so those are styled by name here. */
+body.tt>main.tt-au{width:auto;max-width:none;min-height:0;margin:0;padding:0}
+.tt-au>.tt-wrap{padding-top:48px}
+body.tt .tt-au :is(h1,p,section,details){max-width:none;margin:0;color:inherit}
+.tt-au-card{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,11fr);padding:0;overflow:hidden}
+.tt-au-card>section{min-width:0;padding:48px}
+body.tt .tt-au .tt-h1{margin-bottom:24px;font-size:60px;letter-spacing:0}
+body.tt .tt-au :is(.tt-au-lead,.fine){color:var(--tt-ink-soft)}
+body.tt .tt-au .tt-au-lead{margin:-16px 0 24px}
+body.tt .tt-au .fine{font-size:15px;line-height:1.6}
+.tt-au-card>section>.fine{overflow-wrap:anywhere}
+
+.tt-au label:not(.check-label){display:block;margin:16px 0 8px;font:600 17px/1.6 var(--tt-f-ui);color:var(--tt-ink)}
+body.tt .tt-au input:not([type=checkbox]):not([type=radio]){width:100%;min-height:54px;margin:0;padding:12px 16px;border:1.5px solid var(--tt-ink-soft);border-radius:2px;background-color:var(--tt-card);color:var(--tt-ink);font:400 17px/1.6 var(--tt-f-ui)}
+body.tt .tt-au :is(.tt-au-mail,.tt-au-lock)[id][name]{padding-left:48px;background-position:16px center;background-size:22px;background-repeat:no-repeat}
+body.tt .tt-au .tt-au-mail{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E4148' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 5.5h18v13H3zM3.5 6.5L12 13l8.5-6.5'/%3E%3C/svg%3E")}
+body.tt .tt-au .tt-au-lock{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E4148' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M5 11h14v9.5H5zM8 11V7.5a4 4 0 018 0V11'/%3E%3C/svg%3E")}
+.tt-au-pass{position:relative}
+body.tt .tt-au .tt-au-pass>input[id][name]{padding-right:152px}
+.tt-au-pass>.tt-au-link{position:absolute;top:5px;right:16px}
+.tt-au-link,body.tt .tt-au button.tt-au-link{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:2px;background:none;color:var(--tt-accent);font:600 16px/1.6 var(--tt-f-ui);text-decoration:underline;text-underline-offset:4px}
+.tt-au-link:hover,body.tt .tt-au button.tt-au-link:hover{color:var(--tt-accent-hover);text-decoration-thickness:2px}
+body.tt .tt-au .tt-au-forgot{margin-top:4px;text-align:right}
+
+.tt-au .check-label{display:flex;align-items:flex-start;gap:12px;padding:12px 0;font:400 16px/1.5 var(--tt-f-ui);color:var(--tt-ink);cursor:pointer}
+.tt-au .check-label>input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--tt-binding)}
+.tt-au .password-purpose{margin-top:16px;padding-top:16px;border-top:1px solid var(--tt-line-35)}
+.tt-au .password-purpose+.fine{margin-top:12px}
+.tt-au [data-auth-form]{margin-top:16px}
+.tt-au [data-auth-form]>.tt-btn,.tt-au details>form>.tt-btn{width:100%}
+.tt-au [data-auth-form]>.tt-btn{margin-top:24px}
+body.tt .tt-au :is(#auth-form-status,.auth-assistance [role=status]):not(:empty){margin-top:12px;font-weight:600}
+body.tt .tt-au :is(.notice,.error-notice){margin:0;padding:12px 16px;border:0;border-left:3px solid var(--tt-gold-line);border-radius:0;background:var(--tt-paper-deep);color:var(--tt-ink);box-shadow:none}
+body.tt .tt-au .fine+:is(.notice,.error-notice){margin-top:16px}
+body.tt .tt-au .error-notice{border-left-color:var(--tt-binding);background:var(--tt-rose-wash);font-weight:600}
+
+body.tt .tt-au .tt-au-card section>section{margin-top:32px;padding-top:24px;border-top:1px solid var(--tt-line-35)}
+.tt-au-ways{display:grid;gap:12px;margin:12px 0}
+.tt-au details>summary{display:flex;align-items:center;min-height:44px;padding:0;font-weight:600;color:var(--tt-accent);cursor:pointer}
+.tt-au details>summary::before{content:"+";flex:none;width:24px;font-size:22px}
+.tt-au details[open]{padding-bottom:16px}
+.tt-au details[open]>summary::before{content:"\2212"}
+body.tt .tt-au .auth-assistance{margin-top:16px;padding:0;border:0}
+body.tt .tt-au .auth-assistance button{min-height:56px;margin-top:16px;padding:12px 24px;border:1.5px solid var(--tt-accent);border-radius:2px;background:none;color:var(--tt-accent);font:600 17px/1.6 var(--tt-f-ui)}
+body.tt .tt-au .auth-assistance button:hover:not(:disabled){background:var(--tt-accent);color:var(--tt-on-accent)}
+.tt-au-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:16px;padding-top:12px;border-top:1px solid var(--tt-line-35)}
+.tt-au-links>p{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+
+/* In the middle of a short card; beside a long form it stays near the top, where it is seen. */
+.tt-au-side{display:flex;flex-direction:column;min-width:0;padding:48px 0;overflow:hidden}
+.tt-au-side::before,.tt-au-side::after{content:"";flex:1 1 0}
+.tt-au-side::before{max-height:160px}
+.tt-au-side>p{padding:0 48px}
+body.tt .tt-au-side>.tt-au-bn{font:400 24px/1.5 var(--tt-f-bn);color:var(--tt-label)}
+body.tt .tt-au-side>.tt-h2{margin:4px 0 24px;font-size:58px;line-height:1.1}
+
+@media (max-width:899.98px){
+.tt-au>.tt-wrap{padding-top:32px}
+.tt-au-card{grid-template-columns:minmax(0,1fr)}
+.tt-au-card>section{padding:24px}
+body.tt .tt-au .tt-h1{font-size:40px}
+.tt-au label:not(.check-label){font-size:16px}
+.tt-au-side{padding:32px 0}
+.tt-au-side::before,.tt-au-side::after{content:none}
+.tt-au-side>p{padding:0 24px}
+body.tt .tt-au-side>.tt-au-bn{font-size:22px}
+body.tt .tt-au-side>.tt-h2{font-size:32px}
+}
+@media (max-width:479.98px){
+.tt-au-card>section{padding:24px 20px}
+body.tt .tt-au .tt-au-pass>input[id][name]{padding-right:16px}
+.tt-au-pass>.tt-au-link{position:static}
+}
+
+/* ---------- Help and system pages: templates/web/tt/privacy.html, terms.html (the refund policy too), contact.html, status.html;
+   <main> carries .tt-hp ----------
+   .tt-hp-head   title and thread   .tt-hp-lead   one paragraph under the title   .tt-hp-cols   the list of headings beside the text
+   .tt-hp-toc   that list   .tt-hp-text   running text, about 70 characters a line   .tt-hp-end   who to write to
+   .tt-hp-state   the card of an error (on bookcloth when the page was not found)   .tt-hp-acts   its actions   .tt-hp-link   a 44px text link
+   contact.html and status.html also carry .tt-ac and load forms.css, for the form that client/support.tsx draws there. */
+body.tt>main.tt-hp{width:auto;max-width:none;min-height:0;margin:0;padding:48px 0 0}
+body.tt :where(.tt-hp) :is(h1,h2,p,ul,section){max-width:none;margin:0;color:inherit}
+.tt-hp>.tt-wrap{max-width:1240px;margin:0 auto}
+body.tt .tt-hp .tt-eyebrow{color:var(--tt-label)}
+body.tt .tt-hp .tt-h1{margin-top:8px;letter-spacing:0;text-wrap:balance}
+body.tt .tt-hp .tt-hp-lead{max-width:56ch;margin-top:12px;color:var(--tt-ink-soft);font-size:19px}
+body.tt .tt-hp .tt-hp-fine{color:var(--tt-ink-soft);font-size:15px}
+.tt-hp-head>.tt-rule{margin:16px -32px 24px}
+.tt-hp-link{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:var(--tt-accent);font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere}
+.tt-hp-link:hover{color:var(--tt-accent-hover)}
+
+.tt-hp-cols{display:grid;grid-template-columns:248px minmax(0,1fr);align-items:start;gap:48px 72px}
+/* It stays in view beside a long text, under the follow strip, and scrolls by itself when it is taller than the window. */
+.tt-hp-toc{position:sticky;top:76px;max-height:calc(100vh - 92px);margin:-8px;padding:8px;overflow-y:auto}
+body.tt .tt-hp-toc>ul{margin-top:12px;padding:0;border-left:3px solid var(--tt-line-35);list-style:none}
+body.tt .tt-hp-toc a[href]{display:flex;align-items:center;min-height:44px;margin-left:-3px;padding:8px 0 8px 16px;border-left:3px solid transparent;color:var(--tt-ink);line-height:1.4;text-decoration:none}
+body.tt .tt-hp-toc a[href]:hover{border-left-color:var(--tt-gold-line);color:var(--tt-accent);text-decoration:underline;text-underline-offset:4px}
+.tt-hp-text{max-width:50ch;overflow-wrap:break-word}
+body.tt .tt-hp .tt-hp-text p{line-height:1.7}
+body.tt .tt-hp .tt-hp-text p+p{margin-top:16px}
+body.tt .tt-hp .tt-hp-text .tt-h3{margin-bottom:12px;letter-spacing:0}
+body.tt .tt-hp .tt-hp-text>section+section{margin-top:48px}
+.tt-hp-end{margin-top:48px;padding-top:24px;border-top:1px solid var(--tt-line-35)}
+/* Out of the layout, not hidden: a hidden live region is not read out when its first message arrives. */
+.tt-hp [role=status]:empty{position:absolute}
+/* The form needs more room than the text above it. */
+.tt-hp-text:has(>#support-island){max-width:904px}
+.tt-hp-text:has(>#support-island)>p{max-width:50ch}
+/* Its heading stands above the form here; in settings (account.css) it has a column of its own beside it. */
+body.tt .tt-hp .support-form{margin:24px 0 0;padding:16px 32px;border:1px solid var(--tt-line-35);border-radius:2px;background:var(--tt-card);box-shadow:8px 18px 30px -22px var(--tt-ink-50)}
+body.tt .tt-hp .support-form[open]{padding-bottom:32px}
+.tt-hp .support-form>summary{display:flex;align-items:center;min-height:48px;padding:0;color:var(--tt-ink);font:600 28px/1.15 var(--tt-f-display);list-style:none;cursor:pointer}
+.tt-hp .support-form>summary:lang(bn){font-size:25px;line-height:1.3}
+.tt-hp .support-form>summary:hover{color:var(--tt-accent);text-decoration:underline;text-underline-offset:4px}
+.tt-hp .support-form>summary::before{content:"+";flex:none;width:28px;color:var(--tt-accent)}
+.tt-hp .support-form[open]>summary::before{content:"\2212"}
+.tt-hp .support-form form button{margin-top:16px}
+
+.tt-hp>.tt-hp-status{max-width:904px}
+.tt-hp-state{padding:48px 32px;overflow:hidden;border:1px solid var(--tt-line-35);border-radius:2px;text-align:center}
+.tt-hp-state.tt-laid{background-color:var(--tt-paper-deep)}
+.tt-hp-state>.tt-rule{margin:0 -32px 24px}
+body.tt .tt-hp .tt-hp-state>.tt-h1{font-size:56px;line-height:1.06}
+body.tt .tt-hp .tt-hp-state>.tt-hp-lead{max-width:44ch;margin:16px auto 0}
+body.tt .tt-hp .tt-linen>:is(.tt-hp-lead,.tt-hp-fine){color:var(--tt-paper-deep)}
+.tt-hp-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;margin:32px 0 16px}
+body.tt .tt-hp-state code{padding:0;background:none;color:inherit;font-size:14px;overflow-wrap:anywhere}
+
+@media (max-width:899.98px){
+body.tt>main.tt-hp{padding-top:32px}
+body.tt .tt-hp .tt-hp-lead{font-size:17px}
+.tt-hp-head>.tt-rule{margin-left:-20px;margin-right:-20px}
+.tt-hp-cols{grid-template-columns:minmax(0,1fr);gap:32px}
+.tt-hp-toc{position:static;max-height:none}
+body.tt .tt-hp .support-form{padding:12px 20px}
+body.tt .tt-hp .support-form[open]{padding-bottom:24px}
+.tt-hp .support-form>summary{font-size:24px}
+body.tt .tt-hp .tt-hp-state>.tt-h1{font-size:34px}
+.tt-hp-state{padding:32px 20px}
+.tt-hp-state>.tt-rule{margin-left:-20px;margin-right:-20px}
+}

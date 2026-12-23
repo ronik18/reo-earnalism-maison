@@ -7,7 +7,7 @@ import { PlayGlyph, WaveScrubber, lbl } from "./player-ui";
 import { SLEEP_MINUTES, SPEEDS, ensureStylesheet, mmss, timeLeft } from "./player-ui-state";
 import { currentHighlight, PLAYBACK_EVENT, PLAYBACK_REQUEST_EVENT, type FollowMap, type PlaybackDetail } from "./sentences";
 import type { PlaceHandle, StoryStart } from "./story-state";
-import { mediaMetadataFor, recallSpeed, rememberSpeed, activeMarkerIndex, afterPartEnds, clockLabel, placeTitle, positionLabel, seekTarget, sleepTick, validReturnPath, withRendition } from "./state";
+import { mediaMetadataFor, scriptLanguage, recallSpeed, rememberSpeed, activeMarkerIndex, afterPartEnds, clockLabel, placeTitle, positionLabel, seekTarget, sleepTick, validReturnPath, withRendition } from "./state";
 interface Rendition {
   asset_id: string;
   quality_kbps: number;
@@ -713,7 +713,7 @@ export function AudioPlayer({ boot, start, primedAudio, onPlace, embedded = fals
                 {embedded ? heading ?? null : <><p className="eyebrow">{t("audio")}</p>
                 <h1 lang={boot.locale}>{boot.title}</h1></>}
                 {sameBar ? <p className="player-bar-title" lang={boot.locale}>{boot.title}</p> : null}
-                {boot.author && !mini ? <p className="pl-author" lang={boot.locale}>{boot.author}</p> : null}
+                {boot.author && !mini ? <p className="pl-author" lang={scriptLanguage(boot.author)}>{boot.author}</p> : null}
                 {partLine ? <p className={"pl-part" + (sameBar ? " player-bar-part" : "")} lang={boot.locale}>{chapter.title}</p> : null}
                 {mini ? null : <p className="fine ai-disclosure">{t("ai_disclosure_audio")}</p>}
               </div>

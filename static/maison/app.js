@@ -60,6 +60,8 @@ window.maisonEnhance = () => {
   }
 
   const say = (en, bn) => locale === 'bn' ? bn : en;
+  // The language of a text's own script, or '' when unclear: the server's rule (script_language in web/templatetags/maison.py).
+  const scriptLanguage = text => {const bn = (text.match(/[\u0980-\u09ff]/g) || []).length, en = (text.match(/[A-Za-z]/g) || []).length; return bn > en ? 'bn' : en > bn ? 'en' : '';};
   const editionCache = new Map();
   async function editionCard(editionId, extraAction, knownCard) {
     let edition = knownCard;
@@ -77,7 +79,7 @@ window.maisonEnhance = () => {
     if(edition.unavailable) heading.textContent=ui.not_available;
     else {const link=make('a',edition.title);link.href=`/${locale}/titles/${editionId}/`;heading.append(link);}
     if(edition.locale)heading.lang=edition.locale;
-    content.append(heading);if(edition.creators)content.append(make('p',edition.creators.join(', ')));
+    content.append(heading);if(edition.creators){const names=make('p',edition.creators.join(', '));const language=scriptLanguage(names.textContent);if(language)names.lang=language;content.append(names);}
     if(edition.unavailable)content.append(make('p',say('This title may have been withdrawn or is unavailable here. Your list membership is preserved.','বইটি প্রত্যাহৃত হয়েছে অথবা এখানে পাওয়া যাচ্ছে না। তালিকায় বইটি রাখা আছে।')));
     if(extraAction)content.append(extraAction);article.append(content);return article;
   }

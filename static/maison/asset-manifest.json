@@ -68,8 +68,8 @@
     },
     {
       "file": "fonts/font-manifest.json",
-      "sha256": "268de4f9f12687b7337866d697984a6b27d36ebe45f34caba1f728e849d8d28d",
-      "bytes": 1985
+      "sha256": "c3004b49232ff281a89830b6e598eddac3edf8ecefbc2b4c927c7834a03795a3",
+      "bytes": 2507
     },
     {
       "file": "fonts/typography.tokens.json",
@@ -85,6 +85,26 @@
       "file": "fonts/noto-sans-bengali-bengali-600-normal.woff2",
       "sha256": "abfa65f4f73d0fab61667ad7a29ed1f96d143c2c7a8323ab04d0697d858a4d90",
       "bytes": 47636
+    },
+    {
+      "file": "fonts/bodoni-moda-latin-600-italic.woff2",
+      "sha256": "f9f9f4ae377bcad87fa375b1f24e90bef5044e986a984f4d21695b6419acbc4d",
+      "bytes": 17060
+    },
+    {
+      "file": "fonts/hind-siliguri-bengali-600-normal.woff2",
+      "sha256": "627eca0dad0ed1a1b887fe94ba9a213ae2498c8b389a5c3b9c7a84025a81d563",
+      "bytes": 8600
+    },
+    {
+      "file": "fonts/fontsource-bodoni-moda-5.3.1-OFL.txt",
+      "sha256": "6c64f717433eadd29b058d6254fe25c1ee2d249ce3772f843bb21f73285779c2",
+      "bytes": 4526
+    },
+    {
+      "file": "fonts/fontsource-hind-siliguri-5.3.1-OFL.txt",
+      "sha256": "fc7387fe7a057f3f116d3a8d89dad6769a88f45d2e2689fc1aa05702d7dfa1b3",
+      "bytes": 4743
     },
     {
       "file": "logo.png",

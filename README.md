@@ -34,7 +34,7 @@ Open http://127.0.0.1:8008/en/ or `/bn/`. Sign-up is real; confirmation mail is 
 .venv/bin/python -m operations.backup_restore_local
 ```
 
-PostgreSQL is required; SQLite is intentionally unsupported. The raw SQL audit creates a separate local database and executes the complete reference contract after real Django auth/session migrations. The running application's schema is owned by its Django migrations. Never execute `contracts/database.sql` on the application database or an existing database. The backup check creates a new local restore database, compares each table's row count and content hash, and leaves the private dump in `.local/backups`.
+PostgreSQL is required; SQLite is intentionally unsupported. The raw SQL audit creates a separate local database and executes the complete reference contract after real Django auth/session migrations and a one-column stub for `maison_user` (the contract refers to it; no migration creates it). The running application's schema is owned by its Django migrations. Never execute `contracts/database.sql` on the application database or an existing database. The backup check creates a new local restore database, compares each table's row count and content hash, and leaves the private dump in `.local/backups`.
 
 The private GitHub repository runs disposable PostgreSQL/Python3.13 CI. Refer to the exact commit run for current evidence. The Maison application has not been deployed to production.
 
