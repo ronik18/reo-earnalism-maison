@@ -101,8 +101,9 @@ def load(timing_path: Path = C.TIMING) -> dict:
     s = RU.retime_spec(raw, timing, C.sha256(timing_path), Path(timing_path).name)
     for k in ("photo", "caption", "inset", "kind", "notes"):
         s[k] = raw[k]
-    if "tag_xy" in raw:
-        s["tag_xy"] = raw["tag_xy"]
+    for k in ("tag_xy", "corner_tag"):
+        if k in raw:
+            s[k] = raw[k]
     return s
 
 
@@ -181,7 +182,8 @@ def static_prims(spec: dict) -> list:
     leader, bracket or polar note."""
     ins, cap = spec["inset"], spec["caption"]
     out = []
-    out.append(tag_prim(spec))
+    if spec.get("corner_tag", True):           # contract v7 draft: shot 24 carries no corner tag
+        out.append(tag_prim(spec))
     for ln, y in zip(cap["lines"], cap["baselines"]):
         out.append(_prim("caption", ln, cap["role"], (cap["x"], y), K.INK, 1.0, part="caption"))
     out.append(_prim("heading", ins["heading"], "credit", (ins["box"][0] + 20, ins["heading_baseline"]), K.INK, 1.0, part="inset"))
@@ -440,7 +442,7 @@ def tag_problems(spec: dict) -> list:
     """The corner tag names the subject of the picture: a photograph of today's rotating Earth is tagged 'Today'. The case is carried
     inside the inset by its mark. Nothing outside the inset box says 'Case 3', 'stopped', 'sets in the east' or 'a year'."""
     out = []
-    if spec["case_tag"] != "Today":
+    if spec.get("corner_tag", True) and spec["case_tag"] != "Today":
         out.append(f"the corner tag is {spec['case_tag']!r}: a photograph of today's rotating Earth is tagged 'Today'")
     box = tuple(spec["inset"]["box"])
     words = ("case 3", "stopped", "sets in the east", "a year")
@@ -465,10 +467,11 @@ def clearance_problems(spec: dict, frames=None) -> list:
     cap_boxes = [P.text_box(p) for p in static_prims(spec) if p.get("part") == "caption"]
     if any(_overlap(box, b) for b in cap_boxes):
         out.append("the inset covers the caption")
-    tb = tag_prim(spec)["plate"]
-    if _overlap(box, tb):
+    tagged = spec.get("corner_tag", True)
+    tb = tag_prim(spec)["plate"] if tagged else None
+    if tagged and _overlap(box, tb):
         out.append("the inset covers the case tag")
-    moved = "tag_xy" in spec
+    moved = tagged and "tag_xy" in spec
     if moved:
         if not _inside(tb, P.SAFE):
             out.append(f"the case tag {tb} is outside title-safe {P.SAFE}")
