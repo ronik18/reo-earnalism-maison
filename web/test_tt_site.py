@@ -23,6 +23,7 @@ SHEETS = sorted((STATIC / "tt").glob("*.css"))
 # The routes that answer with something other than a page of the site.
 NOT_A_PAGE = {
     "root": "redirects to /en/", "favicon": "redirects to the icon", "robots": "text", "sitemap": "XML", "podcast-feed": "XML",
+    "webmanifest": "JSON",
     "service-worker": "a script", "sign-out": "redirects home", "audio-preview": "redirects to the sample", "player-unit": "redirects to the player",
     "player": "redirects to the player", "video": "redirects to the player", "badge-issue": "redirects to the badge or back to the track",
     "badge-svg": "a picture", "badge-withdraw": "a form post", "worksheet": "a PDF", "staff-review-cover": "a picture"}

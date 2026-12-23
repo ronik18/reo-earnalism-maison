@@ -14,7 +14,8 @@ from django.test import RequestFactory, TestCase, override_settings
 from .design import active_design, apply_preview, resolve_template, shell_template
 from .tt_testing import TTPageCase, sign_in
 
-# templates/web/base.html as it was before it became the chooser; the bf shell is that file, moved.
+# templates/web/base.html as it was before it became the chooser; the bf shell is that file, moved. One line has changed since:
+# the install manifest is linked from the site's own origin (23 December 2026), which the test undoes before hashing.
 OLD_BASE_SHA256 = "d21ba1336d260c7fd90ee41e7c92feb5f2b7d1859d9e57c18ba257da78a101c9"
 PASSWORD = "Local-Design-Switch-2026"
 TT_SHELL = '<!doctype html><html><body data-tt="shell"><main id="main">{% block content %}{% endblock %}</main></body></html>'
@@ -69,7 +70,9 @@ class DesignSwitchTests(TestCase):
 
     def test_bf_shell_is_byte_identical_to_the_old_base(self):
         shell = Path(settings.BASE_DIR) / "templates/web/shell_bf.html"
-        self.assertEqual(sha256(shell.read_bytes()).hexdigest(), OLD_BASE_SHA256)
+        new, old = b"{% url 'web:webmanifest' %}", b"{% static 'maison/icons/site.webmanifest' %}"
+        self.assertEqual(shell.read_bytes().count(new), 1)
+        self.assertEqual(sha256(shell.read_bytes().replace(new, old)).hexdigest(), OLD_BASE_SHA256)
 
 
 class StaffPreviewTests(TestCase):
