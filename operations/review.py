@@ -106,9 +106,11 @@ def queue(kind, ref, sha256, summary):
         item, created = ReviewItem.objects.select_for_update().get_or_create(
             kind=kind, ref=ref, sha256=sha256, defaults={'summary': summary})
         if created:
-            for old in ReviewItem.objects.filter(kind=kind, ref=ref, status='pending').exclude(pk=item.pk):
-                old.status, old.decision_note, old.decided_at = 'rejected', 'superseded', timezone.now()
-                old.save(update_fields=['status', 'decision_note', 'decided_at'])
+            for old in ReviewItem.objects.filter(kind=kind, ref=ref, status__in=('pending', 'approved')).exclude(pk=item.pk):
+                if (old.summary or {}).get('receipt'):
+                    continue  # it was uploaded: keep the record of that
+                old.status, old.standing, old.decision_note, old.decided_at = 'rejected', False, 'superseded', timezone.now()
+                old.save(update_fields=['status', 'standing', 'decision_note', 'decided_at'])
                 audit(None, 'review.decided', old, {'decision': 'rejected', 'superseded_by': str(item.pk), 'kind': kind, 'ref': ref})
         if item.status == 'pending':
             item.summary = summary

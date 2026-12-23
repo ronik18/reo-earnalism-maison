@@ -13,7 +13,7 @@ from django.contrib.auth.models import Permission
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
-from operations.management.commands.attach_audiovisual_audio import Command, read_bundle
+from operations.management.commands.attach_audiovisual_audio import Command, check_approved, read_bundle
 
 from core.models import AuditEvent
 from library.sentences import split_sentences
@@ -488,6 +488,18 @@ class PendingAudioRecordTests(AudiovisualFixture):
         with self.assertRaisesMessage(CommandError, "dry_narration"):
             self.stage(folder, evidence)
         self.assert_nothing_staged()
+
+
+class WithdrawnNarrationRecordTests(TestCase):
+    """The owner withdrew the seven Parler narration-only records on 30 November 2026 ("Withdraw them"). With no
+    review page, only their status keeps them off the air."""
+
+    def test_the_seven_withdrawn_records_are_refused(self):
+        for slug in ("apad", "madhyabartini", "manbhanjan", "megh-o-roudra", "prayashchitta", "samapti", "thakurda"):
+            with self.subTest(slug):
+                doc = json.loads((EVIDENCE_DIR / f"audiovisual-clearance-{slug}-20261130.json").read_text(encoding="utf-8"))
+                with self.assertRaises(CommandError):
+                    check_approved(doc, doc["edition_slug"])
 
 
 class AudiobookBundleTests(AudiovisualFixture):

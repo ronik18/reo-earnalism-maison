@@ -179,6 +179,20 @@ class PostQueueTests(BundleCase):
         self.assertEqual(new.status, 'pending')
         self.assertEqual(AuditEvent.objects.filter(action='review.decided', entity_id=str(old.pk), actor=None).count(), 1)
 
+    def test_a_remade_post_supersedes_the_approved_one_that_was_not_uploaded(self):
+        make_live_edition('a')
+        unsent = self.post('p1')
+        sent = self.post('p2')
+        ReviewItem.objects.filter(pk=sent.pk).update(summary={**sent.summary, 'receipt': {'video_id': 'v1'}})
+        for post_id in ('p1', 'p2'):
+            summary = post_summary(self.base, post_id)
+            write_bundle(self.base, post_id, title='A different title')
+            self.assertEqual(review.queue('post', f'social/a/{post_id}', candidate(summary), summary).status, 'approved')
+        unsent.refresh_from_db()
+        sent.refresh_from_db()
+        self.assertEqual((unsent.status, unsent.decision_note), ('rejected', 'superseded'))
+        self.assertEqual(sent.status, 'approved')  # the record of an upload that happened stays
+
     def test_only_posts_are_queued(self):
         for kind in ('clearance', 'cover', 'edition'):
             with self.assertRaises(ValueError):
