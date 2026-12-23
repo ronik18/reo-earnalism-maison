@@ -555,3 +555,16 @@ Shown the softer glow beside the first one, with the note that the lettering was
 and asked which to use, the owner answered:
 
 > Use middle strength
+
+## BD. Watermark tagline, the references card, and the preview's line (owner message, 23 December 2026)
+
+> Choose the Golden glow in a softer way so that "Where Learning Becomes Earning" text is clearly readable. For the climax clip where we are showing the text of NASA and other references, use a stylish font with smaller font size. The next video preview should be the next video on the "Earth" line only. Thakurda is a separate line of AVs where we present cinematic experience for the stories.
+
+Reading (standing for every title):
+1. The watermark's golden glow is soft, and "Where Learning Becomes Earning" reads clearly. The logo's own
+   pixels are not altered; what sits behind it may be shaped.
+2. The closing references and credits card is set in a stylish font at a smaller size. Every required credit
+   stays complete and legible.
+3. The end preview shows the next video of the same line as the film: an Earth film previews the next Earth
+   video. The stories (Thakurda and the like) are their own line and preview the next story. This replaces the
+   cross-line order used in the first draft ending.

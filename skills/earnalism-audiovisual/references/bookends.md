@@ -11,7 +11,8 @@ Every Earnalism film opens and closes the same way, whatever tool made the middl
 
 **Logo watermark (owner rule, 23 December 2026; every film, every format).** The approved production lockup, logo and
 text (2400×720 PNG, `thumbnail/lockup.png`), stays top-right for the whole video and on the thumbnail: 19% of the
-frame width, 2.5% margin, one size and position throughout, no backing box, a soft **golden** glow behind it. The one
+frame width, 2.5% margin, one size and position throughout, no backing box, a soft **golden** glow behind it, with "Where Learning
+Becomes Earning" reading clearly (owner, 23 December; shape what is behind the lettering, never the logo's pixels). The one
 exception is the full-screen logo video in the end sequence, where the logo is the picture. Never a redrawn logo: a
 generator that redraws it is rejected and the asset inserted. The glow must never turn into a grey or dirty patch on a
 bright frame: the ivory glow it replaces was made lighten-only for that reason (`film._logo_glow_graph`, Thakurda
@@ -44,7 +45,7 @@ story: the last story or credits frame holds first.
 | Step | 16:9 | Content |
 |---|---|---|
 | 1. Hold | 2 s | the story's last beat (or the credits card), untouched |
-| 2. Next glimpse | 6 s | real footage of the next film in the release order, its title, "Next on Earnalism" |
+| 2. Next glimpse | 6 s | the next video **of the same line**: its title and real footage of it, or a title card (below) |
 | 3. Logo video | 3 s | the owner's approved `skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4`, unchanged |
 | 4. Like and Subscribe | 8 s | that video's last frame held; Like button and Subscribe pill with the pointer animation; one appeal line in the film's language |
 
@@ -52,8 +53,13 @@ story: the last story or credits frame holds first.
   cover empty in step 4.
 - Reels and Shorts (9:16): logo video `portrait.mp4`, then 3 s with Like and Follow; a glimpse of 2 s at most.
 - The glimpse uses only shots with no open defect, never an invented or generated teaser, never the next film's ending,
-  and no release date unless one is fixed. With no such footage, the card says "More stories soon" and shows none.
-- Release order until the owner changes it: Earth, Thakurda, The Selfish Giant, then the next approved title.
+  and no release date unless one is fixed. With no footage of the next video yet, its title card ("Coming next") sits
+  over a moving picture of the film just shown, never presented as footage of the next one.
+- **Each line previews its own next video (owner, 23 December 2026).** Earth science line: after the rotation film,
+  "Why the Days Are Getting Longer" (working next title, backlog rank 1) until the owner says otherwise. Story line:
+  Thakurda, then The Selfish Giant, then the next approved story. An Earth film never previews a story, or the reverse.
+- **References and credits card (owner, 23 December 2026):** a stylish serif (Cormorant Garamond, the Maison font) at a
+  smaller size; every required credit complete and legible.
 - Sound: the logo video's own sound, then a passage of the film's own score. A spoken appeal only where an approved
   take exists.
 - No reward, pressure or false urgency for a like or a subscription. The logo pixels are never redrawn.
