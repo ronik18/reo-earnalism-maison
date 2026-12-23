@@ -1,15 +1,15 @@
 {
   "schema": "earnalism.media-studio.heartbeat/1",
-  "heartbeat_at": "2026-12-22T07:30:15Z",
+  "heartbeat_at": "2026-12-23T04:33:49Z",
   "clock": "read from the machine clock when this file was written",
   "branch": "claude/wonderful-bardeen-s9k90x",
-  "head_when_written": "8f5a96688f31b714b30d9be4888244333554c596",
+  "head_when_written": "b515f6b5f41f0406ed71b58a978a794060359bbf",
   "head_note": "the commit that carries this file is the child of head_when_written",
-  "checkpoint_at": "2026-12-22T05:28Z",
-  "next_package": "(2026-12-22T05:28Z) The sprint's caveats (section Z): Selfish Giant reference repair and lift proof on no-cost compute; new Earth contract version for the two lines; Thakurda direction to Codex; Codex hand-over acknowledgement; gate rules 12; section S fix",
-  "next_step": "(2026-12-22T05:28Z) obtain Codex's acknowledgement of the Earth and Thakurda timeline hand-over; answer the first-viewer holds; independent read of the new Earth contract version",
+  "checkpoint_at": "2026-12-23T04:33Z",
+  "next_package": "(2026-12-23T04:33Z) Three films in parallel (owner section AY). Earth: take the whole-film review of V9 and deliver it sealed to Codex; accept or fix shots 29, 40, 63. Thakurda: deliver batches g and h to Codex by hash. Giant: finish proof H, independent retest; retrieve Codex's two packets.",
+  "next_step": "(2026-12-23T04:33Z) Take the hand-backs of the running workers, check them against their evidence, commit by path and hand to Codex on pull request 136.",
   "agents_running": [
-    "As stated by the coordinator, not observable from files: Selfish Giant direction; a 3D blocking previsualisation of the lift shot; Thakurda repair direction; Earth independent first-viewer scrutiny; two Earth narration pickups; audio reviews with the review tool capped at US$1.00; an adversarial review of Codex's FV-1 patch; release-gate rules 12; the section S fix with Codex's two reproduced items"
+    "As stated by the coordinator, not observable from files: independent whole-film review of Earth V9; sealed delivery of V9 to Codex; independent non-producer review of the Earth rights rows; Thakurda replacement batches g and h; Selfish Giant proof H; records pass"
   ],
   "package_status_counts": {
     "VERIFIED": 5,
