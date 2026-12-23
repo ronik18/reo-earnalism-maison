@@ -8,6 +8,7 @@ import json
 
 from django.conf import settings
 from django.test import override_settings
+from playwright.sync_api import expect
 
 from integration_tests.browser import BrowserTestCase
 
@@ -80,6 +81,64 @@ class SocialLinkBrowserTests(BrowserTestCase):
 
     def test_on_a_phone(self):
         self.assert_accounts(390, 844)
+
+    def test_the_strip_steps_aside_while_the_same_six_links_are_on_screen(self):
+        """Owner, 23 December 2026: the strip and the follow section together looked redundant."""
+        for width, height, touch in ((1440, 900, False), (390, 844, True)):
+            _, page = self.open(width, height, has_touch=touch, is_mobile=touch)
+            strip = page.locator(".tt-strip")
+            with self.subTest(width=width):
+                page.goto("/en/")
+                expect(strip).to_be_visible()
+                page.locator("#tt-follow ul").evaluate("node => node.scrollIntoView({block: 'center', behavior: 'instant'})")
+                expect(strip).to_be_hidden()
+                page.locator("#tt-follow").evaluate("node => window.scrollTo({top: node.offsetTop - innerHeight - 100, behavior: 'instant'})")
+                expect(strip).to_be_visible()
+                for path in ("/en/", "/en/explore/"):
+                    page.goto(path)
+                    page.evaluate("window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'})")
+                    expect(strip).to_be_hidden()
+                    page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+                    expect(strip).to_be_visible()
+
+    def test_the_strip_stays_while_any_of_the_six_links_is_cut_off_or_covered(self):
+        """A link half under the edge of the window, the tab bar or the mini player is not on screen."""
+        # Puts the last footer link's foot this many pixels above the window's lower edge.
+        place = """(node, gap) => window.scrollBy({top: node.getBoundingClientRect().bottom - innerHeight + gap, behavior: 'instant'})"""
+        for width, height, touch, gap in ((1440, 900, False, -3), (390, 844, True, 10)):
+            _, page = self.open(width, height, has_touch=touch, is_mobile=touch)
+            strip = page.locator(".tt-strip")
+            with self.subTest(width=width):
+                page.goto("/en/explore/")
+                page.locator(".tt-foot a[target='_blank']").last.evaluate(place, gap)
+                page.wait_for_timeout(500)
+                expect(strip).to_be_visible()
+                page.locator(".tt-foot a[target='_blank']").last.evaluate(place, 80)
+                expect(strip).to_be_hidden()
+                # The player opens over the links without the page moving.
+                page.locator("#persistent-media").evaluate(
+                    """node => { node.append(document.createElement('div'));  // empty, the block is not drawn
+                        Object.assign(node.style, {position: 'fixed', left: '0', right: '0', bottom: '0', height: '420px'}); }""")
+                expect(strip).to_be_visible()
+
+    def test_the_strip_leaves_no_empty_band_at_the_top_of_a_short_page(self):
+        _, page = self.open(1440, 2600)
+        page.goto("/en/explore/")
+        page.wait_for_load_state("networkidle")
+        self.assertEqual(page.evaluate("scrollY"), 0)
+        self.assertTrue(page.locator(".tt-foot a[target='_blank']").last.evaluate("node => node.getBoundingClientRect().bottom < innerHeight"),
+                        "the footer's links should be on screen for this test to mean anything")
+        expect(page.locator(".tt-strip")).to_be_visible()
+
+    def test_the_strip_stays_while_the_keyboard_is_in_it(self):
+        _, page = self.open(1440, 900)
+        page.goto("/en/")
+        page.keyboard.press("Tab")
+        page.keyboard.press("Tab")
+        self.assertTrue(page.evaluate("!!document.activeElement.closest('.tt-strip')"), "Tab twice should reach a link of the strip")
+        page.evaluate("window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'})")
+        page.wait_for_timeout(500)
+        expect(page.locator(".tt-strip")).to_be_visible()
 
     def test_a_phone_held_sideways_gives_the_strip_s_height_to_the_page(self):
         """Owner's decision, 23 December 2026: on a phone on its side the strip is left out. The links stay further down."""

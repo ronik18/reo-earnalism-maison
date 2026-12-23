@@ -17,6 +17,7 @@ function shell({ wide }) {
   vm.runInNewContext(source, {
     document,
     window: {
+      addEventListener() {},
       matchMedia(query) {
         assert.equal(query, "(min-width:900px)");
         return { matches: wide, addEventListener() {} };

@@ -1,4 +1,4 @@
-/* Thread and Tongues shell, below 900px: the Menu button, and focused fields kept clear of the tab bar. No dependency on room.js or app.js.
+/* Thread and Tongues shell: the follow strip steps aside; below 900px, the Menu button and focused fields kept clear of the tab bar. No dependency on room.js or app.js.
    Listens on the document, because the client's page changes replace the header while audio keeps playing. */
 (function () {
   "use strict";
@@ -39,6 +39,39 @@
       if (field === document.activeElement) field.scrollIntoView({ block: "nearest" });
     });
   });
+  // The strip steps aside while all six of its links can be seen further down, in the home page's follow section or the
+  // footer: each wholly inside the window and above the tab bar and the mini player. Never before its own row has scrolled
+  // off, which would leave an empty band, nor while the keyboard is in it.
+  var queued = false;
+  function lowerEdge() {
+    return Array.prototype.reduce.call(document.querySelectorAll(".tt-tabs,#persistent-media"), function (edge, bar) {
+      var box = bar.getBoundingClientRect();
+      return box.height > 0 ? Math.min(edge, box.top) : edge;
+    }, window.innerHeight);
+  }
+  function allSeen(selector, edge) {
+    var links = document.querySelectorAll(selector);
+    return links.length > 0 && Array.prototype.every.call(links, function (link) {
+      var box = link.getBoundingClientRect();
+      return box.height > 0 && box.top >= 0 && box.bottom <= edge + 1;
+    });
+  }
+  function place() {
+    queued = false;
+    var strip = document.querySelector(".tt-strip");
+    if (!strip) return;
+    var edge = lowerEdge();
+    strip.classList.toggle("is-away", window.scrollY >= strip.offsetHeight && !strip.querySelector(":focus-visible") &&
+      (allSeen('#tt-follow a[target="_blank"]', edge) || allSeen('.tt-foot a[target="_blank"]', edge)));
+  }
+  function later() { if (!queued) { queued = true; requestAnimationFrame(place); } }
+  window.addEventListener("scroll", later, { passive: true });
+  window.addEventListener("resize", later);
+  window.addEventListener("maison:navigated", later);
+  // The player opens, grows and closes without the page moving.
+  var dock = document.getElementById("persistent-media");
+  if (dock && window.ResizeObserver) new ResizeObserver(later).observe(dock);
+  later();
   var close = function (event) { var menu = event.matches && parts(); if (menu) set(menu, false); };
   if (wide.addEventListener) wide.addEventListener("change", close); else wide.addListener(close);
 })();
