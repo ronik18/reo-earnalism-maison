@@ -311,3 +311,46 @@ for (const width of [1440, 390])
     expect(missing.filter((url) => !/\/api\/v1\//.test(url))).toEqual([]);
     await context.close();
   });
+
+// ---- Earnalism's own accounts -------------------------------------------------------------------------------------
+const ACCOUNTS = ['https://www.youtube.com/@theearnalism', 'https://www.instagram.com/theearnalism/', 'https://www.facebook.com/theearnalism/',
+  'https://x.com/theearnalism', 'https://www.linkedin.com/company/theearnalism/', 'https://www.threads.com/@theearnalism'];
+const NAMES = ['YouTube', 'Instagram', 'Facebook', 'X', 'LinkedIn', 'Threads'];
+const PLACES = { strip: 'nav.tt-follow a', home: '#tt-follow a', footer: 'footer li a[href^="https://"]' };
+
+for (const width of [1440, 390, 320])
+  test(`the follow links are named, safe, large enough and reached by keyboard at ${width}`, async ({ browser }) => {
+    const { context, page, faults } = await open(browser, { width });
+    await page.goto(`${SITE.base}/en/`);
+    await settle(page);
+    for (const [place, selector] of Object.entries(PLACES)) {
+      const links = page.locator(selector);
+      await expect(links, place).toHaveCount(ACCOUNTS.length);
+      for (const [index, address] of ACCOUNTS.entries()) {
+        const link = links.nth(index), where = `${place} ${NAMES[index]} at ${width}`;
+        await expect(link, where).toBeVisible();
+        await expect(link, where).toHaveAttribute('href', address);
+        await expect(link, where).toHaveAttribute('target', '_blank');
+        await expect(link, where).toHaveAttribute('rel', 'noopener');
+        await expect(link, where).toHaveAccessibleName(new RegExp(`\\b${NAMES[index]}\\b`));
+        const box = await link.boundingBox();
+        expect.soft(Math.min(box.width, box.height), `${where} touch target`).toBeGreaterThanOrEqual(44);
+        expect.soft(box.x >= 0 && box.x + box.width <= width, `${where} inside the screen`).toBe(true);
+      }
+    }
+    // Tab through the whole page: every one of the links is stopped at, with a focus ring drawn.
+    const reached = new Set();
+    for (let step = 0; step < 300 && reached.size < 18; step += 1) {
+      await page.keyboard.press('Tab');
+      const found = await page.evaluate((places) => {
+        const at = document.activeElement, place = Object.keys(places).find((name) => at.matches(places[name]));
+        return place && { key: `${place} ${at.href}`, ring: getComputedStyle(at).outlineStyle !== 'none' && parseFloat(getComputedStyle(at).outlineWidth) >= 2 };
+      }, PLACES);
+      if (found) { expect.soft(found.ring, `focus ring on ${found.key}`).toBe(true); reached.add(found.key); }
+    }
+    expect([...reached].length, 'links reached by Tab').toBe(18);
+    expect(await overflow(page)).toEqual([]);
+    await page.screenshot({ path: path.join(SHOTS, `follow-${width}.png`), fullPage: true });
+    expect(faults).toEqual([]);
+    await context.close();
+  });

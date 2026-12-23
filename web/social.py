@@ -1,36 +1,43 @@
-"""Earnalism's own social accounts. Only an address the owner has confirmed in contracts/social-links.json is shown."""
+"""Earnalism's own social accounts. An address is shown only when it is exactly the account the owner confirmed and
+contracts/social-links.json records that confirmation."""
 import json
-from urllib.parse import urlsplit
+import re
+from datetime import date
 
 from django.conf import settings
 
 from .i18n import text
 
 CONTRACT = settings.BASE_DIR / "contracts/social-links.json"
+# The owner's six accounts, as confirmed on 2026-12-23. An account that moves is changed here and in the contract.
 NETWORKS = (
-    ("youtube", "YouTube", {"youtube.com"}),
-    ("instagram", "Instagram", {"instagram.com"}),
-    ("facebook", "Facebook", {"facebook.com"}),
-    ("x", "X", {"x.com"}),
-    ("linkedin", "LinkedIn", {"linkedin.com"}),
-    ("threads", "Threads", {"threads.com", "threads.net"}),
+    ("youtube", "YouTube", "https://www.youtube.com/@theearnalism"),
+    ("instagram", "Instagram", "https://www.instagram.com/theearnalism/"),
+    ("facebook", "Facebook", "https://www.facebook.com/theearnalism/"),
+    ("x", "X", "https://x.com/theearnalism"),
+    ("linkedin", "LinkedIn", "https://www.linkedin.com/company/theearnalism/"),
+    ("threads", "Threads", "https://www.threads.com/@theearnalism"),
 )
+
+
+def is_confirmation(value) -> bool:
+    """A real date as YYYY-MM-DD, a space, then a note saying who confirmed and where."""
+    found = re.fullmatch(r"([0-9]{4}-[0-9]{2}-[0-9]{2}) +\S.*", value) if isinstance(value, str) else None
+    if not found:
+        return False
+    try:
+        date.fromisoformat(found[1])
+    except ValueError:
+        return False
+    return True
 
 
 def _contract_links():
     try:
-        return json.loads(CONTRACT.read_text(encoding="utf-8"))["links"]
+        contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+        return contract["links"] if is_confirmation(contract["confirmed"]) else {}
     except (OSError, ValueError, KeyError, TypeError):
         return {}
-
-
-def _on_own_host(url, hosts) -> bool:
-    if not isinstance(url, str) or not url.startswith("https://"):
-        return False
-    try:
-        return urlsplit(url).netloc.lower().removeprefix("www.") in hosts
-    except ValueError:
-        return False
 
 
 def social_links(raw=None) -> list[dict]:
@@ -38,6 +45,6 @@ def social_links(raw=None) -> list[dict]:
     links = _contract_links() if raw is None else raw
     if not isinstance(links, dict):
         return []
-    return [{"key": key, "name": name, "url": links[key],
+    return [{"key": key, "name": name, "url": url,
              "action": text("social_subscribe" if key == "youtube" else "social_follow")}
-            for key, name, hosts in NETWORKS if _on_own_host(links.get(key), hosts)]
+            for key, name, url in NETWORKS if links.get(key) == url]

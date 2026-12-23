@@ -78,8 +78,9 @@ Checked locally: `web/test_tt_*.py`, with the design-independent suites run agai
 
 **Before the switch to tt:**
 
-- The confirmed social addresses in `contracts/social-links.json`.
 - A check on a real phone of the on-screen keyboard with a focused field, and of a safe-area inset.
+
+**23 December 2026, social accounts.** The owner confirmed the six addresses recorded in `skills/earnalism-video/references/SOCIAL_BRAND.json` (commit `f116d0cd`) for the website; `contracts/social-links.json` holds them with that confirmation. A link shows only when it is exactly the confirmed account and the contract carries a dated confirmation. The brand record and the brand document agree; the profile kit agrees on every address it gives (it names YouTube by handle only). The destinations themselves were **not** verified: this session's network refused all six sites, and the live site carries no social links to compare. Account ownership rests on the owner's confirmation. `e2e/device/` holds a runner for a real iPhone or Android phone; it has run in Chromium emulation only, which is not device evidence, and no phone was connected.
 
 ## Next integration action
 
