@@ -45,6 +45,9 @@ def run_due_jobs(limit=25,max_seconds=45):
             elif job.kind=='scheduled_publication':
                 from operations.publication import process_scheduled_publication
                 result=process_scheduled_publication(job)
+            elif job.kind=='indexnow_submit':
+                from operations.indexnow import submit
+                result=submit(job.payload)
             elif job.kind=='catalog_cache_purge':
                 from operations.providers import purge_catalog_cache
                 result=purge_catalog_cache(job.payload)
