@@ -1,0 +1,18 @@
+{
+ "schema": "earth-stops.master-v9.build-inputs/1",
+ "note": "Sound (mix 5) reused from master v7; its sha256 is pinned in master-v7/run_master.py. Captions v7.4 are pinned in master-v9/run_master.py.",
+ "files": {
+  "contract": {
+   "path": "prove/contract-v6.json",
+   "sha256": "ba3f4c162a956a3b150a3662fcc8495bb5e6520906bba501aa499850b2b1df9d"
+  },
+  "description": {
+   "path": "release/description-youtube-v2.md",
+   "sha256": "7ec9f88685bac5755836fc83a5d6066f8faf8e57fc07a83a04ae9b05f03dd386"
+  },
+  "timing": {
+   "path": "timing/timing-v7.json",
+   "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+  }
+ }
+}
