@@ -115,31 +115,7 @@ class CorrectedPacketTests(SimpleTestCase):
         self.assertIn("Someone, I do not know who, kept forbidding me", en[36]["text"])
 
 
-class CorrectionQueueTests(TestCase):
-    def setUp(self):
-        self.owner = get_user_model().objects.create_user("owner@example.test", "Test-Only-Passphrase-47", is_verified=True)
-
-    def test_queue_puts_the_corrected_clearance_and_cover_on_the_monday_page_without_approving(self):
-        from library.models import Edition, Revision, Work
-        from operations.models import ReviewItem
-        # As in production: The Hungry Stone is live, so its edition files are informational and not queued.
-        work = Work.objects.create(slug=SLUG, title="ক্ষুধিত পাষাণ", creators=["রবীন্দ্রনাথ ঠাকুর"], house="golpo")
-        english = Edition.objects.create(work=work, slug="kshudhita-pashan-en", locale="en")
-        revision = Revision.objects.create(edition=english, title="The Hungry Stone", content_sha256="")
-        Revision.objects.filter(pk=revision.pk).update(state="live")
-        Edition.objects.filter(pk=english.pk).update(live_revision=revision)
-        out = io.StringIO()
-        call_command("queue_intake_packets", "--slug", SLUG, "--slug", "kshudhita-pashan-en", stdout=out)
-        self.assertIn("kshudhita-pashan-en: edition files skipped (informational: the edition is already live)", out.getvalue())
-        self.assertFalse(ReviewItem.objects.filter(kind="edition").exists())
-        items = {(i.kind, i.ref): i for i in ReviewItem.objects.all()}
-        for kind, ref in (("clearance", CORRECTED_CLEARANCE), ("cover", COVER)):
-            item = items[(kind, ref)]
-            self.assertEqual(item.sha256, command.sha256((REPO / ref).read_bytes()))
-            self.assertEqual((item.status, item.decided_by, item.standing), ("pending", None, False))
-        self.assertEqual(items[("clearance", CORRECTED_CLEARANCE)].summary["edition_slug"], SLUG)
-        self.assertFalse(ReviewItem.objects.exclude(status="pending").exists())
-
+class CorrectedPacketPublicationTests(TestCase):
     def test_corrected_packet_publishes_only_after_the_critic_approves_the_pair(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)

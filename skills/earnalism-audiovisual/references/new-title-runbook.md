@@ -104,7 +104,7 @@ the owner decides otherwise), because orchestrate then no longer yields that ste
 | 10 | Music and cue | `python3 -m eav.cli job music ...` -> `import` -> `python3 -m eav.cli cue --root R --scene <id> --stems <music job> --pick --tonic D` | owner runs Colab | reserved at `job music` |
 | 11 | Scene film | `python3 -m eav.cli film --root R --shots --scene <id> --logo L --end-card E --title T --author A` | none | 0 |
 | 12 | Checks | `python3 -m eav.cli qc --root R` (includes the `faces` gate and `qc/<scene>-faces.jpg`) | the minute anomaly review in `SKILL.md`; owner review of the first package | 0 |
-| 13 | Audio to Maison | `python3 -m eav.cli bundle-audio --root R --out B`, then `attach_audiovisual_audio stage` | owner approves the clearance evidence; publish only when told and where told | 0 |
+| 13 | Audio to Maison | `python3 -m eav.cli bundle-audio --root R --out B`, then `attach_audiovisual_audio stage` | the completed clearance record needs no approval; publish only when told and where told | 0 |
 
 Fixing a defect costs a re-run. Job naming (owner, 29 Nov 2026): a first attempt carries no `-rN` suffix; `-r1`
 is the first fix, `-r2` the second, and so on (a tail stays: `x-r1-house` fixes `x-house`). A fix job is a new job

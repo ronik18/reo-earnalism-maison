@@ -252,14 +252,6 @@ body[data-route=settings] .account-legal-links a{display:inline-flex;align-items
 .bfp.bfp .onboarding-steps{list-style:none;padding:0;margin:16px 0;border-top:1px solid var(--p-line)}
 .bfp.bfp .onboarding-steps li{padding:12px 4px;border-bottom:1px solid rgba(181,141,63,.55)}
 
-/* ---------- staff review ---------- */
-.bfp-review .review-item{padding:16px 0;border-top:1px solid rgba(181,141,63,.45)}
-.bfp-review .review-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 24px;margin:12px 0}
-.bfp-review .review-facts dt{color:var(--p-soft);font-size:.9375rem}
-.bfp-review .review-facts dd{margin:0;font-weight:500}
-.bfp-review .review-covers{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
-.bfp-review .review-covers img{display:block;max-width:100%;height:auto;box-shadow:var(--p-shadow)}
-
 /* ---------- standalone region page (no shared header) ---------- */
 body.launch-unavailable{background:var(--bf-paper,#FBF6EC);color:var(--bf-ink,#2A0B14)}
 .launch-unavailable .room-top{background:var(--bf-paper,#FBF6EC);border-bottom:1px solid rgba(181,141,63,.45);height:76px;overflow:hidden}

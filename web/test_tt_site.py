@@ -26,7 +26,7 @@ NOT_A_PAGE = {
     "webmanifest": "JSON",
     "service-worker": "a script", "sign-out": "redirects home", "audio-preview": "redirects to the sample", "player-unit": "redirects to the player",
     "player": "redirects to the player", "video": "redirects to the player", "badge-issue": "redirects to the badge or back to the track",
-    "badge-svg": "a picture", "badge-withdraw": "a form post", "worksheet": "a PDF", "staff-review-cover": "a picture"}
+    "badge-svg": "a picture", "badge-withdraw": "a form post", "worksheet": "a PDF"}
 # 120 characters with no place to break: the hardest title a card can be given.
 LONG_ENGLISH = ("Counterrevolutionaries" * 6)[:120]
 LONG_BENGALI = ("প্রত্যাবর্তনপ্রতিদ্বন্দ্বিতা" * 6)[:119] + "র"

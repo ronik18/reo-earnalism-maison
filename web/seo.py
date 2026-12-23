@@ -1,7 +1,7 @@
 """Per-page title, description and sharing tags, plus /sitemap.xml, /robots.txt, /favicon.ico and /site.webmanifest.
 
 Every absolute URL starts from settings.PUBLIC_BASE_URL (https://theearnalism.com in production).
-Sharing tags are left off private pages: staff review, account pages, token links and draft editions.
+Sharing tags are left off private pages: account pages, token links and draft editions.
 """
 import json
 import xml.etree.ElementTree as ET
@@ -30,7 +30,7 @@ SVG_SIZE = 480  # the badge emblem is drawn on a 480-unit square
 # Pages with no sharing tags: signed-in, staff and token pages. The public badge page is not listed: it carries
 # sharing tags (its emblem is the share image) but stays noindex like every page that does not set allow_index.
 PRIVATE_ROUTES = {
-    "vault", "personal-list", "downloads", "settings", "checkout", "staff-review", "staff-review-cover",
+    "vault", "personal-list", "downloads", "settings", "checkout",
     "badge-issue", "badge-withdraw", "classroom", "password-reset-confirm", "verify-email",
     "welcome", "independent-account", "sign-out", "verify-landing", "reset-landing", "email-link-landing",
 }

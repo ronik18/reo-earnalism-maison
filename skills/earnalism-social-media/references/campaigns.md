@@ -12,7 +12,7 @@ Platforms (1–3):     …
 Hero moments:        tease: … · launch: … · sustain: …
 Proof available:     <only real things: the film exists, N chapters, a teacher quote with permission>
 Urgency (if any):    <a real date or limit, or "none">
-Owner approvals:     <what needs the Monday page / exact-action authority>
+Owner approvals:     <what needs exact-action authority>
 ```
 
 ## Campaign A: first audiobook film (বিচারক, then each new film)
