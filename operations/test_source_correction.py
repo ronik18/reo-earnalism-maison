@@ -32,7 +32,8 @@ COVER = f"library/intake/{SLUG}/cover_provenance.json"
 EN_CLEARANCE = "docs/evidence/publication-clearance-kshudhita-pashan-en-draft.json"
 # Queries of one ordinary (no anchor map) Reader publish through transition_revision with prepared validation.
 # 63 with six active regions (was 69 with nine; BR, MY and ID deferred 29 Nov 2026): the publish checks each region.
-ORDINARY_PUBLISH_QUERIES = 63
+# 64 since PR 164 (23 Dec 2026): a publish also looks up the title's learning tracks to tell IndexNow.
+ORDINARY_PUBLISH_QUERIES = 64
 # Queries of a reader position save and a note create on the live revision (hot path), unchanged by round 6.
 READER_SET_PROGRESS_QUERIES = 14
 READER_CREATE_ANNOTATION_QUERIES = 13
