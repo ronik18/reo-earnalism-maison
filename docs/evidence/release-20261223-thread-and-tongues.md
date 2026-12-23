@@ -30,3 +30,12 @@
 - **Deploy:** `dep-dclpd9ek1f9s738kp3j0`, live.
 - **Checks on theearnalism.com:** 74 visits with no fault but the deliberate not-found page. The strip is hidden on `/en/` and `/en/explore/` at 740x360, 844x390 and 932x430 with touch, and shown at 390x844; no sideways scrolling. Playback was not tried on the live site, and no real phone.
 - **Rollback of this change only:** set `STATIC_RELEASE_ID` back to `121aeb50d511c17f5796152a124279f1c59e29531672df4ef982e17e89d7402e` and deploy `4ac74e84`. The rollbacks above name the releases as they stood before it.
+
+## Later the same day: the follow strip beside the same links (#159)
+
+- **Owner instructions:** on a screenshot of the strip above the follow section, "Doesn't it look redundant? Could you fix and take the smartest action", then "Merge and deploy".
+- **Pull request:** ronik18/reo-earnalism-maison#159, merged as `8bf1f03c3ae826dad8ac5cef5e65e27a39edddb9` after all four checks passed on its head `b1ae02a8`. No migration.
+- **Static release `8743e33709c7423ec011b8c24ca6ecd47c49322e57bb53bc8f7914b7dc8a1c75`:** 273 files, built and uploaded as above (273 created), verified 273/273.
+- **Deploy:** `dep-dclrgjqfngtc73djrr8g`, live.
+- **Checks on theearnalism.com:** 74 visits with no fault but the deliberate not-found page. At 1440x900 and 390x844 the strip hides at the home page's follow section and at the footer of `/en/` and `/en/explore/`, and shows at the top and above the section. At 844x390 with touch it stays hidden, as before. The player was not tried on the live site, and no real phone.
+- **Rollback of this change only:** set `STATIC_RELEASE_ID` back to `6d2bc351c91a429392b005993d687c9337b301ee41a8f05a96644d9e300b5207` and deploy `764472f4`. The rollbacks above name the releases as they stood before it.
