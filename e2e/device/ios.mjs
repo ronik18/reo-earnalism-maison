@@ -74,6 +74,7 @@ export async function iosDriver({ simulator, driverPort, cleanups, secrets, star
   cleanups.push(() => driver.close());
   secrets.push(capabilities["safari:deviceUDID"], capabilities["safari:deviceName"]);
   const probe = (name, argument) => driver.execute(measureInPage, [name, argument ?? null]);
+  const userAgent = await driver.execute(() => navigator.userAgent, null).catch(() => undefined);
   const landscape = async () => {
     const { width, height } = await probe("viewport");
     return width > height;
@@ -84,7 +85,7 @@ export async function iosDriver({ simulator, driverPort, cleanups, secrets, star
   };
   return {
     kind: "ios",
-    identity: iosIdentity({ simulator }, capabilities),
+    identity: iosIdentity({ simulator }, capabilities, userAgent),
     keyboard: { real: true, unsure: true }, // whether a WebDriver click opens the keyboard is not known yet
     pairs: [["portrait", "landscape"]],
     completeFaults: false,

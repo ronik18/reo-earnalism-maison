@@ -35,6 +35,13 @@ export async function adbDevices(adb) {
   return stdout.split("\n").slice(1).map((line) => line.trim().split(/\s+/)).filter((parts) => parts.length >= 2).map(([serial, state]) => ({ serial, state }));
 }
 
+/** What the browser behind the forward says it is: the package it names to the debugger, and what its page reads as the
+ * user agent. What cannot be read is left out, and proves nothing. */
+export async function chromeBehind(endpoint, page) {
+  const version = await fetch(`${endpoint}/json/version`).then((response) => response.json()).catch(() => ({}));
+  return { package: version["Android-Package"], userAgent: await page.evaluate(() => navigator.userAgent).catch(() => undefined) };
+}
+
 export function chooseSerial(serials, index) {
   if (!serials.length) throw new Error("connect an Android device: adb lists none");
   if (index === undefined) {
@@ -123,6 +130,7 @@ export async function androidDriver({ port, base, index, cleanups, secrets }) {
   cleanups.push(() => browser.close());
   const page = await browser.contexts()[0].newPage();
   const common = await chromiumPage(page, base);
+  const chrome = await chromeBehind(`http://127.0.0.1:${local}`, page);
   /** Removes what the run put in the phone's Chrome for this loopback address, and nothing else. */
   const forget = async () => {
     const { cookies } = await common.session.send("Network.getCookies", { urls: [`${base}/`] });
@@ -162,7 +170,7 @@ export async function androidDriver({ port, base, index, cleanups, secrets }) {
   return {
     ...common,
     kind: "android",
-    identity: { ...androidIdentity(props, serial), browser: `Chrome ${browser.version()}` },
+    identity: { ...androidIdentity(props, serial, chrome), browser: `Chrome ${browser.version()}` },
     keyboard: { real: true },
     pairs: [["portrait", "landscape"]],
     keyboardShown,

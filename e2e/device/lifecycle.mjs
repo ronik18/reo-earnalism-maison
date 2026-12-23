@@ -1,7 +1,7 @@
 // How a run ends: what it changed is put back, last change first, also when it is interrupted, and the evidence goes to a
 // folder only its owner can read.
 import { spawn } from "node:child_process";
-import { chmod, mkdir, readdir, realpath } from "node:fs/promises";
+import { chmod, lstat, mkdir, readdir, readlink, realpath } from "node:fs/promises";
 import path from "node:path";
 
 /** Runs the list of cleanups. `cleanups.stopping` tells the run to change nothing more; what is added meanwhile is run too. */
@@ -37,14 +37,31 @@ export function detached(command, args, options) {
   });
 }
 
-const within = (folder, root) => !path.relative(root, folder).startsWith("..");
+function within(folder, root) {
+  const from = path.relative(root, folder);
+  return from !== ".." && !from.startsWith(`..${path.sep}`) && !path.isAbsolute(from);
+}
+
+/** Where a path really leads, following links, also where the end of it does not exist yet. */
+async function leadsTo(target) {
+  try {
+    return await realpath(target);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  const parent = path.dirname(target);
+  if (parent === target) return target;
+  const here = path.join(await leadsTo(parent), path.basename(target));
+  const link = await lstat(here).catch(() => null);
+  return link?.isSymbolicLink() ? leadsTo(path.resolve(path.dirname(here), await readlink(here))) : here;
+}
 
 /** Makes `out` a folder for this run's evidence: outside `repository`, new or empty, and readable by its owner only. */
 export async function prepareEvidence(out, repository) {
-  const outside = "evidence has to be written outside the repository";
-  if (within(out, repository)) throw new Error(outside);
+  // Links are followed before anything is made, so that not even a folder appears in the repository.
+  if (within(out, repository) || within(await leadsTo(path.resolve(out)), await leadsTo(path.resolve(repository))))
+    throw new Error("evidence has to be written outside the repository");
   await mkdir(out, { recursive: true, mode: 0o700 });
-  if (within(await realpath(out), await realpath(repository).catch(() => repository))) throw new Error(outside);
   if ((await readdir(out)).length) throw new Error("the evidence folder is not empty; name a new one with --out");
   await chmod(out, 0o700);
 }

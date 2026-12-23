@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { EventEmitter } from "node:events";
-import { mkdtemp, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -99,6 +99,27 @@ test("the evidence folder is private, new or empty, and outside the repository",
     await writeFile(path.join(out, "old.png"), "x");
     await assert.rejects(prepareEvidence(out, repo), /not empty/);
     assert.deepEqual(await readdir(out), ["old.png"]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("a link into the repository gets nothing written there, not even a folder", async () => {
+  const root = await mkdtemp(path.join(tmpdir(), "device-test-"));
+  try {
+    const repo = path.join(root, "repo");
+    await mkdir(path.join(repo, "e2e"), { recursive: true });
+    await symlink(path.join(repo, "e2e"), path.join(root, "link"));
+    await symlink(path.join(repo, "not-yet"), path.join(root, "dangling"));
+    await symlink(repo, path.join(root, "repo-alias"));
+    for (const [out, repository] of [[path.join(root, "link"), repo], [path.join(root, "link", "new", "deeper"), repo],
+      [path.join(root, "dangling"), repo], [path.join(root, "dangling", "run"), repo],
+      [path.join(repo, "e2e", "run"), path.join(root, "repo-alias")], [path.join(root, "repo-alias", "run"), repo]])
+      await assert.rejects(prepareEvidence(out, repository), /outside the repository/, out);
+    assert.deepEqual([await readdir(repo), await readdir(path.join(repo, "e2e"))], [["e2e"], []]);
+    // A folder of the repository may be named with two dots; that does not put it outside.
+    await assert.rejects(prepareEvidence(path.join(repo, "..evidence"), repo), /outside the repository/);
+    await prepareEvidence(path.join(root, "out", "run"), path.join(root, "repo-alias"));
   } finally {
     await rm(root, { recursive: true, force: true });
   }

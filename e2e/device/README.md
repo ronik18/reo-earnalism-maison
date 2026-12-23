@@ -37,8 +37,15 @@ minutes for all three).
 
 Evidence goes to `~/maison-device-evidence/<time>-<platform>/` (never inside the repository; readable by you only):
 `evidence.json` and numbered screenshots. Serial numbers, UDIDs, device names and home folder paths are taken out of the
-JSON and of error messages. A run that is not on a physical device says `"physical": false` and is titled EMULATED. The
-exit code is 1 if anything failed.
+JSON and of error messages, and credentials out of addresses. `site` is the address tested, without query or fragment.
+`revision` is this checkout's when the run serves the site itself; of a site you supply it is `unknown` unless you pass
+`--revision`. The exit code is 1 if anything failed.
+
+A run is titled a physical device run (`"physical": true`) only when every part is proven. Android: a cabled device (not
+one reached over the network) that says what it is, shows no sign of an emulator, and whose own Chrome is the browser
+behind the run's `adb` forward. iPhone: safaridriver says it is no simulator and the browser says iPhone. An emulator, a
+simulator or a headless browser is titled EMULATED; anything unproven, an iPad included, is titled UNCONFIRMED. Neither is
+evidence from a physical device.
 
 **Look at the screenshots before sharing them.** They show the page only, except those named `...-keyboard` from an Android
 run: these are of the whole screen, to show the keyboard, and **can show names, addresses and passwords the keyboard or
@@ -61,7 +68,8 @@ Settings > Apps > Safari > Advanced: turn on Web Inspector and Remote Automation
 
 - `node e2e/device/run.mjs ios --url URL --seed FILE`: an iPhone cannot reach the Mac's loopback address, so you supply a
   seeded site it can reach and its seed file (`TT_PAGES_SEED_OUT`). Serving it beyond 127.0.0.1 needs the owner's approval;
-  nothing here does it. Serve it with `e2e.device.settings`, or the request limits will refuse a run.
+  nothing here does it. Serve it with `e2e.device.settings`, or the request limits will refuse a run. Add `--revision SHA`,
+  the revision that site runs.
 - `node e2e/device/run.mjs ios --simulator`: serves the site itself; the result is EMULATED. Untested, also with
   `xcode-select` pointing at the Command Line Tools, which the runner does not change.
 

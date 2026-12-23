@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import * as rules from "./rules.mjs";
-import { inputText, readScreen, toScreen, withRotationRestored } from "./android.mjs";
+import { chromeBehind, inputText, readScreen, toScreen, withRotationRestored } from "./android.mjs";
 import { webdriver } from "./ios.mjs";
 import { diagnose } from "./preflight.mjs";
 import { measureInPage } from "./measure.mjs";
@@ -162,33 +162,93 @@ test("faults fail; a driver that cannot see all of them never passes", () => {
 });
 
 const phone = { "ro.product.manufacturer": "Google", "ro.product.model": "Pixel 8", "ro.build.version.release": "15", "ro.hardware": "shiba",
-  "ro.build.fingerprint": "google/shiba/shiba:15/AP4A/1:user/release-keys", "ro.kernel.qemu": "", "ro.boot.qemu": "" };
+  "ro.build.fingerprint": "google/shiba/shiba:15/AP4A/1:user/release-keys", "ro.build.characteristics": "nosdcard", "ro.kernel.qemu": "", "ro.boot.qemu": "" };
+// What the browser behind the forward says it is, when it is the phone's own Chrome.
+const chrome = { package: "com.android.chrome",
+  userAgent: "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36" };
+const HEADLESS = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.0.0 Safari/537.36";
+const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1";
 
 test("only a real Android phone is marked physical", () => {
-  assert.deepEqual(rules.androidIdentity(phone, "39041FDJH00ABC"), { model: "Google Pixel 8", os: "Android 15", physical: true });
-  assert.equal(rules.androidIdentity(phone, "192.168.1.20:5555").physical, true);
-  assert.equal(rules.androidIdentity(phone, "emulator-5554").physical, false);
+  assert.deepEqual(rules.androidIdentity(phone, "39041FDJH00ABC", chrome), { model: "Google Pixel 8", os: "Android 15", physical: true });
+  assert.equal(rules.androidIdentity(phone, "emulator-5554", chrome).physical, false);
   for (const emulated of [{ "ro.hardware": "ranchu" }, { "ro.hardware": "" }, { "ro.kernel.qemu": "1" }, { "ro.boot.qemu": "1" },
     { "ro.product.model": "sdk_gphone64_arm64" }, { "ro.build.fingerprint": "generic/vbox86p/x:12" }, { "ro.build.characteristics": "nosdcard,emulator" },
     { "ro.product.manufacturer": "Genymotion" }, { "ro.product.manufacturer": "Waydroid" }, { "ro.hardware": "redroid" }, { "ro.product.model": "redroid13_arm64" },
-    { "ro.hardware": "android_x86_64" }, { "ro.product.model": "Subsystem for Android(TM)" }, { "ro.product.manufacturer": "unknown" }, { "ro.product.manufacturer": "" }])
-    assert.equal(rules.androidIdentity({ ...phone, ...emulated }, "39041FDJH00ABC").physical, false, JSON.stringify(emulated));
+    { "ro.hardware": "android_x86_64" }, { "ro.product.model": "Subsystem for Android(TM)" }, { "ro.product.manufacturer": "unknown" }, { "ro.product.manufacturer": "" },
+    { "ro.hardware": "vbox_x86" }, { "ro.hardware": "qemu_goldfish" }, { "ro.product.manufacturer": "Genymotion Ltd" }])
+    assert.equal(rules.androidIdentity({ ...phone, ...emulated }, "39041FDJH00ABC", chrome).physical, false, JSON.stringify(emulated));
 });
 
-test("only a real iPhone or iPad is marked physical, and neither its name nor its UDID is kept", () => {
+test("anything a phone does not say, or says as unknown, is never a phone", () => {
+  const unconfirmed = (props, serial, browser, why) => {
+    const identity = rules.androidIdentity(props, serial, browser);
+    assert.deepEqual([identity.physical, identity.unconfirmed], [false, true], why);
+  };
+  for (const name of ["ro.hardware", "ro.product.model", "ro.product.manufacturer", "ro.build.fingerprint", "ro.build.characteristics"])
+    for (const value of ["", " ", "unknown", "Unknown", undefined]) unconfirmed({ ...phone, [name]: value }, "39041FDJH00ABC", chrome, `${name}=${value}`);
+  for (const name of ["ro.kernel.qemu", "ro.boot.qemu"]) {
+    for (const value of ["yes", "unknown", undefined]) unconfirmed({ ...phone, [name]: value }, "39041FDJH00ABC", chrome, `${name}=${value}`);
+    assert.equal(rules.androidIdentity({ ...phone, [name]: "0" }, "39041FDJH00ABC", chrome).physical, true);
+  }
+  // A device reached over the network, by address or by its mDNS name, or one adb cannot name.
+  for (const serial of ["192.168.1.20:5555", "localhost:5555", "adb-39041FDJH00ABC-vWgJpq._adb-tls-connect._tcp", "", "unknown", "????????????", undefined])
+    unconfirmed(phone, serial, chrome, `serial ${serial}`);
+});
+
+test("the browser driven has to be that phone's own Chrome", () => {
+  for (const browser of [undefined, {}, { userAgent: chrome.userAgent }, { package: "com.android.chrome" }, { ...chrome, package: "org.chromium.webview_shell" },
+    { ...chrome, userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/140.0" }]) {
+    const identity = rules.androidIdentity(phone, "39041FDJH00ABC", browser);
+    assert.deepEqual([identity.physical, identity.unconfirmed], [false, true], JSON.stringify(browser));
+  }
+  const headless = rules.androidIdentity(phone, "39041FDJH00ABC", { package: undefined, userAgent: HEADLESS });
+  assert.deepEqual([headless.physical, headless.unconfirmed], [false, undefined]);
+});
+
+test("what the browser says of itself is read from this run's forward and from the page", async () => {
+  const server = createServer((request, response) => {
+    response.end(JSON.stringify(request.url === "/json/version" ? { "Android-Package": "com.android.chrome", "User-Agent": "not this one" } : {}));
+  });
+  await new Promise((done) => server.listen(0, "127.0.0.1", done));
+  const { port } = server.address();
+  try {
+    assert.deepEqual(await chromeBehind(`http://127.0.0.1:${port}`, { evaluate: async () => chrome.userAgent }), chrome);
+  } finally {
+    await new Promise((done) => server.close(done));
+  }
+  // What cannot be read proves nothing.
+  assert.deepEqual(await chromeBehind(`http://127.0.0.1:${port}`, { evaluate: async () => { throw new Error("gone"); } }),
+    { package: undefined, userAgent: undefined });
+});
+
+test("only a real iPhone is marked physical, and neither its name nor its UDID is kept", () => {
   const capabilities = { platformName: "iOS", browserVersion: "18.2", "safari:platformVersion": "18.2", "safari:deviceType": "iPhone",
-    "safari:deviceName": "A person's iPhone", "safari:deviceUDID": "00008110-000A1111222233" };
-  const real = rules.iosIdentity({ simulator: false }, capabilities);
+    "safari:useSimulator": false, "safari:deviceName": "A person's iPhone", "safari:deviceUDID": "00008110-000A1111222233" };
+  const real = rules.iosIdentity({ simulator: false }, capabilities, IPHONE);
   assert.deepEqual(real, { model: "iPhone", os: "iOS 18.2", browser: "Safari 18.2", physical: true });
-  assert.equal(rules.iosIdentity({ simulator: true }, capabilities).physical, false);
-  assert.equal(rules.iosIdentity({ simulator: false }, { ...capabilities, "safari:useSimulator": true }).physical, false);
-  assert.equal(rules.iosIdentity({ simulator: false }, { ...capabilities, "safari:deviceName": "iPhone 16 Simulator" }).physical, false);
-  assert.equal(rules.iosIdentity({ simulator: false }, { ...capabilities, platformName: "macOS" }).physical, false);
+  const not = (run, more, userAgent) => rules.iosIdentity(run, { ...capabilities, ...more }, userAgent);
+  assert.equal(not({ simulator: true }, {}, IPHONE).physical, false);
+  assert.equal(not({ simulator: false }, { "safari:useSimulator": true }, IPHONE).physical, false);
+  assert.equal(not({ simulator: false }, { "safari:deviceName": "iPhone 16 Simulator" }, IPHONE).physical, false);
+  assert.equal(not({ simulator: false }, { platformName: "macOS" }, IPHONE).physical, false);
+  assert.equal(not({ simulator: false }, {}, HEADLESS).physical, false);
+});
+
+test("an iPhone has to be said to be no simulator, and its browser to say iPhone", () => {
+  const capabilities = { platformName: "iOS", "safari:useSimulator": false };
+  for (const [more, userAgent] of [[{ "safari:useSimulator": undefined }, IPHONE], [{}, undefined], [{}, ""],
+    [{}, "Mozilla/5.0 (iPad; CPU OS 18_2 like Mac OS X) Safari/604.1"], [{}, "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605"]]) {
+    const identity = rules.iosIdentity({ simulator: false }, { ...capabilities, ...more }, userAgent);
+    assert.deepEqual([identity.physical, identity.unconfirmed], [false, true], `${JSON.stringify(more)} ${userAgent}`);
+  }
 });
 
 test("evidence is titled as emulated unless the device is physical, and carries no serial number", () => {
   assert.match(rules.evidenceTitle({ physical: false, model: "Chromium" }), /^EMULATED/);
   assert.match(rules.evidenceTitle({ physical: true, model: "Google Pixel 8" }), /^Physical device run: Google Pixel 8$/);
+  // A device that could not be proven either way is not called emulated.
+  assert.match(rules.evidenceTitle({ physical: false, unconfirmed: true, model: "Google Pixel 8" }), /^UNCONFIRMED \(not evidence from a physical device\)/);
   assert.deepEqual(rules.redact({ a: ["device 39041FDJH00ABC offline"], b: 2, c: null }, ["39041FDJH00ABC", ""]),
     { a: ["device [device] offline"], b: 2, c: null });
 });
@@ -208,6 +268,21 @@ test("the git revision in the evidence is not taken for a UDID", () => {
   const written = rules.sanitizeEvidence({ title: "x", revision, stoppedBy: "no 0123456789abcdef0123456789abcdef01234567" }, [], "");
   assert.deepEqual(written, { title: "x", revision, stoppedBy: "no [device]" });
   assert.deepEqual(Object.keys(written), ["title", "revision", "stoppedBy"]);
+});
+
+test("the served revision of a site the run does not serve is unknown unless it is given", () => {
+  const checkout = "1be02ad16295de0711e455dc5d217943ef9cbff9";
+  assert.equal(rules.servedRevision({ external: true, given: undefined, checkout }), "unknown");
+  assert.equal(rules.servedRevision({ external: true, given: "9b623a5", checkout }), "9b623a5");
+  assert.equal(rules.servedRevision({ external: false, given: "9b623a5", checkout }), checkout);
+});
+
+test("the site's address is kept without credentials, query or fragment, and no address carries credentials", () => {
+  assert.equal(rules.siteAddress("https://user:secret@site.example/maison?token=abc#x"), "https://site.example/maison");
+  assert.equal(rules.redact("landed on https://user:secret@site.example/en/ and http://a@b.example", [], ""),
+    "landed on https://site.example/en/ and http://b.example");
+  // An @ later in an address is not a credential.
+  assert.equal(rules.redact("https://www.youtube.com/@theearnalism", [], ""), "https://www.youtube.com/@theearnalism");
 });
 
 test("a run passes only without failures, and says what was not checked", () => {

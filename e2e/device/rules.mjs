@@ -157,37 +157,61 @@ export function noFaults(faults, complete) {
 }
 
 // ---- which device, and what may be written about it
-const EMULATOR_HARDWARE = /^(goldfish|ranchu|vbox86|cutf|redroid|android_x86)|cuttlefish/i;
-const EMULATOR_NAME = /sdk_|google_sdk|emulator|android sdk built for|generic|vbox|cuttlefish|redroid|waydroid|subsystem for android/i;
-/** Makers that are no phone's: emulators, containers and builds that name none. */
-const EMULATOR_MAKER = /^(genymotion|waydroid|redroid|unknown|)$/i;
-/** `props` are getprop values. Physical only when the phone names its hardware and nothing says it is emulated. */
-export function androidIdentity(props, serial) {
-  const hardware = props["ro.hardware"] ?? "";
-  const physical = Boolean(hardware) && !EMULATOR_HARDWARE.test(hardware) && props["ro.kernel.qemu"] !== "1" && props["ro.boot.qemu"] !== "1"
-    && !serial.startsWith("emulator-") && !/emulator/i.test(props["ro.build.characteristics"] ?? "") && !EMULATOR_MAKER.test((props["ro.product.manufacturer"] ?? "").trim())
-    && !EMULATOR_NAME.test(`${props["ro.product.manufacturer"]} ${props["ro.product.model"]} ${props["ro.build.fingerprint"]}`);
-  return { model: `${props["ro.product.manufacturer"] ?? ""} ${props["ro.product.model"] ?? "Android device"}`.trim(), os: `Android ${props["ro.build.version.release"] ?? "?"}`, physical };
+// "physical" needs every part proven. What is not proven is "unconfirmed" where nothing says it is emulated; neither is
+// evidence from a physical device.
+const EMULATOR_HARDWARE = /goldfish|ranchu|vbox|cutf|cuttlefish|^(redroid|android_x86)/i;
+const EMULATOR_NAME = /sdk_|google_sdk|emulator|android sdk built for|generic|genymotion|vbox|cuttlefish|redroid|waydroid|subsystem for android/i;
+/** What a phone always says about itself. */
+const DESCRIBED = ["ro.hardware", "ro.product.model", "ro.product.manufacturer", "ro.build.fingerprint", "ro.build.characteristics"];
+/** Something was said: not nothing, "unknown", or adb's question marks. */
+const known = (value) => typeof value === "string" && !/^\s*(unknown|\?*)\s*$/i.test(value);
+/** A serial number of a cabled device: a device reached over the network is listed by its address or mDNS name. */
+const cabled = (serial) => known(serial) && !serial.includes(":") && !serial.includes("._");
+const headless = (userAgent) => /headless/i.test(userAgent ?? "");
+/** Chrome on Android names its package to the debugger; a desktop or headless browser behind the forward does not. */
+const phonesChrome = ({ package: name, userAgent }) => name === "com.android.chrome" && /Android/.test(userAgent ?? "");
+const identityOf = (facts, emulated, proven) => ({ ...facts, physical: !emulated && proven, ...(!emulated && !proven && { unconfirmed: true }) });
+
+/** `props` are getprop values, `chrome` what the browser behind the forward says it is: its `package` and `userAgent`. */
+export function androidIdentity(props, serial, chrome = {}) {
+  const emulated = EMULATOR_HARDWARE.test(props["ro.hardware"] ?? "") || props["ro.kernel.qemu"] === "1" || props["ro.boot.qemu"] === "1"
+    || String(serial).startsWith("emulator-") || /emulator/i.test(props["ro.build.characteristics"] ?? "") || headless(chrome.userAgent)
+    || EMULATOR_NAME.test(`${props["ro.product.manufacturer"]} ${props["ro.product.model"]} ${props["ro.build.fingerprint"]}`);
+  const proven = DESCRIBED.every((name) => known(props[name])) && ["ro.kernel.qemu", "ro.boot.qemu"].every((name) => ["", "0"].includes(props[name]))
+    && cabled(serial) && phonesChrome(chrome);
+  return identityOf({ model: `${props["ro.product.manufacturer"] ?? ""} ${props["ro.product.model"] ?? "Android device"}`.trim(),
+    os: `Android ${props["ro.build.version.release"] ?? "?"}` }, emulated, proven);
 }
-/** Only these fields of safaridriver's answer are kept: it also sends the device's name and UDID. */
-export function iosIdentity({ simulator }, capabilities) {
-  const physical = !simulator && /^ios$/i.test(capabilities.platformName ?? "") && capabilities["safari:useSimulator"] !== true
-    && !/simulator/i.test(capabilities["safari:deviceName"] ?? "");
-  return { model: capabilities["safari:deviceType"] ?? "iOS device", os: `iOS ${capabilities["safari:platformVersion"] ?? capabilities["safari:platformBuildVersion"] ?? "?"}`,
-    browser: `Safari ${capabilities.browserVersion ?? "?"}`, physical };
+/** Only these fields of safaridriver's answer are kept: it also sends the device's name and UDID. An iPhone is proven only
+ * by the driver saying it is no simulator and the browser saying it is an iPhone. */
+export function iosIdentity({ simulator }, capabilities, userAgent) {
+  const emulated = simulator || capabilities["safari:useSimulator"] === true || /simulator/i.test(capabilities["safari:deviceName"] ?? "") || headless(userAgent);
+  const proven = /^ios$/i.test(capabilities.platformName ?? "") && capabilities["safari:useSimulator"] === false && /\(iPhone;/.test(userAgent ?? "");
+  return identityOf({ model: capabilities["safari:deviceType"] ?? "iOS device", os: `iOS ${capabilities["safari:platformVersion"] ?? capabilities["safari:platformBuildVersion"] ?? "?"}`,
+    browser: `Safari ${capabilities.browserVersion ?? "?"}` }, emulated, proven);
 }
-export const evidenceTitle = ({ physical, model }) =>
-  physical ? `Physical device run: ${model}` : `EMULATED (not evidence from a physical device): ${model}`;
+export const evidenceTitle = ({ physical, unconfirmed, model }) =>
+  physical ? `Physical device run: ${model}` : `${unconfirmed ? "UNCONFIRMED" : "EMULATED"} (not evidence from a physical device): ${model}`;
+
+/** The revision the site under test runs: this checkout's when the run serves the site itself. Of a site someone else
+ * serves it is unknown unless given. */
+export const servedRevision = ({ external, given, checkout }) => (external ? given || "unknown" : checkout);
+/** The address of the site, without credentials, query or fragment. */
+export function siteAddress(address) {
+  const { origin, pathname } = new URL(address);
+  return `${origin}${pathname}`;
+}
 
 // The shapes of an Apple device's UDID. A Simulator's is a UUID with capital letters; the site's own identifiers have none.
 const UDIDS = [/\b[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16}\b/g, /\b[0-9a-f]{40}\b(?!\.)/g, /\b(?=[0-9-]*[A-F])[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\b/g];
-/** Takes serial numbers, UDIDs, the names in `secrets` and home folders out of anything about to be written or printed. */
+/** Takes serial numbers, UDIDs, the names in `secrets`, home folders and the credentials of addresses out of anything about to
+ * be written or printed. */
 export function redact(value, secrets, home) {
   if (typeof value === "string") {
     let text = secrets.filter(Boolean).reduce((done, secret) => done.replaceAll(secret, "[device]"), value);
     for (const shape of UDIDS) text = text.replace(shape, "[device]");
     if (home && home.length > 1) text = text.replaceAll(home, "~");
-    return text.replace(/\/(Users|home)\/[^/\\\s"':]+/g, "~");
+    return text.replace(/\/(Users|home)\/[^/\\\s"':]+/g, "~").replace(/\b(https?:\/\/)[^/\s"'<>]*@/gi, "$1");
   }
   if (Array.isArray(value)) return value.map((item) => redact(item, secrets, home));
   if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, redact(item, secrets, home)]));
