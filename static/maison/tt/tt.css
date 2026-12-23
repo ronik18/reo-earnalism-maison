@@ -158,6 +158,7 @@ body.tt :focus-visible,body.tt :target{scroll-margin-top:72px;scroll-margin-bott
 .tt-logo>img{display:block;width:124.33%;max-width:none;height:auto;margin:-8.526% 0 0 -6.838%}
 
 .tt-strip{position:sticky;top:0;z-index:40;background:var(--tt-binding-deep);color:var(--tt-paper)}
+.tt-strip.is-away{visibility:hidden;transform:translateY(-100%)}
 .tt-strip__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:8px;padding-bottom:8px}
 .tt-strip__line{font:400 21px/1.6 var(--tt-f-display);color:var(--tt-accent)}
 .tt-follow{display:flex;align-items:center;gap:8px}
@@ -251,6 +252,7 @@ body.tt.tt.tt.tt .tt-head .tt-install{font-size:0}
 /* Motion, only for a reader who has not asked for stillness, by the device or in the member's settings. */
 @media (prefers-reduced-motion:no-preference){
 body.tt:not(.reduced-motion) .tt-soc{transition:background-color .25s,color .25s,transform .25s}
+body.tt:not(.reduced-motion) .tt-strip{transition:transform .25s,visibility .25s}
 body.tt:not(.reduced-motion) .tt-soc:hover{transform:translateY(-2px)}
 body.tt:not(.reduced-motion) .tt-book3__body{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 }

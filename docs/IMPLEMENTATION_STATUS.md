@@ -82,6 +82,7 @@ Checked locally: `web/test_tt_*.py`, with the design-independent suites run agai
 
 - A check on a real phone of the on-screen keyboard with a focused field, and of a safe-area inset.
 - **Decided, 23 December (owner: "Hide the strip there"):** on a phone held sideways (touch, landscape, at most 500px high) the sticky follow strip is left out, which gives the page its 60px back while audio plays; the six links stay in the home page's follow section and in every footer. Before this, 120px of a 360px window were left for the page. The boards draw no sideways phone; this is the owner's addition to the design.
+- **Decided, 23 December (owner: the strip beside the follow section "look[s] redundant"):** the strip slides away while all six of its links can be seen further down, in the home page's follow section or in any page's footer, clear of the tab bar and mini player; it comes back as soon as one of them is cut off. It stays at the top of a page and while the keyboard is in it.
 
 ## Next integration action
 

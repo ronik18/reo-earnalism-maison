@@ -32,7 +32,7 @@ Palette (ivory, burgundy, gold and their tokens), Cormorant Garamond, DM Sans, S
 | Motion | One moment on load; hover changes colour only | "Use some texture, 3D effects, soft transitions, carousels": hero tags sway gently on the line, books turn slightly on hover, sections rise in once, the shelf is a carousel. All of it stops under `prefers-reduced-motion`. |
 | Shape | 2 px, with 999 px for pill toggles | Round follow buttons drawn as raised 3D buttons; round icon buttons in the follow strip. |
 | Logo size | Logo in the header | Logo enlarged so the wordmark and tagline are readable: 330 px wide on desktop, 206 px on a phone. |
-| Social links | None on the site | A follow strip above the header on every page, and a "Follow the thread." section on the home page with six raised buttons. 23 December 2026: the strip is left out on a phone held sideways (touch, landscape, at most 500px high). |
+| Social links | None on the site | A follow strip above the header on every page, and a "Follow the thread." section on the home page with six raised buttons. 23 December 2026: the strip is left out on a phone held sideways (touch, landscape, at most 500px high). Later that day, after the owner found it redundant beside the follow section: it slides away while all six of its links can be seen further down (the home page's follow section or the footer) and comes back otherwise. |
 | Install | Button in the footer | "Install the app" in the header on every page and a home section showing five screen types. Tracked in the install plan of 22 December. |
 | Footer | Burgundy band | Paper footer with the logo, three link columns and a copyright bar. |
 | Phone navigation | Menu button only | A bottom tab bar: Library, Listen, Learn, Vault, You. |
