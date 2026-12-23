@@ -1,0 +1,362 @@
+{
+ "anchor-mini-default--c2": {
+  "size": [
+   928,
+   1664
+  ],
+  "regions": {
+   "a": {
+    "what": "red bindi dot on forehead",
+    "boxes": [
+     [
+      438,
+      409,
+      476,
+      456
+     ]
+    ],
+    "share": 0.00116
+   },
+   "b": {
+    "what": "wide red cuff on each wrist (left of image, right of image)",
+    "boxes": [
+     [
+      245,
+      985,
+      337,
+      1070
+     ],
+     [
+      589,
+      1000,
+      690,
+      1077
+     ]
+    ],
+    "share": 0.0101
+   },
+   "c": {
+    "what": "red blouse at neck/left shoulder and right sleeve shoulder under sari",
+    "boxes": [
+     [
+      313,
+      706,
+      472,
+      876
+     ],
+     [
+      562,
+      740,
+      632,
+      876
+     ]
+    ],
+    "share": 0.02367
+   }
+  }
+ },
+ "anchor-rahamat-after--c1": {
+  "size": [
+   928,
+   1664
+  ],
+  "regions": {
+   "a": {
+    "what": "beard incl. sideburn and moustache",
+    "boxes": [
+     [
+      404,
+      378,
+      563,
+      504
+     ]
+    ],
+    "share": 0.01297
+   },
+   "b": {
+    "what": "whole turban: main wrap, left lobe over ear, right lobe",
+    "boxes": [
+     [
+      329,
+      157,
+      622,
+      305
+     ],
+     [
+      329,
+      300,
+      424,
+      392
+     ],
+     [
+      560,
+      300,
+      622,
+      356
+     ]
+    ],
+    "share": 0.03548
+   }
+  }
+ },
+ "anchor-rahamat-default--c1": {
+  "size": [
+   928,
+   1664
+  ],
+  "regions": {
+   "a": {
+    "what": "checked bag, strap excluded",
+    "boxes": [
+     [
+      490,
+      836,
+      764,
+      1126
+     ]
+    ],
+    "share": 0.05146
+   },
+   "b": {
+    "what": "bare shins between hem and sandals (left leg, right leg)",
+    "boxes": [
+     [
+      349,
+      1390,
+      413,
+      1470
+     ],
+     [
+      504,
+      1390,
+      578,
+      1470
+     ]
+    ],
+    "share": 0.00715
+   }
+  }
+ },
+ "anchor-mother-default--c3": {
+  "size": [
+   928,
+   1664
+  ],
+  "regions": {
+   "a": {
+    "what": "thin dark cord/chain at throat (U-shaped necklace line)",
+    "boxes": [
+     [
+      400,
+      392,
+      516,
+      472
+     ]
+    ],
+    "share": 0.00601
+   }
+  }
+ },
+ "anchor-narrator-default--c3": {
+  "size": [
+   928,
+   1664
+  ],
+  "regions": {
+   "a": {
+    "what": "grey stubble tint on jaw and chin (faint grey cast on lower face, no distinct strokes; visible only with contrast boost)",
+    "boxes": [
+     [
+      432,
+      336,
+      568,
+      394
+     ]
+    ],
+    "share": 0.00511
+   },
+   "b": {
+    "what": "moustache",
+    "boxes": [
+     [
+      467,
+      309,
+      563,
+      354
+     ]
+    ],
+    "share": 0.0028
+   }
+  }
+ },
+ "anchor-narrator-later--c3": {
+  "size": [
+   928,
+   1664
+  ],
+  "regions": {
+   "a": {
+    "what": "moustache",
+    "boxes": [
+     [
+      428,
+      325,
+      552,
+      383
+     ]
+    ],
+    "share": 0.00466
+   },
+   "b": {
+    "what": "grey hair on crown (top of head, not temples)",
+    "boxes": [
+     [
+      388,
+      134,
+      556,
+      212
+     ]
+    ],
+    "share": 0.00849
+   }
+  }
+ },
+ "anchor-constables-default--c3": {
+  "size": [
+   1136,
+   1472
+  ],
+  "regions": {
+   "a": {
+    "what": "moustache of each man (left man, right man)",
+    "boxes": [
+     [
+      337,
+      221,
+      445,
+      267
+     ],
+     [
+      773,
+      247,
+      879,
+      294
+     ]
+    ],
+    "share": 0.00595
+   },
+   "b": {
+    "what": "bamboo staff below the hand to ground (left man, right man)",
+    "boxes": [
+     [
+      178,
+      854,
+      246,
+      1396
+     ],
+     [
+      618,
+      872,
+      675,
+      1396
+     ]
+    ],
+    "share": 0.0399
+   }
+  }
+ },
+ "plate-homeland-vision-day--c2": {
+  "size": [
+   1328,
+   1328
+  ],
+  "regions": {
+   "a": {
+    "what": "cartoon eye, brow and smile on lower-left house door",
+    "boxes": [
+     [
+      434,
+      975,
+      490,
+      1056
+     ]
+    ],
+    "share": 0.00257
+   },
+   "b": {
+    "what": "utility pole (x1212-1221,y677-842), wires left of pole incl. small secondary pole at x~1022, and wire stub to upper right, faint right-hand wire at y~750 (uncertain, may be roof edge)",
+    "boxes": [
+     [
+      1202,
+      670,
+      1230,
+      850
+     ],
+     [
+      945,
+      676,
+      1214,
+      748
+     ],
+     [
+      1218,
+      672,
+      1256,
+      700
+     ],
+     [
+      1218,
+      742,
+      1300,
+      772
+     ]
+    ],
+    "share": 0.01495
+   },
+   "c": {
+    "what": "door lever handle and backplate",
+    "boxes": [
+     [
+      396,
+      1047,
+      449,
+      1108
+     ]
+    ],
+    "share": 0.00183
+   }
+  }
+ },
+ "plate-novel-vision-night--c3": {
+  "size": [
+   1328,
+   1328
+  ],
+  "regions": {
+   "a": {
+    "what": "pink cartoon nose/cheek face at left edge in upper window of left house",
+    "boxes": [
+     [
+      0,
+      296,
+      36,
+      358
+     ]
+    ],
+    "share": 0.00127
+   },
+   "b": {
+    "what": "tower glowing barred window incl. bar knobs, excl. sill",
+    "boxes": [
+     [
+      448,
+      398,
+      542,
+      514
+     ]
+    ],
+    "share": 0.00618
+   }
+  }
+ }
+}
