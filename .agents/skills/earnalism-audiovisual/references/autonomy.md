@@ -84,6 +84,7 @@ taste or cannot be undone, ask; otherwise decide.
 
 1. Before a paper edit, read `lessons.md` and `briefs/paper-edit.md`.
 2. After each batch of independent reviews, add the findings that recurred (twice or more) to `lessons.md`.
+   A review that sends something back, or a build that refuses, gets its lesson recorded before that package is closed.
 3. A recurring finding a program can measure becomes a `shotlint` advice code (with a test); one it cannot becomes a brief line.
 4. Log decisions, then log what came of them (`decide.py --kind outcome`): a reversed or regretted decision is a lesson.
 5. Keep the skill and its `.agents` mirror identical in the same commit. Picks root made become evidence: `retro --film N` records what
