@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """The "Logo watermark" rule of references/bookends.md: the approved lockup top-right for the whole video,
-19% of the frame width, 2.5% margin (of the width, top and right), a soft, subtle golden glow behind it (owner, 23 December:
-"Softer glow", then "Use middle strength"), no backing box.
+19% of the frame width, 2.5% margin (of the width, top and right), a soft golden glow behind it, no backing box. The gold tagline
+has little light behind it and a soft dark edge of its own (owner, 23 December: "softer", and the tagline clearly
+readable).
 
 The lockup file is only resampled to size, once, never redrawn or recoloured. The glow is a screen blend of gold
-on the picture, and luma is then taken as max(original, glowed), so the glow can never darken the picture.
+on the picture, and luma is then taken as max(original, glowed), so the glow can never darken the picture; only the tagline's edge does, under its own letters.
 
   python3 watermark.py --size 1920x1080 --out DIR                      # assets + filtergraph to splice in
   python3 watermark.py --size 1920x1080 --out DIR --until 519.6        # off from 519.6 s (the end logo video)
@@ -28,8 +29,16 @@ REPO = Path(__file__).resolve().parents[4]
 LOCKUP = REPO / "production/audiovisual/thakurda/thumbnail/lockup.png"
 WIDTH_FRAC, MARGIN_FRAC = 0.19, 0.025
 GOLD = (255, 203, 104)   # the light's colour; screened, so it only adds
-HALO = 0.65              # strength of the halo that follows the lockup's shapes
-AURA = 0.16              # strength of the wide faint light around it
+HALO = 0.55              # strength of the halo that follows the lockup's shapes
+AURA = 0.09              # strength of the wide faint light around it
+# The gold tagline cannot read on a gold light. In the lockup's own 2400x720 units: the row "Where Learning Becomes
+# Earning" gets little light behind it and a soft dark edge that follows its letters; the rest keeps the glow.
+TAGLINE = (870, 400, 2300, 515)
+SMALL_LINE = (870, 535, 2000, 605)   # the dark-red REO line: small, so it gets a light of its own
+SMALL_GLOW = 0.48
+TAGLINE_GLOW = 0.25      # share of the glow left behind the tagline
+SHADE = (20, 10, 6)      # colour of the tagline's edge and shadow
+EDGE, SHADOW = 0.80, 0.35
 
 
 def even(v):
@@ -47,16 +56,41 @@ def layout(W, H):
     return lw, lh, x, y, (bx, by, min(W, x + lw + pad) - bx, min(H, y + lh + pad) - by)
 
 
+def tagline_shade(mark, lockup=LOCKUP):
+    """A dark edge and soft shadow shaped by the tagline's letters only, the size of the resampled lockup."""
+    lw, lh = mark.size
+    k = 4                                                 # drawn large, then reduced, so the edge is smooth
+    big = Image.open(lockup).convert("RGBA").getchannel("A").resize((lw * k, lh * k), Image.LANCZOS)
+    tl = tuple(round(v * lw * k / 2400) for v in TAGLINE)
+    row = Image.new("L", big.size, 0)
+    row.paste(big.crop(tl), tl[:2])
+    u = lw * k / 364                                      # one pixel of a 1920-wide frame
+
+    def layer(grow, blur, strength):
+        a = row.filter(ImageFilter.MaxFilter(round(2 * grow * u) | 1)).filter(ImageFilter.GaussianBlur(blur * u))
+        return a.point(lambda v: round(v * strength))
+
+    alpha = ImageChops.screen(layer(1.3, 0.7, EDGE), layer(1.8, 2.0, SHADOW)).resize((lw, lh), Image.LANCZOS)
+    out = Image.new("RGBA", (lw, lh), SHADE + (0,))
+    out.putalpha(alpha)
+    return out
+
+
 def assets(W, H, out, lockup=LOCKUP):
-    """Writes lockup.png (resampled), glow.png (gold x strength, black elsewhere) and mask.png (where the glow
+    """Writes lockup.png (the resampled lockup over its tagline edge), glow.png (gold x strength, black elsewhere) and mask.png (where the glow
     acts) for a W x H frame into `out`; returns their paths and the layout."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     lw, lh, x, y, box = layout(W, H)
     mark = Image.open(lockup).convert("RGBA").resize((lw, lh), Image.LANCZOS)
     bx, by, bw, bh = box
+    s = lw / 2400
+    tl = tuple(round(v * s) for v in TAGLINE)            # the tagline row, in lockup pixels
+    letters = mark.getchannel("A")
+    rest = letters.copy()
+    rest.paste(0, tl)
     ink = Image.new("L", (bw, bh), 0)
-    ink.paste(mark.getchannel("A"), (x - bx, y - by))
+    ink.paste(rest, (x - bx, y - by))
 
     def soft(grow, sigma, peak):
         a = ink.filter(ImageFilter.MaxFilter(grow | 1)).filter(ImageFilter.GaussianBlur(sigma))
@@ -64,6 +98,15 @@ def assets(W, H, out, lockup=LOCKUP):
         return a.point(lambda v: round(min(1.0, 1.25 * v / top) * peak * 255))
 
     strength = ImageChops.screen(soft(round(lh * 0.11), lh * 0.13, HALO), soft(round(lh * 0.25), lh * 0.29, AURA))
+    band = Image.new("L", (bw, bh), 255)
+    band.paste(round(255 * TAGLINE_GLOW), (x - bx + tl[0], y - by + tl[1], x - bx + tl[2], y - by + tl[3]))
+    strength = ImageChops.multiply(strength, band.filter(ImageFilter.GaussianBlur(lh * 0.025)))
+    sl = tuple(round(v * s) for v in SMALL_LINE)
+    small = Image.new("L", (bw, bh), 0)
+    small.paste(letters.crop(sl), (x - bx + sl[0], y - by + sl[1]))
+    small = small.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(lh * 0.04))
+    top = max(1, small.getextrema()[1])
+    strength = ImageChops.screen(strength, small.point(lambda v: round(min(1.0, 1.4 * v / top) * SMALL_GLOW * 255)))
     # feather to exactly zero at the box edges that are inside the frame
     f = max(2, lh // 5)
     px = strength.load()
@@ -77,7 +120,8 @@ def assets(W, H, out, lockup=LOCKUP):
     paths = {n: out / f"watermark-{n}-{W}x{H}.png" for n in ("glow", "mask", "lockup")}
     glow.save(paths["glow"])
     strength.point(lambda v: min(255, v * 16)).save(paths["mask"])
-    mark.save(paths["lockup"])
+    # the lockup drawn over its tagline's edge: where the lockup is opaque its pixels are exactly the resample's
+    Image.alpha_composite(tagline_shade(mark, lockup), mark).save(paths["lockup"])
     return paths, (lw, lh, x, y, box)
 
 

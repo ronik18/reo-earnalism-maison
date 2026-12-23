@@ -1,4 +1,5 @@
-"""The logo watermark rule: the lockup's pixels are unchanged and its glow never darkens the picture."""
+"""The logo watermark rule: the lockup's pixels are unchanged, its glow never darkens the picture, and only the
+gold tagline's own edge does."""
 import hashlib
 import shutil
 import subprocess
@@ -36,7 +37,16 @@ def test_lockup_file_and_resample_unchanged(tmp_path):
     assert hashlib.sha256(wm.LOCKUP.read_bytes()).hexdigest() == APPROVED
     paths, (lw, lh, x, y, _) = wm.assets(W, H, tmp_path)
     want = Image.open(wm.LOCKUP).convert("RGBA").resize((lw, lh), Image.LANCZOS)
-    assert np.array_equal(np.array(Image.open(paths["lockup"])), np.array(want))
+    got, want = np.array(Image.open(paths["lockup"])), np.array(want)
+    opaque = want[..., 3] == 255
+    assert np.array_equal(got[opaque], want[opaque])     # drawn over its shade, the lockup's own pixels are the same
+    shade = np.array(wm.tagline_shade(Image.fromarray(want)))[..., 3]
+    plain = (shade == 0) & (want[..., 3] > 0)
+    assert np.array_equal(got[plain], want[plain]) and not got[(shade == 0) & (want[..., 3] == 0), 3].any()
+    rows = np.where(shade.max(axis=1) > 0)[0] / lh        # the edge stays on the tagline's row, never a box
+    cols = np.where(shade.max(axis=0) > 0)[0] / lw
+    assert rows.min() > 0.45 and rows.max() < 0.85 and cols.min() > 0.30
+    assert shade[:, 0].max() == 0 and (shade > 128).mean() < 0.12
     assert (lw, x + lw, y) == (244, W - 32, 32)          # 19% wide, 2.5% margin
 
 
@@ -52,7 +62,9 @@ def test_composite(tmp_path):
         base, got = render(colour), render(colour, paths)
         covered = np.zeros((H, W), bool)
         covered[y:y + lh, x:x + lw] = alpha > 0
-        glow = ~covered                                   # everywhere the lockup itself is not
+        lay = np.array(Image.open(paths["lockup"]))[..., 3]
+        covered[y:y + lh, x:x + lw] |= lay > 0            # the lockup and its tagline's edge
+        glow = ~covered
         assert (got[0] - base[0])[glow].min() >= 0, f"{name}: the glow darkened the picture"
         for plane in range(3):                            # nothing outside the glow box moves
             m = outside if plane == 0 else outside[::2, ::2]
