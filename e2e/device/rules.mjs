@@ -208,14 +208,16 @@ export function siteAddress(address) {
 
 // The shapes of an Apple device's UDID. A Simulator's is a UUID with capital letters; the site's own identifiers have none.
 const UDIDS = [/\b[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16}\b/g, /\b[0-9a-f]{40}\b(?!\.)/g, /\b(?=[0-9-]*[A-F])[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\b/g];
-/** Takes serial numbers, UDIDs, the names in `secrets`, home folders and the credentials of addresses out of anything about to
+/** Takes serial numbers, UDIDs, the names in `secrets`, home folders, and the credentials and queries of addresses, out of anything about to
  * be written or printed. */
 export function redact(value, secrets, home) {
   if (typeof value === "string") {
     let text = secrets.filter(Boolean).reduce((done, secret) => done.replaceAll(secret, "[device]"), value);
     for (const shape of UDIDS) text = text.replace(shape, "[device]");
     if (home && home.length > 1) text = text.replaceAll(home, "~");
-    return text.replace(/\/(Users|home)\/[^/\\\s"':]+/g, "~").replace(/\b(https?:\/\/)[^/\s"'<>]*@/gi, "$1");
+    // Addresses lose their user name, query and fragment, any of which may hold a secret.
+    return text.replace(/\/(Users|home)\/[^/\\\s"':]+/g, "~").replace(/\b(https?:\/\/)[^/\s"'<>]*@/gi, "$1")
+      .replace(/\b(https?:\/\/[^\s"'<>?#]*)[?#][^\s"'<>]*/gi, "$1");
   }
   if (Array.isArray(value)) return value.map((item) => redact(item, secrets, home));
   if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, redact(item, secrets, home)]));

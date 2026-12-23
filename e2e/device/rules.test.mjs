@@ -434,3 +434,10 @@ test("preflight names what is missing and the command or tap that fixes it", () 
   // The self-test needs no device.
   assert.deepEqual(diagnose({ ...ready, adb: null, android: [], iphones: 0 }, "self-test").filter((item) => !item.ok), []);
 });
+
+test("an address in the evidence loses its query and fragment", () => {
+  assert.equal(rules.redact("failed: https://site.example/en/reset?token=abc123#step net::ERR_FAILED", [], ""),
+    "failed: https://site.example/en/reset net::ERR_FAILED");
+  assert.deepEqual(rules.redact(["outside: http://127.0.0.1:8795/a#key=1", "answered 500: https://site.example?sid=2"], [], ""),
+    ["outside: http://127.0.0.1:8795/a", "answered 500: https://site.example"]);
+});
