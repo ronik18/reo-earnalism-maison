@@ -1,0 +1,33 @@
+{
+ "files": {
+  "earth-v10-viewing-720p.mp4": {
+   "bytes": 40942661,
+   "key": "media/sha256/f2/f26487b9850a84cef32926388dfce36ae0c03422c270ab8bb3a652005b7e152d.mp4",
+   "sha256": "f26487b9850a84cef32926388dfce36ae0c03422c270ab8bb3a652005b7e152d"
+  },
+  "private-master-v10.mp4": {
+   "bytes": 468358359,
+   "key": "media/sha256/32/320dc50335447cf6b10862092399b264389044f3ab827e97a686050b71a12028.mp4",
+   "parts": [
+    {
+     "bytes": 134217728,
+     "sha256": "0f9b3ccecaf70b2825f6e02d69f7c1c3ff01f78700cefb72186b1368e523ba00"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "8cd3e4cb65d4b08007883e07b70b7fa732c11c91f38dcaa12cbc7d10cbe74441"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "383e75316c6fadceb47e06e50b9deb42664e49d2eef47d01333e31e342d2c80b"
+    },
+    {
+     "bytes": 65705175,
+     "sha256": "cbff2679e8191ebdd814ae869fc228f20a5a602437d38bf1335bd6e157b06bcf"
+    }
+   ],
+   "sha256": "320dc50335447cf6b10862092399b264389044f3ab827e97a686050b71a12028"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}
