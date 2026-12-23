@@ -5,7 +5,7 @@
 PY needs numpy, Pillow and cv2.  The logic of master-v10 (and through it v9, v8, v7) is imported, not copied; nothing of an
 earlier master or media folder is written.  The V11 clips go in inputs/picture-fixes.json only.
 --build refuses while that file says NOT_FILLED or while any frame has text under the watermark (owner rule, mandatory)."""
-import argparse, importlib.util, json, shutil, subprocess, sys
+import argparse, importlib.util, json, re, shutil, subprocess, sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -52,6 +52,24 @@ def text_under_mark(shots, end, film_frames, skip, cache_file):
         hits = [start + f for f in cache[sha] if f < n and not any(a <= start + f <= b for a, b in skip)]
         out += [(label, a, b) for a, b in FC._runs(hits)]
     return out
+
+
+def sound_check(plan_file, out, film_frames):
+    """(problems, report line) of the master's sound rendered alone: contract R-C2 loudness, and the silences round the join."""
+    if subprocess.run([sys.executable, "-B", str(V / "join_end.py"), str(plan_file), "audio", str(out)]).returncode:
+        return ["the sound could not be rendered"], ""
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-nostdin", "-i", str(out), "-af",
+                          "silencedetect=n=-60dB:d=1,ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
+    peak = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", log)[-1])
+    spans = zip(re.findall(r"silence_start: ([\d.]+)", log), re.findall(r"silence_end: ([\d.]+)", log))
+    tail = [(float(a), float(b)) for a, b in spans if float(b) > film_frames / 24 - 15]
+    seconds = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)],
+                                   capture_output=True, text=True, check=True).stdout)
+    bad = ([] if -15 <= lufs <= -13 else [f"R-C2 integrated {lufs} LUFS"]) + ([] if peak <= -1 else [f"R-C2 true peak {peak} dBTP"])
+    bad += [f"silent {a:.2f}-{b:.2f} s at the ending" for a, b in tail if b - a > 3]
+    return bad, (f"sound: {seconds:.3f} s, {lufs} LUFS, {peak} dBTP; silences over 1 s at the ending: "
+                 + (", ".join(f"{a:.2f}-{b:.2f}" for a, b in tail) or "none"))
 
 
 def main():
@@ -109,6 +127,14 @@ def main():
     skip = W.parse_ranges(",".join(mark_off + [x["frames"] for x in picture["checked_no_text"]]))
     text = text_under_mark(shots, end, film, skip, work / "text-under-mark.json")
     total = film + end["frames"]
+    score = next(s for s in record["sources"] if s["role"] == "score")
+    stem = REPO / score["path"]
+    if not stem.is_file() or B.sha(stem) != score["sha256"]:
+        print("REFUSED: the score stem of the end sequence is missing or differs from its record")
+        return 1
+    glimpse = next(s for s in record["steps"] if s["step"] == "glimpse")
+    bridge = {"file": str(stem), "path": score["path"], "sha256": score["sha256"], "gain_db": score["gain_db"], "glimpse_in_s": score["in_s"],
+              "start_frame": last["start_frame"], "end_frame": film + glimpse["start_frame"], "fade_in_s": 1.5}
     print(f"film {film} frames (fade cut) + end {end['frames']} = {total} frames, {total / 24:.3f} s; mark off: {', '.join(mark_off)}")
 
     # film-check, assembly stage (the assembler's own patched plan.py gives the file-name pattern)
@@ -132,9 +158,13 @@ def main():
     plan_file = work / "join-plan.json"
     plan_file.write_text(json.dumps({
         "asm": str(asm), "scripts": str(SKILL / "software/scripts"), "film_frames": film, "trim_frames": TRIM, "last_shot": 65,
-        "end": end, "mark_off": mark_off, "wm_dir": str(wm_dir),
+        "end": end, "mark_off": mark_off, "wm_dir": str(wm_dir), "mix": str(B.MIX), "bridge": bridge,
         "watermark": {"lockup_sha256": B.sha(W.LOCKUP), "script_sha256": B.sha(W.__file__), "off_frames": mark_off,
                       "checked_no_text": picture["checked_no_text"], "text_under_mark": text}}, indent=1) + "\n")
+    sound_bad, sound_line = sound_check(plan_file, work / "sound-v11.m4a", film)
+    print(sound_line)
+    for b in sound_bad:
+        print("  - SOUND:", b)
     out = V / "media/private-master-v11.mp4"
     cmd = [sys.executable, "-B", str(V / "join_end.py"), str(plan_file), "master", "--edl", str(edl), "--edl-sha256", B.sha(edl),
            "--mix", str(B.MIX), "--mix-sha256", B.MIX_SHA, "--captions", str(SRT), "--size", "1920x1080", "--crf", "16",
@@ -149,9 +179,12 @@ def main():
     if not a.build:
         state = picture["status"]
         print(f"preflight: EDL ready; picture-fixes {state}; film-check exit {rc_fc}; text runs {len(text)}; command:\n ", " ".join(cmd))
-        return 1 if text or rc_fc or state != "FILLED" else 0
+        return 1 if text or rc_fc or sound_bad or state != "FILLED" else 0
     if text:
         print("REFUSED: the watermark would cover on-screen text; nothing was built")
+        return 1
+    if sound_bad:
+        print("REFUSED: the sound check above did not pass; nothing was built")
         return 1
     if rc_fc:
         print("NOTICE: film-check assembly did not pass (above); this private master carries that finding")
