@@ -1,0 +1,42 @@
+[
+ {
+  "id": "THK-F5-S7-kusum-v1",
+  "decoded_frames": 91,
+  "repeated_frames": 0,
+  "mean_luma_first_slot_frame": 74.34,
+  "mean_luma_last_slot_frame": 75.48,
+  "max_luma_step": 0.093
+ },
+ {
+  "id": "THK-F5-S8-kusum-v1",
+  "decoded_frames": 121,
+  "repeated_frames": 0,
+  "mean_luma_first_slot_frame": 45.05,
+  "mean_luma_last_slot_frame": 45.07,
+  "max_luma_step": 0.052
+ },
+ {
+  "id": "THK-F5-S9-kusum-tears-v2",
+  "decoded_frames": 89,
+  "repeated_frames": 0,
+  "mean_luma_first_slot_frame": 39.1,
+  "mean_luma_last_slot_frame": 45.03,
+  "max_luma_step": 0.178
+ },
+ {
+  "id": "THK-F5-K1-kusum-v3",
+  "decoded_frames": 101,
+  "repeated_frames": 0,
+  "mean_luma_first_slot_frame": 53.61,
+  "mean_luma_last_slot_frame": 53.41,
+  "max_luma_step": 0.051
+ },
+ {
+  "id": "THK-F5-K2a-kusum-close-v3",
+  "decoded_frames": 87,
+  "repeated_frames": 0,
+  "mean_luma_first_slot_frame": 45.0,
+  "mean_luma_last_slot_frame": 44.57,
+  "max_luma_step": 0.053
+ }
+]
