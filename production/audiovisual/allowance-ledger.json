@@ -11158,11 +11158,12 @@
       {
         "run_id": "edit-kabuliwala-maskfix-pilot-rp-20261223#1",
         "job_id": "edit-kabuliwala-maskfix-pilot-rp-20261223",
-        "usd": 8.14436425,
-        "seconds": 0.0,
+        "usd": 0.4943517243314109,
+        "seconds": 843.0441532890002,
         "at": "2026-12-23T19:49:57+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-23T20:33:37.013632+00:00"
       }
     ]
   }
