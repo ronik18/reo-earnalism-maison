@@ -32,3 +32,12 @@ and `unheld-native-review` on your branch; the old-Giant alternatives; whether r
 
 **Ownership.** Your claimed paths are untouched. This folder is root's. If a request conflicts with a frozen
 record of yours, the frozen record stands and the conflict comes back here as a finding.
+
+## 23 December 2026: review of proof H handed to Codex
+
+Owner: "Hand over the Selfish Giant to codex for review and get yourself unblocked." Codex now leads the Giant's review and next step; root makes the picture repairs Codex asks for.
+
+- Sent: pull request 136 comment 7993446065. Sealed zip sha256 `9a899961b24da323646cf0bf59e4f97ceeb0380ad64000169b5379f3695b2656` (20931798 bytes, expires 2026-12-23 18:57:42 UTC): `proof-h.mp4` `f420a2d9…ee3af3` and `giant-H-sounded-HOLD.mov` `8ffb77db…693fc35`.
+- Records: proof-h retest, stills viewing and sounded check, the shot bible and film direction v1, by path and commit in that comment.
+- Asked: independent review of picture and sound in context, saying whether it can really hear and watch in real time; findings FIXED / OPEN / REGRESSED / UNTESTED; GO or HOLD for expanding beyond the proof.
+- Receipt: not yet confirmed. A person has not listened. No release approval.
