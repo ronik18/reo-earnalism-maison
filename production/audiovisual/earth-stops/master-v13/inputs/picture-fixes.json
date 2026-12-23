@@ -1,0 +1,210 @@
+{
+ "schema": "earth-stops.master-v13.picture-fixes/1",
+ "status": "FILLED",
+ "how_to_fill": [
+  "The one input file for the V11 picture and label-move clips (docs/media-studio/direction/earth/v11-picture-fixes-20261223.md). Fill it, then set status to FILLED; --build refuses until then.",
+  "rows: one per replaced shot WITH an independent clip acceptance: {shot, folder (under earth-stops/media, name starting composite- or diagram-), file (shot-NN.mov or shot-NN-finished.mp4), sha256 (full), bytes, frames (= timing v7), accepted_by, evidence (repo path of the review), sha_listed_in (repo path naming the full sha256)}.",
+  "pending: the same for a clip with no acceptance yet: {shot, folder, file, sha256, bytes, frames}. Any pending row makes the file NOT A RELEASE MASTER.",
+  "Each folder needs a .media.json that lists the file with its sha256 (eav media-push), or the assembler does not find it.",
+  "mark_off_frames: only where text cannot move: {frames: \"first-last\", reason}. Master frames, ends included (master frame = shot start_frame in timing v7 + clip frame). The end logo video is added by the script; do not list it.",
+  "checked_no_text: detector false alarms looked at by eye, mark stays on: {frames: \"first-last\", reason}."
+ ],
+ "rows": [],
+ "pending": [
+  {
+   "shot": 1,
+   "folder": "composite-master-v11",
+   "file": "shot-01.mov",
+   "sha256": "b0e5b991e13f05644e8fd05fee42fb66c5734aa0d6f8efad905e88a5fb79cd88",
+   "bytes": 239959368,
+   "frames": 251
+  },
+  {
+   "shot": 3,
+   "folder": "composite-master-v11",
+   "file": "shot-03.mov",
+   "sha256": "64a46cf1672606a399208182402e85828e976d08dad9920379a6013b81ff15bc",
+   "bytes": 207566397,
+   "frames": 221
+  },
+  {
+   "shot": 8,
+   "folder": "composite-master-v11",
+   "file": "shot-08.mov",
+   "sha256": "c80d3501506a97b5a5a7a7ea22d1d0e2ddc7eab870bc06d030db9ab8e2b1b9ee",
+   "bytes": 277849334,
+   "frames": 234
+  },
+  {
+   "shot": 16,
+   "folder": "composite-master-v11",
+   "file": "shot-16.mov",
+   "sha256": "c98dc6383f7ff341ce0dc8cd4e927c3ad57417b3c112658de169e45198b2b4d7",
+   "bytes": 366952167,
+   "frames": 362
+  },
+  {
+   "shot": 24,
+   "folder": "composite-master-v13",
+   "file": "shot-24.mov",
+   "sha256": "4721ca2a679df6b0be2bfcb63daf6838ebca6826376bc7232e62a8157e7b1cd2",
+   "bytes": 66592538,
+   "frames": 88
+  },
+  {
+   "shot": 28,
+   "folder": "diagram-master-v11",
+   "file": "shot-28-finished.mp4",
+   "sha256": "5de7c3d46138efd6d0241a0ea48a2c148d1d0f507187d212df26bb6ba8e40347",
+   "bytes": 2845902,
+   "frames": 133
+  },
+  {
+   "shot": 31,
+   "folder": "composite-master-v11",
+   "file": "shot-31.mov",
+   "sha256": "3fbd2d417f019a4eb981d89e0e934f6a10b599f55c7ca860cece93a16efe8b4e",
+   "bytes": 51034337,
+   "frames": 74
+  },
+  {
+   "shot": 36,
+   "folder": "composite-master-v11",
+   "file": "shot-36.mov",
+   "sha256": "34b6a3139c0e87b9639a738241c99adc2bef1e46615b5b2ffc6628649999c271",
+   "bytes": 142642273,
+   "frames": 159
+  },
+  {
+   "shot": 37,
+   "folder": "composite-master-v11",
+   "file": "shot-37.mov",
+   "sha256": "91019867d13b02d6281f649d305e9013648fe689631c519c25b2f8c290232261",
+   "bytes": 280104391,
+   "frames": 191
+  },
+  {
+   "shot": 42,
+   "folder": "composite-master-v11",
+   "file": "shot-42.mov",
+   "sha256": "fbe24cfbbc5cdedfb78b3806f3489d016e87a1b426103ef3f2cf11a56c3a2977",
+   "bytes": 137167587,
+   "frames": 146
+  },
+  {
+   "shot": 43,
+   "folder": "composite-master-v11-emblem",
+   "file": "shot-43.mov",
+   "sha256": "08369a60c85c2f4cb6203c4baf5dd3f695147c557d02ad5c521c21e96dbd6927",
+   "bytes": 240107013,
+   "frames": 211
+  },
+  {
+   "shot": 45,
+   "folder": "composite-master-v11",
+   "file": "shot-45.mov",
+   "sha256": "77d7fb28ebec608dcd3055b1134d6cf562a53906b79e60cea23a57f8040ecffb",
+   "bytes": 218873246,
+   "frames": 267
+  },
+  {
+   "shot": 46,
+   "folder": "composite-master-v11",
+   "file": "shot-46.mov",
+   "sha256": "80b0202917134826ba817315c696b55fb601de48965dc8e20fa86c3e9b96fdd7",
+   "bytes": 130678689,
+   "frames": 115
+  },
+  {
+   "shot": 49,
+   "folder": "composite-master-v11",
+   "file": "shot-49.mov",
+   "sha256": "f9911e46c33d4add50ef6d7f006df77f522c4cbea69adb5e27a227f7703517d5",
+   "bytes": 64261489,
+   "frames": 234
+  },
+  {
+   "shot": 50,
+   "folder": "composite-master-v11",
+   "file": "shot-50.mov",
+   "sha256": "6dbe4fc1b728d7bc10a24e2c31c33b1a60b5d8036ed4b8050089fdcb80c0c3ce",
+   "bytes": 120408861,
+   "frames": 362
+  },
+  {
+   "shot": 56,
+   "folder": "composite-master-v11",
+   "file": "shot-56-variant.mov",
+   "sha256": "8a08e3eb122a14e5eb8d80685db4bd57401f1d6add0dbe738bec31f9f99687de",
+   "bytes": 141952827,
+   "frames": 159
+  },
+  {
+   "shot": 57,
+   "folder": "composite-master-v11",
+   "file": "shot-57-tide.mov",
+   "sha256": "0c127180b1c6a601213ddc6a57cbd90eae30188973722a3217712c9bca9e5a08",
+   "bytes": 96180015,
+   "frames": 82
+  },
+  {
+   "shot": 59,
+   "folder": "composite-master-v11",
+   "file": "shot-59.mov",
+   "sha256": "5f37015d5325a8e8e720663156a5be1d1d9913a6c2949474476116a9f88f57da",
+   "bytes": 82844212,
+   "frames": 69
+  },
+  {
+   "shot": 60,
+   "folder": "diagram-master-v11",
+   "file": "shot-60-finished.mp4",
+   "sha256": "ac3eb9d7bb427d8a6b566a747f7899889cef6104ce07b7489e48bbf2f25c332d",
+   "bytes": 9252407,
+   "frames": 306
+  },
+  {
+   "shot": 62,
+   "folder": "diagram-master-v11",
+   "file": "shot-62-finished.mp4",
+   "sha256": "d27a67b118b77cc7c27aff471adc47329782f157c8226fe716777d2b7724767e",
+   "bytes": 4640543,
+   "frames": 140
+  },
+  {
+   "shot": 64,
+   "folder": "composite-master-v11-emblem",
+   "file": "shot-64.mov",
+   "sha256": "f37785c8f58a7b895eae219c9ec6f1f6800d3c5fa34c6592e9a04db59e5251c5",
+   "bytes": 229295866,
+   "frames": 196
+  },
+  {
+   "shot": 65,
+   "folder": "composite-master-v11-card",
+   "file": "shot-65-finished.mp4",
+   "sha256": "26f6bf78560257f38c51bf1f9e24a000bb3496bde0512061ce9dff915766bf9e",
+   "bytes": 63870004,
+   "frames": 192
+  }
+ ],
+ "mark_off_frames": [
+  {
+   "frames": "1278-1383",
+   "reason": "shot 07 clip frames 120-225: the 'Cloud time-lapse' panel (to x 1826, rows 72-194) lies in the emblem box (x 1760-1872, y 48-160) from its first faint frame to the cut; the clip cannot be rebuilt here, so the mark is left off (owner instruction of 23 December, watermark over text)"
+  },
+  {
+   "frames": "1718-1802",
+   "reason": "shot 09: the top of the 't' of the 'east' label lies under the emblem's lower-left petal (first faint pixels 1718, solid from 1732) to the last frame of the shot (owner instruction of 23 December, watermark never over text)"
+  },
+  {
+   "frames": "10747-11082",
+   "reason": "shot 54: a label card's upper right corner (from x 1760, y 150 down) lies under the emblem from the card's first faint frame to the last frame of the shot"
+  },
+  {
+   "frames": "13131-13322",
+   "reason": "end card after the logo video: its thin frame line (top near y 58, right near x 1861) runs under the emblem; 13059-13130 is already off for the logo video"
+  }
+ ],
+ "checked_no_text": []
+}
