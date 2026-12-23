@@ -1,0 +1,425 @@
+{
+ "schema": "earth-stops.master-v10.fix-clips/1",
+ "rows": [
+  {
+   "shot": 6,
+   "folder": "diagram-master-v10",
+   "file": "shot-06-finished.mp4",
+   "sha256": "c717c9f4ad8be7a8094ddc8bae80be270f0be14ce135694f1ec46363699d8831",
+   "bytes": 5680340,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 9,
+   "folder": "diagram-master-v10",
+   "file": "shot-09-finished.mp4",
+   "sha256": "59a4c53bada96b1a63202f58f01772d5dcf608d61afa484f768defc008c6a16b",
+   "bytes": 3940442,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 10,
+   "folder": "diagram-master-v10",
+   "file": "shot-10-finished.mp4",
+   "sha256": "eb13adaa39b4e75d32899950dc6c500431ea332d5a4a90257418042690ced3d9",
+   "bytes": 6409717,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 11,
+   "folder": "diagram-master-v10",
+   "file": "shot-11-finished.mp4",
+   "sha256": "3bc04cc5601659f876fb225990b01ae46fa97055760303f3cf56db8994dd3827",
+   "bytes": 4843106,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 12,
+   "folder": "diagram-master-v10",
+   "file": "shot-12-finished.mp4",
+   "sha256": "a6ac93e07197c1842724f01ebccc7f4b02170dc9d4f28ce79be4c9ef2876ece8",
+   "bytes": 4151545,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 14,
+   "folder": "diagram-master-v10",
+   "file": "shot-14-finished.mp4",
+   "sha256": "e7d0bf129830db73fd269dcba9c25cbfed5b952f01b2506b9278ee81678b7195",
+   "bytes": 11014365,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 17,
+   "folder": "diagram-master-v10-r2",
+   "file": "shot-17-finished.mp4",
+   "sha256": "59ca49bfabcf231aa6f73d2f7497bc58834d774e6096af5afc46ffbe47447e57",
+   "bytes": 9995417,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 18,
+   "folder": "composite-master-v7-fv1",
+   "file": "shot-18.mov",
+   "sha256": "66acf72b1183c7b993273bd3f4266f56c2aa1601c49da081aa2cea5ba003fc59",
+   "bytes": 51089741,
+   "accepted_by": "independent non-maker clip retest, 22 December (claude-opus-5-6; stills and frame differences only)",
+   "evidence": "docs/media-studio/direction/earth/fv1-fixes-retest-20261222.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/fv1-fixes-b74621fb40b5.md"
+  },
+  {
+   "shot": 19,
+   "folder": "composite-master-v7-fv2",
+   "file": "shot-19.mov",
+   "sha256": "861a1a0e6ae4eda76a3e5b0469ca316abfe4e23b2c2bc30367a166b944353721",
+   "bytes": 214219035,
+   "accepted_by": "independent non-maker clip retest, 22 December (stills and frame differences only; with the new shot 18)",
+   "evidence": "docs/media-studio/direction/earth/fv1-fixes-retest-20261222.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/fv1-fixes-retest-20261222.md"
+  },
+  {
+   "shot": 20,
+   "folder": "diagram-master-v10",
+   "file": "shot-20-finished.mp4",
+   "sha256": "5b7769432db78af8b924d781da4ac13d8f427ffcc4f641d8703557c48199dd50",
+   "bytes": 7470897,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 21,
+   "folder": "diagram-master-v10",
+   "file": "shot-21-finished.mp4",
+   "sha256": "cf2a3ba02213d6ae32763a99101798a3e98e94b9b70f95b6317d8c461062478c",
+   "bytes": 7545481,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 22,
+   "folder": "diagram-master-v10",
+   "file": "shot-22-finished.mp4",
+   "sha256": "32a9ef57cb7b3c4fd40feec7156acc9a5fb03cda4e39ed0a2eba051ad30f228f",
+   "bytes": 6882765,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 25,
+   "folder": "diagram-master-v10",
+   "file": "shot-25-finished.mp4",
+   "sha256": "c6e6ddd88aeb380b0e5dc986807a035000331d83c1660a7c3ef6ccd091207516",
+   "bytes": 4820610,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 28,
+   "folder": "diagram-master-v10",
+   "file": "shot-28-finished.mp4",
+   "sha256": "1fa3ed8f45a851daed5069dc3615a89c97772c575baf9839f198070f25e120aa",
+   "bytes": 2740823,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 29,
+   "folder": "composite-master-v9",
+   "file": "shot-29.mov",
+   "sha256": "39c996eb38df0f87da969f3b40c8da461834bfa28aff1257c7488e54ad0a1046",
+   "bytes": 73447979,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 30,
+   "folder": "diagram-master-v10",
+   "file": "shot-30-finished.mp4",
+   "sha256": "d02a975b9a241071a5394d7d658e95fc29facfe42b8d4ef978d0c410fb08b963",
+   "bytes": 7594126,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 32,
+   "folder": "diagram-master-v10",
+   "file": "shot-32-finished.mp4",
+   "sha256": "a74e972edf43225115dc99a9953aa128ad7beb8284340704b253d1b4ca9dd0a0",
+   "bytes": 3565235,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 33,
+   "folder": "diagram-master-v10",
+   "file": "shot-33-finished.mp4",
+   "sha256": "140f74bb9ee0a5d42fec919796e6eac6049a396715b0bef8a3cb06c33380daf9",
+   "bytes": 5005730,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 35,
+   "folder": "diagram-master-v10",
+   "file": "shot-35-finished.mp4",
+   "sha256": "6f425b5f1d38b4e8b856dc7a33997be7109139a2760bc17cda1385e1394dd233",
+   "bytes": 4006647,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 36,
+   "folder": "composite-master-v10",
+   "file": "shot-36.mov",
+   "sha256": "c2123c96c7ed89e502e29a91148870b209e7ef37e0cc560923ba3614a5e248bf",
+   "bytes": 143466226,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+   "sha_listed_in": "production/audiovisual/earth-stops/master-v10/inputs/fix-clips-b.json"
+  },
+  {
+   "shot": 37,
+   "folder": "composite-master-v10",
+   "file": "shot-37.mov",
+   "sha256": "0f067bdd6de9335bc03781d80b1a57304cd5938da3dfe7703a4bf0a0d6cacc78",
+   "bytes": 280801748,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+   "sha_listed_in": "production/audiovisual/earth-stops/master-v10/inputs/fix-clips-b.json"
+  },
+  {
+   "shot": 38,
+   "folder": "diagram-master-v10",
+   "file": "shot-38-finished.mp4",
+   "sha256": "a68586865af6f6412f8025ed93b90b67d148defa212ac68c2961f781f61fb071",
+   "bytes": 5370310,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 39,
+   "folder": "diagram-master-v10",
+   "file": "shot-39-finished.mp4",
+   "sha256": "7993b90b84f5552a6042e62e5f317ec39395262ae6f108c6d9435bb7120338f0",
+   "bytes": 6706855,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 40,
+   "folder": "composite-master-v9",
+   "file": "shot-40.mov",
+   "sha256": "0f1ab732d8aded51aa6851b10bdd6bf0bc4f33d29a2823e7c75fce8a860c6b8e",
+   "bytes": 165559800,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 41,
+   "folder": "diagram-master-v10",
+   "file": "shot-41-finished.mp4",
+   "sha256": "f7112fc57cc4f4f135c50927ec483bfed7ef74ac9c6477f41928fa020d397169",
+   "bytes": 6509356,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 42,
+   "folder": "composite-master-v10",
+   "file": "shot-42.mov",
+   "sha256": "340d442ea50b8b1c5c928dd53491c2b5ced961e9aed71215855efc8c75096300",
+   "bytes": 137658130,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+   "sha_listed_in": "production/audiovisual/earth-stops/master-v10/inputs/fix-clips-b.json"
+  },
+  {
+   "shot": 43,
+   "folder": "composite-master-v10",
+   "file": "shot-43.mov",
+   "sha256": "7da288f7462e1e0d2559b23a95215d393507e159bf3795b9fa5f2be4a30a03fb",
+   "bytes": 242042099,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+   "sha_listed_in": "production/audiovisual/earth-stops/master-v10/inputs/fix-clips-b.json"
+  },
+  {
+   "shot": 44,
+   "folder": "diagram-master-v10",
+   "file": "shot-44-finished.mp4",
+   "sha256": "fbbd04c3e705255bc2765b1ce8eba1deeb63aaef6821ec7ee95b3c8b1beaa970",
+   "bytes": 6166988,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 45,
+   "folder": "composite-master-v10-r2",
+   "file": "shot-45.mov",
+   "sha256": "5ec5b5dba02e3596c24094408b7a336d1c96c0b1efa16526908da1124856c875",
+   "bytes": 219847166,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-globe-retest-45-46-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-globe-retest-45-46-20261223.md"
+  },
+  {
+   "shot": 46,
+   "folder": "composite-master-v10-r2",
+   "file": "shot-46.mov",
+   "sha256": "e5958175ff4a0289fb5786c9d6cec4c764e5852687130accc44e21851a355669",
+   "bytes": 131573749,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-globe-retest-45-46-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-globe-retest-45-46-20261223.md"
+  },
+  {
+   "shot": 47,
+   "folder": "diagram-master-v10",
+   "file": "shot-47-finished.mp4",
+   "sha256": "25f40c871730c7ac5ad0e59187f830c28d81a81081697d5494816f88f12189e2",
+   "bytes": 4419295,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 48,
+   "folder": "diagram-master-v10",
+   "file": "shot-48-finished.mp4",
+   "sha256": "c03f60331f92ff2566012f699fb6856d5718d9d977097eef39fffd48e1dedfe8",
+   "bytes": 7685373,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 51,
+   "folder": "diagram-master-v10",
+   "file": "shot-51-finished.mp4",
+   "sha256": "6a9130af3e4fb909281c8fde31d8ac40029f341b87ec598006df52f6074771ad",
+   "bytes": 13893047,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 52,
+   "folder": "diagram-master-v10",
+   "file": "shot-52-finished.mp4",
+   "sha256": "a745497e59c63e9daae676068156a3c7debf4715094469a969c084ffed5f8ba4",
+   "bytes": 5147895,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 54,
+   "folder": "composite-master-v7-fv1",
+   "file": "shot-54.mov",
+   "sha256": "4474b85433213aa0aadd22dff62ab65bdd97fcdc32cd0eef3d961f1a4a7668a8",
+   "bytes": 418426626,
+   "accepted_by": "independent non-maker clip retest, 22 December (claude-opus-5-6; stills and frame differences only)",
+   "evidence": "docs/media-studio/direction/earth/fv1-fixes-retest-20261222.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/fv1-fixes-b74621fb40b5.md"
+  },
+  {
+   "shot": 55,
+   "folder": "diagram-master-v10",
+   "file": "shot-55-finished.mp4",
+   "sha256": "cafbd340b76192efe199974d5eab685a716bdeb7db67817c3f9e20b58e9ca37b",
+   "bytes": 4750568,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 57,
+   "folder": "composite-master-v10",
+   "file": "shot-57-tide.mov",
+   "sha256": "9b67e65ba801ea609fa16a6005681f46ce8300ce3776c59add609da190a02de8",
+   "bytes": 96867424,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+   "sha_listed_in": "production/audiovisual/earth-stops/master-v10/inputs/fix-clips-b.json"
+  },
+  {
+   "shot": 58,
+   "folder": "diagram-master-v10",
+   "file": "shot-58-finished.mp4",
+   "sha256": "b628bc8d8af22b1d5dc2de65f3e617b8131079ee40566f489810d0389c934414",
+   "bytes": 902549,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 60,
+   "folder": "diagram-master-v10",
+   "file": "shot-60-finished.mp4",
+   "sha256": "86a6bdeb64ef46e6213d0c0d0799ca4706b2118be33c3bea10ba8d90b6434363",
+   "bytes": 9405329,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 62,
+   "folder": "diagram-master-v10",
+   "file": "shot-62-finished.mp4",
+   "sha256": "dab9a08e9bd4dfe0c5bdaf3d925f31fd2e5fd90432eb2ee785b51fb8b2a9db00",
+   "bytes": 4653837,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 63,
+   "folder": "diagram-master-v10",
+   "file": "shot-63-finished.mp4",
+   "sha256": "5b19b0f6307d8fece434190c63c9f00e0dcc1dc1cfd74f3ceea0430e70f05a38",
+   "bytes": 5594160,
+   "accepted_by": "independent non-maker clip retest, 23 December (claude-opus-5-6; stills and frame differences only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+  },
+  {
+   "shot": 65,
+   "folder": "composite-master-v7-fv1",
+   "file": "shot-65-finished.mp4",
+   "sha256": "5ee6810a0cfd985b5017aa0b20ee10b3ddd3102446e2c2ac5413fb9cd95bc1ed",
+   "bytes": 51788932,
+   "accepted_by": "independent non-maker clip retest, 22 December (claude-opus-5-6; stills and frame differences only)",
+   "evidence": "docs/media-studio/direction/earth/fv1-fixes-retest-20261222.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/fv1-fixes-b74621fb40b5.md"
+  }
+ ]
+}
