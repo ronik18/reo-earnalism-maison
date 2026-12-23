@@ -315,6 +315,14 @@ These are the rules a reviewer checks frame by frame.
   Giant is 1.5 to 2 m farther away. The boy and the Giant are both seen three-quarter front; the hand comes from
   behind the boy, as Wilde says, and the viewer sees both the boy's face and the hand he has not yet seen.
 
+**Amendment of 23 December 2026 (narrow; root's ruling after the proof-g retest,
+`proof-g-retest-20261223.md`, "Camera").** The camera is locked for frames 0 to 350, the lift included. From about
+frame 350, when the tree is in full flower, one slow push toward the pair is allowed, enlarging the picture by at most
+8 per cent, ended by about frame 408; the frame is then still to the cut at 420. Nothing else in this section changes:
+no pan, zoom, rack focus, drift or reframing at the join of rows 4a and 4b, and where section 10 forbids any camera
+movement it is read with this one exception. The locked and the pushed endings still have to be compared in real time
+by a person before the push is made final.
+
 **Why it does not move.** The shot is a chain of small physical events measured against fixed things: a 7 cm dip
 of a bough, snow leaving a twig, a bud where snow was, a hollow left in the snow where a hand lay. A viewer can
 only see those against a frame that holds still. Any camera travel adds parallax larger than the events themselves,
