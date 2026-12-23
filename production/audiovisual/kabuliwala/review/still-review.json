@@ -857,6 +857,40 @@
    "at": "2026-12-15T09:14:30Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "4fea7186e68fedd5f3fefa66938249379f120e81cbfce4f93a930a89960411fb": {
+   "key": "anchor-mini-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Three thin red bangles on each wrist (six in all); canon says two thin red glass bangles and the edit asked for two per wrist.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "Not a plain wall: a room corner with a second wall plane down the right edge, a white skirting strip along the wall-floor line, and scuff/grime marks on the wall at left and right.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "artefact",
+     "detail": "Small pale peach smear on the yellow sari cloth just right of the neck, at the neckline fold, where the edit repainted the shoulder.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "Uneven light on the floor: a bright band at lower right and a darker band behind the feet, not flat even daylight.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbp-pilot-20261223",
+   "at": "2026-12-23T20:37:30Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
+  },
   "8980eb876579a0d6fa4f3a74a9a7fe18c954e8dcec3a93582a1cd46330ee5937": {
    "key": "anchor-mini-default--c1",
    "kind": "still",
@@ -936,6 +970,46 @@
    "reviewer": "canon-subagent-kb-anchors-20261216",
    "at": "2026-12-16T03:34:40Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "3e000bee8202b66c05a494e2e18381c6033ce37f9743a1abc9862229ffc84642": {
+   "key": "anchor-mini-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "artefact",
+     "detail": "The sari's red border fades out in a soft smear at mid-chest just below her left shoulder (about x 540-560, y 860-900): a visible repaint seam where the border should run on over the shoulder.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Upper garment reads as a short-sleeved tunic with a cowl neck; the sari end is no longer drawn over one shoulder as canon requires.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "artefact",
+     "detail": "Bangles on her left wrist (viewer right) are a malformed open coil with overlapping, broken loops rather than two closed rings; right wrist has two loosely drawn rings.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "Not a plain wall: room corner with a second wall plane down the right edge, white skirting strip along the wall-floor line, scuff marks on the wall.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "Uneven floor light: bright band at lower right, darker band behind the feet.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbp-pilot-20261223",
+   "at": "2026-12-23T20:37:30Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
   },
   "3f624dd50c6ae30d439023b4a940df6ce7e5c2d525460217843e8773fd3c4196": {
    "key": "anchor-mini-default--c2",
@@ -1309,6 +1383,40 @@
    "at": "2026-12-23T19:18:44Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "eb1d9503f7c16d00fbd60747c0e86b5c5e089d27a49fc67261f68a1f4c6b688f": {
+   "key": "anchor-mother-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "Not a plain wall: a room corner at right with a window or doorway opening and broken plaster edge at the top-right, a second wall plane, and a skirting band along the wall-floor line.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "A raking diagonal sunbeam and shadow band crosses the upper-left wall and a bright patch lies on the floor at right; not bright even daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A round red bindi dot on the forehead below the sindoor line; canon names only the red line of sindoor in the parting.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Low bun is not visible under the veil (cannot be confirmed); a red short-sleeved blouse is worn, which canon does not name.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbp-pilot-20261223",
+   "at": "2026-12-23T20:37:30Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
+  },
   "3eb0a11dfb0fe9f268cd5eddc400373a104bca7ee060b6cde0fffd2420d64321": {
    "key": "anchor-mother-default--c2",
    "kind": "still",
@@ -1342,6 +1450,46 @@
    "reviewer": "canon-subagent-kb-anchors-20261216",
    "at": "2026-12-16T03:34:41Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "9026b410c3b2cf4db61a4ec9f0a0123d80d269c7e11d07d1071dd82ef9c69c54": {
+   "key": "anchor-mother-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "Not a plain wall: room corner at right with a window or doorway opening and broken plaster edge top-right, a second wall plane, and a skirting band along the wall-floor line.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "Raking diagonal sunbeam and shadow band across the upper-left wall and a bright patch on the floor at right; not even daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "artefact",
+     "detail": "Neck and upper chest repainted as one flat featureless patch: the collarbone lines are erased and the area is slightly duller than the surrounding skin.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Round red bindi dot on the forehead below the sindoor line, not in canon.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Low bun not visible under the veil (cannot be confirmed); red blouse not named in canon.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbp-pilot-20261223",
+   "at": "2026-12-23T20:37:30Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
   },
   "af55d9993d80e020c3cc8baac4a65d0188076b6af9d1bd61ed27f3e2331b87c8": {
    "key": "anchor-mother-default--c2",
@@ -2257,6 +2405,52 @@
    "at": "2026-12-16T03:34:41Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "63adb0c94f2543be99d4e2ee8e8e3ff2fe01d579e4c3f9348ee03b7588590e61": {
+   "key": "anchor-rahamat-after--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "artefact",
+     "detail": "The beard is a sparse, scratchy uniform mid-grey patch with no outline, in a hatched texture that does not match the cel-shaded line art; it reads pasted on, and as wholly grey stubble rather than a short grey-streaked beard.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "artefact",
+     "detail": "Reddish-pink blotch over the nose tip and inner cheek, a smear left by the face repaint.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Turban is still a tall rounded dome sitting high above the head, not the small turban wound low and tight that canon and the edit ask for.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "Not a plain wall: room corner with a second wall plane down the right edge, skirting strip along the wall-floor line, flaking plaster marks on the wall.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "A raking diagonal sunbeam and shadow band cuts across the upper wall; not bright even daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Toes on his left foot (viewer right) are lumpy and indistinct where they meet the sandal strap.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbp-pilot-20261223",
+   "at": "2026-12-23T20:37:30Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
+  },
   "aafdfd5f1e47128219e6ba351b413eb7ebef028ddf864a4af7474910c1813505": {
    "key": "anchor-rahamat-after--c1",
    "kind": "still",
@@ -2376,6 +2570,46 @@
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:30Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "4cb4427714f3303e70d9d296c714f6610bbce4548333c1cbf3b0402d02c26801": {
+   "key": "anchor-rahamat-after--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "Not a plain wall: room corner with a second wall plane down the right edge, skirting strip along the wall-floor line, flaking plaster marks on the wall.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "A raking diagonal sunbeam and shadow band cuts across the upper wall; not bright even daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Turban is cream-yellow rather than off-white, a slight tint drift from the shirt.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "artefact",
+     "detail": "Lower edge of the beard is a jagged comb of spikes, a little harder-edged than the rest of the line art.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Toes on his left foot (viewer right) are lumpy and indistinct where they meet the sandal strap.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbp-pilot-20261223",
+   "at": "2026-12-23T20:37:30Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
   },
   "5cedaafa4c72b83f7fe058088c2c5726bf4282681cd9e28103a703088fef2320": {
    "key": "anchor-rahamat-after--c2",

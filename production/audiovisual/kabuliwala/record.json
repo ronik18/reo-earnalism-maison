@@ -24891,6 +24891,18 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-23T20:37:30.728043+00:00",
+      "detail": {
+        "items": 6,
+        "json_sha256": "ad312062b32383ec1a4400b5f313efef1899b98c6e9144563e7eb534a9182dd5",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kbp-pilot-20261223",
+        "target": "edit-kabuliwala-maskfix-pilot-rp-20261223"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",
