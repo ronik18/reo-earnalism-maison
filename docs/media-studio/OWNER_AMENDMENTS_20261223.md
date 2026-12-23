@@ -550,3 +550,8 @@ be softer, the owner answered:
 Reading (standing, mandatory, every film and format): no frame has any on-screen text under the logo
 watermark. The text or framing moves; where it cannot be moved, the mark is left off for those frames, so
 this rule wins over "for the entire video" (section BB). A master that breaks it fails.
+
+Shown the softer glow beside the first one, with the note that the lettering was hard to read on dark frames,
+and asked which to use, the owner answered:
+
+> Use middle strength
