@@ -1,0 +1,34 @@
+{
+  "authority_created": false,
+  "built_from": {
+    "commit": "3e94d242ef247be208ebe3bf5165785fdd62bd4c",
+    "dirty": true
+  },
+  "deadline_seconds": 4623,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/edit-kabuliwala-maskfix-pilot-rp-20261223",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "a251b35066e60dfe965e267e55e321332104e10db8cb08eae07c5dee55ad0c3c",
+  "job_id": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+  "kind": "edit",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image-Edit-2511",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "30aeb1a0d0a5cb2807c1e0763a61cb3b48a827ccff0c2967db777bfeb9fe6f53",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "kabuliwala"
+}

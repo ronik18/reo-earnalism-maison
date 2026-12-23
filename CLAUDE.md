@@ -20,3 +20,5 @@
    decisions in its own `decisions.jsonl`.
 8. Work branch: `claude/wonderful-bardeen-s9k90x`. No merge, publish, upload, deploy, purchase
    or lowered threshold without the owner's own words.
+
+Owner answer, 23 December 2026 (RunPod budget): saved word for word in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section BN). Told that Colab had no 80 GB card for the Kabuliwala masked-fix pilot and that its RunPod reservation did not fit the US$15 RunPod limit, the owner answered "Raise RunPod budget to US$17.10 and run it." The RunPod hard limit is US$17.10 (total) and the pilot envelope US$77.10; it covers that one job, run once on RunPod after Colab's attempt was stopped, and lifts section AY's zero-spend rule for that job only. Balance read first and never written, worst case reserved in the one ledger, no purchase or recharge.

@@ -17218,6 +17218,20 @@
       },
       "path": "jobs/edit-kabuliwala-maskfix-pilot-20261223/edit.ipynb",
       "sha256": "196701b0d32443aff7b140602ecaeed6b7df19a13e0e10e021763e84a3462833"
+    },
+    {
+      "bytes": 64752,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 5.7787500000000005,
+        "inputs_zip": "jobs/edit-kabuliwala-maskfix-pilot-rp-20261223/inputs.zip",
+        "job_id": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-kabuliwala-maskfix-pilot-rp-20261223/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-kabuliwala-maskfix-pilot-rp-20261223/edit.ipynb",
+      "sha256": "30aeb1a0d0a5cb2807c1e0763a61cb3b48a827ccff0c2967db777bfeb9fe6f53"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -23203,6 +23217,48 @@
       },
       "result": "exchange_staged",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-23T19:49:32.947247+00:00",
+      "detail": {
+        "job_id": "edit-kabuliwala-maskfix-pilot-20261223",
+        "reason": "Never ran: Colab refused every 80 GB card four rounds (HTTP 503, 19:32-19:43 UTC 23 Dec); the Mac waiter was stopped and no session existed. Owner 23 Dec (section BN): run it on RunPod. Rebuilt from the same spec as edit-kabuliwala-maskfix-pilot-rp-20261223, because a job staged on the Colab exchange is never moved to another route.",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-23T19:49:33.029347+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-kabuliwala-maskfix-pilot-20261223",
+        "ran": true,
+        "reason": "Never ran: Colab refused every 80 GB card four rounds (HTTP 503, 19:32-19:43 UTC 23 Dec); the Mac waiter was stopped and no session existed. Owner 23 Dec (section BN): run it on RunPod. Rebuilt from the same spec as edit-kabuliwala-maskfix-pilot-rp-20261223, because a job staged on the Colab exchange is never moved to another route.",
+        "units": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-23T19:49:34.162276+00:00",
+      "detail": {
+        "forecast_units": 5.7787500000000005,
+        "job_id": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-23T19:49:34.204817+00:00",
+      "detail": {
+        "job_id": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+        "kind": "edit",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",
