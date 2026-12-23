@@ -7,24 +7,28 @@ import os from 'node:os';
 import path from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
-import { classify, keyboardOutcome, evidenceDirAllowed, sanitiseUrl } from './lib.mjs';
+import { ANDROID_PROPS, classify, keyboardOutcome, evidenceDirAllowed, forwardToPhone, sanitiseUrl, servedRevision } from './lib.mjs';
 
 const REPO = path.resolve(import.meta.dirname, '../..');
 const { values: options } = parseArgs({ options: {
   platform: { type: 'string' }, base: { type: 'string' }, out: { type: 'string' }, revision: { type: 'string' }, seed: { type: 'string' },
-  webdriver: { type: 'string', default: 'http://127.0.0.1:4444' }, cdp: { type: 'string', default: 'http://127.0.0.1:9222' },
+  webdriver: { type: 'string', default: 'http://127.0.0.1:4444' }, serial: { type: 'string' },
 } });
 if (!['ios', 'android', 'emulation'].includes(options.platform) || !options.base) {
-  console.error('usage: node e2e/device/run.mjs --platform ios|android|emulation --base URL [--seed seed.json] [--out dir] [--revision sha]');
+  console.error('usage: node e2e/device/run.mjs --platform ios|android|emulation --base URL [--seed seed.json] [--out dir] [--revision sha] [--serial id]');
   process.exit(2);
 }
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8', maxBuffer: 1 << 26 }).trim();
+const hostAdb = (...args) => execFileSync('adb', args, { encoding: 'utf8', maxBuffer: 1 << 26 }).trim();
 
 // ---- The three drivers ---------------------------------------------------------------------------------------------
 async function playwright(android) {
   const { chromium } = await import('@playwright/test');
-  const browser = android ? await chromium.connectOverCDP(options.cdp) : await chromium.launch();
+  // The forward is opened here, to one named phone: an address given from outside would prove nothing about it.
+  const phone = android ? forwardToPhone(hostAdb, options.serial) : null;
+  const adb = (...args) => hostAdb('-s', phone.serial, ...args);
+  const cdp = phone && `http://127.0.0.1:${phone.port}`;
+  const browser = android ? await chromium.connectOverCDP(cdp) : await chromium.launch();
   const context = android ? browser.contexts()[0] : await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = android ? context.pages()[0] ?? await context.newPage() : await context.newPage();
   const driver = {
@@ -40,10 +44,14 @@ async function playwright(android) {
   const before = ['accelerometer_rotation', 'user_rotation'].map((name) => [name, adb('shell', 'settings', 'get', 'system', name)]);
   const prop = (name) => adb('shell', 'getprop', name);
   return Object.assign(driver, {
-    async facts() { return { platform: 'android', browser: `Chrome ${browser.version()}`, os: `Android ${prop('ro.build.version.release')}`, device: prop('ro.product.model'),
-      qemu: prop('ro.kernel.qemu'), characteristics: prop('ro.build.characteristics') }; },
+    async facts() {
+      const version = await (await fetch(`${cdp}/json/version`)).json();
+      const props = Object.fromEntries(ANDROID_PROPS.map((name) => [name, prop(name)]));
+      return { platform: 'android', browser: `Chrome ${browser.version()}`, os: `Android ${prop('ro.build.version.release')}`, device: props['ro.product.model'],
+        serial: phone.serial, props, androidPackage: version['Android-Package'], userAgent: await page.evaluate(() => navigator.userAgent) };
+    },
     // The whole screen, so that the keyboard and the system bars are in the picture.
-    async shot(file) { fs.writeFileSync(file, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 26 })); },
+    async shot(file) { fs.writeFileSync(file, execFileSync('adb', ['-s', phone.serial, 'exec-out', 'screencap', '-p'], { maxBuffer: 1 << 26 })); },
     async dismissKeyboard() {
       // Back closes an open keyboard; without one it would leave the page.
       if (/mInputShown=true/.test(adb('shell', 'dumpsys', 'input_method'))) adb('shell', 'input', 'keyevent', '4');
@@ -57,6 +65,7 @@ async function playwright(android) {
     async close() {
       for (const [name, value] of before) if (/^\d$/.test(value)) adb('shell', 'settings', 'put', 'system', name, value);
       await browser.close(); // disconnects; Chrome stays open
+      adb('forward', '--remove', `tcp:${phone.port}`);
     },
   });
 }
@@ -86,7 +95,7 @@ async function safari() {
       ask.close();
       return await run(() => innerWidth > innerHeight) === landscape;
     },
-    facts: async () => ({ platform: 'ios', browser: `Safari ${capabilities.browserVersion}`, os: `iOS ${capabilities['safari:platformVersion'] ?? '?'}`,
+    facts: async () => ({ platform: 'ios', userAgent: await run(() => navigator.userAgent), browser: `Safari ${capabilities.browserVersion}`, os: `iOS ${capabilities['safari:platformVersion'] ?? '?'}`,
       device: capabilities['safari:deviceType'], simulator: capabilities['safari:useSimulator'] }),
     close: () => call('DELETE', at),
   };
@@ -97,7 +106,7 @@ const seed = options.seed ? JSON.parse(fs.readFileSync(options.seed, 'utf8')) : 
 const account = { email: process.env.DEVICE_EMAIL ?? seed?.people.member, password: process.env.DEVICE_PASSWORD ?? seed?.password };
 const address = (route) => seed?.addresses[route]?.[1];
 const BENGALI = '/en/titles/20000000-0000-4000-8000-000000000002/';
-const revision = options.revision ?? execFileSync('git', ['-C', REPO, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const revision = servedRevision(options.revision);
 const out = path.resolve(options.out ?? path.join(os.homedir(), 'earnalism-device-evidence', new Date().toISOString().replace(/\W/g, '-')));
 if (!evidenceDirAllowed(out, REPO)) { console.error('the evidence folder has to be outside the repository'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true, mode: 0o700 });

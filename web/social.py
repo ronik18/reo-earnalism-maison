@@ -2,7 +2,7 @@
 contracts/social-links.json records that confirmation."""
 import json
 import re
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 from django.conf import settings
 
@@ -20,23 +20,28 @@ NETWORKS = (
 )
 
 
+# The whole note is fixed, so that no wording around it can take the confirmation back.
+CONFIRMATION = re.compile(r"([0-9]{4}-[0-9]{2}-[0-9]{2}) Confirmed by the owner for the website: "
+                          r"the six addresses in \S+ at commit [0-9a-f]{40}\.")
+
+
 def is_confirmation(value) -> bool:
-    """A real date as YYYY-MM-DD, a space, then a note saying who confirmed and where."""
-    found = re.fullmatch(r"([0-9]{4}-[0-9]{2}-[0-9]{2}) +\S.*", value) if isinstance(value, str) else None
+    """A real date, not after today anywhere on earth, then the owner's confirmation and the record it was made on."""
+    found = CONFIRMATION.fullmatch(value) if isinstance(value, str) else None
     if not found:
         return False
     try:
-        date.fromisoformat(found[1])
+        day = date.fromisoformat(found[1])
     except ValueError:
         return False
-    return True
+    return day <= datetime.now(timezone(timedelta(hours=14))).date()
 
 
 def _contract_links():
     try:
         contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
         return contract["links"] if is_confirmation(contract["confirmed"]) else {}
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
         return {}
 
 

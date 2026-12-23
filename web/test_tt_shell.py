@@ -27,9 +27,12 @@ ACCOUNTS = {"youtube": "https://www.youtube.com/@theearnalism", "instagram": "ht
             "facebook": "https://www.facebook.com/theearnalism/", "x": "https://x.com/theearnalism",
             "linkedin": "https://www.linkedin.com/company/theearnalism/", "threads": "https://www.threads.com/@theearnalism"}
 NOTHING = dict.fromkeys(ACCOUNTS, "")
-CONFIRMED = "2026-12-23 test confirmation"
+NOTE = "Confirmed by the owner for the website: the six addresses in skills/x.json at commit " + "a1" * 20 + "."
+CONFIRMED = f"2026-12-23 {NOTE}"
 BAD_CONFIRMATIONS = ("", " ", "2026-12-23", "2026-12-23 ", "2026-13-01 owner", "2026-02-30 owner", "23-12-2026 owner",
-                     "20261223 owner", "confirmed on 2026-12-23", "2026-12-23owner", "yes", None, True, ["2026-12-23 owner"])
+                     "20261223 owner", "confirmed on 2026-12-23", "2026-12-23owner", "yes", None, True, ["2026-12-23 owner"],
+                     f"2999-01-01 {NOTE}", "2026-12-23 NOT confirmed", "2026-12-23 owner", f"2026-12-23 NOT {NOTE}",
+                     f"2026-12-23 {NOTE} Withdrawn.", "2026-12-23 " + NOTE.replace("Confirmed by", "Not confirmed by"))
 
 
 def contract_faults(contract):
@@ -135,9 +138,10 @@ class SocialLinkTests(SimpleTestCase):
             path = Path(directory) / "social-links.json"
             with mock.patch("web.social.CONTRACT", path):
                 self.assertEqual(social_links(), [])
-                for body in (b"{", b"[]", b'{"links": []}', b'"x"', b"\xff", json.dumps({"links": ACCOUNTS}).encode()):
+                for body in (b"{", b"[]", b'{"links": []}', b'"x"', b"\xff", json.dumps({"links": ACCOUNTS}).encode(),
+                             b"[" * 100_000, b'{"a":' * 100_000):
                     path.write_bytes(body)
-                    with self.subTest(body=body):
+                    with self.subTest(body=body[:80]):
                         self.assertEqual(social_links(), [])
 
 
