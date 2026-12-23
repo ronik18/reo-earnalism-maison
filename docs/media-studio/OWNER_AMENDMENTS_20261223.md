@@ -607,3 +607,13 @@ on-screen text (section BC) applies to the larger rectangle.
 Reading: the white-on-black references and credits card at the end of the Earth film is set much smaller, in a
 distinctive, openly licensed font. Every required credit stays complete and word for word. The full references also
 go in the video description, because type this small does not read on an upright phone.
+
+## BI. The logo and text watermark is not liked (owner message, 23 December 2026)
+
+> But, I still do not like the Logo + Text watermark on the video content.
+
+Open: the watermark rule of sections BB, BD, BF and BG is under review. No master is built with a watermark until the
+owner picks a replacement or none. Offered: the official emblem alone, small, without glow; or no watermark, the logo
+appearing only in the end sequence.
+
+The credits card (BH): the owner picked Marcellus from the samples ("Use A Marcellus").
