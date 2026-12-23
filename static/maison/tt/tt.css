@@ -210,6 +210,8 @@ body.tt :focus-visible,body.tt :target{scroll-margin-top:72px;scroll-margin-bott
 .tt-tab[aria-current]{border-top-color:var(--tt-gold-line);color:var(--tt-accent);font-weight:600}
 /* The reading page has its own bar and no site header or strip (boards desktop-reader and phone-reader). */
 body.tt[data-route=reader] :is(.tt-strip,.tt-head){display:none}
+/* A phone on its side has too little height for the sticky strip; its links stay on the home page and in the footer. */
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){.tt-strip{display:none}}
 
 @media (max-width:899.98px){
 body.tt:not(.room-focused),body.tt[data-route=play],body.tt[data-route=play-unit]{--tt-tab-h:57px}

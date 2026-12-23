@@ -81,7 +81,7 @@ Checked locally: `web/test_tt_*.py`, with the design-independent suites run agai
 **Open after the switch** (the owner switched with these undone):
 
 - A check on a real phone of the on-screen keyboard with a focused field, and of a safe-area inset.
-- A decision on a phone held sideways while audio plays. In Chromium windows of 740x360 and 844x390, the header (60px), the mini player (123px) and the tab bar (57px) leave 120px and 150px of the window for the page, less than half; at 932x430, which has no tab bar, the check passes. The design is unchanged; changing it needs the owner.
+- **Decided, 23 December (owner: "Hide the strip there"):** on a phone held sideways (touch, landscape, at most 500px high) the sticky follow strip is left out, which gives the page its 60px back while audio plays; the six links stay in the home page's follow section and in every footer. Before this, 120px of a 360px window were left for the page. The boards draw no sideways phone; this is the owner's addition to the design.
 
 ## Next integration action
 

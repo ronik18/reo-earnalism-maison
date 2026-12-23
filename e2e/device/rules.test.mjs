@@ -107,14 +107,21 @@ test("a page with no controls at all has not had its touch targets checked", () 
   assert.equal(outcome(rules.targetComfort([])), "fail");
 });
 
-test("each page has its bars, by the width of the window", () => {
-  assert.deepEqual(rules.requiredBars("home", 390), ["tt-strip", "tt-tabs"]);
-  assert.deepEqual(rules.requiredBars("home", 932), ["tt-strip"]);
-  assert.deepEqual(rules.requiredBars("sample", 390), ["tt-strip"]);
-  assert.deepEqual(rules.requiredBars("reader-bengali", 390), ["room-top"]);
-  assert.deepEqual(rules.requiredBars("explore-with-mini-player", 390), ["tt-strip", "tt-tabs", "persistent-media"]);
+test("each page has its bars, by the size of the window", () => {
+  const upright = { width: 390, height: 844 }, sideways = { width: 844, height: 390 }, wide = { width: 932, height: 430 };
+  assert.deepEqual(rules.requiredBars("home", upright), ["tt-strip", "tt-tabs"]);
+  assert.deepEqual(rules.requiredBars("home", sideways), ["tt-tabs"]);
+  assert.deepEqual(rules.requiredBars("home", wide), []);
+  assert.deepEqual(rules.requiredBars("home", { width: 1180, height: 820 }), ["tt-strip"]);
+  assert.deepEqual(rules.requiredBars("sample", upright), ["tt-strip"]);
+  assert.deepEqual(rules.requiredBars("reader-bengali", upright), ["room-top"]);
+  assert.deepEqual(rules.requiredBars("explore-with-mini-player", upright), ["tt-strip", "tt-tabs", "persistent-media"]);
   assert.equal(outcome(rules.barsPresent(layout(), "home")), "pass");
   assert.equal(outcome(rules.barsPresent(layout({ bars: [bar("tt-strip", 0, 60)] }), "home")), "fail");
+  // A phone on its side must be without the strip (owner, 23 December 2026).
+  const turned = (bars) => outcome(rules.barsPresent(layout({ viewport: sideways, bars }), "home"));
+  assert.equal(turned([bar("tt-tabs", 333, 57)]), "pass");
+  assert.equal(turned([bar("tt-strip", 0, 60), bar("tt-tabs", 333, 57)]), "fail");
 });
 
 test("seeking has to move the audio by what was asked, and a change of part to another recording", () => {

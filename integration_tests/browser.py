@@ -52,10 +52,10 @@ class BrowserTestCase(DrainingLiveServerTestCase):
         self.addCleanup(override.disable)
         call_command('seed_local_pilot', stdout=io.StringIO())
 
-    def open(self, width=1280, height=900):
+    def open(self, width=1280, height=900, **options):
         """A new browser at this size, still and without a service worker. A script error on its page fails the test."""
         context = self.browser.new_context(base_url=self.live_server_url, viewport={'width': width, 'height': height},
-                                           reduced_motion='reduce', service_workers='block')
+                                           reduced_motion='reduce', service_workers='block', **options)
         errors = []
         self.addCleanup(lambda: self.assertEqual(errors, [], 'the page reported script errors'))
         self.addCleanup(context.close)

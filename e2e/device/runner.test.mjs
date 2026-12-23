@@ -26,7 +26,8 @@ function world(broken = {}) {
   const bars = () => {
     const bar = (name, y, height) => ({ name, rect: { x: 0, y, width: state.width, height }, controls: [] });
     const pathname = at().pathname;
-    const found = pathname.startsWith("/en/read/") ? [bar("room-top", 0, 56)] : [bar("tt-strip", 0, 60),
+    const sideways = state.width > state.height && state.height <= 500;
+    const found = pathname.startsWith("/en/read/") ? [bar("room-top", 0, 56)] : [...(sideways ? [] : [bar("tt-strip", 0, 60)]),
       ...(state.width < 900 && !pathname.endsWith("/preview/") ? [bar("tt-tabs", state.height - 57, 57)] : []),
       ...(state.mini ? [bar("persistent-media", state.height - 117, 60)] : [])];
     return found.filter((each) => each.name !== broken.missingBar);
@@ -137,7 +138,9 @@ test("an error page, or a site that is not the new design, passes nothing", asyn
 });
 
 test("a bar that should be there and is not fails", async () => {
-  assert.deepEqual((await walk({ missingBar: "tt-strip" })).outcomes("bars-present", "home"), ["fail"]);
+  // Upright the strip must be there; on its side the design leaves it out.
+  const strip = (await walk({ missingBar: "tt-strip" })).of("bars-present", "home");
+  assert.deepEqual(strip.map((entry) => [entry.shape, entry.outcome]), [["390x844", "fail"], ["844x390", "pass"]]);
   assert.deepEqual((await walk({ missingBar: "tt-tabs" })).of("bars-present", "home").filter((entry) => entry.shape === "390x844").map((entry) => entry.outcome), ["fail"]);
   assert.deepEqual((await walk({ missingBar: "persistent-media" })).outcomes("bars-present", "explore-with-mini-player"), ["fail"]);
 });
