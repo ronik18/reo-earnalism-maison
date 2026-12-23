@@ -1,0 +1,151 @@
+{
+ "target": "refs",
+ "note": "PLAN ONLY (not built): pilot of masked fixes on three Kabuliwala redo2 near-misses; see review/maskfix-plan-20261223.md. Boxes measured on the source PNGs (scratchpad kb-masks overlays).",
+ "min_vram_gib": 70,
+ "placement": "gpu",
+ "items": [
+  {
+   "key": "anchor-mother-default",
+   "source": {
+    "job": "sheets-kabuliwala-redo2-20261216-l2of4",
+    "file": "anchor-mother-default--c3.png"
+   },
+   "source_faults": [
+    "off_canon: A thin dark cord or chain hangs at her throat, breaking 'no other jewellery'."
+   ],
+   "source_faults_later": [
+    "off_canon: The sindoor line runs down onto the forehead to a red bindi, not a thin line in the parting only.",
+    "off_canon: Her hair shows at both sides of the face, beyond 'hides all her hair except the front hairline'.",
+    "border: A bright opening with broken plaster edges runs down the right edge, against 'only a plain flat whitewashed wall ... nothing else'."
+   ],
+   "instruction": "Remove the thin dark cord at her throat so her neck and collarbones are bare skin with no necklace, cord or chain, keeping her face, sari and veil exactly as they are",
+   "negative": "necklace, chain, cord, string, pendant, beads, jewellery, crown, king's crown, tiara",
+   "seed": 4101,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "mask": {
+    "boxes": [
+     [
+      400,
+      392,
+      516,
+      472
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  },
+  {
+   "key": "anchor-mini-default",
+   "source": {
+    "job": "sheets-kabuliwala-redo2-20261216-l1of4",
+    "file": "anchor-mini-default--c2.png"
+   },
+   "source_faults": [
+    "off_canon: A red bindi dot sits in the middle of her forehead, breaking 'a plain unmarked forehead with nothing on it'.",
+    "off_canon: Each wrist has one wide clear-red glass cuff, not 'two thin red glass bangles on each wrist'.",
+    "off_canon: A red short-sleeved blouse shows at the neck and both shoulders under the sari, beyond the brief's sari of one even colour."
+   ],
+   "source_faults_later": [
+    "hands: Both hands are mitten shapes with fused fingers (about three lumps each); five fingers cannot be counted.",
+    "border: The room corner and skirting board show at the right edge, against 'a plain flat whitewashed wall ... nothing else'."
+   ],
+   "instruction": "Make her forehead plain bare skin with no dot or mark; on each wrist draw two thin red glass bangles instead of one wide cuff; cover her shoulders and neckline with the same marigold-yellow sari cloth so no red blouse shows, keeping her face, hair, smile and hands exactly as they are",
+   "negative": "bindi, red dot, tilak, forehead mark, wide cuff, thick bangle, red blouse, sleeve, necklace, crown, king's crown, tiara",
+   "seed": 4102,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "mask": {
+    "boxes": [
+     [
+      438,
+      409,
+      476,
+      456
+     ],
+     [
+      245,
+      985,
+      337,
+      1070
+     ],
+     [
+      589,
+      1000,
+      690,
+      1077
+     ],
+     [
+      313,
+      706,
+      472,
+      876
+     ],
+     [
+      562,
+      740,
+      632,
+      876
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "source": {
+    "job": "sheets-kabuliwala-redo2-20261216-l1of4",
+    "file": "anchor-rahamat-after--c1.png"
+   },
+   "source_faults": [
+    "off_canon: The beard is one flat dark-charcoal tone with no visible grey streaks, not 'a short trimmed black beard clearly streaked with grey'.",
+    "off_canon: The turban is a tall wound dome above the head, not 'a small plain off-white turban wound low and tight ... much smaller than a large turban'."
+   ],
+   "source_faults_later": [
+    "faces: The cheeks are not hollow and the build is not gaunt; he reads tired but well-fed.",
+    "hands: The fingers of the hand at the right of the picture are tucked behind the shirt and shawl fringe and cannot be counted.",
+    "border: The room corner shows at the right edge, against 'a plain flat whitewashed wall ... nothing else'."
+   ],
+   "instruction": "Make his short trimmed black beard clearly streaked with grey; make his turban a small plain off-white turban wound low and tight close to his head, much smaller than now, keeping his face, eyes, expression and ears exactly as they are",
+   "negative": "tall turban, dome turban, large turban, solid black beard, long beard, white beard, crown, king's crown, tiara",
+   "seed": 4103,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "mask": {
+    "boxes": [
+     [
+      404,
+      378,
+      563,
+      504
+     ],
+     [
+      329,
+      157,
+      622,
+      305
+     ],
+     [
+      329,
+      300,
+      424,
+      392
+     ],
+     [
+      560,
+      300,
+      622,
+      356
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  }
+ ]
+}

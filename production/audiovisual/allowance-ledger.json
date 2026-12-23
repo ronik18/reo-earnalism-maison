@@ -7619,8 +7619,8 @@
     "job_id": "bharat-ch01-sheets-redo2-20261216-l1of4",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
-    "units": 10.95375,
-    "state": "reserved",
+    "units": 2.44,
+    "state": "settled",
     "forecast_units": 10.95375,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01"
@@ -7629,8 +7629,8 @@
     "job_id": "bharat-ch01-sheets-redo2-20261216-l2of4",
     "title": "bharat-crossroads-ch01",
     "month": "2026-12",
-    "units": 10.95375,
-    "state": "reserved",
+    "units": 0.75,
+    "state": "settled",
     "forecast_units": 10.95375,
     "edition_id": "x-series-bharat-crossroads-ch01",
     "root": "bharat-crossroads/series-ch01"
@@ -7689,8 +7689,8 @@
     "job_id": "sheets-kabuliwala-redo2-20261216-l1of4",
     "title": "kabuliwala",
     "month": "2026-12",
-    "units": 10.95375,
-    "state": "reserved",
+    "units": 2.82,
+    "state": "settled",
     "forecast_units": 10.95375,
     "edition_id": "x-text-kabuliwala",
     "root": "kabuliwala"
@@ -7699,8 +7699,8 @@
     "job_id": "sheets-kabuliwala-redo2-20261216-l2of4",
     "title": "kabuliwala",
     "month": "2026-12",
-    "units": 10.95375,
-    "state": "reserved",
+    "units": 2.08,
+    "state": "settled",
     "forecast_units": 10.95375,
     "edition_id": "x-text-kabuliwala",
     "root": "kabuliwala"
@@ -7709,8 +7709,8 @@
     "job_id": "sheets-kabuliwala-redo2-20261216-l4of4",
     "title": "kabuliwala",
     "month": "2026-12",
-    "units": 6.64125,
-    "state": "reserved",
+    "units": 1.16,
+    "state": "settled",
     "forecast_units": 6.64125,
     "edition_id": "x-text-kabuliwala",
     "root": "kabuliwala"
@@ -8032,6 +8032,16 @@
     "modal_runs_issued": 1,
     "usd": 1.386838,
     "cu_equivalent": 13.87
+  },
+  {
+    "job_id": "edit-kabuliwala-maskfix-pilot-20261223",
+    "title": "kabuliwala",
+    "month": "2026-12",
+    "units": 5.7787500000000005,
+    "state": "reserved",
+    "forecast_units": 5.7787500000000005,
+    "edition_id": "x-text-kabuliwala",
+    "root": "kabuliwala"
   },
   {
     "modal_spend": "2026-11",
