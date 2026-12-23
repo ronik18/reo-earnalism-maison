@@ -1,0 +1,41 @@
+# Cloud and Sun (মেঘ ও রৌদ্র): translation notes
+All references are chapter-001, paragraph number.
+
+## Settled before drafting
+- Title: Cloud and Sun; the pair "cloud and sun" recurs unchanged (3, 15, 16, 139).
+- Voice: amused, formal narrator with mock-solemn legal and epic diction; dialogue plainer. Headings and quotation marks follow the live English editions.
+- People: Giribala (Giri), Shashibhushan (Shashi, Shashi Babu, Shashi Dada), Harakumar, Swarna / Swarnalata. Places: Tilkuchi, Calcutta, Khulna.
+- অভিমান has no single English word: rendered by context as wounded pride, fit of pride, hurt, pique, wounded or hurt love.
+
+## Terms kept
+aus, jamun, sari, patnidar, naib, zamindar, pargana, sahib, Babu, Dada, Thakur, khansama, chaprasi, seer, ghee, chapkan, bakul, ketaki, shehnai, ghat, kash, papiya, Shravan, gupijantra, khol, kirtan, pranam, Debi. Books: Kathamala (glossed at 27 as a book of fables), Akhyanmanjari (at 27 “reader”), Charupath (Bengali school readers), Dharapat (glossed as arithmetic tables), Kashiram Das's Mahabharata. Amrita Bazar is the newspaper Amrita Bazar Patrika.
+
+## Misprints read as meant
+- 13 গিরিবাল = গিরিবালা, করিতে ছিল = করিতেছিল; 29 পাত = পাতা (পাত is also a valid form); 30 দৌঁঁড়িয়া = দৌড়িয়া; 19 কাহারে = কাহারো; 27 কালে কালো = কালো কালো, বাঘ্র = ব্যাঘ্র; 42 দুগ্রর্হবশতঃ = দুর্গ্রহবশতঃ (evil star); 50 বৃত্তাস্ত = বৃত্তান্ত, অব গত = অবগত
+- 55 শক্রগণ = শত্রুগণ (enemies)
+- 76 জুলাইতে জুলাইতে = দুলাইতে দুলাইতে (rocking); 77 ধারণ ছিল = ধারণা ছিল (was under the impression); 87 শাখাশৃংখলিত = শাখাস্খলিত (fallen from the boughs)
+- 99, 112, 125 তাহার as subject = তাহারা (they)
+- 109 স্ত্রীলোকের = স্ত্রীলোকেরা, কুটরান্তরে = কুটীরান্তরে; 112 জেলের = জেলেরা; 120 ফেলাদে = ফেসাদে
+- 144 নিতিমুখ = নিতিসুখ (pairs with চিরদুখ)
+- 148 কাশিরাম = কাশীরাম (possibly period spelling)
+- 151 ক্ষুদ্র মুখে = ক্ষুদ্র সুখে; ক্ষুদ্র শাস্তি = ক্ষুদ্র শান্তি; the first ক্ষুদ্র মুখ = ক্ষুদ্র সুখ
+- Minor broken letters (কছিলেন, রিরক্ত, সাহের, অনিল, তাহ and the like) read normally.
+
+## Wordplay and allusion
+- 87 আমসত্ব: mango pulp dried in sheets, given as “sheets of dried mango”.
+- 27 the vowel signs ikar and aikar and the reph are given as "vowel-strokes and hooks".
+- 45, 67 the sahib's mispronounced, over-literary Bengali becomes over-literary archaic English with the th-sounds hardened to t (his fault in the source is hard consonants for soft dentals). “Hat’ t’ou” also keeps the source’s broken verb agreement.
+- 49 শ্যালক (brother-in-law) is a common term of abuse; “this rascal of a brother-in-law” shows the abuse and keeps the word.
+- 42 স্নেহপদার্থ (fat; sneha is also affection): the pun is carried by “unction”.
+- 74 যুদ্ধপর্ব্ব / পর্ব্বাধ্যায় echo the books of the Mahabharata: "Book of War", "cantos".
+- 95 নৌকালীলা: "its little play upon the waters".
+- 97 "Indian spleen": in colonial courts the death of an Indian struck by a European was often put down to an enlarged spleen. “From being ruptured” is the only gloss added.
+- 122 the naib's curse is a comically Sanskritised "sons of unclean beasts"; the pomp is kept.
+- 137 প্রভু (master) is kept, though the summons proves to be Giribala's.
+
+## Uncertain lines (5)
+- 39 কলাইয়ের খোলা: taken as stacks of pulse on the threshing floor.
+- 67 শীতলভোগ: light cooling food offered to a deity; glossed "such as are offered to a god".
+- 93 সদর মহকুমা (the headquarters subdivision): given as "the headquarters town of the district".
+- 142 করুণ কোমল: করুণ may be "piteous" or "pitying"; the second is used.
+- 144 সর্ব্বভরমে: ভরম taken as ভ্রম, "error"; "illusion" is possible.
