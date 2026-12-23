@@ -657,6 +657,116 @@
    "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
+  "f12c244b09ee06a71252ff39f1cd1c18a98bdc3ede238123e6000c8ad636af2b": {
+   "key": "anchor-fighter-y1947--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "the man has a full dark beard along the jaw in all three views, but the brief asks for a clean-shaven man",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "faces",
+     "detail": "centre view turns the head to show the face in profile (eye, nose, beard), but every view must face away with only the back of the head showing",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "missing",
+     "detail": "left view has no rifle at all; the rifle appears only in the centre and right views",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "missing",
+     "detail": "there is no brown leather cartridge bandolier in any view; the left view shows only a thin leather strap and pouch, and the centre and right views show no strap at all",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "the loose turban end hangs down the back only in the centre view; the left and right views show a closed turban with no hanging end",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "the brown blanket shawl is missing from the right view and hangs on opposite sides of the back in the left and centre views",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "anatomy",
+     "detail": "left view: the feet splay sideways in opposite directions, with toes and the strap of the right sandal turned outward, rather than heels squarely toward the viewer",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "hands are clenched fists in every view, so the fingers cannot be counted",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-bh2-l1-20261223",
+   "at": "2026-12-23T19:22:08Z",
+   "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
+  },
+  "0dee94c4e2197139e6360fff20dd485a301c781720d33962b270e257e3cd2a35": {
+   "key": "anchor-fighter-y1947--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "the man has a full black beard in the centre and right views (stubble at the jaw in the left), but the brief asks for a clean-shaven man",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "missing",
+     "detail": "left view has no turban at all, only bare black hair, so the same man is not identical in every view",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "faces",
+     "detail": "centre view shows the face in profile (eye, nose, beard), but every view must face away",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "missing",
+     "detail": "centre view has no rifle; the rifle appears only in the left and right views",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "missing",
+     "detail": "the cartridge bandolier appears only in the right view, as a short belt of cartridges at the waist on the viewer's right, not diagonally from the left shoulder to the right hip; left and centre views have none",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "the shawl appears only in the centre view, and the turban end hangs only in the centre view",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "pale cloth bandages wrap the ankles in all views, which the brief does not ask for",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-bh2-l1-20261223",
+   "at": "2026-12-23T19:22:08Z",
+   "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
+  },
   "3f46d3b9d1fb50d005c7f937a7aa3e9b8a920066d562ef89d02a0b8639bb416e": {
    "key": "anchor-fighter-y1947--c2",
    "kind": "still",
@@ -747,6 +857,46 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:23Z",
+   "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
+  },
+  "a57ec0e5bfd4fc4aaaf1ef09740e8f4f0bb61ca6a40c6d1c2174122eb7d1efc7": {
+   "key": "anchor-fighter-y1947--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "missing",
+     "detail": "left view has no turban (bare black hair) and no rifle, so the same man is not identical in every view",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "faces",
+     "detail": "centre view shows the face in profile (eye, nose, mouth), but every view must face away",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "missing",
+     "detail": "the cartridge bandolier appears only in the left view, where it runs from the right shoulder to the left hip (the brief asks for left shoulder to right hip); the centre and right views have none",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "the shawl appears only in the centre view, where it is draped over both shoulders like a hood, not folded narrowly over the left shoulder; the turban end hangs only in the right view",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "the bottom of the frame has a beige gradient floor band with streaks under the feet instead of a plain flat cream ground",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-bh2-l1-20261223",
+   "at": "2026-12-23T19:22:08Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "abc85409dee5e0e5ccb3c6cb13db703c72e46ebd1632b826f9e2412aeb4383ef": {
@@ -2313,6 +2463,58 @@
    "at": "2026-12-15T05:21:23Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
+  "c7c56072a41e2ef39e1c5bed052eb392d7cc38075d271897e9e6d9d641791c3c": {
+   "key": "anchor-soldier-unhelmet--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "rifle is absent from the left full-front view (no muzzle above his left shoulder), so it is not in the same place in every view; in the two side views it hangs vertically behind the right shoulder rather than diagonally across the back",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the moustache is a thick, bushy black moustache wider than the mouth in all views, not a small neat one trimmed close",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "faces",
+     "detail": "centre view: the face, neck and hand are a much lighter pink than the brown skin in the front and right views, so the man does not look identical",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "the rifle's action is a large blocky dark receiver with a pistol-grip-like shape and no clear straight bolt handle in both side views, so it is doubtful that it reads as a Lee-Enfield",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the centre view is a full side profile almost identical to the right view, not a three-quarter view turned to his left",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "front view: both hands are half-curled, not open, and only the thumb and three fingers are clearly visible on each",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the helmet is a wide-brimmed Brodie-style bowl rather than a plain round mid-century shape",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-bh2-l1-20261223",
+   "at": "2026-12-23T19:22:08Z",
+   "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
+  },
   "0ff8021c41e356f56dcd65e6229d5a69bf2ddb844d52f806773dea81da7725fe": {
    "key": "anchor-soldier-unhelmet--c2",
    "kind": "still",
@@ -2345,6 +2547,58 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:23Z",
+   "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
+  },
+  "2a2f0afe72fbad43da3c75246a820b7755db8ff0bf60752521ee52022d1c4c83": {
+   "key": "anchor-soldier-unhelmet--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "rifle is absent from the left full-front view (no muzzle above his left shoulder), so it is not in the same place in every view; in the two side views it hangs vertically behind the right shoulder rather than diagonally across the back",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the moustache is a thick, bushy black moustache wider than the mouth in all views, not a small neat one trimmed close",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the centre view is a full side profile almost identical to the right view, not a three-quarter view turned to his left",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "period",
+     "detail": "in both side views the bolt handle is hidden behind the arm and the action is a dark block, so the straight bolt handle cannot be confirmed",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "front view: both hands are half-curled, not open, and the fingers are partly hidden, so a count of five cannot be confirmed",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the front view shows one breast pocket, but the side views show a pocket on the other breast, so the shirt is not quite identical",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the helmet is a wide-brimmed Brodie-style bowl rather than a plain round mid-century shape",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-bh2-l1-20261223",
+   "at": "2026-12-23T19:22:08Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "da4d6506182b6e85a3c66473879864748cf36fd74896d159e926cada00e984aa": {
@@ -2441,6 +2695,116 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:23Z",
+   "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
+  },
+  "de0ac9e46ff70d0bb87fe188407555295f00bd10dae5853c7dac53bdbeda1807": {
+   "key": "anchor-soldier-unhelmet--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "rifle is absent from the left full-front view (no muzzle above his left shoulder), so it is not in the same place in every view; in the two side views it hangs vertically behind the right shoulder rather than diagonally across the back",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "in both side views a ribbed black box juts sideways from the receiver like a detachable magazine, which reads as a self-loading or automatic rifle, not a Lee-Enfield with a flush magazine",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the moustache is a thick, bushy black moustache wider than the mouth in all views, not a small neat one trimmed close",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the centre view is a full side profile almost identical to the right view, not a three-quarter view turned to his left",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "front view: both hands are half-curled, not open, and the fingers are partly hidden; in the right view the hand is a loose fist",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "there are thin grey ground lines under the boots of the left and centre figures on the plain ground",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-bh2-l1-20261223",
+   "at": "2026-12-23T19:22:08Z",
+   "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
+  },
+  "48c672ab22d4bbad00f6d8088c7b4cff8eff2b36043537e885907679944bff15": {
+   "key": "anchor-soldier-y1948--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "rifle is absent from the left full-front view (no muzzle above his left shoulder), so it is not in the same place in every view; in the two side views it hangs vertically behind the right shoulder rather than diagonally across the back",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the moustache is a large handlebar moustache with upturned ends in all views, not a small neat one trimmed close",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the jaw and chin have grey stubble shading in every view, so they are not bare skin the same colour as the cheeks",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "front view: the beret has a brass badge on the front, but the brief asks for a smooth plain front",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the cross straps are drawn as knotted white rope rather than canvas webbing, and a separate brown leather strap with a buckle crosses the front view only",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "period",
+     "detail": "the rifle's trigger guard is drawn as two loops in both side views, so the action is malformed",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "both profile views have a small dark dot below the eye that the front view does not have",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the centre view is a full side profile almost identical to the right view, not a three-quarter view turned to his left",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "hands are half-curled, not open, and the fingers are partly hidden in the front view",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-bh2-l1-20261223",
+   "at": "2026-12-23T19:22:08Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "6faa240d4fb7459e676d212352d7b846187354c3ffba3d20fc843d7d82275d8d": {
@@ -2551,6 +2915,64 @@
    "at": "2026-12-15T05:21:23Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
+  "af2c2608302423c7c6cb8a121f7a5c72b6f0a5afba41177678a364b930458a3a": {
+   "key": "anchor-soldier-y1948--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "rifle is absent from the left full-front view (no muzzle above his left shoulder), so it is not in the same place in every view; in the two side views it hangs vertically behind the right shoulder rather than diagonally across the back",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the moustache is a thick, bushy black moustache wider than the mouth in all views, not a small neat one trimmed close",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the jaw and chin have grey stubble shading in every view, so they are not bare skin the same colour as the cheeks",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "a row of brass cartridges sticks up out of the right ammunition pouch in the front and centre views, so the pouches are not closed",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "faces",
+     "detail": "right view: the face and hand are noticeably darker brown, and the greatcoat lighter, than in the other two views, so the man is not identical",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the cross straps have a lattice pattern rather than plain canvas webbing, and the belt is black rather than canvas",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the centre view is a full side profile almost identical to the right view, not a three-quarter view turned to his left",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "hands are half-curled, not open, and the fingers are partly hidden in the front view",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-bh2-l1-20261223",
+   "at": "2026-12-23T19:22:08Z",
+   "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
+  },
   "b27e71263bff453d710da85d9072e367645371f5f68f9747bd66fb1a6622e8ef": {
    "key": "anchor-soldier-y1948--c2",
    "kind": "still",
@@ -2653,6 +3075,64 @@
    "at": "2026-12-16T02:48:00Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
+  "c19ed4c3cea8991a16e23bd66bb2584ff2612a31b14c024378b8c0036349ba35": {
+   "key": "anchor-soldier-y1948--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "rifle is absent from the left full-front view (no muzzle above his left shoulder), so it is not in the same place in every view; in the two side views it hangs vertically behind the right shoulder rather than diagonally across the back",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the moustache is a large handlebar moustache with curled ends in all views, not a small neat one trimmed close",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the jaw and chin have grey stubble shading in every view, so they are not bare skin the same colour as the cheeks",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "the two profile views have pink cheek blush that the front view does not have",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the front view's trousers are dark olive, but in the side views they are pale khaki, so the battledress is not the same",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the cross straps have a lattice pattern rather than plain canvas webbing, and the belt is brown leather rather than canvas",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the centre view is a full side profile almost identical to the right view, not a three-quarter view turned to his left",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "hands are half-curled, not open, and the fingers are partly hidden in the front view",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-bh2-l1-20261223",
+   "at": "2026-12-23T19:22:08Z",
+   "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
+  },
   "7a3c401993cded810bb458333c0262b2e9e56f8ac279bbc22c80b72108d36255": {
    "key": "anchor-soldier-y1962--c1",
    "kind": "still",
@@ -2685,6 +3165,58 @@
    ],
    "reviewer": "canon-subagent-bh-a-20261216",
    "at": "2026-12-16T02:48:00Z",
+   "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
+  },
+  "abcc94859c22b1874b3ed95769ae16acd279a9894d5152067740f20d04a12bfa": {
+   "key": "anchor-soldier-y1962--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "rifle is absent from the left full-front view (no muzzle above his left shoulder), so it is not in the same place in every view; in the two side views it hangs vertically behind the right shoulder rather than diagonally across the back",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "snow drifts cover the bottom of the frame under all three figures, instead of a plain flat pale cream ground",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "in both side views a ribbed black box juts sideways from the receiver like a detachable magazine, which reads as a self-loading rifle (period-wrong for 1962 Indian troops), not a Lee-Enfield; the trigger guard is a double curl",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the moustache is a thick, bushy black moustache wider than the mouth in all views, not a small neat one trimmed close",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "lettering",
+     "detail": "front view: the belt buckle carries a mark shaped like a numeral 1 or an inverted T",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the knitted cap has a bobble on top, and the front view shows a double-breasted coat with a separate shoulder strap",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the centre view is a full side profile almost identical to the right view, not a three-quarter view turned to his left",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-bh2-l1-20261223",
+   "at": "2026-12-23T19:22:08Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "c8d12f96b0eac384f3a52ae9814d7590b77afe26b053c853c5115bc0721f512f": {
@@ -2753,6 +3285,64 @@
    ],
    "reviewer": "canon-review-subagent",
    "at": "2026-12-15T05:21:23Z",
+   "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
+  },
+  "ae19e4dc0ea8c6d68f1fec5ba40a488a55e26d3040f1089f052e04c246a887d6": {
+   "key": "anchor-soldier-y1962--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "rifle is absent from the left full-front view (no muzzle above his left shoulder), so it is not in the same place in every view; in the two side views it hangs vertically behind the right shoulder rather than diagonally across the back",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "snow drifts cover the bottom of the frame under all three figures, instead of a plain flat pale cream ground",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "in both side views a large ribbed black box juts forward from the receiver like a detachable magazine, which reads as a self-loading rifle, not a Lee-Enfield",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the moustache is a thick, bushy black moustache wider than the mouth in all views, not a small neat one trimmed close",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "front view: his right hand is much darker brown than his left hand, so the two hands do not match",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "lettering",
+     "detail": "in both side views the cuff tab has a scribbled mark shaped like a letter 'a'",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the jaw has grey stubble shading in the profile views, so it is not bare skin the same colour as the cheeks",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the centre view is a full side profile almost identical to the right view, not a three-quarter view turned to his left",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-bh2-l1-20261223",
+   "at": "2026-12-23T19:22:08Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "c4fbd2a99804816a5ccf384c8271cb68fe3818a18057235805964ec11e645585": {
@@ -2855,6 +3445,58 @@
    ],
    "reviewer": "canon-subagent-bh-a-20261216",
    "at": "2026-12-16T02:48:00Z",
+   "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
+  },
+  "e2d6c959858d8a38cc3833ebe59a5379a2aa0fadb377743f2ed96acec35406de": {
+   "key": "anchor-soldier-y1962--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "rifle is absent from the left full-front view (no muzzle above his left shoulder), so it is not in the same place in every view; in the two side views it hangs vertically behind the right shoulder rather than diagonally across the back",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "snow drifts cover the bottom of the frame under all three figures, instead of a plain flat pale cream ground",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "the moustache is a thick, bushy black moustache wider than the mouth in all views, not a small neat one trimmed close",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "faces",
+     "detail": "centre view: the face and hand are a much lighter pink than the brown skin in the front and right views, with blush only there, so the man does not look identical",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "lettering",
+     "detail": "there are glyph-like scribbles on the front-view belt buckle and on the right-view cuff (not readable letters)",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the cap has a bobble in both profile views but none in the front view",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "the centre view is a full side profile almost identical to the right view, not a three-quarter view turned to his left",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-bh2-l1-20261223",
+   "at": "2026-12-23T19:22:08Z",
    "canon_sha256": "c9dc2467d9aa7de9c2c6ff9cbaa16b32f1d875f4e99a809ee1036d1bffea4193"
   },
   "118c9b27fa8549c7f4f194920338eab79005a99a42c193c77042bf9b7fd5b6a6": {

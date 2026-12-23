@@ -439639,6 +439639,18 @@
       },
       "result": "closed",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-23T19:22:09.265833+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "d120f7236c680bf5fe95c4cb4d7f245670c4c0e2f64669131337ab6437aa315f",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-bh2-l1-20261223",
+        "target": "bharat-ch01-sheets-redo2-20261216-l1of4"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../../allowance-ledger.json",
