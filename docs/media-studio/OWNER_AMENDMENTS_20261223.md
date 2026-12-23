@@ -500,3 +500,19 @@ Reading:
 - Unchanged: a maker never accepts their own work; a model's stills review is not a viewing;
   a native Bengali listener, a person's listening and the owner's release decision stay owed;
   publication needs the owner's separate word; Section S keeps its own authorisation.
+
+## AZ. Continuous checks and continuous learning on every film (owner message, 23 December 2026)
+
+Asked "Should the automatic checks wait until the films are done?", the owner answered:
+
+> Should the automatic checks wait until the films are done? => No, it should be a continuous check and continuous learning process throughout the film-making journey for any film for Earnalism.
+
+Reading (standing, for every Earnalism film):
+- Checks are built and run while films are being made, not after them.
+- A review that sends something back, a build that refuses, or a defect found any other way is
+  recorded as a lesson before that package closes; where a program can test it, the check is
+  built then; where only a person or a reviewer can judge it, the lesson says so and joins that
+  stage's review brief.
+- The checks run at each stage of a film (picture, clip, hand-off, assembly, master).
+- It widens no authority: no spend, no threshold change, no frozen contract edit, and a passing
+  check is not a review or an acceptance.
