@@ -25,7 +25,7 @@ KEY = "19658d40d8a802f1abb1362c42886971"
 API_HOST = "api.indexnow.org"
 MAX_URLS = 10000  # IndexNow's limit per request
 # Bump to submit the whole sitemap once more (for example after a change that opens many pages to indexing).
-SITEMAP_GENERATION = 1
+SITEMAP_GENERATION = 2  # 2: resend once the key file is live (the first send preceded the web deploy)
 
 
 def enabled():
@@ -69,6 +69,8 @@ def _queue(urls, dedupe_key, reason):
 def queue_revision(revision):
     """The title page and its learning tracks, after a revision is published, replaced or withdrawn.
     A withdrawn page is submitted too: IndexNow asks for removed URLs so engines recrawl and drop them."""
+    if not enabled():
+        return {"status": "not_needed", "url_count": 0}  # no extra queries in a publication that will not submit
     from learning.models import Track
     from web.seo import absolute
     edition_id = revision.edition_id
