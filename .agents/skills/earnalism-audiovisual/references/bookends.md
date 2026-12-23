@@ -56,7 +56,7 @@ story: the last story or credits frame holds first.
   and no release date unless one is fixed. With no footage of the next video yet, its title card ("Coming next") sits
   over a moving picture of the film just shown, never presented as footage of the next one.
 - **Each line previews its own next video (owner, 23 December 2026).** Earth science line: after the rotation film,
-  "Why the Days Are Getting Longer" (working next title, backlog rank 1) until the owner says otherwise. Story line:
+  "What If the Ocean Turned Fresh Overnight?" (owner's choice, 23 December) until the owner says otherwise. Story line:
   Thakurda, then The Selfish Giant, then the next approved story. An Earth film never previews a story, or the reverse.
 - **References and credits card (owner, 23 December 2026):** a stylish serif (Cormorant Garamond, the Maison font) at a
   smaller size; every required credit complete and legible.

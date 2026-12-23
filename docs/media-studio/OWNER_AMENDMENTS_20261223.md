@@ -568,3 +568,11 @@ Reading (standing for every title):
 3. The end preview shows the next video of the same line as the film: an Earth film previews the next Earth
    video. The stories (Thakurda and the like) are their own line and preview the next story. This replaces the
    cross-line order used in the first draft ending.
+
+Follow-up the same day. Asked which video the Earth film's ending should preview as the next one on the Earth
+line, the owner was offered "Why the Days Are Getting Longer" (recommended on the evidence in hand), "When North
+Becomes South", "What If the Ocean Turned Fresh Overnight?" and "Noon Without Satellites", and chose:
+
+> Ocean Turned Fresh
+
+This names the preview. It does not by itself start that video's production.
