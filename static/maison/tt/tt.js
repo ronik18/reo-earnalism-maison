@@ -46,7 +46,8 @@
   function lowerEdge() {
     return Array.prototype.reduce.call(document.querySelectorAll(".tt-tabs,#persistent-media"), function (edge, bar) {
       var box = bar.getBoundingClientRect();
-      return box.height > 0 ? Math.min(edge, box.top) : edge;
+      // The mini player is fixed or sticky; the full player of the audio page stands in the page's flow and covers nothing.
+      return box.height > 0 && window.getComputedStyle(bar).position !== "static" ? Math.min(edge, box.top) : edge;
     }, window.innerHeight);
   }
   function allSeen(selector, edge) {

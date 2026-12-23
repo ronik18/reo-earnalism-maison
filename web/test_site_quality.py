@@ -204,7 +204,7 @@ class SiteQualityTests(TestCase):
         self.assertIn(f'<link rel="icon" type="image/png" href="{static("maison/icons/icon-192.png")}" sizes="192x192">', html)
         self.assertIn(f'<link rel="icon" type="image/png" href="{static("maison/icons/icon-512.png")}" sizes="512x512">', html)
         self.assertIn(f'<link rel="apple-touch-icon" href="{static("maison/icons/apple-touch-icon.png")}" sizes="180x180">', html)
-        self.assertIn(f'<link rel="manifest" href="{static("maison/icons/site.webmanifest")}">', html)
+        self.assertIn('<link rel="manifest" href="/site.webmanifest">', html)
         self.assertNotIn(f'rel="icon" type="image/png" href="{static("maison/logo.png")}"', html)
         for method in (self.client.get, self.client.head):
             response = method("/favicon.ico")

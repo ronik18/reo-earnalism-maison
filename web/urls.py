@@ -9,6 +9,7 @@ urlpatterns = [
     re_path(r"^(?P<name>journal)(?P<rest>/.*)?$", legacy_page),
     re_path(r"^(?:book|reader)/(?P<slug>[A-Za-z0-9-]+)/?$", legacy_title),
     path("favicon.ico", seo.favicon, name="favicon"),
+    path("site.webmanifest", seo.webmanifest, name="webmanifest"),
     path("robots.txt", seo.robots, name="robots"),
     path("sitemap.xml", seo.sitemap, name="sitemap"),
     path("maison-sw.js",views.service_worker,name="service-worker"),
