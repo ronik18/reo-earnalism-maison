@@ -1,0 +1,502 @@
+# Owner amendments, 23 December 2026
+
+Continues `OWNER_AMENDMENTS_20261222.md` (sections T to AV). Each section holds the owner's words
+and root's reading. The owner's words are quoted exactly; nothing here widens an authority the
+words do not give.
+
+## AW. Website pull request 140: social links and phone verification (owner messages, 22 to 23 December 2026)
+
+Key passages, word for word (the whole message is in the session record; these are the parts that
+direct work):
+
+> I confirm the six official Earnalism social account addresses exactly as recorded in:
+> skills/earnalism-video/references/SOCIAL_BRAND.json at commit
+> f116d0cdb5157f50a222092465494ac4ed1143fd.
+
+> Use these six exact addresses for the website. Independently verify destination identity and
+> redirect behaviour wherever accessible. Do not infer account ownership merely from matching
+> usernames.
+
+> Correct the runtime and contract-validation weakness that currently permits populated social
+> links with an empty confirmation field.
+
+> I delegate the technical phone verification to an authorized automated physical-device test
+> runner.
+
+> Never represent emulation as physical-device evidence. Do not enable device debugging, modify
+> security settings, purchase services, expose credentials or transmit private staff sessions to
+> external providers without authorization.
+
+> Preserve MAISON_DESIGN=bf as the production default. Do not switch production, merge, publish,
+> incur additional expenditure or bypass existing release safeguards.
+
+Later, in the session: "Skip phone tests".
+
+Reading: a website task, separate from the media programme. Done on the pull request's own branch
+(commits `9b623a54` and `34f22f84`, independently retested). The six destinations could not be
+opened from the cloud (network policy), so their identity is unverified. No physical device was
+tested; the real-phone check before the design switch stays open. The switch, the merge and the
+owner's visual review stay with the owner.
+
+## AX. Cinematic production completion sprint: Earth V9, Thakurda, The Selfish Giant (owner message, 23 December 2026)
+
+Key passages, word for word:
+
+> Act as Earnalism's Chief Creative Director and production integration lead.
+
+> Produce a complete private master and a smaller private viewing copy while preserving the
+> original master unchanged.
+
+> Require actual real-time motion and synchronized audio assessment wherever available.
+> Explicitly distinguish sampled-frame examination, technical measurement and genuine perceptual
+> review.
+
+> Obtain a genuinely unprimed independent viewing using a reviewer without inherited project or
+> story context.
+
+> If it expired before verified retrieval, renew only the missing transfer through the existing
+> authorized private mechanism. Preserve the original artifact hashes.
+
+> No additional paid API calls, GPU purchases, automatic overages, duplicate renders, release
+> shortcuts or publication.
+
+Reading: superseded in allocation and order by section AY below; its limits stand.
+
+## AY. Emergency three-film parallel completion mandate (owner message, 23 December 2026)
+
+Preceded by: "Make adjustments for the storage availability intelligently and autonomously."
+
+The message, word for word:
+
+> EARNALISM — EMERGENCY THREE-FILM PARALLEL COMPLETION MANDATE
+>
+> Effective immediately, assume maximum productive ownership of completing Earth, Thakurda and
+> The Selfish Giant in parallel, coordinating continuously with Codex.
+>
+> Our immediate business objective is three genuinely exceptional, independently accepted,
+> commercially publication-ready cinematic films.
+>
+> Prioritize actual playable audiovisual deliverables over engineering expansion, research,
+> planning, documentation, repeated audits and status reporting.
+>
+> Do not wait for one film to finish before advancing another.
+>
+> 1. IMMEDIATE SYNCHRONIZATION
+>
+> Repository: ronik18/reo-earnalism-maison
+>
+> Canonical integration branch: claude/wonderful-bardeen-s9k90x
+>
+> Read only the necessary incremental changes from: AGENTS.md and CLAUDE.md.
+> docs/media-studio/RESUME.md. Latest CHECKPOINT.json and WORKSTREAMS.json. P0_CRITICAL_PATH.md.
+> Applicable owner amendments and production decisions. Latest PR #136 coordination comments.
+> Existing FV-1 findings and reciprocal handoffs. Current production manifests, active jobs and
+> reservations.
+>
+> Reconcile newer evidence before acting.
+>
+> Preserve completed work, accepted assets, active jobs, existing ownership and independently
+> verified results.
+>
+> Immediately acknowledge this revised production arrangement through PR #136 using sanitized
+> information.
+>
+> Do not consume another production cycle merely confirming instructions. Begin tangible
+> production simultaneously.
+>
+> 2. PARALLEL EXECUTION AND MODEL EFFICIENCY
+>
+> Organize independent, resource-safe production workstreams.
+>
+> Initial productive capacity allocation: Earth 45%. Thakurda 35%. The Selfish Giant 15%.
+> Integration and FV-1 5%.
+>
+> Redistribute idle capacity dynamically.
+>
+> Use independent parallel workers wherever supported, within established concurrency, memory,
+> storage and financial limits.
+>
+> Reserve Fable 5.2 High for: Difficult cinematic and creative decisions. Character performance
+> and emotional storytelling. Scientific and literary ambiguity. Complex visual reconstruction.
+> Persistent production defects. Independent cinematic criticism. Critical integration decisions.
+>
+> Use economical qualified models at medium effort where available for routine model-assisted
+> work.
+>
+> Use deterministic scripts for verification, measurements, rendering, encoding, hashing and
+> regression tests.
+>
+> Do not repeatedly analyse unchanged material, regenerate accepted media or spend premium
+> allowance on routine polling.
+>
+> Measure actual model and resource usage where observable.
+>
+> 3. EARTH — COMPLETE V9 IMMEDIATELY
+>
+> You remain the sole Earth master assembler.
+>
+> Codex is responsible for reciprocal independent technical and audiovisual verification.
+>
+> Complete the strongest eligible private Earth V9 master as the first full-film deliverable.
+>
+> The previous private master b74621fb40b5 received a NOT READY independent FV-1 verdict.
+>
+> Resolve every outstanding material finding, particularly: Shots 18–19. Shots 33–35. Shots
+> 39–41. Shot 54. Repetitive Arctic imagery. Scientific explanation and visual comprehension.
+> Atmospheric depth and cloud realism. Narrative pacing and emotional engagement. Diagram
+> hierarchy and disclosure readability. Narration-to-motion synchronization. Musical continuity
+> and ending impact. Captions, attribution and end credits.
+>
+> Preserve the successful improvements already established.
+>
+> Verify the actual embedded captions before repeating earlier corrections. V7.1 incorporated the
+> previously proposed late-caption changes.
+>
+> The derived-cloud-estimate-8192 rights record already exists. Complete its outstanding evidence
+> without duplicating the record.
+>
+> Resolve all remaining: Scientific qualifications and factual citations. Voice, imagery and
+> music provenance. Commercial licensing and worldwide territory. Required attribution and
+> synthetic-content disclosures. Complete soundtrack and listening evidence. Reference
+> superiority and cinematic acceptance. Release-contract and publication requirements.
+>
+> Deliver the actual master, exact SHA-256, frame count, duration, manifest, captions and
+> outstanding dispositions through the authorized private handoff.
+>
+> Start independent full-duration review immediately after the candidate becomes eligible.
+>
+> Do not wait for either literary film.
+>
+> EARTH MAY QUALIFY FOR RELEASE INDEPENDENTLY.
+>
+> 4. THAKURDA — ACCELERATE VISUAL RECONSTRUCTION
+>
+> Codex owns the active working timeline, deterministic editing, sound integration, captions and
+> master assembly.
+>
+> You own visual reconstruction, cinematic direction, character consistency and reciprocal
+> independent review.
+>
+> IMMEDIATE RECEIPT RECONCILIATION
+>
+> Codex successfully preserved your sealed CDE delivery before expiry at 08:25:46 IST on 23
+> December 2026.
+>
+> Verified archive SHA-256: d870258cdfa99b4d4456c9079ca32c26fbaf9edbcaf963670672e6900772e00b
+>
+> All 17 members passed verification.
+>
+> Acknowledge this receipt immediately. Do not regenerate or resend this archive unnecessarily.
+>
+> The Mac's temporary private coordination folder subsequently disappeared. Re-establish the
+> authorized private exchange using the existing secure mechanism.
+>
+> Codex has produced a reversible J3 working timeline incorporating F2, F3 and F5.
+>
+> Technical evidence: 663 replacement frames compared successfully. 12 neighbouring frames
+> protected. F5 S9 and S10-v4 integrated together. 251-frame F5 context. 1920×1080 at 24 fps.
+> Original PCM preserved. Duplicate-caption presentation corrected.
+>
+> Latest J3 F5 Bengali context SHA-256:
+> 75ebd256206f79dd09a36edffeab635f6ff9beb47c42df789df73366a2258cb1
+>
+> This is technical evidence only. Independent cinematic acceptance remains outstanding.
+>
+> IMMEDIATE CREATIVE CORRECTIONS
+>
+> A. E-02 — Kusum continuity
+>
+> Codex's native-resolution inspection established: Scene 23 shot 8 has no visible bindi. Shot 8
+> has no pronounced tear tracks. Shot 9 introduces a black bindi and long tear tracks. Shot
+> 10-v4 matches shot 9. The genuine discontinuity occurs at frames 32762 → 32763.
+>
+> Resolve this through a source-faithful, emotionally credible treatment of S8, S9 and S10.
+>
+> Preserve the approved character identity, Bengali cultural context, apparent age, costume,
+> lighting, geography and emotional progression.
+>
+> Avoid mechanically removing or adding features without considering the complete performance.
+>
+> Complete K1-v2 and K2a-v2 against the resolved continuity.
+>
+> B. F1 — Opening
+>
+> Resolve remaining opening weaknesses, repeated cast, visible blemishes, staging and cinematic
+> engagement.
+>
+> C. F2 and F3
+>
+> Independently review Codex's integrated sequences, including the brown-iris invitation
+> replacement b4e10ac9, sandals, caption placement, identity and both joins.
+>
+> Preserve qualifying work.
+>
+> D. F5 and F6
+>
+> Complete remaining compatible canon repairs.
+>
+> Preserve mandatory F6 grouping.
+>
+> Resolve facial identity, gestures, speaker consistency, period authenticity, repeated imagery
+> and emotional continuity.
+>
+> E. F7 and ending
+>
+> Resolve the clipped musical attack and prominent logo whoosh through approved original stems
+> where available.
+>
+> Preserve the corrected Bengali ending and final syllable.
+>
+> F. Remaining historical findings
+>
+> Address the confirmed defects concerning: Malformed hand gestures around 08:11. Speaker
+> consistency around 09:24. Repetition around 20:10. Literal fish imagery around 21:05–21:13.
+> Kusum's confrontation around 22:28–23:05. The concluding embrace. Static illustration
+> dependence. Emotional acting and physically coherent motion. Bengali narration and subtitle
+> fidelity.
+>
+> Preserve the rejection of the frozen eight-second reaction proof.
+>
+> Keep Section S and f01s008 shot 4 generation isolated under its existing prerequisites and
+> authorization.
+>
+> Do not let Section S delay the existing-film repair.
+>
+> Deliver each qualified repair incrementally to Codex with exact hashes, trim instructions,
+> source identity, conditions and outstanding defects.
+>
+> Do not wait until all repair assets are complete before delivering the next usable batch.
+>
+> Enable Codex to assemble J4 immediately.
+>
+> 5. THE SELFISH GIANT — COMPLETE THE SYNCHRONIZED PROOF
+>
+> You remain the primary Giant creative director.
+>
+> Codex owns original narration recovery, clock mapping, caption integration and deterministic
+> assembly.
+>
+> Reconcile Codex's latest verified evidence.
+>
+> Original performance: f01s010. SHA prefix 9eeb4785. 44,100 Hz PCM. Samples 1396426 through
+> 2565233, end exclusive. Duration approximately 26.50356 seconds. Shot 4 duration 17.5 seconds.
+> Shot 4 length 420 frames at 24 fps. Continuous 636-frame picture window plus 157 audio samples.
+>
+> Codex prepared 56 provisional word timings and measured energy evidence.
+>
+> Conform packet SHA-256: 5b35bb53ad22169b44580744d0bc48749bce6b4bc097922829531cc14440a361
+>
+> Energy evidence SHA-256: c268274134068ba3f2408bccc638a9831deb76442f4c2854e084f1befc5e80de
+>
+> Retrieve the actual packets through the authorized private handoff. Request only missing
+> evidence if necessary.
+>
+> The proposed final-word timing for “him” around 57.791–58.431 seconds is unreliable.
+>
+> Measured peak: −80.77 dBFS.
+>
+> Do not animate against that recognizer timestamp without qualified listening and source
+> reconciliation.
+>
+> Preserve the original performance, historical clocks, alternate reading separation and complete
+> source wording.
+>
+> COMPLETE THE FOLLOWING: Resolve remaining word-boundary uncertainty. Complete Proof F or its
+> latest valid successor. Preserve GP-01, GP-02, GP-03 and G4b improvements. Resolve GP-17 and
+> GP-27. Verify character identity and reference geometry. Demonstrate believable anatomy and
+> natural acting. Establish credible hand contact and weight transfer. Demonstrate genuine
+> three-dimensional lifting. Establish coherent spatial relationships. Preserve emotional
+> connection between Giant and child. Complete the blossom, birds and emotional resolution.
+> Conduct independent silent-comprehension assessment. Deliver the exact animation, guides and
+> production contract. Enable Codex to integrate the original narration immediately.
+>
+> Do not expand rejected or defective animation across the film.
+>
+> Once independently qualified, advance the complete film using the demonstrated production
+> route.
+>
+> 6. PERMANENT FV-1 CLOSED LOOP
+>
+> The existing FV-1 protocol remains mandatory.
+>
+> Produce → Submit → Independent critique → Diagnose → Correct → Regression-test → Resubmit →
+> Independent verification.
+>
+> Apply this independently to each film and every applicable materially revised candidate.
+>
+> Codex has successfully recovered the prior Thakurda FV-1 export and bound its audiovisual
+> fingerprint to the active review register.
+>
+> Do not repeat that completed recovery.
+>
+> The Mac FV-1 runtime has been restored from the exact pinned implementation after temporary
+> workspace loss.
+>
+> Coordinate with Codex to complete matching correction evidence, selectable-caption preparation
+> and eligible resubmission.
+>
+> Independently retest Codex's fixes for the remaining FV-1 integration findings, including:
+> Reviewer privacy. Valid production dispatch. Correction resubmission. Retry lifecycle.
+> Cross-host attempt accounting. Pre-allocation enforcement. Exported-title exemption.
+> Rules-version compatibility.
+>
+> Do not integrate unsafe changes.
+>
+> The external reviewer previously recorded multiple consecutive failed scheduled executions.
+>
+> Verify actual request, review, acknowledgement and receipt evidence. Never infer success from
+> enabled status.
+>
+> Continue reciprocal independent reviews through existing authorized routes while preserving
+> mandatory external gates.
+>
+> Do not allow a stalled external exchange to prevent unrelated production.
+>
+> 7. CINEMATIC ACCEPTANCE — NON-NEGOTIABLE
+>
+> For every applicable proof and final master, verify: Exceptional first-viewer experience.
+> Opening hook and sustained engagement. Original, professionally directed storytelling.
+> Emotional authenticity. Genuine motion and spatial depth. Lighting, composition, physical
+> realism and texture. Character identity, anatomy and natural performance. Scientific,
+> historical, literary and cultural accuracy. Narration quality, pronunciation and expression.
+> Music, ambience, Foley and synchronization. Captions and unobstructed visual hierarchy. Smooth
+> transitions and continuity. Mobile, laptop, desktop and large-screen experience. Copyright,
+> licensing, attribution and disclosure. Complete uninterrupted playback at 1× with sound.
+>
+> Creative target: 95+/100.
+>
+> Mandatory minimum: At least 90/100 overall. At least 8/10 in every dimension. No unresolved
+> high or critical defects. No mandatory reference below comparable. No missing mandatory
+> acceptance evidence. Every stricter existing contract remains binding.
+>
+> Never substitute technical measurements, screenshots, transcription, generated descriptions or
+> model confidence for actual audiovisual assessment.
+>
+> Preserve independent reviewers, qualified listening, native Bengali assessment and mandatory
+> human controls.
+>
+> No self-approval.
+>
+> 8. AUTONOMOUS COORDINATION WITH CODEX
+>
+> Use PR #136 for sanitized coordination and the existing authorized private mechanism for
+> protected production materials.
+>
+> Immediately communicate: Current ownership. Receipt acknowledgements. Completed repair
+> deliveries. Exact private artifact identities. Required integration instructions. Actionable
+> independent findings. Dependencies that Codex can resolve. Changes affecting shared production
+> contracts.
+>
+> Never expose private machine paths, credentials, signed links, restricted media or private
+> reviewer information in public repository records.
+>
+> Do not assume that an upload attempt constitutes delivery.
+>
+> Require actual receiver verification.
+>
+> Maintain one writer per timeline and asset.
+>
+> Do not compete with Codex's Thakurda assembly.
+>
+> Do not duplicate existing automation or production jobs.
+>
+> When one task encounters a genuine dependency, immediately progress another eligible task.
+>
+> If the same corrective approach fails twice, change the underlying method.
+>
+> Do not repeatedly request routine decisions from the owner.
+>
+> 9. FINANCIAL AND OPERATIONAL DISCIPLINE
+>
+> Additional monetary expenditure authorized: ZERO.
+>
+> No additional paid API calls. No unauthorized GPU dispatch. No purchases, upgrades or automatic
+> recharge. No subscription overages. No expanded generation authority. No duplicate jobs or
+> reservations. No unauthorized changes to frozen dependencies. No destructive storage operations
+> outside standing authority. Preserve storage safety floors and recovery checkpoints. Preserve
+> all original media and accepted assets.
+>
+> Use existing subscription capacity efficiently.
+>
+> Protect sufficient premium reasoning allowance for final creative acceptance and difficult
+> unresolved defects.
+>
+> 10. IMMEDIATE DELIVERY ORDER
+>
+> Execute these concurrently, without waiting for another owner prompt.
+>
+> FIRST WAVE: 1. Acknowledge Codex's verified Thakurda CDE receipt. 2. Restore the private
+> cross-agent coordination route. 3. Complete or deliver the current Earth V9 master. 4. Resolve
+> the Thakurda S8→S9 continuity decision. 5. Deliver K1-v2 and K2a-v2 when qualified. 6. Retrieve
+> Giant timing and energy evidence. 7. Complete Giant Proof F or successor qualification.
+>
+> SECOND WAVE: 1. Earth complete-film independent FV-1 review. 2. Thakurda remaining visual and
+> emotional repairs. 3. Giant synchronized cinematic scene. 4. Reciprocal assessment of Codex's
+> J3/J4 timeline. 5. Independent FV-1 integration retesting.
+>
+> THIRD WAVE: 1. Correct remaining independently substantiated defects. 2. Complete all three
+> private cinematic masters. 3. Complete qualified listening and device assessments. 4. Complete
+> scientific, literary and legal clearance. 5. Complete publication packages. 6. Deliver
+> independent final acceptance dispositions.
+>
+> Earth may complete independently of the literary films. Do not hold one qualified film for
+> another.
+>
+> 11. REPORTING AND CONTINUATION
+>
+> Keep reporting concise and evidence-based.
+>
+> At each meaningful milestone provide: Film | Actual playable deliverable | Revision hash |
+> Corrections implemented | Independent verification | Outstanding mandatory defects | Next
+> executable task | Accountable owner | Evidence-based ETA
+>
+> Distinguish explicitly between: IMPLEMENTED. RENDERED. TECHNICALLY VERIFIED. INDEPENDENTLY
+> REVIEWED. CORRECTED AND RETESTED. ACCEPTED. PUBLICATION READY.
+>
+> Do not manufacture completion percentages or deadlines.
+>
+> Do not stop after a plan, acknowledgement, audit, documentation update or isolated technical
+> test.
+>
+> Continue autonomous productive execution through the existing authorized mechanisms until all
+> three films are independently accepted and publication-ready, or only specific genuine
+> external dependencies remain.
+>
+> Preserve a durable checkpoint before any allowance interruption and resume from the exact
+> verified state.
+>
+> Escalate only genuine owner decisions involving rights, additional financial authority,
+> indispensable human assessment, irreversible creative changes or release.
+>
+> Public publication remains subject to separate explicit owner authorization.
+>
+> START EXECUTION IMMEDIATELY.
+>
+> Your next substantive response should contain actual production deliverables, completed
+> corrective work, verified handoffs or precise irreducible blockers.
+>
+> The objective is to finish three outstanding cinematic films, not to produce another
+> description of how they could eventually be finished.
+
+(The message's section rules and list bullets are set here as running sentences; no word is
+changed.)
+
+Reading:
+- Allocation: Earth 45, Thakurda 35, Giant 15, integration and FV-1 5, moved when a lane is idle.
+  This replaces the 22 December shares (section V) and the Earth-first order of section AL.
+- Money: zero further spend. No Gemini review call, no GPU job, no ElevenLabs take. Sections W,
+  AQ, AR and AF are not used while this stands.
+- Storage in the cloud is root's to manage by section U's method without asking (the sentence
+  before the message). On 23 December the local copy of the V8 master was removed after
+  `media-check --sha` found it equal to its tracked index and present in the private store, and
+  inactive review-frame scratch was removed.
+- Thakurda E-02 ruling (root, as director): shot 8 as it stands in the film is the anchor; S9 and
+  S10 are revised to open on shot 8's face and let the tears arrive inside S9; K1-v2 and K2a-v2
+  follow. If the frozen reference shows a bindi the maker stops for a ruling.
+- The CDE zip `d870258c…` is acknowledged as received on the owner's relay of Codex's
+  verification (comment 7979371525).
+- The numbers in section 7 (95 target; 90 overall; 8 of 10 in every dimension) are the floor
+  wherever an existing contract is not stricter; frozen contracts are not edited.
+- Unchanged: a maker never accepts their own work; a model's stills review is not a viewing;
+  a native Bengali listener, a person's listening and the owner's release decision stay owed;
+  publication needs the owner's separate word; Section S keeps its own authorisation.
