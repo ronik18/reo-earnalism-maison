@@ -1,7 +1,7 @@
 {
  "schema": "earth-stops.edl/1",
  "version": 7,
- "built_utc": "2026-12-23T12:01:35Z",
+ "built_utc": "2026-12-23T17:56:32Z",
  "fps": 24,
  "size": [
   1920,
@@ -31,11 +31,11 @@
  },
  "review_state": {
   "file": "review-state.json",
-  "sha256": "39c5b2f8c396a8923baff95076158052e047c751ee61fb10d91f1d8eca408ab5"
+  "sha256": "cc86161d7a6fbbe3a30e279d02e5a82c3119adbd31bd7c4f783d49e8f58292c9"
  },
  "rulings": {
   "file": "source-rulings.json",
-  "sha256": "720c199d5796a8871d7187328b9dbeab80ada0cefae6d54bd967d711003eb826"
+  "sha256": "672f69de9af1ff4f0519f14f0775589b39c85fdc912c197501ee2bc2a13c781a"
  },
  "colour_findings": [],
  "counts": {
@@ -129,6 +129,42 @@
    "candidates": [
     {
      "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-01.mov",
+     "sha256": "b0e5b991e13f05644e8fd05fee42fb66c5734aa0d6f8efad905e88a5fb79cd88",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 251,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-moving3",
      "form": "video",
      "problems": [
@@ -219,11 +255,11 @@
    ],
    "source": {
     "lane": "composite",
-    "folder": "composite-openend-r1",
+    "folder": "composite-master-v11",
     "file": "shot-01.mov",
     "form": "video",
-    "sha256": "65a0a7a38c794b896bddb676ea3a8933fad0d7d9db1c5c55c745ff6e2ce64b01",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-openend-r1/shot-01.mov",
+    "sha256": "b0e5b991e13f05644e8fd05fee42fb66c5734aa0d6f8efad905e88a5fb79cd88",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-01.mov",
     "in_frame": 0,
     "out_frame": 251,
     "probe": {
@@ -252,12 +288,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
     "ruled_by": {
-     "by": "root (integration owner), proposed copy for timing v7",
-     "at": "2026-12-22",
-     "reason": "revised clip accepted as a clip by independent review (docs/media-studio/direction/earth/revisions-independent-review-20261222.md). A clip ruling, not a shot or film acceptance."
+     "by": "root (integration owner)",
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -273,6 +309,47 @@
    "plate": "MV-1 9.6-14.8",
    "expects": "finished composite clip, or frames of the moving clip (mv-N_NNNN.png) with the overlay still to come",
    "candidates": [
+    {
+     "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [
+      {
+       "code": "NOT_THE_ACCEPTED_BUILD",
+       "text": "not the build the review accepted (accepted sha256 c01c4799347f): rebuilt after the review, or an older build"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
+     "file": "shot-02.mov",
+     "sha256": "8daa487b7f30687c49b0ddc2d1a8243fe2e0c3f058b55d82177f522e2e54b3c2",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 107,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
     {
      "lane": "composite",
      "folder": "composite-openend-r2",
@@ -400,6 +477,42 @@
    "candidates": [
     {
      "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-03.mov",
+     "sha256": "64a46cf1672606a399208182402e85828e976d08dad9920379a6013b81ff15bc",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 221,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-openend-r1",
      "form": "video",
      "problems": [],
@@ -460,11 +573,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-openend-r1",
+    "folder": "composite-master-v11",
     "file": "shot-03.mov",
     "form": "video",
-    "sha256": "4ec416dd41d62a05f799c63898c606117b404fc86d54edc297a1fef36d029637",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-openend-r1/shot-03.mov",
+    "sha256": "64a46cf1672606a399208182402e85828e976d08dad9920379a6013b81ff15bc",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-03.mov",
     "in_frame": 0,
     "out_frame": 221,
     "probe": {
@@ -493,12 +606,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
     "ruled_by": {
-     "by": "root (integration owner), proposed copy for timing v7",
-     "at": "2026-12-22",
-     "reason": "revised clip accepted as a clip by independent review (docs/media-studio/direction/earth/revisions-independent-review-20261222.md). A clip ruling, not a shot or film acceptance."
+     "by": "root (integration owner)",
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -514,6 +627,47 @@
    "plate": "PL-2",
    "expects": "finished composite clip (plate with overlay, shot-NN.mov)",
    "candidates": [
+    {
+     "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [
+      {
+       "code": "NOT_THE_ACCEPTED_BUILD",
+       "text": "not the build the review accepted (accepted sha256 e2288605ce67): rebuilt after the review, or an older build"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
+     "file": "shot-04.mov",
+     "sha256": "62da1b07a59bfa311249710b36659763cf830225d946de543f8d67fb526e986b",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 218,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
     {
      "lane": "composite",
      "folder": "composite-openend-r2",
@@ -1059,6 +1213,42 @@
    "candidates": [
     {
      "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-08.mov",
+     "sha256": "c80d3501506a97b5a5a7a7ea22d1d0e2ddc7eab870bc06d030db9ab8e2b1b9ee",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 234,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-master-v7-row08",
      "form": "video",
      "problems": [],
@@ -1111,11 +1301,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-master-v7-row08",
+    "folder": "composite-master-v11",
     "file": "shot-08.mov",
     "form": "video",
-    "sha256": "c3a7673eed0e01062749383dd64a3264b958b1bdabf0a7b71b78e6d68ed9c8ca",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v7-row08/shot-08.mov",
+    "sha256": "c80d3501506a97b5a5a7a7ea22d1d0e2ddc7eab870bc06d030db9ab8e2b1b9ee",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-08.mov",
     "in_frame": 0,
     "out_frame": 234,
     "probe": {
@@ -1144,12 +1334,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/render/evidence/sequence-review-05-09-20261222.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/render/evidence/sequence-review-05-09-20261222.md"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -1230,6 +1420,47 @@
      "review": "ACCEPTED",
      "file": "shot-09-finished.mp4",
      "sha256": "59a4c53bada96b1a63202f58f01772d5dcf608d61afa484f768defc008c6a16b",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "frames": 185,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "vector",
+     "folder": "diagram-master-v11",
+     "form": "video",
+     "problems": [
+      {
+       "code": "NOT_THE_ACCEPTED_BUILD",
+       "text": "not the build the review accepted (accepted sha256 59a4c53bada9): rebuilt after the review, or an older build"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
+     "file": "shot-09-finished.mp4",
+     "sha256": "ff1dfd822673bed63234b09a696c92a0c263b0ecfeb3954e9f1592119a091dc1",
      "also_in": [],
      "probe": {
       "width": 1920,
@@ -1409,6 +1640,47 @@
       "basis": "tags",
       "missing_after_ruling": []
      }
+    },
+    {
+     "lane": "vector",
+     "folder": "diagram-master-v11",
+     "form": "video",
+     "problems": [
+      {
+       "code": "NOT_THE_ACCEPTED_BUILD",
+       "text": "not the build the review accepted (accepted sha256 eb13adaa39b4): rebuilt after the review, or an older build"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
+     "file": "shot-10-finished.mp4",
+     "sha256": "24d1168130cabd13a48ab16050f3f8ffb0d50a1e3ccfb0702f4731865f733a9b",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "frames": 234,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
     }
    ],
    "absent_candidates": [
@@ -1540,6 +1812,47 @@
      "review": "ACCEPTED",
      "file": "shot-11-finished.mp4",
      "sha256": "3bc04cc5601659f876fb225990b01ae46fa97055760303f3cf56db8994dd3827",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "frames": 157,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "vector",
+     "folder": "diagram-master-v11",
+     "form": "video",
+     "problems": [
+      {
+       "code": "NOT_THE_ACCEPTED_BUILD",
+       "text": "not the build the review accepted (accepted sha256 3bc04cc56016): rebuilt after the review, or an older build"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
+     "file": "shot-11-finished.mp4",
+     "sha256": "d3ccf4bbac54afb267dc7e5eb559efb290509529a46b55fa5bcacc842a7531bd",
      "also_in": [],
      "probe": {
       "width": 1920,
@@ -2163,6 +2476,42 @@
    "candidates": [
     {
      "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-16.mov",
+     "sha256": "c98dc6383f7ff341ce0dc8cd4e927c3ad57417b3c112658de169e45198b2b4d7",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 362,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-packageC-r5",
      "form": "video",
      "problems": [],
@@ -2218,11 +2567,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-packageC-r5",
+    "folder": "composite-master-v11",
     "file": "shot-16.mov",
     "form": "video",
-    "sha256": "f53753170934dd5f68b0ce3479fd03b5583479f216db5a153f2c52d689757ca1",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-packageC-r5/shot-16.mov",
+    "sha256": "c98dc6383f7ff341ce0dc8cd4e927c3ad57417b3c112658de169e45198b2b4d7",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-16.mov",
     "in_frame": 0,
     "out_frame": 362,
     "probe": {
@@ -2251,12 +2600,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-r5-20261219.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-19T02:14Z",
-     "reason": "round 5 build of shot 16, accepted by the independent re-check (docs/media-studio/render/composite/evidence/packageC-review-groupA-r5-20261219.md). A clip ruling, not a shot or film acceptance."
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -3354,6 +3703,42 @@
    "candidates": [
     {
      "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-24.mov",
+     "sha256": "d37cdf4ca30841225ffea15af21a9c0fa0967cd442a1e8b2c1af49ea9c258720",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 88,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-shot24-photo-rev4",
      "form": "video",
      "problems": [],
@@ -3409,11 +3794,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-shot24-photo-rev4",
+    "folder": "composite-master-v11",
     "file": "shot-24.mov",
     "form": "video",
-    "sha256": "6481dc106ae341c094bc08a7179838b13f93cc00db4e3d89b15c9ef6bee91f32",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-shot24-photo-rev4/shot-24.mov",
+    "sha256": "d37cdf4ca30841225ffea15af21a9c0fa0967cd442a1e8b2c1af49ea9c258720",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-24.mov",
     "in_frame": 0,
     "out_frame": 88,
     "probe": {
@@ -3442,12 +3827,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-18T14:22Z",
-     "reason": "revision 4 replaces revision 3 as the clip: the independent review found its crop windows equal to revision 3's in reverse order (so the COMPARABLE verdict on R-ref-R03 carries over), 0 differing pixels outside the overlays on 11 rebuilt frames, R24-01 (black beside the caption) and R24-02 (direction at cut 23 to 24) closed, every on-screen clause of R-E7 met; open Lows R24-03 (speed step at the cut) and the cut 24 to 25 go to a person's real-time viewing; docs/media-studio/render/evidence/review-shot34-rev2b-shot24-rev4-20261218.md. A clip ruling, not a shot acceptance: sound clauses of R-E7 and the rights row are open."
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -3949,17 +4334,53 @@
       "basis": "tags",
       "missing_after_ruling": []
      }
+    },
+    {
+     "lane": "vector",
+     "folder": "diagram-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-28-finished.mp4",
+     "sha256": "5de7c3d46138efd6d0241a0ea48a2c148d1d0f507187d212df26bb6ba8e40347",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "frames": 133,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
     }
    ],
    "absent_candidates": [],
    "notes": [],
    "source": {
     "lane": "vector",
-    "folder": "diagram-master-v10",
+    "folder": "diagram-master-v11",
     "file": "shot-28-finished.mp4",
     "form": "video",
-    "sha256": "1fa3ed8f45a851daed5069dc3615a89c97772c575baf9839f198070f25e120aa",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/diagram-master-v10/shot-28-finished.mp4",
+    "sha256": "5de7c3d46138efd6d0241a0ea48a2c148d1d0f507187d212df26bb6ba8e40347",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/diagram-master-v11/shot-28-finished.mp4",
     "in_frame": 0,
     "out_frame": 133,
     "probe": {
@@ -3988,12 +4409,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -4248,6 +4669,47 @@
       "basis": "tags",
       "missing_after_ruling": []
      }
+    },
+    {
+     "lane": "vector",
+     "folder": "diagram-master-v11",
+     "form": "video",
+     "problems": [
+      {
+       "code": "NOT_THE_ACCEPTED_BUILD",
+       "text": "not the build the review accepted (accepted sha256 d02a975b9a24): rebuilt after the review, or an older build"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
+     "file": "shot-30-finished.mp4",
+     "sha256": "fde2501ea444fef937a1b77c04bcba5d8e9274423b39c973b49abc1c151c479a",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "frames": 381,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
     }
    ],
    "absent_candidates": [],
@@ -4310,6 +4772,42 @@
    "candidates": [
     {
      "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-31.mov",
+     "sha256": "3fbd2d417f019a4eb981d89e0e934f6a10b599f55c7ca860cece93a16efe8b4e",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 74,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-proofs-fix4",
      "form": "video",
      "problems": [],
@@ -4360,11 +4858,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-proofs-fix4",
+    "folder": "composite-master-v11",
     "file": "shot-31.mov",
     "form": "video",
-    "sha256": "eb3fa5c66afde6493560b4ca7e394364ad1b2a3479d1c379e56e4c015aaeb6ec",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-proofs-fix4/shot-31.mov",
+    "sha256": "3fbd2d417f019a4eb981d89e0e934f6a10b599f55c7ca860cece93a16efe8b4e",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-31.mov",
     "in_frame": 0,
     "out_frame": 74,
     "probe": {
@@ -4393,12 +4891,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/render/composite/evidence/review5-fix4-20261218.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-18T09:30Z",
-     "reason": "the build an independent review found FIT"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -5091,6 +5589,42 @@
     },
     {
      "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-36.mov",
+     "sha256": "34b6a3139c0e87b9639a738241c99adc2bef1e46615b5b2ffc6628649999c271",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 159,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-master-v8-fv1",
      "form": "video",
      "problems": [
@@ -5176,11 +5710,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-master-v10",
+    "folder": "composite-master-v11",
     "file": "shot-36.mov",
     "form": "video",
-    "sha256": "c2123c96c7ed89e502e29a91148870b209e7ef37e0cc560923ba3614a5e248bf",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v10/shot-36.mov",
+    "sha256": "34b6a3139c0e87b9639a738241c99adc2bef1e46615b5b2ffc6628649999c271",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-36.mov",
     "in_frame": 0,
     "out_frame": 159,
     "probe": {
@@ -5209,12 +5743,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -5238,6 +5772,42 @@
      "review": "ACCEPTED",
      "file": "shot-37.mov",
      "sha256": "0f067bdd6de9335bc03781d80b1a57304cd5938da3dfe7703a4bf0a0d6cacc78",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 191,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-37.mov",
+     "sha256": "91019867d13b02d6281f649d305e9013648fe689631c519c25b2f8c290232261",
      "also_in": [],
      "probe": {
       "width": 1920,
@@ -5378,11 +5948,11 @@
    ],
    "source": {
     "lane": "composite",
-    "folder": "composite-master-v10",
+    "folder": "composite-master-v11",
     "file": "shot-37.mov",
     "form": "video",
-    "sha256": "0f067bdd6de9335bc03781d80b1a57304cd5938da3dfe7703a4bf0a0d6cacc78",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v10/shot-37.mov",
+    "sha256": "91019867d13b02d6281f649d305e9013648fe689631c519c25b2f8c290232261",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-37.mov",
     "in_frame": 0,
     "out_frame": 191,
     "probe": {
@@ -5411,12 +5981,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -5481,6 +6051,47 @@
      "review": "ACCEPTED",
      "file": "shot-38-finished.mp4",
      "sha256": "a68586865af6f6412f8025ed93b90b67d148defa212ac68c2961f781f61fb071",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "frames": 131,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "vector",
+     "folder": "diagram-master-v11",
+     "form": "video",
+     "problems": [
+      {
+       "code": "NOT_THE_ACCEPTED_BUILD",
+       "text": "not the build the review accepted (accepted sha256 a68586865af6): rebuilt after the review, or an older build"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
+     "file": "shot-38-finished.mp4",
+     "sha256": "5d7303be17512b75767d2770d77980a5d8821a6ebe4e84c38755ba3ba398cea3",
      "also_in": [],
      "probe": {
       "width": 1920,
@@ -6165,6 +6776,42 @@
     },
     {
      "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-42.mov",
+     "sha256": "fbe24cfbbc5cdedfb78b3806f3489d016e87a1b426103ef3f2cf11a56c3a2977",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 146,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-packageE",
      "form": "video",
      "problems": [
@@ -6209,11 +6856,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-master-v10",
+    "folder": "composite-master-v11",
     "file": "shot-42.mov",
     "form": "video",
-    "sha256": "340d442ea50b8b1c5c928dd53491c2b5ced961e9aed71215855efc8c75096300",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v10/shot-42.mov",
+    "sha256": "fbe24cfbbc5cdedfb78b3806f3489d016e87a1b426103ef3f2cf11a56c3a2977",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-42.mov",
     "in_frame": 0,
     "out_frame": 146,
     "probe": {
@@ -6242,12 +6889,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -6271,6 +6918,83 @@
      "review": "ACCEPTED",
      "file": "shot-43.mov",
      "sha256": "7da288f7462e1e0d2559b23a95215d393507e159bf3795b9fa5f2be4a30a03fb",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 211,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [
+      {
+       "code": "NOT_THE_ACCEPTED_BUILD",
+       "text": "not the build the review accepted (accepted sha256 7da288f7462e): rebuilt after the review, or an older build"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
+     "file": "shot-43.mov",
+     "sha256": "13b262268ec246ded3dbb6dfd24d271c6558f5cc3ac04ee6ff355c799b713ffd",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 211,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
+     "folder": "composite-master-v11-emblem",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-43.mov",
+     "sha256": "08369a60c85c2f4cb6203c4baf5dd3f695147c557d02ad5c521c21e96dbd6927",
      "also_in": [],
      "probe": {
       "width": 1920,
@@ -6351,11 +7075,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-master-v10",
+    "folder": "composite-master-v11-emblem",
     "file": "shot-43.mov",
     "form": "video",
-    "sha256": "7da288f7462e1e0d2559b23a95215d393507e159bf3795b9fa5f2be4a30a03fb",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v10/shot-43.mov",
+    "sha256": "08369a60c85c2f4cb6203c4baf5dd3f695147c557d02ad5c521c21e96dbd6927",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11-emblem/shot-43.mov",
     "in_frame": 0,
     "out_frame": 211,
     "probe": {
@@ -6384,12 +7108,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -6454,6 +7178,47 @@
      "review": "ACCEPTED",
      "file": "shot-44-finished.mp4",
      "sha256": "fbbd04c3e705255bc2765b1ce8eba1deeb63aaef6821ec7ee95b3c8b1beaa970",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "frames": 196,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "vector",
+     "folder": "diagram-master-v11",
+     "form": "video",
+     "problems": [
+      {
+       "code": "NOT_THE_ACCEPTED_BUILD",
+       "text": "not the build the review accepted (accepted sha256 fbbd04c3e705): rebuilt after the review, or an older build"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
+     "file": "shot-44-finished.mp4",
+     "sha256": "03f457219728eea321d19f0879fe3042a7bec7751433c852f9a9a3c570e3c25e",
      "also_in": [],
      "probe": {
       "width": 1920,
@@ -6626,6 +7391,42 @@
     },
     {
      "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-45.mov",
+     "sha256": "77d7fb28ebec608dcd3055b1134d6cf562a53906b79e60cea23a57f8040ecffb",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 267,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-packageE-r2",
      "form": "video",
      "problems": [
@@ -6676,11 +7477,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-master-v10-r2",
+    "folder": "composite-master-v11",
     "file": "shot-45.mov",
     "form": "video",
-    "sha256": "5ec5b5dba02e3596c24094408b7a336d1c96c0b1efa16526908da1124856c875",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v10-r2/shot-45.mov",
+    "sha256": "77d7fb28ebec608dcd3055b1134d6cf562a53906b79e60cea23a57f8040ecffb",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-45.mov",
     "in_frame": 0,
     "out_frame": 267,
     "probe": {
@@ -6709,12 +7510,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/v10-globe-retest-45-46-20261223.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v10-globe-retest-45-46-20261223.md"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -6779,6 +7580,42 @@
      "review": "ACCEPTED",
      "file": "shot-46.mov",
      "sha256": "e5958175ff4a0289fb5786c9d6cec4c764e5852687130accc44e21851a355669",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 115,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-46.mov",
+     "sha256": "80b0202917134826ba817315c696b55fb601de48965dc8e20fa86c3e9b96fdd7",
      "also_in": [],
      "probe": {
       "width": 1920,
@@ -6874,11 +7711,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-master-v10-r2",
+    "folder": "composite-master-v11",
     "file": "shot-46.mov",
     "form": "video",
-    "sha256": "e5958175ff4a0289fb5786c9d6cec4c764e5852687130accc44e21851a355669",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v10-r2/shot-46.mov",
+    "sha256": "80b0202917134826ba817315c696b55fb601de48965dc8e20fa86c3e9b96fdd7",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-46.mov",
     "in_frame": 0,
     "out_frame": 115,
     "probe": {
@@ -6907,12 +7744,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/v10-globe-retest-45-46-20261223.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v10-globe-retest-45-46-20261223.md"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -7229,6 +8066,42 @@
    "candidates": [
     {
      "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-49.mov",
+     "sha256": "f9911e46c33d4add50ef6d7f006df77f522c4cbea69adb5e27a227f7703517d5",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 234,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-packageC-r3",
      "form": "video",
      "problems": [],
@@ -7274,11 +8147,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-packageC-r3",
+    "folder": "composite-master-v11",
     "file": "shot-49.mov",
     "form": "video",
-    "sha256": "602135fc556ab03a4d7859fc0a6ad71d776b6daf15d55257f79ff0dbfd8b6544",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-packageC-r3/shot-49.mov",
+    "sha256": "f9911e46c33d4add50ef6d7f006df77f522c4cbea69adb5e27a227f7703517d5",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-49.mov",
     "in_frame": 0,
     "out_frame": 234,
     "probe": {
@@ -7307,12 +8180,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/render/composite/evidence/review-shots-49-50-r3-20261218.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-18T22:53Z",
-     "reason": "round 3 build, accepted as a clip by the independent re-review (docs/media-studio/render/composite/evidence/review-shots-49-50-r3-20261218.md). A clip ruling, not a shot or film acceptance."
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -7328,6 +8201,42 @@
    "plate": "PL-12",
    "expects": "finished composite clip (plate with overlay, shot-NN.mov)",
    "candidates": [
+    {
+     "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-50.mov",
+     "sha256": "6dbe4fc1b728d7bc10a24e2c31c33b1a60b5d8036ed4b8050089fdcb80c0c3ce",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 362,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
     {
      "lane": "composite",
      "folder": "composite-packageC-r3",
@@ -7375,11 +8284,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-packageC-r3",
+    "folder": "composite-master-v11",
     "file": "shot-50.mov",
     "form": "video",
-    "sha256": "296918a0997800e2e5dc30e3f24c89733174310e8e1de6dc7e4becb000db1c44",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-packageC-r3/shot-50.mov",
+    "sha256": "6dbe4fc1b728d7bc10a24e2c31c33b1a60b5d8036ed4b8050089fdcb80c0c3ce",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-50.mov",
     "in_frame": 0,
     "out_frame": 362,
     "probe": {
@@ -7408,12 +8317,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/render/composite/evidence/review-shots-49-50-r3-20261218.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-18T22:53Z",
-     "reason": "round 3 build, accepted as a clip by the independent re-review (docs/media-studio/render/composite/evidence/review-shots-49-50-r3-20261218.md). A clip ruling, not a shot or film acceptance."
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -7494,6 +8403,47 @@
      "review": "ACCEPTED",
      "file": "shot-51-finished.mp4",
      "sha256": "6a9130af3e4fb909281c8fde31d8ac40029f341b87ec598006df52f6074771ad",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "frames": 382,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "vector",
+     "folder": "diagram-master-v11",
+     "form": "video",
+     "problems": [
+      {
+       "code": "NOT_THE_ACCEPTED_BUILD",
+       "text": "not the build the review accepted (accepted sha256 6a9130af3e4f): rebuilt after the review, or an older build"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
+     "file": "shot-51-finished.mp4",
+     "sha256": "7a9133bab46637a0ec782e485d4a1b5ebe72c3a3cba86e52da9a1ecc0305fb3e",
      "also_in": [],
      "probe": {
       "width": 1920,
@@ -8052,6 +9002,47 @@
       "basis": "tags",
       "missing_after_ruling": []
      }
+    },
+    {
+     "lane": "vector",
+     "folder": "diagram-master-v11",
+     "form": "video",
+     "problems": [
+      {
+       "code": "NOT_THE_ACCEPTED_BUILD",
+       "text": "not the build the review accepted (accepted sha256 cafbd340b761): rebuilt after the review, or an older build"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
+     "file": "shot-55-finished.mp4",
+     "sha256": "5941fc3c6a2e0f0472824e908466ae205edcfd26f36d652664dc45c56b07c11f",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "frames": 216,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
     }
    ],
    "absent_candidates": [
@@ -8120,6 +9111,42 @@
    "candidates": [
     {
      "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-56-variant.mov",
+     "sha256": "8a08e3eb122a14e5eb8d80685db4bd57401f1d6add0dbe738bec31f9f99687de",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 159,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-rollout-r3",
      "form": "video",
      "problems": [],
@@ -8175,11 +9202,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-rollout-r3",
+    "folder": "composite-master-v11",
     "file": "shot-56-variant.mov",
     "form": "video",
-    "sha256": "c88afe5860697ea941c87ec0f7e17e92a18651d6eb12b7c20783493c535f0724",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-rollout-r3/shot-56-variant.mov",
+    "sha256": "8a08e3eb122a14e5eb8d80685db4bd57401f1d6add0dbe738bec31f9f99687de",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-56-variant.mov",
     "in_frame": 0,
     "out_frame": 159,
     "probe": {
@@ -8208,12 +9235,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/render/composite/evidence/recheck-rollout-r3-shots-23-56-20261218.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-18T21:10Z",
-     "reason": "variant of revision 2c ('west' under the rising Sun, matching shot 23 and the scene's words), found identical outside the label and better on placement by the independent re-check (docs/media-studio/render/composite/evidence/recheck-rollout-r3-shots-23-56-20261218.md); the R-ref-R02 COMPARABLE verdict carries over on pixel identity of the plate. Revision 2c (2d5220ff, composite-rollout1-rev2c) stays an accepted build and is the fallback if a person's viewing finds the label hard to read over the glare."
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -8237,6 +9264,42 @@
      "review": "ACCEPTED",
      "file": "shot-57-tide.mov",
      "sha256": "9b67e65ba801ea609fa16a6005681f46ce8300ce3776c59add609da190a02de8",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 82,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-57-tide.mov",
+     "sha256": "0c127180b1c6a601213ddc6a57cbd90eae30188973722a3217712c9bca9e5a08",
      "also_in": [],
      "probe": {
       "width": 1920,
@@ -8327,11 +9390,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-master-v10",
+    "folder": "composite-master-v11",
     "file": "shot-57-tide.mov",
     "form": "video",
-    "sha256": "9b67e65ba801ea609fa16a6005681f46ce8300ce3776c59add609da190a02de8",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v10/shot-57-tide.mov",
+    "sha256": "0c127180b1c6a601213ddc6a57cbd90eae30188973722a3217712c9bca9e5a08",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-57-tide.mov",
     "in_frame": 0,
     "out_frame": 82,
     "probe": {
@@ -8360,12 +9423,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -8519,6 +9582,42 @@
    "candidates": [
     {
      "lane": "composite",
+     "folder": "composite-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-59.mov",
+     "sha256": "5f37015d5325a8e8e720663156a5be1d1d9913a6c2949474476116a9f88f57da",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 69,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-moving3",
      "form": "video",
      "problems": [],
@@ -8574,11 +9673,11 @@
    ],
    "source": {
     "lane": "composite",
-    "folder": "composite-moving3",
+    "folder": "composite-master-v11",
     "file": "shot-59.mov",
     "form": "video",
-    "sha256": "7bc5ebfd73821abac2d5e1ede77fb83dbaccc5f0ef056f80d06549f41bd952d3",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-moving3/shot-59.mov",
+    "sha256": "5f37015d5325a8e8e720663156a5be1d1d9913a6c2949474476116a9f88f57da",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11/shot-59.mov",
     "in_frame": 0,
     "out_frame": 69,
     "probe": {
@@ -8607,12 +9706,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-18T19:01Z",
-     "reason": "the round 2 build of shot 59 on the moving plate, accepted as a clip by the independent review (docs/media-studio/render/composite/evidence/review-moving-round2-20261218.md). A clip ruling, not a shot or film acceptance."
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -8636,6 +9735,42 @@
      "review": "ACCEPTED",
      "file": "shot-60-finished.mp4",
      "sha256": "86a6bdeb64ef46e6213d0c0d0799ca4706b2118be33c3bea10ba8d90b6434363",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "frames": 306,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "vector",
+     "folder": "diagram-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-60-finished.mp4",
+     "sha256": "ac3eb9d7bb427d8a6b566a747f7899889cef6104ce07b7489e48bbf2f25c332d",
      "also_in": [],
      "probe": {
       "width": 1920,
@@ -8726,11 +9861,11 @@
    "notes": [],
    "source": {
     "lane": "vector",
-    "folder": "diagram-master-v10",
+    "folder": "diagram-master-v11",
     "file": "shot-60-finished.mp4",
     "form": "video",
-    "sha256": "86a6bdeb64ef46e6213d0c0d0799ca4706b2118be33c3bea10ba8d90b6434363",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/diagram-master-v10/shot-60-finished.mp4",
+    "sha256": "ac3eb9d7bb427d8a6b566a747f7899889cef6104ce07b7489e48bbf2f25c332d",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/diagram-master-v11/shot-60-finished.mp4",
     "in_frame": 0,
     "out_frame": 306,
     "probe": {
@@ -8759,12 +9894,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -8977,6 +10112,42 @@
       "basis": "tags",
       "missing_after_ruling": []
      }
+    },
+    {
+     "lane": "vector",
+     "folder": "diagram-master-v11",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-62-finished.mp4",
+     "sha256": "d27a67b118b77cc7c27aff471adc47329782f157c8226fe716777d2b7724767e",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "frames": 140,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
     }
    ],
    "absent_candidates": [
@@ -8994,11 +10165,11 @@
    "notes": [],
    "source": {
     "lane": "vector",
-    "folder": "diagram-master-v10",
+    "folder": "diagram-master-v11",
     "file": "shot-62-finished.mp4",
     "form": "video",
-    "sha256": "dab9a08e9bd4dfe0c5bdaf3d925f31fd2e5fd90432eb2ee785b51fb8b2a9db00",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/diagram-master-v10/shot-62-finished.mp4",
+    "sha256": "d27a67b118b77cc7c27aff471adc47329782f157c8226fe716777d2b7724767e",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/diagram-master-v11/shot-62-finished.mp4",
     "in_frame": 0,
     "out_frame": 140,
     "probe": {
@@ -9027,12 +10198,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/v10-diagram-retest-20261223.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v10-diagram-retest-20261223.md"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -9238,6 +10409,42 @@
    "candidates": [
     {
      "lane": "composite",
+     "folder": "composite-master-v11-emblem",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-64.mov",
+     "sha256": "f37785c8f58a7b895eae219c9ec6f1f6800d3c5fa34c6592e9a04db59e5251c5",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "prores",
+      "pix_fmt": "yuv422p10le",
+      "frames": 196,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
+    {
+     "lane": "composite",
      "folder": "composite-moving-shot64-r2",
      "form": "video",
      "problems": [],
@@ -9293,11 +10500,11 @@
    ],
    "source": {
     "lane": "composite",
-    "folder": "composite-moving-shot64-r2",
+    "folder": "composite-master-v11-emblem",
     "file": "shot-64.mov",
     "form": "video",
-    "sha256": "cd3713eace0a65f72502cec06399c6e4ef60c58bf2d285185b90c85fefdb81f5",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-moving-shot64-r2/shot-64.mov",
+    "sha256": "f37785c8f58a7b895eae219c9ec6f1f6800d3c5fa34c6592e9a04db59e5251c5",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11-emblem/shot-64.mov",
     "in_frame": 0,
     "out_frame": 196,
     "probe": {
@@ -9326,12 +10533,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/render/composite/evidence/review-shot64-r2-20261218.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-18T21:35Z",
-     "reason": "round 2 build on MV-3 file numbers 224 to 419, accepted as a clip by the independent re-check (docs/media-studio/render/composite/evidence/review-shot64-r2-20261218.md). Replaces the sent-back build 592ac288. A clip ruling, not a shot or film acceptance."
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",
@@ -9347,6 +10554,42 @@
    "plate": "-",
    "expects": "finished title card (vector lane's card template)",
    "candidates": [
+    {
+     "lane": "composite",
+     "folder": "composite-master-v11-card",
+     "form": "video",
+     "problems": [],
+     "review": "WITH_REVIEWER",
+     "file": "shot-65-finished.mp4",
+     "sha256": "26f6bf78560257f38c51bf1f9e24a000bb3496bde0512061ce9dff915766bf9e",
+     "also_in": [],
+     "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "frames": 192,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709"
+     },
+     "colour": {
+      "range": "tv",
+      "matrix": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "missing": [],
+      "conversion": {
+       "in_matrix": "bt709",
+       "in_range": "tv",
+       "basis": "tags"
+      },
+      "basis": "tags",
+      "missing_after_ruling": []
+     }
+    },
     {
      "lane": "composite",
      "folder": "composite-master-v7-fv1",
@@ -9486,11 +10729,11 @@
    "notes": [],
    "source": {
     "lane": "composite",
-    "folder": "composite-master-v7-fv1",
+    "folder": "composite-master-v11-card",
     "file": "shot-65-finished.mp4",
     "form": "video",
-    "sha256": "5ee6810a0cfd985b5017aa0b20ee10b3ddd3102446e2c2ac5413fb9cd95bc1ed",
-    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v7-fv1/shot-65-finished.mp4",
+    "sha256": "26f6bf78560257f38c51bf1f9e24a000bb3496bde0512061ce9dff915766bf9e",
+    "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v11-card/shot-65-finished.mp4",
     "in_frame": 0,
     "out_frame": 192,
     "probe": {
@@ -9519,12 +10762,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "ACCEPTED",
+    "review": "WITH_REVIEWER",
     "review_evidence": "docs/media-studio/direction/earth/fv1-fixes-retest-20261222.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/fv1-fixes-retest-20261222.md"
+     "at": "2026-12-23",
+     "reason": "V9 direction; not accepted, retest on the built master owed"
     }
    },
    "state": "READY",

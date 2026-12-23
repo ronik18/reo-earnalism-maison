@@ -25,7 +25,7 @@ from eav import filmcheck as FC                        # noqa: E402
 SRT = E10.SRT
 FREE_MIN = 4.0e9
 TRIM = 12                   # shot 65's closing fade to black (its manifest, finding E16)
-SHOT65 = "5ee6810a0cfd985b5017aa0b20ee10b3ddd3102446e2c2ac5413fb9cd95bc1ed"   # the card the end sequence's hold was taken from
+SHOT65 = "26f6bf78560257f38c51bf1f9e24a000bb3496bde0512061ce9dff915766bf9e"   # the card the end sequence's hold was taken from
 
 
 def listed_problems(rows):

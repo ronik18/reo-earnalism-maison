@@ -122,3 +122,22 @@ under the emblem. V11 uses the **accepted originals** for shots 02, 04, 09, 10, 
 versions of those are kept, unused. The rebuilt 01, 31, 49 and 50 are used: their originals have lettering under the
 emblem. Still open under the emblem, from the detector on all 65 clips: shot 43 ("far side"), shot 64 (summary text) and
 shot 07 (one frame). Credits card: the Marcellus version in `media/composite-master-v11-card/`.
+
+## Under the emblem: the last three spots (23 December 2026, maker's record, unaccepted)
+
+Driver `render/composite/rev_v11_emblem.py`, specs `render/composite/shots-v11/emblem/`, clips in
+`media/composite-master-v11-emblem/` (pushed). Positions and one line break only; no word, figure or fact changed.
+Both pass their lane's `--check`; no independent clip review.
+
+| Clip | Change | Frames | sha256 |
+|---|---|---|---|
+| shot-43.mov | "far side" and the start of its leader 86 px left; otherwise as the V11 shot 43 (stills compared at frames 40 and 190) | 211 | 08369a60c85c2f4cb6203c4baf5dd3f695147c557d02ad5c521c21e96dbd6927 |
+| shot-64.mov | "braking ends when a day matches a lengthened month" to the upper left under the case tag, left aligned, re-wrapped so that "when" now arrives with "braking ends"; credit, "not at a standstill" and the last frame unchanged, so shot 65's dissolve still matches | 196 | f37785c8f58a7b895eae219c9ec6f1f6800d3c5fa34c6592e9a04db59e5251c5 |
+
+The top right has no room for shot 64's sentence below the emblem: the globe is too close, and a fourth line breaks
+the lane's five-item limit.
+
+Shot 07: no lettering comes under the emblem. The dark time-lapse panel's corner and the limb do (lettering ends at
+x 1717, the mark box starts at x 1760), so the mark stays on and master frame 1369 is recorded as checked, no text.
+
+End sequence: `media/end-sequence-v3/` holds the Marcellus card (frame 168, fully lit), otherwise as v2.
