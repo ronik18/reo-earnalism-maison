@@ -1,0 +1,780 @@
+{
+ "schema": "earnalism.rights-evidence-addendum/1",
+ "title": "earth-stops",
+ "at": "2026-12-23",
+ "note": "Addendum only. assets.json is unchanged, no status raised, no review recorded. Not a clearance, legal advice or release decision.",
+ "assets_json_sha256": "3a137557b48f0378a683e7f243c025b9107ad116f305aaa26a2de084099b8740",
+ "rows_complete": 0,
+ "rows_total": 63,
+ "rows": [
+  {
+   "id": "nasa-bmng-jan-5400",
+   "kind": "data",
+   "sha256": "99f5faad74efe985fbf1714c8be7296ca9999759a1215b65f99b7f1df278dde5",
+   "bytes_check_20261223": "source re-downloaded 2026-12-23; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker"
+   ]
+  },
+  {
+   "id": "nasa-bmng-jan-21600",
+   "kind": "data",
+   "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+   "bytes_check_20261223": "source re-downloaded 2026-12-23; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker"
+   ]
+  },
+  {
+   "id": "nasa-bmng-jun-21600",
+   "kind": "data",
+   "sha256": "282608580a290723655bfbe917e69ea2f93f4da068dfa96ff4a152b1c6ec36be",
+   "bytes_check_20261223": "source re-downloaded 2026-12-23; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker"
+   ]
+  },
+  {
+   "id": "nasa-cloud-2048",
+   "kind": "data",
+   "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
+   "bytes_check_20261223": "source re-downloaded 2026-12-23; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker"
+   ]
+  },
+  {
+   "id": "derived-cloud-estimate-8192",
+   "kind": "data",
+   "sha256": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established"
+   ]
+  },
+  {
+   "id": "nasa-ice-2048",
+   "kind": "data",
+   "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
+   "bytes_check_20261223": "source re-downloaded 2026-12-23; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker"
+   ]
+  },
+  {
+   "id": "nasa-iss071e067117",
+   "kind": "visual",
+   "sha256": "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker"
+   ]
+  },
+  {
+   "id": "night-lights-commons",
+   "kind": "data",
+   "sha256": "b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "Commons page and bytes not read from here"
+   ]
+  },
+  {
+   "id": "derived-day-8192-jan",
+   "kind": "data",
+   "sha256": "1f5b208b99184812bda367d7211f9196bacad60c905cf1b6cd87d9657d89f87d",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker"
+   ]
+  },
+  {
+   "id": "derived-day-8192-jun",
+   "kind": "data",
+   "sha256": "c470bdb6c37a017586e9df7333f2f009993058f388774194c62b473b536862fd",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker"
+   ]
+  },
+  {
+   "id": "derived-day-8192-jun-ice",
+   "kind": "data",
+   "sha256": "a3d25be59e0b599d0ec4136257ac88f5889348b76c3fb6dfb0cfe50aad3c506f",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker"
+   ]
+  },
+  {
+   "id": "derived-water-mask",
+   "kind": "data",
+   "sha256": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker"
+   ]
+  },
+  {
+   "id": "derived-night-soft",
+   "kind": "data",
+   "sha256": "9285f0bbd7be184751078ce69e50c9691ec1f92584ad871ef6321c501875c16e",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established"
+   ]
+  },
+  {
+   "id": "render-earth-views",
+   "kind": "visual",
+   "sha256": null,
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established"
+   ]
+  },
+  {
+   "id": "render-vector-diagrams",
+   "kind": "visual",
+   "sha256": null,
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established"
+   ]
+  },
+  {
+   "id": "font-inter-regular",
+   "kind": "font",
+   "sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
+   "bytes_check_20261223": "installed Debian fonts-inter file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "licence body is the Debian package copy, no first-party upstream capture"
+   ]
+  },
+  {
+   "id": "font-inter-medium",
+   "kind": "font",
+   "sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+   "bytes_check_20261223": "installed Debian fonts-inter file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "licence body is the Debian package copy, no first-party upstream capture"
+   ]
+  },
+  {
+   "id": "font-inter-semibold",
+   "kind": "font",
+   "sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
+   "bytes_check_20261223": "installed Debian fonts-inter file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "licence body is the Debian package copy, no first-party upstream capture"
+   ]
+  },
+  {
+   "id": "font-inter-bold",
+   "kind": "font",
+   "sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+   "bytes_check_20261223": "installed Debian fonts-inter file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "licence body is the Debian package copy, no first-party upstream capture"
+   ]
+  },
+  {
+   "id": "font-interdisplay-semibold",
+   "kind": "font",
+   "sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
+   "bytes_check_20261223": "installed Debian fonts-inter file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "licence body is the Debian package copy, no first-party upstream capture"
+   ]
+  },
+  {
+   "id": "font-interdisplay-bold",
+   "kind": "font",
+   "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
+   "bytes_check_20261223": "installed Debian fonts-inter file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "licence body is the Debian package copy, no first-party upstream capture"
+   ]
+  },
+  {
+   "id": "p01-t01",
+   "kind": "voice",
+   "sha256": "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p02-t01",
+   "kind": "voice",
+   "sha256": "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p03-t02",
+   "kind": "voice",
+   "sha256": "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p04-t02",
+   "kind": "voice",
+   "sha256": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p05-t01",
+   "kind": "voice",
+   "sha256": "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p06-t03",
+   "kind": "voice",
+   "sha256": "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p07-t03",
+   "kind": "voice",
+   "sha256": "445d15407b1f4f3a34724c831b94ab24120500a83f52fb809ba1a91ee0d12e56",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p08-t05",
+   "kind": "voice",
+   "sha256": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p09-t02",
+   "kind": "voice",
+   "sha256": "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p10-t01",
+   "kind": "voice",
+   "sha256": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p11-t01",
+   "kind": "voice",
+   "sha256": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p12-t02",
+   "kind": "voice",
+   "sha256": "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "voice-narration-master-v5",
+   "kind": "voice",
+   "sha256": "1f70007f2c85265ffa0ba50d75e052e3d7e54b88952d530b9142bc79548a5ed0",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established"
+   ]
+  },
+  {
+   "id": "p08-s44-t01",
+   "kind": "voice",
+   "sha256": "95eb4a446057ef29a905280e0ddbf18d2b047ead9f0e791fbfdb4aacbae3af19",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p12-s71-t02",
+   "kind": "voice",
+   "sha256": "e9195867f680fc047fda257ff6ec5371d107256475c8e6b9c5894400c68ad8de",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p08-t07",
+   "kind": "voice",
+   "sha256": "10c3b94a6b6810d5d2b31d71962849642933210a5ef58f72dea02816a29cc9c5",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "p12-t04",
+   "kind": "voice",
+   "sha256": "faf2084e2f7f45fe95a152a830769b7eca77e0a4dd47f326a988e722c7bc979c",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "voice-narration-master-v7",
+   "kind": "voice",
+   "sha256": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established"
+   ]
+  },
+  {
+   "id": "model-elevenlabs-v4",
+   "kind": "model",
+   "sha256": null,
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "provider plan at generation not recorded; provider terms not readable from here"
+   ]
+  },
+  {
+   "id": "script-earth-stops-v7.7",
+   "kind": "script",
+   "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+   "bytes_check_20261223": "repository file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established"
+   ]
+  },
+  {
+   "id": "model-ace-step-v1-3.5b",
+   "kind": "model",
+   "sha256": null,
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established"
+   ]
+  },
+  {
+   "id": "music-ace-step-still-drone",
+   "kind": "music",
+   "sha256": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed",
+    "mixes 3-5 read a notch-filtered copy with no record"
+   ]
+  },
+  {
+   "id": "music-ace-step-dry-drone",
+   "kind": "music",
+   "sha256": "2d3fc7824b2819d0535663248316e1ceb16778b65b3c57fa3b3331ad611d2fa0",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed"
+   ]
+  },
+  {
+   "id": "music-ace-step-round-drone",
+   "kind": "music",
+   "sha256": "d0709a27672a20e93676e9e6c529a416f7bbf5c0f15382764a070b94f86a5393",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed"
+   ]
+  },
+  {
+   "id": "music-ace-step-cold-drone",
+   "kind": "music",
+   "sha256": "ccf0ff6e0186a874201f8fbe8aba15ca4170edd5ce7b76d5e505fbda78b17d2c",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed"
+   ]
+  },
+  {
+   "id": "music-ace-step-deep-drone",
+   "kind": "music",
+   "sha256": "68a33f7794c05769a4f09ed1d8116666811995b36d8052da3bd8e4cf8f416f90",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed"
+   ]
+  },
+  {
+   "id": "music-ace-step-tide-drone",
+   "kind": "music",
+   "sha256": "716cbacd42f75af56822c925252697c64962fa29611482e51755d4ab19507969",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed"
+   ]
+  },
+  {
+   "id": "music-ace-step-warm-drone",
+   "kind": "music",
+   "sha256": "3b12ebcd7572f82a6df73e27ec6a2309fb89f7b127b47a046a4f0d2462b5406d",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed"
+   ]
+  },
+  {
+   "id": "music-ace-step-still-solo",
+   "kind": "music",
+   "sha256": "5c696dde2ab889b536eb7b2d54da445c9074685a7e34970f15f6c9aba48c7804",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed"
+   ]
+  },
+  {
+   "id": "music-ace-step-dry-phrase",
+   "kind": "music",
+   "sha256": "cb70124e08031688910028ae085c5b79e3fc89d7e221773b86ab1c8dbbae555e",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed"
+   ]
+  },
+  {
+   "id": "music-ace-step-dry-solo",
+   "kind": "music",
+   "sha256": "fd77e33b09c1ba9a6c3208ebddec84383427037b4567739f404a6b6067984b0e",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed",
+    "mixes 3-5 read a notch-filtered copy with no record"
+   ]
+  },
+  {
+   "id": "music-ace-step-round-solo",
+   "kind": "music",
+   "sha256": "d5306452ced16610039cdbf3c054c260b30f1bb1a911579f29ea6ed084d78e8c",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed",
+    "mixes 3-5 read a notch-filtered copy with no record"
+   ]
+  },
+  {
+   "id": "music-ace-step-cold-phrase",
+   "kind": "music",
+   "sha256": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed",
+    "mixes 3-5 read a notch-filtered copy with no record"
+   ]
+  },
+  {
+   "id": "music-ace-step-deep-solo",
+   "kind": "music",
+   "sha256": "37e793fb8498e92b7f3d70d61ca095f37fe314ccd49c1725b546feda0bd38725",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed",
+    "mixes 3-5 read a notch-filtered copy with no record"
+   ]
+  },
+  {
+   "id": "music-ace-step-tide-phrase",
+   "kind": "music",
+   "sha256": "b300d5799989e173d4f9e3f29b34719c168c43edff15ff4d3e2294667b6a00b0",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed"
+   ]
+  },
+  {
+   "id": "music-ace-step-round-phrase",
+   "kind": "music",
+   "sha256": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed",
+    "mixes 3-5 read a notch-filtered copy with no record"
+   ]
+  },
+  {
+   "id": "music-ace-step-cold-solo",
+   "kind": "music",
+   "sha256": "88233565dd120a73ddec9b1f4c873d46538c52736ffee2e0932b8e3669567d7a",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed"
+   ]
+  },
+  {
+   "id": "music-ace-step-warm-solo",
+   "kind": "music",
+   "sha256": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b",
+   "bytes_check_20261223": "not re-verified here",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed",
+    "mixes 3-5 read a notch-filtered copy with no record"
+   ]
+  },
+  {
+   "id": "music-ace-step-warm-phrase",
+   "kind": "music",
+   "sha256": "abf1c4f06874b080a98d0628b51e05271a9e0252421da9d0ba0c0f6688ac372d",
+   "bytes_check_20261223": "local file re-hashed; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established",
+    "no Content ID, similarity or listening check; monetisation not assessed"
+   ]
+  },
+  {
+   "id": "sound-synth-interface-tick",
+   "kind": "sound",
+   "sha256": "2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e",
+   "bytes_check_20261223": "rebuilt from the generating script 2026-12-23; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker"
+   ]
+  },
+  {
+   "id": "sound-synth-soft-whoosh",
+   "kind": "sound",
+   "sha256": "ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4",
+   "bytes_check_20261223": "rebuilt from the generating script 2026-12-23; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker"
+   ]
+  },
+  {
+   "id": "nasa-bm2012-west-8000",
+   "kind": "visual",
+   "sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
+   "bytes_check_20261223": "source re-downloaded 2026-12-23; sha256 equal",
+   "status": "HOLD",
+   "missing": [
+    "no registered review record by a non-maker",
+    "commercial_use unverified",
+    "regions not established"
+   ]
+  }
+ ]
+}
