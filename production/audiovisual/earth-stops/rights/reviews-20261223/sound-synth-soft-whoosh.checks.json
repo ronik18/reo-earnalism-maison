@@ -1,0 +1,13 @@
+{
+ "asset": "sound-synth-soft-whoosh",
+ "checked_at": "2026-12-23T05:04:57Z",
+ "verified": [
+  "rebuilt by this review with sound/sfx/make_sfx.py; sha256 equals the row",
+  "licence evidence file present, hash equals the row",
+  "generator read: numpy synthesis from a seed, no input recording",
+  "owner's 18 December authorisation (section G item 3) is cited on the row"
+ ],
+ "missing": [
+  "the licence evidence file sound/sfx/licences.json states CC0-1.0 while the row says no dedication is made; correct the file or record the owner CC0 decision"
+ ]
+}

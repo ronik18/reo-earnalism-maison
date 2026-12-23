@@ -1,0 +1,15 @@
+{
+ "asset": "render-earth-views",
+ "checked_at": "2026-12-23T05:04:57Z",
+ "verified": [
+  "the row pins no asset hash",
+  "licence evidence file present, hash equals the row"
+ ],
+ "missing": [
+  "generation record hash is stale or the file is absent",
+  "Blender licence text/licensor statement on output and AgX colour-file licence not available",
+  "commercial use and territory not established",
+  "no final per-clip hash inventory",
+  "inherits open items of the data rows"
+ ]
+}

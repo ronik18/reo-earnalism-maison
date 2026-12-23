@@ -1,0 +1,14 @@
+{
+ "asset": "night-lights-commons",
+ "checked_at": "2026-12-23T05:04:57Z",
+ "verified": [
+  "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+  "licence evidence file present, hash equals the row",
+  "Commons file page fetched 2026-12-23: public domain tag is stated for the United States only"
+ ],
+ "missing": [
+  "source bytes not re-downloaded (HTTP 429); only a local copy was re-hashed",
+  "commercial use and IN, GB, SG, PH, TH not established",
+  "copy comes from Wikimedia Commons, outside the named NASA sources the owner directed; fetch the NASA-host file"
+ ]
+}

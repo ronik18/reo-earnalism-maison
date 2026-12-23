@@ -1,0 +1,1105 @@
+{
+ "schema": "earnalism.rights-review-summary/1",
+ "title": "earth-stops",
+ "at": "2026-12-23T05:04:57Z",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "note": "A model reviewer's review, by a party that produced none of the assets. Not legal advice, not a clearance, not a release decision. No field that needs a person, lawyer or owner was filled; rights_reviews and rights_scope shells are left HOLD.",
+ "counts": {
+  "REVIEWED-COMPLETE": 6,
+  "HOLD": 57,
+  "FAIL": 0
+ },
+ "rows": [
+  {
+   "id": "nasa-bmng-jan-5400",
+   "kind": "data",
+   "sha256": "99f5faad74efe985fbf1714c8be7296ca9999759a1215b65f99b7f1df278dde5",
+   "disposition": "HOLD",
+   "verified": [
+    "source file downloaded by this review; sha256 equals the row",
+    "licence evidence file present, hash equals the row",
+    "NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition"
+   ],
+   "missing": [
+    "territory: the NASA guidelines text speaks of copyright in the United States and states no grant for IN, GB, SG, PH or TH; a lawyer or the owner has to decide the scope",
+    "attribution: the Blue Marble Next Generation page (fetched 2026-12-23) asks users to credit 'NASA Earth Observatory'; the row and description v4 carry the 2002 Blue Marble credit for these maps instead",
+    "no non-endorsement review of the final picture and publication package"
+   ],
+   "record": "rights/reviews-20261223/nasa-bmng-jan-5400.json"
+  },
+  {
+   "id": "nasa-bmng-jan-21600",
+   "kind": "data",
+   "sha256": "c2f2c80a352518cfea23d462dad6f6e778375ddd74bbec5786bcfc85cc49c61d",
+   "disposition": "HOLD",
+   "verified": [
+    "source file downloaded by this review; sha256 equals the row",
+    "licence evidence file present, hash equals the row",
+    "NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition"
+   ],
+   "missing": [
+    "territory: the NASA guidelines text speaks of copyright in the United States and states no grant for IN, GB, SG, PH or TH; a lawyer or the owner has to decide the scope",
+    "attribution: the Blue Marble Next Generation page (fetched 2026-12-23) asks users to credit 'NASA Earth Observatory'; the row and description v4 carry the 2002 Blue Marble credit for these maps instead",
+    "no non-endorsement review of the final picture and publication package"
+   ],
+   "record": "rights/reviews-20261223/nasa-bmng-jan-21600.json"
+  },
+  {
+   "id": "nasa-bmng-jun-21600",
+   "kind": "data",
+   "sha256": "282608580a290723655bfbe917e69ea2f93f4da068dfa96ff4a152b1c6ec36be",
+   "disposition": "HOLD",
+   "verified": [
+    "source file downloaded by this review; sha256 equals the row",
+    "licence evidence file present, hash equals the row",
+    "NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition"
+   ],
+   "missing": [
+    "territory: the NASA guidelines text speaks of copyright in the United States and states no grant for IN, GB, SG, PH or TH; a lawyer or the owner has to decide the scope",
+    "attribution: the Blue Marble Next Generation page (fetched 2026-12-23) asks users to credit 'NASA Earth Observatory'; the row and description v4 carry the 2002 Blue Marble credit for these maps instead",
+    "no non-endorsement review of the final picture and publication package"
+   ],
+   "record": "rights/reviews-20261223/nasa-bmng-jun-21600.json"
+  },
+  {
+   "id": "nasa-cloud-2048",
+   "kind": "data",
+   "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
+   "disposition": "HOLD",
+   "verified": [
+    "source file downloaded by this review; sha256 equals the row",
+    "licence evidence file present, hash equals the row",
+    "NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition",
+    "credit wording on the row equals the Credits block of NASA's 2002 Blue Marble page (fetched 2026-12-23)"
+   ],
+   "missing": [
+    "territory: the NASA guidelines text speaks of copyright in the United States and states no grant for IN, GB, SG, PH or TH; a lawyer or the owner has to decide the scope",
+    "no non-endorsement review of the final picture and publication package"
+   ],
+   "record": "rights/reviews-20261223/nasa-cloud-2048.json"
+  },
+  {
+   "id": "derived-cloud-estimate-8192",
+   "kind": "data",
+   "sha256": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "both NASA inputs (417bd479, cf8624a2) downloaded by this review; sha256 equal",
+    "credit wording on the row equals the Credits block of NASA's 2002 Blue Marble page (fetched 2026-12-23) (the row shortens it)"
+   ],
+   "missing": [
+    "third input (Wikimedia Commons composite JPEG, 1b0dad77) not re-verified: the host answered HTTP 429",
+    "commercial use of the derived map is not established",
+    "territory: no scope established; the Commons tag speaks of the United States",
+    "generating script is held outside the repository; the recorded rerun is not byte-identical",
+    "neither the end card nor description says shot 07 clouds are a derived estimate with this credit (description v4 has a cloud line; end card not checked)",
+    "no non-endorsement review of the final picture and publication package"
+   ],
+   "record": "rights/reviews-20261223/derived-cloud-estimate-8192.json"
+  },
+  {
+   "id": "nasa-ice-2048",
+   "kind": "data",
+   "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
+   "disposition": "HOLD",
+   "verified": [
+    "source file downloaded by this review; sha256 equals the row",
+    "licence evidence file present, hash equals the row",
+    "NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition",
+    "credit wording on the row equals the Credits block of NASA's 2002 Blue Marble page (fetched 2026-12-23)"
+   ],
+   "missing": [
+    "territory: the NASA guidelines text speaks of copyright in the United States and states no grant for IN, GB, SG, PH or TH; a lawyer or the owner has to decide the scope",
+    "no non-endorsement review of the final picture and publication package"
+   ],
+   "record": "rights/reviews-20261223/nasa-ice-2048.json"
+  },
+  {
+   "id": "nasa-iss071e067117",
+   "kind": "visual",
+   "sha256": "cd0151a9bc2e1184edf993e7f7913b74068b927ec8570626a2fd0ba2fef2a9dd",
+   "disposition": "HOLD",
+   "verified": [
+    "source file downloaded by this review; sha256 equals the row",
+    "NASA astronaut-photography FAQ conditions read 2026-12-23: no endorsement, not misleading, credit line equals the row, 'may be reproduced and distributed without further permission' if not marked copyrighted, no territorial limit stated",
+    "archive record page: 8256x5504, not cropped or annotated, matching the row"
+   ],
+   "missing": [
+    "licence evidence file named on the row is not on this host",
+    "the page bytes differ today (a490f89a) from the recorded 413348e0, which is not held here; re-capture and re-bind",
+    "territory and whether a monetised film is a commercial use in NASA sense: lawyer or owner decision",
+    "no non-endorsement review of the final picture and publication package"
+   ],
+   "record": "rights/reviews-20261223/nasa-iss071e067117.json"
+  },
+  {
+   "id": "night-lights-commons",
+   "kind": "data",
+   "sha256": "b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "Commons file page fetched 2026-12-23: public domain tag is stated for the United States only"
+   ],
+   "missing": [
+    "source bytes not re-downloaded (HTTP 429); only a local copy was re-hashed",
+    "commercial use and IN, GB, SG, PH, TH not established",
+    "copy comes from Wikimedia Commons, outside the named NASA sources the owner directed; fetch the NASA-host file"
+   ],
+   "record": "rights/reviews-20261223/night-lights-commons.json"
+  },
+  {
+   "id": "derived-day-8192-jan",
+   "kind": "data",
+   "sha256": "1f5b208b99184812bda367d7211f9196bacad60c905cf1b6cd87d9657d89f87d",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition"
+   ],
+   "missing": [
+    "inherits the open items of its NASA source rows (territory; Blue Marble Next Generation credit)",
+    "no non-endorsement review of the final picture and publication package",
+    "the derivation was not re-run by this review"
+   ],
+   "record": "rights/reviews-20261223/derived-day-8192-jan.json"
+  },
+  {
+   "id": "derived-day-8192-jun",
+   "kind": "data",
+   "sha256": "c470bdb6c37a017586e9df7333f2f009993058f388774194c62b473b536862fd",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition"
+   ],
+   "missing": [
+    "inherits the open items of its NASA source rows (territory; Blue Marble Next Generation credit)",
+    "no non-endorsement review of the final picture and publication package",
+    "the derivation was not re-run by this review"
+   ],
+   "record": "rights/reviews-20261223/derived-day-8192-jun.json"
+  },
+  {
+   "id": "derived-day-8192-jun-ice",
+   "kind": "data",
+   "sha256": "a3d25be59e0b599d0ec4136257ac88f5889348b76c3fb6dfb0cfe50aad3c506f",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition"
+   ],
+   "missing": [
+    "inherits the open items of its NASA source rows (territory; Blue Marble Next Generation credit)",
+    "no non-endorsement review of the final picture and publication package",
+    "the derivation was not re-run by this review"
+   ],
+   "record": "rights/reviews-20261223/derived-day-8192-jun-ice.json"
+  },
+  {
+   "id": "derived-water-mask",
+   "kind": "data",
+   "sha256": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition"
+   ],
+   "missing": [
+    "inherits the open items of its NASA source rows (territory; Blue Marble Next Generation credit)",
+    "no non-endorsement review of the final picture and publication package",
+    "the derivation was not re-run by this review"
+   ],
+   "record": "rights/reviews-20261223/derived-water-mask.json"
+  },
+  {
+   "id": "derived-night-soft",
+   "kind": "data",
+   "sha256": "9285f0bbd7be184751078ce69e50c9691ec1f92584ad871ef6321c501875c16e",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row"
+   ],
+   "missing": [
+    "inherits night-lights-commons: commercial use, territory and source not established"
+   ],
+   "record": "rights/reviews-20261223/derived-night-soft.json"
+  },
+  {
+   "id": "render-earth-views",
+   "kind": "visual",
+   "sha256": null,
+   "disposition": "HOLD",
+   "verified": [
+    "the row pins no asset hash",
+    "licence evidence file present, hash equals the row"
+   ],
+   "missing": [
+    "generation record hash is stale or the file is absent",
+    "Blender licence text/licensor statement on output and AgX colour-file licence not available",
+    "commercial use and territory not established",
+    "no final per-clip hash inventory",
+    "inherits open items of the data rows"
+   ],
+   "record": "rights/reviews-20261223/render-earth-views.json"
+  },
+  {
+   "id": "render-vector-diagrams",
+   "kind": "visual",
+   "sha256": null,
+   "disposition": "HOLD",
+   "verified": [
+    "the row pins no asset hash",
+    "licence evidence file present, hash equals the row"
+   ],
+   "missing": [
+    "generation record hash is stale or the file is absent",
+    "encoder (GPL ffmpeg/x264) output question and DejaVu licence (older shot) unread",
+    "commercial use and territory not established",
+    "no final per-clip hash inventory"
+   ],
+   "record": "rights/reviews-20261223/render-vector-diagrams.json"
+  },
+  {
+   "id": "font-inter-regular",
+   "kind": "font",
+   "sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
+   "disposition": "REVIEWED-COMPLETE",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "licence read first hand: upstream rsms/inter LICENSE.txt at tag v4.0 (raw.githubusercontent.com), SIL OFL 1.1, sha256 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "OFL 1.1 grants any person use and embedding, sets no territorial limit, and its font-licence requirement does not reach documents made with the fonts; no credit is required for rendered text",
+    "installed binary is Debian's build fonts-inter 4.0+ds (its copyright file states OFL-1.1 and Apache-2.0)"
+   ],
+   "missing": [],
+   "record": "rights/reviews-20261223/font-inter-regular.json"
+  },
+  {
+   "id": "font-inter-medium",
+   "kind": "font",
+   "sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+   "disposition": "REVIEWED-COMPLETE",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "licence read first hand: upstream rsms/inter LICENSE.txt at tag v4.0 (raw.githubusercontent.com), SIL OFL 1.1, sha256 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "OFL 1.1 grants any person use and embedding, sets no territorial limit, and its font-licence requirement does not reach documents made with the fonts; no credit is required for rendered text",
+    "installed binary is Debian's build fonts-inter 4.0+ds (its copyright file states OFL-1.1 and Apache-2.0)"
+   ],
+   "missing": [],
+   "record": "rights/reviews-20261223/font-inter-medium.json"
+  },
+  {
+   "id": "font-inter-semibold",
+   "kind": "font",
+   "sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
+   "disposition": "REVIEWED-COMPLETE",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "licence read first hand: upstream rsms/inter LICENSE.txt at tag v4.0 (raw.githubusercontent.com), SIL OFL 1.1, sha256 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "OFL 1.1 grants any person use and embedding, sets no territorial limit, and its font-licence requirement does not reach documents made with the fonts; no credit is required for rendered text",
+    "installed binary is Debian's build fonts-inter 4.0+ds (its copyright file states OFL-1.1 and Apache-2.0)"
+   ],
+   "missing": [],
+   "record": "rights/reviews-20261223/font-inter-semibold.json"
+  },
+  {
+   "id": "font-inter-bold",
+   "kind": "font",
+   "sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+   "disposition": "REVIEWED-COMPLETE",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "licence read first hand: upstream rsms/inter LICENSE.txt at tag v4.0 (raw.githubusercontent.com), SIL OFL 1.1, sha256 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "OFL 1.1 grants any person use and embedding, sets no territorial limit, and its font-licence requirement does not reach documents made with the fonts; no credit is required for rendered text",
+    "installed binary is Debian's build fonts-inter 4.0+ds (its copyright file states OFL-1.1 and Apache-2.0)"
+   ],
+   "missing": [],
+   "record": "rights/reviews-20261223/font-inter-bold.json"
+  },
+  {
+   "id": "font-interdisplay-semibold",
+   "kind": "font",
+   "sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
+   "disposition": "REVIEWED-COMPLETE",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "licence read first hand: upstream rsms/inter LICENSE.txt at tag v4.0 (raw.githubusercontent.com), SIL OFL 1.1, sha256 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "OFL 1.1 grants any person use and embedding, sets no territorial limit, and its font-licence requirement does not reach documents made with the fonts; no credit is required for rendered text",
+    "installed binary is Debian's build fonts-inter 4.0+ds (its copyright file states OFL-1.1 and Apache-2.0)"
+   ],
+   "missing": [],
+   "record": "rights/reviews-20261223/font-interdisplay-semibold.json"
+  },
+  {
+   "id": "font-interdisplay-bold",
+   "kind": "font",
+   "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
+   "disposition": "REVIEWED-COMPLETE",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "licence read first hand: upstream rsms/inter LICENSE.txt at tag v4.0 (raw.githubusercontent.com), SIL OFL 1.1, sha256 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "OFL 1.1 grants any person use and embedding, sets no territorial limit, and its font-licence requirement does not reach documents made with the fonts; no credit is required for rendered text",
+    "installed binary is Debian's build fonts-inter 4.0+ds (its copyright file states OFL-1.1 and Apache-2.0)"
+   ],
+   "missing": [],
+   "record": "rights/reviews-20261223/font-interdisplay-bold.json"
+  },
+  {
+   "id": "p01-t01",
+   "kind": "voice",
+   "sha256": "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p01-t01.json"
+  },
+  {
+   "id": "p02-t01",
+   "kind": "voice",
+   "sha256": "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p02-t01.json"
+  },
+  {
+   "id": "p03-t02",
+   "kind": "voice",
+   "sha256": "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p03-t02.json"
+  },
+  {
+   "id": "p04-t02",
+   "kind": "voice",
+   "sha256": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p04-t02.json"
+  },
+  {
+   "id": "p05-t01",
+   "kind": "voice",
+   "sha256": "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p05-t01.json"
+  },
+  {
+   "id": "p06-t03",
+   "kind": "voice",
+   "sha256": "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p06-t03.json"
+  },
+  {
+   "id": "p07-t03",
+   "kind": "voice",
+   "sha256": "445d15407b1f4f3a34724c831b94ab24120500a83f52fb809ba1a91ee0d12e56",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p07-t03.json"
+  },
+  {
+   "id": "p08-t05",
+   "kind": "voice",
+   "sha256": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p08-t05.json"
+  },
+  {
+   "id": "p09-t02",
+   "kind": "voice",
+   "sha256": "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p09-t02.json"
+  },
+  {
+   "id": "p10-t01",
+   "kind": "voice",
+   "sha256": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p10-t01.json"
+  },
+  {
+   "id": "p11-t01",
+   "kind": "voice",
+   "sha256": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p11-t01.json"
+  },
+  {
+   "id": "p12-t02",
+   "kind": "voice",
+   "sha256": "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p12-t02.json"
+  },
+  {
+   "id": "voice-narration-master-v5",
+   "kind": "voice",
+   "sha256": "1f70007f2c85265ffa0ba50d75e052e3d7e54b88952d530b9142bc79548a5ed0",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established",
+    "join of takes: inherits every input take"
+   ],
+   "record": "rights/reviews-20261223/voice-narration-master-v5.json"
+  },
+  {
+   "id": "p08-s44-t01",
+   "kind": "voice",
+   "sha256": "95eb4a446057ef29a905280e0ddbf18d2b047ead9f0e791fbfdb4aacbae3af19",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p08-s44-t01.json"
+  },
+  {
+   "id": "p12-s71-t02",
+   "kind": "voice",
+   "sha256": "e9195867f680fc047fda257ff6ec5371d107256475c8e6b9c5894400c68ad8de",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established"
+   ],
+   "record": "rights/reviews-20261223/p12-s71-t02.json"
+  },
+  {
+   "id": "p08-t07",
+   "kind": "voice",
+   "sha256": "10c3b94a6b6810d5d2b31d71962849642933210a5ef58f72dea02816a29cc9c5",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established",
+    "join of takes: inherits every input take"
+   ],
+   "record": "rights/reviews-20261223/p08-t07.json"
+  },
+  {
+   "id": "p12-t04",
+   "kind": "voice",
+   "sha256": "faf2084e2f7f45fe95a152a830769b7eca77e0a4dd47f326a988e722c7bc979c",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established",
+    "join of takes: inherits every input take"
+   ],
+   "record": "rights/reviews-20261223/p12-t04.json"
+  },
+  {
+   "id": "voice-narration-master-v7",
+   "kind": "voice",
+   "sha256": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row"
+   ],
+   "missing": [
+    "voice terms: elevenlabs.io is refused by this session and the catalogued snapshot files are not on this host, so commercial use of this Voice Library voice was not read",
+    "ElevenLabs plan in force at generation is not recorded",
+    "territory and the voice owner's conditions not established",
+    "join of takes: inherits every input take"
+   ],
+   "record": "rights/reviews-20261223/voice-narration-master-v7.json"
+  },
+  {
+   "id": "model-elevenlabs-v4",
+   "kind": "model",
+   "sha256": null,
+   "disposition": "HOLD",
+   "verified": [
+    "the row pins no asset hash",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "provider terms for generated output not read (host refused; snapshots absent here)",
+    "plan in force not recorded",
+    "commercial use and territory not established"
+   ],
+   "record": "rights/reviews-20261223/model-elevenlabs-v4.json"
+  },
+  {
+   "id": "script-earth-stops-v7.7",
+   "kind": "script",
+   "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row"
+   ],
+   "missing": [
+    "authorship and ownership undetermined",
+    "script drafting route (provider, model, plan, times) not recorded",
+    "six-region legal release not given",
+    "commercial use and territory not established"
+   ],
+   "record": "rights/reviews-20261223/script-earth-stops-v7.7.json"
+  },
+  {
+   "id": "model-ace-step-v1-3.5b",
+   "kind": "model",
+   "sha256": null,
+   "disposition": "HOLD",
+   "verified": [
+    "the row pins no asset hash",
+    "licence evidence file present, hash equals the row",
+    "model card at revision 82cd0d7b fetched 2026-12-23: sha256 b5674b0c equals the copy on file; it declares Apache 2.0 and lists copyrighted content without permission as misuse"
+   ],
+   "missing": [
+    "commercial use of generated output and training-data rights are not stated by the card or Apache 2.0",
+    "territory not established"
+   ],
+   "record": "not registered: the row has no asset or generation-record hash to bind"
+  },
+  {
+   "id": "music-ace-step-still-drone",
+   "kind": "music",
+   "sha256": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060",
+   "disposition": "HOLD",
+   "verified": [
+    "NOT verified: no file with this sha256 was found",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "asset bytes: no file with the pinned sha256 found",
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established",
+    "the file the mix reads is a notch-filtered copy (e5110ba5) with no transformation record; it differs from the hash on this row"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-still-drone.json"
+  },
+  {
+   "id": "music-ace-step-dry-drone",
+   "kind": "music",
+   "sha256": "2d3fc7824b2819d0535663248316e1ceb16778b65b3c57fa3b3331ad611d2fa0",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-dry-drone.json"
+  },
+  {
+   "id": "music-ace-step-round-drone",
+   "kind": "music",
+   "sha256": "d0709a27672a20e93676e9e6c529a416f7bbf5c0f15382764a070b94f86a5393",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-round-drone.json"
+  },
+  {
+   "id": "music-ace-step-cold-drone",
+   "kind": "music",
+   "sha256": "ccf0ff6e0186a874201f8fbe8aba15ca4170edd5ce7b76d5e505fbda78b17d2c",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-cold-drone.json"
+  },
+  {
+   "id": "music-ace-step-deep-drone",
+   "kind": "music",
+   "sha256": "68a33f7794c05769a4f09ed1d8116666811995b36d8052da3bd8e4cf8f416f90",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-deep-drone.json"
+  },
+  {
+   "id": "music-ace-step-tide-drone",
+   "kind": "music",
+   "sha256": "716cbacd42f75af56822c925252697c64962fa29611482e51755d4ab19507969",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-tide-drone.json"
+  },
+  {
+   "id": "music-ace-step-warm-drone",
+   "kind": "music",
+   "sha256": "3b12ebcd7572f82a6df73e27ec6a2309fb89f7b127b47a046a4f0d2462b5406d",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-warm-drone.json"
+  },
+  {
+   "id": "music-ace-step-still-solo",
+   "kind": "music",
+   "sha256": "5c696dde2ab889b536eb7b2d54da445c9074685a7e34970f15f6c9aba48c7804",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-still-solo.json"
+  },
+  {
+   "id": "music-ace-step-dry-phrase",
+   "kind": "music",
+   "sha256": "cb70124e08031688910028ae085c5b79e3fc89d7e221773b86ab1c8dbbae555e",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-dry-phrase.json"
+  },
+  {
+   "id": "music-ace-step-dry-solo",
+   "kind": "music",
+   "sha256": "fd77e33b09c1ba9a6c3208ebddec84383427037b4567739f404a6b6067984b0e",
+   "disposition": "HOLD",
+   "verified": [
+    "NOT verified: no file with this sha256 was found",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "asset bytes: no file with the pinned sha256 found",
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established",
+    "the file the mix reads is a notch-filtered copy (3f1ae454) with no transformation record; it differs from the hash on this row"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-dry-solo.json"
+  },
+  {
+   "id": "music-ace-step-round-solo",
+   "kind": "music",
+   "sha256": "d5306452ced16610039cdbf3c054c260b30f1bb1a911579f29ea6ed084d78e8c",
+   "disposition": "HOLD",
+   "verified": [
+    "NOT verified: no file with this sha256 was found",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "asset bytes: no file with the pinned sha256 found",
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established",
+    "the file the mix reads is a notch-filtered copy (69e5c8fe) with no transformation record; it differs from the hash on this row"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-round-solo.json"
+  },
+  {
+   "id": "music-ace-step-cold-phrase",
+   "kind": "music",
+   "sha256": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc",
+   "disposition": "HOLD",
+   "verified": [
+    "NOT verified: no file with this sha256 was found",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "asset bytes: no file with the pinned sha256 found",
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established",
+    "the file the mix reads is a notch-filtered copy (7561fae9) with no transformation record; it differs from the hash on this row"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-cold-phrase.json"
+  },
+  {
+   "id": "music-ace-step-deep-solo",
+   "kind": "music",
+   "sha256": "37e793fb8498e92b7f3d70d61ca095f37fe314ccd49c1725b546feda0bd38725",
+   "disposition": "HOLD",
+   "verified": [
+    "NOT verified: no file with this sha256 was found",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "asset bytes: no file with the pinned sha256 found",
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established",
+    "the file the mix reads is a notch-filtered copy (0ff03cbf) with no transformation record; it differs from the hash on this row"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-deep-solo.json"
+  },
+  {
+   "id": "music-ace-step-tide-phrase",
+   "kind": "music",
+   "sha256": "b300d5799989e173d4f9e3f29b34719c168c43edff15ff4d3e2294667b6a00b0",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-tide-phrase.json"
+  },
+  {
+   "id": "music-ace-step-round-phrase",
+   "kind": "music",
+   "sha256": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236",
+   "disposition": "HOLD",
+   "verified": [
+    "NOT verified: no file with this sha256 was found",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "asset bytes: no file with the pinned sha256 found",
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established",
+    "the file the mix reads is a notch-filtered copy (b770f5e6) with no transformation record; it differs from the hash on this row"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-round-phrase.json"
+  },
+  {
+   "id": "music-ace-step-cold-solo",
+   "kind": "music",
+   "sha256": "88233565dd120a73ddec9b1f4c873d46538c52736ffee2e0932b8e3669567d7a",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-cold-solo.json"
+  },
+  {
+   "id": "music-ace-step-warm-solo",
+   "kind": "music",
+   "sha256": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b",
+   "disposition": "HOLD",
+   "verified": [
+    "NOT verified: no file with this sha256 was found",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "asset bytes: no file with the pinned sha256 found",
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established",
+    "the file the mix reads is a notch-filtered copy (d70880f2) with no transformation record; it differs from the hash on this row"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-warm-solo.json"
+  },
+  {
+   "id": "music-ace-step-warm-phrase",
+   "kind": "music",
+   "sha256": "abf1c4f06874b080a98d0628b51e05271a9e0252421da9d0ba0c0f6688ac372d",
+   "disposition": "HOLD",
+   "verified": [
+    "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+    "licence evidence file present, hash equals the row",
+    "generation record present, hash equals the row"
+   ],
+   "missing": [
+    "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+    "no Content ID or similar-recording check on either platform",
+    "no listening and similarity finding",
+    "territory not established"
+   ],
+   "record": "rights/reviews-20261223/music-ace-step-warm-phrase.json"
+  },
+  {
+   "id": "sound-synth-interface-tick",
+   "kind": "sound",
+   "sha256": "2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e",
+   "disposition": "HOLD",
+   "verified": [
+    "rebuilt by this review with sound/sfx/make_sfx.py; sha256 equals the row",
+    "licence evidence file present, hash equals the row",
+    "generator read: numpy synthesis from a seed, no input recording",
+    "owner's 18 December authorisation (section G item 3) is cited on the row"
+   ],
+   "missing": [
+    "the licence evidence file sound/sfx/licences.json states CC0-1.0 while the row says no dedication is made; correct the file or record the owner CC0 decision"
+   ],
+   "record": "rights/reviews-20261223/sound-synth-interface-tick.json"
+  },
+  {
+   "id": "sound-synth-soft-whoosh",
+   "kind": "sound",
+   "sha256": "ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4",
+   "disposition": "HOLD",
+   "verified": [
+    "rebuilt by this review with sound/sfx/make_sfx.py; sha256 equals the row",
+    "licence evidence file present, hash equals the row",
+    "generator read: numpy synthesis from a seed, no input recording",
+    "owner's 18 December authorisation (section G item 3) is cited on the row"
+   ],
+   "missing": [
+    "the licence evidence file sound/sfx/licences.json states CC0-1.0 while the row says no dedication is made; correct the file or record the owner CC0 decision"
+   ],
+   "record": "rights/reviews-20261223/sound-synth-soft-whoosh.json"
+  },
+  {
+   "id": "nasa-bm2012-west-8000",
+   "kind": "visual",
+   "sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
+   "disposition": "HOLD",
+   "verified": [
+    "source file downloaded by this review; sha256 equals the row",
+    "licence evidence file present, hash equals the row",
+    "NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition"
+   ],
+   "missing": [
+    "territory: the NASA guidelines text speaks of copyright in the United States and states no grant for IN, GB, SG, PH or TH; a lawyer or the owner has to decide the scope",
+    "second agency (NOAA) conditions rest on a record from another branch; not re-read by this review",
+    "no non-endorsement review of the final picture and publication package"
+   ],
+   "record": "rights/reviews-20261223/nasa-bm2012-west-8000.json"
+  }
+ ]
+}

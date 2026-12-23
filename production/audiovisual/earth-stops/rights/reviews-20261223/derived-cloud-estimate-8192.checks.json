@@ -1,0 +1,18 @@
+{
+ "asset": "derived-cloud-estimate-8192",
+ "checked_at": "2026-12-23T05:04:57Z",
+ "verified": [
+  "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+  "licence evidence file present, hash equals the row",
+  "both NASA inputs (417bd479, cf8624a2) downloaded by this review; sha256 equal",
+  "credit wording on the row equals the Credits block of NASA's 2002 Blue Marble page (fetched 2026-12-23) (the row shortens it)"
+ ],
+ "missing": [
+  "third input (Wikimedia Commons composite JPEG, 1b0dad77) not re-verified: the host answered HTTP 429",
+  "commercial use of the derived map is not established",
+  "territory: no scope established; the Commons tag speaks of the United States",
+  "generating script is held outside the repository; the recorded rerun is not byte-identical",
+  "neither the end card nor description says shot 07 clouds are a derived estimate with this credit (description v4 has a cloud line; end card not checked)",
+  "no non-endorsement review of the final picture and publication package"
+ ]
+}

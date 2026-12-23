@@ -1,0 +1,41 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "5c696dde2ab889b536eb7b2d54da445c9074685a7e34970f15f6c9aba48c7804"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded); licence evidence file present, hash equals the row; generation record present, hash equals the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/music-ace-step-still-solo.checks.json",
+   "sha256": "5991fe09624b93d61b7f13ae12d4cb7fa35f2fc66cff650585cf598103f3e6c7"
+  }
+ ],
+ "conditions": [
+  "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+  "no Content ID or similar-recording check on either platform",
+  "no listening and similarity finding",
+  "territory not established"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

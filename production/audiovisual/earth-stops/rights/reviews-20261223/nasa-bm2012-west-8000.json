@@ -1,0 +1,40 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. source file downloaded by this review; sha256 equals the row; licence evidence file present, hash equals the row; NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/nasa-bm2012-west-8000.checks.json",
+   "sha256": "13f1c9155f5b0905f5c1d9d941f6e592d32935be0e7b29a279e31bc2f2304f41"
+  }
+ ],
+ "conditions": [
+  "territory: the NASA guidelines text speaks of copyright in the United States and states no grant for IN, GB, SG, PH or TH; a lawyer or the owner has to decide the scope",
+  "second agency (NOAA) conditions rest on a record from another branch; not re-read by this review",
+  "no non-endorsement review of the final picture and publication package"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

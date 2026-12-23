@@ -1,0 +1,41 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "68a33f7794c05769a4f09ed1d8116666811995b36d8052da3bd8e4cf8f416f90"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded); licence evidence file present, hash equals the row; generation record present, hash equals the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/music-ace-step-deep-drone.checks.json",
+   "sha256": "7f94ca8c9f58c78ce1d27367344949b10be648949f04f178abacd1939f01943d"
+  }
+ ],
+ "conditions": [
+  "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+  "no Content ID or similar-recording check on either platform",
+  "no listening and similarity finding",
+  "territory not established"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

@@ -1,6 +1,7 @@
 {
  "schema": "eav.asset-rights/1",
  "title": "earth-stops",
+ "producer": "earnalism-production",
  "script": "script-v7.7.md",
  "drafted_at": "2026-12-17T20:43:00Z",
  "drafted_by": "independent reader (first draft)",
@@ -33,7 +34,7 @@
     "PH",
     "TH"
    ],
-   "attribution": "Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).",
+   "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
    "ai_generated": false,
    "notes": "Blue Marble Next Generation, January 2004, 5400x2700 RGB JPEG, equirectangular, 1,884,678 bytes; listed on https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/. Bytes and sha256 re-fetched and re-hashed by the reader 2026-12-17 (equal to the render ledger). Commercial use: the page allows use without permission if no NASA endorsement is conveyed; it speaks of US copyright only, so regions is US until other regions are cleared. licence_evidence is the reader's transcript of the page with its hash (notes file section 1), not the page bytes. MIGRATION 2026-12-18 (merged gate schema): This 5400 px file is not in Codex's day-map record and its used_in says working copies and registration checks only: it is probably not in the film's used graph (question for root: keep or drop the row). The same page and conditions apply. licence_evidence now points at NASA's media-usage guidelines snapshot 334560d5 (private store convention, bytes not on this host); the first draft's transcript is kept as licence_transcript. regions lists the six active website regions because the route is NASA's published conditions with no territorial limit (Codex's assessment, root's R03 disposition); it is not a clearance and the film's legal_release stays HOLD. commercial_use stays yes on NASA's published conditions only. The reviews are HOLD shells: no named reviewer exists yet.",
    "licence_transcript": {
@@ -134,7 +135,13 @@
     ],
     "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/nasa-bmng-jan-5400.json",
+     "sha256": "4704831447df8b6b0cb605332c239335e505173589a6e79c909cb5a7e9701ff5"
+    }
+   ]
   },
   {
    "id": "nasa-bmng-jan-21600",
@@ -162,7 +169,7 @@
     "PH",
     "TH"
    ],
-   "attribution": "Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).",
+   "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
    "ai_generated": false,
    "notes": "Blue Marble Next Generation, January 2004, 21600x10800 RGB JPEG, 23,716,627 bytes. Bytes and sha256 re-fetched and re-hashed by the reader 2026-12-17 (equal to the render ledger). Commercial use: the page allows use without permission if no NASA endorsement is conveyed; it speaks of US copyright only, so regions is US until other regions are cleared. licence_evidence is the reader's transcript of the page with its hash (notes file section 1), not the page bytes. MIGRATION 2026-12-18 (merged gate schema): Codex's day-map record names the item credit (NASA Earth Observatory; a creator credit naming an individual at NASA Earth Observatory/NASA Goddard Space Flight Center; credit page snapshot fb44299f...) which differs from the 2002-collection credit line carried on this row; the credit text here is unchanged (question for root). licence_evidence now points at NASA's media-usage guidelines snapshot 334560d5 (private store convention, bytes not on this host); the first draft's transcript is kept as licence_transcript. regions lists the six active website regions because the route is NASA's published conditions with no territorial limit (Codex's assessment, root's R03 disposition); it is not a clearance and the film's legal_release stays HOLD. commercial_use stays yes on NASA's published conditions only. The reviews are HOLD shells: no named reviewer exists yet.",
    "licence_transcript": {
@@ -263,7 +270,13 @@
     ],
     "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/nasa-bmng-jan-21600.json",
+     "sha256": "e0772cc9f2c46b16d668b5341c4df8295dac32b6fe6924c7a0d0153612ef27c6"
+    }
+   ]
   },
   {
    "id": "nasa-bmng-jun-21600",
@@ -291,7 +304,7 @@
     "PH",
     "TH"
    ],
-   "attribution": "Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).",
+   "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
    "ai_generated": false,
    "notes": "Blue Marble Next Generation, June 2004, 21600x10800 RGB JPEG, 21,793,655 bytes. Bytes and sha256 re-fetched and re-hashed by the reader 2026-12-17 (equal to the render ledger). Commercial use: the page allows use without permission if no NASA endorsement is conveyed; it speaks of US copyright only, so regions is US until other regions are cleared. licence_evidence is the reader's transcript of the page with its hash (notes file section 1), not the page bytes. MIGRATION 2026-12-18 (merged gate schema): Same as the January row. licence_evidence now points at NASA's media-usage guidelines snapshot 334560d5 (private store convention, bytes not on this host); the first draft's transcript is kept as licence_transcript. regions lists the six active website regions because the route is NASA's published conditions with no territorial limit (Codex's assessment, root's R03 disposition); it is not a clearance and the film's legal_release stays HOLD. commercial_use stays yes on NASA's published conditions only. The reviews are HOLD shells: no named reviewer exists yet.",
    "licence_transcript": {
@@ -392,7 +405,13 @@
     ],
     "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/nasa-bmng-jun-21600.json",
+     "sha256": "fb51f4baf5eb605eee2a74c929a2280faf1783aa331fc962ed6af79ead940972"
+    }
+   ]
   },
   {
    "id": "nasa-cloud-2048",
@@ -521,7 +540,13 @@
     ],
     "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/nasa-cloud-2048.json",
+     "sha256": "7f6742ee3b467a0f536565c9ee8ed1aee4a11579b41a4264df9637251666b0c2"
+    }
+   ]
   },
   {
    "id": "derived-cloud-estimate-8192",
@@ -686,7 +711,13 @@
       "finding": "the first 9,000 characters of the guidelines text equal those of snapshot 334560d5; the page bytes differ (related-article lists among the differences)"
      }
     ]
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/derived-cloud-estimate-8192.json",
+     "sha256": "77f649859a72e91e5ab9fbde4825109883b41d28d8250a0530823cf362277ee0"
+    }
+   ]
   },
   {
    "id": "nasa-ice-2048",
@@ -815,7 +846,13 @@
     ],
     "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/nasa-ice-2048.json",
+     "sha256": "e3c75fb34a47e71e3be9221160ede10501bf9c635ef95818c2e8f1d915a888b2"
+    }
+   ]
   },
   {
    "id": "nasa-iss071e067117",
@@ -999,6 +1036,12 @@
      "text": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).",
      "placement": "end_card"
     }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/nasa-iss071e067117.json",
+     "sha256": "6b2b8c33c330fb141de6d993a65c85354512420114c7287055410228848404b4"
+    }
    ]
   },
   {
@@ -1053,7 +1096,13 @@
     ],
     "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
     "package_sha256": null
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/night-lights-commons.json",
+     "sha256": "41a2bfdc3957922db130c2303bc8ba3e7191f9b5713b99247e2b0b62aec6e161"
+    }
+   ]
   },
   {
    "id": "derived-day-8192-jan",
@@ -1083,7 +1132,7 @@
     "PH",
     "TH"
    ],
-   "attribution": "Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).",
+   "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
    "ai_generated": false,
    "notes": "Derived, not NASA imagery and never to be described as such. 8192x4096 PNG, wrap-aware Lanczos downscale after a seam repair that replaces stray bright pixels by the same row's median; nothing drawn. Hash as recorded in render/assets.md section 0.3 (scratch file, not in the repository, not recomputed by the reader). MIGRATION 2026-12-18: Codex day-map record: local working copy day_8192.png has sha256 b6141588...f973, which differs from this row's canonical-producer sha256; Codex does not equate them and neither does this row. The executable script also calls repair_seam (replaces bright high-Arctic wedge and top-row pixels by row medians, 40-column crossfade at both edges): a documented visual correction that changes source pixels, not an untouched original.",
    "licence_transcript": {
@@ -1180,7 +1229,13 @@
      "rights_scope_sha256": "a9755e1ce88be9ab223d6fb1775e2751154b8607e23737945571645015c9cb48",
      "result": "not_claimed"
     }
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/derived-day-8192-jan.json",
+     "sha256": "3a3cd9cd1f6bc7bc84622ff61e1cb1c05633593c919c49b41a03fbdd7cd0d961"
+    }
+   ]
   },
   {
    "id": "derived-day-8192-jun",
@@ -1210,7 +1265,7 @@
     "PH",
     "TH"
    ],
-   "attribution": "Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).",
+   "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
    "ai_generated": false,
    "notes": "Derived, not NASA imagery and never to be described as such. 8192x4096 PNG, same method. Hash as recorded in render/assets.md section 0.3 (scratch file, not in the repository, not recomputed by the reader). MIGRATION 2026-12-18: Codex local working copy day_8192_june.png has sha256 1a225cbc...96ac, not this row's recorded sha256; not equated. Same seam repair as the January map; the June per-run manifest is not located.",
    "licence_transcript": {
@@ -1307,7 +1362,13 @@
      "rights_scope_sha256": "a9755e1ce88be9ab223d6fb1775e2751154b8607e23737945571645015c9cb48",
      "result": "not_claimed"
     }
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/derived-day-8192-jun.json",
+     "sha256": "be1fb2d63a6cb8b1c832562076bc4d81f41eef21182e98f70d4ae3ef4ad3e69f"
+    }
+   ]
   },
   {
    "id": "derived-day-8192-jun-ice",
@@ -1337,7 +1398,7 @@
     "PH",
     "TH"
    ],
-   "attribution": "Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).",
+   "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
    "ai_generated": false,
    "notes": "Derived, not NASA imagery and never to be described as such. 8192x4096 PNG, the 2002 ice mask composited onto the June map. Hash as recorded in render/assets.md section 0.3 (scratch file, not in the repository, not recomputed by the reader). MIGRATION 2026-12-18: Mixes a 2002 visualisation with a June 2004 base and a January-derived water mask: not a measured June ice extent. Codex's local derivative day_8192_june_ice.png (ebaa98fc...ef45) is not declared identical to this row's recorded canonical a3d25be5...; which water-mask variant fed it is unverified.",
    "licence_transcript": {
@@ -1438,7 +1499,13 @@
      "rights_scope_sha256": "5ad7c1fb342ad9ccdb789da95210a66b4c1fa9ba1daf40805438a0e44023cbe6",
      "result": "not_claimed"
     }
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/derived-day-8192-jun-ice.json",
+     "sha256": "91e9ba7122ed49a2aa36360d6f65cae6ed8903dbf34da837c68407f1be01e67a"
+    }
+   ]
   },
   {
    "id": "derived-water-mask",
@@ -1468,7 +1535,7 @@
     "PH",
     "TH"
    ],
-   "attribution": "Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).",
+   "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
    "ai_generated": false,
    "notes": "Derived, not NASA imagery and never to be described as such. Heuristic mask (water fraction 0.649, real about 0.71); steers glint only. Hash as recorded in render/assets.md section 0.3 (scratch file, not in the repository, not recomputed by the reader). MIGRATION 2026-12-18: Codex found two local water masks (482bd732...1aff original, 8b1147a4...eeb5 later patched/pinned); this row's recorded sha256 (8e7cfac9...) equals neither, so which file is used is a question for root. It is a colour heuristic steering glint only.",
    "licence_transcript": {
@@ -1565,7 +1632,13 @@
      "rights_scope_sha256": "a9755e1ce88be9ab223d6fb1775e2751154b8607e23737945571645015c9cb48",
      "result": "not_claimed"
     }
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/derived-water-mask.json",
+     "sha256": "44237b3ccb8a4cf518ae03668eac141d628b9a96b0e1e3e62d813f8b4d85c100"
+    }
+   ]
   },
   {
    "id": "derived-night-soft",
@@ -1604,7 +1677,13 @@
      "night-lights-commons"
     ],
     "open": "tool version, creation time, receipt and a verification decision are not recorded"
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/derived-night-soft.json",
+     "sha256": "c3adbb3c163d5458a752ca38b05543faa1182a72c13d4ffc473a28b8428e2493"
+    }
+   ]
   },
   {
    "id": "render-earth-views",
@@ -1650,7 +1729,13 @@
      "nasa-cloud-2048"
     ],
     "open": "creation time, receipt and a verification decision are not recorded; the final frames do not exist"
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/render-earth-views.json",
+     "sha256": "7dff16a66a4bcf5445418b44cee9611e8839be4e1658889f1c7e7e57d4ac1bb5"
+    }
+   ]
   },
   {
    "id": "render-vector-diagrams",
@@ -1696,7 +1781,13 @@
      "font-interdisplay-bold"
     ],
     "open": "creation time, receipt and a verification decision are not recorded; the final frames do not exist"
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/render-vector-diagrams.json",
+     "sha256": "d5ed9a6cbadcdba75944e202974fb7f7bedcec199c50e1f7dc7458d0de12308d"
+    }
+   ]
   },
   {
    "id": "font-inter-regular",
@@ -1708,96 +1799,30 @@
    "sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
    "licence": "SIL Open Font License 1.1 (Debian package fonts-inter 4.0+ds-1 states \"OFL-1.1 and Apache-2.0\")",
    "licence_evidence": {
-    "path": "rights/assets-disclosure-notes.md",
-    "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-    "version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)",
-    "full_text_verified": false,
-    "pending": "the licence file as read is the reader's transcript of the container's copy, not a first-party licence body with url, issuer and fetch time"
+    "path": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+    "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "url": "https://raw.githubusercontent.com/rsms/inter/v4.0/LICENSE.txt",
+    "issuer": "The Inter Project Authors",
+    "fetched_at": "2026-12-23T05:11:57Z",
+    "version": "Inter v4.0 LICENSE.txt, SIL Open Font License 1.1",
+    "full_text_verified": true
    },
    "commercial_use": "yes",
    "regions": "all-active",
    "attribution": null,
    "ai_generated": false,
-   "notes": "File Inter-Regular.otf under /usr/share/fonts/opentype/inter/, hash re-computed by the reader and equal to render/vector/README.md. The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames; the font file is not distributed. The container's licence file, not upstream's page, was read (github.com refused by the proxy).",
+   "notes": "File Inter-Regular.otf as installed from the Debian package fonts-inter 4.0+ds-1; the copy at rights/fonts/ has the sha256 of this row. The upstream licence file of tag v4.0 was fetched and stored (licence_evidence). The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames.",
    "origin": "third_party_licensed",
    "ownership_claim": "licensed_use",
    "exclusive_claim": false,
    "dependencies": [],
-   "rights_scope": {
-    "id": "inter-ofl-render",
-    "basis": "assessment_coverage",
-    "scope": "WORLDWIDE",
-    "territories": [],
-    "platforms": [
-     "youtube",
-     "instagram"
-    ],
-    "statement": "SIL OFL 1.1 as read states no territorial limit; the font file is not distributed, only rendered text.",
-    "review": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no named reviewer has recorded this scope decision"
-     ]
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/font-inter-regular.json",
+     "sha256": "5b6d5ee9c9dc755efc8072c6223c4031f056807a8df7f2d52596f238d14d35df"
     }
-   },
-   "rights_reviews": {
-    "commercial_authorization": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "the named, hash-bound review of this commercial editorial use is not recorded"
-     ],
-     "asset_sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
-     "licence_url": null,
-     "licence_issuer": null,
-     "licence_fetched_at": null,
-     "licence_version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)"
-    },
-    "public_domain_status": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
-     ],
-     "asset_sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
-    },
-    "third_party_risk": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "the named bounded third-party-risk review is not recorded"
-     ],
-     "asset_sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
-    },
-    "exclusive_claims": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
-     ],
-     "asset_sha256": "be6d709dcb730ddaf050cbdae6fe89bd56d5d14dc66885639bbf6f06bd03521b",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
-     "result": "not_claimed"
-    }
-   }
+   ],
+   "file": "rights/fonts/Inter-Regular.otf"
   },
   {
    "id": "font-inter-medium",
@@ -1809,96 +1834,30 @@
    "sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
    "licence": "SIL Open Font License 1.1 (Debian package fonts-inter 4.0+ds-1 states \"OFL-1.1 and Apache-2.0\")",
    "licence_evidence": {
-    "path": "rights/assets-disclosure-notes.md",
-    "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-    "version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)",
-    "full_text_verified": false,
-    "pending": "the licence file as read is the reader's transcript of the container's copy, not a first-party licence body with url, issuer and fetch time"
+    "path": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+    "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "url": "https://raw.githubusercontent.com/rsms/inter/v4.0/LICENSE.txt",
+    "issuer": "The Inter Project Authors",
+    "fetched_at": "2026-12-23T05:11:57Z",
+    "version": "Inter v4.0 LICENSE.txt, SIL Open Font License 1.1",
+    "full_text_verified": true
    },
    "commercial_use": "yes",
    "regions": "all-active",
    "attribution": null,
    "ai_generated": false,
-   "notes": "File Inter-Medium.otf under /usr/share/fonts/opentype/inter/, hash re-computed by the reader and equal to render/vector/README.md. The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames; the font file is not distributed. The container's licence file, not upstream's page, was read (github.com refused by the proxy).",
+   "notes": "File Inter-Medium.otf as installed from the Debian package fonts-inter 4.0+ds-1; the copy at rights/fonts/ has the sha256 of this row. The upstream licence file of tag v4.0 was fetched and stored (licence_evidence). The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames.",
    "origin": "third_party_licensed",
    "ownership_claim": "licensed_use",
    "exclusive_claim": false,
    "dependencies": [],
-   "rights_scope": {
-    "id": "inter-ofl-render",
-    "basis": "assessment_coverage",
-    "scope": "WORLDWIDE",
-    "territories": [],
-    "platforms": [
-     "youtube",
-     "instagram"
-    ],
-    "statement": "SIL OFL 1.1 as read states no territorial limit; the font file is not distributed, only rendered text.",
-    "review": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no named reviewer has recorded this scope decision"
-     ]
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/font-inter-medium.json",
+     "sha256": "606922e7798c3f6016027b5fb4f6ae1cc0c86fe34095ceddbb2b3c1c89c2aa81"
     }
-   },
-   "rights_reviews": {
-    "commercial_authorization": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "the named, hash-bound review of this commercial editorial use is not recorded"
-     ],
-     "asset_sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
-     "licence_url": null,
-     "licence_issuer": null,
-     "licence_fetched_at": null,
-     "licence_version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)"
-    },
-    "public_domain_status": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
-     ],
-     "asset_sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
-    },
-    "third_party_risk": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "the named bounded third-party-risk review is not recorded"
-     ],
-     "asset_sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
-    },
-    "exclusive_claims": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
-     ],
-     "asset_sha256": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
-     "result": "not_claimed"
-    }
-   }
+   ],
+   "file": "rights/fonts/Inter-Medium.otf"
   },
   {
    "id": "font-inter-semibold",
@@ -1910,96 +1869,30 @@
    "sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
    "licence": "SIL Open Font License 1.1 (Debian package fonts-inter 4.0+ds-1 states \"OFL-1.1 and Apache-2.0\")",
    "licence_evidence": {
-    "path": "rights/assets-disclosure-notes.md",
-    "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-    "version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)",
-    "full_text_verified": false,
-    "pending": "the licence file as read is the reader's transcript of the container's copy, not a first-party licence body with url, issuer and fetch time"
+    "path": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+    "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "url": "https://raw.githubusercontent.com/rsms/inter/v4.0/LICENSE.txt",
+    "issuer": "The Inter Project Authors",
+    "fetched_at": "2026-12-23T05:11:57Z",
+    "version": "Inter v4.0 LICENSE.txt, SIL Open Font License 1.1",
+    "full_text_verified": true
    },
    "commercial_use": "yes",
    "regions": "all-active",
    "attribution": null,
    "ai_generated": false,
-   "notes": "File Inter-SemiBold.otf under /usr/share/fonts/opentype/inter/, hash re-computed by the reader and equal to render/vector/README.md. The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames; the font file is not distributed. The container's licence file, not upstream's page, was read (github.com refused by the proxy).",
+   "notes": "File Inter-SemiBold.otf as installed from the Debian package fonts-inter 4.0+ds-1; the copy at rights/fonts/ has the sha256 of this row. The upstream licence file of tag v4.0 was fetched and stored (licence_evidence). The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames.",
    "origin": "third_party_licensed",
    "ownership_claim": "licensed_use",
    "exclusive_claim": false,
    "dependencies": [],
-   "rights_scope": {
-    "id": "inter-ofl-render",
-    "basis": "assessment_coverage",
-    "scope": "WORLDWIDE",
-    "territories": [],
-    "platforms": [
-     "youtube",
-     "instagram"
-    ],
-    "statement": "SIL OFL 1.1 as read states no territorial limit; the font file is not distributed, only rendered text.",
-    "review": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no named reviewer has recorded this scope decision"
-     ]
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/font-inter-semibold.json",
+     "sha256": "e749a68c5904c2d1e9667c174e2632ebd14adebb4232c1ceceb69e9270378f8e"
     }
-   },
-   "rights_reviews": {
-    "commercial_authorization": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "the named, hash-bound review of this commercial editorial use is not recorded"
-     ],
-     "asset_sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
-     "licence_url": null,
-     "licence_issuer": null,
-     "licence_fetched_at": null,
-     "licence_version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)"
-    },
-    "public_domain_status": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
-     ],
-     "asset_sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
-    },
-    "third_party_risk": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "the named bounded third-party-risk review is not recorded"
-     ],
-     "asset_sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
-    },
-    "exclusive_claims": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
-     ],
-     "asset_sha256": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
-     "result": "not_claimed"
-    }
-   }
+   ],
+   "file": "rights/fonts/Inter-SemiBold.otf"
   },
   {
    "id": "font-inter-bold",
@@ -2011,96 +1904,30 @@
    "sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
    "licence": "SIL Open Font License 1.1 (Debian package fonts-inter 4.0+ds-1 states \"OFL-1.1 and Apache-2.0\")",
    "licence_evidence": {
-    "path": "rights/assets-disclosure-notes.md",
-    "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-    "version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)",
-    "full_text_verified": false,
-    "pending": "the licence file as read is the reader's transcript of the container's copy, not a first-party licence body with url, issuer and fetch time"
+    "path": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+    "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "url": "https://raw.githubusercontent.com/rsms/inter/v4.0/LICENSE.txt",
+    "issuer": "The Inter Project Authors",
+    "fetched_at": "2026-12-23T05:11:57Z",
+    "version": "Inter v4.0 LICENSE.txt, SIL Open Font License 1.1",
+    "full_text_verified": true
    },
    "commercial_use": "yes",
    "regions": "all-active",
    "attribution": null,
    "ai_generated": false,
-   "notes": "File Inter-Bold.otf under /usr/share/fonts/opentype/inter/, hash re-computed by the reader and equal to render/vector/README.md. The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames; the font file is not distributed. The container's licence file, not upstream's page, was read (github.com refused by the proxy).",
+   "notes": "File Inter-Bold.otf as installed from the Debian package fonts-inter 4.0+ds-1; the copy at rights/fonts/ has the sha256 of this row. The upstream licence file of tag v4.0 was fetched and stored (licence_evidence). The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames.",
    "origin": "third_party_licensed",
    "ownership_claim": "licensed_use",
    "exclusive_claim": false,
    "dependencies": [],
-   "rights_scope": {
-    "id": "inter-ofl-render",
-    "basis": "assessment_coverage",
-    "scope": "WORLDWIDE",
-    "territories": [],
-    "platforms": [
-     "youtube",
-     "instagram"
-    ],
-    "statement": "SIL OFL 1.1 as read states no territorial limit; the font file is not distributed, only rendered text.",
-    "review": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no named reviewer has recorded this scope decision"
-     ]
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/font-inter-bold.json",
+     "sha256": "ee0d22cbdc40a444a53d1706607f2c6978eba217e3abe2d411b3a69415381843"
     }
-   },
-   "rights_reviews": {
-    "commercial_authorization": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "the named, hash-bound review of this commercial editorial use is not recorded"
-     ],
-     "asset_sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
-     "licence_url": null,
-     "licence_issuer": null,
-     "licence_fetched_at": null,
-     "licence_version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)"
-    },
-    "public_domain_status": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
-     ],
-     "asset_sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
-    },
-    "third_party_risk": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "the named bounded third-party-risk review is not recorded"
-     ],
-     "asset_sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
-    },
-    "exclusive_claims": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
-     ],
-     "asset_sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
-     "result": "not_claimed"
-    }
-   }
+   ],
+   "file": "rights/fonts/Inter-Bold.otf"
   },
   {
    "id": "font-interdisplay-semibold",
@@ -2112,96 +1939,30 @@
    "sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
    "licence": "SIL Open Font License 1.1 (Debian package fonts-inter 4.0+ds-1 states \"OFL-1.1 and Apache-2.0\")",
    "licence_evidence": {
-    "path": "rights/assets-disclosure-notes.md",
-    "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-    "version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)",
-    "full_text_verified": false,
-    "pending": "the licence file as read is the reader's transcript of the container's copy, not a first-party licence body with url, issuer and fetch time"
+    "path": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+    "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "url": "https://raw.githubusercontent.com/rsms/inter/v4.0/LICENSE.txt",
+    "issuer": "The Inter Project Authors",
+    "fetched_at": "2026-12-23T05:11:57Z",
+    "version": "Inter v4.0 LICENSE.txt, SIL Open Font License 1.1",
+    "full_text_verified": true
    },
    "commercial_use": "yes",
    "regions": "all-active",
    "attribution": null,
    "ai_generated": false,
-   "notes": "File InterDisplay-SemiBold.otf under /usr/share/fonts/opentype/inter/, hash re-computed by the reader and equal to render/vector/README.md. The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames; the font file is not distributed. The container's licence file, not upstream's page, was read (github.com refused by the proxy).",
+   "notes": "File InterDisplay-SemiBold.otf as installed from the Debian package fonts-inter 4.0+ds-1; the copy at rights/fonts/ has the sha256 of this row. The upstream licence file of tag v4.0 was fetched and stored (licence_evidence). The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames.",
    "origin": "third_party_licensed",
    "ownership_claim": "licensed_use",
    "exclusive_claim": false,
    "dependencies": [],
-   "rights_scope": {
-    "id": "inter-ofl-render",
-    "basis": "assessment_coverage",
-    "scope": "WORLDWIDE",
-    "territories": [],
-    "platforms": [
-     "youtube",
-     "instagram"
-    ],
-    "statement": "SIL OFL 1.1 as read states no territorial limit; the font file is not distributed, only rendered text.",
-    "review": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no named reviewer has recorded this scope decision"
-     ]
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/font-interdisplay-semibold.json",
+     "sha256": "1d56dc42994abd1ae8e444aebc9ef61e98e521ea72515061eb5c13a11f1b2700"
     }
-   },
-   "rights_reviews": {
-    "commercial_authorization": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "the named, hash-bound review of this commercial editorial use is not recorded"
-     ],
-     "asset_sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
-     "licence_url": null,
-     "licence_issuer": null,
-     "licence_fetched_at": null,
-     "licence_version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)"
-    },
-    "public_domain_status": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
-     ],
-     "asset_sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
-    },
-    "third_party_risk": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "the named bounded third-party-risk review is not recorded"
-     ],
-     "asset_sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
-    },
-    "exclusive_claims": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
-     ],
-     "asset_sha256": "12aec2b9f93d2c7a977dad5dac3427516b15e7041b578052b0aba9f9a9b0774f",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
-     "result": "not_claimed"
-    }
-   }
+   ],
+   "file": "rights/fonts/InterDisplay-SemiBold.otf"
   },
   {
    "id": "font-interdisplay-bold",
@@ -2213,96 +1974,30 @@
    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
    "licence": "SIL Open Font License 1.1 (Debian package fonts-inter 4.0+ds-1 states \"OFL-1.1 and Apache-2.0\")",
    "licence_evidence": {
-    "path": "rights/assets-disclosure-notes.md",
-    "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-    "version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)",
-    "full_text_verified": false,
-    "pending": "the licence file as read is the reader's transcript of the container's copy, not a first-party licence body with url, issuer and fetch time"
+    "path": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+    "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "url": "https://raw.githubusercontent.com/rsms/inter/v4.0/LICENSE.txt",
+    "issuer": "The Inter Project Authors",
+    "fetched_at": "2026-12-23T05:11:57Z",
+    "version": "Inter v4.0 LICENSE.txt, SIL Open Font License 1.1",
+    "full_text_verified": true
    },
    "commercial_use": "yes",
    "regions": "all-active",
    "attribution": null,
    "ai_generated": false,
-   "notes": "File InterDisplay-Bold.otf under /usr/share/fonts/opentype/inter/, hash re-computed by the reader and equal to render/vector/README.md. The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames; the font file is not distributed. The container's licence file, not upstream's page, was read (github.com refused by the proxy).",
+   "notes": "File InterDisplay-Bold.otf as installed from the Debian package fonts-inter 4.0+ds-1; the copy at rights/fonts/ has the sha256 of this row. The upstream licence file of tag v4.0 was fetched and stored (licence_evidence). The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames.",
    "origin": "third_party_licensed",
    "ownership_claim": "licensed_use",
    "exclusive_claim": false,
    "dependencies": [],
-   "rights_scope": {
-    "id": "inter-ofl-render",
-    "basis": "assessment_coverage",
-    "scope": "WORLDWIDE",
-    "territories": [],
-    "platforms": [
-     "youtube",
-     "instagram"
-    ],
-    "statement": "SIL OFL 1.1 as read states no territorial limit; the font file is not distributed, only rendered text.",
-    "review": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no named reviewer has recorded this scope decision"
-     ]
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/font-interdisplay-bold.json",
+     "sha256": "ec97e97ea2ad23e88b3d4ec82283b64c8750a4ce264ed6d6f0a1b92a4d9ef840"
     }
-   },
-   "rights_reviews": {
-    "commercial_authorization": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "the named, hash-bound review of this commercial editorial use is not recorded"
-     ],
-     "asset_sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
-     "licence_url": null,
-     "licence_issuer": null,
-     "licence_fetched_at": null,
-     "licence_version": "Debian fonts-inter 4.0+ds-1 package licence statement (OFL-1.1 and Apache-2.0)"
-    },
-    "public_domain_status": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
-     ],
-     "asset_sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
-    },
-    "third_party_risk": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "the named bounded third-party-risk review is not recorded"
-     ],
-     "asset_sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3"
-    },
-    "exclusive_claims": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
-     ],
-     "asset_sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970",
-     "licence_sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-     "rights_scope_sha256": "4a9e097a8db7624ed8b31e220f534a24313cabe340deb94002e41bc994ab67d3",
-     "result": "not_claimed"
-    }
-   }
+   ],
+   "file": "rights/fonts/InterDisplay-Bold.otf"
   },
   {
    "id": "p01-t01",
@@ -2381,6 +2076,16 @@
      "note": "read from the account on 18 December 2026, after the take was made; it is not the plan in force at generation and not an entitlement decision"
     },
     "open": "model version string, the plan in force at generation, and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p01-t01.json",
+     "sha256": "c236208b4499d4370c6a6caab71fa209a894d99942bf23693f58d624e166b635"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -2460,6 +2165,16 @@
      "note": "read from the account on 18 December 2026, after the take was made; it is not the plan in force at generation and not an entitlement decision"
     },
     "open": "model version string, the plan in force at generation, and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p02-t01.json",
+     "sha256": "59a2fc6d1d1c79a9ae036938494c707d40b44a3b610a8ce0c396256616dd40c2"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -2539,6 +2254,16 @@
      "note": "read from the account on 18 December 2026, after the take was made; it is not the plan in force at generation and not an entitlement decision"
     },
     "open": "model version string, the plan in force at generation, the take's own generation time (only the log time is recorded), and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p03-t02.json",
+     "sha256": "906c46e7ca94068237700b2d089fac3f7669d8d51324170f6070014e89c04a62"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -2618,6 +2343,16 @@
      "note": "read from the account on 18 December 2026, after the take was made; it is not the plan in force at generation and not an entitlement decision"
     },
     "open": "model version string, the plan in force at generation, the take's own generation time (only the log time is recorded), and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p04-t02.json",
+     "sha256": "3b83616b77a593046a8a2c2f002e268354f701109aa9d36da290cbafa2a4cc94"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -2697,6 +2432,16 @@
      "note": "read from the account on 18 December 2026, after the take was made; it is not the plan in force at generation and not an entitlement decision"
     },
     "open": "model version string, the plan in force at generation, and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p05-t01.json",
+     "sha256": "be7ee058e5a4b47cd9184a52c0cf4f4e858a31feedcc7ee91ea6f0144e21e5d1"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -2776,6 +2521,16 @@
      "note": "read from the account on 18 December 2026, after the take was made; it is not the plan in force at generation and not an entitlement decision"
     },
     "open": "model version string, the plan in force at generation, the take's own generation time (only the log time is recorded), and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p06-t03.json",
+     "sha256": "e539eb27915848dba8e4a35c33ec3bda9b989c86929132fe5eb17c99d34e698e"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -2855,6 +2610,16 @@
      "note": "read from the account on 18 December 2026, after the take was made; it is not the plan in force at generation and not an entitlement decision"
     },
     "open": "model version string, the plan in force at generation, the take's own generation time (only the log time is recorded), and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p07-t03.json",
+     "sha256": "e920a8d20b6b785a550cecafc71ddcf6d3d786a4c66549fc082f217f8d91b5c0"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -2934,6 +2699,16 @@
      "note": "read from the account on 18 December 2026, after the take was made; it is not the plan in force at generation and not an entitlement decision"
     },
     "open": "model version string, the plan in force at generation, the take's own generation time (only the log time is recorded), and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p08-t05.json",
+     "sha256": "dec64996d853452058a659ca22c6202230de24ae5a6ea2544af1df913eaebe95"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -3013,6 +2788,16 @@
      "note": "read from the account on 18 December 2026, after the take was made; it is not the plan in force at generation and not an entitlement decision"
     },
     "open": "model version string, the plan in force at generation, the take's own generation time (only the log time is recorded), and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p09-t02.json",
+     "sha256": "f779ee590a463f066947373d16a31c4bb40bf8624ff64b8a8287652f8afbecc8"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -3092,6 +2877,16 @@
      "note": "read from the account on 18 December 2026, after the take was made; it is not the plan in force at generation and not an entitlement decision"
     },
     "open": "model version string, the plan in force at generation, and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p10-t01.json",
+     "sha256": "72de70d87232d06d6cbbc77b1b546ac94dcb9dc2f6495c47e47b3ee657aa6016"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -3171,6 +2966,16 @@
      "note": "read from the account on 18 December 2026, after the take was made; it is not the plan in force at generation and not an entitlement decision"
     },
     "open": "model version string, the plan in force at generation, and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p11-t01.json",
+     "sha256": "e6b7724eaff0ae45bf152f89b3cd615ebc565cb962db9cb250717bd9ce3c5fd8"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -3250,6 +3055,16 @@
      "note": "read from the account on 18 December 2026, after the take was made; it is not the plan in force at generation and not an entitlement decision"
     },
     "open": "model version string, the plan in force at generation, the take's own generation time (only the log time is recorded), and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p12-t02.json",
+     "sha256": "ce430d952636ffd57d065447cf7c5caff515cc77cdad07a0aaa66eb9fb8879ff"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -3351,6 +3166,16 @@
      "tool_version": "sha256:266fb9df691a557a9d163b5a0b242e969476a48ee7221c1910fbbeb6cc3d9b07",
      "narration_sha256": "371646dd6eb0bb95d4021cbda346cf3d22d6501bf786efc0370e69286770e5c0"
     }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/voice-narration-master-v5.json",
+     "sha256": "f44ae0d0235c4116e23cfad2cb84cbdd0b30106d8983850e43cfcc5769c3e05f"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -3420,6 +3245,16 @@
     "logged_at": null,
     "logged_in": "decisions.jsonl (kind narration_generation or narration, 22 December 2026)",
     "open": "model version string, the plan in force at generation, the generation time, and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p08-s44-t01.json",
+     "sha256": "ae64b20e20eda782dcd771c394c7b4cdcdae51d1f19f607aec04d81c0cf1dfab"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -3489,6 +3324,16 @@
     "logged_at": null,
     "logged_in": "decisions.jsonl (kind narration_generation or narration, 22 December 2026)",
     "open": "model version string, the plan in force at generation, the generation time, and the entitlement decision (plan, valid_from, valid_until, independent PASS) are not recorded"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p12-s71-t02.json",
+     "sha256": "f98d4f890bb9fcd0384ff5a31b3ac99943e7dba2d9f2b821ca6afd739e8d6d20"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -3558,6 +3403,16 @@
       "p08-s44-t01": "95eb4a446057ef29a905280e0ddbf18d2b047ead9f0e791fbfdb4aacbae3af19"
      }
     }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p08-t07.json",
+     "sha256": "e4afe1053eeb84f4dcf91fc46764d8c7c0eba115802511dc4757b57f1d1a961b"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -3627,6 +3482,16 @@
       "p12-s71-t02": "e9195867f680fc047fda257ff6ec5371d107256475c8e6b9c5894400c68ad8de"
      }
     }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/p12-t04.json",
+     "sha256": "0b7eccace62e7d23491dde164485f568953c699ddded3edc40a1f386c3728a63"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -3726,6 +3591,16 @@
       "p12-t04": "faf2084e2f7f45fe95a152a830769b7eca77e0a4dd47f326a988e722c7bc979c"
      }
     }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/voice-narration-master-v7.json",
+     "sha256": "96c6e57c40e8c5e752210c760a9fb5dd06f71d939ac80bf17a08e2c61ec10ea4"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -3787,6 +3662,16 @@
     "actual_plan": null,
     "at": null,
     "open": "the model version string, the plan in force when each take was generated and each take's generation time are not recorded as one value (takes-v5.json has per-take generation ids; the tool returns only the present plan)"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/model-elevenlabs-v4.json",
+     "sha256": "418ed2edbe5a8a9f3dfd5b03eba83564e0216c35847494f48007aea9598bf4b8"
+    }
+   ],
+   "plan_read_later_20261223": {
+    "path": "rights/voice-entitlement-check-20261223.json",
+    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
    }
   },
   {
@@ -3866,6 +3751,16 @@
      "rights_scope_sha256": null,
      "result": "not_claimed"
     }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/script-earth-stops-v7.7.json",
+     "sha256": "b86530da80eee0737825b8e7ddeae721816756ab6b9fd8b65a781b209327e5fe"
+    }
+   ],
+   "drafting_route": {
+    "path": "rights/generation/script-drafting-route-20261223.json",
+    "sha256": "d516b6efbc09ed3c4d3af88192a2af79f2f88524797a8083e6e99e825887af31"
    }
   },
   {
@@ -4162,11 +4057,46 @@
     "file_read_by_mixes_3_and_4": "still-drone-2026121700.wav",
     "sha256_of_that_file": "e5110ba5185998a4a39b1d194aba932f36a20d631cd89f25290d693f91999e0b",
     "sha256_of_generator_output_on_this_row": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060",
-    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
-    "transformation_record_on_file": null,
+    "difference": "32-bit float copy, same length; a band-reject notch at 43.21 Hz (Q 40) on the 16-bit generator output",
+    "transformation_record_on_file": {
+     "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+     "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+    },
     "found_at": "2026-12-22T15:40:03Z",
-    "status": "open: the step that made this copy has no record; the row still pins the generator output"
-   }
+    "status": "recorded 22 December 2026 and reproduced bit for bit on 23 December 2026; the row pins the generator output, the mixes read the copy"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-still-drone.json",
+     "sha256": "5675eafcb552474d727966e201116b81fafbc45b0172c80751c4c83514386fb0"
+    }
+   ],
+   "file": "media/music-originals/still-drone-2026121700.wav",
+   "transformations": [
+    {
+     "step": "band-reject notch and 16-bit to 32-bit float",
+     "centre_hz": 43.21,
+     "q": 40.0,
+     "tool": "ffmpeg 6.1.1-3ubuntu5 libavfilter bandreject, called by sound/arrange_mix2.py notch()",
+     "input_sha256": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060",
+     "output_sha256": "e5110ba5185998a4a39b1d194aba932f36a20d631cd89f25290d693f91999e0b",
+     "cut_or_retime": "none in this step (same length)",
+     "record": {
+      "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+      "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+     },
+     "rederivation": {
+      "path": "rights/transformations/music-stem-rederivation-20261223.json",
+      "sha256": "8564f2ad0bf9972fc8da511d7e54e7ffd5ee713cb336c78b2da517c058a91c8d",
+      "sha256_equal": true
+     },
+     "later_use": {
+      "what": "placement in the film (used_in) and levels, per the mix 5 record; the mix output is not re-derived here",
+      "path": "master-v7/records/mix5-record.json",
+      "sha256": "7c9ccf7cc83b64572a838a47f5501eee65c3cf8c81d5344e314d561efa22817d"
+     }
+    }
+   ]
   },
   {
    "id": "music-ace-step-dry-drone",
@@ -4368,6 +4298,12 @@
      "linked_at": "2026-12-22T15:40:03Z",
      "role": "background record on another branch"
     }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-dry-drone.json",
+     "sha256": "e1ec8525f066ad1854165906a262fc9dd541fe782118d1da227f1766c01b9b61"
+    }
    ]
   },
   {
@@ -4568,6 +4504,12 @@
      "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
      "linked_at": "2026-12-22T15:40:03Z",
      "role": "background record on another branch"
+    }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-round-drone.json",
+     "sha256": "6188ba4063c628151306b2971ad48ad8a4c2657875d44725f7ad1bc6f6f8d510"
     }
    ]
   },
@@ -4773,6 +4715,12 @@
      "linked_at": "2026-12-22T15:40:03Z",
      "role": "background record on another branch"
     }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-cold-drone.json",
+     "sha256": "d4a1f4b5fc9440033852a4f4abe6278fed78f434d06bab924392caae584aa68e"
+    }
    ]
   },
   {
@@ -4972,6 +4920,12 @@
      "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
      "linked_at": "2026-12-22T15:40:03Z",
      "role": "background record on another branch"
+    }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-deep-drone.json",
+     "sha256": "23f934e304a8b9c8ee407daf962ecbacaed453148672c28c5380f018bfca8508"
     }
    ]
   },
@@ -5173,6 +5127,12 @@
      "linked_at": "2026-12-22T15:40:03Z",
      "role": "background record on another branch"
     }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-tide-drone.json",
+     "sha256": "676483ba87adb43ace23841d0ff4f4df76fe9ea5fc755d8d798703d346cf1b4e"
+    }
    ]
   },
   {
@@ -5372,6 +5332,12 @@
      "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
      "linked_at": "2026-12-22T15:40:03Z",
      "role": "background record on another branch"
+    }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-warm-drone.json",
+     "sha256": "f18d9bfa78dbf5df1c48c5558517d62a7b3b0ae63ed0253d7da8d2d39274e1e5"
     }
    ]
   },
@@ -5573,6 +5539,12 @@
      "linked_at": "2026-12-22T15:40:03Z",
      "role": "background record on another branch"
     }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-still-solo.json",
+     "sha256": "c701c242caf9d29e047a9e77ad1463bafc9a73b9f10484c7e2f70ab58f796c6b"
+    }
    ]
   },
   {
@@ -5773,6 +5745,12 @@
      "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
      "linked_at": "2026-12-22T15:40:03Z",
      "role": "background record on another branch"
+    }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-dry-phrase.json",
+     "sha256": "4cbf31d8c386476269d2817f391eb3d2bbd234b82c049aa0c3110b9ccae15206"
     }
    ]
   },
@@ -5980,11 +5958,46 @@
     "file_read_by_mixes_3_and_4": "dry-solo-2026121711.wav",
     "sha256_of_that_file": "3f1ae454e026e90f1549a23e984da2827f04584b4b715a0efc9deb672611b6da",
     "sha256_of_generator_output_on_this_row": "fd77e33b09c1ba9a6c3208ebddec84383427037b4567739f404a6b6067984b0e",
-    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 86.13 Hz",
-    "transformation_record_on_file": null,
+    "difference": "32-bit float copy, same length; a band-reject notch at 85.69 Hz (Q 40) on the 16-bit generator output",
+    "transformation_record_on_file": {
+     "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+     "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+    },
     "found_at": "2026-12-22T15:40:03Z",
-    "status": "open: the step that made this copy has no record; the row still pins the generator output"
-   }
+    "status": "recorded 22 December 2026 and reproduced bit for bit on 23 December 2026; the row pins the generator output, the mixes read the copy"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-dry-solo.json",
+     "sha256": "8fb06a5c7cc4f548474088cb6ba1cc312ad1a0d043333a7e6f3bfa7233fd2757"
+    }
+   ],
+   "file": "media/music-originals/dry-solo-2026121711.wav",
+   "transformations": [
+    {
+     "step": "band-reject notch and 16-bit to 32-bit float",
+     "centre_hz": 85.69,
+     "q": 40.0,
+     "tool": "ffmpeg 6.1.1-3ubuntu5 libavfilter bandreject, called by sound/arrange_mix2.py notch()",
+     "input_sha256": "fd77e33b09c1ba9a6c3208ebddec84383427037b4567739f404a6b6067984b0e",
+     "output_sha256": "3f1ae454e026e90f1549a23e984da2827f04584b4b715a0efc9deb672611b6da",
+     "cut_or_retime": "none in this step (same length)",
+     "record": {
+      "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+      "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+     },
+     "rederivation": {
+      "path": "rights/transformations/music-stem-rederivation-20261223.json",
+      "sha256": "8564f2ad0bf9972fc8da511d7e54e7ffd5ee713cb336c78b2da517c058a91c8d",
+      "sha256_equal": true
+     },
+     "later_use": {
+      "what": "placement in the film (used_in) and levels, per the mix 5 record; the mix output is not re-derived here",
+      "path": "master-v7/records/mix5-record.json",
+      "sha256": "7c9ccf7cc83b64572a838a47f5501eee65c3cf8c81d5344e314d561efa22817d"
+     }
+    }
+   ]
   },
   {
    "id": "music-ace-step-round-solo",
@@ -6190,11 +6203,46 @@
     "file_read_by_mixes_3_and_4": "round-solo-2026121721.wav",
     "sha256_of_that_file": "69e5c8fec5e39aeffe085f2bae22222c8622d910cbaecb159efa188adcefe93d",
     "sha256_of_generator_output_on_this_row": "d5306452ced16610039cdbf3c054c260b30f1bb1a911579f29ea6ed084d78e8c",
-    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
-    "transformation_record_on_file": null,
+    "difference": "32-bit float copy, same length; a band-reject notch at 43.21 Hz (Q 40) on the 16-bit generator output",
+    "transformation_record_on_file": {
+     "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+     "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+    },
     "found_at": "2026-12-22T15:40:03Z",
-    "status": "open: the step that made this copy has no record; the row still pins the generator output"
-   }
+    "status": "recorded 22 December 2026 and reproduced bit for bit on 23 December 2026; the row pins the generator output, the mixes read the copy"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-round-solo.json",
+     "sha256": "f6066ed98bb90d95bc93ec8d889392382c763e62def5e8e6d77f1ce8ef4fb11b"
+    }
+   ],
+   "file": "media/music-originals/round-solo-2026121721.wav",
+   "transformations": [
+    {
+     "step": "band-reject notch and 16-bit to 32-bit float",
+     "centre_hz": 43.21,
+     "q": 40.0,
+     "tool": "ffmpeg 6.1.1-3ubuntu5 libavfilter bandreject, called by sound/arrange_mix2.py notch()",
+     "input_sha256": "d5306452ced16610039cdbf3c054c260b30f1bb1a911579f29ea6ed084d78e8c",
+     "output_sha256": "69e5c8fec5e39aeffe085f2bae22222c8622d910cbaecb159efa188adcefe93d",
+     "cut_or_retime": "none in this step (same length)",
+     "record": {
+      "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+      "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+     },
+     "rederivation": {
+      "path": "rights/transformations/music-stem-rederivation-20261223.json",
+      "sha256": "8564f2ad0bf9972fc8da511d7e54e7ffd5ee713cb336c78b2da517c058a91c8d",
+      "sha256_equal": true
+     },
+     "later_use": {
+      "what": "placement in the film (used_in) and levels, per the mix 5 record; the mix output is not re-derived here",
+      "path": "master-v7/records/mix5-record.json",
+      "sha256": "7c9ccf7cc83b64572a838a47f5501eee65c3cf8c81d5344e314d561efa22817d"
+     }
+    }
+   ]
   },
   {
    "id": "music-ace-step-cold-phrase",
@@ -6401,11 +6449,46 @@
     "file_read_by_mixes_3_and_4": "cold-phrase-2026121732.wav",
     "sha256_of_that_file": "7561fae9099cd57b3b4c01fa98cc530db7fd3a6aa2aa3da576814ce5f44720b1",
     "sha256_of_generator_output_on_this_row": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc",
-    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 86.13 Hz",
-    "transformation_record_on_file": null,
+    "difference": "32-bit float copy, same length; a band-reject notch at 86.43 Hz (Q 40) on the 16-bit generator output",
+    "transformation_record_on_file": {
+     "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+     "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+    },
     "found_at": "2026-12-22T15:40:03Z",
-    "status": "open: the step that made this copy has no record; the row still pins the generator output"
-   }
+    "status": "recorded 22 December 2026 and reproduced bit for bit on 23 December 2026; the row pins the generator output, the mixes read the copy"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-cold-phrase.json",
+     "sha256": "7c4d22a647a0f7ca18e4cecc2a3c1715aafb9818897566808c2a1c87c6b97aaa"
+    }
+   ],
+   "file": "media/music-originals/cold-phrase-2026121732.wav",
+   "transformations": [
+    {
+     "step": "band-reject notch and 16-bit to 32-bit float",
+     "centre_hz": 86.43,
+     "q": 40.0,
+     "tool": "ffmpeg 6.1.1-3ubuntu5 libavfilter bandreject, called by sound/arrange_mix2.py notch()",
+     "input_sha256": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc",
+     "output_sha256": "7561fae9099cd57b3b4c01fa98cc530db7fd3a6aa2aa3da576814ce5f44720b1",
+     "cut_or_retime": "none in this step (same length)",
+     "record": {
+      "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+      "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+     },
+     "rederivation": {
+      "path": "rights/transformations/music-stem-rederivation-20261223.json",
+      "sha256": "8564f2ad0bf9972fc8da511d7e54e7ffd5ee713cb336c78b2da517c058a91c8d",
+      "sha256_equal": true
+     },
+     "later_use": {
+      "what": "placement in the film (used_in) and levels, per the mix 5 record; the mix output is not re-derived here",
+      "path": "master-v7/records/mix5-record.json",
+      "sha256": "7c9ccf7cc83b64572a838a47f5501eee65c3cf8c81d5344e314d561efa22817d"
+     }
+    }
+   ]
   },
   {
    "id": "music-ace-step-deep-solo",
@@ -6610,11 +6693,46 @@
     "file_read_by_mixes_3_and_4": "deep-solo-2026121741.wav",
     "sha256_of_that_file": "0ff03cbf1ae7c1e5bffb9cee2816cc32308ee539d64ead4d1603169fb57b79a9",
     "sha256_of_generator_output_on_this_row": "37e793fb8498e92b7f3d70d61ca095f37fe314ccd49c1725b546feda0bd38725",
-    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
-    "transformation_record_on_file": null,
+    "difference": "32-bit float copy, same length; a band-reject notch at 43.21 Hz (Q 40) on the 16-bit generator output",
+    "transformation_record_on_file": {
+     "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+     "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+    },
     "found_at": "2026-12-22T15:40:03Z",
-    "status": "open: the step that made this copy has no record; the row still pins the generator output"
-   }
+    "status": "recorded 22 December 2026 and reproduced bit for bit on 23 December 2026; the row pins the generator output, the mixes read the copy"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-deep-solo.json",
+     "sha256": "482a201009aa664508cf241cf85e398f3419c96855ae32b7a1b87f168abd2046"
+    }
+   ],
+   "file": "media/music-originals/deep-solo-2026121741.wav",
+   "transformations": [
+    {
+     "step": "band-reject notch and 16-bit to 32-bit float",
+     "centre_hz": 43.21,
+     "q": 40.0,
+     "tool": "ffmpeg 6.1.1-3ubuntu5 libavfilter bandreject, called by sound/arrange_mix2.py notch()",
+     "input_sha256": "37e793fb8498e92b7f3d70d61ca095f37fe314ccd49c1725b546feda0bd38725",
+     "output_sha256": "0ff03cbf1ae7c1e5bffb9cee2816cc32308ee539d64ead4d1603169fb57b79a9",
+     "cut_or_retime": "none in this step (same length)",
+     "record": {
+      "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+      "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+     },
+     "rederivation": {
+      "path": "rights/transformations/music-stem-rederivation-20261223.json",
+      "sha256": "8564f2ad0bf9972fc8da511d7e54e7ffd5ee713cb336c78b2da517c058a91c8d",
+      "sha256_equal": true
+     },
+     "later_use": {
+      "what": "placement in the film (used_in) and levels, per the mix 5 record; the mix output is not re-derived here",
+      "path": "master-v7/records/mix5-record.json",
+      "sha256": "7c9ccf7cc83b64572a838a47f5501eee65c3cf8c81d5344e314d561efa22817d"
+     }
+    }
+   ]
   },
   {
    "id": "music-ace-step-tide-phrase",
@@ -6813,6 +6931,12 @@
      "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
      "linked_at": "2026-12-22T15:40:03Z",
      "role": "background record on another branch"
+    }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-tide-phrase.json",
+     "sha256": "657575b8c0aa94ae2e79b8cc38d8b5e82de765936fa4ce457482e25de06e3a4a"
     }
    ]
   },
@@ -7019,11 +7143,46 @@
     "file_read_by_mixes_3_and_4": "round-phrase-2026121722.wav",
     "sha256_of_that_file": "b770f5e6ccdc950fae23e3b6cff5479ca444bb6a34de58cfb4957d2d96f62abe",
     "sha256_of_generator_output_on_this_row": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236",
-    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
-    "transformation_record_on_file": null,
+    "difference": "32-bit float copy, same length; a band-reject notch at 43.21 Hz (Q 40) on the 16-bit generator output",
+    "transformation_record_on_file": {
+     "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+     "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+    },
     "found_at": "2026-12-22T15:40:03Z",
-    "status": "open: the step that made this copy has no record; the row still pins the generator output"
-   }
+    "status": "recorded 22 December 2026 and reproduced bit for bit on 23 December 2026; the row pins the generator output, the mixes read the copy"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-round-phrase.json",
+     "sha256": "76ee1bc68696b7dc3c82902087a1905e92d861818fd0c67a1e6676ab34a61430"
+    }
+   ],
+   "file": "media/music-originals/round-phrase-2026121722.wav",
+   "transformations": [
+    {
+     "step": "band-reject notch and 16-bit to 32-bit float",
+     "centre_hz": 43.21,
+     "q": 40.0,
+     "tool": "ffmpeg 6.1.1-3ubuntu5 libavfilter bandreject, called by sound/arrange_mix2.py notch()",
+     "input_sha256": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236",
+     "output_sha256": "b770f5e6ccdc950fae23e3b6cff5479ca444bb6a34de58cfb4957d2d96f62abe",
+     "cut_or_retime": "none in this step (same length)",
+     "record": {
+      "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+      "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+     },
+     "rederivation": {
+      "path": "rights/transformations/music-stem-rederivation-20261223.json",
+      "sha256": "8564f2ad0bf9972fc8da511d7e54e7ffd5ee713cb336c78b2da517c058a91c8d",
+      "sha256_equal": true
+     },
+     "later_use": {
+      "what": "placement in the film (used_in) and levels, per the mix 5 record; the mix output is not re-derived here",
+      "path": "master-v7/records/mix5-record.json",
+      "sha256": "7c9ccf7cc83b64572a838a47f5501eee65c3cf8c81d5344e314d561efa22817d"
+     }
+    }
+   ]
   },
   {
    "id": "music-ace-step-cold-solo",
@@ -7222,6 +7381,12 @@
      "sha256": "629faf8182203339a95c97b040cc396b2a5a942e14e5209ad384243142c91955",
      "linked_at": "2026-12-22T15:40:03Z",
      "role": "background record on another branch"
+    }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-cold-solo.json",
+     "sha256": "e20cdb819cfcc19fb51440a14f2261e72126ceaf91f0ee1eb4a13cff211e828b"
     }
    ]
   },
@@ -7428,11 +7593,46 @@
     "file_read_by_mixes_3_and_4": "warm-solo-2026121761.wav",
     "sha256_of_that_file": "d70880f24fca67e83d65b4e9852eda55a37067ee5ae58dc18efbd5342c911d99",
     "sha256_of_generator_output_on_this_row": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b",
-    "difference": "32-bit float copy, same length; differs from the 16-bit generator output by a narrow notch near 43.07 Hz",
-    "transformation_record_on_file": null,
+    "difference": "32-bit float copy, same length; a band-reject notch at 43.21 Hz (Q 40) on the 16-bit generator output",
+    "transformation_record_on_file": {
+     "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+     "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+    },
     "found_at": "2026-12-22T15:40:03Z",
-    "status": "open: the step that made this copy has no record; the row still pins the generator output"
-   }
+    "status": "recorded 22 December 2026 and reproduced bit for bit on 23 December 2026; the row pins the generator output, the mixes read the copy"
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-warm-solo.json",
+     "sha256": "c936ea9968e64e407748ddb499df2e566a9eb779c6150d11ec59104f233f924d"
+    }
+   ],
+   "file": "media/music-originals/warm-solo-2026121761.wav",
+   "transformations": [
+    {
+     "step": "band-reject notch and 16-bit to 32-bit float",
+     "centre_hz": 43.21,
+     "q": 40.0,
+     "tool": "ffmpeg 6.1.1-3ubuntu5 libavfilter bandreject, called by sound/arrange_mix2.py notch()",
+     "input_sha256": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b",
+     "output_sha256": "d70880f24fca67e83d65b4e9852eda55a37067ee5ae58dc18efbd5342c911d99",
+     "cut_or_retime": "none in this step (same length)",
+     "record": {
+      "path": "master-v7/records/mix-stems-stage-provenance-20261222.json",
+      "sha256": "3abd2c1d5b768e657c5208cb2f2d34e14b5aa11bb39a1bcee8fa6ef4ad02e3b5"
+     },
+     "rederivation": {
+      "path": "rights/transformations/music-stem-rederivation-20261223.json",
+      "sha256": "8564f2ad0bf9972fc8da511d7e54e7ffd5ee713cb336c78b2da517c058a91c8d",
+      "sha256_equal": true
+     },
+     "later_use": {
+      "what": "placement in the film (used_in) and levels, per the mix 5 record; the mix output is not re-derived here",
+      "path": "master-v7/records/mix5-record.json",
+      "sha256": "7c9ccf7cc83b64572a838a47f5501eee65c3cf8c81d5344e314d561efa22817d"
+     }
+    }
+   ]
   },
   {
    "id": "music-ace-step-warm-phrase",
@@ -7632,6 +7832,12 @@
      "linked_at": "2026-12-22T15:40:03Z",
      "role": "background record on another branch"
     }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/music-ace-step-warm-phrase.json",
+     "sha256": "11b6be0d24638505699f0cd3884774192c0090b7b79495dece97d67d40d403e0"
+    }
    ]
   },
   {
@@ -7644,12 +7850,12 @@
    "sha256": "2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e",
    "generating_script": {
     "path": "sound/sfx/make_sfx.py",
-    "sha256": "1bc363a303d90371476a350239d465d9a6f6d4aad7a057775d6c6ab0cc2b3ac2"
+    "sha256": "4491029345e824c686bd37c5faea4f3a3daab47bdf17527f2b82858782ec5128"
    },
-   "licence": "No third-party licence: Earnalism's own synthesis, used under the owner's authorisation of 18 December 2026 (section G item 3). The sound lane's draft proposed CC0-1.0 (sfx/licences.json, rule cc0-synthesis); no dedication is made here, because giving Earnalism's own work to the public domain is the owner's decision and nobody has asked for it.",
+   "licence": "No third-party licence: Earnalism pipeline synthesis, used under the owner's authorisation of 18 December 2026 (section G item 3). No licence or public-domain dedication is made.",
    "licence_evidence": {
     "path": "sound/sfx/licences.json",
-    "sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821"
+    "sha256": "2dce276b151624212707b85cc8df0d60ba3c782ae2ffdff532615c24a19937e4"
    },
    "commercial_use": "yes",
    "commercial_use_clause": "synthesised from nothing but a seed by Earnalism's own script; no third-party material in it",
@@ -7670,27 +7876,26 @@
    "dependencies": [],
    "creation": {
     "tool": "sound/sfx/make_sfx.py",
-    "tool_version": "sha256:1bc363a303d90371476a350239d465d9a6f6d4aad7a057775d6c6ab0cc2b3ac2",
+    "tool_version": "sha256:4491029345e824c686bd37c5faea4f3a3daab47bdf17527f2b82858782ec5128",
     "upstream_dependencies": [],
-    "superseded_open_note": "numpy version, creation time and a verification decision are not recorded; the draft says deterministic rebuild",
     "at": "2026-12-17T21:12:02Z",
-    "at_source": "commit time of sound/sfx/make_sfx.py and sound/sfx/licences.json (git); this is the time the script and its output record were committed, not the time of the run that made the output (the sound lane did not log it)",
+    "at_source": "commit time of the first version of sound/sfx/make_sfx.py and its output record (git); the script text was corrected on 23 December 2026 (licence wording only, output bytes unchanged)",
     "receipt": {
      "path": "sound/sfx/licences.json",
-     "sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821"
+     "sha256": "2dce276b151624212707b85cc8df0d60ba3c782ae2ffdff532615c24a19937e4"
     },
     "receipt_what": "the sound lane's own record sound/sfx/licences.json: for each output file it carries the output's sha256 (basis.sha256) and the generating script's sha256 (basis.generator_sha256)",
     "generating_script": {
      "path": "sound/sfx/make_sfx.py",
-     "sha256": "1bc363a303d90371476a350239d465d9a6f6d4aad7a057775d6c6ab0cc2b3ac2"
+     "sha256": "4491029345e824c686bd37c5faea4f3a3daab47bdf17527f2b82858782ec5128"
     },
     "output_sha256": "2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e",
     "rebuild_check": {
-     "at": "2026-12-18T12:00:01Z",
-     "by": "records worker for root; the producer's side, not an independent review",
-     "ran": "make_sfx.py copied with wavio.py to a scratch directory outside the repository and run there with `python3 -I make_sfx.py --out <scratch>` (numpy 2.5.3); no file of the repository was written",
-     "result": "the rebuilt file has sha256 2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e, equal to this row's sha256; the rebuilt licences.json is byte-identical to sound/sfx/licences.json",
-     "limit": "the numpy version of the original run is not recorded, so this shows the script reproduces the bytes with numpy 2.5.3, not that the original run used it"
+     "at": "2026-12-23T05:18:20Z",
+     "by": "records maker; the producer's side, not an independent review",
+     "ran": "python -I sound/sfx/make_sfx.py --out media/sfx (numpy 2.5.3)",
+     "result": "the rebuilt file has the sha256 of this row",
+     "limit": "the numpy version of the original run is not recorded"
     },
     "verification": {
      "status": "HOLD",
@@ -7702,10 +7907,10 @@
      ],
      "asset_sha256": "2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e",
      "upstream_sha256": {},
-     "tool_version": "sha256:1bc363a303d90371476a350239d465d9a6f6d4aad7a057775d6c6ab0cc2b3ac2"
+     "tool_version": "sha256:4491029345e824c686bd37c5faea4f3a3daab47bdf17527f2b82858782ec5128"
     }
    },
-   "notes": "Migrated from the draft. Synthesised by code from a fixed seed, no recording and no model. ROOT 2026-12-18T09:45Z: ownership_claim is owner_authorised_use on the owner's own words (owner_words); exclusive_claim stays false; the commercial review shell stays HOLD until a named review is recorded.",
+   "notes": "Synthesised by code from a fixed seed, no recording and no model. ownership_claim is owner_authorised_use on the owner's own words (owner_words); exclusive_claim stays false. Until 23 December 2026 the licence record claimed CC0-1.0, which the owner never dedicated; corrected. The commercial review shell stays HOLD until a named review is recorded.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -7716,7 +7921,7 @@
       "the named, hash-bound review of this commercial editorial use is not recorded"
      ],
      "asset_sha256": "2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e",
-     "licence_sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821",
+     "licence_sha256": "2dce276b151624212707b85cc8df0d60ba3c782ae2ffdff532615c24a19937e4",
      "rights_scope_sha256": null,
      "licence_url": null,
      "licence_issuer": null,
@@ -7732,7 +7937,7 @@
       "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
      ],
      "asset_sha256": "2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e",
-     "licence_sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821",
+     "licence_sha256": "2dce276b151624212707b85cc8df0d60ba3c782ae2ffdff532615c24a19937e4",
      "rights_scope_sha256": null
     },
     "third_party_risk": {
@@ -7744,7 +7949,7 @@
       "the named bounded third-party-risk review is not recorded"
      ],
      "asset_sha256": "2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e",
-     "licence_sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821",
+     "licence_sha256": "2dce276b151624212707b85cc8df0d60ba3c782ae2ffdff532615c24a19937e4",
      "rights_scope_sha256": null
     },
     "exclusive_claims": {
@@ -7756,7 +7961,7 @@
       "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
      ],
      "asset_sha256": "2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e",
-     "licence_sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821",
+     "licence_sha256": "2dce276b151624212707b85cc8df0d60ba3c782ae2ffdff532615c24a19937e4",
      "rights_scope_sha256": null,
      "result": "not_claimed"
     }
@@ -7766,7 +7971,14 @@
     "at": "2026-12-18",
     "record": "@repo/docs/media-studio/OWNER_AMENDMENTS_20261218.md",
     "what": "section G item 3 (music and sound), word for word; an authority to use Earnalism's own sounds, not a dedication and not an exclusive-ownership claim"
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/sound-synth-interface-tick.json",
+     "sha256": "217bef7fc0b893a9a667fd06f683dc23dc8052e7a26c552497a5bec1917ee502"
+    }
+   ],
+   "file": "media/sfx/interface-tick.wav"
   },
   {
    "id": "sound-synth-soft-whoosh",
@@ -7778,12 +7990,12 @@
    "sha256": "ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4",
    "generating_script": {
     "path": "sound/sfx/make_sfx.py",
-    "sha256": "1bc363a303d90371476a350239d465d9a6f6d4aad7a057775d6c6ab0cc2b3ac2"
+    "sha256": "4491029345e824c686bd37c5faea4f3a3daab47bdf17527f2b82858782ec5128"
    },
-   "licence": "No third-party licence: Earnalism's own synthesis, used under the owner's authorisation of 18 December 2026 (section G item 3). The sound lane's draft proposed CC0-1.0 (sfx/licences.json, rule cc0-synthesis); no dedication is made here, because giving Earnalism's own work to the public domain is the owner's decision and nobody has asked for it.",
+   "licence": "No third-party licence: Earnalism pipeline synthesis, used under the owner's authorisation of 18 December 2026 (section G item 3). No licence or public-domain dedication is made.",
    "licence_evidence": {
     "path": "sound/sfx/licences.json",
-    "sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821"
+    "sha256": "2dce276b151624212707b85cc8df0d60ba3c782ae2ffdff532615c24a19937e4"
    },
    "commercial_use": "yes",
    "commercial_use_clause": "synthesised from nothing but a seed by Earnalism's own script; no third-party material in it",
@@ -7804,27 +8016,26 @@
    "dependencies": [],
    "creation": {
     "tool": "sound/sfx/make_sfx.py",
-    "tool_version": "sha256:1bc363a303d90371476a350239d465d9a6f6d4aad7a057775d6c6ab0cc2b3ac2",
+    "tool_version": "sha256:4491029345e824c686bd37c5faea4f3a3daab47bdf17527f2b82858782ec5128",
     "upstream_dependencies": [],
-    "superseded_open_note": "numpy version, creation time and a verification decision are not recorded; the draft says deterministic rebuild",
     "at": "2026-12-17T21:12:02Z",
-    "at_source": "commit time of sound/sfx/make_sfx.py and sound/sfx/licences.json (git); this is the time the script and its output record were committed, not the time of the run that made the output (the sound lane did not log it)",
+    "at_source": "commit time of the first version of sound/sfx/make_sfx.py and its output record (git); the script text was corrected on 23 December 2026 (licence wording only, output bytes unchanged)",
     "receipt": {
      "path": "sound/sfx/licences.json",
-     "sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821"
+     "sha256": "2dce276b151624212707b85cc8df0d60ba3c782ae2ffdff532615c24a19937e4"
     },
     "receipt_what": "the sound lane's own record sound/sfx/licences.json: for each output file it carries the output's sha256 (basis.sha256) and the generating script's sha256 (basis.generator_sha256)",
     "generating_script": {
      "path": "sound/sfx/make_sfx.py",
-     "sha256": "1bc363a303d90371476a350239d465d9a6f6d4aad7a057775d6c6ab0cc2b3ac2"
+     "sha256": "4491029345e824c686bd37c5faea4f3a3daab47bdf17527f2b82858782ec5128"
     },
     "output_sha256": "ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4",
     "rebuild_check": {
-     "at": "2026-12-18T12:00:01Z",
-     "by": "records worker for root; the producer's side, not an independent review",
-     "ran": "make_sfx.py copied with wavio.py to a scratch directory outside the repository and run there with `python3 -I make_sfx.py --out <scratch>` (numpy 2.5.3); no file of the repository was written",
-     "result": "the rebuilt file has sha256 ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4, equal to this row's sha256; the rebuilt licences.json is byte-identical to sound/sfx/licences.json",
-     "limit": "the numpy version of the original run is not recorded, so this shows the script reproduces the bytes with numpy 2.5.3, not that the original run used it"
+     "at": "2026-12-23T05:18:20Z",
+     "by": "records maker; the producer's side, not an independent review",
+     "ran": "python -I sound/sfx/make_sfx.py --out media/sfx (numpy 2.5.3)",
+     "result": "the rebuilt file has the sha256 of this row",
+     "limit": "the numpy version of the original run is not recorded"
     },
     "verification": {
      "status": "HOLD",
@@ -7836,10 +8047,10 @@
      ],
      "asset_sha256": "ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4",
      "upstream_sha256": {},
-     "tool_version": "sha256:1bc363a303d90371476a350239d465d9a6f6d4aad7a057775d6c6ab0cc2b3ac2"
+     "tool_version": "sha256:4491029345e824c686bd37c5faea4f3a3daab47bdf17527f2b82858782ec5128"
     }
    },
-   "notes": "Migrated from the draft. Synthesised by code from a fixed seed, no recording and no model. ROOT 2026-12-18T09:45Z: ownership_claim is owner_authorised_use on the owner's own words (owner_words); exclusive_claim stays false; the commercial review shell stays HOLD until a named review is recorded.",
+   "notes": "Synthesised by code from a fixed seed, no recording and no model. ownership_claim is owner_authorised_use on the owner's own words (owner_words); exclusive_claim stays false. Until 23 December 2026 the licence record claimed CC0-1.0, which the owner never dedicated; corrected. The commercial review shell stays HOLD until a named review is recorded.",
    "rights_reviews": {
     "commercial_authorization": {
      "status": "HOLD",
@@ -7850,7 +8061,7 @@
       "the named, hash-bound review of this commercial editorial use is not recorded"
      ],
      "asset_sha256": "ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4",
-     "licence_sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821",
+     "licence_sha256": "2dce276b151624212707b85cc8df0d60ba3c782ae2ffdff532615c24a19937e4",
      "rights_scope_sha256": null,
      "licence_url": null,
      "licence_issuer": null,
@@ -7866,7 +8077,7 @@
       "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
      ],
      "asset_sha256": "ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4",
-     "licence_sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821",
+     "licence_sha256": "2dce276b151624212707b85cc8df0d60ba3c782ae2ffdff532615c24a19937e4",
      "rights_scope_sha256": null
     },
     "third_party_risk": {
@@ -7878,7 +8089,7 @@
       "the named bounded third-party-risk review is not recorded"
      ],
      "asset_sha256": "ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4",
-     "licence_sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821",
+     "licence_sha256": "2dce276b151624212707b85cc8df0d60ba3c782ae2ffdff532615c24a19937e4",
      "rights_scope_sha256": null
     },
     "exclusive_claims": {
@@ -7890,7 +8101,7 @@
       "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
      ],
      "asset_sha256": "ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4",
-     "licence_sha256": "465e6251c35bc5569768b8ac606b18ea1a916824ee329d65411519bc6cdd7821",
+     "licence_sha256": "2dce276b151624212707b85cc8df0d60ba3c782ae2ffdff532615c24a19937e4",
      "rights_scope_sha256": null,
      "result": "not_claimed"
     }
@@ -7900,7 +8111,14 @@
     "at": "2026-12-18",
     "record": "@repo/docs/media-studio/OWNER_AMENDMENTS_20261218.md",
     "what": "section G item 3 (music and sound), word for word; an authority to use Earnalism's own sounds, not a dedication and not an exclusive-ownership claim"
-   }
+   },
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/sound-synth-soft-whoosh.json",
+     "sha256": "d476c6eabcf9f50bacbeea9d670bd42cf16c5eea96a145e2a032feed719dd2f0"
+    }
+   ],
+   "file": "media/sfx/soft-whoosh.wav"
   },
   {
    "id": "nasa-bm2012-west-8000",
@@ -8064,6 +8282,12 @@
      "sha256": "43770063f76d84a5e4d16d21b2c693fa1871832ebc1a331aef821cf871e3c466",
      "linked_at": "2026-12-22T15:40:03Z",
      "role": "background record on another branch"
+    }
+   ],
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261223/nasa-bm2012-west-8000.json",
+     "sha256": "2700803504bb24f8edfb90f3a36146d9a5c0226097f3d40f7cc89eb044647367"
     }
    ]
   }

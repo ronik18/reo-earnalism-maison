@@ -1,0 +1,43 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. NOT verified: no file with this sha256 was found; licence evidence file present, hash equals the row; generation record present, hash equals the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/music-ace-step-still-drone.checks.json",
+   "sha256": "17a6bdd19ff19c847d38c5f580d2e9924cef0100d42a43b727cb8b54211e88b9"
+  }
+ ],
+ "conditions": [
+  "asset bytes: no file with the pinned sha256 found",
+  "commercial use and monetisation of this model output not established (Apache 2.0 covers model and code)",
+  "no Content ID or similar-recording check on either platform",
+  "no listening and similarity finding",
+  "territory not established",
+  "the file the mix reads is a notch-filtered copy (e5110ba5) with no transformation record; it differs from the hash on this row"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

@@ -13,10 +13,11 @@ Written 17 December 2026 (UTC, from `date -u`). The three effects of `cue-sheet-
 - Original synthesis: sums of sine tones and filtered noise from numpy's seeded generator (seed 20261217 plus a per-file offset). No recording, no sample, no
   third-party file, no model output and no input of any kind went in. Rebuild with `python3 -I make_sfx.py --out DIR`: the same numpy gives the same bytes (checked
   by building twice); the sha256 above and in `licences.json` are those bytes.
-- The author, the Earnalism project, dedicates the three files to the public domain under CC0 1.0. That dedication is a rights statement, so the owner confirms it
-  before release (R-E1); until then the record is proposed, not signed off.
-- `licences.json` holds one record per file in the form `cue.licence_ok` accepts (`licence` "CC0-1.0", `basis.rule` "cc0-synthesis"); `cue.sound_licence` returned
-  `cc0-synthesis` for each when run against a folder holding the wavs and this file. It is the form of `production/audiovisual/bicharak/pilot/v5/sfx/licences.json`.
+- Corrected 23 December 2026: the CC0 1.0 dedication stated here and in `licences.json` until today was never made by the owner and is withdrawn. The files are
+  made by the Earnalism pipeline and used under the owner's authorisation of 18 December 2026 (section G item 3); no licence or public-domain dedication is made.
+- `licences.json` holds one record per file (`origin` script_synthesised, `ownership_claim` owner_authorised_use, `basis.rule` "script-synthesised").
+  `cue.licence_ok` accepts only CC0 or an author's public-domain release, so `cue --fx` refuses these files until the owner decides on a dedication; this
+  title's mix is made by `arrange_mix*.py`.
 - The wav files are private media and are not in git. They sit in a folder beside a copy of `licences.json` (the skill looks for it beside the file).
 - No sound is offered as the sound of anything real (cue-sheet principles): the tick and the whoosh are graphic, the drone is a plain tone.
 

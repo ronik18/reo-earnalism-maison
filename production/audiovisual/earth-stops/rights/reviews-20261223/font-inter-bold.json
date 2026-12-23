@@ -1,0 +1,33 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49"
+ },
+ "item": "asset_rights",
+ "verdict": "PASS",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. The installed font file hashes to the row value. The upstream SIL Open Font License 1.1 text was read; it grants any person use and embedding in films, and documents made with the font carry no font-licence duty.",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/font-checks.json",
+   "sha256": "dceb61edd96b56a3b4def1bbb358cd46431f4832007f78a78b231964339337ec"
+  },
+  {
+   "path": "rights/licences/inter-v4.0-OFL-LICENSE.txt",
+   "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+  }
+ ],
+ "conditions": [],
+ "scope": {
+  "territories": "worldwide",
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

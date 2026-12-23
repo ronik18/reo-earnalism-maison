@@ -1,0 +1,20 @@
+{
+ "schema": "earth-stops.voice-entitlement-check/1",
+ "at": "2026-12-23T05:19:00Z",
+ "by": "records maker, one read-only account usage call; no generation",
+ "what_was_read": {
+  "tier": "creator",
+  "status": "active",
+  "billing_period": "annual",
+  "note": "Balance and usage figures are not recorded (owner instruction)."
+ },
+ "plan_at_generation": {
+  "takes_of_17_and_18_december": "unknown: no take record states it; the earliest account read is rights/voice-entitlement-check-20261218.json (2026-12-18T04:43:40Z)",
+  "takes_of_22_december": "unknown: no take record or decisions.jsonl entry states it"
+ },
+ "does_not_establish": [
+  "the plan at any generation time",
+  "the library voice owner's conditions",
+  "commercial-use terms"
+ ]
+}

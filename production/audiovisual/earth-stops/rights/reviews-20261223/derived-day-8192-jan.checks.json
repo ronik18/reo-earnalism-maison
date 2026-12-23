@@ -1,0 +1,14 @@
+{
+ "asset": "derived-day-8192-jan",
+ "checked_at": "2026-12-23T05:04:57Z",
+ "verified": [
+  "file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded)",
+  "licence evidence file present, hash equals the row",
+  "NASA guidelines page fetched 2026-12-23; its whole usage section is word for word equal to snapshot 334560d5 on file (snapshot hash checked). It allows factual, non-endorsing use with NASA acknowledged, and covers commercial use on the non-endorsement condition"
+ ],
+ "missing": [
+  "inherits the open items of its NASA source rows (territory; Blue Marble Next Generation credit)",
+  "no non-endorsement review of the final picture and publication package",
+  "the derivation was not re-run by this review"
+ ]
+}

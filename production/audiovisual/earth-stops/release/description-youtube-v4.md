@@ -10,7 +10,9 @@ no endorsement), R-E5 (no agency as speaker; the description may list source pag
 R-E1 and R-E2 (rights and attribution), R-E3 (the synthetic voice; the platform's label is the owner's decision),
 R-F1 (captions) and R-F2 (truthful title and thumbnail), gates C1, C5 and C7.
 
-## A. The text to paste (4999 characters; limit 5,000)
+## A. The text to paste (4959 characters; limit 5,000)
+
+23 December 2026: the Blue Marble: Next Generation credit added and the delta-T arithmetic moved to section B; neither change has been independently reviewed.
 
 Updated on 22 December 2026 to script v7.7. Chapter lines re-timed to timing v7 (PROPOSED), `chapters-v2.json`; they are a plan's times until a master is measured. No call to action, no promise, no figure about earnings or reach.
 
@@ -45,11 +47,12 @@ Magnetic field: Renaud Deguen and Marine Lasbleis, "Fluid Dynamics of Earth's co
 Sea and Moon: Gravity, Inertia, and the Two Bulges https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html ; Types and Causes of Tidal Cycles https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html ; What are tides? https://oceanservice.noaa.gov/facts/tides.html ; NASA: Kepler's Laws, Gravity Gradients & Tidal Forces, Gravity & Mechanics; Tidal interactions in stellar and planetary systems (Barker, 2025), arXiv 2504.10941.
 Satellites: NASA, Basics of Space Flight, Chapter 5: Types of Orbits; Wikipedia: Geostationary orbit.
 Energy: Wikipedia: Rotational energy; World energy supply and consumption (citing Energy Institute Statistical Review 2025).
-Real Earth: Monthly determinations of Delta T (TT - UT1) since 1973, US Naval Observatory, IERS Rapid Service/Prediction Center, https://maia.usno.navy.mil/ser7/deltat.data, read 22 Dec 2026. 1 Jan 2016 minus 1 Jan 2015: (68.1024 - 67.6439) x 1000 / 365 = 1.2562 ms, said about 1.3 ms. NASA Explains Why June 30 Will Get Extra Second; NASA: Tides; Measurement of the Earth's rotation: 720 BC to AD 2015 (Proc. R. Soc. A 472: 20160404); On the Relation of the Lunar Recession and the Length-of-the-Day (Maeder & Gueorguiev, 2021), arXiv 2110.09037.
+Real Earth: Monthly determinations of Delta T (TT - UT1) since 1973, US Naval Observatory, IERS Rapid Service/Prediction Center, https://maia.usno.navy.mil/ser7/deltat.data, read 22 Dec 2026. NASA Explains Why June 30 Will Get Extra Second; NASA: Tides; Measurement of the Earth's rotation: 720 BC to AD 2015 (Proc. R. Soc. A 472: 20160404); On the Relation of the Lunar Recession and the Length-of-the-Day (Maeder & Gueorguiev, 2021), arXiv 2110.09037.
 Ending: A dynamical study on the habitability of terrestrial exoplanets I (Brasser, Ida, Kokubo, 2012), arXiv 1210.1640.
 
 Credits
 Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).
+Blue Marble: Next Generation: NASA Earth Observatory.
 Cloud imagery derived from NASA GSFC BlueMarble2002; Reto Stöckli and Robert Simmon. Modified cloud-cover estimate by Earnalism. No NASA endorsement.
 Night lights: NASA Earth Observatory, "The Earth at night" (Black Marble 2012, Suomi NPP VIIRS data), copy via Wikimedia Commons.
 NASA Earth Observatory image, using Suomi NPP VIIRS data provided courtesy of the NOAA National Geophysical Data Center.
@@ -156,6 +159,7 @@ them (the ledger's own words, not completed from memory). A row cited in several
 - F-36: arXiv 2504.10941 (same paper as F-22.6), Tidal interactions in stellar and planetary systems (Barker, 2025), section 1.3, Eqs. 13 to 16 and the text after Eq. 16; section 1.5. https://arxiv.org/pdf/2504.10941
 
 ### 8:00 The real Earth today
+- Arithmetic behind "about 1.3 ms" (moved from the pasted text on 23 December 2026 to make room for the Blue Marble credit): 1 Jan 2016 minus 1 Jan 2015: (68.1024 - 67.6439) x 1000 / 365 = 1.2562 ms.
 - F-42, F-44: US Naval Observatory, IERS Rapid Service/Prediction Center, Monthly determinations of Delta T (TT - UT1) since 1973. https://maia.usno.navy.mil/ser7/deltat.data
 - F-23: NASA Goddard / JPL, NASA Explains Why June 30 Will Get Extra Second. https://www.nasa.gov/centers-and-facilities/goddard/nasa-explains-why-june-30-will-get-extra-second
 - F-22.6: arXiv 2504.10941, Tidal interactions in stellar and planetary systems (Barker, 2025 review). https://arxiv.org/abs/2504.10941

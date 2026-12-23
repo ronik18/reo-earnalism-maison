@@ -1,0 +1,15 @@
+{
+ "asset": "nasa-iss071e067117",
+ "checked_at": "2026-12-23T05:04:57Z",
+ "verified": [
+  "source file downloaded by this review; sha256 equals the row",
+  "NASA astronaut-photography FAQ conditions read 2026-12-23: no endorsement, not misleading, credit line equals the row, 'may be reproduced and distributed without further permission' if not marked copyrighted, no territorial limit stated",
+  "archive record page: 8256x5504, not cropped or annotated, matching the row"
+ ],
+ "missing": [
+  "licence evidence file named on the row is not on this host",
+  "the page bytes differ today (a490f89a) from the recorded 413348e0, which is not held here; re-capture and re-bind",
+  "territory and whether a monetised film is a commercial use in NASA sense: lawyer or owner decision",
+  "no non-endorsement review of the final picture and publication package"
+ ]
+}

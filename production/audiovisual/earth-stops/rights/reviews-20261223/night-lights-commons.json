@@ -1,0 +1,40 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. file on disk re-hashed by this review; sha256 equals the row (source not re-downloaded); licence evidence file present, hash equals the row; Commons file page fetched 2026-12-23: public domain tag is stated for the United States only",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/night-lights-commons.checks.json",
+   "sha256": "4a0199683c402f60f6b50fb2a164b413ba76dabce4b7324244c875f3bdf9cc56"
+  }
+ ],
+ "conditions": [
+  "source bytes not re-downloaded (HTTP 429); only a local copy was re-hashed",
+  "commercial use and IN, GB, SG, PH, TH not established",
+  "copy comes from Wikimedia Commons, outside the named NASA sources the owner directed; fetch the NASA-host file"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e"
+ },
+ "item": "asset_rights",
+ "verdict": "HOLD",
+ "reviewer": "model-reviewer-nonproducer-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-23T05:04:57Z",
+ "basis": "Model review by a non-producer. rebuilt by this review with sound/sfx/make_sfx.py; sha256 equals the row; licence evidence file present, hash equals the row; generator read: numpy synthesis from a seed, no input recording; owner's 18 December authorisation (section G item 3) is cited on the row",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261223/sound-synth-interface-tick.checks.json",
+   "sha256": "e0bc6709021e68d497cd5f5aefa46bf770d01bf290dad392aa6edff1cb911be7"
+  }
+ ],
+ "conditions": [
+  "the licence evidence file sound/sfx/licences.json states CC0-1.0 while the row says no dedication is made; correct the file or record the owner CC0 decision"
+ ],
+ "scope": {
+  "territories": [
+   "GB",
+   "IN",
+   "PH",
+   "SG",
+   "TH",
+   "US"
+  ],
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": []
+}
