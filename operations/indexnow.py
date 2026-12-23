@@ -69,6 +69,8 @@ def _queue(urls, dedupe_key, reason):
 def queue_revision(revision):
     """The title page and its learning tracks, after a revision is published, replaced or withdrawn.
     A withdrawn page is submitted too: IndexNow asks for removed URLs so engines recrawl and drop them."""
+    if not enabled():
+        return {"status": "not_needed", "url_count": 0}  # no extra queries in a publication that will not submit
     from learning.models import Track
     from web.seo import absolute
     edition_id = revision.edition_id
