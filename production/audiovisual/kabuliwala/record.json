@@ -17232,6 +17232,1398 @@
       },
       "path": "jobs/edit-kabuliwala-maskfix-pilot-rp-20261223/edit.ipynb",
       "sha256": "30aeb1a0d0a5cb2807c1e0763a61cb3b48a827ccff0c2967db777bfeb9fe6f53"
+    },
+    {
+      "bytes": 1173920,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a251b35066e60dfe965e267e55e321332104e10db8cb08eae07c5dee55ad0c3c",
+        "job_id": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-mini-default--c1": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.0674,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mini-default--c2": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.068,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c1": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0134,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c2": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0133,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c1": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.07,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c2": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.0712,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 93.8,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "anchor-mini-default--c1": 62.0,
+            "anchor-mini-default--c2": 61.99,
+            "anchor-mother-default--c1": 61.99,
+            "anchor-mother-default--c2": 62.0,
+            "anchor-rahamat-after--c1": 62.0,
+            "anchor-rahamat-after--c2": 61.99
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-mini-default--c1": 94.0,
+            "anchor-mini-default--c2": 94.1,
+            "anchor-mother-default--c1": 92.5,
+            "anchor-mother-default--c2": 93.1,
+            "anchor-rahamat-after--c1": 94.0,
+            "anchor-rahamat-after--c2": 93.9
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mini-default--c1.png",
+      "sha256": "4fea7186e68fedd5f3fefa66938249379f120e81cbfce4f93a930a89960411fb"
+    },
+    {
+      "bytes": 1169198,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a251b35066e60dfe965e267e55e321332104e10db8cb08eae07c5dee55ad0c3c",
+        "job_id": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-mini-default--c1": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.0674,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mini-default--c2": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.068,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c1": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0134,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c2": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0133,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c1": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.07,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c2": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.0712,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 93.8,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "anchor-mini-default--c1": 62.0,
+            "anchor-mini-default--c2": 61.99,
+            "anchor-mother-default--c1": 61.99,
+            "anchor-mother-default--c2": 62.0,
+            "anchor-rahamat-after--c1": 62.0,
+            "anchor-rahamat-after--c2": 61.99
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-mini-default--c1": 94.0,
+            "anchor-mini-default--c2": 94.1,
+            "anchor-mother-default--c1": 92.5,
+            "anchor-mother-default--c2": 93.1,
+            "anchor-rahamat-after--c1": 94.0,
+            "anchor-rahamat-after--c2": 93.9
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mini-default--c2.png",
+      "sha256": "3e000bee8202b66c05a494e2e18381c6033ce37f9743a1abc9862229ffc84642"
+    },
+    {
+      "bytes": 1209356,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a251b35066e60dfe965e267e55e321332104e10db8cb08eae07c5dee55ad0c3c",
+        "job_id": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-mini-default--c1": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.0674,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mini-default--c2": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.068,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c1": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0134,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c2": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0133,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c1": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.07,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c2": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.0712,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 93.8,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "anchor-mini-default--c1": 62.0,
+            "anchor-mini-default--c2": 61.99,
+            "anchor-mother-default--c1": 61.99,
+            "anchor-mother-default--c2": 62.0,
+            "anchor-rahamat-after--c1": 62.0,
+            "anchor-rahamat-after--c2": 61.99
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-mini-default--c1": 94.0,
+            "anchor-mini-default--c2": 94.1,
+            "anchor-mother-default--c1": 92.5,
+            "anchor-mother-default--c2": 93.1,
+            "anchor-rahamat-after--c1": 94.0,
+            "anchor-rahamat-after--c2": 93.9
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mother-default--c1.png",
+      "sha256": "eb1d9503f7c16d00fbd60747c0e86b5c5e089d27a49fc67261f68a1f4c6b688f"
+    },
+    {
+      "bytes": 1208571,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a251b35066e60dfe965e267e55e321332104e10db8cb08eae07c5dee55ad0c3c",
+        "job_id": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-mini-default--c1": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.0674,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mini-default--c2": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.068,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c1": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0134,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c2": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0133,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c1": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.07,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c2": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.0712,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 93.8,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "anchor-mini-default--c1": 62.0,
+            "anchor-mini-default--c2": 61.99,
+            "anchor-mother-default--c1": 61.99,
+            "anchor-mother-default--c2": 62.0,
+            "anchor-rahamat-after--c1": 62.0,
+            "anchor-rahamat-after--c2": 61.99
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-mini-default--c1": 94.0,
+            "anchor-mini-default--c2": 94.1,
+            "anchor-mother-default--c1": 92.5,
+            "anchor-mother-default--c2": 93.1,
+            "anchor-rahamat-after--c1": 94.0,
+            "anchor-rahamat-after--c2": 93.9
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mother-default--c2.png",
+      "sha256": "9026b410c3b2cf4db61a4ec9f0a0123d80d269c7e11d07d1071dd82ef9c69c54"
+    },
+    {
+      "bytes": 1149680,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a251b35066e60dfe965e267e55e321332104e10db8cb08eae07c5dee55ad0c3c",
+        "job_id": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-mini-default--c1": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.0674,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mini-default--c2": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.068,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c1": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0134,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c2": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0133,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c1": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.07,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c2": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.0712,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 93.8,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "anchor-mini-default--c1": 62.0,
+            "anchor-mini-default--c2": 61.99,
+            "anchor-mother-default--c1": 61.99,
+            "anchor-mother-default--c2": 62.0,
+            "anchor-rahamat-after--c1": 62.0,
+            "anchor-rahamat-after--c2": 61.99
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-mini-default--c1": 94.0,
+            "anchor-mini-default--c2": 94.1,
+            "anchor-mother-default--c1": 92.5,
+            "anchor-mother-default--c2": 93.1,
+            "anchor-rahamat-after--c1": 94.0,
+            "anchor-rahamat-after--c2": 93.9
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-rahamat-after--c1.png",
+      "sha256": "63adb0c94f2543be99d4e2ee8e8e3ff2fe01d579e4c3f9348ee03b7588590e61"
+    },
+    {
+      "bytes": 1149319,
+      "kind": "edit",
+      "meta": {
+        "input_zip_sha256": "a251b35066e60dfe965e267e55e321332104e10db8cb08eae07c5dee55ad0c3c",
+        "job_id": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+        "job_kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-mini-default--c1": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.0674,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mini-default--c2": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.068,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c1": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0134,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c2": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0133,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c1": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.07,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c2": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.0712,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 93.8,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "anchor-mini-default--c1": 62.0,
+            "anchor-mini-default--c2": 61.99,
+            "anchor-mother-default--c1": 61.99,
+            "anchor-mother-default--c2": 62.0,
+            "anchor-rahamat-after--c1": 62.0,
+            "anchor-rahamat-after--c2": 61.99
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-mini-default--c1": 94.0,
+            "anchor-mini-default--c2": 94.1,
+            "anchor-mother-default--c1": 92.5,
+            "anchor-mother-default--c2": 93.1,
+            "anchor-rahamat-after--c1": 94.0,
+            "anchor-rahamat-after--c2": 93.9
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "path": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-rahamat-after--c2.png",
+      "sha256": "4cb4427714f3303e70d9d296c714f6610bbce4548333c1cbf3b0402d02c26801"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -23259,6 +24651,246 @@
       },
       "result": "job_target",
       "stage": "cli"
+    },
+    {
+      "at": "2026-12-23T20:34:19.311960+00:00",
+      "detail": {
+        "actual_units": 0.0,
+        "files": [
+          "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mini-default--c1.png",
+          "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mini-default--c2.png",
+          "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mother-default--c1.png",
+          "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mother-default--c2.png",
+          "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-rahamat-after--c1.png",
+          "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-rahamat-after--c2.png"
+        ],
+        "input_zip_sha256": "a251b35066e60dfe965e267e55e321332104e10db8cb08eae07c5dee55ad0c3c",
+        "job_id": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+        "kind": "edit",
+        "model": {
+          "canvas_items": {},
+          "canvas_output": "canvas items: letterbox-trimmed source scaled to the canvas width and centred; masked outpaint of the bands (plus overlap_px into the band, strength 1.0) at about one megapixel, resized to the canvas; source pixels pasted back over the band (feather_px); prompt embedded in the 2511 Edit Plus format",
+          "canvas_pipeline": "QwenImageEditInpaintPipeline",
+          "cuda": "12.8",
+          "diffusers": "0.37.0",
+          "diffusers_pin": "diffusers==0.37.0",
+          "gpu": "NVIDIA A100 80GB PCIe",
+          "licences": {
+            "Qwen/Qwen-Image-Edit-2511": "apache-2.0"
+          },
+          "mask_items": {
+            "anchor-mini-default--c1": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.0674,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mini-default--c2": {
+              "boxes": [
+                [
+                  438,
+                  409,
+                  476,
+                  456
+                ],
+                [
+                  245,
+                  985,
+                  337,
+                  1070
+                ],
+                [
+                  589,
+                  1000,
+                  690,
+                  1077
+                ],
+                [
+                  313,
+                  706,
+                  472,
+                  876
+                ],
+                [
+                  562,
+                  740,
+                  632,
+                  876
+                ]
+              ],
+              "changed_share": 0.068,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c1": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0134,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-mother-default--c2": {
+              "boxes": [
+                [
+                  400,
+                  392,
+                  516,
+                  472
+                ]
+              ],
+              "changed_share": 0.0133,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c1": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.07,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            },
+            "anchor-rahamat-after--c2": {
+              "boxes": [
+                [
+                  404,
+                  378,
+                  563,
+                  504
+                ],
+                [
+                  329,
+                  157,
+                  622,
+                  305
+                ],
+                [
+                  329,
+                  300,
+                  424,
+                  392
+                ],
+                [
+                  560,
+                  300,
+                  622,
+                  356
+                ]
+              ],
+              "changed_share": 0.0712,
+              "feather": 12,
+              "grow": 16,
+              "outside_px": 0
+            }
+          },
+          "mask_output": "mask items: source and repaint mask (the boxes grown by grow px) resized to about one megapixel; masked inpaint of the boxes (strength 1.0, 2511 Edit Plus prompt embeds of the source and refs, true CFG); decoded, resized back to the source size; the model pasted inside the grown boxes over the source with a feather px ramp outside them",
+          "mask_pipeline": "QwenImageEditInpaintPipeline",
+          "model_load_s": 93.8,
+          "offload": "none (whole pipeline on the GPU)",
+          "output_size": "source size (LANCZOS)",
+          "peak_vram_gib": {
+            "anchor-mini-default--c1": 62.0,
+            "anchor-mini-default--c2": 61.99,
+            "anchor-mother-default--c1": 61.99,
+            "anchor-mother-default--c2": 62.0,
+            "anchor-rahamat-after--c1": 62.0,
+            "anchor-rahamat-after--c2": 61.99
+          },
+          "pipeline": "QwenImageEditPlusPipeline",
+          "repo": "Qwen/Qwen-Image-Edit-2511",
+          "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+          "seconds_per_image": {
+            "anchor-mini-default--c1": 94.0,
+            "anchor-mini-default--c2": 94.1,
+            "anchor-mother-default--c1": 92.5,
+            "anchor-mother-default--c2": 93.1,
+            "anchor-rahamat-after--c1": 94.0,
+            "anchor-rahamat-after--c2": 93.9
+          },
+          "text_encoder_precision": "bf16",
+          "torch": "2.9.1+cu128",
+          "transformer_kept_bf16": [],
+          "transformer_precision": "bf16",
+          "vae_decode": "float32",
+          "vram_gib": 79.3
+        },
+        "packages": {
+          "accelerate": "1.16.0",
+          "bitsandbytes": "0.51.0",
+          "diffusers": "0.37.0",
+          "huggingface_hub": "1.33.0",
+          "safetensors": "0.8.0",
+          "torch": "2.9.1+cu128",
+          "transformers": "5.24.1"
+        }
+      },
+      "result": "accepted",
+      "stage": "import"
     }
   ],
   "ledger": "../allowance-ledger.json",
