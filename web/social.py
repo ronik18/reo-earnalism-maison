@@ -38,13 +38,16 @@ CONFIRMATION = {
     "date": _is_past_date,
     "source": lambda value: bool(value.strip()),
     "commit": lambda value: bool(re.fullmatch(r"[0-9a-f]{40}", value)),
+    "words": lambda value: bool(value.strip()),
 }
 
 
 def confirmation_faults(record) -> list[str]:
-    """The fields of a contract's `confirmed` record that are missing or malformed."""
+    """The fields of a contract's `confirmed` record that are missing or malformed, and any it should not have: a note
+    added beside the owner's words could take them back, and this code cannot read it."""
     record = record if isinstance(record, dict) else {}
-    return [field for field, good in CONFIRMATION.items() if not (isinstance(record.get(field), str) and good(record[field]))]
+    faults = [field for field, good in CONFIRMATION.items() if not (isinstance(record.get(field), str) and good(record[field]))]
+    return faults + [field for field in record if field not in CONFIRMATION]
 
 
 def _confirmed_links():

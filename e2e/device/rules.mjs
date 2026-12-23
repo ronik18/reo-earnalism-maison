@@ -104,7 +104,7 @@ export function focusedVisible(focused) {
 export function keyboardClosed({ before, after, inputShown, urlBefore, urlAfter }) {
   return verdict([
     ...(inputShown === true || before - after >= OPENED ? ["the keyboard is still up"] : []),
-    ...(urlBefore === urlAfter ? [] : [`closing it left the page for ${urlAfter}`]),
+    ...(urlBefore === urlAfter ? [] : [`closing it left the page for ${urlAfter.split(/[?#]/)[0]}`]),
   ]);
 }
 
@@ -141,7 +141,9 @@ export function audioPartChanged(before, after) {
 /** Whether the page shown is the one asked for: "" or what is wrong. `within`: a page under that address will do. */
 export function landingProblem({ url, status, design }, asked, { within = false } = {}) {
   const [landed, wanted] = [new URL(url), new URL(asked)];
-  const at = landed.origin === wanted.origin ? landed.pathname : landed.href;
+  // Never the whole address: what is beside the path is no part of the finding, and may hold a secret.
+  const at = landed.origin === wanted.origin ? landed.pathname
+    : landed.origin === "null" ? `a ${landed.protocol} page` : `${landed.origin}${landed.pathname}`;
   if (landed.origin !== wanted.origin || !(within ? at.startsWith(wanted.pathname) : at === wanted.pathname))
     return `landed on ${at}, not ${wanted.pathname}`;
   for (const [name, value] of wanted.searchParams) if (landed.searchParams.get(name) !== value) return `landed on ${at} without ${name}=${value}`;
@@ -196,6 +198,8 @@ export const evidenceTitle = ({ physical, unconfirmed, model }) =>
 /** The revision the site under test runs: this checkout's when the run serves the site itself. Of a site someone else
  * serves it is unknown unless given. */
 export const servedRevision = ({ external, given, checkout }) => (external ? given || "unknown" : checkout);
+/** What --revision may be: a commit's hash, or "unknown". It is written into the evidence as it is given. */
+export const revisionAllowed = (given) => given === undefined || given === "unknown" || /^[0-9a-f]{7,40}$/i.test(given);
 /** The address of the site, without credentials, query or fragment. */
 export function siteAddress(address) {
   const { origin, pathname } = new URL(address);

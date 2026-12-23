@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
 from unittest import mock
+from urllib.parse import urlsplit
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -23,10 +24,10 @@ from .tt_testing import TTPageCase, sign_in
 STATIC = Path(settings.BASE_DIR) / "static/maison"
 READER = "/en/read/20000000-0000-4000-8000-000000000001/40000000-0000-4000-8000-000000000001/"
 CONFIRMATION = {"by": "owner", "date": "2026-12-22", "source": "skills/earnalism-video/references/SOCIAL_BRAND.json",
-                "commit": "f116d0cdb5157f50a222092465494ac4ed1143fd"}
-# The owner's words as the shipped contract records them.
-OWNERS_WORDS = ("I confirm the six official Earnalism social account addresses exactly as recorded in "
-                "skills/earnalism-video/references/SOCIAL_BRAND.json at commit f116d0cdb5157f50a222092465494ac4ed1143fd.")
+                "commit": "f116d0cdb5157f50a222092465494ac4ed1143fd",
+                # The owner's words as the shipped contract records them.
+                "words": "I confirm the six official Earnalism social account addresses exactly as recorded in "
+                         "skills/earnalism-video/references/SOCIAL_BRAND.json at commit f116d0cdb5157f50a222092465494ac4ed1143fd."}
 # The six addresses the owner confirmed on 22 December 2026, as SOCIAL_BRAND.json held them at commit f116d0cd. They are
 # written out here and not read from the brand records, so that an account changed in the contract and in every record
 # still fails. Changing one needs a new owner confirmation and a new record of it (the contract's `confirmed`: by, date,
@@ -129,7 +130,7 @@ class SocialLinkTests(SimpleTestCase):
         contract = json.loads((Path(settings.BASE_DIR) / "contracts/social-links.json").read_text(encoding="utf-8"))
         self.assertEqual(contract_faults(contract, brand_profiles()), [])
         self.assertEqual(contract["links"], brand_profiles())
-        self.assertEqual(contract["confirmed"], {**CONFIRMATION, "words": OWNERS_WORDS})
+        self.assertEqual(contract["confirmed"], CONFIRMATION)
         self.assertEqual(contract["links"], ACCOUNTS)
         self.assertEqual([link["url"] for link in social_links()], [brand_profiles()[key] for key in ACCOUNTS])
 
@@ -258,12 +259,21 @@ class SocialLinkTests(SimpleTestCase):
                                         "2026-W52-2", None, 20261222, "2999-01-01")),
                               ("source", ("", " ", None, 7)),
                               ("commit", ("", "f116d0c", "f116d0cdb5157f50a222092465494ac4ed1143fz", CONFIRMATION["commit"] + "0",
-                                          CONFIRMATION["commit"].upper(), CONFIRMATION["commit"] + "\n", None))):
+                                          CONFIRMATION["commit"].upper(), CONFIRMATION["commit"] + "\n", None)),
+                              ("words", ("", " ", "\n", None, 7, ["yes"]))):
             missing = {key: value for key, value in CONFIRMATION.items() if key != field}
             for confirmed in (missing, *({**CONFIRMATION, field: value} for value in values)):
                 with self.subTest(field=field, value=confirmed.get(field, "missing")):
                     self.assertEqual(confirmation_faults(confirmed), [field])
                     self.assertEqual(self.read({"confirmed": confirmed, "links": ACCOUNTS}), [])
+
+    def test_a_confirmation_with_anything_added_shows_nothing(self):
+        """A note beside the owner's words, a withdrawal above all, is not something this code can read; so nothing shows."""
+        for extra in ({"withdrawn": "2026-12-23"}, {"note": ""}, {"Words": "no"}):
+            confirmed = {**CONFIRMATION, **extra}
+            with self.subTest(extra=extra):
+                self.assertEqual(confirmation_faults(confirmed), list(extra))
+                self.assertEqual(self.read({"confirmed": confirmed, "links": ACCOUNTS}), [])
 
     def test_a_confirmation_dated_in_the_future_is_refused(self):
         today = datetime.now(timezone(timedelta(hours=14))).date()  # the latest date it is anywhere on earth
@@ -424,13 +434,22 @@ class ShellTests(TTPageCase):
             start = html.find(opening)
             if start >= 0:
                 for attrs, body in re.findall(r"<a ([^>]*)>(.*?)</a>", html[start:html.index(closing, start)], re.S):
-                    if 'target="_blank"' in attrs:
+                    href = re.search(r'href="([^"]*)"', attrs)
+                    # Any address that leaves the site counts, however the link is written; each has to open safely.
+                    if href and (re.match(r"(https?:)?//", href[1]) or 'target="_blank"' in attrs):
+                        self.assertIn('target="_blank"', attrs)
                         self.assertIn('rel="noopener"', attrs)
                         label = re.search(r'aria-label="([^"]*)"', attrs)
                         words = label[1] if label else unescape(strip_tags(body))
-                        found.append((re.search(r'href="([^"]*)"', attrs)[1], " ".join(words.split())))
+                        found.append((href[1], " ".join(words.split())))
             places.append(found)
         return places
+
+    def account_links(self, html):
+        """Every address on the whole page that is on a network's host, in any link and however it is written."""
+        hosts = {host for _, _, network, _ in NETWORKS for host in network}
+        found = map(unescape, re.findall(r"""\bhref\s*=\s*["']?([^"'\s>]+)""", html))
+        return sorted(url for url in found if (urlsplit(url).hostname or "").removeprefix("www.") in hosts)
 
     def test_every_place_that_shows_the_accounts_says_each_opens_a_new_tab(self):
         actions = ("Subscribe", *("Follow",) * 5)
@@ -459,6 +478,7 @@ class ShellTests(TTPageCase):
         html = self.rendered_with({"confirmed": CONFIRMATION, "links": partly})
         for place in self.follow_places(html):
             self.assertEqual([url for url, _ in place], [ACCOUNTS["youtube"], ACCOUNTS["threads"]])
+        self.assertEqual(self.account_links(html), sorted([ACCOUNTS["youtube"], ACCOUNTS["threads"]] * 3))
         others = {key: url.replace("theearnalism", "someone") for key, url in ACCOUNTS.items()}
         for contract in ({"confirmed": "", "links": ACCOUNTS}, {"links": ACCOUNTS}, {"confirmed": "yes", "links": ACCOUNTS},
                          {"confirmed": CONFIRMATION, "links": others},
@@ -466,13 +486,16 @@ class ShellTests(TTPageCase):
             with self.subTest(contract=contract):
                 html = self.rendered_with(contract)
                 self.assertEqual(self.follow_places(html), [[], [], []])
+                self.assertEqual(self.account_links(html), [])
                 self.assertNotIn('target="_blank"', html)
                 self.assertNotIn('id="tt-follow"', html)
                 self.assertIn('<div class="tt-strip tt-strip--bare">', html)
 
     def test_the_shipped_contract_gives_all_six_in_every_place(self):
-        for place in self.follow_places(self.client.get("/en/").content.decode()):
+        html = self.client.get("/en/").content.decode()
+        for place in self.follow_places(html):
             self.assertEqual([url for url, _ in place], list(ACCOUNTS.values()))
+        self.assertEqual(self.account_links(html), sorted(list(ACCOUNTS.values()) * 3))
 
     def test_every_icon_used_by_the_shell_is_in_the_sprite_once(self):
         html = self.html(links=ACCOUNTS)

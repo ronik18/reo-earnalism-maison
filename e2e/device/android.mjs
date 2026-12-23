@@ -64,6 +64,29 @@ export const toScreen = ({ screen, client, scale }, point) => ({
   y: Math.round(screen.y + (point.y - client.y) * scale),
 });
 
+/** Which listed phone the run drives. --device counts everything adb lists; only one that has allowed this computer will do. */
+export function choosePhone(devices, index) {
+  const serial = chooseSerial(devices.map((each) => each.serial), index);
+  if (devices.find((each) => each.serial === serial).state !== "device")
+    throw new Error("the phone has not allowed USB debugging for this computer: unlock it and tap Allow");
+  return serial;
+}
+
+/** Opens this run's own tunnels to the one named phone and connects to its Chrome through them and nothing else: the
+ * phone's 127.0.0.1:port is this machine's, and a new local port leads to that phone's Chrome. `adb` answers what adb
+ * prints; `undo` removes a tunnel, out of reach of a Ctrl-C. */
+export async function reachChrome({ adb, undo, connect, serial, port, cleanups }) {
+  await adb("-s", serial, "reverse", `tcp:${port}`, `tcp:${port}`);
+  cleanups.push(() => undo("-s", serial, "reverse", "--remove", `tcp:${port}`));
+  const local = (await adb("-s", serial, "forward", "tcp:0", "localabstract:chrome_devtools_remote")).trim();
+  if (!Number(local)) throw new Error("adb did not say which port it forwarded");
+  cleanups.push(() => undo("-s", serial, "forward", "--remove", `tcp:${local}`));
+  const endpoint = `http://127.0.0.1:${local}`;
+  const browser = await connect(endpoint);
+  cleanups.push(() => browser.close());
+  return { browser, endpoint };
+}
+
 export function readScreen(power, window) {
   if (!/mWakefulness=Awake/.test(power)) return "asleep";
   return /m(Dreaming|Showing)Lockscreen=true/.test(window) ? "locked" : "ready";
@@ -110,27 +133,24 @@ export async function androidDriver({ port, base, index, cleanups, secrets }) {
   const adbAt = await findAdb();
   if (!adbAt) throw new Error("adb is not installed");
   // Serial numbers are known before anything that could put one in an error message.
-  const serials = (await adbDevices(adbAt)).map((entry) => entry.serial);
-  secrets.push(...serials);
-  const serial = chooseSerial(serials, index);
+  const listed = await adbDevices(adbAt);
+  secrets.push(...listed.map((entry) => entry.serial));
+  const serial = choosePhone(listed, index);
   const devices = await _android.devices({ omitDriverInstall: true });
   cleanups.push(() => Promise.all(devices.map((each) => each.close())));
   const device = devices.find((each) => each.serial() === serial);
   if (!device) throw new Error("Playwright does not see the device adb lists; unlock it and allow USB debugging");
-  const adb = async (...args) => (await run(adbAt, ["-s", serial, ...args])).stdout.trim();
   const shell = async (command) => (await device.shell(command)).toString();
   const props = Object.fromEntries(await Promise.all(PROPS.map(async (name) => [name, (await shell(`getprop ${name}`)).trim()])));
 
-  // The phone's 127.0.0.1:port is this machine's 127.0.0.1:port for as long as the run lasts.
-  await adb("reverse", `tcp:${port}`, `tcp:${port}`);
-  cleanups.push(() => detached(adbAt, ["-s", serial, "reverse", "--remove", `tcp:${port}`]));
-  const local = await adb("forward", "tcp:0", "localabstract:chrome_devtools_remote");
-  cleanups.push(() => detached(adbAt, ["-s", serial, "forward", "--remove", `tcp:${local}`]));
-  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${local}`, { noDefaults: true });
-  cleanups.push(() => browser.close());
+  // The tunnels last as long as the run does.
+  const { browser, endpoint } = await reachChrome({ serial, port, cleanups,
+    adb: async (...args) => (await run(adbAt, args)).stdout,
+    undo: (...args) => detached(adbAt, args),
+    connect: (address) => chromium.connectOverCDP(address, { noDefaults: true }) });
   const page = await browser.contexts()[0].newPage();
   const common = await chromiumPage(page, base);
-  const chrome = await chromeBehind(`http://127.0.0.1:${local}`, page);
+  const chrome = await chromeBehind(endpoint, page);
   /** Removes what the run put in the phone's Chrome for this loopback address, and nothing else. */
   const forget = async () => {
     const { cookies } = await common.session.send("Network.getCookies", { urls: [`${base}/`] });

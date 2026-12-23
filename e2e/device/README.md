@@ -39,7 +39,7 @@ Evidence goes to `~/maison-device-evidence/<time>-<platform>/` (never inside the
 `evidence.json` and numbered screenshots. Serial numbers, UDIDs, device names and home folder paths are taken out of the
 JSON and of error messages, and credentials out of addresses. `site` is the address tested, without query or fragment.
 `revision` is this checkout's when the run serves the site itself; of a site you supply it is `unknown` unless you pass
-`--revision`. The exit code is 1 if anything failed.
+`--revision` (a commit hash, or `unknown`). The exit code is 1 if anything failed.
 
 A run is titled a physical device run (`"physical": true`) only when every part is proven. Android: a cabled device (not
 one reached over the network) that says what it is, shows no sign of an emulator, and whose own Chrome is the browser

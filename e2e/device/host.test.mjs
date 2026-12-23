@@ -9,7 +9,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
-import { chooseSerial, withRotationRestored } from "./android.mjs";
+import { choosePhone, chooseSerial, reachChrome, withRotationRestored } from "./android.mjs";
 import { iosDriver, startDriverServer } from "./ios.mjs";
 import { detached, onSignals, prepareEvidence, runCleanups } from "./lifecycle.mjs";
 import { cliOptions, diagnose } from "./preflight.mjs";
@@ -141,6 +141,49 @@ test("--device picks one of several phones, in the order adb lists them", async 
   const { stdout, stderr } = await promisify(execFile)(process.execPath, [path.join(import.meta.dirname, "preflight.mjs"), "self-test", "--device", "0"])
     .catch((error) => error);
   assert.match(stdout, /Node 22 or later/, stderr);
+});
+
+test("the browser is reached only through a forward this run opened to the one named phone", async () => {
+  const calls = [], undone = [], connected = [], cleanups = [];
+  const browser = { close: async () => undone.push("close the browser") };
+  const reached = await reachChrome({ serial: "R5CT1234ABC", port: 8796, cleanups,
+    adb: async (...args) => { calls.push(args.join(" ")); return args[2] === "forward" ? "40123\n" : ""; },
+    undo: async (...args) => undone.push(args.join(" ")),
+    connect: async (endpoint) => { connected.push(endpoint); return browser; } });
+  assert.deepEqual(calls, ["-s R5CT1234ABC reverse tcp:8796 tcp:8796", "-s R5CT1234ABC forward tcp:0 localabstract:chrome_devtools_remote"]);
+  assert.deepEqual(connected, ["http://127.0.0.1:40123"]);
+  assert.deepEqual(reached, { browser, endpoint: "http://127.0.0.1:40123" });
+  await runCleanups(cleanups);
+  assert.deepEqual(undone, ["close the browser", "-s R5CT1234ABC forward --remove tcp:40123", "-s R5CT1234ABC reverse --remove tcp:8796"]);
+});
+
+test("without a forwarded port nothing is connected to", async () => {
+  for (const said of ["", "0", "error: closed"]) {
+    const connected = [];
+    await assert.rejects(reachChrome({ serial: "A", port: 8796, cleanups: [], adb: async () => said, undo: async () => {},
+      connect: async (endpoint) => connected.push(endpoint) }), /port/, said);
+    assert.deepEqual(connected, [], said);
+  }
+});
+
+test("a phone that has not allowed this computer is not driven", () => {
+  const ready = { serial: "A", state: "device" }, refused = { serial: "B", state: "unauthorized" };
+  assert.equal(choosePhone([ready], undefined), "A");
+  assert.equal(choosePhone([refused, ready], 1), "A");
+  for (const [devices, index] of [[[refused], undefined], [[ready, refused], 1], [[{ serial: "C", state: "offline" }], undefined]])
+    assert.throws(() => choosePhone(devices, index), /USB debugging/);
+  assert.throws(() => choosePhone([], undefined), /adb lists none/);
+  assert.throws(() => choosePhone([ready, refused], undefined), /--device/);
+});
+
+test("a revision that is no commit hash stops the run before it starts", async () => {
+  const run = (...args) => promisify(execFile)(process.execPath, [path.join(import.meta.dirname, "run.mjs"), "ios", ...args])
+    .catch((error) => error);
+  const refused = await run("--revision", "main; see https://site.example/?token=abc");
+  assert.equal(refused.code, 2);
+  assert.match(refused.stderr, /--revision/);
+  assert.doesNotMatch(refused.stderr + refused.stdout, /token=abc/);
+  assert.doesNotMatch(refused.stdout, /MISSING|ok /, "nothing else was looked at");
 });
 
 test("safaridriver: a taken port, a program that cannot start and one that stops are each said", async () => {

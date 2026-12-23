@@ -147,6 +147,17 @@ test("a page has landed only on the address asked for, answered well, in the new
   assert.equal(rules.landingProblem(chapter, "http://x.test/en/read/1/", { within: true }), "");
 });
 
+test("an address the page strayed to is recorded without credentials, query or fragment", () => {
+  const strayed = "https://user:secret@other.example/sign-in/?token=abc#step";
+  const landed = rules.landingProblem({ url: strayed, status: 200, design: true }, "http://x.test/en/vault/");
+  assert.equal(landed, "landed on https://other.example/sign-in/, not /en/vault/");
+  // A page of the browser's own has no origin to name.
+  assert.equal(rules.landingProblem({ url: "data:text/html,token=abc", status: 200, design: true }, "http://x.test/en/vault/"),
+    "landed on a data: page, not /en/vault/");
+  const closed = rules.keyboardClosed({ before: 800, after: 800, inputShown: false, urlBefore: "http://x.test/en/", urlAfter: "http://x.test/en/search/?q=abc#x" });
+  assert.equal(closed.detail, "closing it left the page for http://x.test/en/search/");
+});
+
 test("audio counts as playing only when its clock moves", () => {
   assert.equal(outcome(rules.audioAdvances([{ time: 1, paused: false }, { time: 2.1, paused: false }])), "pass");
   assert.equal(outcome(rules.audioAdvances([{ time: 1, paused: false }, { time: 1, paused: false }])), "fail");
@@ -178,6 +189,11 @@ test("only a real Android phone is marked physical", () => {
     { "ro.hardware": "android_x86_64" }, { "ro.product.model": "Subsystem for Android(TM)" }, { "ro.product.manufacturer": "unknown" }, { "ro.product.manufacturer": "" },
     { "ro.hardware": "vbox_x86" }, { "ro.hardware": "qemu_goldfish" }, { "ro.product.manufacturer": "Genymotion Ltd" }])
     assert.equal(rules.androidIdentity({ ...phone, ...emulated }, "39041FDJH00ABC", chrome).physical, false, JSON.stringify(emulated));
+  // Said to be emulated, not merely unproven.
+  for (const emulated of [{ "ro.hardware": "cutf_cvm" }, { "ro.product.model": "Android SDK built for x86" }]) {
+    const identity = rules.androidIdentity({ ...phone, ...emulated }, "39041FDJH00ABC", chrome);
+    assert.deepEqual([identity.physical, identity.unconfirmed], [false, undefined], JSON.stringify(emulated));
+  }
 });
 
 test("anything a phone does not say, or says as unknown, is never a phone", () => {
@@ -275,6 +291,9 @@ test("the served revision of a site the run does not serve is unknown unless it 
   assert.equal(rules.servedRevision({ external: true, given: undefined, checkout }), "unknown");
   assert.equal(rules.servedRevision({ external: true, given: "9b623a5", checkout }), "9b623a5");
   assert.equal(rules.servedRevision({ external: false, given: "9b623a5", checkout }), checkout);
+  for (const good of [undefined, "unknown", "9b623a5", "9B623A5", checkout]) assert.equal(rules.revisionAllowed(good), true, String(good));
+  for (const bad of ["", "9b623a", "main", "v1.2", `${checkout}0`, "9b623a5 ", "9b623a5\n", "https://site.example/?token=abc", "Unknown "])
+    assert.equal(rules.revisionAllowed(bad), false, JSON.stringify(bad));
 });
 
 test("the site's address is kept without credentials, query or fragment, and no address carries credentials", () => {

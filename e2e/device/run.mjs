@@ -12,7 +12,7 @@ import { emulatedDriver } from "./emulated.mjs";
 import { iosDriver } from "./ios.mjs";
 import { onSignals, prepareEvidence, runCleanups } from "./lifecycle.mjs";
 import { preflight } from "./preflight.mjs";
-import { evidenceTitle, redact, sanitizeEvidence, servedRevision, siteAddress, summarize } from "./rules.mjs";
+import { evidenceTitle, redact, revisionAllowed, sanitizeEvidence, servedRevision, siteAddress, summarize } from "./rules.mjs";
 import { ROOT, startSite } from "./site.mjs";
 
 const { values, positionals: [platform] } = parseArgs({ allowPositionals: true, options: {
@@ -22,6 +22,10 @@ const { values, positionals: [platform] } = parseArgs({ allowPositionals: true, 
 const drivers = { android: androidDriver, ios: iosDriver, "self-test": emulatedDriver };
 if (!drivers[platform]) {
   console.error("usage: node e2e/device/run.mjs android|ios|self-test [--out DIR] (see e2e/device/README.md)");
+  process.exit(2);
+}
+if (!revisionAllowed(values.revision)) {
+  console.error("--revision takes a commit hash (7 to 40 hex digits) or unknown");
   process.exit(2);
 }
 const cleanups = [], secrets = [], home = homedir();
