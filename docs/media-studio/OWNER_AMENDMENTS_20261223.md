@@ -651,3 +651,15 @@ may change any pick. Not covered: publishing and its timing, accounts, spending,
 Root's decision: the logo is left off for the frames where the "Cloud time-lapse" box is under it, under the watermark
 rule of section BC and the same finding in the independent reviewer's partial check. The answer covers this question; it
 is read as no new authority over spending, publication, rights or acceptance.
+
+## BN. "Today" comes off shot 24, with a new contract version (owner messages, 23 December 2026)
+
+> What is the need for "Today" here?
+
+Root answered that the caption already says "today's rotating Earth", that contract version 6 names the tag, and asked:
+"Want me to remove "Today" from shot 24 in the next build and write the new contract version?" The owner answered:
+
+> Yes.
+
+It is a wording and picture decision for shot 24 only: no caption, narration, pass mark, gate, spend, rights or release
+change.
