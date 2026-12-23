@@ -1,0 +1,219 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-23",
+ "batch": "g8",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "answers": [
+  "revised-context-review-20261223.md (R-1)"
+ ],
+ "not_seen": "The clip was not seen laid in a cut, with sound, with captions or in real time. The maker looked at decoded frames only.",
+ "cost": "none: no generator, GPU or paid call",
+ "assets": [
+  {
+   "id": "THK-S23-3-laugh-teeth-v1",
+   "repair": "scene 23 shot 3, the laughing man's teeth, batch g8",
+   "status": "PROPOSED",
+   "answers": [
+    "R-1"
+   ],
+   "source": "production/audiovisual/thakurda/stills/stills-42efe319-c2of2/f01s023-3--c3.png",
+   "source_sha256": "372f4bbf460b8be453c4ea84227983b34acfd18b3d593070ae9f25b111f6fdea",
+   "motion_and_frames_measured_on": "the revised scene 23 context returned by the timeline owner (private; member sha256 begins c4a678e7532ed47c; film frames 32289 to 33260)",
+   "derived_from": "the picked still with the two long corner teeth painted out (still f01s023-3-teeth-even)",
+   "box0": [
+    27.49,
+    20.68,
+    1315.45,
+    745.73
+   ],
+   "box_at_in": [
+    32.92,
+    23.74,
+    1310.02,
+    742.67
+   ],
+   "box1": [
+    38.42,
+    26.84,
+    1304.53,
+    739.58
+   ],
+   "j_in": 32289,
+   "j_out": 32324,
+   "head": 12,
+   "tail": 12,
+   "caption_seen_in_the_cut": {
+    "frames": "32289 to 32320",
+    "words": "এবং সেখানে হাসির উচ্ছ্বাস উন্মুক্ত করিয়া দিয়া"
+   },
+   "clip": {
+    "file": "media/repair-assets-20261223g8/THK-S23-3-laugh-teeth-v1.mp4",
+    "sha256": "bb844c9c925ff04b189e8fc0b7c95399c03b81a6a35bdadcbba4a640a98c5f90",
+    "bytes": 1304152,
+    "frames": 60,
+    "slot_frames": 36,
+    "raw_frames_sha256": "d86de0e828985d7557d5199e4f023eaffca04ce58fa59702a258c30a208ce846",
+    "decoded_frames": 60,
+    "max_luma_step": 0.113,
+    "enlargement_max": 1.5156,
+    "edge_width_px": 2.1
+   },
+   "burned_in": "Nothing is burned in: no logo, no caption. The cut's own frames carry the small logo with the flag (with a soft glow behind it) and, on 32289 to 32320, a caption; the timeline lays both over this clip.",
+   "handles": "The cut excerpt has no handle frames for this shot: it begins on 32289, and 32325 is already shot 4. The clip's 12 head and 12 tail frames are built from the still: the head runs the measured push on backwards (extrapolated, never seen in the cut), the tail holds the last picture.",
+   "replaces": "in the cut, scene 23 shot 3, film frames 32289 to 32324 (an original picture, not an earlier repair)",
+   "film_time": [
+    "22:25.375",
+    "22:26.875"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail. Hard cut in at 32289 and out to shot 4 at 32325, as now. Do not retime, scale or move: the clip already carries the shot's push. Lay the logo and the caption over it.",
+   "conditions": [
+    "Nothing is burned in: no logo, no caption. The cut's own frames carry the small logo with the flag (with a soft glow behind it) and, on 32289 to 32320, a caption; the timeline lays both over this clip.",
+    "The cut excerpt has no handle frames for this shot: it begins on 32289, and 32325 is already shot 4. The clip's 12 head and 12 tail frames are built from the still: the head runs the measured push on backwards (extrapolated, never seen in the cut), the tail holds the last picture.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there. The frames before 32289 are outside the excerpt and were not seen."
+   ],
+   "remaining_defects": [
+    "Only the two long corner teeth are painted out, with the dark of his open mouth: 2139 pixels of the still change by more than 2 of 255, all inside the mouth box (x 540 to 745, y 330 to 425); none outside it. The upper teeth are now one even band that tapers to the corners of the mouth. They are a plain band, as they were: no single tooth is drawn.",
+    "Where the long teeth were, the cut has 2959 to 3009 light pixels a frame; the clip has none in any of the 36 slot frames.",
+    "The motion is the shot's own, measured on the cut's 36 frames and rebuilt: a push about a fixed centre that eases out and holds from about 32320. The rebuilt frames lie within 0.08 px of the fitted ones at the still's corners.",
+    "Against the cut, outside the mouth, the logo and the caption: mean difference 1.516 to 1.669 of 255 a frame; the cut is 0.575 to 0.919 lower. A clip already laid in this cut (S7-v5) came out 0.3 lower than its file, so after laying a difference of about half a level from the old shot may remain. Up to 1042 pixels a frame differ by more than 24, on the thin ink lines of hair and face: the clip's lines are a little crisper (edge width 2.1 px against the cut's 2.16).",
+    "No level change is applied. The cut shows the still about 3 of 255 lower (B, G, R: 2.6, 2.7, 3.1); most of that is the loss of the encoding step this clip also goes through (this clip, decoded, is 2.4, 1.4 and 2.3 lower than the frames given to the encoder).",
+    "Everything else the review says of this shot and of the man's changing face (J4G-8) is untouched."
+   ]
+  }
+ ],
+ "review_findings": [
+  {
+   "id": "R-1",
+   "disposition": "FIXED by maker, UNTESTED by review",
+   "what": "The two long pointed corner teeth are painted out; the upper teeth are an even band. Nothing else in the picture changes."
+  }
+ ],
+ "derived_stills": [
+  {
+   "file": "media/repair-assets-20261223g8/f01s023-3-teeth-even.png",
+   "sha256": "d4eacf825a1a0427d29b8b093c52bcafa9291e5001ef1755e96f4f0927f41ea7"
+  }
+ ],
+ "measurements": {
+  "how": "the picked still was fitted to each of the cut's 36 frames (an affine fit, logo and caption masked) to get the motion; the decoded clip was then compared with the cut frame by frame, and the still with its painted copy",
+  "still": {
+   "pixels_changed_by_more_than_2": 2139,
+   "pixels_changed_outside_the_mouth_box": 0,
+   "mouth_box_xyxy": [
+    540,
+    330,
+    745,
+    425
+   ]
+  },
+  "motion": {
+   "centre": [
+    671.82,
+    383.17
+   ],
+   "width_end": 1266.79,
+   "width_add": 11.0,
+   "ease_frames": 31.0,
+   "ease_power": 2.1,
+   "aspect": 1.77745,
+   "skew": [
+    6e-05,
+    -0.00083
+   ]
+  },
+  "against_the_cut": {
+   "mean_abs_outside_the_mouth_range": [
+    1.516,
+    1.669
+   ],
+   "signed_outside_range": [
+    -0.919,
+    -0.575
+   ],
+   "most_pixels_over_24_outside_the_mouth": 1042,
+   "light_pixels_where_the_long_teeth_were": {
+    "cut": [
+     2959,
+     3009
+    ],
+    "clip": [
+     0,
+     0
+    ]
+   },
+   "masked": "the cut's logo with its glow (frame x 1200 to 1920, y 0 to 400) and its caption (x 520 to 1400, y 820 to 1050)"
+  },
+  "step_between_frames": {
+   "cut_first_mid_last": [
+    0.64,
+    0.332,
+    0.014
+   ],
+   "clip_first_mid_last": [
+    0.599,
+    0.274,
+    0.011
+   ]
+  },
+  "handles_step_between_frames": {
+   "head_handle": [
+    0.487,
+    0.692
+   ],
+   "slot": [
+    0.009,
+    0.534
+   ],
+   "tail_handle": [
+    0.001,
+    0.008
+   ]
+  },
+  "luma": {
+   "cut_32324": 104.44,
+   "clip_32324": 102.67,
+   "cut_32325_next_shot": 51.31
+  },
+  "edge_width_px": {
+   "cut_32324": 2.16,
+   "clip_32324": 2.1
+  },
+  "box_in_the_still_xyxy": {
+   "first_handle_frame": [
+    27.49,
+    20.68,
+    1315.45,
+    745.73
+   ],
+   "at_32289": [
+    32.92,
+    23.74,
+    1310.02,
+    742.67
+   ],
+   "at_32324_and_after": [
+    38.42,
+    26.84,
+    1304.53,
+    739.58
+   ]
+  },
+  "checks": {
+   "id": "THK-S23-3-laugh-teeth-v1",
+   "decoded_frames": 60,
+   "expected_frames": 60,
+   "identical_neighbour_frames": 0,
+   "note": "the shot's own motion stops at film frame 32320; the frames after it, and the tail handle, hold one picture",
+   "mean_luma_first_slot_frame": 102.39,
+   "mean_luma_last_slot_frame": 102.67,
+   "max_luma_step": 0.113
+  }
+ },
+ "method": "Builder repair-assets-20261223g8/make.py, on its own: it reads the picked still, paints the mouth's dark over two hand-set shapes round the long teeth (antialiased, the still's own edge softness), and resamples the painted still frame by frame with the measured push. 1920x1080, 24 fps, libx264 crf 15, silent. The cut's frames were read only to measure and compare; none of their pixels is in the clip.",
+ "open": [
+  "Independent retest of the clip, and of the shot laid in the cut in real time.",
+  "The logo and caption over this shot are the timeline's.",
+  "J4G-8 (one face for the young man) is not answered here."
+ ]
+}
