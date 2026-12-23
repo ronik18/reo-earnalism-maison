@@ -58,8 +58,8 @@ JUDGED_FIX = {"voice": ("root", "the integration line redoes the named lines (El
               "picture": ("owner", "the named shots are regenerated as a fix id the owner names, or retouched: "
                                    "{cli} orchestrate --root {root}"),
               "retention": ("operator", "revise the retention input: {cli} retention --root {root} --film {film} --input <retention input>"),
-              "packaging": ("owner", "new packaging options and the owner's pick: {cli} packaging --root {root} --film {film} ..., "
-                                     "then {cli} packaging-pick"),
+              "packaging": ("root", "new packaging options and a pick (the skill picks; the owner may change it): {cli} packaging "
+                                    "--root {root} --film {film} ..., then {cli} packaging-pick ... --delegated --reason <why>"),
               "continuity": ("operator", "re-plan the season or re-cut the Shorts: {cli} season --root {root} --input <season input>"),
               "captions": ("operator", "fix the caption font or shaping (raqm), then film --shots"),
               "labels": ("root", "rebuild the film so its label is right: {cli} film --root {root} --film {film} --shots ...")}

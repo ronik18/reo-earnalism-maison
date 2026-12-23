@@ -60,7 +60,8 @@ Spot audit, the first film only (the design spec's default): one in four of its 
 enables it (agreement of at least 0.70 over at least 5 of the owner's own picks). Each autonomous pick is logged in `decisions.jsonl`
 (`decided_by: root-autonomous`) and the owner reverses any one with `choose --revert KEY`. Still owner-only inside this
 hand-over: a certain gate fail and `--override-fail`, deputy-spectacles, and any pick the owner already made (apply never overwrites it).
-The other items of that list below (packaging-pick, review, episodes --approve, make-quote, make-confirm) were not handed over.
+The other items of that list below (review, episodes --approve, make-quote, make-confirm) were not handed over. `packaging-pick` was handed over
+on 23 December 2026 (owner: "Let the skill pick"): titles and thumbnails are picked with `--delegated --reason`, recorded as the skill's, and an owner's pick is never replaced.
 
 ## Still the owner's (stop, say what is needed, carry on with everything else)
 
@@ -68,7 +69,7 @@ The other items of that list below (packaging-pick, review, episodes --approve, 
   a new paid provider or plan, ElevenLabs or any other provider's spend. Caps are ceilings, never targets.
 - Publishing or posting anything, staging on Maison, social accounts, and any provider or account mutation.
 - Rights and clearance: source clearance, the publication policy, `publication_clearance`, narration approval and `--accept-*`.
-- The owner's own watch and taste: `packaging-pick`, `review`, `episodes --approve`, `make-quote` and `make-confirm`
+- The owner's own watch and taste: `review`, `episodes --approve`, `make-quote` and `make-confirm`
   `--record` (the Modal/Colab delegation above covers the film estimate's `--record` only). `pick` was handed over for stills and clip takes
   only (the pick judge row above): a certain gate fail with `--override-fail`, deputy-spectacles and any pick the owner already made stay the owner's.
   (If the owner later hands one of these over, add a row above with their words.)
@@ -112,7 +113,7 @@ taste or cannot be undone, ask; otherwise decide.
   The owner has asked for this repeatedly and rebuked serial execution on 8 Dec.
 - Pilot one scene end to end (anchors, stills with gates, clips, `cue --fx`, `film --scene`, `film-score`, `qc`) before film-wide generation.
 - Decide root's calls without waiting: the table at the top, and the order of fixes. Do not ask the owner for what a lesson already answers.
-  The owner's own stay theirs: review hand-off and verdicts, `episodes --approve`, `packaging-pick`, `make-quote` and `make-confirm` `--record`,
+  The owner's own stay theirs: review hand-off and verdicts, `episodes --approve`, `make-quote` and `make-confirm` `--record`,
   `--override-fail`, spend past a cap, publishing, rights, design-baseline changes. A title's stills picks are root's only when the owner delegates
   them in words for that title (Bharat stills, 8 Dec) or the backtest has enabled them; clip picks go through `choose`.
 - Preflight before long or paid steps: `python3 -m eav.preflight --root R` (disk, stale cut, ungated stills); `scripts/handover_check.py` for Colab.

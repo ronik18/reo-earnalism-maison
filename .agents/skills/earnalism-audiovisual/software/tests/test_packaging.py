@@ -1,4 +1,4 @@
-"""packaging: 3 titles and 3 thumbnails with reasons and deterministic checks; the owner's pick only by packaging-pick."""
+"""packaging: 3 titles and 3 thumbnails with reasons and deterministic checks; a pick (skill or owner) only by packaging-pick."""
 import contextlib
 import hashlib
 import io
@@ -119,6 +119,78 @@ def test_write_only_under_make_packaging_and_pick_binds_sha(tmp_path, stills):
     # a new options file un-binds the old pick
     packaging.write(root, packaging.build(1, "en", "The Selfish Giant", "A wall against the children", stills))
     assert not packaging.status(root, 1)["picked"]
+
+
+def _options(tmp_path, stills):
+    root = tmp_path / "root"
+    doc = packaging.build(1, "en", "The Selfish Giant", "A wall against children", stills)
+    return root, doc, packaging.write(root, doc)[1], root / "make/packaging/film-01/pick.json"
+
+
+def test_delegated_pick_is_the_skills_and_an_owner_may_replace_it(tmp_path, stills):
+    root, _, sha, path = _options(tmp_path, stills)
+    args = ("packaging-pick", "--root", root, "--film", "1", "--title", "3", "--thumbnail", "3", "--sha", sha)
+    code, out = run(*args, "--delegated", "--reason", "true to the film, phrase first")
+    assert code == 0 and "skill's pick" in out, out
+    doc = json.loads(path.read_text())
+    assert doc["picked_by"] == "skill" and doc["authority"] == "owner delegation 2026-12-23 (BL)"
+    assert doc["reason"] == "true to the film, phrase first" and "by" not in doc and "quote" not in doc
+    st = packaging.status(root, 1)
+    assert st["picked"] and "the skill picked title 3" in st["detail"] and "owner picked" not in st["detail"]
+    assert run(*args, "--delegated", "--reason", "again")[0] == 0   # a skill pick may replace a skill pick
+    code, out = run(*args, "--by", "Owner", "--quote", "title three")
+    assert code == 0, out
+    assert json.loads(path.read_text())["picked_by"] == "owner"
+    assert "owner picked title 3" in packaging.status(root, 1)["detail"]
+
+
+@pytest.mark.parametrize("extra, why", [(["--by", "Owner"], "never carries"), (["--quote", "x"], "never carries"),
+                                        (["--quote", ""], "never carries"), ([], "needs why")])
+def test_delegated_pick_refuses_owner_words_and_no_reason(tmp_path, stills, extra, why):
+    root, _, sha, path = _options(tmp_path, stills)
+    argv = ["packaging-pick", "--root", root, "--film", "1", "--title", "3", "--thumbnail", "3", "--sha", sha, "--delegated"]
+    code, out = run(*argv, *extra, *(["--reason", "r"] if extra else []))
+    assert code == 2 and why in out and not path.exists()
+
+
+def test_owner_pick_refuses_a_reason_and_stays_bound_to_the_sha(tmp_path, stills):
+    root, _, sha, path = _options(tmp_path, stills)
+    with pytest.raises(ValueError, match="goes with --delegated"):
+        packaging.record_pick(root, 1, title=1, thumbnail_n=1, by="Owner", quote="q", reason="r", options_sha256=sha)
+    with pytest.raises(ValueError, match="current file"):
+        packaging.record_pick(root, 1, title=3, thumbnail_n=3, delegated=True, reason="r", options_sha256="0" * 64)
+    assert not path.exists()
+
+
+@pytest.mark.parametrize("title, thumb", [(1, 3), (3, 1)])
+def test_delegated_pick_refuses_a_failing_option(tmp_path, stills, title, thumb):
+    root = tmp_path / "root"
+    inp = {"schema": packaging.INPUT_SCHEMA,
+           "titles": [{"text": "x" * 90, "reason": "long"}] + [{"text": "The Selfish Giant", "reason": "plain"}] * 2,
+           "thumbnails": [{"text": "one two three four five", "still": str(stills[0]), "subjects": ["a"], "reason": "r"}]
+           + [{"text": "", "still": str(stills[1]), "subjects": ["a"], "reason": "r"}] * 2}
+    sha = packaging.write(root, packaging.build(1, "en", "t", "h", authored=inp))[1]
+    with pytest.raises(ValueError, match="no failing option"):
+        packaging.record_pick(root, 1, title=title, thumbnail_n=thumb, delegated=True, reason="r", options_sha256=sha)
+    assert not (root / "make/packaging/film-01/pick.json").exists()
+
+
+@pytest.mark.parametrize("old", ['{"by": "owner", "quote": "title 1", "title": 1, "thumbnail": 3}',
+                                 '{"picked_by": "owner"}', "not json"])
+def test_delegated_pick_never_replaces_an_owner_pick(tmp_path, stills, old):
+    root, _, sha, path = _options(tmp_path, stills)
+    path.write_text(old, encoding="utf-8")
+    with pytest.raises(ValueError, match="never replaces"):
+        packaging.record_pick(root, 1, title=3, thumbnail_n=3, delegated=True, reason="r", options_sha256=sha)
+    assert path.read_text(encoding="utf-8") == old
+
+
+def test_a_changed_pick_note_alone_keeps_the_pick_bound(tmp_path, stills):
+    root, doc, _, _ = _options(tmp_path, stills)
+    path = packaging.paths(root, 1)["options"]
+    path.write_bytes(packaging.dump({**doc, "pick": "the owner picks"}))
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert packaging.write(root, doc)[1] == sha
 
 
 def test_make_never_picks():

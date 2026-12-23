@@ -197,8 +197,8 @@ copies it. Copy it by hand to `.agents/skills/earnalism-audiovisual/references/c
 
 ## What stays with the owner
 
-A certain gate fail and `--override-fail`; deputy-spectacles; `packaging-pick`, `review`, `episodes --approve`, `make-quote`,
-`make-confirm`; and any pick the owner already made: apply never overwrites it (a pick with no author, as in older pick files,
+A certain gate fail and `--override-fail`; deputy-spectacles; `review`, `episodes --approve`, `make-quote`,
+`make-confirm`; and any pick the owner already made (`packaging-pick` is delegated since 23 December 2026): apply never overwrites it (a pick with no author, as in older pick files,
 counts as the owner's). A `needs_owner` result is the owner's to decide from the sheets. Spend, publishing, rights and clearance are
 unchanged by this command.
 

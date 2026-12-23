@@ -309,7 +309,7 @@ transcript, and the orchestrating session's retrospective. Tags: **verified** (s
   Modal rather than retry. Modal's estimate then was 5.5 to 6 hours for the first takes; say such a timing to the owner at once.
 - **Say the correction when a figure was wrong** (verified: the "one of three takes" claim was corrected to 0 failures in takes 5-8): put the right numbers in
   the retro entry the same turn.
-- **Owner-only reminders**, so no round waits on a question root may answer: review hand-off and verdicts, `episodes --approve`, `packaging-pick`, a certain
+- **Owner-only reminders**, so no round waits on a question root may answer: review hand-off and verdicts, `episodes --approve` (`packaging-pick` left this list on 23 December 2026), a certain
   gate fail's `--override-fail`, spend past a cap, publishing and rights stay with the owner; root decides the judgement calls of `autonomy.md` without waiting
   and logs them. Stills picks stay a recommendation until the backtest passes, unless the owner delegates them in words.
 

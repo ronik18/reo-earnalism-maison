@@ -1,5 +1,5 @@
 """packaging: three title options and three thumbnail variants per film, each with a one-line reason (growth engine design,
-"Packaging protocol"). The owner picks; this module only proposes and checks.
+"Packaging protocol"). The skill picks under the owner's delegation (23 December 2026); the owner may change any pick.
 
 `build` makes the `eav.packaging/1` document from the film's title, language, hook line and chosen still(s), or from an
 authored `eav.packaging-input/1` file (3 titles, 3 thumbnails, each with its reason). Without an authored file the options
@@ -13,8 +13,11 @@ Deterministic checks, each pass / fail / not_run:
   measured), Bengali shaping (raqm present, no tofu, every conjunct actually fused), and no logo (protected logo rule:
   `thumbnail.logo_asset_path()` stays None and no variant carries a logo).
 
-The owner's pick is `make/packaging/<film>/pick.json` (`eav.packaging-pick/1`), written only by `eav packaging-pick` with
-the owner's name and bound to the options' sha256. `make` never calls it. Nothing here posts, uploads or calls a provider.
+The pick is `make/packaging/<film>/pick.json` (`eav.packaging-pick/1`), written only by `eav packaging-pick` and bound to
+the options' sha256. `picked_by` says who picked: "skill" (`--delegated`, with its reason, never an owner's name or words) or
+"owner" (name and words; a file without `picked_by` is the owner's). A delegated pick refuses a failing option and never
+replaces an owner's pick. A pick is not acceptance of the finished thumbnail. `make` never calls it. Nothing here posts,
+uploads or calls a provider.
 """
 import hashlib
 import json
@@ -27,6 +30,7 @@ from . import film, promo, thumbnail
 SCHEMA = "eav.packaging/1"
 INPUT_SCHEMA = "eav.packaging-input/1"
 PICK_SCHEMA = "eav.packaging-pick/1"
+DELEGATION = "owner delegation 2026-12-23 (BL)"   # docs/media-studio/OWNER_AMENDMENTS_20261223.md
 DIR = Path("make") / "packaging"
 OPTIONS = 3
 TITLE_BAND = {"en": (10, 70), "bn": (6, 60)}   # visible characters (house rule, proposal): YouTube cuts long titles
@@ -231,7 +235,7 @@ def build(film_, language, title, hook, stills=(), *, subjects=(), authored=None
     return {"schema": SCHEMA, "film": film_id(film_), "language": language,
             "source": {"title": _norm(title), "hook": _norm(hook)}, "titles": titles, "thumbnails": thumbs,
             "summary": {s: sum(1 for c in rows if c["status"] == s) for s in ("pass", "fail", "not_run")},
-            "pick": "the owner picks with `eav packaging-pick`; make never picks"}
+            "pick": "picked with `eav packaging-pick`: by the skill (owner delegation) or the owner; make never picks"}
 
 
 def dump(doc) -> bytes:
@@ -248,29 +252,71 @@ def write(root, doc) -> tuple:
     leaves an older pick bound to the old sha256, so that pick no longer counts."""
     p = paths(root, doc["film"])["options"]
     data = dump(doc)
+    try:   # a change of the "pick" note alone is no new options: keep the bytes, so a pick stays bound
+        old = p.read_bytes()
+        if {**json.loads(old), "pick": doc["pick"]} == doc:
+            data = old
+    except (OSError, ValueError, TypeError):
+        pass
     if not (p.is_file() and p.read_bytes() == data):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(data)
     return p, hashlib.sha256(data).hexdigest()
 
 
-def record_pick(root, film_, *, title, thumbnail_n, by, quote, options_sha256) -> Path:
-    """The owner's pick, bound to the options file it was made on. ValueError on any mismatch."""
+def _picked_by(pick) -> str:
+    """"skill" only when the record says so: an older or unreadable pick is the owner's."""
+    return "skill" if isinstance(pick, dict) and pick.get("picked_by") == "skill" else "owner"
+
+
+def record_pick(root, film_, *, title, thumbnail_n, options_sha256, by=None, quote=None, delegated=False,
+                reason=None) -> Path:
+    """The owner's pick (by, quote) or the skill's delegated one (reason), bound to the options file it was made on.
+    ValueError on any mismatch."""
     p = paths(root, film_)
     if not p["options"].is_file():
         raise ValueError(f"no {p['options']}: run `eav packaging` first")
     sha = hashlib.sha256(p["options"].read_bytes()).hexdigest()
     if options_sha256 != sha:
-        raise ValueError(f"the options file is {sha}, not {options_sha256}: the owner picks on the current file")
-    if not _norm(by) or not _norm(quote):
-        raise ValueError("the pick needs the owner's name (--by) and words (--quote)")
+        raise ValueError(f"the options file is {sha}, not {options_sha256}: pick on the current file")
+    if delegated:
+        if by is not None or quote is not None:
+            raise ValueError("--delegated takes --reason only: a skill's pick never carries an owner's name (--by) or words (--quote)")
+        if not _norm(reason):
+            raise ValueError("a delegated pick needs why (--reason)")
+    elif reason is not None:
+        raise ValueError("--reason goes with --delegated; an owner's pick carries --by and --quote")
+    elif not _norm(by) or not _norm(quote):
+        raise ValueError("the pick needs the owner's name (--by) and words (--quote), or --delegated --reason")
     for n in (title, thumbnail_n):
         if n not in range(1, OPTIONS + 1):
             raise ValueError(f"a pick is 1-{OPTIONS}, not {n}")
-    doc = {"schema": PICK_SCHEMA, "film": film_id(film_), "options_sha256": sha, "title": title, "thumbnail": thumbnail_n,
-           "by": _norm(by), "quote": _norm(quote)}
+    doc = {"schema": PICK_SCHEMA, "film": film_id(film_), "options_sha256": sha, "title": title, "thumbnail": thumbnail_n}
+    if delegated:
+        options = json.loads(p["options"].read_bytes())
+        for kind, n in (("titles", title), ("thumbnails", thumbnail_n)):
+            bad = [c["check"] for c in options[kind][n - 1]["checks"] if c["status"] == "fail"]
+            if bad:
+                raise ValueError(f"{kind[:-1]} {n} fails {', '.join(bad)}: a delegated pick takes no failing option")
+        if p["pick"].exists():
+            try:
+                old = json.loads(p["pick"].read_text(encoding="utf-8"))
+            except ValueError:
+                old = None
+            if _picked_by(old) == "owner":
+                raise ValueError(f"{p['pick']} holds the owner's pick (or cannot be read): a delegated pick never replaces it")
+        doc.update(picked_by="skill", authority=DELEGATION, reason=_norm(reason))
+    else:
+        doc.update(picked_by="owner", by=_norm(by), quote=_norm(quote))
     p["pick"].write_bytes(dump(doc))
     return p["pick"]
+
+
+def _who(pick) -> str:
+    what = f"title {pick['title']} and thumbnail {pick['thumbnail']}"
+    if _picked_by(pick) == "skill":
+        return f"the skill picked {what} ({pick.get('authority')})"
+    return f"owner picked {what}"
 
 
 def status(root, film_) -> dict:
@@ -290,7 +336,7 @@ def status(root, film_) -> dict:
     s = doc.get("summary") or {}
     return {"present": doc.get("schema") == SCHEMA, "picked": picked, "fails": s.get("fail", 0), "not_run": s.get("not_run", 0),
             "detail": f"{s.get('pass', 0)} check(s) pass, {s.get('fail', 0)} fail, {s.get('not_run', 0)} not run; "
-                      + (f"owner picked title {pick['title']} and thumbnail {pick['thumbnail']}" if picked else "no owner pick")}
+                      + (_who(pick) if picked else "no pick")}
 
 
 def cmd_packaging(args):
@@ -303,16 +349,18 @@ def cmd_packaging(args):
         bad = [f"{c['check']} {c['status']}" for c in o["checks"] if c["status"] != "pass"]
         print(f"{kind} {o['n']}: {o['text'] or '(picture only)'} - {o['reason']}" + (f" [{'; '.join(bad)}]" if bad else ""))
     print(f"Wrote {path} (sha256 {sha}); nothing is posted or uploaded.")
-    print(f"Next: the owner picks: eav packaging-pick --root {args.root} --film {doc['film']} --title N --thumbnail M "
-          f"--by <owner> --quote \"<the owner's words>\" --sha {sha}")
+    print(f"Next: pick (the skill, by the owner's delegation): eav packaging-pick --root {args.root} --film {doc['film']} "
+          f"--title N --thumbnail M --delegated --reason \"<why: true to the film, search phrase first>\" --sha {sha} "
+          "(an owner's own pick: --by and --quote instead)")
     return 0
 
 
 def cmd_packaging_pick(args):
     p = record_pick(args.root, args.film, title=args.title, thumbnail_n=args.thumbnail, by=args.by, quote=args.quote,
-                    options_sha256=args.sha)
-    print(f"Recorded the owner's pick in {p}.")
-    print("Next: make the thumbnail from the picked variant; publishing stays root's step after G6")
+                    options_sha256=args.sha, delegated=args.delegated, reason=args.reason)
+    who = f"the skill's pick ({DELEGATION}); the owner may change it" if args.delegated else "the owner's pick"
+    print(f"Recorded {who}, in {p}.")
+    print("Next: make the thumbnail from the picked variant; it is still independently reviewed; publishing stays the owner's")
     return 0
 
 

@@ -33,8 +33,9 @@ Standing rules (references/distribution-strategy.md). Tick each one in YouTube S
 - [ ] Audience: {audience}
       Keep the per-video rationale with the reviewed package; website account ages do not determine this selection.
 - [ ] Description pasted unchanged from `{description}` (it carries the AI credits and the "How it was made" line).
-- [ ] Title from the owner's packaging pick (`make/packaging/{target}/pick.json`): Bengali title || author || romanised
-      title, one subject, no clickbait the film does not pay off.
+- [ ] Title from the packaging pick (`make/packaging/{target}/pick.json`; its `picked_by` says who picked: the skill
+      under the owner's delegation, or the owner): Bengali title || author || romanised title, one subject, no clickbait
+      the film does not pay off.
 - [ ] Thumbnail from the same pick (no logo on the thumbnail).
 - [ ] Chapters present when the description has them; captions file uploaded (`film/{target}/{target}.vtt`).
 - [ ] Added to its playlist (series, else author) and the end screen points to the next film in that playlist.

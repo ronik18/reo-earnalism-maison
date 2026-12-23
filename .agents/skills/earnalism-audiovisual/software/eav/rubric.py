@@ -926,7 +926,7 @@ def _r_retention(c, d):
 
 def _r_packaging(c, d):
     st = packaging.status(c.root, c.target)
-    want = "3 titles and 3 thumbnails with their checks, and the owner's pick"
+    want = "3 titles and 3 thumbnails with their checks, and a recorded pick (the skill's or the owner's)"
     if not st["present"]:
         return c.item(d, _soft(c, d, "not_run"), st["detail"], want)
     ok = st["picked"] and st["fails"] == 0

@@ -13,7 +13,8 @@ Cadence, Shorts count, AI disclosure and reach rules: [distribution strategy](di
 
 ```
 eav packaging --root R --film N --lang bn --title "<export title>" --hook "<hook line>" --still S [--subject "<the one subject>"] ... [--options in.json]
-eav packaging-pick --root R --film N --title 1-3 --thumbnail 1-3 --by <owner> --quote "<owner's words>" --sha <options sha256>   # OWNER ONLY
+eav packaging-pick --root R --film N --title 1-3 --thumbnail 1-3 --by <owner> --quote "<owner's words>" --sha <options sha256>   # an owner's pick
+eav packaging-pick --root R --film N --title 1-3 --thumbnail 1-3 --delegated --reason "<why>" --sha <options sha256>   # the skill's pick
 ```
 
 Writes `make/packaging/film-NN/options.json` (schema `eav.packaging/1`) and nothing else: 3 title options and 3 thumbnail variants, each
@@ -28,7 +29,7 @@ at least 6 px of strongly inked rows); Bengali shaping (libraqm present, no char
 consonant-virama-consonant conjunct shaped narrower than its parts, i.e. really fused); no logo (`thumbnail.logo_asset_path()` stays None;
 the protected logo rule is unchanged). Use YouTube's own title/thumbnail test where the account has it.
 
-The owner's pick is `pick.json` (`eav.packaging-pick/1`), bound to the options file's sha256: a new options file un-binds the old pick.
+The pick is `pick.json` (`eav.packaging-pick/1`), bound to the options file's sha256: a new options file un-binds the old pick. **The skill picks** (owner, 23 December 2026): among options with no failing check, the one true to the film with the search phrase first; the record says the skill picked and why, never replaces an owner's pick, and the owner may change it. No paid scorer while spending is zero.
 
 ## Retention plan (`eav retention`)
 

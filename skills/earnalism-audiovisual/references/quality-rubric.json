@@ -8,7 +8,7 @@
      "fix": {"who": "root", "text": "fix the failing shots (a fix round or the owner's pick): {cli} orchestrate --root {root}"}},
     {"id": "picture.packaging", "dimension": "picture", "blocking": false, "waivable": true, "when": "growth",
      "reads": "packaging",
-     "fix": {"who": "owner", "text": "advice only (proposal): {cli} packaging --root {root} --film {film} ..., then the owner runs {cli} packaging-pick"}},
+     "fix": {"who": "root", "text": "advice only (proposal): {cli} packaging --root {root} --film {film} ..., then {cli} packaging-pick (--delegated --reason, or the owner's own pick)"}},
     {"id": "picture.film_score", "dimension": "picture", "blocking": true, "waivable": true,
      "reads": "film_score", "min": "film_quality.FILM_QUALITY_MIN",
      "fix": {"who": "root", "text": "score the current cut, or fix its findings and rerun film: {cli} film-score {target} --root {root}"}},

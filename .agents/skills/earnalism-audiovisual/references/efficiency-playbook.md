@@ -71,7 +71,7 @@ the skill or the plan, then generate the rest. Never assemble the whole film wit
 - Root decides without waiting (record in `decisions.jsonl`): the judgement calls in [autonomy](autonomy.md): `breath_min`, `cut_at`,
   Wan beat and resolution, peaks, review fixes, sound names, consistency edits, plan approval after an independent review, re-plans
   with a logged reason, the film estimate within the caps, hosted-provider terms only on the owner's acceptance.
-- The owner's: review hand-off and verdicts (`review`), `episodes --approve`, `packaging-pick`, `make-quote` and `make-confirm`
+- The owner's: review hand-off and verdicts (`review`), `episodes --approve`, `make-quote` and `make-confirm`
   `--record`, a certain gate fail with `--override-fail`, deputy-spectacles, spend past a cap or on a new provider, publishing, rights.
   Picks: root makes clip picks through `choose`; stills picks stay a recommendation until the backtest passes (18% agreement on
   44 sets, 7 Dec: not enabled), unless the owner delegates a title's picks in words (Bharat stills, 8 Dec: "run the judge and pick

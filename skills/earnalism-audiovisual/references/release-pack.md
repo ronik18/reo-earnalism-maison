@@ -51,9 +51,13 @@ Decisions, one change at a time, each logged with `decide.py`; under 10 videos e
 
 ## Who does what
 
-Autonomous: research, drafting, scoring, checking, reading exports, recommending. The owner's: publishing and its
-timing, the thumbnail and title pick (until they delegate it), connecting accounts, any spend. No bought, traded or
-coordinated engagement, ever.
+Autonomous: research, drafting, scoring, checking, reading exports, recommending, and picking titles and thumbnails.
+The skill picks (owner, 23 December 2026: "Let the skill pick"): an option that passes the packaging checks, is true to the
+film and puts the search phrase first; the owner may override any pick at any time. `eav packaging-pick --delegated
+--reason` records the film's pick where `eav packaging` made the options; elsewhere it goes in the title's
+`decisions.jsonl` with its reason. A pick is not acceptance of the finished thumbnail, which is still independently
+reviewed. No paid scorer while spending is zero. The owner's: publishing and its timing, connecting accounts, any spend.
+No bought, traded or coordinated engagement, ever.
 
 ## What is automated today
 
@@ -61,6 +65,7 @@ coordinated engagement, ever.
 |---|---|
 | Title and thumbnail drafts (`eav packaging`), retention plan, weekly CSV report (`eav analytics`), descriptions and chapters (`eav social`), trailer, reel and thumbnail drafts (`eav promo`) | exist, built for the **book** film route; `make` does not run the growth commands |
 | The pack for Earth-line films | by hand from these rules |
-| Demand research, hashtag choice, per-Short and per-Reel reading, the pack completeness check | **not built** |
+| The pack completeness check (`eav release-pack init` and `check`, any film line, `make/release-pack/<film>/pack.json`) | exists; run by hand; a pass is completeness only, not a review or a permission to publish |
+| Demand research, hashtag choice, per-Short and per-Reel reading | **not built** |
 
 No rule here promises views or income; the revenue goal is a target that the measurements above are read against.

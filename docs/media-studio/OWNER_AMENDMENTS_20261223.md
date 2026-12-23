@@ -633,3 +633,13 @@ never covers on-screen text (BC) stands.
 Root's reading: every film is prepared with its release pack by default
 (`skills/earnalism-audiovisual/references/release-pack.md`). It widens no authority: publishing, picks, accounts and
 spending stay as before, and no views or income are promised.
+
+## BL. The skill picks titles and thumbnails (owner answer, 23 December 2026)
+
+Asked "Should the skill pick titles and thumbnails itself?", the owner answered:
+
+> Let the skill pick
+
+Root's reading: the title and thumbnail pick is delegated to the skill for every film, Short and Reel. A skill's pick is
+recorded as the skill's, with its reason, and never as the owner's; it cannot replace a pick the owner made, and the owner
+may change any pick. Not covered: publishing and its timing, accounts, spending, and acceptance of the finished thumbnail.

@@ -34,7 +34,7 @@ Blocking items hold G5 on a `fail` or `not_run`. Advisory items are listed and n
 | Item | Reads | Threshold (by reference) | Kind | Waiver | Fix by |
 |---|---|---|---|---|---|
 | `picture.shot_scores` | the shot-score files of the film's shots (a derived language reads its source's) | every shot at least `shotscore.THRESHOLD` | blocking | waivable | root |
-| `picture.packaging` | `make/packaging/<film>/options.json` and the owner's `pick.json` (growth engine; owner-approved 4 Dec 2026, advisory) | no failed packaging check, and the owner's pick bound to the current options | advisory | waivable | owner |
+| `picture.packaging` | `make/packaging/<film>/options.json` and `pick.json` (the skill's delegated pick or the owner's; growth engine; owner-approved 4 Dec 2026, advisory) | no failed packaging check, and a pick bound to the current options | advisory | waivable | root |
 | `picture.film_score` | the film's `film_scored` event for this exact cut | at least `film_quality.FILM_QUALITY_MIN` (the owner's `--accept-film-score` of exactly that score is cited) | blocking | waivable | root |
 | `motion.shot_span` | the cut's recorded shot spans (only with a confirmed pack) | each cut within `pack.pacing.shot_seconds_hint` | advisory | waivable | root |
 | `motion.clips_gate` | the motion gate state of each Wan take | no take `fail` or `not_run` (`review` is advisory) | blocking | waivable | root |

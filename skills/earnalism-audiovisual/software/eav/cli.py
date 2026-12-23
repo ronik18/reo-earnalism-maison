@@ -14632,7 +14632,7 @@ def cmd_sound_cues(args):
 
 
 SELF_NEXT = ("init-original", "sound-cues", "make", "make-quote", "make-confirm", "make-review", "promo", "packaging", "packaging-pick", "retention", "identity-film",
-             "benchmark", "season", "analytics", "critique", "critique-loop", "choose", "retro", "evolve",
+             "benchmark", "season", "analytics", "release-pack", "critique", "critique-loop", "choose", "retro", "evolve",
              "modal-inputs", "media-push", "media-pull", "media-check", "schedule", "motion-samples")   # these print their own single Next: line (main adds none)
 
 ACCEPTANCE_PREFIXES = ("prove-", "measure-", "source-compare", "ref-compare")   # acceptance records sit beside the film route: its Next: line is not theirs
@@ -14677,6 +14677,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "init-original": lambda a: _grow
             "benchmark": lambda a: _growth("benchmark", "cmd_benchmark", a),
             "season": lambda a: _growth("season", "cmd_season", a),
             "analytics": lambda a: _growth("analytics", "cmd_analytics", a),
+            "release-pack": lambda a: _growth("releasepack", "cmd", a),
             "critique": lambda a: _growth("critique", "cmd_critique", a),
             "critique-loop": lambda a: _growth("critique", "cmd_critique", a),
             "choose": cmd_choose, "retro": cmd_retro, "evolve": cmd_evolve, "claims": cmd_claims,
@@ -15421,13 +15422,16 @@ def _parser():
     s.add_argument("--subject", action="append", help="the one subject of each --still, in the same order")
     s.add_argument("--options", help="an authored eav.packaging-input/1 file (3 titles, 3 thumbnails, reasons)")
     s.add_argument("--fonts-dir")
-    s = add("packaging-pick", help="OWNER ONLY: record the owner's title and thumbnail pick (make never runs it)")
+    s = add("packaging-pick", help="record the title and thumbnail pick: the skill's (--delegated --reason; owner "
+                                   "delegation 2026-12-23) or the owner's (--by --quote); make never runs it")
     s.add_argument("--film", required=True)
     s.add_argument("--title", type=int, required=True)
     s.add_argument("--thumbnail", type=int, required=True)
-    s.add_argument("--by", required=True)
-    s.add_argument("--quote", required=True)
-    s.add_argument("--sha", required=True, help="the sha256 of the options.json the owner picked on")
+    s.add_argument("--by", help="an owner's pick: the owner's name")
+    s.add_argument("--quote", help="an owner's pick: the owner's words")
+    s.add_argument("--delegated", action="store_true", help="the skill's pick: recorded as the skill's, never the owner's")
+    s.add_argument("--reason", help="why the skill picked these (with --delegated)")
+    s.add_argument("--sha", required=True, help="the sha256 of the options.json picked on")
     s = add("retention", help="the retention plan of one film (make/retention/<film>.json)")
     s.add_argument("--film", required=True)
     s.add_argument("--input", required=True, help="the eav.retention-input/1 file")
@@ -15447,6 +15451,10 @@ def _parser():
     s.add_argument("--out")
     s.add_argument("--record", action="store_true",
                    help="also write <root>/analytics/<week>.json and one decision row in <root>/decisions.jsonl (needs --week)")
+    s = add("release-pack", help="the Shorts, Reels, thumbnails, covers and metadata a film ships with "
+                                 "(make/release-pack/<film>/pack.json); check is completeness only")
+    s.add_argument("action", choices=("init", "check"))
+    s.add_argument("--film", required=True, help="the film's id (any film line)")
     from . import critique   # the critique step (critique, critique-loop): its own command, never run by make
     critique.add_parsers(add)
     s = add("evolve", help="the bounded, resumable loop: orchestrate, critique, retro, accept one bounded policy change; stops "
