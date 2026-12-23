@@ -44,7 +44,25 @@ Minor, no change proposed: a thin globe limb, orbit dash or ring crosses the rec
 
 ## Two things the preview shows about the mark itself
 
-- The lockup's gold tagline "Where Learning Becomes Earning" is weak against the golden glow, most on dark frames. The
+- The lockup's gold tagline "Where Learning Becomes Earning" is weak against the glow, most on bright frames (the glow was softened on 23 December at the owner's choice). The
   logo may not be altered; a variant of the lockup made for video would be the owner's asset to approve.
 - At a 390 px wide view the symbol reads; the three text lines do not (the mark is about 74 px wide). This follows
   from the 19% size.
+
+## Added the same day: the automatic check and the glow
+
+Owner rule (bookends.md): the mark never covers on-screen text, in any frame. `eav film-check --stage master --picture
+<unwatermarked master>` (`watermark_clear`, LR-037) read all 12,879 frames of V10: it flags all 16 shots above and
+one false alarm (shot 45, 4 frames near 06:07, no text there). Its thresholds were chosen on this film, so this is not
+a held-out proof, and it misses faint or fading text (shot 03's label is seen from about 19.0 s, flagged from 19.5 s).
+Until the labels move, the mark can be left off with
+`watermark.py --off-frames 66-211,457-532,1271-1395,3150-3327,4993-5104,6010-6077,6977-7191,8325-8389,8857-8967,9489-9663,9696-9842,9845-10025,11303-11469,11578-11970,12180-12264,12527-12630`
+(the check's ranges, half a second wider each side, without shot 45's). The owner then chose a middle glow strength
+(`watermark-still-sheet-v3.png`); the lockup, its size and position are unchanged.
+
+## Later the same day: the tagline
+
+Owner: "Choose the Golden glow in a softer way so that 'Where Learning Becomes Earning' text is clearly readable."
+The glow is softer, the tagline row gets little of it and a soft dark edge shaped by its letters, and the REO line a
+light of its own (`watermark-still-sheet-v4.png`). This replaces the "gold tagline is weak" note above. At a 390 px
+view the three text lines are still too small to read: that follows from the 19% size.
