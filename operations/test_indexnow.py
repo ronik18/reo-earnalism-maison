@@ -57,6 +57,12 @@ class IndexNowTests(TestCase):
         self.assertTrue(response["Content-Type"].startswith("text/plain"))
         self.assertEqual(self.client.get("/0000000000000000000000000000000.txt").status_code, 404)
 
+    def test_bing_webmaster_verification_file_is_served_at_the_root(self):
+        response = self.client.get("/BingSiteAuth.xml")
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response["Content-Type"].startswith("application/xml"))
+        self.assertIn("<user>322D407C484ABE30C380DF0F4221EF76</user>", response.content.decode())
+
     def test_local_builds_never_queue(self):
         from operations.cache import queue_catalog_purge
         queue_catalog_purge(Revision.objects.get(edition_id=EN, state="live"))

@@ -37,6 +37,18 @@ def key():
     return getattr(settings, "INDEXNOW_KEY", "") or KEY
 
 
+# Bing Webmaster Tools site verification for https://theearnalism.com/ (the file the owner downloaded,
+# 23 Dec 2026). Like the IndexNow key, it is public by design and proves only control of the host.
+BING_SITE_AUTH = '<?xml version="1.0"?>\n<users>\n\t<user>322D407C484ABE30C380DF0F4221EF76</user>\n</users>\n'
+
+
+@require_safe
+def bing_site_auth(request):
+    response = HttpResponse(BING_SITE_AUTH, content_type="application/xml; charset=utf-8")
+    response["Cache-Control"] = "public,max-age=86400"
+    return response
+
+
 @require_safe
 def key_file(request):
     response = HttpResponse(key(), content_type="text/plain; charset=utf-8")
