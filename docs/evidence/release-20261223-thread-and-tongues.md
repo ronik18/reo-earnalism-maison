@@ -1,0 +1,23 @@
+# Release record, 23 Dec 2026: the Thread and Tongues design, switched on
+
+- **Owner instructions:** "Once all the code changes related to the new UI is merged into main, deploy in production." then "Merge and switch on" (23 Dec 2026). The owner had been told that no real phone had been tested and that on a landscape phone with the mini player open little of the page is left.
+- **Pull request:** ronik18/reo-earnalism-maison#140, merged as `4ac74e84cd608b7aab9cba8ce77a93ca8c7fb712` after all four checks passed on its head `90b8ed04`. The merged tree is the reviewed tree.
+
+## Release
+
+- **Database:** no migration in `419dd766..4ac74e84`; nothing was written to the database.
+- **Static release `121aeb50d511c17f5796152a124279f1c59e29531672df4ef982e17e89d7402e`:** built by the rule in `docs/PROJECT_STATE.md` section 7 from `git archive origin/main`, `npm ci`, `npm run build`, `manage.py prepare_public_assets`. 273 files, 12,261,853 bytes. Uploaded to `reo-earnalism-maison-public` through the Cloudflare API with `If-None-Match: *` (273 created, none overwritten) and verified 273/273 over `https://assets-maison.theearnalism.com` by SHA-256, length, `Content-Type` and `Cache-Control`.
+- **Service:** `srv-dbunbd8jo6nc73akbng0`. Before: `dep-dcl3v1rncjis73eo3c20`, commit `419dd766`, release `88ddcc480a4121ded97a588fb923cd88b4ed4ef16dffe831d0f73580d11fde41`.
+- **Deploy 1 (new code and release, design `bf`):** `dep-dclnlbu1egvs73cl1jug`, commit `4ac74e84`, live at 07:45:28 UTC.
+- **Deploy 2 (`MAISON_DESIGN=tt`):** `dep-dclnp8lbedkc7386pbig`, same commit, live at 07:52:26 UTC.
+
+## Checks on theearnalism.com (Chromium, signed out, 390 and 1440 px)
+
+- Before, after deploy 1 and after deploy 2: every public page, with no failed request, script error, missing stylesheet, broken image or horizontal overflow. The only 404 is the address requested to see the not-found page. 72 visits before and after deploy 1 (all `bf`), 74 after deploy 2 (all `tt`).
+- Home page: each of its eight sections is fully visible once scrolled to, at both widths; the six follow links carry the confirmed addresses and open in a new tab. A whole-page capture taken without scrolling shows blank bands, because the sections fade in as they are scrolled into view.
+- **Not checked:** any real phone, Safari, Firefox, anything behind sign-in, audio playback on the live site, and `/api/v1/health/ready` (not probed).
+
+## Rollback
+
+- **Design only:** set `MAISON_DESIGN` to `bf` on the service and redeploy `4ac74e84`.
+- **Everything:** also set `STATIC_RELEASE_ID` back to `88ddcc480a4121ded97a588fb923cd88b4ed4ef16dffe831d0f73580d11fde41` and deploy `419dd766`.
