@@ -51,7 +51,7 @@ def test_lockup_file_and_resample_unchanged(tmp_path):
     gold = np.array(wm.tagline_shade(mark))[..., :3][0, 0]
     cream = np.array(wm.small_line_light(mark))[..., :3][0, 0]
     assert gold.max() < 40 and cream.min() > 180             # dark behind the gold line, light behind the dark-red one
-    assert (lw, x + lw, y) == (244, W - 32, 32)          # 19% wide, 2.5% margin
+    assert (lw, x + lw, y) == (512, W - 32, 32)          # 40% wide, 2.5% margin
 
 
 def test_composite(tmp_path):

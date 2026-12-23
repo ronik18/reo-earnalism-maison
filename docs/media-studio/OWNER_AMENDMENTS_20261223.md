@@ -590,3 +590,12 @@ use, filed as that video's asset, not from the current film's footage.
 
 Reading (standing): every line of the logo watermark reads clearly; the glow and what sits behind each line are
 shaped for it, with the logo's own pixels unchanged.
+
+## BG. A bigger logo (owner message, 23 December 2026)
+
+> Make the logo zoomed in and bigger so that it is readable on all devices.
+
+Reading (standing): the watermark is enlarged from 19% to 40% of the frame width, at which all three lines read on a
+desktop, a tablet and a phone held sideways. On a phone held upright the two small lines stay too small: this lockup
+would need most of the frame's width there. The logo itself is unchanged, and the rule that the mark never covers
+on-screen text (section BC) applies to the larger rectangle.

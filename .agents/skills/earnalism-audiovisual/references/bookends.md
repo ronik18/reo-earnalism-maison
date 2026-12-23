@@ -10,8 +10,8 @@ Every Earnalism film opens and closes the same way, whatever tool made the middl
 | End sequence (see below) | last 20 s or less | Bengali appeal, red Subscribe pill, the website address only while contracts/public-site.json makes it public (shot.js removes `#site` otherwise), right third empty for YouTube end-screen elements | `appeal_heading`, `appeal_line` |
 
 **Logo watermark (owner rule, 23 December 2026; every film, every format).** The approved production lockup, logo and
-text (2400×720 PNG, `thumbnail/lockup.png`), stays top-right for the whole video and on the thumbnail: 19% of the
-frame width, 2.5% margin, one size and position throughout, no backing box, a soft **golden** glow behind it, with "Where Learning
+text (2400×720 PNG, `thumbnail/lockup.png`), stays top-right for the whole video and on the thumbnail: 40% of the
+frame width (owner, 23 December: big enough to read; the small lines still cannot read on an upright phone), 2.5% margin, one size and position throughout, no backing box, a soft **golden** glow behind it, with "Where Learning
 Becomes Earning" and "A REO ENTERPRISE VENTURE" reading clearly (owner, 23 December; shape what is behind each
 line, never the logo's pixels). The one
 exception is the full-screen logo video in the end sequence, where the logo is the picture. Never a redrawn logo: a

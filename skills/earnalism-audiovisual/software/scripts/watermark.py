@@ -28,7 +28,7 @@ from PIL import Image, ImageChops, ImageFilter
 
 REPO = Path(__file__).resolve().parents[4]
 LOCKUP = REPO / "production/audiovisual/thakurda/thumbnail/lockup.png"
-WIDTH_FRAC, MARGIN_FRAC = 0.19, 0.025
+WIDTH_FRAC, MARGIN_FRAC = 0.40, 0.025
 GOLD = (255, 203, 104)   # the light's colour; screened, so it only adds
 HALO = 0.55              # strength of the halo that follows the lockup's shapes
 AURA = 0.09              # strength of the wide faint light around it
