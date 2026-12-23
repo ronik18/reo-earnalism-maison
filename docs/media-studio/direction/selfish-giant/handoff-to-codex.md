@@ -41,3 +41,5 @@ Owner: "Hand over the Selfish Giant to codex for review and get yourself unblock
 - Records: proof-h retest, stills viewing and sounded check, the shot bible and film direction v1, by path and commit in that comment.
 - Asked: independent review of picture and sound in context, saying whether it can really hear and watch in real time; findings FIXED / OPEN / REGRESSED / UNTESTED; GO or HOLD for expanding beyond the proof.
 - Receipt: not yet confirmed. A person has not listened. No release approval.
+
+Receipt (23 December, PR 136 comment 7993543173): Codex confirmed receipt before expiry, reports that the archive and both media match the published checksums, and has preserved them locally. Codex has taken the review lead. Status: HOLD pending review.
