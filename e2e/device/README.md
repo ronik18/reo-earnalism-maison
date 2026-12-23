@@ -37,7 +37,7 @@ minutes for all three).
 
 Evidence goes to `~/maison-device-evidence/<time>-<platform>/` (never inside the repository; readable by you only):
 `evidence.json` and numbered screenshots. Serial numbers, UDIDs, device names and home folder paths are taken out of the
-JSON and of error messages, and credentials out of addresses. `site` is the address tested, without query or fragment.
+JSON and of error messages, and credentials, queries and fragments out of addresses. `site` is the address tested, without query or fragment.
 `revision` is this checkout's when the run serves the site itself; of a site you supply it is `unknown` unless you pass
 `--revision` (a commit hash, or `unknown`). The exit code is 1 if anything failed.
 

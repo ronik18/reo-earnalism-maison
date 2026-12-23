@@ -80,3 +80,20 @@ class SocialLinkBrowserTests(BrowserTestCase):
 
     def test_on_a_phone(self):
         self.assert_accounts(390, 844)
+
+    def test_a_phone_held_sideways_gives_the_strip_s_height_to_the_page(self):
+        """Owner's decision, 23 December 2026: on a phone on its side the strip is left out. The links stay further down."""
+        for width, height in ((740, 360), (844, 390), (932, 430)):
+            _, page = self.open(width, height, has_touch=True, is_mobile=True)
+            page.goto("/en/")
+            with self.subTest(width=width, height=height):
+                self.assertFalse(page.locator(".tt-strip").is_visible())
+                for place in ("#tt-follow", ".tt-foot"):
+                    self.assertEqual(page.locator(place).locator('a[target="_blank"]:visible').count(), len(NAMES), place)
+
+    def test_the_strip_stays_upright_on_a_tablet_and_in_a_short_desktop_window(self):
+        for width, height, touch in ((390, 844, True), (1180, 820, True), (1440, 390, False)):
+            _, page = self.open(width, height, has_touch=touch, is_mobile=touch)
+            page.goto("/en/")
+            with self.subTest(width=width, height=height, touch=touch):
+                self.assertTrue(page.locator(".tt-strip").is_visible())

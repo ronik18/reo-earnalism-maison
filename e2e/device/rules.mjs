@@ -36,14 +36,22 @@ export function roomBetweenBars({ viewport, bars }) {
   return taken > viewport.height / 2 ? fail(`${detail}: ${viewport.height - taken}px left for the page`) : pass(detail);
 }
 
+/** A phone on its side, where the design leaves the follow strip out (owner, 23 December 2026). */
+const sideways = ({ width, height }) => width > height && height <= 500;
+
 /** The bars each page of the design has. The tab bar is for windows narrower than 900px; a reading page has its own bar. */
-export function requiredBars(page, width) {
+export function requiredBars(page, viewport) {
   if (page.startsWith("reader")) return ["room-top"];
-  return ["tt-strip", ...(width < 900 && page !== "sample" ? ["tt-tabs"] : []), ...(page === "explore-with-mini-player" ? ["persistent-media"] : [])];
+  return [...(sideways(viewport) ? [] : ["tt-strip"]), ...(viewport.width < 900 && page !== "sample" ? ["tt-tabs"] : []),
+    ...(page === "explore-with-mini-player" ? ["persistent-media"] : [])];
 }
+
 export function barsPresent({ viewport, bars }, page) {
-  const missing = requiredBars(page, viewport.width).filter((name) => !bars.some((bar) => bar.name === name));
-  return verdict(missing.map((name) => `${name} is not there`), bars.map((bar) => bar.name).join(", "));
+  const there = bars.map((bar) => bar.name);
+  return verdict([
+    ...requiredBars(page, viewport).filter((name) => !there.includes(name)).map((name) => `${name} is not there`),
+    ...(sideways(viewport) && there.includes("tt-strip") ? ["tt-strip is there on a phone held sideways"] : []),
+  ], there.join(", "));
 }
 
 export const nothingUnderBars = (covered) => verdict(listed(covered.map(({ target, by }) => `${target} stays under ${by}`)));
