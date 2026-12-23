@@ -31,21 +31,34 @@ class BrowserTestCase(DrainingLiveServerTestCase):
         os.environ['DJANGO_ALLOW_ASYNC_UNSAFE'] = 'true'
         cls.playwright = sync_playwright().start()
         try:
-            cls.browser = getattr(cls.playwright, cls.engine).launch()
+            cls.browser = cls.launch()
+        except BaseException:
+            # tearDownClass does not run when setUpClass fails, and a Playwright left running fails the classes after this one.
+            cls.stop_playwright()
+            raise
+
+    @classmethod
+    def launch(cls):
+        try:
+            return getattr(cls.playwright, cls.engine).launch()
         except Exception:
             if cls.engine != 'chromium':
                 raise
-            cls.browser = cls.playwright.chromium.launch(executable_path='/opt/pw-browsers/chromium')
+            return cls.playwright.chromium.launch(executable_path='/opt/pw-browsers/chromium')
 
     @classmethod
-    def tearDownClass(cls):
-        cls.browser.close()
+    def stop_playwright(cls):
         cls.playwright.stop()
-        super().tearDownClass()
         if cls.async_unsafe is None:
             os.environ.pop('DJANGO_ALLOW_ASYNC_UNSAFE', None)
         else:
             os.environ['DJANGO_ALLOW_ASYNC_UNSAFE'] = cls.async_unsafe
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.stop_playwright()
+        super().tearDownClass()
 
     def setUp(self):
         directory = tempfile.TemporaryDirectory(prefix='maison-browser-')
