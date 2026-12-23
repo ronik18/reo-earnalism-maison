@@ -100,6 +100,18 @@ def paint(still):
     return out, changed
 
 
+def painted():
+    """The picked still and its repaint. Stops, before anything is written, on any change outside MOUTH_BOX."""
+    still = load_still()
+    pic, _ = paint(still)
+    x0, y0, x1, y1 = MOUTH_BOX
+    diff = pic != still
+    diff[y0:y1, x0:x1] = False
+    if diff.any():
+        raise SystemExit("the paint changed the picture outside the mouth box: nothing written")
+    return still, pic
+
+
 def width_at(t):
     return W_END + W_ADD * max(0.0, 1.0 - t / T_EASE) ** P_EASE
 
@@ -159,11 +171,10 @@ def box_at(j):
 
 
 def cmd_stills():
-    pic, changed = paint(load_still())
+    still, pic = painted()
     (HERE / "stills").mkdir(exist_ok=True)
     p = HERE / "stills" / "f01s023-3-teeth-even.png"
     cv2.imwrite(str(p), u8(pic))
-    still = load_still()
     diff = np.abs(pic - still).max(axis=2)
     x0, y0, x1, y1 = MOUTH_BOX
     outside = diff.copy()
@@ -178,7 +189,7 @@ def cmd_stills():
 
 
 def cmd_clips():
-    pic, _ = paint(load_still())
+    _, pic = painted()
     r = write_clip(NAME, frames(pic))
     r.update({"j_in": J_IN, "j_out": J_OUT, "slot_frames": J_OUT - J_IN + 1, "box_first": box_at(J_IN - HEAD), "box_at_in": box_at(J_IN),
               "box_last": box_at(J_OUT + TAIL), "enlargement": round(W / W_END, 4), "words": WORDS})
@@ -197,14 +208,20 @@ def decode(path):
 
 def cmd_checks():
     r = json.loads((HERE / "results.json").read_text(encoding="utf-8"))[0]
+    clip = HERE / "clips" / r["file"]
+    if sha256(clip) != r["sha256"]:
+        raise SystemExit("the clip is not the one results.json records (SHA-256 differs)")
+    want = J_OUT - J_IN + 1 + HEAD + TAIL
     means, prev, repeats = [], None, 0
-    for f in decode(HERE / "clips" / r["file"]):
+    for f in decode(clip):
         means.append(float(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).mean()))
         if prev is not None and np.abs(f.astype(np.int16) - prev).max() == 0:
             repeats += 1
         prev = f.astype(np.int16)
+    if len(means) != want:
+        raise SystemExit(f"the clip decodes to {len(means)} frames; the slot and handles need {want}")
     m = np.array(means)
-    res = [{"id": r["id"], "decoded_frames": len(means), "expected_frames": r["frames"], "identical_neighbour_frames": repeats,
+    res = [{"id": r["id"], "decoded_frames": len(means), "expected_frames": want, "identical_neighbour_frames": repeats,
             "note": "the shot's own motion stops at film frame 32320; the frames after it, and the tail handle, hold one picture",
             "mean_luma_first_slot_frame": round(float(m[HEAD]), 2), "mean_luma_last_slot_frame": round(float(m[-TAIL - 1]), 2),
             "max_luma_step": round(float(np.abs(np.diff(m)).max()), 3)}]
