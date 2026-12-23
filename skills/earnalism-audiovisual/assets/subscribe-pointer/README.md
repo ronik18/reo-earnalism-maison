@@ -12,3 +12,5 @@ anim2.html / shot2.js: the same animation with a time warp (KEYS) so the tap, Su
 Public-site switch (12 Dec 2026): the separator and address sit in `<span id=site>`. shot.js and shot2.js read
 `contracts/public-site.json` and remove `#site` while `website_public` is false; they stop if the contract is unreadable.
 Sparks draw beneath the appeal line (`#sparks{z-index:-1}`) so none crosses the Bengali text.
+
+anim3.html / shot3.js: the overlays of the end sequence (references/bookends.md), driven by software/scripts/end_sequence.py: the glimpse title card, the "More stories soon" card, and Like then Subscribe (9:16: Follow) with the pointer, in English or Bengali. Generic buttons; the website line follows contracts/public-site.json; the top-right is left for the logo watermark. anim.html and anim2.html stay as they are, so Thakurda's card can be rebuilt.

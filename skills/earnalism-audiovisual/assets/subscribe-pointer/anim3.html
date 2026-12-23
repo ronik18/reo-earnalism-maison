@@ -1,0 +1,97 @@
+<!doctype html><meta charset=utf-8><style>
+/* End sequence overlays (references/bookends.md). Logical canvas 1920x1080 or 1080x1920; shot3.js calls setup() then render(t).
+   Text is shaped by the browser. The buttons are generic pills, not any platform's logo. Nothing is drawn in the
+   top-right 22% x 12%: that is the logo watermark's place, laid by the film's overlay. */
+html,body{margin:0;background:transparent;overflow:hidden;font-family:DM,NB;font-synthesis:none}
+#c{position:relative;overflow:hidden}
+.a{position:absolute}
+.pill{display:flex;align-items:center;justify-content:center;gap:16px;height:105px;border-radius:53px;font-size:44px;font-weight:600;white-space:nowrap;box-shadow:0 6px 18px rgba(80,20,10,.25);box-sizing:border-box}
+#like{background:#fff7ea;color:#7a0a0a;border:4px solid #7a0a0a}
+#sub{color:#fff}
+#appeal{text-align:center;color:#7a0a0a;font-size:50px;font-weight:500;line-height:56px}
+#site{font-size:32px;color:#7a5a2a;text-align:center}
+#ripple{width:40px;height:40px;border-radius:50%;border:6px solid rgba(122,10,10,.6)}
+#hand{width:260px;height:300px;transform-origin:0 0}
+#sparks{z-index:-1}
+#shade{left:0;right:0;bottom:0;height:50%;background:linear-gradient(transparent,rgba(20,8,4,.55) 45%,rgba(20,8,4,.86))}
+#next{color:#fff7ea;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+#kicker{color:#e6c27a;font-size:48px;font-weight:600;letter-spacing:1px}
+#title{font-size:112px;font-weight:500;line-height:1.35;white-space:nowrap}
+#line{font-size:48px;font-weight:500}
+#more{left:0;right:0;text-align:center;color:#7a0a0a;font-size:96px;font-weight:600}
+</style>
+<div id=c></div>
+<script>
+const E=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>C((t-a)/(b-a));
+const $=id=>document.getElementById(id);
+const el=(id,cls,css,html)=>{const e=document.createElement('div');if(id)e.id=id;e.className=cls;if(css)e.style.cssText=css;if(html!=null)e.innerHTML=html;return e;};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const THUMB='<svg width="46" height="46" viewBox="0 0 48 48"><path id="thumb" d="M6 22h8v20H6zM18 42V22l8-16c4 0 6 3 5 7l-2 7h11c3 0 5 3 4 6l-4 13c-1 2-2 3-5 3z" fill="none" stroke="#7a0a0a" stroke-width="3.5" stroke-linejoin="round"/></svg>';
+const BELL='<svg id="bell" width="48" height="48" viewBox="0 0 48 48"><g id="bellg" style="transform-origin:24px 6px"><path class="bf" d="M24 6c-7 0-12 5.2-12 12v8l-4 6h32l-4-6v-8c0-6.8-5-12-12-12z" fill="#fff"/><circle class="bf" cx="24" cy="40" r="4" fill="#fff"/></g></svg>';
+const HAND='<svg class="a" id="hand" viewBox="-80 -10 200 230"><defs><g id="shape"><rect x="70" y="80" width="26" height="55" rx="13"/><rect x="44" y="70" width="28" height="62" rx="14"/><rect x="18" y="62" width="28" height="68" rx="14"/><rect x="-34" y="96" width="46" height="60" rx="22" transform="rotate(-28 -10 120)"/><rect x="-30" y="92" width="124" height="104" rx="34"/><rect x="-16" y="0" width="34" height="120" rx="17"/></g></defs><use href="#shape" fill="#7a0a0a" stroke="#7a0a0a" stroke-width="12" stroke-linejoin="round"/><use href="#shape" fill="#fff7ea"/><g stroke="#7a0a0a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M20 128v-30M46 132v-24M72 134v-18"/></g><rect x="-24" y="190" width="132" height="26" rx="10" fill="#b48a3c" stroke="#7a0a0a" stroke-width="4"/></svg>';
+// 16:9: the controls sit under the logo video's lockup and left of x=1280, so the right third stays free for end-screen elements.
+const LAY={'16:9':{w:1920,h:1080,appealY:765,cx:885,like:[500,850,250],sub:[790,850,480],siteY:975},
+           '9:16':{w:1080,h:1920,appealY:1225,cx:520,like:[120,1360,300],sub:[460,1360,460],siteY:1490}};
+let CFG,L;
+async function setup(cfg){
+ CFG=cfg;L=LAY[cfg.format];const c=$('c');c.innerHTML='';c.style.width=L.w+'px';c.style.height=L.h+'px';
+ const faces=[new FontFace('DM',`url(${cfg.fonts}/dm-sans-latin-standard-normal.woff2)`,{weight:'100 1000'}),
+  new FontFace('NB',`url(${cfg.fonts}/noto-serif-bengali-bengali-500-normal.woff2)`,{weight:'500'})];
+ for(const f of faces){await f.load();document.fonts.add(f);}
+ const x=cfg.text, v=L.w<L.h;
+ if(cfg.mode==='glimpse'){
+  c.appendChild(el('shade','a'));
+  c.appendChild(el('next','a',`left:${v?80:110}px;right:${v?80:110}px;bottom:${v?420:80}px`,
+   `<div id=kicker>${esc(x.kicker)}</div><div id=title>${esc(x.title)}</div>`+(x.line?`<div id=line>${esc(x.line)}</div>`:'')));
+ }else if(cfg.mode==='more'){
+  c.style.background='#fff7ea';
+  c.appendChild(el('more','a',`top:${L.h/2-80}px`,esc(x.more)));
+ }else{
+  c.appendChild(el('appeal','a',`left:${L.cx-460}px;width:920px;top:${L.appealY}px`,esc(x.appeal)));
+  c.appendChild(el('like','a pill',`left:${L.like[0]}px;top:${L.like[1]}px;width:${L.like[2]}px`,THUMB+`<span id=likelab>${esc(x.like)}</span>`));
+  c.appendChild(el('sub','a pill',`left:${L.sub[0]}px;top:${L.sub[1]}px;width:${L.sub[2]}px`,`<span id=lab>${esc(x.sub)}</span>`+BELL));
+  if(cfg.site)c.appendChild(el('site','a',`left:${L.cx-300}px;width:600px;top:${L.siteY}px`,esc(cfg.site)));
+  c.appendChild(el('ripple','a'));c.appendChild(el('sparks','a'));
+  c.insertAdjacentHTML('beforeend',HAND);
+ }
+ await document.fonts.ready;
+ const fitText=(box,size,min,node)=>{node.style.fontSize=size+'px';while(box.scrollWidth>box.clientWidth&&size>min){size-=2;node.style.fontSize=size+'px';}};
+ if(cfg.mode==='glimpse')fitText($('title'),v?104:112,40,$('title'));
+ // the plain and the pressed labels must both fit their pills
+ if(cfg.mode==='cta')for(const [pill,lab,a,b] of [['like','likelab',x.like,x.liked],['sub','lab',x.sub,x.subbed]]){
+  const p=$(pill),l=$(lab);let size=44;p.style.gap='14px';
+  for(const word of [b,a]){l.textContent=word;fitText(p,size,22,p);size=parseInt(p.style.fontSize);}}
+}
+function render(t){
+ if(CFG.mode!=='cta')return;
+ const x=CFG.text,T1=CFG.taps.like,T2=CFG.taps.sub;
+ const bi=E(seg(t,0,.6));
+ const pr=at=>1-0.06*Math.sin(Math.PI*seg(t,at-.08,at+.15));
+ for(const [id,at] of [['like',T1],['sub',T2]]){$(id).style.opacity=bi;$(id).style.transform=`translateY(${(1-bi)*40}px) scale(${pr(at)})`;}
+ $('appeal').style.opacity=E(seg(t,.3,.9)); if($('site'))$('site').style.opacity=E(seg(t,.3,.9));
+ const liked=t>=T1, subbed=t>=T2;
+ $('like').style.background=liked?'#7a0a0a':'#fff7ea'; $('like').style.color=liked?'#fff7ea':'#7a0a0a';
+ const th=$('thumb');th.setAttribute('stroke',liked?'#e6c27a':'#7a0a0a');th.setAttribute('fill',liked?'#e6c27a':'none');
+ $('likelab').textContent=liked?x.liked:x.like;
+ $('sub').style.background=subbed?'#e6ddd0':'#c8102e'; $('sub').style.color=subbed?'#3a2a22':'#fff';
+ $('lab').textContent=subbed?x.subbed:x.sub;
+ document.querySelectorAll('.bf').forEach(n=>n.setAttribute('fill',subbed?'#7a0a0a':'#fff'));
+ const ring=seg(t,T2+.2,T2+1.2);$('bellg').style.transform=`rotate(${Math.sin(ring*22)*(1-ring)*26}deg)`;
+ // hand: in to Like, tap, across to Subscribe with a hop, tap, away
+ const mid=b=>[b[0]+b[2]/2,b[1]+52];
+ const P0=[L.cx+420,L.h+60],A=mid(L.like),B=mid(L.sub);
+ const u=E(seg(t,.3,T1-.1)), v=E(seg(t,T1+.2,T2-.1));
+ const cx=P0[0]+(A[0]-P0[0])*u+(B[0]-A[0])*v; let cy=P0[1]+(A[1]-P0[1])*u+(B[1]-A[1])*v-70*Math.sin(Math.PI*v);
+ const press=at=>seg(t,at-.08,at+.02)-seg(t,at+.02,at+.18);
+ const p=press(T1)+press(T2); cy+=p*16;
+ const away=E(seg(t,T2+.5,T2+1.2));
+ const h=$('hand');h.style.opacity=(t<.3?0:1)*(1-away);
+ h.style.left=(cx-105+away*40)+'px';h.style.top=(cy+away*220)+'px';h.style.transform=`rotate(${-14+6*u}deg) scale(${1-.08*p})`;
+ const at=t>=T2?T2:T1, tg=t>=T2?B:A, r=seg(t,at,at+.5), rp=$('ripple');
+ rp.style.opacity=r>0&&r<1?(1-r)*.9:0;rp.style.left=(tg[0]-20)+'px';rp.style.top=(tg[1]-20)+'px';rp.style.transform=`scale(${1+r*5})`;
+ const sp=$('sparks');sp.innerHTML='';const s=seg(t,T2+.02,T2+.7);
+ if(s>0&&s<1)for(let i=0;i<10;i++){const a=i/10*6.283+.3;
+  sp.appendChild(el('','a',`left:${B[0]+Math.cos(a)*(150+s*80)}px;top:${B[1]+Math.sin(a)*(40+s*70)}px;width:12px;height:12px;border-radius:50%;background:${i%2?'#b48a3c':'#c8102e'};opacity:${1-s}`));}
+}
+</script>
