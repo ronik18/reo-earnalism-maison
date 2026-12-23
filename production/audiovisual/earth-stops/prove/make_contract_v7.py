@@ -32,8 +32,8 @@ swap(es['must_not_show'], j[0], "or a shot with no corner tag", "or a shot with 
 
 v7['notes'] = v6['notes'] + [
     "Version 7: shot 24 carries no corner tag. The caption on every frame of the shot already says it is an orbital sunset "
-    "on today's rotating Earth, so the tag 'Today' repeated it, and the independent partial check of V11 found the tag "
-    "could read as labelling the schematic inset. Changed: R-ref-R03 framing, R-E7 threshold, scene es06 corner-tag rows. "
+    "on today's rotating Earth, so the tag 'Today' repeated it; it also sat over the schematic inset, and the independent "
+    "partial check of V11 asked that it not label that inset. Changed: R-ref-R03 framing, R-E7 threshold, scene es06 corner-tag rows. "
     "The caption, the inset, the photograph, R-E8, every other tag, every pass mark and every gate are unchanged."]
 v7['supersedes'] = {"version": 6, "sha256": v6['frozen']['sha256'],
                     "reason": "Shot 24 loses its corner tag (owner, 23 December 2026); nothing else changes.", "by": "root", "at": at}
