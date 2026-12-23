@@ -21,3 +21,12 @@
 
 - **Design only:** set `MAISON_DESIGN` to `bf` on the service and redeploy `4ac74e84`.
 - **Everything:** also set `STATIC_RELEASE_ID` back to `88ddcc480a4121ded97a588fb923cd88b4ed4ef16dffe831d0f73580d11fde41` and deploy `419dd766`.
+
+## Later the same day: the follow strip on a sideways phone (#157)
+
+- **Owner instructions:** "Hide the strip there", then "Merge and deploy".
+- **Pull request:** ronik18/reo-earnalism-maison#157, merged as `764472f44f1b9b09990f85b39101d7d6d866b5c3` after all four checks passed on its head `0bb4b5a5`. No migration.
+- **Static release `6d2bc351c91a429392b005993d687c9337b301ee41a8f05a96644d9e300b5207`:** 273 files, built and uploaded as above (273 created), verified 273/273.
+- **Deploy:** `dep-dclpd9ek1f9s738kp3j0`, live.
+- **Checks on theearnalism.com:** 74 visits with no fault but the deliberate not-found page. The strip is hidden on `/en/` and `/en/explore/` at 740x360, 844x390 and 932x430 with touch, and shown at 390x844; no sideways scrolling. Playback was not tried on the live site, and no real phone.
+- **Rollback of this change only:** set `STATIC_RELEASE_ID` back to `121aeb50d511c17f5796152a124279f1c59e29531672df4ef982e17e89d7402e` and deploy `4ac74e84`. The rollbacks above name the releases as they stood before it.
