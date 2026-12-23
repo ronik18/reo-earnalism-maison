@@ -85,11 +85,11 @@ class ProductionLikeTestCase(BrowserTestCase):
         threading.Thread(target=cls.assets.serve_forever, daemon=True).start()
         cls.addClassCleanup(cls.assets.shutdown)
 
-    def visitor(self, width, height, touch=False, user=None):
-        """A browser context of this size, signed in as `user` if given."""
+    def visitor(self, width, height, touch=False, user=None, motion=False):
+        """A browser context of this size, signed in as `user` if given; it asks for less motion unless `motion` is set."""
         # Firefox has touch but no mobile mode in Playwright.
         phone = {"has_touch": True, **({} if self.engine == "firefox" else {"is_mobile": True})} if touch else {}
-        context = self.browser.new_context(base_url=self.live_server_url, viewport={"width": width, "height": height}, reduced_motion="reduce",
+        context = self.browser.new_context(base_url=self.live_server_url, viewport={"width": width, "height": height}, reduced_motion="no-preference" if motion else "reduce",
                                            service_workers="block", **phone)
         self.addCleanup(context.close)
         if user:

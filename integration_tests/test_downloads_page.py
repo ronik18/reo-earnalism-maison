@@ -40,6 +40,11 @@ class DownloadsPageTests(BrowserTestCase):
                     page.get_by_role("button", name=STRINGS["retry"][0]).click()
                     expect(page.locator(".downloads-panel > p[role=status]")).to_have_text(STRINGS["download_unavailable"][0])
 
+    def test_the_notice_is_written_for_readers(self):
+        english, bengali = STRINGS["download_unavailable"]
+        self.assertEqual(english, "Offline downloads are not available yet.")
+        self.assertEqual(bengali, "অফলাইনে ব্যবহারের জন্য ডাউনলোড এখনো চালু হয়নি।")
+
     def test_a_member_s_licenses_are_asked_for_when_downloads_are_on(self):
         _, page = self.open()
         self.sign_in(page)

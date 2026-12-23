@@ -17,6 +17,7 @@ from library.models import Edition, Paragraph, Revision, Rights, Unit, Work
 from reader.models import Progress
 
 from . import test_play_story
+from .i18n import STRINGS
 from .test_play_story import PlayFixture
 from .test_tt_library import main, words
 from .test_tt_shell import motion_offences
@@ -165,7 +166,7 @@ class DraftTests(BookCase):
         html = self.page(self.edition.pk, self.staff)
         self.assertEqual(tiles(html)["Watch"][0], f"{self.path}?mode=film")
         self.assertEqual(tiles(html)["Listen"][0], None)
-        for said in ("Staff draft review", "draft edition", "Offline delivery is not qualified in this local build yet."):
+        for said in ("Staff draft review", "draft edition", STRINGS["download_unavailable"][0]):
             self.assertIn(said, html)
         self.assertNotIn("data-share-title", html)
         # The back cover stands beside a front one only, as on the present page.
