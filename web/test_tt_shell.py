@@ -29,6 +29,18 @@ SAMPLE = {"youtube": "https://www.youtube.com/@sample", "instagram": "https://ww
 
 CONFIRMATION = {"by": "owner", "date": "2026-12-22", "source": "skills/earnalism-video/references/SOCIAL_BRAND.json",
                 "commit": "f116d0cdb5157f50a222092465494ac4ed1143fd"}
+# The six addresses the owner confirmed on 22 December 2026, as SOCIAL_BRAND.json held them at commit f116d0cd. They are
+# written out here and not read from the brand records, so that an account changed in the contract and in every record
+# still fails. Changing one needs a new owner confirmation and a new record of it (the contract's `confirmed`: by, date,
+# source and commit, with the owner's words); only then do these lines change.
+CONFIRMED = {
+    "youtube": "https://www.youtube.com/@theearnalism",
+    "instagram": "https://www.instagram.com/theearnalism/",
+    "facebook": "https://www.facebook.com/theearnalism/",
+    "x": "https://x.com/theearnalism",
+    "linkedin": "https://www.linkedin.com/company/theearnalism/",
+    "threads": "https://www.threads.com/@theearnalism",
+}
 NAMES = ("YouTube", "Instagram", "Facebook", "X", "LinkedIn", "Threads")
 NEW_TAB = "(opens in a new tab)"
 SOCIAL_BRAND = Path(settings.BASE_DIR) / "skills/earnalism-video/references/SOCIAL_BRAND.json"
@@ -104,6 +116,14 @@ class SocialLinkTests(SimpleTestCase):
         self.assertIn(CONFIRMATION["commit"], contract["confirmed"]["words"])
         self.assertEqual([link["url"] for link in social_links()], [brand_profiles()[key] for key in SAMPLE])
 
+    def test_every_filled_address_of_the_shipped_contract_is_the_one_the_owner_confirmed(self):
+        """An address may be left empty to hide a network; a filled one is never anything but the confirmed account."""
+        contract = json.loads((Path(settings.BASE_DIR) / "contracts/social-links.json").read_text(encoding="utf-8"))
+        for key, url in contract["links"].items():
+            if url != "":
+                with self.subTest(network=key):
+                    self.assertEqual(url, CONFIRMED.get(key))
+
     def test_contract_check_passes_empty_and_good_addresses_and_names_a_bad_one(self):
         good = {"schema": "social-links/v1", "confirmed": CONFIRMATION, "links": SAMPLE}
         empty = dict.fromkeys(SAMPLE, "")
@@ -175,6 +195,9 @@ class SocialLinkTests(SimpleTestCase):
                     "https://x.com/sample#top", "https://x.com/sample#",
                     "https://x.com", "https://x.com/", "https://x.com//", "https://x.com/.", "https://x.com/sample/..",
                     "https://x.com/sam ple", "https://x.com/sample\n", " https://x.com/sample", "https://x.com\\@evil.example/a",
+                    # An encoded dot segment is resolved by the browser, so these would reach the site's root.
+                    "https://x.com/%2e", "https://x.com/%2E%2E", "https://x.com/sample/%2e%2e", "https://x.com/sample/.%2E",
+                    "https://x.com/sample%2F..", "https://x.com/s%61mple", "https://x.com/sample%", "https://x%2Ecom/sample",
                     "https://x.com/\\evil.example", "https://linked\u200bin.com/sample", "https://x.com/s\u0430mple"):
             with self.subTest(url=url):
                 self.assertEqual(social_links({"x": url}), [])
@@ -206,7 +229,7 @@ class SocialLinkTests(SimpleTestCase):
 
     def test_nothing_is_shown_with_a_malformed_confirmation(self):
         self.assertEqual(confirmation_faults(CONFIRMATION), [])
-        for field, values in (("by", ("", "  ", None, 1, ["owner"])),
+        for field, values in (("by", ("", "  ", None, 1, ["owner"], "Owner", "owner ", " owner", "root", "agent", "the owner")),
                               ("date", ("", "22 December 2026", "2026-12", "20261222", "2026-13-01", "2026-02-30", "2026-12-22T00:00:00",
                                         "2026-W52-2", None, 20261222)),
                               ("source", ("", " ", None, 7)),

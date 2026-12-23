@@ -14,6 +14,10 @@ from integration_tests.browser import BrowserTestCase
 PROFILES = json.loads((settings.BASE_DIR / "skills/earnalism-video/references/SOCIAL_BRAND.json").read_text(encoding="utf-8"))["profiles"]
 NAMES = {"youtube": "YouTube", "instagram": "Instagram", "facebook": "Facebook", "x": "X", "linkedin": "LinkedIn", "threads": "Threads"}
 NEW_TAB = "(opens in a new tab)"
+# The box of every account link of one place, read in one step so that all are at the same scroll position, and in page
+# coordinates.
+BOXES = """links => links.map(link => { const box = link.getBoundingClientRect();
+    return [link.getAttribute('href'), {x: box.x + scrollX, y: box.y + scrollY, width: box.width, height: box.height}]; })"""
 # Each place that shows the accounts, and what it calls the link to each of them.
 PLACES = {
     ".tt-follow": {key: f"Subscribe to Earnalism on {name} {NEW_TAB}" if key == "youtube" else f"Earnalism on {name} {NEW_TAB}"
@@ -30,8 +34,8 @@ class SocialLinkBrowserTests(BrowserTestCase):
         page.goto("/en/")
         for place, names in PLACES.items():
             container = page.locator(place)
-            self.assertEqual(container.locator('a[target="_blank"]').count(), len(NAMES), place)
-            boxes = []
+            anchors = container.locator('a[target="_blank"]')
+            self.assertEqual(anchors.count(), len(NAMES), place)
             for key, name in names.items():
                 with self.subTest(width=width, place=place, network=key):
                     link = container.get_by_role("link", name=name, exact=True)
@@ -40,11 +44,14 @@ class SocialLinkBrowserTests(BrowserTestCase):
                     self.assertEqual(link.get_attribute("target"), "_blank")
                     self.assertIn("noopener", link.get_attribute("rel").split())
                     link.click(trial=True)  # visible, and nothing lies over it
-                    box = link.bounding_box()
-                    self.assertGreaterEqual(min(box["width"], box["height"]), 44, box)
-                    self.assertGreaterEqual(box["x"], 0, box)
-                    self.assertLessEqual(box["x"] + box["width"], width, box)
-                    boxes.append(box)
+            # A trial click may scroll, so the boxes are measured only after all of them, and together.
+            measured = anchors.evaluate_all(BOXES)
+            self.assertEqual(sorted(url for url, _ in measured), sorted(PROFILES[key] for key in NAMES), place)
+            boxes = [box for _, box in measured]
+            for box in boxes:
+                self.assertGreaterEqual(min(box["width"], box["height"]), 44, f"{place}: {box}")
+                self.assertGreaterEqual(box["x"], 0, f"{place}: {box}")
+                self.assertLessEqual(box["x"] + box["width"], width, f"{place}: {box}")
             for number, one in enumerate(boxes):
                 for other in boxes[number + 1:]:
                     self.assertTrue(one["x"] + one["width"] <= other["x"] or other["x"] + other["width"] <= one["x"]

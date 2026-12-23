@@ -1,5 +1,5 @@
 """Earnalism's own social accounts. Only an address the owner has confirmed in contracts/social-links.json is shown:
-the contract has to say who confirmed, when, and against which record at which commit."""
+the contract has to say that the owner confirmed, when, and against which record at which commit."""
 import json
 import re
 from datetime import date
@@ -31,7 +31,7 @@ def _is_date(value) -> bool:
 
 
 CONFIRMATION = {
-    "by": lambda value: bool(value.strip()),
+    "by": lambda value: value == "owner",
     "date": _is_date,
     "source": lambda value: bool(value.strip()),
     "commit": lambda value: bool(re.fullmatch(r"[0-9a-f]{40}", value)),
@@ -53,8 +53,9 @@ def _confirmed_links():
 
 
 def _is_account(url, hosts) -> bool:
-    """A plain https address of an account on the network's own host: nothing before the host or after the path."""
-    if not (isinstance(url, str) and url.startswith("https://") and url.isascii() and url.isprintable()) or set(url) & set(" \\?#"):
+    """A plain https address of an account on the network's own host: nothing before the host or after the path, and
+    nothing percent-encoded, because a browser reads an encoded `..` as a step back towards the site's root."""
+    if not (isinstance(url, str) and url.startswith("https://") and url.isascii() and url.isprintable()) or set(url) & set(" \\?#%"):
         return False
     try:
         parts = urlsplit(url)
