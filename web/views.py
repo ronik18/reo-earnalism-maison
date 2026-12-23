@@ -640,6 +640,7 @@ class LoginForm(EmailForm):
     password_purpose_version = forms.ChoiceField(choices=[("password-account-v1", "password-account-v1")])
 
 
+@require_http_methods(["GET", "HEAD", "POST"])
 @domain_view
 def sign_in(request, locale):
     from accounts.services import login_member
@@ -679,6 +680,7 @@ def sign_in(request, locale):
     return page(request, locale, "web/auth.html", auth_mode="sign-in", error_key=google_errors.get(request.GET.get('google_error')))
 
 
+@require_http_methods(["GET", "HEAD", "POST"])
 @domain_view
 def sign_up(request, locale):
     from accounts.services import register_member
@@ -729,6 +731,7 @@ def independent_account(request, locale):
     return page(request, locale, "web/auth.html", auth_mode="independent")
 
 
+@require_http_methods(["GET", "HEAD", "POST"])
 @domain_view
 def password_reset(request, locale):
     from accounts.services import request_password_reset
@@ -757,6 +760,7 @@ def email_link(request, locale):
     return page(request, locale, "web/auth.html", auth_mode="email-link")
 
 
+@require_http_methods(["GET", "HEAD", "POST"])
 @token_response
 @domain_view
 def password_reset_confirm(request, locale, token):
@@ -773,6 +777,7 @@ def password_reset_confirm(request, locale, token):
     return page(request, locale, "web/auth.html", auth_mode="reset-confirm")
 
 
+@require_http_methods(["GET", "HEAD", "POST"])
 @token_response
 @domain_view
 def verify_email(request, locale, token):
