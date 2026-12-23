@@ -1,0 +1,16 @@
+{
+ "schema": "earth-stops.master-v11.picture-fixes/1",
+ "status": "NOT_FILLED",
+ "how_to_fill": [
+  "The one input file for the V11 picture and label-move clips (docs/media-studio/direction/earth/v11-picture-fixes-20261223.md). Fill it, then set status to FILLED; --build refuses until then.",
+  "rows: one per replaced shot WITH an independent clip acceptance: {shot, folder (under earth-stops/media, name starting composite- or diagram-), file (shot-NN.mov or shot-NN-finished.mp4), sha256 (full), bytes, frames (= timing v7), accepted_by, evidence (repo path of the review), sha_listed_in (repo path naming the full sha256)}.",
+  "pending: the same for a clip with no acceptance yet: {shot, folder, file, sha256, bytes, frames}. Any pending row makes the file NOT A RELEASE MASTER.",
+  "Each folder needs a .media.json that lists the file with its sha256 (eav media-push), or the assembler does not find it.",
+  "mark_off_frames: only where text cannot move: {frames: \"first-last\", reason}. Master frames, ends included (master frame = shot start_frame in timing v7 + clip frame). The end logo video is added by the script; do not list it.",
+  "checked_no_text: detector false alarms looked at by eye, mark stays on: {frames: \"first-last\", reason}."
+ ],
+ "rows": [],
+ "pending": [],
+ "mark_off_frames": [],
+ "checked_no_text": []
+}

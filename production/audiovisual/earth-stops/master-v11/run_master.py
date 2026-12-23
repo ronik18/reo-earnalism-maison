@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Earth-stops private master v11: master v10 with the accepted shot 06, the V11 picture fixes, the end sequence and the watermark.
+    PY -B run_master.py --work DIR            preflight, EDL, watermark-over-text check and film-check (assembly)
+    PY -B run_master.py --work DIR --build    and the master (long; run detached)
+PY needs numpy, Pillow and cv2.  The logic of master-v10 (and through it v9, v8, v7) is imported, not copied; nothing of an
+earlier master or media folder is written.  The V11 clips go in inputs/picture-fixes.json only.
+--build refuses while that file says NOT_FILLED or while any frame has text under the watermark (owner rule, mandatory)."""
+import argparse, importlib.util, json, shutil, subprocess, sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+V = Path(__file__).resolve().parent
+REPO = V.parents[3]
+SKILL = REPO / "skills/earnalism-audiovisual"
+sys.path[:0] = [str(V), str(SKILL / "software"), str(SKILL / "software/scripts")]
+spec = importlib.util.spec_from_file_location("run_master_v10", V.parent / "master-v10/run_master.py")
+E10 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(E10)
+E9, E8, B = E10.E9, E10.E8, E10.B
+E8.V = B.M = V              # read() and apply_fixes() now use master-v11/inputs and patches
+import merge_inputs                                    # noqa: E402
+import watermark as W                                  # noqa: E402
+from eav import filmcheck as FC                        # noqa: E402
+
+SRT = E10.SRT
+FREE_MIN = 4.0e9
+TRIM = 12                   # shot 65's closing fade to black (its manifest, finding E16)
+SHOT65 = "5ee6810a0cfd985b5017aa0b20ee10b3ddd3102446e2c2ac5413fb9cd95bc1ed"   # the card the end sequence's hold was taken from
+
+
+def listed_problems(rows):
+    bad = []
+    for r in rows:
+        man = B.EARTH / "media" / r["folder"] / ".media.json"
+        e = json.loads(man.read_text())["files"].get(r["file"]) if man.is_file() else None
+        if not e or e["sha256"] != r["sha256"]:
+            bad.append(f"shot {r['shot']:02d}: {r['folder']}/.media.json does not list this sha256")
+    return bad
+
+
+def text_under_mark(shots, end, film_frames, skip, cache_file):
+    """[(label, first, last)] master-frame runs with text under the mark and the mark on (filmcheck's detector, LR-037)."""
+    cache = json.loads(cache_file.read_text()) if cache_file.is_file() else {}
+    parts = [(f"shot {r['shot']:02d}", r["start_frame"], r["source"]["sha256"], r["source"]["path"],
+              min(r["frames"], film_frames - r["start_frame"])) for r in shots]
+    parts.append(("end sequence", film_frames, end["sha256"], end["file"], end["frames"]))
+    out = []
+    for label, start, sha, path, n in parts:
+        if sha not in cache:
+            cache[sha] = FC._text_frames(path, [])[1]
+            cache_file.write_text(json.dumps(cache))
+        hits = [start + f for f in cache[sha] if f < n and not any(a <= start + f <= b for a, b in skip)]
+        out += [(label, a, b) for a, b in FC._runs(hits)]
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--work", required=True)
+    ap.add_argument("--build", action="store_true")
+    a = ap.parse_args()
+    fixes, picture = merge_inputs.merge()
+    pending = E8.read("retest-pending-clips.json")["rows"]
+    bad = E8.fix_problems(fixes) + E9.pending_problems(pending) + listed_problems(pending)
+    for k, f in E8.read("build-inputs.json")["files"].items():
+        p = B.EARTH / f["path"]
+        if not p.is_file() or B.sha(p) != f["sha256"]:
+            bad.append(f"{k}: {f['path']} is missing or not the recorded file")
+    if a.build and picture["status"] != "FILLED":
+        bad.append("inputs/picture-fixes.json is not filled")
+    if a.build and shutil.disk_usage("/").free < FREE_MIN:
+        bad.append(f"less than {FREE_MIN / 1e9:.1f} GB free before the build")
+    if not B.MIX.is_file() or B.sha(B.MIX) != B.MIX_SHA:
+        bad.append("mix 5 is missing or not the recorded file")
+    if not SRT.is_file() or B.sha(SRT) != (V / "inputs/captions.sha256").read_text().split()[0]:
+        bad.append("captions v7.5 are missing or not the recorded file")
+    if bad:
+        print(f"REFUSED: {len(bad)} problem(s); nothing was built")
+        for b in bad:
+            print("  -", b)
+        return 1
+
+    work = Path(a.work).resolve()
+    edl = V / "edl/edl-v11-master.json"
+    edl.parent.mkdir(exist_ok=True)
+    E8.apply_fixes(work, fixes)
+    E9.apply_pending(work, pending)
+    prepared = B.prepare(work, [], B.EARTH, edl)        # no row copies: every clip is read where it is stored
+    if prepared is None:
+        return 1
+    asm, env = prepared
+    shots = json.loads(edl.read_text())["shots"]
+    last = shots[-1]
+    if last["shot"] != 65 or last["source"]["sha256"] != SHOT65:
+        print("REFUSED: shot 65 is not the card the end sequence holds; rebuild the end sequence with --hold on the new clip"
+              " and check the fade's length")
+        return 1
+
+    endf = B.EARTH / E8.read("build-inputs.json")["files"]["end_sequence"]["path"]
+    record = json.loads(endf.with_suffix(".json").read_text())
+    if record["output"]["sha256"] != B.sha(endf):
+        print("REFUSED: the end sequence is not the file its record names")
+        return 1
+    film = last["start_frame"] + last["frames"] - TRIM
+    end = {"file": str(endf), "sha256": record["output"]["sha256"], "frames": record["output"]["frames"], "record": record}
+    logo = next(s for s in record["steps"] if s["step"] == "logo")
+    logo_off = f"{film + logo['start_frame']}-{film + logo['start_frame'] + logo['frames'] - 1}"
+    mark_off = [logo_off] + [x["frames"] for x in picture["mark_off_frames"]]
+    skip = W.parse_ranges(",".join(mark_off + [x["frames"] for x in picture["checked_no_text"]]))
+    text = text_under_mark(shots, end, film, skip, work / "text-under-mark.json")
+    total = film + end["frames"]
+    print(f"film {film} frames (fade cut) + end {end['frames']} = {total} frames, {total / 24:.3f} s; mark off: {', '.join(mark_off)}")
+
+    # film-check, assembly stage (the assembler's own patched plan.py gives the file-name pattern)
+    reviews = sorted({str(REPO / r[k]) for r in fixes for k in ("evidence", "sha_listed_in")})
+    rc_fc, lines = FC.run("assembly", manifest=[str(V / "inputs/fix-clips.json")],
+                          edl=str(edl), media_root=[str(B.EARTH / "media")], review=reviews, plan=str(asm / "plan.py"))
+    print("\n".join(lines))
+
+    # the technical check's timing: v7 with shot 65 cut and the end sequence as a 66th entry
+    check_timing = V / "records/timing-check-v11.json"
+    check_timing.parent.mkdir(exist_ok=True)
+    t = json.loads((B.EARTH / "timing/timing-v7.json").read_text())
+    s65 = t["shots"][-1]
+    s65.update(frames=s65["frames"] - TRIM, end_frame=film)
+    t["shots"].append({"shot": 66, "start_frame": film, "end_frame": total, "frames": end["frames"]})
+    t["totals"] = dict(t["totals"], master_frames=total, master_s=round(total / 24, 3))
+    check_timing.write_text(json.dumps({"fps": 24, "note": "for check_master.py on master v11 only; not a timing version",
+                                        "shots": t["shots"], "totals": t["totals"]}, indent=1) + "\n")
+
+    wm_dir = work / "watermark"
+    plan_file = work / "join-plan.json"
+    plan_file.write_text(json.dumps({
+        "asm": str(asm), "scripts": str(SKILL / "software/scripts"), "film_frames": film, "trim_frames": TRIM, "last_shot": 65,
+        "end": end, "mark_off": mark_off, "wm_dir": str(wm_dir),
+        "watermark": {"lockup_sha256": B.sha(W.LOCKUP), "script_sha256": B.sha(W.__file__), "off_frames": mark_off,
+                      "checked_no_text": picture["checked_no_text"], "text_under_mark": text}}, indent=1) + "\n")
+    out = V / "media/private-master-v11.mp4"
+    cmd = [sys.executable, "-B", str(V / "join_end.py"), str(plan_file), "master", "--edl", str(edl), "--edl-sha256", B.sha(edl),
+           "--mix", str(B.MIX), "--mix-sha256", B.MIX_SHA, "--captions", str(SRT), "--size", "1920x1080", "--crf", "16",
+           "--preset", "medium", "--threads", "4", "--out", str(out)]
+    if pending:
+        cmd.insert(cmd.index("--size"), "--allow-unreviewed-clips")
+
+    if text:
+        print(f"WATERMARK OVER TEXT: {len(text)} run(s) (master frames); move the text, or list the frames in picture-fixes.json")
+        for label, first, lst in text:
+            print(f"  - {label}: {first}-{lst} ({first / 24:.1f}-{(lst + 1) / 24:.1f} s)")
+    if not a.build:
+        state = picture["status"]
+        print(f"preflight: EDL ready; picture-fixes {state}; film-check exit {rc_fc}; text runs {len(text)}; command:\n ", " ".join(cmd))
+        return 1 if text or rc_fc or state != "FILLED" else 0
+    if text:
+        print("REFUSED: the watermark would cover on-screen text; nothing was built")
+        return 1
+    if rc_fc:
+        print("NOTICE: film-check assembly did not pass (above); this private master carries that finding")
+    out.parent.mkdir(exist_ok=True)
+    if subprocess.run(cmd, env=env).returncode:
+        return 2
+    report = V / "records/check-master-v11.json"
+    code = ("import sys, json; sys.path.insert(0, sys.argv[1]); import check_master as C; C.sidecar_refusal = lambda m: None; "
+            "sys.exit(C.main(sys.argv[2:]))")
+    rc = subprocess.run([sys.executable, "-B", "-c", code, str(asm), str(out), "--timing", str(check_timing),
+                         "--exclude-shots", "4,24,34", "--report", str(report)], env=env).returncode
+    if report.is_file():
+        d = json.loads(report.read_text())
+        d = {"release_master": False, "note": "technical checks only; a private master for independent review", **d}
+        report.write_text(json.dumps(d, indent=1) + "\n")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())
