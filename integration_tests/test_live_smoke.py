@@ -3,7 +3,7 @@ served as production serves it (production_like.py). It passes on the site as it
 put on a page by the middleware below, makes it exit 1 and say so.
 
 It is run with the engine of the class, so that in CI each of the three is seen to catch these before the script is relied on.
-Tagged live-smoke: these take some minutes, so CI runs them only in its reader-journeys job (.github/workflows/checks.yml).
+Tagged live-smoke: these take some minutes, so CI runs them only in its reader-journeys jobs (.github/workflows/checks.yml).
 Not shown here: the live site's own edge (Cloudflare, https, the CDN), and a proxy.
 """
 import os
@@ -117,7 +117,7 @@ def put_a_fault(get_response):
     return middleware
 
 
-@tag("live-smoke")  # run by the reader-journeys job in CI, and left out of the other
+@tag("live-smoke")  # run by the reader-journeys jobs in CI, and left out of the other
 @override_settings(MIDDLEWARE=["integration_tests.test_live_smoke.put_a_fault", *settings.MIDDLEWARE], **PRODUCTION)
 class LiveSmokeTests(ProductionLikeTestCase):
     """Run once for each engine: see load_tests at the end."""

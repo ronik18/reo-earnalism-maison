@@ -514,11 +514,21 @@ def heading(markup):
 
 
 class JourneyCase(ProductionLikeTestCase):
-    """Moving about the site by pointer and by keyboard."""
+    """Moving about the site by pointer and by keyboard. Before a page is left, what it asks for after it has loaded must
+    be answered: a request cut off by leaving can be logged as a console error (WebKit), which is a fault."""
+
+    def go(self, page, url):
+        page.goto(url)
+        page.wait_for_load_state("networkidle")
+
+    def reach(self, page, url):
+        """Waits for the page that a click or a form leads to."""
+        page.wait_for_url(url)
+        page.wait_for_load_state("networkidle")
 
     def arrive(self, page, path):
         """The browser is at this address, and the page shown is that page."""
-        page.wait_for_url(self.live_server_url + path)
+        self.reach(page, self.live_server_url + path)
         client = self.client_class()
         if self.member:
             sign_in(client, self.member)
@@ -576,19 +586,17 @@ class ShellJourneyTests(JourneyCase):
                         at = size
                     for words, path in links.items():
                         with self.subTest(role=role, by=by, width=size[0], place=place, link=words):
-                            page.goto("/en/")
+                            self.go(page, "/en/")
                             if size == PHONE and place == "#tt-nav":
                                 self.activate(page, page.locator(".tt-menu-btn"), by)
                             link = page.locator(place).get_by_role("link", name=words, exact=True)
                             self.assertEqual(link.count(), 1)
                             self.activate(page, link, by)
                             self.arrive(page, path)
-                            # What a page asks for after it has loaded must be answered before the next one is opened.
-                            page.wait_for_load_state("networkidle")
                             self.assertEqual(faults, [])
                 # The logo leads home from another page.
                 with self.subTest(role=role, by=by, link="logo"):
-                    page.goto("/en/learn/")
+                    self.go(page, "/en/learn/")
                     self.activate(page, page.get_by_role("link", name="Earnalism home"), by)
                     self.arrive(page, "/en/")
 
@@ -608,7 +616,7 @@ class ReaderJourneyTests(JourneyCase):
         for size, by in ((DESKTOP, "pointer"), (PHONE, "pointer"), (DESKTOP, "keyboard")):
             with self.subTest(size=size, by=by):
                 page, faults = self.watched(self.visitor(*size))
-                page.goto("/en/")
+                self.go(page, "/en/")
                 shell = ".tt-tabs" if size == PHONE else "#tt-nav"
                 self.activate(page, page.locator(shell).get_by_role("link", name="Library", exact=True), by)
                 self.arrive(page, "/en/explore/")
@@ -647,9 +655,11 @@ class ReaderJourneyTests(JourneyCase):
         alert = page.get_by_role("alert")
         alert.wait_for()
         self.assertEqual(alert.inner_text(), STRINGS[key][0])
+        page.wait_for_load_state("networkidle")
 
     def said(self, page, key):
         page.get_by_text(STRINGS[key][0], exact=True).wait_for()
+        page.wait_for_load_state("networkidle")
 
     def test_an_account_is_made_from_a_sample_verified_signed_out_and_given_a_new_password(self):
         """Five sign-ins are sent, which is all that one address may send in a quarter of an hour."""
@@ -657,11 +667,11 @@ class ReaderJourneyTests(JourneyCase):
         email = "journey-reader@example.test"
         users = get_user_model().objects
         page, faults = self.watched(self.visitor(*DESKTOP))
-        page.goto(sample)
+        self.go(page, sample)
         page.get_by_role("main").get_by_role("link", name="Sign in free").first.click()
-        page.wait_for_url("**/en/sign-in/**")
+        self.reach(page, "**/en/sign-in/**")
         page.locator(".tt-au-links").get_by_role("link", name=STRINGS["sign_up"][0]).click()
-        page.wait_for_url("**/en/sign-up/**")
+        self.reach(page, "**/en/sign-up/**")
         self.assertIn(sample, parse_qs(urlsplit(page.url).query)["return_to"][0])
 
         # Neither box ticked, then one: the browser keeps the form back.
@@ -682,56 +692,55 @@ class ReaderJourneyTests(JourneyCase):
         verification = self.mailed("/auth/verify/")
 
         # Not yet verified: the same answer as a wrong password.
-        page.goto("/en/sign-in/")
+        self.go(page, "/en/sign-in/")
         self.fill(page, email, PASSWORD)
         self.refused(page, "invalid_credentials")
 
-        page.goto(verification)
+        self.go(page, verification)
         self.assertFalse(users.get(email=email).is_verified, "opening the link does not use it")
         self.submit(page)
         self.said(page, "verified")
         self.assertTrue(users.get(email=email).is_verified)
 
         # Back to the sample's sign-in link, as a reader who goes on reading.
-        page.goto(sample)
+        self.go(page, sample)
         page.get_by_role("main").get_by_role("link", name="Sign in free").first.click()
-        page.wait_for_url("**/en/sign-in/**")
+        self.reach(page, "**/en/sign-in/**")
         self.fill(page, email, "Not-The-Passphrase-99")
         self.refused(page, "invalid_credentials")
         self.fill(page, password=PASSWORD)
         page.wait_for_url(f"{self.live_server_url}{sample}**")
         page.get_by_text(kept).wait_for()
-
-        page.goto("/en/settings/")
-        # The page asks for the account after it has loaded; signing out first would have the last of those refused.
         page.wait_for_load_state("networkidle")
+
+        # The page asks for the account after it has loaded; signing out first would have the last of those refused.
+        self.go(page, "/en/settings/")
         page.get_by_role("main").get_by_role("button", name="Sign out", exact=True).click()
-        page.wait_for_url(self.live_server_url + "/en/")
-        page.goto("/en/vault/")
+        self.reach(page, self.live_server_url + "/en/")
+        self.go(page, "/en/vault/")
         self.assertEqual(urlsplit(page.url).path, "/en/sign-in/")
-        page.goto(sample)
+        self.go(page, sample)
         page.get_by_text("You have reached the end of the free preview.").first.wait_for()
         self.assertNotIn(kept, page.content())
 
-        page.goto("/en/sign-in/")
+        self.go(page, "/en/sign-in/")
         page.get_by_role("link", name=STRINGS["forgot_password"][0]).click()
-        page.wait_for_url("**/en/password-reset/**")
+        self.reach(page, "**/en/password-reset/**")
         self.fill(page, email)
         self.said(page, "recovery_sent")
         reset = self.mailed("/auth/reset/")
-        page.goto(reset)
+        self.go(page, reset)
         self.fill(page, password=NEW_PASSWORD)
         self.said(page, "password_changed")
         # That page has no form of its own: the header's link is the way in.
         page.locator(".tt-head__top").get_by_role("link", name="Sign in", exact=True).click()
-        page.wait_for_url("**/en/sign-in/**")
+        self.reach(page, "**/en/sign-in/**")
         self.fill(page, email, PASSWORD)
         self.refused(page, "invalid_credentials")
         self.fill(page, password=NEW_PASSWORD)
         page.wait_for_load_state("networkidle")
-        page.goto("/en/vault/")
+        self.go(page, "/en/vault/")
         self.assertEqual(urlsplit(page.url).path, "/en/vault/")
-        page.wait_for_load_state("networkidle")
 
         # The used link works once. The page that signed in also ends that member's session on a reset.
         other, _ = self.watched(self.visitor(*DESKTOP))
