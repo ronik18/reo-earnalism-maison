@@ -103,7 +103,7 @@ def paint(still):
 def painted():
     """The picked still and its repaint. Stops, before anything is written, on any change outside MOUTH_BOX."""
     still = load_still()
-    pic, _ = paint(still)
+    pic, _ = paint(still.copy())          # a painter that writes in place must not change both sides
     x0, y0, x1, y1 = MOUTH_BOX
     diff = pic != still
     diff[y0:y1, x0:x1] = False
@@ -212,6 +212,8 @@ def cmd_checks():
     if sha256(clip) != r["sha256"]:
         raise SystemExit("the clip is not the one results.json records (SHA-256 differs)")
     want = J_OUT - J_IN + 1 + HEAD + TAIL
+    if r.get("frames") != want:
+        raise SystemExit(f"results.json declares {r.get('frames')} frames; the slot and handles need {want}")
     means, prev, repeats = [], None, 0
     for f in decode(clip):
         means.append(float(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).mean()))

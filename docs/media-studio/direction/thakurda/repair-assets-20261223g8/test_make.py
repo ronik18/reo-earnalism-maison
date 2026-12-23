@@ -70,3 +70,32 @@ def test_a_change_outside_the_mouth_box_writes_nothing(tmp_path, monkeypatch, co
     with pytest.raises(SystemExit):
         getattr(make, command)()
     assert not written and not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("command", ["cmd_stills", "cmd_clips"])
+def test_a_painter_that_writes_in_place_is_still_caught(tmp_path, monkeypatch, command):
+    still = np.zeros((make.H, make.W, 3), np.float32)
+
+    def paint(s):
+        s[0, 0] = 1.0                            # changes its argument and hands the same array back
+        return s, None
+
+    written = []
+    monkeypatch.setattr(make, "HERE", tmp_path)
+    monkeypatch.setattr(make, "load_still", lambda: still)
+    monkeypatch.setattr(make, "paint", paint)
+    monkeypatch.setattr(make, "write_clip", lambda *a: written.append(a) or {})
+    with pytest.raises(SystemExit):
+        getattr(make, command)()
+    assert not written and not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("declared", [59, 61, None])
+def test_checks_refuse_a_wrong_declared_frame_count(tmp_path, monkeypatch, declared):
+    fixture_clip(tmp_path, monkeypatch, SLOT_AND_HANDLES)
+    rec = json.loads((tmp_path / "results.json").read_text())
+    rec[0]["frames"] = declared
+    (tmp_path / "results.json").write_text(json.dumps(rec))
+    with pytest.raises(SystemExit):
+        make.cmd_checks()
+    assert not (tmp_path / "checks.json").exists()
