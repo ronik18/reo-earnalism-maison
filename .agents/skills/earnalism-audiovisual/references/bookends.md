@@ -7,7 +7,7 @@ Every Earnalism film opens and closes the same way, whatever tool made the middl
 | Hook | before the story, ≤ 3.5 s | one spoken-style hook line | `hook_line` |
 | Title | after the hook | story title, author | `title`, `author` |
 | Credits | before the subscribe card | author | `author` |
-| Subscribe end card | last 20 s | Bengali appeal, red Subscribe pill, the website address only while contracts/public-site.json makes it public (shot.js removes `#site` otherwise), right third empty for YouTube end-screen elements | `appeal_heading`, `appeal_line` |
+| End sequence (see below) | last 20 s or less | Bengali appeal, red Subscribe pill, the website address only while contracts/public-site.json makes it public (shot.js removes `#site` otherwise), right third empty for YouTube end-screen elements | `appeal_heading`, `appeal_line` |
 
 **Logo.** The approved production lockup (2400×720 PNG, `thumbnail/lockup.png`) sits top-right on every card, in the
 film, and in the thumbnail: 19% of the frame width, 2.5% margin, no backing box, the soft ivory glow behind it
@@ -31,6 +31,30 @@ language of the narration.
 `appeal_heading`, `appeal_line`. Autofill it per title, read the design back (official lockup top-right, Bengali shaped),
 export PNGs at 1280x720.
 
+
+## End sequence: next glimpse, logo video, Like and Subscribe (owner rule, 23 December 2026; every film)
+
+Every film in every language ends with this, in this order, as the closing high point. It never interrupts the
+story: the last story or credits frame holds first.
+
+| Step | 16:9 | Content |
+|---|---|---|
+| 1. Hold | 2 s | the story's last beat (or the credits card), untouched |
+| 2. Next glimpse | 6 s | real footage of the next film in the release order, its title, "Next on Earnalism" |
+| 3. Logo video | 3 s | the owner's approved `skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4`, unchanged |
+| 4. Like and Subscribe | 8 s | that video's last frame held; Like button and Subscribe pill with the pointer animation; one appeal line in the film's language |
+
+- Steps 2 to 4 are 17 s, inside the last 20 s where YouTube lets end-screen buttons sit. Keep the areas those buttons
+  cover empty in step 4.
+- Reels and Shorts (9:16): logo video `portrait.mp4`, then 3 s with Like and Follow; a glimpse of 2 s at most.
+- The glimpse uses only shots with no open defect, never an invented or generated teaser, never the next film's ending,
+  and no release date unless one is fixed. With no such footage, the card says "More stories soon" and shows none.
+- Release order until the owner changes it: Earth, Thakurda, The Selfish Giant, then the next approved title.
+- Sound: the logo video's own sound, then a passage of the film's own score. A spoken appeal only where an approved
+  take exists.
+- No reward, pressure or false urgency for a like or a subscription. The logo pixels are never redrawn.
+- A film published as "made for kids" gets no clickable end screen from YouTube; the card is then picture only.
+- The master's sidecar records the end sequence's source files and hashes; a master without it is not complete.
 
 ## No plain black or dark opening or closing (owner rule, 10 Dec 2026)
 

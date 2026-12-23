@@ -516,3 +516,12 @@ Reading (standing, for every Earnalism film):
 - The checks run at each stage of a film (picture, clip, hand-off, assembly, master).
 - It widens no authority: no spend, no threshold change, no frozen contract edit, and a passing
   check is not a review or an acceptance.
+
+## BA. Like and subscribe ending with the logo video and a glimpse of the next film (owner message, 23 December 2026)
+
+> Also, please make sure we have the like + subscribe hook with the earnalism logo text video as the climax in each video contents? You may share a glimpse of the next video to draw viewer's attention. Design a rule and follow consistently on each AV production.
+
+Reading (standing, for every Earnalism video): the rule is the "End sequence" section of
+`skills/earnalism-audiovisual/references/bookends.md`. "Climax" is read as the closing high point, after
+the story has ended, so the story is not interrupted. It widens no authority: no spend, no publication,
+no frozen contract edit; a film's duration limits still include the end sequence.
