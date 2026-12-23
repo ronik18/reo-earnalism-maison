@@ -43,6 +43,23 @@ PLATE_RECORD = {
     "PL-11": {"stars_invented": True},       # plan PL-11: faint invented star points; the only plate left that carries the credit (shot 34)
     "PL-12": {},
     "PL-13": {},
+    # V10 globe plates (23 Dec 2026; independent retest finding V10-B2): PL-6's scene with a new camera, the day map being the MENDED sea-ice
+    # composite (derive_sea_ice_v2.py: the same 2002 composite's ice over water on the June 2004 map, its edge smoothed and the stretch near the
+    # 180 degree seam interpolated). No clouds, lights, stars or night-side floor, so the only line beyond the basis credit is the sea-ice line.
+    # Their Earth-lane shot files are in composite/shots-v7/v10/plates/ (PLATE_SHOT_FILE), not render/shots/.
+    "PL-6b": {"sea_ice_line": True},     # PL-6's own camera
+    "PL-14": {"sea_ice_line": True},     # North Atlantic side; no accepted shot uses it (its shots 45 and 46 were sent back, V10-B1)
+    "PL-15": {"sea_ice_line": True},     # over northern Canada
+    "PL-16": {"sea_ice_line": True},     # pole-on from 6 R
+    "PL-17": {"sea_ice_line": True},     # pole-on from 10 R, for the tide shots 45 and 46
+}
+# plate id -> its Earth-lane shot file, relative to docs/media-studio/render/, where that is not shots/pl-NN.json
+PLATE_SHOT_FILE = {
+    "PL-6b": "composite/shots-v7/v10/plates/pl-06b.json",
+    "PL-14": "composite/shots-v7/v10/plates/pl-14.json",
+    "PL-15": "composite/shots-v7/v10/plates/pl-15.json",
+    "PL-16": "composite/shots-v7/v10/plates/pl-16.json",
+    "PL-17": "composite/shots-v7/v10/plates/pl-17.json",
 }
 # The record that decides a shot's lines is keyed to the RENDER'S sha256 (amendment 6 revision 3, reading 4; review 4 roll-out item 1), not to
 # the plate id: a re-rendered plate under the same id is a different render and needs its own entry. A render with no entry here falls

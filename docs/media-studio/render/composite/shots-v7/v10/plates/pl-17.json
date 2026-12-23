@@ -1,0 +1,131 @@
+{
+ "name": "pl-17",
+ "seed": 317,
+ "notes": "PL-17 (V10 after the independent retest, finding V10-B1): pole-on from 10 R for the tide shots 45 and 46 (the visible cap reaches about 6 N, so the rim is nearly the equator, the plane the Moon's flat ring is drawn in), disc the size of PL-6's. The camera is turned about its axis so that the coast at the head of the Gulf of Saint-Malo (48.65 N 1.6 W) lies at 184.6 degrees on screen, where the coast marker stands; Sun as PL-6's (subsolar latitude 23.44 N) at about 36 W, on screen at about 10 o'clock, so the marker's ocean and both its shores are in daylight and the night is an arc at the lower right. Europe is on the left, North America at the top, Asia at the bottom: a different distance, turn and light from PL-6b (3.1 R, 0 E at 6 o'clock, Sun at 6 o'clock) and PL-16 (6 R, 100 W at 3 o'clock, Sun at 3 o'clock). PL-6's maps (June day map with the MENDED sea-ice composite), surface values, atmosphere pass and grade; no clouds, lights or stars.",
+ "maps": {
+  "day": "day_8k_june_ice",
+  "clouds": "clouds"
+ },
+ "camera": {
+  "position": [
+   3.977869061,
+   0.0,
+   9.174778348
+  ],
+  "target": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "lens_mm": 91.827633,
+  "up": [
+   0.917477835,
+   -0.0,
+   -0.397786906
+  ],
+  "roll_deg": -60.0001
+ },
+ "sun": {
+  "direction": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "strength": 5.0
+ },
+ "axis": {
+  "tilt_deg": 23.44,
+  "azimuth_deg": 0.0
+ },
+ "start_lon_deg": 143.8095,
+ "spin": {
+  "rate_deg_per_s": [
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "frames": {
+  "start": 1,
+  "end": 1,
+  "fps": 24
+ },
+ "render": {
+  "width": 1920,
+  "height": 1080,
+  "samples": 48,
+  "adaptive_threshold": 0.005
+ },
+ "layers": {
+  "clouds": false,
+  "cloud_shadows": false,
+  "night_lights": false,
+  "specular": false,
+  "stars": false,
+  "atmosphere": false
+ },
+ "surface": {
+  "saturation": 1.05,
+  "value": 1.0,
+  "hue_limited": true,
+  "desert_saturation": 0.9,
+  "desert_value": 1.05,
+  "vegetation_saturation": 1.2,
+  "vegetation_value": 2.0,
+  "vegetation_hue_shift": 0.04,
+  "water_value": 3.5,
+  "water_saturation": 0.5
+ },
+ "atmosphere_pass": {
+  "planet_radius_km": 6378.137,
+  "top_km": 100.0,
+  "taper_km": 20.0,
+  "rayleigh_scattering_per_m": [
+   5.8e-06,
+   1.35e-05,
+   3.31e-05
+  ],
+  "rayleigh_scale_height_km": 8.0,
+  "mie_scattering_per_m": 2.1e-05,
+  "mie_extinction_ratio": 1.1,
+  "mie_scale_height_km": 1.2,
+  "mie_g": 0.76,
+  "ozone_absorption_per_m": [
+   6.5e-07,
+   1.881e-06,
+   8.5e-08
+  ],
+  "ozone_centre_km": 25.0,
+  "ozone_half_width_km": 15.0,
+  "view_samples": 32,
+  "lut_r": 128,
+  "lut_mu": 512,
+  "lut_samples": 256,
+  "edge_supersample": 4,
+  "sky_irradiance": true,
+  "spectral": true,
+  "n_wavelengths": 16,
+  "solar_temperature_k": 5772.0,
+  "multiple_scattering": true,
+  "ms_ground_albedo": 0.3,
+  "ms_lut_r": 32,
+  "ms_lut_mu": 48,
+  "ms_dirs": 64,
+  "strat_aerosol_optical_depth": 0.005,
+  "strat_aerosol_centre_km": 20.0,
+  "strat_aerosol_width_km": 6.0,
+  "strat_aerosol_angstrom": 1.5,
+  "strat_aerosol_g": 0.7,
+  "disc_inscatter_scale": 0.2,
+  "disc_inscatter_power": 2.0,
+  "disc_inscatter_limb_cos": 0.12,
+  "night_side_floor": 0.0,
+  "lens_blur_px": 0.6,
+  "clouds_in_pass": false,
+  "dither_8bit": true
+ },
+ "view_transform": "AgX",
+ "look": "AgX - Medium High Contrast",
+ "exposure": -0.4
+}

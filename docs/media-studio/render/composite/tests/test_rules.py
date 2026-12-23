@@ -177,11 +177,18 @@ def test_plate_record_matches_the_plan_and_the_earth_lane_shot_files():
     assert {k for k, v in rec.items() if v.get("stars_invented")} == {"PL-7", "PL-8", "PL-11"}      # fail closed until a starless render is recorded
     assert {k for k, v in rec.items() if v.get("lights_caption")} == {"PL-9", "PL-10"}
     assert CR.CLOUDS_CAPTION_SHOTS == {23, 56}
+    assert {k for k, v in rec.items() if v.get("sea_ice_line")} == {"PL-6", "PL-6b", "PL-14", "PL-15", "PL-16", "PL-17"}
     shots = HERE.parent / "shots"
     for pid, v in rec.items():
-        f = json.loads((shots / f"pl-{int(pid[3:]):02d}.json").read_text(encoding="utf-8"))
+        path = HERE.parent / CR.PLATE_SHOT_FILE[pid] if pid in CR.PLATE_SHOT_FILE else shots / f"pl-{int(pid[3:]):02d}.json"
+        f = json.loads(path.read_text(encoding="utf-8"))
         floor = f["atmosphere_pass"]["night_side_floor"]
         assert (floor >= 0.02) == bool(v.get("night_lightened")), (pid, floor)     # the lightening is in the render itself
+        day = f.get("maps", {}).get("day")
+        assert (day == "day_8k_june_ice") == bool(v.get("sea_ice_line")), (pid, day)     # the ice line follows the day map
+        if pid in CR.PLATE_SHOT_FILE:
+            layers = f["layers"]
+            assert not (layers["clouds"] or layers["night_lights"] or layers["stars"]), pid     # a V10 plate adds nothing else
 
 
 def test_required_lines_per_shot():

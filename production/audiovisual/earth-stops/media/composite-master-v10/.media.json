@@ -1,0 +1,54 @@
+{
+ "files": {
+  "shot-36.mov": {
+   "bytes": 143466226,
+   "key": "media/sha256/c2/c2123c96c7ed89e502e29a91148870b209e7ef37e0cc560923ba3614a5e248bf.mov",
+   "sha256": "c2123c96c7ed89e502e29a91148870b209e7ef37e0cc560923ba3614a5e248bf"
+  },
+  "shot-37.mov": {
+   "bytes": 280801748,
+   "key": "media/sha256/0f/0f067bdd6de9335bc03781d80b1a57304cd5938da3dfe7703a4bf0a0d6cacc78.mov",
+   "parts": [
+    {
+     "bytes": 134217728,
+     "sha256": "8fe0248467c205813c1a5f868d359a901b474bab569e2199e4a48bd0e5c5507b"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "55d32f89fe7be379f39191e7b584db9a5145bead806330c38646db28b225b6cc"
+    },
+    {
+     "bytes": 12366292,
+     "sha256": "9158b4d6e32473d5ff8fc3f16356767e2fb3db8457b90b03ae5863257f590a83"
+    }
+   ],
+   "sha256": "0f067bdd6de9335bc03781d80b1a57304cd5938da3dfe7703a4bf0a0d6cacc78"
+  },
+  "shot-42.mov": {
+   "bytes": 137658130,
+   "key": "media/sha256/34/340d442ea50b8b1c5c928dd53491c2b5ced961e9aed71215855efc8c75096300.mov",
+   "sha256": "340d442ea50b8b1c5c928dd53491c2b5ced961e9aed71215855efc8c75096300"
+  },
+  "shot-43.mov": {
+   "bytes": 242042099,
+   "key": "media/sha256/7d/7da288f7462e1e0d2559b23a95215d393507e159bf3795b9fa5f2be4a30a03fb.mov",
+   "sha256": "7da288f7462e1e0d2559b23a95215d393507e159bf3795b9fa5f2be4a30a03fb"
+  },
+  "shot-45.mov": {
+   "bytes": 242296251,
+   "key": "media/sha256/27/27839021149d4a0c9a9c9c4908ba2a98be4f5183605896da1274b5f668aa2a14.mov",
+   "sha256": "27839021149d4a0c9a9c9c4908ba2a98be4f5183605896da1274b5f668aa2a14"
+  },
+  "shot-46.mov": {
+   "bytes": 146421549,
+   "key": "media/sha256/1d/1d7a2829b90439fff76b21bb400208a2d8ed0e592c62f22df4f5f597dd469a87.mov",
+   "sha256": "1d7a2829b90439fff76b21bb400208a2d8ed0e592c62f22df4f5f597dd469a87"
+  },
+  "shot-57-tide.mov": {
+   "bytes": 96867424,
+   "key": "media/sha256/9b/9b67e65ba801ea609fa16a6005681f46ce8300ce3776c59add609da190a02de8.mov",
+   "sha256": "9b67e65ba801ea609fa16a6005681f46ce8300ce3776c59add609da190a02de8"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

@@ -1,0 +1,432 @@
+{
+ "schema": "earth-stops.master-v10.fix-clips-b/1",
+ "written": "2026-12-23",
+ "lane": "globe composite shots 36, 37, 42, 43, 45, 46 and 57",
+ "note": "Every row is a new clip beside the one it would replace. The independent retest (docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md) accepted shot 37 as a clip and shots 36, 42, 43 and 57 with a records condition, and sent shots 45 and 46 back; 45 and 46 are rebuilt here on a new pole-on plate and owe a retest. A clip verdict is not acceptance of a film. Shot 40 is unchanged (its V9 clip stands). Timing v7, contract v6 and every threshold are unchanged.",
+ "timing": {
+  "path": "production/audiovisual/earth-stops/timing/timing-v7.json",
+  "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+ },
+ "plates": {
+  "folder": "plates-4k-v10",
+  "records": [
+   {
+    "record": "production/audiovisual/earth-stops/media/plates-4k-v10/plates.record.json",
+    "record_sha256": "b644a2e5c2c00fdd36cc9ed38e2bd2968feb5341a426c0b10bf2fdad15ca3757",
+    "plates": [
+     "PL-6b",
+     "PL-14",
+     "PL-15",
+     "PL-16"
+    ]
+   },
+   {
+    "record": "production/audiovisual/earth-stops/media/plates-4k-v10/plates.record-r2.json",
+    "record_sha256": "0663252ee45de69dee02d36614466242471af3fe5ac5ce54e4806b185fe5cc89",
+    "plates": [
+     "PL-17"
+    ]
+   }
+  ],
+  "retired": {
+   "PL-14": "no clip in this file uses it: the two clips built on it were sent back (V10-B1)"
+  }
+ },
+ "not_cured": [
+  {
+   "finding": "brightness steps at 4:29.4 and 4:35.9 (the cuts into and out of shot 34)",
+   "why": "shot 34's picture is bound by contract row R-E8 (crop and resample only) and its neighbours, shots 33 and 35, are diagram shots of the other lane; nothing was changed"
+  }
+ ],
+ "rows": [
+  {
+   "shot": 36,
+   "folder": "composite-master-v10",
+   "file": "shot-36.mov",
+   "sha256": "c2123c96c7ed89e502e29a91148870b209e7ef37e0cc560923ba3614a5e248bf",
+   "bytes": 143466226,
+   "frames": 159,
+   "revision": "shot-36-v10",
+   "view": "PL-16",
+   "manifest": "shot-36.manifest.json",
+   "manifest_sha256": "2acfeeddc518173f4cfcf397926bb915ea80d31f6f71d040e243b40fc5036ae2",
+   "frame_records": "shot-36.frame-records.json",
+   "frame_records_sha256": "c4d21521f89a2537076d182ccfbe5ed02da245b3c7c093c1c4d8564fe7004bff",
+   "replaces": {
+    "clip": "composite-master-v8-fv1/shot-36.mov",
+    "sha256": "1becde27cecde0833494703d73c58f0ed1f850d3b38fc6d557953fb6e9ab223a"
+   },
+   "findings_addressed": [
+    "E15",
+    "N9-3",
+    "V8-08"
+   ],
+   "state": "RENDERED, TECHNICALLY VERIFIED, INDEPENDENTLY REVIEWED: ACCEPT WITH CONDITIONS (independent retest; the verdict is the retest record's, not the maker's)",
+   "accepted_by": null,
+   "in_private_store": true,
+   "store_verify": "read back and sha256 compared by media-push",
+   "evidence": "docs/media-studio/direction/earth/v10-globe-direction-20261223.md",
+   "retest": {
+    "record": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+    "record_sha256": "bd135b7c7228835cf9ddd6f2b5389bc92f976c0858c99f982a52248eae92a6da",
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "condition": "V10-B2 (records): the mended ice map and the new plates registered in the rights ledger and the plate ids in the credits module; done on 23 December 2026 by the maker (see records_condition), not yet checked by the reviewer"
+   },
+   "accepted_by_note": "left empty by the maker: the retest's verdict is on the clip only, and entry into a master is the assembler's and the full-master review's decision"
+  },
+  {
+   "shot": 37,
+   "folder": "composite-master-v10",
+   "file": "shot-37.mov",
+   "sha256": "0f067bdd6de9335bc03781d80b1a57304cd5938da3dfe7703a4bf0a0d6cacc78",
+   "bytes": 280801748,
+   "frames": 191,
+   "revision": "shot-37-v10",
+   "view": "MV-3 footage (unchanged)",
+   "manifest": "shot-37.manifest.json",
+   "manifest_sha256": "9b37d4fe70d76ddcd0264834af7ffe39723ce738d0b3ebb21a2342f58f961c9b",
+   "frame_records": "shot-37.frame-records.json",
+   "frame_records_sha256": "bec570c0aa6df64fe21a99d49bff6aeb83536ba3525f070a9c63f6868e6b940d",
+   "replaces": {
+    "clip": "composite-v6-shot37-r2/shot-37.mov",
+    "sha256": "f32c4497dfc8c85ce41f3eb43ec391f283d615fb138bfd990569054764daf792"
+   },
+   "findings_addressed": [
+    "V8-05"
+   ],
+   "state": "RENDERED, TECHNICALLY VERIFIED, INDEPENDENTLY REVIEWED: ACCEPT AS CLIP (independent retest; the verdict is the retest record's, not the maker's)",
+   "accepted_by": null,
+   "in_private_store": true,
+   "store_verify": "read back and sha256 compared by media-push",
+   "evidence": "docs/media-studio/direction/earth/v10-globe-direction-20261223.md",
+   "retest": {
+    "record": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+    "record_sha256": "bd135b7c7228835cf9ddd6f2b5389bc92f976c0858c99f982a52248eae92a6da",
+    "verdict": "ACCEPT AS CLIP",
+    "condition": null
+   },
+   "accepted_by_note": "left empty by the maker: the retest's verdict is on the clip only, and entry into a master is the assembler's and the full-master review's decision"
+  },
+  {
+   "shot": 42,
+   "folder": "composite-master-v10",
+   "file": "shot-42.mov",
+   "sha256": "340d442ea50b8b1c5c928dd53491c2b5ced961e9aed71215855efc8c75096300",
+   "bytes": 137658130,
+   "frames": 146,
+   "revision": "shot-42-v10",
+   "view": "PL-15",
+   "manifest": "shot-42.manifest.json",
+   "manifest_sha256": "eae6f1c1e58acf6abe61c0a2564028bef7447da93460d9ee8d65ebde28c33d86",
+   "frame_records": "shot-42.frame-records.json",
+   "frame_records_sha256": "d26e8e6562579dd9f63b01ec7c8972ad672a6cd61eb3fd1cd69a8d6129f62978",
+   "replaces": {
+    "clip": "composite-packageE/shot-42.mov",
+    "sha256": "703ecb239a2a0a7c287649d3970517cfa2e1a3151d71edd2666bae7586371c9d"
+   },
+   "findings_addressed": [
+    "E15",
+    "V8-08"
+   ],
+   "state": "RENDERED, TECHNICALLY VERIFIED, INDEPENDENTLY REVIEWED: ACCEPT WITH CONDITIONS (independent retest; the verdict is the retest record's, not the maker's)",
+   "accepted_by": null,
+   "in_private_store": true,
+   "store_verify": "read back and sha256 compared by media-push",
+   "evidence": "docs/media-studio/direction/earth/v10-globe-direction-20261223.md",
+   "retest": {
+    "record": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+    "record_sha256": "bd135b7c7228835cf9ddd6f2b5389bc92f976c0858c99f982a52248eae92a6da",
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "condition": "V10-B2 (records): the mended ice map and the new plates registered in the rights ledger and the plate ids in the credits module; done on 23 December 2026 by the maker (see records_condition), not yet checked by the reviewer"
+   },
+   "accepted_by_note": "left empty by the maker: the retest's verdict is on the clip only, and entry into a master is the assembler's and the full-master review's decision"
+  },
+  {
+   "shot": 43,
+   "folder": "composite-master-v10",
+   "file": "shot-43.mov",
+   "sha256": "7da288f7462e1e0d2559b23a95215d393507e159bf3795b9fa5f2be4a30a03fb",
+   "bytes": 242042099,
+   "frames": 211,
+   "revision": "shot-43-v10",
+   "view": "PL-6b",
+   "manifest": "shot-43.manifest.json",
+   "manifest_sha256": "b7a2b0c13102b1eb7ac66581315059f3834a1449ba1a1d832ca218ecf15f39cc",
+   "frame_records": "shot-43.frame-records.json",
+   "frame_records_sha256": "d7994f6f72e0ec18f3d61dbd649f40777c9cdca7bd6effd6c6199c72c9c7d665",
+   "replaces": {
+    "clip": "composite-packageE-r2/shot-43.mov",
+    "sha256": "04e3b24f10e4749408d1dd83f552b9113baca0e98b5cf1a1c6fb833bc317efa8"
+   },
+   "findings_addressed": [
+    "E15",
+    "V8-08"
+   ],
+   "state": "RENDERED, TECHNICALLY VERIFIED, INDEPENDENTLY REVIEWED: ACCEPT WITH CONDITIONS (independent retest; the verdict is the retest record's, not the maker's)",
+   "accepted_by": null,
+   "in_private_store": true,
+   "store_verify": "read back and sha256 compared by media-push",
+   "evidence": "docs/media-studio/direction/earth/v10-globe-direction-20261223.md",
+   "retest": {
+    "record": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+    "record_sha256": "bd135b7c7228835cf9ddd6f2b5389bc92f976c0858c99f982a52248eae92a6da",
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "condition": "V10-B2 (records): the mended ice map and the new plates registered in the rights ledger and the plate ids in the credits module; done on 23 December 2026 by the maker (see records_condition), not yet checked by the reviewer"
+   },
+   "accepted_by_note": "left empty by the maker: the retest's verdict is on the clip only, and entry into a master is the assembler's and the full-master review's decision"
+  },
+  {
+   "shot": 45,
+   "folder": "composite-master-v10-r2",
+   "file": "shot-45.mov",
+   "sha256": "5ec5b5dba02e3596c24094408b7a336d1c96c0b1efa16526908da1124856c875",
+   "bytes": 219847166,
+   "frames": 267,
+   "revision": "shot-45-v10-r2",
+   "view": "PL-17",
+   "manifest": "shot-45.manifest.json",
+   "manifest_sha256": "2258d39fc887e53d41879ed5b0098eed6554607172a2f929a5c98310c30257e8",
+   "frame_records": "shot-45.frame-records.json",
+   "frame_records_sha256": "ddd5d348be67ba4094937c11be04c2ba795aa6580cc774b440015fc7fbd73c74",
+   "spec": "docs/media-studio/render/composite/shots-v7/v10/r2/shot-45.json",
+   "spec_sha256": "96d2a727ee673211f118eea6c365bdccf456f104e3bb95be9e44a5384233b91d",
+   "replaces": {
+    "clip": "composite-packageE-r2/shot-45.mov",
+    "sha256": "324ce4a8c29d287a1fbcc10e22340174cbc804f8260f274b729f9f9271d374eb"
+   },
+   "findings_addressed": [
+    "E15",
+    "V8-08",
+    "V10-B1"
+   ],
+   "state": "RENDERED, maker's checks only; second round after the retest sent the first V10 build back (V10-B1); not independently reviewed, not accepted. Until a retest passes it, the V9 clip named in replaces stands",
+   "accepted_by": null,
+   "in_private_store": true,
+   "store_verify": "read back and sha256 compared by media-push",
+   "second_round": {
+    "retest": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+    "finding": "V10-B1",
+    "first_build_sent_back": "composite-master-v10/shot-45.mov",
+    "moon_ring_tilt_deg": 0.0001,
+    "moon_latitude_limit_deg": 28.7,
+    "geometry_problems": [],
+    "tip_pulses": [
+     {
+      "tip": "near",
+      "t": 4.379,
+      "frame": 105,
+      "moon_over": {
+       "lat": 0.0,
+       "lon": -1.57
+      },
+      "coast_lon": -1.6,
+      "degrees_from_the_coast_meridian": 0.03
+     },
+     {
+      "tip": "far",
+      "t": 8.321,
+      "frame": 199,
+      "moon_over": {
+       "lat": -0.0,
+       "lon": 178.5
+      },
+      "coast_lon": -1.6,
+      "degrees_from_the_coast_meridian_plus_half_a_turn": 0.1
+     }
+    ]
+   },
+   "first_v10_build": {
+    "folder": "composite-master-v10",
+    "file": "shot-45.mov",
+    "sha256": "27839021149d4a0c9a9c9c4908ba2a98be4f5183605896da1274b5f668aa2a14",
+    "view": "PL-14",
+    "retest": {
+     "record": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+     "record_sha256": "bd135b7c7228835cf9ddd6f2b5389bc92f976c0858c99f982a52248eae92a6da",
+     "verdict": "SEND BACK",
+     "finding": "V10-B1"
+    },
+    "note": "not to be used; kept in the private store and by hash as the record of what was sent back"
+   },
+   "evidence": "docs/media-studio/direction/earth/v10-globe-direction-20261223.md (section 10)"
+  },
+  {
+   "shot": 46,
+   "folder": "composite-master-v10-r2",
+   "file": "shot-46.mov",
+   "sha256": "e5958175ff4a0289fb5786c9d6cec4c764e5852687130accc44e21851a355669",
+   "bytes": 131573749,
+   "frames": 115,
+   "revision": "shot-46-v10-r2",
+   "view": "PL-17",
+   "manifest": "shot-46.manifest.json",
+   "manifest_sha256": "be7f5b1621ee2cf03d4e40485a1b0d67925d3bd8adf45ac8bb8c5f2f92084dc3",
+   "frame_records": "shot-46.frame-records.json",
+   "frame_records_sha256": "e8ceafbeefe3b2cfb64d14cf57bc752b8f9c61b747813b9cf814a2b2ef2499e4",
+   "spec": "docs/media-studio/render/composite/shots-v7/v10/r2/shot-46.json",
+   "spec_sha256": "58626c14b3ce0952b8afc41b48e82c2905162e987b2b7e08a39723ecba65efaf",
+   "replaces": {
+    "clip": "composite-packageB-rev5/shot-46.mov",
+    "sha256": "932d31df16abe65a8445a5bcc8c9892832f051bc19bc51033da3ea1ac79ffa08"
+   },
+   "findings_addressed": [
+    "E15",
+    "V8-08",
+    "V10-B1",
+    "V10-B3"
+   ],
+   "state": "RENDERED, maker's checks only; second round after the retest sent the first V10 build back (V10-B1); not independently reviewed, not accepted. Until a retest passes it, the V9 clip named in replaces stands",
+   "accepted_by": null,
+   "in_private_store": true,
+   "store_verify": "read back and sha256 compared by media-push",
+   "second_round": {
+    "retest": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+    "finding": "V10-B1",
+    "first_build_sent_back": "composite-master-v10/shot-46.mov",
+    "moon_ring_tilt_deg": 0.0001,
+    "moon_latitude_limit_deg": 28.7,
+    "geometry_problems": []
+   },
+   "first_v10_build": {
+    "folder": "composite-master-v10",
+    "file": "shot-46.mov",
+    "sha256": "1d7a2829b90439fff76b21bb400208a2d8ed0e592c62f22df4f5f597dd469a87",
+    "view": "PL-14",
+    "retest": {
+     "record": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+     "record_sha256": "bd135b7c7228835cf9ddd6f2b5389bc92f976c0858c99f982a52248eae92a6da",
+     "verdict": "SEND BACK",
+     "finding": "V10-B1"
+    },
+    "note": "not to be used; kept in the private store and by hash as the record of what was sent back"
+   },
+   "evidence": "docs/media-studio/direction/earth/v10-globe-direction-20261223.md (section 10)"
+  },
+  {
+   "shot": 57,
+   "folder": "composite-master-v10",
+   "file": "shot-57-tide.mov",
+   "sha256": "9b67e65ba801ea609fa16a6005681f46ce8300ce3776c59add609da190a02de8",
+   "bytes": 96867424,
+   "frames": 82,
+   "revision": "shot-57-v10",
+   "view": "PL-6b",
+   "manifest": "shot-57-tide.manifest.json",
+   "manifest_sha256": "524f4752b0457ef080806709703f19b4fa3e384e2ba97442858f6b488637adf0",
+   "frame_records": "shot-57-tide.frame-records.json",
+   "frame_records_sha256": "b945ed09ed02bfcd058a34480cc122ee3a563143179c4ca01bdb7b4383971896",
+   "replaces": {
+    "clip": "composite-packageB-rev4/shot-57-tide.mov",
+    "sha256": "a11a0349586723eb9336ae59671e7cc73c8d378bef3035d1f4bd29300a555c8b"
+   },
+   "findings_addressed": [
+    "E15",
+    "V8-08"
+   ],
+   "state": "RENDERED, TECHNICALLY VERIFIED, INDEPENDENTLY REVIEWED: ACCEPT WITH CONDITIONS (independent retest; the verdict is the retest record's, not the maker's)",
+   "accepted_by": null,
+   "in_private_store": true,
+   "store_verify": "read back and sha256 compared by media-push",
+   "evidence": "docs/media-studio/direction/earth/v10-globe-direction-20261223.md",
+   "retest": {
+    "record": "docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+    "record_sha256": "bd135b7c7228835cf9ddd6f2b5389bc92f976c0858c99f982a52248eae92a6da",
+    "verdict": "ACCEPT WITH CONDITIONS",
+    "condition": "V10-B2 (records): the mended ice map and the new plates registered in the rights ledger and the plate ids in the credits module; done on 23 December 2026 by the maker (see records_condition), not yet checked by the reviewer"
+   },
+   "accepted_by_note": "left empty by the maker: the retest's verdict is on the clip only, and entry into a master is the assembler's and the full-master review's decision"
+  }
+ ],
+ "revised": "2026-12-23, after the independent retest",
+ "records_condition": {
+  "finding": "V10-B2",
+  "state": "DONE by the maker, not yet checked by the reviewer",
+  "rights_ledger": {
+   "path": "production/audiovisual/earth-stops/rights/assets.json",
+   "rows_added": [
+    "derived-day-8192-jun-ice-v2",
+    "render-earth-plate-pl-06b",
+    "render-earth-plate-pl-14",
+    "render-earth-plate-pl-15",
+    "render-earth-plate-pl-16",
+    "render-earth-plate-pl-17"
+   ],
+   "rows_whose_used_in_was_extended": [
+    "nasa-ice-2048",
+    "derived-day-8192-jun",
+    "derived-water-mask"
+   ],
+   "every_new_row": "on hold: open list not empty, commercial_use 'unverified', no region, no review record",
+   "sha256_when_written": "78a934114dcac56d738267780fcfd1a16b9fa43bf78358737a4ea2b987d117be",
+   "committed": false
+  },
+  "credits_module": {
+   "path": "docs/media-studio/render/composite/credits.py",
+   "plate_ids_entered": [
+    "PL-6b",
+    "PL-14",
+    "PL-15",
+    "PL-16",
+    "PL-17"
+   ],
+   "record": {
+    "sea_ice_line": true
+   },
+   "test": "docs/media-studio/render/composite/tests/test_rules.py::test_plate_record_matches_the_plan_and_the_earth_lane_shot_files"
+  }
+ },
+ "guards": {
+  "test": "docs/media-studio/render/composite/tests/test_rev_v10_globe.py",
+  "holds": [
+   "a tide shot's plate keeps the Moon's flat ring within 28.7 degrees of the equator",
+   "the coast marker stands on its recorded coast",
+   "the Moon is over the marker's meridian when a tip pulse fires (and half a turn on for the far tip)",
+   "the first build on PL-14 is refused"
+  ],
+  "also_in_the_build": "rev_v10_globe.build refuses a shot whose geometry_problems() is not empty"
+ },
+ "open": [
+  {
+   "finding": "V10-B3",
+   "state": "box widened in the rebuilt shot 46 (retest owed); the comma after 'follows the Moon' is KEPT, because contract v6 (es10 must_show) words the lower third 'assumes the water follows the Moon, ignores the Sun's tides': dropping it is a contract wording change, not the maker's"
+  },
+  {
+   "finding": "V10-B4",
+   "state": "OPEN, low: shot 36's limb glow reaches the top and bottom rows at the end of its 9 per cent push. Not rebuilt (the clip is accepted with conditions and a rebuild would owe a new retest). The change is one number: the end zoom of the plate move in shots-v7/v10/shot-36.json from 1.09 to 1.07"
+  },
+  {
+   "finding": "V10-B5",
+   "state": "OPEN, low, no action asked: the smoothed ice edge looks regular and a pale lobe sits on the Siberian coast near the old seam"
+  },
+  {
+   "finding": "V10-B6",
+   "state": "OPEN, low: white slivers where shot 37's chevrons pass the teal ring. Not rebuilt (accepted as a clip); the cure is to fade the chevrons near the ring in rev_v10_37.py"
+  },
+  {
+   "finding": "M-08",
+   "state": "OPEN, low (shots 43 and 46): the 'far side' leader crosses the bulge and the last disclosure line runs to the water outline; unchanged by the rebuild"
+  },
+  {
+   "finding": "RV-28",
+   "state": "OPEN, low (shot 37): 'not to scale' and 'electric currents' stack as one block"
+  }
+ ],
+ "cuts_second_round": {
+  "measure": "mean 8-bit luma, last frame before against first frame after; neighbours 44 and 47 are the V9 master's clips",
+  "44>45": {
+   "v9": 4.1,
+   "first_v10": 5.3,
+   "second_round": 1.8
+  },
+  "45>46": {
+   "v9": 0.0,
+   "first_v10": 0.0,
+   "second_round": 0.0
+  },
+  "46>47": {
+   "v9": -23.5,
+   "first_v10": -25.7,
+   "second_round": -19.3
+  }
+ }
+}

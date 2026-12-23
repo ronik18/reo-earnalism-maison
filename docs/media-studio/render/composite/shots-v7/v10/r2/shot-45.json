@@ -1,0 +1,324 @@
+{
+ "shot": 45,
+ "kind": "pkge",
+ "template": "T1 Plate + T6 orbit",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "45: stopped Earth, coast marker fixed on the ground; two bulge outlines; the Moon marker circles the sky ring and the bulges follow it; the highlighted coast marker meets a bulge; timeline rows 'today: every 12 h 25 min' and 'stopped Earth: about every 13.7 days' (direction-manifest-v4.md row 45; contract es10).",
+ "cues": [
+  {
+   "t": 0.8,
+   "anchor": "stopped",
+   "action": "stopped"
+  },
+  {
+   "t": 2.0,
+   "anchor": "bulges",
+   "action": "bulges"
+  },
+  {
+   "t": 2.8,
+   "anchor": "follow",
+   "action": "follow"
+  },
+  {
+   "t": 4.8,
+   "anchor": "coast",
+   "action": "coast"
+  },
+  {
+   "t": 10.0,
+   "anchor": "high",
+   "action": "high"
+  },
+  {
+   "t": 11.6,
+   "anchor": "13.7",
+   "action": "days_row"
+  }
+ ],
+ "duration": 11.125,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-17",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-v10/pl-17.png",
+  "sha256": "65106cdcded5a27b4b06460912466c3bee696747d6a9f2dd0ec48cc99a9c9709",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-4k-v10/pl-17-1080.png",
+  "sha1080_sha256": "959f3b9b1f366dfced4432659161e4aa819e4751a8739a0cd957e117b1202e70",
+  "max_zoom": 1.2,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 0.7739307535641547,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 0.7739307535641547,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  "offset_px": [
+   335.0,
+   0.0
+  ],
+  "extend": {
+   "sky_rgb": [
+    0,
+    0,
+    0
+   ],
+   "declared": "the window runs past the plate's edges: that part of the frame is constant black, as the plate's own sky is exactly constant along every edge (measured on this plate, every pixel of its outermost 64 columns and rows equal: plates.record-r2.json); no blending, no invented sky"
+  },
+  "min_zoom": 0.77
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   776
+  ],
+  "lead_k": 1.05,
+  "lines": []
+ },
+ "elements": [
+  {
+   "id": "coastm",
+   "type": "marker",
+   "cue": "stopped",
+   "r": 15,
+   "plate_xy": [
+    1223,
+    1136
+   ]
+  },
+  {
+   "id": "ring",
+   "type": "ring",
+   "cue": "bulges",
+   "c": [
+    960,
+    540
+   ],
+   "r": 510
+  },
+  {
+   "id": "bulge",
+   "type": "bulge",
+   "cue": "bulges",
+   "a": 536,
+   "b": 492,
+   "lag_deg": 0.0,
+   "colour": "#5BB8F0"
+  },
+  {
+   "id": "sch",
+   "type": "etext",
+   "cue": "bulges",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "schematic"
+   ],
+   "xy": [
+    110,
+    632
+   ],
+   "colour": "#F3EFE6",
+   "tag_label": true
+  },
+  {
+   "id": "pulse",
+   "type": "pulse",
+   "cue": "coast",
+   "marker": "coastm",
+   "r0": 22,
+   "r1": 60,
+   "period": 0.55,
+   "cycles": 1,
+   "hold": 25
+  },
+  {
+   "id": "pulse_near",
+   "type": "tippulse",
+   "marker": "coastm",
+   "tip": "near",
+   "period": 0.55,
+   "r0": 28,
+   "r1": 64
+  },
+  {
+   "id": "pulse_far",
+   "type": "tippulse",
+   "marker": "coastm",
+   "tip": "far",
+   "period": 0.55,
+   "r0": 28,
+   "r1": 64
+  },
+  {
+   "id": "coast",
+   "type": "etext",
+   "cue": "coast",
+   "text_cue": true,
+   "role": "label",
+   "lines": [
+    "coast"
+   ],
+   "xy": [
+    110,
+    560
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "coastl",
+   "type": "mleader",
+   "cue": "coast",
+   "from": [
+    300,
+    548
+   ],
+   "to_marker": "coastm"
+  },
+  {
+   "id": "p1",
+   "type": "panel",
+   "cue": "high",
+   "box": [
+    96,
+    170,
+    676,
+    300
+   ]
+  },
+  {
+   "id": "r1",
+   "type": "etext",
+   "cue": "high",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "today:",
+    "every 12 h 25 min"
+   ],
+   "xy": [
+    130,
+    215
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.05,
+   "statement": 1,
+   "attached": "panel"
+  },
+  {
+   "id": "p2",
+   "type": "panel",
+   "cue": "days_row",
+   "box": [
+    96,
+    300,
+    676,
+    430
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "etext",
+   "cue": "days_row",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "stopped Earth:",
+    "about every 13.7 days"
+   ],
+   "xy": [
+    130,
+    345
+   ],
+   "colour": "#F3EFE6",
+   "lead_k": 1.05,
+   "statement": 2,
+   "attached": "panel"
+  },
+  {
+   "id": "unit",
+   "type": "unitx",
+   "role": "credit",
+   "xy": [
+    110,
+    776
+   ],
+   "lead_k": 1.05,
+   "lines": [
+    {
+     "text": "sea ice added from",
+     "slot": 0,
+     "seg": null
+    },
+    {
+     "text": "a separate composite",
+     "slot": 1,
+     "seg": null
+    },
+    {
+     "text": "rendered from satellite data,",
+     "slot": 2,
+     "seg": null
+    },
+    {
+     "text": "not a live view or a photograph",
+     "slot": 3,
+     "seg": null
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted. V10 revision of shot 45 for review findings E15, V8-08, V10-B1; built by rev_v10_globe.py from this file with timing v7. It starts from docs/media-studio/render/composite/shots/shot-45.json (sha256 d3e3fd67ab8d856d885436a001fe628b7569c493c093d81595ad6cfb2bd51e8b), which is not edited; the clip it would replace stands by hash until this one is reviewed.",
+  "View: PL-17: 'a coast would meet one only as the Moon moves round the sky': pole-on from 10 R (the rim is nearly the equator, the plane of the Moon's ring), turned so that a real coast (the head of the Gulf of Saint-Malo, not named on screen) lies under the coast marker in daylight; the Moon passes the marker's angle when it is over the marker's meridian.",
+  "Changed: the plate block (a new plate of PL-6's scene with a new camera and the mended sea-ice composite) and what is listed below; cues, texts, panels, the credit unit and the schematic's rule are the base spec's.",
+  "The coast marker is anchored at plate pixel [1223, 1136] of PL-17: the head of the Gulf of Saint-Malo (48.65 N, 1.6 W), 184.59 degrees on screen from the globe's centre, the direction it had on PL-6, so the Moon's angles and the moment a bulge tip passes the marker are unchanged; it sits at 0.7105 of the disc's radius (0.70 on PL-6). No place is named on screen and no tide figure for a place is given.",
+  "V10-B1 (independent retest, docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md): the first V10 build of this shot stood on the oblique PL-14 and was sent back. PL-17 is pole-on (the ring is 0.0001 degrees from the equator's plane), so the drawn Moon stays over the equator, inside its real limit of about 28.7 degrees, and the Moon at the marker's screen angle is over the marker's meridian (difference 0.0 degrees); geometry_problems() holds both.",
+  "Declared: the Moon's ring, the water outline and the Moon marker are a schematic drawn in the plane of the screen ('schematic', 'not to scale', 'exaggerated' on screen as before); the plate is pole-on, so that plane is the equator's."
+ ],
+ "ring": {
+  "c": [
+   960,
+   540
+  ],
+  "r": 510,
+  "a0": 107,
+  "a1": 492.8,
+  "cue": "follow",
+  "linear": true,
+  "ramp_s": 0.6
+ },
+ "band": [
+  0,
+  1080
+ ],
+ "keepout": 27,
+ "tide": {
+  "R1": 491.0,
+  "ring_k": 1.23,
+  "a_k": 1.11,
+  "b_k": 1.005,
+  "fill": 0.2,
+  "min_gap": 21.0,
+  "declared": "one schematic at every scale: with R the globe's on-screen radius, the water outline has semi-axes 1.11 R and 1.005 R with a light translucent fill between the limb and the outline (the globe's disc is cut out of it), the Moon's ring is 1.23 R and the Moon marker is always outside the outline, 48 px inside every frame edge (root's ruling after the package E review)"
+ }
+}

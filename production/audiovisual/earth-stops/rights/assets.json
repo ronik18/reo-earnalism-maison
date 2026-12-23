@@ -722,7 +722,10 @@
   {
    "id": "nasa-ice-2048",
    "kind": "data",
-   "used_in": "northern sea-ice cover of PL-6 only",
+   "used_in": [
+    "northern sea-ice cover of PL-6",
+    "northern sea-ice cover of the V10 globe plates PL-6b, PL-14, PL-15, PL-16 and PL-17, through derived-day-8192-jun-ice-v2"
+   ],
    "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_2048.tif",
    "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
    "licence": "NASA Images and Media Usage Guidelines (United States: generally not subject to copyright; use without explicit permission if factual and not implying endorsement; NASA acknowledged as source). Page read 2026-12-17. Route: NASA's own published conditions of use (NASA does not sign licences); no territorial limit is stated in them; this is not a worldwide public-domain claim.",
@@ -1241,7 +1244,8 @@
    "id": "derived-day-8192-jun",
    "kind": "data",
    "used_in": [
-    "pole-on plate PL-6"
+    "pole-on plate PL-6",
+    "day map under the sea ice of the V10 globe plates PL-6b, PL-14, PL-15, PL-16 and PL-17, through derived-day-8192-jun-ice-v2"
    ],
    "source_url": null,
    "sha256": "c470bdb6c37a017586e9df7333f2f009993058f388774194c62b473b536862fd",
@@ -1511,7 +1515,8 @@
    "id": "derived-water-mask",
    "kind": "data",
    "used_in": [
-    "specular glint on water"
+    "specular glint on water",
+    "the water rule of the sea-ice composites (derived-day-8192-jun-ice and derived-day-8192-jun-ice-v2)"
    ],
    "source_url": null,
    "sha256": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38",
@@ -8290,6 +8295,501 @@
      "sha256": "2700803504bb24f8edfb90f3a36146d9a5c0226097f3d40f7cc89eb044647367"
     }
    ]
+  },
+  {
+   "id": "derived-day-8192-jun-ice-v2",
+   "kind": "data",
+   "used_in": [
+    "day map of the V10 globe plates PL-6b, PL-15, PL-16 and PL-17 (shots 36, 42, 43, 45, 46 and 57 of the V10 revision)",
+    "day map of plate PL-14, which no accepted clip uses"
+   ],
+   "source_url": null,
+   "sha256": "d3438d2775ed06845b1e5a631b77e2a03310e021aae2863e8dd4b6ae37bbc308",
+   "bytes": 20822547,
+   "file": "media/plates-4k-v10/day_8192_june_ice-mended.png",
+   "licence": "Derived by Earnalism code from derived-day-8192-jun, nasa-ice-2048 and derived-water-mask; carries those sources' terms.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "issuer": "NASA",
+    "fetched_at": "2026-12-18T07:02:33Z",
+    "version": "web page capture, no version number published (snapshot sha256 334560d5)",
+    "full_text_verified": true,
+    "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
+   "ai_generated": false,
+   "notes": "Derived, not NASA imagery and never to be described as such. 8192x4096 PNG: the same making as derived-day-8192-jun-ice (the 2002 composite's northern ice laid over water on the June 2004 map) from the same three source rows, with the ice edge mended for review finding V8-08: the cover is smoothed in a polar projection before it is cut, and the stretch of the edge near the map's 180 degree seam is INTERPOLATED, not data (see transformation). It mixes a 2002 visualisation with a June 2004 base and a January-derived water mask: it is not a measured ice extent of any date and must not be captioned as one. The first file (derived-day-8192-jun-ice, a3d25be5...) is not replaced: plate PL-6 and the clips built on it still use it. Added 23 December 2026 for independent retest finding V10-B2.",
+   "open": [
+    "no rights review of this row is recorded",
+    "commercial_use and regions are left at 'unverified' and no region by the maker: the sibling row derived-day-8192-jun-ice carries 'yes' and the six active regions on NASA's published conditions through the same three source rows, and whether this row may carry the same is the rights reviewer's decision, not the maker's"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jun",
+    "nasa-ice-2048",
+    "derived-water-mask"
+   ],
+   "regions_basis": "none recorded for this row; the source rows' NASA published-conditions route is the sibling row's basis and is not carried over by the maker",
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/derive_sea_ice_v2.py",
+    "sha256": "d5c7a50e7d84accfb97be9ef7fcd40a3bb8a21b72a6e54e638b7f4a534a6dd07"
+   },
+   "creation": {
+    "tool": "docs/media-studio/render/derive_sea_ice_v2.py",
+    "tool_version": "sha256:d5c7a50e7d84accfb97be9ef7fcd40a3bb8a21b72a6e54e638b7f4a534a6dd07",
+    "upstream_dependencies": [
+     "derived-day-8192-jun",
+     "nasa-ice-2048",
+     "derived-water-mask"
+    ],
+    "inputs": {
+     "nasa-ice-2048": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
+     "derived-day-8192-jun": "c470bdb6c37a017586e9df7333f2f009993058f388774194c62b473b536862fd",
+     "derived-water-mask": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38"
+    },
+    "record": {
+     "path": "media/plates-4k-v10/sea-ice-mend.json",
+     "sha256": "9c50bb33d6186e2581a5fd115c962d445fb6197aa03137398dda105c7ffb06cb"
+    },
+    "made_on": "2026-12-23",
+    "open": "library versions, the exact creation time and a verification decision are not recorded"
+   },
+   "transformation": {
+    "what": "the ice cover of the 2002 composite is taken as the first file takes it, resampled to a polar projection (4096 px, to 42 degrees of colatitude, 2.28 km per px), smoothed (sigma 22 km), cut at one half with a 9 km soft edge, laid over water only on the June 2004 map, and faded out between 52 and 50 degrees north",
+    "parameters": {
+     "POLAR_N": 4096,
+     "POLAR_COLAT": 42.0,
+     "SIGMA_KM": 22.0,
+     "EDGE_KM": 9.0,
+     "SEAM_AT": [
+      69.9,
+      180.0
+     ],
+     "SEAM_RADIUS_KM": 330.0,
+     "SEAM_SIGMA_KM": 75.0,
+     "RAMP_N": [
+      50.0,
+      52.0
+     ],
+     "COLOUR_SIGMA_KM": 40.0,
+     "km_per_polar_px": 2.28
+    },
+    "interpolated": "within 330 km of 69.9 N 180 E, where the source map's two ends meet and the first file's edge jumped by up to 156 km, the ice edge is interpolated across the seam (sigma 75 km); that stretch of edge is drawn, not data",
+    "not_a_measured_extent": true,
+    "measures": {
+     "ice_texels_above_half": {
+      "first_file": 2310604,
+      "mended": 2316440
+     },
+     "texels_changed_by_half_or_more": 30681,
+     "seam_180_longest_jump_km": {
+      "first_file": 156.4,
+      "mended": 4.9
+     }
+    },
+    "edge_elsewhere": "outside the seam zone an edge moves by up to about 22 km (the smoothing)"
+   },
+   "rights_scope": {
+    "id": "derived-from-nasa-bm2002-seaice-editorial-published-conditions",
+    "basis": "assessment_coverage",
+    "scope": "WORLDWIDE",
+    "territories": [],
+    "platforms": [
+     "youtube",
+     "instagram"
+    ],
+    "statement": "NASA's published conditions of use as read state no territorial limit for editorial reuse. This is Codex's bounded conditions assessment (origin/codex/earth-support-20261217 @ d3e343ce, production/audiovisual/earth-stops-second-host/nasa-seaice-published-conditions-20261218.json sha256 b823fdf47010e364...), not a worldwide public-domain claim, not a signed licence and not legal advice.",
+    "review": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no named reviewer has recorded this scope decision for the mended file"
+     ]
+    }
+   },
+   "rights_reviews": {
+    "commercial_authorization": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named, hash-bound review of this commercial editorial use is not recorded"
+     ],
+     "asset_sha256": "d3438d2775ed06845b1e5a631b77e2a03310e021aae2863e8dd4b6ae37bbc308",
+     "licence_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+     "rights_scope_sha256": "5ad7c1fb342ad9ccdb789da95210a66b4c1fa9ba1daf40805438a0e44023cbe6",
+     "licence_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+     "licence_issuer": "NASA",
+     "licence_fetched_at": "2026-12-18T07:02:33Z",
+     "licence_version": "web page capture, no version number published (snapshot sha256 334560d5)"
+    },
+    "public_domain_status": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no public-domain claim is made; N/A is the honest answer once a named reviewer records it"
+     ],
+     "asset_sha256": "d3438d2775ed06845b1e5a631b77e2a03310e021aae2863e8dd4b6ae37bbc308",
+     "licence_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+     "rights_scope_sha256": "5ad7c1fb342ad9ccdb789da95210a66b4c1fa9ba1daf40805438a0e44023cbe6"
+    },
+    "third_party_risk": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "the named bounded third-party-risk review is not recorded"
+     ],
+     "asset_sha256": "d3438d2775ed06845b1e5a631b77e2a03310e021aae2863e8dd4b6ae37bbc308",
+     "licence_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+     "rights_scope_sha256": "5ad7c1fb342ad9ccdb789da95210a66b4c1fa9ba1daf40805438a0e44023cbe6"
+    },
+    "exclusive_claims": {
+     "status": "HOLD",
+     "by": null,
+     "at": null,
+     "evidence": [],
+     "open": [
+      "no exclusive claim is made (result not_claimed); the named review that records it is not recorded"
+     ],
+     "asset_sha256": "d3438d2775ed06845b1e5a631b77e2a03310e021aae2863e8dd4b6ae37bbc308",
+     "licence_sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+     "rights_scope_sha256": "5ad7c1fb342ad9ccdb789da95210a66b4c1fa9ba1daf40805438a0e44023cbe6",
+     "result": "not_claimed"
+    }
+   }
+  },
+  {
+   "id": "render-earth-plate-pl-06b",
+   "kind": "visual",
+   "used_in": [
+    "V10 globe clips of shots 43 and 57 (tide variant)"
+   ],
+   "source_url": null,
+   "sha256": "71e4fb7610eb55c69b57712df05eb2d61751d4d088bdecdd2e83fc39d5b89004",
+   "bytes": 2850811,
+   "file": "media/plates-4k-v10/pl-06b.png",
+   "licence": "Rendered by Earnalism's own code (Blender bpy 5.3.1, Cycles, AgX grade; numpy, Pillow, OpenEXR; headless CPU, no generative model) from the day map of row derived-day-8192-jun-ice-v2. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies to this render and is as open here as it is there.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "attribution_note": "the film's one credit line for its rendered pictures, word for word as row render-earth-views has it, so the description needs no new line; this plate itself has no star points",
+   "ai_generated": false,
+   "notes": "Plate PL-6b, 3840x2160 PNG: PL-6's own camera (pole-on from 3.1 Earth radii). Derived work, \"rendered by Earnalism from NASA data\", never NASA imagery and never a photograph. It is plate PL-6's scene with a new camera: the only map read is the day map (the mended sea-ice composite, whose ice edge is interpolated near the 180 degree seam and is not a measured extent); no cloud layer, no night lights, no stars and no night-side floor; the atmosphere is the renderer's analytic pass and the sky is exactly black on every edge (measured: see record). On screen it carries the basis credit and the sea-ice line (credits.PLATE_RECORD). Added 23 December 2026 for independent retest finding V10-B2.",
+   "open": [
+    "no rights review of this row is recorded",
+    "the tool-licence questions of row render-earth-views (rights/tool-licences.md) are as open for this render as for that row",
+    "commercial_use and regions are not set by the maker"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jun-ice-v2"
+   ],
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+   },
+   "creation": {
+    "tool": "Blender bpy (Cycles, AgX), numpy, Pillow, OpenEXR; headless CPU, no generative model",
+    "tool_version": "bpy 5.3.1; numpy 2.5.5; Pillow 13.0.0; OpenEXR 3.5.5 (read from the render environment on 2026-12-23)",
+    "upstream_dependencies": [
+     "derived-day-8192-jun-ice-v2"
+    ],
+    "shot_file": {
+     "path": "@repo/docs/media-studio/render/composite/shots-v7/v10/plates/pl-06b.json",
+     "sha256": "57de2e7a6f03c74f407d973a747c4a55aae104a6a762ceb99c2130b487262d82"
+    },
+    "camera_script": {
+     "path": "@repo/docs/media-studio/render/composite/rev_v10_plates.py",
+     "what": "writes the shot file; its present sha256 is not the one that wrote the first four shot files (PL-17 was added to it later)"
+    },
+    "record": {
+     "path": "media/plates-4k-v10/plates.record.json",
+     "sha256": "b644a2e5c2c00fdd36cc9ed38e2bd2968feb5341a426c0b10bf2fdad15ca3757"
+    },
+    "made_on": "2026-12-23",
+    "open": "the exact creation time, an execution receipt and a verification decision are not recorded"
+   },
+   "working_copy": {
+    "file": "media/plates-4k-v10/pl-06b-1080.png",
+    "sha256": "08759a0e5e2ed7fce0b23beff00ab6b4e71825a716909bf00e7a1c943b96bdb3",
+    "bytes": 880222,
+    "what": "1920x1080 Lanczos resampling of this plate, the size the compositor preview reads; no other change"
+   }
+  },
+  {
+   "id": "render-earth-plate-pl-14",
+   "kind": "visual",
+   "used_in": [
+    "no accepted clip: the first V10 builds of shots 45 and 46 stood on it and were sent back by the independent retest (finding V10-B1)"
+   ],
+   "source_url": null,
+   "sha256": "2f821d1ad14f9778a6b04b27ef34d2f25759c9cf77afb696a6593f83e07e12e9",
+   "bytes": 2959288,
+   "file": "media/plates-4k-v10/pl-14.png",
+   "licence": "Rendered by Earnalism's own code (Blender bpy 5.3.1, Cycles, AgX grade; numpy, Pillow, OpenEXR; headless CPU, no generative model) from the day map of row derived-day-8192-jun-ice-v2. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies to this render and is as open here as it is there.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "attribution_note": "the film's one credit line for its rendered pictures, word for word as row render-earth-views has it, so the description needs no new line; this plate itself has no star points",
+   "ai_generated": false,
+   "notes": "Plate PL-14, 3840x2160 PNG: over 57 N 32 W from 4.2 Earth radii. Derived work, \"rendered by Earnalism from NASA data\", never NASA imagery and never a photograph. It is plate PL-6's scene with a new camera: the only map read is the day map (the mended sea-ice composite, whose ice edge is interpolated near the 180 degree seam and is not a measured extent); no cloud layer, no night lights, no stars and no night-side floor; the atmosphere is the renderer's analytic pass and the sky is exactly black on every edge (measured: see record). On screen it carries the basis credit and the sea-ice line (credits.PLATE_RECORD). Added 23 December 2026 for independent retest finding V10-B2.",
+   "open": [
+    "no rights review of this row is recorded",
+    "the tool-licence questions of row render-earth-views (rights/tool-licences.md) are as open for this render as for that row",
+    "commercial_use and regions are not set by the maker"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jun-ice-v2"
+   ],
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+   },
+   "creation": {
+    "tool": "Blender bpy (Cycles, AgX), numpy, Pillow, OpenEXR; headless CPU, no generative model",
+    "tool_version": "bpy 5.3.1; numpy 2.5.5; Pillow 13.0.0; OpenEXR 3.5.5 (read from the render environment on 2026-12-23)",
+    "upstream_dependencies": [
+     "derived-day-8192-jun-ice-v2"
+    ],
+    "shot_file": {
+     "path": "@repo/docs/media-studio/render/composite/shots-v7/v10/plates/pl-14.json",
+     "sha256": "606abfab02805660fc2bfd11506c442c5e4021501f8e750379bcad40e000a98f"
+    },
+    "camera_script": {
+     "path": "@repo/docs/media-studio/render/composite/rev_v10_plates.py",
+     "what": "writes the shot file; its present sha256 is not the one that wrote the first four shot files (PL-17 was added to it later)"
+    },
+    "record": {
+     "path": "media/plates-4k-v10/plates.record.json",
+     "sha256": "b644a2e5c2c00fdd36cc9ed38e2bd2968feb5341a426c0b10bf2fdad15ca3757"
+    },
+    "made_on": "2026-12-23",
+    "open": "the exact creation time, an execution receipt and a verification decision are not recorded"
+   },
+   "working_copy": {
+    "file": "media/plates-4k-v10/pl-14-1080.png",
+    "sha256": "4b5223c88bce3f8ec054638a8b8e7e125998cd3eae6a210a01bb2230d69bd791",
+    "bytes": 903989,
+    "what": "1920x1080 Lanczos resampling of this plate, the size the compositor preview reads; no other change"
+   }
+  },
+  {
+   "id": "render-earth-plate-pl-15",
+   "kind": "visual",
+   "used_in": [
+    "V10 globe clip of shot 42"
+   ],
+   "source_url": null,
+   "sha256": "63c326f1d298962b488d73d695ee46360eac1fcfc915042c9c141b4184dbc32c",
+   "bytes": 2844589,
+   "file": "media/plates-4k-v10/pl-15.png",
+   "licence": "Rendered by Earnalism's own code (Blender bpy 5.3.1, Cycles, AgX grade; numpy, Pillow, OpenEXR; headless CPU, no generative model) from the day map of row derived-day-8192-jun-ice-v2. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies to this render and is as open here as it is there.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "attribution_note": "the film's one credit line for its rendered pictures, word for word as row render-earth-views has it, so the description needs no new line; this plate itself has no star points",
+   "ai_generated": false,
+   "notes": "Plate PL-15, 3840x2160 PNG: over northern Canada. Derived work, \"rendered by Earnalism from NASA data\", never NASA imagery and never a photograph. It is plate PL-6's scene with a new camera: the only map read is the day map (the mended sea-ice composite, whose ice edge is interpolated near the 180 degree seam and is not a measured extent); no cloud layer, no night lights, no stars and no night-side floor; the atmosphere is the renderer's analytic pass and the sky is exactly black on every edge (measured: see record). On screen it carries the basis credit and the sea-ice line (credits.PLATE_RECORD). Added 23 December 2026 for independent retest finding V10-B2.",
+   "open": [
+    "no rights review of this row is recorded",
+    "the tool-licence questions of row render-earth-views (rights/tool-licences.md) are as open for this render as for that row",
+    "commercial_use and regions are not set by the maker"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jun-ice-v2"
+   ],
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+   },
+   "creation": {
+    "tool": "Blender bpy (Cycles, AgX), numpy, Pillow, OpenEXR; headless CPU, no generative model",
+    "tool_version": "bpy 5.3.1; numpy 2.5.5; Pillow 13.0.0; OpenEXR 3.5.5 (read from the render environment on 2026-12-23)",
+    "upstream_dependencies": [
+     "derived-day-8192-jun-ice-v2"
+    ],
+    "shot_file": {
+     "path": "@repo/docs/media-studio/render/composite/shots-v7/v10/plates/pl-15.json",
+     "sha256": "6513623419618c883b20acbf866dca1739bc837b83f90da81161c4f7239ff2eb"
+    },
+    "camera_script": {
+     "path": "@repo/docs/media-studio/render/composite/rev_v10_plates.py",
+     "what": "writes the shot file; its present sha256 is not the one that wrote the first four shot files (PL-17 was added to it later)"
+    },
+    "record": {
+     "path": "media/plates-4k-v10/plates.record.json",
+     "sha256": "b644a2e5c2c00fdd36cc9ed38e2bd2968feb5341a426c0b10bf2fdad15ca3757"
+    },
+    "made_on": "2026-12-23",
+    "open": "the exact creation time, an execution receipt and a verification decision are not recorded"
+   },
+   "working_copy": {
+    "file": "media/plates-4k-v10/pl-15-1080.png",
+    "sha256": "2b10abba53030c336e99052d959a6a40c01e64efd0a33c15db74d7f844880b60",
+    "bytes": 839762,
+    "what": "1920x1080 Lanczos resampling of this plate, the size the compositor preview reads; no other change"
+   }
+  },
+  {
+   "id": "render-earth-plate-pl-16",
+   "kind": "visual",
+   "used_in": [
+    "V10 globe clip of shot 36"
+   ],
+   "source_url": null,
+   "sha256": "b21de44a3fcc55601c5a6fcc358fa071bb8497d04e11f04931dccb459a148fcd",
+   "bytes": 2425154,
+   "file": "media/plates-4k-v10/pl-16.png",
+   "licence": "Rendered by Earnalism's own code (Blender bpy 5.3.1, Cycles, AgX grade; numpy, Pillow, OpenEXR; headless CPU, no generative model) from the day map of row derived-day-8192-jun-ice-v2. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies to this render and is as open here as it is there.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "attribution_note": "the film's one credit line for its rendered pictures, word for word as row render-earth-views has it, so the description needs no new line; this plate itself has no star points",
+   "ai_generated": false,
+   "notes": "Plate PL-16, 3840x2160 PNG: pole-on from 6 Earth radii. Derived work, \"rendered by Earnalism from NASA data\", never NASA imagery and never a photograph. It is plate PL-6's scene with a new camera: the only map read is the day map (the mended sea-ice composite, whose ice edge is interpolated near the 180 degree seam and is not a measured extent); no cloud layer, no night lights, no stars and no night-side floor; the atmosphere is the renderer's analytic pass and the sky is exactly black on every edge (measured: see record). On screen it carries the basis credit and the sea-ice line (credits.PLATE_RECORD). Added 23 December 2026 for independent retest finding V10-B2.",
+   "open": [
+    "no rights review of this row is recorded",
+    "the tool-licence questions of row render-earth-views (rights/tool-licences.md) are as open for this render as for that row",
+    "commercial_use and regions are not set by the maker"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jun-ice-v2"
+   ],
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+   },
+   "creation": {
+    "tool": "Blender bpy (Cycles, AgX), numpy, Pillow, OpenEXR; headless CPU, no generative model",
+    "tool_version": "bpy 5.3.1; numpy 2.5.5; Pillow 13.0.0; OpenEXR 3.5.5 (read from the render environment on 2026-12-23)",
+    "upstream_dependencies": [
+     "derived-day-8192-jun-ice-v2"
+    ],
+    "shot_file": {
+     "path": "@repo/docs/media-studio/render/composite/shots-v7/v10/plates/pl-16.json",
+     "sha256": "a89fab6679d1ae7fdb675d696410f389fe84b02380362f67085b5df49aadb5c7"
+    },
+    "camera_script": {
+     "path": "@repo/docs/media-studio/render/composite/rev_v10_plates.py",
+     "what": "writes the shot file; its present sha256 is not the one that wrote the first four shot files (PL-17 was added to it later)"
+    },
+    "record": {
+     "path": "media/plates-4k-v10/plates.record.json",
+     "sha256": "b644a2e5c2c00fdd36cc9ed38e2bd2968feb5341a426c0b10bf2fdad15ca3757"
+    },
+    "made_on": "2026-12-23",
+    "open": "the exact creation time, an execution receipt and a verification decision are not recorded"
+   },
+   "working_copy": {
+    "file": "media/plates-4k-v10/pl-16-1080.png",
+    "sha256": "d1cdd30d9901a095deafe9bac80ff2739cbd81bb6b8c8e0681cff89bebd48c15",
+    "bytes": 717403,
+    "what": "1920x1080 Lanczos resampling of this plate, the size the compositor preview reads; no other change"
+   }
+  },
+  {
+   "id": "render-earth-plate-pl-17",
+   "kind": "visual",
+   "used_in": [
+    "V10 globe clips of shots 45 and 46, second round (maker's state, retest owed)"
+   ],
+   "source_url": null,
+   "sha256": "65106cdcded5a27b4b06460912466c3bee696747d6a9f2dd0ec48cc99a9c9709",
+   "bytes": 2604353,
+   "file": "media/plates-4k-v10/pl-17.png",
+   "licence": "Rendered by Earnalism's own code (Blender bpy 5.3.1, Cycles, AgX grade; numpy, Pillow, OpenEXR; headless CPU, no generative model) from the day map of row derived-day-8192-jun-ice-v2. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies to this render and is as open here as it is there.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "attribution_note": "the film's one credit line for its rendered pictures, word for word as row render-earth-views has it, so the description needs no new line; this plate itself has no star points",
+   "ai_generated": false,
+   "notes": "Plate PL-17, 3840x2160 PNG: pole-on from 10 Earth radii, turned so that Europe is on the left. Derived work, \"rendered by Earnalism from NASA data\", never NASA imagery and never a photograph. It is plate PL-6's scene with a new camera: the only map read is the day map (the mended sea-ice composite, whose ice edge is interpolated near the 180 degree seam and is not a measured extent); no cloud layer, no night lights, no stars and no night-side floor; the atmosphere is the renderer's analytic pass and the sky is exactly black on every edge (measured: see record). On screen it carries the basis credit and the sea-ice line (credits.PLATE_RECORD). Added 23 December 2026 for independent retest finding V10-B2.",
+   "open": [
+    "no rights review of this row is recorded",
+    "the tool-licence questions of row render-earth-views (rights/tool-licences.md) are as open for this render as for that row",
+    "commercial_use and regions are not set by the maker"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jun-ice-v2"
+   ],
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+   },
+   "creation": {
+    "tool": "Blender bpy (Cycles, AgX), numpy, Pillow, OpenEXR; headless CPU, no generative model",
+    "tool_version": "bpy 5.3.1; numpy 2.5.5; Pillow 13.0.0; OpenEXR 3.5.5 (read from the render environment on 2026-12-23)",
+    "upstream_dependencies": [
+     "derived-day-8192-jun-ice-v2"
+    ],
+    "shot_file": {
+     "path": "@repo/docs/media-studio/render/composite/shots-v7/v10/plates/pl-17.json",
+     "sha256": "441f59fddaefe3a083a525d2dc9ba6cbfa29ce0bfcd49116edfa02383bc24b34"
+    },
+    "camera_script": {
+     "path": "@repo/docs/media-studio/render/composite/rev_v10_plates.py",
+     "what": "writes the shot file; its present sha256 is not the one that wrote the first four shot files (PL-17 was added to it later)"
+    },
+    "record": {
+     "path": "media/plates-4k-v10/plates.record-r2.json",
+     "sha256": "0663252ee45de69dee02d36614466242471af3fe5ac5ce54e4806b185fe5cc89"
+    },
+    "made_on": "2026-12-23",
+    "open": "the exact creation time, an execution receipt and a verification decision are not recorded"
+   },
+   "working_copy": {
+    "file": "media/plates-4k-v10/pl-17-1080.png",
+    "sha256": "959f3b9b1f366dfced4432659161e4aa819e4751a8739a0cd957e117b1202e70",
+    "bytes": 783568,
+    "what": "1920x1080 Lanczos resampling of this plate, the size the compositor preview reads; no other change"
+   }
   }
  ],
  "schema_migration": {
@@ -8548,5 +9048,29 @@
    "composition": "the music is AI-generated stems arranged, processed and mixed by Earnalism (AI-assisted); no exclusive human authorship or exclusive ownership is claimed",
    "mix5_stage1_record_sha256": "ad520df1b954d3bd7b77f443dcfdc749e4cbe1c42ffe1eb16cd28c814f450e7d"
   }
+ },
+ "updates_20261223_v10_globe": {
+  "made_at": "2026-12-23",
+  "made_by": "the maker of the V10 globe clips, for independent retest finding V10-B2; nothing here is a review, and no status, commercial_use or region value of an existing row was changed",
+  "retest": "@repo/docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+  "rows_added": [
+   "derived-day-8192-jun-ice-v2",
+   "render-earth-plate-pl-06b",
+   "render-earth-plate-pl-14",
+   "render-earth-plate-pl-15",
+   "render-earth-plate-pl-16",
+   "render-earth-plate-pl-17"
+  ],
+  "rows_whose_used_in_was_extended": [
+   "nasa-ice-2048",
+   "derived-day-8192-jun",
+   "derived-water-mask"
+  ],
+  "state_of_the_new_rows": "each new row lists its open items in its own open list, has commercial_use 'unverified' and no region, and has no registered review record; the mended map's scope and review blocks are unfilled shells",
+  "not_done": [
+   "no rights review of any new row",
+   "render-earth-views still names plates PL-1 to PL-13 only: the V10 plates have their own rows",
+   "the clips built on these plates are not in this ledger: clip rows belong to the master-time inventory"
+  ]
  }
 }

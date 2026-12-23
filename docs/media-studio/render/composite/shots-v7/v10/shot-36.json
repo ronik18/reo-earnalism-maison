@@ -1,0 +1,214 @@
+{
+ "shot": 36,
+ "kind": "pkge",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "36: title 'The magnetic field' (the plan's 'today's clouds, for place only' caption is dropped: PL-6 has no cloud layer, contract es09 must_show 0), question 'Without spin, does the field vanish?', cut to the half-lit stopped globe (PL-5) with the dial 'spin: none', the question mark pulses; slow 2D push on the first plate, a different crop and slow drift on the second (direction-manifest-v4.md row 36). v9 (V8-01, review 9b73a0cfa843): the pole-on PL-6 plate holds for the whole shot; no cut to PL-5. v10 (E15, N9-3): the chapter's own pole-on plate PL-16 (6 R, Sun at 3 o'clock) holds for the whole shot under a slow push of 1.00 to 1.09.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "Then",
+   "action": "then"
+  },
+  {
+   "t": 1.6,
+   "anchor": "You",
+   "action": "you"
+  },
+  {
+   "t": 3.6,
+   "anchor": "without",
+   "action": "without"
+  },
+  {
+   "t": 4.0,
+   "anchor": "the",
+   "action": "the"
+  },
+  {
+   "t": 5.6,
+   "anchor": "vanishes",
+   "action": "vanishes"
+  }
+ ],
+ "duration": 6.625,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-16",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-v10/pl-16.png",
+  "sha256": "b21de44a3fcc55601c5a6fcc358fa071bb8497d04e11f04931dccb459a148fcd",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-4k-v10/pl-16-1080.png",
+  "sha1080_sha256": "d1cdd30d9901a095deafe9bac80ff2739cbd81bb6b8c8e0681cff89bebd48c15",
+  "max_zoom": 1.2,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.0,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.09,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  "offset_px": [
+   260.0,
+   0.0
+  ],
+  "extend": {
+   "sky_rgb": [
+    0,
+    0,
+    0
+   ],
+   "declared": "the window runs past the plate's edges: that part of the frame is constant black, as the plate's own sky is exactly constant along every edge (measured on this plate, every pixel of its outermost 64 columns and rows equal: plates.record.json); no blending, no invented sky"
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   776
+  ],
+  "lead_k": 1.05,
+  "lines": []
+ },
+ "elements": [
+  {
+   "id": "title",
+   "type": "etext",
+   "cue": "then",
+   "text_cue": true,
+   "role": "label",
+   "lines": [
+    "The magnetic field"
+   ],
+   "xy": [
+    110,
+    230
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "q",
+   "type": "etext",
+   "cue": "you",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Without spin,",
+    "does the field vanish?"
+   ],
+   "xy": [
+    110,
+    330
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "dial",
+   "type": "dial",
+   "cue": "the",
+   "c": [
+    150,
+    490
+   ],
+   "r": 52
+  },
+  {
+   "id": "dialtxt",
+   "type": "etext",
+   "cue": "the",
+   "text_cue": true,
+   "role": "key",
+   "lines": [
+    "spin: none"
+   ],
+   "xy": [
+    240,
+    508
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "sch",
+   "type": "etext",
+   "cue": "the",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "schematic"
+   ],
+   "xy": [
+    110,
+    610
+   ],
+   "colour": "#F3EFE6",
+   "tag_label": true
+  },
+  {
+   "id": "pulse",
+   "type": "pulse",
+   "cue": "vanishes",
+   "of": "q",
+   "r0": 8,
+   "r1": 26,
+   "gap": 24,
+   "period": 0.8,
+   "cycles": 1
+  },
+  {
+   "id": "unit",
+   "type": "unitx",
+   "role": "credit",
+   "xy": [
+    110,
+    716
+   ],
+   "lead_k": 1.05,
+   "lines": [
+    {
+     "text": "sea ice added from a",
+     "slot": 0,
+     "seg": null
+    },
+    {
+     "text": "separate composite",
+     "slot": 1,
+     "seg": null
+    },
+    {
+     "text": "rendered from satellite data,",
+     "slot": 2,
+     "seg": null
+    },
+    {
+     "text": "not a live view or a photograph",
+     "slot": 3,
+     "seg": null
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted. V10 revision of shot 36 for review findings E15, N9-3, V8-08; built by rev_v10_globe.py from this file with timing v7. It starts from docs/media-studio/render/composite/shots-v7/v9/shot-36.json (sha256 2baf3a5a99d1a42d40c8593d73b7aa49964ef74411c33dc41988d3b8a3a1a705), which is not edited; the clip it would replace stands by hash until this one is reviewed.",
+  "View: PL-16: the magnetic chapter opens on its own pole-on view (6 R, Sun at 3 o'clock, the night an arc beside the text), with a slow push; no other shot uses it.",
+  "Changed: the plate block (a new plate of PL-6's scene with a new camera and the mended sea-ice composite) and what is listed below; cues, texts, panels, the credit unit and the schematic's rule are the base spec's.",
+  "N9-3: the push is 1.00 to 1.09 over the shot (it was 1.00 to 1.04), inside the lane's limit of 1.10 for a 4K plate; no cut and no second plate (V8-01 stays cured)."
+ ]
+}
