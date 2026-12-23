@@ -116,10 +116,27 @@ class SocialLinkBrowserTests(BrowserTestCase):
                 page.locator(".tt-foot a[target='_blank']").last.evaluate(place, 80)
                 expect(strip).to_be_hidden()
                 # The player opens over the links without the page moving.
+                # It is pinned over the window (fixed), or, in this design's mini player, stuck to its foot (sticky).
+                for position in ("fixed", "sticky"):
+                    page.locator("#persistent-media").evaluate(
+                        """(node, position) => { if (!node.firstChild) node.append(document.createElement('div'));  // empty, not drawn
+                            Object.assign(node.style, {position, left: '0', right: '0', bottom: '0', height: '420px', maxHeight: 'none'});
+                            if (position === 'sticky') { document.body.append(node); window.scrollBy(0, -1); } }""", position)
+                    with self.subTest(position=position):
+                        expect(strip).to_be_visible()
+
+    def test_a_player_that_is_part_of_the_page_does_not_hold_the_strip(self):
+        """The full player on the audio page stands in the page's flow, so it covers none of the links below it."""
+        for width, height, touch in ((1440, 900, False), (390, 844, True)):
+            _, page = self.open(width, height, has_touch=touch, is_mobile=touch)
+            with self.subTest(width=width):
+                page.goto("/en/explore/")
                 page.locator("#persistent-media").evaluate(
-                    """node => { node.append(document.createElement('div'));  // empty, the block is not drawn
-                        Object.assign(node.style, {position: 'fixed', left: '0', right: '0', bottom: '0', height: '420px'}); }""")
-                expect(strip).to_be_visible()
+                    """node => { const story = document.createElement('div'); story.style.height = '1200px'; node.append(story);
+                        Object.assign(node.style, {position: 'static', maxHeight: 'none'});
+                        document.querySelector('.tt-foot').before(node);
+                        window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}); }""")
+                expect(page.locator(".tt-strip")).to_be_hidden()
 
     def test_the_strip_leaves_no_empty_band_at_the_top_of_a_short_page(self):
         _, page = self.open(1440, 2600)

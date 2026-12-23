@@ -1,9 +1,11 @@
-"""Per-page title, description and sharing tags, plus /sitemap.xml, /robots.txt and /favicon.ico.
+"""Per-page title, description and sharing tags, plus /sitemap.xml, /robots.txt, /favicon.ico and /site.webmanifest.
 
 Every absolute URL starts from settings.PUBLIC_BASE_URL (https://theearnalism.com in production).
 Sharing tags are left off private pages: staff review, account pages, token links and draft editions.
 """
+import json
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 from django.conf import settings
 from django.http import HttpResponse, HttpResponseRedirect
@@ -22,6 +24,7 @@ SHARE_CARD = "maison/share/earnalism-share-1200x630.jpg"
 SHARE_CARD_ALT = ("The Earnalism logo and the line “Carry a world of stories.” beside an illustration of "
                   "a woman writing by lamplight on a veranda as monsoon rain falls over a river")
 FAVICON = "maison/icons/favicon.ico"
+MANIFEST = "maison/icons/site.webmanifest"
 SVG_SIZE = 480  # the badge emblem is drawn on a 480-unit square
 
 # Pages with no sharing tags: signed-in, staff and token pages. The public badge page is not listed: it carries
@@ -174,6 +177,16 @@ def page_meta(request, ctx, template=""):
 def favicon(request):
     # The release-specific static URL changes with each static release, so this is a temporary redirect.
     return HttpResponseRedirect(static(FAVICON))
+
+
+@require_safe
+def webmanifest(request):
+    """The install manifest, from the site's own origin: the security policy takes no other, and the start page must
+    share the manifest's origin. Its icons stay with the other static files, wherever those are served from."""
+    manifest = json.loads((Path(settings.BASE_DIR) / "static" / MANIFEST).read_text(encoding="utf-8"))
+    for icon in manifest["icons"]:
+        icon["src"] = static("maison/icons/" + icon["src"])
+    return HttpResponse(json.dumps(manifest), content_type="application/manifest+json")
 
 
 def _sitemap_territory(request):
