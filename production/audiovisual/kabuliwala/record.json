@@ -23122,6 +23122,30 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-23T19:18:43.718572+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "fc8c7fa3247cf004f3daf6a974754c94995f4af90ea1a65bbfaa9bb3f82dda46",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kb2-anchors-20261223",
+        "target": "sheets-kabuliwala-redo2-20261216-l1of4"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-23T19:18:45.036992+00:00",
+      "detail": {
+        "items": 12,
+        "json_sha256": "da981c09c783b9fed9983b6a6a73e4cc1ca2b82abd91508acab5f7ab7f48a83f",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kb2-anchors-20261223",
+        "target": "sheets-kabuliwala-redo2-20261216-l2of4"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",

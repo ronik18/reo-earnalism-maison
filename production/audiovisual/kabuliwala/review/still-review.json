@@ -81,6 +81,52 @@
    "at": "2026-12-16T03:34:41Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "a9167109b797c92a7d4002353416c62c6808c9e496f2b7d5a09e2ffcbcbfcbbf": {
+   "key": "anchor-constables-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "The constable on the right has a grey stubble shadow over his jaw and chin, breaking 'a clean-shaven chin'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Both bamboo staffs reach from the hand to the ground, far longer than 'a short bamboo baton no longer than his forearm'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Both men have large curled handlebar moustaches, not 'a thin short black moustache'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The turbans are tall rounded wraps rather than flat-wound, and both wear cross-body straps the brief does not give.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "Both look up and to the side rather than facing us.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Sky above the wall and a grass tuft at the bottom right go beyond 'only a plain flat whitewashed wall and brick paving'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:44Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "973e9e1fb38e3771ab06a4ba851804bcb270357f5646af919b09275a73581c31": {
    "key": "anchor-constables-default--c2",
    "kind": "still",
@@ -155,6 +201,52 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "e4e0ec42023952d5af2de2f7d7e67922ed7285e7e05168820603b04e0d65e080": {
+   "key": "anchor-constables-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "Both constables, most clearly the one on the right, have a grey stubble shadow on the chin and jaw, breaking 'a clean-shaven chin'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Both bamboo staffs reach from the hand to the ground, far longer than 'a short bamboo baton no longer than his forearm'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Both men have large curled handlebar moustaches, not 'a thin short black moustache'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Cross-body straps and a black belt pouch are added; the turbans are tall rounded wraps rather than flat-wound.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "The two men turn toward each other rather than facing us.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A building roof corner shows at the top right, against 'only a plain flat whitewashed wall and brick paving'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:44Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "76236232b5bb9e62a5b7ec4a91c3809a12d08bb281fb4da035d6740694f962b5": {
    "key": "anchor-constables-default--c3",
    "kind": "still",
@@ -227,6 +319,98 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:59Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "e8123e42a90518f54a64b62fa8e064f7fcd1468e10bb5598b11b03c2fd9b715b": {
+   "key": "anchor-constables-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Both bamboo staffs reach from the hand to the ground, far longer than 'a short bamboo baton no longer than his forearm'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Both men have large curled handlebar moustaches, not 'a thin short black moustache'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The turbans are tall rounded wraps rather than flat-wound.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Each man's left hand is behind his back and cannot be assessed; the gripping fingers on the staffs are partly merged.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "Both look up and to the side rather than facing us; the left man's jaw shading is darker and could read as stubble.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A tiled roof corner shows at the top left and weeds grow at the wall foot, against 'only a plain flat whitewashed wall and brick paving'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:44Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "27045248b5d095909e9f09c90705509c0ade684678f06d880eee51616cf17bc0": {
+   "key": "anchor-mini-bride--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "The figure is cut off at the thighs at the bottom edge, breaking 'her whole body in frame'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A strip of bare midriff shows at her waist, breaking 'a long-sleeved red blouse reaching down to the sari so no skin shows at her waist'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The white dots run as an arch along the hairline plus a central dot, and a red bindi sits between the brows, not 'a single curved row ... just above her eyebrows and nowhere else on her face'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The blouse sleeves stop at three-quarter length, not 'a long-sleeved red blouse'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The clasped hands overlap with the lower hand's fingers merged into lines; not every finger can be counted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A window jamb and sill show at the right edge, against 'behind her only a plain flat cream wall'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "58a95ab6ef90b232b1d01ed9dafdb3c0d1eec703f9bb44655c65e5c31b5f390a": {
@@ -425,6 +609,52 @@
    "at": "2026-12-15T09:14:30Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "fbd9ef18c2184faa545c431e8358d6b6b3f89f030057b5a21cb6c7162a5171ae": {
+   "key": "anchor-mini-bride--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "The figure is cut off at the thighs at the bottom edge, breaking 'her whole body in frame'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A strip of bare midriff shows at her waist, breaking 'a long-sleeved red blouse reaching down to the sari so no skin shows at her waist'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The white dots arch along the hairline and run down the parting to the forehead, with a red bindi between the brows, not one row just above the eyebrows and nowhere else.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The blouse sleeves stop at three-quarter length, not 'a long-sleeved red blouse'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "Brow creases and lines under the eyes make the face read older and more strained than a shy thirteen-year-old.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Pilaster or door-frame shapes with chipped plaster frame both sides, against 'only a plain flat cream wall'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:43Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "28a5362e1684f5684a774230821d3a9b21dbea98efaba0fc676fec0e4dadb2a5": {
    "key": "anchor-mini-bride--c3",
    "kind": "still",
@@ -523,6 +753,52 @@
    "at": "2026-12-16T03:34:40Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "cfccb0e7226ec47fcee0e3f83bd6e618b762c6e21f5f4eb367f076d551495a4e": {
+   "key": "anchor-mini-bride--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "The figure is cut off at the thighs at the bottom edge, breaking 'her whole body in frame'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A strip of bare midriff shows at her waist, breaking 'a long-sleeved red blouse reaching down to the sari so no skin shows at her waist'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The white dots arch along the hairline and run up the parting, with a red bindi between the brows, not one row just above the eyebrows and nowhere else.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The blouse sleeves stop at three-quarter length, not 'a long-sleeved red blouse'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The clasped hands merge at the knuckles so it is unclear which fingers belong to which hand.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A step-like block shows in the bottom-left corner, against 'only a plain flat cream wall'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:43Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "4e8c07b33a51718285f595f506196d6947910da673d1322b38b13d0bfe6e0cf2": {
    "key": "anchor-mini-default--c1",
    "kind": "still",
@@ -579,6 +855,52 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "8980eb876579a0d6fa4f3a74a9a7fe18c954e8dcec3a93582a1cd46330ee5937": {
+   "key": "anchor-mini-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A red bindi dot sits in the middle of her forehead, breaking the brief's 'a plain unmarked forehead with nothing on it'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Each wrist carries one thick glossy red glass ring, not 'two thin red glass bangles on each wrist'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "An orange marigold flower is tucked over her left ear; neither canon nor brief gives a hair flower.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "Both hands hang as mitten shapes with the fingers fused into two or three lumps; five fingers cannot be counted on either hand.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A thin gold necklace shows at her throat; canon and brief give no necklace.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The plaits are loose bunched pigtails tied with red elastic-like bands, not 'two short braided plaits tied with red thread'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "e569cc55289fa0c52035f39ac24919266ae7cae201d9a53c4bbe45e6d7c3a294": {
@@ -661,6 +983,46 @@
    "at": "2026-12-15T09:14:30Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "4185c7f32042ae291eeddd5fe56626642795646594581a78378170448df20376": {
+   "key": "anchor-mini-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A red bindi dot sits in the middle of her forehead, breaking 'a plain unmarked forehead with nothing on it'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Each wrist has one wide clear-red glass cuff, not 'two thin red glass bangles on each wrist'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "Both hands are mitten shapes with fused fingers (about three lumps each); five fingers cannot be counted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A red short-sleeved blouse shows at the neck and both shoulders under the sari, beyond the brief's sari of one even colour.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "The room corner and skirting board show at the right edge, against 'a plain flat whitewashed wall ... nothing else'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:43Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "c6f1b81f79bd2453f4ed7101ddceef296c708f5ae33f89e6de9ef392477fee60": {
    "key": "anchor-mini-default--c2",
    "kind": "still",
@@ -693,6 +1055,52 @@
    ],
    "reviewer": "canon-subagent-kb-anchors-20261216",
    "at": "2026-12-16T03:34:40Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "3123b022216d3615f426975fe43dd4d4405a1af61058f98d6a22c7b5f8c11136": {
+   "key": "anchor-mini-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A red bindi dot sits in the middle of her forehead, breaking 'a plain unmarked forehead with nothing on it'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Each wrist has one thick glossy red bangle, not 'two thin red glass bangles on each wrist'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "An orange marigold flower is pinned on the sari at her chest; neither canon nor brief gives it.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "Both hands are flat mitten shapes with merged fingers; five fingers cannot be counted on either hand.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The plaits are loose unbraided bunches, and the sari edge has a doubled red stripe rather than one narrow red border.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Tile joints run across the floor at the bottom, against 'a plain red-oxide floor, nothing else'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "773939c04c449a9640426a955093405637fc0a56846c88e8f0e5e28a91041868": {
@@ -867,6 +1275,40 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "d81e5479d3cedba590c6ad2c5e37b3af653b869012d8f78dfaf8bd9cd6844c45": {
+   "key": "anchor-mother-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "She wears a gold necklace, breaking 'no other jewellery'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The sindoor is a thick red stripe running from the crown down onto the forehead with a red bindi below it, not 'a thin red line of sindoor in the parting at the front'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Her black hair shows at both sides of the face down to the jaw, beyond 'hides all her hair except the front hairline'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The fingers of the hand at the right of the picture are partly hidden by the sari and cannot all be counted.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:44Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "3eb0a11dfb0fe9f268cd5eddc400373a104bca7ee060b6cde0fffd2420d64321": {
    "key": "anchor-mother-default--c2",
    "kind": "still",
@@ -899,6 +1341,40 @@
    ],
    "reviewer": "canon-subagent-kb-anchors-20261216",
    "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "af55d9993d80e020c3cc8baac4a65d0188076b6af9d1bd61ed27f3e2331b87c8": {
+   "key": "anchor-mother-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "She wears a gold necklace, breaking 'no other jewellery'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Each wrist has two white bangles and one red, not 'one wide smooth plain white bangle beside one red bangle'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The sindoor runs down onto the forehead and ends in a red drop, not a thin line in the parting only.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Her hair shows at both sides of the face, beyond 'hides all her hair except the front hairline'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:44Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "ce0b540fe2310e0d6eb1af458af0700a249afe131e63d63006cc5826e12dec6f": {
@@ -1027,6 +1503,80 @@
    "at": "2026-12-16T03:34:41Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "f566326c9b9b541773f65c94d0d963018d7219c0c61bd031a569d8b761eb0520": {
+   "key": "anchor-mother-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "A thin dark cord or chain hangs at her throat, breaking 'no other jewellery'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The sindoor line runs down onto the forehead to a red bindi, not a thin line in the parting only.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Her hair shows at both sides of the face, beyond 'hides all her hair except the front hairline'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A bright opening with broken plaster edges runs down the right edge, against 'only a plain flat whitewashed wall ... nothing else'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:44Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "03134414891dc7991f978c259c15022406b341699ec438920aefb89a69630d3a": {
+   "key": "anchor-narrator-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "A grey stubble shadow covers his jaw and chin, breaking 'a clean-shaven chin' (canon review list: a beard on the narrator).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The moustache is thick and bushy and runs past the corners of the mouth, not 'a thin short black moustache ... that stops before the corners of his mouth'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The panjabi sleeves are rolled up to the forearm.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A small red cylindrical object pokes out of the wall at the right edge, against 'only a plain flat whitewashed wall ... nothing else'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "His left hand is hidden behind the shawl and cannot be assessed.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:44Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "6492d49a180af1f0f44683335bfda672b5afe02e5fe074d8135987ad1f7bcc20": {
    "key": "anchor-narrator-default--c1",
    "kind": "still",
@@ -1119,6 +1669,46 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "71370bf08d961e5c7a9f45d3d1554e5202f6d803b6af0a91cf444369596302c7": {
+   "key": "anchor-narrator-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "A grey stubble shadow covers his jaw and chin, breaking 'a clean-shaven chin' (canon review list: a beard on the narrator).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The moustache is thick and bushy and runs past the corners of the mouth, not 'a thin short black moustache ... that stops before the corners of his mouth'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The panjabi sleeves are rolled up to the forearm.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "His head is turned and he looks up to the side rather than facing us.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "His left hand is hidden behind the shawl and cannot be assessed.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:44Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "7bdb5a7b9301498c0ef6e87bd4bd6003541b010752deca348d40644c781fcba1": {
    "key": "anchor-narrator-default--c2",
    "kind": "still",
@@ -1209,6 +1799,46 @@
    ],
    "reviewer": "canon-subagent-kb-anchors-20261216",
    "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "2f0ff98f4ea9978df89e0b1647bf325c4cb12f178e73dfdb39b16ec3e1a69447": {
+   "key": "anchor-narrator-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "A grey stubble shadow covers his jaw and chin, breaking 'a clean-shaven chin' (canon review list: a beard on the narrator).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The moustache is thick and bushy and runs past the corners of the mouth, not 'a thin short black moustache ... that stops before the corners of his mouth'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The panjabi sleeves are rolled up to the forearm.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "He looks up and to the side rather than facing us.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "The room corner with skirting and tile joints shows at the right and bottom, against 'nothing else'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:44Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "b1bc22adb18a0d104afb83e9839606123319b4460a3792d1b1df3b552d152d3d": {
@@ -1371,6 +2001,46 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "e59ef5b10abeedef673c41562a4002a091b2c3109da1c8dbcd0361ee7ebae224": {
+   "key": "anchor-narrator-later--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "A grey beard covers his jaw and chin, breaking 'a clean-shaven chin' (canon review list: a beard on the narrator).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The moustache is thick and bushy and runs past the corners of the mouth, not 'a thin short black moustache ... that stops before the corners of his mouth'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "His hair is all black with no grey at the temples, missing 'grey hair at the temples'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Both hands are behind his back and cannot be assessed.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "A window-frame shadow grid falls on the floor at the bottom left, implying a window the brief excludes.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:44Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "4fd2f052181bbe2dd07fea4627fddc706cdec8e68993f67248ed59591895f3f3": {
    "key": "anchor-narrator-later--c2",
    "kind": "still",
@@ -1433,6 +2103,40 @@
    "at": "2026-12-16T03:34:41Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "abbf6ef41d7e0275da657fd0eed3274d46fc78785e9b88cfef2137f49c94a8f9": {
+   "key": "anchor-narrator-later--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The moustache is thick and bushy and runs past the corners of the mouth, not 'a thin short black moustache ... that stops before the corners of his mouth'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The grey is on the crown and top of the head while the sides stay black, the reverse of 'grey hair at the temples ... black hair parted on the side'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "Deep nose-to-mouth lines and heavy features make him read nearer 55 than 43; he looks up to the side rather than facing us.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "His left hand is mostly hidden behind the shawl.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:44Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "41ff729934b71906bd4438a3b487b861b2d34fb91ee240179c1f9e7e47eefd21": {
    "key": "anchor-narrator-later--c3",
    "kind": "still",
@@ -1479,6 +2183,40 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "a80c8232d326ab2d7fd9056611ae23d5e44f1c8a9129e5f097a7a2ad04009ebe": {
+   "key": "anchor-narrator-later--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The moustache is thick and bushy and runs past the corners of the mouth, not 'a thin short black moustache ... that stops before the corners of his mouth'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The whole top of the head is grey with black only at the sides, the reverse of 'grey hair at the temples ... black hair parted on the side'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "He reads older than 43 and looks up and away rather than facing us.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "His left hand is mostly hidden behind the shawl.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:44Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "a8db877afe46a85ba3f8526eb07d22e2ec1d77ed9a4129f25234f387eb9c8317": {
    "key": "anchor-narrator-later--c3",
    "kind": "still",
@@ -1517,6 +2255,46 @@
    ],
    "reviewer": "canon-subagent-kb-anchors-20261216",
    "at": "2026-12-16T03:34:41Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "aafdfd5f1e47128219e6ba351b413eb7ebef028ddf864a4af7474910c1813505": {
+   "key": "anchor-rahamat-after--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The beard is one flat dark-charcoal tone with no visible grey streaks, not 'a short trimmed black beard clearly streaked with grey'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The turban is a tall wound dome above the head, not 'a small plain off-white turban wound low and tight ... much smaller than a large turban'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "The cheeks are not hollow and the build is not gaunt; he reads tired but well-fed.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The fingers of the hand at the right of the picture are tucked behind the shirt and shawl fringe and cannot be counted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "The room corner shows at the right edge, against 'a plain flat whitewashed wall ... nothing else'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "aca2d95afd5d0e7286349b56abea3f32373cdbd6f698eab12a6b8d93e61b6eab": {
@@ -1645,6 +2423,46 @@
    "at": "2026-12-15T09:14:30Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "6e55839804dbae5ead258958ce04a643c73f92bea6c5ab009a83295326e8d81d": {
+   "key": "anchor-rahamat-after--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The beard is one flat dark-charcoal tone with no visible grey streaks, not 'a short trimmed black beard clearly streaked with grey'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The turban is a tall wound dome above the head, not 'a small plain off-white turban wound low and tight ... much smaller than a large turban'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "period",
+     "detail": "The shirt has a turned-down western collar and a placket.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "The cheeks are not hollow; he looks upward rather than facing us.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "A pilaster or wall return shows at the right edge, against 'only a plain flat whitewashed wall'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:43Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "b7c29d2fdd81111ff256ff23c7df3b69299fc6cd4623e27cbaf5083c72aab761": {
    "key": "anchor-rahamat-after--c2",
    "kind": "still",
@@ -1729,6 +2547,52 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "c111412e1bfa6d2f47865938012d04d30eca0db9a3c0c93f66d7199cd95b1a93": {
+   "key": "anchor-rahamat-after--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The beard is one flat dark-charcoal tone with no visible grey streaks, not 'a short trimmed black beard clearly streaked with grey'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The turban is a tall wound dome above the head, not 'a small plain off-white turban wound low and tight ... much smaller than a large turban'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "period",
+     "detail": "The shirt has a turned-down western collar and a placket.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "The cheeks are not hollow and he looks up and to the side rather than facing us.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "The fingers of the hand at the right of the picture are partly tucked behind the shirt and cannot all be counted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "The room corner shows at the right edge.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "e3c247921ff17f96119994bad31cd1483d5f48b4b91882003bd2221927bdd512": {
@@ -1857,6 +2721,46 @@
    "at": "2026-12-16T03:34:40Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "d0b15ed42d8d4a2d8e8e6caf97dc194d38b585f97fd2469ba4d88fcc63c49106": {
+   "key": "anchor-rahamat-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "The bag strap runs over his RIGHT shoulder (left of the picture) and the bag hangs at his LEFT hip (right of the picture), the reverse of canon 'over his left shoulder' and the brief's 'bag resting at his right hip'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The bag is a checkerboard of brown and orange squares, not 'striped brown-and-ochre'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "Bare shins show between the shirt hem and the sandals with no trousers visible, breaking 'wide off-white trousers'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The turban's hanging end is drawn as a separate fringed scarf down his chest; hair shows on both sides but is partly hidden by it.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The shirt reaches the mid-shin rather than 'to the knees'.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:43Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "6a3da18048f8e7d2b34fdf497a6f2b9f3e3ec24320ea6ec8c695767f473be9a6": {
    "key": "anchor-rahamat-default--c2",
    "kind": "still",
@@ -1895,6 +2799,40 @@
    ],
    "reviewer": "canon-subagent-kb-anchors-20261216",
    "at": "2026-12-16T03:34:40Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541": {
+   "key": "anchor-rahamat-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "The bag strap runs over his RIGHT shoulder (left of the picture) and the bag hangs at his LEFT hip (right of the picture), the reverse of canon 'over his left shoulder' and the brief's 'bag resting at his right hip'.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "Only a short curl of hair shows at the jaw on each side, not 'long thick black hair hanging ... to his shoulders on both sides of his neck' (wrong hair).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Both hands are hidden behind his back, so fingers cannot be assessed.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The turban's hanging end is drawn as a separate fringed scarf over his shoulder.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "92127aab38c309187a20008c6ce886058857ac125340e208b05348975ed604e5": {
@@ -2027,6 +2965,46 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:30Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "ebd0c9697e301ed2bb92277149cd8e2705ec6df575a54acaaf8064e476da6986": {
+   "key": "anchor-rahamat-default--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "The bag strap runs over his RIGHT shoulder (left of the picture) and the bag hangs at his LEFT hip (right of the picture), the reverse of canon 'over his left shoulder' and the brief's 'bag resting at his right hip'.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "off_canon",
+     "detail": "The hair ends at the jaw on both sides, not 'long thick black hair hanging ... to his shoulders' (wrong hair).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "missing",
+     "detail": "Bare shins show between the shirt hem and the sandals with no trousers visible, breaking 'wide off-white trousers'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Both hands are hidden behind his back, so fingers cannot be assessed.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The turban's hanging end is drawn as a separate fringed scarf, and the shirt has a buttoned placket.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-anchors-20261223",
+   "at": "2026-12-23T19:18:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "484d3ca9a22b87117049a816270e1598f5ecc17b8ee2fd2846f55b1d9db4b256": {
