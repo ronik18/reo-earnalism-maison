@@ -1,0 +1,473 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-23",
+ "batch": "g6",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "answers": [
+  "repair-clip-review-g5-20261223.md (N-01, N-02, N-03; N-04 in part)",
+  "the director's ruling for batch g6: fully covered in every frame, level back, face down, the sob to carry at phone size"
+ ],
+ "not_seen": "No clip was seen laid in a cut, with sound, with captions or in real time. The maker looked at decoded frames only. Shot 4's frames in the cut are still unseen (batch g5's record).",
+ "cost": "none: no generator, GPU or paid call",
+ "assets": [
+  {
+   "id": "THK-F5-S4-kusum-wide-v2",
+   "repair": "F5 Kusum, batch g6",
+   "status": "PROPOSED",
+   "answers": [
+    "N-01",
+    "N-02",
+    "N-03",
+    "the director's ruling for batch g6"
+   ],
+   "source": "stills/stills-ed96d9b7-c4of4/f01s023-4--c1.png",
+   "source_sha256": "50a77cd4b4157393c5af3038645f6fabb43b27c1b759bc7d875e7779691eac0f",
+   "derived_from": "stills f01s023-4-face-down-covered-rest, -sob and -rising of this batch",
+   "box0": [
+    96.0,
+    54.0,
+    1248.0,
+    702.0
+   ],
+   "box1": [
+    138.16,
+    89.39,
+    1242.15,
+    710.38
+   ],
+   "j_in": 32325,
+   "j_out": 32388,
+   "head": 12,
+   "tail": 12,
+   "words": "হঠাৎ দেখি, একটি বালিকা",
+   "clip": {
+    "file": "media/repair-assets-20261223g6/THK-F5-S4-kusum-wide-v2.mp4",
+    "sha256": "ae509bc10928aa42a4eae592233d5da2d4615139a5c1cba9f5a3898b73f20866",
+    "bytes": 1074397,
+    "frames": 88,
+    "slot_frames": 64,
+    "raw_frames_sha256": "f1fd3b1d3bd39770dd1f90531404526a82fd9992039ec8107d2c10f01307da32",
+    "decoded_frames": 88,
+    "repeated_frames": 0,
+    "max_luma_step": 0.075,
+    "enlargement_max": 1.739,
+    "edge_width_px": [
+     1.69,
+     1.74
+    ]
+   },
+   "replaces": "THK-F5-S4-kusum-wide-v1 c2a8ed05 (withdrawn); in the cut, scene 23 shot 4, film frames 32325 to 32388",
+   "film_time": [
+    "22:26.875",
+    "22:29.542"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail. Hard cut in at 32325; S5a-wide-v2 continues it at 32389 with no cut in the picture.",
+   "conditions": [
+    "Lay as one set with batch g5's others: S4-wide-v2, S5a-wide-v2, S5b-detail-v2 (batch g5, unchanged), S6-wide-v2, then S7-v5 and the rest as batch g5's record says. The v1 wides are withdrawn and must not be laid.",
+    "The three wide clips are frames of one shot: batch g5's camera push (frames 32313 to 32610) and sob clock, both functions of the film frame. Do not retime or slip any of them.",
+    "As batch g5's record says: what the cut shows at 32325 to 32388 has not been seen; if it already shows her face down, keep it and start at 32389.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there."
+   ],
+   "remaining_defects": [
+    "Only the drawn girl is new; room, camera, grade, sob clock and frames are batch g5's. Against S4-wide-v1 at the first slot frame 1 pixel(s) outside the figure's part of the frame differ by more than 12 of 255.",
+    "Covered: the sari's end is drawn over her whole back from the shoulders to the ankles as one cloth, with its pale border at the shoulders, along the edge on the mat and round the hem. No skin shows between shoulders and ankles (skin-coloured pixels there at the first slot frame: 84, 118 and 143 in the three clips, against 4218, 4431 and 6715 in v1; the few counted lie on the mat under her ankles, in the dark edge of her shadow, and are not skin). Skin shows only at her two forearms and hands, the nape and the soles.",
+    "Level: the far edge of the cloth runs level from the shoulders and tapers evenly to the ankles; nothing right of the shoulders stands above them (highest point 1.0 px of 1080 against the shoulder row at frame 32511; v1's hip stood 20.0 px above). No waist, hip or leg is drawn inside the cloth: three long folds run her length, none across.",
+    "Face down: both shoulders lie square on the bed (the cloth's head end is broad and squared, the head set in its middle); her far arm reaches out past her head along the mat and her face is buried on it (forearm, bangles, flat hand with fingers and thumb); soles up at the far end.",
+    "Near arm: one closed shape from the blouse sleeve to an open hand on the bed's edge, with bangles; the plait runs beside it and across the hand, as in the detail. No lines radiate from the hand: the maker's own are gone, and the still's own creases in the cloth below it are smoothed in the room (4133 pixels of the still, inside x 575 to 704, y 605 to 700).",
+    "Contact and light: soft shadows under the body, the head and far arm, and the near arm; the cloth over her shoulders is lighter than the rest, toward the window. Ink line 1.5 still pixels (v1: 2.2).",
+    "Sob: her shoulders travel 21.0 px of 1080 here (4.3 px on a 390 px phone), largest step 8.0 px.",
+    "A plainer figure by intent: seen cold, the body is one long blue cloth, so 'a girl' now rests on the head, plait, arms, bangles, border and soles. Whether it still reads at once as a girl, and not as a covered shape, is the reviewer's call.",
+    "The far arm lies along the mat past her head, not across under her forehead: drawn across, it showed only as a stub beside the hair. The ruling's words were 'forearm under the forehead'; this is the nearest that read as an arm.",
+    "Still a drawing laid in a painted room: no dent in the cloth, flat tones. The window is still a day window at the top of the first frames (retest N-06, not in this batch's task). The still's crease at the bed's left corner is kept.",
+    "The room and bed change at the cut to S7-v5 (the stills' own difference)."
+   ]
+  },
+  {
+   "id": "THK-F5-S5a-kusum-wide-v2",
+   "repair": "F5 Kusum, batch g6",
+   "status": "PROPOSED",
+   "answers": [
+    "N-01",
+    "N-02",
+    "N-03",
+    "the director's ruling for batch g6"
+   ],
+   "source": "stills/stills-ed96d9b7-c4of4/f01s023-4--c1.png",
+   "source_sha256": "50a77cd4b4157393c5af3038645f6fabb43b27c1b759bc7d875e7779691eac0f",
+   "derived_from": "stills f01s023-4-face-down-covered-rest, -sob and -rising of this batch",
+   "box0": [
+    115.32,
+    70.22,
+    1245.32,
+    705.84
+   ],
+   "box1": [
+    230.41,
+    166.82,
+    1229.36,
+    728.73
+   ],
+   "j_in": 32389,
+   "j_out": 32448,
+   "head": 12,
+   "tail": 12,
+   "words": "তক্তপোষের উপর উপুড় হইয়া পড়িয়া",
+   "clip": {
+    "file": "media/repair-assets-20261223g6/THK-F5-S5a-kusum-wide-v2.mp4",
+    "sha256": "7b5c0dfd05097f29ef8c90470367e2e24b6d94c537d96d8901025e71421a5e15",
+    "bytes": 1227714,
+    "frames": 84,
+    "slot_frames": 60,
+    "raw_frames_sha256": "2f62ebfbc1fbab6216fcf90d09daac7b897f00e174f3b6bed4f5adfc0d93a9f9",
+    "decoded_frames": 84,
+    "repeated_frames": 0,
+    "max_luma_step": 0.108,
+    "enlargement_max": 1.922,
+    "edge_width_px": [
+     1.71,
+     1.83
+    ]
+   },
+   "replaces": "THK-F5-S5a-kusum-wide-v1 c95c42d5 (withdrawn); in the cut, scene 23 shot 5, film frames 32389 to 32448",
+   "film_time": [
+    "22:29.542",
+    "22:32.042"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail. Continues S4-wide-v2; hard cut out to S5b-detail-v2 at 32449.",
+   "conditions": [
+    "Lay as one set with batch g5's others: S4-wide-v2, S5a-wide-v2, S5b-detail-v2 (batch g5, unchanged), S6-wide-v2, then S7-v5 and the rest as batch g5's record says. The v1 wides are withdrawn and must not be laid.",
+    "The three wide clips are frames of one shot: batch g5's camera push (frames 32313 to 32610) and sob clock, both functions of the film frame. Do not retime or slip any of them.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there."
+   ],
+   "remaining_defects": [
+    "The same drawing and shot as S4-wide-v2, nearer. Sob: shoulders travel 22.0 px of 1080 (4.5 px at 390), largest step 8.0 px.",
+    "Into the detail (S5b-detail-v2, batch g5, sha256 fd1684da75d0c584158cbf0e1e00d075355640bba4d2bab46b2235ad5efe0c0f, unchanged): it still joins. The wide now shows an open hand on the bed's edge with the plait across it and blue cloth to the right, which is what the detail shows; the sob runs on one clock through both. Step of mean luma 3.5 in, -0.9 out. Differences that stand: the detail's wall is dark wood and its hand has no bangle."
+   ]
+  },
+  {
+   "id": "THK-F5-S6-kusum-wide-v2",
+   "repair": "F5 Kusum, batch g6",
+   "status": "PROPOSED",
+   "answers": [
+    "N-01",
+    "N-02",
+    "N-03",
+    "the director's ruling for batch g6"
+   ],
+   "source": "stills/stills-ed96d9b7-c4of4/f01s023-4--c1.png",
+   "source_sha256": "50a77cd4b4157393c5af3038645f6fabb43b27c1b759bc7d875e7779691eac0f",
+   "derived_from": "stills f01s023-4-face-down-covered-rest, -sob and -rising of this batch",
+   "box0": [
+    295.16,
+    221.18,
+    1220.38,
+    741.61
+   ],
+   "box1": [
+    370.0,
+    284.0,
+    1210.0,
+    756.5
+   ],
+   "j_in": 32511,
+   "j_out": 32598,
+   "head": 12,
+   "tail": 12,
+   "words": "আমাকে হঠাৎ ঘরে প্রবেশ করিয়া হাসিতে দেখিয়া সে",
+   "clip": {
+    "file": "media/repair-assets-20261223g6/THK-F5-S6-kusum-wide-v2.mp4",
+    "sha256": "a9b419f07ae687a96cc754018906236ed5b841390f77f8389ccb5ee4f17136c7",
+    "bytes": 1400119,
+    "frames": 112,
+    "slot_frames": 88,
+    "raw_frames_sha256": "aae967f2e1796ee85fe06970a04bef6b61b127a975d793a70ce67cd593598501",
+    "decoded_frames": 112,
+    "repeated_frames": 0,
+    "max_luma_step": 0.068,
+    "enlargement_max": 2.286,
+    "edge_width_px": [
+     1.84,
+     1.95
+    ]
+   },
+   "replaces": "THK-F5-S6-kusum-wide-v1 35449d57 (withdrawn); in the cut, scene 23 shot 6, film frames 32511 to 32598",
+   "film_time": [
+    "22:34.625",
+    "22:38.292"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail. Hard cut in from the detail at 32511; hard cut out to S7-v5 at 32599.",
+   "conditions": [
+    "Lay as one set with batch g5's others: S4-wide-v2, S5a-wide-v2, S5b-detail-v2 (batch g5, unchanged), S6-wide-v2, then S7-v5 and the rest as batch g5's record says. The v1 wides are withdrawn and must not be laid.",
+    "The three wide clips are frames of one shot: batch g5's camera push (frames 32313 to 32610) and sob clock, both functions of the film frame. Do not retime or slip any of them.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there."
+   ],
+   "remaining_defects": [
+    "The same drawing, at its largest (figure 1168 px of 1920). Sob: shoulders travel 28.0 px of 1080 (5.7 px at 390) until she hears him; from 32574 her head and shoulders lift from the bed (42.0 px in all by the cut) while her far arm and near hand stay down.",
+    "This is the framing where the drawing's plainness shows most. Step of mean luma into S7-v5: -8.8."
+   ]
+  }
+ ],
+ "withdrawn": [
+  "THK-F5-S4-kusum-wide-v1 c2a8ed05",
+  "THK-F5-S5a-kusum-wide-v1 c95c42d5",
+  "THK-F5-S6-kusum-wide-v1 35449d57"
+ ],
+ "kept_unchanged": [
+  {
+   "id": "THK-F5-S5b-kusum-detail-v2",
+   "sha256": "fd1684da75d0c584158cbf0e1e00d075355640bba4d2bab46b2235ad5efe0c0f",
+   "batch": "g5",
+   "why": "it still joins: same hand, plait and sob clock"
+  }
+ ],
+ "review_findings": [
+  {
+   "id": "N-01",
+   "disposition": "FIXED by maker, UNTESTED by review",
+   "what": "No bare waist: one cloth from shoulders to ankles. No raised hip: the back runs level and tapers. No fold or contour inside the cloth marks the body."
+  },
+  {
+   "id": "N-02",
+   "disposition": "FIXED by maker, UNTESTED by review",
+   "what": "Shoulders square to the bed, face on her far arm, soles up, level back."
+  },
+  {
+   "id": "N-03",
+   "disposition": "FIXED by maker, UNTESTED by review",
+   "what": "Near arm one closed shape; far arm has wrist, bangles, fingers and thumb; no rays; contact shadows under head and arms."
+  },
+  {
+   "id": "sob at phone size",
+   "disposition": "FIXED by maker, UNTESTED by review",
+   "what": "Shoulders travel 21.0, 22.0 and 28.0 px of 1080 in the three clips (v1, by the retest's measure: 12, 13 and 13 to 16)."
+  },
+  {
+   "id": "N-04",
+   "disposition": "PARTLY",
+   "what": "The wide's hand is now open like the detail's. The detail itself is unchanged (kept, as directed, because it still joins): its dark wood wall is not tinted to the plaster."
+  },
+  {
+   "id": "N-06",
+   "disposition": "OPEN, not in this batch's task",
+   "what": "The day window of shots 4 to 6."
+  },
+  {
+   "id": "N-05, N-07, N-08",
+   "disposition": "OPEN, not in this batch's task",
+   "what": "S7 to S9 sameness; S10's streams; shot 14."
+  }
+ ],
+ "lay_as_one_set": "Lay as one set with batch g5's others: S4-wide-v2, S5a-wide-v2, S5b-detail-v2 (batch g5, unchanged), S6-wide-v2, then S7-v5 and the rest as batch g5's record says. The v1 wides are withdrawn and must not be laid.",
+ "derived_stills": [
+  {
+   "file": "media/repair-assets-20261223g6/f01s023-4-face-down-covered-rest.png",
+   "sha256": "44c1e107c2bdaeb338eb73b85e67c90b486059ffa0eb56f60583889a1da2eb51"
+  },
+  {
+   "file": "media/repair-assets-20261223g6/f01s023-4-face-down-covered-rising.png",
+   "sha256": "8821628ca24089d9f6cc06a353a184c7943ed7d871d854ceb5a5dfe7fbd67374"
+  },
+  {
+   "file": "media/repair-assets-20261223g6/f01s023-4-face-down-covered-sob.png",
+   "sha256": "28dff72148f306b27033dd08d216e5cb7a77e2476dd8932c736dc7c02f970f2f"
+  }
+ ],
+ "measurements": {
+  "how": "decoded from the clips; luma 0 to 255; the shoulder row is where blue first exceeds brown in the column over her shoulders, taken against the same row over her legs so that the camera's push drops out; skin-coloured pixels are counted in the frame between her shoulders and ankles; edge width by this maker's own script",
+  "cuts": [
+   {
+    "cut": "THK-F5-S4-kusum-wide-v2 to THK-F5-S5a-kusum-wide-v2",
+    "frames": "32388/32389",
+    "mean_luma_out": 48.1,
+    "mean_luma_in": 48.1,
+    "step": -0.0
+   },
+   {
+    "cut": "THK-F5-S5a-kusum-wide-v2 to THK-F5-S5b-kusum-detail-v2",
+    "frames": "32448/32449",
+    "mean_luma_out": 50.9,
+    "mean_luma_in": 54.4,
+    "step": 3.5
+   },
+   {
+    "cut": "THK-F5-S5b-kusum-detail-v2 to THK-F5-S6-kusum-wide-v2",
+    "frames": "32510/32511",
+    "mean_luma_out": 54.7,
+    "mean_luma_in": 53.8,
+    "step": -0.9
+   },
+   {
+    "cut": "THK-F5-S6-kusum-wide-v2 to THK-F5-S7-kusum-v5",
+    "frames": "32598/32599",
+    "mean_luma_out": 54.5,
+    "mean_luma_in": 45.7,
+    "step": -8.8
+   }
+  ],
+  "edge_width": [
+   {
+    "id": "THK-F5-S4-kusum-wide-v2",
+    "edge_width_px_first_slot_frame": 1.69,
+    "edge_width_px_last_slot_frame": 1.74
+   },
+   {
+    "id": "THK-F5-S5a-kusum-wide-v2",
+    "edge_width_px_first_slot_frame": 1.71,
+    "edge_width_px_last_slot_frame": 1.83
+   },
+   {
+    "id": "THK-F5-S6-kusum-wide-v2",
+    "edge_width_px_first_slot_frame": 1.84,
+    "edge_width_px_last_slot_frame": 1.95
+   }
+  ],
+  "wide_is_one_shot": {
+   "s4_last_slot/s5a_first_slot_mean_abs_diff": 1.149,
+   "s4_two_slot_frames_before": 1.04,
+   "s4_tail_handle_first_equals_s5a_slot_first": 0.468,
+   "s5a_head_handle_last_equals_s4_slot_last": 0.464
+  },
+  "shoulders": {
+   "s4": {
+    "travel_px_of_1080": 21.0,
+    "travel_px_at_390_wide": 4.3,
+    "largest_step_px": 8.0,
+    "travel_with_the_rise_px": 21.0,
+    "legs_row_travel_against_camera_px": 2.2,
+    "slot_frames": 64
+   },
+   "s5a": {
+    "travel_px_of_1080": 22.0,
+    "travel_px_at_390_wide": 4.5,
+    "largest_step_px": 8.0,
+    "travel_with_the_rise_px": 22.0,
+    "legs_row_travel_against_camera_px": 2.4,
+    "slot_frames": 60
+   },
+   "s6": {
+    "travel_px_of_1080": 28.0,
+    "travel_px_at_390_wide": 5.7,
+    "largest_step_px": 10.0,
+    "travel_with_the_rise_px": 42.0,
+    "legs_row_travel_against_camera_px": 2.6,
+    "slot_frames": 88
+   }
+  },
+  "skin_coloured_pixels": {
+   "THK-F5-S4-kusum-wide-v2": {
+    "v2": 84,
+    "v1": 4218
+   },
+   "THK-F5-S5a-kusum-wide-v2": {
+    "v2": 118,
+    "v1": 4431
+   },
+   "THK-F5-S6-kusum-wide-v2": {
+    "v2": 143,
+    "v1": 6715
+   }
+  },
+  "back_top_line_at_rest": {
+   "frame": 32511,
+   "still_x": [
+    700,
+    720,
+    740,
+    760,
+    780,
+    800,
+    820,
+    840,
+    860,
+    880,
+    900,
+    920,
+    940,
+    960
+   ],
+   "v2_rows": [
+    522,
+    522,
+    522,
+    524,
+    526,
+    528,
+    530,
+    534,
+    538,
+    542,
+    546,
+    552,
+    556,
+    562
+   ],
+   "v1_rows": [
+    524,
+    538,
+    554,
+    null,
+    544,
+    524,
+    506,
+    496,
+    500,
+    514,
+    528,
+    540,
+    550,
+    558
+   ],
+   "v2_highest_point_right_of_shoulders_above_shoulder_row_px": 1.0,
+   "v1_highest_point_right_of_shoulders_above_shoulder_row_px": 20.0
+  },
+  "against_v1": {
+   "changed_pixels_over_12": 76296,
+   "changed_box_xyxy": [
+    640,
+    160,
+    1593,
+    1071
+   ],
+   "figure_and_crease_box_in_frame_xyxy": [
+    639,
+    643,
+    1613,
+    1084
+   ],
+   "mean_abs_diff_whole_frame": 1.475,
+   "changed_pixels_over_12_outside_that_box": 1
+  },
+  "figure_size": {
+   "first_frame": {
+    "px_of_1920": 852,
+    "px_on_a_390_wide_phone": 173
+   },
+   "last_frame": {
+    "px_of_1920": 1168,
+    "px_on_a_390_wide_phone": 237
+   }
+  },
+  "creases_smoothed_in_the_room": {
+   "pixels": 4133,
+   "box_xyxy_still": [
+    575,
+    605,
+    704,
+    700
+   ]
+  }
+ },
+ "method": "Builder repair-assets-20261223g6/make.py on top of batch g5's, which is not changed. Batch g5's emptied room (with the creases below her hand smoothed), enlarged twice; the figure drawn per frame as filled shapes and thin ink lines, its shoulders lifted by the sob clock and its head and shoulders by the final rise; batch g5's affine glide and grade. 1920x1080, 24 fps, libx264 crf 15, silent.",
+ "set_aside": [
+  "A first covered figure broadest at its middle with a rounded head end: it read as a bolster. Redrawn broadest and square at the shoulders, tapering to the ankles.",
+  "The far forearm drawn across under her forehead: it read as a stub or a shoe beside her hair. Drawn out along the mat instead.",
+  "Loose ends of cloth drawn on the mat as separate pieces: they read as flaps. The border runs along the cloth's own edge instead.",
+  "A sob of 12 still pixels: 18 px of 1080 in shot 4, under the asked 20. Raised to 13."
+ ],
+ "open": [
+  "Independent retest of the three wides with S5b-detail-v2 and S7-v5, cold, at phone size and in real time.",
+  "Shot 4's frames in the cut: to be looked at before S4-wide-v2 is laid.",
+  "N-04 (the detail's wall), N-05 to N-08 of the retest."
+ ]
+}

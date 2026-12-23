@@ -1,0 +1,692 @@
+{
+ "frames": [
+  112,
+  112
+ ],
+ "before_the_rise_clip_frames_0_to_74": {
+  "frames_decoding_identical_to_v2": 61,
+  "frames": 75,
+  "first_clip_frame_that_differs": 61,
+  "largest_mean_difference_of_255": 0.1493,
+  "largest_single_pixel_difference": 24.0,
+  "note": "the pictures given to the encoder are the same before the rise; the last frames differ only through the encoder's look-ahead"
+ },
+ "during_the_rise": [
+  {
+   "film_frame": 32574,
+   "changed_pixels_over_12": 9,
+   "changed_box_still_xyxy": [
+    638,
+    515,
+    1021,
+    562
+   ]
+  },
+  {
+   "film_frame": 32575,
+   "changed_pixels_over_12": 22,
+   "changed_box_still_xyxy": [
+    460,
+    538,
+    753,
+    635
+   ]
+  },
+  {
+   "film_frame": 32576,
+   "changed_pixels_over_12": 33,
+   "changed_box_still_xyxy": [
+    601,
+    538,
+    820,
+    604
+   ]
+  },
+  {
+   "film_frame": 32577,
+   "changed_pixels_over_12": 14,
+   "changed_box_still_xyxy": [
+    590,
+    527,
+    712,
+    560
+   ]
+  },
+  {
+   "film_frame": 32578,
+   "changed_pixels_over_12": 35,
+   "changed_box_still_xyxy": [
+    550,
+    535,
+    897,
+    646
+   ]
+  },
+  {
+   "film_frame": 32579,
+   "changed_pixels_over_12": 12,
+   "changed_box_still_xyxy": [
+    572,
+    523,
+    849,
+    552
+   ]
+  },
+  {
+   "film_frame": 32580,
+   "changed_pixels_over_12": 26,
+   "changed_box_still_xyxy": [
+    573,
+    520,
+    798,
+    605
+   ]
+  },
+  {
+   "film_frame": 32581,
+   "changed_pixels_over_12": 25,
+   "changed_box_still_xyxy": [
+    574,
+    500,
+    820,
+    600
+   ]
+  },
+  {
+   "film_frame": 32582,
+   "changed_pixels_over_12": 30,
+   "changed_box_still_xyxy": [
+    579,
+    521,
+    812,
+    603
+   ]
+  },
+  {
+   "film_frame": 32583,
+   "changed_pixels_over_12": 18,
+   "changed_box_still_xyxy": [
+    582,
+    520,
+    781,
+    549
+   ]
+  },
+  {
+   "film_frame": 32584,
+   "changed_pixels_over_12": 52,
+   "changed_box_still_xyxy": [
+    567,
+    501,
+    824,
+    559
+   ]
+  },
+  {
+   "film_frame": 32585,
+   "changed_pixels_over_12": 102,
+   "changed_box_still_xyxy": [
+    551,
+    518,
+    1003,
+    598
+   ]
+  },
+  {
+   "film_frame": 32586,
+   "changed_pixels_over_12": 103,
+   "changed_box_still_xyxy": [
+    566,
+    506,
+    802,
+    556
+   ]
+  },
+  {
+   "film_frame": 32587,
+   "changed_pixels_over_12": 131,
+   "changed_box_still_xyxy": [
+    579,
+    514,
+    996,
+    556
+   ]
+  },
+  {
+   "film_frame": 32588,
+   "changed_pixels_over_12": 153,
+   "changed_box_still_xyxy": [
+    568,
+    511,
+    964,
+    555
+   ]
+  },
+  {
+   "film_frame": 32589,
+   "changed_pixels_over_12": 205,
+   "changed_box_still_xyxy": [
+    533,
+    504,
+    964,
+    615
+   ]
+  },
+  {
+   "film_frame": 32590,
+   "changed_pixels_over_12": 254,
+   "changed_box_still_xyxy": [
+    569,
+    496,
+    849,
+    603
+   ]
+  },
+  {
+   "film_frame": 32591,
+   "changed_pixels_over_12": 369,
+   "changed_box_still_xyxy": [
+    569,
+    495,
+    964,
+    571
+   ]
+  },
+  {
+   "film_frame": 32592,
+   "changed_pixels_over_12": 533,
+   "changed_box_still_xyxy": [
+    587,
+    494,
+    785,
+    601
+   ]
+  },
+  {
+   "film_frame": 32593,
+   "changed_pixels_over_12": 674,
+   "changed_box_still_xyxy": [
+    570,
+    486,
+    811,
+    583
+   ]
+  },
+  {
+   "film_frame": 32594,
+   "changed_pixels_over_12": 814,
+   "changed_box_still_xyxy": [
+    569,
+    492,
+    963,
+    554
+   ]
+  },
+  {
+   "film_frame": 32595,
+   "changed_pixels_over_12": 949,
+   "changed_box_still_xyxy": [
+    525,
+    508,
+    964,
+    581
+   ]
+  },
+  {
+   "film_frame": 32596,
+   "changed_pixels_over_12": 1043,
+   "changed_box_still_xyxy": [
+    569,
+    473,
+    791,
+    553
+   ]
+  },
+  {
+   "film_frame": 32597,
+   "changed_pixels_over_12": 1113,
+   "changed_box_still_xyxy": [
+    576,
+    507,
+    796,
+    550
+   ]
+  },
+  {
+   "film_frame": 32598,
+   "changed_pixels_over_12": 1203,
+   "changed_box_still_xyxy": [
+    569,
+    501,
+    1006,
+    554
+   ]
+  },
+  {
+   "film_frame": 32599,
+   "changed_pixels_over_12": 1292,
+   "changed_box_still_xyxy": [
+    572,
+    504,
+    1007,
+    596
+   ]
+  },
+  {
+   "film_frame": 32600,
+   "changed_pixels_over_12": 1335,
+   "changed_box_still_xyxy": [
+    576,
+    505,
+    878,
+    602
+   ]
+  },
+  {
+   "film_frame": 32601,
+   "changed_pixels_over_12": 1380,
+   "changed_box_still_xyxy": [
+    580,
+    505,
+    775,
+    552
+   ]
+  },
+  {
+   "film_frame": 32602,
+   "changed_pixels_over_12": 1382,
+   "changed_box_still_xyxy": [
+    520,
+    504,
+    737,
+    603
+   ]
+  },
+  {
+   "film_frame": 32603,
+   "changed_pixels_over_12": 1381,
+   "changed_box_still_xyxy": [
+    597,
+    504,
+    988,
+    602
+   ]
+  },
+  {
+   "film_frame": 32604,
+   "changed_pixels_over_12": 1383,
+   "changed_box_still_xyxy": [
+    597,
+    487,
+    988,
+    620
+   ]
+  },
+  {
+   "film_frame": 32605,
+   "changed_pixels_over_12": 1382,
+   "changed_box_still_xyxy": [
+    550,
+    487,
+    988,
+    620
+   ]
+  },
+  {
+   "film_frame": 32606,
+   "changed_pixels_over_12": 1402,
+   "changed_box_still_xyxy": [
+    550,
+    487,
+    988,
+    620
+   ]
+  },
+  {
+   "film_frame": 32607,
+   "changed_pixels_over_12": 1403,
+   "changed_box_still_xyxy": [
+    516,
+    487,
+    988,
+    620
+   ]
+  },
+  {
+   "film_frame": 32608,
+   "changed_pixels_over_12": 1402,
+   "changed_box_still_xyxy": [
+    516,
+    487,
+    988,
+    620
+   ]
+  },
+  {
+   "film_frame": 32609,
+   "changed_pixels_over_12": 1402,
+   "changed_box_still_xyxy": [
+    516,
+    487,
+    988,
+    620
+   ]
+  },
+  {
+   "film_frame": 32610,
+   "changed_pixels_over_12": 1404,
+   "changed_box_still_xyxy": [
+    516,
+    472,
+    988,
+    620
+   ]
+  }
+ ],
+ "along_the_upper_arm_12_samples": {
+  "frames_with_bed_cloth_showing_v2": [
+   32589,
+   32590,
+   32591,
+   32592,
+   32593,
+   32594,
+   32595,
+   32596,
+   32597,
+   32598,
+   32599,
+   32600,
+   32601,
+   32602,
+   32603,
+   32604,
+   32605,
+   32606,
+   32607,
+   32608,
+   32609,
+   32610
+  ],
+  "frames_with_bed_cloth_showing_v3": [],
+  "most_bed_cloth_samples_v2": 12,
+  "most_bed_cloth_samples_v3": 0,
+  "per_frame": [
+   {
+    "film_frame": 32574,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32575,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32576,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32577,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32578,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32579,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32580,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32581,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32582,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32583,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32584,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32585,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32586,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32587,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32588,
+    "v2_bed_cloth": 0,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 0
+   },
+   {
+    "film_frame": 32589,
+    "v2_bed_cloth": 1,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 1
+   },
+   {
+    "film_frame": 32590,
+    "v2_bed_cloth": 1,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 1
+   },
+   {
+    "film_frame": 32591,
+    "v2_bed_cloth": 1,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 1
+   },
+   {
+    "film_frame": 32592,
+    "v2_bed_cloth": 2,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 2
+   },
+   {
+    "film_frame": 32593,
+    "v2_bed_cloth": 2,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 3
+   },
+   {
+    "film_frame": 32594,
+    "v2_bed_cloth": 4,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 5
+   },
+   {
+    "film_frame": 32595,
+    "v2_bed_cloth": 7,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 7
+   },
+   {
+    "film_frame": 32596,
+    "v2_bed_cloth": 10,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32597,
+    "v2_bed_cloth": 11,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32598,
+    "v2_bed_cloth": 12,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32599,
+    "v2_bed_cloth": 12,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32600,
+    "v2_bed_cloth": 12,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32601,
+    "v2_bed_cloth": 12,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32602,
+    "v2_bed_cloth": 12,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32603,
+    "v2_bed_cloth": 11,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32604,
+    "v2_bed_cloth": 11,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32605,
+    "v2_bed_cloth": 11,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32606,
+    "v2_bed_cloth": 11,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32607,
+    "v2_bed_cloth": 11,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32608,
+    "v2_bed_cloth": 11,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32609,
+    "v2_bed_cloth": 11,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   },
+   {
+    "film_frame": 32610,
+    "v2_bed_cloth": 11,
+    "v2_skin": 0,
+    "v3_bed_cloth": 0,
+    "v3_skin": 12
+   }
+  ]
+ },
+ "cuts": [
+  {
+   "cut": "S5b-detail-v2 to S6-wide-v3",
+   "frames": "32510/32511",
+   "step": -0.9
+  },
+  {
+   "cut": "S6-wide-v3 to S7-v5",
+   "frames": "32598/32599",
+   "step": -8.8
+  }
+ ],
+ "edge_width_px": [
+  1.84,
+  1.91
+ ]
+}
