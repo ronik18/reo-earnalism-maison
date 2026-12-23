@@ -1,0 +1,137 @@
+[
+ {
+  "id": "THK-F5-S5-kusum-v1",
+  "file": "THK-F5-S5-kusum-v1.mp4",
+  "frames": 145,
+  "head": 12,
+  "tail": 12,
+  "bytes": 1661912,
+  "sha256": "e83fc6db5da445e962e4fdec9b1ce94f8d79db0b5e359914780007b27ee9cbc0",
+  "raw_frames_sha256": "f567917a7e8577ea9d78872009dc73bd060b828ae59253bf35ea831c3c2c8050",
+  "j_in": 32389,
+  "j_out": 32509,
+  "enlargement": 2.567,
+  "box_first": [
+   576.0,
+   333.0,
+   1344.0,
+   765.0
+  ],
+  "box_last": [
+   590.26,
+   341.02,
+   1344.0,
+   765.0
+  ],
+  "slot_frames": 121,
+  "words": "তক্তপোষের উপর উপুড় হইয়া পড়িয়া ফুলিয়া ফুলিয়া কাঁদিতেছে।"
+ },
+ {
+  "id": "THK-F5-S6-kusum-v2",
+  "file": "THK-F5-S6-kusum-v2.mp4",
+  "frames": 113,
+  "head": 12,
+  "tail": 12,
+  "bytes": 1472479,
+  "sha256": "682e8711ce2655fdf9019ac1324ac8b2052f75ce59138b283a6f50d4cb672cd0",
+  "raw_frames_sha256": "e4f68fe2658356bcb17adba0eceda4dc06b8c10d3c935a6131b595894d74d7cd",
+  "j_in": 32510,
+  "j_out": 32598,
+  "enlargement": 2.567,
+  "box_first": [
+   586.72,
+   339.03,
+   1344.0,
+   765.0
+  ],
+  "box_last": [
+   596.0,
+   344.25,
+   1344.0,
+   765.0
+  ],
+  "slot_frames": 89,
+  "words": "আমাকে হঠাৎ ঘরে প্রবেশ করিয়া হাসিতে দেখিয়া সে"
+ },
+ {
+  "id": "THK-F5-S7-kusum-v4",
+  "file": "THK-F5-S7-kusum-v4.mp4",
+  "frames": 91,
+  "head": 12,
+  "tail": 12,
+  "bytes": 1636716,
+  "sha256": "94e379bd60774f382f382871c535f6c377a66c24b9d73519baafa02cccb8d6e4",
+  "raw_frames_sha256": "a2c75240b6f0b07241887d899c9a0c576ee60ef7cff98b9448c6ac0163cf0828",
+  "j_in": 32599,
+  "j_out": 32665,
+  "enlargement": 1.905,
+  "box_first": [
+   0.0,
+   60.0,
+   1034.0,
+   641.625
+  ],
+  "box_last": [
+   16.0,
+   66.75,
+   1024.0,
+   633.75
+  ],
+  "slot_frames": 67,
+  "words": "তৎক্ষণাৎ তক্তা ছাড়িয়া দাঁড়াইল—"
+ },
+ {
+  "id": "THK-F5-S10-kusum-eyes-v7",
+  "file": "THK-F5-S10-kusum-eyes-v7.mp4",
+  "frames": 114,
+  "head": 12,
+  "tail": 12,
+  "bytes": 1076158,
+  "sha256": "1d67c23b24da7d06360482108f18a3ae521a17a7f923cff11073eac74a2fb2bf",
+  "raw_frames_sha256": "782aa29f01e821e65bab0dae63cf135aea63c1fa21f4a25911325d6af7cfc676",
+  "j_in": 32828,
+  "j_out": 32917,
+  "enlargement": 1.5,
+  "box_first": [
+   0.0,
+   76.0,
+   1344.0,
+   832.0
+  ],
+  "box_last": [
+   32.0,
+   100.0,
+   1312.0,
+   820.0
+  ],
+  "slot_frames": 90,
+  "words": "সুতীক্ষ্ণ বিদ্যুৎ বর্ষণ করিয়া কহিল—"
+ },
+ {
+  "id": "THK-F5-K2a-kusum-over-v6",
+  "file": "THK-F5-K2a-kusum-over-v6.mp4",
+  "frames": 87,
+  "head": 12,
+  "tail": 12,
+  "bytes": 1625557,
+  "sha256": "6bde97c897f2f41031a6cd53f3fb8589b7316d947be2e2143d83cb98529fccff",
+  "raw_frames_sha256": "f5a0afa1e4ed719701744b0379bbbe432d6a94abff86d73ef36fbf44c337c86c",
+  "j_in": 32995,
+  "j_out": 33057,
+  "enlargement": 2.087,
+  "box_first": [
+   200.0,
+   0.0,
+   1344.0,
+   643.5
+  ],
+  "box_last": [
+   420.0,
+   50.0,
+   1340.0,
+   567.5
+  ],
+  "slot_frames": 63,
+  "words": "কেন তোমরা তাঁকে ঠকাতে এসেচ—"
+ }
+]

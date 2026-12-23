@@ -1,0 +1,206 @@
+{
+ "cuts": [
+  {
+   "cut": "THK-F5-S5-kusum-v1 to THK-F5-S6-kusum-v2",
+   "frames": "32509/32510",
+   "mean_luma_out": 61.1,
+   "mean_luma_in": 61.0,
+   "step": -0.1,
+   "adjacent": true
+  },
+  {
+   "cut": "THK-F5-S6-kusum-v2 to THK-F5-S7-kusum-v4",
+   "frames": "32598/32599",
+   "mean_luma_out": 61.2,
+   "mean_luma_in": 55.0,
+   "step": -6.3,
+   "adjacent": true
+  },
+  {
+   "cut": "THK-F5-S7-kusum-v4 to THK-F5-S8-kusum-v3",
+   "frames": "32665/32666",
+   "mean_luma_out": 55.7,
+   "mean_luma_in": 44.9,
+   "step": -10.8,
+   "adjacent": true
+  },
+  {
+   "cut": "THK-F5-S8-kusum-v3 to THK-F5-S9-kusum-tears-v3",
+   "frames": "32762/32763",
+   "mean_luma_out": 44.7,
+   "mean_luma_in": 39.0,
+   "step": -5.7,
+   "adjacent": true
+  },
+  {
+   "cut": "THK-F5-S9-kusum-tears-v3 to THK-F5-S10-kusum-eyes-v7",
+   "frames": "32827/32828",
+   "mean_luma_out": 44.9,
+   "mean_luma_in": 38.2,
+   "step": -6.7,
+   "adjacent": true
+  },
+  {
+   "cut": "THK-F5-S10-kusum-eyes-v7 to THK-F5-K1-kusum-v5",
+   "frames": "32917/32918",
+   "mean_luma_out": 40.0,
+   "mean_luma_in": 40.9,
+   "step": 1.0,
+   "adjacent": true
+  },
+  {
+   "cut": "THK-F5-K1-kusum-v5 to THK-F5-K2a-kusum-over-v6",
+   "frames": "32994/32995",
+   "mean_luma_out": 41.2,
+   "mean_luma_in": 41.3,
+   "step": 0.1,
+   "adjacent": true
+  },
+  {
+   "cut": "THK-F5-K2a-kusum-over-v6 to THK-F5-S13-kusum-v2",
+   "frames": "33057/33103",
+   "mean_luma_out": 37.2,
+   "mean_luma_in": 35.9,
+   "step": -1.3,
+   "adjacent": false
+  }
+ ],
+ "edges": [
+  {
+   "id": "THK-F5-S5-kusum-v1",
+   "edge_width_px_first_slot_frame": 1.95,
+   "edge_width_px_last_slot_frame": 2.04
+  },
+  {
+   "id": "THK-F5-S6-kusum-v2",
+   "edge_width_px_first_slot_frame": 1.97,
+   "edge_width_px_last_slot_frame": 1.92
+  },
+  {
+   "id": "THK-F5-S7-kusum-v4",
+   "edge_width_px_first_slot_frame": 1.86,
+   "edge_width_px_last_slot_frame": 1.88
+  },
+  {
+   "id": "THK-F5-S10-kusum-eyes-v7",
+   "edge_width_px_first_slot_frame": 1.92,
+   "edge_width_px_last_slot_frame": 1.99
+  },
+  {
+   "id": "THK-F5-K2a-kusum-over-v6",
+   "edge_width_px_first_slot_frame": 1.77,
+   "edge_width_px_last_slot_frame": 1.99
+  }
+ ],
+ "s5_s6_one_shot": {
+  "s5_last_slot/s6_first_slot_mean_abs_diff": 0.537,
+  "s5_two_slot_frames_before": 0.224,
+  "s5_tail_handle_equals_s6_slot_start": 0.482,
+  "s6_head_handle_equals_s5_slot_end": 0.481,
+  "bottom_rows_mean_luma_s5": [
+   83.3,
+   81.0,
+   87.2
+  ],
+  "bottom_rows_mean_luma_s6": [
+   83.0,
+   80.8,
+   87.0
+  ]
+ },
+ "s5_cloth_crest_row": {
+  "min": 72,
+  "max": 100,
+  "travel_px_of_1080": 28,
+  "largest_step_px": 6,
+  "frames_with_no_move": 43,
+  "slot_frames": 121
+ },
+ "s6_cloth_crest_row": {
+  "min": 64,
+  "max": 86,
+  "travel_px_of_1080": 22,
+  "largest_step_px": 8,
+  "frames_with_no_move": 57,
+  "slot_frames": 89
+ },
+ "push_px_of_1920_over_both_shots": 50.0,
+ "s10_v7_vs_v6_frame_60": {
+  "changed_pixels_over_12": 17989,
+  "changed_box_xyxy": [
+   930,
+   418,
+   1588,
+   823
+  ],
+  "mean_abs_diff_outside_box": 0.437,
+  "frames_v6": 114,
+  "frames_v7": 114
+ },
+ "k2a_v6_vs_v5": {
+  "frame_12": {
+   "garment_box_xyxy": [
+    1417,
+    429,
+    1559,
+    827
+   ],
+   "changed_pixels_over_14_inside": 23538,
+   "changed_pixels_over_14_outside": 5,
+   "mean_abs_diff_outside_box": 0.588,
+   "max_diff_outside_box": 17,
+   "garment_lab_v5": [
+    28.3,
+    0.6,
+    22.5
+   ],
+   "garment_lab_v6": [
+    38.3,
+    2.6,
+    18.8
+   ]
+  },
+  "frame_74": {
+   "garment_box_xyxy": [
+    1309,
+    429,
+    1483,
+    919
+   ],
+   "changed_pixels_over_14_inside": 35486,
+   "changed_pixels_over_14_outside": 1,
+   "mean_abs_diff_outside_box": 0.79,
+   "max_diff_outside_box": 15,
+   "garment_lab_v5": [
+    28.3,
+    0.6,
+    22.5
+   ],
+   "garment_lab_v6": [
+    38.3,
+    2.6,
+    18.7
+   ]
+  }
+ },
+ "s7_levels": {
+  "v3_first/last": [
+   54.6,
+   55.5
+  ],
+  "v4_first/last": [
+   55.0,
+   55.7
+  ]
+ },
+ "mouth_bottom_row_of_1080": {
+  "THK-F5-S10-kusum-eyes-v7": [
+   887,
+   896
+  ]
+ },
+ "caption_box_rows_in_j3": [
+  940,
+  1036
+ ]
+}
