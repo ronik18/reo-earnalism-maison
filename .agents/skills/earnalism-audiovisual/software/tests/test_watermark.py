@@ -62,5 +62,19 @@ def test_composite(tmp_path):
     for other in lumas[1:]:                               # opaque lockup pixels: same whatever is behind
         assert np.array_equal(lumas[0], other)
     black = render(BACKGROUNDS["black"], paths)
+    alpha_full = np.zeros((H, W), int)
+    alpha_full[y:y + lh, x:x + lw] = alpha
     near = (black[0] > 16 + 60) & ~opaque
     assert near.sum() > 1000 and black[2][near[::2, ::2]].mean() > 132   # a visible, warm (golden) light
+    assert black[0][~opaque & (alpha_full == 0)].max() < 180             # middle strength: no bright sticker halo
+
+
+def test_mark_off_frames(tmp_path):
+    assert wm.parse_ranges("2-3, 6") == [(2, 3), (6, 6)]
+    paths, (lw, lh, x, y, _) = wm.assets(W, H, tmp_path)
+    cmd = ["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi", "-i", f"color=c=0x000000:s={W}x{H}:r=24",
+           *wm.inputs(paths), "-filter_complex", wm.filtergraph(W, H, off=wm.parse_ranges("2-3")), "-map", "[wm]",
+           "-frames:v", "5", "-f", "rawvideo", "-pix_fmt", "gray", "-"]
+    f = np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.uint8).reshape(5, H, W)
+    lit = [bool(frame[y:y + lh, x:x + lw].max() > 60) for frame in f]
+    assert lit == [True, True, False, False, True]

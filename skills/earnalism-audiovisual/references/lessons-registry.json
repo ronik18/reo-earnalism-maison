@@ -519,6 +519,23 @@
         "assembly",
         "master"
       ]
+    },
+    {
+      "id": "LR-037",
+      "date": "2026-12-23",
+      "title": "The watermark never covers on-screen text",
+      "what": "The top-right logo watermark, laid over Earth V10, would have covered captions, labels or a chart title in 16 shots. Owner rule: never, in any frame; the text or framing moves, or the mark is left off for those frames. The check reads the unwatermarked picture and finds glyph-sized edges under the mark; it misses faint, fading, low-contrast and very small text, so a reviewer still looks.",
+      "evidence": "docs/media-studio/direction/earth/watermark-collisions-20261223.md; references/bookends.md, Logo watermark",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "filmcheck.watermark_clear"
+      },
+      "status": "gated",
+      "stages": [
+        "clip",
+        "master"
+      ]
     }
   ]
 }

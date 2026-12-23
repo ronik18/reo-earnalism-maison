@@ -32,7 +32,8 @@ def _only(name, **inputs):
 def test_every_film_check_is_registered_with_a_stage():
     assert lessons_registry.problems() == []
     names = {f.__name__ for s in filmcheck.STAGES for _, f in filmcheck.registered(s)}
-    assert names == {"handoff_match", "accept_hash", "set_complete", "plan_name", "paint_box", "edit_current"}
+    assert names == {"handoff_match", "accept_hash", "set_complete", "plan_name", "paint_box", "edit_current",
+                     "watermark_clear"}
 
 
 def test_handoff_match(tmp_path):
@@ -110,3 +111,39 @@ def test_the_command_exits_by_what_ran(tmp_path, capsys):
     review.write_text("no hash", encoding="utf-8")
     assert cli.main(["film-check", "--stage", "master", "--manifest", m, "--review", str(review)]) == 1
     assert "LR-032" in capsys.readouterr().out
+
+
+def _film(path, frames):
+    """A 1280x720 clip from PIL stills, lossless."""
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1280x720",
+                          "-r", "24", "-i", "-", "-c:v", "libx264", "-qp", "0", "-pix_fmt", "yuv420p", str(path)],
+                         stdin=subprocess.PIPE)
+    for im in frames:
+        p.stdin.write(im.tobytes())
+    p.stdin.close()
+    assert p.wait() == 0
+    return str(path)
+
+
+def _frame(text=None, at=(0, 0), fill=(235, 235, 235), ground=(4, 6, 12)):
+    """A still with a soft cloud under the mark's place (not lettering), and `text` at `at`."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    im = Image.new("RGB", (1280, 720), ground)
+    d = ImageDraw.Draw(im)
+    d.ellipse((900, -60, 1300, 130), fill=tuple(min(255, c + 90) for c in ground))
+    im = im.filter(ImageFilter.GaussianBlur(14))
+    if text:
+        ImageDraw.Draw(im).text(at, text, fill=fill, font=ImageFont.load_default(size=28))
+    return im
+
+
+def test_watermark_clear(tmp_path):
+    clean, under, away = _frame(), _frame("altitude 35,786 km", (1010, 50)), _frame("altitude 35,786 km", (60, 500))
+    dark_on_light = _frame("Case 2", (1090, 48), fill=(20, 20, 20), ground=(225, 220, 210))
+    film = _film(tmp_path / "a.mp4", [clean] * 30 + [under] * 10 + [away] * 30)
+    bad, what = _only("watermark_clear", picture=[film])
+    assert "frames 30-39" in bad[0] and "--off-frames 18-51" in bad[1] and "70 frame(s)" in what
+    assert _only("watermark_clear", picture=[film], mark_off=["30-39"])[0] == []
+    assert _only("watermark_clear", picture=[_film(tmp_path / "b.mp4", [clean, away] * 3)])[0] == []
+    assert _only("watermark_clear", picture=[_film(tmp_path / "c.mp4", [dark_on_light] * 3)])[0]
+    assert _only("watermark_clear") is None

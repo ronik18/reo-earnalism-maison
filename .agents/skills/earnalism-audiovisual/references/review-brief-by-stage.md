@@ -13,6 +13,8 @@ Source ids are the production-intelligence ledger's; an item marked proposed is 
 - Lettering on walls, maps and charts; logo, caption and lettering legibility.
 
 ## clip
+- Is any caption, label, title, chart text or lettering, however faint, under the top-right watermark area in any frame
+  (LR-037)? `watermark_clear` misses faint, fading, low-contrast and small text.
 - Judge a painted figure on every frame of its motion, not on the first and last (PI-0168).
 - Indic captions: shaping of conjuncts and vowel signs, by a native reader (PI-0173).
 - A word's sync: has a person heard where it falls? A recogniser's time alone is not evidence (PI-0174, proposed).
@@ -29,4 +31,6 @@ Source ids are the production-intelligence ledger's; an item marked proposed is 
 
 ## master
 - The whole film in real time with sound and captions; anything not watched or heard is named as not inspected.
+- On the watermarked master: no text under the mark in any frame, fades included (LR-037, mandatory); a mark left off
+  is left off only where text needed it, and the end logo video carries none.
 - Every finding of earlier stages classed FIXED, OPEN, REGRESSED or UNTESTED.

@@ -211,7 +211,114 @@ def paint_box(a):
             f"{xs.min()},{ys.min()},{xs.max() + 1},{ys.max() + 1}"], f"{len(a['box'])} box(es)"
 
 
-INPUTS = ("manifest", "edl", "media_root", "review", "set", "laid", "plan", "source", "painted", "box")
+# The watermark detector: an outlined shape of glyph size. Chosen on Earth V10 (1920x1080), where these values
+# flagged the 16 shots listed by eye and no other; that is the film it was tuned on, not a held-out proof.
+TEXT_STEP = 80          # luma step between neighbouring pixels that counts as a drawn edge
+GLYPH_H = (12, 70)      # height of an edge shape at 1920 wide
+GLYPH_W = (4, 365)      # wide enough for a joined Bengali word
+GLYPHS = 2              # shapes under the mark before a frame counts as text
+PAD = 64                # context round the mark so a glyph on its edge keeps its shape
+
+
+def glyphs_under(grey, rect) -> int:
+    """How many glyph-sized edge shapes of a greyscale crop reach into rect (x0, y0, x1, y1)."""
+    import cv2  # in requirements-touchup; scipy is not a dependency of this toolkit
+    import numpy as np
+    a = grey.astype(np.int16)
+    edge = np.zeros(a.shape, bool)
+    dx, dy = np.abs(np.diff(a, axis=1)) > TEXT_STEP, np.abs(np.diff(a, axis=0)) > TEXT_STEP
+    edge[:, 1:] |= dx
+    edge[:, :-1] |= dx
+    edge[1:, :] |= dy
+    edge[:-1, :] |= dy
+    if edge.sum() < 20:
+        return 0
+    x0, y0, x1, y1 = rect
+    stats = cv2.connectedComponentsWithStats(edge.astype(np.uint8), connectivity=8)[2][1:]  # row 0 is the background
+    return sum(1 for x, y, w, h, _ in stats.tolist()
+               if GLYPH_H[0] <= h <= GLYPH_H[1] and GLYPH_W[0] <= w <= GLYPH_W[1]
+               and x + w > x0 and x < x1 and y + h > y0 and y < y1)
+
+
+def _watermark():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("eav_watermark",
+                                                  Path(__file__).resolve().parents[1] / "scripts" / "watermark.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _text_frames(path, off) -> tuple:
+    """(frames read, frame numbers with text under the mark, ranges of `off` left out of the test)."""
+    import numpy as np
+    wm = _watermark()
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                            "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+        w, h = (int(v) for v in r.stdout.strip().strip(",").split(",")[:2])
+    except (OSError, ValueError):
+        raise ValueError(f"{path}: no video stream to read")
+    W, H = 1920, wm.even(h * 1920 / w)
+    lw, lh, x, y, _ = wm.layout(W, H)
+    cx, cy = max(0, x - PAD), max(0, y - PAD)
+    cw, ch = min(W, x + lw + PAD) - cx, min(H, y + lh + PAD) - cy
+    rect = (x - cx, y - cy, x - cx + lw, y - cy + lh)
+    scale = "" if (w, h) == (W, H) else f"scale={W}:{H},"
+    p = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-i", str(path), "-map", "0:v:0", "-vf",
+                          f"{scale}crop={cw}:{ch}:{cx}:{cy},format=gray", "-fps_mode", "passthrough",
+                          "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+    n, hits, last, found = 0, [], None, False
+    while len(raw := p.stdout.read(cw * ch)) == cw * ch:
+        if not any(a <= n <= b for a, b in off):
+            if raw != last:                     # an unchanged picture keeps its answer
+                last, found = raw, glyphs_under(np.frombuffer(raw, np.uint8).reshape(ch, cw), rect) >= GLYPHS
+            if found:
+                hits.append(n)
+        n += 1
+    p.stdout.close()
+    if p.wait() or not n:
+        raise ValueError(f"{path}: ffmpeg could not read its frames")
+    return n, hits
+
+
+def _runs(frames, gap=12) -> list:
+    out = []
+    for f in frames:
+        if out and f - out[-1][1] <= gap:
+            out[-1][1] = f
+        else:
+            out.append([f, f])
+    return out
+
+
+def watermark_clear(a):
+    """No on-screen text under the logo watermark, in any frame of the UNwatermarked picture (bookends.md, mandatory).
+    Frames named in `mark_off` carry no mark and are not tested. A finding is a candidate for eyes, and a pass is not
+    proof: faint, fading, low-contrast or very small text is missed."""
+    if not a["picture"]:
+        return None
+    wm = _watermark()
+    off = [r for text in a["mark_off"] or [] for r in wm.parse_ranges(text)]
+    if off and len(a["picture"]) > 1:
+        raise ValueError("mark-off frame numbers belong to one picture: give one --picture")
+    bad, total = [], 0
+    for path in a["picture"]:
+        n, hits = _text_frames(path, off)
+        total += n
+        for first, last in _runs(hits):
+            bad.append(f"{Path(path).name}: text or lettering under the mark, frames {first}-{last} "
+                       f"(seconds {first / 24:.1f}-{(last + 1) / 24:.1f} at 24 fps)")
+        if hits:
+            ranges = ",".join(f"{max(0, f - 12)}-{min(n - 1, l + 12)}" for f, l in _runs(hits, 24))
+            bad.append(f"{Path(path).name}: move the text or framing; if it cannot move, leave the mark off "
+                       f"(watermark.py --off-frames {ranges}) after looking at each range")
+    note = f", {sum(b - f + 1 for f, b in off)} with the mark off" if off else ""
+    return bad, f"{total} frame(s) of {len(a['picture'])} picture(s){note}"
+
+
+INPUTS = ("manifest", "edl", "media_root", "review", "set", "laid", "plan", "source", "painted", "box",
+          "picture", "mark_off")
 
 
 def registered(stage, doc=None) -> list:

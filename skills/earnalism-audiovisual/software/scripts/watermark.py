@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """The "Logo watermark" rule of references/bookends.md: the approved lockup top-right for the whole video,
-19% of the frame width, 2.5% margin (of the width, top and right), a soft golden glow behind it, no backing box.
+19% of the frame width, 2.5% margin (of the width, top and right), a soft, subtle golden glow behind it (owner, 23 December:
+"Softer glow", then "Use middle strength"), no backing box.
 
 The lockup file is only resampled to size, once, never redrawn or recoloured. The glow is a screen blend of gold
 on the picture, and luma is then taken as max(original, glowed), so the glow can never darken the picture.
 
   python3 watermark.py --size 1920x1080 --out DIR                      # assets + filtergraph to splice in
   python3 watermark.py --size 1920x1080 --out DIR --until 519.6        # off from 519.6 s (the end logo video)
+  python3 watermark.py --size 1920x1080 --out DIR --off-frames 72-198,450-470   # off where text is under it
   python3 watermark.py --size 1920x1080 --out DIR --apply in.mp4 preview.mp4 [--ss S --seconds T]
+
+Mandatory: the mark never covers on-screen text. Run `eav film-check --stage master --picture PICTURE` on the
+unwatermarked picture; move the text, or pass the ranges it prints as --off-frames (source frames, inclusive).
 
 To apply in the assembly's own encode: add the printed -i inputs after the assembly's inputs, append the printed
 graph to its filtergraph with the assembly's last video label as --in-label, and map the --out-label.
@@ -22,9 +27,9 @@ from PIL import Image, ImageChops, ImageFilter
 REPO = Path(__file__).resolve().parents[4]
 LOCKUP = REPO / "production/audiovisual/thakurda/thumbnail/lockup.png"
 WIDTH_FRAC, MARGIN_FRAC = 0.19, 0.025
-GOLD = (255, 208, 112)   # the light's colour; screened, so it only adds
-HALO = 0.80              # strength of the halo that follows the lockup's shapes
-AURA = 0.22              # strength of the wide faint light around it
+GOLD = (255, 203, 104)   # the light's colour; screened, so it only adds
+HALO = 0.65              # strength of the halo that follows the lockup's shapes
+AURA = 0.16              # strength of the wide faint light around it
 
 
 def even(v):
@@ -58,7 +63,7 @@ def assets(W, H, out, lockup=LOCKUP):
         top = max(1, a.getextrema()[1])
         return a.point(lambda v: round(min(1.0, 1.25 * v / top) * peak * 255))
 
-    strength = ImageChops.screen(soft(round(lh * 0.12), lh * 0.10, HALO), soft(round(lh * 0.25), lh * 0.24, AURA))
+    strength = ImageChops.screen(soft(round(lh * 0.11), lh * 0.13, HALO), soft(round(lh * 0.25), lh * 0.29, AURA))
     # feather to exactly zero at the box edges that are inside the frame
     f = max(2, lh // 5)
     px = strength.load()
@@ -76,11 +81,25 @@ def assets(W, H, out, lockup=LOCKUP):
     return paths, (lw, lh, x, y, box)
 
 
-def filtergraph(W, H, in_label="0:v", first_input=1, out_label="wm", until=None):
+def parse_ranges(text):
+    """"72-198,450" -> [(72, 198), (450, 450)]: frame numbers, both ends included."""
+    out = []
+    for part in filter(None, (p.strip() for p in (text or "").split(","))):
+        a, _, b = part.partition("-")
+        a, b = int(a), int(b or a)
+        if a < 0 or b < a:
+            raise ValueError(f"frame range {part!r} is not first-last")
+        out.append((a, b))
+    return out
+
+
+def filtergraph(W, H, in_label="0:v", first_input=1, out_label="wm", until=None, off=(), shift=0):
     """The filtergraph; inputs first_input, +1, +2 are glow.png, mask.png, lockup.png (no -loop needed)."""
     _, _, x, y, (bx, by, bw, bh) = layout(W, H)
     g, m, l = first_input, first_input + 1, first_input + 2
-    on = "" if until is None else f":enable='lt(t,{until:.3f})'"
+    when = [] if until is None else [f"lt(t,{until:.3f})"]
+    when += [f"not(between(n,{a - shift},{b - shift}))" for a, b in off if b >= shift]
+    on = f":enable='{'*'.join(when)}'" if when else ""
     rnd = "flags=accurate_rnd+full_chroma_int"
     return ";".join([
         f"[{in_label}]split=2[wm_main][wm_cut]",
@@ -103,13 +122,21 @@ def inputs(paths):
     return [a for n in ("glow", "mask", "lockup") for a in ("-i", str(paths[n]))]
 
 
-def apply(src, dst, paths, W, H, ss=None, seconds=None, until=None, crf=16):
+def _fps(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate",
+                        "-of", "csv=p=0", str(path)], check=True, capture_output=True, text=True)
+    num, _, den = r.stdout.strip().strip(",").partition("/")
+    return int(num) / int(den or 1)
+
+
+def apply(src, dst, paths, W, H, ss=None, seconds=None, until=None, crf=16, off=()):
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y"]
     cmd += [] if ss is None else ["-ss", str(ss)]
     cmd += [] if seconds is None else ["-t", str(seconds)]
     if until is not None:
         until -= ss or 0
-    cmd += ["-i", str(src), *inputs(paths), "-filter_complex", filtergraph(W, H, until=until),
+    shift = round(ss * _fps(src)) if ss and off else 0
+    cmd += ["-i", str(src), *inputs(paths), "-filter_complex", filtergraph(W, H, until=until, off=off, shift=shift),
             "-map", "[wm]", "-map", "0:a?", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
             "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709",
             "-color_trc", "bt709", "-c:a", "copy", "-movflags", "+faststart", str(dst)]
@@ -124,6 +151,7 @@ def main(argv=None):
     ap.add_argument("--first-input", type=int, default=1, help="input index of glow.png in the assembly command")
     ap.add_argument("--out-label", default="wm")
     ap.add_argument("--until", type=float, help="seconds; the mark is off from here (the end logo video)")
+    ap.add_argument("--off-frames", type=parse_ranges, default=[], help="frame ranges with no mark, e.g. 72-198,450-470")
     ap.add_argument("--apply", nargs=2, metavar=("IN", "OUT"))
     ap.add_argument("--ss", type=float)
     ap.add_argument("--seconds", type=float)
@@ -131,10 +159,10 @@ def main(argv=None):
     W, H = (int(v) for v in a.size.lower().split("x"))
     paths, _ = assets(W, H, a.out)
     if a.apply:
-        apply(*a.apply, paths, W, H, ss=a.ss, seconds=a.seconds, until=a.until)
+        apply(*a.apply, paths, W, H, ss=a.ss, seconds=a.seconds, until=a.until, off=a.off_frames)
         return
     print("inputs:", " ".join(inputs(paths)))
-    print("filtergraph:", filtergraph(W, H, a.in_label, a.first_input, a.out_label, a.until))
+    print("filtergraph:", filtergraph(W, H, a.in_label, a.first_input, a.out_label, a.until, a.off_frames))
 
 
 if __name__ == "__main__":

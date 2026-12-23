@@ -15506,7 +15506,9 @@ def _parser():
                        ("media-root", "where the manifest's files are (default: beside the manifest)"),
                        ("review", "a review record that accepts clips"), ("set", "a matched-set JSON"),
                        ("laid", "what the cut laid: {\"laid\": [sha256]} or a manifest"),
-                       ("box", "a declared paint box x0,y0,x1,y1")):
+                       ("box", "a declared paint box x0,y0,x1,y1"),
+                       ("picture", "a clip or master WITHOUT the watermark, read for text under the mark"),
+                       ("mark-off", "frames that carry no mark, e.g. 72-198,450-470")):
         s.add_argument(f"--{flag}", action="append", help=text + "; repeatable")
     s.add_argument("--plan", help="the assembler file that holds SHOT_FILE")
     s.add_argument("--edl", help="the edit list ({\"shots\": [{shot, source: {sha256}}]})")
