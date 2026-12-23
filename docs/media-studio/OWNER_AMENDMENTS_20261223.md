@@ -583,3 +583,10 @@ This names the preview. It does not by itself start that video's production.
 
 Reading (standing for every title): the end preview is built from a picture that the next video will actually
 use, filed as that video's asset, not from the current film's footage.
+
+## BF. The small line reads clearly too (owner message, 23 December 2026)
+
+> "A REO ENTERPRISE VENTURE" also needs to be clearly readable. So, put the glow/highlight etc. accordingly.
+
+Reading (standing): every line of the logo watermark reads clearly; the glow and what sits behind each line are
+shaped for it, with the logo's own pixels unchanged.

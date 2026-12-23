@@ -12,7 +12,8 @@ Every Earnalism film opens and closes the same way, whatever tool made the middl
 **Logo watermark (owner rule, 23 December 2026; every film, every format).** The approved production lockup, logo and
 text (2400×720 PNG, `thumbnail/lockup.png`), stays top-right for the whole video and on the thumbnail: 19% of the
 frame width, 2.5% margin, one size and position throughout, no backing box, a soft **golden** glow behind it, with "Where Learning
-Becomes Earning" reading clearly (owner, 23 December; shape what is behind the lettering, never the logo's pixels). The one
+Becomes Earning" and "A REO ENTERPRISE VENTURE" reading clearly (owner, 23 December; shape what is behind each
+line, never the logo's pixels). The one
 exception is the full-screen logo video in the end sequence, where the logo is the picture. Never a redrawn logo: a
 generator that redraws it is rejected and the asset inserted. The glow must never turn into a grey or dirty patch on a
 bright frame: the ivory glow it replaces was made lighten-only for that reason (`film._logo_glow_graph`, Thakurda
