@@ -53,8 +53,8 @@ story: the last story or credits frame holds first.
   cover empty in step 4.
 - Reels and Shorts (9:16): logo video `portrait.mp4`, then 3 s with Like and Follow; a glimpse of 2 s at most.
 - The glimpse uses only shots with no open defect, never an invented or generated teaser, never the next film's ending,
-  and no release date unless one is fixed. With no footage of the next video yet, its title card ("Coming next") sits
-  over a moving picture of the film just shown, never presented as footage of the next one.
+  and no release date unless one is fixed. With no footage of the next video yet, make a still it **will really use**
+  (owner, 23 December), file it as that video's asset, and show it under "Coming next" and the title.
 - **Each line previews its own next video (owner, 23 December 2026).** Earth science line: after the rotation film,
   "What If the Ocean Turned Fresh Overnight?" (owner's choice, 23 December) until the owner says otherwise. Story line:
   Thakurda, then The Selfish Giant, then the next approved story. An Earth film never previews a story, or the reverse.

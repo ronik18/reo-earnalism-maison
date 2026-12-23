@@ -576,3 +576,10 @@ Becomes South", "What If the Ocean Turned Fresh Overnight?" and "Noon Without Sa
 > Ocean Turned Fresh
 
 This names the preview. It does not by itself start that video's production.
+
+## BE. The preview shows a still the next video will really use (owner message, 23 December 2026)
+
+> Send me the new Earth ending when it's ready. Use a still preview to be actually used in the next video.
+
+Reading (standing for every title): the end preview is built from a picture that the next video will actually
+use, filed as that video's asset, not from the current film's footage.
