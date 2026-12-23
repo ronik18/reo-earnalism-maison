@@ -1,0 +1,1 @@
+- 2026-12-23T15:45:41Z cloud container, section U method: removed two re-downloadable speech-recognition model folders (1.9 GB) and one unused Python environment (1.4 GB) from the session's scratch area. No repository, media, receipt or evidence file.
