@@ -673,3 +673,21 @@ Told that a fresh reviewer passed the draft and that it changes only what removi
 
 The approval is of the contract's wording: it is not acceptance of the film, factual verification, rights clearance or
 permission to publish.
+
+## BP. RunPod budget raised to US$17.10 for the Kabuliwala pilot (owner answer, 23 December 2026)
+
+Colab refused all three 80 GB cards (A100, H100, G4) for the Kabuliwala masked-fix pilot four rounds running (HTTP 503,
+19:32 to 19:43 UTC). The owner asked "Can we use runpod instead and unblock ourselves for now?". Root answered that the
+RunPod part of the pilot envelope (US$15, total) had US$8.86 counted, that the job's worst-case reservation is US$8.15
+(its time limit priced at the H100 ceiling) against an expected cost of about US$1, and asked whether to raise the RunPod
+budget from US$15 to US$17.10 or run one character within US$15. The owner answered:
+
+> Raise RunPod budget to US$17.10 and run it.
+
+Root's reading: the RunPod hard limit in `skills/earnalism-audiovisual/references/provider-spend-policy.json` is US$17.10
+(total), and the pilot envelope's total rises by the same US$2.10, to US$77.10; the other providers' limits are
+unchanged. "Run it" covers the one job `edit-kabuliwala-maskfix-pilot-20261223` on the RunPod route, Colab's attempt
+having been stopped first so the job never runs twice. Unchanged: the balance is read before the reservation and never
+written; the worst case is reserved on the shared provider ledger before the request; no purchase, recharge or plan
+change; the per-job attempt limit; and every review and acceptance gate. It supersedes section AY's "Additional monetary
+expenditure authorized: ZERO." for this one job only.

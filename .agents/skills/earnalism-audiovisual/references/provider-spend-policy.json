@@ -9,7 +9,11 @@
       "runway",
       "runpod"
     ],
-    "hard_usd": "75"
+    "hard_usd": "77.10",
+    "hard_usd_history": [
+      "75 (owner, 16 Dec 2026)",
+      "77.10 (owner, 23 Dec 2026: the RunPod part raised by US$2.10, docs/media-studio/OWNER_AMENDMENTS_20261223.md section BP)"
+    ]
   },
   "providers": {
     "gemini": {
@@ -338,7 +342,11 @@
     },
     "runpod": {
       "limit": "total",
-      "hard_usd": "15",
+      "hard_usd": "17.10",
+      "hard_usd_history": [
+        "15 (owner, 16 Dec 2026: managed GPU on Runpod, part of the US$75 pilot envelope)",
+        "17.10 (owner, 23 Dec 2026: \"Raise RunPod budget to US$17.10 and run it.\", for the Kabuliwala masked-fix pilot; OWNER_AMENDMENTS_20261223.md section BP)"
+      ],
       "max_attempts": 2,
       "projects": null,
       "pricing": "units",

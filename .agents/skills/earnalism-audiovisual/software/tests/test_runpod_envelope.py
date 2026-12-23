@@ -132,7 +132,8 @@ class EnvelopeTests(unittest.TestCase):
 
     def test_over_the_hard_limit_is_refused(self):
         with tempfile.TemporaryDirectory() as d:
-            ledger, patch = seed_envelope(d, baseline="15")   # US$15 already counted against the US$15 hard limit
+            hard = ps.load_policy()["providers"]["runpod"]["hard_usd"]
+            ledger, patch = seed_envelope(d, baseline=hard)   # the whole hard limit already counted
             before = self.ledger_bytes()
             with patch:
                 code, out = self.request("--backend", "runpod")
