@@ -1,0 +1,40 @@
+{
+ "THK-F1-title-collage-v4": {
+  "sha256": "3ff2fc1fe331ee10017185838ea5f7e1b05e5c1579ed3962c96bd7e45dc84ec1",
+  "bytes": 2935480,
+  "frames": 111,
+  "ffprobe_frames": 111,
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": "24/1",
+  "pix_fmt": "yuv420p",
+  "audio": false,
+  "mean_level": [
+   43.0,
+   45.0
+  ],
+  "max_level_step": 0.307,
+  "max_frame_change": 4.8
+ },
+ "THK-F4-S12b-doorway-v4": {
+  "sha256": "a54b45caee50c42d30ea2aba5b98fa5225952d9d0bd4fdccd7cb6326b672fe19",
+  "bytes": 1986453,
+  "frames": 90,
+  "ffprobe_frames": 90,
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": "24/1",
+  "pix_fmt": "yuv420p",
+  "audio": false,
+  "mean_level": [
+   163.6,
+   190.9
+  ],
+  "max_level_step": 0.822,
+  "max_frame_change": 6.26
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "cuts": [
+  {
+   "cut": "THK-F5-S7-kusum-v2 to THK-F5-S8-kusum-v2",
+   "frames": "32665/32666",
+   "mean_luma_out": 55.4,
+   "mean_luma_in": 44.8,
+   "step": -10.7,
+   "masked_step": -10.7
+  },
+  {
+   "cut": "THK-F5-S8-kusum-v2 to THK-F5-S9-kusum-tears-v3",
+   "frames": "32762/32763",
+   "mean_luma_out": 44.7,
+   "mean_luma_in": 39.0,
+   "step": -5.7,
+   "masked_step": -2.5
+  },
+  {
+   "cut": "THK-F5-S9-kusum-tears-v3 to THK-F5-S10-kusum-eyes-v5",
+   "frames": "32827/32828",
+   "mean_luma_out": 44.9,
+   "mean_luma_in": 38.4,
+   "step": -6.6,
+   "masked_step": -6.4
+  },
+  {
+   "cut": "THK-F5-S10-kusum-eyes-v5 to THK-F5-K1-kusum-v4",
+   "frames": "32917/32918",
+   "mean_luma_out": 40.1,
+   "mean_luma_in": 41.0,
+   "step": 0.9,
+   "masked_step": -2.3
+  },
+  {
+   "cut": "THK-F5-K1-kusum-v4 to THK-F5-K2a-kusum-close-v4",
+   "frames": "32994/32995",
+   "mean_luma_out": 41.2,
+   "mean_luma_in": 44.0,
+   "step": 2.8,
+   "masked_step": 6.2
+  }
+ ],
+ "edges": [
+  {
+   "id": "THK-F5-S7-kusum-v2",
+   "edge_width_px_first_slot_frame": 1.95,
+   "edge_width_px_last_slot_frame": 2.01
+  },
+  {
+   "id": "THK-F5-S8-kusum-v2",
+   "edge_width_px_first_slot_frame": 1.9,
+   "edge_width_px_last_slot_frame": 1.95
+  },
+  {
+   "id": "THK-F5-S9-kusum-tears-v3",
+   "edge_width_px_first_slot_frame": 2.09,
+   "edge_width_px_last_slot_frame": 2.33
+  },
+  {
+   "id": "THK-F5-S10-kusum-eyes-v5",
+   "edge_width_px_first_slot_frame": 1.92,
+   "edge_width_px_last_slot_frame": 2.0
+  },
+  {
+   "id": "THK-F5-K1-kusum-v4",
+   "edge_width_px_first_slot_frame": 1.9,
+   "edge_width_px_last_slot_frame": 1.95
+  },
+  {
+   "id": "THK-F5-K2a-kusum-close-v4",
+   "edge_width_px_first_slot_frame": 2.2,
+   "edge_width_px_last_slot_frame": 2.22
+  },
+  {
+   "id": "THK-F5-S13-kusum-v1",
+   "edge_width_px_first_slot_frame": 1.92,
+   "edge_width_px_last_slot_frame": 1.94
+  },
+  {
+   "id": "batch g S8-v1 last slot frame",
+   "edge_width_px": 2.66
+  },
+  {
+   "id": "batch g K1-v3 first slot frame",
+   "edge_width_px": 3.27
+  },
+  {
+   "id": "batch g K2a-v3 first slot frame",
+   "edge_width_px": 4.23
+  }
+ ],
+ "j3": [
+  {
+   "frame": "J3 32599 (shot 7)",
+   "mean_luma": 78.3,
+   "masked_luma": 77.3,
+   "edge_width_px": 2.11
+  },
+  {
+   "frame": "J3 32665 (shot 7)",
+   "mean_luma": 79.7,
+   "masked_luma": 78.6,
+   "edge_width_px": 2.21
+  },
+  {
+   "frame": "J3 32666 (shot 8)",
+   "mean_luma": 64.1,
+   "masked_luma": 64.8,
+   "edge_width_px": 2.06
+  },
+  {
+   "frame": "J3 32762 (shot 8)",
+   "mean_luma": 64.3,
+   "masked_luma": 64.9,
+   "edge_width_px": 2.17
+  },
+  {
+   "frame": "J3 context 32828 (S10)",
+   "mean_luma": 43.0,
+   "masked_luma": 43.1,
+   "edge_width_px": 1.93
+  },
+  {
+   "frame": "J3 context 32918",
+   "mean_luma": 48.3,
+   "masked_luma": 48.0,
+   "edge_width_px": 1.89
+  }
+ ],
+ "masked_luma": {
+  "THK-F5-S7-kusum-v2": [
+   55.2,
+   56.0
+  ],
+  "THK-F5-S8-kusum-v2": [
+   45.3,
+   45.6
+  ],
+  "THK-F5-S9-kusum-tears-v3": [
+   43.2,
+   48.5
+  ],
+  "THK-F5-S10-kusum-eyes-v5": [
+   42.2,
+   43.9
+  ],
+  "THK-F5-K1-kusum-v4": [
+   41.6,
+   41.6
+  ],
+  "THK-F5-K2a-kusum-close-v4": [
+   47.8,
+   48.4
+  ],
+  "THK-F5-S13-kusum-v1": [
+   37.7,
+   38.2
+  ]
+ },
+ "tear_state_mean_abs_change_between_frames": {
+  "32760/32761": 0.00115,
+  "32761/32762": 0.00113,
+  "32762/32763": 0.00109,
+  "32763/32764": 0.00098
+ },
+ "s9_end_vs_adopted_still": {
+  "max_abs_diff_outside_brow_box": 0.33,
+  "max_abs_diff_inside_brow_box": 123.0
+ },
+ "k1_first_24_slot_frames": {
+  "repeated": 0,
+  "mean_abs_change_min": 0.094,
+  "mean_abs_change_max": 0.334
+ },
+ "mouth_bottom_row_of_1080": {
+  "THK-F5-S10-kusum-eyes-v5": [
+   887,
+   896
+  ],
+  "THK-F5-K2a-kusum-close-v4": [
+   926,
+   934
+  ]
+ },
+ "caption_box_rows_in_j3": [
+  940,
+  1036
+ ]
+}
