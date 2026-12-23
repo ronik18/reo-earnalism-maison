@@ -1,0 +1,339 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-23",
+ "batch": "h3",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "answers": "repair-clip-review-h2-20261223.md",
+ "not_seen": "Cut j is not in the container. Neighbours were judged from its recorded stills, quality report and plan times. No join, film motion, sound or caption was seen or heard.",
+ "word_times": "Estimated, not heard: by letters in the timed phrase and by the pauses in the recorded take's level. \"ছুটিয়া\" starts at film frame 29077 by the first and about 29081 by the second; this corrects the 29061 in batch h2. \"ইংরাজবেশধারী\" is about 29216, less sure (29211 to 29219). A Bengali listener should confirm both.",
+ "salaam": "The salaam (raised hand) is not shown. S13-bow-v2 shows him bowing with his hands out of frame, which carries \"সন্নতদেহে বারম্বার\"; the guest is on screen for the last word. Showing the gesture needs a new picture: the owner's decision.",
+ "left_unchanged": [
+  {
+   "id": "THK-F4-S13-bow-v2",
+   "sha256": "928b94ce15fc95963f5b8472ff7e4f7416a67b183f190aa817af6d063e4fc14d",
+   "note": "interim clip of record; R-04 (small dip, tan garment) stays OPEN"
+  },
+  {
+   "id": "THK-F4-S9-canon-v2",
+   "note": "reviewed CURE"
+  },
+  {
+   "id": "THK-F4-S21-10-guest-v2",
+   "note": "unchanged"
+  },
+  {
+   "id": "THK-F6-S5c-embrace",
+   "note": "stays REJECTED"
+  }
+ ],
+ "edge_note": "edge_px is measured by a new script and is not comparable with the figures of batch h2.",
+ "cost": "none: no generator, GPU or paid call",
+ "tool": "repair-assets-20261223h3/recut.py (uses repair-assets-20261223h2/living.py)",
+ "assets": [
+  {
+   "id": "THK-F4-S12a-pant-v3",
+   "status": "PROPOSED",
+   "sources": [
+    {
+     "file": "clip-sources/f01s020-12.png",
+     "sha256": "0e26b4c919909c683a7e4b1765db7fdd14671cc464c13f4449c9c52908a9354b"
+    }
+   ],
+   "clip": {
+    "file": "media/repair-assets-20261223h3/THK-F4-S12a-pant-v3.mp4",
+    "sha256": "dd923708ad9d9e96b3b08bb6d9dca726633b2f44b0006c8d2ed03c2e17354534",
+    "bytes": 3238476,
+    "frames": 174,
+    "slot_frames": 138,
+    "edge_px": [
+     2.35,
+     2.4,
+     2.49
+    ],
+    "max_luma_step": 0.167
+   },
+   "j_in": 28943,
+   "j_out": 29080,
+   "head": 12,
+   "tail": 24,
+   "film_time": [
+    "20:05.958",
+    "20:11.708"
+   ],
+   "supersedes_if_accepted": [
+    "THK-F4-S12-run-v2 (first of three)"
+   ],
+   "review_condition": "R-02, R-03",
+   "condition_result_claimed": "MET",
+   "changes": [
+    "He no longer crosses the room: the shot ends on his panting face, on the word before \"ছুটিয়া\".",
+    "He stands still until he hears the news, then pants and trembles."
+   ],
+   "life_in_frame": "He blinks, then pants at about 1.45 breaths a second with a small tremble.",
+   "trim_and_lay": "Trim 12 at the head, 24 at the tail (12 more than usual, so the cut can move up to a second later). Hard cuts.",
+   "remaining_defects": [
+    "His mouth stays closed while he pants: the still has no open mouth.",
+    "Round eyes and shirt collar are the still's own.",
+    "He looks past the camera, not at the door."
+   ]
+  },
+  {
+   "id": "THK-F4-S12b-doorway-v3",
+   "status": "PROPOSED",
+   "sources": [
+    {
+     "file": "clip-sources/f01s020-12.png",
+     "sha256": "0e26b4c919909c683a7e4b1765db7fdd14671cc464c13f4449c9c52908a9354b"
+    }
+   ],
+   "clip": {
+    "file": "media/repair-assets-20261223h3/THK-F4-S12b-doorway-v3.mp4",
+    "sha256": "d2bbd4b3e0cb6d7124e28d6f7aa51f1c629871e9ac9dadaea4e993c48f880950",
+    "bytes": 838061,
+    "frames": 50,
+    "slot_frames": 26,
+    "edge_px": [
+     2.05,
+     2.74,
+     3.21
+    ],
+    "max_luma_step": 0.328
+   },
+   "j_in": 29081,
+   "j_out": 29106,
+   "head": 12,
+   "tail": 12,
+   "film_time": [
+    "20:11.708",
+    "20:12.792"
+   ],
+   "supersedes_if_accepted": [
+    "THK-F4-S12-run-v2 (second of three)"
+   ],
+   "review_condition": "R-02",
+   "condition_result_claimed": "MET",
+   "changes": [
+    "The open doorway of the same room, without him, 26 frames (1.08 s), with a quick push to the light and a stepping bounce: the way he runs, seen as he sees it."
+   ],
+   "life_in_frame": "The camera only.",
+   "trim_and_lay": "Starts on \"ছুটিয়া\". Trim 12 and 12, hard cuts. To move the cut, use the spare handles of this clip and S12a.",
+   "remaining_defects": [
+    "The push enlarges the still up to 3.2 times: edges are softer at the end (3.2 px against 2.1 at the start).",
+    "The lane outside is only a pale wall and white light, as in the still."
+   ]
+  },
+  {
+   "id": "THK-F4-S12c-arrived-v3",
+   "status": "PROPOSED",
+   "sources": [
+    {
+     "file": "stills/adopt-f01s020-stills-4e44e5212e/f01s020-11--c1.png",
+     "sha256": "be8b626720e2303cbab617e398e6d16dd6418059f4fc55af879e2cdc44d9d836"
+    }
+   ],
+   "clip": {
+    "file": "media/repair-assets-20261223h3/THK-F4-S12c-arrived-v3.mp4",
+    "sha256": "7cf276af18375d012eaa30682d9d3038d53f655eea24f8841cce959522c61b7b",
+    "bytes": 1303467,
+    "frames": 64,
+    "slot_frames": 40,
+    "edge_px": [
+     2.23,
+     2.19,
+     2.29
+    ],
+    "max_luma_step": 0.112
+   },
+   "j_in": 29107,
+   "j_out": 29146,
+   "head": 12,
+   "tail": 12,
+   "film_time": [
+    "20:12.792",
+    "20:14.458"
+   ],
+   "supersedes_if_accepted": [
+    "THK-F4-S12-run-v2 (third of three)"
+   ],
+   "review_condition": "R-02",
+   "condition_result_claimed": "MET",
+   "changes": [
+    "He is standing at the open door, light behind him, on \"গিয়া উপস্থিত হইলেন\".",
+    "Robe and pagri lifted to white; the dark brown wood is painted down to a dull plaster tone, nearer the pale room of the two shots before.",
+    "This still is not in cut j: the quality report gives another picture (c7d683f0) for shot 11."
+   ],
+   "life_in_frame": "The last of the run settles in the first half second; he breathes hard.",
+   "trim_and_lay": "Trim 12 and 12, hard cuts.",
+   "remaining_defects": [
+    "The arch, the panelled door leaf and the wall are not the same drawing as the doorway in S12b, and the room is darker.",
+    "His pagri is a plainer, flatter wrap than in S12a, and his robe crosses where S12a has a collar.",
+    "No blink: the slot is 40 frames."
+   ]
+  },
+  {
+   "id": "THK-F4-S14-guest-v3",
+   "status": "PROPOSED",
+   "sources": [
+    {
+     "file": "stills/stills-ed96d9b7-c3of4/f01s020-14--c1.png",
+     "sha256": "2f8ef8c0f99c0e0181b8517e875f3d483537da9777b274f0f29d3789b37a1efe"
+    }
+   ],
+   "clip": {
+    "file": "media/repair-assets-20261223h3/THK-F4-S14-guest-v3.mp4",
+    "sha256": "7ec41bfe7fc90a9180f42e53f77d0745ce5b8f00e4ed5cbde28febd2392d2aa0",
+    "bytes": 3168381,
+    "frames": 147,
+    "slot_frames": 123,
+    "edge_px": [
+     1.95,
+     1.94,
+     2.02
+    ],
+    "max_luma_step": 0.115
+   },
+   "j_in": 29216,
+   "j_out": 29338,
+   "head": 12,
+   "tail": 12,
+   "film_time": [
+    "20:17.333",
+    "20:22.458"
+   ],
+   "supersedes_if_accepted": [
+    "j shot 14 (f01s020-14)",
+    "last 25 slot frames of THK-F4-S13-bow-v2"
+   ],
+   "review_condition": "S13 insert",
+   "condition_result_claimed": "MET IN PART",
+   "changes": [
+    "Cut j shows this very still as the next shot (29241-29338), so an insert would have repeated it. Instead that shot starts 25 frames early, on \"ইংরাজবেশধারী\", and runs on as one take.",
+    "The red lamp is outside the frame; the lettered wall plate is painted out and cropped.",
+    "Irises brown (were blue); a red fleck under the ear that read as an earring is painted out."
+   ],
+   "life_in_frame": "He breathes, sways slightly and blinks twice.",
+   "trim_and_lay": "Lay THK-F4-S13-bow-v2 on 29147-29215 only (clip frames 12-80), then this clip on 29216-29338. Trim 12 and 12, hard cuts. If this clip is refused, S13-bow-v2 keeps its full slot and j shot 14 stays.",
+   "remaining_defects": [
+    "The light is evening gold; the scene is at noon.",
+    "The door behind him has a diamond lattice pane; period not checked.",
+    "A small dark smudge stays under the ear at full size.",
+    "He does not step in: he stands in the arch."
+   ]
+  },
+  {
+   "id": "THK-F4-S10-ganesh-v3",
+   "status": "PROPOSED",
+   "sources": [
+    {
+     "file": "stills/retouch/f01s020-10--c1-1.png",
+     "sha256": "22acfe15b1a74c85775162e8bdef9da25ae86cbd76a2c5868f30f398ed60de97"
+    }
+   ],
+   "clip": {
+    "file": "media/repair-assets-20261223h3/THK-F4-S10-ganesh-v3.mp4",
+    "sha256": "c382a75b2fd0c1e53bec31e0e21d89881425ee9a068514581c58d1f88e4259c1",
+    "bytes": 3770903,
+    "frames": 207,
+    "slot_frames": 183,
+    "edge_px": [
+     1.96,
+     1.96,
+     2.06
+    ],
+    "max_luma_step": 0.149
+   },
+   "j_in": 28760,
+   "j_out": 28942,
+   "head": 12,
+   "tail": 12,
+   "film_time": [
+    "19:58.333",
+    "20:05.958"
+   ],
+   "supersedes_if_accepted": [
+    "THK-F4-S10-ganesh-v2"
+   ],
+   "review_condition": "R-01",
+   "condition_result_claimed": "MET",
+   "changes": [
+    "Far eye: one clean lower lid, plain skin to the ear and one light down the cheek edge.",
+    "Bridge: plain skin, one nose line, the pale fleck gone.",
+    "Near ear: the lobe outline is closed.",
+    "Drawn in the still's own flat colours. Same camera and length as v2."
+   ],
+   "life_in_frame": "He breathes and blinks three times.",
+   "trim_and_lay": "One take over both slots; drop the cut at 28895/28896. Trim 12 and 12, hard cuts.",
+   "remaining_defects": [
+    "A very faint arc stays on the near cheek at full size, where the lens rim was.",
+    "A line of eye-white shows under the lids in mid-blink.",
+    "Hair fuller than on his sheet and no forehead mark: not invented."
+   ]
+  },
+  {
+   "id": "THK-F1-title-collage-v3",
+   "status": "PROPOSED",
+   "sources": [
+    {
+     "file": "stills/adopt-f01s019-stills-107c4d9f2b/f01s019-16--c1.png",
+     "sha256": "eadc1ce2df3fffaea0d939a59c4819413c6343100dc1535f841e4a500c43686c"
+    },
+    {
+     "file": "stills/stills-ed96d9b7-c2of4/f01s011-19--c1.png",
+     "sha256": "e12a4ecadb7fe80891fc2e9b2a7c1a0852a5b02a7d802be7894427b1c0bc4103"
+    },
+    {
+     "file": "stills/stills-ed96d9b7-c3of4/f01s022-3--c1.png",
+     "sha256": "a57f3b55a0af2ad2f2c3e4124d8c8dd719942b0db3af4ce7368eb14935d8e963"
+    },
+    {
+     "file": "stills/stills-d1178c77/f01s001-3--c1.png",
+     "sha256": "e1d208e1306b014f52a579c9dfa823ca35a98c56d4c720ec5a613661fb39346f"
+    },
+    {
+     "file": "stills/stills-c6f3e085/f01s002-3--c1.png",
+     "sha256": "eb366ecb693e6fede7898867dff289a7e759a4f68671d93470f4120322a80b3a"
+    },
+    {
+     "file": "stills/stills-ed96d9b7-c2of4/f01s015-3--c1.png",
+     "sha256": "859f1272bfe50ad8dbe971fc5e2525e3346594cde85173b06da20d92a7c0638b"
+    }
+   ],
+   "clip": {
+    "file": "media/repair-assets-20261223h3/THK-F1-title-collage-v3.mp4",
+    "sha256": "13ab469bccb66fcbed400262830f5b112072ffb36b15b7490188f6994348db49",
+    "bytes": 2937937,
+    "frames": 111,
+    "slot_frames": 99,
+    "edge_px": [
+     1.71,
+     2.08,
+     1.73
+    ],
+    "max_luma_step": 0.268
+   },
+   "j_in": 593,
+   "j_out": 691,
+   "head": 0,
+   "tail": 12,
+   "film_time": [
+    "00:24.708",
+    "00:28.833"
+   ],
+   "supersedes_if_accepted": [
+    "THK-F1-title-collage-v2"
+   ],
+   "review_condition": "R-05",
+   "condition_result_claimed": "MET",
+   "changes": [
+    "The dark panel is gone. A soft shade follows the lettering and fades out in every direction; the pond sky is even."
+   ],
+   "life_in_frame": "The lamp flames flicker.",
+   "trim_and_lay": "Starts on frame 593, no head handle; trim 12 at the end.",
+   "remaining_defects": [
+    "The author's name crosses the panel divider for part of the clip: the last letter touches it.",
+    "A Bengali reader should confirm the title and name once more."
+   ]
+  }
+ ]
+}
