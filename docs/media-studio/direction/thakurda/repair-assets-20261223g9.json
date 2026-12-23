@@ -1,0 +1,497 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-23",
+ "batch": "g9",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "answers": [
+  "revised-context-review-20261223.md (R-1), for the whole shot",
+  "the timeline owner's note that the shot starts at 32235 (pull request 136)"
+ ],
+ "not_seen": "The clip was not seen laid in a cut, with sound, with captions or in real time. The maker looked at decoded frames only. NOT SEEN, EXTRAPOLATED: film frames 32235 to 32288 (54 frames). No file returned to this workstream shows a frame before 32289: of the five files in the receipt folder the scene 23 pictures start at 32289, 32300, 32500, 32599 (six single frames) and 32715; the rest is scene 20. The cut at 32235 is the timeline owner's statement (pull request 136); it was not seen here.",
+ "cost": "none: no generator, GPU or paid call",
+ "assets": [
+  {
+   "id": "THK-S23-3-laugh-teeth-v2",
+   "repair": "scene 23 shot 3, the laughing man's teeth, the whole shot, batch g9",
+   "status": "PROPOSED",
+   "answers": [
+    "R-1"
+   ],
+   "source": "production/audiovisual/thakurda/stills/stills-42efe319-c2of2/f01s023-3--c3.png",
+   "source_sha256": "372f4bbf460b8be453c4ea84227983b34acfd18b3d593070ae9f25b111f6fdea",
+   "motion_measured_on": "the revised scene 23 context returned by the timeline owner (private; member sha256 begins c4a678e7532ed47c; film frames 32289 to 33260)",
+   "derived_from": "the picked still with the two long corner teeth painted out (still f01s023-3-teeth-even, the same as batch g8's)",
+   "j_in": 32235,
+   "j_out": 32324,
+   "head": 12,
+   "tail": 12,
+   "frames_matched_against_real_cut_frames": [
+    32289,
+    32324
+   ],
+   "frames_extrapolated_not_seen": [
+    32235,
+    32288
+   ],
+   "caption_seen_in_the_cut": {
+    "frames": "32289 to 32320 (earlier frames not seen)",
+    "words": "এবং সেখানে হাসির উচ্ছ্বাস উন্মুক্ত করিয়া দিয়া"
+   },
+   "clip": {
+    "file": "media/repair-assets-20261223g9/THK-S23-3-laugh-teeth-v2.mp4",
+    "sha256": "8aade2d5f840904ade30408d4b1a912d693ef6f1831f335a3b6d3a2920198923",
+    "bytes": 2092477,
+    "frames": 114,
+    "slot_frames": 90,
+    "raw_frames_sha256": "beca254ce5d160ba56bf49e50c9c42adb1f2a79c2ff34d875628d7a5402f9647",
+    "decoded_frames": 114,
+    "max_luma_step": 0.097,
+    "scale_first": 1.03006,
+    "scale_last": 1.06097,
+    "edge_width_px": 2.07
+   },
+   "burned_in": "Nothing is burned in: no logo, no caption. The timeline lays both over this clip, as over batch g8's.",
+   "handles": "12 head frames (32223 to 32234) hold the shot's first picture: the ease starts from rest there, and those frames belong to the shot before in the film. 12 tail frames hold the last picture. Neither is in the cut.",
+   "replaces": "THK-S23-3-laugh-teeth-v1 bb844c9c of batch g8, which covers 32289 to 32324 only and is kept; in the cut, scene 23 shot 3, film frames 32235 to 32324",
+   "film_time": [
+    "22:23.125",
+    "22:26.875"
+   ],
+   "trim_and_lay": "Trim 12 head, 12 tail. Hard cut in at 32235 and out to shot 4 at 32325. Do not retime, scale or move: the clip already carries the shot's push and its end hold. Lay the logo and the caption over it. If the shot's first frame in the timeline is not 32235, do not slip the clip: say so, and the timing is fitted again.",
+   "conditions": [
+    "MATCHED AGAINST REAL CUT FRAMES: film frames 32289 to 32324 (36 frames), each compared with the cut's own frame.",
+    "NOT SEEN, EXTRAPOLATED: film frames 32235 to 32288 (54 frames). No file returned to this workstream shows a frame before 32289: of the five files in the receipt folder the scene 23 pictures start at 32289, 32300, 32500, 32599 (six single frames) and 32715; the rest is scene 20. The cut at 32235 is the timeline owner's statement (pull request 136); it was not seen here.",
+    "What the 54 frames rest on: (1) the film's own renderer and the shot's approved camera (a flat glide, zoom 0.03, ease both), which make the push a known curve with one unknown, when it runs; (2) the 36 real frames, on which that curve was fitted: at 32289 the push is 0.7074 of the way through by measurement (the model has 0.7058), and the model lies within 0.115 still px of all 36 fitted widths, which puts the start of the ease 54 frames before 32289, at 32235; (3) the timeline owner's cut at that same frame; (4) the approved scene plan, where shot 3 runs 7.690 to 11.465 s, which is 3.775 s or 90.6 frames. Eases of 90 to 92 frames fit the 36 frames about as well; they would move the unseen frames by at most 0.474 px at the frame's edge.",
+    "Nothing is burned in: no logo, no caption. The timeline lays both over this clip, as over batch g8's.",
+    "12 head frames (32223 to 32234) hold the shot's first picture: the ease starts from rest there, and those frames belong to the shot before in the film. 12 tail frames hold the last picture. Neither is in the cut.",
+    "Not seen laid in the cut, with sound or captions, or in real time: UNTESTED there. The frame before the cut (32234) and the first 54 frames of the shot as the cut has them were not seen."
+   ],
+   "remaining_defects": [
+    "The paint is batch g8's, unchanged (same painted still, d4eacf82): only the two long corner teeth are painted out; 2123 pixels of the still change by more than 2 of 255, all inside the mouth box. Every one of the 114 frames was built twice, from the still and from its repaint, and the two differ only round the mouth (at most 7080 pixels a frame); the builder refuses to write otherwise.",
+    "Seen frames: where the long teeth were, the cut has 1928 to 1976 light pixels a frame and the clip none. Outside the mouth, logo and caption the clip differs from the cut by 1.543 to 1.673 of 255 a frame (mean); the cut is 0.591 to 0.956 lower; 196 to 838 pixels a frame differ by more than 24, on thin ink lines.",
+    "Unseen frames and handles: no light pixel is left where the long teeth were in any of the 66 frames before 32289 (against the same frames built from the unpainted still, since there is no cut frame to compare).",
+    "The still is now resampled as the film's renderer does it (covered with Lanczos, then scaled about the centre, cubic), not in one step as batch g8 did. Edge width 2.07 px at 32324 against the cut's 2.16.",
+    "Motion: step between neighbouring frames at 32289, 32306 and 32323: cut [0.64, 0.332, 0.014], clip [0.629, 0.323, 0.014]. The largest step in the clip is 0.738, at 32276, in the unseen part: the push is at its fastest about the middle of the shot.",
+    "No level change is applied, as in batch g8. The teeth remain a plain band; no single tooth is drawn. The young man's changing face across the scene (J4G-8) is not answered here."
+   ]
+  }
+ ],
+ "kept": [
+  "THK-S23-3-laugh-teeth-v1 bb844c9c (batch g8): not deleted, not changed; superseded by this clip if the shot starts at 32235"
+ ],
+ "review_findings": [
+  {
+   "id": "R-1",
+   "disposition": "FIXED by maker over 32235 to 32324; UNTESTED by review",
+   "what": "The same repaint as batch g8 over the whole shot. 32289 to 32324 is matched against real cut frames; 32235 to 32288 is extrapolated and was not seen."
+  }
+ ],
+ "derived_stills": [
+  {
+   "file": "media/repair-assets-20261223g9/f01s023-3-teeth-even.png",
+   "sha256": "d4eacf825a1a0427d29b8b093c52bcafa9291e5001ef1755e96f4f0927f41ea7"
+  }
+ ],
+ "measurements": {
+  "how": "the decoded clip against the cut's 36 frames, frame by frame; the unseen frames against the same frames built from the unpainted still; the timing against the affine fits of the still to the 36 cut frames made for batch g8",
+  "seen_against_the_cut": {
+   "frames_compared": 36,
+   "mean_abs_outside_the_mouth_range": [
+    1.543,
+    1.673
+   ],
+   "signed_cut_minus_clip_range": [
+    -0.956,
+    -0.591
+   ],
+   "pixels_over_24_outside_the_mouth_range": [
+    196,
+    838
+   ],
+   "light_pixels_where_the_long_teeth_were": {
+    "cut": [
+     1928,
+     1976
+    ],
+    "clip": [
+     0,
+     0
+    ]
+   },
+   "masked": "the cut's logo with its glow (frame x 1200 to 1920, y 0 to 400) and its caption (x 520 to 1400, y 820 to 1050)"
+  },
+  "seen_against_the_cut_per_frame": [
+   {
+    "film_frame": 32289,
+    "mean_abs_outside_the_mouth": 1.543,
+    "signed_cut_minus_clip_outside": -0.763,
+    "pixels_over_24_outside_the_mouth": 196,
+    "light_pixels_where_the_long_teeth_were_cut": 1928,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32290,
+    "mean_abs_outside_the_mouth": 1.557,
+    "signed_cut_minus_clip_outside": -0.73,
+    "pixels_over_24_outside_the_mouth": 358,
+    "light_pixels_where_the_long_teeth_were_cut": 1934,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32291,
+    "mean_abs_outside_the_mouth": 1.582,
+    "signed_cut_minus_clip_outside": -0.602,
+    "pixels_over_24_outside_the_mouth": 797,
+    "light_pixels_where_the_long_teeth_were_cut": 1944,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32292,
+    "mean_abs_outside_the_mouth": 1.596,
+    "signed_cut_minus_clip_outside": -0.881,
+    "pixels_over_24_outside_the_mouth": 263,
+    "light_pixels_where_the_long_teeth_were_cut": 1949,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32293,
+    "mean_abs_outside_the_mouth": 1.553,
+    "signed_cut_minus_clip_outside": -0.755,
+    "pixels_over_24_outside_the_mouth": 211,
+    "light_pixels_where_the_long_teeth_were_cut": 1953,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32294,
+    "mean_abs_outside_the_mouth": 1.564,
+    "signed_cut_minus_clip_outside": -0.719,
+    "pixels_over_24_outside_the_mouth": 308,
+    "light_pixels_where_the_long_teeth_were_cut": 1955,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32295,
+    "mean_abs_outside_the_mouth": 1.588,
+    "signed_cut_minus_clip_outside": -0.591,
+    "pixels_over_24_outside_the_mouth": 838,
+    "light_pixels_where_the_long_teeth_were_cut": 1955,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32296,
+    "mean_abs_outside_the_mouth": 1.596,
+    "signed_cut_minus_clip_outside": -0.875,
+    "pixels_over_24_outside_the_mouth": 294,
+    "light_pixels_where_the_long_teeth_were_cut": 1949,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32297,
+    "mean_abs_outside_the_mouth": 1.556,
+    "signed_cut_minus_clip_outside": -0.744,
+    "pixels_over_24_outside_the_mouth": 267,
+    "light_pixels_where_the_long_teeth_were_cut": 1962,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32298,
+    "mean_abs_outside_the_mouth": 1.565,
+    "signed_cut_minus_clip_outside": -0.711,
+    "pixels_over_24_outside_the_mouth": 364,
+    "light_pixels_where_the_long_teeth_were_cut": 1965,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32299,
+    "mean_abs_outside_the_mouth": 1.587,
+    "signed_cut_minus_clip_outside": -0.591,
+    "pixels_over_24_outside_the_mouth": 753,
+    "light_pixels_where_the_long_teeth_were_cut": 1963,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32300,
+    "mean_abs_outside_the_mouth": 1.604,
+    "signed_cut_minus_clip_outside": -0.878,
+    "pixels_over_24_outside_the_mouth": 289,
+    "light_pixels_where_the_long_teeth_were_cut": 1968,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32301,
+    "mean_abs_outside_the_mouth": 1.556,
+    "signed_cut_minus_clip_outside": -0.749,
+    "pixels_over_24_outside_the_mouth": 295,
+    "light_pixels_where_the_long_teeth_were_cut": 1963,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32302,
+    "mean_abs_outside_the_mouth": 1.57,
+    "signed_cut_minus_clip_outside": -0.723,
+    "pixels_over_24_outside_the_mouth": 391,
+    "light_pixels_where_the_long_teeth_were_cut": 1962,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32303,
+    "mean_abs_outside_the_mouth": 1.586,
+    "signed_cut_minus_clip_outside": -0.598,
+    "pixels_over_24_outside_the_mouth": 733,
+    "light_pixels_where_the_long_teeth_were_cut": 1962,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32304,
+    "mean_abs_outside_the_mouth": 1.611,
+    "signed_cut_minus_clip_outside": -0.87,
+    "pixels_over_24_outside_the_mouth": 386,
+    "light_pixels_where_the_long_teeth_were_cut": 1961,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32305,
+    "mean_abs_outside_the_mouth": 1.568,
+    "signed_cut_minus_clip_outside": -0.771,
+    "pixels_over_24_outside_the_mouth": 387,
+    "light_pixels_where_the_long_teeth_were_cut": 1960,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32306,
+    "mean_abs_outside_the_mouth": 1.576,
+    "signed_cut_minus_clip_outside": -0.816,
+    "pixels_over_24_outside_the_mouth": 293,
+    "light_pixels_where_the_long_teeth_were_cut": 1963,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32307,
+    "mean_abs_outside_the_mouth": 1.576,
+    "signed_cut_minus_clip_outside": -0.623,
+    "pixels_over_24_outside_the_mouth": 567,
+    "light_pixels_where_the_long_teeth_were_cut": 1966,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32308,
+    "mean_abs_outside_the_mouth": 1.614,
+    "signed_cut_minus_clip_outside": -0.814,
+    "pixels_over_24_outside_the_mouth": 451,
+    "light_pixels_where_the_long_teeth_were_cut": 1965,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32309,
+    "mean_abs_outside_the_mouth": 1.581,
+    "signed_cut_minus_clip_outside": -0.685,
+    "pixels_over_24_outside_the_mouth": 465,
+    "light_pixels_where_the_long_teeth_were_cut": 1965,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32310,
+    "mean_abs_outside_the_mouth": 1.606,
+    "signed_cut_minus_clip_outside": -0.782,
+    "pixels_over_24_outside_the_mouth": 449,
+    "light_pixels_where_the_long_teeth_were_cut": 1971,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32311,
+    "mean_abs_outside_the_mouth": 1.582,
+    "signed_cut_minus_clip_outside": -0.709,
+    "pixels_over_24_outside_the_mouth": 450,
+    "light_pixels_where_the_long_teeth_were_cut": 1972,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32312,
+    "mean_abs_outside_the_mouth": 1.628,
+    "signed_cut_minus_clip_outside": -0.873,
+    "pixels_over_24_outside_the_mouth": 335,
+    "light_pixels_where_the_long_teeth_were_cut": 1972,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32313,
+    "mean_abs_outside_the_mouth": 1.635,
+    "signed_cut_minus_clip_outside": -0.887,
+    "pixels_over_24_outside_the_mouth": 384,
+    "light_pixels_where_the_long_teeth_were_cut": 1975,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32314,
+    "mean_abs_outside_the_mouth": 1.591,
+    "signed_cut_minus_clip_outside": -0.778,
+    "pixels_over_24_outside_the_mouth": 406,
+    "light_pixels_where_the_long_teeth_were_cut": 1976,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32315,
+    "mean_abs_outside_the_mouth": 1.65,
+    "signed_cut_minus_clip_outside": -0.923,
+    "pixels_over_24_outside_the_mouth": 426,
+    "light_pixels_where_the_long_teeth_were_cut": 1975,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32316,
+    "mean_abs_outside_the_mouth": 1.624,
+    "signed_cut_minus_clip_outside": -0.856,
+    "pixels_over_24_outside_the_mouth": 420,
+    "light_pixels_where_the_long_teeth_were_cut": 1975,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32317,
+    "mean_abs_outside_the_mouth": 1.66,
+    "signed_cut_minus_clip_outside": -0.939,
+    "pixels_over_24_outside_the_mouth": 404,
+    "light_pixels_where_the_long_teeth_were_cut": 1976,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32318,
+    "mean_abs_outside_the_mouth": 1.647,
+    "signed_cut_minus_clip_outside": -0.9,
+    "pixels_over_24_outside_the_mouth": 470,
+    "light_pixels_where_the_long_teeth_were_cut": 1976,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32319,
+    "mean_abs_outside_the_mouth": 1.671,
+    "signed_cut_minus_clip_outside": -0.956,
+    "pixels_over_24_outside_the_mouth": 489,
+    "light_pixels_where_the_long_teeth_were_cut": 1976,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32320,
+    "mean_abs_outside_the_mouth": 1.667,
+    "signed_cut_minus_clip_outside": -0.939,
+    "pixels_over_24_outside_the_mouth": 496,
+    "light_pixels_where_the_long_teeth_were_cut": 1976,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32321,
+    "mean_abs_outside_the_mouth": 1.671,
+    "signed_cut_minus_clip_outside": -0.951,
+    "pixels_over_24_outside_the_mouth": 495,
+    "light_pixels_where_the_long_teeth_were_cut": 1976,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32322,
+    "mean_abs_outside_the_mouth": 1.668,
+    "signed_cut_minus_clip_outside": -0.943,
+    "pixels_over_24_outside_the_mouth": 506,
+    "light_pixels_where_the_long_teeth_were_cut": 1976,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32323,
+    "mean_abs_outside_the_mouth": 1.673,
+    "signed_cut_minus_clip_outside": -0.956,
+    "pixels_over_24_outside_the_mouth": 509,
+    "light_pixels_where_the_long_teeth_were_cut": 1976,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   },
+   {
+    "film_frame": 32324,
+    "mean_abs_outside_the_mouth": 1.673,
+    "signed_cut_minus_clip_outside": -0.953,
+    "pixels_over_24_outside_the_mouth": 510,
+    "light_pixels_where_the_long_teeth_were_cut": 1976,
+    "light_pixels_where_the_long_teeth_were_clip": 0
+   }
+  ],
+  "not_seen_teeth": {
+   "frames": 66,
+   "most_light_pixels_left_in_the_clip": 0,
+   "unpainted_build_range": [
+    1825,
+    1931
+   ]
+  },
+  "fit": {
+   "model_against_the_36_fitted_widths_still_px": 0.115,
+   "fitted_progress_at_32289": 0.7074,
+   "model_progress_at_32289": 0.7058
+  },
+  "other_timings_largest_shift_at_the_frame_edge_px": {
+   "ease of 90 frames, 54 before 32289": {
+    "unseen_32235_to_32288": 0.331,
+    "seen_32289_to_32324": 0.33
+   },
+   "ease of 90 frames, 55 before 32289": {
+    "unseen_32235_to_32288": 0.334,
+    "seen_32289_to_32324": 0.206
+   },
+   "ease of 91 frames, 55 before 32289": {
+    "unseen_32235_to_32288": 0.173,
+    "seen_32289_to_32324": 0.169
+   },
+   "ease of 92 frames, 56 before 32289": {
+    "unseen_32235_to_32288": 0.474,
+    "seen_32289_to_32324": 0.096
+   }
+  },
+  "step_between_neighbouring_frames_left_of_the_logo": {
+   "clip_head_handle": [
+    0.0,
+    0.01
+   ],
+   "clip_32235_to_32288": [
+    0.0,
+    0.738
+   ],
+   "clip_32289_to_32324": [
+    0.013,
+    0.629
+   ],
+   "clip_tail_handle": [
+    0.0,
+    0.008
+   ],
+   "largest_step_in_the_clip": 0.738,
+   "at_film_frame": 32276,
+   "cut_32289_32306_32323": [
+    0.64,
+    0.332,
+    0.014
+   ],
+   "clip_32289_32306_32323": [
+    0.629,
+    0.323,
+    0.014
+   ]
+  },
+  "edge_width_px": {
+   "cut_32324": 2.16,
+   "clip_32324": 2.07,
+   "clip_32235": 2.01
+  },
+  "checks": {
+   "id": "THK-S23-3-laugh-teeth-v2",
+   "decoded_frames": 114,
+   "expected_frames": 114,
+   "identical_neighbour_frames": 0,
+   "note": "the head handle holds the shot's first picture and the tail handle its last; the push is all but still in its first and last frames",
+   "mean_luma_first_slot_frame": 101.57,
+   "mean_luma_last_slot_frame": 102.71,
+   "max_luma_step": 0.097
+  }
+ },
+ "method": "Builder repair-assets-20261223g9/make.py: batch g8's painter (imported, unchanged) and the film's renderer functions (eav/glide.py: cover, overscan, warp_maps, the ease). It stops before writing if the paint changes anything outside the mouth box or if any frame differs from its unpainted twin outside the mouth; its check stops on a wrong clip digest or frame count. Offline tests of these refusals: test_make.py, 15 passed. 1920x1080, 24 fps, libx264 crf 15, silent. The cut's frames were read only to measure and compare.",
+ "open": [
+  "The timeline owner to confirm the cut at 32235 against the timeline, or return frames 32235 to 32288 so the unseen part can be matched.",
+  "Independent retest of the clip, and of the shot laid in the cut in real time.",
+  "J4G-8 is not answered here."
+ ]
+}
