@@ -12,7 +12,7 @@ import { emulatedDriver } from "./emulated.mjs";
 import { iosDriver } from "./ios.mjs";
 import { onSignals, prepareEvidence, runCleanups } from "./lifecycle.mjs";
 import { preflight } from "./preflight.mjs";
-import { evidenceTitle, redact, summarize } from "./rules.mjs";
+import { evidenceTitle, redact, sanitizeEvidence, summarize } from "./rules.mjs";
 import { ROOT, startSite } from "./site.mjs";
 
 const { values, positionals: [platform] } = parseArgs({ allowPositionals: true, options: {
@@ -77,13 +77,13 @@ try {
 
 const summary = summarize(tests);
 identity ??= { model: "no device was reached", os: "", browser: "", physical: false };
-await writeFile(path.join(out, "evidence.json"), `${JSON.stringify(clean({
+await writeFile(path.join(out, "evidence.json"), `${JSON.stringify(sanitizeEvidence({
   title: evidenceTitle(identity), physical: identity.physical, platform,
   ...(platform === "ios" && { driverValidated: false }),
   device: identity, revision: await git("rev-parse", "HEAD"), uncommittedChanges: (await git("status", "--porcelain")) !== "",
   startedAt, finishedAt: new Date().toISOString(), completed: !broken, ...(broken && { stoppedBy: broken }),
   summary, manual: MANUAL, tests, geometry, screenshots,
-}), null, 2)}\n`, { mode: 0o600 });
+}, secrets, home), null, 2)}\n`, { mode: 0o600 });
 if (broken) console.error(`${clean(`the run stopped: ${broken}`)} (the site's logs are in ${work})`);
 else await rm(work, { recursive: true, force: true });
 console.log(`${evidenceTitle(identity)}\n${summary.pass} passed, ${summary.fail} failed, ${summary.skip} skipped, ${summary.manual} to do by hand\nevidence: ${out}`);

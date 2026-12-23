@@ -203,6 +203,13 @@ test("names of devices and of people's folders do not reach the evidence", () =>
   assert.match(written, /20000000-0000-4000-8000-000000000001/);
 });
 
+test("the git revision in the evidence is not taken for a UDID", () => {
+  const revision = "1be02ad16295de0711e455dc5d217943ef9cbff9";
+  const written = rules.sanitizeEvidence({ title: "x", revision, stoppedBy: "no 0123456789abcdef0123456789abcdef01234567" }, [], "");
+  assert.deepEqual(written, { title: "x", revision, stoppedBy: "no [device]" });
+  assert.deepEqual(Object.keys(written), ["title", "revision", "stoppedBy"]);
+});
+
 test("a run passes only without failures, and says what was not checked", () => {
   const results = [{ outcome: "pass" }, { outcome: "skip" }, { outcome: "manual" }];
   assert.deepEqual(rules.summarize(results), { pass: 1, fail: 0, skip: 1, manual: 1 });

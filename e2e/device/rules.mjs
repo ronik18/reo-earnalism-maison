@@ -194,6 +194,9 @@ export function redact(value, secrets, home) {
   return value;
 }
 
+/** What is written as evidence.json. The revision is git's own, and has the shape of an old iPhone's UDID. */
+export const sanitizeEvidence = (evidence, secrets, home) => ({ ...redact(evidence, secrets, home), revision: evidence.revision });
+
 export function summarize(results) {
   const counts = { pass: 0, fail: 0, skip: 0, manual: 0 };
   for (const { outcome } of results) counts[outcome] += 1;
