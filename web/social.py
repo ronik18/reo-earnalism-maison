@@ -1,8 +1,9 @@
-"""Earnalism's own social accounts. Only an address the owner has confirmed in contracts/social-links.json is shown:
-the contract has to say that the owner confirmed, when, and against which record at which commit."""
+"""Earnalism's own social accounts. An address is shown only when it is exactly the account the owner confirmed for that
+network and contracts/social-links.json records the confirmation: that the owner gave it, when, and against which record
+at which commit."""
 import json
 import re
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 from django.conf import settings
@@ -10,29 +11,31 @@ from django.conf import settings
 from .i18n import text
 
 CONTRACT = settings.BASE_DIR / "contracts/social-links.json"
+# The owner's six accounts as confirmed. An account that moves is changed here and in the contract.
 NETWORKS = (
-    ("youtube", "YouTube", {"youtube.com"}),
-    ("instagram", "Instagram", {"instagram.com"}),
-    ("facebook", "Facebook", {"facebook.com"}),
-    ("x", "X", {"x.com"}),
-    ("linkedin", "LinkedIn", {"linkedin.com"}),
-    ("threads", "Threads", {"threads.com", "threads.net"}),
+    ("youtube", "YouTube", {"youtube.com"}, "https://www.youtube.com/@theearnalism"),
+    ("instagram", "Instagram", {"instagram.com"}, "https://www.instagram.com/theearnalism/"),
+    ("facebook", "Facebook", {"facebook.com"}, "https://www.facebook.com/theearnalism/"),
+    ("x", "X", {"x.com"}, "https://x.com/theearnalism"),
+    ("linkedin", "LinkedIn", {"linkedin.com"}, "https://www.linkedin.com/company/theearnalism/"),
+    ("threads", "Threads", {"threads.com", "threads.net"}, "https://www.threads.com/@theearnalism"),
 )
 
 
-def _is_date(value) -> bool:
+def _is_past_date(value) -> bool:
+    """A real date, not after today anywhere on earth."""
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
         return False
     try:
-        date.fromisoformat(value)
+        day = date.fromisoformat(value)
     except ValueError:
         return False
-    return True
+    return day <= datetime.now(timezone(timedelta(hours=14))).date()
 
 
 CONFIRMATION = {
     "by": lambda value: value == "owner",
-    "date": _is_date,
+    "date": _is_past_date,
     "source": lambda value: bool(value.strip()),
     "commit": lambda value: bool(re.fullmatch(r"[0-9a-f]{40}", value)),
 }
@@ -48,7 +51,7 @@ def _confirmed_links():
     try:
         contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
         return {} if confirmation_faults(contract["confirmed"]) else contract["links"]
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
         return {}
 
 
@@ -68,10 +71,10 @@ def _is_account(url, hosts) -> bool:
 
 def social_links(raw=None) -> list[dict]:
     """The confirmed accounts in a fixed order. Without `raw` they come from the contract, which gives none until it is
-    confirmed; `raw` maps a network's key to its address."""
+    confirmed; `raw` maps a network's key to its address. Any address but the confirmed one is left out."""
     links = _confirmed_links() if raw is None else raw
     if not isinstance(links, dict):
         return []
-    return [{"key": key, "name": name, "url": links[key],
+    return [{"key": key, "name": name, "url": account,
              "action": text("social_subscribe" if key == "youtube" else "social_follow")}
-            for key, name, hosts in NETWORKS if _is_account(links.get(key), hosts)]
+            for key, name, hosts, account in NETWORKS if links.get(key) == account and _is_account(account, hosts)]

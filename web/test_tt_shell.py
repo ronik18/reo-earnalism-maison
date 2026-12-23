@@ -2,7 +2,7 @@
 import json
 import re
 import tempfile
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
 from unittest import mock
@@ -16,24 +16,22 @@ from accounts.models import Preferences
 
 from .design import PREVIEW_COOKIE
 from .i18n import STRINGS
-from .social import NETWORKS, confirmation_faults, social_links
+from .social import NETWORKS, _is_account, confirmation_faults, social_links
 from .test_tt_thread import colour_offences, declarations
 from .tt_testing import TTPageCase, sign_in
 
 STATIC = Path(settings.BASE_DIR) / "static/maison"
 READER = "/en/read/20000000-0000-4000-8000-000000000001/40000000-0000-4000-8000-000000000001/"
-SAMPLE = {"youtube": "https://www.youtube.com/@sample", "instagram": "https://www.instagram.com/sample/",
-          "facebook": "https://www.facebook.com/sample/", "x": "https://x.com/sample",
-          "linkedin": "https://www.linkedin.com/company/sample/", "threads": "https://www.threads.com/@sample"}
-
-
 CONFIRMATION = {"by": "owner", "date": "2026-12-22", "source": "skills/earnalism-video/references/SOCIAL_BRAND.json",
                 "commit": "f116d0cdb5157f50a222092465494ac4ed1143fd"}
+# The owner's words as the shipped contract records them.
+OWNERS_WORDS = ("I confirm the six official Earnalism social account addresses exactly as recorded in "
+                "skills/earnalism-video/references/SOCIAL_BRAND.json at commit f116d0cdb5157f50a222092465494ac4ed1143fd.")
 # The six addresses the owner confirmed on 22 December 2026, as SOCIAL_BRAND.json held them at commit f116d0cd. They are
 # written out here and not read from the brand records, so that an account changed in the contract and in every record
 # still fails. Changing one needs a new owner confirmation and a new record of it (the contract's `confirmed`: by, date,
 # source and commit, with the owner's words); only then do these lines change.
-CONFIRMED = {
+ACCOUNTS = {
     "youtube": "https://www.youtube.com/@theearnalism",
     "instagram": "https://www.instagram.com/theearnalism/",
     "facebook": "https://www.facebook.com/theearnalism/",
@@ -55,16 +53,16 @@ def brand_profiles():
 def record_faults(profiles, table, kit):
     """The networks on which SOCIAL_BRAND.json, the table of SOCIAL_BRAND.md and the profile kit do not agree.
     The kit links to five of the accounts and heads each platform's section with the account's name."""
-    keys = {name: key for key, name, _ in NETWORKS}
+    keys = {name: key for key, name, _, _ in NETWORKS}
     rows = {keys[name]: url for name, url in re.findall(r"^\| (%s) \| (https://\S+) \|$" % "|".join(keys), table, re.M)}
     headed = dict(re.findall(r"^## (YouTube|Instagram|Facebook|X|LinkedIn|Threads)(?: Page| company page)?: @?([\w.-]+)", kit, re.M))
     linked = {}
     for url in re.findall(r"https://[^\s`|)·]+", kit):
-        for key, _, hosts in NETWORKS:
+        for key, _, hosts, _ in NETWORKS:
             if url.split("/")[2].removeprefix("www.") in hosts:
                 linked.setdefault(key, set()).add(url)
     faults = []
-    for key, name, _ in NETWORKS:
+    for key, name, _, _ in NETWORKS:
         url = profiles.get(key, "")
         account = url.rstrip("/").rsplit("/", 1)[-1].lstrip("@")
         found = linked.get(key, set())
@@ -81,7 +79,7 @@ def contract_faults(contract, profiles):
         return ["keys"]
     faults = [] if contract["schema"] == "social-links/v1" else ["schema"]
     links = contract["links"]
-    if not isinstance(links, dict) or set(links) != set(SAMPLE):
+    if not isinstance(links, dict) or set(links) != set(ACCOUNTS):
         return [*faults, "links"]
     unfilled = contract["confirmed"] == "" and all(url == "" for url in links.values())
     if not unfilled and confirmation_faults(contract["confirmed"]):
@@ -91,15 +89,34 @@ def contract_faults(contract, profiles):
 
 
 class SocialLinkTests(SimpleTestCase):
-    def test_only_confirmed_https_links_on_their_own_host_are_returned(self):
-        links = social_links({"youtube": "https://www.youtube.com/@x", "instagram": "", "facebook": "http://facebook.com/x",
-                              "x": "https://evil.example/x", "linkedin": "https://www.linkedin.com/company/x/", "threads": "javascript:alert(1)"})
-        self.assertEqual([link["key"] for link in links], ["youtube", "linkedin"])
+    def test_each_confirmed_account_is_returned(self):
+        links = social_links(ACCOUNTS)
+        self.assertEqual({link["key"]: link["url"] for link in links}, ACCOUNTS)
         self.assertEqual(links[0]["action"], "Subscribe")
-        self.assertEqual(links[1], {"key": "linkedin", "name": "LinkedIn", "url": "https://www.linkedin.com/company/x/", "action": "Follow"})
+        self.assertEqual(links[4], {"key": "linkedin", "name": "LinkedIn", "url": ACCOUNTS["linkedin"], "action": "Follow"})
+        self.assertEqual({key: url for key, _, _, url in NETWORKS}, ACCOUNTS)
+
+    def test_any_address_but_the_confirmed_one_is_refused(self):
+        refused = {
+            "youtube": ["https://www.youtube.com/@theearnalism2", "https://www.youtube.com/watch?v=abc", "https://youtu.be/@theearnalism",
+                        "https://www.youtube.com/@theearnalism/videos"],
+            "instagram": ["", "https://www.instagram.com/theearnalism.com/", "https://instagram.com/theearnalism/",
+                          "https://www.facebook.com/theearnalism/"],
+            "facebook": ["http://www.facebook.com/theearnalism/", "https://www.facebook.com/profile.php?id=1"],
+            "x": ["https://x.com/earnalism", "https://twitter.com/theearnalism", "https://x.com/theearnalism/",
+                  "https://X.com/theearnalism", "https://x.com.evil.example/theearnalism", "https://x.com@evil.example/theearnalism",
+                  "https://notx.com/theearnalism", "https://x.com/theearnalism?next=/a", "https://x.com/theearnalism/../someone",
+                  "https://[x.com/a", "HTTPS//x.com/theearnalism", "javascript:alert(1)", None, 7, ["https://x.com/theearnalism"]],
+            "linkedin": ["https://www.linkedin.com/company/earnalism-a-reo-enterprise-venture/", "https://www.linkedin.com/in/theearnalism/"],
+            "threads": ["https://www.threads.net/@theearnalism", "https://www.threads.com/@someone"],
+        }
+        for key, values in refused.items():
+            for value in values:
+                with self.subTest(key=key, value=value):
+                    self.assertEqual(social_links({key: value}), [])
 
     def test_order_is_fixed_whatever_the_order_given(self):
-        links = social_links(dict(reversed(SAMPLE.items())))
+        links = social_links(dict(reversed(ACCOUNTS.items())))
         self.assertEqual([link["key"] for link in links], ["youtube", "instagram", "facebook", "x", "linkedin", "threads"])
 
     def test_look_alike_hosts_and_values_that_are_not_addresses_are_refused(self):
@@ -112,9 +129,9 @@ class SocialLinkTests(SimpleTestCase):
         contract = json.loads((Path(settings.BASE_DIR) / "contracts/social-links.json").read_text(encoding="utf-8"))
         self.assertEqual(contract_faults(contract, brand_profiles()), [])
         self.assertEqual(contract["links"], brand_profiles())
-        self.assertLessEqual(CONFIRMATION.items(), contract["confirmed"].items())
-        self.assertIn(CONFIRMATION["commit"], contract["confirmed"]["words"])
-        self.assertEqual([link["url"] for link in social_links()], [brand_profiles()[key] for key in SAMPLE])
+        self.assertEqual(contract["confirmed"], {**CONFIRMATION, "words": OWNERS_WORDS})
+        self.assertEqual(contract["links"], ACCOUNTS)
+        self.assertEqual([link["url"] for link in social_links()], [brand_profiles()[key] for key in ACCOUNTS])
 
     def test_every_filled_address_of_the_shipped_contract_is_the_one_the_owner_confirmed(self):
         """An address may be left empty to hide a network; a filled one is never anything but the confirmed account."""
@@ -122,27 +139,27 @@ class SocialLinkTests(SimpleTestCase):
         for key, url in contract["links"].items():
             if url != "":
                 with self.subTest(network=key):
-                    self.assertEqual(url, CONFIRMED.get(key))
+                    self.assertEqual(url, ACCOUNTS.get(key))
 
     def test_contract_check_passes_empty_and_good_addresses_and_names_a_bad_one(self):
-        good = {"schema": "social-links/v1", "confirmed": CONFIRMATION, "links": SAMPLE}
-        empty = dict.fromkeys(SAMPLE, "")
-        self.assertEqual(contract_faults(good, SAMPLE), [])
-        self.assertEqual(contract_faults({**good, "links": empty}, SAMPLE), [])
-        self.assertEqual(contract_faults({**good, "confirmed": "", "links": empty}, SAMPLE), [])
-        self.assertEqual(contract_faults({**good, "links": {**empty, "x": SAMPLE["x"]}}, SAMPLE), [])
-        for value in ("http://x.com/sample", "https://evil.example/sample", "x.com/sample", " ", None):
+        good = {"schema": "social-links/v1", "confirmed": CONFIRMATION, "links": ACCOUNTS}
+        empty = dict.fromkeys(ACCOUNTS, "")
+        self.assertEqual(contract_faults(good, ACCOUNTS), [])
+        self.assertEqual(contract_faults({**good, "links": empty}, ACCOUNTS), [])
+        self.assertEqual(contract_faults({**good, "confirmed": "", "links": empty}, ACCOUNTS), [])
+        self.assertEqual(contract_faults({**good, "links": {**empty, "x": ACCOUNTS["x"]}}, ACCOUNTS), [])
+        for value in ("http://x.com/theearnalism", "https://evil.example/theearnalism", "https://x.com/someone", "x.com/theearnalism", " ", None):
             with self.subTest(value=value):
-                self.assertEqual(contract_faults({**good, "links": {**SAMPLE, "x": value}}, SAMPLE), ["x"])
+                self.assertEqual(contract_faults({**good, "links": {**ACCOUNTS, "x": value}}, ACCOUNTS), ["x"])
         for changed, fault in (({"schema": "social-links/v2"}, "schema"), ({"confirmed": None}, "confirmed"), ({"note": ""}, "keys"),
                                ({"confirmed": ""}, "confirmed"), ({"confirmed": "2026-12-22"}, "confirmed"),
-                               ({"confirmed": "", "links": {**empty, "x": SAMPLE["x"]}}, "confirmed"),
-                               ({"links": {**SAMPLE, "tiktok": ""}}, "links"), ({"links": {"x": ""}}, "links")):
+                               ({"confirmed": "", "links": {**empty, "x": ACCOUNTS["x"]}}, "confirmed"),
+                               ({"links": {**ACCOUNTS, "tiktok": ""}}, "links"), ({"links": {"x": ""}}, "links")):
             with self.subTest(changed=changed):
-                self.assertEqual(contract_faults({**good, **changed}, SAMPLE), [fault])
+                self.assertEqual(contract_faults({**good, **changed}, ACCOUNTS), [fault])
 
     def test_contract_check_refuses_an_account_that_is_not_the_recorded_one(self):
-        """Each of these would be shown: the host is the network's own and there is an account path."""
+        """Each of these is a plain account address on the network's own host; only the confirmed one is good."""
         profiles = brand_profiles()
         good = {"schema": "social-links/v1", "confirmed": CONFIRMATION, "links": profiles}
         for key, url in (("x", "https://x.com/earnalism"), ("facebook", "https://www.facebook.com/profile/61550000000000/"),
@@ -150,7 +167,8 @@ class SocialLinkTests(SimpleTestCase):
                          ("youtube", "https://www.youtube.com/@theearnalism/videos"), ("threads", "https://www.threads.net/@theearnalism"),
                          ("instagram", "https://instagram.com/theearnalism/")):
             with self.subTest(url=url):
-                self.assertEqual(len(social_links({key: url})), 1)
+                self.assertTrue(_is_account(url, next(hosts for network, _, hosts, _ in NETWORKS if network == key)))
+                self.assertEqual(social_links({key: url}), [])
                 self.assertEqual(contract_faults({**good, "links": {**profiles, key: url}}, profiles), [key])
 
     def test_the_three_brand_records_agree(self):
@@ -177,17 +195,18 @@ class SocialLinkTests(SimpleTestCase):
                 self.assertEqual(record_faults(*records), networks)
 
     def test_an_address_on_another_networks_host_is_refused(self):
-        for key in SAMPLE:
-            others = [url for other, url in SAMPLE.items() if other != key]
-            for url in (*others, f"https://{key}.example/sample", SAMPLE[key].replace(".com/", ".com.example/"),
-                        SAMPLE[key].replace("https://www.", "https://m.").replace("https://x.com", "https://m.x.com")):
+        for key in ACCOUNTS:
+            others = [url for other, url in ACCOUNTS.items() if other != key]
+            for url in (*others, f"https://{key}.example/sample", ACCOUNTS[key].replace(".com/", ".com.example/"),
+                        ACCOUNTS[key].replace("https://www.", "https://m.").replace("https://x.com", "https://m.x.com")):
                 with self.subTest(key=key, url=url):
+                    self.assertFalse(_is_account(url, next(hosts for network, _, hosts, _ in NETWORKS if network == key)))
                     self.assertEqual(social_links({key: url}), [])
 
     def test_only_a_plain_account_address_is_returned(self):
         for url in ("https://x.com/sample", "https://www.x.com/sample/", "https://X.com/sample"):
             with self.subTest(url=url):
-                self.assertEqual([link["url"] for link in social_links({"x": url})], [url])
+                self.assertTrue(_is_account(url, {"x.com"}))
         for url in ("http://x.com/sample", "ftp://x.com/sample", "//x.com/sample",
                     "https://user@x.com/sample", "https://user:secret@x.com/sample", "https://@x.com/sample",
                     "https://x.com:443/sample", "https://x.com:8443/sample", "https://x.com:/sample",
@@ -200,6 +219,7 @@ class SocialLinkTests(SimpleTestCase):
                     "https://x.com/sample%2F..", "https://x.com/s%61mple", "https://x.com/sample%", "https://x%2Ecom/sample",
                     "https://x.com/\\evil.example", "https://linked\u200bin.com/sample", "https://x.com/s\u0430mple"):
             with self.subTest(url=url):
+                self.assertFalse(_is_account(url, {"x.com"}))
                 self.assertEqual(social_links({"x": url}), [])
 
     def test_missing_or_malformed_contract_gives_no_links(self):
@@ -207,11 +227,12 @@ class SocialLinkTests(SimpleTestCase):
             path = Path(directory) / "social-links.json"
             with mock.patch("web.social.CONTRACT", path):
                 self.assertEqual(social_links(), [])
-                for body in (b"{", b"[]", b'{"links": []}', b'"x"', b"\xff"):
+                for body in (b"{", b"[]", b'{"links": []}', b'"x"', b"\xff", json.dumps({"links": ACCOUNTS}).encode(),
+                             b"[" * 100_000, b'{"a":' * 100_000):
                     path.write_bytes(body)
-                    with self.subTest(body=body):
+                    with self.subTest(body=body[:80]):
                         self.assertEqual(social_links(), [])
-                path.write_text(json.dumps({"confirmed": CONFIRMATION, "links": SAMPLE}))
+                path.write_text(json.dumps({"confirmed": CONFIRMATION, "links": ACCOUNTS}))
                 self.assertEqual(len(social_links()), 6)
 
     def read(self, contract):
@@ -222,16 +243,19 @@ class SocialLinkTests(SimpleTestCase):
                 return [link["key"] for link in social_links()]
 
     def test_nothing_is_shown_without_a_confirmation_however_many_addresses_are_filled_in(self):
-        self.assertEqual(self.read({"links": SAMPLE}), [])
-        for confirmed in (None, "", "2026-12-22", "owner, 22 December 2026", True, [], list(CONFIRMATION.values()), {}):
+        self.assertEqual(self.read({"links": ACCOUNTS}), [])
+        note = "Confirmed by the owner for the website: the six addresses in skills/x.json at commit " + "a1" * 20 + "."
+        for confirmed in (None, "", " ", "2026-12-22", "2026-12-23 ", "owner, 22 December 2026", "yes", True, [], ["2026-12-23 owner"],
+                          list(CONFIRMATION.values()), {}, f"2026-12-23 {note}", f"2026-12-23 NOT {note}", f"2026-12-23 {note} Withdrawn.",
+                          "2026-12-23 NOT confirmed"):
             with self.subTest(confirmed=confirmed):
-                self.assertEqual(self.read({"confirmed": confirmed, "links": SAMPLE}), [])
+                self.assertEqual(self.read({"confirmed": confirmed, "links": ACCOUNTS}), [])
 
     def test_nothing_is_shown_with_a_malformed_confirmation(self):
         self.assertEqual(confirmation_faults(CONFIRMATION), [])
         for field, values in (("by", ("", "  ", None, 1, ["owner"], "Owner", "owner ", " owner", "root", "agent", "the owner")),
                               ("date", ("", "22 December 2026", "2026-12", "20261222", "2026-13-01", "2026-02-30", "2026-12-22T00:00:00",
-                                        "2026-W52-2", None, 20261222)),
+                                        "2026-W52-2", None, 20261222, "2999-01-01")),
                               ("source", ("", " ", None, 7)),
                               ("commit", ("", "f116d0c", "f116d0cdb5157f50a222092465494ac4ed1143fz", CONFIRMATION["commit"] + "0",
                                           CONFIRMATION["commit"].upper(), CONFIRMATION["commit"] + "\n", None))):
@@ -239,16 +263,24 @@ class SocialLinkTests(SimpleTestCase):
             for confirmed in (missing, *({**CONFIRMATION, field: value} for value in values)):
                 with self.subTest(field=field, value=confirmed.get(field, "missing")):
                     self.assertEqual(confirmation_faults(confirmed), [field])
-                    self.assertEqual(self.read({"confirmed": confirmed, "links": SAMPLE}), [])
+                    self.assertEqual(self.read({"confirmed": confirmed, "links": ACCOUNTS}), [])
+
+    def test_a_confirmation_dated_in_the_future_is_refused(self):
+        today = datetime.now(timezone(timedelta(hours=14))).date()  # the latest date it is anywhere on earth
+        for day, good in ((today, True), (today + timedelta(days=1), False)):
+            confirmed = {**CONFIRMATION, "date": day.isoformat()}
+            with self.subTest(day=day):
+                self.assertEqual(confirmation_faults(confirmed), [] if good else ["date"])
+                self.assertEqual(len(self.read({"confirmed": confirmed, "links": ACCOUNTS})), 6 if good else 0)
 
     def test_empty_and_partly_filled_contracts_show_what_is_filled_in(self):
-        empty = dict.fromkeys(SAMPLE, "")
+        empty = dict.fromkeys(ACCOUNTS, "")
         self.assertEqual(self.read({"confirmed": CONFIRMATION, "links": empty}), [])
         self.assertEqual(self.read({"confirmed": CONFIRMATION, "links": {}}), [])
         self.assertEqual(self.read({"confirmed": CONFIRMATION}), [])
-        self.assertEqual(self.read({"confirmed": CONFIRMATION, "links": {**empty, "threads": SAMPLE["threads"], "youtube": SAMPLE["youtube"]}}),
+        self.assertEqual(self.read({"confirmed": CONFIRMATION, "links": {**empty, "threads": ACCOUNTS["threads"], "youtube": ACCOUNTS["youtube"]}}),
                          ["youtube", "threads"])
-        self.assertEqual(self.read({"confirmed": CONFIRMATION, "links": {"x": SAMPLE["x"]}}), ["x"])
+        self.assertEqual(self.read({"confirmed": CONFIRMATION, "links": {"x": ACCOUNTS["x"]}}), ["x"])
 
 
 @override_settings(MAISON_DESIGN="tt")
@@ -282,7 +314,7 @@ class ShellTests(TTPageCase):
                     self.assert_parity(url, user=user, template="web/tt/shell.html")
 
     def test_no_inline_styles(self):
-        self.assert_policy_clean(self.html(links=SAMPLE))
+        self.assert_policy_clean(self.html(links=ACCOUNTS))
         self.assert_policy_clean(self.html(READER))
 
     def test_body_keeps_the_present_classes_and_adds_tt(self):
@@ -371,7 +403,7 @@ class ShellTests(TTPageCase):
         self.assertIn("Good books. Wider horizons.", html)
 
     def test_external_links_open_safely(self):
-        html = self.html(links=SAMPLE)
+        html = self.html(links=ACCOUNTS)
         strip = self.part(html, '<nav class="tt-follow" aria-label="Follow Earnalism">', "</nav>")
         anchors = re.findall(r"<a [^>]*>", strip)
         self.assertEqual(len(anchors), 6)
@@ -381,7 +413,7 @@ class ShellTests(TTPageCase):
         # The one link with words on it is named by those words too.
         self.assertIn(f'aria-label="Subscribe to Earnalism on YouTube {NEW_TAB}"', anchors[0])
         footer = self.part(html, "<footer", "</footer>")
-        for url in SAMPLE.values():
+        for url in ACCOUNTS.values():
             self.assertIn(f'<a href="{url}" target="_blank" rel="noopener">', footer)
 
     def follow_places(self, html):
@@ -402,16 +434,16 @@ class ShellTests(TTPageCase):
 
     def test_every_place_that_shows_the_accounts_says_each_opens_a_new_tab(self):
         actions = ("Subscribe", *("Follow",) * 5)
-        strip, footer, home = self.follow_places(self.html("/en/", links=SAMPLE))
-        self.assertEqual(strip, [(SAMPLE["youtube"], f"Subscribe to Earnalism on YouTube {NEW_TAB}")]
-                         + [(SAMPLE[key], f"Earnalism on {name} {NEW_TAB}") for key, name in list(zip(SAMPLE, NAMES))[1:]])
-        self.assertEqual(footer, [(SAMPLE[key], f"{name} {NEW_TAB}") for key, name in zip(SAMPLE, NAMES)])
-        self.assertEqual(home, [(SAMPLE[key], f"{name} {action} {NEW_TAB}") for key, name, action in zip(SAMPLE, NAMES, actions)])
+        strip, footer, home = self.follow_places(self.html("/en/", links=ACCOUNTS))
+        self.assertEqual(strip, [(ACCOUNTS["youtube"], f"Subscribe to Earnalism on YouTube {NEW_TAB}")]
+                         + [(ACCOUNTS[key], f"Earnalism on {name} {NEW_TAB}") for key, name in list(zip(ACCOUNTS, NAMES))[1:]])
+        self.assertEqual(footer, [(ACCOUNTS[key], f"{name} {NEW_TAB}") for key, name in zip(ACCOUNTS, NAMES)])
+        self.assertEqual(home, [(ACCOUNTS[key], f"{name} {action} {NEW_TAB}") for key, name, action in zip(ACCOUNTS, NAMES, actions)])
         # The interface is served in English only; the Bengali words are kept beside the English ones, as for every string.
         self.assertEqual(STRINGS["tt_new_tab"], ("opens in a new tab", "নতুন ট্যাবে খোলে"))
 
     def test_the_words_about_the_new_tab_are_not_drawn(self):
-        html = self.html("/en/", links=SAMPLE)
+        html = self.html("/en/", links=ACCOUNTS)
         self.assertEqual(html.count(f'<span class="tt-visually-hidden"> {NEW_TAB}</span></a>'), 12)  # footer and home page
         self.assertEqual(html.count(NEW_TAB), 18)  # and the six labels of the strip
 
@@ -423,12 +455,14 @@ class ShellTests(TTPageCase):
                 return self.client.get("/en/").content.decode()
 
     def test_a_page_shows_the_accounts_of_a_confirmed_contract_and_no_others(self):
-        partly = {**dict.fromkeys(SAMPLE, ""), "youtube": SAMPLE["youtube"], "threads": SAMPLE["threads"]}
+        partly = {**dict.fromkeys(ACCOUNTS, ""), "youtube": ACCOUNTS["youtube"], "threads": ACCOUNTS["threads"]}
         html = self.rendered_with({"confirmed": CONFIRMATION, "links": partly})
         for place in self.follow_places(html):
-            self.assertEqual([url for url, _ in place], [SAMPLE["youtube"], SAMPLE["threads"]])
-        for contract in ({"confirmed": "", "links": SAMPLE}, {"links": SAMPLE},
-                         {"confirmed": CONFIRMATION, "links": dict.fromkeys(SAMPLE, "")}):
+            self.assertEqual([url for url, _ in place], [ACCOUNTS["youtube"], ACCOUNTS["threads"]])
+        others = {key: url.replace("theearnalism", "someone") for key, url in ACCOUNTS.items()}
+        for contract in ({"confirmed": "", "links": ACCOUNTS}, {"links": ACCOUNTS}, {"confirmed": "yes", "links": ACCOUNTS},
+                         {"confirmed": CONFIRMATION, "links": others},
+                         {"confirmed": CONFIRMATION, "links": dict.fromkeys(ACCOUNTS, "")}):
             with self.subTest(contract=contract):
                 html = self.rendered_with(contract)
                 self.assertEqual(self.follow_places(html), [[], [], []])
@@ -436,8 +470,12 @@ class ShellTests(TTPageCase):
                 self.assertNotIn('id="tt-follow"', html)
                 self.assertIn('<div class="tt-strip tt-strip--bare">', html)
 
+    def test_the_shipped_contract_gives_all_six_in_every_place(self):
+        for place in self.follow_places(self.client.get("/en/").content.decode()):
+            self.assertEqual([url for url, _ in place], list(ACCOUNTS.values()))
+
     def test_every_icon_used_by_the_shell_is_in_the_sprite_once(self):
-        html = self.html(links=SAMPLE)
+        html = self.html(links=ACCOUNTS)
         symbols = re.findall(r'<symbol id="([^"]+)"', html)
         self.assertEqual(len(symbols), len(set(symbols)))
         self.assertLessEqual(set(re.findall(r'<use href="#([^"]+)"', html)), set(symbols))
@@ -492,11 +530,11 @@ class SocialLinkReadTests(TTPageCase):
         preview.cookies[PREVIEW_COOKIE] = "tt"
         for setting, client, shows in (("bf", self.client, False), ("tt", self.client, True), ("bf", preview, True)):
             with self.subTest(setting=setting, preview=client is preview), override_settings(MAISON_DESIGN=setting), \
-                    mock.patch("web.views.social_links", return_value=social_links(SAMPLE)) as read:
+                    mock.patch("web.views.social_links", return_value=social_links(ACCOUNTS)) as read:
                 response = client.get("/en/")
                 self.assertEqual(response.context["design"], "tt" if shows else "bf")
                 self.assertEqual(read.called, shows)
-                self.assertEqual(len(response.context["social_links"]), len(SAMPLE) if shows else 0)
+                self.assertEqual(len(response.context["social_links"]), len(ACCOUNTS) if shows else 0)
 
 
 def motion_offences(css):

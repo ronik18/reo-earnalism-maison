@@ -24,7 +24,7 @@ BN = "20000000-0000-4000-8000-000000000002"
 STATIC = Path(settings.BASE_DIR) / "static/maison"
 SECTIONS = ["tt-hero", "tt-spread", "tt-features", "tt-shelf", "tt-learn", "tt-install", "tt-follow", "tt-open"]
 FEATURES = ["read", "listen", "languages", "learn", "watch", "vault", "devices", "free"]
-SAMPLE_LINKS = {"youtube": "https://www.youtube.com/@example", "x": "https://x.com/example"}
+SAMPLE_LINKS = {"youtube": "https://www.youtube.com/@theearnalism", "x": "https://x.com/theearnalism"}
 
 
 def essay_link(key):
