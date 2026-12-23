@@ -15,7 +15,10 @@ frame width, 2.5% margin, one size and position throughout, no backing box, a so
 exception is the full-screen logo video in the end sequence, where the logo is the picture. Never a redrawn logo: a
 generator that redraws it is rejected and the asset inserted. The glow must never turn into a grey or dirty patch on a
 bright frame: the ivory glow it replaces was made lighten-only for that reason (`film._logo_glow_graph`, Thakurda
-critique round 4, 12 Dec 2026). No caption, label or face sits under the mark; the label or framing moves instead.
+critique round 4, 12 Dec 2026). No face sits under the mark. **Mandatory, every frame of every film (owner, 23 December 2026): the watermark
+never covers on-screen text** (caption, label, credit, title, chart, tag or lettering in the picture). The text or
+framing moves; where it cannot be moved, the mark is left off for those frames. A master with any text under the
+mark fails.
 
 **Palette.** Maison maroon `#7a0a0a`, cream `#fff7ea`, gold `#e6c27a`; Subscribe pill `#c8102e`. Bengali text
 always checked in the render (shaping), in the Maison font, not a generic fallback.

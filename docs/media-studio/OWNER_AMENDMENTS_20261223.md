@@ -542,3 +542,11 @@ Follow-up the same day, shown the first sample frames and asked whether the gold
 be softer, the owner answered:
 
 > Softer glow
+
+## BC. The watermark never covers on-screen text (owner message, 23 December 2026; mandatory)
+
+> Also, the watermark should never override the on screen texts of the video. -> It is a mandatory rule to be met always.
+
+Reading (standing, mandatory, every film and format): no frame has any on-screen text under the logo
+watermark. The text or framing moves; where it cannot be moved, the mark is left off for those frames, so
+this rule wins over "for the entire video" (section BB). A master that breaks it fails.
