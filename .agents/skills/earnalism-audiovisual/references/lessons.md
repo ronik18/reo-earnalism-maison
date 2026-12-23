@@ -488,3 +488,4 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
 - **PI-0188, validated.** An overlay change reruns the text check on every clip, then a person looks at the corner
   contact sheet: the check is a candidate finder, not proof.
 - **PI-0189, proposed.** Detector test frames are drawn at film size; a cached answer is keyed to what was checked.
+- **PI-0190, proposed.** The watermark keeps off a label's box as well as its lettering: the text check reads letters only, so a person looks at the corner contact sheet for boxes under the emblem, and leaves the mark off for those frames.

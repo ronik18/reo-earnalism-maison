@@ -101,6 +101,8 @@ def load(timing_path: Path = C.TIMING) -> dict:
     s = RU.retime_spec(raw, timing, C.sha256(timing_path), Path(timing_path).name)
     for k in ("photo", "caption", "inset", "kind", "notes"):
         s[k] = raw[k]
+    if "tag_xy" in raw:
+        s["tag_xy"] = raw["tag_xy"]
     return s
 
 
@@ -162,14 +164,24 @@ def globe_box(spec: dict) -> tuple:
     return (x, y, x + g["diameter"] + 4, y + g["diameter"] + 4)
 
 
+def tag_prim(spec: dict) -> dict:
+    """The corner tag with its plate, at the lane's corner or, for a spec that names "tag_xy", with its box's top-left there."""
+    t = {"strings": {}, "case_tag": spec["case_tag"]}
+    p, box = dict(P.tag(t)), P.tag_box(t)
+    x, y = spec.get("tag_xy", P.TAG_XY)
+    dx, dy = x - P.TAG_XY[0], y - P.TAG_XY[1]
+    p["xy"] = (p["xy"][0] + dx, p["xy"][1] + dy)
+    p["plate"] = (box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy)
+    return p
+
+
 def static_prims(spec: dict) -> list:
     """Text primitives that stand on every frame from frame 0: the tag, the caption and the inset's heading. Revision 2 (review S24-01):
     the inset holds only its heading, a latitude-band glyph with no text, 'sets in the east' and the year clock labelled 'a year'; no
     leader, bracket or polar note."""
     ins, cap = spec["inset"], spec["caption"]
     out = []
-    tagp = dict(P.tag({"strings": {}, "case_tag": spec["case_tag"]}), plate=P.tag_box({"strings": {}, "case_tag": spec["case_tag"]}))
-    out.append(tagp)
+    out.append(tag_prim(spec))
     for ln, y in zip(cap["lines"], cap["baselines"]):
         out.append(_prim("caption", ln, cap["role"], (cap["x"], y), K.INK, 1.0, part="caption"))
     out.append(_prim("heading", ins["heading"], "credit", (ins["box"][0] + 20, ins["heading_baseline"]), K.INK, 1.0, part="inset"))
@@ -453,9 +465,15 @@ def clearance_problems(spec: dict, frames=None) -> list:
     cap_boxes = [P.text_box(p) for p in static_prims(spec) if p.get("part") == "caption"]
     if any(_overlap(box, b) for b in cap_boxes):
         out.append("the inset covers the caption")
-    tb = P.tag_box({"strings": {}, "case_tag": spec["case_tag"]})
+    tb = tag_prim(spec)["plate"]
     if _overlap(box, tb):
         out.append("the inset covers the case tag")
+    moved = "tag_xy" in spec
+    if moved:
+        if not _inside(tb, P.SAFE):
+            out.append(f"the case tag {tb} is outside title-safe {P.SAFE}")
+        if any(_overlap((b[0] - P.TAG_CLEAR, b[1] - P.TAG_CLEAR, b[2] + P.TAG_CLEAR, b[3] + P.TAG_CLEAR), tb) for b in cap_boxes):
+            out.append(f"the caption is within {P.TAG_CLEAR} px of the corner tag")
     n = int(spec["frames"])
     for i in (frames if frames is not None else range(n)):
         ph = photo_layer(spec, i)
@@ -467,6 +485,11 @@ def clearance_problems(spec: dict, frames=None) -> list:
         if min(b[1] for b in cap_boxes) < cbot + CLEAR:
             out.append(f"frame {i}: the caption is {min(b[1] for b in cap_boxes) - cbot:.0f} px under the band; {CLEAR} required")
             break
+        if moved:
+            ttop, tbot = band_extent(ph, int(tb[0]), int(math.ceil(tb[2])))
+            if tb[1] < tbot + CLEAR and tb[3] > ttop - CLEAR:
+                out.append(f"frame {i}: the case tag {tb} is within {CLEAR} px of the band (rows {ttop} to {tbot})")
+                break
     return out
 
 
