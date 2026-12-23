@@ -525,3 +525,15 @@ Reading (standing, for every Earnalism video): the rule is the "End sequence" se
 `skills/earnalism-audiovisual/references/bookends.md`. "Climax" is read as the closing high point, after
 the story has ended, so the story is not interrupted. It widens no authority: no spend, no publication,
 no frozen contract edit; a film's duration limits still include the end sequence.
+
+## BB. No "made for kids"; golden logo watermark for the whole video (owner message, 23 December 2026)
+
+> Do not use "made for kids" for any video. What about having the golden glowed Earnalism logo + text as watermark at the top right corner consistently for the entire video?
+
+Reading (standing):
+- No video is declared "made for kids". Films are made and packaged for a general adult audience. The
+  platform's declaration must be true, and a false one for a child-directed video breaks its rules and
+  children's privacy law, so a film found to be directed at children is held and brought to the owner.
+- The approved logo and text lockup, with a golden glow, is the top-right watermark for the whole of every
+  video (except the full-screen logo video, where the logo is the picture). Logo pixels are not redrawn.
+- No spend, publication or frozen contract edit follows from this.

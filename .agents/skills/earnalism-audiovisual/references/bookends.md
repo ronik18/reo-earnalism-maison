@@ -9,12 +9,13 @@ Every Earnalism film opens and closes the same way, whatever tool made the middl
 | Credits | before the subscribe card | author | `author` |
 | End sequence (see below) | last 20 s or less | Bengali appeal, red Subscribe pill, the website address only while contracts/public-site.json makes it public (shot.js removes `#site` otherwise), right third empty for YouTube end-screen elements | `appeal_heading`, `appeal_line` |
 
-**Logo.** The approved production lockup (2400×720 PNG, `thumbnail/lockup.png`) sits top-right on every card, in the
-film, and in the thumbnail: 19% of the frame width, 2.5% margin, no backing box, the soft ivory glow behind it
-(`thumbnail/glow.png`). Never a redrawn logo: a generator that redraws it is rejected and the asset inserted.
-In the film the glow is **lighten-only and luma-only** (`film._logo_glow_graph`): luma rises towards the ivory's
-luma by the oval's strength, never falls, and colour is untouched. An alpha overlay of ivory mixed into bright
-frames reads as a grey smoky scrim behind the lockup (Thakurda critique round 4, 12 Dec 2026); never go back to it.
+**Logo watermark (owner rule, 23 December 2026; every film, every format).** The approved production lockup, logo and
+text (2400×720 PNG, `thumbnail/lockup.png`), stays top-right for the whole video and on the thumbnail: 19% of the
+frame width, 2.5% margin, one size and position throughout, no backing box, a soft **golden** glow behind it. The one
+exception is the full-screen logo video in the end sequence, where the logo is the picture. Never a redrawn logo: a
+generator that redraws it is rejected and the asset inserted. The glow must never turn into a grey or dirty patch on a
+bright frame: the ivory glow it replaces was made lighten-only for that reason (`film._logo_glow_graph`, Thakurda
+critique round 4, 12 Dec 2026). No caption, label or face sits under the mark; the label or framing moves instead.
 
 **Palette.** Maison maroon `#7a0a0a`, cream `#fff7ea`, gold `#e6c27a`; Subscribe pill `#c8102e`. Bengali text
 always checked in the render (shaping), in the Maison font, not a generic fallback.
@@ -53,7 +54,9 @@ story: the last story or credits frame holds first.
 - Sound: the logo video's own sound, then a passage of the film's own score. A spoken appeal only where an approved
   take exists.
 - No reward, pressure or false urgency for a like or a subscription. The logo pixels are never redrawn.
-- A film published as "made for kids" gets no clickable end screen from YouTube; the card is then picture only.
+- No video is declared "made for kids" (owner, 23 December 2026). Every film is made and packaged for a general adult
+  audience so that this is true. A film that is in fact directed at children is held before publication and brought
+  to the owner; it is never published with a false audience declaration.
 - The master's sidecar records the end sequence's source files and hashes; a master without it is not complete.
 
 ## No plain black or dark opening or closing (owner rule, 10 Dec 2026)
