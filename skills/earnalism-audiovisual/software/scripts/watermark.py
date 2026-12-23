@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""The "Logo watermark" rule of references/bookends.md: the approved lockup top-right for the whole video,
+19% of the frame width, 2.5% margin (of the width, top and right), a soft golden glow behind it, no backing box.
+
+The lockup file is only resampled to size, once, never redrawn or recoloured. The glow is a screen blend of gold
+on the picture, and luma is then taken as max(original, glowed), so the glow can never darken the picture.
+
+  python3 watermark.py --size 1920x1080 --out DIR                      # assets + filtergraph to splice in
+  python3 watermark.py --size 1920x1080 --out DIR --until 519.6        # off from 519.6 s (the end logo video)
+  python3 watermark.py --size 1920x1080 --out DIR --apply in.mp4 preview.mp4 [--ss S --seconds T]
+
+To apply in the assembly's own encode: add the printed -i inputs after the assembly's inputs, append the printed
+graph to its filtergraph with the assembly's last video label as --in-label, and map the --out-label.
+The picture must be BT.709 limited range yuv420p (every film master is). Stills, offline, nothing generated.
+"""
+import argparse
+import subprocess
+from pathlib import Path
+
+from PIL import Image, ImageChops, ImageFilter
+
+REPO = Path(__file__).resolve().parents[4]
+LOCKUP = REPO / "production/audiovisual/thakurda/thumbnail/lockup.png"
+WIDTH_FRAC, MARGIN_FRAC = 0.19, 0.025
+GOLD = (255, 208, 112)   # the light's colour; screened, so it only adds
+HALO = 0.80              # strength of the halo that follows the lockup's shapes
+AURA = 0.22              # strength of the wide faint light around it
+
+
+def even(v):
+    return int(round(v / 2)) * 2
+
+
+def layout(W, H):
+    """(lockup width, lockup height, lockup x, lockup y, glow box (x, y, w, h)), all even for 4:2:0."""
+    lw = even(W * WIDTH_FRAC)
+    lh = even(lw * 720 / 2400)
+    mg = even(W * MARGIN_FRAC)
+    x, y = W - mg - lw, mg
+    pad = even(lh * 0.6)
+    bx, by = max(0, x - pad), max(0, y - pad)
+    return lw, lh, x, y, (bx, by, min(W, x + lw + pad) - bx, min(H, y + lh + pad) - by)
+
+
+def assets(W, H, out, lockup=LOCKUP):
+    """Writes lockup.png (resampled), glow.png (gold x strength, black elsewhere) and mask.png (where the glow
+    acts) for a W x H frame into `out`; returns their paths and the layout."""
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    lw, lh, x, y, box = layout(W, H)
+    mark = Image.open(lockup).convert("RGBA").resize((lw, lh), Image.LANCZOS)
+    bx, by, bw, bh = box
+    ink = Image.new("L", (bw, bh), 0)
+    ink.paste(mark.getchannel("A"), (x - bx, y - by))
+
+    def soft(grow, sigma, peak):
+        a = ink.filter(ImageFilter.MaxFilter(grow | 1)).filter(ImageFilter.GaussianBlur(sigma))
+        top = max(1, a.getextrema()[1])
+        return a.point(lambda v: round(min(1.0, 1.25 * v / top) * peak * 255))
+
+    strength = ImageChops.screen(soft(round(lh * 0.12), lh * 0.10, HALO), soft(round(lh * 0.25), lh * 0.24, AURA))
+    # feather to exactly zero at the box edges that are inside the frame
+    f = max(2, lh // 5)
+    px = strength.load()
+    for j in range(bh):
+        for i in range(bw):
+            d = min(i if bx else f, j if by else f, bw - 1 - i if bx + bw < W else f,
+                    bh - 1 - j if by + bh < H else f)
+            if d < f:
+                px[i, j] = px[i, j] * d // f
+    glow = Image.merge("RGB", [strength.point(lambda v, c=c: round(v * c / 255)) for c in GOLD])
+    paths = {n: out / f"watermark-{n}-{W}x{H}.png" for n in ("glow", "mask", "lockup")}
+    glow.save(paths["glow"])
+    strength.point(lambda v: min(255, v * 16)).save(paths["mask"])
+    mark.save(paths["lockup"])
+    return paths, (lw, lh, x, y, box)
+
+
+def filtergraph(W, H, in_label="0:v", first_input=1, out_label="wm", until=None):
+    """The filtergraph; inputs first_input, +1, +2 are glow.png, mask.png, lockup.png (no -loop needed)."""
+    _, _, x, y, (bx, by, bw, bh) = layout(W, H)
+    g, m, l = first_input, first_input + 1, first_input + 2
+    on = "" if until is None else f":enable='lt(t,{until:.3f})'"
+    rnd = "flags=accurate_rnd+full_chroma_int"
+    return ";".join([
+        f"[{in_label}]split=2[wm_main][wm_cut]",
+        f"[wm_cut]crop={bw}:{bh}:{bx}:{by},split=3[wm_o1][wm_o2][wm_o3]",
+        f"[{g}:v]format=gbrp[wm_g]",
+        f"[wm_o1]scale=in_color_matrix=bt709:in_range=tv:{rnd},format=gbrp[wm_rgb]",
+        f"[wm_rgb][wm_g]blend=all_mode=screen,scale=out_color_matrix=bt709:out_range=tv:{rnd},"
+        "format=yuv420p[wm_lit]",
+        "[wm_lit][wm_o2]blend=c0_mode=lighten:c1_mode=normal:c2_mode=normal[wm_safe]",
+        # the mask's samples are weights, kept 0..255 and tagged like the video (see film._logo_glow_graph)
+        f"[{m}:v]scale=in_range=full:out_range=full,format=yuv420p,setparams=range=tv[wm_k]",
+        "[wm_o3][wm_safe][wm_k]maskedmerge[wm_box]",
+        f"[wm_main][wm_box]overlay=x={bx}:y={by}{on}[wm_glowed]",
+        f"[{l}:v]scale=out_color_matrix=bt709:out_range=tv:{rnd},format=yuva420p[wm_l]",
+        f"[wm_glowed][wm_l]overlay=x={x}:y={y}{on}[{out_label}]",
+    ])
+
+
+def inputs(paths):
+    return [a for n in ("glow", "mask", "lockup") for a in ("-i", str(paths[n]))]
+
+
+def apply(src, dst, paths, W, H, ss=None, seconds=None, until=None, crf=16):
+    cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y"]
+    cmd += [] if ss is None else ["-ss", str(ss)]
+    cmd += [] if seconds is None else ["-t", str(seconds)]
+    if until is not None:
+        until -= ss or 0
+    cmd += ["-i", str(src), *inputs(paths), "-filter_complex", filtergraph(W, H, until=until),
+            "-map", "[wm]", "-map", "0:a?", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
+            "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709",
+            "-color_trc", "bt709", "-c:a", "copy", "-movflags", "+faststart", str(dst)]
+    subprocess.run(cmd, check=True)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--size", required=True, help="frame size, e.g. 1920x1080")
+    ap.add_argument("--out", required=True, help="folder for the three overlay PNGs")
+    ap.add_argument("--in-label", default="0:v")
+    ap.add_argument("--first-input", type=int, default=1, help="input index of glow.png in the assembly command")
+    ap.add_argument("--out-label", default="wm")
+    ap.add_argument("--until", type=float, help="seconds; the mark is off from here (the end logo video)")
+    ap.add_argument("--apply", nargs=2, metavar=("IN", "OUT"))
+    ap.add_argument("--ss", type=float)
+    ap.add_argument("--seconds", type=float)
+    a = ap.parse_args(argv)
+    W, H = (int(v) for v in a.size.lower().split("x"))
+    paths, _ = assets(W, H, a.out)
+    if a.apply:
+        apply(*a.apply, paths, W, H, ss=a.ss, seconds=a.seconds, until=a.until)
+        return
+    print("inputs:", " ".join(inputs(paths)))
+    print("filtergraph:", filtergraph(W, H, a.in_label, a.first_input, a.out_label, a.until))
+
+
+if __name__ == "__main__":
+    main()
