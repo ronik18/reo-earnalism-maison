@@ -2,7 +2,7 @@
 //   node e2e/device/run.mjs android|ios|self-test [--out DIR] [--port N] [--device N] [--sizes 360,390]
 //   node e2e/device/run.mjs ios --url URL --seed FILE | ios --simulator
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { parseArgs, promisify } from "node:util";
@@ -10,6 +10,7 @@ import { androidDriver } from "./android.mjs";
 import { MANUAL, runChecks } from "./checks.mjs";
 import { emulatedDriver } from "./emulated.mjs";
 import { iosDriver } from "./ios.mjs";
+import { onSignals, prepareEvidence, runCleanups } from "./lifecycle.mjs";
 import { preflight } from "./preflight.mjs";
 import { evidenceTitle, redact, summarize } from "./rules.mjs";
 import { ROOT, startSite } from "./site.mjs";
@@ -22,35 +23,36 @@ if (!drivers[platform]) {
   console.error("usage: node e2e/device/run.mjs android|ios|self-test [--out DIR] (see e2e/device/README.md)");
   process.exit(2);
 }
+const cleanups = [], secrets = [], home = homedir();
+const clean = (value) => redact(value, secrets, home);
+const say = (text) => console.error(clean(text));
+/** Puts back everything the run changed, last change first. */
+const cleanUp = () => runCleanups(cleanups, (message) => say(`could not clean up: ${message}`));
+for (const stream of [process.stdout, process.stderr]) stream.on("error", () => {}); // a closed terminal must not stop the putting back
+onSignals(process, cleanUp, (code) => process.exit(code), say);
+for (const event of ["uncaughtException", "unhandledRejection"]) process.on(event, (error) => {
+  say(`the run stopped: ${error?.message ?? error}`);
+  cleanUp().then(() => process.exit(1));
+});
+
 if (!(await preflight(platform, values))) process.exit(1);
 
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 const out = path.resolve(values.out ?? path.join(homedir(), "maison-device-evidence", `${stamp}-${platform}`));
-const inRepository = (folder) => !path.relative(ROOT, folder).startsWith("..");
-if (inRepository(out)) throw new Error("evidence has to be written outside the repository");
-await mkdir(out, { recursive: true });
-if (inRepository(await realpath(out))) throw new Error("evidence has to be written outside the repository");
-
-const cleanups = [], secrets = [];
-let cleaned;
-/** Puts back everything the run changed, last change first. Also on Ctrl-C. */
-const cleanUp = () => (cleaned ??= (async () => {
-  for (const undo of [...cleanups].reverse())
-    await Promise.resolve().then(undo).catch((error) => console.error(`could not clean up: ${redact(error.message, secrets)}`));
-})());
-for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.once(signal, () => cleanUp().then(() => process.exit(130)));
+await prepareEvidence(out, ROOT);
 
 const git = async (...args) => (await promisify(execFile)("git", args, { cwd: ROOT })).stdout.trim();
 const tests = [], geometry = {}, screenshots = [];
 const record = {
   test(entry) {
     tests.push(entry);
-    if (entry.outcome === "fail") console.log(redact(`FAIL ${entry.shape} ${entry.page} ${entry.id}: ${entry.detail}`, secrets));
+    if (entry.outcome === "fail") console.log(clean(`FAIL ${entry.shape} ${entry.page} ${entry.id}: ${entry.detail}`));
   },
   geometry: (shape, page, layout) => { geometry[`${shape} ${page}`] = layout; },
-  async screenshot(name, driver) {
+  /** `whole`: the whole screen of the device, where it has one to give; otherwise the page only. */
+  async screenshot(name, driver, whole) {
     const file = `${String(screenshots.length + 1).padStart(3, "0")}-${name}.png`;
-    await writeFile(path.join(out, file), await driver.screenshot());
+    await writeFile(path.join(out, file), await (whole && driver.screen ? driver.screen() : driver.screenshot()), { mode: 0o600 });
     screenshots.push(file);
   },
 };
@@ -75,14 +77,14 @@ try {
 
 const summary = summarize(tests);
 identity ??= { model: "no device was reached", os: "", browser: "", physical: false };
-await writeFile(path.join(out, "evidence.json"), `${JSON.stringify(redact({
+await writeFile(path.join(out, "evidence.json"), `${JSON.stringify(clean({
   title: evidenceTitle(identity), physical: identity.physical, platform,
   ...(platform === "ios" && { driverValidated: false }),
   device: identity, revision: await git("rev-parse", "HEAD"), uncommittedChanges: (await git("status", "--porcelain")) !== "",
   startedAt, finishedAt: new Date().toISOString(), completed: !broken, ...(broken && { stoppedBy: broken }),
   summary, manual: MANUAL, tests, geometry, screenshots,
-}, secrets), null, 2)}\n`);
-if (broken) console.error(`the run stopped: ${redact(broken, secrets)} (the site's logs are in ${work})`);
+}), null, 2)}\n`, { mode: 0o600 });
+if (broken) console.error(`${clean(`the run stopped: ${broken}`)} (the site's logs are in ${work})`);
 else await rm(work, { recursive: true, force: true });
 console.log(`${evidenceTitle(identity)}\n${summary.pass} passed, ${summary.fail} failed, ${summary.skip} skipped, ${summary.manual} to do by hand\nevidence: ${out}`);
 process.exitCode = broken || summary.fail ? 1 : 0;

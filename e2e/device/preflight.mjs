@@ -1,13 +1,13 @@
 // Says what a run would be missing, and the command or tap that fixes it. It changes nothing and runs none of those:
 // it only asks (asking adb for its devices starts adb's own local server).
-//   node e2e/device/preflight.mjs android|ios|self-test [--simulator --url URL --seed FILE]
+//   node e2e/device/preflight.mjs android|ios|self-test [--device N] [--simulator --url URL --seed FILE]
 import { execFile } from "node:child_process";
 import { existsSync, realpathSync } from "node:fs";
 import { statfs } from "node:fs/promises";
 import { connect } from "node:net";
 import { fileURLToPath } from "node:url";
 import { promisify, parseArgs } from "node:util";
-import { findAdb, readScreen } from "./android.mjs";
+import { adbDevices, findAdb, readScreen } from "./android.mjs";
 import { DEFAULT_PG, ROOT, defaultPython } from "./site.mjs";
 
 const run = promisify(execFile);
@@ -34,9 +34,16 @@ export function diagnose(facts, platform, options = {}) {
   }
   if (platform === "android") {
     need(facts.adb, "adb (Android platform tools)", "brew install --cask android-platform-tools");
-    const phones = facts.android ?? [];
-    if (!phones.length) need(false, facts.adb ? "No Android device is connected" : "An Android device (it cannot be looked for without adb)", ANDROID);
-    if (phones.length > 1) need(false, "More than one Android device or emulator", "unplug all but the one to test, or pass --device N (0 is the first)");
+    const listed = facts.android ?? [];
+    let phones = listed;
+    if (!listed.length) need(false, facts.adb ? "No Android device is connected" : "An Android device (it cannot be looked for without adb)", ANDROID);
+    else if (options.device !== undefined) {
+      phones = listed.filter((_, number) => String(number) === options.device);
+      if (!phones.length) need(false, `There is no device number ${options.device}`, `adb lists ${listed.length}: pass --device 0 to ${listed.length - 1}`);
+    } else if (listed.length > 1) {
+      need(false, "More than one Android device or emulator", "unplug all but the one to test, or pass --device N (0 is the first)");
+      phones = [];
+    }
     for (const phone of phones) {
       if (phone.state !== "device") {
         need(false, phone.state === "unauthorized" ? "USB debugging is not authorised for this computer" : `The device is ${phone.state}`,
@@ -72,8 +79,7 @@ const reachable = (port) => new Promise((done) => {
 
 async function androidDevices(adb) {
   if (!adb) return [];
-  const lines = (await output(adb, ["devices"])).split("\n").slice(1).map((line) => line.trim().split(/\s+/)).filter((parts) => parts.length >= 2);
-  return Promise.all(lines.map(async ([serial, state]) => {
+  return Promise.all((await adbDevices(adb)).map(async ({ serial, state }) => {
     if (state !== "device") return { state };
     const shell = (command) => output(adb, ["-s", serial, "shell", command]).catch(() => "");
     return { state, screen: readScreen(await shell("dumpsys power | grep mWakefulness="), await shell("dumpsys window | grep Lockscreen=")),
@@ -126,11 +132,17 @@ export async function preflight(platform, options) {
   return items.every((item) => item.ok);
 }
 
+export function cliOptions(argv) {
+  const { values, positionals } = parseArgs({ args: argv, allowPositionals: true,
+    options: { simulator: { type: "boolean" }, url: { type: "string" }, seed: { type: "string" }, device: { type: "string" } } });
+  return { platform: positionals[0], options: { ...values } };
+}
+
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { simulator: { type: "boolean" }, url: { type: "string" }, seed: { type: "string" } } });
-  if (!["android", "ios", "self-test"].includes(positionals[0])) {
+  const { platform, options } = cliOptions(process.argv.slice(2));
+  if (!["android", "ios", "self-test"].includes(platform)) {
     console.error("usage: node e2e/device/preflight.mjs android|ios|self-test");
     process.exit(2);
   }
-  process.exitCode = (await preflight(positionals[0], values)) ? 0 : 1;
+  process.exitCode = (await preflight(platform, options)) ? 0 : 1;
 }

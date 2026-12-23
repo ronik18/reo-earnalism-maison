@@ -8,12 +8,14 @@ import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { promisify } from "node:util";
-import { androidIdentity } from "./rules.mjs";
+import { detached } from "./lifecycle.mjs";
 import { chromiumPage } from "./page.mjs";
+import { androidIdentity } from "./rules.mjs";
 
 const run = promisify(execFile);
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
-const PROPS = ["ro.product.manufacturer", "ro.product.model", "ro.build.version.release", "ro.hardware", "ro.build.fingerprint", "ro.kernel.qemu", "ro.boot.qemu"];
+const PROPS = ["ro.product.manufacturer", "ro.product.model", "ro.build.version.release", "ro.hardware", "ro.build.fingerprint", "ro.build.characteristics",
+  "ro.kernel.qemu", "ro.boot.qemu"];
 
 /** adb on the PATH, or where Android Studio puts it; null if there is none. */
 export async function findAdb() {
@@ -25,6 +27,22 @@ export async function findAdb() {
     } catch { /* not there */ }
   }
   return null;
+}
+
+/** What `adb devices` lists, in its order: that order is what --device counts. */
+export async function adbDevices(adb) {
+  const { stdout } = await run(adb, ["devices"], { timeout: 20000 });
+  return stdout.split("\n").slice(1).map((line) => line.trim().split(/\s+/)).filter((parts) => parts.length >= 2).map(([serial, state]) => ({ serial, state }));
+}
+
+export function chooseSerial(serials, index) {
+  if (!serials.length) throw new Error("connect an Android device: adb lists none");
+  if (index === undefined) {
+    if (serials.length > 1) throw new Error("more than one device is connected: pass --device N (0 is the first)");
+    return serials[0];
+  }
+  if (!Number.isInteger(index) || index < 0 || index >= serials.length) throw new Error(`there is no device number ${index}: adb lists ${serials.length}`);
+  return serials[index];
 }
 
 /** Text for `adb shell input text`, which types with key events: spaces are written %s, and the phone's shell must not read it. */
@@ -52,40 +70,55 @@ export async function withRotationRestored(shell, cleanups, body) {
     if (!/^(null|[0-3])$/.test(value)) throw new Error(`the phone's rotation setting ${name} could not be read; nothing was changed`);
     before[name] = value;
   }
-  const restore = async () => {
-    for (const name of ["user_rotation", "accelerometer_rotation"])
-      await shell(before[name] === "null" ? `settings delete system ${name}` : `settings put system ${name} ${before[name]}`);
+  let restoring, turning = Promise.resolve();
+  const refuse = () => {
+    if (restoring || cleanups.stopping) throw new Error("the run is being stopped; the phone is not turned");
   };
+  const restore = () => (restoring ??= (async () => {
+    await turning.catch(() => {}); // a turn under way is let finish, and is then undone
+    const errors = [];
+    // Each is tried even if the other fails: auto-rotate above all must not be left off.
+    for (const name of ["user_rotation", "accelerometer_rotation"])
+      await shell(before[name] === "null" ? `settings delete system ${name}` : `settings put system ${name} ${before[name]}`).catch((error) => errors.push(error));
+    if (errors.length) throw errors[0];
+  })());
   cleanups.push(restore);
   try {
     return await body(async (turn) => {
-      await shell("settings put system accelerometer_rotation 0");
-      await shell(`settings put system user_rotation ${turn}`);
+      refuse();
+      await (turning = (async () => {
+        await shell("settings put system accelerometer_rotation 0");
+        refuse();
+        await shell(`settings put system user_rotation ${turn}`);
+      })());
     });
   } finally {
     await restore();
-    cleanups.splice(cleanups.indexOf(restore), 1);
+    if (cleanups.includes(restore)) cleanups.splice(cleanups.indexOf(restore), 1);
   }
 }
 
 export async function androidDriver({ port, base, index, cleanups, secrets }) {
   const { _android, chromium } = await import("@playwright/test");
   const adbAt = await findAdb();
+  if (!adbAt) throw new Error("adb is not installed");
+  // Serial numbers are known before anything that could put one in an error message.
+  const serials = (await adbDevices(adbAt)).map((entry) => entry.serial);
+  secrets.push(...serials);
+  const serial = chooseSerial(serials, index);
   const devices = await _android.devices({ omitDriverInstall: true });
-  if (!devices.length || (devices.length > 1 && index === undefined)) throw new Error("connect exactly one Android device, or pass --device N");
-  const device = devices[index ?? 0];
   cleanups.push(() => Promise.all(devices.map((each) => each.close())));
-  const serial = device.serial();
-  secrets.push(serial);
+  const device = devices.find((each) => each.serial() === serial);
+  if (!device) throw new Error("Playwright does not see the device adb lists; unlock it and allow USB debugging");
   const adb = async (...args) => (await run(adbAt, ["-s", serial, ...args])).stdout.trim();
   const shell = async (command) => (await device.shell(command)).toString();
   const props = Object.fromEntries(await Promise.all(PROPS.map(async (name) => [name, (await shell(`getprop ${name}`)).trim()])));
 
   // The phone's 127.0.0.1:port is this machine's 127.0.0.1:port for as long as the run lasts.
   await adb("reverse", `tcp:${port}`, `tcp:${port}`);
-  cleanups.push(() => adb("reverse", "--remove", `tcp:${port}`));
+  cleanups.push(() => detached(adbAt, ["-s", serial, "reverse", "--remove", `tcp:${port}`]));
   const local = await adb("forward", "tcp:0", "localabstract:chrome_devtools_remote");
-  cleanups.push(() => adb("forward", "--remove", `tcp:${local}`));
+  cleanups.push(() => detached(adbAt, ["-s", serial, "forward", "--remove", `tcp:${local}`]));
   const browser = await chromium.connectOverCDP(`http://127.0.0.1:${local}`, { noDefaults: true });
   cleanups.push(() => browser.close());
   const page = await browser.contexts()[0].newPage();
@@ -166,6 +199,7 @@ export async function androidDriver({ port, base, index, cleanups, secrets }) {
       await shell("input keyevent 4");
       await pause(600);
     },
-    screenshot: () => device.screenshot(), // the whole screen: status bar, address bar and keyboard included
+    screenshot: () => page.screenshot(), // the page only
+    screen: () => device.screenshot(), // the whole screen, keyboard and bars included: only where the keyboard must be seen
   };
 }

@@ -5,6 +5,7 @@ import { mkdirSync, openSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import path from "node:path";
 import { promisify } from "node:util";
+import { detached } from "./lifecycle.mjs";
 
 const run = promisify(execFile);
 export const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -12,7 +13,7 @@ export const DEFAULT_PG = "postgres://maison@127.0.0.1:55433";
 export const defaultPython = () => process.env.PY ?? path.join(ROOT, ".venv/bin/python");
 const DATABASE = "maison_tt_device";
 
-const portFree = (port) => new Promise((done) => {
+export const portFree = (port) => new Promise((done) => {
   const server = createServer().once("error", () => done(false));
   server.listen(port, "127.0.0.1", () => server.close(() => done(true)));
 });
@@ -39,11 +40,11 @@ export async function startSite({ port, work, cleanups, python = defaultPython()
       throw new Error(`the site could not be prepared (${name}); see ${path.join(work, `${name}.log`)}`);
     }
   };
-  const database = (statement) => step("database", python, ["-c",
-    "import sys, psycopg; psycopg.connect(sys.argv[1], autocommit=True).execute(sys.argv[2])", `${pg}/maison?sslmode=disable`, statement]);
+  const sql = (statement) => ["-c", "import sys, psycopg; psycopg.connect(sys.argv[1], autocommit=True).execute(sys.argv[2])", `${pg}/maison?sslmode=disable`, statement];
+  const database = (statement) => step("database", python, sql(statement));
   await database(`drop database if exists ${DATABASE}`);
   await database(`create database ${DATABASE}`);
-  cleanups.push(() => database(`drop database if exists ${DATABASE} with (force)`));
+  cleanups.push(() => detached(python, sql(`drop database if exists ${DATABASE} with (force)`), { cwd: ROOT, env }));
   await step("build", "npm", ["run", "build"]);
   await step("migrate", python, ["manage.py", "migrate", "--noinput"]);
   await step("seed", python, ["manage.py", "shell", "-c", "exec(open('e2e/local/seed_tt_pages.py').read())"]);

@@ -1,8 +1,11 @@
 // Safari on an iPhone or iPad (or, with --simulator, the Simulator), with plain WebDriver over HTTP to macOS
 // safaridriver. UNVALIDATED: this driver has never run against safaridriver or a device. Only its HTTP client is tested.
 import { spawn } from "node:child_process";
+import { connect } from "node:net";
+import path from "node:path";
 import { measureInPage } from "./measure.mjs";
 import { iosIdentity } from "./rules.mjs";
+import { portFree } from "./site.mjs";
 
 const ELEMENT = "element-6066-11e4-a52e-4f735466cecf";
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -34,13 +37,40 @@ export function webdriver(endpoint) {
   };
 }
 
-export async function iosDriver({ simulator, driverPort, cleanups, secrets }) {
+const listening = (port) => new Promise((done) => {
+  const socket = connect(port, "localhost", () => { socket.destroy(); done(true); });
+  socket.once("error", () => done(false));
+});
+
+/** Starts a driver program and waits for it to listen on `port`, or says why it does not. */
+export async function startDriverServer({ command, args, port, timeoutMs = 10000 }) {
+  if (!(await portFree(port)) || (await listening(port))) throw new Error(`port ${port} is in use; pass --driver-port`);
+  const child = spawn(command, args, { stdio: "ignore" });
+  let failed;
+  child.once("error", (error) => (failed = `could not be started (${error.code})`));
+  child.once("exit", (code, signal) => (failed ??= `stopped (${signal ?? `exit ${code}`})`));
+  for (const deadline = Date.now() + timeoutMs; !failed && Date.now() < deadline;) {
+    await pause(200);
+    if (!failed && (await listening(port))) return child;
+  }
+  child.kill();
+  throw new Error(`${path.basename(command)} ${failed ?? "did not listen in time"}`);
+}
+
+/** safaridriver's own words name the devices it saw, so only the reasons known to be harmless are repeated. */
+function sessionFailure(message) {
+  const reasons = ["Remote Automation", "Web Inspector", "not trusted", "not paired", "locked", "No matching capabilities"]
+    .filter((reason) => message.toLowerCase().includes(reason.toLowerCase()));
+  return `safaridriver could not open a session${reasons.length ? ` (it mentions: ${reasons.join(", ")})` : ""}. Check the one-time steps in e2e/device/README.md.`;
+}
+
+export async function iosDriver({ simulator, driverPort, cleanups, secrets, start = startDriverServer }) {
   // safaridriver listens on this machine only. `sudo safaridriver --enable` must have been run once, by a person.
-  const child = spawn("/usr/bin/safaridriver", ["-p", String(driverPort)], { stdio: "ignore" });
+  const child = await start({ command: "/usr/bin/safaridriver", args: ["-p", String(driverPort)], port: driverPort });
   cleanups.push(() => child.kill());
-  await pause(1500);
-  const driver = webdriver(`http://127.0.0.1:${driverPort}`);
-  const capabilities = await driver.open({ browserName: "safari", platformName: "iOS", "safari:useSimulator": simulator });
+  const driver = webdriver(`http://localhost:${driverPort}`);
+  const capabilities = await driver.open({ browserName: "safari", platformName: "iOS", "safari:useSimulator": simulator })
+    .catch((error) => { throw new Error(sessionFailure(error.message)); });
   cleanups.push(() => driver.close());
   secrets.push(capabilities["safari:deviceUDID"], capabilities["safari:deviceName"]);
   const probe = (name, argument) => driver.execute(measureInPage, [name, argument ?? null]);

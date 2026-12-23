@@ -15,7 +15,10 @@ export const MANUAL = [
   "Screen reader (VoiceOver, TalkBack): menu, forms, reader and player.",
 ];
 
-async function until(what, ms = 12000) {
+/** The waits, which the tests of this file take away. */
+const REAL = { pause, timeout: 12000 };
+
+async function until(what, { pause, timeout: ms }) {
   const end = Date.now() + ms;
   for (;;) {
     try {
@@ -29,7 +32,9 @@ async function until(what, ms = 12000) {
   }
 }
 
-export async function runChecks(driver, site, record) {
+export async function runChecks(driver, site, record, waits = REAL) {
+  const { pause } = waits;
+  const wait = (what) => until(what, waits);
   let shape = "";
   const add = (id, page, result) => record.test({ id, page, shape, ...result });
   /** One step of the run: if it breaks, that is its outcome, and the run goes on. */
@@ -42,26 +47,39 @@ export async function runChecks(driver, site, record) {
     }
   };
   const path = async () => (await driver.probe("location")).path;
+  const skip = (detail) => ({ outcome: "skip", detail });
+  const fail = (detail) => ({ outcome: "fail", detail });
   const settle = async () => {
-    await until(async () => (await driver.probe("location")).ready === "complete");
+    await wait(async () => (await driver.probe("location")).ready === "complete");
     await driver.probe("fonts");
     await pause(500);
   };
-  const open = async (address) => {
-    await driver.navigate(site.base + address);
+  /** Loads a page and makes sure it is that page: a new document, on the address asked for, answered, in the new design. */
+  const open = async (address, { within } = {}) => {
+    const asked = site.base + address;
+    await driver.probe("remember"); // marks the document being left
+    await driver.navigate(asked);
+    const loaded = await wait(async () => !(await driver.probe("same-document")) && (await driver.probe("location")).ready === "complete");
+    if (!loaded) throw new Error(`${address} did not load`);
     await settle();
+    const problem = rules.landingProblem(await driver.probe("landed"), asked, { within });
+    if (problem) throw new Error(problem);
   };
+  /** A turn that does not happen is a failure of the run, and the shape stays the one the device is really in. */
   const turnTo = async (name) => {
-    shape = name;
-    const turned = await driver.shape(name);
-    if (!turned) add("orientation", "all", { outcome: "manual", detail: `the device was not turned to ${name}; check it by hand` });
-    return turned;
+    if (await driver.shape(name)) {
+      shape = name;
+      return true;
+    }
+    record.test({ id: "orientation", page: "all", shape: name, ...fail(`the device was not turned to ${name}; nothing was checked in it`) });
+    return false;
   };
   const faults = async (page) => add("no-console-errors-or-policy-violations", page, rules.noFaults(await driver.faults(), driver.completeFaults));
 
   async function geometry(page) {
     const layout = await driver.probe("layout");
     record.geometry(shape, page, layout);
+    add("bars-present", page, rules.barsPresent(layout, page));
     add("no-sideways-scroll", page, rules.noSidewaysScroll(layout));
     add("safe-areas", page, rules.safeArea(layout));
     add("fixed-bars-fit", page, rules.barsFit(layout));
@@ -70,46 +88,59 @@ export async function runChecks(driver, site, record) {
     add("end-of-page-clear", page, rules.endClear(await driver.probe("end")));
   }
 
-  const inspect = (page, address) => step("page", page, async () => {
+  const inspect = (page, address, options) => step("page", page, async () => {
     await driver.faults();
-    await open(address);
+    await open(address, options);
     await record.screenshot(`${shape}-${page}`, driver);
     await geometry(page);
     const controls = await driver.probe("controls");
     add("touch-targets-24", page, rules.targetMinimum(controls));
     add("touch-targets-44", page, rules.targetComfort(controls));
     add("basic-accessibility", page, rules.basicAccessibility(await driver.probe("a11y")));
-    add("fonts-loaded-and-used", page, rules.fontsUsed(await driver.fonts()));
+    add("fonts-loaded-and-used", page, rules.fontsUsed(await driver.fonts(), { bengali: page.endsWith("-bengali") }));
     await faults(page);
   });
+
+  /** Whether the field that was tapped has the cursor and is in sight. */
+  const focusedField = async (selector) => ((await driver.probe("has-focus", selector)) ? rules.focusedVisible(await driver.probe("focused"))
+    : fail(`the tap did not put the cursor in ${selector}`));
+  const visibleHeight = async () => (await driver.probe("viewport")).visual.height;
+  const opening = async (before) => rules.keyboardOpened({ before, after: await visibleHeight(), inputShown: await driver.keyboardShown(), unsure: driver.keyboard.unsure });
+  const NOT_OPENED = "the keyboard did not open, so this was not checked";
 
   /** A tap on a field: the keyboard comes up, the field stays in sight, and closing the keyboard stays on the page. */
   const keyboard = (page, address, selector) => step("keyboard", page, async () => {
     await open(address);
     if (!driver.keyboard.real) {
-      add("keyboard-opens", page, { outcome: "skip", detail: "a desktop browser has no on-screen keyboard" });
+      add("keyboard-opens", page, skip("a desktop browser has no on-screen keyboard"));
       await driver.shortWindow(true);
       await driver.tap(selector);
-      add("field-visible-in-short-window", page, rules.focusedVisible(await driver.probe("focused")));
+      add("field-visible-in-short-window", page, await focusedField(selector));
       await record.screenshot(`${shape}-${page}-short-window`, driver);
       await driver.shortWindow(false);
       return;
     }
-    const before = (await driver.probe("viewport")).visual.height, urlBefore = (await driver.probe("location")).url;
+    if (await driver.keyboardShown()) await driver.closeKeyboard?.();
+    const before = await visibleHeight(), urlBefore = (await driver.probe("location")).url;
     await driver.tap(selector);
     await pause(800);
-    const after = (await driver.probe("viewport")).visual.height;
-    const opened = rules.keyboardOpened({ before, after, inputShown: await driver.keyboardShown(), unsure: driver.keyboard.unsure });
+    const opened = await opening(before);
     add("keyboard-opens", page, opened);
-    add("focused-field-visible", page, rules.focusedVisible(await driver.probe("focused")));
-    await record.screenshot(`${shape}-${page}-keyboard`, driver);
+    if (opened.outcome !== "pass") {
+      const unchecked = { outcome: opened.outcome === "manual" ? "manual" : "skip", detail: NOT_OPENED };
+      add("focused-field-visible", page, unchecked);
+      add("keyboard-closes", page, unchecked);
+      await record.screenshot(`${shape}-${page}-keyboard`, driver, true);
+      return void (await driver.probe("blur"));
+    }
+    add("focused-field-visible", page, await focusedField(selector));
+    await record.screenshot(`${shape}-${page}-keyboard`, driver, true); // the whole screen: the keyboard has to be seen
     if (!driver.closeKeyboard) {
       add("keyboard-closes", page, { outcome: "manual", detail: "close the keyboard with Done: the page must stay and fill the screen again" });
       return void (await driver.probe("blur"));
     }
-    if (opened.outcome !== "pass") return;
     await driver.closeKeyboard();
-    const closed = (await driver.probe("viewport")).visual.height;
+    const closed = await visibleHeight();
     add("keyboard-closes", page, rules.keyboardClosed({ before, after: closed, inputShown: await driver.keyboardShown(), urlBefore, urlAfter: (await driver.probe("location")).url }));
     await driver.probe("blur");
   });
@@ -129,73 +160,109 @@ export async function runChecks(driver, site, record) {
     await put();
     await driver.tap("form[data-auth-form] input[name=password_purpose_consent]");
     await driver.tap("form[data-auth-form] button[type=submit]");
-    const signedIn = await until(async () => !(await path()).includes("sign-in"));
-    add("sign-in-with-the-seeded-account", "sign-in", result(signedIn, signedIn ? "" : "still on the sign-in page"));
+    const signedIn = await wait(async () => {
+      const at = await driver.probe("landed");
+      return at.member && !at.path.includes("sign-in");
+    });
+    add("sign-in-with-the-seeded-account", "sign-in", result(signedIn, signedIn ? "" : "no member is signed in"));
     return signedIn;
   });
 
   const search = () => step("search", "search", async () => {
     await open("/en/search/");
+    const before = await visibleHeight();
     await write("#lib-q", "river");
-    add("field-visible-while-typing", "search", rules.focusedVisible(await driver.probe("focused")));
+    add("field-visible-while-typing", "search", !driver.keyboard.real ? skip("a desktop browser has no on-screen keyboard")
+      : (await opening(before)).outcome === "pass" ? await focusedField("#lib-q") : skip(NOT_OPENED));
     await driver.enter();
-    const found = await until(async () => (await driver.probe("location")).search.includes("q=river") && (await driver.probe("count", 'main a[href*="/titles/"]')));
+    const found = await wait(async () => {
+      const at = await driver.probe("landed");
+      return new URL(at.url).searchParams.get("q") === "river" && at.design && at.status < 400 && (await driver.probe("count", `main a[href*="/titles/${EN}/"]`));
+    });
     add("search-finds-the-seeded-title", "search", result(found, found ? "" : "no result for \"river\""));
   });
 
+  /** Saves a display name no earlier run can have left there. */
   const account = () => step("account-form", "settings", async () => {
-    const field = "main input[name=display_name]";
+    const field = "main input[name=display_name]", value = `Replica ${Date.now().toString(36)}`;
     await open("/en/settings/");
-    await until(() => driver.probe("count", field));
-    if (!(await driver.probe("value", field))) await write(field, "Replica Reader");
+    if (!(await wait(() => driver.probe("count", field)))) throw new Error("the account form did not appear");
+    await driver.probe("empty", field);
+    await write(field, value);
     await put();
+    const typed = await driver.probe("value", field);
     await driver.tap("main form:has(input[name=display_name]) button");
     await pause(1500);
     await open("/en/settings/");
-    const saved = await until(async () => (await driver.probe("value", field)) === "Replica Reader");
-    add("account-form-saves", "settings", result(saved, saved ? "" : "the display name was not kept"));
+    const saved = typed === value && (await wait(async () => (await driver.probe("value", field)) === value));
+    add("account-form-saves", "settings", result(saved, saved ? "" : typed === value ? "the new name was not kept" : `typing left "${typed}" in the field`));
     await faults("settings");
   });
 
   const reader = () => step("reader", "reader", async () => {
     await driver.faults();
-    await open(`/en/read/${EN}/`);
+    await open(`/en/read/${EN}/`, { within: true });
     const first = await path();
     await driver.tap(`#reader a[href*="/en/read/${EN}/"]`);
-    const next = await until(async () => (await path()) !== first);
-    add("reader-next-chapter", "reader", result(next, next ? "" : "the next chapter did not open"));
+    const next = await wait(async () => (await path()) !== first);
+    add("reader-next-chapter", "reader", result(next, next ? "" : "the other chapter did not open"));
+    if (!next) return void add("reader-back", "reader", skip("not checked: the other chapter did not open"));
     await settle();
     await driver.back();
-    const back = await until(async () => (await path()) === first);
+    const back = await wait(async () => (await path()) === first);
     add("reader-back", "reader", result(back, back ? "the back key or gesture returned to the first chapter" : "back did not return"));
     await faults("reader");
   });
 
+  const playing = () => driver.probe("audio");
   const moving = async () => {
-    const first = await driver.probe("audio");
+    const first = await playing();
     await pause(1500);
-    return rules.audioAdvances([first, await driver.probe("audio")]);
+    return rules.audioAdvances([first, await playing()]);
   };
 
+  /** The full player's own controls, each of which has to move the position or change the part. */
+  async function controls() {
+    const back = ".pl-deck > .pl-rnd:has(+ .pl-play)", forward = ".pl-deck > .pl-play + .pl-rnd";
+    const press = (id, selector, judge, arrived = async () => {}) => step(id, "play", async () => {
+      const before = await playing();
+      await driver.tap(selector);
+      await arrived(before);
+      await pause(500);
+      add(id, "play", judge(before, await playing()));
+    });
+    const start = await playing();
+    // A tap in the middle of the scrubber proves nothing from the middle.
+    if (start && Math.abs(start.time - start.duration / 2) <= 12) for (let again = 0; again < 2; again++) await driver.tap(back);
+    await press("audio-scrubber", ".pl-wave", (before, after) => rules.audioScrubbed(before, after, 0.5));
+    await press("audio-forward-30", forward, (before, after) => rules.audioSkipped(before, after, 30));
+    await press("audio-back-15", back, (before, after) => rules.audioSkipped(before, after, -15));
+    await press("audio-part-change", ".parts-list > li > button:not([aria-current])", rules.audioPartChanged,
+      (before) => wait(async () => (await playing())?.src !== before?.src));
+    add("audio-advances-after-the-controls", "play", await moving());
+  }
+
   const listening = (portrait, landscape) => step("audiobook", "play", async () => {
-    await turnTo(portrait);
+    if (!(await turnTo(portrait))) return;
     await driver.faults();
     await open(`/en/play/${EN}/`);
-    await until(() => driver.probe("count", ".pl-play"));
+    if (!(await wait(() => driver.probe("count", ".pl-play")))) throw new Error("the player did not appear");
     await driver.tap(".pl-play");
-    await until(async () => (await driver.probe("audio"))?.time > 0);
+    await wait(async () => (await playing())?.time > 0);
     add("audio-plays", "play", await moving());
+    await controls();
     await driver.probe("remember");
     const library = '.tt-nav a[href="/en/explore/"]';
-    if ((await driver.probe("menu")).button) {
+    const closed = await driver.probe("menu");
+    if (closed.button) {
       await driver.tap(".tt-menu-btn");
-      const menu = await driver.probe("menu");
-      add("header-menu-opens", "play", result(menu.expanded && menu.links > 0, `${menu.links} links shown`));
+      const menu = await driver.probe("menu"), opened = menu.expanded && menu.links > 0;
+      add("header-menu-opens", "play", result(opened, `${menu.links} links shown`));
       await record.screenshot(`${shape}-play-menu`, driver);
-      add("audio-advances-with-menu-open", "play", await moving());
-    } else add("header-menu-opens", "play", { outcome: "skip", detail: "a window this wide shows the links themselves" });
+      add("audio-advances-with-menu-open", "play", opened ? await moving() : fail("the menu did not open"));
+    } else add("header-menu-opens", "play", closed.links ? skip("a window this wide shows the links themselves") : fail("there is no menu button and no link is shown"));
     await driver.tap(library);
-    await until(async () => (await path()) === "/en/explore/");
+    if (!(await wait(async () => (await path()) === "/en/explore/"))) throw new Error("the menu link did not open /en/explore/");
     await settle();
     add("page-change-keeps-the-document", "explore", result(await driver.probe("same-document"), ""));
     add("audio-advances-after-page-change", "explore", await moving());
@@ -210,12 +277,13 @@ export async function runChecks(driver, site, record) {
       await turnTo(portrait);
     }
     await driver.tap(".tt-head__home");
-    await until(async () => (await path()) === "/en/");
+    if (!(await wait(async () => (await path()) === "/en/"))) throw new Error("the header's home link did not open /en/");
     await settle();
     add("audio-advances-after-page-change", "home", await moving());
+    const was = await playing();
     await driver.tap("#persistent-media .pl-play");
     await pause(500);
-    add("mini-player-pauses", "home", result((await driver.probe("audio"))?.paused, ""));
+    add("mini-player-pauses", "home", was && !was.paused ? result((await playing())?.paused, "") : fail("the audio was not playing, so pausing proves nothing"));
     await faults("audiobook");
   });
 
@@ -238,7 +306,7 @@ export async function runChecks(driver, site, record) {
     if (!(await turnTo(name))) continue;
     for (const [page, address] of [["vault", "/en/vault/"], ["vault-lists", "/en/vault/?tab=lists"], ["settings", "/en/settings/"], ["reader", `/en/read/${EN}/`],
       ["reader-bengali", `/en/read/${BN}/`], ["play", `/en/play/${EN}/`]])
-      await inspect(page, address);
+      await inspect(page, address, { within: address.startsWith("/en/read/") }); // the reader sends a member on to their chapter
     await keyboard("new-list-name", "/en/vault/?tab=lists", "main form input[name=name]");
     await keyboard("account-name", "/en/settings/", "main input[name=display_name]");
     await keyboard("account-new-password", "/en/settings/", "main input[name=new_password]");

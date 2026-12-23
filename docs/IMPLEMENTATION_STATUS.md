@@ -81,6 +81,7 @@ Checked locally: `web/test_tt_*.py`, with the design-independent suites run agai
 **Before the switch to tt:**
 
 - A check on a real phone of the on-screen keyboard with a focused field, and of a safe-area inset.
+- A decision on a phone held sideways while audio plays. In Chromium windows of 740x360 and 844x390, the header (60px), the mini player (123px) and the tab bar (57px) leave 120px and 150px of the window for the page, less than half; at 932x430, which has no tab bar, the check passes. The design is unchanged; changing it needs the owner.
 
 ## Next integration action
 

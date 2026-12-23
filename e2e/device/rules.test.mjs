@@ -20,8 +20,10 @@ test("sideways scroll and cut-off content fail", () => {
   assert.match(rules.noSidewaysScroll(layout({ cut: ["BUTTON.x"] })).detail, /BUTTON\.x/);
 });
 
-test("without viewport-fit=cover the browser keeps the page off the notch; with it, the bars must", () => {
-  assert.equal(outcome(rules.safeArea(layout())), "pass");
+test("safe areas pass only when there are insets to measure and the bars keep clear of them", () => {
+  // Without viewport-fit=cover, and on a screen with no notch, the page reads 0 everywhere: nothing has been measured.
+  assert.equal(outcome(rules.safeArea(layout())), "skip");
+  assert.equal(outcome(rules.safeArea(layout({ viewportFit: "cover" }))), "skip");
   const inset = { top: 47, right: 0, bottom: 34, left: 0 };
   const low = [bar("tt-tabs", 787, 57, [{ label: "Library", x: 0, y: 790, width: 60, height: 54 }])];
   assert.equal(outcome(rules.safeArea(layout({ viewportFit: "cover", safeArea: inset, bars: low }))), "fail");
@@ -75,7 +77,12 @@ test("fonts must be loaded, and drawn with where the browser can say", () => {
   const ui = { key: "ui", stack: '"DM Sans", "Noto Sans Bengali", sans-serif', platform: null };
   assert.equal(outcome(rules.fontsUsed(fonts(["DM Sans"], ui))), "pass");
   assert.equal(outcome(rules.fontsUsed(fonts([], ui))), "fail");
-  assert.equal(outcome(rules.fontsUsed({ loaded: [], samples: [] })), "skip");
+  assert.equal(outcome(rules.fontsUsed({ loaded: [], samples: [] })), "fail");
+  // A Bengali page needs Bengali text in its content; a language name in the header is not that.
+  const latin = { key: "ui", stack: '"DM Sans"', platform: null, main: true };
+  assert.equal(outcome(rules.fontsUsed(fonts(["DM Sans"], latin), { bengali: true })), "fail");
+  assert.equal(outcome(rules.fontsUsed(fonts(["Noto Serif Bengali"], { ...bn, main: false }), { bengali: true })), "fail");
+  assert.equal(outcome(rules.fontsUsed(fonts(["Noto Serif Bengali"], { ...bn, main: true }), { bengali: true })), "pass");
 });
 
 test("the keyboard opened, the field stays in sight, and back closes the keyboard without leaving the page", () => {
@@ -93,6 +100,51 @@ test("the keyboard opened, the field stays in sight, and back closes the keyboar
   assert.equal(outcome(rules.keyboardClosed(closed)), "pass");
   for (const broken of [{ after: 460 }, { inputShown: true }, { urlAfter: "/b" }])
     assert.equal(outcome(rules.keyboardClosed({ ...closed, ...broken })), "fail", JSON.stringify(broken));
+});
+
+test("a page with no controls at all has not had its touch targets checked", () => {
+  assert.equal(outcome(rules.targetMinimum([])), "fail");
+  assert.equal(outcome(rules.targetComfort([])), "fail");
+});
+
+test("each page has its bars, by the width of the window", () => {
+  assert.deepEqual(rules.requiredBars("home", 390), ["tt-strip", "tt-tabs"]);
+  assert.deepEqual(rules.requiredBars("home", 932), ["tt-strip"]);
+  assert.deepEqual(rules.requiredBars("sample", 390), ["tt-strip"]);
+  assert.deepEqual(rules.requiredBars("reader-bengali", 390), ["room-top"]);
+  assert.deepEqual(rules.requiredBars("explore-with-mini-player", 390), ["tt-strip", "tt-tabs", "persistent-media"]);
+  assert.equal(outcome(rules.barsPresent(layout(), "home")), "pass");
+  assert.equal(outcome(rules.barsPresent(layout({ bars: [bar("tt-strip", 0, 60)] }), "home")), "fail");
+});
+
+test("seeking has to move the audio by what was asked, and a change of part to another recording", () => {
+  const at = (time, more = {}) => ({ time, paused: false, duration: 110, part: "Opening", src: "/a", ...more });
+  assert.equal(outcome(rules.audioSkipped(at(40), at(72), 30)), "pass");
+  assert.equal(outcome(rules.audioSkipped(at(40), at(28), -15)), "pass");
+  for (const [before, after, by] of [[at(40), at(42), 30], [at(40), at(41), -15], [at(40), at(90), 30], [null, at(1), 30], [at(40), null, -15]])
+    assert.equal(outcome(rules.audioSkipped(before, after, by)), "fail", JSON.stringify([before, after, by]));
+  assert.equal(outcome(rules.audioScrubbed(at(3), at(56), 0.5)), "pass");
+  assert.equal(outcome(rules.audioScrubbed(at(3), at(5), 0.5)), "fail");
+  assert.equal(outcome(rules.audioScrubbed(at(54), at(55), 0.5)), "fail", "a position that was there already proves nothing");
+  assert.equal(outcome(rules.audioPartChanged(at(70), at(1, { part: "Morning", src: "/b" }))), "pass");
+  for (const after of [at(71), at(1), at(1, { src: "/b" }), at(60, { part: "Morning", src: "/b" }), null])
+    assert.equal(outcome(rules.audioPartChanged(at(70), after)), "fail", JSON.stringify(after));
+});
+
+test("a page has landed only on the address asked for, answered well, in the new design", () => {
+  const landed = { url: "http://x.test/en/vault/?tab=lists", path: "/en/vault/", status: 200, design: true };
+  const asked = "http://x.test/en/vault/?tab=lists";
+  assert.equal(rules.landingProblem(landed, asked), "");
+  assert.match(rules.landingProblem({ ...landed, url: "http://x.test/en/sign-in/" }, asked), /landed on \/en\/sign-in\//);
+  assert.match(rules.landingProblem({ ...landed, url: "http://x.test/en/vault/" }, asked), /tab=lists/);
+  assert.match(rules.landingProblem({ ...landed, url: "http://other.test/en/vault/?tab=lists" }, asked), /other\.test/);
+  assert.match(rules.landingProblem({ ...landed, status: 503 }, asked), /503/);
+  assert.match(rules.landingProblem({ ...landed, status: null }, asked), /status/);
+  assert.match(rules.landingProblem({ ...landed, design: false }, asked), /design/);
+  // The reader sends a member on to the chapter they were at.
+  const chapter = { ...landed, url: "http://x.test/en/read/1/2/", path: "/en/read/1/2/" };
+  assert.match(rules.landingProblem(chapter, "http://x.test/en/read/1/"), /landed on/);
+  assert.equal(rules.landingProblem(chapter, "http://x.test/en/read/1/", { within: true }), "");
 });
 
 test("audio counts as playing only when its clock moves", () => {
@@ -117,7 +169,9 @@ test("only a real Android phone is marked physical", () => {
   assert.equal(rules.androidIdentity(phone, "192.168.1.20:5555").physical, true);
   assert.equal(rules.androidIdentity(phone, "emulator-5554").physical, false);
   for (const emulated of [{ "ro.hardware": "ranchu" }, { "ro.hardware": "" }, { "ro.kernel.qemu": "1" }, { "ro.boot.qemu": "1" },
-    { "ro.product.model": "sdk_gphone64_arm64" }, { "ro.build.fingerprint": "generic/vbox86p/x:12" }])
+    { "ro.product.model": "sdk_gphone64_arm64" }, { "ro.build.fingerprint": "generic/vbox86p/x:12" }, { "ro.build.characteristics": "nosdcard,emulator" },
+    { "ro.product.manufacturer": "Genymotion" }, { "ro.product.manufacturer": "Waydroid" }, { "ro.hardware": "redroid" }, { "ro.product.model": "redroid13_arm64" },
+    { "ro.hardware": "android_x86_64" }, { "ro.product.model": "Subsystem for Android(TM)" }, { "ro.product.manufacturer": "unknown" }, { "ro.product.manufacturer": "" }])
     assert.equal(rules.androidIdentity({ ...phone, ...emulated }, "39041FDJH00ABC").physical, false, JSON.stringify(emulated));
 });
 
@@ -137,6 +191,16 @@ test("evidence is titled as emulated unless the device is physical, and carries 
   assert.match(rules.evidenceTitle({ physical: true, model: "Google Pixel 8" }), /^Physical device run: Google Pixel 8$/);
   assert.deepEqual(rules.redact({ a: ["device 39041FDJH00ABC offline"], b: 2, c: null }, ["39041FDJH00ABC", ""]),
     { a: ["device [device] offline"], b: 2, c: null });
+});
+
+test("names of devices and of people's folders do not reach the evidence", () => {
+  const written = rules.redact(["no 00008110-001A2B3C4D5E001E", "old 0123456789abcdef0123456789abcdef01234567",
+    "sim 1B4E28BA-2FA1-11D2-883F-0016D3CCA427", "at /Users/asha/Documents/repo/x.mjs and /home/ravi/.cache", "in /srv/asha-home/y",
+    "/en/titles/20000000-0000-4000-8000-000000000001/"], [], "/srv/asha-home").join(" | ");
+  assert.doesNotMatch(written, /00008110|0123456789abcdef|1B4E28BA|asha|ravi/);
+  assert.match(written, /~\/Documents\/repo/);
+  // The addresses of the site, which are not a device's, are kept.
+  assert.match(written, /20000000-0000-4000-8000-000000000001/);
 });
 
 test("a run passes only without failures, and says what was not checked", () => {

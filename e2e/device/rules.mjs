@@ -12,7 +12,8 @@ export const noSidewaysScroll = ({ overflowPx, cut }) =>
   verdict([...(overflowPx > 0 ? [`the page is ${overflowPx}px too wide`] : []), ...(cut.length ? [`outside the window: ${cut.join(", ")}`] : [])]);
 
 export function safeArea({ viewportFit, safeArea: inset, viewport, bars }) {
-  if (viewportFit !== "cover") return pass("no viewport-fit=cover, so the browser itself keeps the page clear of the notch and the home indicator");
+  if (viewportFit !== "cover") return skip("no viewport-fit=cover, so the insets read 0 in the page: nothing to measure; look at the notch and home indicator");
+  if (!Object.values(inset).some(Boolean)) return skip("every inset reads 0 on this screen: nothing to measure");
   const problems = bars.flatMap((bar) => bar.controls
     .filter((c) => c.x < inset.left - 1 || c.y < inset.top - 1 || c.x + c.width > viewport.width - inset.right + 1 || c.y + c.height > viewport.height - inset.bottom + 1)
     .map((c) => `${c.label} in ${bar.name} reaches into the unsafe area`));
@@ -35,15 +36,26 @@ export function roomBetweenBars({ viewport, bars }) {
   return taken > viewport.height / 2 ? fail(`${detail}: ${viewport.height - taken}px left for the page`) : pass(detail);
 }
 
+/** The bars each page of the design has. The tab bar is for windows narrower than 900px; a reading page has its own bar. */
+export function requiredBars(page, width) {
+  if (page.startsWith("reader")) return ["room-top"];
+  return ["tt-strip", ...(width < 900 && page !== "sample" ? ["tt-tabs"] : []), ...(page === "explore-with-mini-player" ? ["persistent-media"] : [])];
+}
+export function barsPresent({ viewport, bars }, page) {
+  const missing = requiredBars(page, viewport.width).filter((name) => !bars.some((bar) => bar.name === name));
+  return verdict(missing.map((name) => `${name} is not there`), bars.map((bar) => bar.name).join(", "));
+}
+
 export const nothingUnderBars = (covered) => verdict(listed(covered.map(({ target, by }) => `${target} stays under ${by}`)));
 export const endClear = ({ hidden }) => verdict(listed(hidden.map(({ text, by }) => `"${text}" at the end of the page is under ${by}`)));
 
 const smallerThan = (controls, size) => [...new Set(controls.filter((c) => !c.inline && (c.width < size - 0.5 || c.height < size - 0.5))
   .map((c) => `${c.label} ${Math.round(c.width)}x${Math.round(c.height)}`))];
+const targets = (controls, size) => (controls.length ? verdict(listed(smallerThan(controls, size))) : fail("no controls were found on the page"));
 /** WCAG 2.2 AA, success criterion 2.5.8. */
-export const targetMinimum = (controls) => verdict(listed(smallerThan(controls, 24)));
+export const targetMinimum = (controls) => targets(controls, 24);
 /** The size this design aims at. */
-export const targetComfort = (controls) => verdict(listed(smallerThan(controls, 44)));
+export const targetComfort = (controls) => targets(controls, 44);
 
 export function basicAccessibility({ unnamed, withoutAlt, headings, lang, zoomBlocked, unmarkedBengali }) {
   return verdict([
@@ -57,9 +69,10 @@ export function basicAccessibility({ unnamed, withoutAlt, headings, lang, zoomBl
 }
 
 /** Every sampled text has its font loaded and, where the browser can say which font drew it, drew with the site's own. */
-export function fontsUsed({ loaded, samples }) {
-  if (!samples.length) return skip("no text to look at");
+export function fontsUsed({ loaded, samples }, { bengali = false } = {}) {
+  if (!samples.length) return fail("no text to look at");
   const problems = [], seen = [];
+  if (bengali && !samples.some((sample) => sample.key === "bn" && sample.main)) problems.push("no Bengali text is shown in the page's content");
   for (const { key, stack, platform } of samples) {
     const families = stack.split(",").map((family) => family.trim().replace(/["']/g, ""));
     const wanted = key === "bn" ? families.find((family) => /Bengali/.test(family)) : families[0];
@@ -102,6 +115,41 @@ export function audioAdvances(samples) {
   return last.time - first.time >= 0.3 ? pass(`currentTime ${first.time.toFixed(1)}s to ${last.time.toFixed(1)}s`) : fail(`currentTime stayed at ${last.time.toFixed(1)}s`);
 }
 
+// ---- the audiobook's controls. `before` and `after` are what the page's player says; some time passes between them.
+const played = (seconds) => `${seconds.toFixed(1)}s`;
+/** Back 15 and forward 30: the position has moved by that much, give or take what played while asking. */
+export function audioSkipped(before, after, by) {
+  if (!before || !after) return fail("there is no audio on the page");
+  const moved = after.time - before.time;
+  return moved >= by - 2 && moved <= by + 8 ? pass(`${played(before.time)} to ${played(after.time)}`)
+    : fail(`asked for ${by > 0 ? "+" : ""}${by}s, went from ${played(before.time)} to ${played(after.time)}`);
+}
+/** A tap on the scrubber at `fraction` of its width goes to that fraction of the part. */
+export function audioScrubbed(before, after, fraction) {
+  if (!before || !after || !after.duration) return fail("there is no audio on the page");
+  const wanted = after.duration * fraction;
+  if (Math.abs(before.time - wanted) <= 10) return fail(`the position was already at ${played(before.time)}, so the tap proves nothing`);
+  return after.time >= wanted - 4 && after.time <= wanted + 10 ? pass(`${played(before.time)} to ${played(after.time)}`)
+    : fail(`a tap for ${played(wanted)} left the position at ${played(after.time)}`);
+}
+export function audioPartChanged(before, after) {
+  if (!before || !after) return fail("there is no audio on the page");
+  return after.part !== before.part && after.src !== before.src && after.time < 15 ? pass(`"${before.part}" to "${after.part}"`)
+    : fail(`still ${after.part === before.part ? "the same part" : after.src === before.src ? "the same recording" : "at the old position"} ("${after.part}", ${played(after.time)})`);
+}
+
+/** Whether the page shown is the one asked for: "" or what is wrong. `within`: a page under that address will do. */
+export function landingProblem({ url, status, design }, asked, { within = false } = {}) {
+  const [landed, wanted] = [new URL(url), new URL(asked)];
+  const at = landed.origin === wanted.origin ? landed.pathname : landed.href;
+  if (landed.origin !== wanted.origin || !(within ? at.startsWith(wanted.pathname) : at === wanted.pathname))
+    return `landed on ${at}, not ${wanted.pathname}`;
+  for (const [name, value] of wanted.searchParams) if (landed.searchParams.get(name) !== value) return `landed on ${at} without ${name}=${value}`;
+  if (status === null || status === undefined) return `the status of ${at} could not be read`;
+  if (status >= 400) return `${at} was answered ${status}`;
+  return design ? "" : `${at} is not served in the new design`;
+}
+
 /** `complete`: the driver sees everything from the start of the load. One that does not can fail a page but never pass it. */
 export function noFaults(faults, complete) {
   if (faults.length) return fail(listed([...new Set(faults)]).join("; "));
@@ -109,13 +157,16 @@ export function noFaults(faults, complete) {
 }
 
 // ---- which device, and what may be written about it
-const EMULATOR_HARDWARE = /^(goldfish|ranchu|vbox86|cutf)|cuttlefish/i;
-const EMULATOR_NAME = /sdk_|google_sdk|emulator|android sdk built for|generic|vbox|cuttlefish/i;
+const EMULATOR_HARDWARE = /^(goldfish|ranchu|vbox86|cutf|redroid|android_x86)|cuttlefish/i;
+const EMULATOR_NAME = /sdk_|google_sdk|emulator|android sdk built for|generic|vbox|cuttlefish|redroid|waydroid|subsystem for android/i;
+/** Makers that are no phone's: emulators, containers and builds that name none. */
+const EMULATOR_MAKER = /^(genymotion|waydroid|redroid|unknown|)$/i;
 /** `props` are getprop values. Physical only when the phone names its hardware and nothing says it is emulated. */
 export function androidIdentity(props, serial) {
   const hardware = props["ro.hardware"] ?? "";
   const physical = Boolean(hardware) && !EMULATOR_HARDWARE.test(hardware) && props["ro.kernel.qemu"] !== "1" && props["ro.boot.qemu"] !== "1"
-    && !serial.startsWith("emulator-") && !EMULATOR_NAME.test(`${props["ro.product.model"]} ${props["ro.build.fingerprint"]}`);
+    && !serial.startsWith("emulator-") && !/emulator/i.test(props["ro.build.characteristics"] ?? "") && !EMULATOR_MAKER.test((props["ro.product.manufacturer"] ?? "").trim())
+    && !EMULATOR_NAME.test(`${props["ro.product.manufacturer"]} ${props["ro.product.model"]} ${props["ro.build.fingerprint"]}`);
   return { model: `${props["ro.product.manufacturer"] ?? ""} ${props["ro.product.model"] ?? "Android device"}`.trim(), os: `Android ${props["ro.build.version.release"] ?? "?"}`, physical };
 }
 /** Only these fields of safaridriver's answer are kept: it also sends the device's name and UDID. */
@@ -128,11 +179,18 @@ export function iosIdentity({ simulator }, capabilities) {
 export const evidenceTitle = ({ physical, model }) =>
   physical ? `Physical device run: ${model}` : `EMULATED (not evidence from a physical device): ${model}`;
 
-/** Takes serial numbers and UDIDs out of anything that is about to be written or printed. */
-export function redact(value, secrets) {
-  if (typeof value === "string") return secrets.filter(Boolean).reduce((text, secret) => text.replaceAll(secret, "[device]"), value);
-  if (Array.isArray(value)) return value.map((item) => redact(item, secrets));
-  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, redact(item, secrets)]));
+// The shapes of an Apple device's UDID. A Simulator's is a UUID with capital letters; the site's own identifiers have none.
+const UDIDS = [/\b[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16}\b/g, /\b[0-9a-f]{40}\b(?!\.)/g, /\b(?=[0-9-]*[A-F])[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\b/g];
+/** Takes serial numbers, UDIDs, the names in `secrets` and home folders out of anything about to be written or printed. */
+export function redact(value, secrets, home) {
+  if (typeof value === "string") {
+    let text = secrets.filter(Boolean).reduce((done, secret) => done.replaceAll(secret, "[device]"), value);
+    for (const shape of UDIDS) text = text.replace(shape, "[device]");
+    if (home && home.length > 1) text = text.replaceAll(home, "~");
+    return text.replace(/\/(Users|home)\/[^/\\\s"':]+/g, "~");
+  }
+  if (Array.isArray(value)) return value.map((item) => redact(item, secrets, home));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, redact(item, secrets, home)]));
   return value;
 }
 

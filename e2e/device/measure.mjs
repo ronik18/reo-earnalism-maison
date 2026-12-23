@@ -51,6 +51,13 @@ export async function measureInPage(ask) {
     && [...element.parentElement.childNodes].some((node) => node !== element && node.textContent.trim().length > 1);
 
   if (name === "location") return { url: location.href, path: location.pathname, search: location.search, ready: document.readyState };
+  // What was actually shown: where, how the server answered, which design and whether a member is signed in.
+  if (name === "landed") {
+    let status = performance.getEntriesByType("navigation")[0]?.responseStatus || null;
+    // Safari does not say what a navigation was answered, so the address is asked once more.
+    if (status === null) status = await fetch(location.href, { cache: "no-store" }).then((response) => response.status, () => null);
+    return { url: location.href, path: location.pathname, status, design: document.body.classList.contains("tt"), member: document.body.dataset.member === "true" };
+  }
   if (name === "viewport") return viewport();
   if (name === "layout") {
     const at = scrollY, view = viewport();
@@ -140,14 +147,16 @@ export async function measureInPage(ask) {
     const texts = all("body *").filter((element) => !element.closest("svg,script,style,select") && shown(element));
     const own = (element, pattern) => [...element.childNodes].some((node) => node.nodeType === 3 && pattern.test(node.data));
     const latin = (element) => own(element, /[A-Za-z]{3}/) && !own(element, BENGALI);
-    const chosen = { bn: texts.find((element) => own(element, BENGALI)), display: texts.find((element) => element.matches("h1,h2,h3") && latin(element)),
+    // Bengali in the page's content first: the header's language switch is not the page's Bengali.
+    const bengali = texts.filter((element) => own(element, BENGALI));
+    const chosen = { bn: bengali.find((element) => element.closest("main")) || bengali[0], display: texts.find((element) => element.matches("h1,h2,h3") && latin(element)),
       ui: texts.find((element) => element.matches("p,a,label,button,span,li") && latin(element)) };
     for (const element of all("[data-device-font]")) element.removeAttribute("data-device-font");
     const samples = [];
     for (const [key, element] of Object.entries(chosen)) {
       if (!element) continue;
       element.setAttribute("data-device-font", key);
-      samples.push({ key, stack: getComputedStyle(element).fontFamily, text: element.textContent.trim().slice(0, 40), platform: null });
+      samples.push({ key, stack: getComputedStyle(element).fontFamily, text: element.textContent.trim().slice(0, 40), platform: null, main: Boolean(element.closest("main")) });
     }
     return { loaded: [...new Set([...document.fonts].filter((face) => face.status === "loaded").map((face) => face.family.replace(/["']/g, "")))], samples };
   }
@@ -162,6 +171,14 @@ export async function measureInPage(ask) {
   if (name === "count") return all(argument).filter(shown).length;
   if (name === "has-focus") return Boolean(document.activeElement?.matches(argument));
   if (name === "value") return document.querySelector(argument)?.value ?? null;
+  // Empties a field before a new value is typed into it.
+  if (name === "empty") {
+    const field = document.querySelector(argument);
+    if (!field) return false;
+    Object.getOwnPropertyDescriptor(field.constructor.prototype, "value").set.call(field, "");
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
   if (name === "focused") {
     const element = document.activeElement;
     if (!element || element === document.body) return null;
@@ -172,7 +189,8 @@ export async function measureInPage(ask) {
   if (name === "blur") return void document.activeElement?.blur();
   if (name === "audio") {
     const players = all("audio"), player = players.find((audio) => !audio.paused) || players[0];
-    return player ? { time: player.currentTime, paused: player.paused } : null;
+    return player ? { time: player.currentTime, paused: player.paused, duration: Number.isFinite(player.duration) ? player.duration : 0,
+      part: player.getAttribute("aria-label") || "", src: player.currentSrc } : null;
   }
   if (name === "menu") {
     const button = document.querySelector(".tt-menu-btn");

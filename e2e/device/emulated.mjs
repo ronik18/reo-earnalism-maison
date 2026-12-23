@@ -7,7 +7,8 @@ const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
 export async function emulatedDriver({ base, cleanups, sizes }) {
   const { chromium } = await import("@playwright/test");
-  const browser = await chromium.launch();
+  // Signals are the runner's to handle: Playwright's own handler would leave before everything is put back.
+  const browser = await chromium.launch({ handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false });
   cleanups.push(() => browser.close());
   const phones = PHONES.filter(([width]) => !sizes || sizes.includes(width));
   const context = await browser.newContext({ viewport: { width: phones[0][0], height: phones[0][1] }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
