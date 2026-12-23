@@ -643,3 +643,11 @@ Asked "Should the skill pick titles and thumbnails itself?", the owner answered:
 Root's reading: the title and thumbnail pick is delegated to the skill for every film, Short and Reel. A skill's pick is
 recorded as the skill's, with its reason, and never as the owner's; it cannot replace a pick the owner made, and the owner
 may change any pick. Not covered: publishing and its timing, accounts, spending, and acceptance of the finished thumbnail.
+
+## BM. The logo at 0:57: root decides (owner message, 23 December 2026)
+
+> is the Earth V12 ready? At 0:57 the logo doesn't cover any words, but it does sit on the corner of the "Cloud time-lapse" box. Should I hide the logo for that stretch in the next build? => Act like the owner of the Earnalism and decide autonomously.
+
+Root's decision: the logo is left off for the frames where the "Cloud time-lapse" box is under it, under the watermark
+rule of section BC and the same finding in the independent reviewer's partial check. The answer covers this question; it
+is read as no new authority over spending, publication, rights or acceptance.
