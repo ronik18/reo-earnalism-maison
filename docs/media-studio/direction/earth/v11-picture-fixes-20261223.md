@@ -35,6 +35,48 @@ recover; the ice is near Greenland's brightness but smooth. The sea-ice disclosu
 Drivers (accepted specs and modules not edited): `render/composite/rev_v11.py`, `rev_v11_08.py`, `shots-v11/`,
 `render/vector/rev_v11_28.py`, `rev_v11_vec.py`.
 
+## Second pass: labels moved clear of the 40 % lockup (stopped part way)
+
+Stopped by the coordinator: the owner does not like the watermark and its size and design are under review, so these
+moves, and more like them, may be unnecessary. During the pass `watermark.py` was changed by another hand to a smaller
+emblem-only mark (inside the old lockup rectangle). No word, figure or fact was changed. Unaccepted; no independent
+review.
+
+| Clip | Change | Frames | sha256 |
+|---|---|---|---|
+| composite-master-v11/shot-01.mov | credit column lower; time-lapse label re-broken into the left column | 251 | b0e5b991e13f05644e8fd05fee42fb66c5734aa0d6f8efad905e88a5fb79cd88 |
+| composite-master-v11/shot-02.mov | credit column lower | 107 | 8daa487b7f30687c49b0ddc2d1a8243fe2e0c3f058b55d82177f522e2e54b3c2 |
+| composite-master-v11/shot-04.mov | "Three cases" moved left | 218 | 62da1b07a59bfa311249710b36659763cf830225d946de543f8d67fb526e986b |
+| composite-master-v11/shot-31.mov | three-line label to the lower right; leader re-anchored on the limb | 74 | 3fbd2d417f019a4eb981d89e0e934f6a10b599f55c7ca860cece93a16efe8b4e |
+| composite-master-v11/shot-49.mov | altitude label to the top, above the orbit ring | 234 | f9911e46c33d4add50ef6d7f006df77f522c4cbea69adb5e27a227f7703517d5 |
+| composite-master-v11/shot-50.mov | period and clock to the bottom centre | 362 | 6dbe4fc1b728d7bc10a24e2c31c33b1a60b5d8036ed4b8050089fdcb80c0c3ce |
+| diagram-master-v11/shot-09-finished.mp4 | east text and arrow down | 185 | ff1dfd822673bed63234b09a696c92a0c263b0ecfeb3954e9f1592119a091dc1 |
+| diagram-master-v11/shot-10-finished.mp4 | card and forecast rule down | 234 | 24d1168130cabd13a48ab16050f3f8ffb0d50a1e3ccfb0702f4731865f733a9b |
+| diagram-master-v11/shot-11-finished.mp4 | "NOTHING WOULD BE FLUNG / INTO SPACE" in two lines, lower | 157 | d3ccf4bbac54afb267dc7e5eb559efb290509529a46b55fa5bcacc842a7531bd |
+| diagram-master-v11/shot-30-finished.mp4 | "A REAL EXAMPLE OF / A LONG DAY" to the left | 381 | fde2501ea444fef937a1b77c04bcba5d8e9274423b39c973b49abc1c151c479a |
+| diagram-master-v11/shot-38-finished.mp4 | "columns" down, leader with it | 131 | 5d7303be17512b75767d2770d77980a5d8821a6ebe4e84c38755ba3ba398cea3 |
+| diagram-master-v11/shot-44-finished.mp4 | "high" and "every" down | 196 | 03f457219728eea321d19f0879fe3042a7bec7751433c852f9a9a3c570e3c25e |
+| diagram-master-v11/shot-51-finished.mp4 | whole text column down | 382 | 7a9133bab46637a0ec782e485d4a1b5ebe72c3a3cba86e52da9a1ecc0305fb3e |
+| diagram-master-v11/shot-55-finished.mp4 | upper "poles" label mirrored to the other side | 216 | 5941fc3c6a2e0f0472824e908466ae205edcfd26f36d652664dc45c56b07c11f |
+
+Drivers: `render/composite/rev_v11_wm.py`, `render/vector/rev_v11_wm.py`, new specs in `render/composite/shots-v11/`.
+
+Checks: all 14 pass `film-check --stage clip` `watermark_clear` with the current mark (3128 frames). Under the 40 %
+lockup 01, 02, 04, 31, 09, 10, 11, 30, 38, 44, 51 and 55 passed; 49 and 50 were flagged on the orbit ring, the arrow
+and its dot only (no lettering in 36 crops of the flagged ranges). Frames were looked at with the mark on at 1920 and
+480 wide (49 and 50 with the emblem). No real-time viewing.
+
+Store: the 14 clips are pushed and `media-check` on them is ok. The title-wide `media-check` is not ok (238 problems,
+among them 18 manifest entries missing from the store; none in `composite-master-v11/` or `diagram-master-v11/`).
+
+Not started: 54 and 64 (moves and specs `shot-54.json`, `shot-64.json` are in the driver and pass `--check`; no clip
+built). If 64 is ever built with them, shot 65 dissolves from shot 64 and must be rebuilt.
+
+Under the 40 % lockup, for the record (the emblem's rectangle lies inside it):
+- Shot 07: lettering (the time-lapse panel) under the mark in clip frames 121-225; frames 0-120 clear.
+- Checked, no text under the mark: 14 (180-269), 15 (152-168), 18 (238-287), 19 (17-31), 20 (144-184), 22 (43-45),
+  34 (0-142, clip not touched), 39 (232-249), 63 (0-237). Crops about every sixth frame.
+
 ## Checks
 
 - Each changed lane check passes. Shot 56 passes on the limb check's wrapped-statement exception (b) (5 items, 8 plain
@@ -50,6 +92,8 @@ Drivers (accepted specs and modules not edited): `render/composite/rev_v11.py`, 
   drawn ring.
 
 ## Open: shots not rebuilt that now fail `watermark_clear` under the 40 % lockup
+
+List from before the second pass and the change of mark; not rerun since.
 
 Candidates from the program, clip frames; not looked at one by one, so some may be picture detail and not text. Each
 needs a label move or a mark-off decision. The assembler must add each shot's start frame.
@@ -70,3 +114,11 @@ sizes and face are to be changed when the pick arrives.
 
 V10-M4 and M7: not done. V10-M6 (empty openings of shots 9 and 12): a timing change. V10-M8 (shot 17): no free place
 for the label. Shot 06: not mine.
+
+## The mark became the small emblem (owner, 23 December, section BJ)
+
+The label moves above that were made only for the 40% logo are no longer needed where the accepted original is clear
+under the emblem. V11 uses the **accepted originals** for shots 02, 04, 09, 10, 11, 30, 38, 44, 51 and 55; the rebuilt
+versions of those are kept, unused. The rebuilt 01, 31, 49 and 50 are used: their originals have lettering under the
+emblem. Still open under the emblem, from the detector on all 65 clips: shot 43 ("far side"), shot 64 (summary text) and
+shot 07 (one frame). Credits card: the Marcellus version in `media/composite-master-v11-card/`.

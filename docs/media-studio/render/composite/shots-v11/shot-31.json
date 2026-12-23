@@ -1,0 +1,125 @@
+{
+ "shot": 31,
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Today",
+ "ref": "R01",
+ "plan_row": "Full disc of today's Earth, label 'Earth: atmosphere today' with a thin marker on the limb; small credit 'rendered from satellite data, not a photograph'. | 0.0 [t] full disc plate; 1.2 [earth] label 'Earth: atmosphere today', marker on the limb | Slow 2D push in. | PL-1",
+ "plan_text": [
+  "Earth: atmosphere today",
+  "rendered from satellite data, not a live view or a photograph"
+ ],
+ "strings": {
+  "label": "Earth: atmosphere today",
+  "credit": "rendered from satellite data, not a live view or a photograph"
+ },
+ "duration": 3.2,
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "plate"
+  },
+  {
+   "t": 1.2,
+   "anchor": "earth",
+   "action": "label",
+   "text": "Earth: atmosphere today"
+  }
+ ],
+ "plates": [
+  {
+   "id": "PL-1",
+   "source": "plates4/pl-01_0001.png",
+   "sha256": "0668022bbe342934f6e0b9f9e191e834a61cf99966d439dbf926af98e330d0b3",
+   "shot_file": "pl-01.json",
+   "from": null,
+   "move": {
+    "ease": "none",
+    "keys": [
+     {
+      "t": 0.0,
+      "zoom": 0.96,
+      "centre": [
+       0.4725,
+       0.5
+      ]
+     },
+     {
+      "t": "end",
+      "zoom": 1.0,
+      "centre": [
+       0.4725,
+       0.5
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "elements": [
+  {
+   "type": "leader",
+   "id": "leader",
+   "from": {
+    "limb": 100,
+    "band": 0.5
+   },
+   "to": {
+    "frame": [
+     0.855,
+     0.692
+    ]
+   },
+   "colour": "INK",
+   "width": 3,
+   "cue": "label",
+   "label": "label"
+  },
+  {
+   "type": "text",
+   "key": "label",
+   "role": "note",
+   "at": {
+    "frame": [
+     0.95,
+     0.695
+    ]
+   },
+   "align": "right",
+   "lines": [
+    "Earth:",
+    "atmosphere",
+    "today"
+   ],
+   "leading": 1.25,
+   "colour": "INK",
+   "cue": "label"
+  },
+  {
+   "type": "disclosure",
+   "id": "disclosure",
+   "role": "floor",
+   "colour": "INK2",
+   "align": "left",
+   "at": {
+    "frame": [
+     0.05,
+     0.803
+    ]
+   },
+   "leading": 1.3,
+   "lines": [
+    {
+     "key": "credit",
+     "shown": "rendered from satellite data,"
+    },
+    {
+     "key": "credit",
+     "shown": "not a live view or a photograph"
+    }
+   ]
+  }
+ ],
+ "notes": "Push 0.96 to 1.00 of the plate fitted to the frame, constant rate, centred on the disc: the plate is never upsampled (scale at most 1.0 native on this 1920 plate); below 1.0 the frame shows the plate's own empty space past its edge (allowed only because every border pixel of the plate is black). The marker sits on the lit right limb at position angle 52 degrees and moves with the push. The label and the credit are wrapped into lines that join to the plan strings with single spaces; the credit sits in the lower right margin clear of the disc and above the caption zone. Fix pass 3 (root's ruling, no exception to the 24 px glyph clearance): the plate centre moves from 0.4635 to 0.4695 (about 11 px of disc to the left) so the label 'Earth: atmosphere' clears the limb by 24 px or more on every frame; the unit stays clear. Fix pass 4 (review 4, item 5): the 24 px are now measured from the VISIBLE atmosphere edge (the solid limb grown by the glow, about 4 px on this plate), so the plate centre moves a further 0.003 (0.4695 to 0.4725, about 6 px of disc to the left) and the credit unit moves down 0.0123 of the height (y 0.7907 to 0.803); label and unit then keep 26 px from the visible edge on every frame.",
+ "questions": []
+}

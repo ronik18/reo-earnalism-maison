@@ -17,6 +17,17 @@ cap, or an unreadable bills file, refuses too. Settle each run from the bill wit
 `retouch` and `edit` run on the GPU their build manifest prefers (an A100 first, its L4 fallback) and are refused
 past 3 hours; a job staged for the Colab exchange is never requested on Modal. Details: `references/modal-route.md`.
 
+## Before the first render (saves rebuilds; ledger PI-0185, PI-0188)
+
+1. Settle with the owner, on stills made from this film's own frames: the watermark (`bookends.md`: the small emblem),
+   the references card's type, and the end sequence with its next-video preview. Changing one of these later rebuilds
+   clips.
+2. Keep every label and caption clear of the emblem's box (top right, 112 px plus its 48 px margin at 1080p) in the
+   shot specs, not by a later fix.
+3. Run `eav film-check --stage <picture|clip|handoff|assembly|master>` at each stage; a finding stops that stage.
+4. Retrieve the lessons for the stage in hand from `references/intelligence/ledger.jsonl` (`eav/intelligence.py query`);
+   do not re-read the whole programme.
+
 ## Autonomous run (`orchestrate`)
 
 `python3 -m eav.cli orchestrate --root R` prints one line per scene (its state, who it waits on, the next action) and

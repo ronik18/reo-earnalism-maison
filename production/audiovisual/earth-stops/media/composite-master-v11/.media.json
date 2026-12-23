@@ -1,9 +1,24 @@
 {
  "files": {
+  "shot-01.mov": {
+   "bytes": 239959368,
+   "key": "media/sha256/b0/b0e5b991e13f05644e8fd05fee42fb66c5734aa0d6f8efad905e88a5fb79cd88.mov",
+   "sha256": "b0e5b991e13f05644e8fd05fee42fb66c5734aa0d6f8efad905e88a5fb79cd88"
+  },
+  "shot-02.mov": {
+   "bytes": 105261250,
+   "key": "media/sha256/8d/8daa487b7f30687c49b0ddc2d1a8243fe2e0c3f058b55d82177f522e2e54b3c2.mov",
+   "sha256": "8daa487b7f30687c49b0ddc2d1a8243fe2e0c3f058b55d82177f522e2e54b3c2"
+  },
   "shot-03.mov": {
    "bytes": 207566397,
    "key": "media/sha256/64/64a46cf1672606a399208182402e85828e976d08dad9920379a6013b81ff15bc.mov",
    "sha256": "64a46cf1672606a399208182402e85828e976d08dad9920379a6013b81ff15bc"
+  },
+  "shot-04.mov": {
+   "bytes": 180562066,
+   "key": "media/sha256/62/62da1b07a59bfa311249710b36659763cf830225d946de543f8d67fb526e986b.mov",
+   "sha256": "62da1b07a59bfa311249710b36659763cf830225d946de543f8d67fb526e986b"
   },
   "shot-08.mov": {
    "bytes": 277849334,
@@ -48,6 +63,11 @@
    "key": "media/sha256/d3/d37cdf4ca30841225ffea15af21a9c0fa0967cd442a1e8b2c1af49ea9c258720.mov",
    "sha256": "d37cdf4ca30841225ffea15af21a9c0fa0967cd442a1e8b2c1af49ea9c258720"
   },
+  "shot-31.mov": {
+   "bytes": 51034337,
+   "key": "media/sha256/3f/3fbd2d417f019a4eb981d89e0e934f6a10b599f55c7ca860cece93a16efe8b4e.mov",
+   "sha256": "3fbd2d417f019a4eb981d89e0e934f6a10b599f55c7ca860cece93a16efe8b4e"
+  },
   "shot-36.mov": {
    "bytes": 142642273,
    "key": "media/sha256/34/34b6a3139c0e87b9639a738241c99adc2bef1e46615b5b2ffc6628649999c271.mov",
@@ -91,6 +111,16 @@
    "bytes": 130678689,
    "key": "media/sha256/80/80b0202917134826ba817315c696b55fb601de48965dc8e20fa86c3e9b96fdd7.mov",
    "sha256": "80b0202917134826ba817315c696b55fb601de48965dc8e20fa86c3e9b96fdd7"
+  },
+  "shot-49.mov": {
+   "bytes": 64261489,
+   "key": "media/sha256/f9/f9911e46c33d4add50ef6d7f006df77f522c4cbea69adb5e27a227f7703517d5.mov",
+   "sha256": "f9911e46c33d4add50ef6d7f006df77f522c4cbea69adb5e27a227f7703517d5"
+  },
+  "shot-50.mov": {
+   "bytes": 120408861,
+   "key": "media/sha256/6d/6dbe4fc1b728d7bc10a24e2c31c33b1a60b5d8036ed4b8050089fdcb80c0c3ce.mov",
+   "sha256": "6dbe4fc1b728d7bc10a24e2c31c33b1a60b5d8036ed4b8050089fdcb80c0c3ce"
   },
   "shot-56-variant.mov": {
    "bytes": 141952827,

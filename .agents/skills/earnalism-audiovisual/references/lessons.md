@@ -477,3 +477,14 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
 - **PI-0181, proposed.** Lay a matched set of replacement shots together and check the frame either side: replacing one shot alone would flash an old frame and join two different rooms. Evidence: `docs/media-studio/direction/thakurda/shot4-original-check-20261223.md`.
 - **PI-0182, proposed.** Store a rebuilt clip in a new folder under the same shot-NN-finished.mp4 name, not under an -r2 file name, which the assembly plan's name pattern does not find. Evidence: `production/audiovisual/earth-stops/assembly/plan.py`.
 - **PI-0183, proposed.** Write the sha256 of each accepted clip in the review itself, not only that the files matched an input list, so the build can bind the acceptance to those bytes. Evidence: `docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md`.
+
+## 23 Dec 2026: the end sequence, the watermark and the credits card (ledger PI-0185 to PI-0189)
+
+- **PI-0185, validated.** Settle the look of anything that sits on the whole film (watermark, credits card type, end
+  sequence) with the owner on a two-option still made from the film's own frames, **before** any clip is rebuilt for it.
+  Fourteen clips were rebuilt to clear a large watermark the owner then rejected; only four were still needed.
+- **PI-0186, proposed.** The watermark is the small emblem alone (`bookends.md`).
+- **PI-0187, proposed.** The references card is small, in a distinctive serif (Latin: Marcellus), every credit legible.
+- **PI-0188, validated.** An overlay change reruns the text check on every clip, then a person looks at the corner
+  contact sheet: the check is a candidate finder, not proof.
+- **PI-0189, proposed.** Detector test frames are drawn at film size; a cached answer is keyed to what was checked.
