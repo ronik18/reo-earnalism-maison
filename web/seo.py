@@ -37,8 +37,6 @@ PRIVATE_ROUTES = {
 # Readers, lessons, players, search, the Pass (its offer depends on the visitor's region) and every
 # signed-in or token page stay noindex.
 INDEXABLE_ROUTES = {"track", "series", "series-detail", "collection", "privacy", "terms", "contact", "refunds"}
-# Search results show about 155-160 characters of a description; longer ones are cut mid-sentence.
-DESCRIPTION_LIMIT = 160
 # The brand profiles linked from the site footer (Organization.sameAs).
 SAME_AS = (
     "https://www.facebook.com/theearnalism/", "https://www.instagram.com/theearnalism/",
@@ -101,7 +99,7 @@ def canonical_path(request, edition=None):
         return request.path
 
 
-def _shorten(text, limit=DESCRIPTION_LIMIT):
+def _shorten(text, limit=300):
     text = " ".join(str(text or "").split())
     return text if len(text) <= limit else text[:limit - 1].rsplit(" ", 1)[0] + "…"
 

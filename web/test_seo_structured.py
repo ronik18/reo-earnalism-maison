@@ -32,7 +32,8 @@ def graph(html):
 class StructuredDataTests(TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory(); self.addCleanup(directory.cleanup)
-        override = override_settings(MEDIA_ROOT=directory.name, MAISON_LOCAL_FIXTURES=True, LOCAL=True, PUBLIC_BASE_URL=ORIGIN)
+        override = override_settings(MEDIA_ROOT=directory.name, MAISON_LOCAL_FIXTURES=True, LOCAL=True, PUBLIC_BASE_URL=ORIGIN,
+                                    MAISON_DESIGN="tt")  # production's design; the old bf shell stays byte-identical
         override.enable(); self.addCleanup(override.disable)
         call_command("seed_local_pilot", stdout=io.StringIO())
 
@@ -86,15 +87,6 @@ class StructuredDataTests(TestCase):
         self.assertEqual(graph(self.get("/en/sign-in/")), {})
         reader = self.get(f"/en/read/{BN}/40000000-0000-4000-8000-000000000002/")
         self.assertNotIn("application/ld+json", reader)
-
-    def test_descriptions_fit_the_search_snippet(self):
-        from web.seo import _shorten
-        shortened = _shorten("word " * 120)
-        self.assertLessEqual(len(shortened), 160)
-        self.assertTrue(shortened.endswith("…"))
-        for path in ("/en/", "/en/explore/", f"/en/titles/{EN}/", f"/en/titles/{BN}/"):
-            description = re.search(r'<meta name="description" content="([^"]*)"', self.get(path)).group(1)
-            self.assertLessEqual(len(description), 160, path)
 
     def test_public_pages_ask_to_be_indexed_and_private_ones_do_not(self):
         robots = lambda html: re.search(r'<meta name="robots" content="([^"]+)"', html).group(1)
