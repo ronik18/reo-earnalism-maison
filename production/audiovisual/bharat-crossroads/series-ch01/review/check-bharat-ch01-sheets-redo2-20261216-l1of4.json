@@ -1,0 +1,581 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "bharat-ch01-sheets-redo2-20261216-l1of4",
+ "candidates": [
+  {
+   "key": "anchor-fighter-y1947",
+   "file": "anchor-fighter-y1947--c1.png",
+   "sha256": "f12c244b09ee06a71252ff39f1cd1c18a98bdc3ede238123e6000c8ad636af2b",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-fighter-y1947--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-fighter-y1947--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-fighter-y1947: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.33% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-fighter-y1947",
+   "file": "anchor-fighter-y1947--c2.png",
+   "sha256": "0dee94c4e2197139e6360fff20dd485a301c781720d33962b270e257e3cd2a35",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-fighter-y1947--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-fighter-y1947--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-fighter-y1947: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.31% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "extra_figure"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "review:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-fighter-y1947",
+   "file": "anchor-fighter-y1947--c3.png",
+   "sha256": "a57ec0e5bfd4fc4aaaf1ef09740e8f4f0bb61ca6a40c6d1c2174122eb7d1efc7",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-fighter-y1947--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-fighter-y1947--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-fighter-y1947: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "1 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.14% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-soldier-unhelmet",
+   "file": "anchor-soldier-unhelmet--c1.png",
+   "sha256": "c7c56072a41e2ef39e1c5bed052eb392d7cc38075d271897e9e6d9d641791c3c",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-unhelmet--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-unhelmet--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-soldier-unhelmet: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "3 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.46% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-soldier-unhelmet",
+   "file": "anchor-soldier-unhelmet--c2.png",
+   "sha256": "2a2f0afe72fbad43da3c75246a820b7755db8ff0bf60752521ee52022d1c4c83",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-unhelmet--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-unhelmet--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-soldier-unhelmet: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "3 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.10% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-soldier-unhelmet",
+   "file": "anchor-soldier-unhelmet--c3.png",
+   "sha256": "de0ac9e46ff70d0bb87fe188407555295f00bd10dae5853c7dac53bdbeda1807",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-unhelmet--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-unhelmet--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-soldier-unhelmet: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "3 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.54% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-soldier-y1948",
+   "file": "anchor-soldier-y1948--c1.png",
+   "sha256": "48c672ab22d4bbad00f6d8088c7b4cff8eff2b36043537e885907679944bff15",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-y1948--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-y1948--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-soldier-y1948: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "3 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.11% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-soldier-y1948",
+   "file": "anchor-soldier-y1948--c2.png",
+   "sha256": "af2c2608302423c7c6cb8a121f7a5c72b6f0a5afba41177678a364b930458a3a",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-y1948--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-y1948--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-soldier-y1948: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "3 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.23% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-soldier-y1948",
+   "file": "anchor-soldier-y1948--c3.png",
+   "sha256": "c19ed4c3cea8991a16e23bd66bb2584ff2612a31b14c024378b8c0036349ba35",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-y1948--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-y1948--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-soldier-y1948: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "3 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "review",
+     "detail": "a blood-like red blob covers 0.43% of the frame (>= 0.4%): red clothing or blood? the still reviewer looks (not a pass)"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [
+    "blood_red"
+   ],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "review:blood_red",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-soldier-y1962",
+   "file": "anchor-soldier-y1962--c1.png",
+   "sha256": "abcc94859c22b1874b3ed95769ae16acd279a9894d5152067740f20d04a12bfa",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-y1962--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-y1962--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-soldier-y1962: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "2 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.35% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-soldier-y1962",
+   "file": "anchor-soldier-y1962--c2.png",
+   "sha256": "ae19e4dc0ea8c6d68f1fec5ba40a488a55e26d3040f1089f052e04c246a887d6",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-y1962--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-y1962--c2.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-soldier-y1962: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "3 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.03% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  },
+  {
+   "key": "anchor-soldier-y1962",
+   "file": "anchor-soldier-y1962--c3.png",
+   "sha256": "e2d6c959858d8a38cc3833ebe59a5379a2aa0fadb377743f2ed96acec35406de",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-y1962--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no anchor-soldier-y1962--c3.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "unreviewed",
+     "detail": "anchor-soldier-y1962: its character is not in the world bible"
+    },
+    "extra_figure": {
+     "verdict": "fail",
+     "detail": "2 face(s) found for a cast of 0"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.05% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    }
+   },
+   "flags": [],
+   "review": null,
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:identity",
+    "fail:extra_figure",
+    "unreviewed:lettering",
+    "unreviewed:review"
+   ]
+  }
+ ]
+}

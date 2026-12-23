@@ -23110,6 +23110,18 @@
       },
       "result": "exchange_collected",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-23T19:15:57.197414+00:00",
+      "detail": {
+        "items": 6,
+        "json_sha256": "7971e3453cf483c3b309dae168bea5954dc5627a4810959eacbb20cd491ec352",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kb2-plates-20261223",
+        "target": "sheets-kabuliwala-redo2-20261216-l4of4"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",

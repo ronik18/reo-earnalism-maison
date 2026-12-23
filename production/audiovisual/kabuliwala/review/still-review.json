@@ -2187,6 +2187,52 @@
    "at": "2026-12-16T03:34:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "ffbd1f0f913aa23001dbc10bbb060f48065e21b9d7f8bc597af72c50e583f6d6": {
+   "key": "plate-homeland-vision-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "Three houses carry cartoon faces with eyes, brows and blush on their walls: beside the middle house door (about x715,y530 and x820,y540), on the lower-left house right of its door (about x640,y910) and on the lower-right house left of its door (about x1035,y890); the subject asks for an empty village with no people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "A wooden utility pole with a wire strung across the valley stands at right behind the houses (about x1075,y600-700); the review list forbids wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Every roof is a thick slab overhanging the walls, the lower-left roof with projecting beam ends, not a flat roof ending flush with the walls like the top of a box.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The lower-right house (about x900,y880) and the far right house carry framed lattice windows, against 'blank smooth mud walls'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "A dark foreground boulder cuts into the bottom-right corner (about x1230-1328,y1080-1328), against plain uncluttered corners.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "A low sun flare blazes from the top-right corner, more a raking late light than bright overhead midday sun.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-plates-20261223",
+   "at": "2026-12-23T19:15:56Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "571ad6bd8fb6623440a259850f41cfd107602693eb7fa8862e257e4199bbc787": {
    "key": "plate-homeland-vision-day--c2",
    "kind": "still",
@@ -2241,6 +2287,52 @@
    ],
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:22Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "ce0cb83487b07fb8821003185dbbd75680bca6779c98d956ff948d301033f340": {
+   "key": "plate-homeland-vision-day--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "A cartoon eye with a brow sits on the lower-left house door (about x460,y1000); the subject asks for an empty village with no people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "A wooden utility pole with sagging wires stands in the valley at right (about x1215,y680-840); the review list forbids wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The two lower roofs are overhanging slabs with a row of projecting beam ends under the edge, and the upper roofs overhang too, not flat roofs ending flush with the walls like the top of a box.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "The lower-left door has a modern lever handle on a backplate (about x420,y1075), not a small plain wooden door.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The top house has a small lattice window (about x445,y305), against 'blank smooth mud walls'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "A foreground mud pillar with an overhanging cap fills the right edge (x1250-1328,y660-1260) and a wooden crate sits by the lower-left house, cluttering the edge and corner.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-plates-20261223",
+   "at": "2026-12-23T19:15:56Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "18abf052dddf97911e8469fa0978f0f3cb7dcc26a77e24b22a77fb734de5ddb8": {
@@ -2303,6 +2395,46 @@
    ],
    "reviewer": "canon-subagent-kb-plates-20261216",
    "at": "2026-12-16T03:34:43Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "c77860f44495957bb2d6aebd1e1fafba1083d5f02faa3a0d98da5e3a6fc161a6": {
+   "key": "plate-homeland-vision-day--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "A cartoon man's face with eyes, brows, nose and smile is drawn on the wall of the top house right of its door (about x315,y315); the subject asks for an empty village with no people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "A wooden utility pole with a cross-arm and wires stands at the lane side at right (about x1150,y645-975); the review list forbids wires or poles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The houses carry overhanging roof slabs with projecting beam ends and eaves, not flat roofs ending flush with the walls like the top of a box.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The lower-left house, middle house and the long right-hand house carry barred or framed windows (about x385,y990; x690,y610; x1090,y840), against 'blank smooth mud walls'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "A foreground mud pillar fills the right edge (x1215-1328,y575-1328), cluttering the right side and bottom-right corner.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-plates-20261223",
+   "at": "2026-12-23T19:15:56Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "bf569c312121ff6f7045f9c9c0034378545225aaef8b6dc623c5449d11a41506": {
@@ -2827,6 +2959,52 @@
    "at": "2026-12-15T09:14:22Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "089766deb7ade81be308badeab71e7a018e55eb8a422b17ceeffa8e89b50cabe": {
+   "key": "plate-novel-vision-night--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "A cartoon boy with brown hair peeks out from the arched doorway of the house at lower right (about x1225,y940); the subject asks for no people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "The painting sits inside a wide cream paper border on all four sides (about 50-70 px), not a single full-bleed painting with clean image edges.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "The tower's barred window glows warm yellow lamplight from inside (about x840,y460), against 'dark with no light inside' and 'lit only by moonlight'; the right-hand doorway and walkway are also warm-lit.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "A multi-storey stone house, a second house, an iron railing and a paved riverside walkway with a timber barrier fill the right and foreground, against 'no other buildings anywhere'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The tower stands on a low rock spur at walkway level rather than alone high on a tall cliff above the river, and a chimney stack tops the battlements.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The moon carries streaky grey markings rather than being a smooth plain pale disc.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-plates-20261223",
+   "at": "2026-12-23T19:15:56Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "0b88a20a073f565c0f891b4343713fbdc5bf57b1a169ec6c2ec95e3c3de850ff": {
    "key": "plate-novel-vision-night--c1",
    "kind": "still",
@@ -2923,6 +3101,52 @@
    "at": "2026-12-16T03:34:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "d7642e91b648a007d16bd978dfcfc3a4597d6e1e6e49df835a37e3135b8dfc68": {
+   "key": "plate-novel-vision-night--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "Three cartoon figures stand on the cliff foot: a capped man peering from the rocks at lower left (about x150,y1060), a small figure (about x650,y1150) and a bald man in a brown coat on the ledge (about x740,y1150); the subject asks for no people.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "period",
+     "detail": "A street lamp post with a lit lantern stands at left by the house (about x80,y680-740), a pole and a light source other than moonlight.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "The painting sits inside a wide cream paper border on all four sides (about 50-70 px), not a single full-bleed painting with clean image edges.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "A gabled house with lit windows stands at left beside an iron railing and a town of lit houses lines the far right bank (about x1150-1270,y750-830), against 'no other buildings anywhere'.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "A pennant flag flies from a pole on the tower top (about x310,y120), unasked.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The moon carries grey markings rather than being a smooth plain pale disc.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-plates-20261223",
+   "at": "2026-12-23T19:15:56Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
   "e925212f973b898b4a87f7d7bc028038e458bad4023966fed3fad2092557fc8a": {
    "key": "plate-novel-vision-night--c2",
    "kind": "still",
@@ -3017,6 +3241,52 @@
    ],
    "reviewer": "canon-subagent-kb-plates-20261216",
    "at": "2026-12-16T03:34:43Z",
+   "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "890e3cfd915a58c4ae8351bc62dca1cb93ca9c39edfd0f3e23f9270bac8b4194": {
+   "key": "plate-novel-vision-night--c3",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "extra_figure",
+     "detail": "A pink cartoon nose and cheek of a face peeks out of the upper window of the left-hand house, cut by the left edge (about x0-25,y295-345); the subject asks for no people.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "The tower's barred window glows warm yellow lamplight from inside (about x495,y450), against 'dark with no light inside' and 'lit only by moonlight'; the far-bank houses also show lit doorways.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Half-timbered houses fill the left side and a large range of stone mansions stands on the far bank at right, against 'no other buildings anywhere'.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "Thin mast-like rods stand on the far right mansion roof (about x1258,y815-845), readable as an aerial or pole.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "A pennant flag flies from a pole on the tower top (about x300,y40), and a paved walkway with a timber barrier fills the foreground and bottom edge.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "The moon carries grey markings rather than being a smooth plain pale disc.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kb2-plates-20261223",
+   "at": "2026-12-23T19:15:56Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
   "8fa9b2b1d7434abe5a4287d4181da39e0831c90d80007bc725c17a5ecd87971d": {
