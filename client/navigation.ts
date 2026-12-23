@@ -1,7 +1,11 @@
 import { refreshCatalogue } from "./api";
 import {
+  adoptBody,
+  adoptPageAssets,
   internalPageURL,
+  landedElsewhere,
   preservePlayer,
+  sameDesign,
   trustedIslandModule,
   sameShellBuild,
   LatestNavigation,
@@ -34,7 +38,8 @@ export async function navigatePage(url: URL, pop = false) {
         response.status,
         response.headers.get("Content-Type") || "",
       ) ||
-      (response.redirected && new URL(response.url).pathname !== url.pathname)
+      !sameDesign(document.body, next.body) ||
+      landedElsewhere(response, url)
     ) {
       location.assign(url);
       return;
@@ -64,6 +69,12 @@ export async function navigatePage(url: URL, pop = false) {
     const modules = incomingModules.filter((src) => src !== nextShell);
     const lifecycle = await import("./lifecycle");
     if (!navigationLifetime.current(controller)) return;
+    const applyAssets = await adoptPageAssets(document, next, {
+      pageURL: url.href,
+      currentBundleURL: trustedBundleURL,
+      signal: controller.signal,
+    });
+    if (!navigationLifetime.current(controller)) return;
     enhancedHistory = true;
     history.scrollRestoration = "manual";
     if (!pop) {
@@ -84,11 +95,8 @@ export async function navigatePage(url: URL, pop = false) {
       if (node instanceof HTMLScriptElement && node.src) continue;
       document.body.insertBefore(document.importNode(node, true), persistent);
     }
-    document.body.className = next.body.className + " has-persistent-player";
-    document.body.lang = next.body.lang;
-    document.body.dataset.member = next.body.dataset.member;
-    document.body.dataset.memberId = next.body.dataset.memberId;
-    document.body.dataset.offlineEnabled = next.body.dataset.offlineEnabled;
+    applyAssets();
+    adoptBody(document.body, next.body);
     document.documentElement.lang = next.documentElement.lang;
     document.documentElement.dataset.uiLocale =
       next.documentElement.dataset.uiLocale;

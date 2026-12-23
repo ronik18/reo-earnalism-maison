@@ -313,7 +313,7 @@ export function FilmPlayer({boot, start, onPlace, embedded = false, heading, cov
   const canStart = boot.enabled && !!chapter && online && (!source || failed);
   const coverOK = (() => { try { return !!cover?.url && new URL(cover.url, location.href).origin === location.origin; } catch { return false; } })();
   function frame(current: Source) {
-    return current.film ? <video ref={video} className="stream-frame" title={chapter?.title || boot.title} playsInline preload="metadata" src={current.url}>{captionsTrackURL(current.chapter.captions_url) ? <track kind="subtitles" default srcLang={boot.locale} src={captionsTrackURL(current.chapter.captions_url)} onError={()=>setCaptionsFailed(true)} /> : null}</video> : <iframe ref={iframe} title={chapter?.title || boot.title} src={current.url} referrerPolicy="no-referrer" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="stream-frame" />;
+    return current.film ? <video ref={video} className="stream-frame" title={chapter?.title || boot.title} lang={boot.locale} playsInline preload="metadata" src={current.url}>{captionsTrackURL(current.chapter.captions_url) ? <track kind="subtitles" default srcLang={boot.locale} src={captionsTrackURL(current.chapter.captions_url)} onError={()=>setCaptionsFailed(true)} /> : null}</video> : <iframe ref={iframe} title={chapter?.title || boot.title} lang={boot.locale} src={current.url} referrerPolicy="no-referrer" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="stream-frame" />;
   }
   /** Overlays sit top-left in the safe area, never over captions. None takes focus, none traps it, none carries AI text. */
   function overlays() {

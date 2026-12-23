@@ -48,3 +48,20 @@ Scale (rem): 0.875 · 1 · 1.125 · 1.375 · 1.75 · 2.5 · 3.75 · 5.25 (displa
 - No stock photos. Abstract inline SVG marks: folio, page lines, waveform, film frame with subtitle bar, gold thread for learning paths.
 - One orchestrated moment: on load the folio's pages fan once (900ms). Everything else is static; hover only changes colour. `prefers-reduced-motion` removes the fan.
 - Logo: official `static/maison/logo.png`, unmodified, always on paper.
+
+## Thread and Tongues (22 December 2026)
+
+The owner asked for this direction and refined it on 22 December 2026; the full record, with what is approved, is `docs/superpowers/specs/2026-12-22-thread-and-tongues-design.md`. The owner approved the home page on a desktop screen and its hero, and on 22 December 2026 the twelve inner pages and the phone layouts, after a PDF of 19 pages of the built site (desktop beside phone, test books, motion off). The switch to `MAISON_DESIGN=tt` is a separate decision and has not been made. It is built beside the present design and shown only where `MAISON_DESIGN` is `tt`, or to a staff member who previews it. Everything above still holds in it, except what the owner's decisions add or change:
+
+| Topic | Rule above | Decision of 22 December 2026 |
+|---|---|---|
+| Hero fonts | The five approved families only | Hero Bengali line in **Hind Siliguri 600**; hero English tags in **Bodoni Moda italic 600**. Used in the home hero only. Both are open-licence (OFL) and are shipped from the site, not from Google. |
+| Motion | One moment on load; hover changes colour only | "Use some texture, 3D effects, soft transitions, carousels": hero tags sway gently on the line, books turn slightly on hover, sections rise in once, the shelf is a carousel. All of it stops under `prefers-reduced-motion`. |
+| Shape | 2 px, with 999 px for pill toggles | Round follow buttons drawn as raised 3D buttons; round icon buttons in the follow strip. |
+| Logo size | Logo in the header | Logo enlarged so the wordmark and tagline are readable: 330 px wide on desktop, 206 px on a phone. |
+| Social links | None on the site | A follow strip above the header on every page, and a "Follow the thread." section on the home page with six raised buttons. |
+| Install | Button in the footer | "Install the app" in the header on every page and a home section showing five screen types. Tracked in the install plan of 22 December. |
+| Footer | Burgundy band | Paper footer with the logo, three link columns and a copyright bar. |
+| Phone navigation | Menu button only | A bottom tab bar: Library, Listen, Learn, Vault, You. |
+
+Its rules live in `static/maison/tt/`, one stylesheet a page family over the shared `tt.css`, and its colours are the ones above and those of the design record. `web/test_tt_*.py` hold it to them.

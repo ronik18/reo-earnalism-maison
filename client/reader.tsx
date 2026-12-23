@@ -72,6 +72,7 @@ import {
   radioKeyTarget,
   stepLeading,
   leadingFloor,
+  scriptLanguage,
 } from "./state";
 interface Boot {
   edition_id: string;
@@ -1420,7 +1421,7 @@ function Reader({ boot }: { boot: Boot }) {
             {status}
             {pendingNotes.map((note, index) => (
               <span key={index} className="pending-note">
-                {t("saved_on_device")}: {note}
+                {t("saved_on_device")}: <span lang={scriptLanguage(note)}>{note}</span>
               </span>
             ))}
           </p>
@@ -1483,8 +1484,8 @@ function Reader({ boot }: { boot: Boot }) {
               {notes.length ? (
                 notes.map((note) => (
                   <article key={note.annotation_id}>
-                    <blockquote>{note.quoted_text}</blockquote>
-                    {note.note_text ? <p>{note.note_text}</p> : null}
+                    <blockquote lang={boot.content_locale}>{note.quoted_text}</blockquote>
+                    {note.note_text ? <p lang={scriptLanguage(note.note_text)}>{note.note_text}</p> : null}
                     <button
                       onClick={() =>
                         jump({
@@ -1801,7 +1802,7 @@ function Reader({ boot }: { boot: Boot }) {
               onChange={(e) => selectParagraph(e.target.value)}
             >
               {paragraphs.current.map((p, index) => (
-                <option key={p.anchor} value={p.anchor}>
+                <option key={p.anchor} value={p.anchor} lang={boot.content_locale}>
                   {index + 1}. {p.text.slice(0, 90)}
                 </option>
               ))}

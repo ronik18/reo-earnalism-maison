@@ -6,9 +6,16 @@
     "@fontsource-variable/dm-sans": "5.3.0",
     "@fontsource-variable/source-serif-4": "5.3.1",
     "@fontsource/noto-serif-bengali": "5.3.0",
-    "@fontsource/noto-sans-bengali": "5.3.0"
+    "@fontsource/noto-sans-bengali": "5.3.0",
+    "@fontsource/bodoni-moda": "5.3.1",
+    "@fontsource/hind-siliguri": "5.3.1"
   },
   "files": [
+    {
+      "file": "bodoni-moda-latin-600-italic.woff2",
+      "sha256": "f9f9f4ae377bcad87fa375b1f24e90bef5044e986a984f4d21695b6419acbc4d",
+      "bytes": 17060
+    },
     {
       "file": "cormorant-garamond-latin-wght-normal.woff2",
       "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235",
@@ -18,6 +25,12 @@
       "file": "dm-sans-latin-standard-normal.woff2",
       "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890",
       "bytes": 62724
+    },
+    {
+      "file": "hind-siliguri-bengali-600-normal.woff2",
+      "sha256": "627eca0dad0ed1a1b887fe94ba9a213ae2498c8b389a5c3b9c7a84025a81d563",
+      "bytes": 8600,
+      "note": "subset to the characters of the home hero line; the package file is 74784 bytes"
     },
     {
       "file": "noto-sans-bengali-bengali-400-normal.woff2",
@@ -55,5 +68,5 @@
       "bytes": 122360
     }
   ],
-  "totalWoff2Bytes": 561264
+  "totalWoff2Bytes": 586924
 }

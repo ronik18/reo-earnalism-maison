@@ -1,0 +1,31 @@
+/* The page for a country where Earnalism is not open yet: templates/web/region_unavailable.html in Thread and Tongues.
+   It stands alone, without the shell, app.css or any script; colours, textures and the page ground come from tt.css. Its elements and
+   their class names are those of the present design, so they are styled by name here, and only on this page. */
+body.tt.launch-unavailable .skip-link{position:absolute;top:-96px;left:12px;z-index:50;padding:12px 16px;background:var(--tt-binding);color:var(--tt-paper)}
+body.tt.launch-unavailable .skip-link:focus{top:12px}
+body.tt.launch-unavailable .room-top{border-bottom:1px solid var(--tt-ink-30)}
+body.tt.launch-unavailable .room-wrap{max-width:1240px;margin:0 auto;padding:16px 32px}
+body.tt.launch-unavailable .room-logo{display:block;width:330px;max-width:100%;aspect-ratio:1126/293;overflow:hidden}
+body.tt.launch-unavailable .room-logo>img{display:block;width:124.33%;max-width:none;height:auto;margin:-8.526% 0 0 -6.838%}
+body.tt.launch-unavailable>main{max-width:904px;margin:0 auto;padding:48px 32px 72px}
+body.tt.launch-unavailable section{padding:48px 32px;overflow:hidden;border:1px solid var(--tt-line-35);border-radius:2px;background:repeating-linear-gradient(90deg,var(--tt-grain) 0 1px,transparent 1px 26px),repeating-linear-gradient(0deg,var(--tt-grain-faint) 0 1px,transparent 1px 4px),var(--tt-paper-deep);text-align:center}
+body.tt.launch-unavailable section::before{content:"";display:block;height:58px;margin:0 -32px 24px;background:url(thread/rule-knot.svg) center/2400px 58px no-repeat}
+body.tt.launch-unavailable :is(h1,p){margin:0}
+body.tt.launch-unavailable .eyebrow{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tt-label)}
+body.tt.launch-unavailable h1{margin-top:8px;font:500 56px/1.06 var(--tt-f-display);text-wrap:balance}
+body.tt.launch-unavailable p:not(.eyebrow){max-width:52ch;margin:16px auto 0;color:var(--tt-ink-soft)}
+body.tt.launch-unavailable .lead{font-size:19px}
+body.tt.launch-unavailable .actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;margin-top:32px}
+body.tt.launch-unavailable .actions>a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;font-weight:600;text-underline-offset:4px}
+body.tt.launch-unavailable .actions>a:last-child{justify-content:center;min-height:56px;padding:12px 24px;border:1.5px solid var(--tt-accent);border-radius:2px;text-decoration:none}
+body.tt.launch-unavailable .actions>a:last-child:hover{background:var(--tt-accent);color:var(--tt-on-accent)}
+
+@media (max-width:899.98px){
+body.tt.launch-unavailable .room-wrap{padding:12px 20px}
+body.tt.launch-unavailable .room-logo{width:206px}
+body.tt.launch-unavailable>main{padding:32px 20px 48px}
+body.tt.launch-unavailable section{padding:32px 20px}
+body.tt.launch-unavailable section::before{margin-left:-20px;margin-right:-20px}
+body.tt.launch-unavailable h1{font-size:34px}
+body.tt.launch-unavailable .lead{font-size:17px}
+}

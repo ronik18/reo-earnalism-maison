@@ -15,6 +15,8 @@ class SignInRateLimitMessageTests(TestCase):
             self.client.post('/en/sign-in/', {'email': 'limited@example.test', 'password': 'wrong-password-value', **PASSWORD})
         response = self.client.post('/en/sign-in/', {'email': 'limited@example.test', 'password': 'Original-Limited-Passphrase-47', **PASSWORD})
         self.assertEqual(response.status_code, 429)
+        # 500 s is what is left of the held 15-minute window, so this also fails if the limiter stops reading the held clock.
+        self.assertEqual(response['Retry-After'], '500')
         import re
         alert = re.search(r'role="alert"[^>]*>([^<]*)<', response.content.decode())
         self.assertIsNotNone(alert, 'the page shows an alert, not raw JSON')

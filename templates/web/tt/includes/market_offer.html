@@ -1,0 +1,5 @@
+{% load maison %}{# The US and GB Pass: the "Founding member" label and price lock exactly as India's (owner answer O2). Prices come from the offers. #}<div class="tt-card tt-laid tt-ps-card" role="group" aria-labelledby="market-offer-text">
+<p id="market-offer-text" class="tt-ps-offer">{% ui 'founding_member' %}: {% if market == 'GB' %}{% ui 'pass_gb_price' month=market_prices.month year=market_prices.year %}{% else %}{% ui 'pass_us_price' month=market_prices.month year=market_prices.year %}{% endif %} {% ui 'price_lock' %}</p>
+<p class="tt-ps-fine">{% ui 'paddle_seller' %}</p>
+{% if request.user.is_authenticated %}<p class="tt-ps-fine"><a class="tt-ps-link" href="{% url 'web:settings' ui_locale %}">{% ui 'founding_cancel_link' %}</a></p>{% endif %}
+</div>
