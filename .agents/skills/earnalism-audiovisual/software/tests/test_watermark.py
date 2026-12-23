@@ -1,5 +1,5 @@
 """The logo watermark rule: the lockup's pixels are unchanged, its glow never darkens the picture, and only the
-gold tagline's own edge does."""
+backings shaped by its lines' own letters may."""
 import hashlib
 import shutil
 import subprocess
@@ -40,13 +40,17 @@ def test_lockup_file_and_resample_unchanged(tmp_path):
     got, want = np.array(Image.open(paths["lockup"])), np.array(want)
     opaque = want[..., 3] == 255
     assert np.array_equal(got[opaque], want[opaque])     # drawn over its shade, the lockup's own pixels are the same
-    shade = np.array(wm.tagline_shade(Image.fromarray(want)))[..., 3]
-    plain = (shade == 0) & (want[..., 3] > 0)
-    assert np.array_equal(got[plain], want[plain]) and not got[(shade == 0) & (want[..., 3] == 0), 3].any()
-    rows = np.where(shade.max(axis=1) > 0)[0] / lh        # the edge stays on the tagline's row, never a box
-    cols = np.where(shade.max(axis=0) > 0)[0] / lw
-    assert rows.min() > 0.45 and rows.max() < 0.85 and cols.min() > 0.30
-    assert shade[:, 0].max() == 0 and (shade > 128).mean() < 0.12
+    mark = Image.fromarray(want)
+    back = np.array(wm.line_backings(mark))[..., 3]
+    plain = (back == 0) & (want[..., 3] > 0)
+    assert np.array_equal(got[plain], want[plain]) and not got[(back == 0) & (want[..., 3] == 0), 3].any()
+    for layer in (wm.tagline_shade, wm.small_line_light):  # each follows its own line, right of the emblem: no box
+        a = np.array(layer(mark))[..., 3]
+        rows, cols = np.where(a.max(axis=1) > 0)[0] / lh, np.where(a.max(axis=0) > 0)[0] / lw
+        assert rows.min() > 0.45 and rows.max() < 0.95 and cols.min() > 0.30 and (a > 128).mean() < 0.12
+    gold = np.array(wm.tagline_shade(mark))[..., :3][0, 0]
+    cream = np.array(wm.small_line_light(mark))[..., :3][0, 0]
+    assert gold.max() < 40 and cream.min() > 180             # dark behind the gold line, light behind the dark-red one
     assert (lw, x + lw, y) == (244, W - 32, 32)          # 19% wide, 2.5% margin
 
 
@@ -78,7 +82,9 @@ def test_composite(tmp_path):
     alpha_full[y:y + lh, x:x + lw] = alpha
     near = (black[0] > 16 + 60) & ~opaque
     assert near.sum() > 1000 and black[2][near[::2, ::2]].mean() > 132   # a visible, warm (golden) light
-    assert black[0][~opaque & (alpha_full == 0)].max() < 180             # middle strength: no bright sticker halo
+    lay_full = np.zeros((H, W), int)
+    lay_full[y:y + lh, x:x + lw] = np.array(Image.open(paths["lockup"]))[..., 3]
+    assert black[0][lay_full == 0].max() < 180                           # the glow itself: no bright sticker halo
 
 
 def test_mark_off_frames(tmp_path):

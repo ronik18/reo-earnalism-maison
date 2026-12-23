@@ -5,7 +5,8 @@ has little light behind it and a soft dark edge of its own (owner, 23 December: 
 readable).
 
 The lockup file is only resampled to size, once, never redrawn or recoloured. The glow is a screen blend of gold
-on the picture, and luma is then taken as max(original, glowed), so the glow can never darken the picture; only the tagline's edge does, under its own letters.
+on the picture, and luma is then taken as max(original, glowed), so the glow can never darken the picture; only the tagline's edge does, under its own letters. The small dark-red
+line has a cream edge of its own letters' shape, so all three lines read (owner, 23 December).
 
   python3 watermark.py --size 1920x1080 --out DIR                      # assets + filtergraph to splice in
   python3 watermark.py --size 1920x1080 --out DIR --until 519.6        # off from 519.6 s (the end logo video)
@@ -39,6 +40,10 @@ SMALL_GLOW = 0.48
 TAGLINE_GLOW = 0.25      # share of the glow left behind the tagline
 SHADE = (20, 10, 6)      # colour of the tagline's edge and shadow
 EDGE, SHADOW = 0.80, 0.35
+CREAM = (255, 240, 205)   # the light edge of the small dark-red line
+LIGHT_EDGE, LIGHT_SOFT = 0.92, 0.55
+NAME_LINE = (870, 150, 2000, 345)    # "Earnalism": large dark-red letters, a fainter cream surround
+NAME_EDGE, NAME_SOFT = 0.50, 0.30
 
 
 def even(v):
@@ -56,24 +61,43 @@ def layout(W, H):
     return lw, lh, x, y, (bx, by, min(W, x + lw + pad) - bx, min(H, y + lh + pad) - by)
 
 
-def tagline_shade(mark, lockup=LOCKUP):
-    """A dark edge and soft shadow shaped by the tagline's letters only, the size of the resampled lockup."""
+def _backing(mark, lockup, line, colour, edge, soft):
+    """A tight edge and soft surround shaped by the letters of one line only, the size of the resampled lockup."""
     lw, lh = mark.size
     k = 4                                                 # drawn large, then reduced, so the edge is smooth
     big = Image.open(lockup).convert("RGBA").getchannel("A").resize((lw * k, lh * k), Image.LANCZOS)
-    tl = tuple(round(v * lw * k / 2400) for v in TAGLINE)
+    box = tuple(round(v * lw * k / 2400) for v in line)
     row = Image.new("L", big.size, 0)
-    row.paste(big.crop(tl), tl[:2])
-    u = lw * k / 364                                      # one pixel of a 1920-wide frame
+    row.paste(big.crop(box), box[:2])
+    u = lw * k / 364                                      # one pixel of a 1920-wide frame at 19%
 
     def layer(grow, blur, strength):
         a = row.filter(ImageFilter.MaxFilter(round(2 * grow * u) | 1)).filter(ImageFilter.GaussianBlur(blur * u))
         return a.point(lambda v: round(v * strength))
 
-    alpha = ImageChops.screen(layer(1.3, 0.7, EDGE), layer(1.8, 2.0, SHADOW)).resize((lw, lh), Image.LANCZOS)
-    out = Image.new("RGBA", (lw, lh), SHADE + (0,))
+    alpha = ImageChops.screen(layer(*edge), layer(*soft)).resize((lw, lh), Image.LANCZOS)
+    out = Image.new("RGBA", (lw, lh), colour + (0,))
     out.putalpha(alpha)
     return out
+
+
+def tagline_shade(mark, lockup=LOCKUP):
+    """The dark edge and shadow of the gold tagline."""
+    return _backing(mark, lockup, TAGLINE, SHADE, (1.3, 0.7, EDGE), (1.8, 2.0, SHADOW))
+
+
+def small_line_light(mark, lockup=LOCKUP):
+    """The cream edge and light of the dark-red "A REO ENTERPRISE VENTURE" line."""
+    return _backing(mark, lockup, SMALL_LINE, CREAM, (1.3, 0.6, LIGHT_EDGE), (2.0, 2.0, LIGHT_SOFT))
+
+
+def name_light(mark, lockup=LOCKUP):
+    return _backing(mark, lockup, NAME_LINE, CREAM, (1.3, 0.8, NAME_EDGE), (2.5, 2.5, NAME_SOFT))
+
+
+def line_backings(mark, lockup=LOCKUP):
+    lit = Image.alpha_composite(name_light(mark, lockup), tagline_shade(mark, lockup))
+    return Image.alpha_composite(lit, small_line_light(mark, lockup))
 
 
 def assets(W, H, out, lockup=LOCKUP):
@@ -120,8 +144,8 @@ def assets(W, H, out, lockup=LOCKUP):
     paths = {n: out / f"watermark-{n}-{W}x{H}.png" for n in ("glow", "mask", "lockup")}
     glow.save(paths["glow"])
     strength.point(lambda v: min(255, v * 16)).save(paths["mask"])
-    # the lockup drawn over its tagline's edge: where the lockup is opaque its pixels are exactly the resample's
-    Image.alpha_composite(tagline_shade(mark, lockup), mark).save(paths["lockup"])
+    # the lockup drawn over the backings of its two small lines: where the lockup is opaque its pixels are exactly the resample's
+    Image.alpha_composite(line_backings(mark, lockup), mark).save(paths["lockup"])
     return paths, (lw, lh, x, y, box)
 
 
