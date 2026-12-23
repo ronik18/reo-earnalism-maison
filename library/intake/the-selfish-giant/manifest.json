@@ -1,0 +1,32 @@
+{
+ "schema": "earnalism.book_import_manifest.v1",
+ "project_id": "the-selfish-giant-source-20261223",
+ "work": {
+  "slug": "the-selfish-giant",
+  "title": "The Selfish Giant",
+  "creators": [
+   "Oscar Wilde"
+  ],
+  "house": "classics"
+ },
+ "edition": {
+  "slug": "the-selfish-giant-en",
+  "language": "en",
+  "title": "The Selfish Giant",
+  "description": "A giant discovers how kindness brings spring back to his garden."
+ },
+ "source": {
+  "sha256": "f62a250cd8a06255d75ab1f94bad1ac0aedbc7cb6c06fd30d8cafcd85e604f11",
+  "bytes": 10628,
+  "content_type": "application/json",
+  "format": "earnalism.book_source.v1"
+ },
+ "provenance": {
+  "source_ref": "https://www.gutenberg.org/ebooks/902",
+  "source_edition": "The paragraphs of library/intake/selfish-giant-en.json (sha256 c3821fdb36d29b8a36b34bc683f409c804e699b56e630801a728631a39f7323d), the published English edition, unchanged, in book_source form.",
+  "rights_note": "Oscar Wilde died1900, original English published1888; scoped draft content decisions for47 whitelisted codes. UAE/Mainland China are out of scope and all other pending codes excluded.",
+  "rights_evidence_refs": [
+   "reo-earnalism-maison:docs/evidence/publication-clearance-20261123.json"
+  ]
+ }
+}

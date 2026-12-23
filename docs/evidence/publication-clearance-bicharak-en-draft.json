@@ -1,7 +1,7 @@
 {
  "schema": "earnalism.publication-clearance-evidence.v1",
  "status": "DRAFT_PENDING_OWNER_APPROVAL",
- "recorded_on": "2026-12-03",
+ "recorded_on": "2026-12-23",
  "owner_instruction": {
   "date": null,
   "text": null,
@@ -52,11 +52,11 @@
     "back_jpg_sha256": "bb0f98a310c5e83d7bd9220f0ee834dbf5739873698933eed3cae15ac4b0d845",
     "basis": "Owner-created front/back artwork with owner-held copyright, accepted in the legacy rights decision by exact delivery hash."
    },
-   "source_sha256": "2d584f3f9ecfe581d4589aaaa6af12bb633e9cc5a5bcca046d6d9d7b534d3511",
-   "source_bytes": 18782,
+   "source_sha256": "ef12f1a8ff4e14b834d232dd86a16cbd59b941541feebe1d3b63d9f3bdd00f89",
+   "source_bytes": 18906,
    "translated_from": "bicharak",
    "translation_method": "ai",
-   "translation_model": "claude-opus-5-5",
+   "translation_model": "claude",
    "term_screen_verdict": null,
    "term_screen_source_text": null,
    "source_text": {
