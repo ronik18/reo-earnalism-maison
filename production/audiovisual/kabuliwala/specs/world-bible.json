@@ -71,7 +71,40 @@
         ]
       },
       "seed_family": "2100 series",
-      "anchor_wear": "a turban with several visible wound layers and a hanging end; a waistcoat with worn, softened edges; the bag visibly heavy and pulling its strap"
+      "anchor_wear": "a turban with several visible wound layers and a hanging end; a waistcoat with worn, softened edges; the bag visibly heavy and pulling its strap",
+      "costume_states": [
+        {
+          "id": "everyday",
+          "words": [
+            "large off-white turban",
+            "brown wool waistcoat"
+          ],
+          "scenes": [
+            "f01s004",
+            "f01s005",
+            "f01s006",
+            "f01s007",
+            "f01s009",
+            "f01s010",
+            "f01s011",
+            "f01s012"
+          ],
+          "note": "from appearance and appearance_props (23 Dec 2026): his everyday dress before the winter of the arrest; the bag and the grape boxes are props of particular scenes and are not listed"
+        },
+        {
+          "id": "winter",
+          "words": [
+            "large off-white turban",
+            "brown woollen shawl"
+          ],
+          "scenes": [
+            "f01s014",
+            "f01s016",
+            "f01s017"
+          ],
+          "note": "appearance_props: in winter (f01s014-f01s017) a brown woollen shawl over the shoulders; f01s015 does not show him"
+        }
+      ]
     },
     "rahamat_after": {
       "speaker": "রহমত",
@@ -90,7 +123,27 @@
         ]
       },
       "seed_family": "2200 series",
-      "identity_note": "The identity gate compares rahamat_after with its own anchor only, never with rahamat: the text says the narrator could not recognise him."
+      "identity_note": "The identity gate compares rahamat_after with its own anchor only, never with rahamat: the text says the narrator could not recognise him.",
+      "costume_states": [
+        {
+          "id": "after",
+          "words": [
+            "small plain off-white turban",
+            "thin grey shawl"
+          ],
+          "scenes": [
+            "f01s021",
+            "f01s022",
+            "f01s023",
+            "f01s024",
+            "f01s025",
+            "f01s026",
+            "f01s027",
+            "f01s028"
+          ],
+          "note": "one dress (23 Dec 2026); appearance_props lists only what he carries, which changes by scene"
+        }
+      ]
     },
     "narrator": {
       "speaker": "আমি (কথক)",
@@ -110,7 +163,59 @@
         ]
       },
       "seed_family": "3100 series",
-      "anchor_wear": "a shawl falling from one shoulder"
+      "anchor_wear": "a shawl falling from one shoulder",
+      "costume_states": [
+        {
+          "id": "default",
+          "words": [
+            "neat black moustache",
+            "clean-shaven chin",
+            "cream shawl"
+          ],
+          "scenes": [
+            "f01s001",
+            "f01s002",
+            "f01s003",
+            "f01s004",
+            "f01s005",
+            "f01s006",
+            "f01s007",
+            "f01s008",
+            "f01s009",
+            "f01s010",
+            "f01s011",
+            "f01s012",
+            "f01s013",
+            "f01s014",
+            "f01s015",
+            "f01s016",
+            "f01s017",
+            "f01s018"
+          ],
+          "note": "appearance: the narrator at 35, until the jailing (f01s018)"
+        },
+        {
+          "id": "later",
+          "words": [
+            "grey at the temples",
+            "clean-shaven chin",
+            "cream shawl"
+          ],
+          "scenes": [
+            "f01s019",
+            "f01s020",
+            "f01s021",
+            "f01s022",
+            "f01s023",
+            "f01s024",
+            "f01s025",
+            "f01s026",
+            "f01s027",
+            "f01s028"
+          ],
+          "note": "appearance_later: some eight years later, from the wedding morning (f01s019)"
+        }
+      ]
     },
     "mother": {
       "speaker": "মিনির মা",

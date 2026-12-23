@@ -19,7 +19,7 @@
     "border: A bright opening with broken plaster edges runs down the right edge, against 'only a plain flat whitewashed wall ... nothing else'."
    ],
    "instruction": "Remove the thin dark cord at her throat so her neck and collarbones are bare skin with no necklace, cord or chain, keeping her face, sari and veil exactly as they are",
-   "negative": "necklace, chain, cord, string, pendant, beads, jewellery",
+   "negative": "necklace, chain, cord, string, pendant, beads, jewellery, crown, king's crown, tiara",
    "seed": 4101,
    "candidates": 2,
    "steps": 40,
@@ -53,7 +53,7 @@
     "border: The room corner and skirting board show at the right edge, against 'a plain flat whitewashed wall ... nothing else'."
    ],
    "instruction": "Make her forehead plain bare skin with no dot or mark; on each wrist draw two thin red glass bangles instead of one wide cuff; cover her shoulders and neckline with the same marigold-yellow sari cloth so no red blouse shows, keeping her face, hair, smile and hands exactly as they are",
-   "negative": "bindi, red dot, tilak, forehead mark, wide cuff, thick bangle, red blouse, sleeve, necklace",
+   "negative": "bindi, red dot, tilak, forehead mark, wide cuff, thick bangle, red blouse, sleeve, necklace, crown, king's crown, tiara",
    "seed": 4102,
    "candidates": 2,
    "steps": 40,
@@ -111,7 +111,7 @@
     "border: The room corner shows at the right edge, against 'a plain flat whitewashed wall ... nothing else'."
    ],
    "instruction": "Make his short trimmed black beard clearly streaked with grey; make his turban a small plain off-white turban wound low and tight close to his head, much smaller than now, keeping his face, eyes, expression and ears exactly as they are",
-   "negative": "tall turban, dome turban, large turban, solid black beard, long beard, white beard",
+   "negative": "tall turban, dome turban, large turban, solid black beard, long beard, white beard, crown, king's crown, tiara",
    "seed": 4103,
    "candidates": 2,
    "steps": 40,

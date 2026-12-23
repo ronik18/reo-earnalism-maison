@@ -17204,6 +17204,20 @@
       },
       "path": "sheets/sheets-kabuliwala-redo2-20261216-l4of4/plate-novel-vision-night--c3.png",
       "sha256": "890e3cfd915a58c4ae8351bc62dca1cb93ca9c39edfd0f3e23f9270bac8b4194"
+    },
+    {
+      "bytes": 64737,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 5.7787500000000005,
+        "inputs_zip": "jobs/edit-kabuliwala-maskfix-pilot-20261223/inputs.zip",
+        "job_id": "edit-kabuliwala-maskfix-pilot-20261223",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-kabuliwala-maskfix-pilot-20261223/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-kabuliwala-maskfix-pilot-20261223/edit.ipynb",
+      "sha256": "196701b0d32443aff7b140602ecaeed6b7df19a13e0e10e021763e84a3462833"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -23146,6 +23160,37 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-23T19:26:03.429873+00:00",
+      "detail": {
+        "forecast_units": 5.7787500000000005,
+        "job_id": "edit-kabuliwala-maskfix-pilot-20261223",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-23T19:26:03.458030+00:00",
+      "detail": {
+        "job_id": "edit-kabuliwala-maskfix-pilot-20261223",
+        "kind": "edit",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-23T19:26:24.289797+00:00",
+      "detail": {
+        "bytes": 3578221,
+        "job_id": "edit-kabuliwala-maskfix-pilot-20261223",
+        "key": "exports/colab-exchange/kabuliwala/edit-kabuliwala-maskfix-pilot-20261223/inputs.zip",
+        "sha256": "b1b8245feb3fd8c12a9c8f255c970d1516e1a81ee5838e38ced9402b9cc640d9"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
