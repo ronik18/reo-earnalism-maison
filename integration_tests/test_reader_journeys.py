@@ -32,6 +32,8 @@ WHAT THIS ADDS
   signed in; a closed region through the whole stack; unknown ids and methods on the JSON API
 
 NOT COVERED
+- the server matrices run in local mode, and mostly without the rate limiter; production's edge headers only for the
+  closed region;
 - payment, Google sign-in, email-link sign-in in a browser, "I'm 18 now" in a browser, sound, film, the reader's book;
 - offline reading of a downloaded book, and going offline in Firefox or WebKit (not verified that Playwright cuts a
   service worker off there);
@@ -43,22 +45,25 @@ integration_tests.test_reader_journeys`` (Chromium alone when the variable is no
 """
 import html
 import importlib
+import io
 import re
 import unittest
 import uuid
 from urllib.parse import parse_qs, urlencode, urlsplit
 
+from django.apps import apps
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.management import call_command
+from django.db import transaction
 from django.test import override_settings
 
 from accounts.models import EmailActionToken
 from accounts.services import _token_value, request_email_verification, request_password_reset
 from accounts.test_security_p1 import freeze_rate_windows
 from integration_tests.production_like import ProductionLikeTestCase, chosen_engines
-from learning.models import Certificate
+from learning.models import Certificate, Lesson, LessonCompletion
 from library.models import Edition
 from operations.models import ReviewItem
 from web.i18n import STRINGS
@@ -230,10 +235,11 @@ class UnknownAndWrongRequestTests(MatrixCase):
                     self.assertEqual(response.status_code, 404)
 
     def test_a_method_a_route_does_not_take(self):
+        known = self.known_addresses()
         for route, name in routes().items():
-            url = self.known_addresses().get(route) or "/" + route
             if name is None:
-                continue  # the old badge addresses redirect every method (web/test_badge_pages.py)
+                continue  # the old badge addresses only redirect (web/test_badge_pages.py)
+            url = known.get(route) or "/" + route
             allowed = ALLOWED.get(name, {"GET"})
             for role in ("guest", "member"):
                 client = self.reader(role)
@@ -284,7 +290,7 @@ class UnknownAndWrongRequestTests(MatrixCase):
         self.assertGreater(seen, 100)
 
 
-@override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend", **PRODUCTION)
+@override_settings(MIDDLEWARE=UNLIMITED, EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend", **PRODUCTION)
 class RefusedFormTests(MatrixCase):
     def token(self, purpose):
         ask = request_password_reset if purpose == "password_reset" else request_email_verification
@@ -292,11 +298,12 @@ class RefusedFormTests(MatrixCase):
         return _token_value(EmailActionToken.objects.get(purpose=purpose, consumed_at__isnull=True))
 
     def state(self):
-        """Everything a form of the site could change for these readers."""
+        """Everything a form of the site could change: the rows of every table, and the fields these forms write."""
         member = get_user_model().objects.get(pk=self.people["member"].pk)
-        return (get_user_model().objects.count(), member.password, member.devices.filter(revoked_at__isnull=True).count() > 0,
+        return (tuple((model._meta.label, model._base_manager.count()) for model in apps.get_models()),
+                member.password, member.devices.filter(revoked_at__isnull=True).count(),
                 get_user_model().objects.get(pk=self.newcomer.pk).is_verified,
-                EmailActionToken.objects.count(), EmailActionToken.objects.filter(consumed_at__isnull=True).count(),
+                EmailActionToken.objects.filter(consumed_at__isnull=True).count(),
                 sorted(Certificate.objects.values_list("pk", "display_name"), key=repr),
                 sorted(ReviewItem.objects.values_list("status", flat=True)))
 
@@ -322,21 +329,39 @@ class RefusedFormTests(MatrixCase):
             ("/en/sign-out/", "member", {}),
             (f"/en/badges/{badge}/withdraw/", "member", {}),
             (f"/en/tracks/{track}/badge/", "member", {"display_name": "Another Name"}),
-            ("/en/staff/review/", "reviewer", {"item": item, "decision": "approve"}),
+            ("/en/staff/review/", "reviewer", {"item": item, "decision": "approved"}),
         ]
 
     def test_a_form_without_its_csrf_token_is_refused_and_changes_nothing(self):
         for url, role, data in self.forms():
+            # Each form starts from the same data, so that one form's work cannot spoil the next one's link or badge.
             with self.subTest(url):
-                client = self.reader(role)
-                before = self.state()
-                response = client.post(url, data)  # the cookie alone, as another site's form would arrive
-                self.assertEqual((response.status_code, response.json()["code"]), (403, "csrf_failed"))
-                self.assertEqual(self.state(), before)
-                if role != "guest":
-                    self.assertEqual(client.get("/en/settings/").status_code, 200, "still signed in")
-                # The same form with its token is not refused, so the refusal above was the token's.
-                self.assertNotEqual(self.send(self.reader(role), "post", url, data).status_code, 403)
+                savepoint = transaction.savepoint()
+                try:
+                    self.refused_without_token_and_done_with_it(url, role, data)
+                finally:
+                    transaction.savepoint_rollback(savepoint)
+
+    def finished_a_track_with_no_badge_yet(self):
+        member = self.people["member"]
+        Certificate.objects.filter(user=member).delete()
+        for lesson in Lesson.objects.filter(track_id=self.addresses["track"][1].rstrip("/").rsplit("/", 1)[1]):
+            quiz = lesson.quiz.version if lesson.completion_rule == "quiz_pass" else None
+            LessonCompletion.objects.update_or_create(user=member, lesson=lesson, defaults={"lesson_version": lesson.version, "quiz_version": quiz})
+
+    def refused_without_token_and_done_with_it(self, url, role, data):
+        if url.endswith("/badge/"):
+            self.finished_a_track_with_no_badge_yet()
+        client = self.reader(role)
+        before = self.state()
+        response = client.post(url, data)  # the cookie alone, as another site's form would arrive
+        self.assertEqual((response.status_code, response.json()["code"]), (403, "csrf_failed"))
+        self.assertEqual(self.state(), before)
+        if role != "guest":
+            self.assertEqual(client.get("/en/settings/").status_code, 200, "still signed in")
+        # The same form with its token does its work, so it was the missing token that stopped it.
+        self.assertIn(self.send(client, "post", url, data).status_code, (200, 302))
+        self.assertNotEqual(self.state(), before)
 
     def test_the_api_s_other_account_actions_need_the_token(self):
         member = self.reader("member")
@@ -361,6 +386,11 @@ class RefusedFormTests(MatrixCase):
                     response = self.send(self.reader(), "post", url, {**data, **consent})
                     self.assertContains(response, STRINGS["invalid_input"][0], status_code=status)
                     self.assertEqual(self.state(), before)
+
+
+@override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend", **PRODUCTION)
+class LimitedFormTests(MatrixCase):
+    """With the rate limiter on; sign-in under it is in web/test_tt_auth.py."""
 
     def limited(self, url, data, allowed=3):
         """`allowed` sendings from one network pass and the next is told to wait; returns that answer."""
@@ -596,7 +626,7 @@ class ReaderJourneyTests(JourneyCase):
     def mailed(self, path):
         """Sends the queued mail and returns the newest link of this kind in it, as the reader would open it."""
         sent = len(mail.outbox)
-        call_command("run_maintenance", stdout=__import__("io").StringIO())
+        call_command("run_maintenance", stdout=io.StringIO())
         self.assertEqual(len(mail.outbox), sent + 1, "one email was sent")
         link = re.search(re.escape(self.live_server_url + path) + r"\?\S+", mail.outbox[-1].body)
         self.assertIsNotNone(link, mail.outbox[-1].body)
@@ -759,7 +789,7 @@ class ReaderJourneyTests(JourneyCase):
 def load_tests(loader, standard_tests, pattern):
     """The server-side matrices once; the browser journeys once for each engine."""
     suite = unittest.TestSuite()
-    for case in (UnknownAndWrongRequestTests, RefusedFormTests, MemberPageTests, ClosedRegionTests):
+    for case in (UnknownAndWrongRequestTests, RefusedFormTests, LimitedFormTests, MemberPageTests, ClosedRegionTests):
         suite.addTests(loader.loadTestsFromTestCase(case))
     for engine in chosen_engines():
         for journeys in (ShellJourneyTests, ReaderJourneyTests):
