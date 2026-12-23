@@ -1,7 +1,11 @@
 from django.contrib import admin
 from django.urls import include, path
 
+from operations import indexnow
+
 urlpatterns = [
+    path(indexnow.key() + '.txt', indexnow.key_file, name='indexnow-key'),
+    path('BingSiteAuth.xml', indexnow.bing_site_auth, name='bing-site-auth'),
     path('admin/', admin.site.urls),
     path('api/v1/', include('operations.urls')),
     path('api/v1/', include('accounts.urls')),
