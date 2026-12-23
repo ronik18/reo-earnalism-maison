@@ -115,6 +115,7 @@ def page(request, locale, template, status=200, **extra):
     values = context(request, locale, **extra)
     from .seo import page_meta
     values["meta"] = page_meta(request, values, template)
+    values["allow_index"] = values["allow_index"] or values["meta"]["index"]
     response = render(request, resolve_template(template, values["design"]), values, status=status)
     apply_preview(request, response)
     # Local first implementation. Shared caching is qualified separately by Lane D.

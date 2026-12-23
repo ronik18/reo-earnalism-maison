@@ -3,6 +3,7 @@
 Every absolute URL starts from settings.PUBLIC_BASE_URL (https://theearnalism.com in production).
 Sharing tags are left off private pages: staff review, account pages, token links and draft editions.
 """
+import json
 import xml.etree.ElementTree as ET
 
 from django.conf import settings
@@ -31,6 +32,20 @@ PRIVATE_ROUTES = {
     "badge-issue", "badge-withdraw", "classroom", "password-reset-confirm", "verify-email",
     "welcome", "independent-account", "sign-out", "verify-landing", "reset-landing", "email-link-landing",
 }
+
+# Public pages that ask to be indexed besides those whose views set allow_index (home, explore, learn, titles).
+# Readers, lessons, players, search, the Pass (its offer depends on the visitor's region) and every
+# signed-in or token page stay noindex.
+INDEXABLE_ROUTES = {"track", "series", "series-detail", "collection", "privacy", "terms", "contact", "refunds"}
+# Search results show about 155-160 characters of a description; longer ones are cut mid-sentence.
+DESCRIPTION_LIMIT = 160
+# The brand profiles linked from the site footer (Organization.sameAs).
+SAME_AS = (
+    "https://www.facebook.com/theearnalism/", "https://www.instagram.com/theearnalism/",
+    "https://www.linkedin.com/company/theearnalism/", "https://www.threads.com/@theearnalism",
+    "https://www.youtube.com/@theearnalism", "https://x.com/theearnalism",
+)
+LOGO = "maison/icons/icon-512.png"
 
 # url name -> (page title, description). Title pages, readers, series and collections are built from data below.
 PAGES = {
@@ -86,7 +101,7 @@ def canonical_path(request, edition=None):
         return request.path
 
 
-def _shorten(text, limit=300):
+def _shorten(text, limit=DESCRIPTION_LIMIT):
     text = " ".join(str(text or "").split())
     return text if len(text) <= limit else text[:limit - 1].rsplit(" ", 1)[0] + "…"
 
@@ -160,14 +175,83 @@ def page_meta(request, ctx, template=""):
         badge = ctx["badge"]
         image = absolute(reverse("web:badge-svg", args=["en", badge["badge_id"]]))
         image_alt, image_size, card = title, (SVG_SIZE, SVG_SIZE), "summary"
+    index = (not private and not settings.LOCAL and route in INDEXABLE_ROUTES and not request.GET
+             and (route not in ("track", "series-detail", "collection") or bool(title))
+             and (route != "series" or bool(ctx.get("collections"))))
+    description = _shorten(description or SITE_DESCRIPTION)
+    structured = [] if private else structured_data(route, ctx, canonical, title or SITE_NAME, description,
+                                                     edition, cover)
     return {
-        "title": full_title, "description": _shorten(description or SITE_DESCRIPTION), "share": not private,
+        "title": full_title, "description": description, "share": not private, "index": index,
+        "jsonld": _json_ld(structured),
         "canonical": canonical, "type": og_type, "locale": OG_LOCALES.get(locale, "en_US"),
         "image": image, "image_alt": image_alt,
         "image_width": image_size[0], "image_height": image_size[1],
         "card": card,
         "alternates": [{"hreflang": code, "href": canonical} for code in SERVED_LOCALES] + [{"hreflang": "x-default", "href": canonical}],
     }
+
+
+def _organization():
+    return {"@type": "Organization", "@id": absolute("/#organization"), "name": SITE_NAME,
+            "url": absolute("/en/"), "logo": absolute(static(LOGO)), "sameAs": list(SAME_AS)}
+
+
+def _breadcrumbs(*crumbs):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": position, "name": name, "item": url}
+        for position, (name, url) in enumerate(crumbs, 1)]}
+
+
+def structured_data(route, ctx, canonical, title, description, edition=None, cover=None):
+    """schema.org entities for public pages: the site and its publisher on Home, a Book on each title page,
+    a Course on each learning track and breadcrumbs on the pages below a hub. Facts come only from data the
+    page already shows."""
+    home = ("Earnalism", absolute(reverse("web:home", args=["en"])))
+    if route == "home":
+        search = absolute(reverse("web:search", args=["en"])) + "?q={search_term_string}"
+        return [_organization(), {
+            "@type": "WebSite", "@id": absolute("/#website"), "name": SITE_NAME, "url": home[1],
+            "description": description, "inLanguage": ["en", "bn"], "publisher": {"@id": absolute("/#organization")},
+            "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": search},
+                                "query-input": "required name=search_term_string"}}]
+    if route == "title" and edition:
+        explore = ("Explore the library", absolute(reverse("web:explore", args=["en"])))
+        book = {"@type": "Book", "@id": canonical + "#book", "name": edition["title"], "url": canonical,
+                "description": description, "inLanguage": edition.get("locale") or "en",
+                "publisher": _organization()}
+        authors = [str(name).strip() for name in (ctx.get("creators") or []) if str(name).strip()]
+        if authors:
+            book["author"] = [{"@type": "Person", "name": name} for name in authors]
+        if cover:
+            book["image"] = absolute(cover["url"])
+        if edition.get("published_at"):
+            book["datePublished"] = str(edition["published_at"])[:10]
+        return [book, _breadcrumbs(home, explore, (edition["title"], canonical))]
+    if route == "track" and isinstance(ctx.get("track"), dict):
+        track = ctx["track"]
+        learn = ("Learn", absolute(reverse("web:learn", args=["en"])))
+        course = {"@type": "Course", "name": title, "description": description, "url": canonical,
+                  "inLanguage": track.get("locale") or "en", "provider": _organization()}
+        if track.get("access") == "free":
+            course["isAccessibleForFree"] = True
+        return [course, _breadcrumbs(home, learn, (title, canonical))]
+    if route in ("series-detail", "collection") and isinstance(ctx.get("collection"), dict):
+        hub = (("Series", absolute(reverse("web:series", args=["en"]))) if route == "series-detail"
+               else ("Explore the library", absolute(reverse("web:explore", args=["en"]))))
+        return [_breadcrumbs(home, hub, (title, canonical))]
+    if route in ("explore", "learn", "series"):
+        return [_breadcrumbs(home, (title, canonical))]
+    return []
+
+
+def _json_ld(entities):
+    """One JSON-LD graph, escaped so that no value can close the script element."""
+    if not entities:
+        return ""
+    data = {"@context": "https://schema.org", "@graph": entities}
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
 @require_safe
@@ -195,7 +279,29 @@ def sitemap_entries(request):
     latest = max((stamp for _, stamp in titles), default=None)
     hubs = [(absolute(reverse(name, args=["en"])), latest) for name in ("web:home", "web:explore")]
     hubs.append((absolute(reverse("web:learn", args=["en"])), None))
-    return hubs + titles
+    return hubs + titles + _learning_and_series_entries(titles) + [
+        (absolute(reverse(name, args=["en"])), None) for name in ("web:contact", "web:privacy", "web:terms", "web:refunds")]
+
+
+def _learning_and_series_entries(titles):
+    """Published tracks (for a live title, or none) and published series and collections."""
+    from learning.models import Track
+    from library.models import CatalogCollection
+    live = {loc.rstrip("/").rsplit("/", 1)[-1] for loc, _ in titles}
+    entries = []
+    for track in Track.objects.filter(published=True).exclude(access="deny").order_by("id")[:5000]:
+        if track.edition_id and str(track.edition_id) not in live:
+            continue
+        entries.append((absolute(reverse("web:track", args=["en", track.id])), None))
+    collections = list(CatalogCollection.objects.filter(published=True).order_by("id")[:5000])
+    if any(row.kind == "series" for row in collections):
+        entries.append((absolute(reverse("web:series", args=["en"])), None))
+    for row in collections:
+        if row.kind == "series" and row.slug:
+            entries.append((absolute(reverse("web:series-detail", args=["en", row.slug])), None))
+        elif row.kind != "series":
+            entries.append((absolute(reverse("web:collection", args=["en", row.id])), None))
+    return entries
 
 
 @require_safe
@@ -223,6 +329,8 @@ def robots(request):
         "Disallow: /api/",
         "Disallow: /admin/",
         "Disallow: /en/staff/",
+        # Staff pages answer on any locale segment; the reader and lessons say noindex on the page itself.
+        "Disallow: /*/staff/",
         "",
         "Sitemap: " + absolute(reverse("web:sitemap")),
         "",

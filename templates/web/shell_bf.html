@@ -8,7 +8,8 @@
 <link rel="apple-touch-icon" href="{% static 'maison/icons/apple-touch-icon.png' %}" sizes="180x180"><link rel="manifest" href="{% static 'maison/icons/site.webmanifest' %}"><meta name="theme-color" content="#FBF6EC"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Earnalism">
 {% if meta.share %}<link rel="canonical" href="{{ meta.canonical }}">
 {% for alternate in meta.alternates %}<link rel="alternate" hreflang="{{ alternate.hreflang }}" href="{{ alternate.href }}">
-{% endfor %}<meta property="og:site_name" content="Earnalism"><meta property="og:type" content="{{ meta.type }}"><meta property="og:locale" content="{{ meta.locale }}">
+{% endfor %}{% if meta.jsonld %}<script type="application/ld+json">{{ meta.jsonld|safe }}</script>
+{% endif %}<meta property="og:site_name" content="Earnalism"><meta property="og:type" content="{{ meta.type }}"><meta property="og:locale" content="{{ meta.locale }}">
 <meta property="og:title" content="{{ meta.title }}"><meta property="og:description" content="{{ meta.description }}"><meta property="og:url" content="{{ meta.canonical }}">
 <meta property="og:image" content="{{ meta.image }}"><meta property="og:image:alt" content="{{ meta.image_alt }}"><meta property="og:image:width" content="{{ meta.image_width }}"><meta property="og:image:height" content="{{ meta.image_height }}">
 <meta name="twitter:card" content="{{ meta.card }}"><meta name="twitter:title" content="{{ meta.title }}"><meta name="twitter:description" content="{{ meta.description }}"><meta name="twitter:image" content="{{ meta.image }}"><meta name="twitter:image:alt" content="{{ meta.image_alt }}">
