@@ -703,6 +703,8 @@ class ReaderJourneyTests(JourneyCase):
         page.get_by_text(kept).wait_for()
 
         page.goto("/en/settings/")
+        # The page asks for the account after it has loaded; signing out first would have the last of those refused.
+        page.wait_for_load_state("networkidle")
         page.get_by_role("main").get_by_role("button", name="Sign out", exact=True).click()
         page.wait_for_url(self.live_server_url + "/en/")
         page.goto("/en/vault/")
