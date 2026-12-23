@@ -663,3 +663,13 @@ Root answered that the caption already says "today's rotating Earth", that contr
 
 It is a wording and picture decision for shot 24 only: no caption, narration, pass mark, gate, spend, rights or release
 change.
+
+## BO. Freeze of Earth contract version 7 (owner message, 23 December 2026)
+
+Told that a fresh reviewer passed the draft and that it changes only what removing "Today" from shot 24 needs, and asked
+"Freeze contract version 7, with "Today" removed from shot 24?", the owner answered:
+
+> Approve freeze v7
+
+The approval is of the contract's wording: it is not acceptance of the film, factual verification, rights clearance or
+permission to publish.

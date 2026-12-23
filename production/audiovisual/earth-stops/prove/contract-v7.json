@@ -1061,5 +1061,16 @@
   "reason": "Shot 24 loses its corner tag (owner, 23 December 2026); nothing else changes.",
   "by": "root",
   "at": "2026-12-23T19:43:46Z"
+ },
+ "frozen": {
+  "at": "2026-12-23T19:44:10Z",
+  "by": "root (integration owner), after the independent read of 23 December 2026 (contract-v7-read; its one note wording change applied, not re-read)",
+  "sha256": "41e5a3c268771345784b8213edff08aa5574141d2e21b2c825742447d87a99cf",
+  "relaxations": [
+   "mandatory requirement R-ref-R03 changed: framing \"Shot 24 as direction-manifest-v4.md with amendment 7 (revision 4 of 18 Decembe… -> \"Shot 24 as direction-manifest-v4.md with amendment 7 (revision 4 of 18 Decembe…",
+   "mandatory requirement R-E7 changed: threshold \"on the finished shot 24 and on the master, all of: the caption, word for word … -> \"on the finished shot 24 and on the master, all of: the caption, word for word …",
+   "scene es06 changed: must_show [\"The top-down diagram with the label '23 h 56 min' for one turn against the st… -> [\"The top-down diagram with the label '23 h 56 min' for one turn against the st…, must_not_show [\"A ground-level view or an invented landscape or sky as seen by an observer\", … -> [\"A ground-level view or an invented landscape or sky as seen by an observer\", …"
+  ],
+  "owner_quote": "Told that a fresh reviewer passed the draft and that it changes only what removing \"Today\" from shot 24 needs, and asked \"Freeze contract version 7, with \"Today\" removed from shot 24?\", the owner answered: \"Approve freeze v7\" (docs/media-studio/OWNER_AMENDMENTS_20261223.md, section BO)"
  }
 }
