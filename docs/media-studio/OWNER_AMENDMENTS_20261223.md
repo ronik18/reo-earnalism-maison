@@ -537,3 +537,8 @@ Reading (standing):
 - The approved logo and text lockup, with a golden glow, is the top-right watermark for the whole of every
   video (except the full-screen logo video, where the logo is the picture). Logo pixels are not redrawn.
 - No spend, publication or frozen contract edit follows from this.
+
+Follow-up the same day, shown the first sample frames and asked whether the golden glow was right or should
+be softer, the owner answered:
+
+> Softer glow
