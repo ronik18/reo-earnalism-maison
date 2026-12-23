@@ -9,18 +9,16 @@ Every Earnalism film opens and closes the same way, whatever tool made the middl
 | Credits | before the subscribe card | author | `author` |
 | End sequence (see below) | last 20 s or less | Bengali appeal, red Subscribe pill, the website address only while contracts/public-site.json makes it public (shot.js removes `#site` otherwise), right third empty for YouTube end-screen elements | `appeal_heading`, `appeal_line` |
 
-**Logo watermark (owner rule, 23 December 2026; every film, every format).** The approved production lockup, logo and
-text (2400×720 PNG, `thumbnail/lockup.png`), stays top-right for the whole video and on the thumbnail: 40% of the
-frame width (owner, 23 December: big enough to read; the small lines still cannot read on an upright phone), 2.5% margin, one size and position throughout, no backing box, a soft **golden** glow behind it, with "Where Learning
-Becomes Earning" and "A REO ENTERPRISE VENTURE" reading clearly (owner, 23 December; shape what is behind each
-line, never the logo's pixels). The one
-exception is the full-screen logo video in the end sequence, where the logo is the picture. Never a redrawn logo: a
-generator that redraws it is rejected and the asset inserted. The glow must never turn into a grey or dirty patch on a
-bright frame: the ivory glow it replaces was made lighten-only for that reason (`film._logo_glow_graph`, Thakurda
-critique round 4, 12 Dec 2026). No face sits under the mark. **Mandatory, every frame of every film (owner, 23 December 2026): the watermark
-never covers on-screen text** (caption, label, credit, title, chart, tag or lettering in the picture). The text or
-framing moves; where it cannot be moved, the mark is left off for those frames. A master with any text under the
-mark fails.
+**Logo watermark (owner rule, 23 December 2026; every film, every format).** The official **emblem alone**, cut from
+the approved lockup (`thumbnail/lockup.png`) without its lettering: 112 px high on a 1080 px short side, 48 px from the
+top and right, 85% opacity, no glow, no backing box, no words (owner: "Use small emblem"; the logo-and-text mark was
+not liked). Its pixels are only resampled. One size and position for the whole video; `scripts/watermark.py` draws it.
+The one exception is the full-screen logo video in the end sequence, where the logo is the picture. A generator that
+redraws the logo is rejected and the asset inserted. No face sits under the mark. **Mandatory, every frame of every
+film: the watermark never covers on-screen text** (caption, label, credit, title, chart, tag or lettering in the
+picture). The text or framing moves; where it cannot be moved, the mark is left off for those frames. A master with any
+text under the mark fails. The text detector was tuned on a larger mark and can miss a single letter or faint text
+under this one, so the corner of every shot is also looked at.
 
 **Palette.** Maison maroon `#7a0a0a`, cream `#fff7ea`, gold `#e6c27a`; Subscribe pill `#c8102e`. Bengali text
 always checked in the render (shaping), in the Maison font, not a generic fallback.

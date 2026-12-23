@@ -549,6 +549,19 @@
         "ref": "tests/test_end_sequence.py::test_no_mark_over_a_hold_with_text"
       },
       "status": "gated"
+    },
+    {
+      "id": "LR-039",
+      "date": "2026-12-23",
+      "title": "A change of the watermark's size reruns watermark_clear on every clip",
+      "what": "The lockup grew to 40 percent of the frame width after Earth's clips had been checked at the earlier size, and many of them then carried lettering under the mark. A change of the watermark's size or place reruns film-check --stage clip watermark_clear on every clip of every unfinished film before the size is reported done, and the collisions are fixed or listed with their mark-off frames. The check finds candidates only, so the flagged ranges and the rebuilt frames are still looked at.",
+      "evidence": "docs/media-studio/direction/earth/v11-picture-fixes-20261223.md",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_watermark.py::test_a_size_change_reruns_the_clip_check"
+      },
+      "status": "gated"
     }
   ]
 }

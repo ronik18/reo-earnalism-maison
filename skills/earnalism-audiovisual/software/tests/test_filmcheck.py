@@ -114,8 +114,8 @@ def test_the_command_exits_by_what_ran(tmp_path, capsys):
 
 
 def _film(path, frames):
-    """A 1280x720 clip from PIL stills, lossless."""
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1280x720",
+    """A clip from PIL stills, lossless, at their size."""
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "x".join(map(str, frames[0].size)),
                           "-r", "24", "-i", "-", "-c:v", "libx264", "-qp", "0", "-pix_fmt", "yuv420p", str(path)],
                          stdin=subprocess.PIPE)
     for im in frames:
@@ -128,18 +128,18 @@ def _film(path, frames):
 def _frame(text=None, at=(0, 0), fill=(235, 235, 235), ground=(4, 6, 12)):
     """A still with a soft cloud under the mark's place (not lettering), and `text` at `at`."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
-    im = Image.new("RGB", (1280, 720), ground)
+    im = Image.new("RGB", (1920, 1080), ground)
     d = ImageDraw.Draw(im)
-    d.ellipse((900, -60, 1300, 130), fill=tuple(min(255, c + 90) for c in ground))
-    im = im.filter(ImageFilter.GaussianBlur(14))
+    d.ellipse((1350, -90, 1950, 195), fill=tuple(min(255, c + 90) for c in ground))
+    im = im.filter(ImageFilter.GaussianBlur(21))
     if text:
-        ImageDraw.Draw(im).text(at, text, fill=fill, font=ImageFont.load_default(size=28))
+        ImageDraw.Draw(im).text(at, text, fill=fill, font=ImageFont.load_default(size=42))
     return im
 
 
 def test_watermark_clear(tmp_path):
-    clean, under, away = _frame(), _frame("altitude 35,786 km", (1010, 50)), _frame("altitude 35,786 km", (60, 500))
-    dark_on_light = _frame("Case 2", (1090, 48), fill=(20, 20, 20), ground=(225, 220, 210))
+    clean, under, away = _frame(), _frame("35,786 km", (1702, 80)), _frame("35,786 km", (90, 750))
+    dark_on_light = _frame("Case 2", (1750, 80), fill=(20, 20, 20), ground=(225, 220, 210))
     film = _film(tmp_path / "a.mp4", [clean] * 30 + [under] * 10 + [away] * 30)
     bad, what = _only("watermark_clear", picture=[film])
     assert "frames 30-39" in bad[0] and "--off-frames 18-51" in bad[1] and "70 frame(s)" in what

@@ -1,5 +1,4 @@
-"""The logo watermark rule: the lockup's pixels are unchanged, its glow never darkens the picture, and only the
-backings shaped by its lines' own letters may."""
+"""The logo watermark rule: the emblem is cut from the approved lockup unchanged, and nothing else of the picture moves."""
 import hashlib
 import shutil
 import subprocess
@@ -33,58 +32,30 @@ def render(colour, paths=None):
             raw[n + n // 4:].reshape(H // 2, W // 2))
 
 
-def test_lockup_file_and_resample_unchanged(tmp_path):
+def test_emblem_is_the_approved_pixels(tmp_path):
     assert hashlib.sha256(wm.LOCKUP.read_bytes()).hexdigest() == APPROVED
-    paths, (lw, lh, x, y, _) = wm.assets(W, H, tmp_path)
-    want = Image.open(wm.LOCKUP).convert("RGBA").resize((lw, lh), Image.LANCZOS)
-    got, want = np.array(Image.open(paths["lockup"])), np.array(want)
-    opaque = want[..., 3] == 255
-    assert np.array_equal(got[opaque], want[opaque])     # drawn over its shade, the lockup's own pixels are the same
-    mark = Image.fromarray(want)
-    back = np.array(wm.line_backings(mark))[..., 3]
-    plain = (back == 0) & (want[..., 3] > 0)
-    assert np.array_equal(got[plain], want[plain]) and not got[(back == 0) & (want[..., 3] == 0), 3].any()
-    for layer in (wm.tagline_shade, wm.small_line_light):  # each follows its own line, right of the emblem: no box
-        a = np.array(layer(mark))[..., 3]
-        rows, cols = np.where(a.max(axis=1) > 0)[0] / lh, np.where(a.max(axis=0) > 0)[0] / lw
-        assert rows.min() > 0.45 and rows.max() < 0.95 and cols.min() > 0.30 and (a > 128).mean() < 0.12
-    gold = np.array(wm.tagline_shade(mark))[..., :3][0, 0]
-    cream = np.array(wm.small_line_light(mark))[..., :3][0, 0]
-    assert gold.max() < 40 and cream.min() > 180             # dark behind the gold line, light behind the dark-red one
-    assert (lw, x + lw, y) == (512, W - 32, 32)          # 40% wide, 2.5% margin
+    paths, (lw, lh, x, y, box) = wm.assets(W, H, tmp_path)
+    want = np.array(Image.open(wm.LOCKUP).convert("RGBA").crop(wm.EMBLEM).resize((lw, lh), Image.LANCZOS)).astype(float)
+    got = np.array(Image.open(paths["emblem"])).astype(float)
+    assert np.array_equal(got[..., :3], want[..., :3])                      # colours untouched
+    assert np.abs(got[..., 3] - want[..., 3] * wm.OPACITY).max() <= 0.5     # only the opacity
+    assert box == (x, y, lw, lh) and (lh, x + lw, y) == (74, W - 32, 32)    # 112 and 48 px on a 1080 short side
+    a = np.array(Image.open(wm.LOCKUP).convert("RGBA"))[..., 3] > 24        # no lettering inside the cut
+    assert not a[wm.EMBLEM[1]:wm.EMBLEM[3], wm.EMBLEM[2]:720].any() and a[:, :wm.EMBLEM[0] + 1].sum() < a.sum() * 0.01
 
 
 def test_composite(tmp_path):
-    paths, (lw, lh, x, y, (bx, by, bw, bh)) = wm.assets(W, H, tmp_path)
-    alpha = np.array(Image.open(paths["lockup"]))[..., 3]
-    opaque = np.zeros((H, W), bool)
-    opaque[y:y + lh, x:x + lw] = alpha == 255
+    paths, (lw, lh, x, y, _) = wm.assets(W, H, tmp_path)
+    alpha = np.array(Image.open(paths["emblem"]))[..., 3]
     outside = np.ones((H, W), bool)
-    outside[by:by + bh, bx:bx + bw] = False
-    lumas = []
+    outside[y:y + lh, x:x + lw] = False
     for name, colour in BACKGROUNDS.items():
         base, got = render(colour), render(colour, paths)
-        covered = np.zeros((H, W), bool)
-        covered[y:y + lh, x:x + lw] = alpha > 0
-        lay = np.array(Image.open(paths["lockup"]))[..., 3]
-        covered[y:y + lh, x:x + lw] |= lay > 0            # the lockup and its tagline's edge
-        glow = ~covered
-        assert (got[0] - base[0])[glow].min() >= 0, f"{name}: the glow darkened the picture"
-        for plane in range(3):                            # nothing outside the glow box moves
+        for plane in range(3):                            # nothing outside the mark's box moves: no glow, no backing
             m = outside if plane == 0 else outside[::2, ::2]
             assert np.array_equal(got[plane][m], base[plane][m]), name
-        lumas.append(got[0][opaque])
-    assert opaque.sum() > 1000
-    for other in lumas[1:]:                               # opaque lockup pixels: same whatever is behind
-        assert np.array_equal(lumas[0], other)
-    black = render(BACKGROUNDS["black"], paths)
-    alpha_full = np.zeros((H, W), int)
-    alpha_full[y:y + lh, x:x + lw] = alpha
-    near = (black[0] > 16 + 60) & ~opaque
-    assert near.sum() > 1000 and black[2][near[::2, ::2]].mean() > 132   # a visible, warm (golden) light
-    lay_full = np.zeros((H, W), int)
-    lay_full[y:y + lh, x:x + lw] = np.array(Image.open(paths["lockup"]))[..., 3]
-    assert black[0][lay_full == 0].max() < 180                           # the glow itself: no bright sticker halo
+        seen = np.abs(got[0] - base[0])[y:y + lh, x:x + lw][alpha > 200]
+        assert seen.mean() > 20, f"{name}: the emblem cannot be seen"
 
 
 def test_mark_off_frames(tmp_path):
@@ -96,3 +67,10 @@ def test_mark_off_frames(tmp_path):
     f = np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.uint8).reshape(5, H, W)
     lit = [bool(frame[y:y + lh, x:x + lw].max() > 60) for frame in f]
     assert lit == [True, True, False, False, True]
+
+
+def test_a_size_change_reruns_the_clip_check():
+    """LR-039: the clips were checked at one size. Change these figures only with film-check --stage clip watermark_clear
+    rerun at the new size on every clip of every unfinished film."""
+    assert (wm.HEIGHT_FRAC, wm.MARGIN_FRAC) == (112 / 1080, 48 / 1080), "the mark moved or grew: rerun watermark_clear on every clip (LR-039)"
+    assert wm.layout(1920, 1080)[2:4] == (1760, 48) and wm.layout(1080, 1920)[:2] == wm.layout(1920, 1080)[:2]

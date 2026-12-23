@@ -617,3 +617,11 @@ owner picks a replacement or none. Offered: the official emblem alone, small, wi
 appearing only in the end sequence.
 
 The credits card (BH): the owner picked Marcellus from the samples ("Use A Marcellus").
+
+## BJ. The watermark is the small emblem (owner choice, 23 December 2026)
+
+> Use small emblem
+
+The owner chose option A from the two-frame mock-up of BI: the official emblem alone, small, top right, without words
+or glow. It replaces the golden-glow logo-and-text mark of sections BB, BD, BF and BG; the rule that the watermark
+never covers on-screen text (BC) stands.

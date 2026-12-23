@@ -45,11 +45,13 @@ def text_under_mark(shots, end, film_frames, skip, cache_file):
               min(r["frames"], film_frames - r["start_frame"])) for r in shots]
     parts.append(("end sequence", film_frames, end["sha256"], end["file"], end["frames"]))
     out = []
+    mark = ",".join(map(str, W.layout(1920, 1080)[:4]))       # a cached answer is for one mark only (LR-039)
     for label, start, sha, path, n in parts:
-        if sha not in cache:
-            cache[sha] = FC._text_frames(path, [])[1]
+        key = f"{sha}@{mark}"
+        if key not in cache:
+            cache[key] = FC._text_frames(path, [])[1]
             cache_file.write_text(json.dumps(cache))
-        hits = [start + f for f in cache[sha] if f < n and not any(a <= start + f <= b for a, b in skip)]
+        hits = [start + f for f in cache[key] if f < n and not any(a <= start + f <= b for a, b in skip)]
         out += [(label, a, b) for a, b in FC._runs(hits)]
     return out
 

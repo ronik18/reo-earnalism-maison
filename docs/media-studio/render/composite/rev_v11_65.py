@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V11 shot 65: the closing references/credits card in Cormorant Garamond at a smaller size (owner, 23 December 2026). Maker's state.
+"""V11 shot 65: the closing references/credits card in Marcellus at a much smaller size (owner, 23 December 2026). Maker's state.
 
 As rev8_card.py (dissolve from shot 64, no tag, fade to black), but the card's words are set here over the vector card's own ground. The
 words are read from vector/shots-v7/shot-65.json and are not changed; no spec is edited.
@@ -22,87 +22,66 @@ sys.path.insert(0, str(HERE))
 import openend as O                 # noqa: E402
 
 SPEC = VEC / "shots-v7" / "shot-65.json"
-FONT = ROOT / "static/maison/fonts/cormorant-garamond-latin-wght-normal.woff2"
-INK = (243, 239, 230)
+FONT = ROOT / "production/audiovisual/earth-stops/rights/fonts/Marcellus-Regular-latin.woff"
+LICENCE = FONT.with_name("Marcellus-OFL.txt")
+GOLD, GREY, RULE_INK = (232, 196, 120), (206, 208, 214), (150, 120, 70)
 MARK = (1104, 48, 1872, 278)        # the lockup rectangle of the watermark at 40 per cent width (watermark.py)
-CAP_HERO, CAP_CREDIT = 60, 32       # cap heights at 1920 x 1080; the credit size is 2.96 per cent of the frame, 6.5 px at 390 wide
-HERO_BASE, FIRST_BASE, LEAD, GAP, MAX_W = 350, 422, 47, 15, 1460
+SIZE_HERO, SIZE_CREDIT = 46, 24     # type sizes at 1920 x 1080: the sample the owner picked (amendment BH), far below the earlier card
+HERO_Y, RULE_Y, FIRST_Y, LEAD = 590, 632, 674, 46       # line middles
+RULE = (880, RULE_Y, 1040, RULE_Y)
+SAFE = (96, 54, 1824, 929)
 
 
-def face(cap: int, weight: str, scale: int = 2) -> ImageFont.FreeTypeFont:
-    probe = ImageFont.truetype(str(FONT), 1000, layout_engine=ImageFont.Layout.RAQM)
-    probe.set_variation_by_name(weight)
-    x0, y0, x1, y1 = probe.getbbox("H")
-    f = ImageFont.truetype(str(FONT), int(round(cap * scale * 1000 / (y1 - y0))), layout_engine=ImageFont.Layout.RAQM)
-    f.set_variation_by_name(weight)
-    return f
-
-
-def wrap(text: str, f, max_w: int) -> list:
-    """The fewest lines no wider than max_w, the widest line as short as that count allows."""
-    words = text.split(" ")
-    import itertools
-    for k in range(1, 5):
-        best = None
-        for cuts in itertools.combinations(range(1, len(words)), k - 1):
-            b = (0,) + cuts + (len(words),)
-            lines = [" ".join(words[b[j]:b[j + 1]]) for j in range(k)]
-            w = max(f.getlength(x, features=["lnum"]) for x in lines) / 2
-            if w <= max_w and (best is None or w < best[0]):
-                best = (w, lines)
-        if best:
-            return best[1]
-    raise ValueError(text)
+def face(size: int, scale: int = 2) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(FONT), size * scale)
 
 
 def layout() -> list:
-    """[(text, font, baseline)] of the card, and the words checked against the spec's own strings."""
+    """[(text, size, middle y, ink)] of the card; the joined lines are the spec's own strings, unchanged."""
     s = json.loads(SPEC.read_text(encoding="utf-8"))["strings"]
-    hero, cred = face(CAP_HERO, "SemiBold"), face(CAP_CREDIT, "SemiBold")
-    out = [(s["earnalism"], hero, HERO_BASE)]
-    y = FIRST_BASE
+    cut = s["clouds"].index("Reto")
+    out = [(s["earnalism"], SIZE_HERO, HERO_Y, GOLD)]
+    y = FIRST_Y
     for key in ("maps", "views", "courtesy", "composite", "clouds"):
-        if key == "views":
-            lines = ["Views rendered by Earnalism. Synthetic narration.", "No NASA endorsement implied."]
-        else:
-            lines = wrap(s[key], cred, MAX_W)
+        lines = [s[key][:cut].strip(), s[key][cut:]] if key == "clouds" else [s[key]]
         assert " ".join(lines) == s[key], key
         for ln in lines:
-            out.append((ln, cred, y))
+            out.append((ln, SIZE_CREDIT, y, GREY))
             y += LEAD
-        y += GAP
     return out
 
 
 def boxes() -> list:
     res = []
-    for text, f, base in layout():
-        x0, y0, x1, y1 = f.getbbox(text, anchor="ms", features=["lnum"])
-        res.append((960 + x0 / 2, base + y0 / 2, 960 + x1 / 2, base + y1 / 2, text))
+    for text, size, y, _ in layout():
+        x0, y0, x1, y1 = face(size).getbbox(text, anchor="mm")
+        res.append((960 + x0 / 2, y + y0 / 2, 960 + x1 / 2, y + y1 / 2, text))
     return res
 
 
 def check() -> list:
     errs = []
     for x0, y0, x1, y1, t in boxes():
-        if x0 < 96 or x1 > 1824 or y0 < 54 or y1 > 929:
+        if x0 < SAFE[0] or x1 > SAFE[2] or y0 < SAFE[1] or y1 > SAFE[3]:
             errs.append(f"outside title-safe: {t!r} {(x0, y0, x1, y1)}")
         if x1 > MARK[0] and y0 < MARK[3] and x0 < MARK[2]:
             errs.append(f"under the mark's lockup: {t!r} {(x0, y0, x1, y1)}")
     return errs
 
 
-_LAYER = {}
+_LAYER = []
 
 
-def layer():
-    if "l" not in _LAYER:
-        im = Image.new("L", (3840, 2160), 0)
-        d = ImageDraw.Draw(im)
-        for text, f, base in layout():
-            d.text((1920, base * 2), text, font=f, fill=255, anchor="ms", features=["lnum"])
-        _LAYER["l"] = np.asarray(im.resize((1920, 1080), Image.LANCZOS), dtype=np.float32)[..., None] / 255.0
-    return _LAYER["l"]
+def layers() -> list:
+    """[(ink, alpha)] at 1920 x 1080, one per ink, drawn at twice the size."""
+    if not _LAYER:
+        masks = {ink: Image.new("L", (3840, 2160), 0) for ink in (GOLD, GREY, RULE_INK)}
+        for text, size, y, ink in layout():
+            ImageDraw.Draw(masks[ink]).text((1920, y * 2), text, font=face(size), fill=255, anchor="mm")
+        ImageDraw.Draw(masks[RULE_INK]).line(tuple(v * 2 for v in RULE), fill=255, width=4)
+        for ink, m in masks.items():
+            _LAYER.append((ink, np.asarray(m.resize((1920, 1080), Image.LANCZOS), dtype=np.float32)[..., None] / 255.0))
+    return _LAYER
 
 
 _card = O.card_frame
@@ -117,8 +96,9 @@ def card_frame(spec, i: int) -> np.ndarray:
         ground = _card(spec, i).astype(np.float32)
     finally:
         ro.SCENES[65] = keep
-    a = layer()
-    return np.clip(np.rint(ground * (1.0 - a) + np.array(INK, np.float32) * a), 0, 255).astype(np.uint8)
+    for ink, alpha in layers():
+        ground = ground * (1.0 - alpha) + np.array(ink, np.float32) * alpha
+    return np.clip(np.rint(ground), 0, 255).astype(np.uint8)
 
 
 def main(argv=None) -> int:
@@ -151,9 +131,13 @@ def main(argv=None) -> int:
     d["card"].update(vector_spec=str(SPEC.relative_to(ROOT)), vector_spec_sha256=O.C.sha256(SPEC),
                      words="from the vector spec, unchanged", driver="docs/media-studio/render/composite/rev_v11_65.py",
                      driver_sha256=O.C.sha256(Path(__file__).resolve()),
-                     font={"family": "Cormorant Garamond", "weight": 600, "file": str(FONT.relative_to(ROOT)), "sha256": O.C.sha256(FONT),
-                           "licence": "SIL OFL 1.1, static/maison/fonts/fontsource-variable-cormorant-garamond-5.3.0-OFL.txt"},
-                     cap_px={"hero": CAP_HERO, "credit": CAP_CREDIT})
+                     font={"family": "Marcellus", "weight": 400, "file": str(FONT.relative_to(ROOT)), "sha256": O.C.sha256(FONT),
+                           "source": "@fontsource/marcellus 5.3.1", "licence": "SIL OFL 1.1, " + str(LICENCE.relative_to(ROOT))},
+                     type_px={"hero": SIZE_HERO, "credit": SIZE_CREDIT})
+    d["declared_rule_departures"] = list(d.get("declared_rule_departures", [])) + [
+        "look-spec-v1 section 4 floor for source and credit (cap height 2.4 per cent of the frame): the credits are about "
+        "1.6 per cent, by the owner's instruction of 23 December 2026 (amendment BH); they do not read on an upright phone, "
+        "so the full references also go in the video description"]
     man.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8")
     print(res["review"]["clip_sha256"])
     return 0

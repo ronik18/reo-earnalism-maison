@@ -44,8 +44,8 @@ RATE = 48000
 SECONDS = {"16:9": {"hold": 2, "glimpse": 6, "logo": 3, "cta": 8},
            "9:16": {"hold": 2, "glimpse": 2, "logo": 3, "cta": 3}}
 TAPS = {"16:9": {"like": 1.8, "sub": 3.4}, "9:16": {"like": 1.0, "sub": 1.8}}
-# the lockup of watermark.py at WIDTH_FRAC 0.40 with its margin: x 1104-1872, y 48-278 of 1920x1080
-WATERMARK_CLEAR = {"top_right_width": 0.43, "top_right_height": 0.26}
+# the emblem of watermark.py with its margin: x 1760-1872, y 48-160 of 1920x1080
+WATERMARK_CLEAR = {"top_right_width": 0.09, "top_right_height": 0.16}
 SCORE_LUFS, SCORE_PEAK_DB = -22.0, -3.0
 TEXT = {
     "en": {"kicker": "Coming next", "picture": "Picture from this film", "like": "Like", "liked": "Liked",
