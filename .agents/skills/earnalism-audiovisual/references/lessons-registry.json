@@ -414,6 +414,111 @@
         "ref": "tests/test_refcompare.py::test_a_matched_view_requirement_refuses_an_attribute_record"
       },
       "status": "gated"
+    },
+    {
+      "id": "LR-031",
+      "date": "2026-12-23",
+      "title": "A repaint changes nothing outside its declared box",
+      "what": "A still repaired by paint must differ from its source only inside the declared box; the builder of batch g8 enforces this for its own box, and nothing did for other repaints.",
+      "evidence": "docs/media-studio/direction/thakurda/repair-assets-20261223g8/make.py (MOUTH_BOX); commit 9ffba1af",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "filmcheck.paint_box"
+      },
+      "status": "gated",
+      "stages": [
+        "picture"
+      ]
+    },
+    {
+      "id": "LR-032",
+      "date": "2026-12-23",
+      "title": "A review that accepts clips names each clip's full sha256",
+      "what": "An acceptance that names no hash, or a prefix, cannot be bound to the bytes the build takes (PI-0183). The check reads the hashes, not the verdict.",
+      "evidence": "PI-0183; docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "filmcheck.accept_hash"
+      },
+      "status": "gated",
+      "stages": [
+        "clip",
+        "assembly",
+        "master"
+      ]
+    },
+    {
+      "id": "LR-033",
+      "date": "2026-12-23",
+      "title": "A hand-off's files match their record, and frames are slot plus handles",
+      "what": "An upload is not a delivery and a slot one frame short exposed the old picture: the files must have the recorded sha256, size and frame count, and frames = slot + handles (PI-0175, PI-0176, PI-0179). It does not compare the slot with the cut's own next cut point.",
+      "evidence": "PI-0175, PI-0176, PI-0179; docs/media-studio/direction/thakurda/j4-h5-context-review-20261223.md",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "filmcheck.handoff_match"
+      },
+      "status": "gated",
+      "stages": [
+        "clip",
+        "handoff",
+        "assembly",
+        "master"
+      ]
+    },
+    {
+      "id": "LR-034",
+      "date": "2026-12-23",
+      "title": "A matched set is replaced together",
+      "what": "Replacing one shot of a matched set flashes an old frame and joins two rooms (PI-0181): all members or none, and no withdrawn file. The frames either side still need eyes.",
+      "evidence": "PI-0181; docs/media-studio/direction/thakurda/shot4-original-check-20261223.md",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "filmcheck.set_complete"
+      },
+      "status": "gated",
+      "stages": [
+        "handoff",
+        "assembly"
+      ]
+    },
+    {
+      "id": "LR-035",
+      "date": "2026-12-23",
+      "title": "A clip's file name is one the assembler finds",
+      "what": "A rebuilt diagram clip named -r2 is not matched by the assembly plan's name pattern (PI-0182).",
+      "evidence": "PI-0182; production/audiovisual/earth-stops/assembly/plan.py SHOT_FILE",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "filmcheck.plan_name"
+      },
+      "status": "gated",
+      "stages": [
+        "clip",
+        "handoff",
+        "assembly"
+      ]
+    },
+    {
+      "id": "LR-036",
+      "date": "2026-12-23",
+      "title": "The edit list takes each shot's newest accepted clip",
+      "what": "Earth V10 was built with the old shot 06: an input list still named the version 9 clip and the edit list marked the accepted rebuild SUPERSEDED (finding V10-M1). An accepted replacement that the edit list does not use is a refused build.",
+      "evidence": "PI-0184; docs/media-studio/direction/earth/fv1-full-master-review-320dc5033544.md V10-M1",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "filmcheck.edit_current"
+      },
+      "status": "gated",
+      "stages": [
+        "assembly",
+        "master"
+      ]
     }
   ]
 }

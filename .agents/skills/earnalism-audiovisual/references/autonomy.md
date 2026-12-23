@@ -85,6 +85,10 @@ taste or cannot be undone, ask; otherwise decide.
 1. Before a paper edit, read `lessons.md` and `briefs/paper-edit.md`.
 2. After each batch of independent reviews, add the findings that recurred (twice or more) to `lessons.md`.
    A review that sends something back, or a build that refuses, gets its lesson recorded before that package is closed.
+   Continuous, at every stage and not at the film's end (owner, 23 Dec 2026): run `eav film-check --stage <stage>` on the
+   stage's files and give the reviewer [the stage brief](review-brief-by-stage.md). The lesson goes into
+   `lessons-registry.json` with a check in `eav/filmcheck.py` where one is testable offline (with a failing and a
+   passing test), else into the brief.
 3. A recurring finding a program can measure becomes a `shotlint` advice code (with a test); one it cannot becomes a brief line.
 4. Log decisions, then log what came of them (`decide.py --kind outcome`): a reversed or regretted decision is a lesson.
 5. Keep the skill and its `.agents` mirror identical in the same commit. Picks root made become evidence: `retro --film N` records what

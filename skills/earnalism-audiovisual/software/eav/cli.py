@@ -14642,6 +14642,7 @@ COMMANDS = {"make": cmd_make, "init": cmd_init, "init-original": lambda a: _grow
             "import-take": cmd_import_take, "split-passages": cmd_split_passages,
             "split-takes": eleven.cmd_split_takes, "eleven": eleven.cmd_eleven, "provider-spend": lambda a: _growth("provider_spend", "cmd", a),
             "gemini-review": lambda a: _growth("gemini_review", "cmd", a),
+            "film-check": lambda a: _growth("filmcheck", "cmd_film_check", a),
             "intelligence-check": lambda a: _growth("intelligence", "cmd_check", a),
             "intelligence-query": lambda a: _growth("intelligence", "cmd_query", a),
             "audio-check": lambda a: _growth("audiocheck", "cmd", a),
@@ -15497,6 +15498,20 @@ def _parser():
     s = add("retro", help="what happened to root's autonomous picks afterwards: outcome rows into learning/ledger.jsonl, "
                           "the overrule and rework rates, a lesson candidate for any pattern seen twice (eav/learn_ledger.py)")
     s.add_argument("--film", type=int, required=True, help="the film number whose picks are read")
+    from . import filmcheck as _filmcheck   # light: json, re, hashlib only until a check runs
+    s = sub.add_parser("film-check", help="run the lessons registry's deterministic checks of one stage of a film on "
+                                          "the files given (eav/filmcheck.py); non-zero on a failure or when none ran")
+    s.add_argument("--stage", required=True, choices=_filmcheck.STAGES)
+    for flag, text in (("manifest", "a hand-off or inputs JSON (assets[] or rows[])"),
+                       ("media-root", "where the manifest's files are (default: beside the manifest)"),
+                       ("review", "a review record that accepts clips"), ("set", "a matched-set JSON"),
+                       ("laid", "what the cut laid: {\"laid\": [sha256]} or a manifest"),
+                       ("box", "a declared paint box x0,y0,x1,y1")):
+        s.add_argument(f"--{flag}", action="append", help=text + "; repeatable")
+    s.add_argument("--plan", help="the assembler file that holds SHOT_FILE")
+    s.add_argument("--edl", help="the edit list ({\"shots\": [{shot, source: {sha256}}]})")
+    s.add_argument("--source", help="the still before the repaint")
+    s.add_argument("--painted", help="the still after the repaint")
     from . import intelligence as _intelligence   # light: json, re and pathlib only
     s = sub.add_parser("intelligence-check", help="check the production-intelligence ledger (references/intelligence/): "
                                                  "schema, ids, status and default rules, evidence paths and "

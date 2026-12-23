@@ -3,6 +3,7 @@ gate that stops it next time (references/lessons-registry.json). Prose lessons (
 this file is read by the code, so a lesson with no enforcement shows up as owed instead of being forgotten.
 
   entry  {id, date, title, what, evidence, covers: [critique expectation ids it answers], gate: {kind, ref} | null,
+          stages?: of a `filmcheck.<name>` policy gate only: where `eav film-check --stage` runs it,
           status: "gated" | "open" | "retired", defect_kind?: a kind of references/defect-kinds.json | null,
           basis?: "symptom" | "verified_cause", cause?: {cause, verified_by, evidence, note?},
           scope?: "title" | "series" | "global", scope_ref?: the title or series it holds for,
@@ -98,11 +99,24 @@ def problems(doc=None) -> list:
         elif e.get("status") != "retired":
             out.append(f"{lid}: status is {e.get('status')!r}, not one of {', '.join(STATUSES)}")
         out += [f"{lid}: {m}" for m in _attribution_problems(e)]
+        out += [f"{lid}: {m}" for m in _stage_problems(e)]
         if not isinstance(e.get("covers"), list):
             out.append(f"{lid}: covers is a list of critique expectation ids")
         if e.get("defect_kind") is not None or "basis" in e or "cause" in e:
             out += [f"{lid}: {m}" for m in _learning_problems(e)]
     return out
+
+
+def _stage_problems(e) -> list:
+    """A film check (gate `filmcheck.<name>`) names the stages it runs at, and only a film check does."""
+    from . import filmcheck
+    is_check = str((e.get("gate") or {}).get("ref")).startswith("filmcheck.")
+    stages = e.get("stages")
+    if stages is None:
+        return ["a film check names its stages"] if is_check else []
+    if not is_check or not isinstance(stages, list) or not stages or set(stages) - set(filmcheck.STAGES):
+        return [f"stages belongs to a filmcheck gate and lists some of {', '.join(filmcheck.STAGES)}"]
+    return []
 
 
 def _text(v) -> bool:

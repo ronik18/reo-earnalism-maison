@@ -1,0 +1,32 @@
+# Review brief by stage (given to every independent reviewer)
+
+What only judgement can test. `eav film-check --stage <stage>` runs first and covers bytes, names, counts and paint
+boxes; a pass there says nothing about the items below. Give the reviewer the section of the stage, the frames before
+the maker's notes, and no maker figures or claims (PI-0170). The reviewer writes the full sha256 of every clip accepted.
+Source ids are the production-intelligence ledger's; an item marked proposed is a question to ask, not a proven rule.
+
+## picture
+- Does the pose come from a drawing that holds it? After two failed repaints of one still, ask for a new picture (PI-0167).
+- Coverage, tone and limbs of a lying or grieving figure: full covering, face-down reading, the followed text (PI-0169, proposed).
+- Does each action or feeling shown match the followed source text (PI-0171)?
+- Faces, teeth, eyes, hands, outlines at full size; an unseen item is unassessed, never ok (LR-009, anomaly-review.md).
+- Lettering on walls, maps and charts; logo, caption and lettering legibility.
+
+## clip
+- Judge a painted figure on every frame of its motion, not on the first and last (PI-0168).
+- Indic captions: shaping of conjuncts and vowel signs, by a native reader (PI-0173).
+- A word's sync: has a person heard where it falls? A recogniser's time alone is not evidence (PI-0174, proposed).
+
+## handoff
+- Were the frames either side of the replaced span looked at, not only the delivered files (PI-0181)?
+- Has the receiver confirmed the sha256? A local match is not a delivery (PI-0179).
+
+## assembly
+- Review the original pictures in context, not only the repairs (PI-0180).
+- Does any replaced span expose an old picture or end short of the next original cut (PI-0175)?
+- Brightness step at every join; fix the region, not the whole grade (PI-0177); plan neighbours of a locked photograph (PI-0178, proposed).
+- Overlays: is a drawn orbit or ring true to the view's geometry (PI-0172)?
+
+## master
+- The whole film in real time with sound and captions; anything not watched or heard is named as not inspected.
+- Every finding of earlier stages classed FIXED, OPEN, REGRESSED or UNTESTED.
