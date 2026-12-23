@@ -1,0 +1,20 @@
+{
+ "batch_id": "kabuliwala-maskfix-pilot-20261223",
+ "title": "kabuliwala",
+ "budget_seconds": 7200,
+ "jobs": [
+  {
+   "job_id": "edit-kabuliwala-maskfix-pilot-20261223",
+   "kind": "edit",
+   "notebook": "edit.ipynb",
+   "notebook_sha256": "196701b0d32443aff7b140602ecaeed6b7df19a13e0e10e021763e84a3462833",
+   "inputs_sha256": "b1b8245feb3fd8c12a9c8f255c970d1516e1a81ee5838e38ced9402b9cc640d9",
+   "deadline_seconds": 4623,
+   "min_vram_gib": 70,
+   "title": "kabuliwala",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/edit-kabuliwala-maskfix-pilot-20261223",
+   "exchange": true,
+   "rel_root": "production/audiovisual/kabuliwala"
+  }
+ ]
+}

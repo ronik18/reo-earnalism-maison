@@ -23191,6 +23191,18 @@
       },
       "result": "exchange_uploaded",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-23T19:28:20.249566+00:00",
+      "detail": {
+        "expires_at": "2026-12-24T19:27:35.736990+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/edit-kabuliwala-maskfix-pilot-20261223/inputs.zip",
+        "inputs_sha256": "b1b8245feb3fd8c12a9c8f255c970d1516e1a81ee5838e38ced9402b9cc640d9",
+        "job_id": "edit-kabuliwala-maskfix-pilot-20261223",
+        "outputs_key": "exports/colab-exchange/kabuliwala/edit-kabuliwala-maskfix-pilot-20261223/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
