@@ -123,7 +123,8 @@ def main():
     end = {"file": str(endf), "sha256": record["output"]["sha256"], "frames": record["output"]["frames"], "record": record}
     logo = next(s for s in record["steps"] if s["step"] == "logo")
     logo_off = f"{film + logo['start_frame']}-{film + logo['start_frame'] + logo['frames'] - 1}"
-    mark_off = [logo_off] + [x["frames"] for x in picture["mark_off_frames"]]
+    own = [f"{film + a}-{film + b}" for a, b in W.parse_ranges(",".join(record["logo_watermark"]["off_frames"]))]
+    mark_off = [logo_off] + own + [x["frames"] for x in picture["mark_off_frames"]]   # own: LR-038
     skip = W.parse_ranges(",".join(mark_off + [x["frames"] for x in picture["checked_no_text"]]))
     text = text_under_mark(shots, end, film, skip, work / "text-under-mark.json")
     total = film + end["frames"]

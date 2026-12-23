@@ -599,3 +599,11 @@ Reading (standing): the watermark is enlarged from 19% to 40% of the frame width
 desktop, a tablet and a phone held sideways. On a phone held upright the two small lines stay too small: this lockup
 would need most of the frame's width there. The logo itself is unchanged, and the rule that the mark never covers
 on-screen text (section BC) applies to the larger rectangle.
+
+## BH. Credits card: much smaller type in a distinctive font (owner message, 23 December 2026)
+
+> Make the Earth B/W reference and credit mentioning font size much more smalled and use some unique  attractive font.
+
+Reading: the white-on-black references and credits card at the end of the Earth film is set much smaller, in a
+distinctive, openly licensed font. Every required credit stays complete and word for word. The full references also
+go in the video description, because type this small does not read on an upright phone.

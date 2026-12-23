@@ -536,6 +536,19 @@
         "clip",
         "master"
       ]
+    },
+    {
+      "id": "LR-038",
+      "date": "2026-12-23",
+      "title": "A held frame carrying text takes no watermark",
+      "what": "The first viewing copy of Earth's end sequence laid the mark over the held credits card (frames 0-47): the overlay was told only about the logo video. The end sequence now runs the watermark detector on its own unwatermarked picture and records the frames with no mark; the assembler reads them from the record.",
+      "evidence": "skills/earnalism-audiovisual/software/scripts/end_sequence.py (mark_off); production/audiovisual/earth-stops/media/end-sequence-v2/earth-end-sequence-v2.json",
+      "covers": [],
+      "gate": {
+        "kind": "test",
+        "ref": "tests/test_end_sequence.py::test_no_mark_over_a_hold_with_text"
+      },
+      "status": "gated"
     }
   ]
 }

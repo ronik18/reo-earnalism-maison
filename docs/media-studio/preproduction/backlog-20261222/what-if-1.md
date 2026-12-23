@@ -8,6 +8,7 @@ Lane: What If. State: **TREATMENT**. Not in `editorial/backlog.csv`. Original tr
 
 ## Opening 30 seconds
 - **First image:** a loaded cargo ship at night, side on, painted load line just above flat black water. Silence. The hull settles; the line goes under.
+- **Opening still (23 December 2026):** `production/audiovisual/ocean-turned-fresh/stills/ocean-first-image-v1.png`, sha256 `3c540e1bb40d3f90f95cf5b4cf43009f86960a840596d07d7a0d38bc35128e09`, AI-generated (FLUX.1-schnell); record beside it. The Earth ending previews this exact file. Not independently reviewed; rights HOLD.
 - **First sentence:** "At midnight the salt leaves the sea, and every ship on Earth sinks a little deeper."
 - **Question:** "That is the harmless part. What else was the salt holding up?"
 

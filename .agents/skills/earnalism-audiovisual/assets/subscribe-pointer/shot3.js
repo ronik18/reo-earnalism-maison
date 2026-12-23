@@ -15,7 +15,7 @@ const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url');
  const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:cfg.width/w});
  await p.goto(pathToFileURL(path.join(__dirname,'anim3.html')).href);
  await p.evaluate(c=>setup(c),cfg);
- if(cfg.mode!=='cta')await p.screenshot({path:path.join(out,'card.png'),omitBackground:cfg.mode!=='more'});
+ if(cfg.mode!=='cta')await p.screenshot({path:path.join(out,'card.png'),omitBackground:true});
  else for(let i=0;i<cfg.times.length;i++){await p.evaluate(t=>render(t),cfg.times[i]);
   await p.screenshot({path:path.join(out,'f'+String(i).padStart(4,'0')+'.png'),omitBackground:true});}
  await b.close();

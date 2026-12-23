@@ -18,7 +18,12 @@ html,body{margin:0;background:transparent;overflow:hidden;font-family:DM,NB;font
 #kicker{color:#e6c27a;font-size:48px;font-weight:600;letter-spacing:1px}
 #title{font-size:112px;font-weight:500;line-height:1.35;white-space:nowrap}
 #line{font-size:48px;font-weight:500}
-#more{left:0;right:0;text-align:center;color:#7a0a0a;font-size:96px;font-weight:600}
+/* the next video's title card: Cormorant Garamond; "centre" sets it under a picture placed in the upper frame */
+#next{font-family:CG,NB}
+#next.centre{text-align:center}
+.centre #kicker{font-size:44px}
+.centre #title{line-height:1.15;font-size:104px}
+.centre #line{font-size:34px;color:#d8cdb8}
 </style>
 <div id=c></div>
 <script>
@@ -37,16 +42,14 @@ let CFG,L;
 async function setup(cfg){
  CFG=cfg;L=LAY[cfg.format];const c=$('c');c.innerHTML='';c.style.width=L.w+'px';c.style.height=L.h+'px';
  const faces=[new FontFace('DM',`url(${cfg.fonts}/dm-sans-latin-standard-normal.woff2)`,{weight:'100 1000'}),
+  new FontFace('CG',`url(${cfg.fonts}/cormorant-garamond-latin-wght-normal.woff2)`,{weight:'300 700'}),
   new FontFace('NB',`url(${cfg.fonts}/noto-serif-bengali-bengali-500-normal.woff2)`,{weight:'500'})];
  for(const f of faces){await f.load();document.fonts.add(f);}
  const x=cfg.text, v=L.w<L.h;
  if(cfg.mode==='glimpse'){
-  c.appendChild(el('shade','a'));
-  c.appendChild(el('next','a',`left:${v?80:110}px;right:${v?80:110}px;bottom:${v?420:80}px`,
-   `<div id=kicker>${esc(x.kicker)}</div><div id=title>${esc(x.title)}</div>`+(x.line?`<div id=line>${esc(x.line)}</div>`:'')));
- }else if(cfg.mode==='more'){
-  c.style.background='#fff7ea';
-  c.appendChild(el('more','a',`top:${L.h/2-80}px`,esc(x.more)));
+  const html=`<div id=kicker>${esc(x.kicker)}</div><div id=title>${esc(x.title)}</div>`+(x.line?`<div id=line>${esc(x.line)}</div>`:'');
+  if(cfg.centre)c.appendChild(el('next','a centre',`left:120px;right:120px;top:${v?1230:785}px`,html));
+  else{c.appendChild(el('shade','a'));c.appendChild(el('next','a',`left:${v?80:110}px;right:${v?80:110}px;bottom:${v?420:80}px`,html));}
  }else{
   c.appendChild(el('appeal','a',`left:${L.cx-460}px;width:920px;top:${L.appealY}px`,esc(x.appeal)));
   c.appendChild(el('like','a pill',`left:${L.like[0]}px;top:${L.like[1]}px;width:${L.like[2]}px`,THUMB+`<span id=likelab>${esc(x.like)}</span>`));
@@ -57,7 +60,7 @@ async function setup(cfg){
  }
  await document.fonts.ready;
  const fitText=(box,size,min,node)=>{node.style.fontSize=size+'px';while(box.scrollWidth>box.clientWidth&&size>min){size-=2;node.style.fontSize=size+'px';}};
- if(cfg.mode==='glimpse')fitText($('title'),v?104:112,40,$('title'));
+ if(cfg.mode==='glimpse')fitText($('title'),cfg.centre?104:v?104:112,40,$('title'));
  // the plain and the pressed labels must both fit their pills
  if(cfg.mode==='cta')for(const [pill,lab,a,b] of [['like','likelab',x.like,x.liked],['sub','lab',x.sub,x.subbed]]){
   const p=$(pill),l=$(lab);let size=44;p.style.gap='14px';
