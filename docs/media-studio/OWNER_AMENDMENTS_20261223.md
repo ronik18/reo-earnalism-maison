@@ -625,3 +625,11 @@ The credits card (BH): the owner picked Marcellus from the samples ("Use A Marce
 The owner chose option A from the two-frame mock-up of BI: the official emblem alone, small, top right, without words
 or glow. It replaces the golden-glow logo-and-text mark of sections BB, BD, BF and BG; the rule that the watermark
 never covers on-screen text (BC) stands.
+
+## BK. Shorts, reels, thumbnails and metadata by default (owner message, 23 December 2026)
+
+> Also, hope the eav-skill takes care of the corresponding shorts/reels/thumbnails per video by default for more visibility and revenue growth. What kind of per video, per short, per reel based statistical analysis and /social-media-skills:x-growth /social-media-skills:social-seo based Title, Description, Hashtags selection and writing will the eav-skill do autonomously to ensure the highest revenue, growth and income and user's favourite.
+
+Root's reading: every film is prepared with its release pack by default
+(`skills/earnalism-audiovisual/references/release-pack.md`). It widens no authority: publishing, picks, accounts and
+spending stay as before, and no views or income are promised.

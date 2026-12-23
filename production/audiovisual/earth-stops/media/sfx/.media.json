@@ -1,0 +1,20 @@
+{
+ "files": {
+  "interface-tick.wav": {
+   "bytes": 8684,
+   "key": "media/sha256/22/2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e.wav",
+   "sha256": "2258a58bfa96a4acc75138700c07985b3e6cce391998446a1084a231ca234d4e"
+  },
+  "low-drone.wav": {
+   "bytes": 5184044,
+   "key": "media/sha256/9b/9be677941a242b5d8b5491445a45d47f71a7ef4db8fc5c6e520bc782cb99c55c.wav",
+   "sha256": "9be677941a242b5d8b5491445a45d47f71a7ef4db8fc5c6e520bc782cb99c55c"
+  },
+  "soft-whoosh.wav": {
+   "bytes": 86444,
+   "key": "media/sha256/ee/ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4.wav",
+   "sha256": "ee6451259c5b0c64029223431c43224b267fe4aec54b63a5e6f3d2a579813cf4"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}
