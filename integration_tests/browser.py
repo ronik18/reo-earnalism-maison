@@ -20,6 +20,7 @@ PASSWORD = 'Synthetic-Browser-Passphrase-47'
 
 class BrowserTestCase(DrainingLiveServerTestCase):
     host = '127.0.0.1'
+    engine = 'chromium'  # or firefox or webkit: a Playwright browser engine
 
     @classmethod
     def setUpClass(cls):
@@ -30,8 +31,10 @@ class BrowserTestCase(DrainingLiveServerTestCase):
         os.environ['DJANGO_ALLOW_ASYNC_UNSAFE'] = 'true'
         cls.playwright = sync_playwright().start()
         try:
-            cls.browser = cls.playwright.chromium.launch()
+            cls.browser = getattr(cls.playwright, cls.engine).launch()
         except Exception:
+            if cls.engine != 'chromium':
+                raise
             cls.browser = cls.playwright.chromium.launch(executable_path='/opt/pw-browsers/chromium')
 
     @classmethod
