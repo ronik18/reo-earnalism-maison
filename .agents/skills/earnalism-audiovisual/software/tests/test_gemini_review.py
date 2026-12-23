@@ -1398,7 +1398,11 @@ def test_two_processes_asking_the_same_review_under_two_ids_make_one_reservation
     outs = [p.communicate(timeout=60)[0] for p in procs]
     reserves = [r for r in env.work_rows() if r["row"] == "reserve"]
     assert len(reserves) == 1, outs
-    assert procs[0].returncode == 0 and procs[1].returncode == 1 and "held by review id rv-party-1" in outs[1], outs
+    # Either process may reach the ledger first on a loaded runner: exactly one wins and the other is refused by its id.
+    codes = [p.returncode for p in procs]
+    assert sorted(codes) == [0, 1], outs
+    winner, loser = codes.index(0), codes.index(1)
+    assert f"held by review id rv-party-{winner + 1}" in outs[loser], outs
 
 
 def test_with_the_shipped_reserve_routine_work_stops_at_the_soft_threshold_and_a_release_review_goes_on(
