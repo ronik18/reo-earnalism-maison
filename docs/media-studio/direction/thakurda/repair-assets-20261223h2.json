@@ -1,0 +1,369 @@
+{
+ "schema": "earnalism.direction.repair-assets.v1",
+ "title": "thakurda",
+ "date": "2026-12-23",
+ "batch": "h2",
+ "status": "PROPOSED; maker does not approve; nothing accepted",
+ "answers": "repair-clip-review-h-20261223.md",
+ "not_seen": "Cut j is not in the container. Neighbours were judged from its recorded stills and plan times. No join, film motion, sound or caption was seen or heard.",
+ "cost": "none: no generator, GPU or paid call",
+ "tool": "repair-assets-20261223h2/living.py",
+ "assets": [
+  {
+   "id": "THK-F4-S21-10-guest-v2",
+   "status": "PROPOSED",
+   "sources": [
+    {
+     "file": "stills/stills-thakurda-defects/f01s021-11--c2.png",
+     "sha256": "781474576ae80be321fec831847f91bb2472a16a01c0dfa9936687a309907931"
+    }
+   ],
+   "clip": {
+    "file": "media/repair-assets-20261223h2/THK-F4-S21-10-guest-v2.mp4",
+    "sha256": "5ae7240bb05421ebf147e69aba956a6576b7dd72a09db5acbf11604d2f7b7ae2",
+    "bytes": 6871633,
+    "frames": 203,
+    "slot_frames": 179,
+    "edge_px": [
+     1.81,
+     1.55,
+     1.49
+    ],
+    "v1_edge_px": [
+     4.61,
+     3.04,
+     2.42
+    ],
+    "max_luma_step": 0.69
+   },
+   "j_in": 30408,
+   "j_out": 30586,
+   "head": 12,
+   "tail": 12,
+   "film_time": [
+    "21:07.000",
+    "21:14.458"
+   ],
+   "supersedes_if_accepted": [
+    "THK-F4-S21-10-guest"
+   ],
+   "review_condition": "H-06",
+   "condition_result_claimed": "MET",
+   "changes": [
+    "Starts at 2.0x (v1: 2.9x); the guest is sharp from the first frame.",
+    "The old man is in frame from the start, so \"তিনি\" is on the right person at once.",
+    "His brow, dark grey in the still, is painted white."
+   ],
+   "life_in_frame": "He breathes and drifts slightly against the room; the three candles flicker.",
+   "trim_and_lay": "One take over both slots; drop the cut at 30518/30519. Trim 12 and 12, hard cuts.",
+   "remaining_defects": [
+    "He shows no moustache in profile: R-FACES stays OPEN.",
+    "The guest is still painted more realistically than he is.",
+    "The left candle table and the door leaf come in from about frame 100, as the picture widens."
+   ]
+  },
+  {
+   "id": "THK-F4-S12-run-v2",
+   "status": "PROPOSED",
+   "sources": [
+    {
+     "file": "clip-sources/f01s020-12.png",
+     "sha256": "0e26b4c919909c683a7e4b1765db7fdd14671cc464c13f4449c9c52908a9354b"
+    }
+   ],
+   "clip": {
+    "file": "media/repair-assets-20261223h2/THK-F4-S12-run-v2.mp4",
+    "sha256": "6d970b7e64f52213c9557049806ded25e882af2540d65f003df1ccfdd70f9f98",
+    "bytes": 4571513,
+    "frames": 228,
+    "slot_frames": 204,
+    "edge_px": [
+     1.61,
+     1.7,
+     1.69
+    ],
+    "v1_edge_px": [
+     3.15,
+     3.28,
+     3.47
+    ],
+    "max_luma_step": 0.642
+   },
+   "j_in": 28943,
+   "j_out": 29146,
+   "head": 12,
+   "tail": 12,
+   "film_time": [
+    "20:05.958",
+    "20:14.458"
+   ],
+   "supersedes_if_accepted": [
+    "THK-F4-S12a-face",
+    "THK-F4-S12b-door"
+   ],
+   "review_condition": "H-03, H-04",
+   "condition_result_claimed": "MET",
+   "changes": [
+    "H-04: he now crosses the room himself, leaning and stepping, and the camera goes with him to the open door. He stays in frame to the end.",
+    "H-03: no closer than 2.1x (v1: 2.6x to 2.7x); the tooth-like speck is gone, and so is the loose white triangle on his cheek.",
+    "Robe and pagri lifted to the same white as S9."
+   ],
+   "life_in_frame": "He pants and trembles before the run; blinks; steps while he runs.",
+   "trim_and_lay": "One clip in place of S12a and S12b; no inner cut. The run starts at clip frame 130 (film frame 29061), an ESTIMATE of the onset of \"ছুটিয়া\": listen, and if it is off, re-render with --onset. Trim 12 and 12, hard cuts.",
+   "remaining_defects": [
+    "He is a cut-out moved as one piece: his legs are below the frame and his arms do not swing. A viewer must say whether it reads as running.",
+    "He looks at the camera side, not at the door.",
+    "The room behind him was refitted as a smooth wall; faint tone patches remain at the right edge near the end.",
+    "Shirt collar where S9 has a band collar (accepted by the reviewer)."
+   ]
+  },
+  {
+   "id": "THK-F4-S9-canon-v2",
+   "status": "PROPOSED",
+   "sources": [
+    {
+     "file": "stills/adopt-f01s020-stills-7293920326/f01s020-9--c1.png",
+     "sha256": "19d6deb914b5710bd9528f7d190133a6679a1a797c7376d297ffe77aa3689f15"
+    }
+   ],
+   "clip": {
+    "file": "media/repair-assets-20261223h2/THK-F4-S9-canon-v2.mp4",
+    "sha256": "332abde491e76b6179706a3b10efe7c0374a16c4d4ec6a36b119e3b90da31e32",
+    "bytes": 3830723,
+    "frames": 156,
+    "slot_frames": 132,
+    "edge_px": [
+     1.34,
+     1.4,
+     1.45
+    ],
+    "v1_edge_px": [
+     2.13,
+     2.28,
+     2.45
+    ],
+    "max_luma_step": 0.137
+   },
+   "j_in": 28628,
+   "j_out": 28759,
+   "head": 12,
+   "tail": 12,
+   "film_time": [
+    "19:52.833",
+    "19:58.333"
+   ],
+   "supersedes_if_accepted": [
+    "THK-F4-S9-canon"
+   ],
+   "review_condition": "H-01",
+   "condition_result_claimed": "MET",
+   "changes": [
+    "Robe and pagri are white; only pale cloth was changed, not skin or line.",
+    "The blue line on the shoulder is gone."
+   ],
+   "life_in_frame": "He breathes and blinks twice.",
+   "trim_and_lay": "Trim 12 and 12, hard cuts.",
+   "remaining_defects": [
+    "The round staring eyes stay: changing them would redraw his face.",
+    "Buttons and the stack of books are the still's own; period not checked."
+   ]
+  },
+  {
+   "id": "THK-F4-S10-ganesh-v2",
+   "status": "PROPOSED",
+   "sources": [
+    {
+     "file": "stills/retouch/f01s020-10--c1-1.png",
+     "sha256": "22acfe15b1a74c85775162e8bdef9da25ae86cbd76a2c5868f30f398ed60de97"
+    }
+   ],
+   "clip": {
+    "file": "media/repair-assets-20261223h2/THK-F4-S10-ganesh-v2.mp4",
+    "sha256": "7e79d291f3beb7cc84f4d1de1a0d102381574edc095c7d4cc30005f40167bb8c",
+    "bytes": 3742818,
+    "frames": 207,
+    "slot_frames": 183,
+    "edge_px": [
+     1.63,
+     1.67,
+     1.71
+    ],
+    "v1_edge_px": [
+     2.81,
+     3.0,
+     3.19
+    ],
+    "max_luma_step": 0.187
+   },
+   "j_in": 28760,
+   "j_out": 28942,
+   "head": 12,
+   "tail": 12,
+   "film_time": [
+    "19:58.333",
+    "20:05.958"
+   ],
+   "supersedes_if_accepted": [
+    "THK-F4-S10-ganesh"
+   ],
+   "review_condition": "H-02",
+   "condition_result_claimed": "MET IN PART",
+   "changes": [
+    "Ear fleck and lever handle painted out.",
+    "Spectacles painted out: none of the four other pictures of him in cut j has them (09-8, 09-10, 21-7, 22-6).",
+    "Brows grey to match his hair; irises no longer blue-green.",
+    "Ends at 2.1x (v1: 2.4x)."
+   ],
+   "life_in_frame": "He breathes and blinks three times.",
+   "trim_and_lay": "One take over both slots; drop the cut at 28895/28896. Trim 12 and 12, hard cuts.",
+   "remaining_defects": [
+    "Hair is still fuller than on his sheet and there is no forehead mark: neither was invented.",
+    "At full size a small dark smudge is left under his far eye and by the nose bridge, where the spectacles were.",
+    "The background behind him is soft in the still."
+   ]
+  },
+  {
+   "id": "THK-F4-S13-bow-v2",
+   "status": "PROPOSED",
+   "sources": [
+    {
+     "file": "stills/adopt-f01s020-stills-4e44e5212e/f01s020-13--c1.png",
+     "sha256": "e2f46558a83374cacb1840ea2f59b72557376d953027a7b2d4615b9327e3da64"
+    }
+   ],
+   "clip": {
+    "file": "media/repair-assets-20261223h2/THK-F4-S13-bow-v2.mp4",
+    "sha256": "928b94ce15fc95963f5b8472ff7e4f7416a67b183f190aa817af6d063e4fc14d",
+    "bytes": 2250795,
+    "frames": 118,
+    "slot_frames": 94,
+    "edge_px": [
+     1.94,
+     2.02,
+     1.95
+    ],
+    "v1_edge_px": [
+     2.4,
+     2.56,
+     2.76
+    ],
+    "max_luma_step": 0.183
+   },
+   "j_in": 29147,
+   "j_out": 29240,
+   "head": 12,
+   "tail": 12,
+   "film_time": [
+    "20:14.458",
+    "20:18.375"
+   ],
+   "supersedes_if_accepted": [
+    "THK-F4-S13-bow"
+   ],
+   "review_condition": "H-05",
+   "condition_result_claimed": "NOT MET (gesture); MET (walls, light, handle)",
+   "changes": [
+    "No salaam: no picture of the title shows one, and drawing a raised hand would be a new picture. v2 only takes the joined palms out of frame.",
+    "Walls graded from ochre to the pale plaster of S12 and lifted from low light (mean brightness 69 to 115); pagri lifted to white.",
+    "Door handle gone. Irises brown."
+   ],
+   "life_in_frame": "He bows twice (\"বারম্বার\"), his eyes closing at the bottom of each bow.",
+   "trim_and_lay": "OPTION, not a replacement: v1 stays the clip of record until the reviewer chooses. Trim 12 and 12, hard cuts.",
+   "remaining_defects": [
+    "A true salaam needs a new picture (owner decision on a new still).",
+    "Up to 2.7x enlargement, sharpened: closer than the 2x used elsewhere.",
+    "His garment is a plain wrap, off-white, not the buttoned robe of S9 and S12.",
+    "The door behind him is dark where S12 ends on daylight, so the join still changes light."
+   ]
+  },
+  {
+   "id": "THK-F1-title-collage-v2",
+   "status": "PROPOSED",
+   "sources": [
+    {
+     "file": "stills/adopt-f01s019-stills-107c4d9f2b/f01s019-16--c1.png",
+     "sha256": "eadc1ce2df3fffaea0d939a59c4819413c6343100dc1535f841e4a500c43686c"
+    },
+    {
+     "file": "stills/stills-ed96d9b7-c2of4/f01s011-19--c1.png",
+     "sha256": "e12a4ecadb7fe80891fc2e9b2a7c1a0852a5b02a7d802be7894427b1c0bc4103"
+    },
+    {
+     "file": "stills/stills-ed96d9b7-c3of4/f01s022-3--c1.png",
+     "sha256": "a57f3b55a0af2ad2f2c3e4124d8c8dd719942b0db3af4ce7368eb14935d8e963"
+    },
+    {
+     "file": "stills/stills-d1178c77/f01s001-3--c1.png",
+     "sha256": "e1d208e1306b014f52a579c9dfa823ca35a98c56d4c720ec5a613661fb39346f"
+    },
+    {
+     "file": "stills/stills-c6f3e085/f01s002-3--c1.png",
+     "sha256": "eb366ecb693e6fede7898867dff289a7e759a4f68671d93470f4120322a80b3a"
+    },
+    {
+     "file": "stills/stills-ed96d9b7-c2of4/f01s015-3--c1.png",
+     "sha256": "859f1272bfe50ad8dbe971fc5e2525e3346594cde85173b06da20d92a7c0638b"
+    }
+   ],
+   "clip": {
+    "file": "media/repair-assets-20261223h2/THK-F1-title-collage-v2.mp4",
+    "sha256": "245c20e34f6676ba1083e8f7838c02d5806e9b10d6bfb7a0c52012f24889ec49",
+    "bytes": 2740202,
+    "frames": 111,
+    "slot_frames": 99,
+    "edge_px": [
+     1.6,
+     1.94,
+     1.34
+    ],
+    "v1_edge_px": [
+     1.45,
+     1.43,
+     1.39
+    ],
+    "max_luma_step": 0.528
+   },
+   "j_in": 593,
+   "j_out": 691,
+   "head": 0,
+   "tail": 12,
+   "film_time": [
+    "00:24.708",
+    "00:28.833"
+   ],
+   "supersedes_if_accepted": [
+    "THK-F1-title-collage"
+   ],
+   "review_condition": "H-07",
+   "condition_result_claimed": "MET",
+   "changes": [
+    "About 1.8 times brighter (mean 22 to 40 of 255); the corners stay visible.",
+    "The skyline tile is cropped to thatched huts, palms and a pond; the lantern tower is out and only a faint ridge in haze is left.",
+    "The dark panel behind the title now fades at its edges."
+   ],
+   "life_in_frame": "The lamp flames flicker.",
+   "trim_and_lay": "Starts on frame 593, no head handle; trim 12 at the end. Compare with j's own collage before replacing it.",
+   "remaining_defects": [
+    "Same elder still as W2 and scene 19 shot 16.",
+    "Title and author's name are set as in v1; a Bengali reader should confirm them once more."
+   ]
+  }
+ ],
+ "left_unchanged": [
+  {
+   "id": "THK-F1-W2-elder-canon",
+   "sha256": "93e65e463eb2f3a2ad96663f680d62be1ab7cb18aee80b7ddad5ec6c4d252a04",
+   "why": "reviewed CURE; unchanged"
+  },
+  {
+   "id": "THK-F4-S13-bow",
+   "sha256": "5ecd8ff074eed3a2d964d210d7edba52ec2b51fcd3cd88cdf61a40c419fb087e",
+   "why": "salaam condition cannot be met from existing pictures; stays the clip of record beside the v2 option"
+  },
+  {
+   "id": "THK-F6-S5c-embrace",
+   "sha256": "2e657837f7bfb657864e6e5bd83436f5f719f17b23ca1c5446cf78898454d0da",
+   "why": "REJECTED; not repainted, not to be laid; waits for a new still, which is the owner's decision"
+  }
+ ]
+}
