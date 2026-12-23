@@ -29,6 +29,7 @@ const result = spawnSync(
     "client/worker.test.mjs",
     "client/tt.test.mjs",
     "client/app.test.mjs",
+    "e2e/device/rules.test.mjs",
   ],
   { stdio: "inherit" },
 );

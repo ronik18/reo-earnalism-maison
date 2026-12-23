@@ -1,0 +1,271 @@
+// The pass/fail rules and the device-handling helpers of the runner, without a browser or a device. In `npm test`.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import * as rules from "./rules.mjs";
+import { inputText, readScreen, toScreen, withRotationRestored } from "./android.mjs";
+import { webdriver } from "./ios.mjs";
+import { diagnose } from "./preflight.mjs";
+import { measureInPage } from "./measure.mjs";
+
+const outcome = (result) => result.outcome;
+const viewport = { width: 390, height: 844, visual: { width: 390, height: 844, offsetTop: 0, offsetLeft: 0, scale: 1 } };
+const bar = (name, y, height, controls = []) => ({ name, rect: { x: 0, y, width: 390, height }, controls });
+const layout = (more = {}) => ({ viewport, overflowPx: 0, cut: [], safeArea: { top: 0, right: 0, bottom: 0, left: 0 }, viewportFit: "auto",
+  bars: [bar("tt-strip", 0, 60), bar("tt-tabs", 787, 57)], ...more });
+
+test("sideways scroll and cut-off content fail", () => {
+  assert.equal(outcome(rules.noSidewaysScroll(layout())), "pass");
+  assert.equal(outcome(rules.noSidewaysScroll(layout({ overflowPx: 12 }))), "fail");
+  assert.match(rules.noSidewaysScroll(layout({ cut: ["BUTTON.x"] })).detail, /BUTTON\.x/);
+});
+
+test("without viewport-fit=cover the browser keeps the page off the notch; with it, the bars must", () => {
+  assert.equal(outcome(rules.safeArea(layout())), "pass");
+  const inset = { top: 47, right: 0, bottom: 34, left: 0 };
+  const low = [bar("tt-tabs", 787, 57, [{ label: "Library", x: 0, y: 790, width: 60, height: 54 }])];
+  assert.equal(outcome(rules.safeArea(layout({ viewportFit: "cover", safeArea: inset, bars: low }))), "fail");
+  const clear = [bar("tt-tabs", 753, 91, [{ label: "Library", x: 0, y: 754, width: 60, height: 54 }])];
+  assert.equal(outcome(rules.safeArea(layout({ viewportFit: "cover", safeArea: inset, bars: clear }))), "pass");
+});
+
+test("bars stay in the window, the mini player sits on the tab bar, and half the window stays free", () => {
+  assert.equal(outcome(rules.barsFit(layout())), "pass");
+  const mini = bar("persistent-media", 600, 187);
+  assert.equal(outcome(rules.barsFit(layout({ bars: [mini, bar("tt-tabs", 787, 57)] }))), "pass");
+  assert.equal(outcome(rules.barsFit(layout({ bars: [bar("persistent-media", 640, 187), bar("tt-tabs", 787, 57)] }))), "fail");
+  assert.equal(outcome(rules.barsFit(layout({ bars: [{ name: "tt-strip", rect: { x: 0, y: 0, width: 420, height: 60 }, controls: [] }] }))), "fail");
+  assert.equal(outcome(rules.roomBetweenBars(layout())), "pass");
+  assert.equal(outcome(rules.roomBetweenBars(layout({ viewport: { ...viewport, height: 390 },
+    bars: [bar("tt-strip", 0, 60), bar("persistent-media", 157, 176), bar("tt-tabs", 333, 57)] }))), "fail");
+});
+
+test("a control under a bar, or an end of page under the tab bar, fails", () => {
+  assert.equal(outcome(rules.nothingUnderBars([])), "pass");
+  assert.equal(outcome(rules.nothingUnderBars([{ target: "A.x", by: "tt-tabs" }])), "fail");
+  assert.equal(outcome(rules.endClear({ hidden: [] })), "pass");
+  assert.equal(outcome(rules.endClear({ hidden: [{ text: "All rights reserved", by: "tt-tabs" }] })), "fail");
+});
+
+test("touch targets: 24px is the floor, 44px the design's aim, a link inside a sentence is exempt", () => {
+  const controls = [{ label: "ok", width: 44, height: 48 }, { label: "small", width: 100, height: 30 }, { label: "tiny", width: 20, height: 20 },
+    { label: "in a sentence", width: 40, height: 18, inline: true }];
+  assert.deepEqual([outcome(rules.targetMinimum(controls)), outcome(rules.targetComfort(controls))], ["fail", "fail"]);
+  assert.doesNotMatch(rules.targetMinimum(controls).detail, /small|sentence/);
+  assert.match(rules.targetComfort(controls).detail, /small 100x30/);
+  assert.equal(outcome(rules.targetComfort([controls[0], controls[3]])), "pass");
+});
+
+test("basic accessibility", () => {
+  const page = { unnamed: [], withoutAlt: [], headings: 1, lang: "en", zoomBlocked: false, unmarkedBengali: [] };
+  assert.equal(outcome(rules.basicAccessibility(page)), "pass");
+  for (const broken of [{ unnamed: ["BUTTON.x"] }, { withoutAlt: ["IMG"] }, { headings: 2 }, { lang: "" }, { zoomBlocked: true }, { unmarkedBengali: ["P: x"] }])
+    assert.equal(outcome(rules.basicAccessibility({ ...page, ...broken })), "fail", JSON.stringify(broken));
+});
+
+test("fonts must be loaded, and drawn with where the browser can say", () => {
+  const bn = { key: "bn", stack: '"Cormorant Garamond", "Noto Serif Bengali", serif', platform: null };
+  const fonts = (loaded, sample) => ({ loaded, samples: [sample] });
+  assert.equal(outcome(rules.fontsUsed(fonts(["Noto Serif Bengali"], bn))), "pass");
+  assert.equal(outcome(rules.fontsUsed(fonts(["Cormorant Garamond"], bn))), "fail");
+  const drawn = (isCustomFont) => ({ ...bn, platform: [{ familyName: "Noto Serif Bengali", isCustomFont, glyphCount: 9 }] });
+  assert.equal(outcome(rules.fontsUsed(fonts(["Noto Serif Bengali"], drawn(true)))), "pass");
+  // The same name from the phone's own fonts is not the site's font.
+  assert.equal(outcome(rules.fontsUsed(fonts(["Noto Serif Bengali"], drawn(false)))), "fail");
+  const ui = { key: "ui", stack: '"DM Sans", "Noto Sans Bengali", sans-serif', platform: null };
+  assert.equal(outcome(rules.fontsUsed(fonts(["DM Sans"], ui))), "pass");
+  assert.equal(outcome(rules.fontsUsed(fonts([], ui))), "fail");
+  assert.equal(outcome(rules.fontsUsed({ loaded: [], samples: [] })), "skip");
+});
+
+test("the keyboard opened, the field stays in sight, and back closes the keyboard without leaving the page", () => {
+  assert.equal(outcome(rules.keyboardOpened({ before: 800, after: 460, inputShown: null })), "pass");
+  assert.equal(outcome(rules.keyboardOpened({ before: 800, after: 800, inputShown: true })), "pass");
+  assert.equal(outcome(rules.keyboardOpened({ before: 800, after: 760, inputShown: false })), "fail");
+  assert.equal(outcome(rules.keyboardOpened({ before: 800, after: 800, inputShown: null, unsure: true })), "manual");
+  const focused = { target: "INPUT#q", rect: { x: 10, y: 100, width: 300, height: 50 }, visual: { width: 390, height: 400, offsetTop: 0, offsetLeft: 0 }, coveredBy: null };
+  assert.equal(outcome(rules.focusedVisible(focused)), "pass");
+  assert.equal(outcome(rules.focusedVisible({ ...focused, rect: { ...focused.rect, y: 380 } })), "fail");
+  assert.equal(outcome(rules.focusedVisible({ ...focused, visual: { ...focused.visual, offsetTop: 120 } })), "fail");
+  assert.equal(outcome(rules.focusedVisible({ ...focused, coveredBy: "tt-strip" })), "fail");
+  assert.equal(outcome(rules.focusedVisible(null)), "fail");
+  const closed = { before: 800, after: 800, inputShown: false, urlBefore: "/a", urlAfter: "/a" };
+  assert.equal(outcome(rules.keyboardClosed(closed)), "pass");
+  for (const broken of [{ after: 460 }, { inputShown: true }, { urlAfter: "/b" }])
+    assert.equal(outcome(rules.keyboardClosed({ ...closed, ...broken })), "fail", JSON.stringify(broken));
+});
+
+test("audio counts as playing only when its clock moves", () => {
+  assert.equal(outcome(rules.audioAdvances([{ time: 1, paused: false }, { time: 2.1, paused: false }])), "pass");
+  assert.equal(outcome(rules.audioAdvances([{ time: 1, paused: false }, { time: 1, paused: false }])), "fail");
+  assert.equal(outcome(rules.audioAdvances([{ time: 1, paused: false }, { time: 2, paused: true }])), "fail");
+  assert.equal(outcome(rules.audioAdvances([null, null])), "fail");
+});
+
+test("faults fail; a driver that cannot see all of them never passes", () => {
+  assert.equal(outcome(rules.noFaults([], true)), "pass");
+  assert.equal(outcome(rules.noFaults(["console: x"], true)), "fail");
+  assert.equal(outcome(rules.noFaults([], false)), "skip");
+  assert.equal(outcome(rules.noFaults(["policy: x"], false)), "fail");
+});
+
+const phone = { "ro.product.manufacturer": "Google", "ro.product.model": "Pixel 8", "ro.build.version.release": "15", "ro.hardware": "shiba",
+  "ro.build.fingerprint": "google/shiba/shiba:15/AP4A/1:user/release-keys", "ro.kernel.qemu": "", "ro.boot.qemu": "" };
+
+test("only a real Android phone is marked physical", () => {
+  assert.deepEqual(rules.androidIdentity(phone, "39041FDJH00ABC"), { model: "Google Pixel 8", os: "Android 15", physical: true });
+  assert.equal(rules.androidIdentity(phone, "192.168.1.20:5555").physical, true);
+  assert.equal(rules.androidIdentity(phone, "emulator-5554").physical, false);
+  for (const emulated of [{ "ro.hardware": "ranchu" }, { "ro.hardware": "" }, { "ro.kernel.qemu": "1" }, { "ro.boot.qemu": "1" },
+    { "ro.product.model": "sdk_gphone64_arm64" }, { "ro.build.fingerprint": "generic/vbox86p/x:12" }])
+    assert.equal(rules.androidIdentity({ ...phone, ...emulated }, "39041FDJH00ABC").physical, false, JSON.stringify(emulated));
+});
+
+test("only a real iPhone or iPad is marked physical, and neither its name nor its UDID is kept", () => {
+  const capabilities = { platformName: "iOS", browserVersion: "18.2", "safari:platformVersion": "18.2", "safari:deviceType": "iPhone",
+    "safari:deviceName": "A person's iPhone", "safari:deviceUDID": "00008110-000A1111222233" };
+  const real = rules.iosIdentity({ simulator: false }, capabilities);
+  assert.deepEqual(real, { model: "iPhone", os: "iOS 18.2", browser: "Safari 18.2", physical: true });
+  assert.equal(rules.iosIdentity({ simulator: true }, capabilities).physical, false);
+  assert.equal(rules.iosIdentity({ simulator: false }, { ...capabilities, "safari:useSimulator": true }).physical, false);
+  assert.equal(rules.iosIdentity({ simulator: false }, { ...capabilities, "safari:deviceName": "iPhone 16 Simulator" }).physical, false);
+  assert.equal(rules.iosIdentity({ simulator: false }, { ...capabilities, platformName: "macOS" }).physical, false);
+});
+
+test("evidence is titled as emulated unless the device is physical, and carries no serial number", () => {
+  assert.match(rules.evidenceTitle({ physical: false, model: "Chromium" }), /^EMULATED/);
+  assert.match(rules.evidenceTitle({ physical: true, model: "Google Pixel 8" }), /^Physical device run: Google Pixel 8$/);
+  assert.deepEqual(rules.redact({ a: ["device 39041FDJH00ABC offline"], b: 2, c: null }, ["39041FDJH00ABC", ""]),
+    { a: ["device [device] offline"], b: 2, c: null });
+});
+
+test("a run passes only without failures, and says what was not checked", () => {
+  const results = [{ outcome: "pass" }, { outcome: "skip" }, { outcome: "manual" }];
+  assert.deepEqual(rules.summarize(results), { pass: 1, fail: 0, skip: 1, manual: 1 });
+  assert.deepEqual(rules.summarize([...results, { outcome: "fail" }]).fail, 1);
+});
+
+test("a tap is placed on the screen from where an earlier tap landed in the page", () => {
+  const calibration = { screen: { x: 540, y: 1200 }, client: { x: 196, y: 300 }, scale: 2.75 };
+  assert.deepEqual(toScreen(calibration, { x: 196, y: 300 }), { x: 540, y: 1200 });
+  assert.deepEqual(toScreen(calibration, { x: 206, y: 280 }), { x: 568, y: 1145 });
+});
+
+test("text for adb's keyboard is quoted for the phone's shell", () => {
+  assert.equal(inputText("tt-member@replica.test"), "'tt-member@replica.test'");
+  assert.equal(inputText("a b"), "'a%sb'");
+  assert.equal(inputText("it's;rm"), "'it'\\''s;rm'");
+  assert.throws(() => inputText("বই"), /ASCII/);
+});
+
+/** A phone's settings, as `adb shell settings` reads and writes them. */
+function settings(values) {
+  const commands = [];
+  return { commands, values, shell: async (command) => {
+    commands.push(command);
+    const [, verb, , name, value] = command.split(" ");
+    if (verb === "get") return `${values[name] ?? "null"}\n`;
+    if (verb === "put") values[name] = value;
+    if (verb === "delete") delete values[name];
+    return "";
+  } };
+}
+
+test("the phone's rotation settings are read first and put back, also after a failure", async () => {
+  const before = { accelerometer_rotation: "1", user_rotation: "0" }, phone = settings({ ...before });
+  const cleanups = [];
+  await assert.rejects(withRotationRestored(phone.shell, cleanups, async (turn) => {
+    await turn(1);
+    assert.deepEqual(phone.values, { accelerometer_rotation: "0", user_rotation: "1" });
+    throw new Error("a check broke");
+  }), /a check broke/);
+  assert.deepEqual(phone.values, before);
+  assert.equal(phone.commands.findIndex((c) => c.startsWith("settings put")) > 1, true);
+  assert.equal(cleanups.length, 0);
+});
+
+test("a rotation setting that was never set is removed again, and an unreadable one stops before any change", async () => {
+  const phone = settings({ accelerometer_rotation: "1" });
+  await withRotationRestored(phone.shell, [], (turn) => turn(1));
+  assert.deepEqual(phone.values, { accelerometer_rotation: "1" });
+  const odd = settings({ accelerometer_rotation: "yes; reboot" });
+  await assert.rejects(withRotationRestored(odd.shell, [], (turn) => turn(1)), /rotation/);
+  assert.equal(odd.commands.some((c) => /put|delete/.test(c)), false);
+});
+
+test("an interrupted run can put the rotation back from its list of cleanups", async () => {
+  const phone = settings({ accelerometer_rotation: "1", user_rotation: "0" }), cleanups = [];
+  await withRotationRestored(phone.shell, cleanups, async (turn) => {
+    await turn(1);
+    await cleanups[0]();
+    assert.deepEqual(phone.values, { accelerometer_rotation: "1", user_rotation: "0" });
+  });
+});
+
+test("the screen is read as unlocked only when the phone says so", () => {
+  assert.equal(readScreen("mWakefulness=Awake", "mDreamingLockscreen=false"), "ready");
+  assert.equal(readScreen("mWakefulness=Asleep", "mDreamingLockscreen=false"), "asleep");
+  assert.equal(readScreen("mWakefulness=Awake", "mDreamingLockscreen=true"), "locked");
+});
+
+test("the WebDriver client speaks to safaridriver over plain HTTP", async () => {
+  const seen = [];
+  const server = createServer((request, response) => {
+    let body = "";
+    request.on("data", (part) => (body += part));
+    request.on("end", () => {
+      seen.push([request.method, request.url, body && JSON.parse(body)]);
+      const value = request.url === "/session" ? { sessionId: "s1", capabilities: { platformName: "iOS" } }
+        : request.url.endsWith("/element") ? { "element-6066-11e4-a52e-4f735466cecf": "e1" }
+        : request.url.endsWith("/execute/sync") ? 7
+        : /\/(url|click)$/.test(request.url) && request.method === "POST" ? null : { error: "no such thing", message: "nothing here" };
+      response.writeHead(value?.error ? 404 : 200, { "content-type": "application/json" });
+      response.end(JSON.stringify({ value }));
+    });
+  });
+  await new Promise((done) => server.listen(0, "127.0.0.1", done));
+  try {
+    const driver = webdriver(`http://127.0.0.1:${server.address().port}`);
+    assert.deepEqual(await driver.open({ browserName: "safari" }), { platformName: "iOS" });
+    await driver.navigate("http://127.0.0.1:1/en/");
+    assert.equal(await driver.execute(measureInPage, ["location", null]), 7);
+    await driver.click("[data-device-target]");
+    await assert.rejects(driver.screenshot(), /nothing here/);
+    assert.deepEqual(seen[0], ["POST", "/session", { capabilities: { alwaysMatch: { browserName: "safari" } } }]);
+    assert.deepEqual(seen.map((s) => s[1]), ["/session", "/session/s1/url", "/session/s1/execute/sync", "/session/s1/element",
+      "/session/s1/element/e1/click", "/session/s1/screenshot"]);
+    // What is sent has to run on its own in the page.
+    assert.equal(await new Function(seen[2][2].script).apply(null, [["probe-that-needs-no-page", null]]), null);
+  } finally {
+    server.close();
+  }
+});
+
+const ready = { node: "v24.1.0", playwright: true, python: { path: ".venv/bin/python", ok: true }, ffmpeg: true, postgres: true, docker: "running",
+  freeGb: 3, adb: "adb", android: [{ state: "device", screen: "ready", chrome: true, chromeOpen: true }], mac: true, safaridriver: true, iphones: 1 };
+
+test("preflight names what is missing and the command or tap that fixes it", () => {
+  assert.deepEqual(diagnose(ready, "android").filter((item) => !item.ok), []);
+  assert.deepEqual(diagnose(ready, "ios", { url: "https://replica.example", seed: "s.json" }).filter((item) => !item.ok), []);
+  const missing = (facts, platform, options) => diagnose({ ...ready, ...facts }, platform, options).filter((item) => !item.ok).map((item) => `${item.what} :: ${item.fix}`).join("\n");
+  assert.match(missing({ adb: null, android: [] }, "android"), /adb[^]*brew install --cask android-platform-tools/);
+  assert.match(missing({ android: [] }, "android"), /No Android device[^]*Build number[^]*USB debugging/);
+  // Without adb the phone cannot be looked for; what the phone needs is still said, so it is all done in one go.
+  assert.match(missing({ adb: null, android: [] }, "android"), /cannot be looked for[^]*Build number[^]*USB debugging/);
+  assert.match(missing({ android: [{ state: "unauthorized" }] }, "android"), /not authorised[^]*Allow/);
+  assert.match(missing({ android: [ready.android[0], ready.android[0]] }, "android"), /More than one/);
+  assert.match(missing({ android: [{ ...ready.android[0], screen: "locked" }] }, "android"), /locked[^]*Unlock/);
+  assert.match(missing({ android: [{ ...ready.android[0], chromeOpen: false }] }, "android"), /Chrome is not open/);
+  assert.match(missing({ postgres: false }, "android"), /PostgreSQL[^]*docker run[^]*-p 127\.0\.0\.1:55433:5432/);
+  assert.match(missing({ postgres: false, docker: "stopped" }, "android"), /open -a Docker/);
+  assert.match(missing({ python: { path: ".venv/bin/python", ok: false } }, "self-test"), /Python[^]*-m venv \.venv[^]*requirements\.lock/);
+  assert.match(missing({ playwright: false }, "self-test"), /Playwright[^]*npm ci/);
+  assert.match(missing({ ffmpeg: false }, "self-test"), /ffmpeg[^]*brew install ffmpeg/);
+  assert.match(missing({ iphones: 0 }, "ios", { url: "https://x.example", seed: "s.json" }), /No iPhone[^]*Web Inspector[^]*Remote Automation/);
+  assert.match(missing({}, "ios"), /--url/);
+  assert.match(missing({}, "ios", { url: "http://127.0.0.1:8796", seed: "s.json" }), /cannot reach/);
+  // Whatever serves the site itself builds it first, the Simulator run too.
+  assert.match(missing({ playwright: null }, "ios", { simulator: true }), /node_modules[^]*npm ci/);
+  // The self-test needs no device.
+  assert.deepEqual(diagnose({ ...ready, adb: null, android: [], iphones: 0 }, "self-test").filter((item) => !item.ok), []);
+});
