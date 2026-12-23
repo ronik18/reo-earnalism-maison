@@ -1,0 +1,217 @@
+{
+ "clips": {
+  "THK-F4-S9-canon-v3": {
+   "sha256": "998a87433bf98d7ff7df8b8a91bc0920b441eed9a81c0c0c7b7d00992dd777f3",
+   "bytes": 4001939,
+   "frames": 156,
+   "slot_frames": 132,
+   "film_frames": [
+    28628,
+    28759
+   ],
+   "clip_frames": [
+    12,
+    143
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": "24/1",
+   "pix_fmt": "yuv420p",
+   "audio": false,
+   "max_luma_step": 0.1,
+   "slot_luma_first_mean_last": [
+    158.6,
+    160.6,
+    162.0
+   ]
+  },
+  "THK-F4-S10-ganesh-v4": {
+   "sha256": "edef131f512b19cbd7d771dca680c1dfe0e9efce60887d12b903b9c3086a7a40",
+   "bytes": 3951244,
+   "frames": 207,
+   "slot_frames": 183,
+   "film_frames": [
+    28760,
+    28942
+   ],
+   "clip_frames": [
+    12,
+    194
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": "24/1",
+   "pix_fmt": "yuv420p",
+   "audio": false,
+   "max_luma_step": 0.16,
+   "slot_luma_first_mean_last": [
+    131.7,
+    134.1,
+    136.6
+   ]
+  },
+  "THK-F4-S12a-pant-v4": {
+   "sha256": "49e930b84646bcc4589a44d4ab5b7ccf2ba1a4e39b9c0d59334d310ad2a52e08",
+   "bytes": 3303790,
+   "frames": 174,
+   "slot_frames": 138,
+   "film_frames": [
+    28943,
+    29080
+   ],
+   "clip_frames": [
+    12,
+    149
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": "24/1",
+   "pix_fmt": "yuv420p",
+   "audio": false,
+   "max_luma_step": 0.08,
+   "slot_luma_first_mean_last": [
+    158.4,
+    159.0,
+    159.1
+   ]
+  },
+  "THK-F4-S13-bow-v3": {
+   "sha256": "4bc1ecf7fa86b635be06bee0bef5b7683a1180e6f47af3b2ec64b957707b0bf4",
+   "bytes": 2356712,
+   "frames": 118,
+   "slot_frames": 69,
+   "film_frames": [
+    29147,
+    29215
+   ],
+   "clip_frames": [
+    12,
+    80
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": "24/1",
+   "pix_fmt": "yuv420p",
+   "audio": false,
+   "max_luma_step": 0.26,
+   "slot_luma_first_mean_last": [
+    124.4,
+    123.3,
+    121.8
+   ]
+  },
+  "THK-F4-S14-guest-v4": {
+   "sha256": "44cf0b86ce6aab636b01c5f7fff28c2f6c42447c2921bba869c1395a73b0b2b6",
+   "bytes": 3456490,
+   "frames": 148,
+   "slot_frames": 124,
+   "film_frames": [
+    29216,
+    29339
+   ],
+   "clip_frames": [
+    12,
+    135
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": "24/1",
+   "pix_fmt": "yuv420p",
+   "audio": false,
+   "max_luma_step": 0.11,
+   "slot_luma_first_mean_last": [
+    95.2,
+    96.1,
+    97.3
+   ]
+  }
+ },
+ "joins": {
+  "before S9": {
+   "J4-h5": [
+    72.6,
+    184.5,
+    111.9
+   ],
+   "h6": [
+    72.6,
+    158.6,
+    86.0
+   ]
+  },
+  "S9-S10": {
+   "J4-h5": [
+    187.2,
+    114.7,
+    -72.5
+   ],
+   "h6": [
+    162.0,
+    131.7,
+    -30.3
+   ]
+  },
+  "S10-S12a": {
+   "J4-h5": [
+    119.7,
+    158.1,
+    38.3
+   ],
+   "h6": [
+    136.6,
+    158.4,
+    21.8
+   ]
+  },
+  "S12a-S12b": {
+   "J4-h5": [
+    158.7,
+    170.5,
+    11.8
+   ],
+   "h6": [
+    159.1,
+    170.5,
+    11.4
+   ]
+  },
+  "S12b-S13": {
+   "J4-h5": [
+    121.6,
+    120.0,
+    -1.7
+   ],
+   "h6": [
+    121.6,
+    124.4,
+    2.7
+   ]
+  },
+  "S13-S14": {
+   "J4-h5": [
+    119.1,
+    75.9,
+    -43.2
+   ],
+   "h6": [
+    121.8,
+    95.2,
+    -26.7
+   ]
+  }
+ },
+ "s12a_motion_first_70_slot_frames": {
+  "v3": 0.425,
+  "v4": 1.175
+ }
+}
