@@ -113,7 +113,7 @@ class AccountPageTests(AccountCase):
     def test_downloads_keeps_its_mount_point_and_limits(self):
         html = self.same(DOWNLOADS, "downloads.html")
         self.assert_parity(DOWNLOADS, self.user, template="web/tt/downloads.html")
-        self.assertEqual(bootstraps(html)["downloads-bootstrap"], {})
+        self.assertEqual(bootstraps(html)["downloads-bootstrap"], {"enabled": False})
         self.assertIn("downloads", island_scripts(html))
         self.assertIn('<div id="downloads-island">', html)
         self.assertIn(STRINGS["offline_revoke_limit"][0], words(main(html)))

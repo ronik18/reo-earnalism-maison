@@ -844,7 +844,7 @@ def personal_list(request, locale, list_id):
 @member_required
 @domain_view
 def downloads(request, locale):
-    return page(request, locale, "web/downloads.html", active_nav="vault", download_bootstrap={})
+    return page(request, locale, "web/downloads.html", active_nav="vault", download_bootstrap={"enabled":django_settings.FEATURES.get("offline_text_audio",False)})
 
 
 @require_GET
@@ -1711,7 +1711,7 @@ def offline_shell(request,locale):
     from django.contrib.auth.models import AnonymousUser
     public_request=copy(request)
     public_request.user=AnonymousUser()
-    response=page(public_request,locale,"web/offline.html",download_bootstrap={"offline":True})
+    response=page(public_request,locale,"web/offline.html",download_bootstrap={"offline":True,"enabled":django_settings.FEATURES.get("offline_text_audio",False)})
     response["Cache-Control"]="public,max-age=0,must-revalidate"
     return response
 
