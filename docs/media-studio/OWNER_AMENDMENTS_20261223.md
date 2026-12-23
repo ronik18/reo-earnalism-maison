@@ -652,7 +652,29 @@ Root's decision: the logo is left off for the frames where the "Cloud time-lapse
 rule of section BC and the same finding in the independent reviewer's partial check. The answer covers this question; it
 is read as no new authority over spending, publication, rights or acceptance.
 
-## BN. RunPod budget raised to US$17.10 for the Kabuliwala pilot (owner answer, 23 December 2026)
+## BN. "Today" comes off shot 24, with a new contract version (owner messages, 23 December 2026)
+
+> What is the need for "Today" here?
+
+Root answered that the caption already says "today's rotating Earth", that contract version 6 names the tag, and asked:
+"Want me to remove "Today" from shot 24 in the next build and write the new contract version?" The owner answered:
+
+> Yes.
+
+It is a wording and picture decision for shot 24 only: no caption, narration, pass mark, gate, spend, rights or release
+change.
+
+## BO. Freeze of Earth contract version 7 (owner message, 23 December 2026)
+
+Told that a fresh reviewer passed the draft and that it changes only what removing "Today" from shot 24 needs, and asked
+"Freeze contract version 7, with "Today" removed from shot 24?", the owner answered:
+
+> Approve freeze v7
+
+The approval is of the contract's wording: it is not acceptance of the film, factual verification, rights clearance or
+permission to publish.
+
+## BP. RunPod budget raised to US$17.10 for the Kabuliwala pilot (owner answer, 23 December 2026)
 
 Colab refused all three 80 GB cards (A100, H100, G4) for the Kabuliwala masked-fix pilot four rounds running (HTTP 503,
 19:32 to 19:43 UTC). The owner asked "Can we use runpod instead and unblock ourselves for now?". Root answered that the
