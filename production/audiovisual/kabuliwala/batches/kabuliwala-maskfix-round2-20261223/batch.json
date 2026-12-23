@@ -1,0 +1,20 @@
+{
+ "batch_id": "kabuliwala-maskfix-round2-20261223",
+ "title": "kabuliwala",
+ "budget_seconds": 7200,
+ "jobs": [
+  {
+   "job_id": "edit-kabuliwala-maskfix-round2-20261223",
+   "kind": "edit",
+   "notebook": "edit.ipynb",
+   "notebook_sha256": "4e5c73735320104110ba4dd284471a4c536a3940c4f999bb5df9f73a5d88d12f",
+   "inputs_sha256": "1fedc884f32e0e2732fe05c58f6b47c6c836cef5b2f6a25a3bd0c3de0bc4952a",
+   "deadline_seconds": 4623,
+   "min_vram_gib": 70,
+   "title": "kabuliwala",
+   "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/edit-kabuliwala-maskfix-round2-20261223",
+   "exchange": true,
+   "rel_root": "production/audiovisual/kabuliwala"
+  }
+ ]
+}

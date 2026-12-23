@@ -1,0 +1,275 @@
+{
+ "target": "refs",
+ "note": "Round 2 of the Kabuliwala masked fixes (23 Dec 2026): sequenced on the pilot's picks named by the independent review (Mini c1, mother c1, Rahamat-after c2). Boxes measured on the picks (scratchpad kb-masks2 overlays). Mother's window opening and room corner, and Rahamat's corner, skirting and plaster, go to round 3 because one edit may repaint at most 25%.",
+ "min_vram_gib": 70,
+ "placement": "gpu",
+ "items": [
+  {
+   "key": "anchor-mini-default",
+   "source": {
+    "job": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+    "file": "anchor-mini-default--c1.png"
+   },
+   "source_faults": [
+    "off_canon: Three thin red bangles on each wrist (six in all); canon says two thin red glass bangles and the edit asked for two per wrist.",
+    "border: Not a plain wall: a room corner with a second wall plane down the right edge, a white skirting strip along the wall-floor line, and scuff/grime marks on the wall at left and right.",
+    "artefact: Small pale peach smear on the yellow sari cloth just right of the neck, at the neckline fold, where the edit repainted the shoulder.",
+    "light: Uneven light on the floor: a bright band at lower right and a darker band behind the feet, not flat even daylight."
+   ],
+   "source_faults_later": [],
+   "instruction": "Make each wrist carry exactly two thin red glass bangles; remove the small pale smear on the yellow sari cloth at the neckline so the cloth is clean; make the background a plain flat whitewashed wall that meets a plain red-oxide floor in one straight line, with no room corner or second wall plane at the right, no skirting strip and no scuffs or marks; make the floor one even flat red-oxide with no bright or dark bands; keep the girl, her face, hair, smile, sari and hands exactly as they are",
+   "negative": "room corner, second wall, skirting board, baseboard, wall marks, stains, scuffs, bright band, dark band, three bangles, wide bangle, cuff, crown, king's crown, tiara",
+   "seed": 4201,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "mask": {
+    "boxes": [
+     [
+      258,
+      995,
+      335,
+      1056
+     ],
+     [
+      595,
+      1009,
+      676,
+      1072
+     ],
+     [
+      474,
+      720,
+      506,
+      764
+     ],
+     [
+      874,
+      0,
+      928,
+      1400
+     ],
+     [
+      0,
+      1256,
+      306,
+      1385
+     ],
+     [
+      616,
+      1256,
+      874,
+      1385
+     ],
+     [
+      12,
+      110,
+      106,
+      370
+     ],
+     [
+      824,
+      78,
+      874,
+      362
+     ],
+     [
+      842,
+      915,
+      874,
+      1110
+     ],
+     [
+      640,
+      1520,
+      928,
+      1664
+     ],
+     [
+      56,
+      1438,
+      284,
+      1532
+     ],
+     [
+      434,
+      1440,
+      496,
+      1524
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  },
+  {
+   "key": "anchor-mother-default",
+   "source": {
+    "job": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+    "file": "anchor-mother-default--c1.png"
+   },
+   "source_faults": [
+    "light: A raking diagonal sunbeam and shadow band crosses the upper-left wall and a bright patch lies on the floor at right; not bright even daylight.",
+    "off_canon: A round red bindi dot on the forehead below the sindoor line; canon names only the red line of sindoor in the parting."
+   ],
+   "source_faults_later": [
+    "border: Not a plain wall: a room corner at right with a window or doorway opening and broken plaster edge at the top-right, a second wall plane, and a skirting band along the wall-floor line.",
+    "off_canon: Low bun is not visible under the veil (cannot be confirmed); a red short-sleeved blouse is worn, which canon does not name."
+   ],
+   "instruction": "Remove the round red bindi dot so the forehead below the red sindoor line is plain skin, keeping the sindoor line, eyebrows and eyes exactly as they are; remove the diagonal sunbeam and shadow band from the wall so the wall is one even flat white in bright even daylight; remove the skirting band so the wall meets the plain red-oxide floor in one straight line; keep the woman, her face, veil and sari exactly as they are",
+   "negative": "bindi, red dot, forehead mark, sunbeam, shadow band, light shaft, skirting board, baseboard, crown, king's crown, tiara",
+   "seed": 4202,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "mask": {
+    "boxes": [
+     [
+      463,
+      239,
+      481,
+      258
+     ],
+     [
+      0,
+      1335,
+      314,
+      1428
+     ],
+     [
+      592,
+      1332,
+      792,
+      1425
+     ],
+     [
+      0,
+      0,
+      340,
+      300
+     ],
+     [
+      0,
+      300,
+      300,
+      420
+     ],
+     [
+      0,
+      420,
+      190,
+      480
+     ],
+     [
+      0,
+      480,
+      90,
+      536
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "source": {
+    "job": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+    "file": "anchor-rahamat-after--c2.png"
+   },
+   "source_faults": [
+    "light: A raking diagonal sunbeam and shadow band cuts across the upper wall; not bright even daylight.",
+    "off_canon: Turban is cream-yellow rather than off-white, a slight tint drift from the shirt.",
+    "artefact: Lower edge of the beard is a jagged comb of spikes, a little harder-edged than the rest of the line art.",
+    "hands: Toes on his left foot (viewer right) are lumpy and indistinct where they meet the sandal strap."
+   ],
+   "source_faults_later": [
+    "border: Not a plain wall: room corner with a second wall plane down the right edge, skirting strip along the wall-floor line, flaking plaster marks on the wall."
+   ],
+   "instruction": "Make the turban plain off-white like his shirt, keeping its small low tightly wound shape; make the lower edge of his short grey-streaked beard a soft clean line; draw the toes of his left foot clear and well formed in the sandal; remove the diagonal sunbeam and shadow band from the wall so the wall is one even flat white in bright even daylight; keep his face, eyes, expression, beard colour and shirt exactly as they are",
+   "negative": "yellow turban, cream turban, tall turban, dome turban, jagged beard, spiky beard, extra toes, sunbeam, shadow band, light shaft, crown, king's crown, tiara",
+   "seed": 4203,
+   "candidates": 2,
+   "steps": 40,
+   "true_cfg_scale": 4.0,
+   "mask": {
+    "boxes": [
+     [
+      371,
+      215,
+      579,
+      284
+     ],
+     [
+      371,
+      284,
+      432,
+      318
+     ],
+     [
+      371,
+      318,
+      405,
+      346
+     ],
+     [
+      555,
+      284,
+      579,
+      312
+     ],
+     [
+      424,
+      400,
+      450,
+      455
+     ],
+     [
+      436,
+      432,
+      482,
+      478
+     ],
+     [
+      466,
+      450,
+      547,
+      494
+     ],
+     [
+      592,
+      1510,
+      645,
+      1562
+     ],
+     [
+      0,
+      0,
+      190,
+      455
+     ],
+     [
+      190,
+      0,
+      372,
+      378
+     ],
+     [
+      372,
+      0,
+      590,
+      213
+     ],
+     [
+      590,
+      0,
+      822,
+      182
+     ]
+    ],
+    "grow": 16,
+    "feather": 12
+   }
+  }
+ ]
+}
