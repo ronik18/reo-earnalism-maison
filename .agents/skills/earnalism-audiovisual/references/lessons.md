@@ -500,3 +500,5 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
 - **PI-0193, proposed.** A cut-out figure on a plain backdrop can lose outline strokes, keep old background between
   loose strands and show a seam at the floor line. "No figure pixel changed" sees none of these: enlarge the outline,
   hair and floor line before review.
+- **PI-0194, proposed.** A canon that counts worn items says per wrist or in all. "Two red glass bangles" was read both
+  ways.
