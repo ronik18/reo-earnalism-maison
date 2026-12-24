@@ -17,6 +17,14 @@
    "positive": "each character matches the anchor's face, age, hair and marks",
    "negative": "different face, changed age, changed features"
   },
+  "costume": {
+   "positive": "costume and jewellery exactly as on the character sheet",
+   "negative": "changed clothing, wrong jewellery, modern clothing"
+  },
+  "hair_edge": {
+   "positive": "hair has a clean, solid outline against the background",
+   "negative": "fuzzy hair halo, hair dissolving into the background"
+  },
   "face_in_object": {
    "positive": "no faces or figures on coins, windows or fabric",
    "negative": "faces on coins, faces in windows, figures in fabric"
@@ -24,6 +32,10 @@
   "lettering": {
    "positive": "every surface is plain and unlettered",
    "negative": "text, letters, writing, signage, watermark"
+  },
+  "edge_tear": {
+   "positive": "every outline is continuous and sharp",
+   "negative": "torn edges, smeared outline, warped background"
   },
   "off_canon": {
    "positive": "costume, props, buildings and lights only as the canon and the subject state",
@@ -37,15 +49,18 @@
  "lint": [],
  "review_lines": [
   "hands (seen 8x): count the fingers of every hand and check each hand joins its arm at the wrist",
-  "limbs (seen 3x): check every arm and leg joins its own body and no limb is extra or missing",
+  "limbs (seen 8x): check every arm and leg joins its own body and no limb is extra or missing",
   "extra_figure (seen 8x): count the people and animals against the shot's cast and stated animals",
   "identity (seen 4x): compare each face with its anchor: face, age, hair and marks",
+  "costume (seen 1x): compare costume and jewellery with the character sheet",
+  "hair_edge (seen 1x): look at the hair outline for halos or fuzz",
   "face_in_object (seen 4x): look for faces or figures hidden in coins, windows, fabric and wood grain",
   "lettering (seen 5x): look for any letter, number or sign; every surface must be plain",
+  "edge_tear (seen 2x): look at every outline and the background behind moving parts for tears or smears",
   "off_canon (seen 17x): compare costume, props, buildings, light sources, age and place with canon.md and the subject, word by word; note anything added that neither states",
   "prop_object (seen 18x): check each object the subject names: present, the stated count and form, nothing extra or malformed",
   "composition (seen 16x): check the framing the subject asks for: the whole stated subject inside the frame, each fixed thing where the subject puts it, nothing stray at an edge",
-  "style (seen 5x): compare line, finish, light, corners and image edges with the title's frozen references and style pack"
+  "style (seen 7x): compare line, finish, light, corners and image edges with the title's frozen references and style pack"
  ],
  "calibrate": [],
  "registry": [
@@ -66,7 +81,7 @@
   {
    "id": null,
    "date": null,
-   "title": "limbs: learned from 3 recorded defect(s)",
+   "title": "limbs: learned from 8 recorded defect(s)",
    "what": "check every arm and leg joins its own body and no limb is extra or missing",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -74,7 +89,7 @@
    "status": "open",
    "defect_kind": "limbs",
    "named_gate": null,
-   "incidents": 3,
+   "incidents": 8,
    "basis": "symptom"
   },
   {
@@ -108,6 +123,34 @@
   {
    "id": null,
    "date": null,
+   "title": "costume: learned from 1 recorded defect(s)",
+   "what": "compare costume and jewellery with the character sheet",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "costume",
+   "named_gate": "identitygate",
+   "incidents": 1,
+   "basis": "symptom"
+  },
+  {
+   "id": null,
+   "date": null,
+   "title": "hair_edge: learned from 1 recorded defect(s)",
+   "what": "look at the hair outline for halos or fuzz",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "hair_edge",
+   "named_gate": null,
+   "incidents": 1,
+   "basis": "symptom"
+  },
+  {
+   "id": null,
+   "date": null,
    "title": "face_in_object: learned from 4 recorded defect(s)",
    "what": "look for faces or figures hidden in coins, windows, fabric and wood grain",
    "evidence": "learning/defects.jsonl (eav learn)",
@@ -131,6 +174,20 @@
    "defect_kind": "lettering",
    "named_gate": "checkline",
    "incidents": 5,
+   "basis": "symptom"
+  },
+  {
+   "id": null,
+   "date": null,
+   "title": "edge_tear: learned from 2 recorded defect(s)",
+   "what": "look at every outline and the background behind moving parts for tears or smears",
+   "evidence": "learning/defects.jsonl (eav learn)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": "edge_tear",
+   "named_gate": "edgegate",
+   "incidents": 2,
    "basis": "symptom"
   },
   {
@@ -178,7 +235,7 @@
   {
    "id": null,
    "date": null,
-   "title": "style: learned from 5 recorded defect(s)",
+   "title": "style: learned from 7 recorded defect(s)",
    "what": "compare line, finish, light, corners and image edges with the title's frozen references and style pack",
    "evidence": "learning/defects.jsonl (eav learn)",
    "covers": [],
@@ -186,7 +243,7 @@
    "status": "open",
    "defect_kind": "style",
    "named_gate": null,
-   "incidents": 5,
+   "incidents": 7,
    "basis": "symptom"
   }
  ],
@@ -202,11 +259,13 @@
    "recurring": true
   },
   "limbs": {
-   "incidents": 3,
+   "incidents": 8,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
-   "scopes": {},
+   "scopes": {
+    "anchor": 7
+   },
    "recurring": true
   },
   "extra_figure": {
@@ -224,8 +283,30 @@
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
-   "scopes": {},
+   "scopes": {
+    "anchor": 1
+   },
    "recurring": true
+  },
+  "costume": {
+   "incidents": 1,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {
+    "anchor": 1
+   },
+   "recurring": false
+  },
+  "hair_edge": {
+   "incidents": 1,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {
+    "plate": 1
+   },
+   "recurring": false
   },
   "face_in_object": {
    "incidents": 4,
@@ -244,6 +325,17 @@
    "causes": {},
    "scopes": {
     "plate": 2
+   },
+   "recurring": true
+  },
+  "edge_tear": {
+   "incidents": 2,
+   "basis": "symptom",
+   "verified_incidents": 0,
+   "causes": {},
+   "scopes": {
+    "anchor": 1,
+    "plate": 1
    },
    "recurring": true
   },
@@ -281,13 +373,13 @@
    "recurring": true
   },
   "style": {
-   "incidents": 5,
+   "incidents": 7,
    "basis": "symptom",
    "verified_incidents": 0,
    "causes": {},
    "scopes": {
     "anchor": 3,
-    "plate": 2
+    "plate": 4
    },
    "recurring": true
   }

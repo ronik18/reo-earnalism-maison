@@ -23525,6 +23525,20 @@
       },
       "path": "touchup/touchup-kabuliwala-plates-20261224/plate-gate-platform-dawn--mask.png",
       "sha256": "a723ce2bbf1d05d87fa3c45a1f7389ba0dfc29053dd4969ace5bb83955fddad5"
+    },
+    {
+      "bytes": 34920,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 4.486725,
+        "inputs_zip": "jobs/sheets-kabuliwala-redo3-20261224/inputs.zip",
+        "job_id": "sheets-kabuliwala-redo3-20261224",
+        "job_kind": "sheets",
+        "manifest": "jobs/sheets-kabuliwala-redo3-20261224/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/sheets-kabuliwala-redo3-20261224/sheets.ipynb",
+      "sha256": "8a998b13c656f4862be46c790ed1ac76a96ab86973fd6b87dc9d43691062a999"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -31466,6 +31480,49 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-24T09:33:12.289064+00:00",
+      "detail": {
+        "forecast_units": 4.486725,
+        "job_id": "sheets-kabuliwala-redo3-20261224",
+        "kind": "sheets"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-24T09:33:12.316888+00:00",
+      "detail": {
+        "job_id": "sheets-kabuliwala-redo3-20261224",
+        "kind": "sheets",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-24T09:33:20.352123+00:00",
+      "detail": {
+        "bytes": 34669,
+        "job_id": "sheets-kabuliwala-redo3-20261224",
+        "key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo3-20261224/inputs.zip",
+        "sha256": "783df1b9925db5bf4f71e6003fa51cc960c842a44b2bd473b25e67c42b11a7ae"
+      },
+      "result": "exchange_uploaded",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-24T09:41:32.442279+00:00",
+      "detail": {
+        "expires_at": "2026-12-24T15:34:34.965538+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo3-20261224/inputs.zip",
+        "inputs_sha256": "783df1b9925db5bf4f71e6003fa51cc960c842a44b2bd473b25e67c42b11a7ae",
+        "job_id": "sheets-kabuliwala-redo3-20261224",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo3-20261224/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
