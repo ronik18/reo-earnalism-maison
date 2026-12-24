@@ -41,7 +41,7 @@ class LearnFilmContractTests(SimpleTestCase):
             with self.subTest(key=key), self.assertRaises(ImproperlyConfigured):
                 validate_learn_film(broken)
 
-    def test_the_poster_is_the_release_packs_own_file(self):
+    def test_the_poster_is_the_file_the_contract_records(self):
         poster = Path(settings.BASE_DIR) / "static" / CONTRACT["poster"]
         self.assertEqual(hashlib.sha256(poster.read_bytes()).hexdigest(), CONTRACT["poster_sha256"])
 
