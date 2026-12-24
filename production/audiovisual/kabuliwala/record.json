@@ -28412,6 +28412,18 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-24T04:57:19.136412+00:00",
+      "detail": {
+        "items": 6,
+        "json_sha256": "a3ef3d8cdd6c53106f92fad69bea9bfa586bd73f6c4959b62d28238489c41f08",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kbr2-20261224",
+        "target": "edit-kabuliwala-maskfix-round2-rp-20261224"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",

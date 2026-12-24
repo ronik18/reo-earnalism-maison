@@ -937,6 +937,64 @@
    "at": "2026-12-23T19:18:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "c43bdab7fd6266ebabd096135920d81ab9e12f7a48b786cea3b3e2886ec23084": {
+   "key": "anchor-mini-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "artefact",
+     "detail": "Floor is visibly patched: a flat red rectangle at lower right (about x 630-928, y 1510-1664) with hard straight edges against the textured floor, another flat block at left (about x 50-300, y 1420-1540), and a flat strip along the wall line broken off by the feet.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "artefact",
+     "detail": "Neckline: the pale smear is now a skin-coloured notch cut into the yellow sari (about x 465-490, y 740-778) with a blurred, unoutlined left edge.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Floor still has a dark diagonal wedge at the right edge (about x 830-928, y 1405-1470), left from the old room corner.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "artefact",
+     "detail": "Contrast boost shows repainted wall areas with straight edges: a paler block at upper left (y about 95) and a clean strip below y 1250.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Three red bangles on each wrist (both wrists counted at 5x zoom); the canon says two.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Her right hand (picture left) shows only the thumb, two fingers and one curled tip; one finger is not drawn. Her left hand has all five digits.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "Wall not plain: grey-brown hatched scuffs at lower left and lower right (about x 690-860, y 1100-1250), the right one ending in a hard vertical edge near x 858; short dark tick marks at top right (about x 835-845, y 0-65) and a small one at the left edge near y 868.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "artefact",
+     "detail": "White remnant of the old wall/skirting left beside the sari hem at picture right (about x 585-612, y 1350-1378), with a dark smudged line below it, sitting inside the floor area.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbr2-20261224",
+   "at": "2026-12-24T04:57:18Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
+  },
   "e569cc55289fa0c52035f39ac24919266ae7cae201d9a53c4bbe45e6d7c3a294": {
    "key": "anchor-mini-default--c1",
    "kind": "still",
@@ -1130,6 +1188,64 @@
    "reviewer": "canon-subagent-kb-anchors-20261216",
    "at": "2026-12-16T03:34:40Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "e4f30490fbaf3625b41bfa9e55da26f7733183c086d63239845b17e936dd350a": {
+   "key": "anchor-mini-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "artefact",
+     "detail": "Floor is visibly patched: a flat red rounded rectangle at lower right (about x 630-928, y 1515-1664) against the textured floor, another flat block at left, and a flat strip along the wall line.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "artefact",
+     "detail": "Neckline: two thick black jagged strokes, like a tear or stitch, on the yellow sari below the throat (about x 480-488, y 745-772), with the skin edge above them unoutlined.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "artefact",
+     "detail": "Cast shadow under the feet is broken: cut off square on the left, and a different, redder patch with ragged edges between the feet.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Floor still has a dark diagonal wedge at the right edge (about x 830-928, y 1405-1470), left from the old room corner.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Three red bangles on each wrist (both wrists counted at 5x zoom); the canon says two.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Her right hand (picture left) shows only the thumb, two fingers and one curled tip; one finger is not drawn. Her left hand has all five digits.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "Wall not plain: grey-brown hatched scuffs at lower left and lower right (about x 690-860, y 1100-1250), the right one ending in a hard vertical edge near x 858; short dark tick marks at top right (about x 835-845, y 0-65) and a small one at the left edge near y 868.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "artefact",
+     "detail": "White remnant of the old wall/skirting left beside the sari hem at picture right (about x 585-612, y 1350-1378), with a dark smudged line below it, sitting inside the floor area.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbr2-20261224",
+   "at": "2026-12-24T04:57:18Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
   },
   "3123b022216d3615f426975fe43dd4d4405a1af61058f98d6a22c7b5f8c11136": {
    "key": "anchor-mini-default--c3",
@@ -1349,6 +1465,64 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "af64b2d51d1271309a14d011480095210b598d49934cc9e7dad25c9fc2ffd871": {
+   "key": "anchor-mother-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "artefact",
+     "detail": "Wall is visibly patched: a flat white area at the left meets the blue-grey wall in a hard vertical edge at about x 355 from the top down to the veil, with stair-stepped rectangular edges at about x 320 y 320, x 210 y 440 and x 110 y 500.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "faces",
+     "detail": "Eyebrows damaged and mismatched: the inner end of the picture-left brow is chopped square, and the picture-right brow is flattened with a blunt broken inner end, so the anxious arch is lost on that side.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "Room corner at about x 795 with a second wall plane at the right, a skirting strip on that wall, and a broken plaster opening/bright window shape at the right edge (about y 0-920). Background is not a plain flat wall.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Brown stains and scuffs on the wall at lower left and by the corner at lower right.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "Hard diagonal light and shadow on the floor: a dark wedge from beside the hem to the lower right, plus a long cast shadow at the left. Not even daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "Her left hand (picture right) shows only three fingers and a thumb; the right hand has four fingers and a thumb.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Border on the veil edge beside the face is pale washed-out pink, not the red of the rest of the sari border.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "artefact",
+     "detail": "Tiny stray white fleck on the earlobe at picture left; broken scratchy lines across the small toes of both feet.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbr2-20261224",
+   "at": "2026-12-24T04:57:18Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
+  },
   "d81e5479d3cedba590c6ad2c5e37b3af653b869012d8f78dfaf8bd9cd6844c45": {
    "key": "anchor-mother-default--c1",
    "kind": "still",
@@ -1450,6 +1624,58 @@
    "reviewer": "canon-subagent-kb-anchors-20261216",
    "at": "2026-12-16T03:34:41Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "5dc8e57c7b734f0762de72fe406529909321de3ee960f2861650b62753d1c7ee": {
+   "key": "anchor-mother-default--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "The diagonal sunbeam is still on the wall at the left, a sharp edge from about (0, 515) up to (320, 375), bright white below and blue-grey above; the wall is not one even white.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "Room corner at about x 795 with a second wall plane at the right, a skirting strip on that wall, and a broken plaster opening/bright window shape at the right edge (about y 0-920). Background is not a plain flat wall.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "border",
+     "detail": "Brown stains and scuffs on the wall at lower left and by the corner at lower right.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "light",
+     "detail": "Hard diagonal light and shadow on the floor: a dark wedge from beside the hem to the lower right, plus a long cast shadow at the left. Not even daylight.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "Her left hand (picture right) shows only three fingers and a thumb; the right hand has four fingers and a thumb.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Border on the veil edge beside the face is pale washed-out pink, not the red of the rest of the sari border.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "artefact",
+     "detail": "Tiny stray white fleck on the earlobe at picture left; broken scratchy lines across the small toes of both feet.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbr2-20261224",
+   "at": "2026-12-24T04:57:18Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
   },
   "9026b410c3b2cf4db61a4ec9f0a0123d80d269c7e11d07d1071dd82ef9c69c54": {
    "key": "anchor-mother-default--c2",
@@ -2405,6 +2631,70 @@
    "at": "2026-12-16T03:34:41Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "06c3cf6f1585c0b900c41caec5f93ae68f37b904a769a3db6757aa9e6e28be27": {
+   "key": "anchor-rahamat-after--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "artefact",
+     "detail": "Wall is visibly patched: a flat white area meets the older creamier wall in stair-stepped rectangular edges, at about y 470 (x 0-210), y 395 (x 210-290) and y 200 (x 610-790), plain to see without contrast boost.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Turban is a yellowish cream, clearly yellower than the off-white shirt.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "Room corner at about x 830 with a grey shadowed second wall at the right, a skirting strip along both walls, and chipped, peeling plaster marks (right of the head, along the corner, lower left). Background is not a plain flat wall.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "His right hand (picture left) shows only three fingers and a thumb. The other hand is mostly hidden by the shirt, with an unclear fold where the thumb meets the palm.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "artefact",
+     "detail": "His left foot (picture right) has only four toes: the big toe and three small ones; the other foot has five.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "Reddish scratchy smudge on the skin beside the nose bridge, between the eyes; reads as a leftover mark or a wound.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "Floor runs from dark red at the back to bright orange-pink at lower right, with a long cast shadow at the left; not even light.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Body and head are turned three-quarters to picture right and the eyes look off to the side; the sheet should face us.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "He reads as a healthy man of about 40, not gaunt and lined at 48: full cheeks, one faint forehead line, solid black eyebrows and temple hair.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbr2-20261224",
+   "at": "2026-12-24T04:57:18Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
+  },
   "63adb0c94f2543be99d4e2ee8e8e3ff2fe01d579e4c3f9348ee03b7588590e61": {
    "key": "anchor-rahamat-after--c1",
    "kind": "still",
@@ -2570,6 +2860,70 @@
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:30Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "3039c80a0c82f4e27e2bc27d653b31e17aa534b73243c6509043db052fec14d5": {
+   "key": "anchor-rahamat-after--c2",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "artefact",
+     "detail": "Wall patch still visible: a soft-edged step from flat white to creamier wall at about y 400-470 left of the head and y 200 right of it; fainter than in c1 but the same rectangular steps show.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Turban has a slight greenish-grey tint against the warmer off-white shirt, and its outline is thinner than the rest of the drawing.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "border",
+     "detail": "Room corner at about x 830 with a grey shadowed second wall at the right, a skirting strip along both walls, and chipped, peeling plaster marks (right of the head, along the corner, lower left). Background is not a plain flat wall.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "His right hand (picture left) shows only three fingers and a thumb. The other hand is mostly hidden by the shirt, with an unclear fold where the thumb meets the palm.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "artefact",
+     "detail": "His left foot (picture right) has only four toes: the big toe and three small ones; the other foot has five.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "faces",
+     "detail": "Reddish scratchy smudge on the skin beside the nose bridge, between the eyes; reads as a leftover mark or a wound.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "light",
+     "detail": "Floor runs from dark red at the back to bright orange-pink at lower right, with a long cast shadow at the left; not even light.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Body and head are turned three-quarters to picture right and the eyes look off to the side; the sheet should face us.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "He reads as a healthy man of about 40, not gaunt and lined at 48: full cheeks, one faint forehead line, solid black eyebrows and temple hair.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbr2-20261224",
+   "at": "2026-12-24T04:57:18Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
   },
   "4cb4427714f3303e70d9d296c714f6610bbce4548333c1cbf3b0402d02c26801": {
    "key": "anchor-rahamat-after--c2",

@@ -490,3 +490,10 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
 - **PI-0189, proposed.** Detector test frames are drawn at film size; a cached answer is keyed to what was checked.
 - **PI-0190, proposed.** The watermark keeps off a label's box as well as its lettering: the text check reads letters only, so a person looks at the corner contact sheet for boxes under the emblem, and leaves the mark off for those frames.
 - **PI-0191, proposed.** The text check of the watermark can miss a letter's tip under the emblem's thin outer parts: test the emblem's own pixels against the picture's edges, and do not report a film clear on the text check alone.
+
+## 24 Dec 2026: repainting a background box by box (ledger PI-0192)
+
+- **PI-0192, failed.** Masked inpainting with rectangular boxes over large wall and floor areas of a shaded background
+  leaves visible rectangles and stair-stepped blocks (Kabuliwala round 2: high patch faults on 4 of 6 candidates). Keep
+  masked inpainting for small local fixes. To make a background plain, composite the figure on one plain plate. The
+  pixel check "nothing changed outside the mask" passed: it says nothing about how the inside of the mask looks.
