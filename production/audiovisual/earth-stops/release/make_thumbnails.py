@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Three film thumbnails (1280x720) and two Short covers (1080x1920), from frames of private master V13. No network.
+"""Three film thumbnails (1280x720) and two Short covers (1080x1920), from frames of private master V14. No network.
 
     python3 -I production/audiovisual/earth-stops/release/make_thumbnails.py
 
-Writes release/media/thumb-*.jpg, cover-short-*.jpg and thumbnails.json (frame numbers and hashes). Each shows only a
+Writes release/media/thumb-*.jpg, cover-short-*.jpg, release/web/poster.jpg and thumbnails.json (frame numbers and hashes). Each shows only a
 rendered or drawn picture that is in the film; no photograph, no agency mark, at most four words. A maker's draft.
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ REPO = HERE.parents[3]
 sys.path.insert(0, str(REPO / "skills/earnalism-audiovisual/software/scripts"))
 import watermark  # noqa: E402
 
-MASTER = TITLE / "master-v13/media/private-master-v13.mp4"
+MASTER = TITLE / "master-v14/media/private-master-v14.mp4"
 FONT = TITLE / "rights/fonts/InterDisplay-Bold.otf"
 OUT = HERE / "media"
 CREAM = (255, 247, 234)
@@ -105,16 +105,26 @@ def cover_slowing():
     return c, 12504
 
 
+def poster():
+    """The site poster: thumbnail 1's picture and words at 1920x1080."""
+    c = Image.new("RGB", (1920, 1080), (0, 0, 0))
+    c.paste(globe(12504).resize((1048, 1048), Image.LANCZOS), (860, 16))
+    words(c, ["IF EARTH", "STOPPED?"], 96, 322, 195)
+    emblem(c)
+    return c, 12504
+
+
 def main():
     OUT.mkdir(exist_ok=True)
+    (HERE / "web").mkdir(exist_ok=True)
     made = []
     for name, build in (("thumb-1-if-earth-stopped", thumb_stopped), ("thumb-2-no-spin-left", thumb_no_spin),
                         ("thumb-3-three-ways", thumb_three), ("cover-short-1", cover_sun),
-                        ("cover-short-2", cover_slowing)):
+                        ("cover-short-2", cover_slowing), ("../web/poster", poster)):
         img, n = build()
         path = OUT / f"{name}.jpg"
         img.save(path, quality=92)
-        made.append({"file": f"release/media/{path.name}", "size": list(img.size), "master_frame": n,
+        made.append({"file": f"release/{path.resolve().relative_to(HERE).as_posix()}", "size": list(img.size), "master_frame": n,
                      "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
     (OUT / "thumbnails.json").write_text(json.dumps(
         {"schema": "earth-stops.thumbnails/1", "status": "maker's drafts, not reviewed",

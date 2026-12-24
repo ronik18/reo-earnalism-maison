@@ -1,5 +1,7 @@
 # Synthetic-content disclosure, v7 package: PREPARED, NOT DECIDED, NOT RELEASED
 
+SUPERSEDED for V14 by `synthetic-disclosure-v8.md`: the sentence below that says no generative picture model is used is wrong for a master with the AI-generated next-film image.
+
 For a later exact master (sha256: PENDING). The platform label answer is the owner's decision (contract row R-E3) and is not made. Source of the prepared wording: `rights/disclosure.json`, key `platform_label_prepared`.
 
 ## Prepared statement

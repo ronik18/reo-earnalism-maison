@@ -1,0 +1,26 @@
+{
+ "schema": "earth-stops.web/1",
+ "status": "prepared, not published, not reviewed; release gate HOLD",
+ "master_sha256": "822418adf58a9efdc8df70fc33122f0d28818f522186111444ef6f5568c6d33e",
+ "host": "YouTube (owner's choice, 24 December 2026); no copy of the film is stored for the site",
+ "youtube_video_id": null,
+ "embed_url": "https://www.youtube-nocookie.com/embed/{youtube_video_id}",
+ "title": "What Would Happen If Earth Stopped Rotating?",
+ "language": "en",
+ "duration_seconds": 555,
+ "summary": "Three cases, not a forecast, and what the real Earth does now.",
+ "disclosure": "Synthetic voice and AI-generated music. Earth views are computer renders from NASA satellite data maps, except one NASA photograph and one satellite composite. The next-film preview is an AI image. NASA does not endorse this film.",
+ "poster": {
+  "file": "release/web/poster.jpg",
+  "sha256": "a8dc189ea713ca933af996eb35db37a86e904724f9dad90fa52e95ffde40790b",
+  "size": [
+   1920,
+   1080
+  ],
+  "alt": "The Earth seen from space beside the words: If Earth stopped?"
+ },
+ "captions": "uploaded to YouTube from release/earth-stops.en.srt",
+ "chapters": "0:00 Standing on the equator\n0:14 The question, exactly\n0:33 Case one: the ground stops\n1:56 Case two: a slow fade\n2:53 Case three: no spin left\n3:49 Case three: how hot and how cold\n4:19 Case three: the weather\n4:44 Case three: the magnetic field\n5:40 Case three: the sea and the Moon\n6:32 Case three: the satellites\n6:57 Could anything do this?\n7:23 The answer\n8:02 The real Earth today\n8:40 The ending",
+ "made_for_kids": false,
+ "full_credits": "in the YouTube description"
+}
