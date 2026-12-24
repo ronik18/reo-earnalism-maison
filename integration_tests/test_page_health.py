@@ -86,6 +86,12 @@ MIDDLE = """async cover => {
 
 HIDE = "cover => { cover.style.setProperty('transition', 'none', 'important'); cover.style.setProperty('visibility', 'hidden', 'important'); }"
 SHOW = "cover => { cover.style.removeProperty('visibility'); cover.style.removeProperty('transition'); }"
+# WebKit takes a screenshot by repainting the page flat, so on the reader's 3D book it paints the side of a leaf that faces
+# away over the side that faces the reader. The screen does not, so those sides are hidden while the covers are looked at.
+AWAY = """hide => document.querySelectorAll('.rd-leaf').forEach(leaf => {
+    const face = leaf.querySelector(leaf.style.transform.includes('-180deg') ? '.rd-face.front' : '.rd-face.back');
+    if (face) face.style.visibility = hide ? 'hidden' : '';
+})"""
 LEAST = 12  # of 255, for both measures; the picture of the fixtures gives about 40 or more, a covered one 0 from the picture
 
 
@@ -131,6 +137,8 @@ class PageHealthTests(ProductionLikeTestCase):
         """(where the covers looked at are, the ones that are not painted on the screen). A painted cover is not one flat
         colour, and the screen changes when its picture is taken away: a sheen on a blank cover varies too, but stays."""
         seen, blank = [], []
+        if self.engine == "webkit":
+            page.evaluate(AWAY, True)
         for cover in page.locator(COVERS).element_handles():
             area = cover.evaluate(MIDDLE)
             if area:
@@ -146,6 +154,8 @@ class PageHealthTests(ProductionLikeTestCase):
                 if min(varies, owed) < LEAST:
                     blank.append(f"{place} varies by {varies}, {owed} of it from the picture: {area}")
                     keep_what_was_seen(page, place, first, second)
+        if self.engine == "webkit":
+            page.evaluate(AWAY, False)
         return seen, blank
 
     def read_manifest(self, page):
@@ -226,12 +236,13 @@ class PageHealthTests(ProductionLikeTestCase):
         self.check_pages("desktop", MOVING, motion=True)
 
     def test_turning_a_page_of_the_book_shows_it(self):
-        """Which leaf the browser puts on top, on each side of the open book. Safari sorts them by depth, not z-index."""
-        page, _ = self.watched(self.visitor(*SIZES["desktop"], motion=True))
+        """Which leaf the browser puts on top, on each side of the open book, as a tap there would find it."""
+        # A short, narrow window makes small pages, so that the sample story fills three leaves: two piled on one side.
+        page, _ = self.watched(self.visitor(960, 520, False, motion=True))
         page.goto(self.addresses["reader-start"][1])
         page.wait_for_load_state("networkidle")
         leaves = page.locator(".rd-leaf").count()
-        self.assertGreaterEqual(leaves, 2)
+        self.assertGreaterEqual(leaves, 3, "too few leaves to tell their order apart")
         on_top = """() => { const leaf = document.querySelector('.rd-leaf');
             const middle = document.querySelector('.rd-book').getBoundingClientRect(), y = middle.top + middle.height / 2;
             const at = x => { const found = document.elementFromPoint(x, y), held = found && found.closest('.rd-leaf');

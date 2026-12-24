@@ -19,16 +19,6 @@ export function initialView(stored: string | null | undefined, layout: string | 
 }
 
 /** The turned-leaf index that shows page `page` (0-based): spread t shows pages 2t-3 (left) and 2t-2 (right). */
-/** How far forward leaf j stands, in tenths of a pixel, when t leaves have been turned. Safari sorts a 3D scene by depth
- * alone and ignores z-index. Only the leaves near the top of a pile are told apart, so a long book stays as flat as a short one. */
-export function leafDepth(j: number, t: number, turning: boolean): number {
-  return turning ? 10 : Math.max(0, 9 - (j < t ? t - 1 - j : j - t));
-}
-
-export function leafTransform(depth: number, angle: number): string {
-  return `translateZ(${depth / 10}px) rotateY(${angle}deg)`;
-}
-
 export function leafForPage(page: number, single: boolean): number {
   if (page < 0) return 0;
   return single ? page + 1 : Math.floor((page + 1) / 2) + 1;
@@ -296,7 +286,7 @@ export function createBook(o: BookOptions) {
     S.pt = t;
     S.leaves.forEach((lf, j) => {
       const turned = j < t, turning = !!moving && moving.includes(j);
-      lf.style.transform = leafTransform(leafDepth(j, t, turning), turned ? -180 : 0);
+      lf.style.transform = `rotateY(${turned ? -180 : 0}deg)`;
       lf.style.zIndex = String(turning ? L + 3 : turned ? j + 1 : L - j + 1);
       lf.style.visibility = S.single && j < t - 1 && !turning ? "hidden" : "visible";
       lf.classList.toggle("is-turning", turning);
@@ -403,7 +393,7 @@ export function createBook(o: BookOptions) {
       if ((D.dir === 1 && dx > 0) || (D.dir === -1 && dx < 0)) p = 0;
       D.p = p;
       const ang = D.dir === 1 ? -180 * p : -180 * (1 - p);
-      D.leaf.style.transform = leafTransform(leafDepth(D.i, S.t, true), ang);
+      D.leaf.style.transform = `rotateY(${ang}deg)`;
       D.leaf.style.setProperty("--shade", (Math.sin((Math.abs(ang) * Math.PI) / 180) * 0.8).toFixed(2));
     }
   };
