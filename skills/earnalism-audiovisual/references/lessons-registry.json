@@ -648,6 +648,26 @@
         "assembly",
         "master"
       ]
+    },
+    {
+      "id": "LR-045",
+      "date": "2026-12-24",
+      "title": "A reviewer's suggested fix is checked against the frozen contract before a maker gets it",
+      "what": "Three fixes suggested by a whole-film review (drop a required text line, draw field lines the scene forbids, remove a required strike-through) went into a maker brief unchecked; the other agent caught them before a build. Read the scene's must_show and must_not_show for every suggested fix first. Owed: a program check.",
+      "evidence": "PI-0220; docs/media-studio/direction/earth/full-master-review-b8f9d20deafd-20261224.md",
+      "covers": [],
+      "gate": null,
+      "status": "open"
+    },
+    {
+      "id": "LR-046",
+      "date": "2026-12-24",
+      "title": "Every clip is decoded in full before it is pinned",
+      "what": "A clip passed a packet count although most of its frames would not decode. The title's pinning tool now counts decoded frames and refuses on a decode error. Owed: the same check in the skill's film-check.",
+      "evidence": "PI-0221; docs/media-studio/direction/earth/v18-fix-handoff-20261224.md",
+      "covers": [],
+      "gate": null,
+      "status": "open"
     }
   ]
 }

@@ -23,10 +23,13 @@ Source ids are the production-intelligence ledger's; an item marked proposed is 
   shot without need; chart values below zero scaled; panels do not jump (PI-0219).
 - Do diagrams match the film's best shots; no empty placeholders; arrows read as the direction meant (PI-0218)?
 - A text card: words against seconds at full brightness, and cap height on a phone (PI-0217).
+- Does every frame decode, not only count as a packet (PI-0221)?
+- Does a panel's edge cross a label that appears later in the shot (PI-0222)?
 
 ## handoff
 - Were the frames either side of the replaced span looked at, not only the delivered files (PI-0181)?
 - Has the receiver confirmed the sha256? A local match is not a delivery (PI-0179).
+- Before a maker gets a review's suggested fix, does the frozen contract's scene allow it (PI-0220)?
 
 ## assembly
 - Review the original pictures in context, not only the repairs (PI-0180).
