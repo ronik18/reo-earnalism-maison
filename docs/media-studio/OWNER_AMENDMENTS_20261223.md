@@ -759,3 +759,11 @@ Root's reading: remove each source of legal risk that can be removed without spe
 removed; no certainty of zero risk exists or is claimed. In V15 the AI-generated next-film image gives way to a preview made
 by our own code, the night lights come from the NASA-host file, and the credits say NASA and NOAA do not endorse the film
 where the frozen contract allows. Replacing the AI-generated music changes how the film sounds and is put to the owner.
+
+Asked "Should I replace the AI music with a score made by our own code, even if it sounds weaker?", the owner answered
+(24 December 2026):
+
+> Keep the AI music
+
+It stays, disclosed, and a Private upload's copyright check is read before the film is made public. It is not a rights
+clearance of the music.
