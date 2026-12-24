@@ -207,3 +207,18 @@ a contract row still asks of a person. A gate is green on evidence or it is not 
 
 Never write PUBLISH over an open high or medium finding, an unmet mandatory row, or a rights hold. An attribute marked
 **nobody** is said to the owner in plain words, not buried.
+
+## No person in the review loop (owner, 24 December 2026; all titles)
+
+"Push and override the rules globally for all threads and AV generation skills and pipelines."
+(OWNER_AMENDMENTS_20261223.md CB, CC). This overrides every place in this skill, its tools or a contract (frozen ones
+too) that asks an owner or a person to review, listen, watch, pick or sign off creative work.
+
+- Ask no one. A validated model check, measurements and an independent reviewer that did not make the work stand in.
+- Record who really did it. Never write an owner quote, a person's name or "heard"/"watched" for a model or a meter. A
+  step that only accepts the owner's words is noted as met under section CC; the words are not invented.
+- Give what none of them can do (motion at normal speed, expressive delivery, the mix by ear, listening in a language
+  with no passed controls) the value **nobody** in the publish verdict.
+- Gemini review: every title, inside US$8 soft and US$10 hard a month, one ledger.
+- Still the owner's: publishing, spending and limits, accounts and providers, rights and clearance facts, hard-to-reverse
+  actions. Unchanged: no self-approval, no lowered pass mark or measured rule.

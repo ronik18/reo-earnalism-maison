@@ -846,3 +846,41 @@ hard month limits and the one ledger (section AY's zero is lifted for this only)
 R-F1 (captions reviewed by a person) and X-C7 (the whole candidate reviewed end to end by a person), with the gate named
 for a person's viewing; they become contract version 8 after an independent read. No other row, pass mark or title
 changes. What no reviewer was tested on stays "nobody" in the publish verdict.
+
+## CB. No person in Earth's review loop (owner answer, 24 December 2026)
+
+Root listed the rules that still needed a person after contract version 8 (motion at normal playback, the whole film
+heard including whether it sounds expressive, a pronunciation listen-through, the two NASA picture shots watched with
+sound, and the "Human viewer acceptance" sign-off), said that without them "a flicker or an awkward stretch of sound
+could be published without anyone having noticed it", and asked whether Gemini and the reviewer, plus the owner's
+Publish press, should stand in for all five. The owner answered:
+
+> Yes, consider no human in the loop.
+
+Root's reading: Earth contract version 9 replaces those rows (R-C4, R-D5, X-C5, R-E7, R-E8) and names the gate "human"
+as the owner's publish decision. What nobody can judge is written in each publish verdict. Publishing stays the owner's
+press; rights, facts, measured rules and pass marks are unchanged. For other titles, root asks no one for a review and
+writes new contracts without person rows; a contract already frozen for another title is changed only when the owner
+names it.
+
+## CC. No person in the review loop, for every audiovisual production (owner message, 24 December 2026)
+
+The owner wrote:
+
+> Push and override the rules globally for all threads and AV generation skills and pipelines.
+
+Root's reading, following section CB:
+
+- **Every thread, title, skill and pipeline that makes audiovisual work** (Claude, Codex and any other session): no
+  person is asked to review, listen, watch, pick or sign off creative work. A rule, contract clause (frozen ones too),
+  gate or tool step that asks for that is met by a validated model check, measurements and an independent reviewer that
+  did not make the work. It is recorded as who really did it, never as the owner or a person, and the next version of a
+  frozen contract records the change with these words.
+- **Gemini review** is the model check for every title, inside the existing US$8 soft and US$10 hard month limits and the
+  one ledger (section C; section AY's zero is lifted for review calls only).
+- **What no reviewer was tested on stays "nobody"** in the publish verdict, including listening in any language whose
+  known-answer controls have not passed.
+- **Unchanged, and still the owner's:** the Publish press and anything that makes work public, spending and limits,
+  accounts and providers, rights and clearance facts, and hard-to-reverse actions. Unchanged for everyone: no
+  self-approval, no lowered pass mark or measured rule, no claimed hearing or viewing. Books and the website are not
+  covered.
