@@ -8,8 +8,8 @@ conditions unchanged). This sheet splits them so the viewer never sees the answe
 
 | Item | Value |
 |---|---|
-| File shown | proof I, shot 4 alone, 17.5 s, silent. Hash and private location: `production/audiovisual/selfish-giant-ref/media/previz-proof-i-20261224/` |
-| Gate before it | an independent retest of proof I by someone who did not make it, with no open high or medium defect |
+| File shown | proof J, shot 4 alone, 17.5 s, silent. Hash and private location: `production/audiovisual/selfish-giant-ref/media/previz-proof-j-20261224/` |
+| Gate before it | an independent retest of proof J by someone who did not make it, with no open high or medium defect |
 | One ruling owed (root) | The shot bible says both shots joined, 26.5 s. Shot 5 has not been made, so only shot 4 exists. Questions 1 to 7 are all about events inside shot 4. Proposed: run on shot 4 alone and record that shot 5 was not shown. The 26.5 s sounded file of proof H is not a substitute: it is an older picture followed by a held frame |
 
 ## Who may view

@@ -8,14 +8,14 @@ By the Giant creative direction workstream. A plan, not a dispatch, reservation,
 | Missing | State on 24 December |
 |---|---|
 | Accepted shots | **0 of at least 155.** One 17.5 s shot (f01s010-4) exists, as a rough silent 3D blocking proof, not a finished picture |
-| Gate before any expansion | independent retest of proof I, then the silent-viewing test by a fresh person: neither has happened |
+| Gate before any expansion | independent retest of proof J, then the silent-viewing test by a fresh person: neither has happened (proof I was retested: CONDITIONAL) |
 | References | **one frozen** (the boy, `anchor-boy-plain`, candidate c2). None for the Giant, his hands, the palm seat, the linnet or the garden |
 | Accepted stills | none. 14 of the 62 historical stills are "conditional reuse", 48 are held |
 | Narration | the takes exist (893.04 s of speech plus 14 gaps, 909.84 s); no person's listen, no word alignment; 18 of 88 inner unit boundaries suspect (the narration workstream owns this) |
 | Contract, music, sound design, captions, rights and disclosure rows | contract drafts not frozen; no music cue accepted; release records not made |
 | Money | zero additional spend stands |
 
-The proof on file is `production/audiovisual/selfish-giant-ref/media/previz-proof-i-20261224/`, awaiting independent retest.
+The proof on file is `production/audiovisual/selfish-giant-ref/media/previz-proof-j-20261224/`, awaiting independent retest.
 
 The 11:19 alternate reading and the 15:13 historical presentation have different clocks. This plan uses only the
 historical takes' timing and maps nothing from the alternate reading.
@@ -91,11 +91,11 @@ line A; about US$9 to 13 in all), measure the accepted yield, then price the res
 
 **Now, free:**
 
-1. Independent retest of proof I (not the maker).
+1. Independent retest of proof J (not the maker).
 2. If no high or medium defect: the silent-viewing test (`silent-viewing-test-sheet-20261224.md`) with a fresh
    person. Root first rules on running it with shot 4 alone.
 3. Narration workstream: listening note on the takes used (including whether "kissed him" is whole), word
-   alignment, proof I conformed to the original narration.
+   alignment, proof J conformed to the original narration.
 
 **Only after the retest and the silent test pass, and the owner names a figure:**
 
@@ -113,6 +113,12 @@ line A; about US$9 to 13 in all), measure the accepted yield, then price the res
 
 The rejected lift animation is not carried forward or extended to any other scene. Nothing is animated against a
 recogniser's timestamp without a listen and source reconciliation.
+
+**Listener note, 24 December (another workstream's listener, pull-request comment 8020088738, relayed; not checked
+by this agent).** In the original narration the proposed last onset 57.791 s is rejected: the final syllable is
+audible in the window-relative replay at 25.55 s, and the last sample above about -40 dBFS is at take 57.477 s,
+which is not a word-end measurement. That onset is not bound, and the 420 frames of shot 4 are not treated as
+covering the embrace.
 
 ## 5. Decisions owed
 
