@@ -9,7 +9,7 @@ and settled once after.
 
 The result is a model's reading of the supplied evidence. It is advisory. It is not source verification, not the
 owner's listening or viewing approval, not rights clearance and not release approval. A model's opinion never marks
-a fact verified, never replaces the primary evidence or a human gate, and never changes a critique verdict. The
+a fact verified, never replaces the primary evidence or a human gate (the one exception is a frozen contract the owner changed by name: Earth v8, section CA), and never changes a critique verdict. The
 words "verified", "approved" and "pass" are never a status or an assessment.
 
 ## The packet (`eav.gemini-review-packet/1`)
