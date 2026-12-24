@@ -1,7 +1,7 @@
 {
  "schema": "earth-stops.edl/1",
  "version": 7,
- "built_utc": "2026-12-24T15:33:54Z",
+ "built_utc": "2026-12-24T15:56:53Z",
  "fps": 24,
  "size": [
   1920,
@@ -31,11 +31,11 @@
  },
  "review_state": {
   "file": "review-state.json",
-  "sha256": "a1f3440b225de430c0f68db5fdf2b8109027f576d8ea1fefffdee67ef77c6d24"
+  "sha256": "5d379982e267d3dc2443fc80ff95638fbd5bdf9642e3481569941e7e4a202361"
  },
  "rulings": {
   "file": "source-rulings.json",
-  "sha256": "affe3921c87ea9d4f2fca4612e05fbe81ad2eef447de04bd2339ca151425e6e7"
+  "sha256": "f32eaf0cfe7f0808e9c0d944567e6d81fbd6b94ad3801d3e4f525a77b4043568"
  },
  "colour_findings": [],
  "counts": {
@@ -1347,7 +1347,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 ef9c187e5938): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 03c9765a4a32): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -1388,7 +1388,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 ef9c187e5938): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 03c9765a4a32): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -1427,7 +1427,7 @@
      "folder": "diagram-master-v16",
      "form": "video",
      "problems": [],
-     "review": "WITH_REVIEWER",
+     "review": "ACCEPTED",
      "file": "shot-09-finished.mp4",
      "sha256": "03c9765a4a327c3b581cc18f16577724bdc6658bf54cab71376db8cae2d3c197",
      "also_in": [],
@@ -1502,12 +1502,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "WITH_REVIEWER",
-    "review_evidence": "docs/media-studio/render/vector/evidence/review-rollout2-C-rereview-20261218.md",
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/direction/earth/release-clips-review-v16-20261224.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-23",
-     "reason": "V9 direction; not accepted, retest on the built master owed"
+     "at": "2026-12-22",
+     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/release-clips-review-v16-20261224.md"
     }
    },
    "state": "READY",
@@ -2855,7 +2855,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 b3b5b5f8f09c): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 4f572446c995): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -2894,7 +2894,7 @@
      "folder": "composite-master-v16",
      "form": "video",
      "problems": [],
-     "review": "WITH_REVIEWER",
+     "review": "ACCEPTED",
      "file": "shot-19.mov",
      "sha256": "4f572446c995877903311c3c41a63ee7f0b6277bfeb48565c19bd5809bc7186a",
      "also_in": [],
@@ -2932,7 +2932,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 b3b5b5f8f09c): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 4f572446c995): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -3030,12 +3030,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "WITH_REVIEWER",
-    "review_evidence": "docs/media-studio/render/composite/evidence/packageC-review-groupA-r5-20261219.md",
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/direction/earth/release-clips-review-v16-20261224.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-23",
-     "reason": "V9 direction; not accepted, retest on the built master owed"
+     "at": "2026-12-22",
+     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/release-clips-review-v16-20261224.md"
     }
    },
    "state": "READY",
@@ -3499,7 +3499,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 54d6032d3394): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 a7c41c02c55a): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -3538,7 +3538,7 @@
      "folder": "composite-master-v16b",
      "form": "video",
      "problems": [],
-     "review": "WITH_REVIEWER",
+     "review": "ACCEPTED",
      "file": "shot-23.mov",
      "sha256": "a7c41c02c55a138d6b47d7da808fd96ab3f671689d2fb71ac6b86d6cc11d477d",
      "also_in": [],
@@ -3623,12 +3623,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "WITH_REVIEWER",
-    "review_evidence": "docs/media-studio/render/composite/evidence/recheck-rollout-r3-shots-23-56-20261218.md",
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/direction/earth/release-clips-review-v16b-20261224.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-23",
-     "reason": "V9 direction; not accepted, retest on the built master owed"
+     "at": "2026-12-22",
+     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/release-clips-review-v16b-20261224.md"
     }
    },
    "state": "READY",
@@ -5243,7 +5243,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 a689ea052372): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 602ce8d47db0): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -5282,7 +5282,7 @@
      "folder": "composite-master-v16",
      "form": "video",
      "problems": [],
-     "review": "WITH_REVIEWER",
+     "review": "ACCEPTED",
      "file": "shot-34.mov",
      "sha256": "602ce8d47db03fbb4c4fd4588b938322a3116a73a6d3efddd929cfb9961ed5c3",
      "also_in": [],
@@ -5317,8 +5317,13 @@
      "lane": "composite",
      "folder": "composite-shot34-rev2b",
      "form": "video",
-     "problems": [],
-     "review": "ACCEPTED",
+     "problems": [
+      {
+       "code": "SUPERSEDED",
+       "text": "replaced by the corrected clip"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
      "file": "shot-34.mov",
      "sha256": "a689ea0523725cdce2f70d5ebb45a21ca7f474cf37f54766d20bd392d1321579",
      "also_in": [],
@@ -5393,12 +5398,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "WITH_REVIEWER",
-    "review_evidence": "docs/media-studio/render/composite/evidence/review-clips-23-24-34-56-20261218.md",
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/direction/earth/release-clips-review-v16-20261224.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-23",
-     "reason": "V9 direction; not accepted, retest on the built master owed"
+     "at": "2026-12-22",
+     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/release-clips-review-v16-20261224.md"
     }
    },
    "state": "READY",
@@ -5694,7 +5699,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 f32c4497dfc8): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 d871f6376011): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -5735,7 +5740,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 f32c4497dfc8): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 d871f6376011): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -5774,7 +5779,7 @@
      "folder": "composite-master-v16",
      "form": "video",
      "problems": [],
-     "review": "WITH_REVIEWER",
+     "review": "ACCEPTED",
      "file": "shot-37.mov",
      "sha256": "d871f63760114b6453c950649bc9c5d5fb351e7f31fd11b861859e881817168a",
      "also_in": [],
@@ -5919,12 +5924,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "WITH_REVIEWER",
-    "review_evidence": "production/audiovisual/earth-stops/decisions.jsonl (independent retest of 22 December, 11:12Z and 11:46Z)",
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/direction/earth/release-clips-review-v16-20261224.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-23",
-     "reason": "V9 direction; not accepted, retest on the built master owed"
+     "at": "2026-12-22",
+     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/release-clips-review-v16-20261224.md"
     }
    },
    "state": "READY",
@@ -8591,7 +8596,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 c88afe586069, 2d5220ff2b20): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 eb768d9e1be5): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -8630,7 +8635,7 @@
      "folder": "composite-master-v16b",
      "form": "video",
      "problems": [],
-     "review": "WITH_REVIEWER",
+     "review": "ACCEPTED",
      "file": "shot-56.mov",
      "sha256": "eb768d9e1be54f88f056ad182a8ac5479f26dafaea6f4a4ddbc8490d3b5ff67a",
      "also_in": [],
@@ -8665,8 +8670,13 @@
      "lane": "composite",
      "folder": "composite-rollout-r3",
      "form": "video",
-     "problems": [],
-     "review": "ACCEPTED",
+     "problems": [
+      {
+       "code": "SUPERSEDED",
+       "text": "replaced by the corrected clip"
+      }
+     ],
+     "review": "NOT_ACCEPTED",
      "file": "shot-56-variant.mov",
      "sha256": "c88afe5860697ea941c87ec0f7e17e92a18651d6eb12b7c20783493c535f0724",
      "also_in": [],
@@ -8756,12 +8766,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "WITH_REVIEWER",
-    "review_evidence": "docs/media-studio/render/composite/evidence/recheck-rollout-r3-shots-23-56-20261218.md",
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/direction/earth/release-clips-review-v16b-20261224.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-23",
-     "reason": "V9 direction; not accepted, retest on the built master owed"
+     "at": "2026-12-22",
+     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/release-clips-review-v16b-20261224.md"
     }
    },
    "state": "READY",
@@ -10040,7 +10050,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 dd8477ee6191): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 b7671c2742dd): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -10081,7 +10091,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 dd8477ee6191): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 b7671c2742dd): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -10120,7 +10130,7 @@
      "folder": "composite-master-v16",
      "form": "video",
      "problems": [],
-     "review": "WITH_REVIEWER",
+     "review": "ACCEPTED",
      "file": "shot-65-finished.mp4",
      "sha256": "b7671c2742ddb1d63ae80307769cc96f38e4002dcf865a96b42413d92eaad255",
      "also_in": [],
@@ -10158,7 +10168,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 dd8477ee6191): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 b7671c2742dd): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -10261,12 +10271,12 @@
      "basis": "tags",
      "missing_after_ruling": []
     },
-    "review": "WITH_REVIEWER",
-    "review_evidence": "docs/media-studio/direction/earth/revisions-independent-review-20261222.md",
+    "review": "ACCEPTED",
+    "review_evidence": "docs/media-studio/direction/earth/release-clips-review-v16-20261224.md",
     "ruled_by": {
      "by": "root (integration owner)",
-     "at": "2026-12-23",
-     "reason": "V9 direction; not accepted, retest on the built master owed"
+     "at": "2026-12-22",
+     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/release-clips-review-v16-20261224.md"
     }
    },
    "state": "READY",
