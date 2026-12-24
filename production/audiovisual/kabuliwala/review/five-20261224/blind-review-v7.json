@@ -1,0 +1,18 @@
+[
+  {
+    "key": "anchor-rahamat-default--c1",
+    "sha256": "c74322c8aeaeecd96f24e41e9b1cebb9493d7de46b5828abd15905f72fbd23c0",
+    "verdict": "defect",
+    "defects": [
+      {"severity": "medium", "kind": "off_canon", "detail": "Hair hangs on one side only. The brief asks for long thick hair to the shoulders on both sides of the neck. On his left (viewer's right) a curled mass reaches the shoulder. On his right (viewer's left) there is only a tiny tuft by the beard (about x375 y335), with no hair falling to the shoulder beside or behind the turban end."},
+      {"severity": "medium", "kind": "off_canon", "detail": "The shirt is far too long. The brief says to the knees; the hem (about y1340-1375) is at mid-shin. The wide trousers therefore show only as two short puffed sacks (about y1340-1460) that taper in well above the sandals and read as bloomers rather than trousers."},
+      {"severity": "medium", "kind": "object", "detail": "The bag reads as a stiff basket or pot, not a woven cloth bag. It has a thick braided rim, a rigid open mouth with a separate rod-like back rim, a tiled grid of weave lines and a round body that holds its own shape (about x110-395 y810-1108)."},
+      {"severity": "low", "kind": "patch", "detail": "A detached black wedge sits below the hair on his left shoulder (about x532-560 y395-418). A pale sliver separates it from the hair mass and it is a different black, so it looks like a stray patch."},
+      {"severity": "low", "kind": "anatomy", "detail": "Feet have five toes each, but on both a much heavier, hatched dark stroke between the second and third toes (about x283 y1550-1570 and x625 y1548-1570) looks like a stitch or stray mark. The big toes are bulbous and the two front straps merge into them in a pinched, hooked joint."},
+      {"severity": "low", "kind": "composition", "detail": "Both hands are hidden behind his back, so the sheet gives no reference for his hands or wrists, which the film needs for the bag and grape boxes."},
+      {"severity": "low", "kind": "outline", "detail": "The turban's hanging end breaks at ear level (about x355-385 y260-350): a thin upper flap ends at a beard tuft and the lower fall restarts offset with a pale ghost edge. Part of its edge is soft with no outline, and the fringe has a doubled semi-transparent shadow (about x305-415 y640-695)."},
+      {"severity": "low", "kind": "drawing", "detail": "A large unexplained U-shaped line loops down the shirt front from the waist to about y1150 and reads like a hanging cord. The waist has broken, doubled sash lines (about x390-520 y790-820) and the neck placket is drawn with broken dashed strokes (about x435-485 y490-570)."},
+      {"severity": "low", "kind": "face", "detail": "The beard under the lower lip leaves two rounded, hook-shaped flesh lobes (about x415-505 y350-375) that look like lumps when enlarged. The deep laugh lines the brief asks for are only faintly drawn."}
+    ]
+  }
+]

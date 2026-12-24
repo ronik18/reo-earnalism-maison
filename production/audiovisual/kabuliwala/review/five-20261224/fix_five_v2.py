@@ -141,22 +141,18 @@ def rahamat(root, model):
                            (216, 824)], (74, 33, 18))
     img = line(img, far, 8.0, (105, 52, 22))
     img = line(img, far, 5.0, (199, 143, 50))
-    # the floor seen through between the legs is cloth: the trousers close there
-    seat = [(455, 1381), (472, 1381), (473, 1408), (468, 1412), (460, 1412), (455.5, 1408)]
-    img = poly(img, seat, (232, 223, 213))
-    a = np.maximum(a, alpha(img.shape, polys=[seat]))
-    img = line(img, smooth([(455.5, 1408), (464, 1411.5), (473, 1408)], closed=False), 2.0, (122, 108, 98))
+    # a blur of floor was left between the legs: the gap is clear down to the floor
+    gap = [(455.5, 1377), (471.5, 1377), (472.5, 1412), (455, 1412)]
+    a = a * (1 - alpha(img.shape, polys=[gap]))
     # the turban's hanging end starts at the turban
     end = smooth([(352, 262), (358, 298), (365, 325), (371, 343)], closed=False)
     join = [(354, 250), (384, 298), (390, 320), (386, 346), (374, 354), (364, 344), (360, 312), (351, 275)]
     img, a = under(img, a, join, (240, 226, 209), curve=False)
     img = line(img, end, 1.6, (152, 136, 122))
     a = np.maximum(a, alpha(img.shape, lines=[(end, 1.6)]))
-    # canon: hair to his shoulders on both sides, coming down from under the turban behind its hanging end (painted after it)
-    for lock in ([(372, 262), (356, 282), (348, 318), (340, 356), (336, 392), (345, 399), (340, 415), (355, 409),
-                  (362, 425), (374, 406), (384, 370), (386, 300)],
-                 [(522, 385), (548, 392), (560, 410), (556, 418), (564, 428), (546, 432), (540, 440), (518, 424)]):
-        img, a = under(img, a, lock, (20, 17, 15))
+    # a short lock on his left side, where the hair stopped above the shoulder
+    img, a = under(img, a, [(522, 385), (548, 392), (560, 410), (556, 418), (564, 428), (546, 432), (540, 440),
+                            (518, 424)], (20, 17, 15))
     # five toes: the widest small toe on each foot is two
     for crease in ([(294.5, 1550), (289, 1554), (284.5, 1558.5), (282.5, 1564), (282.5, 1571.5)],
                    [(621, 1549), (627, 1553), (632, 1558), (633.5, 1564), (633, 1571.5)]):

@@ -1,0 +1,40 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-kabuliwala-anchors-rahamat-i-20261224/anchor-rahamat-default--c1.png",
+      "candidate_sha256": "c74322c8aeaeecd96f24e41e9b1cebb9493d7de46b5828abd15905f72fbd23c0",
+      "key": "anchor-rahamat-default",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-anchors-rahamat-i-20261224/anchor-rahamat-default--mask.png",
+      "mask_sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+          "note": "The two added patches the sixth blind review flagged (hair shard, tab between the legs) are removed; the gap between the legs is clear.",
+          "op": "patch",
+          "sha256": "c74322c8aeaeecd96f24e41e9b1cebb9493d7de46b5828abd15905f72fbd23c0"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png",
+      "source_file": "anchor-rahamat-default--c2.png",
+      "source_job": "sheets-kabuliwala-redo2-20261216-l1of4",
+      "source_kind": "sheets",
+      "source_sha256": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+    }
+  ],
+  "job_id": "touchup-kabuliwala-anchors-rahamat-i-20261224",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "53200e0a3a222a962b44f15ce4b4a9ca9099d71f7412ed3bb62aa5408202e8fb",
+  "target": "refs"
+}

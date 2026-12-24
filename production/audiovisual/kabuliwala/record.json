@@ -23203,6 +23203,77 @@
       },
       "path": "touchup/touchup-kabuliwala-anchors-rahamat-h-20261224/anchor-rahamat-default--mask.png",
       "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 1640,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-kabuliwala-anchors-rahamat-i-20261224",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-kabuliwala-anchors-rahamat-i-20261224/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-rahamat-i-20261224/touchup-manifest.json",
+      "sha256": "daf991e206666f2dd178ed9b2b6a5003839a6a6f8bedaad02c9ad42a2e3d190d"
+    },
+    {
+      "bytes": 710,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-rahamat-i-20261224",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-rahamat-i-20261224/touchup.json",
+      "sha256": "53200e0a3a222a962b44f15ce4b4a9ca9099d71f7412ed3bb62aa5408202e8fb"
+    },
+    {
+      "bytes": 571574,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-rahamat-i-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+            "note": "The two added patches the sixth blind review flagged (hair shard, tab between the legs) are removed; the gap between the legs is clear.",
+            "op": "patch",
+            "sha256": "c74322c8aeaeecd96f24e41e9b1cebb9493d7de46b5828abd15905f72fbd23c0"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png",
+        "source_sha256": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-rahamat-i-20261224/anchor-rahamat-default--c1.png",
+      "sha256": "c74322c8aeaeecd96f24e41e9b1cebb9493d7de46b5828abd15905f72fbd23c0"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-rahamat-i-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png",
+        "source_sha256": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-rahamat-i-20261224/anchor-rahamat-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -30794,6 +30865,46 @@
         "path": "review/still-review.json",
         "reviewer": "canon-subagent-kbone6-20261224",
         "target": "touchup-kabuliwala-anchors-rahamat-h-20261224"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-24T07:57:01.204513+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-rahamat-i-20261224",
+        "kind": "touchup",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-24T07:57:01.278777+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-kabuliwala-anchors-rahamat-i-20261224/anchor-rahamat-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-rahamat-i-20261224/anchor-rahamat-default--mask.png"
+        ],
+        "job_id": "touchup-kabuliwala-anchors-rahamat-i-20261224",
+        "kind": "touchup",
+        "manifest_sha256": "daf991e206666f2dd178ed9b2b6a5003839a6a6f8bedaad02c9ad42a2e3d190d",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-24T07:58:58.829075+00:00",
+      "detail": {
+        "items": 1,
+        "json_sha256": "87be4d27174ea921fca68637c0508fdcfbe7835d6ccbd394c734a0d9e091e1b0",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kbone7-20261224",
+        "target": "touchup-kabuliwala-anchors-rahamat-i-20261224"
       },
       "result": "still_review_recorded",
       "stage": "quality"
