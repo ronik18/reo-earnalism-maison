@@ -30908,6 +30908,265 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-24T08:00:23.684354+00:00",
+      "detail": {
+        "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+        "names": [
+          "anchor-constables-default",
+          "anchor-mini-bride",
+          "anchor-narrator-default",
+          "anchor-narrator-later",
+          "anchor-rahamat-default"
+        ],
+        "quote": "Approve all five",
+        "sha256": "4f46badb17b7c380342eb3effa10cc2c612ca2ec91c33be476d2d2cd70d8b2e9",
+        "signed_off": {
+          "anchor-constables-default": {
+            "defects": [
+              {
+                "detail": "Both men have thick, wide handlebar moustaches with upturned tips reaching well past the mouth corners (the left man's to the edge of his face and beyond); the brief asks for a thin short moustache.",
+                "kind": "off_canon",
+                "severity": "medium"
+              },
+              {
+                "detail": "Both batons are held up in front of the chest with the elbow bent, not held down by the side as briefed.",
+                "kind": "composition",
+                "severity": "medium"
+              },
+              {
+                "detail": "Both right arms: the sleeve folds into a ballooned loop hanging below the fist, with the white cuff ringing the wrist behind the stick; no readable elbow or forearm, so the arm looks like a sack (about x 125-270 and 605-730, y 470-710).",
+                "kind": "anatomy",
+                "severity": "medium"
+              },
+              {
+                "detail": "Both left hands are tucked behind the tunic skirt although the sleeve cuff lies in front of it (impossible layering); thumb hidden, fingers only two or three strokes on a stub (about x 495-550 and 955-1000, y 835-925).",
+                "kind": "hands",
+                "severity": "medium"
+              },
+              {
+                "detail": "Both pairs of eyes roll up and to the side with worried brows instead of looking at us.",
+                "kind": "composition",
+                "severity": "low"
+              },
+              {
+                "detail": "Batons read as hollow green pipes, with the open end disc visible both at the top and at the bottom (impossible viewpoint); only the left man's baton has a bamboo node.",
+                "kind": "object",
+                "severity": "low"
+              },
+              {
+                "detail": "Hard-edged background-coloured blotches inside the white trousers in the tunic's front slit, mainly on the left man (about x 370-385, y 870-915).",
+                "kind": "patch",
+                "severity": "low"
+              },
+              {
+                "detail": "The two constables are near-identical copies of one face and pose.",
+                "kind": "composition",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T07:53:43Z",
+            "reviewer": "canon-subagent-kbtwo5-20261224"
+          },
+          "anchor-mini-bride": {
+            "defects": [
+              {
+                "detail": "Her visible ear is broken: the lobe is a separate U-shaped outline stuck under the ear over a dark gap, with no proper outer ear edge. At normal size it reads as a hoop earring (brief: bare earlobes, no jewellery but bangles).",
+                "kind": "anatomy",
+                "severity": "medium"
+              },
+              {
+                "detail": "Front outline of the neck kinks out into a hooked step before meeting the blouse neckline, a broken neck and collar join visible at normal size.",
+                "kind": "anatomy",
+                "severity": "medium"
+              },
+              {
+                "detail": "At the waist between sari drape and near arm is a hard-edged triangle with a darker stripe and a stub of gold border that runs into the arm and connects to nothing.",
+                "kind": "patch",
+                "severity": "medium"
+              },
+              {
+                "detail": "Jagged spikes and nicks along the hairline at both temples; lower sleeve outlines are ragged with small blobs; veil edge at the back has a step and a flat unpatterned gold band.",
+                "kind": "patch",
+                "severity": "low"
+              },
+              {
+                "detail": "Bangles are large loose hoops whose rings partly lie over the arm instead of passing behind it; a cream patch shows inside the bangles on the wrist at viewer's left.",
+                "kind": "object",
+                "severity": "low"
+              },
+              {
+                "detail": "Clasped hands are muddled: the rear hand has no readable fingers and a small extra-looking tip pokes out beside the front hand's fingers.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Mouth is turned down and brows drawn, reading as unhappy or sullen more than shy.",
+                "kind": "off_canon",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T07:46:33Z",
+            "reviewer": "canon-subagent-kbfive3-20261224"
+          },
+          "anchor-narrator-default": {
+            "defects": [
+              {
+                "detail": "The panjabi placket is a closed floating oval loop with a hollow ring in it, hanging below the neckband; it reads as a tag or pendant, not a buttoned placket.",
+                "kind": "object",
+                "severity": "medium"
+              },
+              {
+                "detail": "Viewer's-right forearm is laid over the sleeve cuff, with a square corner sticking out past it; a white sliver with its own outline runs beside the other forearm.",
+                "kind": "patch",
+                "severity": "low"
+              },
+              {
+                "detail": "Face is boxy and square-jawed rather than a smooth oval; the moustache is a solid chunky shape that runs slightly past the mouth corners.",
+                "kind": "off_canon",
+                "severity": "low"
+              },
+              {
+                "detail": "Faint hard-edged rectangle of different skin tone around mouth and moustache; nose bridge is a loose stray line.",
+                "kind": "patch",
+                "severity": "low"
+              },
+              {
+                "detail": "Shawl fringe has a ghost second fringe below it.",
+                "kind": "patch",
+                "severity": "low"
+              },
+              {
+                "detail": "Fingers are fused-looking, with the curled index ending in a doubled tip; grey fill left in the thumb web of both hands.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Feet are in pure side view pointing opposite ways on a front-facing body; dhoti reads as short bloomers with an open arch and no front pleat.",
+                "kind": "anatomy",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T07:46:33Z",
+            "reviewer": "canon-subagent-kbfive3-20261224"
+          },
+          "anchor-narrator-later": {
+            "defects": [
+              {
+                "detail": "Grey at the temples is a soft airbrushed grey blot with white dashes laid over the hair, with a jagged edge at the hairline; it looks like a smudge or patch at normal size and clashes with the flat cel style.",
+                "kind": "patch",
+                "severity": "medium"
+              },
+              {
+                "detail": "The panjabi placket is a closed floating oval loop with a hollow ring in it, hanging below the neckband; it reads as a tag or pendant, not a buttoned placket.",
+                "kind": "object",
+                "severity": "medium"
+              },
+              {
+                "detail": "Added age lines float: nose-to-mouth lines start detached from the nose and look like extra whisker strokes; a forehead line runs into the hair lock.",
+                "kind": "patch",
+                "severity": "low"
+              },
+              {
+                "detail": "Viewer's-right forearm is laid over the sleeve cuff with a corner sticking out; white sliver beside the other forearm; ghost second fringe under the shawl.",
+                "kind": "patch",
+                "severity": "low"
+              },
+              {
+                "detail": "Face is boxy rather than oval; moustache runs slightly past the mouth corners; faint rectangular tone patch round the mouth.",
+                "kind": "off_canon",
+                "severity": "low"
+              },
+              {
+                "detail": "Feet in side view pointing opposite ways; fingers crude with doubled index tip; dhoti reads as short bloomers.",
+                "kind": "anatomy",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T07:46:33Z",
+            "reviewer": "canon-subagent-kbfive3-20261224"
+          },
+          "anchor-rahamat-default": {
+            "defects": [
+              {
+                "detail": "Hair hangs on one side only. The brief asks for long thick hair to the shoulders on both sides of the neck. On his left (viewer's right) a curled mass reaches the shoulder. On his right (viewer's left) there is only a tiny tuft by the beard (about x375 y335), with no hair falling to the shoulder beside or behind the turban end.",
+                "kind": "off_canon",
+                "severity": "medium"
+              },
+              {
+                "detail": "The shirt is far too long. The brief says to the knees; the hem (about y1340-1375) is at mid-shin. The wide trousers therefore show only as two short puffed sacks (about y1340-1460) that taper in well above the sandals and read as bloomers rather than trousers.",
+                "kind": "off_canon",
+                "severity": "medium"
+              },
+              {
+                "detail": "The bag reads as a stiff basket or pot, not a woven cloth bag. It has a thick braided rim, a rigid open mouth with a separate rod-like back rim, a tiled grid of weave lines and a round body that holds its own shape (about x110-395 y810-1108).",
+                "kind": "object",
+                "severity": "medium"
+              },
+              {
+                "detail": "A detached black wedge sits below the hair on his left shoulder (about x532-560 y395-418). A pale sliver separates it from the hair mass and it is a different black, so it looks like a stray patch.",
+                "kind": "patch",
+                "severity": "low"
+              },
+              {
+                "detail": "Feet have five toes each, but on both a much heavier, hatched dark stroke between the second and third toes (about x283 y1550-1570 and x625 y1548-1570) looks like a stitch or stray mark. The big toes are bulbous and the two front straps merge into them in a pinched, hooked joint.",
+                "kind": "anatomy",
+                "severity": "low"
+              },
+              {
+                "detail": "Both hands are hidden behind his back, so the sheet gives no reference for his hands or wrists, which the film needs for the bag and grape boxes.",
+                "kind": "composition",
+                "severity": "low"
+              },
+              {
+                "detail": "The turban's hanging end breaks at ear level (about x355-385 y260-350): a thin upper flap ends at a beard tuft and the lower fall restarts offset with a pale ghost edge. Part of its edge is soft with no outline, and the fringe has a doubled semi-transparent shadow (about x305-415 y640-695).",
+                "kind": "outline",
+                "severity": "low"
+              },
+              {
+                "detail": "A large unexplained U-shaped line loops down the shirt front from the waist to about y1150 and reads like a hanging cord. The waist has broken, doubled sash lines (about x390-520 y790-820) and the neck placket is drawn with broken dashed strokes (about x435-485 y490-570).",
+                "kind": "drawing",
+                "severity": "low"
+              },
+              {
+                "detail": "The beard under the lower lip leaves two rounded, hook-shaped flesh lobes (about x415-505 y350-375) that look like lumps when enlarged. The deep laugh lines the brief asks for are only faintly drawn.",
+                "kind": "face",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T07:58:58Z",
+            "reviewer": "canon-subagent-kbone7-20261224"
+          }
+        }
+      },
+      "result": "frozen",
+      "stage": "refs"
     }
   ],
   "ledger": "../allowance-ledger.json",
