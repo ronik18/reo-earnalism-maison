@@ -28,6 +28,25 @@ Binding authority:
 
 These documents win over this skill.
 
+## Standing owner rules for every video and post (December 2026)
+
+These come after this file was first written and override anything in it that says otherwise.
+The canonical text is in `AGENTS.md` and the `earnalism-audiovisual` references.
+
+- **End sequence** on every video: a short hold, a truthful glimpse of the next film of the same
+  line, the approved Earnalism logo video unchanged, then Like and Subscribe
+  ([bookends.md](https://github.com/ronik18/reo-earnalism-maison/blob/main/skills/earnalism-audiovisual/references/bookends.md)).
+- **Watermark:** the official emblem alone, small, top right, no words and no glow, and never over
+  on-screen text. A master that covers text fails.
+- **Audience:** never declare a video "made for kids"; films are made for a general adult audience.
+- **Background score** follows the score arc: a hook in the first 15 seconds, a lift at each turn,
+  up in the pauses, always behind the voice ([score.md](https://github.com/ronik18/reo-earnalism-maison/blob/main/skills/earnalism-audiovisual/references/score.md)).
+- **Disclosures:** only what law, the platform's policy or a licence requires. Licence credits,
+  rights records and the platform's own synthetic-content declaration stay, answered truthfully.
+- **No person in the review loop:** no one is asked to review, listen, watch or pick. Use validated
+  model checks, measurements and an independent reviewer that did not make the work, and state what
+  nobody judged. The owner alone publishes.
+
 ## Hard rules (never break)
 
 1. **Drafts only.** Nothing is posted, sent or replied to publicly until the owner approves that exact batch. The only command that touches a provider is `post_approved` (private YouTube uploads). Since 23 December 2026 a `post` item that passes every automatic check needs no approval; it is an attended run, and the video stays private until the owner makes it public in YouTube Studio. A skill edit, a finished kit or a "sounds good" about strategy is not posting authority.

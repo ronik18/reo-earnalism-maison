@@ -33,7 +33,13 @@ Every title is produced in both languages (owner standing rule, 22 December
 a Bengali edition, translated whole with meaning and context intact to
 [the translation standard](https://github.com/ronik18/reo-earnalism-maison/blob/main/docs/TRANSLATION_STANDARD.md).
 Draft the translation packet in the same cycle as the original. Each translation
-is its own exact edition with its own clearance and owner approval.
+is its own exact edition with its own clearance.
+
+No Monday page and no per-book approval (owner amendment, 23 December 2026): a
+book publishes once the Literature & Art critic has scored both the original and
+the translated manuscript 100, recorded in the translation packet's
+`critic_approval.json` and bound to both texts and both review files. The other
+publication checks stand, and a title whose rights are in doubt is held.
 
 Private R2 upload/state/completion and managed signed Stream TUS intake handle
 eligible prepared media. `python manage.py verify_media_asset` verifies actual

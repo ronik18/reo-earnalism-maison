@@ -82,3 +82,22 @@ Prepare verifies retained bytes without provider requests. Explicit private stag
 reuses existing draft intake and nonpublic provider adapters; it does not grant
 publication, rights or performance acceptance. Reuse measured timing and original
 assets; never recreate narration/music/visuals merely to transfer them.
+
+## Standing owner rules for every video and post (December 2026)
+
+These come after this file was first written and override anything in it that says otherwise.
+The canonical text is in `AGENTS.md` and the `earnalism-audiovisual` references.
+
+- **End sequence** on every video: a short hold, a truthful glimpse of the next film of the same
+  line, the approved Earnalism logo video unchanged, then Like and Subscribe
+  ([bookends.md](https://github.com/ronik18/reo-earnalism-maison/blob/main/skills/earnalism-audiovisual/references/bookends.md)).
+- **Watermark:** the official emblem alone, small, top right, no words and no glow, and never over
+  on-screen text. A master that covers text fails.
+- **Audience:** never declare a video "made for kids"; films are made for a general adult audience.
+- **Background score** follows the score arc: a hook in the first 15 seconds, a lift at each turn,
+  up in the pauses, always behind the voice ([score.md](https://github.com/ronik18/reo-earnalism-maison/blob/main/skills/earnalism-audiovisual/references/score.md)).
+- **Disclosures:** only what law, the platform's policy or a licence requires. Licence credits,
+  rights records and the platform's own synthetic-content declaration stay, answered truthfully.
+- **No person in the review loop:** no one is asked to review, listen, watch or pick. Use validated
+  model checks, measurements and an independent reviewer that did not make the work, and state what
+  nobody judged. The owner alone publishes.

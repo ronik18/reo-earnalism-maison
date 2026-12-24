@@ -1,0 +1,34 @@
+{
+  "authority_created": false,
+  "built_from": {
+    "commit": "a8c3f65fbfe94ade4dde3d86bddb7c02e6cce429",
+    "dirty": false
+  },
+  "deadline_seconds": 3589,
+  "diffusers": "diffusers==0.37.0",
+  "drive_dir": "/content/drive/MyDrive/earnalism-audiovisual/kabuliwala/sheets-kabuliwala-redo3-20261224",
+  "gpu": {
+    "fallback": null,
+    "l4_settings": null,
+    "preferred": "a100"
+  },
+  "inputs_sha256": "783df1b9925db5bf4f71e6003fa51cc960c842a44b2bd473b25e67c42b11a7ae",
+  "job_id": "sheets-kabuliwala-redo3-20261224",
+  "kind": "sheets",
+  "licences": {
+    "allowlist": [
+      "apache-2.0"
+    ],
+    "recorded": {
+      "Qwen/Qwen-Image": "apache-2.0"
+    }
+  },
+  "min_vram_gib": 70,
+  "model": {
+    "repo": "Qwen/Qwen-Image",
+    "revision": "resolved-at-run-time"
+  },
+  "notebook_sha256": "8a998b13c656f4862be46c790ed1ac76a96ab86973fd6b87dc9d43691062a999",
+  "schema": "earnalism.audiovisual-build.v1",
+  "title": "kabuliwala"
+}
