@@ -222,3 +222,20 @@ too) that asks an owner or a person to review, listen, watch, pick or sign off c
 - Gemini review: every title, inside US$8 soft and US$10 hard a month, one ledger.
 - Still the owner's: publishing, spending and limits, accounts and providers, rights and clearance facts, hard-to-reverse
   actions. Unchanged: no self-approval, no lowered pass mark or measured rule.
+
+### The record the tools read (`eav.independent-review/1`, `eav/indreview.py`)
+
+One JSON file per review in `<title root>/review/independent/`: `schema`, `reviewer`, `reviewer_kind` (`model` or
+`agent`), `maker`, `at`, `verdict` (`accept` or `reject`), `subjects` [{`kind`, `sha256`}], `checked` [what was
+inspected], `findings` [{`severity`, `detail`}], `listening` (`"nobody"`, or {`model`, `result`, `sha256`} of the check
+that heard), `qc_accepted` (flagged narration units the hearing model accepted).
+
+Subject kinds: `narration_takes` (takes digest), `narration_review_mix`, `film_master`, `scene_film`,
+`reference_sheet`, `promo_manifest`, `make_input`, `split_cut` (the approved plan's sha256).
+
+A review does not stand when the reviewer is the maker or is named as a person or the owner, it carries a quote, it
+says nothing was checked, the same bytes have a rejection or a medium or higher finding, it claims hearing by a model
+with no passing audio control for that language, or it says nobody listened where a validated model exists. The flag
+that uses it is `--independent-review` (`review`, `episodes --approve`, `make-confirm`, `make-review --slot promo`,
+`refpipe-freeze`, `heard`); `prove-gate` reads it for an older contract's "Human viewer acceptance" gate. Never behind
+this flag: a score below a pass mark, a waiver, a quote or cap, a clearance, a release decision, publishing.

@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from eav import cli, prove, sections
+from eav import cli, indreview, prove, sections
 
 NOW = "2026-12-16T10:00:00Z"
 LATER = "2026-12-16T11:30:00Z"
@@ -984,10 +984,32 @@ class ScoreAndGateTests(Base):
             self.assertFalse(prove.gate_status(self.root, doc, "v1")["human"]["satisfied"])
             got = prove.verdict(self.root, "v1")
             self.assertEqual((got["verdict"], got["reasons"]),
-                             ("ACCEPTANCE PENDING", ["gate human (Human viewer acceptance) is not satisfied"]))
+                             ("ACCEPTANCE PENDING", ["gate human (Owner's publish decision) is not satisfied"]))
         prove._append(prove.gates_path(self.root), {"gate": "fact", "version": "v1", "satisfied": True, "evidence": ev,
                                                     "by": "root", "owner_quote": None, "at": LATER})
         self.assertTrue(prove.gate_status(self.root, doc, "v1")["fact"]["satisfied"])   # not the owner's gate
+
+
+    def test_the_older_human_viewer_gate_takes_an_independent_review_of_that_master(self):
+        """Owner, 24 December 2026: no person is asked to watch; the review is cited, never the owner's words."""
+        old = contract()
+        for gate in old["gates"]:
+            if gate["id"] == "human":
+                gate["name"] = prove.PERSON_VIEWING_GATE
+        doc = self.frozen(old)
+        ev = self.evidence()
+        self.refused("needs no person", prove.record_gate, self.root, "human", "v1", True, ev, "root")
+        review = self.root / indreview.DIR / "watch.json"
+        review.parent.mkdir(parents=True, exist_ok=True)
+        review.write_text(json.dumps({
+            "schema": indreview.SCHEMA, "reviewer": "reviewer-agent", "reviewer_kind": "agent", "maker": "root",
+            "at": NOW, "verdict": "accept", "subjects": [{"kind": "film_master", "sha256": sha(1)}],
+            "checked": ["the whole master"], "findings": [], "listening": "nobody"}), encoding="utf-8")
+        row = prove.record_gate(self.root, "human", "v1", True, ev, "root", now=NOW)
+        self.assertEqual((row["owner_quote"], row["independent_review"]["reviewer"]), (None, "reviewer-agent"))
+        self.assertTrue(prove.gate_status(self.root, doc, "v1")["human"]["satisfied"])
+        review.unlink()                                   # the cited review is gone: the gate is open again
+        self.assertFalse(prove.gate_status(self.root, doc, "v1")["human"]["satisfied"])
 
 
 class VerdictTests(Base):

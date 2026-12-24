@@ -27,7 +27,8 @@ from tests.test_reel import _script
 
 HERE = Path(__file__).resolve().parent
 FROZEN = HERE / "fixtures" / "p5" / "frozen.json"
-FROZEN_SHA256 = "bc24180efd8e9fe91f7bad637a3c031008381963a3b802c96e7ffed4fb3f7aaa"   # the sha256 of fixtures/p5/frozen.json as committed (test_frozen_file_is_unchanged)
+# re-pinned 24 Dec 2026 (owner: no person in the review loop): only the creative waits and their texts changed
+FROZEN_SHA256 = "5484bb38aa014691e3c1d5aa4ccac024cc8faea8bd919f5847339cdf6aa21a51"   # the sha256 of fixtures/p5/frozen.json as committed (test_frozen_file_is_unchanged)
 SLUGS = sorted(GOLDENS)
 GIANT, BNEN = "the-selfish-giant", "thakurda-bnen"
 EXPORTS = ("the-selfish-giant", "thakurda", "thakurda-bnen")   # their quote sha256 does not depend on the temp dir
@@ -256,10 +257,10 @@ def test_g5_and_g6_text_frozen(waited):
     recorded = {k: v for k, v in frozen()["cards"]["toolchain"].items() if k != "pillow"}
     pin = (lambda x: x) if _media.on_recorded_toolchain(recorded) else mask_measured_tree
     assert pin(giant) == pin(want[GIANT]) and pin(bnen) == pin(want[BNEN])
-    assert [(r["gate"], r["waiting_on"], r["lang"]) for r in giant] == [("G5", "owner", None), ("G6", "operator", None),
+    assert [(r["gate"], r["waiting_on"], r["lang"]) for r in giant] == [("G5", "reviewer", None), ("G6", "operator", None),
                                                                         ("G6", "owner", None)]
     assert [(r["gate"], r["waiting_on"], r["lang"]) for r in bnen] == [
-        ("G5", "owner", None), ("G5", "owner", "en"), ("G6", "operator", None), ("G6", "operator", "en"),
+        ("G5", "reviewer", None), ("G5", "reviewer", "en"), ("G6", "operator", None), ("G6", "operator", "en"),
         ("G6", "owner", None)]
     assert giant[0]["waiting"]["stage"] == "watch" and giant[-1]["waiting"]["stage"] == "publish"
     assert "audiovisual-clearance-evidence.draft.json" in giant[-1]["waiting"]["next"]   # the owner's rights_clearance step

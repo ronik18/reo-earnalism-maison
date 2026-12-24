@@ -1,5 +1,7 @@
 # Model routing: cheapest adequate worker, same bar
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 Owner mandate, 22 December 2026 (`docs/media-studio/OWNER_AMENDMENTS_20261222.md`, section AP). It changes who does
 the work, not what passes. No quality, accuracy, rights, review or release requirement moves, and no threshold is
 lowered to save usage. Allocation: `docs/media-studio/MODEL_ALLOCATION.yaml`. Benchmark seed:
@@ -33,10 +35,10 @@ comparison on record yet. Review rows also need a reviewer that can see or hear 
 | Code implementation | sonnet | not qualified | tests, then code review | opus |
 | Code review | sonnet, never the author | not qualified | integration owner | opus |
 | Clip review of picture | a reviewer that did not make it and can see it | not qualified | as before | opus |
-| Audio review | a model or person that can hear it | not qualified | meters, as before | a person |
-| Whole-film review | opus or stronger, independent | not qualified | as before (FV-1 and human gates) | principal; a person |
+| Audio review | a model with a passing audio control for that language | not qualified | meters; else **nobody** | **nobody** in the publish verdict |
+| Whole-film review | opus or stronger, independent | not qualified | as before (FV-1) | principal; **nobody** for what none can judge |
 | Script fact reads | sonnet against primary sources | not qualified | a reader who is not the author | principal on ambiguity |
-| Creative direction | principal | reserved | independent review | the owner's own picks |
+| Creative direction | principal | reserved | independent review | principal |
 | Shot design | sonnet from validated specs and presets | not qualified | plan review, as before | principal |
 | Defect diagnosis after two failed attempts | principal | reserved | independent review | owner, for money or scope |
 | Architecture, hard integration | principal or opus | reserved | independent review | owner, for a design deviation |

@@ -24,13 +24,15 @@ from tests.test_make_golden import CASES, GOLDENS_TOOLCHAIN, KINDS, load_golden,
 HERE = Path(__file__).resolve().parent
 FROZEN = HERE / "fixtures" / "p4" / "frozen.json"
 SCORED = HERE / "fixtures" / "p4" / "scored"
-FROZEN_SHA256 = "d1911fd1c610c872dfebea469800a75ec316fa29af8a756a415170c1da5ac618"   # the sha256 of fixtures/p4/frozen.json as committed (test_frozen_file_is_unchanged)
+# re-pinned 24 Dec 2026 (owner: no person in the review loop): only the creative waits, their texts and
+# the take-cap refusal's wording changed; quotes, credits, redo history and reserve amounts are unchanged
+FROZEN_SHA256 = "fcfca4da867ff5d65640bb2ec5efe5c43eb0deead0b7dae0ed4f833a8628ba0f"   # the sha256 of fixtures/p4/frozen.json as committed (test_frozen_file_is_unchanged)
 SLUGS = sorted(CASES)
 EXPORTS = ("the-selfish-giant", "thakurda")   # their quote sha256 does not depend on the temp dir (an adapter source's does)
 GIANT = "the-selfish-giant"
 ROOT_TAG, TMP_TAG = "<ROOT>", "<TMP>"
 JOB = "narration-elevenlabs-0000aaaa"
-CAP_REASON = "take cap reached (3 takes): the owner listens"
+CAP_REASON = "take cap reached (3 takes): an independent review decides"
 
 
 def frozen() -> dict:
@@ -302,7 +304,7 @@ def test_narration_and_g3_text_frozen(walked):
     got = walked(GIANT)["derive"]
     assert got == frozen()["derive"]
     assert got["narration"]["waiting"] == {"on": "root", "gate": None, "stage": "narration"}
-    assert got["voice_listen"]["waiting"] == {"on": "owner", "gate": "G3", "stage": "voice_listen"}
+    assert got["voice_listen"]["waiting"] == {"on": "reviewer", "gate": "G3", "stage": "voice_listen"}
 
 
 def test_source_film_argv_frozen(walked):

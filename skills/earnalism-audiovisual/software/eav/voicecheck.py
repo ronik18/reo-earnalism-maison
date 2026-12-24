@@ -491,7 +491,7 @@ def check(take: Path, expected_s: float, prof: dict, prev_tail: Path | None = No
         fails.append("duration")
     if not m.get("empty"):
         if m["pitch_median_hz"] is None:  # no voiced frame at all (noise, whisper, broken take)
-            if eleven:   # a whisper has no pitch to track: the owner listens (silent audio is blocked above)
+            if eleven:   # a whisper has no pitch to track: the review judges it (silent audio is blocked above)
                 if not silent:
                     flags.append({"code": "pitch_median", "t_s": 0.0, "value": None})
             else:

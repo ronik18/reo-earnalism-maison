@@ -14,6 +14,7 @@ from pathlib import Path
 
 from . import (cli, compose, eleven, episodes, langedit, langtext, makeinputs, makequote, makereview, makestate, narrloop,
                narrorder, orchestrate, promo, rubric, scorearc, shotplan, sourcerights, stylepacks, treatment)
+from . import indreview
 from .orchestrate import COMPUTE, OPERATOR, OWNER, REVIEWER, ROOT
 from .record import Record, sha256_file
 
@@ -160,15 +161,19 @@ def _owner_file_at(root, job_id):
     return _mtime_iso(Path(root) / "maison" / narration_bundle.APPROVAL_FILE, owner)
 
 
+APPROVALS = ("owner_approved", "review_approved")
+
+
 def _approval_event(rec, t):
-    """The episodes/owner_approved event whose approval is in force for t, else None."""
+    """The approval event (episodes/owner_approved or review_approved) in force for t, else None."""
     ap = episodes.approval_in_force(rec, t)
     if not ap:
         return None
     for e in reversed(rec.data["events"]):
-        if e["stage"] == "episodes" and e["result"] == "owner_approved" and e["detail"] == ap:
+        if e["stage"] == "episodes" and e["result"] in APPROVALS and e["detail"] == ap:
             return e
-    return {"stage": "episodes", "result": "owner_approved", "at": None, "detail": ap}
+    return {"stage": "episodes", "result": "review_approved" if ap.get("independent_review") else "owner_approved",
+            "at": None, "detail": ap}
 
 
 def _langs(langs, source_lang) -> list:
@@ -381,10 +386,10 @@ def _owner_text(root, step) -> str:
     if step == "treatment":
         pack = body.get("pack")
         what = (f"make proposes the style pack {pack} for this source (genre {body.get('genre')}, period "
-                f"{body.get('period')})") if pack else "make proposes no style pack (none cleared the margin), so the owner chooses one"
-        who = "the owner confirms the treatment and its style pack in one step"
+                f"{body.get('period')})") if pack else "make proposes no style pack (none cleared the margin), so the reviewer chooses one"
+        who = "the treatment and its style pack are confirmed in one step"
     elif step == "cast":
-        who = "the owner confirms the cast"
+        who = "the cast is confirmed next"
         if body.get("source") == "existing":
             what = f"make proposes the existing {body.get('path')} unchanged"
         else:
@@ -395,15 +400,15 @@ def _owner_text(root, step) -> str:
             if doc.get("complete") is False:
                 miss = "; ".join(f"{m['lang']} {m['speaker']}: no qualifying voice: {m['missing']}"
                                  for m in doc.get("missing") or [])
-                what += (f". The proposal is incomplete ({miss}); the owner or root supplies the missing voice rights "
-                         "notes in references/voices-elevenlabs.json, or the owner fills every missing speaker with "
+                what += (f". The proposal is incomplete ({miss}); root supplies the missing voice rights "
+                         "notes in references/voices-elevenlabs.json, or the reviewer fills every missing speaker with "
                          "--choose")
     else:
-        who = "the owner confirms the score arc"
+        who = "the score arc is confirmed next"
         what = (f"make proposes the {body.get('route')} route, motif seed {(body.get('motif') or {}).get('seed')}, "
                 f"{len(body.get('scenes') or {})} scene(s), {len(body.get('skip_scenes') or [])} already scored")
-    return (f"{who[0].upper() + who[1:]}: {what}; it is a proposal, not a decision. The owner reads it with {read}, "
-            f"then owner runs: {record}{need}")
+    return (f"{who[0].upper() + who[1:]}: {what}; it is a proposal, not a decision. It is read with {read}, "
+            f"then an independent reviewer confirms it (no person is asked): {record}{need}")
 
 
 def _input_wait(root, rec, langs):
@@ -460,7 +465,7 @@ def _mark_p3_aware(root, journal=None) -> None:
 def _p4_applies(rec) -> bool:
     """The narration loop (narrloop.next_action) drives this title's narration only when a P4-aware make marked it
     (`make/p4_aware`) before it had any narration. A title without the marker keeps the narration waits it had before
-    P4: root generates and imports, then the owner listens (G3)."""
+    P4: root generates and imports, then an independent review checks the takes (G3)."""
     return rec is not None and any((e["stage"], e["result"]) == P4_AWARE_EVENT for e in rec.data["events"])
 
 
@@ -612,10 +617,10 @@ def _closing_wait(root, rec, ev, config):
 
 def _loop_wait(a) -> tuple:
     """(stage, status, waiting_on, gate) of a loop action: make's own steps are pending on nobody; the listen is the
-    owner's G3 at voice_listen; the owner's accept (a score below the gate with nothing left) waits at voice_listen
+    reviewer's G3 at voice_listen (an independent review, no person); the owner's accept (a score below the gate with nothing left) waits at voice_listen
     with no gate; every other wait (root's provider step, the operator's words cell, a raised quote) at narration."""
     if a.kind == "listen":
-        return "voice_listen", "waiting", OWNER, "G3"
+        return "voice_listen", "waiting", REVIEWER, "G3"
     if a.kind == "accept":
         return "voice_listen", "waiting", OWNER, None
     on = a.on if a.on in makestate.WAIT_ON else OWNER
@@ -885,7 +890,7 @@ def _rubric_hold(view) -> tuple:
     who = rows[0]["fix"]["who"]
     who = who if who in makestate.WAIT_ON and who != "nobody" else ROOT
     fixes = " ".join(f"[{i['id']}] {i['measured']}; fix ({i['fix']['who']}): {i['fix']['text']}." for i in rows)
-    return who, (f"The quality rubric holds {t} before the owner's watch: {len(rows)} blocking item(s) are not met "
+    return who, (f"The quality rubric holds {t} before its review: {len(rows)} blocking item(s) are not met "
                  f"(report {view['path']}, sha256 {view['sha256']}; a proposal, never an approval, and it never passes G5). "
                  f"{fixes} The owner may waive a waivable item on this exact report: {cli.PROG} make-review "
                  f"--root {view['lane_root']} --slot rubric --target {t}")
@@ -931,7 +936,7 @@ def _promo_view(lane_root, lrec, lang, root, cmd):
         reason = f" (the newest drafts are stale: {'; '.join(why)})" if why else ""
         return {"on": "nobody", "block": None, "target": t, "text": (
             f"Run {cmd}: it cuts the {lang} promo drafts of {t} (a trailer, a reel with soft captions and a thumbnail) "
-            f"from the film the owner watched, in-process into a new {base}/draft-NNN with its manifest{reason}; local "
+            f"from the approved film, in-process into a new {base}/draft-NNN with its manifest{reason}; local "
             "files only: nothing is generated, uploaded, staged or published")}
     doc, sha = got
     d = base / f"draft-{doc['n']:03d}"
@@ -945,8 +950,8 @@ def _promo_view(lane_root, lrec, lang, root, cmd):
             "staged or published")}
     if makereview.promo_reviewed(lrec, lang, sha):
         return None
-    return {"on": OWNER, "block": block, "target": t, "text": (
-        f"The owner reviews the drafts in {d} (nothing is uploaded, staged or published): "
+    return {"on": REVIEWER, "block": block, "target": t, "text": (
+        f"An independent reviewer checks the drafts in {d} (nothing is uploaded, staged or published): "
         f"`{makereview.owner_command(lane_root, 'promo', lang=lang, sha=sha)}`")}
 
 
@@ -1064,6 +1069,14 @@ def _lane(root, rec, lang, config, now, rates_path, monthly, cmd) -> Lane:
 
 
 # ------------------------------------------------------------------------------------------------ derive
+def _takes_named(rec, job) -> str:
+    """The digest a narration review names, or words for it when the takes cannot be read."""
+    try:
+        return cli._takes_now(rec, job)
+    except (OSError, KeyError, ValueError, cli.Stop):
+        return "of exactly these takes"
+
+
 def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_credits=None) -> dict:
     """A makestate document for this title, every stage and gate read from the record. Pure: it writes nothing and
     runs nothing. `waiting` says who acts next and `waiting["next"]` is the one sentence for them. `source` is a
@@ -1192,7 +1205,7 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
         pending = _input_wait(root, rec, langs)
         if pending is not None:
             step, kind, text = pending
-            finish("quote", "pending" if kind == "propose" else "waiting", "nobody" if kind == "propose" else OWNER,
+            finish("quote", "pending" if kind == "propose" else "waiting", "nobody" if kind == "propose" else REVIEWER,
                    None, text)
             doc["waiting"]["input"] = step
             return doc
@@ -1228,7 +1241,7 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
                       "--quote \"<the owner's words>\"")
     gates["G2"].update(status="passed", evidence=_event_evidence(ev))
 
-    # --- narration (root) and G3 (the owner listens)
+    # --- narration (root) and G3 (an independent review of the takes)
     films = cli._plan(rec)["plan"]["films"]
     targets = [cli._film_target(i) for i in range(1, len(films) + 1)]
     if _p4_applies(rec):   # the loop: split, order, root's provider step, score, redo within the room, the owner
@@ -1254,13 +1267,20 @@ def derive(root, source, langs, config, now=None, *, rates_path=None, monthly_cr
     pvs = {t: cli._approved_voice(rec, root, t) for t in targets}
     unapproved = [t for t, pv in pvs.items() if not (pv and pv.get("ok"))]
     if unapproved:
-        jobs = ", ".join(str(cli._latest_job(rec, "narration", t)["job_id"]) for t in unapproved)
-        return finish("voice_listen", "waiting", OWNER, "G3",
-                      f"The owner listens to the narration takes of {jobs} and records the approval of exactly those "
-                      f"takes (job id and takes digest in {cli.OWNER_RECORD}, or maison/narration-only-approval.json)")
+        waiting = [cli._latest_job(rec, "narration", t) for t in unapproved]
+        jobs = ", ".join(str(j["job_id"]) for j in waiting)
+        digests = ", ".join(f"{j['job_id']}: narration_takes {_takes_named(rec, j)}" for j in waiting)
+        return finish("voice_listen", "waiting", REVIEWER, "G3",
+                      f"An independent reviewer that did not make the narration takes of {jobs} checks them and records "
+                      f"it ({indreview.DIR}/*.json, {indreview.SCHEMA}, subject narration_takes; {digests}); no person is "
+                      "asked to listen")
     first = pvs[targets[0]]
-    gates["G3"].update(status="passed", evidence={"stage": "voice_listen", "result": "owner_approved",
-                                                  "at": _owner_file_at(root, first["job_id"])})
+    review = cli._owner_approval(root, first["job_id"], first["current"])["review"] if first.get("current") else None
+    gates["G3"].update(status="passed", evidence=(
+        {"stage": "voice_listen", "result": "independent_review", "at": review["at"], "reviewer": review["reviewer"],
+         "listening": review["listening"], "record": review["record"], "record_sha256": review["record_sha256"]}
+        if review else
+        {"stage": "voice_listen", "result": "owner_approved", "at": _owner_file_at(root, first["job_id"])}))
 
     # --- P6 (root ruling F6): the re-price at the shot-plan approval point; approved plans over the caps build nothing
     refused = makequote.refusal(q) if _p6_applies(rec) and q else None

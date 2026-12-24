@@ -1,5 +1,7 @@
 # Improvement loop
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 How the skill learns from its own work without repeating a mistake and without turning one bad day into a rule. This
 page is the map of the loop as it is implemented: each step names the command or file that does it. It adds no
 mechanism. Scope of decisions is in [autonomy](autonomy.md); the prose lessons people read are in
@@ -71,7 +73,7 @@ Every loop that changes something is bounded, and its stop is named before it st
 | A speed or cost method | the protocol in [speed and cost benchmarks](speed-cost-benchmarks.md) | adopted only if gate pass rate and reviewer acceptance are not worse on the fixed set |
 
 The loops that spend run inside the caps and the recorded reserve, and all of them stop for the owner at spend past a
-cap, rights, the owner's own picks, and the watch.
+cap, rights and publishing.
 
 ## 4. Verification
 

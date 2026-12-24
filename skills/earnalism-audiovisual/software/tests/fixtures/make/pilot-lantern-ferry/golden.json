@@ -95,19 +95,20 @@
    "leg": "mx",
    "stage": "quote",
    "gate": null,
-   "waiting_on": "owner",
+   "waiting_on": "reviewer",
    "lang": null,
-   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>",
+   "next_pattern": "The\\ treatment\\ and\\ its\\ style\\ pack\\ are\\ confirmed\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ reviewer\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>",
    "class": "designed-gate",
    "category": null,
    "acts": [
     {
-     "actor": "owner",
+     "actor": "reviewer",
      "what": "confirm treatment+style_pack",
      "via": "cli",
      "wrote": [
       "production/audiovisual/<SLUG>/make/state.json",
-      "production/audiovisual/<SLUG>/record.json"
+      "production/audiovisual/<SLUG>/record.json",
+      "production/audiovisual/<SLUG>/review/independent/make_input-91599447a8aa.json"
      ]
     }
    ]
@@ -116,19 +117,20 @@
    "leg": "mx",
    "stage": "quote",
    "gate": null,
-   "waiting_on": "owner",
+   "waiting_on": "reviewer",
    "lang": null,
-   "next_pattern": "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ bn:\\ narrator\\ narrator;\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+   "next_pattern": "The\\ cast\\ is\\ confirmed\\ next:\\ make\\ proposes\\ bn:\\ narrator\\ narrator;\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review",
    "class": "designed-gate",
    "category": null,
    "acts": [
     {
-     "actor": "owner",
+     "actor": "reviewer",
      "what": "confirm cast",
      "via": "cli",
      "wrote": [
       "production/audiovisual/<SLUG>/make/state.json",
-      "production/audiovisual/<SLUG>/record.json"
+      "production/audiovisual/<SLUG>/record.json",
+      "production/audiovisual/<SLUG>/review/independent/make_input-c0f3fa9073f2.json"
      ]
     }
    ]
@@ -137,19 +139,20 @@
    "leg": "mx",
    "stage": "quote",
    "gate": null,
-   "waiting_on": "owner",
+   "waiting_on": "reviewer",
    "lang": null,
-   "next_pattern": "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 2721894598,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+   "next_pattern": "The\\ score\\ arc\\ is\\ confirmed\\ next:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 2721894598,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review",
    "class": "designed-gate",
    "category": null,
    "acts": [
     {
-     "actor": "owner",
+     "actor": "reviewer",
      "what": "confirm score_arc",
      "via": "cli",
      "wrote": [
       "production/audiovisual/<SLUG>/make/state.json",
-      "production/audiovisual/<SLUG>/record.json"
+      "production/audiovisual/<SLUG>/record.json",
+      "production/audiovisual/<SLUG>/review/independent/make_input-61b43a7d964d.json"
      ]
     }
    ]
@@ -323,19 +326,19 @@
    "leg": "mx",
    "stage": "voice_listen",
    "gate": "G3",
-   "waiting_on": "owner",
+   "waiting_on": "reviewer",
    "lang": null,
-   "next_pattern": "The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-elevenlabs\\-00000000\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)",
+   "next_pattern": "An\\ independent\\ reviewer\\ that\\ did\\ not\\ make\\ the\\ narration\\ takes\\ of\\ narration\\-elevenlabs\\-00000000\\ checks\\ them\\ and\\ records\\ it\\ \\(review/independent/\\*\\.json,\\ eav\\.independent\\-review/1,\\ subject\\ narration_takes;\\ narration\\-elevenlabs\\-00000000:\\ narration_takes\\ [0-9a-f]{64}\\);\\ no\\ person\\ is\\ asked\\ to\\ listen",
    "class": "designed-gate",
    "category": null,
    "acts": [
     {
-     "actor": "owner",
+     "actor": "reviewer",
      "what": "G3",
      "via": "file",
      "wrote": [
-      "docs/OWNER_TASKS.md",
-      "production/audiovisual/<SLUG>/maison/narration-only-approval.json"
+      "production/audiovisual/<SLUG>/review/independent/narration_takes-82277480c629.json",
+      "production/audiovisual/<SLUG>/review/listening/82277480c629.json"
      ]
     }
    ]
@@ -634,20 +637,20 @@
    "leg": "mx",
    "stage": "film",
    "gate": null,
-   "waiting_on": "owner",
+   "waiting_on": "reviewer",
    "lang": null,
    "next_pattern": "pick\\ the\\ stills\\ of\\ scene\\ f01s001\\ \\(contact\\ sheets\\ stills/<SLUG>\\-stills\\-f01/\\)\\.\\ Review\\ the\\ candidates\\ of\\ <SLUG>\\-stills\\-f01\\ \\(contact\\ sheets;\\ the\\ gate's\\ verdicts\\),\\ then\\ python3\\ \\-m\\ eav\\.cli\\ pick\\ \\-\\-root\\ <ROOT>\\ \\-\\-job\\ <SLUG>\\-stills\\-f01\\ \\-\\-choices\\ <\\{\"f01s001\\-<n>\":\\ N\\}\\ json>\\ for\\ f01s001\\-2,\\ f01s001\\-3,\\ f01s001\\-4,\\ f01s001\\-5,\\ f01s001\\-6,\\ f01s001\\-7,\\ f01s001\\-8,\\ f01s001\\-9,\\ f01s001\\-10,\\ f01s001\\-11,\\ f01s001\\-12,\\ f01s001\\-13,\\ f01s001\\-14,\\ f01s001\\-15,\\ f01s001\\-16,\\ f01s001\\-17,\\ f01s001\\-18,\\ f01s001\\-19,\\ f01s001\\-20,\\ f01s001\\-21,\\ f01s001\\-22,\\ f01s001\\-23",
-   "class": "hitm",
-   "category": "owner:pick",
+   "class": "designed-gate",
+   "category": null,
    "acts": [
     {
-     "actor": "owner",
+     "actor": "reviewer",
      "what": "pick <SLUG>-stills-f01",
      "via": "cli",
      "wrote": [
-      "choices-<SLUG>-stills-f01.json",
       "production/audiovisual/<SLUG>/picks/<SLUG>-stills-f01.pick-1.json",
-      "production/audiovisual/<SLUG>/record.json"
+      "production/audiovisual/<SLUG>/record.json",
+      "reviewer-choices-<SLUG>-stills-f01.json"
      ]
     }
    ]
@@ -795,9 +798,9 @@
    "leg": "mx",
    "stage": "watch",
    "gate": "G5",
-   "waiting_on": "owner",
+   "waiting_on": "reviewer",
    "lang": null,
-   "next_pattern": "film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+   "next_pattern": "film\\-01:\\ an\\ independent\\ reviewer\\ checks\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend;\\ the\\ title\\ is\\ then\\ approved\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-independent\\-review\\.",
    "class": "designed-gate",
    "category": null,
    "acts": [
@@ -812,11 +815,12 @@
      ]
     },
     {
-     "actor": "owner",
+     "actor": "reviewer",
      "what": "G5",
      "via": "cli",
      "wrote": [
-      "production/audiovisual/<SLUG>/record.json"
+      "production/audiovisual/<SLUG>/record.json",
+      "production/audiovisual/<SLUG>/review/independent/film_master-6bc12888e1d8.json"
      ]
     }
    ]
@@ -912,19 +916,18 @@
    "leg": "mx",
    "stage": "voice_listen",
    "gate": "G3",
-   "waiting_on": "owner",
+   "waiting_on": "reviewer",
    "lang": "bn",
-   "next_pattern": "bn\\ \\(AI\\ translation\\):\\ The\\ owner\\ listens\\ to\\ the\\ narration\\ takes\\ of\\ narration\\-elevenlabs\\-00000000\\ and\\ records\\ the\\ approval\\ of\\ exactly\\ those\\ takes\\ \\(job\\ id\\ and\\ takes\\ digest\\ in\\ docs/OWNER_TASKS\\.md,\\ or\\ maison/narration\\-only\\-approval\\.json\\)",
+   "next_pattern": "bn\\ \\(AI\\ translation\\):\\ An\\ independent\\ reviewer\\ that\\ did\\ not\\ make\\ the\\ narration\\ takes\\ of\\ narration\\-elevenlabs\\-00000000\\ checks\\ them\\ and\\ records\\ it\\ \\(review/independent/\\*\\.json,\\ eav\\.independent\\-review/1,\\ subject\\ narration_takes;\\ narration\\-elevenlabs\\-00000000:\\ narration_takes\\ [0-9a-f]{64}\\);\\ no\\ person\\ is\\ asked\\ to\\ listen",
    "class": "designed-gate",
    "category": null,
    "acts": [
     {
-     "actor": "owner",
+     "actor": "reviewer",
      "what": "G3 bn",
      "via": "file",
      "wrote": [
-      "docs/OWNER_TASKS.md",
-      "production/audiovisual/<SLUG>/langs/bn/maison/narration-only-approval.json"
+      "production/audiovisual/<SLUG>/langs/bn/review/independent/narration_takes-c718fa310083.json"
      ]
     }
    ]
@@ -998,18 +1001,19 @@
    "leg": "mx",
    "stage": "watch",
    "gate": "G5",
-   "waiting_on": "owner",
+   "waiting_on": "reviewer",
    "lang": "bn",
-   "next_pattern": "bn\\ \\(AI\\ translation\\):\\ film\\-01:\\ the\\ owner\\ watches\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend,\\ then\\ approves\\ the\\ title\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>/langs/bn\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\.",
+   "next_pattern": "bn\\ \\(AI\\ translation\\):\\ film\\-01:\\ an\\ independent\\ reviewer\\ checks\\ the\\ whole\\ film\\ \\(film/film\\-01/film\\-01\\.mp4\\),\\ its\\ episode\\ names\\ and\\ markers\\ \\(film/film\\-01/film\\.episodes\\.json\\),\\ the\\ shot\\ and\\ episode\\ score\\ reports\\ \\(episode\\ score\\ 100/100\\)\\ and\\ the\\ spend;\\ the\\ title\\ is\\ then\\ approved\\ once:\\ python3\\ \\-m\\ eav\\.cli\\ episodes\\ \\-\\-root\\ <ROOT>/langs/bn\\ \\-\\-film\\ 1\\ \\-\\-approve\\ \\-\\-independent\\-review\\.",
    "class": "designed-gate",
    "category": null,
    "acts": [
     {
-     "actor": "owner",
+     "actor": "reviewer",
      "what": "G5 bn",
      "via": "cli",
      "wrote": [
-      "production/audiovisual/<SLUG>/langs/bn/record.json"
+      "production/audiovisual/<SLUG>/langs/bn/record.json",
+      "production/audiovisual/<SLUG>/langs/bn/review/independent/film_master-31fa963e89da.json"
      ]
     }
    ]
@@ -1159,9 +1163,9 @@
    "leg": "text",
    "stage": "quote",
    "gate": null,
-   "waiting_on": "owner",
+   "waiting_on": "reviewer",
    "lang": null,
-   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>",
+   "next_pattern": "The\\ treatment\\ and\\ its\\ style\\ pack\\ are\\ confirmed\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ reviewer\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>",
    "class": "designed-gate",
    "category": null,
    "acts": []
@@ -1170,9 +1174,9 @@
    "leg": "asr",
    "stage": "quote",
    "gate": null,
-   "waiting_on": "owner",
+   "waiting_on": "reviewer",
    "lang": null,
-   "next_pattern": "The\\ owner\\ confirms\\ the\\ treatment\\ and\\ its\\ style\\ pack\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ owner\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>",
+   "next_pattern": "The\\ treatment\\ and\\ its\\ style\\ pack\\ are\\ confirmed\\ in\\ one\\ step:\\ make\\ proposes\\ no\\ style\\ pack\\ \\(none\\ cleared\\ the\\ margin\\),\\ so\\ the\\ reviewer\\ chooses\\ one;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ treatment\\+style_pack\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review\\ \\-\\-choose\\ <classic\\-literature\\|fable\\|history\\|interview\\-prep\\|political\\-history\\-documentary\\|science\\-explainer>",
    "class": "designed-gate",
    "category": null,
    "acts": []
@@ -1181,9 +1185,9 @@
    "leg": "asr",
    "stage": "quote",
    "gate": null,
-   "waiting_on": "owner",
+   "waiting_on": "reviewer",
    "lang": null,
-   "next_pattern": "The\\ owner\\ confirms\\ the\\ cast:\\ make\\ proposes\\ bn:\\ narrator\\ narrator;\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+   "next_pattern": "The\\ cast\\ is\\ confirmed\\ next:\\ make\\ proposes\\ bn:\\ narrator\\ narrator;\\ en:\\ narrator\\ narrator;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ cast\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review",
    "class": "designed-gate",
    "category": null,
    "acts": []
@@ -1192,9 +1196,9 @@
    "leg": "asr",
    "stage": "quote",
    "gate": null,
-   "waiting_on": "owner",
+   "waiting_on": "reviewer",
    "lang": null,
-   "next_pattern": "The\\ owner\\ confirms\\ the\\ score\\ arc:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 2721894598,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ The\\ owner\\ reads\\ it\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ owner\\ runs:\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-by\\ <owner>\\ \\-\\-quote\\ \"<the\\ owner's\\ words>\"",
+   "next_pattern": "The\\ score\\ arc\\ is\\ confirmed\\ next:\\ make\\ proposes\\ the\\ vcsl\\ route,\\ motif\\ seed\\ 2721894598,\\ 2\\ scene\\(s\\),\\ 0\\ already\\ scored;\\ it\\ is\\ a\\ proposal,\\ not\\ a\\ decision\\.\\ It\\ is\\ read\\ with\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc,\\ then\\ an\\ independent\\ reviewer\\ confirms\\ it\\ \\(no\\ person\\ is\\ asked\\):\\ python3\\ \\-m\\ eav\\.cli\\ make\\-confirm\\ \\-\\-root\\ <ROOT>\\ \\-\\-slot\\ score_arc\\ \\-\\-record\\ \\-\\-sha\\ [0-9a-f]{64}\\ \\-\\-independent\\-review",
    "class": "designed-gate",
    "category": null,
    "acts": []
@@ -1245,43 +1249,15 @@
   }
  ],
  "owner_order": [
-  "confirm",
-  "confirm",
-  "confirm",
-  "G2",
-  "G3",
   "G2",
   "G2",
-  "pick",
-  "G5",
-  "G3 bn",
-  "G5 bn",
+  "G2",
   "G6"
  ],
  "owner_waits": [
   {
-   "name": "confirm treatment+style_pack",
-   "stage": "quote",
-   "class": "designed-gate"
-  },
-  {
-   "name": "confirm cast",
-   "stage": "quote",
-   "class": "designed-gate"
-  },
-  {
-   "name": "confirm score_arc",
-   "stage": "quote",
-   "class": "designed-gate"
-  },
-  {
    "name": "G2 (the provisional quote)",
    "stage": "quote",
-   "class": "designed-gate"
-  },
-  {
-   "name": "G3",
-   "stage": "voice_listen",
    "class": "designed-gate"
   },
   {
@@ -1295,40 +1271,20 @@
    "class": "designed-gate"
   },
   {
-   "name": "pick (the stills)",
-   "stage": "film",
-   "class": "hitm"
-  },
-  {
-   "name": "G5",
-   "stage": "watch",
-   "class": "designed-gate"
-  },
-  {
-   "name": "G3 bn",
-   "stage": "voice_listen",
-   "class": "designed-gate"
-  },
-  {
-   "name": "G5 bn",
-   "stage": "watch",
-   "class": "designed-gate"
-  },
-  {
    "name": "G6 (the staged bundle awaiting the owner's clearance)",
    "stage": "publish",
    "class": "designed-gate"
   }
  ],
  "counts": {
-  "make_runs": 45,
+  "make_runs": 49,
   "rows": 34,
-  "rechecks": 11,
-  "owner": 12,
-  "reviewer": 4,
+  "rechecks": 15,
+  "owner": 4,
+  "reviewer": 12,
   "root": 5,
   "compute": 2,
-  "hitm": 12,
+  "hitm": 11,
   "rerun": 0,
   "setup": 6
  },
@@ -1425,10 +1381,8 @@
   },
   {
    "category": "owner:pick",
-   "who": "owner",
-   "n": {
-    "mx:en": 1
-   }
+   "who": "",
+   "n": {}
   },
   {
    "category": "rerun",
@@ -1475,9 +1429,9 @@
  ],
  "touches": {
   "mx": {
-   "owner designed": 11,
-   "owner hitm": 1,
-   "reviewer": 4,
+   "owner designed": 4,
+   "owner hitm": 0,
+   "reviewer": 12,
    "root": 5,
    "compute": 2,
    "operator": 11,
@@ -1486,9 +1440,9 @@
    "hidden": 2
   },
   "text": {
-   "owner designed": 2,
+   "owner designed": 1,
    "owner hitm": 0,
-   "reviewer": 0,
+   "reviewer": 1,
    "root": 0,
    "compute": 0,
    "operator": 0,
@@ -1497,9 +1451,9 @@
    "hidden": 0
   },
   "asr": {
-   "owner designed": 4,
+   "owner designed": 1,
    "owner hitm": 0,
-   "reviewer": 0,
+   "reviewer": 3,
    "root": 1,
    "compute": 0,
    "operator": 2,
@@ -1583,9 +1537,9 @@
   },
   {
    "touch": "owner:pick",
-   "rows": 1,
+   "rows": 0,
    "verdict": "keep human",
-   "why": "an owner decision outside G1–G6; automating it needs a standing owner decision, not code"
+   "why": "a pick the owner chose to make; since 24 December 2026 the pick waits on a reviewer"
   },
   {
    "touch": "rerun",
@@ -1601,15 +1555,15 @@
   },
   {
    "touch": "owner designed",
-   "rows": 11,
+   "rows": 4,
    "verdict": "keep human",
-   "why": "the owner's designed gates (G1–G3, G5, G6 and the three confirms) are the owner's by design"
+   "why": "the owner's gates (G1 rights, G2 spend, G6 release): money, rights and publishing stay the owner's"
   },
   {
    "touch": "reviewer",
-   "rows": 4,
-   "verdict": "keep human",
-   "why": "the independent reviewer's G4 per scene and language"
+   "rows": 12,
+   "verdict": "safe only if checked",
+   "why": "the independent reviewer's creative gates (G3, G4, G5, the input confirmations, picks and promo drafts): a model or agent that did not make the work; no person is asked (24 December 2026)"
   },
   {
    "touch": "root",

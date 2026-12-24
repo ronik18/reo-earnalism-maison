@@ -1,5 +1,7 @@
 # PROVE and MEASURE
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 The production acceptance protocol. **PROVE** decides whether one version of a film is accepted against a contract that
 was written and frozen before the film was judged. **MEASURE** records what was observed after publication against
 hypotheses written before it. The code is `eav/prove.py`; the commands are in `eav/cli_prove.py`. Every file is under
@@ -9,7 +11,7 @@ hypotheses written before it. The code is `eav/prove.py`; the commands are in `e
 
 After a significant architectural change to the skill (a new pipeline, a new model route, a new gate or review step, a
 change to how a film is assembled). The next real film made with the changed skill is proved. An ordinary film made
-with an unchanged skill does not need PROVE; its own gates (the quality rubric, `qc`, the owner's watch) apply as before.
+with an unchanged skill does not need PROVE; its own gates (the quality rubric, `qc`, the independent review) apply as before.
 
 ## The files
 
@@ -143,15 +145,18 @@ enhancement can be verified by tests while the film is rejected.
   is satisfied only by sources that someone other than the author opened, and for a reading of a fixed text by a
   comparison of the edition with a second printed or public-domain text. An edition can be wrong, and a faithful
   reading then passes every text check.
-- The gate "Human viewer acceptance" is the owner's. It is recorded as satisfied only with the owner's own words
+- The gate "human" of a new contract is "Owner's publish decision", recorded only with the owner's own words
   (`prove-gate --owner-quote`). The same holds for accepting or leaving a critical or high defect and for relaxing a
   contract.
+- A contract frozen earlier with the gate "Human viewer acceptance" needs no person: `prove-gate` records it as satisfied
+  on an independent review accepting that version's `film_sha256` (subject `film_master`), citing the review and no
+  words. Its next version records the change.
 - A reviewer's score is an opinion on record. It is not evidence of how viewers will respond.
 
 ## Three kinds of success
 
 - **Engineering**: the tests pass, the gates hold, the run stayed within budget (tests, gates, `prove-trace`).
-- **Creative**: independent reviewers and the owner accept the film (scores, the human gate).
+- **Creative**: independent reviewers accept the film (scores, gates); the owner decides publication.
 - **Commercial**: published numbers over time (MEASURE).
 
 They are separate. Engineering and creative acceptance say nothing about commercial results.

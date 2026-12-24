@@ -17,7 +17,7 @@ from unittest import mock
 import numpy as np
 import pytest
 
-from eav import (cli, eleven, episodes as episodes_mod, langtext, make, makequote, makestate, narration_bundle,
+from eav import (cli, eleven, episodes as episodes_mod, langtext, make, makequote, makestate,
                  narrorder, orchestrate, quality, shotplan, text as text_mod)
 from eav.record import Record, sha256_file
 
@@ -136,25 +136,6 @@ class ChildRoot:
         assert code == 0, out
 
 
-def owner_approves_child(h, child):
-    """The owner listens to the en takes and approves exactly them, in the child root (the source's approval is the
-    source's: a G3 per language)."""
-    h.actors._note("owner", "G3 en")
-    rec = Record.load(child)
-    job = cli._latest_job(rec, "narration", "film-01")
-    rows, _ = cli._job_units(rec, job)
-    digest = cli._takes_digest(cli._takes_sha256(rec, job, list(rows)))
-    owner_file = h.d / cli.OWNER_RECORD
-    owner_file.parent.mkdir(parents=True, exist_ok=True)
-    with open(owner_file, "a", encoding="utf-8") as f:
-        f.write(f"- {OWNER}: approved narration {job['job_id']} takes {digest[:12]}\n")
-    (child / "maison").mkdir(exist_ok=True)
-    (child / "maison" / narration_bundle.APPROVAL_FILE).write_text(json.dumps({
-        "schema": narration_bundle.APPROVAL_SCHEMA_V2, "edition_slug": h.slug,
-        "jobs": [{"job_id": job["job_id"], "takes_set_sha256": digest}],
-        "owner_listen": {"listened_in_full": True}}), encoding="utf-8")
-
-
 def reviewer_approves_child(h, child, scene):
     h.actors._note("reviewer", f"approve en {scene}")
     return h.actors._cli("plan-shots", "--root", child, "--film", 1, "--scene", scene, "--approve", "--by", "claude",
@@ -195,7 +176,7 @@ def source_to_g5(tmp_path, source=bnen, share=REDO_SHARE):
         rates = json.loads(h.rates.read_text(encoding="utf-8"))
         h.rates.write_text(json.dumps({**rates, "eleven_redo_share": share}), encoding="utf-8")
     rows = h.drive(until_gate="G5", max_runs=60)
-    assert (rows[-1]["stage"], rows[-1]["gate"], rows[-1]["waiting_on"]) == ("watch", "G5", "owner"), rows[-1]
+    assert (rows[-1]["stage"], rows[-1]["gate"], rows[-1]["waiting_on"]) == ("watch", "G5", "reviewer"), rows[-1]
     h.as_imported()   # the source's media recorded as the real import records them (the harness)
     for r in rows:
         r["lang"] = None
@@ -217,8 +198,8 @@ def lane_walk(h, croot, stop=lambda row: False, max_runs=80) -> list:
             break
         if row["stage"] == "narration" and on == "root" and "voices order" in nxt:
             croot.fulfil()
-        elif gate == "G3" and on == "owner":
-            owner_approves_child(h, croot.child)
+        elif gate == "G3" and on == "reviewer":   # no person is asked: an independent review of en's own takes
+            h.actors.reviewer.accepts_narration(EN)
         elif gate == "G4" and on == "reviewer":
             reviewer_approves_child(h, croot.child, nxt.split("--scene ")[1].split()[0].rstrip(";"))
         elif on == "operator" and "plans the en film's episodes" in nxt:
@@ -303,12 +284,12 @@ def test_derived_lane_starts_after_source_g5(walked):
     rows, lane = walked["rows"], walked["lane"]
     assert all(r["lang"] is None for r in rows)
     g5 = next(k for k, r in enumerate(rows) if r["gate"] == "G5")
-    assert g5 == len(rows) - 1 and rows[g5]["waiting_on"] == "owner"   # the source's G5 outranks every derived row
+    assert g5 == len(rows) - 1 and rows[g5]["waiting_on"] == "reviewer"   # the source's G5 outranks every derived row
     assert lane and all(r["lang"] == EN for r in lane)
     # make ran lang-root, split the en takes and wrote the en order in the run after the owner's G5: its first wait is
     # root's ElevenLabs step on that order, then en's own G3, the reviewer's en G4 rows, the operator's en episodes, en G5
-    assert proj(lane) == [("narration", None, "root"), ("voice_listen", "G3", "owner"), ("film", "G4", "reviewer"),
-                          ("film", "G4", "reviewer"), ("film", None, "operator"), ("watch", "G5", "owner")]
+    assert proj(lane) == [("narration", None, "root"), ("voice_listen", "G3", "reviewer"), ("film", "G4", "reviewer"),
+                          ("film", "G4", "reviewer"), ("film", None, "operator"), ("watch", "G5", "reviewer")]
     assert "voices order make/narration/order-001.json" in lane[0]["next"]
     assert all(r["next"].startswith("en (AI translation): ") for r in lane)
     calls = [c[0] for c in walked["spy"].make_calls]
@@ -353,11 +334,11 @@ def test_derived_narration_is_its_own_loop(walked):
     assert [e["detail"]["n"] for e in ordered] == [o["n"] for o in orders]
 
 
-def test_derived_g3_is_owner_per_language(walked):
+def test_derived_g3_is_reviewed_per_language(walked):
     h, lane, child = walked["h"], walked["lane"], walked["croot"].child
     g3 = [r for r in lane if r["gate"] == "G3"]
-    assert len(g3) == 1 and (g3[0]["stage"], g3[0]["waiting_on"], g3[0]["lang"]) == ("voice_listen", "owner", EN)
-    assert (h.root / "maison" / narration_bundle.APPROVAL_FILE).is_file()   # the source's G3 stood all along
+    assert len(g3) == 1 and (g3[0]["stage"], g3[0]["waiting_on"], g3[0]["lang"]) == ("voice_listen", "reviewer", EN)
+    assert cli._approved_voice(Record.load(h.root), h.root, "film-01")["ok"]   # the source's G3 stood all along
     job = cli._latest_job(Record.load(child), "narration", "film-01")["job_id"]
     assert job in g3[0]["next"]
     assert [a for a in h.log if a["what"] == "G3 en"] and cli._approved_voice(Record.load(child), child, "film-01")["ok"]
@@ -365,19 +346,19 @@ def test_derived_g3_is_owner_per_language(walked):
 
 
 def test_derived_g3_not_passed_by_source_approval(tmp_path, no_network):
-    """Before the owner listens to en, the source's approval does not pass en's G3, however often make runs."""
+    """Before en's takes are reviewed, the source's review does not pass en's G3, however often make runs."""
     h, _ = source_to_g5(tmp_path)
     h.actors.owner("G5")
     croot = ChildRoot(h)
     lane = lane_walk(h, croot, stop=lambda r: r["gate"] == "G3")
     assert (lane[-1]["stage"], lane[-1]["gate"], lane[-1]["waiting_on"], lane[-1]["lang"]) == \
-        ("voice_listen", "G3", "owner", EN)
+        ("voice_listen", "G3", "reviewer", EN)
     for _ in range(2):
         again = h.step()
-        assert (again["gate"], again["waiting_on"], lang_of(h)) == ("G3", "owner", EN)
+        assert (again["gate"], again["waiting_on"], lang_of(h)) == ("G3", "reviewer", EN)
     st = makestate.load(h.root)
     assert st["gates"]["G3"]["status"] == "passed"   # the source's own gate, unchanged by the en wait
-    assert st["waiting"] == {**st["waiting"], "gate": "G3", "on": "owner", "lang": EN}
+    assert st["waiting"] == {**st["waiting"], "gate": "G3", "on": "reviewer", "lang": EN}
     assert cli._approved_voice(Record.load(croot.child), croot.child, "film-01") is None
 
 
@@ -395,8 +376,8 @@ def test_derived_shot_plan_waits_on_reviewer(walked):
         assert len(inputs) == 1 and "approved" not in json.loads(
             (child / inputs[0]["path"]).read_text(encoding="utf-8"))
     assert not [c for c in spy.make_calls + h.runner.calls if c[0] == "plan-shots" and "--approve" in c]
-    assert [a["what"] for a in h.log if a["actor"] == "reviewer" and "en" in a["what"]] == \
-        [f"approve en {s}" for s in scenes]
+    assert [a["what"] for a in h.log if a["actor"] == "reviewer" and EN in a["what"].split()] == \
+        ["G3 en"] + [f"approve en {s}" for s in scenes]
 
 
 def _picked(h):

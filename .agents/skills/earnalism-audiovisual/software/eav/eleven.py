@@ -238,7 +238,7 @@ def _roster_voice(roster: dict, language: str, label: str) -> dict:
         slots = lang.get(gender) or []
         v = slots[int(n) - 1] if len(slots) >= int(n) else None
     if not isinstance(v, dict) or not _VOICE_ID.fullmatch(str(v.get("voice_id") or "")):
-        raise ValueError(f"{ROSTER} has no chosen {language} voice for {label!r} (the owner picks it after the "
+        raise ValueError(f"{ROSTER} has no chosen {language} voice for {label!r} (an independent review picks it after the "
                          "audition, plan Task 7); nothing was written")
     return {"voice_id": v["voice_id"], "voice_name": v.get("voice_name"), "settings": v.get("settings") or {}}
 
@@ -724,7 +724,7 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
     script, whose words the exact-text check still holds to the book (issue, settle and import-take match on it).
 
     `owner_round`: {take_id: the owner's own words approving one more take} (eleven reserve --owner-round). After
-    MAX_ROUND takes the owner listens; when the owner then approves another take of that line, this lets exactly one
+    MAX_ROUND takes no more are ordered; when the owner approves another take of that line (credits), this lets exactly one
     take past the cap for each take id it names (the next round only), and the row records `owner_round` with those
     words. The take must also be a --redo. Without it the cap is unchanged.
 
@@ -832,7 +832,7 @@ def reserve(ledger, plan_path, scripts, remaining: int, redo=None, explain=None,
                     continue
                 granted = sum(1 for r in same if r.get("owner_round")) + (1 if tid in owner_round else 0)
                 if rnd > MAX_ROUND + granted:
-                    refused.append(f"{tid} would reach round {rnd}: at most {MAX_ROUND} takes, then the owner listens")
+                    refused.append(f"{tid} would reach round {rnd}: at most {MAX_ROUND} takes; one more needs the owner's own words (--owner-round)")
                     continue
                 reason = f"redo:{redo[tid]}"
             elif tid in redo:

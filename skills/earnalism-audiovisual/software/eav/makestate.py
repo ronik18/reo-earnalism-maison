@@ -220,8 +220,8 @@ def validate(doc) -> list:
             if w["input"] not in INPUT_SLOTS:
                 errs.append(f"waiting.input: must be absent, null or one of INPUT_SLOTS {INPUT_SLOTS}")
             else:
-                if w.get("on") not in ("owner", "nobody"):
-                    errs.append("waiting.input: needs waiting.on owner or nobody")
+                if w.get("on") not in ("owner", "reviewer", "nobody"):
+                    errs.append("waiting.input: needs waiting.on owner, reviewer or nobody")
                 if w.get("gate") is not None:
                     errs.append("waiting.input: an input wait is never a gate (waiting.gate must be null)")
     if isinstance(w, dict) and w.get("review") is not None and w["review"] not in REVIEW_KINDS:

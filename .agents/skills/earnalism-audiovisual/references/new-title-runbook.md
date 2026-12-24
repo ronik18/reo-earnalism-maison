@@ -1,5 +1,7 @@
 # New-title runbook (one page)
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 For a new book, in order. Each step names the command, the owner gate, and where compute is reserved.
 `python3 -m eav.cli <command> --help` is the authority on flags; `Next:` after every command is the only next step.
 Reserve means the job's forecast goes on the ledger when `job` builds it, before anything runs; `import` (or
@@ -74,8 +76,8 @@ configured and the month's and the title's Modal spend plus the job's worst case
 --tonic`, then `cue --fx` (the recorded feedback applies); `film --shots --scene`; `qc`. Anything else is refused
 before a process starts.
 
-Where it stops: the reviewer's plan approval; the owner's still picks (contact sheets `stills/<job>/`); the owner's
-review of each scene film (`review`, only on the owner's stated verdict); a `changes` verdict until cue feedback is
+Where it stops: the reviewer's plan approval; the independent reviewer's still picks (contact sheets `stills/<job>/`)
+and review of each scene film (`review --verdict accept --independent-review`); a `changes` verdict until cue feedback is
 recorded (then it re-mixes and films the scene again); a cap (a `job` that exited 3 is held for the rest of that UTC
 month); a used job id; KEEP spans of an earlier narration (the owner decides; it never passes `--void-keeps`); jobs for
 Colab, batched into a new prompt file per run that queues any,
@@ -105,16 +107,16 @@ the owner decides otherwise), because orchestrate then no longer yields that ste
 |---|---|---|---|---|
 | 1 | Cleared text from Maison | server: `python manage.py export_audiovisual_source <slug> --out src.json`, then `python3 -m eav.cli init src.json --root R --slug S` | none cleared, no work (`init` refuses) | 0 |
 | 2 | Scenes | `python3 -m eav.cli plan --root R` | none | 0 |
-| 3 | Narration, per scene | Parler title with approved narration: `python3 -m eav.cli scene-voice <narration job> --root R --film 1` (0 CU, replaces Eleven), then `python3 -m eav.cli film-estimate --root R --film 1 --rates rates.json` before any job. Otherwise (Eleven; orchestrate builds no stills until every scene is timed) `python3 -m eav.cli split-passages --root R --out O film-01`, then `python3 -m eav.cli import-take --root R --scripts S --audio A ...` (ElevenLabs credits, not CU) | owner picks the voice; 3 failed takes of a passage go to the owner | 0 CU |
+| 3 | Narration, per scene | Parler title with approved narration: `python3 -m eav.cli scene-voice <narration job> --root R --film 1` (0 CU, replaces Eleven), then `python3 -m eav.cli film-estimate --root R --film 1 --rates rates.json` before any job. Otherwise (Eleven; orchestrate builds no stills until every scene is timed) `python3 -m eav.cli split-passages --root R --out O film-01`, then `python3 -m eav.cli import-take --root R --scripts S --audio A ...` (ElevenLabs credits, not CU) | the voice is selected by independent review; 3 failed takes of a passage go to it too | 0 CU |
 | 4 | Scene timing and paper edit | `python3 -m eav.cli scene-timing --root R --film 1 --scene <id>`, then `python3 -m eav.cli plan-shots --root R --film 1 --scene <id>` | `plan-shots --approve --by --reviewer`: Claude plus an independent reviewer, before any generation; over the Wan limit (R12) only with the owner's `--allow-wan-over N --reason` | 0 |
 | 5 | Period check of the world bible | `python3 -m eav.cli lookbook-check --root R` (exit 1 on a period-wrong term; fix the bible first) | a held term needs the owner's reason in `picks/gate-overrides.json` | 0 |
 | 6 | Stills (3 candidates per shot; 1 for a Parler title, `stills_candidates`, 30 Nov 2026; a spec with `"scene"` takes the title's count) | `python3 -m eav.cli job stills --root R --rates rates.json --film 1 --spec stills.json` -> Colab -> `python3 -m eav.cli import` -> `python3 -m eav.cli pick` | owner runs Colab (`RUN = True`); a reviewer checks every candidate at full size | **reserved at `job stills`** (A100 jobs carry an L4 fallback and reserve the dearer run) |
-| 7 | Picks into the scene | `python3 -m eav.cli adopt --root R --spec adopt.json --scene <id>` | the owner's picks | 0 |
+| 7 | Picks into the scene | `python3 -m eav.cli adopt --root R --spec adopt.json --scene <id>` | the independent reviewer's picks | 0 |
 | 8 | Wan shots and depth maps | `python3 -m eav.cli job film_clips ...` -> Colab -> `import` (motion gate); a cut-short job: `job film_clips --resume <job_id> --from <download>` | owner runs Colab; re-running a finished job is refused (Drive manifest, ledger or record), build a new fix id | **reserved at `job film_clips`** (A100 jobs carry an L4 fallback and reserve the dearer run; on an L4 one session renders what fits, the rest by `--resume`); a resume reserves its rest |
 | 9 | Sound effects (optional) | `python3 -m eav.cli job sfx ...` (CPU only) | refused until `rates.json` has a sourced `units_per_hour_cpu`, which is pending from the owner | reserved at `job sfx` once the rate exists |
 | 10 | Music and cue | `python3 -m eav.cli job music ...` -> `import` -> `python3 -m eav.cli cue --root R --scene <id> --stems <music job> --pick --tonic D` | owner runs Colab | reserved at `job music` |
 | 11 | Scene film | `python3 -m eav.cli film --root R --shots --scene <id> --logo L --end-card E --title T --author A` | none | 0 |
-| 12 | Checks | `python3 -m eav.cli qc --root R` (includes the `faces` gate and `qc/<scene>-faces.jpg`) | the minute anomaly review in `SKILL.md`; owner review of the first package | 0 |
+| 12 | Checks | `python3 -m eav.cli qc --root R` (includes the `faces` gate and `qc/<scene>-faces.jpg`) | the minute anomaly review in `SKILL.md`; independent review of the first package | 0 |
 | 13 | Audio to Maison | `python3 -m eav.cli bundle-audio --root R --out B`, then `attach_audiovisual_audio stage` | the completed clearance record needs no approval; publish only when told and where told | 0 |
 
 Fixing a defect costs a re-run. Job naming (owner, 29 Nov 2026): a first attempt carries no `-rN` suffix; `-r1`

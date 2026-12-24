@@ -32,6 +32,7 @@ import unicodedata
 from pathlib import Path
 
 from . import colab_jobs, lexlint
+from . import indreview
 from .record import Record
 
 SCHEMA = "eav.refs/1"
@@ -554,7 +555,8 @@ def _attestation(by, quote) -> tuple:
     return by.strip(), quote.strip()
 
 
-def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, signoff=(), repo=None) -> Path:
+def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, signoff=(), repo=None,
+           review=False) -> Path:
     """Freeze the owner's picks: {name: {"job", "file"}} -> refs/refs.json {name: {job, file, sha256, by, quote,
     check}}.
 
@@ -572,9 +574,17 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, 
     `signoff` names the picks the owner signs off although the check line does not call them clean (owner, 16 Dec
     2026): a reviewed candidate with no defect above medium (`_signed_off`). What the sign-off carries is kept in the
     entry ("signed_off") and in the refs/frozen event. A name not in `signoff` still needs a clean candidate; the mask
-    and precision checks of an edit are the same with and without it."""
+    and precision checks of an edit are the same with and without it.
+
+    `review` True is the freeze with no person (owner, 24 December 2026): each pick's sha256 must be accepted by an
+    independent review (eav.indreview, subject reference_sheet); the entry names the reviewer as `by`, cites the
+    record and carries no quote. `by`/`quote` are then not passed."""
     root = Path(root)
-    by, quote = _attestation(by, quote)
+    if review:
+        if by or quote:
+            raise RefStop("a freeze on an independent review takes no --by and no --quote: the record names its reviewer")
+    else:
+        by, quote = _attestation(by, quote)
     if not isinstance(picks, dict) or not picks:
         raise RefStop("picks must be a non-empty {name: {job, file}}")
     signoff = set(signoff or ())
@@ -585,6 +595,11 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, 
     record = Record.load(root)
     jobs, _ = colab_jobs._imported_images(record)
     doc = load(root)
+    chars = _bible(root).get("characters")
+    if isinstance(chars, dict):
+        lost = [n for n in picks if n.startswith("anchor-") and character_of(n, chars) is None]
+        if lost:
+            raise RefStop(_unowned(lost, chars, root / BIBLE))
     known = _known_maps(root, record)   # {} for a title that never registered a guide
     allowed = set(picks) if replace is True else set(replace or ())
     for name, pick in picks.items():
@@ -593,6 +608,11 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, 
             raise RefStop(f"the pick of {name} must be {{job, file}}, not {pick!r}")
         job, fname = pick.get("job"), pick.get("file")
         file, digest, _ = _recorded(record, job, fname)
+        cited = None
+        if review:
+            cited, why = indreview.find(root, "reference_sheet", digest)
+            if not cited:
+                raise RefStop(f"{name}: {indreview.how('reference_sheet', digest)} ({why})")
         if known:   # the bytes, whatever they are called and whatever job holds them
             hit = known.get(digest) or known.get(_pixels(file))
             if hit:
@@ -616,12 +636,15 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, 
         if old is not None and {k: old.get(k) for k in entry} != entry and name not in allowed:
             raise RefStop(f"{name} is frozen to {old['job']}/{old['file']} ({old['sha256'][:12]}); a new pick "
                           "replaces it only with replace (refpipe-freeze --replace NAME)")
-        doc[sec][name] = {**entry, "by": by, "quote": quote, "check": report.relative_to(root).as_posix(),
+        who = {"by": cited["reviewer"], "independent_review": cited} if review else {"by": by, "quote": quote}
+        doc[sec][name] = {**entry, **who, "check": report.relative_to(root).as_posix(),
                           **({} if held is None else {"mask_check": held}),
                           **({} if rows is None else {"import_check": rows}),
                           **({} if signed is None else {"signed_off": signed})}
     out = _write(root, doc)
-    record.event("refs", "frozen", {"names": sorted(picks), "by": by, "quote": quote,
+    who = {"by": sorted({doc[section(n)][n]["by"] for n in picks}), "independent_review": True} if review \
+        else {"by": by, "quote": quote}
+    record.event("refs", "frozen", {"names": sorted(picks), **who,
                                     "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
                                     **({"signed_off": carried} if carried else {})})
     return out
@@ -1327,6 +1350,28 @@ def bible_id(who: str, chars) -> str:
     return next((c for c in sorted(chars) if str(c).replace("_", "") == who), None)
 
 
+def character_of(anchor: str, chars) -> str:
+    """The world-bible character an anchor name belongs to: the one whose "anchor_refs" lists that very name; else the
+    one the whole name spells (anchor-rahamat-after is rahamat_after, not rahamat); else the one its <who> names
+    (`bible_id`; "mini" cannot name mini_child, so mini_child lists anchor-mini-default). None when no character owns
+    it; RefStop when two list it."""
+    if not isinstance(chars, dict):
+        return None
+    owners = [c for c, entry in chars.items() if isinstance(entry, dict) and isinstance(entry.get("anchor_refs"), list)
+              and anchor in entry["anchor_refs"]]
+    if len(owners) > 1:
+        raise RefStop(f"{anchor} is listed in the anchor_refs of {', '.join(sorted(owners))}; one character owns a "
+                      "reference sheet")
+    if owners:
+        return owners[0]
+    return bible_id(anchor[len("anchor-"):].replace("-", ""), chars) or bible_id(_who(anchor), chars)
+
+
+def _unowned(names, chars, bp) -> str:
+    return (f"frozen anchors of {', '.join(sorted({_who(n) for n in names}))} name no character of {bp}: add the character to the bible (its "
+            "id is the anchor's <who>), or list the anchor in that character's anchor_refs, then freeze again")
+
+
 def bind_bible(root, repo) -> list:
     """Name the frozen anchors in the world bible (lesson 6 of 14 Dec 2026: an anchor is the owner's frozen pick): for
     every character with a frozen anchor-<who>-<state>, characters[who].anchor_files[state] = {path (repo-relative),
@@ -1346,9 +1391,9 @@ def bind_bible(root, repo) -> list:
     for name in sorted(load(root)["anchors"]):
         short, state = _who(name), name[len("anchor-") + len(_who(name)) + 1:]
         ref = resolve(root, name, record)
-        who = bible_id(short, chars)
+        who = character_of(name, chars)
         if who is None or not isinstance(chars[who], dict):
-            missing.append(short)
+            missing.append(name)
             continue
         p, _, _ = _recorded(record, ref["job"], ref["file"])
         entry = {"path": p.resolve().relative_to(repo).as_posix(), "sha256": ref["sha256"], "ref": name}
@@ -1359,8 +1404,7 @@ def bind_bible(root, repo) -> list:
         state = chars[who].get("default_state") if chars[who].get("default_state") in files else sorted(files)[0]
         chars[who]["anchor_file"] = {k: files[state][k] for k in ("path", "sha256")}
     if missing:
-        raise RefStop(f"frozen anchors of {', '.join(sorted(set(missing)))} name no character of {bp}: add the "
-                      "character to the bible (its id is the anchor's <who>), then freeze again")
+        raise RefStop(_unowned(missing, chars, bp))
     text = json.dumps(bible, indent=1, ensure_ascii=False) + "\n"
     if bound and text != bp.read_text(encoding="utf-8"):
         tmp = bp.with_suffix(".json.tmp")
@@ -1540,7 +1584,7 @@ def _traits(bible: dict, anchor: str, need: bool) -> tuple:
     otherwise ("", "person")."""
     who = _who(anchor)
     chars = bible.get("characters")
-    cid = bible_id(who, chars)
+    cid = character_of(anchor, chars)
     entry = chars[cid] if cid is not None and isinstance(chars[cid], dict) else {}
     traits = entry.get("shot_traits")
     # Normalised before the required check: "." or " ... " is no trait, and must not pass as one.

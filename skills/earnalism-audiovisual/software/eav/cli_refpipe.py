@@ -58,13 +58,16 @@ def cmd_sheets_spec(args):
 
 def cmd_freeze(args):
     picks = _read(args.picks, "--picks <{name: {job, file}} JSON>")
-    if not (args.by or "").strip() or not (args.quote or "").strip():
-        raise ValueError("pass --by <who picked> and --quote <the owner's own words choosing these picks>; a frozen "
-                         "pick is the owner's and the record shows it")
+    review = bool(args.independent_review)
+    if not review and (not (args.by or "").strip() or not (args.quote or "").strip()):
+        raise ValueError("pass --independent-review (review/independent/*.json accepts each pick's sha256; no person "
+                         "is asked), or --by <owner> and --quote <the owner's own words> for picks the owner made")
     from .cli import REPO
     out = refsheets.freeze(args.root, picks, by=args.by, quote=args.quote, replace=list(args.replace or ()),
-                           signoff=list(args.signoff or ()), repo=REPO)
-    print(f"Froze {len(picks)} reference(s) in {out}, picked by {args.by.strip()}: {', '.join(sorted(picks))}.")
+                           signoff=list(args.signoff or ()), repo=REPO, review=review)
+    print(f"Froze {len(picks)} reference(s) in {out}, "
+          + ("on their independent reviews" if review else f"picked by {args.by.strip()}")
+          + f": {', '.join(sorted(picks))}.")
     frozen = refsheets.load(args.root)
     for name in sorted(args.signoff or ()):   # what the owner's sign-off carries, said at the freeze
         entry = next((sec[name] for sec in frozen.values() if isinstance(sec, dict) and name in sec), {})
@@ -72,7 +75,7 @@ def cmd_freeze(args):
         if not carried:
             print(f"  {name}: clean on the check line; the sign-off carries nothing.")
             continue
-        print(f"  {name}: frozen on the owner's sign-off, reviewed by {carried.get('reviewer') or 'a reviewer'}, with "
+        print(f"  {name}: frozen on {'the independent review' if review else 'the owner' + chr(39) + 's sign-off'}, reviewed by {carried.get('reviewer') or 'a reviewer'}, with "
               f"{len(carried['defects'])} recorded defect(s) and {len(carried['machine'])} check line row(s) that did "
               "not pass:")
         for d in carried["defects"]:
@@ -250,8 +253,11 @@ def register(add, commands) -> None:
     s.add_argument("--out", help="the spec to write (default <root>/specs/sheets.json; never overwritten)")
     s = add("refpipe-freeze", help="reference-v1: freeze the owner's sheet and plate picks by sha256 in refs/refs.json")
     s.add_argument("--picks", help='{"anchor-<name>-<state>" | "plate-<location>-<tod>": {"job", "file"}}')
-    s.add_argument("--by", help="who picked (required; recorded in refs.json and the record)")
-    s.add_argument("--quote", help="the owner's own words choosing these picks (required; recorded)")
+    s.add_argument("--by", help="for picks the owner made: who picked (recorded in refs.json and the record)")
+    s.add_argument("--quote", help="for picks the owner made: the owner's own words choosing them (recorded)")
+    s.add_argument("--independent-review", action="store_true",
+                   help="freeze on review/independent/*.json accepting each pick's sha256 (subject reference_sheet); "
+                        "no --by, no --quote, no person")
     s.add_argument("--replace", action="append", metavar="NAME", help="a frozen name the new pick may replace")
     s.add_argument("--signoff", action="append", metavar="NAME",
                    help="a pick the owner signs off by name although the check line does not call it clean: only a "

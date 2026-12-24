@@ -1,5 +1,7 @@
 # Sound cues: foley and ambience on the word that asks for them
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 The score (`cue`) answers the story's emotion; sound cues answer its *nouns and verbs*. When the narrator says
 "coins", "thunder", "tore the cloth", the matching sound lands on that word's onset, not near it, and the music
 leaves room for it. `eav/soundcues.py` proposes the cues; the `cue --fx` stage mixes them.
@@ -38,7 +40,7 @@ The printed report lists `time  sound <- word`; read it, listen to the cue mix, 
 ## What it will not do
 
 It does not choose or buy sounds (the library and its licences are the owner's), does not invent a sound for a
-word the lexicon lacks (add the stem and a licensed file), and does not replace the owner's listen: a cue that
+word the lexicon lacks (add the stem and a licensed file), and does not replace the independent review of the mix: a cue that
 fights the voice is cut, and the lesson goes to `lessons.md`.
 
 ## Measured audio acceptance (`audio-check`)

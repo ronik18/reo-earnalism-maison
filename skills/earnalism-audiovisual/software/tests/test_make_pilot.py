@@ -82,7 +82,11 @@ G6_END = ("publish", "G6", "owner", None)   # the staged bundle awaiting the own
 # job is built. It cannot be avoided honestly: no bound knowable at G2 from the timing and the planning rules stays
 # under the US$6 title cap (task-f6b-report.md), and the decided figure is never padded.
 # Pinned by test_g2_reopens_once_at_the_shot_plan_approval.
-DESIGNED_OWNER_ORDER = ["confirm", "confirm", "confirm", "G2", "G3", "G2", "G2", "pick", "G5", "G3 bn", "G5 bn", "G6"]
+# the waits a person or a reviewer meets, in design order (G4's plan review apart). Since 24 December 2026 no person is
+# asked about creative work: the confirms, G3, the pick and G5 are a reviewer's; only the spend (G2) and the release (G6)
+# stay the owner's.
+DESIGNED_ORDER = ["confirm", "confirm", "confirm", "G2", "G3", "G2", "G2", "pick", "G5", "G3 bn", "G5 bn", "G6"]
+OWNER_ORDER = ["G2", "G2", "G2", "G6"]
 REPRICE_REOPEN = "the approved shot plans' worst case"
 CLOSING_WAIT = "The operator writes the spoken closing words"
 OWNER_EVENTS = (make.QUOTE_EVENT, make.INPUT_EVENT, ("episodes", "owner_approved"), ("film_estimate", "owner_decided"))
@@ -93,12 +97,12 @@ def proj(row) -> tuple:
     return row["stage"], row["gate"], row["waiting_on"], row.get("lang"), row["next"]
 
 
-def pilot_owner_waits(rows) -> list:
-    """The owner's waits in walk order, named by gate or, for a wait with no gate, by what is confirmed, picked or
-    decided; a derived language's wait carries its code ("G3 bn")."""
+def pilot_owner_waits(rows, who=("owner",)) -> list:
+    """The owner's waits in walk order (or `who`'s), named by gate or, for a wait with no gate, by what is confirmed,
+    picked or decided; a derived language's wait carries its code ("G3 bn")."""
     out = []
     for r in rows:
-        if r["waiting_on"] != "owner":
+        if r["waiting_on"] not in who:
             continue
         name = r["gate"] or ("confirm" if "make-confirm --root" in r["next"] else
                              "pick" if "eav.cli pick" in r["next"] else
@@ -106,6 +110,11 @@ def pilot_owner_waits(rows) -> list:
                              "estimate" if "film-estimate --root" in r["next"] else "?")
         out.append(f"{name} {r['lang']}" if r.get("lang") else name)
     return out
+
+
+def designed_waits(rows) -> list:
+    """The designed gates' waits, the owner's and the reviewer's, in walk order (the reviewer's G4 plan review apart)."""
+    return pilot_owner_waits([r for r in rows if r.get("gate") not in ("G4",)], ("owner", "reviewer"))
 
 
 def quote_basis(detail) -> str:
@@ -121,15 +130,15 @@ def watched_real() -> list:
 
 
 def owner_marks(h) -> tuple:
-    """Everything only the owner writes, across the title root and each derived language's root: the owner's events
-    (detail.by) and the owner-authored files (_pilotreport.role_of) with their sha256."""
+    """Everything only the owner or a reviewer writes, across the title root and each derived language's root: the
+    events naming who (detail.by) and their files (_pilotreport.role_of) with their sha256."""
     events = []
     for lang in h.langs:
         rp = h.root_of(lang) / "record.json"
         if rp.is_file():
             events += [(lang, e["stage"], e["result"], e["at"]) for e in Record.load(h.root_of(lang)).data["events"]
                        if isinstance(e.get("detail"), dict) and e["detail"].get("by")]
-    files = {p: s for p, s in snapshot(h.d).items() if role_of(p) == "owner"}
+    files = {p: s for p, s in snapshot(h.d).items() if role_of(p) in ("owner", "reviewer")}
     return events, files
 
 
@@ -288,12 +297,12 @@ def pilot_walk(tmp_path, max_runs=160) -> dict:
         rows.append(row)
         if proj(row)[:4] == G6_END:
             break
-        if row["waiting_on"] == "owner":
+        if row["waiting_on"] in ("owner", "reviewer"):
             before = owner_marks(h)
             again = h.step()
             row["recheck_wrote"], row["recheck_events"] = audit.cut()
             assert proj(again) == proj(row), f"run {row['run']}: the owner's wait moved with nobody acting: {again}"
-            assert owner_marks(h) == before, f"run {again['run']}: make wrote an owner event or file"
+            assert owner_marks(h) == before, f"run {again['run']}: make wrote an owner's or reviewer's event or file"
             rechecked += 1
         if fault_take is None and row["stage"] == "narration" and row["waiting_on"] == "root" \
                 and row["lang"] is None and "voices order" in row["next"]:
@@ -301,7 +310,7 @@ def pilot_walk(tmp_path, max_runs=160) -> dict:
             if why:
                 blocked = {"run": row["run"], "row": row, "why": why}
                 break
-        if not cleared and row["lang"] is None and row["gate"] == "G3" and row["waiting_on"] == "owner":
+        if not cleared and row["lang"] is None and row["gate"] == "G3" and row["waiting_on"] == "reviewer":
             h.providers.faults, cleared = {}, True
         n = len(h.log)
         audit.begin(row["next"])
@@ -374,11 +383,11 @@ def test_leg_b_g2_does_not_reopen_for_the_closing(leg_b):
     head = rows[:o1]
     closing = [i for i, r in enumerate(head) if CLOSING_WAIT in r["next"]]
     g2 = [i for i, r in enumerate(head) if r["gate"] == "G2" and r["waiting_on"] == "owner"]
-    confirms = [i for i, r in enumerate(head) if r["waiting_on"] == "owner" and "make-confirm --root" in r["next"]]
+    confirms = [i for i, r in enumerate(head) if r["waiting_on"] == "reviewer" and "make-confirm --root" in r["next"]]
     assert len(closing) == 1 and len(g2) == 1 and len(confirms) == 3, [proj(r)[:4] for r in head]
     assert max(confirms) < closing[0] < g2[0]
     assert proj(head[closing[0]])[:4] == ("quote", None, "operator", None)
-    assert pilot_owner_waits(head) == DESIGNED_OWNER_ORDER[:4]
+    assert designed_waits(head) == DESIGNED_ORDER[:4]
     assert not [r for r in head if "The quote changed since the owner decided it" in r["next"]]
 
 
@@ -392,7 +401,8 @@ def test_pilot_reaches_the_staged_bundle_at_g6(piloted):
 
 
 def test_owner_waits_in_design_order(piloted):
-    assert pilot_owner_waits(piloted["rows"]) == DESIGNED_OWNER_ORDER
+    assert designed_waits(piloted["rows"]) == DESIGNED_ORDER
+    assert pilot_owner_waits(piloted["rows"]) == OWNER_ORDER   # money (G2) and the release (G6) only
 
 
 def test_g2_reopens_once_at_the_shot_plan_approval(piloted):
@@ -417,13 +427,18 @@ def test_g2_reopens_once_at_the_shot_plan_approval(piloted):
 
 
 def test_owner_wait_does_not_move_without_the_owner(piloted):
-    assert piloted["rechecked"] == len([r for r in piloted["rows"] if r["waiting_on"] == "owner"]) - 1   # all but G6
+    assert piloted["rechecked"] == len([r for r in piloted["rows"] if r["waiting_on"] in ("owner", "reviewer")]) - 1
 
 
 def test_gates_passed_only_by_owner_events(piloted):
     ev = Record.load(piloted["h"].root).data["events"]
-    owner_ev = [e for e in ev if (e["stage"], e["result"]) in OWNER_EVENTS]
-    assert owner_ev and {e["detail"]["by"] for e in owner_ev} == {OWNER}
+    money = [e for e in ev if (e["stage"], e["result"]) in (make.QUOTE_EVENT, ("film_estimate", "owner_decided"))]
+    assert money and {e["detail"]["by"] for e in money} == {OWNER}
+    # the creative gates were passed by the independent reviewer, recorded as itself: never as the owner, never quoted
+    creative = [e for e in ev if (e["stage"], e["result"]) in (make.INPUT_EVENT, ("episodes", "review_approved"))]
+    assert creative and all(e["detail"]["by"] == "stub-reviewer-agent" and e["detail"]["independent_review"]
+                            and "quote" not in e["detail"] for e in creative)
+    assert not [e for e in ev if (e["stage"], e["result"]) == ("episodes", "owner_approved")]
 
 
 def test_quote_provisional_then_measured_within_real_caps(piloted):
@@ -500,12 +515,12 @@ def test_no_unlogged_writes(piloted):
 # lane derives bn's paper edits and world bible from the source's (langedit.derive_input) and copies the source's
 # cue and fx specs, so no operator act writes them in bn. Pinned: a new one needs a reviewed test edit.
 MAKE_WRITES_FOR_A_PERSON = [
-    (38, "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s001.input.json", "operator"),
-    (38, "production/audiovisual/<SLUG>/langs/bn/specs/world-bible.json", "operator"),
-    (39, "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s002.input.json", "operator"),
-    (41, "production/audiovisual/<SLUG>/langs/bn/specs/f01s001.cue.json", "operator"),
-    (41, "production/audiovisual/<SLUG>/langs/bn/specs/f01s002.cue.json", "operator"),
-    (41, "production/audiovisual/<SLUG>/langs/bn/specs/f01s002.fx.json", "operator"),
+    (40, "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s001.input.json", "operator"),
+    (40, "production/audiovisual/<SLUG>/langs/bn/specs/world-bible.json", "operator"),
+    (42, "production/audiovisual/<SLUG>/langs/bn/film/film-01/shots/f01s002.input.json", "operator"),
+    (45, "production/audiovisual/<SLUG>/langs/bn/specs/f01s001.cue.json", "operator"),
+    (45, "production/audiovisual/<SLUG>/langs/bn/specs/f01s002.cue.json", "operator"),
+    (45, "production/audiovisual/<SLUG>/langs/bn/specs/f01s002.fx.json", "operator"),
 ]
 
 
@@ -551,10 +566,9 @@ def test_owner_events_only_in_owner_acts(piloted):
          if isinstance(e.get("detail"), dict) and e["detail"].get("by") == OWNER])
 
 
-# the owner-authored files of the walk: only the designed owner files (the G3 approval of each language's takes and
-# its line in the owner's record, the stills pick's choices); the export carries G1, so no rights file is written
-OWNER_FILES = {"docs/OWNER_TASKS.md", "production/audiovisual/<SLUG>/maison/narration-only-approval.json",
-               "production/audiovisual/<SLUG>/langs/bn/maison/narration-only-approval.json", "choices-<JOB>.json"}
+# the owner-authored files of the walk: none. The creative approvals that used to be the owner's files are review
+# records and reviewer's picks; the export carries G1, so no rights file is written
+OWNER_FILES = set()
 
 
 def test_owner_authored_files_are_only_the_designed_ones(piloted):
@@ -562,6 +576,9 @@ def test_owner_authored_files_are_only_the_designed_ones(piloted):
     wrote = {p for _, a in _all_acts(piloted["rows"]) for p in a["wrote"] if role_of(p) == "owner"}
     norm = {re.sub(r"^choices-.+\.json$", "choices-<JOB>.json", p.replace(h.slug, "<SLUG>")) for p in wrote}
     assert norm == OWNER_FILES and len(wrote) == len(OWNER_FILES)
+    reviewed = {p for _, a in _all_acts(piloted["rows"]) for p in a["wrote"] if role_of(p) == "reviewer"}
+    assert any("/review/independent/narration_takes-" in p for p in reviewed)
+    assert any("/review/independent/film_master-" in p for p in reviewed)
 
 
 def test_every_written_file_has_a_role(piloted):
@@ -597,18 +614,18 @@ def test_role_of_every_written_file(piloted):
 # G5 (P6 Task 7, the F7 harness residual): the stub compute leaves them in their imported form before the source's
 # shot-score, so as_imported only records them (test_derived_episode_score_equals_the_source_score).
 EXPECTED_HIDDEN = [
-    (22, "operator", "production/audiovisual/<SLUG>/film/film-01/episode-names.json", "root"),
-    (31, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-drone-2721894598.wav", "compute"),
-    (31, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-phrase-2721894600.wav", "compute"),
-    (31, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-solo-2721894599.wav", "compute"),
-    (31, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/licences.json", "compute"),
-    (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-drone-2721894598.wav", "compute"),
-    (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-end_sting.wav", "compute"),
-    (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-phrase-2721894600.wav", "compute"),
-    (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-solo-2721894599.wav", "compute"),
-    (32, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/licences.json", "compute"),
-    (40, "operator", "production/audiovisual/<SLUG>/langs/bn/film/film-01/episode-names.json", "root"),
-    (40, "operator", "production/audiovisual/<SLUG>/langs/bn/quality/episode-review-01.json", "root"),
+    (24, "operator", "production/audiovisual/<SLUG>/film/film-01/episode-names.json", "root"),
+    (33, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-drone-2721894598.wav", "compute"),
+    (33, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-phrase-2721894600.wav", "compute"),
+    (33, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/f01s001-solo-2721894599.wav", "compute"),
+    (33, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s001/licences.json", "compute"),
+    (34, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-drone-2721894598.wav", "compute"),
+    (34, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-end_sting.wav", "compute"),
+    (34, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-phrase-2721894600.wav", "compute"),
+    (34, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/f01s002-solo-2721894599.wav", "compute"),
+    (34, "operator", "production/audiovisual/<SLUG>/music/<SLUG>-music-f01s002/licences.json", "compute"),
+    (44, "operator", "production/audiovisual/<SLUG>/langs/bn/film/film-01/episode-names.json", "root"),
+    (44, "operator", "production/audiovisual/<SLUG>/langs/bn/quality/episode-review-01.json", "root"),
 ]
 
 
@@ -632,7 +649,6 @@ KNOWN_HITM = {
     ("mx", "frames:closing", None): 1,
     ("mx", "paper-edit", None): 2,
     ("mx", "specs:stills", None): 1, ("mx", "specs:film_clips", None): 1, ("mx", "specs:music", None): 1,
-    ("mx", "owner:pick", None): 1,
     ("mx", "import:local-music", None): 2,
     ("mx", "episodes:plan", "bn"): 1,
     ("mx", "bundle-audio", None): 1, ("mx", "bundle-audio", "bn"): 1,
@@ -642,9 +658,9 @@ KNOWN_HITM = {
 }
 # the human touches per title (_pilotreport.human_touches; the task report and the P6 report read them)
 TOUCHES = {
-    "mx": {"owner designed": 11, "owner hitm": 1, "reviewer": 4, "root": 5, "compute": 2, "operator": 11,
+    "mx": {"owner designed": 4, "owner hitm": 0, "reviewer": 12, "root": 5, "compute": 2, "operator": 11,
            "rerun": 0, "setup": 6, "hidden": 2},
-    "text": {"owner designed": 2, "owner hitm": 0, "reviewer": 0, "root": 0, "compute": 0, "operator": 0,
+    "text": {"owner designed": 1, "owner hitm": 0, "reviewer": 1, "root": 0, "compute": 0, "operator": 0,
              "rerun": 0, "setup": 6, "hidden": 0},
 }
 
@@ -977,7 +993,7 @@ def test_pilot_measured_figures_pinned_only_on_the_recorded_toolchain(monkeypatc
     monkeypatch.setattr(_media, "toolchain_fingerprint", lambda: dict(OTHER_BUILD))
     compare_pilot_doc(g, other)              # another build: only the measured figures may differ
     breaks = {
-        "an owner wait order": lambda d: d["owner_order"].__setitem__(4, "G2"),
+        "an owner wait order": lambda d: d["owner_order"].__setitem__(0, "G6"),
         "a gate": lambda d: d["transcript"][19].__setitem__("gate", "G3"),
         "who is waited on": lambda d: d["transcript"][19].__setitem__("waiting_on", "operator"),
         "a credit count": lambda d: d["transcript"][11].__setitem__(

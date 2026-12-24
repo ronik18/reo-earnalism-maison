@@ -7,7 +7,7 @@ item, spends or publishes.
 
 ## What it is
 
-Before the owner watches a finished film (G5), a P5-aware `make` ([make](make.md): the title carries `make/p5_aware`) reads the reports
+Before a finished film is reviewed (G5), a P5-aware `make` ([make](make.md): the title carries `make/p5_aware`) reads the reports
 the toolkit already writes and puts one report beside the film. It is the one place the owner sees, per dimension, what passed, what
 failed and what was never run. It adds no new measurement and no number of its own: every threshold is a **reference** to the gate that
 exists in the code (`shotscore.THRESHOLD`, `quality.QUALITY_MIN`, ...), so a gate that moves moves the rubric with it. A title without

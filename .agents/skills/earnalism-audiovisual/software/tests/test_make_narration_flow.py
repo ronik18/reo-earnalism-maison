@@ -22,7 +22,7 @@ from unittest import mock
 import numpy as np
 import pytest
 
-from eav import cli, eleven, make, makestate, narrorder, orchestrate, quality
+from eav import cli, eleven, indreview, make, makestate, narrorder, orchestrate, quality
 from eav.record import Record
 
 from tests._makeharness import Harness, _in_process, no_network  # noqa: F401  (no_network: the fixture)
@@ -33,8 +33,15 @@ from tests.test_make_golden import pattern_of
 GIANT = "the-selfish-giant"
 CLOSING = "The end"
 EAV = Path(make.__file__).resolve().parent
-G3_TEXT = ("The owner listens to the narration takes of {job} and records the approval of exactly those takes (job id "
-           "and takes digest in docs/OWNER_TASKS.md, or maison/narration-only-approval.json)")
+G3_TEXT = ("An independent reviewer that did not make the narration takes of {job} checks them and records it "
+           "(review/independent/*.json, eav.independent-review/1, subject narration_takes; {job}: narration_takes "
+           "{digest}); no person is asked to listen")
+
+
+def g3_text(h) -> str:
+    rec = Record.load(h.root)
+    job = cli._latest_job(rec, "narration", "film-01")
+    return G3_TEXT.format(job=job["job_id"], digest=cli._takes_now(rec, job))
 CLEAN, FAULTY = 92.0, 62.0
 
 
@@ -181,10 +188,10 @@ def first_take(h) -> str:
 def test_order_then_root_then_score_then_g3(tmp_path, no_network):
     h, root = giant(tmp_path)
     rows = narrate(h, root)
-    assert proj(rows) == [("narration", None, "root"), ("voice_listen", "G3", "owner")]
+    assert proj(rows) == [("narration", None, "root"), ("voice_listen", "G3", "reviewer")]
     assert "order make/narration/order-001.json" in rows[0]["next"] and "make never reserves" in rows[0]["next"]
     jid = job_id(h)
-    assert rows[1]["next"] == G3_TEXT.format(job=jid)   # the frozen G3 sentence
+    assert rows[1]["next"] == g3_text(h)   # the frozen G3 sentence
     assert [o["n"] for o in orders(h)] == [1] and orders(h)[0]["kind"] == "first" and root.orders == [1]
     assert sorted(p.name for p in (h.root / narrorder.DIR).glob("order-*")) == ["order-001.json", "order-001.sha256"]
     ordered = events(h, *make.ORDER_EVENT)
@@ -204,6 +211,31 @@ def test_order_then_root_then_score_then_g3(tmp_path, no_network):
     assert h.step()["stage"] == "film"
 
 
+def test_an_independent_review_of_the_takes_passes_g3_and_says_nobody_listened(tmp_path, no_network, monkeypatch):
+    """Owner, 24 December 2026: no person is asked to listen. With no validated hearer for the language the gate records
+    the review as such; a review of other bytes does not pass."""
+    monkeypatch.setattr(indreview, "hearers", lambda lang="en", policy=None: [])
+    h, root = giant(tmp_path)
+    rows = narrate(h, root)
+    assert proj(rows)[-1] == ("voice_listen", "G3", "reviewer")
+    rec = Record.load(h.root)
+    job = cli._latest_job(rec, "narration", "film-01")
+    review = h.root / indreview.DIR / "takes.json"
+    review.parent.mkdir(parents=True, exist_ok=True)
+    doc = {"schema": indreview.SCHEMA, "reviewer": "reviewer-agent", "reviewer_kind": "agent", "maker": "root",
+           "at": "2026-12-24T00:00:00+00:00", "verdict": "accept",
+           "subjects": [{"kind": "narration_takes", "sha256": "0" * 64}], "checked": ["the take records"],
+           "findings": [], "listening": "nobody"}
+    review.write_text(json.dumps(doc), encoding="utf-8")
+    assert h.step()["gate"] == "G3"
+    doc["subjects"][0]["sha256"] = cli._takes_now(rec, job)
+    review.write_text(json.dumps(doc), encoding="utf-8")
+    assert h.step()["stage"] == "film"
+    g3 = makestate.load(h.root)["gates"]["G3"]
+    assert (g3["status"], g3["evidence"]["result"], g3["evidence"]["listening"]) == ("passed", "independent_review",
+                                                                                  "nobody")
+
+
 def test_redo_round_then_g3(tmp_path, no_network):
     h, root = giant(tmp_path, share=0.5)
     h.step()   # make splits and writes order 1
@@ -211,14 +243,14 @@ def test_redo_round_then_g3(tmp_path, no_network):
     root.faults[take] = 1   # the first take of it is truncated; the redo is clean
     root.fulfil()
     rows = narrate(h, root)
-    assert proj(rows) == [("narration", None, "root"), ("voice_listen", "G3", "owner")]
+    assert proj(rows) == [("narration", None, "root"), ("voice_listen", "G3", "reviewer")]
     assert "order make/narration/order-002.json" in rows[0]["next"] and f"--redo-of {job_id(h)}" in rows[0]["next"]
     o2 = orders(h)[1]
     assert (o2["n"], o2["kind"], o2["redo_of"]) == (2, "redo", job_id(h))
     assert [(t["take_id"], t["round"], t["reason"]) for t in o2["takes"]] == [(take, 2, "auto:score-truncation")]
     assert root.orders == [1, 2] and root.takes_made(take) == 2
     assert [e["detail"]["score"] for e in events(h, "quality", "scored")] == [FAULTY, CLEAN]
-    assert rows[1]["next"] == G3_TEXT.format(job=job_id(h))
+    assert rows[1]["next"] == g3_text(h)
 
 
 def test_cap_reached_waits_owner_accept(tmp_path, no_network):
@@ -337,7 +369,7 @@ def test_forged_state_never_passes_g3(tmp_path, no_network):
     st["stage"] = "film"
     p.write_text(json.dumps(st), encoding="utf-8")
     row = h.step()
-    assert (row["stage"], row["gate"], row["waiting_on"]) == ("voice_listen", "G3", "owner")
+    assert (row["stage"], row["gate"], row["waiting_on"]) == ("voice_listen", "G3", "reviewer")
     assert makestate.load(h.root)["gates"]["G3"]["status"] == "waiting"
 
 
@@ -368,7 +400,7 @@ def test_pre_p4_title_with_root_imported_job_unchanged(tmp_path, no_network):
     row = h.step()
     want = frozen()["derive"]["voice_listen"]
     assert (row["stage"], row["gate"], row["waiting_on"]) == tuple(want["waiting"][k] for k in ("stage", "gate", "on"))
-    assert row["next"] == G3_TEXT.format(job=jid)
+    assert row["next"] == g3_text(h)
     assert pattern_of(row["next"], h.root, h.d) == want["next"]
     assert not events(h, *make.P4_AWARE_EVENT) and not (h.root / narrorder.DIR).exists()
     assert not [c for c in h.runner.calls if c[0] in ("split-takes", "score")]

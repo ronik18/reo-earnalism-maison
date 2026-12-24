@@ -1,5 +1,7 @@
 # eav make: the front door
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 `python3 -m eav.cli make <source.json> --root R --langs bn,en [--rates rates.json] [--quote]` is one resumable pass over a
 title. It validates the cleared Maison export, runs `init` and `plan`, prices the whole run, then hands the film stages
 to `orchestrate` until something waits on someone. The output ends with exactly one `Next:` line. Run it again after
@@ -23,7 +25,7 @@ events; a hand-edited `make/state.json` cannot pass one.
 | `make --root R --quote` | Prices the run and writes only `make/quote.json` and `make/state.json`; runs nothing, takes no lock file, and refuses (exit 2) while another make holds the root. Before `plan` it writes nothing. |
 | `make-quote --root R` | Prints the quote (read-only). |
 | `make-quote --root R --record --sha S --by OWNER --quote "words" [--accept-incomplete]` | **Owner only.** Records the owner's decision (see below). |
-| `make-confirm --root R --slot treatment+style_pack\|cast\|score_arc [--record --sha S --by OWNER --quote "words" [--choose ...]]` | **Owner only** to record; read-only without `--record`. Confirms a creative proposal (see [The owner's creative inputs](#the-owners-creative-inputs-p3)). |
+| `make-confirm --root R --slot treatment+style_pack\|cast\|score_arc [--record --sha S --by OWNER --quote "words" [--choose ...]]` | Recorded with `--independent-review` (subject `make_input`) or the owner's `--by`/`--quote`; read-only without `--record`. Confirms a creative proposal (see [The owner's creative inputs](#the-owners-creative-inputs-p3)). |
 | `make-review --root R --slot rubric --target film-NN [--record --sha S --waive ITEM[,ITEM] --by OWNER --quote "words" [--reason "why"]]` | **Owner only** to record; read-only without `--record`. Prints the rubric report and its sha256, and records the owner's waiver of a blocking, waivable item of exactly that report (see [The quality rubric](#the-quality-rubric-p5)). `--slot promo --lang L` reads and records the review of a promo draft. |
 
 Options: `--rates` (default: the `rates` named in `orchestrate.json`), `--config`, `--parallel N` (Modal requests at once,
@@ -51,9 +53,9 @@ Stages (`makestate.STAGES`) run in order; a gate is passed only by the owner eve
 | `init`, `plan` | | make | `init` and `plan` themselves |
 | `quote` | G2 | owner | the three creative-input confirms (below) first, then `make-quote --record` on the current quote sha; passes again if `makequote.drift` is empty |
 | `narration` | | make (split, order, score), then root (integration line: reserve, issue, settle, import against the order) | make never generates narration, never reserves, issues, settles or imports (below) |
-| `voice_listen` | G3 | owner | `_approved_voice`: the owner's approval of the current takes |
+| `voice_listen` | G3 | reviewer | `_approved_voice`: an independent review of the current takes (`narration_takes`), or the owner's approval |
 | `film` | G4 | reviewer (plan-shots), then operator/compute/root | the reviewer's `plan-shots --approve`; `standing` is reserved and never set by make |
-| `watch` | G5 | owner | `episodes --approve` (`episodes.approval_in_force`) |
+| `watch` | G5 | reviewer | `episodes --approve --independent-review` (`episodes.approval_in_force`) |
 | `publish` | G6 | owner (rights clearance) | never passed by make; it stages and publishes nothing |
 
 Order of waits `pick_next` uses (`make.RANK`): error, cap, owner, root, reviewer, operator, compute. An owner wait always
@@ -75,7 +77,7 @@ on its child root, [languages](languages.md)). **Who acts on each action:**
 | `score` | make | `score <job> --root R` once the order is imported |
 | `words` | operator | only when `rates.json` names an `asr` rate; no rate exists, so it never runs (P4 ships without ASR) |
 | `redo` | make writes, root acts | a redo order for a failed line, only with a decided reserve above 0 and never past the 3-take cap (`eleven.MAX_ROUND`) |
-| `listen` | owner | G3 at `voice_listen` |
+| `listen` | reviewer | G3 at `voice_listen` |
 | `accept` | owner | below the gate with nothing left to order: `bundle-audio --review` and `--accept-score <the exact score>` |
 | `requote` | owner | the decided allowance cannot cover the first pass: `make-quote --record` |
 | `held` | root | the takes plan is unreadable, the translation is unlabelled, or the plan is of another language |
@@ -103,7 +105,7 @@ narrator says them. It is one string for the title's source language, not a per-
 
 **Redo only within the reserve.** A redo order needs a decided reserve above 0 in the owner's quote: the optional
 `rates.json` `eleven_redo_share` (production `rates.json` carries `eleven_redo_share` 0.15, from the owner's approval of 3 Dec
-2026), priced as `ceil(first-pass credits x share)`. Without the key every redo goes to the owner's listen (`accept`).
+2026), priced as `ceil(first-pass credits x share)`. Without the key every redo goes to `accept` (below the gate, the owner's words).
 First-pass leftovers are never used for redo, and a take is never voiced past 3 takes.
 
 **The order.** `eav.narration-order/1` (`narrorder`): `n`, `title_slug`, `edition_id`, `lang`, `role`, `label` (**AI
@@ -126,7 +128,7 @@ reasons apply). Reserve, issue, settle and import stay with root: ElevenLabs is 
 
 **Words check (R9).** `narrloop.words_flags` is built (pure, over operator-supplied transcripts at
 `make/narration/transcripts-<job>.json`, a take with no matching transcript is `not_run`, never a pass), but with no `asr`
-rate the loop never waits on it: P4 ships without ASR, and those lines go to the owner's listen.
+rate the loop never waits on it: P4 ships without ASR, and those lines go to the independent review.
 
 **make never approves narration.** G3, `bundle-audio --review`, `--accept-score <exact score>` and every owner command
 stay the owner's. `MAKE_ALLOWED` is `init`, `plan`, `split-takes`, `score`, `lang-root`, `adopt`. `MAKE_REFUSED` adds
@@ -174,9 +176,9 @@ Shapes (the `Next:` line prints the exact command with the current sha):
 
 ```
 make-confirm --root R --slot treatment+style_pack                       # read-only: prints the proposal and the command
-make-confirm --root R --slot treatment+style_pack --record --sha S --by OWNER --quote "words" [--choose PACK]
-make-confirm --root R --slot cast --record --sha S --by OWNER --quote "words" [--choose "speaker=label,..."]
-make-confirm --root R --slot score_arc --record --sha S --by OWNER --quote "words" [--choose vcsl|ace-step]
+make-confirm --root R --slot treatment+style_pack --record --sha S --independent-review [--choose PACK]
+make-confirm --root R --slot cast --record --sha S --independent-review [--choose "speaker=label,..."]
+make-confirm --root R --slot score_arc --record --sha S --independent-review [--choose vcsl|ace-step]
 ```
 
 Each wait is `waiting.on` `owner`, gate `null`, `waiting.input` the step (`treatment`, `cast` or `score_arc`). While a
@@ -205,7 +207,7 @@ confirmed local (VCSL) route.
 
 ## The quality rubric (P5)
 
-Before the owner watches a finished film (G5), a **P5-aware** `make` evaluates it against the rubric in
+Before a finished film is reviewed (G5), a **P5-aware** `make` evaluates it against the rubric in
 [`references/quality-rubric.json`](quality-rubric.json) (schema `eav.quality-rubric/1`, design §4.8) and attaches the report to the owner's
 watch. The rubric is a **proposal**. It reads reports the toolkit already writes (shot scores, the film score, the qc report, the episode
 score, the narration score, the caption check, the licence records, the label), it never approves, waives or publishes, and its words are
@@ -264,16 +266,16 @@ How a P5-aware title differs, in one place. The items and their thresholds are i
 - **The marker.** `make` writes the `make/p5_aware` journal event on its first run of a title (no earlier make run, no film yet; the same rule
   as `make/p4_aware`). A title without it has no rubric hold, no promo row, no `review` key and no `make/promo` folder: every title made before
   P5 keeps its transcript row for row.
-- **The rubric hold.** When the film is ready for the owner's watch, `make` evaluates the rubric in memory and writes
+- **The rubric hold.** When the film is ready for its review, `make` evaluates the rubric in memory and writes
   `make/review/rubric-<film>.json` (`eav.rubric-report/1`). A blocking item that is `fail` or `not_run` (never a pass) holds G5: stage `watch`,
   gate `None`, `waiting.review: "rubric"`, on the first failing item's fixer, the text naming the report, its sha256 and every open item's fix.
   The owner's `make-review --slot rubric --waive` of a waivable item (bound to that report's sha256) lifts only that item; label items are never
   waivable. A clean report adds "a proposal, not an approval" to the usual G5 wait.
 - **The promo stage.** After a language's G5, `make` cuts the trailer, the film-cut reel and the thumbnail of every film in-process, one
   draft set per film named by film index (one film: the set at the draft's top, as before; several: `film-NN/` inside the one draft) and one
-  manifest per language (`make/promo_drafted`), then waits on the owner: `waiting.review: "promo"`, gate `None`, text "The owner reviews the drafts in `<dir>` (nothing is
+  manifest per language (`make/promo_drafted`), then waits on a reviewer: `waiting.review: "promo"`, gate `None`, text "An independent reviewer checks the drafts in `<dir>` (nothing is
   uploaded, staged or published): `make-review --root R --slot promo --lang L --record --sha S --by OWNER --quote "..."`". A blocked manifest waits on
-  root and names its problems. One owner review per language (covering every film's set, bound to the manifest's sha256) blocks G6 and is
+  root and names its problems. One review per language (covering every film's set, bound to the manifest's sha256) blocks G6 and is
   never inherited; the G6 rows then read as before.
 - **State.** `waiting.review` (absent, `null`, `"rubric"` or `"promo"`) and a `review` block `{lang: {rubric: {path, sha256, verdict}, promo:
   {path, sha256, status}}}`; both are informational and never read for a gate (the record's events are).
@@ -394,7 +396,7 @@ Written atomically by `makestate.write` at the end of every `make` run (and by `
 ```
 
 - Enums: `stage` and `stages` keys = `makestate.STAGES` = `("source", "init", "plan", "quote", "narration", "voice_listen", "film", "watch", "publish")`; stage `status` ∈ `pending|running|done|waiting|error`; gate `status` ∈ `open|waiting|passed`; `waiting.on` ∈ `owner|root|reviewer|operator|compute|nobody`; `source.kind` ∈ `makestate.SOURCE_KINDS = ("maison_export", "text", "series")`; `mode` ∈ `real|dry_run`.
-- Gate map: G1 → `source` (export clearance), G2 → `quote`, G3 → `voice_listen` (owner-approved narration of the current takes), G4 → the `plan_review` steps inside `film`, G5 → `watch` (`episodes_approve`), G6 → `publish` (`rights_clearance`/`bundle`; make never acts).
+- Gate map: G1 → `source` (export clearance), G2 → `quote`, G3 → `voice_listen` (approved narration of the current takes), G4 → the `plan_review` steps inside `film`, G5 → `watch` (`episodes_approve`), G6 → `publish` (`rights_clearance`/`bundle`; make never acts).
 - **P2 (source adapters, built)** extends `SOURCE_KINDS` with `"text"` and `"series"`, fills `source.adapter = {"id", "version", "input_path", "input_sha256", "evidence_path"}` (null for a Maison export) and `source.rights = {"basis", "public_domain_evidence"}`, and emits the existing `src.json` shape (`cli._validate_export`) at `<root>/make/src.json`; `make` feeds that path to `init`. P2 adds no stage before `source`.
 - **P3 (packs, cast, score arc, built)** fills the four `inputs` slots (`treatment`, `style_pack`, `cast`, `score_arc`), each `{"schema": str, "path": str (root-relative), "sha256": hex, "version": str, "status": "proposed"|"confirmed"}` or `null`, only via `makestate.set_input(root, slot, path, schema, version, status=)`. `status` is informational and is never read for a gate: a confirmation is the owner's `make/input_confirmed` event bound to the proposal's sha256 (below). `waiting.input` (one of the four slot names, `on` `owner` or `nobody`, `gate` null) names the creative input a wait is about; it is `treatment` for the first owner step, which covers `style_pack` too. `make` carries slots forward across rebuilds only while the file's sha256 still matches.
 - Builders never write `stage`, `stages`, `gates`, `waiting` or `quote` (`set_input` refuses; `validate` rejects unknown top-level keys).

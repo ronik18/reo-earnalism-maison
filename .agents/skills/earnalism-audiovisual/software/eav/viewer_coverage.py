@@ -54,7 +54,7 @@ COMMAND_PROBES = {
 SITTING_PROBES = {
     "owner_sitting": [("event", "owner_sitting", "recorded")],
     "critique_review": [("event", "critique", None)],
-    "owner_listen": [("file", "review/owner-listen-*")],
+    "owner_listen": [("file", "review/owner-listen-*"), ("file", "review/independent/*.json")],
 }
 
 

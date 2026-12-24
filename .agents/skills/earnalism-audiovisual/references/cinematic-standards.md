@@ -1,5 +1,7 @@
 # Cinematic standards: the six sections
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 The owner supplied a private reference pack on 17 Dec 2026. This page turns it into standards the skill can test. The
 machine-read form is `section-profiles.json` (schema `eav.section-profiles/1`, read and checked by `eav/sections.py`).
 The profiles feed the existing PROVE contract ([prove](prove.md)); they are not a second acceptance system. Every number
@@ -59,9 +61,10 @@ as a rejection criterion (`X-C1` to `X-C7`).
 6. **C6 Financial, security and operational safety.** Credentials stay in custody; no private analytics in commits;
    idempotent calls; caps hold under parallel reservations and retries; bounded provider waits; approval before a paid
    call.
-7. **C7 Release.** A person reviewed the exact candidate end to end; platform and rights checks passed; destination and
-   time are authorised and the returned identity is verified; a held or unverified artifact is never published. This
-   gate is the owner's (`owner_only`).
+7. **C7 Release.** An independent reviewer that did not make it reviewed the exact candidate end to end (what nobody
+   could judge is named); platform and rights checks passed; destination and
+   time are authorised and the returned identity is verified; a held or unverified artifact is never published. The
+   release decision is the owner's (`owner_only`).
 
 ## The rubric and its floors
 

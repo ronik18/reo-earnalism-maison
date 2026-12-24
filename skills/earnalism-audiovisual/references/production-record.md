@@ -71,7 +71,7 @@ One title root, one record, one writer. `record.json` (schema
   source retouch when chained, regions, method, output sha256 and reason; `retouch/undone`
   retires one. The film artifact's `stills_by_key` names each retouched key's retouch.
 - **Renditions**: film and reel hashes, durations, loudness, true peak, loop score.
-- **Review**: QC report, owner review result, everything not reviewed marked `unassessed`.
+- **Review**: QC report, independent review result, everything not reviewed marked `unassessed`.
 - **Paper edit (R11)**: for every scene, the approved shot plan: approver, independent reviewer, time and
   the sha256 of the planner input the approval is bound to (an edit afterwards voids it).
 - **Gates**: each candidate's `gate.json` (models and resolved revisions, licences read, scores), every

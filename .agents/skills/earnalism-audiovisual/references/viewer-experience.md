@@ -1,11 +1,13 @@
 # Viewer experience (the viewer rubric)
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 What a viewer of an Earnalism film, fable, history episode or Short should get, in five dimensions, and what enforces each
 point **today**. This is the readable form of [`viewer-rubric.json`](viewer-rubric.json) (schema `eav.viewer-rubric/1`,
 version 1). It adds no measurement, no threshold and no score: every row names a check that already exists in the code, a
 named human sitting, or says that nothing enforces it.
 
-**Automated scores are not human satisfaction.** A passing gate or score permits a human review; it never replaces one.
+**Automated scores are not human satisfaction.** A passing gate or score permits an independent review; it never replaces one.
 No score here predicts retention, reach or revenue. A film can pass every check in this file and still bore the person
 watching it; the only evidence of satisfaction the skill holds is a person's own words after watching (the owner's G5
 watch) and, after publication, the owner's YouTube Studio export (`analytics`, advice only).
@@ -83,8 +85,8 @@ below, grouped by what the viewer would have met.
 6. **Not cleared, not labelled, not for this audience.** No rights evidence, a missing licence record, no AI disclosure
    in the metadata, a shot design the reference pipeline refuses, a face in a political-history film, no owner
    clearance, an upload whose audience class is not recorded for that video (the `audience_fit.*` hard gates).
-7. **Nobody looked.** The anomaly review, the owner's sheet picks, the owner's listen and the owner's watch are hard
-   gates that no command passes for a person (`visual.anomaly_review`, `visual.reference_picks`, `audio.owner_listen`,
+7. **Nobody looked.** The anomaly review, the reference picks, the first-package listening review and the finished-cut review
+   are hard gates that no command passes without an independent review (`visual.anomaly_review`, `visual.reference_picks`, `audio.owner_listen`,
    `audience_fit.owner_watch`). A gate that did not run, and anything nobody saw or heard, is unassessed, never a pass.
 
 Existing overrides stay what they are (a recorded reason on `pick`, the owner's `--accept-film-score`, a period
@@ -129,7 +131,7 @@ Is every picture free of the defects a viewer notices, and true to the world the
 | `visual.film_score` | hard_gate | film, fable, history | The film score of the exact cut reaches its gate; qc and social refuse a cut below it or scored on another cut. | `film-score`, `qc`, `social` (`eav.film_quality.FILM_QUALITY_MIN`: film-score) | `picture.film_score` |
 | `visual.frame_safety` | hard_gate | film, fable, history | No black bars, no single-frame hitch inside a dissolve, at most 3 flashes a second and no unplanned luminance jump. | `qc` (`eav.qc.black_bars`: black_bars, hitches, flashes) | – |
 | `visual.anomaly_review` | hard_gate | all | Eyes, pupils, hands, fingers, outline, faces, costume, background and objects seen at full size, shot by shot; doubt is a defect and anything not seen is unassessed. | human: `anomaly_review` | – |
-| `visual.reference_picks` | hard_gate | film, fable, history | On reference-v1 the character sheets and plates every shot is composed from are the owner's own picks, frozen with the owner's words. | human: `owner_sitting` | – |
+| `visual.reference_picks` | hard_gate | film, fable, history | On reference-v1 the character sheets and plates every shot is composed from are frozen on an independent review of each exact picture (or the owner's own words for picks the owner made). | human: `owner_sitting` | – |
 | `visual.reel_composition` | hard_gate | Short | A reel is its own 9:16 composition, never a crop of the film, with a clean frame: no subtitles, stickers or logos burned in. | human: `reel_review` | – |
 | `visual.appeal` | scored | all | Whether a viewer finds the pictures beautiful and the world coherent. No check measures appeal. | none: PROPOSED (not implemented) | – |
 
@@ -140,7 +142,7 @@ Is the voice clear, complete and above the music, and does the sound belong to t
 | Criterion | Kind | Applies to | What is judged | Enforced by | Quality rubric |
 |---|---|---|---|---|---|
 | `audio.narration_quality` | hard_gate | film, fable, history | The narration score of the current takes reaches its gate and no take has an unaccepted failed voicecheck. The score is signal-level: it cannot hear a wrong word. | `score`, `bundle-audio`, `film`, `preview` (`eav.quality.QUALITY_MIN`: narration score) | `sound.narration` |
-| `audio.truncation` | hard_gate | all | No narration unit that looks cut off is assembled until the owner has heard it or it is regenerated. | `import`, `film`, `reel`, `bundle-audio` (`eav.qc.truncation_suspects`: suspect_truncated) | – |
+| `audio.truncation` | hard_gate | all | No narration unit that looks cut off is assembled until a validated audio check (or the owner) has accepted it, or it is regenerated. | `import`, `film`, `reel`, `bundle-audio` (`eav.qc.truncation_suspects`: suspect_truncated) | – |
 | `audio.word_check` | scored | film, fable, history | The spoken words match the text by transcript. Its absolute limits are uncalibrated and only warn; a word check that did not run is advisory in the quality rubric. | `voicecheck` (`eav.voicecheck.check`: words (warning until calibrated)) | – |
 | `audio.loudness_peak` | hard_gate | all | Integrated loudness inside the delivery tolerance and true peak at or under the limit. | `film`, `qc` (`eav.film.SHOT_TP_MAX`: loudness, true_peak) | `sound.loudness`, `sound.true_peak` |
 | `audio.voice_margin` | hard_gate | film, fable, history | The voice stays over the music inside the margin range in every scene, and over everything that is not voice. | `qc` (`eav.qc.MARGIN_RANGE`: margin) | `sound.voice_margin` |
@@ -148,7 +150,7 @@ Is the voice clear, complete and above the music, and does the sound belong to t
 | `audio.sound_on_picture` | hard_gate | film, fable, history | Every sound a shot lists is placed over that shot (R4). Day and night match and the J or L cut are reviewer only. | `qc` (`eav.qc.sound_on_picture`: sound_on_picture) | – |
 | `audio.heard_splits` | hard_gate | film, fable, history | A cut that falls between words with less than breath_min of silence is listened to and marked heard, or moved. | `heard`, `qc` (`eav.shotplan.unheard_splits`: heard_splits) | – |
 | `audio.score_arc` | scored | film, fable, history | Every edge cue of the confirmed score arc is in its scene's music spec; nothing is checked without a confirmed arc. | `make` (`eav.rubric.SCHEMA`: quality rubric item) | `story.score_arc` |
-| `audio.owner_listen` | hard_gate | all | Automated audio checks are advisory: the owner's listen to the first narration package is the listening assessment, and audio nobody heard stays unassessed. | human: `owner_listen` | – |
+| `audio.owner_listen` | hard_gate | all | Automated audio checks are advisory: an independent review of the first narration package, hearing only through a validated audio check, is the listening assessment; what nobody heard stays unassessed. | human: `owner_listen` | – |
 | `audio.listening_pleasure` | scored | all | Whether a listener finds the voice warm and the score fitting over a whole film. No check measures it. | none: PROPOSED (not implemented) | – |
 
 ### Educational
@@ -180,7 +182,7 @@ Is the piece cleared, labelled and designed for the adult audience and the activ
 | `audience_fit.packaging` | scored | film, fable, history | Title length, one subject, legibility at small size, Bengali conjuncts, no logo. Advice only; the pick is the owner's. | `packaging` (`eav.packaging.SCHEMA`: packaging checks (advisory)) | `picture.packaging` |
 | `audience_fit.reference_benchmark` | scored | film, fable, history | The observed targets of the owner's reference videos: observed, not proven to cause retention. Advice only. | `benchmark` (`eav.benchmark.SCHEMA`: reference benchmark (advisory)) | `story.benchmark` |
 | `audience_fit.shorts_plan` | scored | Short | Two native vertical Shorts per episode on the reel route, each ending on an open loop or the next episode. A plan only. | `season` (`eav.season.SCHEMA`: season plan (advisory)) | – |
-| `audience_fit.owner_watch` | hard_gate | all | The owner watches the finished piece and approves the title in the owner's own words; no command and no agent passes this for them. | human: `owner_watch` | – |
+| `audience_fit.owner_watch` | hard_gate | all | An independent reviewer that did not make the finished piece accepts that exact cut (`episodes --approve --independent-review`); the owner's one step is the publish press. | human: `owner_watch` | – |
 | `audience_fit.published_performance` | scored | all | After publication only: the owner's YouTube Studio export read into one keep, repackage or stop advice a week. Under 10 videos every difference is noise. | `analytics` (`eav.analytics.SMALL_SAMPLE`: weekly analytics (advisory, after release)) | – |
 | `audience_fit.satisfaction_forecast` | scored | all | A forecast, before release, of how satisfied the intended adult audience will be. None exists, and no existing score is one. | none: PROPOSED (not implemented) | – |
 
@@ -192,15 +194,16 @@ Is the piece cleared, labelled and designed for the adult audience and the activ
 | `anomaly_review` | The minute anomaly review of every cut before it is sent (SKILL.md, references/anomaly-review.md) |
 | `critique_review` | Root's answers to the critique's judged items (make/critique, critique-review-NN.json) |
 | `reel_review` | The reel review before a reel is sent (references/reel-recipe.md, Review the reel) |
-| `owner_sitting` | The owner's one sitting on reference-v1: sheet picks, voice, pronunciation list and quote (owner-sitting, refpipe-freeze) |
-| `owner_script_approval` | The owner's approval of a reel script before its narration (references/reel-recipe.md, Order of work) |
-| `owner_listen` | The owner's listen to the first narration package and to every listen line |
-| `owner_watch` | The owner's watch of the finished film at G5 (episodes --approve, or review for older films) |
+| `owner_sitting` | The reference-v1 sitting: sheet picks, voice and pronunciation list by independent review (refpipe-freeze --independent-review); the quote stays the owner's (owner-sitting) |
+| `owner_script_approval` | The independent review of a reel script before its narration (references/reel-recipe.md, Order of work) |
+| `owner_listen` | The independent review of the first narration package and of every listen line (no person listens) |
+| `owner_watch` | The independent review of the finished film at G5 (episodes --approve --independent-review, or review for older films) |
 | `owner_clearance` | The owner's per-title clearance records (audio, video, series sensitivity, publication scope) |
 | `owner_upload` | The owner's own upload, from the checklist that social writes |
 
 Who may hold a sitting is fixed elsewhere: the reviewer is independent of the author ([autonomy](autonomy.md)); the
-owner's picks, reviews and approvals are the owner's alone and are recorded with the owner's words.
+owner's money, rights and publishing decisions are the owner's alone and are recorded with the owner's words; creative
+reviews and picks are independent reviews recorded as themselves.
 
 ## Added 15 Dec 2026
 

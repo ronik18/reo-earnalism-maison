@@ -685,7 +685,7 @@ def build_report(entries, stop, last) -> dict:
 # ------------------------------------------------------------------------------------------------ the commands
 def _next(root, film, stop) -> str:
     if stop["reason"] == "met":
-        return (f"the owner watches {target_of(film)} (G5) with make/critique/report.json attached; the critique "
+        return (f"an independent reviewer checks {target_of(film)} (G5) with make/critique/report.json attached; the critique "
                 "approves nothing")
     if stop["reason"] == "over_reserve_or_cap":
         return f"the owner decides the fix past the reserve or cap ({stop['detail'][:200]}); nothing was built"
@@ -719,7 +719,7 @@ def cmd_critique(args):
         print(f"Judge request for root: {root / doc['judge_request']}")
     for c in doc.get("independent_review") or []:
         print(f"advisory {c['id']}: {str(c['measured'])[:160]} ({c['status']}; never a pass or fail)")
-    print("Next: " + (f"the owner watches {target_of(film)} (G5) with {doc['path']} attached; the critique approves nothing"
+    print("Next: " + (f"an independent reviewer checks {target_of(film)} (G5) with {doc['path']} attached; the critique approves nothing"
                       if doc["verdict"] == "met" else f"{_cli().PROG} critique-loop --root {root} --film {film}"))
     return 0
 

@@ -16,6 +16,7 @@ import tempfile
 from pathlib import Path
 
 from . import autocast, cli, eleven, makestate, sourcerights, stylepacks
+from . import indreview
 from .record import sha256_file
 
 DIR = "make/inputs"
@@ -31,7 +32,7 @@ CHOOSE = {"treatment": "a style pack id (one of stylepacks.ids())", "style_pack"
           "score_arc": " | ".join(stylepacks.ROUTES)}
 META = ("schema", "version", "status", "decision", "bound", "alternatives", "reasons")
 OWNER_KEYS = ("by", "quote", "approved")        # a proposal never carries an owner's word
-CHOSEN_WHY = "chosen by the owner at make-confirm"
+CHOSEN_WHY = "chosen at make-confirm"
 
 
 # ------------------------------------------------------------------------------------------------ the proposal files
@@ -394,8 +395,10 @@ def _canon_pack(pid, packs_dir):
     return _canon(stylepacks.load(pid, packs_dir))
 
 
-def record_confirmation(rec, root, slot, sha, by, quote, choose=None, roster_path=None, packs_dir=None) -> dict:
-    """Record the owner's confirmation of one step (slot treatment or style_pack: the one treatment+style_pack step;
+def record_confirmation(rec, root, slot, sha, by, quote, choose=None, roster_path=None, packs_dir=None,
+                        review=False) -> dict:
+    """Record the confirmation of one step (the owner's, or with review=True an independent review's, eav.indreview
+    subject make_input of the step's sha: no person picks; slot treatment or style_pack: the one treatment+style_pack step;
     cast; score_arc) as the record event make/input_confirmed, and return its detail. The only writer of that event.
     Refuses (ValueError, nothing recorded) an empty or draft --by/--quote, an earlier step not yet confirmed, a --sha
     that is not the step's current sha, a null treatment pack, an incomplete cast and a --choose that does not fit."""
@@ -403,7 +406,11 @@ def record_confirmation(rec, root, slot, sha, by, quote, choose=None, roster_pat
         raise ValueError(f"{slot!r} is not an input slot {makestate.INPUT_SLOTS}")
     step = STEP[slot]
     packs_dir = packs_dir or stylepacks.DIR
-    _check_owner_words(sha, by, quote)
+    if review:
+        if by or quote or not (sha or "").strip():
+            raise ValueError("an independent review's confirmation takes --sha and no --by or --quote")
+    else:
+        _check_owner_words(sha, by, quote)
     for earlier in STEPS[:STEPS.index(step)]:
         if confirmation(rec, root, earlier, packs_dir) is None:
             raise ValueError(f"confirm the {STEP_ARG[earlier]} first: {STEP_ARG[step]} follows it and binds what it chose")
@@ -413,7 +420,13 @@ def record_confirmation(rec, root, slot, sha, by, quote, choose=None, roster_pat
     if sha.strip() != current:
         raise ValueError(f"--sha {sha.strip()[:12]} is not the {STEP_ARG[step]} proposal now on disk (sha256 "
                          f"{current[:12]}): it changed since it was read; nothing recorded")
-    by, quote = by.strip(), quote.strip()
+    if review:
+        cited, why = indreview.find(root, "make_input", current)
+        if not cited:
+            raise ValueError(f"{indreview.how('make_input', current)} ({why})")
+        who = {"by": cited["reviewer"], "independent_review": cited}
+    else:
+        who = {"by": by.strip(), "quote": quote.strip()}
     if step == "treatment":
         tdoc, tsha = read_proposal(root, "treatment")
         sdoc, ssha = read_proposal(root, "style_pack")
@@ -454,7 +467,7 @@ def record_confirmation(rec, root, slot, sha, by, quote, choose=None, roster_pat
         detail = {"slot": step, "proposal_sha256": psha, "chosen": chosen}
         if step == "cast":
             detail["roster_path"] = str(roster_path or eleven.ROSTER)
-    detail.update({"by": by, "quote": quote})
+    detail.update(who)
     rec.event(*EVENT, detail)
     _mark_confirmed(root, ("treatment", "style_pack") if step == "treatment" else (step,))
     return detail
@@ -505,7 +518,7 @@ def confirm_commands(root, step):
     the step's current sha256. The hint is empty unless the owner must choose (no pack proposed, an incomplete cast)."""
     arg, sha = STEP_ARG[step], _step_sha(root, step)
     read = f"{cli.PROG} make-confirm --root {root} --slot {arg}"
-    record = f"{read} --record --sha {sha} --by <owner> --quote \"<the owner's words>\""
+    record = f"{read} --record --sha {sha} --independent-review"
     need = ""
     if step == "treatment":
         tdoc = read_proposal(root, "treatment")[0]
@@ -547,18 +560,19 @@ def _summary(slot, doc) -> list:
 
 
 def cmd_make_confirm(args) -> int:
-    """eav make-confirm --root R --slot S: print the proposal (read-only). The owner's --record --sha <sha> --by
-    <owner> --quote "<words>" [--choose <value>] records the confirmation on exactly that proposal. Owner-only: make
-    never runs it."""
+    """eav make-confirm --root R --slot S: print the proposal (read-only). --record --sha <sha> --independent-review
+    (or the owner's --by and --quote) [--choose <value>] records the confirmation on exactly that proposal. make never
+    runs it: the maker of a proposal does not confirm it."""
     stop = cli.Stop
     rec = cli._record(args.root)
     root = rec.root
     step = STEP[args.slot.split("+")[0]]
     arg = STEP_ARG[step]
     if args.record:
-        if not ((args.by or "").strip() and (args.quote or "").strip() and (args.sha or "").strip()):
-            raise stop("--record is the owner's confirmation: it needs --sha <the proposal's sha256>, --by <owner> and "
-                       "--quote \"<words>\"", "Add --sha, --by and --quote (the owner's own words); make never records it")
+        given = (args.by or "").strip() and (args.quote or "").strip()
+        if not ((args.sha or "").strip() and (args.independent_review or given)):
+            raise stop("--record needs --sha <the proposal's sha256> and --independent-review, or the owner's --by and "
+                       "--quote", "Add --sha and --independent-review; make never records it")
     elif args.by or args.quote or args.sha or args.choose is not None:
         raise stop("--sha, --by, --quote and --choose go with --record", "Add --record, or drop them")
     shown = ("treatment", "style_pack") if step == "treatment" else (step,)
@@ -573,13 +587,14 @@ def cmd_make_confirm(args) -> int:
             print(line)
     _, cmd, need = confirm_commands(root, step)
     if not args.record:
-        print(f"Next: the owner confirms this proposal; owner runs: {cmd}{need}")
+        print(f"Next: an independent reviewer confirms this proposal; it runs: {cmd}{need}")
         return 0
     try:
-        detail = record_confirmation(rec, root, args.slot.split("+")[0], args.sha, args.by, args.quote, choose=args.choose)
+        detail = record_confirmation(rec, root, args.slot.split("+")[0], args.sha, args.by, args.quote, choose=args.choose,
+                                     review=bool(args.independent_review))
     except ValueError as e:
         raise stop(str(e), f"Read the proposal above and record its sha: {cmd}{need}") from e
-    print(f"Recorded the owner's confirmation of the {arg} proposal {sha[:12]} (by {detail['by']})"
+    print(f"Recorded the {'independent' if args.independent_review else 'owner' + chr(39) + 's'} confirmation of the {arg} proposal {sha[:12]} (by {detail['by']})"
           + (f"; chosen {json.dumps(detail['chosen'], sort_keys=True)}" if detail.get("chosen") else "") + ".")
     print(f"Next: run {cli.PROG} make --root {root} to continue")
     return 0

@@ -1716,7 +1716,7 @@ def test_legacy_film_keeps_scene_review(title):
     assert not (title.fdir / "episodes.plan.json").exists()
     cfg = title.config()
     steps = orchestrate.scan(title.root, cfg, now=NOW)
-    assert {(s.scene, s.state, s.waiting_on) for s in steps} == {(sid, "owner_review", "owner") for sid in title.sids}
+    assert {(s.scene, s.state, s.waiting_on) for s in steps} == {(sid, "owner_review", "reviewer") for sid in title.sids}
     assert not any(s.state.startswith("title_") or s.state == "episodes_approve" for s in steps)
 
 
@@ -1754,10 +1754,10 @@ def test_title_steps_in_order(title):
     assert run("episodes", "--root", title.root, "--film", 1, "--score")[0] == 0
     # 5. the owner's one approval, with what he looks at, and no command orchestrate could run
     (s,) = _top(title, cfg)
-    assert (s.state, s.waiting_on, s.argv) == ("episodes_approve", "owner", None)
+    assert (s.state, s.waiting_on, s.argv) == ("episodes_approve", "reviewer", None)
     assert s.paths[:3] == ["film/film-01/film-01.mp4", "film/film-01/film.episodes.json", "quality/episodes-01.json"]
     assert "quality/film-01.json" in s.paths
-    assert "episodes --root" in s.text and "--approve --by" in s.text and "--quote" in s.text
+    assert "episodes --root" in s.text and "--approve --independent-review" in s.text and "--quote" not in s.text
     # the same scan again changes nothing: the whole run never reaches --approve
     assert [x.argv for x in orchestrate.scan(title.root, cfg, now=NOW) if x.argv] == []
 

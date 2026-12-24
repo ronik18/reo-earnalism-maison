@@ -168,7 +168,7 @@ It stops with exactly one of these, printed with a `Next:` line. Exit code 0 onl
 
 | Stop | Meaning | Who acts |
 | --- | --- | --- |
-| `met` | the critique verdict is met, no open blocker or major finding, and the film score is at or above 80 (`FILM_QUALITY_MIN`) | the owner watches the film (G5); `met` approves nothing |
+| `met` | the critique verdict is met, no open blocker or major finding, and the film score is at or above 80 (`FILM_QUALITY_MIN`) | an independent reviewer accepts the film (G5); `met` approves nothing |
 | `round_limit` | `--max-rounds` judged rounds done, counted across restarts | root reviews the rounds; a higher `--max-rounds` continues |
 | `no_progress` | two judged rounds in a row without gain (fewer open blocker and major findings; the film score breaks a tie) | root reads the critique report: the fix route is not working |
 | `over_reserve_or_cap` | orchestrate exited 3, or the critique stopped on a cap | the owner decides the spend; nothing was built |

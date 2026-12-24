@@ -32,6 +32,7 @@ import unicodedata
 from pathlib import Path
 
 from . import colab_jobs, lexlint
+from . import indreview
 from .record import Record
 
 SCHEMA = "eav.refs/1"
@@ -554,7 +555,8 @@ def _attestation(by, quote) -> tuple:
     return by.strip(), quote.strip()
 
 
-def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, signoff=(), repo=None) -> Path:
+def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, signoff=(), repo=None,
+           review=False) -> Path:
     """Freeze the owner's picks: {name: {"job", "file"}} -> refs/refs.json {name: {job, file, sha256, by, quote,
     check}}.
 
@@ -572,9 +574,17 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, 
     `signoff` names the picks the owner signs off although the check line does not call them clean (owner, 16 Dec
     2026): a reviewed candidate with no defect above medium (`_signed_off`). What the sign-off carries is kept in the
     entry ("signed_off") and in the refs/frozen event. A name not in `signoff` still needs a clean candidate; the mask
-    and precision checks of an edit are the same with and without it."""
+    and precision checks of an edit are the same with and without it.
+
+    `review` True is the freeze with no person (owner, 24 December 2026): each pick's sha256 must be accepted by an
+    independent review (eav.indreview, subject reference_sheet); the entry names the reviewer as `by`, cites the
+    record and carries no quote. `by`/`quote` are then not passed."""
     root = Path(root)
-    by, quote = _attestation(by, quote)
+    if review:
+        if by or quote:
+            raise RefStop("a freeze on an independent review takes no --by and no --quote: the record names its reviewer")
+    else:
+        by, quote = _attestation(by, quote)
     if not isinstance(picks, dict) or not picks:
         raise RefStop("picks must be a non-empty {name: {job, file}}")
     signoff = set(signoff or ())
@@ -598,6 +608,11 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, 
             raise RefStop(f"the pick of {name} must be {{job, file}}, not {pick!r}")
         job, fname = pick.get("job"), pick.get("file")
         file, digest, _ = _recorded(record, job, fname)
+        cited = None
+        if review:
+            cited, why = indreview.find(root, "reference_sheet", digest)
+            if not cited:
+                raise RefStop(f"{name}: {indreview.how('reference_sheet', digest)} ({why})")
         if known:   # the bytes, whatever they are called and whatever job holds them
             hit = known.get(digest) or known.get(_pixels(file))
             if hit:
@@ -621,12 +636,15 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, 
         if old is not None and {k: old.get(k) for k in entry} != entry and name not in allowed:
             raise RefStop(f"{name} is frozen to {old['job']}/{old['file']} ({old['sha256'][:12]}); a new pick "
                           "replaces it only with replace (refpipe-freeze --replace NAME)")
-        doc[sec][name] = {**entry, "by": by, "quote": quote, "check": report.relative_to(root).as_posix(),
+        who = {"by": cited["reviewer"], "independent_review": cited} if review else {"by": by, "quote": quote}
+        doc[sec][name] = {**entry, **who, "check": report.relative_to(root).as_posix(),
                           **({} if held is None else {"mask_check": held}),
                           **({} if rows is None else {"import_check": rows}),
                           **({} if signed is None else {"signed_off": signed})}
     out = _write(root, doc)
-    record.event("refs", "frozen", {"names": sorted(picks), "by": by, "quote": quote,
+    who = {"by": sorted({doc[section(n)][n]["by"] for n in picks}), "independent_review": True} if review \
+        else {"by": by, "quote": quote}
+    record.event("refs", "frozen", {"names": sorted(picks), **who,
                                     "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
                                     **({"signed_off": carried} if carried else {})})
     return out

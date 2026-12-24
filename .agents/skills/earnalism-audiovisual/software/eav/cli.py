@@ -385,7 +385,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import ROUND_CEILING, Decimal
 from pathlib import Path, PureWindowsPath
 
-from . import languages
+from . import indreview, languages
 from . import budget, colab_jobs, exchange, film, film_bundle, importer, mix, qc, reel, scenes, take
 from . import site, soundcues, spoken
 from . import adopt, bankcue, calibrate, callouts, cliptouch, compose, cue, edgegate, facegate, glide, hosted, identitygate, motiongate, passages, periodcheck, retime, scenevoice, shotlint, shotplan, sketch, touchup, voicecheck
@@ -1309,13 +1309,25 @@ def _voice_preset(p: dict) -> dict:
             **{k: p[k] for k in colab_jobs.GENERATION_KEYS if k in p}}
 
 
-def _production_storyteller(language: str, key: str) -> dict:
+def _preset_digest(p: dict) -> str:
+    """What a review that selects a storyteller preset names: its key and the voice it describes."""
+    return hashlib.sha256(json.dumps([p["preset_key"], _voice_preset(p)], sort_keys=True,
+                                     ensure_ascii=False).encode()).hexdigest()
+
+
+def _production_storyteller(language: str, key: str, root) -> dict:
+    """The preset `key` may voice production narration: the owner selected it, or an independent review in this title
+    root accepts exactly it from an audition (no person is asked to listen)."""
     p = _storyteller(language, key)[0]
-    if p.get("status") != OWNER_SELECTED:
-        raise Stop(f"{key} is {p.get('status')!r}, not {OWNER_SELECTED}: a storyteller preset voices "
-                   "production narration only after the owner picks it from an audition",
-                   f"{PROG} job narration --root <dir> --rates <rates.json> --audition <audition.json>, "
-                   "then the owner listens and selects (references/earnalism-voice.md)")
+    if p.get("status") == OWNER_SELECTED:
+        return p
+    digest = _preset_digest(p)
+    review, why = indreview.find(root, "voice_preset", digest, language)
+    if not review:
+        raise Stop(f"{key} is {p.get('status')!r}: a storyteller preset voices production narration only after an "
+                   f"independent review selects it from an audition ({why})",
+                   f"{PROG} job narration --root <dir> --rates <rates.json> --audition <audition.json>; then "
+                   f"{indreview.how('voice_preset', digest)} (references/earnalism-voice.md)")
     return p
 
 
@@ -1526,8 +1538,8 @@ def _truncation_gate(rec, groups, accepted: set, cmd: str) -> list:
             "regenerate that narration (supersede/close the job and build a new one)")
         raise Stop(f"QC failure: suspect_truncated narration unit(s) {', '.join(open_)} (Parler cuts "
                    "output at ~30 s; text may be lost)",
-                   "Listen to each. If it is complete, rerun with --accept-qc "
-                   f"{','.join(open_)} (the owner's listening decision); otherwise {redo}", code=5)
+                   "Check each with a validated audio check. If it is complete, rerun with --accept-qc "
+                   f"{','.join(open_)}; if nothing that can hear says so, {redo}", code=5)
     return suspects
 
 
@@ -1624,7 +1636,7 @@ def _redo_cap(job) -> dict:
     if _engine(job) == "parler":
         return {}
     return {"max_rounds": eleven.REDO_ROUNDS,
-            "reason": f"take cap reached ({eleven.MAX_ROUND} takes): the owner listens"}
+            "reason": f"take cap reached ({eleven.MAX_ROUND} takes): an independent review decides"}
 
 
 def _take_manifests(rec, job) -> list:
@@ -1740,7 +1752,7 @@ def _voicecheck_refusal(cmd, job, st, r) -> None:
         listing = "; ".join(f"{f['take_id']} ({', '.join(f['failures'])})" for f in failed[:8])
         raise Stop(f"QC failure: {cmd}: voicecheck failed on {len(failed)} take(s) of {job['job_id']}: {listing}",
                    "Voice each again (eleven reserve --redo <take_id>=<codes>, then import-take --manifest "
-                   f"<takes-plan.json> --redo-of {job['job_id']}), or after the owner listens import it with "
+                   f"<takes-plan.json> --redo-of {job['job_id']}), or after a validated audio check import it with "
                    "--accept <take_id>=\"<reason>\"", code=5)
 
 
@@ -1797,8 +1809,17 @@ def _names_job(job_id: str):
 _WITHDRAWN = re.compile(r"\s*-\s*withdrawn:\s*(.*)")   # the owner's record: "      - withdrawn: <job_id> (<slug>)"
 
 
+def _narration_language(root) -> str:
+    """The language the narration of this root speaks ("en" when the record does not say: the strictest hearing rule)."""
+    try:
+        return str(Record.load(root).data["source"]["language"] or "en")
+    except (OSError, ValueError, KeyError, TypeError):
+        return "en"
+
+
 def _owner_approval(root, job_id: str, digest: str) -> dict:
-    """The one definition of "the owner approved these takes" (scene-voice refusals 4 and 5), shared by the gate
+    """The one definition of "these takes are approved" (by an independent review of exactly these takes,
+    eav.indreview, kind narration_takes; or by the owner) (scene-voice refusals 4 and 5), shared by the gate
     (_approved_take_set) and the cheap status reading (_approved_voice). Reads only:
     {owner: the owner's record or None, line_ok: a line names job_id (whole id) with digest[:12], line_names: a line
     names job_id at all, file: maison/narration-only-approval.json exists, file_digests: the takes_set_sha256 it names
@@ -1806,7 +1827,8 @@ def _owner_approval(root, job_id: str, digest: str) -> dict:
     approval of job_id is on record (the file names it, or with no file an owner line does), approved: the digest
     (or its 12-hex prefix from an owner line) the approval names, or None, withdrawn: a `- withdrawn: <job_id>` line
     of the owner's record names job_id (whole id; the owner's "Withdraw them", 30 Nov 2026)}. A withdrawn job is
-    never approved, whatever the approval file or an owner line says: ok and exists are False, approved None."""
+    never approved, whatever the approval file, a review or an owner line says: ok and exists are False, approved None.
+    "review" is the accepting independent review (no person is asked to listen), else None."""
     from eav import narration_bundle
     root = Path(root)
     owner = narration_bundle._owner_record(root, OWNER_RECORD)
@@ -1828,10 +1850,15 @@ def _owner_approval(root, job_id: str, digest: str) -> dict:
     exists = bool(digests) if file_ else line_names
     approved = (digests[0] if file_ and digests and isinstance(digests[0], str) else
                 digest if not file_ and line_ok else None)
+    review = None
+    if not withdrawn:
+        review, _ = indreview.find(root, "narration_takes", digest, _narration_language(root))
+        if review:
+            ok, exists, approved = True, True, digest
     if withdrawn:
         ok, exists, approved = False, False, None
     return {"owner": owner, "line_ok": line_ok, "line_names": line_names, "file": file_, "file_digests": digests,
-            "ok": ok, "exists": exists, "approved": approved, "withdrawn": withdrawn}
+            "ok": ok, "exists": exists, "approved": approved, "withdrawn": withdrawn, "review": review}
 
 
 def _recorded_qc_accepted(rec, job_id: str, digest: str, keys: set) -> set:
@@ -1870,7 +1897,8 @@ def _require_v2_listen(rec, cmd: str, job_id: str, digest: str) -> None:
     listen = doc.get("owner_listen")
     if not isinstance(listen, dict) or listen.get("listened_in_full") is not True:
         raise Stop(f"{cmd}: {rel} has no owner_listen.listened_in_full true: the owner approves an ElevenLabs "
-                   "narration only after listening to the whole file", fix)
+                   "narration only after listening to the whole file; or an independent review accepts "
+                   "these takes (review/independent/*.json, narration_takes)", fix)
     named = [j.get("takes_set_sha256") for j in doc.get("jobs") or [] if isinstance(j, dict) and j.get("job_id") == job_id]
     if named != [digest]:
         raise Stop(f"{cmd}: {rel} names {job_id} with takes {named or None}, not the current takes {digest}", fix)
@@ -1946,25 +1974,27 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None, accept_score
     if qdigest != digest:
         raise Stop(f"{cmd}: quality/{job_id}.json names takes_set_sha256 {qdigest!r}, not the current "
                    f"takes {digest}", _score_hint(job, r, redo=False))
-    ask = (f"The owner approves the exact current takes first: a line in {OWNER_RECORD} naming {job_id} "
-           f"with takes {digest[:12]}; never written for the owner")
+    ask = (f"The exact current takes are approved first: {indreview.how('narration_takes', digest)} (or the owner's own "
+           f"line in {OWNER_RECORD} naming {job_id} with takes {digest[:12]}, never written for the owner)")
     ap = _owner_approval(rec.root, job_id, digest)
-    if ap["owner"] is None:
+    reviewed = ap["review"]
+    if not reviewed and ap["owner"] is None:
         raise Stop(f"{cmd}: the owner's record {OWNER_RECORD} is not a file above {rec.root}", ask)
     if ap["withdrawn"]:
         raise Stop(f"{cmd}: the owner withdrew {job_id} (a \"withdrawn: {job_id}\" line in {ap['owner']}); its takes are "
                    "never cut into scene voices", "The film's narration is ElevenLabs (references/earnalism-voice.md); "
                    "only the owner reverses a withdrawal")
-    if not ap["line_ok"]:
+    if not reviewed and not ap["line_ok"]:
         raise Stop(f"{cmd}: the owner's record {ap['owner']} has no line naming {job_id} with takes {digest[:12]}",
                    ask)
-    if ap["file"] and ap["file_digests"] != [digest]:
+    if not reviewed and ap["file"] and ap["file_digests"] != [digest]:
         raise Stop(f"{cmd}: {narration_bundle.APPROVAL_REL} names {job_id} with takes {ap['file_digests'] or None}, "
                    f"not the current takes {digest}",
                    f"The owner approves the exact current takes first: {narration_bundle.APPROVAL_REL} naming "
                    f"{job_id} with takes_set_sha256 {digest}, and a line in {OWNER_RECORD} naming it with "
                    f"takes {digest[:12]}; never written for the owner")
-    if _engine(job) != "parler":   # design §10: an ElevenLabs job is cut only on the owner's v2 full-listen approval
+    # design §10: an ElevenLabs job is cut only on a full approval (an independent review, or the owner's v2 file)
+    if not reviewed and _engine(job) != "parler":
         _require_v2_listen(rec, cmd, job_id, digest)
     # Listen's two truncation gates (PR #91 review I1), the bundle's own functions: a line the score flags
     # `truncation` and a qc.narration_suspects unit pass only when the owner accepted them after listening
@@ -1981,6 +2011,8 @@ def _approved_take_set(rec, job_id: str, film: int, accept_qc=None, accept_score
         raise Stop(f"{cmd}: --accept-qc names unit(s) that are not narration units of {target}: {', '.join(unknown)}",
                    "Pass the unit_key values exactly as the refusal lists them")
     accepted = explicit | _recorded_qc_accepted(rec, job_id, digest, keys)
+    if reviewed:   # only a review that heard through a validated audio check carries qc_accepted
+        accepted |= set(reviewed["qc_accepted"]) & keys
     groups = [(job, units)]
     flagged = narration_bundle._score_truncated([st["result"]])
     seen = narration_bundle._score_truncation_gate(sys.modules[__name__], rec, groups, flagged, accepted, cmd)
@@ -2072,7 +2104,7 @@ def _voicecheck_next(job, st):
         return None
     return (f"Voicecheck failed on {', '.join(f['take_id'] for f in failed[:8])}: voice each again "
             f"(eleven reserve --redo <take_id>=<codes>, then import-take --manifest <takes-plan.json> --redo-of "
-            f"{job['job_id']}), or the owner listens and imports it with --accept <take_id>=\"<reason>\"")
+            f"{job['job_id']}), or after a validated audio check import it with --accept <take_id>=\"<reason>\"")
 
 
 def _quality_next(rec, job, r, film_cmd=None):
@@ -2102,8 +2134,8 @@ def _quality_next(rec, job, r, film_cmd=None):
         return _voicecheck_next(job, st)
     n = len(st["result"]["flagged"])
     return (f"Quality {st['score']:.1f}/100 is below {quality.QUALITY_MIN:g} and none of its {n} flagged "
-            f"line(s) is left to voice again (quality/{job['job_id']}.json). The owner listens to them; "
-            f"to go ahead on that listen: {film_cmd} --accept-score {st['score']:.1f}")
+            f"line(s) is left to voice again (quality/{job['job_id']}.json). Below the pass mark only the owner "
+            f"may go ahead: {film_cmd} --accept-score {st['score']:.1f}")
 
 
 def _quality_gate(rec, job, args, cmd) -> dict:
@@ -2135,8 +2167,8 @@ def _quality_gate(rec, job, args, cmd) -> dict:
                                                  if given is not None else "")
                    + f"; {len(redo)} command(s) to redo lines (quality/{job['job_id']}.json)",
                    _score_hint(job, r)
-                   + ("" if redo else f" (nothing left to redo: the owner listens to the flagged lines "
-                      f"and may pass --accept-score {st['score']:.1f})"), code=5)
+                   + ("" if redo else f" (nothing left to redo: a score below the gate is accepted only by "
+                      f"the owner, --accept-score {st['score']:.1f})"), code=5)
     rec.event("quality", "accepted", {"job_id": job["job_id"], "score": st["score"],
                                       "takes_set_sha256": st["digest"], "command": cmd,
                                       "by": QUALITY_ACCEPT_BY})
@@ -2165,7 +2197,7 @@ def cmd_score(args):
     specs = _redo_specs(rec, job, result)
     if not specs:
         print("--redo: no line is left to voice again (each is pending, capped at "
-              f"{quality.MAX_REDO_ROUNDS} rounds, or a listen line); the owner listens.")
+              f"{quality.MAX_REDO_ROUNDS} rounds, or a listen line); an independent review checks them.")
         return
     if not args.rates:
         raise Stop("--redo builds narration jobs: pass --rates <rates.json> (the measured rates)",
@@ -2181,7 +2213,7 @@ FILM_FIX_TEXT = {"regenerate_still": "regenerate the still (a stills job with th
                  "retime": "retime (narration pauses / subtitle cues; rerun film)",
                  "remix": "remix (rebalance the score bed; rerun film)",
                  "rerender": "rerender (rerun film)",
-                 "listen": "the owner looks or listens (advisory)",
+                 "listen": "an independent review looks or listens (advisory)",
                  "review": "review the stills and clips by eye (eav still-review sheet, then record)"}
 
 
@@ -2912,7 +2944,7 @@ def scene_state(rec, root, i, sid) -> tuple:
         cmd = f"{PROG} scene-voice {pv['job_id']} {r} --film {i}"
         why = ("" if pv["ok"] else
                f"; the owner's approval names other takes than the current ones (now {pv['current'][:12]}, approved "
-               f"{(pv['approved'] or 'none')[:12]}): the owner approves the current takes first")
+               f"{(pv['approved'] or 'none')[:12]}): the current takes need their review first")
         if not voice.is_file():
             return "voice", (f"{cmd} (owner-approved narration, takes {pv['current'][:12]}){why}")
     man_path = _scene_voice_manifest_path(film_dir, sid)
@@ -2928,7 +2960,7 @@ def scene_state(rec, root, i, sid) -> tuple:
                              "than the current ones; "
                              + (f"{cmd} (owner-approved narration, takes {pv['current'][:12]}){why}"
                                 if pv is not None else f"{PROG} scene-voice <the film's current narration job> {r} "
-                                f"--film {i} once the owner approves its takes"))
+                                f"--film {i} once its takes are approved"))
     if not voice.is_file():
         if not (root / VOICE_SETTINGS).is_file():
             return "voice", (f"Eleven v4 narration (references/earnalism-voice.md): write {root / VOICE_SETTINGS} "
@@ -3085,12 +3117,12 @@ def _scene_after_mix(rec, root, i, sid) -> tuple:
                                 f"episodes and their scores. The whole film: {PROG} status {r} (without --scene)")
         return "scene_ready", (f"Scene {sid} is cut and passed qc ({art['path']}); nobody waits on it. The owner approves "
                                f"the whole title once, after the whole-film cut, qc, film-score and episodes --score: "
-                               f"{PROG} episodes {r} --film {i} --approve --by <owner> --quote \"<words>\"")
+                               f"{PROG} episodes {r} --film {i} --approve --independent-review")
     if verdict is None:
         return "owner_review", (
-            f"Owner reviews scene {sid} ({art['path']}: picture, motion, sound; listening stays unassessed until "
-            f"then). The whole film: {PROG} status {r} (without --scene). On the owner's stated verdict only: "
-            f"{PROG} review {r} --film {i} --scene {sid} --verdict accept|changes --by <owner> --notes \"<notes>\"")
+            f"An independent reviewer checks scene {sid} ({art['path']}: picture, sound and frames; no person is asked, "
+            f"and what nobody can judge stays named). The whole film: {PROG} status {r} (without --scene). Then: "
+            f"{PROG} review {r} --film {i} --scene {sid} --verdict accept --independent-review")
     if verdict["verdict"] == "accept":
         return "accepted", (f"Scene {sid} accepted by {verdict['by']} ({art['path']}). The whole film: "
                             f"{PROG} status {r} (without --scene)")
@@ -3102,7 +3134,7 @@ def _scene_after_mix(rec, root, i, sid) -> tuple:
         return "cue", (f"{PROG} cue {r} --film {i} --scene {sid} --stems {stems} (the re-mix applies the owner's "
                        "recorded feedback), then the scene is filmed again")
     return "owner_changes", (
-        f"Owner asked for changes to scene {sid} ({art['path']}): {verdict['notes']}. Record the sound notes on the "
+        f"Changes were asked for scene {sid} ({art['path']}, by {verdict['by']}): {verdict['notes']}. Record the sound notes on the "
         f"mix ({PROG} cue {r} --film {i} --scene {sid} --feedback <feedback.json>) and fix the shots the notes name; "
         f"the re-mix and the re-film follow, then {PROG} qc {r}")
 
@@ -3119,6 +3151,13 @@ def _scene_route(rec, root, sid) -> str:
     return scene_state(rec, root, i, sid)[1]
 
 
+def _takes_now(rec, job) -> str:
+    """The digest of a narration job's takes as recorded at import (redone units included): what a review or an
+    approval names."""
+    rows, _ = _job_units(rec, job)
+    return _takes_digest(_takes_sha256(rec, job, list(rows)))
+
+
 def _approved_voice(rec, root, t):
     """The owner-approved narration of film t (any engine the quality gate holds), read cheaply for status (scene-voice does the full gate on the
     actual takes): {"job_id", "current" (the digest of the takes as recorded at import, redone units included),
@@ -3127,8 +3166,7 @@ def _approved_voice(rec, root, t):
     job = _latest_job(rec, "narration", t)
     if job is None:
         return None
-    rows, _ = _job_units(rec, job)
-    current = _takes_digest(_takes_sha256(rec, job, list(rows)))
+    current = _takes_now(rec, job)
     ap = _owner_approval(root, job["job_id"], current)
     if not ap["exists"]:
         return None
@@ -3141,7 +3179,8 @@ _parler_voice = _approved_voice   # the name before the narration became engine-
 
 def _scene_voice_argv(rec, root, i, t):
     """orchestrate's local scene-voice step of film i: its argv when the owner approved exactly the current takes,
-    else None (the owner approves first; without an approved narration the voice is the operator's)."""
+    else None (the takes are approved first, by an independent review or the owner; without an approved narration the
+    voice is the operator's)."""
     pv = _approved_voice(rec, root, t)
     if pv is None or not pv["ok"]:
         return None
@@ -3483,7 +3522,7 @@ def cmd_init(args):
           f"language {src['language']}, pipeline {rec.data.get('pipeline', 'legacy')}.")
     if not audio_read:
         print("Maison audio is not cleared on this revision yet: production continues; Maison audio "
-              "publication waits for the per-title evidence (bundle-audio drafts it, the owner approves it).")
+              "publication waits for the per-title evidence (bundle-audio drafts it; the release decision is the owner's).")
 
 
 def _rebase_plan(plan, old_src, new_src, amap, umap, lang):
@@ -3832,7 +3871,7 @@ def _job_spec(rec, args, kind, target):
         if args.directions and not args.expressive:
             raise Stop("--directions needs --expressive (the direction mode)",
                        "Rerun with --expressive --directions <file>")
-        preset = (_voice_preset(_production_storyteller(lang, args.voice)) if args.voice
+        preset = (_voice_preset(_production_storyteller(lang, args.voice, rec.root)) if args.voice
                   else _plan_preset(plan))
         spec = {"scenes": todo, "preset": preset,
                 "language": lang, "clause": args.clause}
@@ -4646,10 +4685,10 @@ def _audition_report(rec, job):
                     f"{x['passage']} ({', '.join(x['reasons'])})" for x in st["suspect"])
                    if st["suspect"] else "; no truncation suspect"))
     if data["audition"].get("style"):
-        print(f"The owner listens to the expressive layer and approves it (or the table "
+        print(f"An independent review checks the expressive layer (or the table "
               f"{table_file} is adjusted) before the full run; no title's narration changed.")
     else:
-        print(f"The owner listens and records 2 male + 2 female voices ([primary, secondary]) in "
+        print(f"An independent review records 2 male + 2 female voices ([primary, secondary]) in "
               f"{voices_file}; no title's narration changed.")
 
 
@@ -5608,7 +5647,7 @@ def _import_passages(args, rec, plan, lang, credits):
             note = f"attempt {attempts} of {MAX_PASSAGE_ATTEMPTS}"
             if attempts >= MAX_PASSAGE_ATTEMPTS:
                 held.append(pid)
-                note += ": HELD for the owner, do not regenerate"
+                note += ": HELD for review, do not regenerate"
             failed.setdefault(sc["key"], []).append(f"{pid} ({', '.join(res['failures'])}; {note})")
         prev, last_key = dst, sc["key"]
     if saved_prof and tdata is not None:   # only takes accepted in this run enter the saved profile's median
@@ -5704,8 +5743,9 @@ def _import_passages(args, rec, plan, lang, credits):
         listing = "; ".join(f"{k}: {', '.join(v)}" for k, v in failed.items())
         raise Stop(f"passage(s) {', '.join(held)} failed voicecheck on {MAX_PASSAGE_ATTEMPTS} different takes: "
                    f"{listing}. Those scenes were not joined; no further take is generated",
-                   "Stop regenerating and ask the owner: listen to the take and the voicecheck.json values, then "
-                   f"either rerun the same import-take call with --accept <passage id>=\"<the owner's reason>\" "
+                   "Stop regenerating: an independent review reads the voicecheck.json values (and listens through a "
+                   f"validated audio check where one exists), then either rerun the same import-take call with "
+                   f"--accept <passage id>=\"<the reason>\" "
                    "(recorded in the passage manifest) or change the passage's tagged script")
     if failed:
         listing = "; ".join(f"{k}: {', '.join(v)}" for k, v in failed.items())
@@ -6033,7 +6073,7 @@ def _record_redo(rec, job, review):
         else:
             rec.event("narration", "unit_redo_suspect", {**detail, "suspect": review[k]["suspect"]})
             _print_suspects([review[k]["suspect"]], f"Unit {k}: the redone take is itself suspect")
-            print(f"  {k} keeps {detail['previous_path']} and stays flagged: listen, then "
+            print(f"  {k} keeps {detail['previous_path']} and stays flagged: check it by a validated audio check, then "
                   f"--accept-qc {k} or redo it again (--redo-units {src['job_id']}:{k}).")
     if any(review[k]["suspect"] is None for k in redo["unit_keys"]):
         print(f"Films assembled before this are no longer current: re-assemble, qc, then bundle-audio.")
@@ -8935,7 +8975,8 @@ def cmd_episodes(args):
 def _episodes_plan(rec, args, t):
     held = episodes.approval_in_force(rec, t)
     if held:
-        raise Stop(f"episodes --plan: the owner already approved {t}'s episodes ({held.get('by')}: \"{held.get('quote')}\"; "
+        raise Stop(f"episodes --plan: {t}'s episodes are already approved ({held.get('by')}"
+                   + (f": \"{held.get('quote')}\"" if held.get("quote") else ", independent review") + "; "
                    f"cut {str(held.get('mp4_sha256'))[:12]}); planning again would silently replace the plan that was approved",
                    f"Only the owner may withdraw the approval: {PROG} episodes --root {rec.root} --film {args.film} "
                    f"--supersede --by <owner> --reason \"<why>\"; then rerun --plan, film --shots, qc, film-score and "
@@ -9038,13 +9079,24 @@ def _spend_of(rec, n) -> dict:
 
 def _episodes_approve(rec, args, t):
     n, r = args.film, f"--root {rec.root}"
-    if not ((args.by or "").strip() and (args.quote or "").strip()):
-        raise Stop("--approve is the owner's decision on the title: it needs --by <owner> and --quote \"<the owner's words>\"",
-                   "Add --by and --quote (the owner's own words); orchestrate never records it")
+    by_review = bool(args.independent_review)
+    if by_review and ((args.by or "").strip() or (args.quote or "").strip()):
+        raise Stop("--independent-review takes no --by and no --quote: the review record names its reviewer",
+                   "Drop --by and --quote")
+    if not by_review and not ((args.by or "").strip() and (args.quote or "").strip()):
+        raise Stop("--approve needs --independent-review (an independent review of this cut; no person is asked to watch), "
+                   "or the owner's own --by <owner> and --quote \"<the owner's words>\"",
+                   "Add --independent-review (or the owner's --by and --quote); orchestrate never records it")
     plan, art, cue, cur = _episodes_inputs(rec, n, t, actual=True)
     if cur["mp4_sha256"] != art["sha256"]:
         raise Stop(f"{art['path']} changed since film --shots made it", f"{PROG} film {r} --film {n} --shots ..., then qc, "
                    f"film-score and episodes --score")
+    review = None
+    if by_review:
+        review, why = indreview.find(rec.root, "film_master", cur["mp4_sha256"])
+        if not review:
+            raise Stop(f"{t}: no independent review accepts this cut ({why})",
+                       f"{indreview.how('film_master', cur['mp4_sha256'])}; then rerun")
     cue_doc = _json(rec.root / "film" / t / "film.episodes.json")
     if cur["episodes_sha256"] != cue["sha256"] or cue["meta"].get("mp4_sha256") != cur["mp4_sha256"]:
         raise Stop(f"film.episodes.json changed since film --shots wrote it, or it is not of this cut",
@@ -9055,7 +9107,7 @@ def _episodes_approve(rec, args, t):
                    "then film --shots")
     ph = episodes.placeholder_titles(cue_doc)
     if ph:
-        raise Stop(f"episode name(s) {', '.join(map(str, ph))} are still placeholders: the owner approves the names",
+        raise Stop(f"episode name(s) {', '.join(map(str, ph))} are still placeholders: the names are written first",
                    f"Root writes {rec.root / 'film' / t / 'episode-names.json'} ({{\"1\": \"<phrase>\", ...}}), then film --shots, "
                    f"qc, film-score, episodes --score")
     fs = _film_score_state(rec, art, actual=True)
@@ -9078,6 +9130,9 @@ def _episodes_approve(rec, args, t):
     given = args.accept_episode_score
     accepted = None
     if not episodes.passes(doc):
+        if by_review:   # a score below the gate is a lowered pass mark: only the owner's own words accept it
+            raise Stop(f"the episode score of {t} is {doc['score']:.1f}/100, below {episodes.GATE}; a review never accepts "
+                       "a score below the gate", "Fix the film, then score and review the new cut", code=5)
         if given is None or round(float(given), 1) != round(float(doc["score"]), 1):
             raise Stop(f"the episode score of {t} is {doc['score']:.1f}/100, below {episodes.GATE}"
                        + (f" (--accept-episode-score {given:g} is not its exact score)" if given is not None else ""),
@@ -9089,14 +9144,17 @@ def _episodes_approve(rec, args, t):
         raise Stop(f"--accept-episode-score {given:g}: the episode score is {doc['score']:.1f}, not below {episodes.GATE}",
                    "Drop it and rerun")
     spend = _spend_of(rec, n)
-    rec.event("episodes", "owner_approved", {
-        "target": t, "film": n, "by": args.by.strip(), "quote": args.quote.strip(), "episode_score": doc["score"],
+    who = {"by": review["reviewer"], "independent_review": review} if by_review \
+        else {"by": args.by.strip(), "quote": args.quote.strip()}
+    rec.event("episodes", "review_approved" if by_review else "owner_approved", {
+        "target": t, "film": n, **who, "episode_score": doc["score"],
         "accepted_episode_score": accepted, "film_score": fs["score"], "film_score_accepted": fs["accepted"],
         "mp4_sha256": cur["mp4_sha256"], "episodes_sha256": cur["episodes_sha256"],
         "shot_score_report_sha256": cur["shot_score_report_sha256"],
         "episode_score_sha256": ev["json_sha256"], "review_sha256": cur["review_sha256"], "plan_sha256": cur["plan_sha256"],
         **{k: cur[k] for k in ("adopted_shot_scores_sha256",) if k in cur}, "spend": spend})
-    print(f"Recorded the owner's approval of {t} ({args.by.strip()}): the film {cur['mp4_sha256'][:12]}, its "
+    print(f"Recorded {'the independent review of' if by_review else 'the owner' + chr(39) + 's approval of'} {t} "
+          f"({who['by']}): the film {cur['mp4_sha256'][:12]}, its "
           f"{len(plan['episodes'])} episodes, the shot score report and the episode score {doc['score']:.1f}"
           + (" (accepted below the gate)" if accepted is not None else "")
           + (f"; spend: figure US${spend['figure']['figure_usd']:.2f}, {spend['used']['cu']:.2f} CU of the reserve used"
@@ -10865,17 +10923,32 @@ def cmd_owner_sitting(args):
 
 
 def cmd_heard(args):
-    """Lesson 10: record that a person listened to an approved plan's cut inside a phrase and that it holds."""
+    """Lesson 10: record that an approved plan's cut inside a phrase was checked and holds: by an independent review of
+    that approved plan (subject split_cut; "nobody" listened where no validated audio check exists), or by --by."""
     rec = _record(args.root)
     film_dir = rec.root / "film" / _film_target(args.film)
+    by, cited = args.by, None
+    if args.independent_review:
+        if by:
+            raise Stop("--independent-review takes no --by: the record names its reviewer", "Drop --by")
+        try:
+            sha = _json(shotplan.paths(film_dir, args.scene)["plan"])["approved"]["plan_sha256"]
+        except (OSError, ValueError, KeyError, TypeError):
+            raise Stop(f"scene {args.scene} has no approved shot plan", f"{PROG} plan-shots --root {rec.root}") from None
+        cited, why = indreview.find(rec.root, "split_cut", sha, _narration_language(rec.root))
+        if not cited:
+            raise Stop(f"no independent review accepts the splits of {args.scene} ({why})", indreview.how("split_cut", sha))
+        by = cited["reviewer"]
     try:
-        row = shotplan.mark_heard(film_dir, args.scene, args.shot, args.by)
+        row = shotplan.mark_heard(film_dir, args.scene, args.shot, by, review=cited)
     except ValueError as e:
         raise Stop(str(e), f"{PROG} plan-shots --root {rec.root} --film {args.film} --scene {args.scene} (it lists the "
                            "unheard splits)")
-    rec.event("split_heard", f"{args.scene} shot {args.shot}", row)
+    nobody = bool(cited) and cited["listening"] == indreview.NOBODY
+    rec.event("split_reviewed" if nobody else "split_heard", f"{args.scene} shot {args.shot}", row)
     left = shotplan.unheard(film_dir, args.scene)
-    print(f"Heard: {args.scene} shot {args.shot} (cut at {row['at_s']:.2f} s) by {row['by']}; "
+    print(f"{'Reviewed (nobody listened)' if nobody else 'Heard'}: {args.scene} shot {args.shot} "
+          f"(cut at {row['at_s']:.2f} s) by {row['by']}; "
           f"{len(left)} unheard split(s) left in {args.scene}.")
 
 
@@ -10892,8 +10965,8 @@ def cmd_qc(args):
     film_scores = _film_score_gate(rec, args, "qc")  # every film: a current film score >= 80 (or accepted)
     out = rec.root / "qc"
     out.mkdir(exist_ok=True)
-    report = {"advisory_only": ["contact sheets need a human/visual check"],
-              "listening": "unassessed until the owner reviews the package", "items": {}}
+    report = {"advisory_only": ["contact sheets need an independent visual check"],
+              "listening": "unassessed by qc: a validated audio check, else judged by nobody", "items": {}}
     failed = []
     for target, a in sorted(latest.items()):
         video = rec.root / a["path"]
@@ -12329,15 +12402,18 @@ def _cue_mix(rec, args, t, film_dir, job, stems_dir, roles, composed, sp, steer,
 
 
 def cmd_review(args):
-    """D7: record the owner's verdict on one scene film, bound to the film's sha256 (and the mix it was cut from).
-    Run only on the owner's stated verdict, as `pick` is; a re-filmed scene needs a new review."""
+    """D7: record a verdict on one scene film, bound to the film's sha256 (and the mix it was cut from): an independent
+    review's, or the owner's own stated one; a re-filmed scene needs a new review."""
     rec = _record(args.root)
     films = _plan(rec)["plan"]["films"]
     if not 1 <= args.film <= len(films) or not any(sc["scene_id"] == args.scene for sc in films[args.film - 1]["scenes"]):
         raise Stop(f"scene {args.scene} is not in film {args.film}", f"{PROG} status --root {rec.root}")
     by, notes = (args.by or "").strip(), (args.notes or "").strip()
-    if not by:
-        raise Stop("review needs --by (the owner, whose verdict this is)", "Rerun with --by <owner>")
+    if args.independent_review and (by or args.verdict != "accept"):
+        raise Stop("--independent-review goes with --verdict accept and no --by: the record names its reviewer", "Drop --by")
+    if not args.independent_review and not by:
+        raise Stop("review needs --independent-review (accept), or --by (whose verdict this is)",
+                   "Rerun with --independent-review or --by <who>")
     if args.verdict == "changes" and not notes:
         raise Stop("--verdict changes needs --notes (what the owner asked to change)", "Rerun with --notes \"...\"")
     t = _film_target(args.film)
@@ -12349,8 +12425,15 @@ def cmd_review(args):
     if not path.is_file() or sha256_file(path) != art["sha256"]:
         raise Stop(f"{art['path']} changed since it was assembled (or is missing); nothing was recorded",
                    f"Re-assemble it: {PROG} film --root {rec.root} --film {args.film} --scene {args.scene} --shots ...")
+    cited = None
+    if args.independent_review:
+        cited, why = indreview.find(rec.root, "scene_film", art["sha256"])
+        if not cited:
+            raise Stop(f"no independent review accepts {art['path']} ({why})", indreview.how("scene_film", art["sha256"]))
+        by = cited["reviewer"]
     mix_wav = rec.root / "film" / t / "audio" / f"{args.scene}.mix.wav"
-    rec.event("review", "scene_reviewed", {"target": t, "scene": args.scene, "film": art["path"],
+    rec.event("review", "scene_reviewed", {**({"independent_review": cited} if cited else {}),
+                                           "target": t, "scene": args.scene, "film": art["path"],
                                            "film_sha256": art["sha256"],
                                            "mix_sha256": sha256_file(mix_wav) if mix_wav.is_file() else None,
                                            "verdict": args.verdict, "by": by, "notes": notes})
@@ -12423,7 +12506,7 @@ def _plan_rates(args, cfg):
         raise Stop(f"rates.json {path} cannot be read: {e}", "Pass --rates <rates.json> or fix orchestrate.json") from None
 
 
-STILLS_CANDIDATES_PER_SHOT = 3   # the runbook's stills job: 3 candidates per shot (the owner picks one)
+STILLS_CANDIDATES_PER_SHOT = 3   # the runbook's stills job: 3 candidates per shot (one is picked)
 
 
 def _scene_usd(sp: dict, rates: dict) -> float:
@@ -12599,8 +12682,8 @@ def cmd_plan_shots(args):
         print(f"{code}: {msg}")
     for u in unheard:   # lesson 10: a cut between words with less than breath_min of silence is listened to
         print(f"unheard split: shot {u['shot']} starts at {u['at_s']:.2f} s between {u['before']!r} and {u['after']!r} "
-              f"({u['pause_s']:.2f} s of silence); listen, then {PROG} heard --root {rec.root} --film {args.film} "
-              f"--scene {args.scene} --shot {u['shot']} --by <name>")
+              f"({u['pause_s']:.2f} s of silence); move the cut, or after an independent review: {PROG} heard --root "
+              f"{rec.root} --film {args.film} --scene {args.scene} --shot {u['shot']} --independent-review")
     hard = [c for c, _ in found if not c.endswith("?")] + [c for c, _ in refused]
     try:
         usd = (f"estimated Modal cost per scene: US${_scene_usd(sp, rates):.2f} "
@@ -15018,8 +15101,8 @@ def _parser():
     s.add_argument("--override-fail", action="append", metavar="KEY=reason",
                    help="pick a candidate whose gate is a certain fail (repeatable; the reason is recorded)")
     s.add_argument("--override-ref-paste", action="append", metavar="KEY=reason",
-                   help="pick an edit candidate the import check flagged as a reference paste, after a person looked "
-                        "at it (repeatable; the reason is recorded in the pick)")
+                   help="pick an edit candidate the import check flagged as a reference paste, after a reviewer that did "
+                        "not make it looked at it (repeatable; the reason is recorded in the pick)")
     s = add("import-hosted", help="import vidIQ hosted clips (MiniMax H3 768p, Veo 3.1 Lite/Fast 720p) for the hosted shots of "
                                   "one scene's approved plan, by hash, with recorded terms, credit caps and the Wan gates; 0 CU")
     s.add_argument("--spec", required=True, help=f"hosted.json {{\"schema\": \"{hosted.SPEC_SCHEMA}\", \"scene\", \"clips\": "
@@ -15134,19 +15217,23 @@ def _parser():
     s.add_argument("--quote", required=True, help="the owner's words, exactly")
     s.add_argument("--by", required=True, help="the owner")
     s.add_argument("--replace", action="store_true", help="replace an earlier sitting")
-    s = add("heard", help="record that a person listened to an approved plan's cut inside a phrase (lesson 10: qc "
+    s = add("heard", help="record that an approved plan's cut inside a phrase was checked (lesson 10: qc "
                           "refuses the film while any approved unheard split is not heard or moved)")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--scene", required=True)
     s.add_argument("--shot", type=int, required=True, help="the shot whose start is the cut")
-    s.add_argument("--by", required=True, help="who listened")
-    s = add("review", help="record the owner's verdict on one scene film (bound to its sha256); only on the owner's "
-                           "stated verdict")
+    s.add_argument("--by", help="who listened (not with --independent-review)")
+    s.add_argument("--independent-review", action="store_true",
+                   help="review/independent/*.json accepts the approved plan's splits (subject split_cut, its plan_sha256)")
+    s = add("review", help="record a verdict on one scene film (bound to its sha256): an independent review's, or the "
+                           "owner's own stated one")
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--scene", required=True)
     s.add_argument("--verdict", required=True, choices=("accept", "changes"))
-    s.add_argument("--by", required=True, help="the owner, whose verdict this is")
-    s.add_argument("--notes", default="", help="what the owner said (required with --verdict changes)")
+    s.add_argument("--by", help="whose verdict this is (not with --independent-review)")
+    s.add_argument("--independent-review", action="store_true",
+                   help="with --verdict accept: review/independent/*.json accepts the scene film (subject scene_film)")
+    s.add_argument("--notes", default="", help="what was said (required with --verdict changes)")
     s = add("orchestrate", help="the title coordinator: every scene's state, waiting on whom; with --run it advances "
                                 "each scene until it waits on someone (eav/orchestrate.py)")
     s.add_argument("--run", action="store_true", help="advance the scenes (without it: status only, nothing runs)")
@@ -15166,10 +15253,14 @@ def _parser():
     s.add_argument("--film", type=int, required=True)
     s.add_argument("--plan", action="store_true", help="partition the scenes (needs scene-timing for every scene)")
     s.add_argument("--score", action="store_true", help="the episode score E1-E4 (gate 80) of the whole-film cut")
-    s.add_argument("--approve", action="store_true", help="the owner's one approval of the title (needs --by and --quote)")
+    s.add_argument("--approve", action="store_true",
+                   help="the title's one approval: --independent-review, or the owner's --by and --quote")
     s.add_argument("--supersede", action="store_true", help="the owner withdraws the approval (needs --by and --reason)")
     s.add_argument("--by", help="with --approve or --supersede: the owner's name")
     s.add_argument("--quote", help="with --approve: the owner's own words")
+    s.add_argument("--independent-review", action="store_true",
+                   help="with --approve: the approval is the independent review of this cut (review/independent/*.json, "
+                        "subject film_master); no --by, no --quote, no person; never below the score gate")
     s.add_argument("--reason", help="with --supersede: why the approval is withdrawn")
     s.add_argument("--accept-episode-score", type=float, help="with --approve: the exact score below the gate the owner accepts")
     s = add("shot-score", help="the 0-100 shot score (pass 75) from the gates and root's adherence review; --request "
@@ -15232,7 +15323,10 @@ def _parser():
                                  "read-only unless --record")
     s.add_argument("--slot", required=True, choices=("treatment+style_pack", "treatment", "style_pack", "cast", "score_arc"),
                    help="the owner's step: treatment+style_pack is one approval of both (treatment and style_pack are aliases)")
-    s.add_argument("--record", action="store_true", help="the owner's confirmation of this proposal (needs --sha, --by, --quote)")
+    s.add_argument("--record", action="store_true",
+                   help="confirm this proposal (needs --sha and --independent-review, or the owner's --by and --quote)")
+    s.add_argument("--independent-review", action="store_true",
+                   help="with --record: review/independent/*.json accepts this sha (subject make_input); no person picks")
     s.add_argument("--sha", help="with --record: the sha256 the owner read (printed by make-confirm)")
     s.add_argument("--by")
     s.add_argument("--quote")
@@ -15249,6 +15343,8 @@ def _parser():
     s.add_argument("--by")
     s.add_argument("--quote")
     s.add_argument("--reason", help="with --waive: why (optional, recorded as given)")
+    s.add_argument("--independent-review", action="store_true",
+                   help="--slot promo with --record: review/independent/*.json accepts this manifest (subject promo_manifest)")
     s = add("promo", help="cut the local promo drafts (trailer, reel with soft captions, thumbnail) of a film the owner "
                           "watched into a new make/promo/<lang>/draft-NNN; nothing is uploaded, staged or published")
     s.add_argument("--lang", help="the root's language (default: the title root's own language)")

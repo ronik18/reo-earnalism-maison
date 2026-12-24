@@ -1,5 +1,7 @@
 # Reference pipeline (reference-v1): the operator guide
 
+**No person in the review loop (owner, 24 December 2026; [autonomy](autonomy.md)).** Where this file says the owner or a person reviews, listens, watches, picks or signs off creative work, that step is met by an independent review (`review/independent/*.json`, `eav.independent-review/1`, `eav/indreview.py`): a reviewer that did not make the work, named as itself, bound to the sha256; a model is said to have heard only through a validated audio check for that language, else the record says `listening: nobody` and the publish verdict says so. Publishing, spending, rights, waivers and scores below a pass mark stay the owner's own words.
+
 The design is `docs/superpowers/specs/2026-12-14-eav-reference-pipeline-design.md` (owner, 14 Dec 2026). This page says
 how to run it, which gates stop a title and why, and the measured figures behind the numbers. It carries the 20 lessons
 of the Thakurda 14 Dec 2026 RunPod batch: each one is a gate in code (a test names it in
@@ -23,14 +25,14 @@ decide, an open entry (LR-027, LR-029) and a checklist line below.
 | 1 | `init` (reference-v1), `plan`, narration as today | root |
 | 2 | `refpipe-sheets-spec --input SHEETS_IN.json` then `job sheets --spec` (3 candidates per anchor or plate) | root |
 | 3 | `check-candidates --job <sheets job>` and `still-review sheet --job <sheets job>` (independent reviewer) | root |
-| 4 | The owner's one sitting: sheet picks, voice, pronunciation list, quote; root records it with `owner-sitting --quote "..." --by <owner>` | **owner** |
-| 5 | `refpipe-freeze --picks PICKS.json --by <owner> --quote "<the owner's words>"` (needs a clean check line, or the owner's `--signoff NAME` of a reviewed candidate with no defect above medium, see "The owner's sign-off"); it binds each anchor into the world bible; rewrite each character's appearance text to describe the frozen image | owner's words, root runs it |
+| 4 | Sheet picks, voice and pronunciation list by independent review (`review/independent/*.json`); the quote is the owner's: `owner-sitting --quote "..." --by <owner>` | independent reviewer; quote **owner** |
+| 5 | `refpipe-freeze --picks PICKS.json --independent-review` (each pick needs a clean check line, or `--signoff NAME` of a reviewed candidate with no defect above medium, and a review accepting its sha256 as `reference_sheet`); it binds each anchor into the world bible; rewrite each character's appearance text to describe the frozen image. `--by`/`--quote` only for picks the owner made | root |
 | 6 | `plan-shots --approve` per scene (V2, V3, V4 hard; V1?, V3?, V4?, V5? advice; unheard splits listed), then `heard` for each split | root and a listener |
 | 7 | `refpipe-compose --shots` (learned guards applied), `refpipe-batches`; for any item edited from an existing still, the source canon pass first (`still-review sheet`/`record` over each source, section 6, S10); then the **pilot** edit job (section 4) | root and an independent reviewer |
 | 8 | `preflight-spend --runpod-requests`, then `modal-request --backend runpod` (spend facts printed) | spend: **owner's** authority |
 | 9 | `import`, the import check (ref_paste, black_bands), `check-candidates`, the canon review per leg, `pick` (root picks the clean candidate with the best `shot-score`), `adopt` per scene | root |
 | 10 | fix rounds (`fix-next`, at most 2 per shot, then the fallback), `film --shots`, `qc`, `still-review` on the cut, `film-score` | root |
-| 11 | The owner's watch and review | **owner** |
+| 11 | Independent review of the finished cut; the owner only publishes | independent reviewer |
 
 The owner's gates, which no command and no agent passes for them: the sheet picks, the freeze quote, any spend past the
 caps or a new provider, the sitting, and the watch. `orchestrate` stops at each.

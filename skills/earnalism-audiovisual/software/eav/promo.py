@@ -188,12 +188,12 @@ def ffmpeg(args, capture=False, loglevel="error"):
 
 # ----------------------------------------------------------------------------------------------- the owner-watched film
 def film_source(rec, root, target) -> dict:
-    """{mp4, mp4_sha256, g5_event} of `target`, only when the owner's own approval (episodes/owner_approved) is in force
-    for exactly this cut. A film the owner has not watched yields no draft: G5 is the owner's `episodes --approve`."""
+    """{mp4, mp4_sha256, g5_event} of `target`, only when an approval (an independent review, or the owner's own) is in
+    force for exactly this cut. An unreviewed film yields no draft: G5 is `episodes --approve`."""
     ap = episodes.approval_in_force(rec, target)
     if not ap:
-        raise ValueError(f"G5 is not passed for {target}: the owner has not approved the watched film (no "
-                         "episodes/owner_approved in force), so no promo draft is cut from it")
+        raise ValueError(f"G5 is not passed for {target}: no approval of the film is in force (episodes/review_approved "
+                         "by an independent review, or owner_approved), so no promo draft is cut from it")
     arts = [a for a in rec.data["artifacts"] if a["kind"] == "film" and a["meta"].get("target") == target]
     if not arts:
         raise ValueError(f"{target} has no finished film on record")
@@ -203,8 +203,8 @@ def film_source(rec, root, target) -> dict:
     sha = sha256_file(path)
     if sha != ap.get("mp4_sha256"):
         raise ValueError(f"G5 for {target} binds film {str(ap.get('mp4_sha256'))[:12]} but the film on disk is "
-                         f"{sha[:12]}: the owner approves this cut first")
-    idx = max(i for i, e in enumerate(rec.data["events"]) if e["stage"] == "episodes" and e["result"] == "owner_approved"
+                         f"{sha[:12]}: this cut is reviewed and approved first")
+    idx = max(i for i, e in enumerate(rec.data["events"]) if e["stage"] == "episodes" and e["result"] in ("owner_approved", "review_approved")
               and e["detail"] == ap)
     return {"mp4": path, "mp4_sha256": sha, "g5_event": f"{idx}@{rec.data['events'][idx].get('at')}"}
 
@@ -785,7 +785,7 @@ def cmd_promo(args) -> int:
         try:
             film_source(rec, root, target)
         except ValueError as e:
-            raise cli.Stop(str(e), f"the owner watches {target} first ({cli.PROG} episodes --root {root} --approve ...)") \
+            raise cli.Stop(str(e), f"{target} is approved first ({cli.PROG} episodes --root {root} --approve --independent-review ...)") \
                 from e
     try:
         got = current(root, lang)
@@ -807,7 +807,7 @@ def cmd_promo(args) -> int:
             print(f" {kind}: {sub + '/' if sub else ''}{a['file']} sha256 {a['sha256']}")
     for p in doc.get("problems") or []:
         print(f" PROBLEM: {p}")
-    print("Next: " + (f"the owner reviews the drafts: {makereview.owner_command(root, 'promo', lang=lang, sha=sha)}"
+    print("Next: " + (f"an independent reviewer checks the drafts: {makereview.owner_command(root, 'promo', lang=lang, sha=sha)}"
                       if doc["status"] == "draft" else "root fixes each problem above, then cuts the drafts again"))
     return 0
 

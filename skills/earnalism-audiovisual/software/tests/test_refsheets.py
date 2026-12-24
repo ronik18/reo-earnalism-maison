@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from eav import cli, colab_jobs, importer, refpolicy, refsheets, checkline, shotplan
+from eav import cli, colab_jobs, importer, indreview, refpolicy, refsheets, checkline, shotplan
 from eav.budget import Ledger
 from eav.record import Record
 
@@ -187,6 +187,28 @@ class FreezeTests(RefBase):
         self.assertEqual(refsheets.load(self.root)["anchors"]["anchor-giant-winter"]["sha256"],
                          sha(self.files["anchor-giant-winter--c1.png"]))
         self.assertIn("plate-garden-winter", refsheets.load(self.root)["plates"])   # other names kept
+
+    def test_freeze_on_an_independent_review_names_the_reviewer_and_no_quote(self):
+        """Owner, 24 December 2026: a sheet is frozen with no person, on a review of that exact picture."""
+        name, pick = "anchor-giant-winter", self.pick("anchor-giant-winter", 2)
+        with self.assertRaises(ValueError) as caught:
+            refsheets.freeze(self.root, {name: pick}, review=True)
+        self.assertIn("accepting reference_sheet", str(caught.exception))
+        p = self.root / indreview.DIR / "sheet.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({
+            "schema": indreview.SCHEMA, "reviewer": "reviewer-agent", "reviewer_kind": "agent", "maker": "root",
+            "at": "2026-12-24T00:00:00+00:00", "verdict": "accept",
+            "subjects": [{"kind": "reference_sheet", "sha256": sha(self.files["anchor-giant-winter--c2.png"])}],
+            "checked": ["the picture at full size"], "findings": [], "listening": "nobody"}), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            refsheets.freeze(self.root, {name: pick}, BY, QUOTE, review=True)      # never the owner's words
+        with self.assertRaises(ValueError):
+            refsheets.freeze(self.root, {name: self.pick(name, 1)}, review=True)   # another picture
+        refsheets.freeze(self.root, {name: pick}, review=True)
+        entry = refsheets.load(self.root)["anchors"][name]
+        self.assertEqual((entry["by"], "quote" in entry, entry["independent_review"]["reviewer"]),
+                         ("reviewer-agent", False, "reviewer-agent"))
 
     def test_freeze_refuses_bad_names_and_files(self):
         for name, pick, word in (("f01s001-1", self.pick("plate-garden-spring", 2), "anchor-"),

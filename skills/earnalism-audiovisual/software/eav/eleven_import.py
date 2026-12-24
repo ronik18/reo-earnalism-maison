@@ -743,7 +743,7 @@ def import_manifest(c, args):
                 f"spoken frames: {', '.join(fs)}" for sc, fs in failed.items())
             raise Stop(f"take(s) failed voicecheck: {listing}. Every other scene passed. Nothing was imported (all or "
                        "nothing)", "Redo only the listed takes (eleven reserve --redo <take_id>=<codes>), download each "
-                       "over its old file and rerun; or, after the owner listens, rerun with --accept <take_id>=\"<reason>\"")
+                       "over its old file and rerun; or, after an independent review, rerun with --accept <take_id>=\"<reason>\"")
         # ---- units
         redone = {t["take_id"] for t in out_takes}
         if src is not None:

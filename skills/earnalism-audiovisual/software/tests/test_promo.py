@@ -521,7 +521,7 @@ def test_one_review_binds_the_whole_set_and_lapses_when_any_film_changes(two, tm
     doc, sha = promo.current(root, "en")
     with mock.patch.object(promo, "SPEC_PATH", spec_file):
         v = make._promo_view(root, rec, "en", root, "CMD")
-        assert v["on"] == make.OWNER and v["block"] == {"promo": {"path": "make/promo/en/draft-001/promo.json",
+        assert v["on"] == make.REVIEWER and v["block"] == {"promo": {"path": "make/promo/en/draft-001/promo.json",
                                                                     "sha256": sha, "status": "draft"}}
         assert f"--slot promo --lang en --record --sha {sha}" in v["text"]   # one review for both films' drafts
         makereview.record_promo(rec, root, "en", sha, "the owner", "watched both films' drafts")

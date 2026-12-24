@@ -33,7 +33,7 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import sections
+from . import indreview, sections
 
 CONTRACT_SCHEMA = "eav.prove-contract/1"
 VERSIONS_SCHEMA = "eav.prove-versions/1"
@@ -70,8 +70,11 @@ DEFAULT_GATES = (
     ("defects", "No open critical audiovisual defect", False),
     ("inspected", "Complete rendered master inspected", False),
     ("regression", "Required regression and GPU tests passed", False),
-    ("human", "Human viewer acceptance", True),
+    ("human", "Owner's publish decision", True),   # the one step left to a person (owner, 24 December 2026, CB)
 )
+# The gate name of contracts frozen before 24 December 2026 that asked for a person to watch. CC: it is met by an
+# independent review of the very master (subject film_master), recorded as itself and never as the owner.
+PERSON_VIEWING_GATE = "Human viewer acceptance"
 BUDGET_KEYS = ("iterations_max", "colab_cu_max", "modal_usd_max", "hosted_credits_max", "wall_hours_max")
 # A version's recorded spend, and the budget figure each key is held against.
 SPEND_KEYS = {"iterations": "iterations_max", "colab_cu": "colab_cu_max", "modal_usd": "modal_usd_max",
@@ -1375,16 +1378,26 @@ def record_gate(root, gate, version, satisfied, evidence, by, owner_quote=None, 
     """Append one gate record. Evidence is always needed: for a satisfied gate a file that exists under the root or
     a description that starts with "words:"; a gate recorded as not satisfied may say why in plain words
     (_evidence_problem). A gate the contract marks owner_only is recorded as satisfied only with the owner's own
-    words in `owner_quote`; no reviewer and no tool satisfies it."""
+    words in `owner_quote`; no reviewer and no tool satisfies it. The one exception is a gate named
+    PERSON_VIEWING_GATE (no person is asked to watch): an independent review (eav.indreview) accepting this version's
+    film_sha256 satisfies it, and the record cites that review instead of any words."""
     contract = governing(root)
-    vid = version_entry(root, version)["version"]
+    entry = version_entry(root, version)
+    vid = entry["version"]
     known = {g["id"]: g for g in contract["gates"]}
     if gate not in known:
         raise Refused(f"gate {gate} is not a gate of contract v{contract['version']} ({', '.join(known)})")
     if not isinstance(satisfied, bool):
         raise Refused("satisfied must be true or false")
     by = _need(by, "who records the gate (by)")
-    if satisfied and known[gate]["owner_only"] and not _text(owner_quote):
+    review = None
+    if satisfied and known[gate]["owner_only"] and not _text(owner_quote) \
+            and known[gate]["name"] == PERSON_VIEWING_GATE:
+        review, why = indreview.find(root, "film_master", entry["film_sha256"])
+        if not review:
+            raise Refused(f"gate {gate} ({PERSON_VIEWING_GATE}) needs no person, but an independent review of this "
+                          f"master: {indreview.how('film_master', entry['film_sha256'])} ({why})")
+    if satisfied and known[gate]["owner_only"] and not _text(owner_quote) and not review:
         raise Refused(f"gate {gate} ({known[gate]['name']}) is the owner's: only the owner, in the owner's own words "
                       "(owner_quote), satisfies it")
     if not _text(evidence):
@@ -1394,7 +1407,7 @@ def record_gate(root, gate, version, satisfied, evidence, by, owner_quote=None, 
         raise Refused(f"gate {gate}: {problem}")
     return _append(gates_path(root), {"gate": gate, "version": vid, "satisfied": satisfied, "evidence": evidence,
                                       "by": by, "owner_quote": owner_quote.strip() if _text(owner_quote) else None,
-                                      "at": _at(now)})
+                                      "at": _at(now), **({"independent_review": review} if review else {})})
 
 
 def gate_status(root, contract, version) -> dict:
@@ -1407,11 +1420,19 @@ def gate_status(root, contract, version) -> dict:
         if row.get("version") == vid:
             latest[row.get("gate")] = row
     out = {}
+
+    def reviewed(g, row):   # the cited review is read again: it must still accept this version's master
+        if g["name"] != PERSON_VIEWING_GATE or not row.get("independent_review"):
+            return False
+        now_, _ = indreview.find(root, "film_master", version_entry(root, version)["film_sha256"])
+        return bool(now_) and now_["record_sha256"] == row["independent_review"].get("record_sha256")
+
     for g in contract["gates"]:
         row = latest.get(g["id"])
         out[g["id"]] = {"name": g["name"], "owner_only": g["owner_only"],
                         "satisfied": bool(row and row.get("satisfied") is True
-                                          and (not g["owner_only"] or _text(row.get("owner_quote")))),
+                                          and (not g["owner_only"] or _text(row.get("owner_quote"))
+                                               or reviewed(g, row))),
                         "evidence": row.get("evidence") if row else None, "by": row.get("by") if row else None,
                         "at": row.get("at") if row else None}
     return out

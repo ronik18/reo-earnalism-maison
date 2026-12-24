@@ -20,7 +20,7 @@ def test_text_leg_g1_waits_on_the_owner_until_evidence(tmp_path):
     assert not (h.root / "record.json").exists() and h.log == []
     h.actors.owner("G1")
     row = h.step()
-    assert (row["stage"], row["gate"], row["waiting_on"]) == ("quote", None, "owner") and "make-confirm" in row["next"]
+    assert (row["stage"], row["gate"], row["waiting_on"]) == ("quote", None, "reviewer") and "make-confirm" in row["next"]
     st = makestate.load(h.root)
     assert st["gates"]["G1"]["status"] == "passed" and st["source"]["rights"]["basis"] == "public_domain"
     bn = next(x for x in st["langs"] if x["lang"] == "bn")
@@ -34,7 +34,7 @@ def test_leg_a_rows(tmp_path):
     rows = leg_a(tmp_path)
     assert all(set(r) == ROW_KEYS and r["leg"] == "text" for r in rows)
     assert [proj(r) for r in rows[:2]] == [("source", "G1", "owner")] * 2
-    assert rows[-1]["waiting_on"] == "owner" and "make-confirm" in rows[-1]["next"]
+    assert rows[-1]["waiting_on"] == "reviewer" and "make-confirm" in rows[-1]["next"]
 
 
 def test_words_cell_is_an_operator_step_when_an_asr_rate_exists(tmp_path):

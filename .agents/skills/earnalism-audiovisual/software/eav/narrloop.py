@@ -18,7 +18,7 @@ from collections import namedtuple
 from pathlib import Path
 
 from . import cast as cast_mod
-from . import cli, eleven, makeinputs, narrbudget, narrorder, quality, voicecheck
+from . import cli, eleven, indreview, makeinputs, narrbudget, narrorder, quality, voicecheck
 from .makestate import AI_LABEL, NARRATION_ACTIONS
 
 ACTIONS = NARRATION_ACTIONS
@@ -67,7 +67,7 @@ def words_flags(transcripts, takes_plan, takes_sha, prof) -> dict:
 Action = namedtuple("Action", "kind on argv text order detail")
 # who acts on each kind: make itself (nobody waits) for split/score/order/redo; the rest are waits
 ON = {"split": "nobody", "order": "nobody", "score": "nobody", "redo": "nobody", "await": "root", "words": "operator",
-      "listen": "owner", "accept": "owner", "requote": "owner", "held": "root"}
+      "listen": "reviewer", "accept": "owner", "requote": "owner", "held": "root"}
 MAKE_RUN = ("split", "score")          # the only kinds with an argv: make runs them itself
 _ORDER_FILE = re.compile(r"order-(\d{3,})\.(json|sha256)")
 _CODE = re.compile(r"[^a-z0-9_-]+")
@@ -216,8 +216,8 @@ def _confirmed_cast(rec, root) -> bool:
 
 
 def _owner_listen_cmds(root, score) -> str:
-    return (f"the owner listens: {cli.PROG} bundle-audio --root {root} --out <dir> --review, and to go ahead on that "
-            f"listen runs it with --accept-score {float(score):.1f} (the exact current score)")
+    return (f"only the owner may go ahead below the mark: {cli.PROG} bundle-audio --root {root} --out <dir> --review "
+            f"writes the mix, and the owner then runs it with --accept-score {float(score):.1f} (the exact current score)")
 
 
 def next_action(root, lang, *, rec, target, ledger_path, rates, monthly=None, budget_rec=None):
@@ -226,7 +226,7 @@ def next_action(root, lang, *, rec, target, ledger_path, rates, monthly=None, bu
     the latest score and the transcripts, and writes nothing. An order it returns is a document for make to write
     (`narrorder.write`); it never reserves, issues, settles, imports, scores, accepts or approves anything itself. The
     step order is the module's (P4 Task 6): split, unreadable or open order (wait), first order or requote, approval in
-    force, score, words, redo within the room, owner accept, owner listen (G3). `budget_rec` is the record whose decided
+    force, score, words, redo within the room, owner accept, independent review (G3). `budget_rec` is the record whose decided
     quote holds this language's allowance (a derived language's child root reads its source root's decision); by default
     `rec`. The spend is still read from `ledger_path` and this root's own takes plans."""
     root = Path(root)
@@ -326,9 +326,14 @@ def next_action(root, lang, *, rec, target, ledger_path, rates, monthly=None, bu
     except (ValueError, OSError, cli.Stop):
         st = {"fresh": False}
     score_argv = ["score", jid, "--root", str(root)]
-    g3 = (f"The owner listens to the narration takes of {jid} and records the approval of exactly those takes (job id "
-          f"and takes digest in {cli.OWNER_RECORD}, or maison/narration-only-approval.json)")
-    if st is None:   # a job the quality gate does not hold: the owner's listen alone
+    try:
+        takes = cli._takes_now(rec, job)
+    except (ValueError, OSError, KeyError, cli.Stop):
+        takes = "of exactly these takes"
+    g3 = (f"An independent reviewer that did not make the narration takes of {jid} checks them and records it "
+          f"({indreview.DIR}/*.json, {indreview.SCHEMA}, subject narration_takes; {jid}: narration_takes {takes}); "
+          f"no person is asked to listen")
+    if st is None:   # a job the quality gate does not hold: the independent review alone
         return act("listen", g3, gate="G3")
     if not st.get("fresh"):
         return act("score", f"make scores the current takes of {jid}", argv=score_argv)
@@ -366,7 +371,7 @@ def next_action(root, lang, *, rec, target, ledger_path, rates, monthly=None, bu
         if made < 1:
             unledgered.append(tid)          # no generated take on the ledger: reserve would refuse a redo of it
         elif made + 1 > eleven.MAX_ROUND:
-            capped.append(tid)              # the take cap: the owner listens
+            capped.append(tid)              # the take cap: a review decides
         else:
             due.append((tid, made + 1))
     listen_lines = [f["unit_key"] for f in result["flagged"] if f.get("action") == "listen"]

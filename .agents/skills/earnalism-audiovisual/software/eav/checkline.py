@@ -607,8 +607,8 @@ def plan_resolver(root, repo=None):
 
 def _sheet_shot(key: str, kind: str, chars) -> dict:
     """The stand-in shot of a sheet or plate candidate: its one bible character (an anchor sheet) or none (a plate)."""
-    from .refsheets import bible_id
-    who = bible_id(key[len("anchor-"):].split("-")[0], chars) if kind == "anchor" else None
+    from .refsheets import character_of
+    who = character_of(key, chars) if kind == "anchor" else None
     c = (chars or {}).get(who) if who else None
     canon = " ".join(str(v) for k, v in sorted(c.items()) if k.startswith("appearance") and isinstance(v, str)) \
         if isinstance(c, dict) else ""

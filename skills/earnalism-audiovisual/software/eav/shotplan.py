@@ -191,8 +191,9 @@ def unheard(film_dir, scene_id, sp=None) -> list:
     return [x for x in splits if (psha, x["at_s"]) not in done]
 
 
-def mark_heard(film_dir, scene_id, shot: int, by: str, at: str = None) -> dict:
-    """Record that `by` listened to the cut before `shot` of the approved plan and it holds (eav.heard-splits/1)."""
+def mark_heard(film_dir, scene_id, shot: int, by: str, at: str = None, review=None) -> dict:
+    """Record that `by` checked the cut before `shot` of the approved plan and it holds (eav.heard-splits/1); with
+    `review` (eav.indreview) the row says who listened, which may be "nobody"."""
     if not str(by or "").strip():
         raise ValueError("a heard split names who listened (--by)")
     p = paths(film_dir, scene_id)["plan"]
@@ -209,7 +210,8 @@ def mark_heard(film_dir, scene_id, shot: int, by: str, at: str = None) -> dict:
         doc = {"schema": HEARD_SCHEMA, "scene_id": scene_id, "heard": []}
     row = {"plan_sha256": sp["approved"].get("plan_sha256"), "shot": shot, "at_s": split["at_s"],
            "words": f"{split['before']} | {split['after']}", "by": by.strip(),
-           "at": at or datetime.now(timezone.utc).isoformat(timespec="seconds")}
+           "at": at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           **({"independent_review": review, "listening": review["listening"]} if review else {})}
     doc.setdefault("heard", []).append(row)
     hp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return row
