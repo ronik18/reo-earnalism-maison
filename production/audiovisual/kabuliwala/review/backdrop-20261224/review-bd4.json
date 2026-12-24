@@ -1,0 +1,70 @@
+{
+ "reviewer": "canon-subagent-kbbd4-20261224",
+ "made_the_pictures": false,
+ "picture_version": "bd4 (record-bd4.json)",
+ "owner_rulings_applied": [
+  "hands, fingers, feet and toes as drawn are accepted",
+  "Mini: two bangles on each wrist (root's reading)"
+ ],
+ "results": [
+  {
+   "key": "anchor-mini-default",
+   "sha256": "aa07fa932858ac09057fe6d8b6bddd819d56bd41b21d2590add7513a4e03e5d9",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "speck",
+     "detail": "Pinkish-white dot at the inner end of the bangles on the viewer's-left wrist, about (322,1029), beside the sari edge; faintly visible at 1:1."
+    },
+    {
+     "severity": "low",
+     "kind": "leftover-line",
+     "detail": "Neck base about (480-525,720-740): a short collar stroke stops abruptly beside a lighter skin wedge; tiny dot near (490,752)."
+    },
+    {
+     "severity": "low",
+     "kind": "outline-notch",
+     "detail": "Viewer's-left sari outline has a small step/notch above the red border end, about (313,1199)."
+    }
+   ]
+  },
+  {
+   "key": "anchor-mother-default",
+   "sha256": "a8d36fec41153452c09fb7faa5444ed7b99c14e0af1e226f002465259816f1b8",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "pasted-bangles",
+     "detail": "Both white conch bangles look like stickers: flat crescents with blunt horns and a hard, stair-stepped grey outline that do not wrap the wrist, unlike the glossy red bangles below (about (288,838) and (625,845))."
+    },
+    {
+     "severity": "medium",
+     "kind": "leftover-fragments",
+     "detail": "Around both white bangles the arm outline is stepped/doubled, with stubs and ticks sticking out below them (most on the viewer's-right wrist, x 603-650, y 815-866). By the viewer's-left wrist a grey shadow patch ends in a square corner with a detached line segment, about (300-330,820-838)."
+    },
+    {
+     "severity": "medium",
+     "kind": "veil-border",
+     "detail": "The two inner red veil borders are flat painted stripes with jagged edges that start out of nowhere mid-veil; the viewer's-right one fades to a pale smear at the top (about (345-375,265-425) and (548-560,278-408))."
+    },
+    {
+     "severity": "low",
+     "kind": "red-specks",
+     "detail": "Broken red dashes where the diagonal border meets the shoulder, about (536-545,411-420)."
+    },
+    {
+     "severity": "low",
+     "kind": "outline-break",
+     "detail": "Viewer's-left sari outline breaks and steps at about (297,1200); below it is only a faint thin edge."
+    },
+    {
+     "severity": "low",
+     "kind": "edge-halo",
+     "detail": "Faint pale fringe under the viewer's-left toes, and aliased (stair-stepped) outline on parts of the veil and arms; visible only enlarged."
+    }
+   ]
+  }
+ ]
+}

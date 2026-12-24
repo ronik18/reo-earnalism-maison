@@ -72,105 +72,122 @@ def remove_bangle(im, alpha, spec):
     return (im * (1 - paint[..., None]) + new * paint[..., None], alpha * (1 - paint) + new_alpha * paint, where)
 
 
-# Second hand pass (bd4), the medium faults left after the owner accepted the hands.
-# Mother: each oversized white bangle is painted out and remade as a white copy of the red bangle below it.
+# Second hand pass (bd4, redone as bd5 for the mother after the review), the medium faults left after the owner
+# accepted the hands. Mother: each oversized white bangle is painted out, the wrist and the sari behind it are redrawn
+# in flat colour, and the new white bangle is the red one below it, recoloured by its own shading.
 WRISTS = [
-    {"erase": [(252, 818), (264, 812), (284, 810), (306, 811), (322, 819), (330, 836), (329, 852), (318, 862),
-               (303, 865), (270, 865), (254, 864), (247, 850), (247, 832)],
-     "left": [(259.5, 795), (261.5, 810), (265, 830), (268, 850), (270.5, 866)],
-     "right": [(313, 795), (310.5, 810), (309, 830), (309, 850), (310, 866)],
-     "outside_left": "wall", "red_box": (258, 858, 326, 904), "shift": (-3, -41), "folds": [((313, 838), (333, 820))],
-     "cream": [(308, 839, 334, 868)]},
-    {"erase": [(591, 822), (604, 813), (624, 811), (645, 813), (661, 822), (666, 840), (664, 855), (652, 865),
-               (640, 867), (610, 867), (594, 864), (588, 850), (587, 834)],
-     "left": [(599.5, 803), (600.5, 810), (604, 840), (608, 868)],
-     "right": [(651, 803), (650, 810), (646, 840), (643.5, 868)],
-     "outside_left": "sari", "red_box": (590, 866, 656, 912), "shift": (2, -45)},
+    {"box": (247, 806, 332, 866), "outside_left": "wall", "red_box": (258, 858, 326, 904), "shift": (-3, -41),
+     "left": [(259.5, 795), (260.5, 803), (261.5, 810), (265, 830), (268, 850), (270.5, 866), (271.5, 872)],
+     "right": [(313, 795), (311.5, 803), (310.5, 810), (309.3, 830), (309.3, 850), (310.3, 866), (312, 872)],
+     "cloth": (243, 233, 222), "grey": (209, 198, 188), "above_line": (312, 840, -0.48), "folds": [((312, 840), (334, 829))]},
+    {"box": (588, 808, 668, 868), "outside_left": (242, 233, 221), "red_box": (590, 866, 656, 912), "shift": (2, -45),
+     "left": [(599.3, 795), (599.6, 803), (600.6, 810), (604, 840), (607.5, 866), (608.5, 874)],
+     "right": [(651.8, 795), (651, 803), (650, 810), (646.3, 840), (644, 866), (643.6, 874)],
+     "cloth": (241, 232, 221), "grey": (201, 192, 182), "strip_to": 655.5, "folds": []},
 ]
 MOTHER_SKIN = (192, 126, 100)
+
+
+def smooth_line(shape, points, width, closed=False):
+    """A smooth (Catmull-Rom) stroke through the points, as coverage 0..1."""
+    H, W = shape
+    p = np.float32(points)
+    q = np.vstack([p[:1], p, p[-1:]])
+    path = []
+    for k in range(1, len(q) - 2):
+        a, b, c, d = q[k - 1], q[k], q[k + 1], q[k + 2]
+        for t in np.linspace(0, 1, 16):
+            path.append(0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t ** 3))
+    big = np.zeros((H * 4, W * 4), np.uint8)
+    cv2.polylines(big, [(np.float32(path) * 4).astype(np.int32)], closed, 255, int(round(width * 4)), cv2.LINE_AA)
+    return cv2.resize(big, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
 
 
 def thin_white_bangle(im, alpha, spec):
     H, W, _ = im.shape
     before = im.copy()
-    big = np.zeros((H * 4, W * 4), np.uint8)
-    cv2.fillPoly(big, [(np.float32(spec["erase"]) * 4).astype(np.int32)], 255)
-    mix = cv2.resize(big, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-    left, right = np.float32(spec["left"]), np.float32(spec["right"])
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    xl, xr = np.interp(yy, left[:, 1], left[:, 0]), np.interp(yy, right[:, 1], right[:, 0])
-    inside = (xx >= xl) & (xx <= xr)
-    x0, x1 = min(p[0] for p in spec["erase"]) - 2, max(p[0] for p in spec["erase"]) + 2
-    new, new_alpha = im.copy(), alpha.copy()
-    # behind the bangle: her forearm, and either the backdrop or her sari carried in from the side, row by row
-    new[inside] = MOTHER_SKIN
-    new_alpha[inside] = 1
-    tops = np.where(mix.any(axis=0), np.argmax(mix > 0, axis=0), 0)
-    for y, x in zip(*np.nonzero((mix > 0) & ((xx < xl - 1) | (xx > xr + 1)))):
-        src_y = tops[x] - 3
-        edge = left if x < xl[y, x] else right
-        # follow the arm's slope close to it, stay vertical further out, so its old outline is not carried down
-        near = max(0.0, 1.0 - min(abs(x - xl[y, x]), abs(x - xr[y, x])) / 9.0)
-        src_x = int(round(x + (np.interp(src_y, edge[:, 1], edge[:, 0]) - np.interp(y, edge[:, 1], edge[:, 0])) * near))
-        if x < xl[y, x] and spec["outside_left"] == "wall":
-            new_alpha[y, x] = 0
-        else:
-            new[y, x], new_alpha[y, x] = before[src_y, src_x], alpha[src_y, src_x]
-    for x0, y0, x1, y1 in spec.get("cream", []):
-        patch = (xx >= x0) & (xx < x1) & (yy >= y0) & (yy < y1) & (xx > xr + 1) & (mix > 0)
-        new[patch], new_alpha[patch] = (243, 233, 221), 1
-    stroke = np.zeros((H * 4, W * 4), np.uint8)
-    for line in (left, right):
-        cv2.polylines(stroke, [(line * 4).astype(np.int32)], False, 255, 8, cv2.LINE_AA)
-    ink = cv2.resize(stroke, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-    new = new * (1 - ink[..., None]) + np.float32(STROKE) * ink[..., None]
-    new_alpha = np.maximum(new_alpha, ink)
-    out = im * (1 - mix[..., None]) + new * mix[..., None]
-    out_alpha = alpha * (1 - mix) + new_alpha * mix
-    # the new white bangle: the red one's shape and shading, recoloured, moved up the arm
+    r, g, b = before[..., 0], before[..., 1], before[..., 2]
+    lum = before @ np.float32([0.299, 0.587, 0.114])
     bx0, by0, bx1, by1 = spec["red_box"]
-    part = before[by0:by1, bx0:bx1]
-    r, g, b = part[..., 0], part[..., 1], part[..., 2]
-    red = ((r > 90) & (r - g > 75) & (g < 90)).astype(np.uint8)
+    red = ((r[by0:by1, bx0:bx1] > 90) & (r[by0:by1, bx0:bx1] - g[by0:by1, bx0:bx1] > 75)
+           & (g[by0:by1, bx0:bx1] < 90)).astype(np.uint8)
     _, lab, st, _ = cv2.connectedComponentsWithStats(red, 8)
     red = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
     red = cv2.morphologyEx(np.pad(red, 4), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))[4:-4, 4:-4]
-    lum = part @ np.float32([0.299, 0.587, 0.114])
-    shade = np.clip(234 + (lum - np.median(lum[red > 0])) * 0.3, 205, 253)
-    shade = cv2.GaussianBlur(np.where(red > 0, shade, 234).astype(np.float32), (0, 0), 0.8)
+    edge = (cv2.dilate(red, np.ones((5, 5), np.uint8)) > 0) & (red == 0) & (lum[by0:by1, bx0:bx1] < 90)
+    keep_red = np.zeros((H, W), np.uint8)
+    keep_red[by0:by1, bx0:bx1] = red | edge
+    x0, y0, x1, y1 = spec["box"]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    box = (xx >= x0) & (xx < x1) & (yy >= y0) & (yy < y1) & (keep_red == 0)
+    left, right = np.float32(spec["left"]), np.float32(spec["right"])
+    xl, xr = np.interp(yy, left[:, 1], left[:, 0]), np.interp(yy, right[:, 1], right[:, 0])
+    out, out_alpha = im.copy(), alpha.copy()
+    inside = box & (xx >= xl) & (xx <= xr)
+    out[inside], out_alpha[inside] = MOTHER_SKIN, 1
+    if spec["outside_left"] == "wall":
+        out_alpha[box & (xx < xl)] = 0
+    else:
+        out[box & (xx < xl)], out_alpha[box & (xx < xl)] = spec["outside_left"], 1
+    beyond = box & (xx > xr)
+    out[beyond], out_alpha[beyond] = spec["cloth"], 1
+    if "above_line" in spec:
+        px, py, slope = spec["above_line"]
+        out[beyond & (yy < py + slope * (xx - px))] = spec["grey"]
+    if "strip_to" in spec:
+        out[beyond & (xx < spec["strip_to"])] = spec["grey"]
+    for a, c in spec["folds"]:
+        f = smooth_line((H, W), [a, c], 1.4) * (xx > xr + 1) * (keep_red == 0)
+        out = out * (1 - f[..., None]) + np.float32((140, 130, 122)) * f[..., None]
+    for line in (left, right):
+        ink = smooth_line((H, W), line, 2.0) * ((yy >= y0 - 3) & (yy < y1 + 2) & (keep_red == 0))
+        out = out * (1 - ink[..., None]) + np.float32(STROKE) * ink[..., None]
+        out_alpha = np.maximum(out_alpha, ink)
+    # the new bangle: the red one's own shape and shading, turned white, moved up the arm
+    shade = np.interp(lum[by0:by1, bx0:bx1], [0, 30, 45, 70, 100, 150, 255], [150, 170, 208, 233, 246, 253, 255])
+    look = np.dstack([shade - 2, shade, shade + 2]).clip(0, 255)
     h, w = red.shape
-    shape4 = (cv2.resize(red.astype(np.float32), (w * 4, h * 4), interpolation=cv2.INTER_CUBIC) > 0.5).astype(np.uint8)
+    shape4 = (cv2.resize(cv2.GaussianBlur((red | edge).astype(np.float32), (0, 0), 0.8), (w * 4, h * 4),
+                         interpolation=cv2.INTER_CUBIC) > 0.5).astype(np.uint8)
     contours, _ = cv2.findContours(shape4, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
     rim4 = np.zeros_like(shape4)
-    cv2.drawContours(rim4, contours, -1, 255, 7, cv2.LINE_AA)
+    cv2.drawContours(rim4, contours, -1, 255, 6, cv2.LINE_AA)
     rim = cv2.resize(rim4, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-    body = cv2.resize(shape4.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
-    look = np.dstack([shade - 2, shade, shade + 2]).clip(0, 255)
-    look = look * (1 - rim[..., None]) + np.float32((92, 78, 74)) * rim[..., None]
+    inner = cv2.dilate(look.astype(np.float32), np.ones((3, 3), np.uint8))
+    look = np.where((red > 0)[..., None], look, inner) * (1 - rim[..., None]) + np.float32((98, 82, 76)) * rim[..., None]
+    cover_part = np.maximum(cv2.resize(shape4.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA), rim)
     dx, dy = spec["shift"]
     region = (slice(by0 + dy, by1 + dy), slice(bx0 + dx, bx1 + dx))
     layer, cover = np.zeros_like(im), np.zeros((H, W), np.float32)
-    layer[region], cover[region] = look, np.maximum(body, rim)
+    layer[region], cover[region] = look, cover_part
     out = out * (1 - cover[..., None]) + layer * cover[..., None]
-    for a, b in spec.get("folds", []):
-        fold = np.zeros((H * 4, W * 4), np.uint8)
-        cv2.line(fold, (a[0] * 4, a[1] * 4), (b[0] * 4, b[1] * 4), 255, 6, cv2.LINE_AA)
-        f = cv2.resize(fold, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0 * (1 - cover)
-        out = out * (1 - f[..., None]) + np.float32((140, 130, 122)) * f[..., None]
-    painted = (mix > 0) | (cover > 0) | (np.abs(out - before).max(axis=2) > 0.5)
-    return out, np.maximum(out_alpha, cover), painted
+    out_alpha = np.maximum(out_alpha, cover)
+    painted = box | (np.abs(out - before).max(axis=2) > 0.5)
+    return out, out_alpha, painted
+
+
+VEIL_PATH = [(346, 428), (353, 395), (361, 355), (369, 305), (376, 265), (382, 238), (391, 208), (404, 186), (422, 171),
+             (444, 161), (464, 158), (486, 161), (506, 170), (524, 184), (539, 203), (550, 228), (557, 258), (558, 295),
+             (557, 325), (555, 370), (553, 393), (551, 412)]
 
 
 def crisp_veil_border(im):
-    """Mother's veil: the blurred pale-pink stripes inside the veil become a crisp red border."""
-    r, g = im[..., 0], im[..., 1]
-    t = np.clip((r - g - 16.0) / 20.0, 0, 1) * (r > 205) * (g > 130)
-    keep = np.zeros(r.shape, np.float32)
-    keep[252:470, 318:383] = 1
-    keep[252:470, 536:590] = 1
-    t = cv2.GaussianBlur((t * keep).astype(np.float32), (0, 0), 0.8)
-    t = np.clip((t - 0.3) / 0.4, 0, 1)[..., None]
-    return im * (1 - t) + np.float32((190, 52, 60)) * t, t[..., 0] > 0
+    """Mother's veil: the faded pink stripes go, and one smooth red border runs along the veil's inner edge,
+    down both sides of her face and over the crown. It is painted on veil cloth only, never on hair or skin."""
+    H, W, _ = im.shape
+    r, g, b = im[..., 0], im[..., 1], im[..., 2]
+    zone = np.zeros((H, W), bool)
+    zone[150:440, 330:392] = True
+    zone[150:440, 536:575] = True
+    path = VEIL_PATH
+    zone &= smooth_line((H, W), path, 18.0) > 0
+    pink = zone & (r > 205) & (g > 130) & (r - g > 16)
+    out = im.copy()
+    out[cv2.dilate(pink.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & zone & (r > 200) & (g > 130)] = (241, 232, 222)
+    cloth = (out[..., 0] > 165) & (out[..., 1] > 155) & (out[..., 2] > 145)
+    band = smooth_line((H, W), path, 4.6) * cloth
+    out = out * (1 - band[..., None]) + np.float32((189, 52, 60)) * band[..., None]
+    return out, (band > 0) | pink | (np.abs(out - im).max(axis=2) > 0.5)
 
 
 def finish_neckline(im):
@@ -274,14 +291,14 @@ def main(model):
                     (int((foot.max() - foot.min()) / 2) + 22, 22), 0, 0, 360, 1.0, -1)
         bg = bg * (1 - cv2.GaussianBlur(shade, (0, 0), 11)[..., None] * 0.28)
         done = np.clip(im * alpha[..., None] + bg * (1 - alpha[..., None]) + 0.5, 0, 255).astype(np.uint8)
-        dest = HERE / f"{key}--bd4.png"
+        dest = HERE / f"{key}--bd5.png"
         Image.fromarray(done).save(dest)
         solid = (alpha >= 1) & ~edited
         record[key] = {"source": rel, "source_sha256": sha(ROOT / rel), "output": dest.name,
                        "output_sha256": sha(dest), "figure_pixels_kept": int(solid.sum()),
                        "figure_pixels_changed_outside_hand_edits": int((done[solid] != original.astype(np.uint8)[solid]).any(axis=1).sum()),
                        "hand_edit_pixels": int(edited.sum())}
-    (HERE / "record-bd4.json").write_text(json.dumps({
+    (HERE / "record-bd5.json").write_text(json.dumps({
         "made": "2026-12-24", "generator": None,
         "cut_out_model": {"repo": "skytnt/anime-seg", "file": "isnetis.onnx", "sha256": MODEL_SHA},
         "backdrop": {"wall_rgb": WALL.tolist(), "floor_rgb": FLOOR.tolist(), "floor_y": FLOOR_Y},
