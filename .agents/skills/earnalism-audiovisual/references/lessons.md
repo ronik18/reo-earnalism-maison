@@ -504,3 +504,5 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
   ways.
 - **PI-0195, failed.** Remaking a drawn item as a flat recoloured copy, with the cloth behind filled row by row, looks
   pasted on. Keep the source's shading, redraw the background up to its drawn lines and use smooth strokes.
+- **PI-0196, failed.** Asking the owner to accept a fault the freeze rule cannot take. Before the question, have the
+  sheet rated at full severity, count fingers and toes, and check that nothing rated high is in what is asked.

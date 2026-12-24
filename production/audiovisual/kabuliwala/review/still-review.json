@@ -937,6 +937,46 @@
    "at": "2026-12-23T19:18:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "aa07fa932858ac09057fe6d8b6bddd819d56bd41b21d2590add7513a4e03e5d9": {
+   "key": "anchor-mini-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Viewer's-left hand shows four digits (thumb, a curled tip and only two other fingers, one dividing line) where the other hand shows five. Owner accepted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Pinkish-white dot at the inner end of the viewer's-left bangles, about (322,1029).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Neck base about (480-525,720-740): a collar stroke stops abruptly beside a lighter skin wedge; tiny dot near (490,752).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Small step in the viewer's-left sari outline, about (313,1199).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Thin detached hair stroke above the crown, about (480-500,288-296).",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbbd4-20261224",
+   "at": "2026-12-24T05:52:11Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
+  },
   "c43bdab7fd6266ebabd096135920d81ab9e12f7a48b786cea3b3e2886ec23084": {
    "key": "anchor-mini-default--c1",
    "kind": "still",
@@ -1589,6 +1629,58 @@
    ],
    "reviewer": "canon-subagent-kbp-pilot-20261223",
    "at": "2026-12-23T20:37:30Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
+  },
+  "ed290a57ba83305ff15b768d51f5382e2d23b91655f1e932decbac9c7ce23df3": {
+   "key": "anchor-mother-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Viewer's-right hand shows four digits (thumb and three fingers); the other hand shows five. Owner accepted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Stray cross-lines over the small toes of both feet. Owner accepted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "White bangles keep a stair-stepped grey outline with small nubs and pointed ends.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Small tick above the viewer's-left red bangle (about 306,862) and a step in the fold line beside that wrist (about 332,831).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Thin jagged white slivers beside the viewer's-right veil border, which ends in a small knob over the shoulder line (about 548-552,300-412).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Viewer's-left sari outline breaks and steps at about (297,1200).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Faint pale fringe under the viewer's-left toes and aliased outline on parts of veil and arms.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbbd4-20261224",
+   "at": "2026-12-24T05:52:11Z",
    "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
   },
   "3eb0a11dfb0fe9f268cd5eddc400373a104bca7ee060b6cde0fffd2420d64321": {
@@ -2693,6 +2785,70 @@
    ],
    "reviewer": "canon-subagent-kbr2-20261224",
    "at": "2026-12-24T04:57:18Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
+  },
+  "1fb913378f9116cea644b8a50c1c0f4de5199732a74ad63a1a40f57851670198": {
+   "key": "anchor-rahamat-after--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "hands",
+     "detail": "Viewer's-left hand shows four digits (thumb and three fingers). Owner accepted.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "anatomy",
+     "detail": "Viewer's-right foot shows four toes (big toe and three small ones); the other foot shows five. Owner accepted.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "hands",
+     "detail": "Viewer's-right hand is half swallowed: the shirt edge and shawl fringe cut across it, leaving curled shapes that do not read as fingers, about (600-660,960-1075). Owner accepted.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Reads only mildly gaunt, with few face lines beyond one on the forehead, for a worn 48-year-old.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "identity",
+     "detail": "Beard forms a flat ring round a bare skin window with a one-line mouth and an odd-shaped chin tuft.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "Sandal straps are muddled: see-through overlaps at the buckle and a toe band lying across the small toes.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Neck placket has a doubled, notched edge with a small tick at the bottom of the opening.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Tiny dark speck on the viewer's-left forearm.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Aliased, stair-stepped cut-out edge against wall and floor in places.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbbd4-20261224",
+   "at": "2026-12-24T05:52:11Z",
    "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
   },
   "63adb0c94f2543be99d4e2ee8e8e3ff2fe01d579e4c3f9348ee03b7588590e61": {

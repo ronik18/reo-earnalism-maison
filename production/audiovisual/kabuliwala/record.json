@@ -21556,6 +21556,176 @@
       },
       "path": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-rahamat-after--c2.png",
       "sha256": "3039c80a0c82f4e27e2bc27d653b31e17aa534b73243c6509043db052fec14d5"
+    },
+    {
+      "bytes": 4420,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-kabuliwala-anchors-20261224",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-kabuliwala-anchors-20261224/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-20261224/touchup-manifest.json",
+      "sha256": "34010abfff68f35e639dd08e6d0ad8ac421bce6a402badf9dc4f676a575b6a20"
+    },
+    {
+      "bytes": 2092,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-20261224",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-20261224/touchup.json",
+      "sha256": "8166c823bcd46788ce7e4b71d7f858125194cdc6cf6b6f10a5e543a055dfcd39"
+    },
+    {
+      "bytes": 487621,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mini-default",
+        "model": {
+          "repo": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "touchup/patches/anchor-mini-default--bd5.png",
+            "note": "owner-approved hand composite of 24 Dec 2026 (review/backdrop-20261224/backdrop.py): cut-out on one plain wall and floor, with free hand edits",
+            "op": "patch",
+            "sha256": "aa07fa932858ac09057fe6d8b6bddd819d56bd41b21d2590add7513a4e03e5d9"
+          }
+        ],
+        "source": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mini-default--c1.png",
+        "source_sha256": "4fea7186e68fedd5f3fefa66938249379f120e81cbfce4f93a930a89960411fb"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-20261224/anchor-mini-default--c1.png",
+      "sha256": "aa07fa932858ac09057fe6d8b6bddd819d56bd41b21d2590add7513a4e03e5d9"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mini-default",
+        "opencv": "5.1.0",
+        "source": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mini-default--c1.png",
+        "source_sha256": "4fea7186e68fedd5f3fefa66938249379f120e81cbfce4f93a930a89960411fb"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-20261224/anchor-mini-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 488545,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mother-default",
+        "model": {
+          "repo": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "touchup/patches/anchor-mother-default--bd5.png",
+            "note": "owner-approved hand composite of 24 Dec 2026 (review/backdrop-20261224/backdrop.py): cut-out on one plain wall and floor, with free hand edits",
+            "op": "patch",
+            "sha256": "ed290a57ba83305ff15b768d51f5382e2d23b91655f1e932decbac9c7ce23df3"
+          }
+        ],
+        "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-mother-default--c2.png",
+        "source_sha256": "5dc8e57c7b734f0762de72fe406529909321de3ee960f2861650b62753d1c7ee"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-20261224/anchor-mother-default--c1.png",
+      "sha256": "ed290a57ba83305ff15b768d51f5382e2d23b91655f1e932decbac9c7ce23df3"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mother-default",
+        "opencv": "5.1.0",
+        "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-mother-default--c2.png",
+        "source_sha256": "5dc8e57c7b734f0762de72fe406529909321de3ee960f2861650b62753d1c7ee"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-20261224/anchor-mother-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 416784,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-after",
+        "model": {
+          "repo": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "touchup/patches/anchor-rahamat-after--bd5.png",
+            "note": "owner-approved hand composite of 24 Dec 2026 (review/backdrop-20261224/backdrop.py): cut-out on one plain wall and floor, with free hand edits",
+            "op": "patch",
+            "sha256": "1fb913378f9116cea644b8a50c1c0f4de5199732a74ad63a1a40f57851670198"
+          }
+        ],
+        "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-rahamat-after--c2.png",
+        "source_sha256": "3039c80a0c82f4e27e2bc27d653b31e17aa534b73243c6509043db052fec14d5"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-20261224/anchor-rahamat-after--c1.png",
+      "sha256": "1fb913378f9116cea644b8a50c1c0f4de5199732a74ad63a1a40f57851670198"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-after",
+        "opencv": "5.1.0",
+        "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-rahamat-after--c2.png",
+        "source_sha256": "3039c80a0c82f4e27e2bc27d653b31e17aa534b73243c6509043db052fec14d5"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-20261224/anchor-rahamat-after--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -28421,6 +28591,50 @@
         "path": "review/still-review.json",
         "reviewer": "canon-subagent-kbr2-20261224",
         "target": "edit-kabuliwala-maskfix-round2-rp-20261224"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-24T05:50:03.031840+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-20261224",
+        "kind": "touchup",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-24T05:50:03.251421+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-kabuliwala-anchors-20261224/anchor-mini-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-20261224/anchor-mini-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-20261224/anchor-mother-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-20261224/anchor-mother-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-20261224/anchor-rahamat-after--c1.png",
+          "touchup/touchup-kabuliwala-anchors-20261224/anchor-rahamat-after--mask.png"
+        ],
+        "job_id": "touchup-kabuliwala-anchors-20261224",
+        "kind": "touchup",
+        "manifest_sha256": "34010abfff68f35e639dd08e6d0ad8ac421bce6a402badf9dc4f676a575b6a20",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-24T05:52:11.723180+00:00",
+      "detail": {
+        "items": 3,
+        "json_sha256": "9ed4a7b0646dbf6515b744871190951631eef5a1913b11687a63a36ddb3f7cb3",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kbbd4-20261224",
+        "target": "touchup-kabuliwala-anchors-20261224"
       },
       "result": "still_review_recorded",
       "stage": "quality"
