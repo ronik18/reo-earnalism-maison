@@ -708,3 +708,54 @@ website's Learn page plays that same YouTube video, with no second copy stored f
 the studio's archive). This chooses YouTube embedding for this film over the earlier record that full films on the site
 are served from private storage. The website change is a separate task, queued for the owner to start. It is not a
 release decision, rights clearance or permission to publish a film the release gate holds.
+
+## BR. Root to work the owner's open Earth items itself (owner message, 24 December 2026)
+
+The owner wrote:
+
+> Give me a Codex prompt to autonomously do the needful and achieve full clearance on the 7 queries where you are expecting my intervention. First, you try to resolve them autonomously acting like the owner cum Legal Advisor cum chief Content Manager of the Earnalism.
+
+Root's reading: root decides the editorial and content items itself and gathers evidence for the others from the owner's own
+accounts, read only; Codex is given a prompt for what remains. It is not an attestation by the owner of any fact, not a
+legal opinion by a qualified lawyer, not a rights clearance, not acceptance of a risk in the owner's name and not a release
+or publication decision. No purchase, spend or gate change follows.
+
+Decided or established by root under it, 24 December 2026:
+
+1. Narration account (item 1): the account was read through the voice service's connector: a paid Creator plan, annual
+   billing, active. No invoice was found in the owner's mail. Dates of the plan on 17, 18 and 22 December and the Magellan
+   voice's own conditions are still owed.
+2. Script sessions (item 2): the owner's answer of 17 December 2026 stands ("Personal plan", decisions.jsonl,
+   15:41:37Z). The cloud environment holds no Anthropic API credential (variable and secret names read). Codex states its own
+   sessions.
+3. Logo (item 3): the record shows the owner supplied the logo and the animation was rendered by the repository's own
+   code. Who drew the logo is not on record and is not attested here.
+4. Narration text (item 4): root approves the whole v7.7 text editorially, under this delegation, after reading it whole.
+   Editorial only. The independent factual read of 22 December found no unsupported claim in 53 factual sentences and left
+   sentences S64 and S74 short of a second source.
+5. Synthetic-content label (item 5): on (section BQ).
+6. Private upload for the platform's copyright check (item 6): when a release master exists, it may be uploaded as
+   **Private** only and the check result read. Never Unlisted, Public or Scheduled.
+7. Legal (item 7): root's position is in `docs/media-studio/direction/earth/legal-position-20261224.md`. Whether to publish
+   without a lawyer is the owner's and is not decided.
+
+## BS. The logo's author; legal risk to be researched by root (owner message, 24 December 2026)
+
+The owner wrote:
+
+> Earnalism logo was designed by me. "Decide whether to get a lawyer or accept the legal risk yourself. It covers NASA material abroad, NOAA's name, script ownership, AI music and images, and worldwide posting." => What is the risk here? Are not we already 100% legal and compliant on any contents being published publicly, you should be 100% confident with justifications on your own autonomously doing the R&D yourself only.
+
+Root's reading: the owner attests that they designed the Earnalism logo. Root researches the named legal points itself from
+primary sources and states the risk with reasons. The message is not an acceptance of any risk, and it does not ask root to
+state a certainty the evidence does not carry: the answer says where certainty is not available.
+
+## BT. Mitigate the legal risk (owner message, 24 December 2026)
+
+The owner wrote:
+
+> Mitigate the legal risk entirely.
+
+Root's reading: remove each source of legal risk that can be removed without spend or lower quality, and say what cannot be
+removed; no certainty of zero risk exists or is claimed. In V15 the AI-generated next-film image gives way to a preview made
+by our own code, the night lights come from the NASA-host file, and the credits say NASA and NOAA do not endorse the film
+where the frozen contract allows. Replacing the AI-generated music changes how the film sounds and is put to the owner.
