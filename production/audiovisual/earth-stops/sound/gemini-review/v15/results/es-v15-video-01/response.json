@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6080,
+ "body_sha256": "1e0fc6bf2729bfa432439cfff9d6bdcf02b3cb69ac8d4656921218e1b1ccff20",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-v15-video-01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"k2\",\n      \"answer\": \"yes\",\n      \"note\": \"There are no sudden mid-scene blank intervals; transitions between sections use standard clean fades.\"\n    },\n    {\n      \"id\": \"k3\",\n      \"answer\": \"yes\",\n      \"note\": \"No digital corruption, macroblocking, tearing, or glitch artifacts are present.\"\n    },\n    {\n      \"id\": \"k4\",\n      \"answer\": \"yes\",\n      \"note\": \"All on-screen numbers, measurements, directions, and textual labels match the voiceover narration.\"\n    },\n    {\n      \"id\": \"n1\",\n      \"answer\": \"yes\",\n      \"note\": \"All on-screen text and annotations are clearly legible and free from overlapping elements.\"\n    },\n    {\n      \"id\": \"n2\",\n      \"answer\": \"yes\",\n      \"note\": \"Scene transitions are smooth and consistent with the pacing and content of the narration.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 255,
+  "promptTokenCount": 51441,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 50506
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 935
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1080,
+  "totalTokenCount": 52776
+ }
+}

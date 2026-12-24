@@ -1,0 +1,65 @@
+{
+ "schema": "eav.gemini-review-packet/1",
+ "review_id": "es-v15-audio-01",
+ "kind": "media",
+ "title": "The full soundtrack (narration, music and effects) of an English science documentary, with its captions",
+ "candidate": {
+  "path": "take.mp3",
+  "sha256": "c56926cf8d56a8551a022fcbe27dd5ded198fd4054af55eec95b5d2a25d61a4c",
+  "role": "audio",
+  "mime_type": "audio/mpeg"
+ },
+ "sources": [
+  {
+   "id": "captions",
+   "tier": "primary",
+   "path": "captions.srt",
+   "sha256": "cfa0a9c5c0aa37d73b8e46bad3f777e92b7058d4f0bbbc2a4b5eaec525eb47a6"
+  },
+  {
+   "id": "pronunciation",
+   "tier": "primary",
+   "path": "pronunciation.md",
+   "sha256": "b5b60244b8cf49c12239830798ef2e2d345b91eea51b1461c34c6a6da237a1f0"
+  }
+ ],
+ "economy_allowed": false,
+ "checklist": [
+  {
+   "id": "w1",
+   "ask": "Compare the speech with the captions in SOURCE id=captions, word by word over the whole recording (cue numbers and times are not spoken; numerals may be read as words). Does the narrator say exactly those words in that order, with no word added, left out or replaced? Answer no if even one word differs, and give a finding for each difference with its time and the words heard."
+  },
+  {
+   "id": "w2",
+   "ask": "Is every word pronounced correctly and clearly, including names, numbers and technical terms, so that no word could be mistaken for a different word? SOURCE id=pronunciation lists how some items should be heard. Give a finding with the time for each word that is not."
+  },
+  {
+   "id": "w3",
+   "ask": "Is the voice free of synthetic artefacts: metallic or robotic timbre, glitches, clicks, warbling, doubled or swallowed syllables, abrupt changes of voice or loudness?"
+  },
+  {
+   "id": "w5",
+   "ask": "Are the pauses natural: placed at sentence and clause boundaries, and with no silence longer than about one and a half seconds inside a sentence? Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "w7",
+   "ask": "Is the recording clean: no noise, hiss, hum, distortion, clipping or echo? Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "w8",
+   "ask": "Is the recording complete: nothing in the narration cut off at its start or end, and the music at the close not stopping abruptly? Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "j1",
+   "ask": "Are the joins clean: no audible change of voice, tone, level or room sound between one stretch of narration and the next, and no audible splice? Give a finding for each audible join. Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "m2",
+   "ask": "Is every spoken word easily intelligible over the music and sound effects? Answer no if at any moment the music or an effect masks a word, with a finding for each. Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "m4",
+   "ask": "UNVALIDATED NOTE. Does the music rise and fall naturally at each pause in the speech, with a comfortable balance to the narration throughout? Give a finding for each fault. Give times in seconds from the start of this recording."
+  }
+ ]
+}

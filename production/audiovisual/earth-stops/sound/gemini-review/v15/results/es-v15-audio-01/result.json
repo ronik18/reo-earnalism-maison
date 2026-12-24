@@ -1,0 +1,130 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "524630bfeb7f2fd3eb994004a8dd62f419b5a5c2c64fd55749a425e21301d85e"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-v15-audio-01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "c56926cf8d56a8551a022fcbe27dd5ded198fd4054af55eec95b5d2a25d61a4c"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 9,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-v15-audio-01#1",
+ "identity": "d066fb2f20f7a978da477f9b89ea3b754cae0c5d30857f81c68e39bf2b704410",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The spoken narration matches the text and order of the provided captions exactly throughout the entire recording."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All words, technical terms, numerals, and names are pronounced clearly and correctly according to standard usage and the pronunciation guide."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice is natural and completely free of synthetic artefacts, clicks, robotic timbres, glitches, or unnatural level jumps."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses are naturally placed at phrase, clause, and sentence boundaries without unnatural silences inside sentences."
+   },
+   {
+    "answer": "yes",
+    "id": "w7",
+    "note": "The recording is clean, with no audible background hiss, hum, clipping, distortion, or unwanted room echo."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording is complete: no speech is clipped at the start or end, and the musical outro fades out smoothly to completion."
+   },
+   {
+    "answer": "yes",
+    "id": "j1",
+    "note": "Transitions between sections and sentences are seamless, with consistent acoustic environment, voice tone, and levels."
+   },
+   {
+    "answer": "yes",
+    "id": "m2",
+    "note": "All spoken words remain distinct and completely intelligible over the accompanying background music."
+   },
+   {
+    "answer": "yes",
+    "id": "m4",
+    "note": "The background music maintains a balanced, comfortable level beneath the speech, swelling gently during structural breaks."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-v15-audio-01/packet.json",
+  "sha256": "495e0eb2242f3da797a54aa1f40456369e535ec6f95a2c124a0cfef63fc3f41f"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "work",
+ "reasons": [],
+ "request_sha256": "524630bfeb7f2fd3eb994004a8dd62f419b5a5c2c64fd55749a425e21301d85e",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "e7e666fd797296dc9d3574de6c34ab47ab5676719b7d674f55e63e8717ba8d7d",
+ "result_sha256": "dfa4638d2e3dafa66f4e93b46fd48d82676ece7380bcf53e6b8f62293c72ae4a",
+ "review_id": "es-v15-audio-01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "captions",
+   "sha256": "cfa0a9c5c0aa37d73b8e46bad3f777e92b7058d4f0bbbc2a4b5eaec525eb47a6",
+   "tier": "primary"
+  },
+  {
+   "id": "pronunciation",
+   "sha256": "b5b60244b8cf49c12239830798ef2e2d345b91eea51b1461c34c6a6da237a1f0",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 13879,
+   "text": 9831
+  },
+  "output_tokens": 5243
+ },
+ "usage_usd": "0.037444",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-24T10:35:58Z"
+}

@@ -1,0 +1,28 @@
+{
+ "body_bytes": 26476,
+ "body_sha256": "c75be4cb1f9b79cc9293d60005fd6ae4fe16e6dd79ae042c1d5db340c424fcb4",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-v15-audio-01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken narration matches the text and order of the provided captions exactly throughout the entire recording.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, technical terms, numerals, and names are pronounced clearly and correctly according to standard usage and the pronunciation guide.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is natural and completely free of synthetic artefacts, clicks, robotic timbres, glitches, or unnatural level jumps.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are naturally placed at phrase, clause, and sentence boundaries without unnatural silences inside sentences.\"\n    },\n    {\n      \"id\": \"w7\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is clean, with no audible background hiss, hum, clipping, distortion, or unwanted room echo.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete: no speech is clipped at the start or end, and the musical outro fades out smoothly to completion.\"\n    },\n    {\n      \"id\": \"j1\",\n      \"answer\": \"yes\",\n      \"note\": \"Transitions between sections and sentences are seamless, with consistent acoustic environment, voice tone, and levels.\"\n    },\n    {\n      \"id\": \"m2\",\n      \"answer\": \"yes\",\n      \"note\": \"All spoken words remain distinct and completely intelligible over the accompanying background music.\"\n    },\n    {\n      \"id\": \"m4\",\n      \"answer\": \"yes\",\n      \"note\": \"The background music maintains a balanced, comfortable level beneath the speech, swelling gently during structural breaks.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 473,
+  "promptTokenCount": 23710,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 9831
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 13879
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 4770,
+  "totalTokenCount": 28953
+ }
+}
