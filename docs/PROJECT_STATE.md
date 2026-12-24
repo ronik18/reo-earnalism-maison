@@ -69,5 +69,26 @@ Production served `shell-X5W4ATGK.js`, `auth-WISHIZPF.js` and every other island
 every island (Welcome-back band, sign-in help, reader, player, etc.) 404ed and stayed on its server placeholder. Cause: those releases were built in a
 worktree whose `node_modules` was a symlink; esbuild's content hashes then differ from the Docker image's (`npm ci` in a plain checkout).
 Rule: build the release ONLY in a clean checkout (`git archive origin/main`, real `npm ci`, `npm run build`, `manage.py prepare_public_assets`),
-upload it, run `verify_release.py`, set `STATIC_RELEASE_ID`, deploy, then load a page in a browser and require zero 404s. Never build releases from a symlinked
+upload it with `python3 -I operations/upload_static_release.py .local/public-assets https://assets-maison.theearnalism.com` (which also checks
+every file on the public host), set `STATIC_RELEASE_ID`, deploy, then load a page in a browser and require zero 404s. Never build releases from a symlinked
 `node_modules`. Fixed live: release 2d244e3c…, deploy dep-dc8fjqfavr4c73bjpn1g; verified `/en/sign-in/` loads shell and auth with no 404s.
+
+## 8. Open items (24 Dec 2026)
+Books held below a critic score of 100, so no translation or correction of them is published and the live editions are unchanged.
+Reviews are under `docs/evidence/original-reviews/<title>/`.
+- শাস্তি (99): one mark in ¶27 cannot be read from the scan; a better scan or another copy of the edition would settle it.
+- ক্ষুধিত পাষাণ (96) and নিশীথে (86): two and seven section breaks are lost, and a section break cannot be represented yet.
+- বিচারক (89 as published): the live edition is a legacy publication with audio of the old text, so it cannot be revised.
+  The corrected text is `proposed-source.json`.
+- The Selfish Giant (97): two differences from the 1888 print; the original is to be corrected later.
+
+Other open items:
+- Some back covers do not match their stories: apad-en, didi-en, thakurda-en, and the Bengali সমাপ্তি and প্রতিহিংসা. A redraw was offered at no cost.
+- Some audio and film sources under `production/audiovisual/` still hold text from before the corrections.
+- ঠাকুর্দ্দা has no narration since its corrected text was published. A new recording costs money (owner's decision).
+  The old recording is kept (retired revision). To put it back, with the old uncorrected text, stage and publish with
+  `attach_audiovisual_audio` from revision bde56df5 (tested); cloning the retired revision and publishing it does not work.
+- Not checked on a real device: the reader's book view in Safari on an iPhone or a Mac, and the wider Android and iOS acceptance.
+- `reader-journeys (firefox)` timed out once waiting for `networkidle` (PR 169); it passed on a re-run and the cause is unknown.
+- `main` requires the five checks, for admins too. It does not require a branch to be up to date before merging.
+- A Render one-off job's `startCommand` is not run through a shell: quotes in it are passed as text, and the job can exit 0 having done nothing.
