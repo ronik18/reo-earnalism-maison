@@ -759,3 +759,31 @@ Root's reading: remove each source of legal risk that can be removed without spe
 removed; no certainty of zero risk exists or is claimed. In V15 the AI-generated next-film image gives way to a preview made
 by our own code, the night lights come from the NASA-host file, and the credits say NASA and NOAA do not endorse the film
 where the frozen contract allows. Replacing the AI-generated music changes how the film sounds and is put to the owner.
+
+Asked "Should I replace the AI music with a score made by our own code, even if it sounds weaker?", the owner answered
+(24 December 2026):
+
+> Keep the AI music
+
+It stays, disclosed, and a Private upload's copyright check is read before the film is made public. It is not a rights
+clearance of the music.
+
+## BU. A more gripping background score (owner message, 24 December 2026)
+
+The owner wrote:
+
+> Make the background instrumental very attractive to grab and retain user's interest.
+
+Root's reading: the score is reworked so the opening hooks and each turn of the film is carried, without masking the
+narration or changing its words. Done at zero spend from the existing licensed stems with accents made by our own code; a
+newly generated score would need GPU time and is not started. It is judged by listening, which no tool here can do.
+
+## BV. The score strategy for every film (owner message, 24 December 2026)
+
+The owner wrote:
+
+> Incorporate this background score mixing strategy for each AV content on Earnalism.
+
+Root's reading: the strategy of section BU becomes a standing rule for every Earnalism film and its Shorts, written in
+`skills/earnalism-audiovisual/references/score.md`. It is a direction about what the music must do, not a finding that any
+mix achieves it: nothing has been listened to yet. No spend, publication, frozen contract or acceptance change follows.
