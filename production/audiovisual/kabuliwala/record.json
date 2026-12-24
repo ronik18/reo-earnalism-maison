@@ -22900,6 +22900,309 @@
       },
       "path": "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-mini-bride--mask.png",
       "sha256": "a723ce2bbf1d05d87fa3c45a1f7389ba0dfc29053dd4969ace5bb83955fddad5"
+    },
+    {
+      "bytes": 2954,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-kabuliwala-anchors-two-e-20261224",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-kabuliwala-anchors-two-e-20261224/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-two-e-20261224/touchup-manifest.json",
+      "sha256": "2d2af0b698df06ec9a8af2eaab3b0a8c8f018ac1edd46072b90261d343fa12cb"
+    },
+    {
+      "bytes": 1417,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-two-e-20261224",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-two-e-20261224/touchup.json",
+      "sha256": "e2abefae8eda4ca18be378b560b575b6313ac36e960169052c0add8b7fdeb91b"
+    },
+    {
+      "bytes": 575251,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-two-e-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+            "note": "Better existing candidate, figure untouched (Rahamat: bag stripes recoloured); plain backdrop only. After the third blind review of 24 Dec.",
+            "op": "patch",
+            "sha256": "4e17adc442559b1d57432c0e93036f5e348c589f51b070edf94127f2799152a7"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png",
+        "source_sha256": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-two-e-20261224/anchor-rahamat-default--c1.png",
+      "sha256": "4e17adc442559b1d57432c0e93036f5e348c589f51b070edf94127f2799152a7"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-two-e-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png",
+        "source_sha256": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-two-e-20261224/anchor-rahamat-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 662931,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-two-e-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-constables-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              1136,
+              1472
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-constables-default--v2.png",
+            "note": "Better existing candidate, figure untouched (Rahamat: bag stripes recoloured); plain backdrop only. After the third blind review of 24 Dec.",
+            "op": "patch",
+            "sha256": "a350f46fe61b4bc47bfa4ed39a29bcb3043ee4d1e56bddccf5b0714bdee9c7ab"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c3.png",
+        "source_sha256": "76236232b5bb9e62a5b7ec4a91c3809a12d08bb281fb4da035d6740694f962b5"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-two-e-20261224/anchor-constables-default--c1.png",
+      "sha256": "a350f46fe61b4bc47bfa4ed39a29bcb3043ee4d1e56bddccf5b0714bdee9c7ab"
+    },
+    {
+      "bytes": 4685,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-two-e-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-constables-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c3.png",
+        "source_sha256": "76236232b5bb9e62a5b7ec4a91c3809a12d08bb281fb4da035d6740694f962b5"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-two-e-20261224/anchor-constables-default--mask.png",
+      "sha256": "c6daeee5c90d69a94ab7ad2b80096a31b394029041bae319af247c7de68b65b0"
+    },
+    {
+      "bytes": 2990,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-kabuliwala-anchors-two-g-20261224",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-kabuliwala-anchors-two-g-20261224/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-two-g-20261224/touchup-manifest.json",
+      "sha256": "df1a9a81015f99da31573ce8112611ae8e25bfb6713bc2b46ffeb981d641d4e0"
+    },
+    {
+      "bytes": 1453,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-two-g-20261224",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-two-g-20261224/touchup.json",
+      "sha256": "593010592d14b93f51cd439d9044e1a0f1b4a11511ccbe1cb470a67720f612e4"
+    },
+    {
+      "bytes": 572529,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-two-g-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+            "note": "Rahamat: fifth toe, turban end joined, hair to the shoulders, bag's far rim. Constables: staffs cut to short batons. After the fourth blind review of 24 Dec.",
+            "op": "patch",
+            "sha256": "1e85d31940214d59c89b8f641eb908e623af0b7cb197c4feb36202ad6c89c65c"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png",
+        "source_sha256": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-rahamat-default--c1.png",
+      "sha256": "1e85d31940214d59c89b8f641eb908e623af0b7cb197c4feb36202ad6c89c65c"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-two-g-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png",
+        "source_sha256": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-rahamat-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 605885,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-two-g-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-constables-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              1136,
+              1472
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-constables-default--v2.png",
+            "note": "Rahamat: fifth toe, turban end joined, hair to the shoulders, bag's far rim. Constables: staffs cut to short batons. After the fourth blind review of 24 Dec.",
+            "op": "patch",
+            "sha256": "915d48dd939758b40ed0ceb2a6707ce050539241fe9e68a7b7db549e6723095b"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c3.png",
+        "source_sha256": "76236232b5bb9e62a5b7ec4a91c3809a12d08bb281fb4da035d6740694f962b5"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-constables-default--c1.png",
+      "sha256": "915d48dd939758b40ed0ceb2a6707ce050539241fe9e68a7b7db549e6723095b"
+    },
+    {
+      "bytes": 4685,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-two-g-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-constables-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c3.png",
+        "source_sha256": "76236232b5bb9e62a5b7ec4a91c3809a12d08bb281fb4da035d6740694f962b5"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-constables-default--mask.png",
+      "sha256": "c6daeee5c90d69a94ab7ad2b80096a31b394029041bae319af247c7de68b65b0"
+    },
+    {
+      "bytes": 1625,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-kabuliwala-anchors-rahamat-h-20261224",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-kabuliwala-anchors-rahamat-h-20261224/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-rahamat-h-20261224/touchup-manifest.json",
+      "sha256": "a5f324e625e3973f41d99f079ed800b379c40b7f47b385ccb57a245a9aa11efe"
+    },
+    {
+      "bytes": 695,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-rahamat-h-20261224",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-rahamat-h-20261224/touchup.json",
+      "sha256": "b392c5c0c85137227ed93da285b71a5bbcbcbde40d8fa8075675e0b83996b610"
+    },
+    {
+      "bytes": 572688,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-rahamat-h-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+            "note": "Loose hair joined under the turban; floor seen between the legs closed as cloth. After the fifth blind review of 24 Dec.",
+            "op": "patch",
+            "sha256": "e6d5cde856d6b4cbf98d2a150d5059d53986099659a86874ae0f38f4a5a56bba"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png",
+        "source_sha256": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-rahamat-h-20261224/anchor-rahamat-default--c1.png",
+      "sha256": "e6d5cde856d6b4cbf98d2a150d5059d53986099659a86874ae0f38f4a5a56bba"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-rahamat-h-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png",
+        "source_sha256": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-rahamat-h-20261224/anchor-rahamat-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -30358,6 +30661,142 @@
       },
       "result": "accepted",
       "stage": "import"
+    },
+    {
+      "at": "2026-12-24T07:46:33.320937+00:00",
+      "detail": {
+        "items": 5,
+        "json_sha256": "2473c1bb616980dfa9042c7d7c260bd002ebb2594de0561829f28e29b062889e",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kbfive3-20261224",
+        "target": "touchup-kabuliwala-anchors-five-d-20261224"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-24T07:47:35.431032+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-two-e-20261224",
+        "kind": "touchup",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-24T07:47:35.548517+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-kabuliwala-anchors-two-e-20261224/anchor-rahamat-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-two-e-20261224/anchor-rahamat-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-two-e-20261224/anchor-constables-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-two-e-20261224/anchor-constables-default--mask.png"
+        ],
+        "job_id": "touchup-kabuliwala-anchors-two-e-20261224",
+        "kind": "touchup",
+        "manifest_sha256": "2d2af0b698df06ec9a8af2eaab3b0a8c8f018ac1edd46072b90261d343fa12cb",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-24T07:50:00.553619+00:00",
+      "detail": {
+        "items": 2,
+        "json_sha256": "0ca0c55d6b3242d7be8c4d8d24ce8e677a75af01b28f209946c4feae578496d9",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kbtwo4-20261224",
+        "target": "touchup-kabuliwala-anchors-two-e-20261224"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-24T07:51:38.720431+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-two-g-20261224",
+        "kind": "touchup",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-24T07:51:38.840201+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-rahamat-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-rahamat-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-constables-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-constables-default--mask.png"
+        ],
+        "job_id": "touchup-kabuliwala-anchors-two-g-20261224",
+        "kind": "touchup",
+        "manifest_sha256": "df1a9a81015f99da31573ce8112611ae8e25bfb6713bc2b46ffeb981d641d4e0",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-24T07:53:43.739425+00:00",
+      "detail": {
+        "items": 2,
+        "json_sha256": "7e356e0499f10b5b7c58f91fa95692231a26d5ba9051747f2e1827a33941ee98",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kbtwo5-20261224",
+        "target": "touchup-kabuliwala-anchors-two-g-20261224"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-24T07:54:20.005504+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-rahamat-h-20261224",
+        "kind": "touchup",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-24T07:54:20.078685+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-kabuliwala-anchors-rahamat-h-20261224/anchor-rahamat-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-rahamat-h-20261224/anchor-rahamat-default--mask.png"
+        ],
+        "job_id": "touchup-kabuliwala-anchors-rahamat-h-20261224",
+        "kind": "touchup",
+        "manifest_sha256": "a5f324e625e3973f41d99f079ed800b379c40b7f47b385ccb57a245a9aa11efe",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-24T07:55:48.197172+00:00",
+      "detail": {
+        "items": 1,
+        "json_sha256": "76e65e5615564db4386bec2ae14bd3c718910a722784b56f292ccf381c64deca",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kbone6-20261224",
+        "target": "touchup-kabuliwala-anchors-rahamat-h-20261224"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
     }
   ],
   "ledger": "../allowance-ledger.json",

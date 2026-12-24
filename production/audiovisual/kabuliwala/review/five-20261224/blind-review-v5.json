@@ -1,0 +1,101 @@
+[
+ {
+  "key": "anchor-constables-default--c1",
+  "sha256": "915d48dd939758b40ed0ceb2a6707ce050539241fe9e68a7b7db549e6723095b",
+  "verdict": "defect",
+  "defects": [
+   {
+    "severity": "medium",
+    "kind": "off_canon",
+    "detail": "Both men have thick, wide handlebar moustaches with upturned tips reaching well past the mouth corners (the left man's to the edge of his face and beyond); the brief asks for a thin short moustache."
+   },
+   {
+    "severity": "medium",
+    "kind": "composition",
+    "detail": "Both batons are held up in front of the chest with the elbow bent, not held down by the side as briefed."
+   },
+   {
+    "severity": "medium",
+    "kind": "anatomy",
+    "detail": "Both right arms: the sleeve folds into a ballooned loop hanging below the fist, with the white cuff ringing the wrist behind the stick; no readable elbow or forearm, so the arm looks like a sack (about x 125-270 and 605-730, y 470-710)."
+   },
+   {
+    "severity": "medium",
+    "kind": "hands",
+    "detail": "Both left hands are tucked behind the tunic skirt although the sleeve cuff lies in front of it (impossible layering); thumb hidden, fingers only two or three strokes on a stub (about x 495-550 and 955-1000, y 835-925)."
+   },
+   {
+    "severity": "low",
+    "kind": "composition",
+    "detail": "Both pairs of eyes roll up and to the side with worried brows instead of looking at us."
+   },
+   {
+    "severity": "low",
+    "kind": "object",
+    "detail": "Batons read as hollow green pipes, with the open end disc visible both at the top and at the bottom (impossible viewpoint); only the left man's baton has a bamboo node."
+   },
+   {
+    "severity": "low",
+    "kind": "patch",
+    "detail": "Hard-edged background-coloured blotches inside the white trousers in the tunic's front slit, mainly on the left man (about x 370-385, y 870-915)."
+   },
+   {
+    "severity": "low",
+    "kind": "composition",
+    "detail": "The two constables are near-identical copies of one face and pose."
+   }
+  ]
+ },
+ {
+  "key": "anchor-rahamat-default--c1",
+  "sha256": "1e85d31940214d59c89b8f641eb908e623af0b7cb197c4feb36202ad6c89c65c",
+  "verdict": "defect",
+  "defects": [
+   {
+    "severity": "medium",
+    "kind": "off_canon",
+    "detail": "The bag is drawn as a rigid wicker basket or pot with a braided rim, stiff hoop and open mouth, not a large woven cloth bag."
+   },
+   {
+    "severity": "medium",
+    "kind": "off_canon",
+    "detail": "Long thick hair to the shoulders on both sides is missing: on the viewer's left there is no mass of hair, only a sliver; on the right only short curls to the collar."
+   },
+   {
+    "severity": "medium",
+    "kind": "patch",
+    "detail": "A detached black stroke floats outside the turban's hanging end against the wall, joined to no hair (about x 348-378, y 350-400)."
+   },
+   {
+    "severity": "medium",
+    "kind": "patch",
+    "detail": "A blurred reddish-pink smear on the white trousers at the crotch, between the two legs (about x 455-475, y 1380-1400); could be read as a stain or blood."
+   },
+   {
+    "severity": "low",
+    "kind": "composition",
+    "detail": "Both hands are hidden behind the back, so the sheet gives no hand reference; the sleeves become flat angular wing shapes."
+   },
+   {
+    "severity": "low",
+    "kind": "off_canon",
+    "detail": "The shirt falls to mid-shin rather than the knees and the trousers show as two short balloon pouches ending above the ankles."
+   },
+   {
+    "severity": "low",
+    "kind": "patch",
+    "detail": "A separate dark lump of hair sits below the right-side curls behind the shoulder, split off by a pale hairline (about x 535-560, y 395-415)."
+   },
+   {
+    "severity": "low",
+    "kind": "patch",
+    "detail": "Broken, sketchy double lines at the shirt placket and a stray long U-shaped loop line down the shirt front."
+   },
+   {
+    "severity": "low",
+    "kind": "anatomy",
+    "detail": "On each foot one toe division is a much heavier dark stroke than the others, visible when enlarged (five toes are present)."
+   }
+  ]
+ }
+]

@@ -1,0 +1,68 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-kabuliwala-anchors-two-e-20261224/anchor-rahamat-default--c1.png",
+      "candidate_sha256": "4e17adc442559b1d57432c0e93036f5e348c589f51b070edf94127f2799152a7",
+      "key": "anchor-rahamat-default",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-anchors-two-e-20261224/anchor-rahamat-default--mask.png",
+      "mask_sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+          "note": "Better existing candidate, figure untouched (Rahamat: bag stripes recoloured); plain backdrop only. After the third blind review of 24 Dec.",
+          "op": "patch",
+          "sha256": "4e17adc442559b1d57432c0e93036f5e348c589f51b070edf94127f2799152a7"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c2.png",
+      "source_file": "anchor-rahamat-default--c2.png",
+      "source_job": "sheets-kabuliwala-redo2-20261216-l1of4",
+      "source_kind": "sheets",
+      "source_sha256": "8bb5eb5f7bae1143b3764e66824534e523cf01a25b4b380cfdcf697febfd6541"
+    },
+    {
+      "candidate": "touchup/touchup-kabuliwala-anchors-two-e-20261224/anchor-constables-default--c1.png",
+      "candidate_sha256": "a350f46fe61b4bc47bfa4ed39a29bcb3043ee4d1e56bddccf5b0714bdee9c7ab",
+      "key": "anchor-constables-default",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-anchors-two-e-20261224/anchor-constables-default--mask.png",
+      "mask_sha256": "c6daeee5c90d69a94ab7ad2b80096a31b394029041bae319af247c7de68b65b0",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1136,
+            1472
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-constables-default--v2.png",
+          "note": "Better existing candidate, figure untouched (Rahamat: bag stripes recoloured); plain backdrop only. After the third blind review of 24 Dec.",
+          "op": "patch",
+          "sha256": "a350f46fe61b4bc47bfa4ed39a29bcb3043ee4d1e56bddccf5b0714bdee9c7ab"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c3.png",
+      "source_file": "anchor-constables-default--c3.png",
+      "source_job": "sheets-kabuliwala-redo-20261215-l2of5",
+      "source_kind": "sheets",
+      "source_sha256": "76236232b5bb9e62a5b7ec4a91c3809a12d08bb281fb4da035d6740694f962b5"
+    }
+  ],
+  "job_id": "touchup-kabuliwala-anchors-two-e-20261224",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "e2abefae8eda4ca18be378b560b575b6313ac36e960169052c0add8b7fdeb91b",
+  "target": "refs"
+}
