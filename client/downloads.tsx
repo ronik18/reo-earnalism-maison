@@ -23,6 +23,8 @@ interface Boot {
   title?: string;
   locale?: string;
   offline?: boolean;
+  /** false: offline downloads are switched off and the server refuses the licence list. */
+  enabled?: boolean;
 }
 function Downloads({ boot }: { boot: Boot }) {
   const [queueMember, setQueueMember] = useState("");
@@ -90,6 +92,10 @@ function Downloads({ boot }: { boot: Boot }) {
       }
       setQueueMember(identity.member.member_id);
       await setIdentity(identity.member.member_id, identity.device_id);
+      if (boot.enabled === false) {
+        setStatus(t("download_unavailable"));
+        return;
+      }
       const remoteLicenses = await downloadLicensePages<License>(path => api(path));
       setLicenses(remoteLicenses);
       const local = await books(identity.member.member_id);

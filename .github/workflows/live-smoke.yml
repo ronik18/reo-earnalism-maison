@@ -1,0 +1,26 @@
+name: Check the live site
+# After a deploy: run this by hand. It only reads (e2e/live_smoke.py) and needs no secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Address of the site to check
+        type: string
+        required: true
+        default: https://theearnalism.com
+permissions:
+  contents: read
+jobs:
+  live-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install playwright==1.63.0 && python -m playwright install --with-deps chromium firefox webkit
+      - run: python e2e/live_smoke.py "$BASE_URL"
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+          MAISON_BROWSER_ENGINES: chromium,firefox,webkit
