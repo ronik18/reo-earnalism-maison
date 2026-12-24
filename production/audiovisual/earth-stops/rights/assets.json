@@ -1823,8 +1823,8 @@
    "dependencies": [],
    "rights_review_evidence": [
     {
-     "path": "rights/reviews-20261223/font-inter-regular.json",
-     "sha256": "5b6d5ee9c9dc755efc8072c6223c4031f056807a8df7f2d52596f238d14d35df"
+     "path": "rights/reviews-20261224/font-inter-regular.json",
+     "sha256": "ab1ac353e4c45d837ce27afb2051905b633394fa8c10160560417659e2d1c3d4"
     }
    ],
    "file": "rights/fonts/Inter-Regular.otf"
@@ -1858,8 +1858,8 @@
    "dependencies": [],
    "rights_review_evidence": [
     {
-     "path": "rights/reviews-20261223/font-inter-medium.json",
-     "sha256": "606922e7798c3f6016027b5fb4f6ae1cc0c86fe34095ceddbb2b3c1c89c2aa81"
+     "path": "rights/reviews-20261224/font-inter-medium.json",
+     "sha256": "73fe42fd948e08a8603f2d080aac1a2342431cfd221706621cebe226c386fb01"
     }
    ],
    "file": "rights/fonts/Inter-Medium.otf"
@@ -1893,8 +1893,8 @@
    "dependencies": [],
    "rights_review_evidence": [
     {
-     "path": "rights/reviews-20261223/font-inter-semibold.json",
-     "sha256": "e749a68c5904c2d1e9667c174e2632ebd14adebb4232c1ceceb69e9270378f8e"
+     "path": "rights/reviews-20261224/font-inter-semibold.json",
+     "sha256": "5ae371afaf6f7a9f454416098fedcc5c89e4fcabc7c757f4113272f5938496d7"
     }
    ],
    "file": "rights/fonts/Inter-SemiBold.otf"
@@ -1928,8 +1928,8 @@
    "dependencies": [],
    "rights_review_evidence": [
     {
-     "path": "rights/reviews-20261223/font-inter-bold.json",
-     "sha256": "ee0d22cbdc40a444a53d1706607f2c6978eba217e3abe2d411b3a69415381843"
+     "path": "rights/reviews-20261224/font-inter-bold.json",
+     "sha256": "c015d27eac9f0ff018c23efd4dbb6b0be79ee025028eb0aa716bbd69ca920286"
     }
    ],
    "file": "rights/fonts/Inter-Bold.otf"
@@ -1963,8 +1963,8 @@
    "dependencies": [],
    "rights_review_evidence": [
     {
-     "path": "rights/reviews-20261223/font-interdisplay-semibold.json",
-     "sha256": "1d56dc42994abd1ae8e444aebc9ef61e98e521ea72515061eb5c13a11f1b2700"
+     "path": "rights/reviews-20261224/font-interdisplay-semibold.json",
+     "sha256": "3d3055fb116c860695f186bc6aaa2b579a215eb7fcb7fe1c684578a4f0e0d99f"
     }
    ],
    "file": "rights/fonts/InterDisplay-SemiBold.otf"
@@ -1998,8 +1998,8 @@
    "dependencies": [],
    "rights_review_evidence": [
     {
-     "path": "rights/reviews-20261223/font-interdisplay-bold.json",
-     "sha256": "ec97e97ea2ad23e88b3d4ec82283b64c8750a4ce264ed6d6f0a1b92a4d9ef840"
+     "path": "rights/reviews-20261224/font-interdisplay-bold.json",
+     "sha256": "a61ae5e4ea28b3a737737baa07c20c4a1872fd0cc71707be0a6a7f64460bc727"
     }
    ],
    "file": "rights/fonts/InterDisplay-Bold.otf"
@@ -8799,9 +8799,13 @@
    "sha256": "7083fa63e075a796f4beef9293fbc29a80be738d84bbfd89a20ddcdfc5c82198",
    "licence": "SIL Open Font License 1.1",
    "licence_evidence": {
-    "path": "@repo/production/audiovisual/earth-stops/rights/fonts/Marcellus-OFL.txt",
+    "path": "rights/licences/marcellus-5.3.0-OFL-LICENSE.txt",
     "sha256": "a015677ab0010a8c14729226613516401d56e7c0f929ae54f1549eada2bab12c",
-    "what": "the licence text shipped with the font package (@fontsource/marcellus 5.3.1, as recorded by render/composite/rev_v11_65.py)"
+    "url": "https://registry.npmjs.org/@fontsource/marcellus/-/marcellus-5.3.0.tgz",
+    "issuer": "The font authors named in the licence file",
+    "fetched_at": "2026-12-24T05:12:00Z",
+    "version": "@fontsource/marcellus 5.3.0, LICENSE file, SIL Open Font License 1.1",
+    "full_text_verified": true
    },
    "commercial_use": "yes",
    "regions": "all-active",
@@ -8812,7 +8816,13 @@
    "ownership_claim": "licensed_use",
    "exclusive_claim": false,
    "dependencies": [],
-   "file": "rights/fonts/Marcellus-Regular-latin.woff"
+   "file": "rights/fonts/Marcellus-Regular-latin.woff",
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261224/font-marcellus-regular.json",
+     "sha256": "fe92327e6b5d5a1e012c202f3517060fa08b42aa8b2f8e8da19798c2d8562597"
+    }
+   ]
   },
   {
    "id": "font-cormorant-garamond",
@@ -8822,9 +8832,13 @@
    "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235",
    "licence": "SIL Open Font License 1.1",
    "licence_evidence": {
-    "path": "@repo/static/maison/fonts/fontsource-variable-cormorant-garamond-5.3.0-OFL.txt",
+    "path": "rights/licences/cormorant-garamond-variable-5.3.0-OFL-LICENSE.txt",
     "sha256": "732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73",
-    "what": "the licence text kept with the package in static/maison/fonts (version and hash in font-manifest.json)"
+    "url": "https://registry.npmjs.org/@fontsource-variable/cormorant-garamond/-/cormorant-garamond-5.3.0.tgz",
+    "issuer": "The font authors named in the licence file",
+    "fetched_at": "2026-12-24T05:12:00Z",
+    "version": "@fontsource-variable/cormorant-garamond 5.3.0, LICENSE file, SIL Open Font License 1.1",
+    "full_text_verified": true
    },
    "commercial_use": "yes",
    "regions": "all-active",
@@ -8835,7 +8849,13 @@
    "ownership_claim": "licensed_use",
    "exclusive_claim": false,
    "dependencies": [],
-   "file": "@repo/static/maison/fonts/cormorant-garamond-latin-wght-normal.woff2"
+   "file": "rights/fonts/cormorant-garamond-latin-wght-normal.woff2",
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261224/font-cormorant-garamond.json",
+     "sha256": "bfd7b389c200483cb515307c194ff0b1135955e5571d7e15043cda575c4e7e74"
+    }
+   ]
   },
   {
    "id": "font-dm-sans",
@@ -8845,9 +8865,13 @@
    "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890",
    "licence": "SIL Open Font License 1.1",
    "licence_evidence": {
-    "path": "@repo/static/maison/fonts/fontsource-variable-dm-sans-5.3.0-OFL.txt",
+    "path": "rights/licences/dm-sans-variable-5.3.0-OFL-LICENSE.txt",
     "sha256": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7",
-    "what": "the licence text kept with the package in static/maison/fonts (version and hash in font-manifest.json)"
+    "url": "https://registry.npmjs.org/@fontsource-variable/dm-sans/-/dm-sans-5.3.0.tgz",
+    "issuer": "The font authors named in the licence file",
+    "fetched_at": "2026-12-24T05:12:00Z",
+    "version": "@fontsource-variable/dm-sans 5.3.0, LICENSE file, SIL Open Font License 1.1",
+    "full_text_verified": true
    },
    "commercial_use": "yes",
    "regions": "all-active",
@@ -8858,7 +8882,13 @@
    "ownership_claim": "licensed_use",
    "exclusive_claim": false,
    "dependencies": [],
-   "file": "@repo/static/maison/fonts/dm-sans-latin-standard-normal.woff2"
+   "file": "rights/fonts/dm-sans-latin-standard-normal.woff2",
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261224/font-dm-sans.json",
+     "sha256": "bb86f3123c646f71d6aad8fcda268f7084ced902d277dbd4fb0dd5fdb4ee2231"
+    }
+   ]
   },
   {
    "id": "logo-video-intro-landscape",
@@ -9277,5 +9307,9 @@
   ],
   "not_added": "thumbnails, covers and Shorts (release/media) are derivatives of the film's own renders and are to be listed against the accepted master",
   "status": "HOLD: no row added here has a rights review"
+ },
+ "updates_20261224_release_gate_check": {
+  "record": "rights/release-check-20261224.json",
+  "changed": "six Inter rows and the Marcellus, Cormorant Garamond and DM Sans rows carry new non-producer review records under rights/reviews-20261224/; three font rows now name a copy under rights/fonts/ and the licence file of the published package. No commercial_use or region value of any row was changed."
  }
 }
