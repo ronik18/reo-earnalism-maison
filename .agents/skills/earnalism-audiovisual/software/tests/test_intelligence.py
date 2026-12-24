@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -625,6 +626,15 @@ class TestQuery(unittest.TestCase):
 
 
 class TestRealLedger(unittest.TestCase):
+    def test_real_ledger_evidence_is_tracked(self):
+        """A cited file that is only on this disk passes here and fails in a fresh checkout (PI-0226)."""
+        got = subprocess.run(["git", "-C", str(REPO), "ls-files"], capture_output=True, text=True)
+        if got.returncode or not got.stdout:
+            self.skipTest("not a git checkout")
+        tracked = set(got.stdout.splitlines())
+        rows = [json.loads(line) for line in (SKILL / "references/intelligence/ledger.jsonl").read_text("utf-8").splitlines()]
+        self.assertEqual([(r["id"], e["path"]) for r in rows for e in r["evidence"] if e["path"] not in tracked], [])
+
     def test_real_ledger_has_no_problem_and_zero_defaults(self):
         entries = I.load(LEDGER)
         self.assertGreaterEqual(len(entries), 100)
