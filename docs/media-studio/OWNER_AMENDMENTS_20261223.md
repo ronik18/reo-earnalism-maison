@@ -738,3 +738,13 @@ Decided or established by root under it, 24 December 2026:
    **Private** only and the check result read. Never Unlisted, Public or Scheduled.
 7. Legal (item 7): root's position is in `docs/media-studio/direction/earth/legal-position-20261224.md`. Whether to publish
    without a lawyer is the owner's and is not decided.
+
+## BS. The logo's author; legal risk to be researched by root (owner message, 24 December 2026)
+
+The owner wrote:
+
+> Earnalism logo was designed by me. "Decide whether to get a lawyer or accept the legal risk yourself. It covers NASA material abroad, NOAA's name, script ownership, AI music and images, and worldwide posting." => What is the risk here? Are not we already 100% legal and compliant on any contents being published publicly, you should be 100% confident with justifications on your own autonomously doing the R&D yourself only.
+
+Root's reading: the owner attests that they designed the Earnalism logo. Root researches the named legal points itself from
+primary sources and states the risk with reasons. The message is not an acceptance of any risk, and it does not ask root to
+state a certainty the evidence does not carry: the answer says where certainty is not available.
