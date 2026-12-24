@@ -25,6 +25,8 @@ import watermark  # noqa: E402
 
 MASTER = TITLE / "master-v14/media/private-master-v14.mp4"
 FONT = TITLE / "rights/fonts/InterDisplay-Bold.otf"
+# The film's words on thumbnail 1 and the site poster: the site's heading serif (owner, 24 December 2026).
+SERIF = TITLE / "rights/fonts/cormorant-garamond-latin-wght-normal.woff2"
 OUT = HERE / "media"
 CREAM = (255, 247, 234)
 
@@ -52,6 +54,18 @@ def words(canvas: Image.Image, lines, x, y, size, anchor="la", gap=1.08):
                stroke_width=max(2, size // 40), stroke_fill=(0, 0, 0))
 
 
+def serif_words(canvas: Image.Image, lines, x, baselines, size, track):
+    """Capitals in the serif at weight 600, tracked letter by letter, each line on its baseline."""
+    d = ImageDraw.Draw(canvas)
+    f = ImageFont.truetype(str(SERIF), size)
+    f.set_variation_by_axes([600])
+    for line, baseline in zip(lines, baselines):
+        at = x
+        for ch in line:
+            d.text((at, baseline), ch, font=f, fill=CREAM, anchor="ls", stroke_width=2, stroke_fill=(0, 0, 0))
+            at += d.textlength(ch, font=f) + track
+
+
 def emblem(canvas: Image.Image):
     lw, lh, x, y, _ = watermark.layout(*canvas.size)
     mark = watermark.emblem(watermark.LOCKUP, (lw, lh))
@@ -61,7 +75,7 @@ def emblem(canvas: Image.Image):
 def thumb_stopped():
     c = Image.new("RGB", (1280, 720), (0, 0, 0))
     c.paste(globe(12504).resize((760, 760), Image.LANCZOS), (590, 60))
-    words(c, ["IF EARTH", "STOPPED?"], 64, 215, 130)
+    serif_words(c, ["IF EARTH", "STOPPED?"], 68, (325, 470), 140, 6)
     emblem(c)
     return c, 12504
 
@@ -109,7 +123,7 @@ def poster():
     """The site poster: thumbnail 1's picture and words at 1920x1080."""
     c = Image.new("RGB", (1920, 1080), (0, 0, 0))
     c.paste(globe(12504).resize((1048, 1048), Image.LANCZOS), (860, 16))
-    words(c, ["IF EARTH", "STOPPED?"], 96, 322, 195)
+    serif_words(c, ["IF EARTH", "STOPPED?"], 100, (480, 680), 190, 8)
     emblem(c)
     return c, 12504
 
