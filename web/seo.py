@@ -188,8 +188,21 @@ def page_meta(request, ctx, template=""):
         "image": image, "image_alt": image_alt,
         "image_width": image_size[0], "image_height": image_size[1],
         "card": card,
-        "alternates": [{"hreflang": code, "href": canonical} for code in SERVED_LOCALES] + [{"hreflang": "x-default", "href": canonical}],
+        "alternates": _alternates(route, ctx, canonical, None if status_page else edition),
     }
+
+
+def _alternates(route, ctx, canonical, edition):
+    """hreflang links. Pages speak the one served locale, except a book with a live translation: there each title
+    page names both editions by the language of the story, with the original as x-default."""
+    other = ctx.get("other_tongue") if route == "title" and edition else None  # the title page has looked it up
+    own = (edition or {}).get("locale")
+    if not (other and own and other.get("locale") and other["locale"] != own):
+        return [{"hreflang": code, "href": canonical} for code in SERVED_LOCALES] + [{"hreflang": "x-default", "href": canonical}]
+    href = absolute(reverse("web:title", args=["en", other["edition_id"]]))
+    translated = (other.get("translation_mark") or {}).get("kind") == "translation"
+    return [{"hreflang": own, "href": canonical}, {"hreflang": other["locale"], "href": href},
+            {"hreflang": "x-default", "href": canonical if translated else href}]
 
 
 def _organization():

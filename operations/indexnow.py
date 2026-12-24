@@ -25,7 +25,7 @@ KEY = "19658d40d8a802f1abb1362c42886971"
 API_HOST = "api.indexnow.org"
 MAX_URLS = 10000  # IndexNow's limit per request
 # Bump to submit the whole sitemap once more (for example after a change that opens many pages to indexing).
-SITEMAP_GENERATION = 2  # 2: resend once the key file is live (the first send preceded the web deploy)
+SITEMAP_GENERATION = 3  # 3: title pages gained language alternates and a rotated shelf (24 Dec 2026)
 
 
 def enabled():
