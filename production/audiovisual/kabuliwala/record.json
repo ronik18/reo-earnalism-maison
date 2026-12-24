@@ -28852,6 +28852,340 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-24T06:08:26.313312+00:00",
+      "detail": {
+        "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+        "names": [
+          "anchor-mini-default",
+          "anchor-mother-default",
+          "anchor-rahamat-after"
+        ],
+        "quote": "Approve the new three",
+        "sha256": "6836a940bb6b8fbdc063cced065f401ad936bfd346a4c2d5b2f73d8a9953ff61",
+        "signed_off": {
+          "anchor-mini-default": {
+            "defects": [
+              {
+                "detail": "Pale white-pink dot at the inner end of the bangles on the picture-left wrist, visible between bangles and sari.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Pale skin-tinted patches beside the thumbs (inner gap of picture-right hand, under thumb of picture-left hand) where the backdrop should show or a clean edge should be.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Short hard, blocky stroke along the right side of the neckline, heavier and offset from the drawn collar line; looks like a hand edit.",
+                "kind": "composite",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "fail:extra_figure",
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:identity",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          },
+          "anchor-mother-default": {
+            "defects": [
+              {
+                "detail": "Picture-right hand: five digits, but the innermost one is a narrow sliver with no tip of its own, set off by a short grainy line unlike the other finger lines.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Both feet: small stray cross strokes over the little toes, and an odd looped nail line on the picture-left big toe.",
+                "kind": "anatomy",
+                "severity": "low"
+              },
+              {
+                "detail": "Ragged pale fringe around the foot outlines, most on the picture-left foot.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "White bangles have jagged outlines with small nubs; a small dark tick sits above the picture-left red bangle.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Sindoor line runs past the hairline onto the forehead and ends blurred.",
+                "kind": "off-canon",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          },
+          "anchor-rahamat-after": {
+            "defects": [
+              {
+                "detail": "Picture-right hand is mostly hidden behind the shirt and shawl fringe; only about three partial digit shapes show and they read as an unclear curl.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Picture-left hand: small dark wedge-shaped leftover where the finger lines meet the bottom outline.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Picture-right sandal: the toe loop sits over the little toes instead of holding between big and second toe; the little toes are crowded.",
+                "kind": "object",
+                "severity": "low"
+              },
+              {
+                "detail": "Feet and sandals have a darker, heavier outline than the rest of the figure.",
+                "kind": "composite",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          }
+        }
+      },
+      "result": "frozen",
+      "stage": "refs"
+    },
+    {
+      "at": "2026-12-24T06:14:36.308054+00:00",
+      "detail": {
+        "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+        "names": [
+          "anchor-mini-default",
+          "anchor-mother-default",
+          "anchor-rahamat-after"
+        ],
+        "quote": "Approve the new three",
+        "sha256": "6836a940bb6b8fbdc063cced065f401ad936bfd346a4c2d5b2f73d8a9953ff61",
+        "signed_off": {
+          "anchor-mini-default": {
+            "defects": [
+              {
+                "detail": "Pale white-pink dot at the inner end of the bangles on the picture-left wrist, visible between bangles and sari.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Pale skin-tinted patches beside the thumbs (inner gap of picture-right hand, under thumb of picture-left hand) where the backdrop should show or a clean edge should be.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Short hard, blocky stroke along the right side of the neckline, heavier and offset from the drawn collar line; looks like a hand edit.",
+                "kind": "composite",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "fail:extra_figure",
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:identity",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          },
+          "anchor-mother-default": {
+            "defects": [
+              {
+                "detail": "Picture-right hand: five digits, but the innermost one is a narrow sliver with no tip of its own, set off by a short grainy line unlike the other finger lines.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Both feet: small stray cross strokes over the little toes, and an odd looped nail line on the picture-left big toe.",
+                "kind": "anatomy",
+                "severity": "low"
+              },
+              {
+                "detail": "Ragged pale fringe around the foot outlines, most on the picture-left foot.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "White bangles have jagged outlines with small nubs; a small dark tick sits above the picture-left red bangle.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Sindoor line runs past the hairline onto the forehead and ends blurred.",
+                "kind": "off-canon",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          },
+          "anchor-rahamat-after": {
+            "defects": [
+              {
+                "detail": "Picture-right hand is mostly hidden behind the shirt and shawl fringe; only about three partial digit shapes show and they read as an unclear curl.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Picture-left hand: small dark wedge-shaped leftover where the finger lines meet the bottom outline.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Picture-right sandal: the toe loop sits over the little toes instead of holding between big and second toe; the little toes are crowded.",
+                "kind": "object",
+                "severity": "low"
+              },
+              {
+                "detail": "Feet and sandals have a darker, heavier outline than the rest of the figure.",
+                "kind": "composite",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          }
+        }
+      },
+      "result": "frozen",
+      "stage": "refs"
+    },
+    {
+      "at": "2026-12-24T06:15:03.479440+00:00",
+      "detail": {
+        "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+        "names": [
+          "anchor-mini-default",
+          "anchor-mother-default",
+          "anchor-rahamat-after"
+        ],
+        "quote": "Approve the new three",
+        "sha256": "6e30ad59e97f9ede9b562d51545e3410a9b3d62cef4883c63f2ccd591858377a",
+        "signed_off": {
+          "anchor-mini-default": {
+            "defects": [
+              {
+                "detail": "Pale white-pink dot at the inner end of the bangles on the picture-left wrist, visible between bangles and sari.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Pale skin-tinted patches beside the thumbs (inner gap of picture-right hand, under thumb of picture-left hand) where the backdrop should show or a clean edge should be.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Short hard, blocky stroke along the right side of the neckline, heavier and offset from the drawn collar line; looks like a hand edit.",
+                "kind": "composite",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          },
+          "anchor-mother-default": {
+            "defects": [
+              {
+                "detail": "Picture-right hand: five digits, but the innermost one is a narrow sliver with no tip of its own, set off by a short grainy line unlike the other finger lines.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Both feet: small stray cross strokes over the little toes, and an odd looped nail line on the picture-left big toe.",
+                "kind": "anatomy",
+                "severity": "low"
+              },
+              {
+                "detail": "Ragged pale fringe around the foot outlines, most on the picture-left foot.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "White bangles have jagged outlines with small nubs; a small dark tick sits above the picture-left red bangle.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Sindoor line runs past the hairline onto the forehead and ends blurred.",
+                "kind": "off-canon",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          },
+          "anchor-rahamat-after": {
+            "defects": [
+              {
+                "detail": "Picture-right hand is mostly hidden behind the shirt and shawl fringe; only about three partial digit shapes show and they read as an unclear curl.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Picture-left hand: small dark wedge-shaped leftover where the finger lines meet the bottom outline.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Picture-right sandal: the toe loop sits over the little toes instead of holding between big and second toe; the little toes are crowded.",
+                "kind": "object",
+                "severity": "low"
+              },
+              {
+                "detail": "Feet and sandals have a darker, heavier outline than the rest of the figure.",
+                "kind": "composite",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          }
+        }
+      },
+      "result": "frozen",
+      "stage": "refs"
     }
   ],
   "ledger": "../allowance-ledger.json",

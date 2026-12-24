@@ -17,12 +17,12 @@
      "detail": "no anchor-mini-default--c1.gate.json beside the image: the stills gate never judged it"
     },
     "identity": {
-     "verdict": "unreviewed",
-     "detail": "anchor-mini-default: its character is not in the world bible"
+     "verdict": "review",
+     "detail": "canon: compare mini_child with the world bible's words (Mini, a cheerful five-year-old Bengali girl, a round face with bright dark eyes, black hair in two short plaits tied with red thread, a small faded marigold-yellow cotton sari with a narrow red border); a person looks"
     },
     "extra_figure": {
-     "verdict": "fail",
-     "detail": "1 face(s) found for a cast of 0"
+     "verdict": "review",
+     "detail": "1 face(s) for a cast of 1; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
     },
     "lettering": {
      "verdict": "unreviewed",
@@ -69,6 +69,8 @@
     }
    },
    "flags": [
+    "identity",
+    "extra_figure",
     "blood_red",
     "fix_patch"
    ],
@@ -77,8 +79,6 @@
    "reasons": [
     "unreviewed:hands",
     "unreviewed:faces",
-    "unreviewed:identity",
-    "fail:extra_figure",
     "unreviewed:lettering"
    ]
   },
@@ -98,7 +98,7 @@
     },
     "identity": {
      "verdict": "review",
-     "detail": "canon: compare mother with the world bible's words (Mini's mother, a 28-year-old Bengali woman, a gentle anxious oval face, black hair in a low bun, a red line of sindoor in the parting, a white cotton sari with a red border, its end over her head, whi); a person looks"
+     "detail": "canon: compare mother with the world bible's words (Mini's mother, a 28-year-old Bengali woman, a gentle anxious oval face, black hair in a low bun, a red line of sindoor in the parting, a white cotton sari with a red border over a red blouse, its end ); a person looks"
     },
     "extra_figure": {
      "verdict": "review",
@@ -178,7 +178,7 @@
     },
     "identity": {
      "verdict": "review",
-     "detail": "canon: compare rahamat with the world bible's words (Rahamat, a tall broad-shouldered 40-year-old Afghan man, a kind sun-browned face with deep laugh lines, a full black beard, shoulder-length black hair, a large off-white turban with a hanging end, a l); a person looks"
+     "detail": "canon: compare rahamat_after with the world bible's words (Rahamat, a gaunt 48-year-old Afghan man, a lined sun-browned face with a gentle tired smile, a short grey-streaked beard, cropped hair under a small plain off-white turban, a faded loose off-white shi); a person looks"
     },
     "extra_figure": {
      "verdict": "review",

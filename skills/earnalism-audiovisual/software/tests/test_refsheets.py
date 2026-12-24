@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from eav import cli, colab_jobs, importer, refpolicy, refsheets, shotplan
+from eav import cli, colab_jobs, importer, refpolicy, refsheets, checkline, shotplan
 from eav.budget import Ledger
 from eav.record import Record
 
@@ -222,6 +222,38 @@ class FreezeTests(RefBase):
         with self.assertRaises(refsheets.RefStop) as caught:
             refsheets.bind_bible(self.root, self.tmp)
         self.assertIn("boy, child", str(caught.exception))
+
+    def test_a_character_owns_the_anchor_names_it_lists(self):
+        # 24 Dec 2026 (Kabuliwala): anchor-mini-default is the character mini_child, which the id rule cannot name
+        bp = self.root / refsheets.BIBLE
+        bp.parent.mkdir(parents=True, exist_ok=True)
+        chars = {"giant_old": {"appearance": "an old giant", "anchor_refs": ["anchor-giant-winter"]},
+                 "child": {}, "boy": {}}
+        bp.write_text(json.dumps({"characters": chars}))
+        self.freeze_all()
+        bound = refsheets.bind_bible(self.root, self.tmp)
+        self.assertIn(("giant_old", "winter"), bound)
+        self.assertEqual(refsheets.character_of("anchor-giant-winter", chars), "giant_old")
+        self.assertEqual(checkline._sheet_shot("anchor-giant-winter", "anchor", chars)["canon"], "an old giant")
+        chars["child"]["anchor_refs"] = ["anchor-giant-winter"]
+        with self.assertRaises(refsheets.RefStop):
+            refsheets.character_of("anchor-giant-winter", chars)
+
+    def test_a_character_named_by_the_whole_anchor_name_wins_over_its_first_word(self):
+        # 24 Dec 2026: anchor-rahamat-after was bound to rahamat, so the young man would be drawn from the old one
+        chars = {"rahamat": {}, "rahamat_after": {}, "narrator": {}}
+        self.assertEqual(refsheets.character_of("anchor-rahamat-after", chars), "rahamat_after")
+        self.assertEqual(refsheets.character_of("anchor-rahamat-default", chars), "rahamat")
+        self.assertEqual(refsheets.character_of("anchor-narrator-later", chars), "narrator")
+
+    def test_freeze_refuses_an_anchor_no_character_owns_before_writing(self):
+        bp = self.root / refsheets.BIBLE
+        bp.parent.mkdir(parents=True, exist_ok=True)
+        bp.write_text(json.dumps({"characters": {"giant": {}}}))
+        with self.assertRaises(refsheets.RefStop) as caught:
+            self.freeze_all()
+        self.assertIn("name no character", str(caught.exception))
+        self.assertFalse((self.root / "refs" / "refs.json").exists())
 
     def test_load_without_refs_is_empty(self):
         self.assertEqual(refsheets.load(self.root), {"schema": "eav.refs/1", "anchors": {}, "plates": {}})
