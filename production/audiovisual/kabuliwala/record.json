@@ -21896,6 +21896,508 @@
       },
       "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-rahamat-after--mask.png",
       "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 6670,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-kabuliwala-anchors-five-20261224/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-five-20261224/touchup-manifest.json",
+      "sha256": "4378cc9508958c60bd5fddc9f7f5296bf2b6757179db69dc37e64b95b3989469"
+    },
+    {
+      "bytes": 3326,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-five-20261224/touchup.json",
+      "sha256": "84524e32092dfccc96ea5d722e3b6c51d0ce1f301b9bcd4ea508ec6cd846b444"
+    },
+    {
+      "bytes": 1128558,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-narrator-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-narrator-default--v1.png",
+            "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\")",
+            "op": "patch",
+            "sha256": "ecb4b1a803d613ec513951b16a7542402db163526dac69b3bbcd6b73f991ebc0"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-default--c3.png",
+        "source_sha256": "2f0ff98f4ea9978df89e0b1647bf325c4cb12f178e73dfdb39b16ec3e1a69447"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-narrator-default--c1.png",
+      "sha256": "dbc5a4dc2b7ae49f7014295f2f9802dd601b3fef6b68f0e0b0f188c626b7d2bf"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-narrator-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-default--c3.png",
+        "source_sha256": "2f0ff98f4ea9978df89e0b1647bf325c4cb12f178e73dfdb39b16ec3e1a69447"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-narrator-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 1129990,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-narrator-later",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-narrator-later--v1.png",
+            "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\"); the pixels are made from the fixed narrator-default so both ages share one face",
+            "op": "patch",
+            "sha256": "107f733d27d63f855de98436a5dce11ea466f17844fc68b3bf40f2663da4da4e"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-later--c3.png",
+        "source_sha256": "a80c8232d326ab2d7fd9056611ae23d5e44f1c8a9129e5f097a7a2ad04009ebe"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-narrator-later--c1.png",
+      "sha256": "76ce208f1631cb8c7fd1053865653f3da8ab9f3dfe90f9e8e89480835822379a"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-narrator-later",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-later--c3.png",
+        "source_sha256": "a80c8232d326ab2d7fd9056611ae23d5e44f1c8a9129e5f097a7a2ad04009ebe"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-narrator-later--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 1100069,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-rahamat-default--v1.png",
+            "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\")",
+            "op": "patch",
+            "sha256": "5ffb98f5925ced0d927f4001127040f2f14153d05608c72afd3ed9b61c022dad"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c1.png",
+        "source_sha256": "d0b15ed42d8d4a2d8e8e6caf97dc194d38b585f97fd2469ba4d88fcc63c49106"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-rahamat-default--c1.png",
+      "sha256": "5a831d4c7946075b8807eec3851f79d34267c7735f8ed88fe0e36b228ab76c34"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c1.png",
+        "source_sha256": "d0b15ed42d8d4a2d8e8e6caf97dc194d38b585f97fd2469ba4d88fcc63c49106"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-rahamat-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 1300377,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-constables-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              1136,
+              1472
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-constables-default--v1.png",
+            "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\")",
+            "op": "patch",
+            "sha256": "38704f176d790233af520afd44b44663bd2fccf43b45b8d693ccb31bea15484e"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c2.png",
+        "source_sha256": "973e9e1fb38e3771ab06a4ba851804bcb270357f5646af919b09275a73581c31"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-constables-default--c1.png",
+      "sha256": "51ae79d4e3ba6c6fce54bc0e74d2d6efe8fa91af233aec5e2b9716f07c5e9c55"
+    },
+    {
+      "bytes": 4685,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-constables-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c2.png",
+        "source_sha256": "973e9e1fb38e3771ab06a4ba851804bcb270357f5646af919b09275a73581c31"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-constables-default--mask.png",
+      "sha256": "c6daeee5c90d69a94ab7ad2b80096a31b394029041bae319af247c7de68b65b0"
+    },
+    {
+      "bytes": 1401890,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mini-bride",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              1328,
+              1328
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-mini-bride--v1.png",
+            "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\")",
+            "op": "patch",
+            "sha256": "2d7c99f0ef0d6cbc20195bf72409e830c513b8cd71ae7b47e5c843dd1a26fe4b"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-mini-bride--c1.png",
+        "source_sha256": "27045248b5d095909e9f09c90705509c0ade684678f06d880eee51616cf17bc0"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-mini-bride--c1.png",
+      "sha256": "0d2f6cb7f5bba680b27a2031aa6d26a76b9a9b1aff59ba6358ff6cb083fcf2c8"
+    },
+    {
+      "bytes": 4403,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mini-bride",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-mini-bride--c1.png",
+        "source_sha256": "27045248b5d095909e9f09c90705509c0ade684678f06d880eee51616cf17bc0"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-mini-bride--mask.png",
+      "sha256": "a723ce2bbf1d05d87fa3c45a1f7389ba0dfc29053dd4969ace5bb83955fddad5"
+    },
+    {
+      "bytes": 6692,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-kabuliwala-anchors-five-b-20261224/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-five-b-20261224/touchup-manifest.json",
+      "sha256": "1ab547a19eaf328348312e98481aade31127c893362e76cca6714b8afeea839c"
+    },
+    {
+      "bytes": 3326,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-five-b-20261224/touchup.json",
+      "sha256": "09d558abc369222bcaca8862d0e831af81f19ec470b0b4f4e062639a4de153f8"
+    },
+    {
+      "bytes": 1128558,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-narrator-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-narrator-default--v1.png",
+            "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\")",
+            "op": "patch",
+            "sha256": "ecb4b1a803d613ec513951b16a7542402db163526dac69b3bbcd6b73f991ebc0"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-default--c3.png",
+        "source_sha256": "2f0ff98f4ea9978df89e0b1647bf325c4cb12f178e73dfdb39b16ec3e1a69447"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-narrator-default--c1.png",
+      "sha256": "dbc5a4dc2b7ae49f7014295f2f9802dd601b3fef6b68f0e0b0f188c626b7d2bf"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-narrator-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-default--c3.png",
+        "source_sha256": "2f0ff98f4ea9978df89e0b1647bf325c4cb12f178e73dfdb39b16ec3e1a69447"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-narrator-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 1129990,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-narrator-later",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-narrator-later--v1.png",
+            "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\"); the pixels are made from the fixed narrator-default so both ages share one face",
+            "op": "patch",
+            "sha256": "107f733d27d63f855de98436a5dce11ea466f17844fc68b3bf40f2663da4da4e"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-later--c3.png",
+        "source_sha256": "a80c8232d326ab2d7fd9056611ae23d5e44f1c8a9129e5f097a7a2ad04009ebe"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-narrator-later--c1.png",
+      "sha256": "76ce208f1631cb8c7fd1053865653f3da8ab9f3dfe90f9e8e89480835822379a"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-narrator-later",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-later--c3.png",
+        "source_sha256": "a80c8232d326ab2d7fd9056611ae23d5e44f1c8a9129e5f097a7a2ad04009ebe"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-narrator-later--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 1100069,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-rahamat-default--v1.png",
+            "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\")",
+            "op": "patch",
+            "sha256": "5ffb98f5925ced0d927f4001127040f2f14153d05608c72afd3ed9b61c022dad"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c1.png",
+        "source_sha256": "d0b15ed42d8d4a2d8e8e6caf97dc194d38b585f97fd2469ba4d88fcc63c49106"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-rahamat-default--c1.png",
+      "sha256": "5a831d4c7946075b8807eec3851f79d34267c7735f8ed88fe0e36b228ab76c34"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-rahamat-default--c1.png",
+        "source_sha256": "d0b15ed42d8d4a2d8e8e6caf97dc194d38b585f97fd2469ba4d88fcc63c49106"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-rahamat-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 1300377,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-constables-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              1136,
+              1472
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-constables-default--v1.png",
+            "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\")",
+            "op": "patch",
+            "sha256": "38704f176d790233af520afd44b44663bd2fccf43b45b8d693ccb31bea15484e"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c2.png",
+        "source_sha256": "973e9e1fb38e3771ab06a4ba851804bcb270357f5646af919b09275a73581c31"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-constables-default--c1.png",
+      "sha256": "51ae79d4e3ba6c6fce54bc0e74d2d6efe8fa91af233aec5e2b9716f07c5e9c55"
+    },
+    {
+      "bytes": 4685,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-constables-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo-20261215-l2of5/anchor-constables-default--c2.png",
+        "source_sha256": "973e9e1fb38e3771ab06a4ba851804bcb270357f5646af919b09275a73581c31"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-constables-default--mask.png",
+      "sha256": "c6daeee5c90d69a94ab7ad2b80096a31b394029041bae319af247c7de68b65b0"
+    },
+    {
+      "bytes": 1401828,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mini-bride",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              1328,
+              1328
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-mini-bride--v1.png",
+            "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\")",
+            "op": "patch",
+            "sha256": "9b90a3cdb657d3ac5df9f16505732911a1c0a04ba47ab7e27286f821c119cf5f"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-mini-bride--c1.png",
+        "source_sha256": "27045248b5d095909e9f09c90705509c0ade684678f06d880eee51616cf17bc0"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-mini-bride--c1.png",
+      "sha256": "1fa32d19a3184876548e92f81755bd51df92716ee7cd3aeeb94799306145eb34"
+    },
+    {
+      "bytes": 4403,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mini-bride",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l1of4/anchor-mini-bride--c1.png",
+        "source_sha256": "27045248b5d095909e9f09c90705509c0ade684678f06d880eee51616cf17bc0"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-mini-bride--mask.png",
+      "sha256": "a723ce2bbf1d05d87fa3c45a1f7389ba0dfc29053dd4969ace5bb83955fddad5"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -29186,6 +29688,78 @@
       },
       "result": "frozen",
       "stage": "refs"
+    },
+    {
+      "at": "2026-12-24T07:17:50.279501+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "kind": "touchup",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-24T07:17:50.614918+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-narrator-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-narrator-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-narrator-later--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-narrator-later--mask.png",
+          "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-rahamat-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-rahamat-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-constables-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-constables-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-mini-bride--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-20261224/anchor-mini-bride--mask.png"
+        ],
+        "job_id": "touchup-kabuliwala-anchors-five-20261224",
+        "kind": "touchup",
+        "manifest_sha256": "4378cc9508958c60bd5fddc9f7f5296bf2b6757179db69dc37e64b95b3989469",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-24T07:18:09.413757+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "kind": "touchup",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-24T07:18:09.696202+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-narrator-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-narrator-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-narrator-later--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-narrator-later--mask.png",
+          "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-rahamat-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-rahamat-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-constables-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-constables-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-mini-bride--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-b-20261224/anchor-mini-bride--mask.png"
+        ],
+        "job_id": "touchup-kabuliwala-anchors-five-b-20261224",
+        "kind": "touchup",
+        "manifest_sha256": "1ab547a19eaf328348312e98481aade31127c893362e76cca6714b8afeea839c",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
     }
   ],
   "ledger": "../allowance-ledger.json",

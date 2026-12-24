@@ -1,0 +1,114 @@
+{
+  "items": [
+    {
+      "key": "anchor-narrator-default",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-narrator-default--v1.png",
+          "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\")",
+          "op": "patch",
+          "sha256": "ecb4b1a803d613ec513951b16a7542402db163526dac69b3bbcd6b73f991ebc0"
+        }
+      ],
+      "source": {
+        "file": "anchor-narrator-default--c3.png",
+        "job": "sheets-kabuliwala-redo2-20261216-l2of4"
+      }
+    },
+    {
+      "key": "anchor-narrator-later",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-narrator-later--v1.png",
+          "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\"); the pixels are made from the fixed narrator-default so both ages share one face",
+          "op": "patch",
+          "sha256": "107f733d27d63f855de98436a5dce11ea466f17844fc68b3bf40f2663da4da4e"
+        }
+      ],
+      "source": {
+        "file": "anchor-narrator-later--c3.png",
+        "job": "sheets-kabuliwala-redo2-20261216-l2of4"
+      }
+    },
+    {
+      "key": "anchor-rahamat-default",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-rahamat-default--v1.png",
+          "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\")",
+          "op": "patch",
+          "sha256": "5ffb98f5925ced0d927f4001127040f2f14153d05608c72afd3ed9b61c022dad"
+        }
+      ],
+      "source": {
+        "file": "anchor-rahamat-default--c1.png",
+        "job": "sheets-kabuliwala-redo2-20261216-l1of4"
+      }
+    },
+    {
+      "key": "anchor-constables-default",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1136,
+            1472
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-constables-default--v1.png",
+          "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\")",
+          "op": "patch",
+          "sha256": "38704f176d790233af520afd44b44663bd2fccf43b45b8d693ccb31bea15484e"
+        }
+      ],
+      "source": {
+        "file": "anchor-constables-default--c2.png",
+        "job": "sheets-kabuliwala-redo-20261215-l2of5"
+      }
+    },
+    {
+      "key": "anchor-mini-bride",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1328,
+            1328
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-mini-bride--v1.png",
+          "note": "hand composite of 24 Dec 2026 (fix_five.py: the plan's free fixes, owner: \"Fix all five\")",
+          "op": "patch",
+          "sha256": "9b90a3cdb657d3ac5df9f16505732911a1c0a04ba47ab7e27286f821c119cf5f"
+        }
+      ],
+      "source": {
+        "file": "anchor-mini-bride--c1.png",
+        "job": "sheets-kabuliwala-redo2-20261216-l1of4"
+      }
+    }
+  ]
+}
