@@ -15612,7 +15612,12 @@ def _parser():
                        ("laid", "what the cut laid: {\"laid\": [sha256]} or a manifest"),
                        ("box", "a declared paint box x0,y0,x1,y1"),
                        ("picture", "a clip or master WITHOUT the watermark, read for text under the mark"),
-                       ("mark-off", "frames that carry no mark, e.g. 72-198,450-470")):
+                       ("mark-off", "frames that carry no mark, e.g. 72-198,450-470"),
+                       ("master", "a finished master, its sound read for near silence"),
+                       ("record", "a JSON that lists files by sha256 (thumbnails.json, a release pack)"),
+                       ("strings", "the on-screen strings: a text file or a JSON spec"),
+                       ("rights", "the title's rights/assets.json"),
+                       ("versions", "the title's prove/versions.json")):
         s.add_argument(f"--{flag}", action="append", help=text + "; repeatable")
     s.add_argument("--plan", help="the assembler file that holds SHOT_FILE")
     s.add_argument("--edl", help="the edit list ({\"shots\": [{shot, source: {sha256}}]})")

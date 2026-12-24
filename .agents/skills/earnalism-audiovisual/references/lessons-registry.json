@@ -562,6 +562,92 @@
         "ref": "tests/test_watermark.py::test_a_size_change_reruns_the_clip_check"
       },
       "status": "gated"
+    },
+    {
+      "id": "LR-040",
+      "date": "2026-12-24",
+      "title": "No near silence of a second in a master",
+      "what": "Earth v1 had about two seconds under -60 dB before the end music. The check reads the level only, not whether a pause is meant.",
+      "evidence": "PI-0208; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "filmcheck.quiet_gaps"
+      },
+      "status": "gated",
+      "stages": [
+        "assembly",
+        "master"
+      ]
+    },
+    {
+      "id": "LR-041",
+      "date": "2026-12-24",
+      "title": "A file record matches its files and its master",
+      "what": "Earth v1's thumbnail record named an older master. The check compares bytes, not what a picture shows.",
+      "evidence": "PI-0209; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "filmcheck.record_files"
+      },
+      "status": "gated",
+      "stages": [
+        "handoff",
+        "master"
+      ]
+    },
+    {
+      "id": "LR-042",
+      "date": "2026-12-24",
+      "title": "Unit signs and one spelling on screen",
+      "what": "'-178 C', '5 N' and two spellings of per cent reached the v1 picture. The check reads the strings given, not the picture.",
+      "evidence": "PI-0210; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "filmcheck.screen_text"
+      },
+      "status": "gated",
+      "stages": [
+        "clip",
+        "assembly",
+        "master"
+      ]
+    },
+    {
+      "id": "LR-043",
+      "date": "2026-12-24",
+      "title": "Every rights row is dated and its noted digests exist",
+      "what": "An undated row and a stale digest in a note. A date anywhere in the row satisfies it; it judges no right.",
+      "evidence": "PI-0211; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "filmcheck.rights_rows"
+      },
+      "status": "gated",
+      "stages": [
+        "assembly",
+        "master"
+      ]
+    },
+    {
+      "id": "LR-044",
+      "date": "2026-12-24",
+      "title": "A later build leaves the registered baseline's files as they were",
+      "what": "A revision's build would have overwritten the baseline's inputs and output; a new version gets its own directory.",
+      "evidence": "PI-0212; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
+      "covers": [],
+      "gate": {
+        "kind": "policy",
+        "ref": "filmcheck.baseline_intact"
+      },
+      "status": "gated",
+      "stages": [
+        "assembly",
+        "master"
+      ]
     }
   ]
 }

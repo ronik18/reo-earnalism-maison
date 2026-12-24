@@ -33,7 +33,7 @@ def test_every_film_check_is_registered_with_a_stage():
     assert lessons_registry.problems() == []
     names = {f.__name__ for s in filmcheck.STAGES for _, f in filmcheck.registered(s)}
     assert names == {"handoff_match", "accept_hash", "set_complete", "plan_name", "paint_box", "edit_current",
-                     "watermark_clear"}
+                     "watermark_clear", "quiet_gaps", "record_files", "screen_text", "rights_rows", "baseline_intact"}
 
 
 def test_handoff_match(tmp_path):
@@ -147,3 +147,59 @@ def test_watermark_clear(tmp_path):
     assert _only("watermark_clear", picture=[_film(tmp_path / "b.mp4", [clean, away] * 3)])[0] == []
     assert _only("watermark_clear", picture=[_film(tmp_path / "c.mp4", [dark_on_light] * 3)])[0]
     assert _only("watermark_clear") is None
+
+
+def test_quiet_gaps(tmp_path):
+    def sound(name, gap):
+        out = tmp_path / name
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=d=4", "-af",
+                        f"volume=0:enable='between(t,1,{1 + gap})'", str(out)], check=True)
+        return str(out)
+    assert _only("quiet_gaps", master=[sound("ok.wav", 0.5)])[0] == []
+    assert "from 1.0" in _only("quiet_gaps", master=[sound("gap.wav", 2)])[0][0]
+
+
+def test_record_files(tmp_path):
+    (tmp_path / "t.jpg").write_bytes(b"thumb")
+    (tmp_path / "m.mp4").write_bytes(b"master")
+    sha, master = (hashlib.sha256(x).hexdigest() for x in (b"thumb", b"master"))
+    doc = {"master_sha256": master, "images": [{"file": "t.jpg", "sha256": sha}]}
+    ok = _json(tmp_path / "r.json", doc)
+    assert _only("record_files", record=[ok], master=[str(tmp_path / "m.mp4")])[0] == []
+    doc = {"master_sha256": "0" * 64, "images": [{"file": "t.jpg", "sha256": "1" * 64}, {"file": "gone", "sha256": sha}]}
+    bad = _only("record_files", record=[_json(tmp_path / "r.json", doc)], master=[str(tmp_path / "m.mp4")])[0]
+    assert len(bad) == 3 and "not the recorded" in bad[0] and "unverified" in bad[1] and "master_sha256" in bad[2]
+
+
+def test_screen_text(tmp_path):
+    ok = tmp_path / "ok.txt"
+    ok.write_text("-178 \u00b0C\n5\u00b0 N\n1,674 km/h\n20 Seconds\nabout a third of a per cent\n", encoding="utf-8")
+    assert _only("screen_text", strings=[str(ok)])[0] == []
+    bad = _json(tmp_path / "s.json", {"plan_row": "400 N", "cues": [{"text": "-178 C"}, {"text": "5 per cent"}],
+                                      "case_tag": "above 5 N", "lines": ["0.3 percent"]})
+    got = _only("screen_text", strings=[bad])[0]
+    assert len(got) == 3 and "-178 C" in got[0] and "5 N" in got[1] and "both spellings" in got[2]
+
+
+def test_rights_rows(tmp_path):
+    (tmp_path / "rights").mkdir()
+    (tmp_path / "f.bin").write_bytes(b"x")
+    real, kept = hashlib.sha256(b"x").hexdigest(), "c" * 64
+    rows = [{"id": "a", "date": "2026-12-24", "sha256": kept, "notes": f"from {kept} and {real}"},
+            {"id": "b", "read": "read 17 December 2026", "notes": "none"}]
+    ledger = tmp_path / "rights" / "assets.json"
+    assert _only("rights_rows", rights=[_json(ledger, {"assets": rows})])[0] == []
+    rows.append({"id": "c", "notes": "sha256 " + "d" * 64})
+    bad = _only("rights_rows", rights=[_json(ledger, {"assets": rows})])[0]
+    assert len(bad) == 2 and "c: no date" in bad[0] and "dddddddddddd" in bad[1]
+
+
+def test_baseline_intact(tmp_path):
+    (tmp_path / "prove").mkdir()
+    (tmp_path / "film.mp4").write_bytes(b"v1")
+    sha = hashlib.sha256(b"v1").hexdigest()
+    v = _json(tmp_path / "prove" / "versions.json", {"versions": [
+        {"version": "v1", "film_path": "film.mp4", "film_sha256": sha, "manifest": [{"path": "film.mp4", "sha256": sha}]}]})
+    assert _only("baseline_intact", versions=[v])[0] == []
+    (tmp_path / "film.mp4").write_bytes(b"v2")
+    assert len(_only("baseline_intact", versions=[v])[0]) == 2

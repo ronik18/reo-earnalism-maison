@@ -317,8 +317,181 @@ def watermark_clear(a):
     return bad, f"{total} frame(s) of {len(a['picture'])} picture(s){note}"
 
 
+QUIET_DB, QUIET_S = -60, 1.0
+
+
+def quiet_gaps(a):
+    """No stretch of a master's sound stays under -60 dB for a second or more (Earth v1: 2.06 s of near silence before
+    the end music). A pause that is meant is shorter, or keeps its bed under it."""
+    if not a["master"]:
+        return None
+    bad = []
+    for path in a["master"]:
+        r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(path), "-map", "0:a:0", "-vn", "-af",
+                            f"silencedetect=noise={QUIET_DB}dB:duration={QUIET_S}", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        if r.returncode:
+            raise ValueError(f"{path}: ffmpeg could not read its sound")
+        starts = [float(v) for v in re.findall(r"silence_start: (-?[0-9.]+)", r.stderr)]
+        ends = [float(v) for v in re.findall(r"silence_end: (-?[0-9.]+)", r.stderr)]
+        for i, t in enumerate(starts):
+            until = f"{ends[i]:.2f} s ({ends[i] - t:.2f} s)" if i < len(ends) else "the end"
+            bad.append(f"{Path(path).name}: under {QUIET_DB} dB from {t:.2f} s to {until}")
+    return bad, f"{len(a['master'])} master(s)"
+
+
+def _pairs(node):
+    """Every {file, sha256} object anywhere in a record."""
+    if isinstance(node, dict):
+        if isinstance(node.get("file"), str) and isinstance(node.get("sha256"), str):
+            yield node["file"], node["sha256"].lower()
+        node = list(node.values())
+    if isinstance(node, list):
+        for v in node:
+            yield from _pairs(v)
+
+
+def record_files(a):
+    """A record that lists files by sha256 (a thumbnail or release-pack record) matches the files, and its
+    `master_sha256` is the master given (Earth v1: every recorded thumbnail hash differed and the master was older)."""
+    if not a["record"]:
+        return None
+    bad, n, unbound = [], 0, 0
+    for rec in a["record"]:
+        doc = json.loads(Path(rec).read_text(encoding="utf-8"))
+        pairs = list(_pairs(doc))
+        if not pairs:
+            raise ValueError(f"{rec}: lists no file with a sha256")
+        roots = [Path(r) for r in a["media_root"] or []] or list(Path(rec).resolve().parents)[:4]
+        for name, sha in pairs:
+            n += 1
+            p = next((r / name for r in roots if (r / name).is_file()), None)
+            if p is None:
+                bad.append(f"{Path(rec).name}: {name} is not on this machine: unverified")
+            elif _sha(p) != sha:
+                bad.append(f"{Path(rec).name}: {name} is not the recorded sha256")
+        named = doc.get("master_sha256") if isinstance(doc, dict) else None
+        if named and a["master"]:
+            if named.lower() not in {_sha(m) for m in a["master"]}:
+                bad.append(f"{Path(rec).name}: its master_sha256 {named[:12]}... is not the master given")
+        elif named:
+            unbound += 1
+    note = f"; {unbound} name a master that was not given, so it was not compared" if unbound else ""
+    return bad, f"{n} listed file(s){note}"
+
+
+_TEXT_KEYS = ("text", "case_tag", "caption", "label", "title", "strings", "lines")
+_BARE_UNIT = re.compile(r"(?<![\w.,])[-+\u2212]?\d[\d,.]*\s*[CNSEW](?![\w\u00b0'-])")
+
+
+def _screen(node, wanted=False):
+    if isinstance(node, str):
+        if wanted:
+            yield node
+    elif isinstance(node, dict):
+        for k, v in node.items():
+            yield from _screen(v, wanted or k in _TEXT_KEYS)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _screen(v, wanted)
+
+
+def screen_text(a):
+    """On-screen strings: no number followed by a bare C, N, S, E or W ("-178 C", "5 N"), and "per cent" and "percent"
+    are not both used. Read from a text file (one string a line), a JSON list, or the text, caption, label, title,
+    case_tag, strings and lines values of a JSON spec. It reads the strings given, not the picture: a word drawn only
+    in code is not seen."""
+    if not a["strings"]:
+        return None
+    found = []
+    for f in a["strings"]:
+        raw = Path(f).read_text(encoding="utf-8")
+        if str(f).endswith(".json"):
+            doc = json.loads(raw)
+            found += [(f, t) for t in _screen(doc, isinstance(doc, list))]
+        else:
+            found += [(f, t) for t in raw.splitlines() if t.strip()]
+    if not found:
+        raise ValueError("no on-screen string found in the files given")
+    bad = [f"{Path(f).name}: a unit letter without its sign in {t!r}" for f, t in found if _BARE_UNIT.search(t)]
+    spaced = [t for _, t in found if re.search(r"\bper cent\b", t, re.I)]
+    joined = [t for _, t in found if re.search(r"\bpercent\b", t, re.I)]
+    if spaced and joined:
+        bad.append(f"both spellings on screen: {spaced[0]!r} and {joined[0]!r}")
+    return bad, f"{len(found)} string(s) of {len(a['strings'])} file(s)"
+
+
+_DATED = re.compile(r"\b(20\d\d-\d\d-\d\d|\d{1,2} (January|February|March|April|May|June|July|August|September|"
+                    r"October|November|December) 20\d\d)")
+HASHED_BYTES = 64 << 20     # larger files (masters, clips) are not what a rights note quotes
+
+
+def _outside_notes(node):
+    if isinstance(node, dict):
+        node = [v for k, v in node.items() if k != "notes"]
+    if isinstance(node, list):
+        for v in node:
+            yield from _outside_notes(v)
+    elif isinstance(node, str):
+        yield from _HEX64.findall(node.lower())
+
+
+def rights_rows(a):
+    """Every row of a rights ledger carries a date somewhere, and a sha256 written in a row's notes is one some row
+    records or a file under the title root has (--media-root, default the folder above the ledger's). Earth v1: one
+    undated row and one note quoting a digest of no file. A digest of a superseded file kept for history also shows:
+    read each finding."""
+    if not a["rights"]:
+        return None
+    bad, n = [], 0
+    for f in a["rights"]:
+        rows = json.loads(Path(f).read_text(encoding="utf-8")).get("assets")
+        if not rows:
+            raise ValueError(f"{f}: no assets[] to check")
+        n += len(rows)
+        bad += [f"{r.get('id')}: no date anywhere in the row" for r in rows
+                if not _DATED.search(json.dumps(r, ensure_ascii=False))]
+        known = set(_outside_notes(rows))
+        loose = [(r.get("id"), h) for r in rows for h in sorted(set(_HEX64.findall(json.dumps(r.get("notes", "")).lower())))
+                 if h not in known]
+        if loose:
+            for root in a["media_root"] or [Path(f).resolve().parent.parent]:
+                for p in Path(root).rglob("*"):
+                    if p.is_file() and p.stat().st_size <= HASHED_BYTES:
+                        known.add(_sha(p))
+        bad += [f"{rid}: its notes name sha256 {h[:12]}..., which no row records and no file found has"
+                for rid, h in loose if h not in known]
+    return bad, f"{n} row(s)"
+
+
+def baseline_intact(a):
+    """Every file a registered version names still has its sha256 (prove/versions.json): run after any later build, which
+    belongs in a directory of its own. Paths are read from the title root, the folder above the versions file's."""
+    if not a["versions"]:
+        return None
+    bad, n = [], 0
+    for f in a["versions"]:
+        versions = json.loads(Path(f).read_text(encoding="utf-8")).get("versions")
+        if not versions:
+            raise ValueError(f"{f}: no versions[] to check")
+        roots = [Path(r) for r in a["media_root"] or []] or [Path(f).resolve().parent.parent]
+        for v in versions:
+            pins = [(v.get("film_path"), v.get("film_sha256"))]
+            pins += [(m.get("path"), m.get("sha256")) for m in v.get("manifest") or []]
+            for name, sha in pins:
+                if not (name and sha):
+                    continue
+                n += 1
+                p = next((r / name for r in roots if (r / name).is_file()), None)
+                if p is None:
+                    bad.append(f"{v.get('version')}: {name} is not on this machine: unverified")
+                elif _sha(p) != sha.lower():
+                    bad.append(f"{v.get('version')}: {name} is no longer the registered file")
+    return bad, f"{n} pinned file(s)"
+
+
 INPUTS = ("manifest", "edl", "media_root", "review", "set", "laid", "plan", "source", "painted", "box",
-          "picture", "mark_off")
+          "picture", "mark_off", "master", "record", "strings", "rights", "versions")
 
 
 def registered(stage, doc=None) -> list:

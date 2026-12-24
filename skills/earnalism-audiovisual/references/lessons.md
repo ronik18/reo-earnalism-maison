@@ -532,3 +532,34 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
 - **PI-0206, failed.** The pass mark was compared with the total rounded to two places, so 89.9975 would have passed
   a mark of 90. Compare the exact sum with the mark and round only what is shown; this is now a test.
 - **PI-0207, failed.** A release checklist demanded a full PASS before any upload, while the platform checks that PASS needs exist only after an upload. Put each check at the stage where its evidence can first exist, and keep the public step gated on all of them.
+- **PI-0208, failed.** A master shipped about two seconds of near silence before its end music. Run film-check
+  quiet_gaps on every assembled master: no stretch under -60 dB for a second or more.
+- **PI-0209, failed.** A thumbnail record named an older master than the file to be released. Regenerate such a record
+  when the master or an image changes, and run film-check record_files with the master.
+- **PI-0210, failed.** On-screen text showed temperatures and a latitude without the degree sign, and both 'per cent'
+  and 'percent' on one screen. Run film-check screen_text on every on-screen string, including strings drawn in code,
+  before rendering.
+- **PI-0211, failed.** A rights row had no date and a row's note quoted a digest that no row or file has. Run
+  film-check rights_rows before a master and read each finding: a superseded file kept for history also shows.
+- **PI-0212, failed.** A new version must build in its own directory: a revision's build would have written over the
+  registered baseline's inputs and output. After any build, run film-check baseline_intact against
+  prove/versions.json.
+- **PI-0213, failed.** A fix asked a maker to remove an on-screen tag that a frozen contract row requires on every
+  frame. Before asking for any on-screen change, read the frozen contract's tag and caption rows for that shot.
+- **PI-0214, failed.** A private-master build replaced the technical checker's sidecar refusal, so its 'checks passed'
+  was not the release checks. Write next to any pass what was switched off or overridden; a pass with a refusal off is
+  never reported as a release pass.
+- **PI-0215, failed.** A decoded PCM digest of the same file differed between FFmpeg builds. Pin audio by a digest of
+  its encoded packets as well as any decoded digest, and name the decoder build.
+- **PI-0216, proposed.** Any change to a master's audio bytes drops an audio review carried over from an earlier file; a
+  script that rewrites or re-muxes sound must not keep the old review's evidence unless the audio packets are
+  identical.
+- **PI-0217, failed.** A closing card held more words than can be read in its time (hundreds of words a minute on a
+  phone). Count words against the seconds at full brightness and phone cap height when the card is designed; full
+  references belong in the description.
+- **PI-0218, failed.** Flat schematics far below the globe renders beside them, empty outline placeholders, direction
+  arrows that read as another heading and long stretches of text alone held the whole film under its visual mark.
+  Review diagrams against the film's best shots and as a first-time viewer reads them.
+- **PI-0219, failed.** Labels unreadable at phone width, lines and glows crossing headings or notes, a watermark that
+  left and returned inside one shot, unscaled values below a chart's zero and text boxes that jumped were found only
+  in the whole-film review. Check each at clip stage on a 390 px still and on consecutive frames.
