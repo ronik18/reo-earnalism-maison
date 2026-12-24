@@ -794,8 +794,6 @@ The owner wrote:
 
 > Only maintain the legal and compliance requirement - nothing extra disclosure is needed. Remember it for each AV content.
 
-Root's reading: every film, Short and post carries what law, platform rules, licences and source terms, the frozen
-contract and earlier owner conditions require, once and briefly, and no voluntary disclosure beyond that. It removes the
-on-screen non-endorsement line root had planned under section BT; the one line in the description stays because contract
-row R-E5 ties it to the listed sources. Required credits, the platform's synthetic-content switch and the captions that
-keep a picture from being mistaken for something else stay. No frozen contract is edited.
+Recorded as the standing rule in `OWNER_AMENDMENTS_20261224.md` section BW (another session, same message), which is the
+canonical text. For Earth: it also removes the on-screen non-endorsement line root had planned under section BT; the one
+line in the description stays because contract row R-E5 ties it to the listed sources. No frozen contract is edited.

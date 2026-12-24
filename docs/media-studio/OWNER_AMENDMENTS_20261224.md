@@ -18,3 +18,19 @@ allocated. Unchanged: the balance is read before the reservation and never writt
 shared provider ledger before the request; no purchase, recharge or plan change; the per-job attempt limit; and every
 review and acceptance gate. It supersedes section AY's "Additional monetary expenditure authorized: ZERO." for this one
 job only.
+
+## BW. Disclosures: only what law and compliance require (owner message, 24 December 2026)
+
+The owner wrote, after asking "Why all such labelings are required? Is it mandatory?":
+
+> Only maintain the legal and compliance requirement - nothing extra disclosure is needed. Remember it for each AV content.
+
+and then, asked whether to add the rule to the repository's owner rules:
+
+> Add rule to repository
+
+Root's reading: voluntary labels come off audiovisual content ("Illustration", "AI narration", notes that a picture is
+not the actual place). What law, platform policy, a licence, a frozen contract or an earlier approval of a named caption
+requires stays. This is not legal advice or a finding that any particular video needs no declaration: requirements are
+checked for each release. No spend, publication, contract or release gate changes. Code that still draws such labels is
+changed by its owner before the next build.

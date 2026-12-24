@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "key": "anchor-mini-default",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "touchup/patches/anchor-mini-default--bd5.png",
+          "note": "owner-approved hand composite of 24 Dec 2026 (review/backdrop-20261224/backdrop.py): cut-out on one plain wall and floor, with free hand edits",
+          "op": "patch",
+          "sha256": "aa07fa932858ac09057fe6d8b6bddd819d56bd41b21d2590add7513a4e03e5d9"
+        }
+      ],
+      "source": {
+        "file": "anchor-mini-default--c1.png",
+        "job": "edit-kabuliwala-maskfix-pilot-rp-20261223"
+      }
+    },
+    {
+      "key": "anchor-mother-default",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "touchup/patches/anchor-mother-default--bd5.png",
+          "note": "owner-approved hand composite of 24 Dec 2026 (review/backdrop-20261224/backdrop.py): cut-out on one plain wall and floor, with free hand edits",
+          "op": "patch",
+          "sha256": "ed290a57ba83305ff15b768d51f5382e2d23b91655f1e932decbac9c7ce23df3"
+        }
+      ],
+      "source": {
+        "file": "anchor-mother-default--c2.png",
+        "job": "edit-kabuliwala-maskfix-round2-rp-20261224"
+      }
+    },
+    {
+      "key": "anchor-rahamat-after",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "touchup/patches/anchor-rahamat-after--bd5.png",
+          "note": "owner-approved hand composite of 24 Dec 2026 (review/backdrop-20261224/backdrop.py): cut-out on one plain wall and floor, with free hand edits",
+          "op": "patch",
+          "sha256": "1fb913378f9116cea644b8a50c1c0f4de5199732a74ad63a1a40f57851670198"
+        }
+      ],
+      "source": {
+        "file": "anchor-rahamat-after--c2.png",
+        "job": "edit-kabuliwala-maskfix-round2-rp-20261224"
+      }
+    }
+  ]
+}

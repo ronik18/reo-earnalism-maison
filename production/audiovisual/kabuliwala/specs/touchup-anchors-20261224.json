@@ -1,0 +1,70 @@
+{
+ "items": [
+  {
+   "key": "anchor-mini-default",
+   "source": {
+    "job": "edit-kabuliwala-maskfix-pilot-rp-20261223",
+    "file": "anchor-mini-default--c1.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      928,
+      1664
+     ],
+     "feather": 0,
+     "file": "touchup/patches/anchor-mini-default--bd5.png",
+     "sha256": "aa07fa932858ac09057fe6d8b6bddd819d56bd41b21d2590add7513a4e03e5d9",
+     "note": "owner-approved hand composite of 24 Dec 2026 (review/backdrop-20261224/backdrop.py): cut-out on one plain wall and floor, with free hand edits"
+    }
+   ]
+  },
+  {
+   "key": "anchor-mother-default",
+   "source": {
+    "job": "edit-kabuliwala-maskfix-round2-rp-20261224",
+    "file": "anchor-mother-default--c2.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      928,
+      1664
+     ],
+     "feather": 0,
+     "file": "touchup/patches/anchor-mother-default--bd5.png",
+     "sha256": "ed290a57ba83305ff15b768d51f5382e2d23b91655f1e932decbac9c7ce23df3",
+     "note": "owner-approved hand composite of 24 Dec 2026 (review/backdrop-20261224/backdrop.py): cut-out on one plain wall and floor, with free hand edits"
+    }
+   ]
+  },
+  {
+   "key": "anchor-rahamat-after",
+   "source": {
+    "job": "edit-kabuliwala-maskfix-round2-rp-20261224",
+    "file": "anchor-rahamat-after--c2.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      928,
+      1664
+     ],
+     "feather": 0,
+     "file": "touchup/patches/anchor-rahamat-after--bd5.png",
+     "sha256": "1fb913378f9116cea644b8a50c1c0f4de5199732a74ad63a1a40f57851670198",
+     "note": "owner-approved hand composite of 24 Dec 2026 (review/backdrop-20261224/backdrop.py): cut-out on one plain wall and floor, with free hand edits"
+    }
+   ]
+  }
+ ]
+}

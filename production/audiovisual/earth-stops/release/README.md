@@ -116,3 +116,6 @@ Current files: `upload-checklist-20261224.md` (start here), `description-youtube
 (names the music model), `synthetic-disclosure-v8.md` (discloses the AI next-film image), `chapters-v4.json`,
 `metadata/`, `short-equivalence-v14.json` (the Shorts, cut from V13, were not re-cut) and `web/` (poster and text for the
 Learn page; the site plays the film from YouTube). V14 is not a release master and the release gate is HOLD.
+
+At the owner's request (24 December 2026) the words on `thumb-1-if-earth-stopped.jpg` and `web/poster.jpg` are set in
+Cormorant Garamond SemiBold capitals, as on the site. The other thumbnails and the Shorts covers keep Inter Display.
