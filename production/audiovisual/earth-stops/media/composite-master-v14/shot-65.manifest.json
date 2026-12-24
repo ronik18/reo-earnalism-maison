@@ -1,0 +1,24 @@
+{
+ "shot": 65,
+ "state": "maker's state, not accepted",
+ "finding": "V13-02",
+ "clip": "production/audiovisual/earth-stops/media/composite-master-v14/shot-65-finished.mp4",
+ "clip_sha256": "6ac80d7f36d7767e5afc38f6649f72bffa3082bd2d67e47930519789d528f8ad",
+ "frames": 192,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "encoder": "libx264 -qp 0 (lossless) yuv420p bt709 tv",
+ "from_clip": {
+  "path": "production/audiovisual/earth-stops/media/composite-master-v11-card/shot-65-finished.mp4",
+  "sha256": "26f6bf78560257f38c51bf1f9e24a000bb3496bde0512061ce9dff915766bf9e",
+  "frames_kept": "19-191, decoded samples identical"
+ },
+ "redrawn": "frames 0-18: the same dissolve from shot 64; the card's words and rule fade in over frames 12-19, after shot 64's picture and labels are gone",
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v14/composite/rev_v14.py",
+  "sha256": "2cb3812910223f18cba040d5c155b6838e359712dcd094f8a93b851d16a51a3f"
+ }
+}

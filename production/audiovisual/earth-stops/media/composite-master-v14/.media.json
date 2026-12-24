@@ -1,0 +1,54 @@
+{
+ "files": {
+  "shot-13.mov": {
+   "bytes": 202788389,
+   "key": "media/sha256/19/199ff9dff36e8f56791ea9952f6900ab01ddd95574c4cd6e271143cf2ef1a3b6.mov",
+   "sha256": "199ff9dff36e8f56791ea9952f6900ab01ddd95574c4cd6e271143cf2ef1a3b6"
+  },
+  "shot-24.mov": {
+   "bytes": 65790691,
+   "key": "media/sha256/7b/7b2dc92ed8c1646042eee79b81ffd37288e91cba0979f0273433b0dca416853f.mov",
+   "sha256": "7b2dc92ed8c1646042eee79b81ffd37288e91cba0979f0273433b0dca416853f"
+  },
+  "shot-34.mov": {
+   "bytes": 307340217,
+   "key": "media/sha256/88/883db423b7d3f87ebec9b4cd2888a4309e87e7da0da6ba73f0a808c99ba009b3.mov",
+   "parts": [
+    {
+     "bytes": 134217728,
+     "sha256": "e6e9d3c5e43a86c27e138fcf1a11aeab0133316faabb5e02ca68a2b74d5c9660"
+    },
+    {
+     "bytes": 134217728,
+     "sha256": "196e2fd1e2eb6d544dc126bfa327a49e684c6d9f76dd269ad4f5a6585a2a0264"
+    },
+    {
+     "bytes": 38904761,
+     "sha256": "2ee601d9ef86d2fc1d8ce3e1b882ab15b3659d1503d11277f2ab7c06fdcd09ab"
+    }
+   ],
+   "sha256": "883db423b7d3f87ebec9b4cd2888a4309e87e7da0da6ba73f0a808c99ba009b3"
+  },
+  "shot-37.mov": {
+   "bytes": 247188680,
+   "key": "media/sha256/dc/dc43c076ef003b9466214b3d2f2c2a4783ccdbc0d3fe7927a461937fd326ad8f.mov",
+   "sha256": "dc43c076ef003b9466214b3d2f2c2a4783ccdbc0d3fe7927a461937fd326ad8f"
+  },
+  "shot-43.mov": {
+   "bytes": 240173781,
+   "key": "media/sha256/63/63d6af077aac1803ba0557c6e77d8bb72c64dadee4778b1100ca533f7239aee4.mov",
+   "sha256": "63d6af077aac1803ba0557c6e77d8bb72c64dadee4778b1100ca533f7239aee4"
+  },
+  "shot-50.mov": {
+   "bytes": 120688949,
+   "key": "media/sha256/b3/b36ff57a48c3c47f7f3562decf6643ceef1038c1a1f4a9885cc7668eb3913030.mov",
+   "sha256": "b36ff57a48c3c47f7f3562decf6643ceef1038c1a1f4a9885cc7668eb3913030"
+  },
+  "shot-65-finished.mp4": {
+   "bytes": 179882845,
+   "key": "media/sha256/6a/6ac80d7f36d7767e5afc38f6649f72bffa3082bd2d67e47930519789d528f8ad.mp4",
+   "sha256": "6ac80d7f36d7767e5afc38f6649f72bffa3082bd2d67e47930519789d528f8ad"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

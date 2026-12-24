@@ -1,0 +1,1851 @@
+{
+ "schema": "earth-stops.master-sidecar/1",
+ "kind": "MASTER",
+ "built_utc": "2026-12-24T04:21:45Z",
+ "wall_seconds": 946.7,
+ "release_master": false,
+ "stamp": "NOT A RELEASE MASTER: built with --allow-unreviewed-clips, so at least one clip has no independent clip acceptance; this file is a rehearsal-grade draft",
+ "shots_without_clip_acceptance": [
+  1,
+  3,
+  8,
+  13,
+  16,
+  24,
+  28,
+  31,
+  34,
+  36,
+  37,
+  42,
+  43,
+  45,
+  46,
+  49,
+  50,
+  56,
+  57,
+  59,
+  60,
+  62,
+  64,
+  65
+ ],
+ "slates": [],
+ "master": {
+  "file": "private-master-v14.mp4",
+  "sha256": "822418adf58a9efdc8df70fc33122f0d28818f522186111444ef6f5568c6d33e",
+  "bytes": 396248332,
+  "frames": 13323,
+  "size": [
+   1920,
+   1080
+  ],
+  "crf": 16,
+  "preset": "medium"
+ },
+ "edl": {
+  "file": "edl-v14-master.json",
+  "sha256": "eb4dee16423c045c1511434ed07f99c575c71f28bd143daa0e29748a5b64babf"
+ },
+ "timing": {
+  "file": "timing-v7.json",
+  "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207",
+  "master_frames": 12879
+ },
+ "mix": {
+  "file": "mix5-master-24bit.wav",
+  "sha256": "22d1c07cd49c929233c801d7f8ba08ae587034ed3bbfbbb0fccae849545f441e"
+ },
+ "captions": {
+  "file": "earth-stops-v7.5.en.srt",
+  "sha256": "cfa0a9c5c0aa37d73b8e46bad3f777e92b7058d4f0bbbc2a4b5eaec525eb47a6",
+  "muxed_as": "mov_text soft track, not burnt in"
+ },
+ "narration_master": {
+  "file": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/narration-master-v7/narration-master-v7.wav",
+  "sha256": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7",
+  "bytes": 77274102,
+  "named_by": [
+   "media manifest",
+   "narration record"
+  ],
+  "record": "narration-master-v7.json",
+  "record_sha256": "8da693a181b542e6438a89eb6ab0e82ef05d4f0e0682ca18ded0ebfe948f0837",
+  "timing_sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+ },
+ "sources": {
+  "01": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "b0e5b991e13f05644e8fd05fee42fb66c5734aa0d6f8efad905e88a5fb79cd88",
+   "in_frame": 0,
+   "out_frame": 251,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "02": {
+   "lane": "composite",
+   "folder": "composite-openend-r2",
+   "form": "video",
+   "sha256": "c01c4799347fc091102e8702e352b80bcd80640451d999959fc4ff66950c2442",
+   "in_frame": 0,
+   "out_frame": 107,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "03": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "64a46cf1672606a399208182402e85828e976d08dad9920379a6013b81ff15bc",
+   "in_frame": 0,
+   "out_frame": 221,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "04": {
+   "lane": "composite",
+   "folder": "composite-openend-r2",
+   "form": "video",
+   "sha256": "e2288605ce672b2baaac9e709dfe76c363330105dc0cce6a9fdfced55f07f455",
+   "in_frame": 0,
+   "out_frame": 218,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "05": {
+   "lane": "composite",
+   "folder": "composite-moving-mv2-shot05-r2",
+   "form": "video",
+   "sha256": "b018d7b6775c3f73cc7b59e1f4e98a28b87a548c12e8adffa0d9a0133a56a90b",
+   "in_frame": 0,
+   "out_frame": 103,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "06": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "c717c9f4ad8be7a8094ddc8bae80be270f0be14ce135694f1ec46363699d8831",
+   "in_frame": 0,
+   "out_frame": 258,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "07": {
+   "lane": "composite",
+   "folder": "composite-master-v7-row07",
+   "form": "video",
+   "sha256": "cf0ec58d95d7edd879cad0c0a59f228ff06376dee25169aae7ab7bbf937b1dd5",
+   "in_frame": 0,
+   "out_frame": 226,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "08": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "c80d3501506a97b5a5a7a7ea22d1d0e2ddc7eab870bc06d030db9ab8e2b1b9ee",
+   "in_frame": 0,
+   "out_frame": 234,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "09": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "59a4c53bada96b1a63202f58f01772d5dcf608d61afa484f768defc008c6a16b",
+   "in_frame": 0,
+   "out_frame": 185,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "10": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "eb13adaa39b4e75d32899950dc6c500431ea332d5a4a90257418042690ced3d9",
+   "in_frame": 0,
+   "out_frame": 234,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "11": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "3bc04cc5601659f876fb225990b01ae46fa97055760303f3cf56db8994dd3827",
+   "in_frame": 0,
+   "out_frame": 157,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "12": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "a6ac93e07197c1842724f01ebccc7f4b02170dc9d4f28ce79be4c9ef2876ece8",
+   "in_frame": 0,
+   "out_frame": 166,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "13": {
+   "lane": "composite",
+   "folder": "composite-master-v14",
+   "form": "video",
+   "sha256": "199ff9dff36e8f56791ea9952f6900ab01ddd95574c4cd6e271143cf2ef1a3b6",
+   "in_frame": 0,
+   "out_frame": 142,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "14": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "e7d0bf129830db73fd269dcba9c25cbfed5b952f01b2506b9278ee81678b7195",
+   "in_frame": 0,
+   "out_frame": 283,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "15": {
+   "lane": "composite",
+   "folder": "composite-packageC-r4",
+   "form": "video",
+   "sha256": "2a04553ea8cd0627f6187823729889f2f90fa3bfecb7bd736b99a77f0a36aab8",
+   "in_frame": 0,
+   "out_frame": 169,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "16": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "c98dc6383f7ff341ce0dc8cd4e927c3ad57417b3c112658de169e45198b2b4d7",
+   "in_frame": 0,
+   "out_frame": 362,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "17": {
+   "lane": "vector",
+   "folder": "diagram-master-v10-r2",
+   "form": "video",
+   "sha256": "59ca49bfabcf231aa6f73d2f7497bc58834d774e6096af5afc46ffbe47447e57",
+   "in_frame": 0,
+   "out_frame": 278,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "18": {
+   "lane": "composite",
+   "folder": "composite-master-v7-fv1",
+   "form": "video",
+   "sha256": "66acf72b1183c7b993273bd3f4266f56c2aa1601c49da081aa2cea5ba003fc59",
+   "in_frame": 0,
+   "out_frame": 288,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "19": {
+   "lane": "composite",
+   "folder": "composite-master-v7-fv2",
+   "form": "video",
+   "sha256": "861a1a0e6ae4eda76a3e5b0469ca316abfe4e23b2c2bc30367a166b944353721",
+   "in_frame": 0,
+   "out_frame": 279,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "20": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "5b7769432db78af8b924d781da4ac13d8f427ffcc4f641d8703557c48199dd50",
+   "in_frame": 0,
+   "out_frame": 204,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "21": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "cf2a3ba02213d6ae32763a99101798a3e98e94b9b70f95b6317d8c461062478c",
+   "in_frame": 0,
+   "out_frame": 263,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "22": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "32a9ef57cb7b3c4fd40feec7156acc9a5fb03cda4e39ed0a2eba051ad30f228f",
+   "in_frame": 0,
+   "out_frame": 302,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "23": {
+   "lane": "composite",
+   "folder": "composite-rollout-r3",
+   "form": "video",
+   "sha256": "54d6032d3394869b4dcf5401a82e0aa4006d21f7b36296306310e59bd75ba862",
+   "in_frame": 0,
+   "out_frame": 75,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "24": {
+   "lane": "composite",
+   "folder": "composite-master-v14",
+   "form": "video",
+   "sha256": "7b2dc92ed8c1646042eee79b81ffd37288e91cba0979f0273433b0dca416853f",
+   "in_frame": 0,
+   "out_frame": 88,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "25": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "c6e6ddd88aeb380b0e5dc986807a035000331d83c1660a7c3ef6ccd091207516",
+   "in_frame": 0,
+   "out_frame": 152,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "26": {
+   "lane": "composite",
+   "folder": "composite-packageB-rev6",
+   "form": "video",
+   "sha256": "a6abef7bcbfb8b5fdd41f198a71cc26c2abe0b8d550a3cc6b4e1ef030b252812",
+   "in_frame": 0,
+   "out_frame": 91,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "27": {
+   "lane": "composite",
+   "folder": "composite-packageB-rev6",
+   "form": "video",
+   "sha256": "c994938092fad829af0c5e662cc8783755cf862f35c6fe36502aeed27ec287ee",
+   "in_frame": 0,
+   "out_frame": 41,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "28": {
+   "lane": "vector",
+   "folder": "diagram-master-v11",
+   "form": "video",
+   "sha256": "5de7c3d46138efd6d0241a0ea48a2c148d1d0f507187d212df26bb6ba8e40347",
+   "in_frame": 0,
+   "out_frame": 133,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "29": {
+   "lane": "composite",
+   "folder": "composite-master-v9",
+   "form": "video",
+   "sha256": "39c996eb38df0f87da969f3b40c8da461834bfa28aff1257c7488e54ad0a1046",
+   "in_frame": 0,
+   "out_frame": 101,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "30": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "d02a975b9a241071a5394d7d658e95fc29facfe42b8d4ef978d0c410fb08b963",
+   "in_frame": 0,
+   "out_frame": 381,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "31": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "3fbd2d417f019a4eb981d89e0e934f6a10b599f55c7ca860cece93a16efe8b4e",
+   "in_frame": 0,
+   "out_frame": 74,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "32": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "a74e972edf43225115dc99a9953aa128ad7beb8284340704b253d1b4ca9dd0a0",
+   "in_frame": 0,
+   "out_frame": 166,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "33": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "140f74bb9ee0a5d42fec919796e6eac6049a396715b0bef8a3cb06c33380daf9",
+   "in_frame": 0,
+   "out_frame": 234,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "34": {
+   "lane": "composite",
+   "folder": "composite-master-v14",
+   "form": "video",
+   "sha256": "883db423b7d3f87ebec9b4cd2888a4309e87e7da0da6ba73f0a808c99ba009b3",
+   "in_frame": 0,
+   "out_frame": 156,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "35": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "6f425b5f1d38b4e8b856dc7a33997be7109139a2760bc17cda1385e1394dd233",
+   "in_frame": 0,
+   "out_frame": 208,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "36": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "34b6a3139c0e87b9639a738241c99adc2bef1e46615b5b2ffc6628649999c271",
+   "in_frame": 0,
+   "out_frame": 159,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "37": {
+   "lane": "composite",
+   "folder": "composite-master-v14",
+   "form": "video",
+   "sha256": "dc43c076ef003b9466214b3d2f2c2a4783ccdbc0d3fe7927a461937fd326ad8f",
+   "in_frame": 0,
+   "out_frame": 191,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "38": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "a68586865af6f6412f8025ed93b90b67d148defa212ac68c2961f781f61fb071",
+   "in_frame": 0,
+   "out_frame": 131,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "39": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "7993b90b84f5552a6042e62e5f317ec39395262ae6f108c6d9435bb7120338f0",
+   "in_frame": 0,
+   "out_frame": 273,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "40": {
+   "lane": "composite",
+   "folder": "composite-master-v9",
+   "form": "video",
+   "sha256": "0f1ab732d8aded51aa6851b10bdd6bf0bc4f33d29a2823e7c75fce8a860c6b8e",
+   "in_frame": 0,
+   "out_frame": 142,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "41": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "f7112fc57cc4f4f135c50927ec483bfed7ef74ac9c6477f41928fa020d397169",
+   "in_frame": 0,
+   "out_frame": 295,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "42": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "fbe24cfbbc5cdedfb78b3806f3489d016e87a1b426103ef3f2cf11a56c3a2977",
+   "in_frame": 0,
+   "out_frame": 146,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "43": {
+   "lane": "composite",
+   "folder": "composite-master-v14",
+   "form": "video",
+   "sha256": "63d6af077aac1803ba0557c6e77d8bb72c64dadee4778b1100ca533f7239aee4",
+   "in_frame": 0,
+   "out_frame": 211,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "44": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "fbbd04c3e705255bc2765b1ce8eba1deeb63aaef6821ec7ee95b3c8b1beaa970",
+   "in_frame": 0,
+   "out_frame": 196,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "45": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "77d7fb28ebec608dcd3055b1134d6cf562a53906b79e60cea23a57f8040ecffb",
+   "in_frame": 0,
+   "out_frame": 267,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "46": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "80b0202917134826ba817315c696b55fb601de48965dc8e20fa86c3e9b96fdd7",
+   "in_frame": 0,
+   "out_frame": 115,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "47": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "25f40c871730c7ac5ad0e59187f830c28d81a81081697d5494816f88f12189e2",
+   "in_frame": 0,
+   "out_frame": 156,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "48": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "c03f60331f92ff2566012f699fb6856d5718d9d977097eef39fffd48e1dedfe8",
+   "in_frame": 0,
+   "out_frame": 306,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "49": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "f9911e46c33d4add50ef6d7f006df77f522c4cbea69adb5e27a227f7703517d5",
+   "in_frame": 0,
+   "out_frame": 234,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "50": {
+   "lane": "composite",
+   "folder": "composite-master-v14",
+   "form": "video",
+   "sha256": "b36ff57a48c3c47f7f3562decf6643ceef1038c1a1f4a9885cc7668eb3913030",
+   "in_frame": 0,
+   "out_frame": 362,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "51": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "6a9130af3e4fb909281c8fde31d8ac40029f341b87ec598006df52f6074771ad",
+   "in_frame": 0,
+   "out_frame": 382,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "52": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "a745497e59c63e9daae676068156a3c7debf4715094469a969c084ffed5f8ba4",
+   "in_frame": 0,
+   "out_frame": 238,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "53": {
+   "lane": "composite",
+   "folder": "composite-packageD",
+   "form": "video",
+   "sha256": "6b98e2df7d31ff64120726d04a15917e7924efa4e2ca01c01a84b0998b16fce7",
+   "in_frame": 0,
+   "out_frame": 91,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "54": {
+   "lane": "composite",
+   "folder": "composite-master-v7-fv1",
+   "form": "video",
+   "sha256": "4474b85433213aa0aadd22dff62ab65bdd97fcdc32cd0eef3d961f1a4a7668a8",
+   "in_frame": 0,
+   "out_frame": 358,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "55": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "cafbd340b76192efe199974d5eab685a716bdeb7db67817c3f9e20b58e9ca37b",
+   "in_frame": 0,
+   "out_frame": 216,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "56": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "8a08e3eb122a14e5eb8d80685db4bd57401f1d6add0dbe738bec31f9f99687de",
+   "in_frame": 0,
+   "out_frame": 159,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "57": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "0c127180b1c6a601213ddc6a57cbd90eae30188973722a3217712c9bca9e5a08",
+   "in_frame": 0,
+   "out_frame": 82,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "58": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "b628bc8d8af22b1d5dc2de65f3e617b8131079ee40566f489810d0389c934414",
+   "in_frame": 0,
+   "out_frame": 44,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "59": {
+   "lane": "composite",
+   "folder": "composite-master-v11",
+   "form": "video",
+   "sha256": "5f37015d5325a8e8e720663156a5be1d1d9913a6c2949474476116a9f88f57da",
+   "in_frame": 0,
+   "out_frame": 69,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "60": {
+   "lane": "vector",
+   "folder": "diagram-master-v11",
+   "form": "video",
+   "sha256": "ac3eb9d7bb427d8a6b566a747f7899889cef6104ce07b7489e48bbf2f25c332d",
+   "in_frame": 0,
+   "out_frame": 306,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "61": {
+   "lane": "composite",
+   "folder": "composite-moving3",
+   "form": "video",
+   "sha256": "1abdb66880cebf21b71f337898bc24b6769b04e5462ed9cde297be50b1a4545d",
+   "in_frame": 0,
+   "out_frame": 154,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "62": {
+   "lane": "vector",
+   "folder": "diagram-master-v11",
+   "form": "video",
+   "sha256": "d27a67b118b77cc7c27aff471adc47329782f157c8226fe716777d2b7724767e",
+   "in_frame": 0,
+   "out_frame": 140,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "63": {
+   "lane": "vector",
+   "folder": "diagram-master-v10",
+   "form": "video",
+   "sha256": "5b19b0f6307d8fece434190c63c9f00e0dcc1dc1cfd74f3ceea0430e70f05a38",
+   "in_frame": 0,
+   "out_frame": 238,
+   "review": "ACCEPTED",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "64": {
+   "lane": "composite",
+   "folder": "composite-master-v11-emblem",
+   "form": "video",
+   "sha256": "f37785c8f58a7b895eae219c9ec6f1f6800d3c5fa34c6592e9a04db59e5251c5",
+   "in_frame": 0,
+   "out_frame": 196,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  },
+  "65": {
+   "lane": "composite",
+   "folder": "composite-master-v14",
+   "form": "video",
+   "sha256": "6ac80d7f36d7767e5afc38f6649f72bffa3082bd2d67e47930519789d528f8ad",
+   "in_frame": 0,
+   "out_frame": 192,
+   "review": "WITH_REVIEWER",
+   "colour": {
+    "range": "tv",
+    "matrix": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "missing": [],
+    "conversion": {
+     "in_matrix": "bt709",
+     "in_range": "tv",
+     "basis": "tags"
+    },
+    "basis": "tags",
+    "missing_after_ruling": []
+   }
+  }
+ },
+ "allow_unreviewed_clips": true,
+ "pin_drift": [],
+ "limiter": {
+  "name": "legal-range clip",
+  "bit_depth": 8,
+  "luma": [
+   16,
+   235
+  ],
+  "chroma": [
+   16,
+   240
+  ],
+  "filter": "lutyuv=y='clip(val,16,235)':u='clip(val,16,240)':v='clip(val,16,240)'",
+  "position": "on the decoded frames, immediately before the delivery encode, after the shots are joined"
+ },
+ "out_of_range_report": {
+  "sampled_frames": 278,
+  "sample_every_frames": 48,
+  "luma_out_of_range_share": 0.002070806896149747,
+  "chroma_out_of_range_share": 0.0,
+  "any_sample_out_of_range_share": 0.001380537930766498,
+  "note": "report figure on the encoded file for the whole-film review; not a pass/fail threshold"
+ },
+ "encoder": {
+  "ffmpeg_version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "command": [
+   "ffmpeg",
+   "-hide_banner",
+   "-loglevel",
+   "error",
+   "-y",
+   "-f",
+   "rawvideo",
+   "-pix_fmt",
+   "yuv420p",
+   "-s",
+   "1920x1080",
+   "-framerate",
+   "24",
+   "-i",
+   "pipe:0",
+   "-i",
+   "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/master-v7/media/mix5-master-24bit.wav",
+   "-i",
+   "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/captions/earth-stops-v7.5.en.srt",
+   "-i",
+   "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/end-sequence-v3/earth-end-sequence-v3.mp4",
+   "-ss",
+   "490.500000",
+   "-t",
+   "10.000000",
+   "-i",
+   "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/sound-mix3-stems/mix3-music-at-master-level.wav",
+   "-i",
+   "scratch/watermark/emblem.png",
+   "-filter_complex",
+   "[0:v]lutyuv=y='clip(val,16,235)':u='clip(val,16,240)':v='clip(val,16,240)'[lim];[5:v]scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuva420p[wm_l];[lim][wm_l]overlay=x=1760:y=48:enable='not(between(n,13059,13130))*not(between(n,13059,13130))*not(between(n,1278,1383))*not(between(n,1718,1802))*not(between(n,10747,11082))*not(between(n,13131,13322))'[wm];[1:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=536.125000,atrim=0:536.125000,asetpts=PTS-STARTPTS[a_film];[3:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=19.000000,atrim=0:19.000000,asetpts=PTS-STARTPTS[a_end];[a_film][a_end]concat=n=2:v=0:a=1[a_joined];[4:a]aresample=48000,aformat=channel_layouts=stereo,volume=7.4dB,afade=t=in:d=1.5,afade=t=out:st=9.500000:d=0.5,adelay=25374000S:all=1[a_lead];[a_joined][a_lead]amix=inputs=2:duration=first:normalize=0[a]",
+   "-map",
+   "[wm]",
+   "-map",
+   "[a]",
+   "-map",
+   "2:s:0",
+   "-c:v",
+   "libx264",
+   "-profile:v",
+   "high",
+   "-pix_fmt",
+   "yuv420p",
+   "-preset",
+   "medium",
+   "-crf",
+   "16",
+   "-r",
+   "24",
+   "-g",
+   "48",
+   "-keyint_min",
+   "24",
+   "-sc_threshold",
+   "0",
+   "-colorspace",
+   "bt709",
+   "-color_primaries",
+   "bt709",
+   "-color_trc",
+   "bt709",
+   "-color_range",
+   "tv",
+   "-c:a",
+   "aac",
+   "-b:a",
+   "256k",
+   "-ar",
+   "48000",
+   "-ac",
+   "2",
+   "-c:s",
+   "mov_text",
+   "-metadata:s:s:0",
+   "language=eng",
+   "-movflags",
+   "+faststart",
+   "-threads",
+   "4",
+   "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/master-v14/media/private-master-v14.mp4"
+  ]
+ },
+ "film_frames": 12867,
+ "trimmed_fade_frames": 12,
+ "end_sequence": {
+  "schema": "eav.end-sequence/1",
+  "built_utc": "2026-12-23T17:42:00Z",
+  "language": "en",
+  "format": "16:9",
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": 24,
+  "next": {
+   "line": "earth",
+   "title": "What If the Ocean Turned Fresh Overnight?",
+   "subtitle": "Opening image of the next film \u00b7 AI-generated",
+   "card": "coming_next"
+  },
+  "website_shown": false,
+  "steps": [
+   {
+    "step": "hold",
+    "start_frame": 0,
+    "frames": 48,
+    "start_s": 0.0,
+    "seconds": 2.0
+   },
+   {
+    "step": "glimpse",
+    "start_frame": 48,
+    "frames": 144,
+    "start_s": 2.0,
+    "seconds": 6.0
+   },
+   {
+    "step": "logo",
+    "start_frame": 192,
+    "frames": 72,
+    "start_s": 8.0,
+    "seconds": 3.0
+   },
+   {
+    "step": "cta",
+    "start_frame": 264,
+    "frames": 192,
+    "start_s": 11.0,
+    "seconds": 8.0
+   }
+  ],
+  "hold_included": true,
+  "logo_watermark": {
+   "drawn": false,
+   "clear_zone": {
+    "top_right_width": 0.09,
+    "top_right_height": 0.16
+   },
+   "off_frames": [
+    "192-263"
+   ],
+   "lay_on": [
+    "hold",
+    "glimpse",
+    "cta"
+   ]
+  },
+  "button_sounds": "synthesised by end_sequence.py",
+  "sources": [
+   {
+    "role": "logo_video",
+    "path": "skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4",
+    "sha256": "443be73b41cbcef6ae533dc16f843ba701cf9ef44240d33c6ea0e0a912cb421a"
+   },
+   {
+    "role": "hold_frame_of",
+    "path": "production/audiovisual/earth-stops/media/composite-master-v11-card/shot-65-finished.mp4",
+    "sha256": "26f6bf78560257f38c51bf1f9e24a000bb3496bde0512061ce9dff915766bf9e",
+    "seconds_before_end": 1.0
+   },
+   {
+    "role": "glimpse",
+    "path": "production/audiovisual/ocean-turned-fresh/stills/ocean-first-image-v1.png",
+    "sha256": "3c540e1bb40d3f90f95cf5b4cf43009f86960a840596d07d7a0d38bc35128e09",
+    "in_s": 0.0,
+    "last_frame_held_s": 0.0,
+    "picture_of": "next_film",
+    "crop": null
+   },
+   {
+    "role": "score",
+    "path": "production/audiovisual/earth-stops/media/sound-mix3-stems/mix3-music-at-master-level.wav",
+    "sha256": "8a95d11d73017b01809d8f20e83e9f70e78b12d424a699db81849a13ca7f61a6",
+    "in_s": 500.0,
+    "passage_lufs": -29.4,
+    "passage_peak_dbfs": -16.1,
+    "gain_db": 7.4
+   },
+   {
+    "role": "template",
+    "path": "skills/earnalism-audiovisual/assets/subscribe-pointer/anim3.html",
+    "sha256": "af126f5efadd9d80bd713445e243cbcf5596cbfc56a031b6a9218c0cbbee3d42"
+   },
+   {
+    "role": "template",
+    "path": "skills/earnalism-audiovisual/assets/subscribe-pointer/shot3.js",
+    "sha256": "dbc862d1ec3ca21e6d14c3cf2dc3bfc58d2a24e11bc1344e61ddcff4bf1343ba"
+   },
+   {
+    "role": "script",
+    "path": "skills/earnalism-audiovisual/software/scripts/end_sequence.py",
+    "sha256": "4141250b6a251a6ed61d3682c15a70ac08feda1958baa61d38574d43072b765f"
+   },
+   {
+    "role": "contract",
+    "path": "contracts/public-site.json",
+    "sha256": "54fcd02f5fbb755ad37b56e1bf69fa990e041f48169d28f1ca7bb2e2a1bc4a4b"
+   },
+   {
+    "role": "next_videos",
+    "path": "skills/earnalism-audiovisual/assets/subscribe-pointer/next-videos.json",
+    "sha256": "9fdb11f9b69315a6dfeddfa3e093011986247fef4a4082013904c3e6b0805778"
+   },
+   {
+    "role": "font",
+    "path": "static/maison/fonts/cormorant-garamond-latin-wght-normal.woff2",
+    "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+   },
+   {
+    "role": "font",
+    "path": "static/maison/fonts/dm-sans-latin-standard-normal.woff2",
+    "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890"
+   },
+   {
+    "role": "font",
+    "path": "static/maison/fonts/noto-serif-bengali-bengali-500-normal.woff2",
+    "sha256": "d0f1a7611e7ec04b8d15248b393c787583fc960242166d16c4e0909614d0b830"
+   }
+  ],
+  "output": {
+   "file": "earth-end-sequence-v3.mp4",
+   "sha256": "5a22dec061ca073f8cbe6738f89f1bb7730ffad29787a313c59beb4b3dc10501",
+   "bytes": 2883121,
+   "frames": 456,
+   "seconds": 19.0
+  }
+ },
+ "watermark": {
+  "lockup_sha256": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919",
+  "script_sha256": "ea787945a6f4494f418fe5d5096ec94211360141ff53ec35d512a703727e5be6",
+  "off_frames": [
+   "13059-13130",
+   "13059-13130",
+   "1278-1383",
+   "1718-1802",
+   "10747-11082",
+   "13131-13322"
+  ],
+  "checked_no_text": [],
+  "text_under_mark": []
+ },
+ "end_card_score": {
+  "path": "production/audiovisual/earth-stops/media/sound-mix3-stems/mix3-music-at-master-level.wav",
+  "sha256": "8a95d11d73017b01809d8f20e83e9f70e78b12d424a699db81849a13ca7f61a6",
+  "gain_db": 7.4,
+  "glimpse_in_s": 500.0,
+  "start_frame": 12687,
+  "end_frame": 12915,
+  "fade_in_s": 1.5
+ }
+}
