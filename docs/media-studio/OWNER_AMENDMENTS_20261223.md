@@ -748,3 +748,14 @@ The owner wrote:
 Root's reading: the owner attests that they designed the Earnalism logo. Root researches the named legal points itself from
 primary sources and states the risk with reasons. The message is not an acceptance of any risk, and it does not ask root to
 state a certainty the evidence does not carry: the answer says where certainty is not available.
+
+## BT. Mitigate the legal risk (owner message, 24 December 2026)
+
+The owner wrote:
+
+> Mitigate the legal risk entirely.
+
+Root's reading: remove each source of legal risk that can be removed without spend or lower quality, and say what cannot be
+removed; no certainty of zero risk exists or is claimed. In V15 the AI-generated next-film image gives way to a preview made
+by our own code, the night lights come from the NASA-host file, and the credits say NASA and NOAA do not endorse the film
+where the frozen contract allows. Replacing the AI-generated music changes how the film sounds and is put to the owner.
