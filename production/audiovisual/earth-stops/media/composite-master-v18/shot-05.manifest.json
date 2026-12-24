@@ -1,8 +1,8 @@
 {
  "shot": 5,
  "clip": "shot-05.mov",
- "clip_sha256": "0bac91905cd89068cc7ceb60e9d7f8e631386870b3ef01f28f77ad8112f82523",
- "bytes": 8885234,
+ "clip_sha256": "e8454875a2a14137d54630be76e28f67dc74f1b1a590100f806194ec7f215080",
+ "bytes": 8889087,
  "frames": 103,
  "source": {
   "file": "media/composite-master-v15b/shot-05.mov",
@@ -19,8 +19,8 @@
      "centre"
     ]
    ],
-   "first": 80,
-   "ramp": 12,
+   "first": 68,
+   "ramp": 8,
    "fs": 46,
    "colour": "#F3EFE6",
    "weight": "Medium",
@@ -36,7 +36,7 @@
  "drivers": [
   {
    "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels.py",
-   "sha256": "f9f5284f51736d703c82a2c0f22461158f9f92b844ed7c6c2cf9405279edf7b1"
+   "sha256": "b1d4c0db9d1e8365808fb53a1c811477a11a5f3bd4f4d262e61dba82a01b4ad5"
   }
  ],
  "state": "maker's build; not accepted"

@@ -183,7 +183,7 @@ SOURCE4 = ("rendered from", "satellite data,", "not a live view", "or a photogra
 
 SHOTS = {
     1: [retype((1470, 310, 1840, 530), [(s, 1823, 352 + 52 * k, "right") for k, s in enumerate(SOURCE4)])],
-    5: [timed([("only the ground", 960, 728, "centre")], 80, 12, 46, halo=2, plate=True)],
+    5: [timed([("only the ground", 960, 728, "centre")], 68, 8, 46, halo=2, plate=True)],
     15: [follow(DIAL, SPIN, 44)],
     18: [retype((1370, 866, 1750, 938), [("night side lightened", 1557, 912, "centre")]),
          follow(DIAL, SPIN, 44)],
