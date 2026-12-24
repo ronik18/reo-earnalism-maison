@@ -1,0 +1,75 @@
+{
+ "schema": "earth-stops.page-fetch/1",
+ "at": "2026-12-24T05:18:00Z",
+ "by": "model-reviewer-releasegate-claude",
+ "method": "curl, public pages, no sign-in; text extracted with the HTML parser; full HTML and text kept only in the private store, short excerpts in the repository",
+ "pages": [
+  {
+   "url": "https://elevenlabs.io/terms-of-use",
+   "issuer": "ElevenLabs",
+   "fetched_at": "2026-12-24T05:18:00Z",
+   "version": "Last Updated: 09 October 2026",
+   "raw_html_sha256": "e9312ff2b66f052bd8e09645c3866eab99ad7908a50877841d7d0a14b0f287df",
+   "http_status": 200,
+   "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3",
+   "excerpt": {
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19"
+   }
+  },
+  {
+   "url": "https://elevenlabs.io/vla",
+   "issuer": "ElevenLabs",
+   "fetched_at": "2026-12-24T05:18:00Z",
+   "version": "Last Updated 21 December 2026",
+   "raw_html_sha256": "a67093086b385221412c2a445555c1f96f3c9006599ab140908bdb7b47ec89cc",
+   "http_status": 200,
+   "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7",
+   "excerpt": {
+    "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+    "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944"
+   }
+  },
+  {
+   "url": "https://elevenlabs.io/use-policy",
+   "issuer": "ElevenLabs",
+   "fetched_at": "2026-12-24T05:18:00Z",
+   "version": "Last Updated: 09 October 2026",
+   "raw_html_sha256": "7e304d6741b0222a964c661e67f63256c3def50ac1d56f2e7ad841bd101de96f",
+   "http_status": 200,
+   "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2",
+   "excerpt": {
+    "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+    "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7"
+   }
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491?hl=en",
+   "issuer": "YouTube Help",
+   "fetched_at": "2026-12-24T05:18:00Z",
+   "version": "page undated",
+   "raw_html_sha256": "87fa4b15461079ee344b5727477360fec3e85a747288011e4974becb408b2171",
+   "http_status": 200,
+   "full_text_sha256": "a18c8aae384750ab5c490508efb2b8010ad0c62307e8dd61bec10deaeff1e9dd",
+   "excerpt": {
+    "path": "rights/pages/youtube-genai-disclosure-excerpt-20261224.txt",
+    "sha256": "2f2d141bb7f060546a296c93cd2bf86468d06e2542a1579446a83d50174719f7"
+   }
+  }
+ ],
+ "not_loaded": [
+  {
+   "url": "https://help.elevenlabs.io/hc/en-us/articles/13313564601361-Can-I-publish-the-content-I-generate-on-the-platform",
+   "http_status": 403,
+   "what": "the site answered with a browser challenge page; not retried by another route"
+  }
+ ],
+ "not_on_these_pages": "the conditions the Magellan voice owner set, which the terms say are shown inside the signed-in service",
+ "note": "Reading record only; not legal advice and not a clearance.",
+ "full_copies": {
+  "archive": "terms-pages-full-20261224.zip",
+  "archive_sha256": "63a5a4a73c70c9ca7a209bd44129ffbc07f5af76bbc00f84c929fbd3c1980705",
+  "index": "rights/pages/.media.json",
+  "where": "private media store (eav media-push); not in this repository"
+ }
+}

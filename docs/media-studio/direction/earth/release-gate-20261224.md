@@ -15,12 +15,12 @@ all six regions are HELD, and no gate is FAIL. Asset rows with no open item: 9 o
 | script.originality | popular treatments (Esri article, explainers, video transcripts) not compared; v7.6 and v7.7 changes not read | the comparison and a registered record | independent reader |
 | script.ownership | API-key or console use not recorded; copyright in machine-drafted text unsettled | owner's statement; lawyer's advice | owner, lawyer |
 | assets.rights | NASA rows: the guidelines speak of United States copyright only; non-endorsement not reviewed; NASA source and derived-map bytes are not under the title; logo, logo-animation and AI-image rows unreviewed | see "Rows" below | lawyer, independent reviewer, production, owner |
-| voice.licence | ElevenLabs terms not on file; library voice conditions unknown; paid plan on 17, 18 and 22 December not evidenced | owner puts those on file; then independent review | owner |
+| voice.licence | terms read (paid users may use output commercially; free users may not); plan at generation on 17, 18 and 22 December not evidenced; the Magellan voice owner's conditions are shown only inside the service; no independent review | owner sends the invoice and the voice's conditions; then independent review | owner, reviewer |
 | music.licence | model-output commercial use not reviewed; no platform copyright check; no hearing | private upload check; listener; independent review | owner, listener, reviewer |
 | sound.licence | no named reviews or creation verification; no platform copyright check; the end-button sounds cite no generating script or owner's words | reviews and verification; the same private upload; production adds the script and words to the end-button row | reviewer, owner, production |
 | narration.verification | the record is bound to script v7.5; no hearing recorded | rebuild `voice/narration-verification.json` for v7.7 and narration master v7 (two recognisers, local); a listener or authorised audio model hears it | voice lane, listener |
 | regions.eligibility | NOAA agency-name clause; text ownership; synthetic-content rules per region; editorial approval of the whole v7.7 text not recorded | lawyer; owner approves the v7.7 text | lawyer, owner |
-| disclosure.attribution | `platform_label` not decided and the platform's policy page is not on file; draft wording in `disclosure.json` | owner decides the label; the YouTube help page is saved; disclosure reworded and reviewed against the final master | owner, release preparer, reviewer |
+| disclosure.attribution | label decided ON (owner, section BQ); four items open: hedged draft wording in `note`, `synthetic_or_altered_picture` and `drafted_by`, and no publication contract | reword and review against the final master | release preparer, reviewer |
 
 ## Rows
 
@@ -44,22 +44,28 @@ frames. The next-film image is labelled "AI-generated". The emblem covers no tex
 and sound are UNTESTED. `release/check_package_v5.py` passes; `release/tests` has one failure, on the superseded v1
 description. `disclosure.json`: the shot 39 wording was corrected.
 
+## Read after the owner allowed the hosts (24 December, about 05:18 UTC)
+
+* ElevenLabs non-EEA Terms (9 October 2026), Voice Library Addendum (21 December 2026, later than the 17 and 18 December
+  takes) and Prohibited Use Policy (9 October 2026), and YouTube's GenAI disclosure help page. Excerpts and hashes are in
+  `rights/pages/`; full copies are in the private media store (`rights/pages/.media.json`).
+* Not loaded: the `help.elevenlabs.io` publishing article (HTTP 403, a browser challenge from the site; not retried).
+* YouTube lists AI-generated music among the examples needing disclosure. Its setting is named "AI use" (under
+  Attributes). The owner decided it is on; it is applied at upload and nothing has been uploaded.
+
 ## For the release preparer (not edited here)
 
-* `release/synthetic-disclosure-v7.md` says no generative picture model is used; that is wrong for V14.
+* Use `release/synthetic-disclosure-v8.md`; v7 is wrong for V14 (it says no generative picture model is used).
 * The description's credits do not name the music model (it says "AI-generated music").
 
 ## Owner's actions
 
-1. Allow `elevenlabs.io`, `help.elevenlabs.io` and `support.google.com` in the session's network settings (or save those
-   pages and send them).
-2. Send the ElevenLabs invoice covering 17 to 22 December and a screenshot of the Magellan voice's conditions.
-3. Say whether any script session used an API key or the console rather than the personal plan.
-4. Say who made the logo and its animation, and that Earnalism owns them.
-5. Approve the v7.7 narration text.
-6. Decide YouTube's "altered or synthetic content" label (the prepared answer is Yes).
-7. When a release master exists: upload it as Private in YouTube Studio and send the Checks result.
-8. Engage a lawyer for: NASA material outside the United States, NOAA's name in credits, script ownership, AI music and
+1. Send the ElevenLabs invoice covering 17 to 22 December and a screenshot of the Magellan voice's conditions.
+2. Say whether any script session used an API key or the console rather than the personal plan.
+3. Say who made the logo and its animation, and that Earnalism owns them.
+4. Approve the v7.7 narration text.
+5. When a release master exists: upload it as Private in YouTube Studio, set "AI use" to Yes and send the Checks result.
+6. Engage a lawyer for: NASA material outside the United States, NOAA's name in credits, script ownership, AI music and
    image rights, and the six regions plus worldwide social posting.
 
 Zero spend: public downloads and local CPU only. Evidence: `production/audiovisual/earth-stops/rights/release-check-20261224.json`.
