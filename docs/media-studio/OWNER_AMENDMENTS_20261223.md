@@ -968,3 +968,41 @@ Scope. One paid Gemini review request, for the final Earth film, inside the exis
 reserved in the one shared ledger by its one writer before dispatch, with no retry and no second request. It lifts the
 no-paid-call direction of sections CF and CH for that one request only. No threshold, rule, rights step or release
 condition changes, and no other paid call is covered.
+
+## CJ. Owner-level clarification and direction for the Earth flagship (24 December 2026)
+
+Sent with a screenshot of the voice library card of "Magellan - Deep Documentary Narrator", which reads "2 years notice". The screenshot is kept in the private media store (`production/audiovisual/earth-stops/media/rights-evidence-20261224/`). The message, word for word:
+
+> Please treat the following as my owner-level clarification and direction for the Earnalism Earth flagship.
+>
+> 1. ElevenLabs narration
+>
+> I have an active paid ElevenLabs Creator subscription. Please use the subscription evidence already provided and the attached Magellan voice screenshot to establish commercial eligibility. Reconcile the generation dates against the available records. Request nothing further unless a material mandatory requirement remains unresolved.
+>
+> 2. Script ownership
+>
+> Earth was commissioned, directed and editorially approved through Earnalism’s AI-assisted production workflow using my personal Claude plan. I have no record of a separately billed API or another provider drafting the narration. I authorize its commercial use subject to applicable provider terms and third-party rights.
+>
+> 3. Logo and animation
+>
+> I designed the Earnalism logo and authorize its commercial use. The animation was produced through our own production workflow using the existing logo artwork and originally synthesized sound. Use the repository provenance as supporting evidence. Investigate unidentified lettering fonts only to the extent necessary to establish applicable commercial licensing.
+>
+> 4. AI-generated music
+>
+> Retain the existing cinematic score. I am comfortable proceeding with the ordinary residual commercial risk associated with AI-generated music, subject to a documented basis for lawful commercial use, originality checks, appropriate disclosure and no unresolved copyright claims.
+>
+> Do not commission paid legal advice or replace the soundtrack solely because the model licence is silent about generated outputs. Escalate only a concrete, material legal impediment. This does not waive any applicable restriction.
+>
+> 5. YouTube upload
+>
+> ChatGPT is already authorized to perform the Private upload and inspect YouTube’s Checks once all nonplatform prerequisites pass. Coordinate through the existing release workflow. Do not request a separate upload or manual review from me.
+>
+> Final direction
+>
+> Apply proportionate, evidence-based compliance. Distinguish mandatory legal obligations, contractual restrictions and platform requirements from optional precautions. Do not introduce unnecessary approval layers or demand absolute guarantees that no future claim could ever arise.
+>
+> Preserve all existing mandatory guardrails, target 97 internally, require an independent FV-1 score of at least 95, and proceed toward publication at the earliest genuine clearance without additional expenditure.
+>
+> Continue autonomously.
+
+Root's reading: the statements are the owner's and are cited as such in the rights rows; they are not a system finding, and a row's value is set by a reviewer who did not make the work, on the evidence. Section CH stands; its Private upload for YouTube's Checks may be made by ChatGPT once every prerequisite that does not need the platform has passed, and the public press still follows section CH. The 97 target is internal and is not given to an independent reviewer. No spend, threshold or frozen contract changes.
