@@ -926,3 +926,13 @@ the private billing portal is summarised because account data stays out of this 
 
 Reading: a release rule for the Earth flagship on top of contract v10, which is not edited. Publishing stays the
 owner's press. No paid call of any kind (Gemini review included) is made under this instruction.
+
+## CG. Owner approval, 24 December 2026 (Earth: new baseline and up to three further no-cost revisions)
+
+Sent in the Claude session on 24 December 2026 as the owner's direct reply, given in a ChatGPT conversation and passed on with it. The owner's exact words as passed on:
+
+"Yes, use the next registered Earth master as the baseline and allow up to three further no-cost revisions. Preserve all prior records and checks."
+
+With it: "Please record this verbatim, implement the narrow v11 change with the existing independent freeze process, and carry it through the release build and registration before any further edit to that baseline. Preserve earlier history, counts and cumulative spend, no other resets, no additional expense, no weaker checks. Keep ≥95 independent exact-cut, every stricter rule and 25 Dec 18:02 IST target. Use the existing production lock and any genuine authenticated Mac handoff only. Confirm the amendment and new baseline hash or the remaining precise blocker on PR 136. No paid calls or overages."
+
+Scope: Earth contract version 11 changes row R-G1 only. It is not acceptance of any film, rights clearance, factual verification, spending or permission to publish.
