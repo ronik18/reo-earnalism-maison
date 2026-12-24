@@ -777,3 +777,13 @@ The owner wrote:
 Root's reading: the score is reworked so the opening hooks and each turn of the film is carried, without masking the
 narration or changing its words. Done at zero spend from the existing licensed stems with accents made by our own code; a
 newly generated score would need GPU time and is not started. It is judged by listening, which no tool here can do.
+
+## BV. The score strategy for every film (owner message, 24 December 2026)
+
+The owner wrote:
+
+> Incorporate this background score mixing strategy for each AV content on Earnalism.
+
+Root's reading: the strategy of section BU becomes a standing rule for every Earnalism film and its Shorts, written in
+`skills/earnalism-audiovisual/references/score.md`. It is a direction about what the music must do, not a finding that any
+mix achieves it: nothing has been listened to yet. No spend, publication, frozen contract or acceptance change follows.

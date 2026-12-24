@@ -281,6 +281,8 @@ nothing is guessed.
 
 ## 8. Score and sound
 
+Every film's music also follows [the score arc](score.md) (owner, 24 December 2026): write its spec before mixing.
+
 - **One cue per scene** from ACE-Step stems (`job music` with `"scene"`, each item's `"role"` `drone`,
   `solo` or `phrase`): instrumental, no percussion or vocals, three seeds per stem type. `cue` refuses a
   stems folder that is not an imported music job bound to that scene, and a job another scene's mix already
