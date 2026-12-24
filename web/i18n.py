@@ -272,7 +272,7 @@ STRINGS = {
     "save": ("Save", "সংরক্ষণ করুন"), "saved": ("Saved", "সংরক্ষিত"),
     "remove_saved": ("Remove from Saved", "সংরক্ষিত তালিকা থেকে সরান"),
     "download": ("Download", "ডাউনলোড"), "downloads": ("Downloads", "ডাউনলোড করা বই"),
-    "download_unavailable": ("Offline delivery is not qualified in this local build yet.", "এই স্থানীয় সংস্করণে অফলাইন ব্যবহারের পরীক্ষা এখনো সম্পূর্ণ নয়।"),
+    "download_unavailable": ("Offline downloads are not available yet.", "অফলাইনে ব্যবহারের জন্য ডাউনলোড এখনো চালু হয়নি।"),
     "complete": ("Mark finished", "পড়া শেষ চিহ্নিত করুন"),
     "uncomplete": ("Mark unfinished", "পড়া বাকি চিহ্নিত করুন"),
     "finished": ("Finished", "পড়া শেষ"), "continue": ("Continue", "চালিয়ে যান"),
