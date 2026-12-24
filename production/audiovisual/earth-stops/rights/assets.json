@@ -571,9 +571,9 @@
    },
    "commercial_use": "unverified",
    "regions": [],
-   "attribution": "Cloud imagery derived from NASA GSFC BlueMarble2002; Reto Stöckli and Robert Simmon. Modified cloud-cover estimate by Earnalism. No NASA endorsement.",
+   "attribution": "Cloud imagery derived from NASA GSFC BlueMarble2002; Reto Stöckli and Robert Simmon. Modified cloud-cover estimate by Earnalism.",
    "ai_generated": false,
-   "notes": "A DERIVED cloud-cover estimate, 8192x4096 single-channel PNG, 16,539,466 bytes; NOT NASA's original 8192 cloud-only product (not obtained) and not a measured cloud-top-height map. The credit is proposed, not accepted. Source of this row: shot-07.provenance.json as received (sha256 485fa657240b8c71c98519505e3bd440e84585488c0a60322d855b0fda6617aa, local intake folder, not in the repository). When the row was made the derivation had not been rerun and the sources had not been fetched; see evidence_checks_20261222 for what was done later that day.",
+   "notes": "A DERIVED cloud-cover estimate, 8192x4096 single-channel PNG, 16,539,466 bytes; NOT NASA's original 8192 cloud-only product (not obtained) and not a measured cloud-top-height map. The credit is proposed, not accepted. Source of this row: shot-07.provenance.json as received (sha256 485fa657240b8c71c98519505e3bd440e84585488c0a60322d855b0fda6617aa, local intake folder, not in the repository). When the row was made the derivation had not been rerun and the sources had not been fetched; see evidence_checks_20261222 for what was done later that day. 24 December 2026: the words \"No NASA endorsement.\" left the proposed credit line; no licence or condition on file quotes them as a required notice (the description still states that no agency reviewed or endorsed the film).",
    "origin": "script_synthesised",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -1051,7 +1051,7 @@
    "id": "night-lights-commons",
    "kind": "data",
    "used_in": [
-    "night side of the day and night plates (shots 26, 27, 29)"
+    "not used in master V15 or later; private masters up to V14 only (night side of shots 26, 27, 29, 40)"
    ],
    "source_url": "https://commons.wikimedia.org/wiki/File:The_earth_at_night.jpg",
    "sha256": "b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb",
@@ -1068,9 +1068,9 @@
    },
    "commercial_use": "unverified",
    "regions": [],
-   "attribution": "Night lights: NASA Earth Observatory, \"The Earth at night\" (Black Marble 2012, Suomi NPP VIIRS data), copy via Wikimedia Commons.",
+   "attribution": null,
    "ai_generated": false,
-   "notes": "A 3840 px thumbnail of NASA Earth Observatory's Black Marble 2012 as copied on Wikimedia Commons (683,992 bytes; hash as recorded in render/assets.md section 0.4, not recomputed: the file is not in the repository). Outside the owner's rule that Earth imagery comes only from the named NASA sources. HOLD until the NASA-host file listed on https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/ is fetched, hashed and used instead. Update 17 December 2026 (root): NASA's own file was fetched from https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.13500x6750.jpg by Codex and, separately, by this session (HTTP 200, 7,813,537 bytes, 13500 x 6750, sha256 43b8c6cb6fdab028cb24478e431022df2e01fc62b39e5a01be004d4130cc01f2, sha1 56e946df013b79d2abed501f06d9533b4f75667e); the sha1 equals the one Commons records for its original (render/assets.md). So the Commons original is NASA's file byte for byte. The copy in use is Commons' own 3840 px reduction of it (not pixel-identical to a fresh reduction: mean difference 1.34 of 255, Codex's measurement). The row stays on HOLD: views still to be rendered take the night lights from NASA's own bytes; the two passing views made from the Commons reduction are not re-made, and their use is decided at the release gate. MIGRATION 2026-12-18: Codex (nasa-nightlights record) read NASA's own pages for the 2012 map: NASA's own credit line is added as required_credits (the legacy attribution line is unchanged so the draft description still matches it word for word; root decides whether the description carries NASA's line instead); NASA's conditions are assessed as supporting commercial editorial use of the NASA work, and the Commons original's SHA-1 equals NASA's file, but the copy in use is Commons' 3840 px reduction (sha256 b4fdd3f5...) and the owner's rule is that Earth imagery comes only from the named NASA sources. The row stays HOLD (commercial_use unverified, regions empty) until root decides whether the reduction stays in the two passing views or the NASA original (43b8c6cb...01f2, 13500x6750, hashed by Codex and by this project) replaces it, and the NASA page snapshots (nightlights-79765 bbccf37d..., maps 0b3bedcd...) are stored privately. No scope or review shell is written for this row. ROOT 2026-12-18T09:45Z: the required credit is recorded in its institutional form; NASA's page prints the same line with two individuals named, and whether the description carries the names is settled with the source choice at release preparation.",
+   "notes": "A 3840 px thumbnail of NASA Earth Observatory's Black Marble 2012 as copied on Wikimedia Commons (683,992 bytes; hash as recorded in render/assets.md section 0.4, not recomputed: the file is not in the repository). Outside the owner's rule that Earth imagery comes only from the named NASA sources. HOLD until the NASA-host file listed on https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/ is fetched, hashed and used instead. Update 17 December 2026 (root): NASA's own file was fetched from https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.13500x6750.jpg by Codex and, separately, by this session (HTTP 200, 7,813,537 bytes, 13500 x 6750, sha256 43b8c6cb6fdab028cb24478e431022df2e01fc62b39e5a01be004d4130cc01f2, sha1 56e946df013b79d2abed501f06d9533b4f75667e); the sha1 equals the one Commons records for its original (render/assets.md). So the Commons original is NASA's file byte for byte. The copy in use is Commons' own 3840 px reduction of it (not pixel-identical to a fresh reduction: mean difference 1.34 of 255, Codex's measurement). The row stays on HOLD: views still to be rendered take the night lights from NASA's own bytes; the two passing views made from the Commons reduction are not re-made, and their use is decided at the release gate. MIGRATION 2026-12-18: Codex (nasa-nightlights record) read NASA's own pages for the 2012 map: NASA's own credit line is added as required_credits (the legacy attribution line is unchanged so the draft description still matches it word for word; root decides whether the description carries NASA's line instead); NASA's conditions are assessed as supporting commercial editorial use of the NASA work, and the Commons original's SHA-1 equals NASA's file, but the copy in use is Commons' 3840 px reduction (sha256 b4fdd3f5...) and the owner's rule is that Earth imagery comes only from the named NASA sources. The row stays HOLD (commercial_use unverified, regions empty) until root decides whether the reduction stays in the two passing views or the NASA original (43b8c6cb...01f2, 13500x6750, hashed by Codex and by this project) replaces it, and the NASA page snapshots (nightlights-79765 bbccf37d..., maps 0b3bedcd...) are stored privately. No scope or review shell is written for this row. ROOT 2026-12-18T09:45Z: the required credit is recorded in its institutional form; NASA's page prints the same line with two individuals named, and whether the description carries the names is settled with the source choice at release preparation. V15 (24 December 2026): no longer in the film; its former credit line was: Night lights: NASA Earth Observatory, \"The Earth at night\" (Black Marble 2012, Suomi NPP VIIRS data), copy via Wikimedia Commons. Correction, 24 December 2026: the V15 viewing draft (private) did still use this copy, unreduced, for the night side of the small globe in diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62; the release build replaces it there with derived-night-3840-v15.",
    "origin": "third_party_published_conditions",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -1649,7 +1649,7 @@
    "id": "derived-night-soft",
    "kind": "data",
    "used_in": [
-    "night side"
+    "not used in master V15 or later; private masters up to V14 only (night side of shots 26, 27, 29, 40)"
    ],
    "source_url": null,
    "sha256": "9285f0bbd7be184751078ce69e50c9691ec1f92584ad871ef6321c501875c16e",
@@ -1660,9 +1660,9 @@
    },
    "commercial_use": "unverified",
    "regions": [],
-   "attribution": "Night lights: NASA Earth Observatory, \"The Earth at night\" (Black Marble 2012, Suomi NPP VIIRS data), copy via Wikimedia Commons.",
+   "attribution": null,
    "ai_generated": false,
-   "notes": "Derived, not NASA imagery and never to be described as such. Soft night-light map; tint is a choice, not data. Hash as recorded in render/assets.md section 0.3 (scratch file, not in the repository, not recomputed by the reader). Same status as its source: HOLD. MIGRATION 2026-12-18: NASA's own credit line added as required_credits, like the source row. Codex's second-host derivative night_soft.png has sha256 b927338e...41cd5, which is not this row's recorded sha256 (9285f0bb..., recorded from render/assets.md, not recomputed): the two are not equated. Same HOLD as the source row. ROOT 2026-12-18T09:45Z: the required credit is recorded in its institutional form; NASA's page prints the same line with two individuals named, and whether the description carries the names is settled with the source choice at release preparation.",
+   "notes": "Derived, not NASA imagery and never to be described as such. Soft night-light map; tint is a choice, not data. Hash as recorded in render/assets.md section 0.3 (scratch file, not in the repository, not recomputed by the reader). Same status as its source: HOLD. MIGRATION 2026-12-18: NASA's own credit line added as required_credits, like the source row. Codex's second-host derivative night_soft.png has sha256 b927338e...41cd5, which is not this row's recorded sha256 (9285f0bb..., recorded from render/assets.md, not recomputed): the two are not equated. Same HOLD as the source row. ROOT 2026-12-18T09:45Z: the required credit is recorded in its institutional form; NASA's page prints the same line with two individuals named, and whether the description carries the names is settled with the source choice at release preparation. V15 (24 December 2026): no longer in the film; its former credit line was: Night lights: NASA Earth Observatory, \"The Earth at night\" (Black Marble 2012, Suomi NPP VIIRS data), copy via Wikimedia Commons.",
    "origin": "script_synthesised",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -1689,6 +1689,274 @@
      "sha256": "c3adbb3c163d5458a752ca38b05543faa1182a72c13d4ffc473a28b8428e2493"
     }
    ]
+  },
+  {
+   "id": "nasa-night-lights-2012-13500",
+   "kind": "data",
+   "used_in": [
+    "master V15: night side of shots 26, 27, 29 and 40",
+    "master V15 release build: small globe of diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62, through derived-night-3840-v15"
+   ],
+   "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.13500x6750.jpg",
+   "sha256": "43b8c6cb6fdab028cb24478e431022df2e01fc62b39e5a01be004d4130cc01f2",
+   "bytes": 7813537,
+   "file": "media/nasa-night-lights-2012/dnb_land_ocean_ice.2012.13500x6750.jpg",
+   "licence": "NASA's published conditions of use for NASA imagery apply (NASA does not sign licences). Fetched from NASA's own host; no worldwide or exclusive right is claimed.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "issuer": "NASA",
+    "fetched_at": "2026-12-18T07:02:33Z",
+    "version": "web page capture, no version number published (snapshot sha256 334560d5)",
+    "full_text_verified": true,
+    "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Night lights: NASA Earth Observatory, \"The Earth at night\" (Black Marble 2012, Suomi NPP VIIRS data).",
+   "ai_generated": false,
+   "notes": "NASA-host file, 13500 x 6750, sha1 56e946df013b79d2abed501f06d9533b4f75667e. Replaces night-lights-commons from master V15 (OWNER_AMENDMENTS_20261223.md section BR). Added by the maker; not a rights review.",
+   "open": [
+    "no rights review of this row is recorded",
+    "commercial_use and regions are not set by the maker"
+   ],
+   "origin": "third_party_published_conditions",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "required_credits": [
+    {
+     "text": "NASA Earth Observatory image, using Suomi NPP VIIRS data provided courtesy of the NOAA National Geophysical Data Center.",
+     "placement": "description"
+    }
+   ],
+   "dependencies": [],
+   "agency": "NASA",
+   "non_endorsement": {
+    "status": "HOLD",
+    "by": null,
+    "at": null,
+    "evidence": [],
+    "open": [
+     "the package-bound non-endorsement and representation review is not recorded: there is no final package yet"
+    ],
+    "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
+    "package_sha256": null
+   }
+  },
+  {
+   "id": "derived-night-soft-v15",
+   "kind": "data",
+   "used_in": [
+    "master V15: night side of plates PL-9 and PL-10 (shots 26, 27, 29, 40)"
+   ],
+   "source_url": null,
+   "sha256": "b4b202ad30db38ad2a8bb61644f58954456b5740cb55c69f40fe612a46eb43cc",
+   "bytes": 377258,
+   "file": "media/nasa-night-lights-2012/night_soft-v15.png",
+   "licence": "Derived by Earnalism code from nasa-night-lights-2012-13500; carries that source's terms.",
+   "licence_evidence": {
+    "path": "rights/assets-disclosure-notes.md",
+    "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Night lights: NASA Earth Observatory, \"The Earth at night\" (Black Marble 2012, Suomi NPP VIIRS data).",
+   "ai_generated": false,
+   "notes": "Derived, not NASA imagery. The NASA-host file reduced to 3840 x 1920 (Lanczos, sha256 861772eb734b788d05f009e4bb2afc56725082ad19db7efeb435f43f9fd1411d) and passed through derive_night_soft.py; the tint is a choice, not data. Against the V14 map its lights are somewhat dimmer (the Commons reduction was brighter).",
+   "open": [
+    "no rights review of this row is recorded",
+    "commercial_use and regions are not set by the maker"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "required_credits": [
+    {
+     "text": "NASA Earth Observatory image, using Suomi NPP VIIRS data provided courtesy of the NOAA National Geophysical Data Center.",
+     "placement": "description"
+    }
+   ],
+   "dependencies": [
+    "nasa-night-lights-2012-13500"
+   ],
+   "creation": {
+    "tool": "docs/media-studio/render/derive_night_soft.py",
+    "upstream_dependencies": [
+     "nasa-night-lights-2012-13500"
+    ]
+   }
+  },
+  {
+   "id": "derived-night-3840-v15",
+   "kind": "data",
+   "used_in": [
+    "master V15 release build: night side of the small globe in diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62"
+   ],
+   "source_url": null,
+   "sha256": "542e00fb74f527fb74a8a1da33cd059b81f35536fa10b638495535793e1b754c",
+   "bytes": 3220392,
+   "file": "media/nasa-night-lights-2012/night_3840-v15.png",
+   "licence": "Derived by Earnalism code from nasa-night-lights-2012-13500; carries that source's terms.",
+   "licence_evidence": {
+    "path": "rights/assets-disclosure-notes.md",
+    "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Night lights: NASA Earth Observatory, \"The Earth at night\" (Black Marble 2012, Suomi NPP VIIRS data).",
+   "ai_generated": false,
+   "notes": "Derived, not NASA imagery. The NASA-host file reduced to 3840 x 1920 (Lanczos), no other change; mean grey difference 1.08 of 255 from the Commons reduction it replaces.",
+   "open": [
+    "no rights review of this row is recorded",
+    "commercial_use and regions are not set by the maker"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "required_credits": [
+    {
+     "text": "NASA Earth Observatory image, using Suomi NPP VIIRS data provided courtesy of the NOAA National Geophysical Data Center.",
+     "placement": "description"
+    }
+   ],
+   "dependencies": [
+    "nasa-night-lights-2012-13500"
+   ],
+   "creation": {
+    "tool": "PIL 3840x1920 Lanczos reduction (maker, 24 December 2026)",
+    "upstream_dependencies": [
+     "nasa-night-lights-2012-13500"
+    ]
+   }
+  },
+  {
+   "id": "render-earth-plate-pl-09-v15",
+   "kind": "visual",
+   "used_in": [
+    "master V15: shots 26, 29 and 40"
+   ],
+   "source_url": null,
+   "sha256": "afcbf2bad7d9916760a9e7747015f4494e91e9a749ba8d51d2d6ed6c81065503",
+   "bytes": 3205439,
+   "file": "media/plates-v15-nasa-night/pl-09.png",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; headless CPU, no generative model). The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies to this render and is as open here as it is there.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "attribution_note": "the film's one credit line for its rendered pictures, word for word as row render-earth-views has it",
+   "ai_generated": false,
+   "notes": "Plate PL-09 re-rendered with night lights from the NASA-host file (row derived-night-soft-v15); 3840x2160 PNG, its 1920x1080 render sha256 2f7fddabf60895d01994f2d121618bf3a0fddb74534276ed24d533a763187d53. Derived work, never NASA imagery and never a photograph.",
+   "open": [
+    "no rights review of this row is recorded",
+    "commercial_use and regions are not set by the maker",
+    "the tool-licence questions of row render-earth-views are as open for this render as for that row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-night-soft-v15"
+   ],
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+   },
+   "creation": {
+    "tool": "Blender bpy (Cycles, AgX), numpy, Pillow, OpenEXR; headless CPU, no generative model",
+    "tool_version": "bpy 5.3.1; numpy 2.5.5; Pillow 13.0.0; OpenEXR 3.5.5 (read from the render environment on 2026-12-23)",
+    "upstream_dependencies": [
+     "derived-day-8192-jun-ice-v2"
+    ],
+    "shot_file": {
+     "path": "@repo/docs/media-studio/render/composite/shots-v7/v10/plates/pl-14.json",
+     "sha256": "606abfab02805660fc2bfd11506c442c5e4021501f8e750379bcad40e000a98f"
+    },
+    "camera_script": {
+     "path": "@repo/docs/media-studio/render/composite/rev_v10_plates.py",
+     "what": "writes the shot file; its present sha256 is not the one that wrote the first four shot files (PL-17 was added to it later)"
+    },
+    "record": {
+     "path": "media/plates-4k-v10/plates.record.json",
+     "sha256": "b644a2e5c2c00fdd36cc9ed38e2bd2968feb5341a426c0b10bf2fdad15ca3757"
+    },
+    "made_on": "2026-12-23",
+    "open": "the exact creation time, an execution receipt and a verification decision are not recorded"
+   },
+   "working_copy": {
+    "file": "media/plates-4k-v10/pl-14-1080.png",
+    "sha256": "4b5223c88bce3f8ec054638a8b8e7e125998cd3eae6a210a01bb2230d69bd791",
+    "bytes": 903989,
+    "what": "1920x1080 Lanczos resampling of this plate, the size the compositor preview reads; no other change"
+   }
+  },
+  {
+   "id": "render-earth-plate-pl-10-v15",
+   "kind": "visual",
+   "used_in": [
+    "master V15: shots 27 and 29"
+   ],
+   "source_url": null,
+   "sha256": "55398ab4f7b84cbc7213ed8d0066aa151a0e1fdddf92d875f23ecb7f0bbe007e",
+   "bytes": 2323798,
+   "file": "media/plates-v15-nasa-night/pl-10.png",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; headless CPU, no generative model). The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies to this render and is as open here as it is there.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "attribution_note": "the film's one credit line for its rendered pictures, word for word as row render-earth-views has it",
+   "ai_generated": false,
+   "notes": "Plate PL-10 re-rendered with night lights from the NASA-host file (row derived-night-soft-v15); 3840x2160 PNG, its 1920x1080 render sha256 de6fb765118a2a5b10ad1fc516a0b95c519430d848dc01d8f0ff8b9c7cb25ade. Derived work, never NASA imagery and never a photograph.",
+   "open": [
+    "no rights review of this row is recorded",
+    "commercial_use and regions are not set by the maker",
+    "the tool-licence questions of row render-earth-views are as open for this render as for that row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-night-soft-v15"
+   ],
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+   },
+   "creation": {
+    "tool": "Blender bpy (Cycles, AgX), numpy, Pillow, OpenEXR; headless CPU, no generative model",
+    "tool_version": "bpy 5.3.1; numpy 2.5.5; Pillow 13.0.0; OpenEXR 3.5.5 (read from the render environment on 2026-12-23)",
+    "upstream_dependencies": [
+     "derived-day-8192-jun-ice-v2"
+    ],
+    "shot_file": {
+     "path": "@repo/docs/media-studio/render/composite/shots-v7/v10/plates/pl-14.json",
+     "sha256": "606abfab02805660fc2bfd11506c442c5e4021501f8e750379bcad40e000a98f"
+    },
+    "camera_script": {
+     "path": "@repo/docs/media-studio/render/composite/rev_v10_plates.py",
+     "what": "writes the shot file; its present sha256 is not the one that wrote the first four shot files (PL-17 was added to it later)"
+    },
+    "record": {
+     "path": "media/plates-4k-v10/plates.record.json",
+     "sha256": "b644a2e5c2c00fdd36cc9ed38e2bd2968feb5341a426c0b10bf2fdad15ca3757"
+    },
+    "made_on": "2026-12-23",
+    "open": "the exact creation time, an execution receipt and a verification decision are not recorded"
+   },
+   "working_copy": {
+    "file": "media/plates-4k-v10/pl-14-1080.png",
+    "sha256": "4b5223c88bce3f8ec054638a8b8e7e125998cd3eae6a210a01bb2230d69bd791",
+    "bytes": 903989,
+    "what": "1920x1080 Lanczos resampling of this plate, the size the compositor preview reads; no other change"
+   }
   },
   {
    "id": "render-earth-views",
@@ -4661,7 +4929,8 @@
    "kind": "music",
    "used_in": [
     "M01 0.0 to 11.76 s of the master at +0 dB, from 0.0 s into the stem",
-    "M02 12.16 to 31.89 s of the master at +0 dB, from 12.76 s into the stem"
+    "M02 12.16 to 31.89 s of the master at +0 dB, from 12.76 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "aa4663b2b0e9fd611575c01b7692af5baa5577ef851ea47b23c8d124f5934060",
@@ -4907,7 +5176,8 @@
    "used_in": [
     "M03 33.39 to 98.55 s of the master at +0 dB, from 0.0 s into the stem",
     "M04 104.43 to 114.75 s of the master at +0 dB, from 66.16 s into the stem",
-    "M12 441.14 to 459.86 s of the master at +0 dB, from 77.48 s into the stem"
+    "M12 441.14 to 459.86 s of the master at +0 dB, from 77.48 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "2d3fc7824b2819d0535663248316e1ceb16778b65b3c57fa3b3331ad611d2fa0",
@@ -5114,7 +5384,8 @@
    "kind": "music",
    "used_in": [
     "M05 116.25 to 172.07 s of the master at +0 dB, from 0.0 s into the stem",
-    "M12 459.86 to 468.86 s of the master at +0 dB, from 56.82 s into the stem"
+    "M12 459.86 to 468.86 s of the master at +0 dB, from 56.82 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "d0709a27672a20e93676e9e6c529a416f7bbf5c0f15382764a070b94f86a5393",
@@ -5324,7 +5595,8 @@
     "M07 234.01 to 284.78 s of the master at +0 dB, from 57.2 s into the stem",
     "M10 390.49 to 415.32 s of the master at +0 dB, from 108.97 s into the stem",
     "M11 415.32 to 436.72 s of the master at +0 dB, from 134.8 s into the stem",
-    "M12 468.86 to 478.9 s of the master at +0 dB, from 157.2 s into the stem"
+    "M12 468.86 to 478.9 s of the master at +0 dB, from 157.2 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "ccf0ff6e0186a874201f8fbe8aba15ca4170edd5ce7b76d5e505fbda78b17d2c",
@@ -5530,7 +5802,8 @@
    "id": "music-ace-step-deep-drone",
    "kind": "music",
    "used_in": [
-    "M08 284.78 to 332.3 s of the master at +0 dB, from 0.0 s into the stem"
+    "M08 284.78 to 332.3 s of the master at +0 dB, from 0.0 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "68a33f7794c05769a4f09ed1d8116666811995b36d8052da3bd8e4cf8f416f90",
@@ -5736,7 +6009,8 @@
    "id": "music-ace-step-tide-drone",
    "kind": "music",
    "used_in": [
-    "M09 338.37 to 390.49 s of the master at +0 dB, from 0.0 s into the stem"
+    "M09 338.37 to 390.49 s of the master at +0 dB, from 0.0 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "716cbacd42f75af56822c925252697c64962fa29611482e51755d4ab19507969",
@@ -5942,7 +6216,8 @@
    "id": "music-ace-step-warm-drone",
    "kind": "music",
    "used_in": [
-    "M13 480.74 to 525.59 s of the master at +0 dB, from 0.0 s into the stem"
+    "M13 480.74 to 525.59 s of the master at +0 dB, from 0.0 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "3b12ebcd7572f82a6df73e27ec6a2309fb89f7b127b47a046a4f0d2462b5406d",
@@ -6148,7 +6423,8 @@
    "id": "music-ace-step-still-solo",
    "kind": "music",
    "used_in": [
-    "M01 0.0 to 11.76 s of the master at -9 dB, from 0.0 s into the stem"
+    "M01 0.0 to 11.76 s of the master at -9 dB, from 0.0 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json); also M01 at -4 dB for the whole cue (level raised); M02 at -6 dB from timing v7 word 38 to the cue's end (new layer)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "5c696dde2ab889b536eb7b2d54da445c9074685a7e34970f15f6c9aba48c7804",
@@ -6355,7 +6631,8 @@
    "kind": "music",
    "used_in": [
     "M03 33.39 to 98.55 s of the master at -4 dB, from 0.0 s into the stem",
-    "M12 441.14 to 459.86 s of the master at -4 dB, from 77.48 s into the stem"
+    "M12 441.14 to 459.86 s of the master at -4 dB, from 77.48 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "cb70124e08031688910028ae085c5b79e3fc89d7e221773b86ab1c8dbbae555e",
@@ -6562,7 +6839,8 @@
    "kind": "music",
    "used_in": [
     "M04 104.43 to 114.75 s of the master at -6 dB, from 66.16 s into the stem",
-    "M12 441.14 to 459.86 s of the master at -6 dB, from 77.48 s into the stem"
+    "M12 441.14 to 459.86 s of the master at -6 dB, from 77.48 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json); also M03 at -6 dB from timing v7 word 115 to the cue's end (new layer)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "fd77e33b09c1ba9a6c3208ebddec84383427037b4567739f404a6b6067984b0e",
@@ -6807,7 +7085,8 @@
    "kind": "music",
    "used_in": [
     "M05 116.25 to 172.07 s of the master at -6 dB, from 0.0 s into the stem",
-    "M12 459.86 to 468.86 s of the master at -6 dB, from 56.82 s into the stem"
+    "M12 459.86 to 468.86 s of the master at -6 dB, from 56.82 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "d5306452ced16610039cdbf3c054c260b30f1bb1a911579f29ea6ed084d78e8c",
@@ -7053,7 +7332,8 @@
    "used_in": [
     "M06 173.57 to 229.77 s of the master at -4 dB, from 0.0 s into the stem",
     "M10 390.49 to 415.32 s of the master at -4 dB, from 108.97 s into the stem",
-    "M12 468.86 to 478.9 s of the master at -4 dB, from 157.2 s into the stem"
+    "M12 468.86 to 478.9 s of the master at -4 dB, from 157.2 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "fe1c5c14717085b93d466122cc752617550bcce74330f62e5e1be6816cac8ffc",
@@ -7297,7 +7577,8 @@
    "id": "music-ace-step-deep-solo",
    "kind": "music",
    "used_in": [
-    "M08 284.78 to 332.3 s of the master at -6 dB, from 0.0 s into the stem"
+    "M08 284.78 to 332.3 s of the master at -6 dB, from 0.0 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "37e793fb8498e92b7f3d70d61ca095f37fe314ccd49c1725b546feda0bd38725",
@@ -7541,7 +7822,8 @@
    "id": "music-ace-step-tide-phrase",
    "kind": "music",
    "used_in": [
-    "M09 338.37 to 390.49 s of the master at -4 dB, from 0.0 s into the stem"
+    "M09 338.37 to 390.49 s of the master at -4 dB, from 0.0 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "b300d5799989e173d4f9e3f29b34719c168c43edff15ff4d3e2294667b6a00b0",
@@ -7747,7 +8029,8 @@
    "id": "music-ace-step-round-phrase",
    "kind": "music",
    "used_in": [
-    "M12 459.86 to 468.86 s of the master at -4 dB, from 56.82 s into the stem"
+    "M12 459.86 to 468.86 s of the master at -4 dB, from 56.82 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json); also M05 at -6 dB from timing v7 word 353 to the cue's end (new layer)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "3c8c214b02ce07b451cc0889f5a40008e9a363b1ce1dbd44dd1f7316f6a53236",
@@ -7991,7 +8274,8 @@
    "id": "music-ace-step-cold-solo",
    "kind": "music",
    "used_in": [
-    "M12 468.86 to 478.9 s of the master at -6 dB, from 157.2 s into the stem"
+    "M12 468.86 to 478.9 s of the master at -6 dB, from 157.2 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json); also M06 at -6 dB from timing v7 word 493 to the cue's end (new layer); M07 at -8 dB from timing v7 word 680 to the cue's end (new layer); M10 at -6 dB from timing v7 word 1018 to the cue's end (new layer); M11 at -7 dB from timing v7 word 1074 to the cue's end (new layer)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "88233565dd120a73ddec9b1f4c873d46538c52736ffee2e0932b8e3669567d7a",
@@ -8197,7 +8481,8 @@
    "id": "music-ace-step-warm-solo",
    "kind": "music",
    "used_in": [
-    "M13 480.74 to 525.59 s of the master at -6 dB, from 0.0 s into the stem"
+    "M13 480.74 to 525.59 s of the master at -6 dB, from 0.0 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "fb688df2218f8a71d350bf274338dd8a8ac274e731858ac2d52167fcf7fae15b",
@@ -8441,7 +8726,8 @@
    "id": "music-ace-step-warm-phrase",
    "kind": "music",
    "used_in": [
-    "M13 480.74 to 525.59 s of the master at -4 dB, from 0.0 s into the stem"
+    "M13 480.74 to 525.59 s of the master at -4 dB, from 0.0 s into the stem",
+    "master V15 (mix 6, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3) in place of mix 5: the cue windows above carry over, at mix 6's levels (sound/mix6/arc-earth-v1.json)"
    ],
    "source_url": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
    "sha256": "abf1c4f06874b080a98d0628b51e05271a9e0252421da9d0ba0c0f6688ac372d",
@@ -9761,9 +10047,43 @@
    }
   },
   {
+   "id": "sound-code-accents-mix6",
+   "kind": "sound",
+   "used_in": [
+    "mix 6 (master V15): 51 accents (impacts, risers, shimmers, a short motif, soft pulses); times in sound/mix6/mix6-record.json"
+   ],
+   "source_url": null,
+   "sha256": "1a3c520de2f43f4c0880d2993416d6290478d026b2388db8cb5f216ba98e27bb",
+   "bytes": 154548044,
+   "generating_script": {
+    "path": "skills/earnalism-audiovisual/software/eav/scoreaccents.py",
+    "sha256": "27c92553f0dda24d8ca66e14c118f60e068323740d7c0aba8534b5ae12f1c2a3"
+   },
+   "licence": "No third-party licence: Earnalism pipeline synthesis (numpy, seeded noise; no model, no sample). No licence or public-domain dedication is made.",
+   "licence_evidence": {
+    "path": "sound/mix6/provenance.json",
+    "sha256": "b6c3abe79a7f861ba18ebff527a90d2cd819eac53e5cffafbd02202f1825e03a"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": null,
+   "attribution_reason": "none: Earnalism's own synthesis",
+   "ai_generated": false,
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "notes": "sha256 and size are of the accents stem (mix6-accents-at-master-level.wav), which is not stored; the stored file is the mix itself (media/sound-mix6/mix6-master-24bit.wav, sha256 a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3). Spec sound/mix6/arc-earth-v1.json (sha256 7fd67f8395c046c453ce8e61f1f260ac7fa523f079cb6bd4c0857fe6edd7bc77), seed 20261224. Added 24 December 2026; not a rights review.",
+   "open": [
+    "no rights review of this row is recorded",
+    "commercial_use and regions are not set by the maker",
+    "the accents stem is not stored"
+   ]
+  },
+  {
    "id": "ai-still-ocean-first-image",
    "kind": "image",
-   "used_in": "end sequence: the next-film glimpse (master frames 12915 to 13058) and Short 2; labelled AI-generated on screen",
+   "used_in": "private masters V13 and V14 (end sequence) and release/media/earth-short-2.mp4; not in master V15, whose end-sequence preview is the film's own shot 64 render",
    "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
    "sha256": "3c540e1bb40d3f90f95cf5b4cf43009f86960a840596d07d7a0d38bc35128e09",
    "licence": "Model card states Apache-2.0 and that the model can be used for commercial purposes (as recorded on 23 December 2026). The provider's and the maker's terms pages were not read.",

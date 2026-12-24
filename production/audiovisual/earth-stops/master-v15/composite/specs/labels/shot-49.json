@@ -1,0 +1,198 @@
+{
+ "shot": 49,
+ "kind": "pkgc",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Today",
+ "plan_row": "49: title 'The satellites'; the equatorial ring at 35,786 km; a satellite dot fixed over a marked spot on the equator; slow 2D push toward the ring; the globe is small and does not count toward the plate share (direction-manifest-v4.md row 49, contract v4 es11).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "and",
+   "action": "title",
+   "text": "The satellites"
+  },
+  {
+   "t": 1.2,
+   "anchor": "today",
+   "action": "ring"
+  },
+  {
+   "t": 2.4,
+   "anchor": "35,786",
+   "action": "alt",
+   "text": "altitude 35,786 km"
+  },
+  {
+   "t": 4.0,
+   "anchor": "equator",
+   "action": "mark"
+  },
+  {
+   "t": 4.4,
+   "anchor": "hovers",
+   "action": "hover"
+  },
+  {
+   "t": 5.6,
+   "anchor": "spot",
+   "action": "lab",
+   "text": "hovers over one spot"
+  }
+ ],
+ "duration": 9.75,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-12",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-12.png",
+  "sha256": "2ce584a7d7d5e50f2c07319a7df82613f878564daff4dc69b814fd7adbd118b2",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-12_0001.png",
+  "sha1080_sha256": "2360ec03371bd1e52a81d9e07e26f6a5f7ab3227efacecd789ff2addea3ecb93",
+  "max_zoom": 1.1,
+  "geo": "pl-12.json",
+  "min_zoom": 0.5,
+  "pad": [
+   2000,
+   2000
+  ],
+  "fill_exempt": true,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 0.5,
+     "centre": [
+      0.5,
+      0.84907
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 0.53,
+     "centre": [
+      0.5,
+      0.84404
+     ]
+    }
+   ]
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1820,
+   790
+  ],
+  "align": "right",
+  "lead_k": 1.15,
+  "lines": [
+   "rendered from satellite",
+   "data, not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "cue": "title",
+   "text_cue": true,
+   "role": "label",
+   "lines": [
+    "The satellites"
+   ],
+   "xy": [
+    110,
+    250
+   ],
+   "lead_k": 1.2
+  },
+  {
+   "id": "ring",
+   "type": "ring",
+   "cue": "ring",
+   "far": {
+    "w_near": 5,
+    "w_far": 2.5,
+    "a_far": 0.5
+   }
+  },
+  {
+   "id": "alt",
+   "type": "text",
+   "cue": "alt",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "altitude 35,786 km"
+   ],
+   "xy": [
+    1080,
+    122
+   ],
+   "lead_k": 1.2,
+   "align": "right"
+  },
+  {
+   "id": "spot",
+   "type": "spot",
+   "cue": "mark",
+   "lon": 5
+  },
+  {
+   "id": "sat",
+   "type": "sat",
+   "cue": "mark",
+   "lon": 5,
+   "tether": "hover",
+   "with": "spot",
+   "r_near": 16,
+   "r_floor": 10
+  },
+  {
+   "id": "gnd",
+   "type": "arc3d",
+   "on": "ground",
+   "lon0": 14,
+   "lon1": 50,
+   "cue": "mark",
+   "with": "spot"
+  },
+  {
+   "id": "rar",
+   "type": "arc3d",
+   "on": "ring",
+   "lon0": 14,
+   "lon1": 50,
+   "cue": "mark",
+   "with": "spot"
+  },
+  {
+   "id": "hov",
+   "type": "text",
+   "cue": "lab",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "hovers over",
+    "one spot"
+   ],
+   "xy": [
+    110,
+    800
+   ],
+   "lead_k": 1.2
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted.",
+  "Round 3: the far half of the ring is drawn thinner and dimmer (declared 'far' on the ring) and the dot scales with distance toward the true ratio with a floor (r_floor 10 px = 2 px at 390 px wide); a pair of matching arrows (equator of the globe and the ring, both eastward, lon 14 to 50) arrives with the dot; the marked spot is at 5 E so the dot sits at the bottom centre.",
+  "The last window (zoom 0.53, centre 0.5, 0.84404) is shot 50's first.",
+  "V11: 'altitude 35,786 km' to the top of the frame above the orbit ring, clear of the lockup."
+ ]
+}

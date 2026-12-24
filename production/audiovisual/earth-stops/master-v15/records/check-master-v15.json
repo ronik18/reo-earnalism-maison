@@ -1,0 +1,124 @@
+{
+ "release_master": false,
+ "note": "technical checks only; a private master for independent review",
+ "master": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/master-v15/media/private-master-v15.mp4",
+ "sha256": "52754186350a98016b4b6ef44799d2bba7b78bea2df3ec8c468e408b1d5cc817",
+ "R-F4": [
+  {
+   "check": "size >= 1920x1080",
+   "pass": true,
+   "detail": "1920x1080"
+  },
+  {
+   "check": "16:9",
+   "pass": true,
+   "detail": "1920:1080"
+  },
+  {
+   "check": "video H.264",
+   "pass": true,
+   "detail": "h264 High"
+  },
+  {
+   "check": "pixel format yuv420p",
+   "pass": true,
+   "detail": "yuv420p"
+  },
+  {
+   "check": "24 fps",
+   "pass": true,
+   "detail": "24/1"
+  },
+  {
+   "check": "audio AAC",
+   "pass": true,
+   "detail": "aac"
+  },
+  {
+   "check": "audio 48 kHz",
+   "pass": true,
+   "detail": "48000"
+  },
+  {
+   "check": "faststart (moov before mdat)",
+   "pass": true,
+   "detail": "ftyp moov free mdat"
+  }
+ ],
+ "R-D3": {
+  "duration_s": 555.125,
+  "pass": true
+ },
+ "frames": {
+  "found": 13323,
+  "expected": 13323,
+  "pass": true
+ },
+ "decode": {
+  "found": 13323,
+  "expected": 13323,
+  "pass": true,
+  "error": null
+ },
+ "boundaries": {
+  "checked": 65,
+  "no_visible_change": [],
+  "min_diff": 0.2238
+ },
+ "R-D1": {
+  "step_tau": 0.1,
+  "win_tau": 0.5,
+  "win": 12,
+  "intervals_over_6s": [],
+  "count": 0,
+  "longest_s": 3.96,
+  "note": "frame-difference aid; the independent reviewer on the master is the judge"
+ },
+ "R-D4": {
+  "counted_frames": 5104,
+  "master_frames": 13323,
+  "counted_seconds": 212.667,
+  "master_seconds": 555.125,
+  "share": 0.3831,
+  "minimum": 0.35,
+  "pass": true,
+  "shots_counted": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   8,
+   13,
+   15,
+   16,
+   18,
+   19,
+   23,
+   26,
+   27,
+   29,
+   31,
+   36,
+   37,
+   40,
+   42,
+   43,
+   45,
+   46,
+   53,
+   54,
+   56,
+   57,
+   59,
+   61,
+   64
+  ],
+  "excluded": [
+   4,
+   24,
+   34
+  ]
+ },
+ "all_pass": true
+}

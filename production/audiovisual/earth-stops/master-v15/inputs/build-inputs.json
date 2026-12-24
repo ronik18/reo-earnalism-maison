@@ -1,0 +1,30 @@
+{
+ "schema": "earth-stops.master-v15.build-inputs/1",
+ "note": "Sound is mix 6, pinned in run_master.py; captions v7.5 in inputs/captions.sha256.",
+ "files": {
+  "contract": {
+   "path": "prove/contract-v7.json",
+   "sha256": "1c7dd6ffcfef9c2068e9448dab0552158d9c21e5d1c66c1183389bd90e717746"
+  },
+  "description": {
+   "path": "release/description-youtube-v7.md",
+   "sha256": "3361c01f91860411a51230cf5941a867f1339995498bd248ba324c1e9955c0e3"
+  },
+  "timing": {
+   "path": "timing/timing-v7.json",
+   "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+  },
+  "end_sequence": {
+   "path": "media/end-sequence-v5/earth-end-sequence-v5.mp4",
+   "sha256": "e90e9e00f071d0f0e552413dc52d615b4d80f891eb78fe6336184e262d8dadb9"
+  },
+  "end_sequence_record": {
+   "path": "media/end-sequence-v4/earth-end-sequence-v4.json",
+   "sha256": "766500742e2bccc140b355bc0c3fe50cc8597bfc0efe4ea0d5799b6d4ee07259"
+  },
+  "watermark_lockup": {
+   "path": "../thakurda/thumbnail/lockup.png",
+   "sha256": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919"
+  }
+ }
+}

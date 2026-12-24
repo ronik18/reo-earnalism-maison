@@ -1,0 +1,210 @@
+{
+ "shot": 27,
+ "kind": "pkgb",
+ "template": "T1 Plate + T8 inset",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "27: night side with city lights, the same composite label and caption plus 'night side lightened'; year clock, its lower half lights for 'down for the other half'; slow 2D drift to the right (direction-manifest-v4.md row 27; amendments 3 and 7).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "t"
+  },
+  {
+   "t": 0.4,
+   "anchor": "down",
+   "action": "down"
+  }
+ ],
+ "duration": 1.7083,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-10",
+  "path": "production/audiovisual/earth-stops/media/plates-v15-nasa-night/pl-10.png",
+  "sha256": "55398ab4f7b84cbc7213ed8d0066aa151a0e1fdddf92d875f23ecb7f0bbe007e",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-v15-nasa-night/pl-10_0001.png",
+  "sha1080_sha256": "de6fb765118a2a5b10ad1fc516a0b95c519430d848dc01d8f0ff8b9c7cb25ade",
+  "max_zoom": 1.5,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.05,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.05,
+     "centre": [
+      0.512,
+      0.5
+     ]
+    }
+   ]
+  },
+  "offset_px": [
+   426.0,
+   0.0
+  ],
+  "extend": {
+   "sky_rgb": [
+    0,
+    0,
+    0
+   ],
+   "declared": "the window runs past the plate's left edge: that part of the frame is constant black, as the plate's own sky is exactly constant along that edge (measured on PL-9 and PL-10, every pixel equal); no blending, no invented sky"
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   96,
+   668
+  ],
+  "lead_k": 1.12,
+  "gap_after": [
+   1,
+   2
+  ],
+  "gap_px": 22,
+  "lines": [
+   "composite built from",
+   "satellite data, not a live view",
+   "night side lightened",
+   "today's lights, for place only"
+  ]
+ },
+ "elements": [
+  {
+   "id": "lat",
+   "type": "latinset",
+   "box": [
+    96,
+    164,
+    372,
+    446
+   ],
+   "heading": "schematic",
+   "heading_baseline": 207,
+   "globe": {
+    "diameter": 200,
+    "tilt_deg": 0,
+    "xy": [
+     132,
+     226
+    ]
+   },
+   "labels": [
+    {
+     "text": "rises in the western",
+     "xy": [
+      388,
+      208
+     ],
+     "s": "B"
+    },
+    {
+     "text": "half of the horizon",
+     "xy": [
+      388,
+      260
+     ],
+     "s": "B"
+    },
+    {
+     "text": "at some longitudes, depends",
+     "xy": [
+      139,
+      500
+     ],
+     "s": "A",
+     "swatch": {
+      "x": 97,
+      "w": 30,
+      "h": 36
+     }
+    },
+    {
+     "text": "on how Earth stopped",
+     "xy": [
+      139,
+      557
+     ],
+     "s": "A"
+    }
+   ],
+   "leaders": [
+    {
+     "s": "B",
+     "pts": [
+      [
+       380,
+       214
+      ],
+      [
+       300,
+       292
+      ]
+     ],
+     "start_clear": 8
+    },
+    {
+     "s": "A",
+     "pts": [
+      [
+       234,
+       450
+      ],
+      [
+       234,
+       436
+      ],
+      [
+       234,
+       422
+      ]
+     ]
+    }
+   ],
+   "stage": {
+    "A": {
+     "colour_const": "INK2"
+    }
+   },
+   "cap_colour": "#28D6A0",
+   "cap_style": "solid"
+  },
+  {
+   "id": "clock",
+   "type": "clock",
+   "c": [
+    748,
+    366
+   ],
+   "r": 60,
+   "upper": {
+    "const": 1.0,
+    "colour": "#F7D46A",
+    "alpha": 0.9
+   },
+   "lower": {
+    "cue": "down",
+    "done": "w:half.",
+    "colour": "#8FA6BF",
+    "alpha": 0.95
+   }
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ]
+}

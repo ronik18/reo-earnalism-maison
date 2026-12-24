@@ -1,0 +1,188 @@
+{
+ "shot": 40,
+ "kind": "pkge",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "40 (V9, direction v9-creative-20261223 section 1): lit-half/dark-half plate PL-9 with shot 26's placement, push rate and disclosure lines; case tag and the four contract labels unchanged.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "That",
+   "action": "that"
+  },
+  {
+   "t": 1.2,
+   "anchor": "limiting",
+   "action": "limiting"
+  },
+  {
+   "t": 2.8,
+   "anchor": "flow",
+   "action": "flow"
+  },
+  {
+   "t": 4.0,
+   "anchor": "forecast",
+   "action": "forecast"
+  },
+  {
+   "t": 5.6,
+   "anchor": "without",
+   "action": "without"
+  }
+ ],
+ "duration": 5.9167,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-9",
+  "path": "production/audiovisual/earth-stops/media/plates-v15-nasa-night/pl-09.png",
+  "sha256": "afcbf2bad7d9916760a9e7747015f4494e91e9a749ba8d51d2d6ed6c81065503",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-v15-nasa-night/pl-09_0001.png",
+  "sha1080_sha256": "2f7fddabf60895d01994f2d121618bf3a0fddb74534276ed24d533a763187d53",
+  "max_zoom": 1.5,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.06,
+     "centre": [
+      0.51,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.06,
+     "centre": [
+      0.478667,
+      0.5
+     ]
+    }
+   ]
+  },
+  "offset_px": [
+   406.1,
+   0.0
+  ],
+  "extend": {
+   "sky_rgb": [
+    0,
+    0,
+    0
+   ],
+   "declared": "the window runs past the plate's left edge: that part of the frame is constant black, as the plate's own sky is exactly constant along that edge (measured on PL-9 and PL-10, every pixel equal); no blending, no invented sky"
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   96,
+   668
+  ],
+  "lead_k": 1.12,
+  "lines": []
+ },
+ "elements": [
+  {
+   "id": "l1",
+   "type": "etext",
+   "cue": "limiting",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "limiting case"
+   ],
+   "xy": [
+    110,
+    240
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "l2",
+   "type": "etext",
+   "cue": "flow",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "no flow"
+   ],
+   "xy": [
+    110,
+    330
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "l3",
+   "type": "etext",
+   "cue": "forecast",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "not a forecast"
+   ],
+   "xy": [
+    110,
+    420
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "l4",
+   "type": "etext",
+   "cue": "without",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "a planet without spin"
+   ],
+   "xy": [
+    110,
+    510
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "unit",
+   "type": "unitx",
+   "role": "credit",
+   "xy": [
+    96,
+    668
+   ],
+   "lead_k": 1.12,
+   "lines": [
+    {
+     "text": "composite built from",
+     "slot": 0.0,
+     "seg": null
+    },
+    {
+     "text": "satellite data, not a live view",
+     "slot": 1.0,
+     "seg": null
+    },
+    {
+     "text": "night side lightened",
+     "slot": 2.446261,
+     "seg": null
+    },
+    {
+     "text": "today's lights, for place only",
+     "slot": 3.8925219999999996,
+     "seg": null
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted."
+ ]
+}

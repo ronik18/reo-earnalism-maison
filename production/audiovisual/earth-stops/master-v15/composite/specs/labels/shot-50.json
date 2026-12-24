@@ -1,0 +1,251 @@
+{
+ "shot": 50,
+ "kind": "pkgc",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "50: text 'Kepler's third law' and 'period depends on size'; label 'ground: not turning'; the satellite dot circles the ring once with the lap clock '23 h 56 min', sweeping past marked places on the equator; 'hovering' struck out; the plate holds (direction-manifest-v4.md row 50, contract v4 es11).",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "t",
+   "action": "title",
+   "text": "Kepler's third law"
+  },
+  {
+   "t": 2.4,
+   "anchor": "period",
+   "action": "period",
+   "text": "period depends on size"
+  },
+  {
+   "t": 5.2,
+   "anchor": "stopped",
+   "action": "stopped",
+   "text": "ground: not turning"
+  },
+  {
+   "t": 7.6,
+   "anchor": "circle",
+   "action": "circle"
+  },
+  {
+   "t": 8.8,
+   "anchor": "23",
+   "action": "clock",
+   "text": "23 h 56 min"
+  },
+  {
+   "t": 10.4,
+   "anchor": "sweeping",
+   "action": "sweep"
+  },
+  {
+   "t": 14.0,
+   "anchor": "hovering",
+   "action": "hovering",
+   "text": "hovering"
+  }
+ ],
+ "duration": 15.0833,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-12",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-12.png",
+  "sha256": "2ce584a7d7d5e50f2c07319a7df82613f878564daff4dc69b814fd7adbd118b2",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-12_0001.png",
+  "sha1080_sha256": "2360ec03371bd1e52a81d9e07e26f6a5f7ab3227efacecd789ff2addea3ecb93",
+  "max_zoom": 1.1,
+  "geo": "pl-12.json",
+  "min_zoom": 0.5,
+  "pad": [
+   2000,
+   2000
+  ],
+  "fill_exempt": true,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 0.5298680398437648,
+     "centre": [
+      0.5,
+      0.8440614957264957
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 0.5298680398437648,
+     "centre": [
+      0.5,
+      0.8440614957264957
+     ]
+    }
+   ]
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   1820,
+   790
+  ],
+  "align": "right",
+  "lead_k": 1.15,
+  "lines": [
+   "rendered from satellite",
+   "data, not a live view",
+   "or a photograph"
+  ]
+ },
+ "elements": [
+  {
+   "id": "kep",
+   "type": "text",
+   "cue": "title",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "Kepler's third law"
+   ],
+   "xy": [
+    96,
+    218
+   ],
+   "lead_k": 1.2,
+   "retire": "stopped"
+  },
+  {
+   "id": "per",
+   "type": "text",
+   "cue": "period",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "period depends on size"
+   ],
+   "xy": [
+    960,
+    890
+   ],
+   "lead_k": 1.2,
+   "align": "centre",
+   "retire": "circle"
+  },
+  {
+   "id": "gnd",
+   "type": "text",
+   "cue": "stopped",
+   "text_cue": true,
+   "role": "note",
+   "lines": [
+    "ground:",
+    "not turning"
+   ],
+   "xy": [
+    110,
+    800
+   ],
+   "lead_k": 1.2
+  },
+  {
+   "id": "ring",
+   "type": "ring",
+   "far": {
+    "w_near": 5,
+    "w_far": 2.5,
+    "a_far": 0.5
+   }
+  },
+  {
+   "id": "spot",
+   "type": "spot",
+   "lon": 5
+  },
+  {
+   "id": "places",
+   "type": "places",
+   "cue": "sweep",
+   "lons": [
+    -75,
+    -45,
+    -15
+   ]
+  },
+  {
+   "id": "sat",
+   "type": "sat",
+   "lon": 5,
+   "lap": "span",
+   "tether": "start",
+   "r_near": 16,
+   "r_floor": 10
+  },
+  {
+   "id": "rar",
+   "type": "arc3d",
+   "on": "ring",
+   "follow": "sat",
+   "d0": 9,
+   "d1": 45
+  },
+  {
+   "id": "clk",
+   "type": "text",
+   "cue": "clock",
+   "text_cue": true,
+   "role": "key",
+   "lines": [
+    "23 h 56 min"
+   ],
+   "xy": [
+    960,
+    896
+   ],
+   "lead_k": 1.2,
+   "align": "centre"
+  },
+  {
+   "id": "gauge",
+   "type": "gauge",
+   "of": "clk",
+   "sat": "sat",
+   "r": 21,
+   "cue": "clock",
+   "with": "clk"
+  },
+  {
+   "id": "hov",
+   "type": "text",
+   "cue": "hovering",
+   "text_cue": true,
+   "role": "key",
+   "lines": [
+    "hovering"
+   ],
+   "xy": [
+    110,
+    250
+   ],
+   "lead_k": 1.2
+  },
+  {
+   "id": "strike",
+   "type": "strike",
+   "cue": "hovering",
+   "of": "hov",
+   "with": "hov",
+   "delay": 0.0
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted.",
+  "Round 3: the dot moves from the first frame at ONE angular rate (lap 'span') and is back over its start on the last frame; its tether follows it; the places are lit as the tether's foot passes; the gauge and the label '23 h 56 min' are one item; the strike starts on the frame 'hovering' arrives; the first window is shot 49's last frame's window exactly (zoom 0.5298680398437648, centre 0.5, 0.8440614957264957).",
+  "V11: V14: 'Kepler's third law' 18 px lower and 14 px left, one line."
+ ]
+}
