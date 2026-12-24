@@ -186,3 +186,11 @@ the cloud container. Root deletes nothing on the owner's computer.
   and budget rules. No host is mixed inside one clip, no completed frame is rendered again, no job is duplicated.
 - Ask the owner only when every safe route is exhausted, a physical action is needed, or the decision touches personal data,
   rights or spending that cannot be undone; say the blocker, the evidence, what was tried and the smallest action needed.
+
+## Carry each film to the publish button (owner, 24 December 2026)
+
+"I do not want any review to be asked to do explicitly" (OWNER_AMENDMENTS_20261223.md BY). Do not send the owner work to
+review on the way. For every film run the loop yourself until it stops finding things: build, review by a worker that did
+not make it, fix, retest, record the lesson, make it a check where a program can. Hand the owner one finished package: the
+master, its release pack, and a short truthful list of what no one here could judge (hearing, real-time viewing) and what
+a contract row still asks of a person. A gate is green on evidence or it is not green.
