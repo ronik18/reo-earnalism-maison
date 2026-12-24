@@ -74,6 +74,7 @@ jobs:
       DATABASE_URL: postgres://maison:ephemeral-ci-only@127.0.0.1:5432/maison?sslmode=disable
       MAISON_REQUIRE_BROWSER: '1'
       MAISON_BROWSER_ENGINES: ${{ matrix.engine }}
+      MAISON_FAILURE_SHOTS: /tmp/maison-failure-shots
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -95,6 +96,14 @@ jobs:
           python manage.py test --noinput --verbosity 2
           integration_tests.test_page_health integration_tests.test_reader_journeys integration_tests.test_live_smoke
           ${{ matrix.engine == 'chromium' && 'integration_tests.test_downloads_page' || '' }}
+      # What a failed cover check saw. Synthetic test data only.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failure-shots-${{ matrix.engine }}
+          path: /tmp/maison-failure-shots
+          if-no-files-found: ignore
+          retention-days: 7
   eav-skill-tests:
     # The earnalism-audiovisual suite (about 18 minutes; no database) runs beside postgres-acceptance, so
     # neither job comes near the other's time limit.

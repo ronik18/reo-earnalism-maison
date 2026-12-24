@@ -535,10 +535,11 @@ class JourneyCase(ProductionLikeTestCase):
     def tab_to(self, page, target):
         """Moves the focus to the link with the Tab key alone."""
         element = target.element_handle()
+        # The phone menu puts the focus on its first link when a key opens it, and not every engine wraps Tab round to it.
         for _ in range(150):
-            page.keyboard.press("Tab")
             if element.evaluate("element => element === document.activeElement"):
                 return
+            page.keyboard.press("Tab")
         self.fail(f"the Tab key never reaches {target}")
 
     def activate(self, page, target, by):

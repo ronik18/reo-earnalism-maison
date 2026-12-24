@@ -27,7 +27,10 @@ integration_tests.test_page_health`` (Chromium alone when the variable is not se
 installed fails. ffmpeg makes the narration.
 """
 import io
+import os
+import re
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -96,6 +99,18 @@ def variation(picture):
     return max(high - low for low, high in picture.getextrema())
 
 
+def keep_what_was_seen(page, place, shown, without):
+    """For someone to look at after a CI run: the page, and the cover's middle with and without its picture."""
+    folder = os.getenv("MAISON_FAILURE_SHOTS")
+    if not folder:
+        return
+    Path(folder).mkdir(parents=True, exist_ok=True)
+    name = f"{page.context.browser.browser_type.name}-{re.sub(r'[^a-z0-9]+', '-', place.lower())}-{time.monotonic_ns()}"
+    page.screenshot(path=Path(folder) / f"{name}-page.png", caret="initial")
+    (Path(folder) / f"{name}-shown.png").write_bytes(shown)
+    (Path(folder) / f"{name}-without.png").write_bytes(without)
+
+
 @override_settings(MAISON_DESIGN="tt", FREE_ACCESS_ENABLED=False, FEATURES={**settings.FEATURES, "audio": True, "email_link": True})
 class PageHealthTests(ProductionLikeTestCase):
     """Run once for each engine: see load_tests at the end."""
@@ -121,13 +136,17 @@ class PageHealthTests(ProductionLikeTestCase):
             if area:
                 place = cover.evaluate("cover => cover.parentElement.className")
                 seen.append(place)
-                shown = parts(page.screenshot(clip=area))
+                # caret="initial": hiding it injects a style, which the security policy refuses and WebKit reports.
+                first = page.screenshot(clip=area, caret="initial")
+                shown = parts(first)
                 cover.evaluate(HIDE)
-                without = parts(page.screenshot(clip=area))
+                second = page.screenshot(clip=area, caret="initial")
+                without = parts(second)
                 cover.evaluate(SHOW)
                 varies, owed = variation(shown), variation(ImageChops.difference(shown, without))
                 if min(varies, owed) < LEAST:
                     blank.append(f"{place} varies by {varies}, {owed} of it from the picture: {area}")
+                    keep_what_was_seen(page, place, first, second)
         return seen, blank
 
     def read_manifest(self, page):
