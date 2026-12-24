@@ -15,19 +15,19 @@ there is no owner release decision. Every step under "Upload" waits for "Before 
 | `release/description-youtube-v6.md` | `077de9184bca0cbe93d665888635e497e31b9c989b9bd78251e3ca46b84e46b3` |
 | `release/metadata/youtube-film.json` | `fa3db294072095af3d6d2de159204fe9ead6e9b22da3a0eb4a34eb2b752bb735` |
 | `release/media/thumb-1-if-earth-stopped.jpg` | `8df50d05a6f490d21539da82f521e78b941f434da39d033028121172dfbf4729` |
-| `release/media/thumb-2-no-spin-left.jpg` | `ca3a06a16399346e42c9a28c01cb71bed73331b86cf8638664af50d610f554da` |
-| `release/media/thumb-3-three-ways.jpg` | `854f8a27806ceda12ac6ed5355a0ebf76e152ec56b5c71152f11f15dcd2f3685` |
+| `release/media/thumb-2-no-spin-left.jpg` | `d7079c9bacd6ea327133d3eb8f5a902798a0dffefaf7732e4b18516ca01c580d` |
+| `release/media/thumb-3-three-ways.jpg` | `3e2ad3d917cebb6133eecf9c3f67ad82b9de0ce077133bf01a8ad4785d164ef4` |
 | `release/web/poster.jpg` | `924ce56410f7f7a906aca96d6b1611e98351b8a5b8528ebafdc2e447ee37aace` |
 | `release/web/metadata.json` | `693b62010123e96a0c8f7a544e5957d43b384b1828c5c386e3a204de1c7de02a` |
 
 | Shorts and Instagram | sha256 |
 |---|---|
 | `release/media/earth-short-1.mp4` | `c016c9ac78d860a4e76f92c8cd170a2fe97eb2f155f7e37694812568cd99195f` |
-| `release/media/cover-short-1.jpg` | `3510a8582e93678447809f29f561c382041ef300b2e1fdb6b3b7457cbf1180ff` |
+| `release/media/cover-short-1.jpg` | `b46a94dd858abfb5d90e624df2e9208d8454ffa788022af1612b579ce1cfb2d7` |
 | `release/metadata/youtube-short-1.json` | `70455a4a3737f52c4567b9705d6db216d0b698c53e11814135ea2d5fa1a21798` |
 | `release/metadata/instagram-reel-1.json` | `40afb3c783ace10c4eadbb615853f1300d051b1ec244c46f2b404ed0c95279b1` |
 | `release/media/earth-short-2.mp4` | `12e9eac6dfbc6ab864be61c323a28d460be4d2bb3fcbcf7020a4bf216547087e` |
-| `release/media/cover-short-2.jpg` | `9101e814966694c2bdd933e136539d049c1c2f3cb4d8af6c77c781f5f354f194` |
+| `release/media/cover-short-2.jpg` | `fe7d0309d77e0717d547e252b304e4323af6196f12d4a9b0ec04877d8a26b633` |
 | `release/metadata/youtube-short-2.json` | `eeaed5f2d2f107e1f11f2a81151599b69127b12c1e3393f13feda0438abe46db` |
 | `release/metadata/instagram-reel-2.json` | `816e7207b2aae04caa86dcc791d2c11ff83ab82fdd861c9242a2756fa8c3c4cb` |
 
