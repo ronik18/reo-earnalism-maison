@@ -41,6 +41,47 @@
     "wall_hours": 32
    },
    "note": "v11 baseline (R-G1): V16 picture fixes, captions v7.6, end sequence v7; wall_hours 32 is partly estimated"
+  },
+  {
+   "version": "v2",
+   "film_sha256": "b8f9d20deafd64021dafc4d3865709bf8360d8f10d9650b1a2a199d6ae47d499",
+   "film_path": "master-v17/media/private-master-v17.mp4",
+   "duration_s": 555.125,
+   "registered_at": "2026-12-24T20:56:48Z",
+   "by": "root (Claude)",
+   "contract_version": 11,
+   "contract_sha256": "0acfaee391e0910788cb827eef4c566889cbb8159ad15f459b23aec55354decd",
+   "predates_contract": false,
+   "manifest": [
+    {
+     "path": "master-v17/records/v2-manifest-20261224.json",
+     "sha256": "86ce36a517462a529fcca1ef025ffc1c7e6847e51f173d4355ad3101a26e3b9d"
+    },
+    {
+     "path": "master-v17/edl/edl-v17-master.json",
+     "sha256": "f3a17d2d73dfc525179a70b0d07af05ce6ee3cf0adf1e7eac2081915774f61d5"
+    },
+    {
+     "path": "master-v17/inputs/build-inputs.json",
+     "sha256": "1bc4fb49a3f3fd9067fab2dffa092a6081b40f9ece4ffbf746086f5167e10bdf"
+    },
+    {
+     "path": "master-v17/inputs/picture-fixes.json",
+     "sha256": "d0872aca8975b6eb6c3770e678fc09e59e695d582e9813cec77a99b85f07d5f6"
+    },
+    {
+     "path": "captions/earth-stops-v7.6.en.srt",
+     "sha256": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea"
+    }
+   ],
+   "spend": {
+    "iterations": 1,
+    "colab_cu": 0.6,
+    "modal_usd": 0,
+    "hosted_credits": 8890,
+    "wall_hours": 37
+   },
+   "note": "Revision 2 (first of up to three further no-cost revisions, section CG): picture fixes and end sequence v8; sound identical to v1; no new paid use; wall_hours partly estimated"
   }
  ]
 }
