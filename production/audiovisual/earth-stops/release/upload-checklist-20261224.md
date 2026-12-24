@@ -14,11 +14,11 @@ there is no owner release decision. Every step under "Upload" waits for "Before 
 | `release/earth-stops.en.srt` | `cfa0a9c5c0aa37d73b8e46bad3f777e92b7058d4f0bbbc2a4b5eaec525eb47a6` |
 | `release/description-youtube-v6.md` | `077de9184bca0cbe93d665888635e497e31b9c989b9bd78251e3ca46b84e46b3` |
 | `release/metadata/youtube-film.json` | `fa3db294072095af3d6d2de159204fe9ead6e9b22da3a0eb4a34eb2b752bb735` |
-| `release/media/thumb-1-if-earth-stopped.jpg` | `66604829793ae688fea4af85c123f67d22c74f0a209b8752ac2ab3f4fa718b61` |
+| `release/media/thumb-1-if-earth-stopped.jpg` | `8df50d05a6f490d21539da82f521e78b941f434da39d033028121172dfbf4729` |
 | `release/media/thumb-2-no-spin-left.jpg` | `ca3a06a16399346e42c9a28c01cb71bed73331b86cf8638664af50d610f554da` |
 | `release/media/thumb-3-three-ways.jpg` | `854f8a27806ceda12ac6ed5355a0ebf76e152ec56b5c71152f11f15dcd2f3685` |
-| `release/web/poster.jpg` | `a8dc189ea713ca933af996eb35db37a86e904724f9dad90fa52e95ffde40790b` |
-| `release/web/metadata.json` | `caec2e62c1b493627311a13c576e784e37d94b365ff46ea171f8e07f93de57f7` |
+| `release/web/poster.jpg` | `924ce56410f7f7a906aca96d6b1611e98351b8a5b8528ebafdc2e447ee37aace` |
+| `release/web/metadata.json` | `693b62010123e96a0c8f7a544e5957d43b384b1828c5c386e3a204de1c7de02a` |
 
 | Shorts and Instagram | sha256 |
 |---|---|
