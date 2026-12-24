@@ -691,3 +691,20 @@ having been stopped first so the job never runs twice. Unchanged: the balance is
 written; the worst case is reserved on the shared provider ledger before the request; no purchase, recharge or plan
 change; the per-job attempt limit; and every review and acceptance gate. It supersedes section AY's "Additional monetary
 expenditure authorized: ZERO." for this one job only.
+
+## BQ. Earth on the Learn page through YouTube; YouTube's synthetic-content label on (owner messages, 24 December 2026)
+
+The owner wrote:
+
+> I want to put it under "Learn" tab on earnalism. Is it possible that I publish it using YouTube Creator Studio and then render the content inside our earnalism's Learn tab using the youtube public video link itself rather than store it as duplicate somewhere else as well?
+
+Told it was possible with a small website change, the owner chose "Queue the website task". Asked "Turn on YouTube's
+altered or synthetic content label for Earth?", the owner answered:
+
+> Turn the label on
+
+Root's reading: Earth is published by the owner in YouTube Studio with the altered-or-synthetic-content label on, and the
+website's Learn page plays that same YouTube video, with no second copy stored for the site (the private master stays as
+the studio's archive). This chooses YouTube embedding for this film over the earlier record that full films on the site
+are served from private storage. The website change is a separate task, queued for the owner to start. It is not a
+release decision, rights clearance or permission to publish a film the release gate holds.
