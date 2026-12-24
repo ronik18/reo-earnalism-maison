@@ -31523,6 +31523,18 @@
       },
       "result": "exchange_staged",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-24T18:00:10.635033+00:00",
+      "detail": {
+        "expires_at": "2026-12-24T23:59:27.165666+00:00",
+        "inputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo3-20261224/inputs.zip",
+        "inputs_sha256": "783df1b9925db5bf4f71e6003fa51cc960c842a44b2bd473b25e67c42b11a7ae",
+        "job_id": "sheets-kabuliwala-redo3-20261224",
+        "outputs_key": "exports/colab-exchange/kabuliwala/sheets-kabuliwala-redo3-20261224/outputs.tar"
+      },
+      "result": "exchange_staged",
+      "stage": "job"
     }
   ],
   "ledger": "../allowance-ledger.json",
