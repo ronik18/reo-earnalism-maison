@@ -1728,6 +1728,10 @@
     {
      "text": "NASA Earth Observatory image, using Suomi NPP VIIRS data provided courtesy of the NOAA National Geophysical Data Center.",
      "placement": "description"
+    },
+    {
+     "text": "Night lights: NASA Earth Observatory image by Robert Simmon, using Suomi NPP VIIRS data provided courtesy of Chris Elvidge (NOAA National Geophysical Data Center).",
+     "placement": "description"
     }
    ],
    "dependencies": [],
@@ -1751,6 +1755,8 @@
     "master V15: night side of plates PL-9 and PL-10 (shots 26, 27, 29, 40)"
    ],
    "source_url": null,
+   "date": "2026-12-24",
+   "date_basis": "git history: the row and the media manifest first appear in commit 603ad34c, 24 December 2026 09:46 UTC (review finding D21)",
    "sha256": "b4b202ad30db38ad2a8bb61644f58954456b5740cb55c69f40fe612a46eb43cc",
    "bytes": 377258,
    "file": "media/nasa-night-lights-2012/night_soft-v15.png",
@@ -1763,7 +1769,7 @@
    "regions": [],
    "attribution": "Night lights: NASA Earth Observatory, \"The Earth at night\" (Black Marble 2012, Suomi NPP VIIRS data).",
    "ai_generated": false,
-   "notes": "Derived, not NASA imagery. The NASA-host file reduced to 3840 x 1920 (Lanczos, sha256 861772eb734b788d05f009e4bb2afc56725082ad19db7efeb435f43f9fd1411d) and passed through derive_night_soft.py; the tint is a choice, not data. Against the V14 map its lights are somewhat dimmer (the Commons reduction was brighter).",
+   "notes": "Derived, not NASA imagery. The NASA-host file reduced to 3840 x 1920 (Lanczos, sha256 542e00fb74f527fb74a8a1da33cd059b81f35536fa10b638495535793e1b754c) and passed through derive_night_soft.py; the tint is a choice, not data. Against the V14 map its lights are somewhat dimmer (the Commons reduction was brighter).",
    "open": [
     "no rights review of this row is recorded",
     "commercial_use and regions are not set by the maker"
@@ -1964,8 +1970,8 @@
    "id": "render-earth-views",
    "kind": "visual",
    "used_in": [
-    "Earth stills and moving clips (plates PL-1 to PL-13, clips MV-1 to MV-3)",
-    "master V16 candidate: background of the closing credits card (shot 65), dimmed (maker's state)"
+    "Earth stills and moving clips (plates PL-1 to PL-13, clips MV-1 to MV-3). Night lights: only PL-9 and PL-10 use any; their renders under this row used derived-night-soft (Commons copy), in private masters up to V14 only. Master V15 and later use new PL-9 and PL-10 renders (rows render-earth-plate-pl-09-v15 and pl-10-v15, NASA-host 2012 night lights). Every other plate and clip named here was rendered with the night-lights layer off",
+    "master V16 and V17 candidates: background of the closing credits card (shot 65), dimmed (maker's state). From this row only PL-3 and PL-4 (second-host 4K files, night-lights layer off: no night map). The card's other plates have their own rows: PL-6b, PL-15, PL-16, PL-17 (night-lights layer off) and the V15 renders of PL-9 and PL-10 (NASA-host 2012 night lights, row derived-night-soft-v15). No Commons night-lights picture is in the card"
    ],
    "source_url": null,
    "generation_record": {
@@ -1981,7 +1987,7 @@
    "regions": [],
    "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
    "ai_generated": false,
-   "notes": "Derived work, \"rendered by Earnalism from NASA data\", never NASA imagery. HOLD, two reasons. (1) Tool licences: rights/tool-licences.md found no condition on output in the licence text we could read, but Blender's own licence text and FAQ were not available and the AgX colour files' licence file (ocio-license.txt) is absent from the installed wheel; a lawyer's or owner's read is open. (2) The renders are not final: four benchmark views are unaccepted, so no final frame hashes exist. The generation record is the render lane README, which is under edit by another worker; its hash will go stale. MIGRATION 2026-12-18: dependencies are taken from this row's own used_in and from the data rows' used_in text, not from a per-plate graph; the exact graph, and a ledger row whose sha256 is the final video, are for the master-time inventory. The generation record's recorded hash is stale (the lane README changed) and is left as it is: a settled receipt belongs to the final render. Codex's Blender evidence (tool-licence-evidence-20261217.json, origin/codex/earth-support-20261217 @ d3e343ce, production/audiovisual/earth-stops-second-host/, sha256 2d85f2ec01f5b8a2...) adds: Blender's licence guide at build commit 6dba84d9 says GPL output is covered only if the output is itself a covered work (sha256 8e95c341...); the AgX/OCIO transform-data licence text is still missing; the Blender website FAQ was not fetched (HTTP 403).",
+   "notes": "Derived work, \"rendered by Earnalism from NASA data\", never NASA imagery. HOLD, two reasons. (1) Tool licences: rights/tool-licences.md found no condition on output in the licence text we could read, but Blender's own licence text and FAQ were not available and the AgX colour files' licence file (ocio-license.txt) is absent from the installed wheel; a lawyer's or owner's read is open. (2) The renders are not final: four benchmark views are unaccepted, so no final frame hashes exist. The generation record is the render lane README, which is under edit by another worker; its hash will go stale. MIGRATION 2026-12-18: dependencies are taken from this row's own used_in and from the data rows' used_in text, not from a per-plate graph; the exact graph, and a ledger row whose sha256 is the final video, are for the master-time inventory. The generation record's recorded hash is stale (the lane README changed) and is left as it is: a settled receipt belongs to the final render. Codex's Blender evidence (tool-licence-evidence-20261217.json, origin/codex/earth-support-20261217 @ d3e343ce, production/audiovisual/earth-stops-second-host/, sha256 2d85f2ec01f5b8a2...) adds: Blender's licence guide at build commit 6dba84d9 says GPL output is covered only if the output is itself a covered work (sha256 8e95c341...); the AgX/OCIO transform-data licence text is still missing; the Blender website FAQ was not fetched (HTTP 403). 24 December 2026 (V17 records): the dependency derived-night-soft below is historical, from the PL-9 and PL-10 renders used up to master V14; it is kept in the list, so no gate result is changed by this note. used_in says which night source each use has.",
    "origin": "script_synthesised",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2033,7 +2039,7 @@
    "regions": [],
    "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
    "ai_generated": false,
-   "notes": "Clip hashes are listed in the generation record (maker's frames, not reviewed). HOLD: the Manim licence files were read and place no condition on output that we could find, but the final clips are not accepted, they are encoded by the GPL builds of ffmpeg and x264 (output question open, see rights/tool-licences.md sections 3 and 6), and older Shot A used DejaVu Sans, whose licence was not read. MIGRATION 2026-12-18: dependencies are taken from this row's own used_in and from the data rows' used_in text, not from a per-plate graph; the exact graph, and a ledger row whose sha256 is the final video, are for the master-time inventory. The generation record's recorded hash is stale (the lane README changed) and is left as it is: a settled receipt belongs to the final render.",
+   "notes": "Clip hashes are listed in the generation record (maker's frames, not reviewed). HOLD: the Manim licence files were read and place no condition on output that we could find, but the final clips are not accepted, they are encoded by the GPL builds of ffmpeg and x264 (output question open, see rights/tool-licences.md sections 3 and 6), and older Shot A used DejaVu Sans, whose licence was not read. MIGRATION 2026-12-18: dependencies are taken from this row's own used_in and from the data rows' used_in text, not from a per-plate graph; the exact graph, and a ledger row whose sha256 is the final video, are for the master-time inventory. The generation record's recorded hash is stale (the lane README changed) and is left as it is: a settled receipt belongs to the final render. 24 December 2026 (V17 records, revision 2): the props of diagram shots 06, 09, 35 and 54 are lit models built from primitives by Earnalism's own code and rendered with Blender (rev_v17_sprites.py; no photograph, no generative model), so the Blender output question in render-earth-views applies to them too. The small globe in diagram shots takes its night lights from derived-night-3840-v15 (added to dependencies). Its day and cloud maps, as named in docs/media-studio/render/vector/finish-params.json (sha256 2259add157c46894..., 1b577b30699c5485...), match no row by hash: open, to be matched to a source row. No clearance value changed.",
    "origin": "script_synthesised",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2043,7 +2049,8 @@
     "font-inter-semibold",
     "font-inter-bold",
     "font-interdisplay-semibold",
-    "font-interdisplay-bold"
+    "font-interdisplay-bold",
+    "derived-night-3840-v15"
    ],
    "creation": {
     "tool": "Manim Community, ManimPango, pycairo, Pillow, ffmpeg with x264",

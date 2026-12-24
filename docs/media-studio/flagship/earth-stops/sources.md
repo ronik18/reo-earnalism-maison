@@ -600,3 +600,15 @@ Row F-23.9 is the second source; no exception is proposed.
 - Checked for that on 22 December 2026: `production/audiovisual/earth-stops/release/description-youtube-v1.md` (sha256 `d605b8b38cb7cc7e33e9262b4c277c22a909e5a7f88155085502e93a28c32c1e`) and the captions v7 (`6cc6e8fe4555773feb96cefe1d1f9c1a78e7351cf18276286c6dcf5c7a22c29a`) and v7.1 (`4430d9b6de5839d4166cf3224f1cf17316da54a2027bd8dd80011e3fb74744d5`), the `.srt` files. No present-tense restatement was found. The captions carry the spoken sentence. The description gives only the 2015 calculation.
 
 END OF PASS 14 ADDITION.
+
+## PASS 15 ADDITION (24 December 2026, review finding D13 of the master 4f2313ee: a register row for the camera tag of shots 23 and 56)
+
+No script sentence, caption or figure about the world changes. The row records where the two numbers of an on-screen tag come from, and the arithmetic entry below recomputes them from the plate spec.
+
+| id | fact | figure | scenario | title | publisher | url | read | notes |
+|---|---|---|---|---|---|---|---|---|
+| F-46 | The viewpoint of the film's own rendering in shots 23 and 56 (plate PL-7, case 3) is a chosen virtual camera, about 400 km above 5° N (at 40° E), looking west. It describes the picture, not the Earth: it is not an observation and not satellite telemetry (arithmetic A2.23). | 400 km; 5° N | film's own render | Plate spec `docs/media-studio/render/shots/pl-07.json` (fields `camera.position`, `axis`, `atmosphere_pass.planet_radius_km`); framing in direction-manifest-v4 amendment 7 | Earnalism (production record) | (in the repository) | own record | Contract v11 rows es06 and es13 quote the tag "view from a point 400 km above 5 N, held still". Revision 2 writes "5° N": the same words with the degree sign. |
+
+A2.23 (class D) The viewpoint of plate PL-7 from its spec (F-46). Height above the reference sphere: (|camera.position| - 1) x planet_radius_km = 401.8 km, with planet_radius_km 6378.137; the tag's 400 km is that figure rounded. Geocentric latitude: asin(unit position . (sin 23.44, 0, cos 23.44)) = 4.999974° N, the axis the spec tilts by 23.44 degrees; the tag writes 5° N.
+
+END OF PASS 15 ADDITION.

@@ -1,6 +1,6 @@
 {
  "schema": "earth-stops.thumbnails/1",
- "status": "maker's drafts, not reviewed",
+ "status": "maker's drafts, not reviewed; not re-reviewed or re-rendered for revision 2",
  "master_sha256": "822418adf58a9efdc8df70fc33122f0d28818f522186111444ef6f5568c6d33e",
  "images": [
   {
@@ -57,5 +57,9 @@
    "master_frame": 12504,
    "sha256": "924ce56410f7f7a906aca96d6b1611e98351b8a5b8528ebafdc2e447ee37aace"
   }
- ]
+ ],
+ "master_sha256_is": "private master V14, older than revision 2; every image here was derived from it (master_frame numbers are V14 frames)",
+ "revision_2_master_sha256": "PENDING",
+ "open_for_revision_2": "shots 4 (thumbnail 3) and 56 (thumbnail 2) were changed in revision 2; compare these images with the built master before use",
+ "files_checked": "24 December 2026: each sha256 below equals the file on disk, after the recorded copies were restored from the private media store over earlier drafts"
 }
