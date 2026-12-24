@@ -1,0 +1,32 @@
+{
+ "schema": "earnalism.book_import_manifest.v1",
+ "project_id": "nishithe-en-translation-20261223",
+ "work": {
+  "slug": "nishithe",
+  "title": "নিশীথে",
+  "creators": [
+   "রবীন্দ্রনাথ ঠাকুর"
+  ],
+  "house": "golpo"
+ },
+ "edition": {
+  "slug": "nishithe-en",
+  "language": "en",
+  "title": "In the Dead of Night",
+  "description": "At half past two in the morning a zamindar, haunted and sleepless, wakes his doctor to tell him of his first wife, of a promise made to her under the bakul tree, and of the question that comes back to him in the dark: “Who is that? Who is that? Oh, who is that?”"
+ },
+ "source": {
+  "sha256": "87d7cce7a87bc8f476e5cfc9abd0285a66bd4a0c7f62148527333adfe3d8cb9c",
+  "bytes": 32840,
+  "content_type": "application/json",
+  "format": "earnalism.book_source.v1"
+ },
+ "provenance": {
+  "source_ref": "https://bn.wikisource.org/w/index.php?title=%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%A6%E0%A6%B6%E0%A6%95/%E0%A6%A8%E0%A6%BF%E0%A6%B6%E0%A7%80%E0%A6%A5%E0%A7%87&oldid=1624862",
+  "source_edition": "Translation of packet nishithe (source sha256 3588ecb5baf6e3b608e34750d86d0e9dfa113cf0a6b0ba53079a0a27d2b023a0); method ai; model claude; 2026-12-23. Source edition: Galpa-Dashak (গল্প-দশক), Calcutta: Sahitya-Jantra, printed by Gopalchandra Ray, published by Kalidas Chakravarti, 1302 BS (1895); sole author Rabindranath Tagore. Validated (level 4) Wikisource scan pages with recorded page revisions; conversion rules as recorded for kshudhita-pashan plus verse, section-heading and rule handling; every page-end hyphen rejoins a single word (none kept).",
+  "rights_note": "The translation is a new work by Earnalism (method ai, unedited; model claude) of a public-domain source. Source edition: রবীন্দ্রনাথ ঠাকুর died 1941; first published 1895. Term screen verdict for 2026: screen_pass. Wikisource transcription layer reused under CC BY-SA 4.0 with attribution; ShareAlike applies to the delivered transcription only. Draft: owner approval of the clearance record and a cover with owner-held provenance are still required. Draft: the cover and owner approval of this edition's clearance record are pending owner review.",
+  "rights_evidence_refs": [
+   "reo-earnalism-maison:docs/evidence/publication-clearance-nishithe-en-draft.json"
+  ]
+ }
+}

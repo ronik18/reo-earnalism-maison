@@ -1,4 +1,4 @@
-"""Stage owner-cleared chapter narration on a clone of a live edition, then publish it after a fresh
+"""Stage cleared chapter narration on a clone of a live edition, then publish it after a fresh
 browser acceptance of that exact staged revision (server job, 23 Nov 2026; controller ruling R6).
 
   attach_audiovisual_audio stage <slug> --publisher <public_id> --bundle <dir> --evidence <docs/evidence/...json>
@@ -45,9 +45,12 @@ text the narration speaks), territories (= the active whitelist), formats ["read
 audio_sha256 (exactly the bundle MP3 hashes), the completed per-title record (term_per_territory for every
 whitelisted territory, text_source_licence, cover_provenance, and music {route, licence,
 source_and_licence} unless dry_narration is true; dry_narration is refused when timing.json's eav provenance
-shows a score mixed under any unit), plus owner_approval {"by": <who>, "at": <when>}; a
-status starting with "DRAFT" is refused (the skill drafts the record, only the owner approves it). The live revision must already carry passing
-public-domain publication_clearance; other titles are refused.
+shows a score mixed under any unit). A record with status exactly DRAFT_PENDING_OWNER_APPROVAL and owner_approval null
+needs no approval (owner instruction of 23 December 2026): it is accepted on these checks alone, the file is never
+changed, and the publication evidence says that no person approved it (clearance basis and no_person_approval, rights
+basis). Any other status starting with "DRAFT" is refused; a record that is not pending keeps needing
+owner_approval {"by": <who>, "at": <when>}. The live revision must already carry passing public-domain
+publication_clearance; other titles are refused.
 
 stage: clone the live revision; store each MP3 privately as an audio_chapter asset bound to its unit
 (storage.put_private_file: streamed and create-once, because chapter MP3s exceed put_private's 4 MiB
@@ -68,23 +71,23 @@ with the evidence document that cleared each (format_evidence) and binds every r
 Export the staged draft with `export_audiovisual_source <slug> --revision <revision_id>` to rebuild an
 identical replica and browser-test the reader and the audio player against the same content_sha256.
 
-stage-preview: attach one owner-approved public audio sample to an edition whose live revision already
-carries the owner-cleared chapter audio (staged and published above):
+stage-preview: attach one bounded public audio sample to an edition whose live revision already
+carries the cleared chapter audio (staged and published above):
 
   attach_audiovisual_audio stage-preview <slug> --publisher <public_id> --clip <preview.mp3>
                            --preview-json <preview.json> --evidence <docs/evidence/...json>
 
 The clip is measured with the same ffprobe tooling as the chapters (a single MP3 stream at exactly 48 or
 96 kbps) and must be at most library.audio_preview.MAX_DURATION_MS and MAX_BYTES; it is never re-encoded
-here, because re-encoding changes the bytes the owner approved (re-encode beforehand and have the owner
-approve the new hash). preview.json (written by the audiovisual skill) must state exactly the measured
+here, because re-encoding changes the bytes the record names (re-encode beforehand and name the new
+hash). preview.json (written by the audiovisual skill) must state exactly the measured
 sha256, bytes, duration_ms and quality_kbps, content_type audio/mpeg, prepared true, a measurement_evidence
 note and source_mp3_sha256, the hash of the live chapter MP3 the sample was cut from (that chapter's unit
 becomes the sample's unit; preview.json unit_id is retained as provenance only, because unit ids change on
-every clone). --evidence is the same clearance record as for stage (schema, owner_approval, territories,
+every clone). --evidence is the same clearance record as for stage (schema, status or owner_approval, territories,
 formats, complete per-title record, audio_sha256 = the live chapter hashes, source_content_sha256 = the
-text the narration speaks) and must also name preview_sha256: exactly the clip's sha256. An owner review
-note that does not name the clip's hash is not an exact approval and is refused.
+text the narration speaks) and must also name preview_sha256: exactly the clip's sha256. A review note
+that does not name the clip's hash does not clear it and is refused.
 
 stage-preview clones the live revision (clone_revision copies the chapter MP3s privately), re-binds the
 copied chapters' measurement evidence, offline piece proofs and every measured TimingMap (paragraph and sentence, with
@@ -296,17 +299,31 @@ def read_evidence(relative):
     return doc, sha256(raw), f"{relative}#sha256={sha256(raw)}"
 
 
+PENDING_STATUS = "DRAFT_PENDING_OWNER_APPROVAL"
+# What the publication evidence says for a record that nobody approved (owner instruction of 23 December 2026).
+NO_PERSON_CLEARANCE = "automatic_checks_no_person_approval_owner_instruction_2026-12-23"
+NO_PERSON_RIGHTS = "automatic checks only; no person approved this record (owner instruction of 23 December 2026)"
+
+
+def unapproved_pending(doc):
+    """A drafted record that carries no approval at all: it is accepted on the automatic checks alone."""
+    return (isinstance(doc, dict) and doc.get("status") == PENDING_STATUS
+            and "owner_approval" in doc and doc["owner_approval"] is None)
+
+
 def check_approved(doc, slug):
-    """Schema, owner approval and whitelist: common to the audio, preview and film records."""
+    """Schema, record status or owner approval, and whitelist: common to the audio, preview and film records."""
     if not isinstance(doc, dict) or doc.get("schema") != EVIDENCE_SCHEMA or doc.get("edition_slug") != slug:
         raise CommandError(f"Clearance evidence must be {EVIDENCE_SCHEMA} for edition {slug}.")
-    status = doc.get("status")
-    if isinstance(status, str) and status.strip().upper().startswith("DRAFT"):
-        raise CommandError("Clearance evidence is still a draft; the owner must complete and approve it first.")
-    approval = doc.get("owner_approval")
-    if (not isinstance(approval, dict) or not isinstance(approval.get("by"), str) or not approval["by"].strip()
-            or not isinstance(approval.get("at"), str) or not approval["at"].strip()):
-        raise CommandError('Clearance evidence needs owner_approval {"by": <who>, "at": <when>} from the owner.')
+    if not unapproved_pending(doc):
+        status = doc.get("status")
+        if isinstance(status, str) and status.strip().upper().startswith("DRAFT"):
+            raise CommandError(f"Clearance evidence is still a draft; only {PENDING_STATUS} with owner_approval null "
+                               "is accepted without approval.")
+        approval = doc.get("owner_approval")
+        if (not isinstance(approval, dict) or not isinstance(approval.get("by"), str) or not approval["by"].strip()
+                or not isinstance(approval.get("at"), str) or not approval["at"].strip()):
+            raise CommandError('Clearance evidence needs owner_approval {"by": <who>, "at": <when>} from the owner.')
     # Must cover every active region; it may predate a region's deferral (BR, MY, ID on 29 Nov 2026).
     # Extra codes are ignored (recorded with the clearance), never treated as clearance.
     from library.services import clearance_territory_scope
@@ -315,37 +332,13 @@ def check_approved(doc, slug):
         raise CommandError("Clearance evidence territories do not cover the active whitelist.")
 
 
-MONDAY_PENDING = "DRAFT_PENDING_OWNER_APPROVAL"
-
-
-def monday_audio_approval(ref, doc_sha, doc, slug):
-    """Owner decision D8 (Monday page, 29 Nov 2026) for an audio clearance record.
-
-    A record with status DRAFT_PENDING_OWNER_APPROVAL and owner_approval null is approved only by a non-standing,
-    owner-decided clearance ReviewItem bound to exactly this ref and file sha256 (operations.review.approved_for) whose
-    summary names this edition; any later change to the file voids it. Returns (doc_for_checks, review_item): an
-    in-memory copy marked approved on the Monday page (the file bytes are never changed), or (doc, None) for any other
-    record, which the existing rules then judge unchanged."""
-    if not isinstance(doc, dict) or doc.get("status") != MONDAY_PENDING or doc.get("owner_approval") is not None:
-        return doc, None
-    from operations.review import approved_for
-    path = (ROOT / ref).resolve()
-    ref = path.relative_to(ROOT.resolve()).as_posix() if path.is_relative_to(ROOT.resolve()) else ref
-    item = approved_for("clearance", ref, doc_sha)
-    if item is None or (item.summary or {}).get("edition_slug") != slug:
-        raise CommandError(f"MONDAY_APPROVAL_MISSING: {ref} is pending owner approval; no Monday-page clearance item for "
-                           f"edition {slug} is approved for this exact file (sha256 {doc_sha}).")
-    by = f"owner (Monday page review item {item.id}, decided_by {item.decided_by.public_id})"
-    return {**doc, "status": "APPROVED_ON_MONDAY_PAGE", "owner_approval": {"by": by, "at": item.decided_at.isoformat()}}, item
-
-
 def check_audio_formats(doc):
     if not isinstance(doc.get("formats"), list) or sorted(doc["formats"]) != ["audio", "reader"]:
         raise CommandError('Clearance evidence formats must be exactly ["reader", "audio"].')
 
 
 def check_evidence_identity(doc, slug, live):
-    """Schema, owner approval, live text hash and whitelist: common to the audio and film records."""
+    """Schema, record status or approval, live text hash and whitelist: common to the audio and film records."""
     check_approved(doc, slug)
     if doc.get("source_content_sha256") != live.content_sha256:
         raise CommandError("Clearance evidence names a different live text hash.")
@@ -378,7 +371,7 @@ def _filled(value):
 
 
 def check_record_complete(doc):
-    """The per-title record the owner approves is complete (spec owner answer 4; R24)."""
+    """The per-title record is complete (spec owner answer 4; R24)."""
     terms = doc.get("term_per_territory")
     if not isinstance(terms, dict) or not terms:
         raise CommandError("Clearance evidence term_per_territory must give the term evidence for every whitelisted territory.")
@@ -412,7 +405,7 @@ def read_clip(clip, preview_json):
     try:
         measured = measure_mp3(clip)
     except HandoffError as exc:
-        raise CommandError(f"{clip.name}: {exc} (re-encode beforehand; the owner approves the re-encoded hash).") from None
+        raise CommandError(f"{clip.name}: {exc} (re-encode beforehand and name the new hash).") from None
     if not 1 <= measured["duration_ms"] <= MAX_PREVIEW_MS:
         raise CommandError(f"Preview clip lasts {measured['duration_ms']} ms; the bounded sample limit is {MAX_PREVIEW_MS} ms.")
     raw = preview_json.read_bytes()
@@ -737,7 +730,7 @@ class Command(BaseCommand):
     MARKER = "audiovisual_audio"  # a key of STAGED_MEDIA
     FORMAT = "audio"
     BUNDLE_HELP = "stage: directory holding timing.json and the chapter MP3s only"
-    REASON = "Owner-cleared narration audio"
+    REASON = "Cleared narration audio"
     PHASES = ("stage", "stage-preview", "publish")  # attach_audiovisual_film adds "add-film" and "rollback-film"
 
     def add_arguments(self, parser):
@@ -779,8 +772,8 @@ class Command(BaseCommand):
     def stage(self, actor, edition, live, options):
         slug = edition.slug
         bundle = read_bundle(options["bundle"])
-        doc, doc_sha, evidence_ref = read_evidence(options["evidence"])
-        self.ignored_territories = ignored_territories(doc)
+        doc, _, evidence_ref = read_evidence(options["evidence"])
+        self.note_record(doc)
         shas = sorted(f["sha256"] for f in bundle["files"].values())
         live_audio = sorted(live.assets.filter(kind="audio_chapter").values_list("sha256", flat=True))
         if live_audio:
@@ -791,8 +784,6 @@ class Command(BaseCommand):
         self.refuse_other_live_media(slug, live)
         if not has_public_domain_evidence(live):
             raise CommandError(f"{slug}: live revision lacks passing public-domain publication clearance; refused.")
-        doc, item = monday_audio_approval(options["evidence"], doc_sha, doc, slug)
-        evidence_ref += f";review_item={item.id};decided_by={item.decided_by.public_id}" if item else ""
         check_evidence(doc, slug, live, bundle)
         plan = self.preflight(live, bundle)
         draft = self.find_or_clone(actor, edition, live, bundle)
@@ -899,7 +890,7 @@ class Command(BaseCommand):
         slug = edition.slug
         clip = read_clip(options["clip"], options["preview_json"])
         doc, _, evidence_ref = read_evidence(options["evidence"])
-        self.ignored_territories = ignored_territories(doc)
+        self.note_record(doc)
         live_clips = list(live.assets.filter(kind="preview_audio"))
         if live_clips:
             if ([a.sha256 for a in live_clips] == [clip["sha256"]]
@@ -996,7 +987,8 @@ class Command(BaseCommand):
             self.approve_rights(actor, live, current, evidence_ref, now)
             if not current.rights.filter(format="audio", action="preview", approved=True, test_only=False).exists():
                 note = json.dumps({"territories": territories(), "evidence_ref": evidence_ref, "preview_sha256": sample.sha256,
-                                   "basis": "owner-approved bounded sample; public-domain term evidence"}, ensure_ascii=False)
+                                   "basis": self.rights_basis("owner-approved bounded sample; public-domain term evidence")},
+                                  ensure_ascii=False)
                 right = Rights.objects.create(revision=current, format="audio", action="preview", territories=territories(),
                     starts_at=now, ends_at=now + timedelta(days=3650), approved=True, test_only=False, evidence=note)
                 audit(actor, "rights.create", right, {"format": "audio", "action": "preview", "territories": territories(),
@@ -1005,7 +997,8 @@ class Command(BaseCommand):
             clearance = {"status": "pass", "sha256": current.content_sha256, "territories": territories(),
                 "ignored_territories": getattr(self, "ignored_territories", {"deferred": [], "out_of_scope_or_unknown": []}),
                 "formats": ["reader", "audio"], "asset_sha256": {str(a.id): a.sha256 for a in ready},
-                "evidence_ref": evidence_ref, "basis": "owner_authorized_public_domain_term_evidence_audio_preview",
+                "evidence_ref": evidence_ref, "basis": self.clearance_basis("audio_preview"),
+                "no_person_approval": ["audio", "reader"] if self.unapproved else [],
                 "source_revision_id": str(live.id), "recorded_by": str(actor.public_id), "recorded_at": now.isoformat()}
             current.validation_evidence = {**current.validation_evidence, "publication_clearance": clearance}
             current.version += 1
@@ -1143,7 +1136,18 @@ class Command(BaseCommand):
             self.approve_rights(actor, live, current, evidence_ref, now)
             self.record_clearance(actor, live, current, evidence_ref, now)
 
-    def record_clearance(self, actor, live, current, evidence_ref, now, carried=None, basis=None):
+    def note_record(self, doc):
+        """What the clearance written by this run must say about the record it used."""
+        self.ignored_territories = ignored_territories(doc)
+        self.unapproved = unapproved_pending(doc)
+
+    def clearance_basis(self, suffix):
+        return f"{NO_PERSON_CLEARANCE if self.unapproved else 'owner_authorized_public_domain_term_evidence'}_{suffix}"
+
+    def rights_basis(self, approved="owner-authorized public-domain term evidence"):
+        return NO_PERSON_RIGHTS if self.unapproved else approved
+
+    def record_clearance(self, actor, live, current, evidence_ref, now, carried=None, suffix=None):
         """publication_clearance for every offered format and every ready asset hash of the draft.
 
         library.services.publication_clearance_matches demands formats == the offered formats and asset_sha256 ==
@@ -1164,11 +1168,17 @@ class Command(BaseCommand):
         if missing:
             raise CommandError(f"No owner-approved clearance evidence covers offered format(s) {', '.join(missing)}.")
         ready = list(current.assets.filter(state="ready"))
+        # Formats whose clearance record nobody approved: this run's record, or one carried from an earlier run.
+        earlier = set()
+        for record in (prior, live.validation_evidence.get("publication_clearance")):
+            if isinstance(record, dict):
+                earlier.update(record.get("no_person_approval") or [])
+        unapproved = sorted(f for f in offered if (self.unapproved if covered[f] == evidence_ref else f in earlier))
         clearance = {"status": "pass", "sha256": current.content_sha256, "territories": territories(),
             "ignored_territories": getattr(self, "ignored_territories", {"deferred": [], "out_of_scope_or_unknown": []}),
             "formats": offered, "format_evidence": {f: covered[f] for f in offered},
             "asset_sha256": {str(a.id): a.sha256 for a in ready},
-            "evidence_ref": evidence_ref, "basis": basis or f"owner_authorized_public_domain_term_evidence_{self.FORMAT}",
+            "evidence_ref": evidence_ref, "basis": self.clearance_basis(suffix or self.FORMAT), "no_person_approval": unapproved,
             "source_revision_id": str(live.id), "recorded_by": str(actor.public_id), "recorded_at": now.isoformat()}
         current.validation_evidence = {**current.validation_evidence, "publication_clearance": clearance}
         current.version += 1
@@ -1187,7 +1197,7 @@ class Command(BaseCommand):
                 continue
             right.approved = True
             right.evidence = json.dumps({"evidence_ref": evidence_ref, "reapproved_from_revision": str(live.id),
-                                         "basis": "owner-authorized public-domain term evidence"}, ensure_ascii=False)
+                                         "basis": self.rights_basis()}, ensure_ascii=False)
             right.version += 1
             right.save()
             audit(actor, "rights.approve", right, {"format": right.format, "action": right.action, "channel": "server_job"})
@@ -1195,7 +1205,7 @@ class Command(BaseCommand):
             return
         if not current.rights.filter(format=self.FORMAT, action="read", approved=True, test_only=False).exists():
             evidence = json.dumps({"territories": territories(), "evidence_ref": evidence_ref,
-                                   "basis": "owner-authorized public-domain term evidence"}, ensure_ascii=False)
+                                   "basis": self.rights_basis()}, ensure_ascii=False)
             right = Rights.objects.create(revision=current, format=self.FORMAT, action="read", territories=territories(),
                 starts_at=now, ends_at=now + timedelta(days=3650), approved=True, test_only=False, evidence=evidence)
             audit(actor, "rights.create", right, {"format": self.FORMAT, "action": "read", "territories": territories(),

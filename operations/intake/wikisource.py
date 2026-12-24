@@ -764,7 +764,7 @@ def build_book_packet(slug, book, pages, *, select, hold_ineligible, title, sour
              f'{spec["profile"]}); each unit is one printed heading, its title the contents number and the printed '
              'title, and its first block that heading.',
              'Text policy (C5): the level-4 transcription is reproduced exactly; a transcription error changes only '
-             'through a scan-verified source_correction approved on the Monday page; an error in the printed book '
+             'through a scan-verified source_correction; an error in the printed book '
              'is kept.',
              'Not included (C8): front matter, the title pages and the contents.', *profile.review_notes]
     if profile.italics is not None:

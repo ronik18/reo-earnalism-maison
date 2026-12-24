@@ -1,0 +1,30 @@
+{
+ "THK-S23-12-head-bowed-v2": {
+  "film_frames_slot": [
+   33058,
+   33102
+  ],
+  "handles_each_end": 12,
+  "frames": 69,
+  "expected": 69,
+  "max_step": 1.423,
+  "max_step_at_decoded_frame": 33,
+  "sha256": "d107edfb622b4bbd2903db4181e7aa5de1d29fb582262bfc6bcd085d5dd4774c"
+ },
+ "THK-S23-14-kusum-veiled-v2": {
+  "film_frames_slot": [
+   33161,
+   33298
+  ],
+  "handles_each_end": 12,
+  "frames": 162,
+  "expected": 162,
+  "max_step": 1.274,
+  "max_step_at_decoded_frame": 78,
+  "sha256": "b258a9939087101ed6af3b4f89afa9a4f4e52532365221dad4c27fc9da15cd60"
+ },
+ "stills": {
+  "f01s023-12-head-bowed-v2.png": "ddb2b706b243fd0cbb046559a6bb5b8c486d25474d2f7b930d1a112c81582422",
+  "f01s023-14-kusum-veiled-v2.png": "83eacd3f4a145c1764de1784d973dd9d2db636160975bbe96e25759cbbfc1188"
+ }
+}

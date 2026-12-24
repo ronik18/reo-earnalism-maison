@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 from django.conf import settings
-from django.test import SimpleTestCase, TestCase
+from django.test import SimpleTestCase, TestCase, override_settings
 
 ICONS = Path(settings.BASE_DIR) / 'static/maison/icons'
 PAPER = (251, 246, 236)  # #FBF6EC, the logo's own paper
@@ -94,5 +94,19 @@ class InstallControlTests(TestCase):
         css = (Path(settings.BASE_DIR) / 'static/maison/bf/bf.css').read_text()
         self.assertRegex(css, r'--bf-head-h:\s*76px|min-height:\s*76px|height:\s*76px')
 
-    def test_manifest_link_still_points_at_the_webmanifest(self):
-        self.assertRegex(self.get(), r'<link rel="manifest" href="[^"]*maison/icons/site\.webmanifest">')
+    def test_the_manifest_comes_from_the_site_s_own_origin_when_static_files_do_not(self):
+        """The security policy takes a manifest only from the site itself, and a start page has to share the manifest's
+        origin. Linked from the asset host, the browser read neither and offered no install (23 December 2026)."""
+        source = json.loads((ICONS / 'site.webmanifest').read_text())
+        for design in ('bf', 'tt'):
+            with self.subTest(design=design), override_settings(MAISON_DESIGN=design, STATIC_URL='https://assets.example/static/r1/'):
+                self.assertIn('<link rel="manifest" href="/site.webmanifest">', self.get())
+                response = self.client.get('/site.webmanifest')
+                self.assertEqual((response.status_code, response['Content-Type']), (200, 'application/manifest+json'))
+                served = json.loads(response.content)
+                self.assertEqual([icon['src'] for icon in served['icons']],
+                                 ['https://assets.example/static/r1/maison/icons/' + icon['src'] for icon in source['icons']])
+                for icon in served['icons'] + source['icons']:
+                    del icon['src']
+                self.assertEqual(served, source)
+                source = json.loads((ICONS / 'site.webmanifest').read_text())

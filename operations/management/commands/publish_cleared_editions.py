@@ -25,7 +25,6 @@ from django.utils import timezone
 
 from core.services import audit
 from library import storage
-from operations.review import approved_for
 from library.general_import import DENIED, NO_DOWNLOADS, finalize_import, start_import
 from library.models import Asset, Edition, Paragraph, Revision, Rights, Unit
 from library.services import (canonical_bytes, clearance_territory_scope, digest, paragraph_dto, prepare_reader_package, prepare_revision_validation,
@@ -63,59 +62,78 @@ def _json(path):
         return None
 
 
-def monday_approval(root, folder, clearance_path, clearance_file, record, edition_slug):
-    """Owner decision D8: the clearance item and the cover item approved on the Monday page for these exact files.
+CRITIC_SCHEMA = "earnalism.critic-approval.v1"
+CRITIC_FILE = "critic_approval.json"
 
-    Returns the two ReviewItems (clearance, cover) or None. Both are bound to the files' current sha256, so a later
-    change to either file voids the approval; standing permission never counts (approved_for ignores it)."""
+
+def critic_approval(intake, root, folder):
+    """The Literature & Art Critique's approval of a translation folder, or None.
+
+    Owner instruction of 23 Dec 2026: no person approves a book; it goes live once both the original manuscript and the
+    translated one are scored 100. The record is bound to both texts and both review files by sha256, so a later change
+    to any of them voids it. Returns (path, record)."""
+    path = Path(folder) / CRITIC_FILE
+    record, translation = _json(path), _json(Path(folder) / "translation.json")
+    if not isinstance(record, dict) or record.get("schema") != CRITIC_SCHEMA or not isinstance(translation, dict):
+        return None
+    source = translation.get("translated_from")
+    original, made = record.get("original"), record.get("translation")
+    if not source or not isinstance(original, dict) or not isinstance(made, dict) or original.get("slug") != source:
+        return None
+    for side, text in ((original, Path(intake) / source / "source.json"), (made, Path(folder) / "source.json")):
+        review = Path(root) / str(side.get("review"))
+        if (type(side.get("score")) is not int or side["score"] != 100 or not text.is_file() or not review.is_file()
+                or side.get("source_sha256") != sha256(text.read_bytes())
+                or side.get("review_sha256") != sha256(review.read_bytes())):
+            return None
+    return path, record
+
+
+def approved_pairs(intake, root):
+    """Folder name -> critic_ref for every original and translation in an approved pair."""
+    covered = {}
+    for path in sorted(Path(intake).glob("*/" + CRITIC_FILE)):
+        found = critic_approval(intake, root, path.parent)
+        if found:
+            ref = f"library/intake/{path.parent.name}/{CRITIC_FILE}#sha256={sha256(path.read_bytes())}"
+            covered[path.parent.name] = covered[found[1]["original"]["slug"]] = ref
+    return covered
+
+
+def record_allows_critic_publication(record):
+    """The rights side stays with the clearance record: still open, every active region, the reader format only."""
     # The record must cover every active region; it may predate a region's deferral (BR, MY, ID on 29 Nov 2026).
     # Extra codes are ignored, never treated as clearance.
     scope = clearance_territory_scope(record.get("territories"))
-    if (record.get("status") != "DRAFT_PENDING_OWNER_APPROVAL" or scope is None or set(scope["active"]) != set(territories())
-            or record.get("formats") != ["reader"]):
-        return None
-    try:
-        cover_ref = (Path(folder) / "cover_provenance.json").relative_to(root).as_posix()
-    except ValueError:
-        cover_ref = f"library/intake/{Path(folder).name}/cover_provenance.json"
-    cover_file = Path(folder) / "cover_provenance.json"
-    if not cover_file.is_file():
-        return None
-    clearance = approved_for("clearance", clearance_path, sha256(Path(clearance_file).read_bytes()))
-    cover = approved_for("cover", cover_ref, sha256(cover_file.read_bytes()))
-    if not (clearance and cover) or (clearance.summary or {}).get("edition_slug") != edition_slug:
-        return None
-    return clearance, cover
+    return (record.get("status") == "DRAFT_PENDING_OWNER_APPROVAL" and scope is not None
+            and set(scope["active"]) == set(territories()) and record.get("formats") == ["reader"])
 
 
 def reverify_approval(packet):
-    """Immediately before a write: a DB-approved packet must still match its approved items and files (D8)."""
-    if not packet.get("review_items"):
+    """Immediately before a write: a critic-approved packet must still match its approval, record and covers."""
+    if not packet.get("critic_ref"):
         return
-    root, folder = Path(packet["root"]), Path(packet["folder"])
-    clearance_file = root / packet["clearance_path"]
-    again = monday_approval(root, folder, packet["clearance_path"], clearance_file, _json(clearance_file) or {}, packet["edition_slug"])
-    if again is None or [i.id for i in again] != [i.id for i in packet["review_items"]]:
-        raise CommandError(f"{packet['slug']}: MONDAY_APPROVAL_VOIDED: the clearance or cover file changed or the approval no longer stands.")
+    folder, slug = Path(packet["folder"]), packet["slug"]
+    again = approved_packets(folder.parent, root=packet["root"], check={slug}).get(slug)
+    if not again or any(again.get(key) != packet.get(key) for key in ("critic_ref", "clearance_sha256", "covers")):
+        raise CommandError(f"{slug}: CRITIC_APPROVAL_VOIDED: a text, review, clearance or cover file changed or the approval no longer stands.")
 
 
 def evidence_ref_for(packet):
     ref = packet["clearance_path"] + "#sha256=" + packet["clearance_sha256"]
-    items = packet.get("review_items")
-    if items:
-        ref += ";review_items=" + ",".join(str(i.id) for i in items) + ";decided_by=" + ",".join(
-            sorted({str(i.decided_by.public_id) if i.decided_by else "unknown" for i in items}))
+    if packet.get("critic_ref"):
+        ref += ";critic_approval=" + packet["critic_ref"]
     return ref
 
 
 def approved_packets(intake=None, root=None, check=None):
-    """Every publishable packet: the two legacy books plus each intake packet with an owner-approved clearance record.
+    """Every publishable packet: the two legacy books plus each intake packet that is cleared to publish.
 
     A discovered packet qualifies only when its own clearance record (manifest.provenance.rights_evidence_refs) has a
-    status exactly OWNER_APPROVED, approval.approved true and nothing still required, or (owner decision D8) a status
-    exactly DRAFT_PENDING_OWNER_APPROVAL whose clearance file and cover_provenance.json each have an approved,
-    non-standing Monday-page review item bound to the file's current sha256 (see monday_approval); and the text and cover bytes
-    on disk are exactly those the record and cover_provenance.json name. Approval over changed bytes is refused.
+    status exactly OWNER_APPROVED, approval.approved true and nothing still required, or a status exactly
+    DRAFT_PENDING_OWNER_APPROVAL and the packet belongs to a pair the Literature & Art Critique scored 100 on both sides
+    (see critic_approval); and the text and cover bytes on disk are exactly those the record and cover_provenance.json
+    name. Approval over changed bytes is refused.
     `check` limits the byte-hash verification (and its CommandError) to those slugs; None verifies every packet.
     """
     intake, root = Path(intake or INTAKE), Path(root or ROOT)
@@ -129,6 +147,7 @@ def approved_packets(intake=None, root=None, check=None):
             "clearance_path": CLEARANCE_DOC, "clearance_sha256": legacy_sha, "import": spec["import"], "legacy": True,
             "covers": (covers.get("front_jpg_sha256"), covers.get("back_jpg_sha256"))}
         legacy_editions.add(spec["edition"])
+    pairs = approved_pairs(intake, root)
     for manifest_path in sorted(intake.glob("*/manifest.json")):
         folder = manifest_path.parent
         manifest = _json(manifest_path) or {}
@@ -152,10 +171,10 @@ def approved_packets(intake=None, root=None, check=None):
             continue
         in_file = (record.get("status") == "OWNER_APPROVED" and approval.get("approved") is True
                    and not approval.get("still_required"))
-        review_items = None
+        critic_ref = None
         if not in_file:
-            review_items = monday_approval(root, folder, clearance_path, clearance_file, record, edition_slug)
-            if review_items is None:
+            critic_ref = pairs.get(folder.name)
+            if critic_ref is None or not record_allows_critic_publication(record):
                 continue
         provenance = _json(folder / "cover_provenance.json")
         if not provenance or not all((folder / name).is_file() for name in ("front.jpg", "back.jpg", "source.json")):
@@ -164,7 +183,7 @@ def approved_packets(intake=None, root=None, check=None):
         if check is not None and slug not in check:
             packets[slug] = {"slug": slug, "book_key": slug, "edition_slug": edition_slug, "folder": folder, "clearance_path": clearance_path,
                 "clearance_sha256": sha256(clearance_file.read_bytes()), "import": True, "legacy": False, "covers": covers,
-                "review_items": review_items, "root": str(root)}
+                "critic_ref": critic_ref, "root": str(root)}
             continue
         source_sha = sha256((folder / "source.json").read_bytes())
         if book.get("source_sha256") != source_sha or (manifest.get("source") or {}).get("sha256") != source_sha:
@@ -180,7 +199,7 @@ def approved_packets(intake=None, root=None, check=None):
             raise CommandError(f"{slug}: COVER_HASH_MISMATCH: approval.cover_attached differs from front.jpg/back.jpg.")
         packets[slug] = {"slug": slug, "book_key": slug, "edition_slug": edition_slug, "folder": folder, "clearance_path": clearance_path,
             "clearance_sha256": sha256(clearance_file.read_bytes()), "import": True, "legacy": False, "covers": tuple(covers),
-            "review_items": review_items, "root": str(root)}
+            "critic_ref": critic_ref, "root": str(root)}
     return packets
 
 
@@ -242,11 +261,9 @@ def preview_entries(paragraphs):
 def reason_for(packet):
     if packet["legacy"]:
         return "Owner-authorized go-live, 23 Nov 2026: public-domain term evidence, text licence and owner cover provenance (" + CLEARANCE_DOC + ")."
-    if packet.get("review_items"):
-        ids = ", ".join(str(i.id) for i in packet["review_items"])
-        return ("Owner approval on the Monday review page (D8): the draft record approved on the Monday page (review items " + ids
-                + ", not an in-file approval) for public-domain term evidence, text licence and owner cover provenance ("
-                + evidence_ref_for(packet) + ").")
+    if packet.get("critic_ref"):
+        return ("Owner instruction of 23 Dec 2026: the Literature & Art Critique scored the original and the translation 100; "
+                "public-domain term evidence, text licence and cover provenance (" + evidence_ref_for(packet) + ").")
     return ("Owner-authorized publication: public-domain term evidence, text licence and owner cover provenance ("
             + packet["clearance_path"] + "#sha256=" + packet["clearance_sha256"] + ").")
 
@@ -609,9 +626,9 @@ class Command(BaseCommand):
             if not current.rights.exists():
                 doc, doc_sha = clearance_document(packet)
                 now = timezone.now()
-                evidence = json.dumps({"territories": territories(), "evidence_ref": evidence_ref_for(packet) if packet.get("review_items") else f"{packet['clearance_path']}#sha256={doc_sha}",
-                    "basis": "draft record approved on the Monday page (review items " + ", ".join(str(i.id) for i in packet["review_items"]) + ")"
-                    if packet.get("review_items") else "owner-authorized public-domain term evidence"}, ensure_ascii=False)
+                evidence = json.dumps({"territories": territories(), "evidence_ref": evidence_ref_for(packet) if packet.get("critic_ref") else f"{packet['clearance_path']}#sha256={doc_sha}",
+                    "basis": "original and translation scored 100 by the Literature & Art Critique" if packet.get("critic_ref")
+                    else "owner-authorized public-domain term evidence"}, ensure_ascii=False)
                 for action in ("read", "preview"):
                     right = Rights.objects.create(revision=current, format="reader", action=action, territories=territories(),
                         starts_at=now, ends_at=now + timedelta(days=3650), approved=True, test_only=False, evidence=evidence)
@@ -649,8 +666,8 @@ class Command(BaseCommand):
         ready = list(revision.assets.filter(state="ready"))
         clearance = {"status": "pass", "sha256": revision.content_sha256, "territories": territories(), "formats": ["reader"],
             "asset_sha256": {str(a.id): a.sha256 for a in ready},
-            "evidence_ref": evidence_ref_for(packet) if packet.get("review_items") else f"{packet['clearance_path']}#sha256={doc_sha}",
-            "basis": "draft_record_approved_on_monday_page" if packet.get("review_items") else "owner_authorized_public_domain_term_evidence", "recorded_by": str(actor.public_id),
+            "evidence_ref": evidence_ref_for(packet) if packet.get("critic_ref") else f"{packet['clearance_path']}#sha256={doc_sha}",
+            "basis": "critic_approved_record" if packet.get("critic_ref") else "owner_authorized_public_domain_term_evidence", "recorded_by": str(actor.public_id),
             "ignored_territories": {"deferred": scope["deferred"], "out_of_scope_or_unknown": scope["out_of_scope_or_unknown"]},
             "recorded_at": timezone.now().isoformat()}
         with transaction.atomic():

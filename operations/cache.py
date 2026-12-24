@@ -243,6 +243,8 @@ def _with_cover_siblings(urls):
 @transaction.atomic
 def queue_catalog_purge(revision):
     """Capture affected, actually emitted URLs in the publication transaction."""
+    from .indexnow import queue_revision
+    queue_revision(revision)  # tell search engines the title page changed, in the same transaction
     generation=PublicCacheGeneration.objects.select_for_update().get(pk=1)
     generation.epoch+=1;generation.save(update_fields=['epoch'])
     now=timezone.now()

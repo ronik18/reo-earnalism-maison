@@ -362,23 +362,12 @@ class WikisourceCommandTests(TestCase):
                          '--creator', 'রবীন্দ্রনাথ ঠাকুর', '--root', str(directory), *extra, stdout=out)
         return out.getvalue()
 
-    def test_write_queues_the_clearance_draft_for_review(self):
+    def test_write_queues_nothing_for_a_person(self):
         with tempfile.TemporaryDirectory() as directory:
-            self._run(directory, self._api(PAGES), '--keep-hyphen-after', '১৭৫')
-            self.assertFalse(ReviewItem.objects.exists())  # a dry run queues nothing
-            self._run(directory, self._api(PAGES), '--keep-hyphen-after', '১৭৫', '--write')
-            ref = 'docs/evidence/publication-clearance-test-book-draft.json'
-            item = ReviewItem.objects.get()
-            self.assertEqual((item.kind, item.ref, item.status), ('clearance', ref, 'pending'))
-            self.assertEqual(item.sha256, hashlib.sha256((Path(directory) / ref).read_bytes()).hexdigest())
-            self.assertEqual(item.summary, {'edition_slug': 'test-book', 'title': TITLE})
-
-    def test_output_outside_the_repository_is_refused_before_writing(self):
-        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as repo:
-            with self.assertRaisesRegex(CommandError, 'REVIEW_REF_INVALID'):
-                self._run(directory, self._api(PAGES), '--write', base=repo)
-            self.assertFalse((Path(directory) / 'library').exists())
+            out = self._run(directory, self._api(PAGES), '--keep-hyphen-after', '১৭৫', '--write')
+            self.assertTrue((Path(directory) / 'docs/evidence/publication-clearance-test-book-draft.json').is_file())
             self.assertFalse(ReviewItem.objects.exists())
+            self.assertNotIn('review', out)
 
     def test_dry_run_writes_nothing_and_write_creates_the_packet(self):
         with tempfile.TemporaryDirectory() as directory:

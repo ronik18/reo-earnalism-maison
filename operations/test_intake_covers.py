@@ -1,4 +1,3 @@
-import hashlib
 import io
 import json
 import tempfile
@@ -77,10 +76,7 @@ class CoverTests(TestCase):
             folder = str(Path(tmp) / "slug")
             args = ["slug", "--front", "x/front", "--back", "x/back", "--folder", folder]
             call_command("intake_cover", *args)
-            item = ReviewItem.objects.get()
-            self.assertEqual((item.kind, item.ref, item.summary), ("cover", "slug/cover_provenance.json",
-                                                                  {"edition_slug": "slug", "title": "slug"}))
-            self.assertEqual(item.sha256, hashlib.sha256((Path(folder) / "cover_provenance.json").read_bytes()).hexdigest())
+            self.assertFalse(ReviewItem.objects.exists())  # nothing waits for a person
             prov = json.loads((Path(folder) / "cover_provenance.json").read_text())
             self.assertEqual(prov["status"], "OWNER_PROVIDED_ARTWORK")
             self.assertTrue((Path(folder) / "front.jpg").exists())
@@ -93,14 +89,7 @@ class CoverTests(TestCase):
             self.assertEqual(
                 json.loads((Path(folder) / "cover_provenance.json").read_text())["slug"], "slug"
             )
-            self.assertEqual(ReviewItem.objects.filter(status="pending").count(), 1)  # the replaced file supersedes
-
-    def test_command_outside_the_repository_is_refused_before_fetching(self):
-        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as repo, \
-                mock.patch.object(covers, "_get", side_effect=AssertionError("no fetch")), override_settings(BASE_DIR=Path(repo)):
-            with self.assertRaisesRegex(CommandError, "REVIEW_REF_INVALID"):
-                call_command("intake_cover", "slug", "--front", "x/front", "--back", "x/back", "--folder", str(Path(tmp) / "slug"))
-            self.assertFalse((Path(tmp) / "slug").exists())
+            self.assertFalse(ReviewItem.objects.exists())
 
     def test_alpha_composites_onto_white(self):
         f = png((1024, 1536), (0, 0, 0, 0), "RGBA")

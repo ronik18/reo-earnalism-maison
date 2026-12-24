@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Three film thumbnails (1280x720) and two Short covers (1080x1920), from frames of private master V13. No network.
+
+    python3 -I production/audiovisual/earth-stops/release/make_thumbnails.py
+
+Writes release/media/thumb-*.jpg, cover-short-*.jpg and thumbnails.json (frame numbers and hashes). Each shows only a
+rendered or drawn picture that is in the film; no photograph, no agency mark, at most four words. A maker's draft.
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+TITLE = HERE.parent
+REPO = HERE.parents[3]
+sys.path.insert(0, str(REPO / "skills/earnalism-audiovisual/software/scripts"))
+import watermark  # noqa: E402
+
+MASTER = TITLE / "master-v13/media/private-master-v13.mp4"
+FONT = TITLE / "rights/fonts/InterDisplay-Bold.otf"
+OUT = HERE / "media"
+CREAM = (255, 247, 234)
+
+
+def frame(n: int) -> Image.Image:
+    png = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{n / 24:.6f}", "-i", str(MASTER), "-frames:v", "1",
+                          "-f", "image2pipe", "-vcodec", "png", "-"], check=True, capture_output=True).stdout
+    return Image.open(io.BytesIO(png)).convert("RGB")
+
+
+def globe(n: int, cx: int = 970, cy: int = 540, r: int = 524) -> Image.Image:
+    """The globe of frame n alone, on black: side notes and tags fall outside the circle."""
+    f = frame(n)
+    mask = Image.new("L", (3840, 2160), 0)
+    ImageDraw.Draw(mask).ellipse((2 * (cx - r), 2 * (cy - r), 2 * (cx + r), 2 * (cy + r)), fill=255)
+    cut = Image.composite(f, Image.new("RGB", f.size, (0, 0, 0)), mask.resize(f.size, Image.LANCZOS))
+    return cut.crop((cx - r, cy - r, cx + r, cy + r))
+
+
+def words(canvas: Image.Image, lines, x, y, size, anchor="la", gap=1.08):
+    d = ImageDraw.Draw(canvas)
+    f = ImageFont.truetype(str(FONT), size)
+    for i, line in enumerate(lines):
+        d.text((x, y + i * size * gap), line, font=f, fill=CREAM, anchor=anchor,
+               stroke_width=max(2, size // 40), stroke_fill=(0, 0, 0))
+
+
+def emblem(canvas: Image.Image):
+    lw, lh, x, y, _ = watermark.layout(*canvas.size)
+    mark = watermark.emblem(watermark.LOCKUP, (lw, lh))
+    canvas.paste(mark, (x, y), mark)
+
+
+def thumb_stopped():
+    c = Image.new("RGB", (1280, 720), (0, 0, 0))
+    c.paste(globe(12504).resize((760, 760), Image.LANCZOS), (590, 60))
+    words(c, ["IF EARTH", "STOPPED?"], 64, 215, 130)
+    emblem(c)
+    return c, 12504
+
+
+def thumb_no_spin():
+    f = frame(11340).crop((640, 152, 1580, 681)).resize((1280, 720), Image.LANCZOS)
+    words(f, ["NO SPIN", "LEFT?"], 64, 90, 130)
+    emblem(f)
+    return f, 11340
+
+
+def thumb_three():
+    band = frame(720).crop((150, 185, 1765, 735))
+    band = band.resize((1280, round(550 * 1280 / 1615)), Image.LANCZOS)
+    c = Image.new("RGB", (1280, 720), (0, 0, 0))
+    c.paste(band, (0, 250))
+    words(c, ["THREE WAYS", "TO STOP"], 64, 44, 96, gap=1.05)
+    emblem(c)
+    return c, 720
+
+
+def cover_sun():
+    part = frame(4730).crop((800, 170, 1760, 960)).resize((1080, round(790 * 1080 / 960)), Image.LANCZOS)
+    c = Image.new("RGB", (1080, 1920), part.getpixel((2, 2)))
+    fade = Image.new("L", part.size, 255)
+    fd = ImageDraw.Draw(fade)
+    for i in range(40):
+        fd.line((0, i, part.width, i), fill=round(255 * i / 40))
+        fd.line((0, part.height - 1 - i, part.width, part.height - 1 - i), fill=round(255 * i / 40))
+    c.paste(part, (0, 700), fade)
+    words(c, ["WHERE'S", "THE SUN?"], 540, 300, 150, anchor="ma")
+    emblem(c)
+    return c, 4730
+
+
+def cover_slowing():
+    c = Image.new("RGB", (1080, 1920), (0, 0, 0))
+    c.paste(globe(12504).resize((1000, 1000), Image.LANCZOS), (40, 700))
+    words(c, ["SLOWING", "TO A STOP?"], 540, 300, 140, anchor="ma")
+    emblem(c)
+    return c, 12504
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    made = []
+    for name, build in (("thumb-1-if-earth-stopped", thumb_stopped), ("thumb-2-no-spin-left", thumb_no_spin),
+                        ("thumb-3-three-ways", thumb_three), ("cover-short-1", cover_sun),
+                        ("cover-short-2", cover_slowing)):
+        img, n = build()
+        path = OUT / f"{name}.jpg"
+        img.save(path, quality=92)
+        made.append({"file": f"release/media/{path.name}", "size": list(img.size), "master_frame": n,
+                     "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+    (OUT / "thumbnails.json").write_text(json.dumps(
+        {"schema": "earth-stops.thumbnails/1", "status": "maker's drafts, not reviewed",
+         "master_sha256": hashlib.sha256(MASTER.read_bytes()).hexdigest(), "images": made}, indent=1) + "\n")
+    for m in made:
+        print(m["file"], m["sha256"])
+
+
+if __name__ == "__main__":
+    main()

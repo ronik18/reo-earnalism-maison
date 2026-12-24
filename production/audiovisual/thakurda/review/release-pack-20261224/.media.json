@@ -1,0 +1,20 @@
+{
+ "files": {
+  "thumb-A-existing.png": {
+   "bytes": 1055327,
+   "key": "media/sha256/67/672cb3aea920572d67218df9034055f9023aed4e26adf53beee059f171226c2b.png",
+   "sha256": "672cb3aea920572d67218df9034055f9023aed4e26adf53beee059f171226c2b"
+  },
+  "thumb-B-elder.png": {
+   "bytes": 713774,
+   "key": "media/sha256/7b/7b0569a838972fb5b0bc22cda2b58fb903a9da5bd997dcbfbebfd77d8ad2e519.png",
+   "sha256": "7b0569a838972fb5b0bc22cda2b58fb903a9da5bd997dcbfbebfd77d8ad2e519"
+  },
+  "thumb-C-kusum.png": {
+   "bytes": 688526,
+   "key": "media/sha256/ee/eedf63d964b27a477d4dc8672f515083674b95b34305ec667f8ee9a51444b27a.png",
+   "sha256": "eedf63d964b27a477d4dc8672f515083674b95b34305ec667f8ee9a51444b27a"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

@@ -153,6 +153,10 @@ class TokenTests(SimpleTestCase):
         self.assertLessEqual(len(self.css.encode()), 24_000)
         self.assertEqual(colour_offences(self.css), [])
 
+    def test_a_standing_book_s_back_board_is_kept_behind_its_picture(self):
+        """Safari's engine painted the board over the picture: each standing book was a blank cloth oblong (23 December 2026)."""
+        self.assertEqual(declarations(self.css, ".tt-book3__body::after")["z-index"], "-1")
+
     def test_the_palette_check_catches_every_way_of_writing_a_colour(self):
         for value in ("#fff", "#FFFA", "#123456", "#5A142680", "white", "1px solid Black", "red", "gold",
                       "gray", "grey", "rebeccapurple", "2px solid Tomato", "linear-gradient(navy,transparent)",

@@ -169,7 +169,7 @@ def _check_v2(refuse, doc: dict, want: dict) -> None:
         refuse("has no owner_listen with listened_in_full true: no title is approved from a partial listen "
                "(listen to the whole --review mix first)")
     if not isinstance(ol.get("review_item"), str) or not ol["review_item"].strip():
-        refuse("owner_listen has no review_item (the Monday item the owner listened on)")
+        refuse("owner_listen has no review_item (what the owner listened on)")
     if not isinstance(ol.get("file_sha256"), str) or not HEX64.fullmatch(ol["file_sha256"]):
         refuse("owner_listen has no file_sha256 (the review mix's sha256)")
     if want["review_sha256"] is not None and ol["file_sha256"] != want["review_sha256"]:

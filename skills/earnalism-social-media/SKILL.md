@@ -15,7 +15,7 @@ Followers and views are only signals. The metric that counts is **verified signu
 
 **Core principle:** this skill *conducts*. The `esm` CLI does the mechanical work: live catalogue, tagged links, exact quotes, cards, lead drafts and the scorecard. Existing skills and commands own everything else:
 - films and reels: `earnalism-audiovisual`;
-- publication and its authority: the Monday page and `post_approved`;
+- publication and its authority: the automatic post checks (`operations/review.py`) and `post_approved`;
 - brand: `SOCIAL_BRAND.md`.
 
 Binding authority:
@@ -30,7 +30,7 @@ These documents win over this skill.
 
 ## Hard rules (never break)
 
-1. **Drafts only.** Nothing is posted, sent or replied to until the owner approves that exact batch. The only command that touches a provider is `post_approved` (private YouTube uploads). It needs Monday-page approval and an attended run. A skill edit, a finished kit or a "sounds good" about strategy is not posting authority.
+1. **Drafts only.** Nothing is posted, sent or replied to publicly until the owner approves that exact batch. The only command that touches a provider is `post_approved` (private YouTube uploads). Since 23 December 2026 a `post` item that passes every automatic check needs no approval; it is an attended run, and the video stays private until the owner makes it public in YouTube Studio. A skill edit, a finished kit or a "sounds good" about strategy is not posting authority.
 2. **Only live, cleared editions.** Only promote titles in the current `catalogue.json`, which is built from the public sitemap. Never promote held, draft or out-of-region titles.
 3. **The book's exact words.** Every quote passes `verify_quote`. Never paraphrase inside quotation marks. Never put invented counts, reviews, prices, results, "trending", or deadlines that don't exist.
 4. **Label AI.** AI translations say "AI translation". AI voices are never presented as human narrators. Turn on each platform's AI-content label where the post has AI visuals.
@@ -83,7 +83,7 @@ Hashtags rotate from a bank (`software/esm/hashtags.py`), with brand tags set pe
 | 2 Refresh catalogue | `esm catalogue`. It exits 2 if a live title has no packet; fix the packet, don't guess. | — |
 | 3 Plan the batch | `esm week`, featuring 3 titles a week by rotation. Override with `--titles` when the scorecard says "repeat", or when a film or launch needs the slot. | [strategy](references/strategy.md), [social SEO](references/social-seo.md) |
 | 4 Polish | Read `plan.md`. Edit hooks for the platform, but keep quotes untouched. Check that each post makes sense on its own. Curated quotes (`--quotes`) bypass the adult-audience auto-filter, so choose them with the audience in mind. Add a film or Short only if `earnalism-audiovisual` produced one. | [platforms](references/platforms.md), [honesty](references/honesty.md) |
-| 5 Owner approval | Give the owner the batch (`plan.md` and the cards) in one message. When they approve it, record their own words with `esm approve --batch <dir> --by <name> --note "<their exact words>"`. That writes `approval.json` with the sha256 of `posts.json`. The record is evidence; it does not replace the Monday page. Post only if `esm check-approval --batch <dir>` exits 0 (the sha matches). If `posts.json` changes after approval, ask again. **Planned follow-up:** Monday-page `post` review items for text posts, because `ReviewItem` post items currently require a video bundle. YouTube items stay on the Monday page. | Monday page for YouTube items |
+| 5 Owner approval | Give the owner the batch (`plan.md` and the cards) in one message. When they approve it, record their own words with `esm approve --batch <dir> --by <name> --note "<their exact words>"`. That writes `approval.json` with the sha256 of `posts.json`. The record is evidence for the posts the owner schedules by hand. Post only if `esm check-approval --batch <dir>` exits 0 (the sha matches). If `posts.json` changes after approval, ask again. YouTube videos are not part of this approval: a `post` item (a video bundle) that passes every automatic check is uploaded privately by step 6; sponsored posts and posts with claims are held. | — |
 | 6 Post | The owner schedules in Meta Business Suite (Facebook and Instagram, free), the X native scheduler, Threads, and the WhatsApp Channel. For YouTube: `python manage.py post_approved --provider youtube --execute`, attended, private, then the owner makes it public in Studio. The ledger is recorded when the batch is built (`--commit-ledger`), so do **not** rerun `week` after posting. A rerun would overwrite the approved batch, and `week` refuses to. If a built batch is abandoned, revert its ledger entries by hand. | [platforms](references/platforms.md) |
 | 7 Engage and capture leads (daily, 10 min) | Reply to comments in the first hour after a post. Paste inquiries into JSON lines and run `esm leads`. Hot leads (school, CSR, sponsor, licensing) go to the owner the same day. | [speed-to-lead](references/speed-to-lead.md) |
 | 8 Campaigns | First film, founding Pass (D2: about 8–10 titles with full audio), the first store listing, the podcast. Each runs tease → launch → sustain. | [campaigns](references/campaigns.md) |

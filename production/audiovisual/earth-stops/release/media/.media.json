@@ -1,0 +1,40 @@
+{
+ "files": {
+  "cover-short-1.jpg": {
+   "bytes": 137954,
+   "key": "media/sha256/35/3510a8582e93678447809f29f561c382041ef300b2e1fdb6b3b7457cbf1180ff.jpg",
+   "sha256": "3510a8582e93678447809f29f561c382041ef300b2e1fdb6b3b7457cbf1180ff"
+  },
+  "cover-short-2.jpg": {
+   "bytes": 291036,
+   "key": "media/sha256/91/9101e814966694c2bdd933e136539d049c1c2f3cb4d8af6c77c781f5f354f194.jpg",
+   "sha256": "9101e814966694c2bdd933e136539d049c1c2f3cb4d8af6c77c781f5f354f194"
+  },
+  "earth-short-1.mp4": {
+   "bytes": 4938926,
+   "key": "media/sha256/c0/c016c9ac78d860a4e76f92c8cd170a2fe97eb2f155f7e37694812568cd99195f.mp4",
+   "sha256": "c016c9ac78d860a4e76f92c8cd170a2fe97eb2f155f7e37694812568cd99195f"
+  },
+  "earth-short-2.mp4": {
+   "bytes": 6237586,
+   "key": "media/sha256/12/12e9eac6dfbc6ab864be61c323a28d460be4d2bb3fcbcf7020a4bf216547087e.mp4",
+   "sha256": "12e9eac6dfbc6ab864be61c323a28d460be4d2bb3fcbcf7020a4bf216547087e"
+  },
+  "thumb-1-if-earth-stopped.jpg": {
+   "bytes": 169061,
+   "key": "media/sha256/66/66604829793ae688fea4af85c123f67d22c74f0a209b8752ac2ab3f4fa718b61.jpg",
+   "sha256": "66604829793ae688fea4af85c123f67d22c74f0a209b8752ac2ab3f4fa718b61"
+  },
+  "thumb-2-no-spin-left.jpg": {
+   "bytes": 80707,
+   "key": "media/sha256/ca/ca3a06a16399346e42c9a28c01cb71bed73331b86cf8638664af50d610f554da.jpg",
+   "sha256": "ca3a06a16399346e42c9a28c01cb71bed73331b86cf8638664af50d610f554da"
+  },
+  "thumb-3-three-ways.jpg": {
+   "bytes": 183026,
+   "key": "media/sha256/85/854f8a27806ceda12ac6ed5355a0ebf76e152ec56b5c71152f11f15dcd2f3685.jpg",
+   "sha256": "854f8a27806ceda12ac6ed5355a0ebf76e152ec56b5c71152f11f15dcd2f3685"
+  }
+ },
+ "schema": "eav.media-manifest/1"
+}

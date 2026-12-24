@@ -39,3 +39,12 @@
 - **Deploy:** `dep-dclrgjqfngtc73djrr8g`, live.
 - **Checks on theearnalism.com:** 74 visits with no fault but the deliberate not-found page. At 1440x900 and 390x844 the strip hides at the home page's follow section and at the footer of `/en/` and `/en/explore/`, and shows at the top and above the section. At 844x390 with touch it stays hidden, as before. The player was not tried on the live site, and no real phone.
 - **Rollback of this change only:** set `STATIC_RELEASE_ID` back to `6d2bc351c91a429392b005993d687c9337b301ee41a8f05a96644d9e300b5207` and deploy `764472f4`. The rollbacks above name the releases as they stood before it.
+
+## Later the same day: Safari covers, install manifest, audio-page strip (#162)
+
+- **Owner instructions:** "Fix and deploy" on the three faults found by the Codex device run; then "show me the live site once PR 162 is deployed."
+- **Pull request:** ronik18/reo-earnalism-maison#162, merged as `acc925ffb069c76eb50117d65887de5ddb03ce23` after all four checks passed on its head `513b82bd`. No migration.
+- **Static release `d96dee4fdeff0cb75c0ae75538168e35aa8c3cf26bfd4543fcf01c1242575038`:** 273 files, built from `git archive origin/main` with `npm ci`, `npm run build` and `manage.py prepare_public_assets`; uploaded create-only (273 created) and verified 273/273 over the asset host.
+- **Deploy:** `dep-dcm1k7t9fdbs73fruh30`, live at 19:06:42 UTC.
+- **Checks on theearnalism.com:** 74 visits (390 and 1440 px, signed out) with no fault but the deliberate not-found page, all on release `d96dee4f`. In WebKit on the owner's Mac, the standing book covers on the home page and one book page are painted at both widths. Chromium reads `/site.webmanifest` with no manifest or installability errors. The follow strip steps aside at the footer links of the audio preview page (Chromium 390 and 1440, WebKit 390). **Not checked:** any real phone, installing the app, the mini player, anything behind sign-in.
+- **Rollback of this change only:** set `STATIC_RELEASE_ID` back to `8743e33709c7423ec011b8c24ca6ecd47c49322e57bb53bc8f7914b7dc8a1c75` and deploy `8bf1f03c`.

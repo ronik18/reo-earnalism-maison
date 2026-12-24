@@ -12,10 +12,12 @@ from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
 
 from core.models import AuditEvent
+from operations import review
 from operations.management.commands import post_approved
 from operations.models import ReviewItem
 from operations.social_delivery import Authority, prepare
 from operations.social_delivery.http import Response
+from operations.test_review import make_live_edition
 
 TOKEN = 'in-memory-fixture-credential'
 
@@ -54,9 +56,10 @@ class PostApprovedTests(TestCase):
         self.addCleanup(env.stop)
         probe = lambda _: dict(width=1080, height=1920, duration_seconds=30, codec='h264')
         real = post_approved.prepare
-        patcher = patch.object(post_approved, 'prepare', lambda m, r: real(m, r, probe=probe))
-        patcher.start()
-        self.addCleanup(patcher.stop)
+        for module in (post_approved, review):
+            patcher = patch.object(module, 'prepare', lambda m, r: real(m, r, probe=probe))
+            patcher.start()
+            self.addCleanup(patcher.stop)
         (self.root / 'assets').mkdir()
         raw = b'bound-video-payload'
         (self.root / 'assets' / 'film').write_bytes(raw)
@@ -133,6 +136,48 @@ class PostApprovedTests(TestCase):
         self.assertEqual(AuditEvent.objects.filter(action='social.upload_private').count(), 1)
         saved = ''.join(p.read_text() for p in (self.root / 'journal').glob('*.json'))
         self.assertNotIn(TOKEN, saved + self.out + self.err + json.dumps(item.summary))
+
+    def queued(self, name, **flags):
+        """A post queued the real way, so the automatic checks decide its status."""
+        summary = dict(edition_slug='ed', bundle_manifest=self.manifest(name), asset_root='assets',
+                       destination_key='youtube:account1', account_id='account1', post_id=name, cover_sha256='c' * 64,
+                       exact_words=True, ai=False, ai_labelled=False, claims=[], sponsored=False)
+        summary.update(flags)
+        return review.queue('post', f'social/ed/{name}', review.post_candidate_sha256(summary), summary)
+
+    def test_a_queued_post_uploads_privately_and_held_posts_are_reported_and_never_uploaded(self):
+        make_live_edition('ed')
+        held = [self.queued('paid', sponsored=True), self.queued('boast', claims=['best'], exact_words=False)]
+        passing = self.queued('clean')
+        http = FakeHTTP(*upload_replies())
+        with patch.object(post_approved, 'make_http', lambda: http):
+            self.run_cmd('--provider', 'youtube')  # dry run
+            self.assertIn('social/ed/clean\tWOULD UPLOAD (private)', self.out)
+            self.assertIn('social/ed/paid\tHELD - SPONSORED', self.out)
+            self.assertIn('social/ed/boast\tHELD - NOT_EXACT_WORDS, HAS_CLAIMS', self.out)
+            self.run_cmd('--provider', 'youtube', '--execute')  # a held post is not a failed run
+        self.assertIn('social/ed/clean\tUPLOADED (private)', self.out)
+        self.assertIn('social/ed/paid\tHELD - SPONSORED', self.out)
+        self.assertIn('social/ed/boast\tHELD - NOT_EXACT_WORDS, HAS_CLAIMS', self.out)
+        self.assertEqual(len(http.calls), 3)
+        self.assertEqual(http.calls[1][2]['json_body']['status']['privacyStatus'], 'private')
+        passing.refresh_from_db()
+        self.assertEqual(passing.summary['receipt']['video_id'], 'video1')
+        for item in held:
+            item.refresh_from_db()
+            self.assertEqual(item.status, 'pending')
+            self.assertNotIn('receipt', item.summary)
+
+    def test_a_held_post_that_now_passes_is_not_uploaded_until_it_is_queued_again(self):
+        item = self.queued('early')  # the edition is not live yet
+        make_live_edition('ed')
+        http = FakeHTTP()
+        with patch.object(post_approved, 'make_http', lambda: http):
+            self.run_cmd('--provider', 'youtube', '--execute')
+        self.assertIn('social/ed/early\tHELD - passes the checks now; queue it again', self.out)
+        self.assertEqual(http.calls, [])
+        item.refresh_from_db()
+        self.assertEqual(item.status, 'pending')
 
     def test_unknown_provider_is_refused(self):
         self.post()
