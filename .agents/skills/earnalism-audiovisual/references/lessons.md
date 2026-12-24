@@ -531,3 +531,4 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
   done.
 - **PI-0206, failed.** The pass mark was compared with the total rounded to two places, so 89.9975 would have passed
   a mark of 90. Compare the exact sum with the mark and round only what is shown; this is now a test.
+- **PI-0207, failed.** A release checklist demanded a full PASS before any upload, while the platform checks that PASS needs exist only after an upload. Put each check at the stage where its evidence can first exist, and keep the public step gated on all of them.
