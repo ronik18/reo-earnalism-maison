@@ -2,12 +2,14 @@
 """Records in inputs/picture-fixes.json what has been built and what an independent review accepted. It decides nothing.
 
     apply_verdicts.py pending                 the re-built clips in media become pending rows (no verdict)
-    apply_verdicts.py accept REVIEW.md ...    a clip whose full sha256 stands on a line of the review with 'ACCEPT AS CLIP'
-                                              moves to the rows, citing that review; everything else stays as it is
+    apply_verdicts.py accept REVIEW.md ...    a clip moves to the rows only when a table row of the review names its shot in
+                                              the first cell, holds its full sha256 and has a cell that says exactly
+                                              'ACCEPT AS CLIP'; the review must name its reviewer on a 'Reviewer:' line
 (run with python -B)
 """
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -35,6 +37,28 @@ def built():
     return out
 
 
+def accepted(text):
+    """(shot, sha256) pairs of table rows whose verdict cell is exactly ACCEPT AS CLIP; a sentence never counts."""
+    out, sent_back = set(), set()
+    for ln in text.splitlines():
+        if not ln.strip().startswith("|"):
+            continue
+        cells = [c.strip().strip("*`").strip() for c in ln.strip().strip("|").split("|")]
+        if not re.fullmatch(r"\d{1,2}", cells[0]):
+            continue
+        pairs = {(int(cells[0]), h) for h in re.findall(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", " ".join(cells))}
+        if "SEND BACK" in cells:
+            sent_back |= pairs
+        elif "ACCEPT AS CLIP" in cells:
+            out |= pairs
+    return out - sent_back
+
+
+def reviewer(text):
+    m = re.search(r"^\W*Reviewer\W*:\s*(.+)$", text, re.M)
+    return m.group(1).strip().strip("*").strip() if m else None
+
+
 def main():
     d = json.loads(INPUT.read_text())
     if sys.argv[1] == "pending":
@@ -48,9 +72,11 @@ def main():
         for path in sys.argv[2:]:
             review = Path(path).resolve()
             rel = str(review.relative_to(REPO))
-            ok = [ln for ln in review.read_text().splitlines() if "ACCEPT AS CLIP" in ln]
-            said = lambda r: any(r["sha256"] in ln and ln.lstrip("| ").split("|")[0].strip() in (str(r["shot"]), f"{r['shot']:02d}") for ln in ok)
-            by = "independent automated clip review, 24 December (claude-sonnet-5-6; decoded frames only, not watched in real time)"
+            text = review.read_text()
+            ok, by = accepted(text), reviewer(text)
+            if not by:
+                sys.exit(f"REFUSED: {rel} names no reviewer on a 'Reviewer:' line")
+            said = lambda r: (r["shot"], r["sha256"]) in ok
             waiting = {r["shot"] for r in d["pending"]}
             took = {r["shot"]: r for r in d["pending"] if said(r)}
             old = {n: r for n, r in known.items() if n not in waiting and said(r)}

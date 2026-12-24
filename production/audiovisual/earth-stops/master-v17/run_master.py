@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Earth-stops private master v17 (revision 2): master v15 (registered as v1, not written to any more) with the picture fixes of the
 whole-film review of 4f2313ee (D01-D21 handoff: docs/media-studio/direction/earth/v17-fix-handoff-20261224.md).  Same mix 6, captions
-v7.6, contract v11 and release description v7; new end sequence v8 with v7's sound.
+v7.6, contract v11 and release description v8; new end sequence v8 with v7's sound.
 Copied from master-v15.  Its inputs, edit list, records and output are all under master-v17/.
     PY -B run_master.py --work DIR            preflight, EDL, watermark-over-text check and film-check (assembly)
     PY -B run_master.py --work DIR --build    and the master (long; run detached)
