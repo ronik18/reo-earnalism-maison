@@ -11,6 +11,8 @@ export PYTHONDONTWRITEBYTECODE=1
 $PY -B $V/apply_verdicts.py accept "$@" || exit 1
 $PY -I -c "import json,sys; p=json.load(open('$V/inputs/picture-fixes.json'))['pending']; sys.exit('REFUSED: clips still pending a verdict: %s' % [r['shot'] for r in p] if p else 0)" || exit 1
 mkdir -p $S/work
+free=$(df --output=avail -k $S | tail -1)   # a full disk broke the 24 December build part way through (lessons, PI-0203)
+[ "$free" -ge 3000000 ] || { echo "REFUSED: under 3 GB free for the build"; exit 1; }
 $PY -B $V/run_master.py --work $S/work --build > $S/release-master.log 2>&1
 rc=$?
 M=$V/media/private-master-v15.mp4

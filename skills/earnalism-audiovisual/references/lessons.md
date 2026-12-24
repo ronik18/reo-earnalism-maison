@@ -519,3 +519,6 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
 - **PI-0202, failed.** Free classical edits failed a blind review on all five background plates although they looked
   fine at reduced size. Compare each edited region with the original, enlarged, before calling it done, and redraw
   rather than patch anything more than a small removal.
+- **PI-0203, failed.** A test run's temporary folder grew to 11 GB, filled the shared disk and broke a release
+  assembly part way through. Give each test run its own temporary folder, delete it after the run, and have a long
+  build read the free space and refuse before it starts.
