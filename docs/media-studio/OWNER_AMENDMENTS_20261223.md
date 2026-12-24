@@ -955,3 +955,16 @@ has passed on the exact file, with an independent FV-1 result of 95 or more. It 
 nothing else: every review, rights and platform check, the written verdict, the synthetic-content answer and the record
 of who did what stand. Nothing records that the owner watched, reviewed or pressed. Claude does not upload or publish.
 Shorts, Instagram, the website and every other title are not covered.
+
+## CI. One paid Gemini review of the final Earth film (24 December 2026)
+
+Asked "Do you allow one paid Gemini review of the final Earth film?", after being told that a comment on pull request 136
+spoke of an Earth-only amendment that had not reached the session, that the last picture-and-sound pair had reserved about
+US$1.63 inside the US$10 monthly limit, and that it would not make the film publishable on its own, the owner answered:
+
+> "Allow one Earth review"
+
+Scope. One paid Gemini review request, for the final Earth film, inside the existing US$8 soft and US$10 hard month limits,
+reserved in the one shared ledger by its one writer before dispatch, with no retry and no second request. It lifts the
+no-paid-call direction of sections CF and CH for that one request only. No threshold, rule, rights step or release
+condition changes, and no other paid call is covered.
