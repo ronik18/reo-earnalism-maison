@@ -11298,11 +11298,18 @@
     "sha256": "b1443346d98df717d7a399dd72c00a7d21347f4de1748c601c4093305672fa28",
     "what": "the owner's selection of this version as the standard intro (27 October 2026) and the hashes of both videos; the sound record beside it says original synthesis and no third-party samples"
    },
-   "commercial_use": "unverified",
-   "regions": [],
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
    "attribution": null,
    "ai_generated": false,
-   "notes": "Added 24 December 2026 by the release preparer of V13: a record of what the film uses, not a rights review. Picture made by the repository's animation source; sound in sound-provenance.json. The fonts inside the animation and the logo artwork's own authorship are not recorded here: open. Later on 24 December the owner attested: 'Earnalism logo was designed by me.' (docs/media-studio/OWNER_AMENDMENTS_20261223.md section BS). That is the owner's attestation of authorship, not a rights review; the fonts remain open. Rights review of 24 December 2026 by an automated independent model reviewer (made none of the assets or evidence; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-review-v17-20261224.md. Own picture (brand_sting source, no font reference found) and own sound (combined-sound-provenance.json: original_synthesis true, no third-party samples). Commercial use left unverified only for the Remotion eligibility fact.",
+   "notes": "Added 24 December 2026 by the release preparer of V13: a record of what the film uses, not a rights review. Picture made by the repository's animation source; sound in sound-provenance.json. The fonts inside the animation and the logo artwork's own authorship are not recorded here: open. Later on 24 December the owner attested: 'Earnalism logo was designed by me.' (docs/media-studio/OWNER_AMENDMENTS_20261223.md section BS). That is the owner's attestation of authorship, not a rights review; the fonts remain open. Rights review of 24 December 2026 by an automated independent model reviewer (made none of the assets or evidence; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-review-v17-20261224.md. Own picture (brand_sting source, no font reference found) and own sound (combined-sound-provenance.json: original_synthesis true, no third-party samples). Commercial use left unverified only for the Remotion eligibility fact. Rights review of 24 December 2026, second entry, by the same automated independent model reviewer (not the owner, not a lawyer): the Remotion point left open earlier the same day is answered. Remotion licence, LICENSE.md at tag v4.0.539 (https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.539/LICENSE.md, read 24 December 2026, sha256 bd65083b940f61904f6ef298aade918a7cad72a3e35bc406e36fab365844b673): the free licence covers \"a for-profit organization with up to 3 employees\", \"commercially for the purpose of creating videos and images\". Headcount is the owner's statement of 24 December (OWNER_AMENDMENTS_20261223.md section CK): 2 employees including the owner; not independently checked. Own picture and own synthesised sound as recorded. No territorial limit stated in the licence. If the headcount passes three, look again before Remotion is used.",
    "origin": "script_synthesised",
    "ownership_claim": "owner_authorised_use",
    "exclusive_claim": false,
@@ -11314,8 +11321,7 @@
     "kind": "owner's statement, not a system finding"
    },
    "open": [
-    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row",
-    "the animation is rendered with Remotion 4.0.539, whose free licence covers an individual or a for-profit organisation with up to 3 employees; no record states Earnalism's headcount (close with the owner's one line, or a Remotion company licence if more than 3)"
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
    ],
    "review_history": [
     {
@@ -11327,10 +11333,29 @@
       "regions": [],
       "open": null
      }
+    },
+    {
+     "at": "2026-12-24",
+     "by": "automated independent model reviewer",
+     "basis": "Remotion licence, LICENSE.md at tag v4.0.539 (https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.539/LICENSE.md, read 24 December 2026, sha256 bd65083b940f61904f6ef298aade918a7cad72a3e35bc406e36fab365844b673): the free licence covers \"a for-profit organization with up to 3 employees\", \"commercially for the purpose of creating videos and images\". Headcount is the owner's statement of 24 December (OWNER_AMENDMENTS_20261223.md section CK): 2 employees including the owner; not independently checked. Own picture and own synthesised sound as recorded. No territorial limit stated in the licence. If the headcount passes three, look again before Remotion is used.",
+     "previous": {
+      "commercial_use": "unverified",
+      "regions": [],
+      "open": [
+       "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row",
+       "the animation is rendered with Remotion 4.0.539, whose free licence covers an individual or a for-profit organisation with up to 3 employees; no record states Earnalism's headcount (close with the owner's one line, or a Remotion company licence if more than 3)"
+      ]
+     }
     }
    ],
    "ledger_generator": "skills/earnalism-video/software/brand_sting/combined.tsx and combined_sound.py",
-   "ledger_date": "selected 2026-10-27 (standard-intro v1 manifest)"
+   "ledger_date": "selected 2026-10-27 (standard-intro v1 manifest)",
+   "owner_statement_headcount": {
+    "quote": "Yes, 2 employees including owner.",
+    "at": "2026-12-24",
+    "record": "@repo/docs/media-studio/OWNER_AMENDMENTS_20261223.md",
+    "kind": "owner's statement, not a system finding"
+   }
   },
   {
    "id": "logo-video-intro-portrait",

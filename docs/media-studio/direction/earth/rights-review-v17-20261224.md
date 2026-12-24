@@ -111,3 +111,15 @@ Both provider readings assume the account holder is outside the EEA, the UK and 
 `rights/disclosure.json` still describes master V15's next-film preview as this film's shot 64; end sequence v8 shows the
 next film's ocean picture. It needs correcting before the disclosure gate can be reviewed. Blender's own pages could not be
 reached (`www.blender.org` is outside this session's network settings).
+
+## Addendum, 24 December 2026 (about 20:42 UTC): headcount answered
+
+The owner stated: "Yes, 2 employees including owner." (`OWNER_AMENDMENTS_20261223.md` section CK). It is the owner's statement,
+not independently checked. Remotion's `LICENSE.md` at tag `v4.0.539`, the version used
+(https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.539/LICENSE.md, read today, sha256
+`bd65083b940f61904f6ef298aade918a7cad72a3e35bc406e36fab365844b673`), gives the free licence to "a for-profit organization
+with up to 3 employees", "commercially for the purpose of creating videos and images". The `main` copy read at the same time
+has the same eligibility words. `logo-video-intro-landscape` is now `commercial_use: yes` with the six regions; the earlier
+value is kept in `review_history`. This supersedes the "unverified" line for that row and the Remotion closing step above.
+Its `asset_rights` review record is still not filed, so the gate stays HOLD. The licence says it will change in Remotion 5.0,
+and the position is looked at again if the headcount passes three. Only that row was changed. Not legal advice.
