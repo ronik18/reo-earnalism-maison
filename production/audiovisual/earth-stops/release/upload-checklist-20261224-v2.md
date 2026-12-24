@@ -33,11 +33,19 @@ allowed by section BR item 6 (Private only, never Unlisted, Public or Scheduled)
 
 ## Stage 3: public, on the same video ID
 
-1. The public payload reviewed for this same package and video ID, every final check, `rights/publication-contract.json`
-   bound to the exact files and ID, the release gate passing and a written verdict PUBLISH (what was checked, by what,
-   and what nobody judged). No held result is relabelled.
-2. Re-read the channel, the video and the settings, then change that one video to **Public**. Never upload a second copy.
-3. Record who did it (ChatGPT, under CH), when, the video ID and the file's sha256. Do not record that the owner
-   watched or pressed.
+The wording list grows when the verdict changes and again with every later gate record, so the order matters.
+
+1. Finish all substantive evidence for this package and video ID: the private checks, the reviewed public payload,
+   every remaining row, and `rights/publication-contract.json` bound to the exact files and ID.
+2. Write the verdict for that package (PUBLISH or DO NOT PUBLISH: what was checked, by what, what nobody judged).
+3. Only if every condition of section CH holds, record the gates that need the owner's words (`human` and `c7`), quoting
+   CH exactly and naming who actually records them. They are not filled earlier.
+4. Recompute the release gate to get the final wording list. An independent reader who did not produce the package reads
+   that list, opens every listed file that is not text and records `rights/wording-read.json`. Write nothing else to the
+   gate's ledgers afterwards.
+5. Recompute once more: package unchanged, wording read current, gate PASS. Otherwise stop.
+6. Re-read the channel, the video and the settings, then change that one video to **Public**. Never upload a second copy.
+7. Record who did it (ChatGPT, under CH), when, the video ID and the file's sha256. Do not record that the owner
+   watched or pressed. No held result is relabelled, no read is backdated.
 
 The Learn-page player, Shorts and Instagram are not covered by CH.
