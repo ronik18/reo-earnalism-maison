@@ -831,3 +831,18 @@ Root's reading: the owner presses publish only after root says PUBLISH, and root
 stands behind it. Root cannot listen or watch in real time, so it claims neither. It does not by itself authorise spending
 (section AY's zero still stands for paid review) or change a frozen contract row: Earth's contract still asks for a
 person-reviewed caption file (R-F1) and an end-to-end review by a person (X-C7, the "human" dimension).
+
+## CA. Gemini review for Earth, in place of the person reviews (owner answer, 24 December 2026)
+
+Root asked: "Should I use Gemini to review Earth's sound and video, and replace those two person-review rules with its
+review?", after saying that Gemini has been tested on wrong words, numbers and joins and obvious picture faults, not on
+pace, feeling, loudness evenness or subtle motion, so a fault there could go public without anyone having noticed it, and
+that each sound or video review reserves about US$0.53 inside the existing US$10 monthly limit. The owner answered:
+
+> Allow and replace rules
+
+Root's reading: Gemini review calls for Earth's sound and video are allowed again inside the existing US$8 soft and US$10
+hard month limits and the one ledger (section AY's zero is lifted for this only). The two rules are Earth contract rows
+R-F1 (captions reviewed by a person) and X-C7 (the whole candidate reviewed end to end by a person), with the gate named
+for a person's viewing; they become contract version 8 after an independent read. No other row, pass mark or title
+changes. What no reviewer was tested on stays "nobody" in the publish verdict.
