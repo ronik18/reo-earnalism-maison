@@ -1,0 +1,17 @@
+{
+  "schema": "earnalism.critic-approval.v1",
+  "original": {
+    "slug": "megh-o-roudra",
+    "score": 100,
+    "source_sha256": "6053ed7ac78d4f52d614ee46ccad91d84b4292177c458bc8f1a3705b7a2a8575",
+    "review": "docs/evidence/original-reviews/megh-o-roudra/review-round-3.md",
+    "review_sha256": "d8b985b34396eaa772a442ce5141fdfa8b90e63d0c9b7bcd310cd53e1f9facfa"
+  },
+  "translation": {
+    "slug": "megh-o-roudra-en",
+    "score": 100,
+    "source_sha256": "f70d147d29c7bd49e30ed744c507147702b91317927a485c11a2ab0387f8acbe",
+    "review": "docs/evidence/translation-reviews/megh-o-roudra-en/review-round-5.md",
+    "review_sha256": "ddf5eb995f9ce859d568965d185ae3619c30ea5b90128c0bc76276ec25cbac2f"
+  }
+}

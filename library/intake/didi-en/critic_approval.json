@@ -1,0 +1,17 @@
+{
+  "schema": "earnalism.critic-approval.v1",
+  "original": {
+    "slug": "didi",
+    "score": 100,
+    "source_sha256": "d88e33c75133a507e60eb463f7326c51ca9438ed4e7158f52dacfb27ace88c27",
+    "review": "docs/evidence/original-reviews/didi/review-round-3.md",
+    "review_sha256": "d7c1f964623dd692f6de27dba88d800db2342a80bd789ce4a0710990026bec33"
+  },
+  "translation": {
+    "slug": "didi-en",
+    "score": 100,
+    "source_sha256": "957bb2aa6a03de2baddddaa5d61f5871524c6bfa7354597e156710ad4b7255a8",
+    "review": "docs/evidence/translation-reviews/didi-en/review-round-5.md",
+    "review_sha256": "b583715ffdb9394abcfaf1d49be4955787dc9a4b0fd7a68257d564f660da461a"
+  }
+}

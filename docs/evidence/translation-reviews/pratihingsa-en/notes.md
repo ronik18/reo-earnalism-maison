@@ -46,3 +46,28 @@ Smaller slips of spelling, spacing or pointing; none changes the sense:
 3. 90: "ইহাতে আর তুমি হাত দিতে পারিবে না": "this" may be the rescue as a whole or the pledging of his property; the English keeps it open.
 4. 95: "প্রতিজ্ঞা ভঙ্গ করিয়া": the story states no vow by Indrani; Ambika's in 48 (never to send her there again) is the nearest. She is the grammatical subject, so it is read as her own unstated vow: "broke her vow".
 5. 77: "এত বিশ্বাসের": Ambika's faithfulness, or the trust he gave; "such good faith" leans to the first.
+
+## 2026-12-24: brought up to the corrected original
+
+The Bengali was corrected to the 1895 print (`docs/evidence/original-reviews/pratihingsa/corrections.md`): source sha256 `57e97c32…` to `6f01bf0d…`. All 35 paragraphs that differ were read again, old and new Bengali against the English. 95 paragraphs against 95, kinds equal, one unit. English sha256 now `cb16c62addb37d0dd3139b100189671c107190fe1dc4ee1ce7b3029a11db07db`. Where this section differs from the text above, this section is the later reading. The review rounds in this folder scored the earlier texts.
+
+### Changed (2)
+- **66** `কিছুমাত্র না।` to `না!`.
+  - Old: "“Nothing whatever.”"
+  - New: "“Nothing whatever!”"
+- **72** `রেখে দিন্‌।` to `দিন্‌!`.
+  - Old: "enough of this play-acting."
+  - New: "enough of this play-acting!"
+
+### No change needed (33)
+4, 6, 9, 11, 14, 19, 20, 28, 32, 33, 35, 41, 42, 43, 46, 48, 52, 54, 55, 58, 59, 62, 63, 67, 71, 78, 79, 80, 82, 84, 87, 88, 94.
+
+- Already read as the print has it: 4 (Mukunda Babus), 41 (arm of the chair), 42 (could not hide), 52 (babla, Ambika), 58 (Binod's taking of money; cannot keep it locked in), 62 (Nayantara), 63 (Ambika), 66 (office, Indrani), 80 (Ambika's anger).
+- 33 `তাহাকে` to `তাঁহাকে`: "him", Gaurikanta, as before. 54 `করিয়া` to `করিয়াও`: emphatic only; "could not do without depending on others" holds.
+- The rest is spelling, spacing, hyphen or dash pointing, with no change of sense.
+
+### Misprints now in the source, translated as the intended word
+- 32 রালিকা: বালিকা ("the little girl Nayantara").
+- 52 সুন্দর ঘনের: সুন্দরবনের ("the Sundarbans"). This replaces the reading `ধনের` listed above.
+
+The other "Misprint readings" and uncertain lines 1 and 2 above are settled: the source now has these words, apart from the print's own two slips just listed.

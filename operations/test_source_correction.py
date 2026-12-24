@@ -21,11 +21,11 @@ from django.test import SimpleTestCase, TestCase, override_settings
 from django.utils import timezone
 
 from operations.management.commands import publish_cleared_editions as command
-from operations.test_publish_packets import (CLEARANCE, CORRECTED_CLEARANCE, as_first_published, first_published_bytes,
+from operations.test_publish_packets import (CLEARANCE, CORRECTED_CLEARANCE, FROZEN, as_first_published, first_published_bytes,
                                               write_critic_approval)
 
 SLUG = "kshudhita-pashan"
-REPO = Path(command.ROOT)  # captured before any test patches command.ROOT
+REPO = FROZEN  # the packets and clearance records of the 27 Nov 2026 correction, unchanged by later corrections
 PACKET = REPO / "library" / "intake" / SLUG
 EN_PACKET = REPO / "library" / "intake" / "kshudhita-pashan-en"
 COVER = f"library/intake/{SLUG}/cover_provenance.json"

@@ -1,0 +1,17 @@
+{
+  "schema": "earnalism.critic-approval.v1",
+  "original": {
+    "slug": "atithi",
+    "score": 100,
+    "source_sha256": "e3dce34acb1969ef0fea1e8a97e6f6c178c61b83ef294d6e076fc9d61dce41a9",
+    "review": "docs/evidence/original-reviews/atithi/review-round-3.md",
+    "review_sha256": "feabd8114ac366c7991f5d45328ddc99796262d6f844bad2049a3a46f5b24c3c"
+  },
+  "translation": {
+    "slug": "atithi-en",
+    "score": 100,
+    "source_sha256": "0f975ada82198c3caef37ea0a8bf28c320e04cca4977f16436d4c72ac218df6a",
+    "review": "docs/evidence/translation-reviews/atithi-en/review-round-4.md",
+    "review_sha256": "ba87d95c904eb50d173f09e5dd3ae81fec8f6b302a24d39f9eaaf2cdab284e53"
+  }
+}

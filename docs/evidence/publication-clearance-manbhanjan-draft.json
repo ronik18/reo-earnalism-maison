@@ -148,8 +148,281 @@
      "quality": 4
     }
    ],
-   "source_sha256": "f7c887ccee0a9cfa9d9eb6f8bcda0c118cfa65bbc4c9521760ad03b46ff22266",
-   "source_bytes": 55273,
+   "source_sha256": "894b76dfcc5c2a4adf6b4946681251f25272fee66bb86b3a7e2256b26a4c812c",
+   "source_bytes": 55327,
+   "source_correction": {
+    "date": "2026-12-23",
+    "kind": "scan_verified_text_correction",
+    "verified_from": "printed page images of the গল্প-দশক (1895) scan on Wikimedia Commons / bn.wikisource, compared by a critic and a second reader, both AI",
+    "revises": {
+     "clearance_record": "docs/evidence/publication-clearance-manbhanjan-draft.json",
+     "clearance_record_sha256": "e1db6c0a8b70d2b3e404e98f85c6cebcae7a73a4d7ed25b8a2e7c02cfbee478a",
+     "source_sha256": "f7c887ccee0a9cfa9d9eb6f8bcda0c118cfa65bbc4c9521760ad03b46ff22266",
+     "source_bytes": 55273
+    },
+    "changes": [
+     {
+      "scan_page": "১১০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১০",
+      "scan_page_revision": 1416447,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 2,
+      "printed": "ঘেরা—বহির্দৃশ্য দেখিবার জন্য প্রাচীরের মাঝে মাঝে একটি করিয়া ইঁট ফাঁক দেওয়া আছে। শোবার ঘরে নানা বেশ এবং বিবেশ-বিশিষ্ট বিলাতী নারীমূর্ত্তির বাঁধানো এন্‌গ্রেভিং টাঙ্গানো রহিয়াছে; কিন্তু প্রবেশদ্বারের সম্মুখবর্ত্তী",
+      "transcription_had": "ঘেরা—বহিদৃর্শ্য দেখিবার জন্য প্রাচীরের মাঝে মাঝে একটি করিয়া ইট ফাঁক দেওয়া আছে। শোবার ঘরে নানা বেশ এবং বিবেশ-বিশিষ্ট বিলাতী নারীমূর্ত্তির বাঁধানে এন্‌গ্রেভিং টাঙ্গানো রহিয়াছে; কিন্তু প্রবেশদ্বারের সন্মুখবর্ত্তী",
+      "note": "Faults 1-3: বহির্দৃশ্য, বাঁধানো, সম্মুখবর্ত্তী. Round 2: ইঁট."
+     },
+     {
+      "scan_page": "১১০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১০",
+      "scan_page_revision": 1416447,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 3,
+      "printed": "ন্যায়,",
+      "transcription_had": "ন্যায়;",
+      "note": "Round 2: comma after ন্যায়, not a semicolon."
+     },
+     {
+      "scan_page": "১১১",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১১",
+      "scan_page_revision": 1516418,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 5,
+      "printed": "ছিঁড়িয়া দক্ষিণ বাহু আকাশে তুলিয়া সেটা বাতাসে উড়াইয়া দেয়—অমনি তাহার বালা বাজিয়া উঠে, তাহার অঞ্চল বিস্রস্ত্‌ হইয়া পড়ে, তাহার সুললিত বাহুর ভঙ্গীটি পিঞ্জরমুক্ত অদৃশ্য পাখীর মত অনন্ত আকাশে মেঘরাজ্যের অভিমুখে উড়িয়া চলিয়া যায়। হঠাৎ সে টব হইতে একটা মাটির ঢেলা তুলিয়া অকারণে ছুঁড়িয়া ফেলিয়া দেয়; চরণাঙ্গুলির উপর ভর দিয়া উচ্চ হইয়া দাঁড়াইয়া প্রাচীরের ছিদ্র দিয়া বৃহৎ বহির্জগৎটা একবার চট্‌ করিয়া দেখিয়া লয়—আবার ঘুরিয়া আঁচল ঘুরাইয়া চলিয়া আসে, আঁচলের চাবির গোচ্ছা ঝিন্ ঝিন্‌ করিয়া বাজিয়া উঠে। হয় ত আয়নার সম্মুখে গিয়া খোঁপা খুলিয়া ফেলিয়া অসময়ে চুল বাঁধিতে বসে; চুল বাঁধিবার দড়ি দিয়া কেশমূল বেষ্টন করিয়া সেই দড়ি কুন্দদন্তপংক্তিতে দংশন করিয়া ধরে, দুই বাহু উর্দ্ধে তুলিয়া মস্তকের পশ্চাতে বেণীগুলিকে দৃঢ় আকর্ষণে কুণ্ডলায়িত করে—চুল বাঁধা শেষ করিয়া হাতের সমস্ত কাজ ফুরাইয়া যায়—তখন সে আলস্যভরে",
+      "transcription_had": "ছিঁঁড়িয়া দক্ষিণ বাহু আকাশে তুলিয়া সেটা বাতাসে উড়াইয়া দেয়—অমনি তাহার বালা বাজিয়া উঠে, তাহার অঞ্চল বিস্রস্ত হইয়া পড়ে, তাহার সুললিত বাহুর ভঙ্গীটি পিঞ্জরমুক্ত অদৃশ্য পাখীর মত অনন্ত আকাশে মেঘরাজ্যের অভিমুখে উড়িয়া চলিয়া যায়। হঠাৎ সে টব হইতে একটা মাটির ঢেলা তুলিয়া অকারণে ছুঁড়িয়া ফেলিয়া দেয়; চরণাঙ্গুলির উপর ভর দিয়া উচ্চ হইয়া দাঁড়াইয়া প্রাচীরের ছিদ্র দিয়া বৃহৎ বহির্জগৎটা একবার চট্‌ করিয়া দেখিয়া লয় আবার ঘুরিয়া আঁচল ঘুরাইয়া চলিয়া আসে, আঁচলের চাবির গোচ্ছা ঝিন্ ঝিন্‌ করিয়া বাজিয়া উঠে। হয় ত আয়নার সম্মুখে গিয়া খোঁপা খুলিয়া ফেলিয়া অসময়ে চুল বাঁধিতে বসে; চুল বাঁধিবার দড়ি দিয়া কেশমূল বেষ্টন করিয়া সেই দড়ি কুন্দদন্তপংক্তিতে দংশন করিয়া ধরে, দুই বাহু উর্দ্ধে তুলিয়া মস্তকের পশ্চাতে বেণীগুলিকে দৃঢ় আকর্ষণে কুণ্ডলায়িত করে—চুল বাঁধা শেষ করিয়া হাতের সমস্ত কাজ ফুরাইয়া যায়—তখন সে আলস্যভয়ে",
+      "note": "Faults 4 (p.111) and 5, 6 (p.112): ছিঁড়িয়া; dash after লয়; আলস্যভরে. Round 2: hasanta in বিস্রস্ত্‌."
+     },
+     {
+      "scan_page": "১১৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১৩",
+      "scan_page_revision": 1505792,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 7,
+      "printed": "অভিমানেরও অসদ্ভাব ছিল",
+      "transcription_had": "অভিমানেরও অসম্ভব ছিল",
+      "note": "Fault 7: printed অসদ্ভাব, the transcription had অসম্ভব."
+     },
+     {
+      "scan_page": "১১৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১৪",
+      "scan_page_revision": 1473454,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 11,
+      "printed": "সেই জগৎটিকে সে",
+      "transcription_had": "সেই জগৎটকে সে",
+      "note": "Fault 8: জগৎটিকে."
+     },
+     {
+      "scan_page": "১১৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১৪",
+      "scan_page_revision": 1473454,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 12,
+      "printed": "একটি সুরসিকা দাসী আছে, তাহার নাম সুধো, অর্থাৎ সুধামুখী। সে গান গাহিত, নাচিত, ছড়া কাটিত, প্রভুপত্নীর রূপের ব্যাখ্যা করিত, এবং অরসিকের হস্তে এমন রূপ নিষ্ফল হইল বলিয়া আক্ষেপ করিত। গিরিবালার যখন তখন এই সুধাকে নহিলে চলিত না। উল্টিয়া পাল্টিয়া সে নিজের মুখের শ্রী, দেহের গঠন, বর্ণের উজ্জ্বলতা সম্বন্ধে বিস্তৃত সমালোচনা শুনিত; মাঝে মাঝে তাহার প্রতিবাদ করিত, এবং পরম পুলকিত চিত্তে সুধোকে মিথ্যাবাদিনী চাটুভাষিণী বলিয়া গঞ্জনা করিতে ছাড়িত না;—সুধো তখন",
+      "transcription_had": "একটি সুরসিক দাসী আছে, তাহার নাম সুধো, অর্থাৎ সুধামুখী। সে গান গাহিত, নাচিত, ছড়া কাটিত, প্রভুপত্নীর রূপের ব্যাখ্যা করিত, এবং অরসিকের হস্তে এমন রূপ নিষ্ফল হইল বলিয়া আক্ষেপ করিত। গিরিবালার যখন তখন এই সুধাকে নহিলে চলিত না। উল্টিয়া পাল্টিয়া সে নিজের মুখের শ্রী, দেহের গঠন, বর্ণের উজ্জ্বলতা সম্বন্ধে বিস্তৃত সমালোচনা শুনিত; মাঝে মাঝে তাহার প্রতিবাদ করিত, এবং পরম পুলকিত চিত্তে সুধোকে মিথ্যাবাদিনী চাটুভাষিণী বলিয়া গঞ্জনা করিতে ছাড়িত না; সুধো তখন",
+      "note": "Faults 9 (p.114) and 10 (p.115): সুরসিকা; semicolon and dash before সুধো."
+     },
+     {
+      "scan_page": "১১৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১৫",
+      "scan_page_revision": 1738142,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 13,
+      "printed": "শব্দে শূন্য ছাতের উপরে আপন জয়গান ঝঙ্কৃত করিয়া",
+      "transcription_had": "শব্দে শূন্য হাতের উপরে আপন জয়গান ঝংকৃত করিয়া",
+      "note": "Faults 12, 13: শূন্য ছাতের (roof), not হাতের (hand); ঝঙ্কৃত."
+     },
+     {
+      "scan_page": "১১৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১৫",
+      "scan_page_revision": 1738142,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 15,
+      "printed": "স্বামীর মুখেই শুনিয়াছে। তখনও",
+      "transcription_had": "স্বামীর মুখেই নিয়াছে। তখনও",
+      "note": "Fault 14: printed শুনিয়াছে, the transcription had নিয়াছে."
+     },
+     {
+      "scan_page": "১১৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১৬",
+      "scan_page_revision": 1505795,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 17,
+      "printed": "কহিল, বস্ত্রখণ্ডাবৃত দগ্ধকাষ্ঠের",
+      "transcription_had": "কহিল, বস্ত্র খণ্ডাবৃত দগ্ধকাষ্ঠের",
+      "note": "Fault 15: বস্ত্রখণ্ডাবৃত is broken at a line end in print and is rejoined."
+     },
+     {
+      "scan_page": "১১৭",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১৭",
+      "scan_page_revision": 1956867,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 18,
+      "printed": "লোকময়, বাদ্যসঙ্গীত-মুখরিত, দৃশ্যপট-শোভিত",
+      "transcription_had": "লোকময়, বাদ্যসঙ্গীত মুখরিত, দৃশ্যপট-শোভিত",
+      "note": "Fault 16: বাদ্যসঙ্গীত-মুখরিত; the hyphen printed at the line end is kept as a compound hyphen."
+     },
+     {
+      "scan_page": "১১৭",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১৭",
+      "scan_page_revision": 1956867,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 19,
+      "printed": "দর্শকগণ মুহূর্ত্তে স্থির নিস্তব্ধ হইয়া বসিল, রঙ্গমঞ্চের সম্মুখবর্ত্তী আলোকমালা উজ্জ্বলতর হইয়া উঠিল, পট উঠিয়া গেল, একদল সুসজ্জিত নটী ব্রজাঙ্গনা সাজিয়া সঙ্গীত-সহযোগে নৃত্য করিতে লাগিল, দর্শকগণের করতালি ও প্রশংসাবাদে নাট্যশালা থাকিয়া থাকিয়া ধ্বনিত কম্পিত হইয়া উঠিল, তখন গিরিবালার তরুণ দেহের রক্ত লহরী উন্মাদনায় আলোড়িত হইতে লাগিল। সেই সঙ্গীতের তানে, আলোক ও আভরণের ছটায়, এবং সম্মিলিত প্রশংসাধ্বনিতে সে",
+      "transcription_had": "দর্শকগণ মুহূর্ত্তের স্থির নিস্তব্ধ হইয়া বসিল, রঙ্গমঞ্চের সম্মুখবর্তী আলোকমালা উজ্জ্বলতর হইয়া উঠিল, পট উঠিয়া গেল, একদল সুসজ্জিত নটী ব্রজাঙ্গনা সাজিয়া সঙ্গীত-সহযোগে নৃত্য করিতে লাগিল, দর্শকগণের করতালি ও প্রশংসাবাদে নাট্যশালা থাকিয়া থাকিয়া ধ্বনিত কম্পিত হইয়া উঠিল, তখন গিরিবালার তরুণ দেহের রক্ত লহরী উন্মাদনায় আলোড়িত হইতে লাগিল। সেই সঙ্গীতের তানে, আলোক ও আভরণের ছটায়, এবং সম্মিলিত প্রশংসা ধ্বনিতে সে",
+      "note": "Faults 17-19: মুহূর্ত্তে; সম্মুখবর্ত্তী; প্রশংসাধ্বনিতে (broken at a line end in print, rejoined)."
+     },
+     {
+      "scan_page": "১১৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১৮",
+      "scan_page_revision": 1505799,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 21,
+      "printed": "কেমন দোর্দ্দণ্ডপ্রতাপ তাহা সে কানে শুনিয়াছে অনুমান করিয়াছে মাত্র—আজ দীপের আলোকে, গানের সুরে, সুদৃশ্য",
+      "transcription_had": "কেমন, দোর্দ্দণ্ডপ্রতাপ তাহা সে কানে শুনিয়াছে অনুমান করিয়াছে মাত্র—আজ দীপের আলোকে; গানের সুরে, সুদৃশ্য,",
+      "note": "Review suspects: only small specks, no comma, after কেমন and after সুদৃশ্য. Round 2: comma after আলোকে, not a semicolon."
+     },
+     {
+      "scan_page": "১১৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১৮",
+      "scan_page_revision": 1505799,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 22,
+      "printed": "উপক্রম করিল; গিরিবালা মন্ত্রমুগ্ধের মত বসিয়া রহিল। এখান হইতে উঠিয়া যে বাড়ি যাইতে হইবে একথা তাহার মনে ছিল না। সে ভাবিতেছিল, অভিনয় বুঝি ফুরাইবে না, যবনিকা আবার উঠিবে, রাধিকার নিকট শ্রীকৃষ্ণের পরাভব, জগতে ইহা ছাড়া আর কোন বিষয় উপস্থিত নাই। সুধো কহিল, বৌঠাকুরুণ, কর",
+      "transcription_had": "উপক্রম করিল। গিরিবালা মন্ত্রমুগ্ধের মত বসিয়া রহিল। এখান হইতে উঠিয়া যে বাড়ি যাইতে হইবে একথা তাহার মনে ছিল না। সে ভাবিতেছিল, অভিনয় বুঝি ফুরাইবে না, যবনিকা আবার উঠিবে, রাধিকার নিকট কৃষ্ণের পরাভব, জগতে ইহা ছাড়া আর কোন বিষয় উপস্থিত নাই। সুধো কহিল, বৌঠাকুণ, কর",
+      "note": "Faults 20, 21 (p.118) and 22 (p.119): semicolon after করিল; শ্রীকৃষ্ণের; বৌঠাকুরুণ."
+     },
+     {
+      "scan_page": "১১৯",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১৯",
+      "scan_page_revision": 1505801,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 23,
+      "printed": "শক্যার উপরে একটি পুরাতন মশারি বাতাসে অল্প অল্প দুলিতেছে; তাহার প্রতিদিনের জগৎ অত্যন্ত বিশ্রী বিরস এবং তুচ্ছ বলিয়া ঠেকিতে লাগিল। কোথায় সেই সৌন্দর্য্যময় আলোকময় সঙ্গীতময় রাজ্য যেখানে সে আপনার সমস্ত মহিমা বিকীর্ণ করিয়া দিয়া জগতের কেন্দ্রস্থলে বিরাজ করিতে পারে—যেখানে",
+      "transcription_had": "শষ্যার উপরে একটি পুরাতন মশারি বাতাসে অল্প অল্প দুলিতেছে; তাহার প্রতিদিনের জগৎ অত্যন্ত বিশ্রী বিরস এবং তুচ্ছ বলিয়া ঠেকিতে লাগিল। কোথায় সেই সৌন্দর্য্যময় আলোকময় সঙ্গীতময় রাজ্য যেখানে সে আপনার সমস্ত মহিমা বিকীর্ণ করিয়া দিয়া জগতের কেন্দ্রস্থলে বিরাজ করিতে পারে যেখানে",
+      "note": "Fault 24: dash after করিতে পারে. Round 2: the print has a ক্য sort in শক্যার, kept as printed."
+     },
+     {
+      "scan_page": "১১৯",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১১৯",
+      "scan_page_revision": 1505801,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 24,
+      "printed": "কালক্রমে তাহার সেই",
+      "transcription_had": "কালক্রমে তার সেই",
+      "note": "Fault 25: তাহার."
+     },
+     {
+      "scan_page": "১২২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২২",
+      "scan_page_revision": 1505806,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 31,
+      "printed": "উঠিল না—",
+      "transcription_had": "উঠিল না।",
+      "note": "Fault 27: a dash, not a danda, after উঠিল না."
+     },
+     {
+      "scan_page": "১২২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২২",
+      "scan_page_revision": 1505806,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 35,
+      "printed": "মত হূহু করিয়া বহিয়া গেল—টবভরা ফুটন্ত বেলফুলের গন্ধ ছাদময় ছড়াইয়া দিয়া গেল—গিরিবালার চূর্ণ",
+      "transcription_had": "মত হুহু করিয়া বহিয়া গেল —টবভরা ফুটন্ত বেলফুলের গন্ধ ছাদময় ছড়াইয়া দিয়া গেল —গিরিবালার চূর্ণ",
+      "note": "Faults 28-30: হূহু; no space before either dash."
+     },
+     {
+      "scan_page": "১২৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২৩",
+      "scan_page_revision": 1505808,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 36,
+      "printed": "ঘরে চল।—আজ সে",
+      "transcription_had": "ঘরে চল। —আজ সে",
+      "note": "Fault 31: no space between the danda and the dash."
+     },
+     {
+      "scan_page": "১২৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২৩",
+      "scan_page_revision": 1505808,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 37,
+      "printed": "পারিব না—তুমি চাবি",
+      "transcription_had": "পারিব না —তুমি চাবি",
+      "note": "Fault 32: no space before the dash."
+     },
+     {
+      "scan_page": "১২৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২৩",
+      "scan_page_revision": 1505808,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 42,
+      "printed": "ভাঙ্গিয়া নাস্তানাবুদ্ করিয়া তুলিল।",
+      "transcription_had": "ভাঙ্গিয়া নাস্তানাবুদ করিয়া তুলিল।",
+      "note": "Fault 33: নাস্তানাবুদ্ (final hasanta)."
+     },
+     {
+      "scan_page": "১২৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২৫",
+      "scan_page_revision": 1505812,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 47,
+      "printed": "নিষেধ করিল—কিন্তু বাড়ির",
+      "transcription_had": "নিষেধ করিল —কিন্তু বাড়ির",
+      "note": "Fault 34: no space before the dash."
+     },
+     {
+      "scan_page": "১২৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২৫",
+      "scan_page_revision": 1505812,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 49,
+      "printed": "উচ্চৈঃস্বরে বাহাবা দিত",
+      "transcription_had": "উচ্চৈঃস্বরে বাহবা দিত",
+      "note": "Fault 35: বাহাবা."
+     },
+     {
+      "scan_page": "১২৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২৫",
+      "scan_page_revision": 1505812,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 51,
+      "printed": "সহ্য করিতে না",
+      "transcription_had": "সহ্য করতে না",
+      "note": "Fault 36: করিতে."
+     },
+     {
+      "scan_page": "১২৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২৬",
+      "scan_page_revision": 1505815,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 57,
+      "printed": "কর্ম্ম করে—তাহার মুখে",
+      "transcription_had": "কর্ম্ম করে— তাহার মুখে",
+      "note": "Found while correcting: no space after the dash in করে—তাহার (line and page break after the dash, pp.126-127)."
+     },
+     {
+      "scan_page": "১২৭",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২৭",
+      "scan_page_revision": 1505816,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 60,
+      "printed": "ন্যায় অবজ্ঞাবজ্রপূর্ণ তীক্ষ্ণকটাক্ষ",
+      "transcription_had": "ন্যায় অজ্ঞাবজ্রপূর্ণ তীক্ষ্ণকটাক্ষ",
+      "note": "Fault 37: অবজ্ঞাবজ্রপূর্ণ."
+     },
+     {
+      "scan_page": "১২৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২৮",
+      "scan_page_revision": 1505818,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 63,
+      "printed": "সমস্ত কলিকাতা সহরের দর্শক",
+      "transcription_had": "সমস্ত কলিকাতা শহরের দর্শক",
+      "note": "Fault 38: সহরের."
+     }
+    ]
+   },
    "territory_terms": {
     "IN": {
      "status": "public_domain",

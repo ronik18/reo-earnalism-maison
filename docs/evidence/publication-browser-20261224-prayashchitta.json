@@ -1,0 +1,91 @@
+{
+ "schema": "earnalism.publication-browser-acceptance.v1",
+ "recorded_on": "2026-12-24",
+ "scope": "release_code_replica_staff_draft_review",
+ "method": "Chromium (Playwright, headless) against the release code (f1170044) serving a local PostgreSQL 16 replica on 127.0.0.1; no production, Render, Neon, Cloudflare or provider call. The served tree is a snapshot of the working tree (f1170044 plus the uncommitted corrected packets, translations and critic approvals); MAISON_DESIGN=tt, MAISON_FREE_ACCESS and MAISON_AUDIO on, private storage local (not R2), static/maison/dist from the release build. The replica first reproduced what is live: prayashchitta imported, evidenced with its 26 Nov browser record and published from a git-archive copy of f1170044 with the production publisher identity (649b8725-9f77-4dfd-bad9-74eacd7a973c, a local staff user) and the deterministic operation IDs; the live content sha256 matched that record. The approval under which it first went live was SIMULATED in that throwaway copy only (its clearance record marked OWNER_APPROVED). Then `revise --book prayashchitta` ran from the working tree and made draft revision 1810e556-b2a8-4b6c-a24a-a82cf68db1e4 of edition 82a2e6d1-e279-4179-85a0-d9d52361af05. The staff draft review serves a draft only while the edition has no live revision, so the review ran on a copy of that replica database in which the old live revision was withdrawn with the release code's own staff withdraw transition; the draft revision itself is unchanged (method of the 27 Nov kshudhita-pashan record). Signed in through the sign-in form as the replica staff publisher; desktop 1440x900 and mobile 390x844 (touch emulation); the title page (covers) and the reader (text). Not checked: a real device, Safari, Firefox, turning the pages of the book view (text and anchors were read from the reader document), R2 delivery, or anything on production.",
+ "criteria": [
+  "every paragraph rendered in order with its exact anchor and text (compared with the revision rows, themselves equal to the packet source.json)",
+  "front and back cover images load (800x1200) and are the packet's front.jpg/back.jpg bytes",
+  "no horizontal overflow",
+  "no page or console errors"
+ ],
+ "books": {
+  "prayashchitta": {
+   "status": "pass",
+   "sha256": "d19d7f6d3ac16d36dc3e9254f6e66c91c1b17c37da8a6c6a883a7165f3fd9b51",
+   "revision_id": "1810e556-b2a8-4b6c-a24a-a82cf68db1e4",
+   "source_sha256": "9d159df9de5fa0d5e29ac0e706601d066b1066ad08c8c7a91beaf731129dfb70",
+   "ui_locale": "bn",
+   "checks": {
+    "desktop": {
+     "cover_images": [
+      {
+       "side": "front",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      },
+      {
+       "side": "back",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      }
+     ],
+     "cover_img_elements_loaded": true,
+     "covers_loaded": true,
+     "paragraphs_rendered": 84,
+     "paragraphs_expected": 84,
+     "text_and_anchor_order_exact": true,
+     "paragraphs_with_layout_box": 84,
+     "first": "প্রথম পরিচ্ছেদ।",
+     "last": "সে দিন সভাস্থলে সংহিতার তর্ক আর উত্থাপিত হইতে পারিল না।",
+     "served_revision_is_target": true,
+     "draft_review_notice_shown": true,
+     "http_statuses": [
+      200,
+      200
+     ],
+     "horizontal_overflow": false,
+     "page_errors": []
+    },
+    "mobile": {
+     "cover_images": [
+      {
+       "side": "front",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      },
+      {
+       "side": "back",
+       "ok": true,
+       "w": 800,
+       "h": 1200,
+       "matches_packet_jpg": true
+      }
+     ],
+     "cover_img_elements_loaded": true,
+     "covers_loaded": true,
+     "paragraphs_rendered": 84,
+     "paragraphs_expected": 84,
+     "text_and_anchor_order_exact": true,
+     "paragraphs_with_layout_box": 84,
+     "first": "প্রথম পরিচ্ছেদ।",
+     "last": "সে দিন সভাস্থলে সংহিতার তর্ক আর উত্থাপিত হইতে পারিল না।",
+     "served_revision_is_target": true,
+     "draft_review_notice_shown": true,
+     "http_statuses": [
+      200,
+      200
+     ],
+     "horizontal_overflow": false,
+     "page_errors": []
+    }
+   }
+  }
+ }
+}

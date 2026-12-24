@@ -1,0 +1,17 @@
+{
+  "schema": "earnalism.critic-approval.v1",
+  "original": {
+    "slug": "apad",
+    "score": 100,
+    "source_sha256": "225975f08c6142a0e6f8dfb9b4c0410fc9e04eae9fbf1a6d23675b5e052eb286",
+    "review": "docs/evidence/original-reviews/apad/review-round-3.md",
+    "review_sha256": "7ab65e1741257ad33ee3b3512bb10a0de8bdc8e1d0a1443c18e1bf0cee5adb6f"
+  },
+  "translation": {
+    "slug": "apad-en",
+    "score": 100,
+    "source_sha256": "508677dcf298360dfa23c0b743957d4089792b1971a16287daff5362e0a79194",
+    "review": "docs/evidence/translation-reviews/apad-en/review-round-5.md",
+    "review_sha256": "422f7f0ac5e173af2432502717160ba95129f8870c694351d4f16ce85d3871d7"
+  }
+}

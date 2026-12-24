@@ -39,3 +39,26 @@ aus, jamun, sari, patnidar, naib, zamindar, pargana, sahib, Babu, Dada, Thakur, 
 - 93 সদর মহকুমা (the headquarters subdivision): given as "the headquarters town of the district".
 - 142 করুণ কোমল: করুণ may be "piteous" or "pitying"; the second is used.
 - 144 সর্ব্বভরমে: ভরম taken as ভ্রম, "error"; "illusion" is possible.
+
+## 2026-12-23: brought up to date with the scan-corrected original
+
+The original was corrected to the কথা-চতুষ্টয় (1894) scan: source sha256 `555131fb…acd44` → `6053ed7ac78d4f52d614ee46ccad91d84b4292177c458bc8f1a3705b7a2a8575`. 61 paragraphs changed; each changed passage was read old Bengali against new with its English paragraph. English source sha256 `a8adfa73…069d` → `a3f991abd9a0ad143dee3e8bc066f939a36d318057229f1d3541ed6516847dc7` (68340 bytes). 155 paragraphs, paragraph kinds and 1 unit, unchanged.
+
+### Changed in English
+
+| ¶ | Old English | New English | Why |
+|---|---|---|---|
+| 49 | …that thronged on every side. | …that thronged on every side. * | The printed footnote mark is now in the original. |
+| 50 (note) | This story was composed long before… | * This story was composed long before… | The same mark at the head of the footnote. |
+| 128 | went to serve five years in gaol. | went to serve five years in gaol! | The print has গেলেন! and not গেলেন। |
+
+### No change needed
+
+- Spelling, honorific, spacing, hyphen, dash, other punctuation, or a slip the translation had already read correctly: 5, 6, 7, 11, 13, 19, 20, 22, 27, 30, 31, 32, 33, 36, 39, 42, 55, 61, 63, 67, 68, 71, 75, 76, 77, 78, 79, 80, 81, 83, 84, 85, 86, 87, 91, 95, 99, 103, 107, 108, 109, 112, 113, 114, 116, 120, 124, 125, 127, 132, 133, 135, 144, 147, 150, 151, 154.
+- The print's own form, now in the original and rendered as meant: 80 ভগ্নংাশটুকু (ভগ্নাংশটুকু, "fraction"), 97 বালিতে (বলিতে, "I cannot say").
+
+### Earlier notes above that no longer apply
+
+- Under "Misprints read as meant", most readings were faults of the transcription, now corrected: গিরিবাল, দৌঁঁড়িয়া, কাহারে, কালে কালো, দুগ্রর্হবশতঃ, বৃত্তাস্ত, অব গত, শক্রগণ, জুলাইতে, ধারণ, শাখাশৃংখলিত, তাহার and জেলের as subjects, স্ত্রীলোকের, কুটরান্তরে, ফেলাদে, নিতিমুখ, ক্ষুদ্র মুখে / শাস্তি / মুখ and the broken letters.
+- Still in the print: 13 করিতে ছিল, 27 বাঘ্র, 148 কাশিরাম.
+- পাত (উল্টাইতেছেন) is the printed reading, not a slip.
