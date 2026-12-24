@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "key": "anchor-rahamat-default",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+          "note": "Better existing candidate, figure untouched (Rahamat: bag stripes recoloured); plain backdrop only. After the third blind review of 24 Dec.",
+          "op": "patch",
+          "sha256": "4e17adc442559b1d57432c0e93036f5e348c589f51b070edf94127f2799152a7"
+        }
+      ],
+      "source": {
+        "file": "anchor-rahamat-default--c2.png",
+        "job": "sheets-kabuliwala-redo2-20261216-l1of4"
+      }
+    },
+    {
+      "key": "anchor-constables-default",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1136,
+            1472
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-constables-default--v2.png",
+          "note": "Better existing candidate, figure untouched (Rahamat: bag stripes recoloured); plain backdrop only. After the third blind review of 24 Dec.",
+          "op": "patch",
+          "sha256": "a350f46fe61b4bc47bfa4ed39a29bcb3043ee4d1e56bddccf5b0714bdee9c7ab"
+        }
+      ],
+      "source": {
+        "file": "anchor-constables-default--c3.png",
+        "job": "sheets-kabuliwala-redo-20261215-l2of5"
+      }
+    }
+  ]
+}

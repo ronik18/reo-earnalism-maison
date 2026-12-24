@@ -1,0 +1,48 @@
+{
+ "items": [
+  {
+   "key": "anchor-rahamat-default",
+   "source": {
+    "job": "sheets-kabuliwala-redo2-20261216-l1of4",
+    "file": "anchor-rahamat-default--c2.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      928,
+      1664
+     ],
+     "feather": 0,
+     "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+     "sha256": "1e85d31940214d59c89b8f641eb908e623af0b7cb197c4feb36202ad6c89c65c",
+     "note": "Rahamat: fifth toe, turban end joined, hair to the shoulders, bag's far rim. Constables: staffs cut to short batons. After the fourth blind review of 24 Dec."
+    }
+   ]
+  },
+  {
+   "key": "anchor-constables-default",
+   "source": {
+    "job": "sheets-kabuliwala-redo-20261215-l2of5",
+    "file": "anchor-constables-default--c3.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      1136,
+      1472
+     ],
+     "feather": 0,
+     "file": "review/five-20261224/anchor-constables-default--v2.png",
+     "sha256": "915d48dd939758b40ed0ceb2a6707ce050539241fe9e68a7b7db549e6723095b",
+     "note": "Rahamat: fifth toe, turban end joined, hair to the shoulders, bag's far rim. Constables: staffs cut to short batons. After the fourth blind review of 24 Dec."
+    }
+   ]
+  }
+ ]
+}
