@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-24T04:03Z",
+ "updated_at": "2026-12-24T04:06Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -490,8 +490,8 @@
     "current cut or clean sources readable in this container",
     "native listener for the two pickups"
    ],
-   "status": "[2026-12-24] ACTIVE: feasibility and build. Codex has not replied on the pull request since 2026-12-23T18:26Z.",
-   "next_action": "rebuild from clean sources if they are here; otherwise name exactly what is missing",
+   "status": "[2026-12-24T04:08Z] STOOD DOWN: the timeline owner replied (pull request 136 comment 8019968731) that it is finishing the film; one timeline only. No draft made. || EARLIER: [2026-12-24] ACTIVE: feasibility and build. Codex has not replied on the pull request since 2026-12-23T18:26Z.",
+   "next_action": "none; repairs stay available to WS-B2",
    "blocker": "none yet",
    "evidence": [],
    "gpu": "none",
