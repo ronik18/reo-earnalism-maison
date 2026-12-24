@@ -21,11 +21,13 @@ from django.views.decorators.http import require_safe
 
 from core.api import DomainError
 
-KEY = "19658d40d8a802f1abb1362c42886971"
+# Replaced 24 Dec 2026: the first key was submitted before its file was deployed, and IndexNow kept refusing it
+# (403) without fetching the file again. Deploy the web service (which serves the file) before the cron (which sends it).
+KEY = "de0dbd643377d49d3ae6a0cd2de67470"
 API_HOST = "api.indexnow.org"
 MAX_URLS = 10000  # IndexNow's limit per request
 # Bump to submit the whole sitemap once more (for example after a change that opens many pages to indexing).
-SITEMAP_GENERATION = 3  # 3: title pages gained language alternates and a rotated shelf (24 Dec 2026)
+SITEMAP_GENERATION = 4  # 4: send everything again under the new key
 
 
 def enabled():
