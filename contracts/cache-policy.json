@@ -220,7 +220,8 @@
       "stale_if_error_seconds": 0,
       "headers_ref": "cache_admission.private_headers applies to grant response; the signed object response carries Cache-Control: private, no-store, max-age=0",
       "sw": "never intercept/cache film bytes, grant responses or signed URLs in P0",
-      "decision": "owner 2026-11-24: full films on Maison via R2; reels/Shorts/trailers on YouTube and other named social destinations"
+      "decision": "owner 2026-11-24: full films on Maison via R2; reels/Shorts/trailers on YouTube and other named social destinations",
+      "youtube_exception": "owner 2026-12-24: 'What Would Happen If Earth Stopped Rotating?' on the Learn page is played from the owner's YouTube upload (youtube-nocookie.com frame, loaded only on request) and no copy is stored for the site; contracts/learn-film.json. Other films are unchanged."
     }
   ],
   "cdn_configuration": {

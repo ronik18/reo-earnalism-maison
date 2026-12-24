@@ -20,6 +20,34 @@ class StreamCSPTests(SimpleTestCase):
         with override_settings(STREAM_CUSTOMER_HOST='customer-fixture.cloudflarestream.com; script-src *'):
             self.assertNotIn('embed.cloudflarestream.com',content_security_policy())
 
+@override_settings(FEATURES={'video':False}, RAZORPAY_ENABLED=False, PADDLE_ENABLED=False)
+class LearnFilmCSPTests(SimpleTestCase):
+    """The Learn page's film plays from YouTube (owner, 24 December 2026): one frame host, and only when a video is set."""
+    FILM={'youtube_video_id':'abcDEF12_-3'}
+
+    def directives(self):
+        from operations.middleware import content_security_policy
+        return dict(part.split(' ',1) for part in content_security_policy().split('; '))
+
+    @override_settings(LEARN_FILM=None)
+    def test_without_a_video_every_frame_stays_blocked(self):
+        directives=self.directives()
+        self.assertEqual(directives['frame-src'],"'none'")
+        self.assertNotIn('youtube',' '.join(directives.values()))
+
+    def test_a_video_allows_only_the_no_cookie_player_and_only_as_a_frame(self):
+        with override_settings(LEARN_FILM=None):before=self.directives()
+        with override_settings(LEARN_FILM=self.FILM):after=self.directives()
+        self.assertEqual(after.pop('frame-src'),'https://www.youtube-nocookie.com')
+        before.pop('frame-src')
+        self.assertEqual(after,before)
+
+    @override_settings(LEARN_FILM=FILM, RAZORPAY_ENABLED=True)
+    def test_the_player_joins_the_payment_frames(self):
+        self.assertEqual(self.directives()['frame-src'],
+                         'https://api.razorpay.com https://checkout.razorpay.com https://www.youtube-nocookie.com')
+
+
 class RuntimeBoundaryTests(TestCase):
     def test_real_postgresql_and_no_paid_features(self):
         self.assertEqual(connection.vendor, 'postgresql')

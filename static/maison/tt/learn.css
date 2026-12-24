@@ -3,6 +3,7 @@
 
    .tt-ln-title   a heading with something at its far end   .tt-ln-link   a 44px text link   .tt-ln-cover   makes a link's card or row its target
    .tt-ln-tracks  the tracks   .tt-ln-done   lessons finished, on the thread   .tt-ln-band   interview preparation
+   .tt-ln-film    the film: .tt-ln-screen (the poster with .tt-ln-play, then the player) beside its .tt-ln-facts
    .tt-ln-steps .tt-ln-step(.is-finished .is-next)   the lessons along their upright thread
    .tt-ln-page    one lesson: its text and the check. client/quiz.tsx draws the check and the finish button with the class names
                   of the present design (.answer .button .notice .text-link), so they are styled by those names here */
@@ -44,6 +45,18 @@ body.tt .tt-ln .tt-ln-about{margin:4px 0 12px;color:var(--tt-ink-soft);overflow-
 body.tt .tt-ln-band{margin-top:72px;padding:48px 0}
 body.tt .tt-ln-band .tt-h2{margin-top:8px}
 .tt-ln-band>.tt-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px}
+
+/* ---------- the film ---------- */
+.tt-ln-film{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:24px 32px}
+.tt-ln .tt-wrap>.tt-ln-film+section{margin-top:56px}
+.tt-ln-screen{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;background:var(--tt-ink);box-shadow:8px 18px 30px -22px var(--tt-ink-50)}
+.tt-ln-screen>:is(img,iframe){display:block;position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+/* The poster's words are on its left, above the button. */
+body.tt.tt.tt.tt main .tt-ln-play{position:absolute;left:16px;bottom:16px}
+body.tt .tt-ln-play:focus-visible{outline-color:var(--tt-gold-on-binding)}
+.tt-ln-facts{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+body.tt .tt-ln-facts .tt-h3{margin-top:12px}
+body.tt .tt-ln .tt-ln-ai{margin-bottom:12px;color:var(--tt-ink-soft);font-size:15px}
 
 /* ---------- one track ---------- */
 .tt-ln-locked{margin-top:24px;padding:24px;border-left:3px solid var(--tt-gold-line);background:var(--tt-paper-deep)}
@@ -115,6 +128,9 @@ body.tt .tt-ln-band{margin-top:48px}
 .tt-ln-mark{grid-row:1/span 2}
 .tt-ln-step>a{grid-column:2;justify-self:start;margin-top:4px}
 body.tt .tt-ln .tt-ln-quiz{padding:24px 16px}
+.tt-ln-film{grid-template-columns:minmax(0,1fr);gap:16px}
+.tt-ln .tt-wrap>.tt-ln-film+section{margin-top:40px}
+body.tt.tt.tt.tt main .tt-ln-play{left:8px;bottom:8px;min-height:44px;padding:8px 16px}
 }
 @media (forced-colors:active){
 .tt-ln .answer>input{appearance:auto}
