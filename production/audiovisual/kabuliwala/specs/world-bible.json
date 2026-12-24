@@ -46,20 +46,21 @@
    "appearance": "Mini, a slender Bengali girl dressed as a bride, a gentle oval face with lowered eyes, a red silk wedding sari with a gold border, its end drawn over her head, a curved row of small white sandal-paste dots above the brows, thin gold bangles",
    "anchor": "anchor-mini-bride-1 (standing shyly, face turned away)",
    "anchor_file": {
-    "path": "production/audiovisual/kabuliwala/stills/stills-a5e8d8f7/anchor-mini-bride-1--c3.png",
-    "sha256": "1fd1dd1f7f0b71ea64ebd27844e4c84bf8af82995035085bd2a5b89613732657",
-    "face_box": [
-     506,
-     155,
-     279,
-     309
-    ]
+    "path": "production/audiovisual/kabuliwala/touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-mini-bride--c1.png",
+    "sha256": "6f913df4089b168ff66ddef0206ae98620bd5e73b5d1b56374ed2e216887e85d"
    },
    "seed_family": "1200 series",
    "depiction": "see depiction_rules.mini_bride; owner decided 12 Dec 2026: the text's age, decorous framing",
    "anchor_refs": [
     "anchor-mini-bride"
-   ]
+   ],
+   "anchor_files": {
+    "bride": {
+     "path": "production/audiovisual/kabuliwala/touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-mini-bride--c1.png",
+     "sha256": "6f913df4089b168ff66ddef0206ae98620bd5e73b5d1b56374ed2e216887e85d",
+     "ref": "anchor-mini-bride"
+    }
+   }
   },
   "rahamat": {
    "speaker": "রহমত",
@@ -68,14 +69,8 @@
    "appearance_props": "a large striped brown-and-ochre woven cloth bag on a strap over his left shoulder; in f01s004 two or three small plain wooden grape boxes in one hand; in winter (f01s014-f01s017) a brown woollen shawl over the shoulders",
    "anchor": "anchor-rahamat-1 (smiling, bag on shoulder), anchor-rahamat-2 (seated on the ground, laughing)",
    "anchor_file": {
-    "path": "production/audiovisual/kabuliwala/stills/stills-a5e8d8f7/anchor-rahamat-1--c1.png",
-    "sha256": "6f64465fb82c501ed6f5c96cc11393b8f2ec7fde314fe9e14f4b851974a2212e",
-    "face_box": [
-     509,
-     143,
-     214,
-     240
-    ]
+    "path": "production/audiovisual/kabuliwala/touchup/touchup-kabuliwala-anchors-rahamat-i-20261224/anchor-rahamat-default--c1.png",
+    "sha256": "c74322c8aeaeecd96f24e41e9b1cebb9493d7de46b5828abd15905f72fbd23c0"
    },
    "seed_family": "2100 series",
    "anchor_wear": "a turban with several visible wound layers and a hanging end; a waistcoat with worn, softened edges; the bag visibly heavy and pulling its strap",
@@ -111,7 +106,14 @@
      ],
      "note": "appearance_props: in winter (f01s014-f01s017) a brown woollen shawl over the shoulders; f01s015 does not show him"
     }
-   ]
+   ],
+   "anchor_files": {
+    "default": {
+     "path": "production/audiovisual/kabuliwala/touchup/touchup-kabuliwala-anchors-rahamat-i-20261224/anchor-rahamat-default--c1.png",
+     "sha256": "c74322c8aeaeecd96f24e41e9b1cebb9493d7de46b5828abd15905f72fbd23c0",
+     "ref": "anchor-rahamat-default"
+    }
+   }
   },
   "rahamat_after": {
    "speaker": "রহমত",
@@ -161,14 +163,8 @@
    "later_when": "the wedding scenes f01s019-f01s028",
    "anchor": "anchor-narrator-1 (at his writing table), anchor-narrator-2 (the later look)",
    "anchor_file": {
-    "path": "production/audiovisual/kabuliwala/stills/stills-a5e8d8f7/anchor-narrator-1--c1.png",
-    "sha256": "7717cea99511a428ee9756d901cf79bb782a6c851fdcefa61e1490ada70b8691",
-    "face_box": [
-     586,
-     117,
-     209,
-     274
-    ]
+    "path": "production/audiovisual/kabuliwala/touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-narrator-default--c1.png",
+    "sha256": "e2e6fbe6dfb2a36bc8fae8938a558dab00655f0ad0f9539851d86f71308df7c5"
    },
    "seed_family": "3100 series",
    "anchor_wear": "a shawl falling from one shoulder",
@@ -223,7 +219,19 @@
      ],
      "note": "appearance_later: some eight years later, from the wedding morning (f01s019)"
     }
-   ]
+   ],
+   "anchor_files": {
+    "default": {
+     "path": "production/audiovisual/kabuliwala/touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-narrator-default--c1.png",
+     "sha256": "e2e6fbe6dfb2a36bc8fae8938a558dab00655f0ad0f9539851d86f71308df7c5",
+     "ref": "anchor-narrator-default"
+    },
+    "later": {
+     "path": "production/audiovisual/kabuliwala/touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-narrator-later--c1.png",
+     "sha256": "50835dbdd5fca7e9f2fc400c7f9cc8757e9881f9e12b966425ab20db13c1a61c",
+     "ref": "anchor-narrator-later"
+    }
+   }
   },
   "mother": {
    "speaker": "মিনির মা",
@@ -248,10 +256,20 @@
    "description": "two Calcutta police constables leading Rahamat bound along the lane on the winter morning (f01s016-f01s017)",
    "appearance": "two Calcutta police constables of the 1890s, lean men of about 35 with black moustaches, flat-wound red turbans, dark blue serge tunics belted at the waist, white trousers, short bamboo staffs",
    "anchor": "none: a pair seen at a middle distance or from behind; if a shot frames a constable's face, an anchor is added first",
-   "anchor_file": null,
+   "anchor_file": {
+    "path": "production/audiovisual/kabuliwala/touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-constables-default--c1.png",
+    "sha256": "915d48dd939758b40ed0ceb2a6707ce050539241fe9e68a7b7db549e6723095b"
+   },
    "seed_family": "5100 series",
    "identity": "group",
-   "period_check": "uniform colours to be confirmed by the plan reviewer against a period source before the first still (red turbans are the documented Calcutta constable mark; winter serge colour is an assumption)"
+   "period_check": "uniform colours to be confirmed by the plan reviewer against a period source before the first still (red turbans are the documented Calcutta constable mark; winter serge colour is an assumption)",
+   "anchor_files": {
+    "default": {
+     "path": "production/audiovisual/kabuliwala/touchup/touchup-kabuliwala-anchors-two-g-20261224/anchor-constables-default--c1.png",
+     "sha256": "915d48dd939758b40ed0ceb2a6707ce050539241fe9e68a7b7db549e6723095b",
+     "ref": "anchor-constables-default"
+    }
+   }
   },
   "lane_boys": {
    "speaker": null,
