@@ -1,6 +1,60 @@
 {
   "backend": "runpod",
   "colab_units": 0.0,
+  "error": null,
+  "files": [
+    {
+      "bytes": 1023417,
+      "path": "anchor-mini-default--c1.png",
+      "sha256": "c43bdab7fd6266ebabd096135920d81ab9e12f7a48b786cea3b3e2886ec23084"
+    },
+    {
+      "bytes": 1068011,
+      "path": "anchor-mini-default--c2.png",
+      "sha256": "e4f30490fbaf3625b41bfa9e55da26f7733183c086d63239845b17e936dd350a"
+    },
+    {
+      "bytes": 1156919,
+      "path": "anchor-mother-default--c1.png",
+      "sha256": "af64b2d51d1271309a14d011480095210b598d49934cc9e7dad25c9fc2ffd871"
+    },
+    {
+      "bytes": 1165939,
+      "path": "anchor-mother-default--c2.png",
+      "sha256": "5dc8e57c7b734f0762de72fe406529909321de3ee960f2861650b62753d1c7ee"
+    },
+    {
+      "bytes": 1041622,
+      "path": "anchor-rahamat-after--c1.png",
+      "sha256": "06c3cf6f1585c0b900c41caec5f93ae68f37b904a769a3db6757aa9e6e28be27"
+    },
+    {
+      "bytes": 1046381,
+      "path": "anchor-rahamat-after--c2.png",
+      "sha256": "3039c80a0c82f4e27e2bc27d653b31e17aa534b73243c6509043db052fec14d5"
+    },
+    {
+      "bytes": 3547897,
+      "path": "inputs.zip",
+      "sha256": "c6f95f6b691bbebd03de4eeaea2adf1e568f67aa1a6abb6adf40858ab00f2b41"
+    },
+    {
+      "bytes": 10093,
+      "path": "manifest.json",
+      "sha256": "e0a343d4c2e67ec969a179e7785bc77da926c4ff10fa2b6ef3b905c4e431ce37"
+    },
+    {
+      "bytes": 4477,
+      "path": "progress.jsonl",
+      "sha256": "91ff5f8589325bfd9e93f3f99af105233d422af7373507d79eea596a03245345"
+    },
+    {
+      "bytes": 3460,
+      "path": "sessions.jsonl",
+      "sha256": "cae8251122c9b83bc846f7ac8f9e394fe2c6fc7b94afa8cc57fd04558b385b26"
+    }
+  ],
+  "finished_at": "2026-12-24T04:53:55+00:00",
   "gpu": "A100-80GB+H100-80GB+H200",
   "inputs": {
     "bytes": 3547897,
@@ -8,13 +62,26 @@
     "sha256": "c6f95f6b691bbebd03de4eeaea2adf1e568f67aa1a6abb6adf40858ab00f2b41"
   },
   "job_id": "edit-kabuliwala-maskfix-round2-rp-20261224",
+  "modal_contacted_at": "2026-12-24T04:29:29+00:00",
   "pending_run_id": "edit-kabuliwala-maskfix-round2-rp-20261224#1",
   "provider_key": "edit-kabuliwala-maskfix-round2-rp-20261224#1",
   "r2_prefix": "gpu-jobs/kabuliwala/edit-kabuliwala-maskfix-round2-rp-20261224/run-1/",
   "requested_at": "2026-12-24T04:01:08+00:00",
+  "run": {
+    "backend": "runpod",
+    "error": null,
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "pod_id": "9uvong5ldrdpyn",
+    "run_id": "edit-kabuliwala-maskfix-round2-rp-20261224#1",
+    "seconds": 1449.616405723,
+    "status": "ok",
+    "usd": 0.8500389534670147
+  },
   "running_at": "2026-12-24T04:29:21+00:00",
   "schema": "earnalism.modal-request.v1",
-  "status": "running",
+  "seconds": 1449.616405723,
+  "status": "done",
   "title_root": "production/audiovisual/kabuliwala",
+  "usd": 0.8500389534670147,
   "worst_case_usd": 8.144364
 }
