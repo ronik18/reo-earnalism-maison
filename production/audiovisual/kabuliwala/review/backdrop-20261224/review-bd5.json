@@ -1,0 +1,63 @@
+{
+ "reviewer": "canon-subagent-kbbd4-20261224 (retest)",
+ "made_the_pictures": false,
+ "picture_version": "bd5 (record-bd5.json), mother only",
+ "owner_rulings_applied": [
+  "hands, fingers, feet and toes as drawn are accepted",
+  "Mini: two bangles on each wrist (root's reading)"
+ ],
+ "results": [
+  {
+   "key": "anchor-mother-default",
+   "sha256": "ed290a57ba83305ff15b768d51f5382e2d23b91655f1e932decbac9c7ce23df3",
+   "verdict": "defect",
+   "previous": [
+    {
+     "kind": "pasted-bangles",
+     "severity": "medium",
+     "status": "FIXED",
+     "note": "Shaded and rounded; read as bangles at normal size. Low residue listed below."
+    },
+    {
+     "kind": "leftover-fragments",
+     "severity": "medium",
+     "status": "FIXED",
+     "note": "Stubs and square grey patch corner gone; arm outline continuous. Low residue listed below."
+    },
+    {
+     "kind": "veil-border",
+     "severity": "medium",
+     "status": "FIXED",
+     "note": "One continuous red border along the veil edge and over the head."
+    }
+   ],
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "bangle-outline",
+     "detail": "White bangles keep a stair-stepped grey outline with small nubs on the upper edge and pointed horn ends; visible enlarged."
+    },
+    {
+     "severity": "low",
+     "kind": "leftover-fragments",
+     "detail": "Small tick above the viewer's-left red bangle (about 306,862) and a small step in the fold line beside that wrist (about 332,831)."
+    },
+    {
+     "severity": "low",
+     "kind": "veil-slivers",
+     "detail": "Thin jagged white slivers beside the viewer's-right veil stripe, which ends in a small knob over the shoulder outline (about 548-552,300-412)."
+    },
+    {
+     "severity": "low",
+     "kind": "outline-break",
+     "detail": "Unchanged: viewer's-left sari outline breaks and steps at about (297,1200)."
+    },
+    {
+     "severity": "low",
+     "kind": "edge-halo",
+     "detail": "Unchanged: faint fringe under the viewer's-left toes and aliased outline in places; enlarged only."
+    }
+   ]
+  }
+ ]
+}

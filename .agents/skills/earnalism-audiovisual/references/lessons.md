@@ -502,3 +502,5 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
   hair and floor line before review.
 - **PI-0194, proposed.** A canon that counts worn items says per wrist or in all. "Two red glass bangles" was read both
   ways.
+- **PI-0195, failed.** Remaking a drawn item as a flat recoloured copy, with the cloth behind filled row by row, looks
+  pasted on. Keep the source's shading, redraw the background up to its drawn lines and use smooth strokes.
