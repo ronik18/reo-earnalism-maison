@@ -8,7 +8,7 @@ Lane: What If. State: **TREATMENT**. Not in `editorial/backlog.csv`. Original tr
 
 ## Opening 30 seconds
 - **First image:** a loaded cargo ship at night, side on, painted load line just above flat black water. Silence. The hull settles; the line goes under.
-- **Opening still (23 December 2026):** `production/audiovisual/ocean-turned-fresh/stills/ocean-first-image-v1.png`, sha256 `3c540e1bb40d3f90f95cf5b4cf43009f86960a840596d07d7a0d38bc35128e09`, AI-generated (FLUX.1-schnell); record beside it. The Earth ending previews this exact file. Not independently reviewed; rights HOLD.
+- **Opening still (23 December 2026):** `production/audiovisual/ocean-turned-fresh/stills/ocean-first-image-v1.png`, sha256 `3c540e1bb40d3f90f95cf5b4cf43009f86960a840596d07d7a0d38bc35128e09`, AI-generated (FLUX.1-schnell); record beside it. Not independently reviewed; rights HOLD. The Earth ending no longer previews it (24 December 2026).
 - **First sentence:** "At midnight the salt leaves the sea, and every ship on Earth sinks a little deeper."
 - **Question:** "That is the harmless part. What else was the salt holding up?"
 
@@ -37,6 +37,8 @@ Hook; the assumption; "what is in a kilogram of seawater" (35 g poured into a gl
 
 ## Shot directions
 Ship: fixed camera, measured 25 cm movement against the draught marks, inset scale. Cell: one membrane cross-section, water dots crossing inward, the cell swelling; no gore. Two columns of water side by side (salt, fresh) cooling in step, temperature colouring shows the 4 °C water sinking in the fresh one and ice forming on top. Globe conveyor ribbon that thins, labelled "illustrative".
+
+**Act 4 opening shot, committed 24 December 2026:** this film opens its deep-circulation act on `production/audiovisual/ocean-turned-fresh/stills/ocean-glimpse-earth-render-v1.png`, sha256 `fe96db37f6972bf2c0b4df8e7d2ad4c035231e00d0c420407179d97ff548fcdc` (our rendering of NASA map data, not a photograph). The shot holds the picture unmarked for about three seconds, then draws the conveyor ribbon over it. The Earth ending previews this exact file as "Picture from the next film", so the shot may not be dropped or replaced once that film is out.
 
 ## Sound
 Hydrophone-style bed (snaps, clicks, calls) that thins act by act; the film's strongest effect is that the sea goes quiet. Label it as designed sound, not a recording of the scenario. Voice calm.
