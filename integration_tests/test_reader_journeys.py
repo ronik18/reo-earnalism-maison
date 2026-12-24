@@ -16,7 +16,7 @@ WHAT WAS ALREADY COVERED (journey: where), and is not repeated here
 - CSRF on JSON sign-in and sign-up: accounts/tests.py; on the email sign-in link: web/test_magic_signin.py
 - the rate limiter itself, and the sign-in form under it: accounts/test_rate_email.py, test_security_p1.py
 - a guest sent from vault, downloads and settings to sign-in: web/test_tt_account.py; another member's checkout: web/tests.py;
-  staff review by a non-reviewer: operations/test_review.py; worksheet by a non-teacher: learning/test_classroom.py
+  worksheet by a non-teacher: learning/test_classroom.py
 - every page answers as expected for its reader: web/test_tt_site.py; old addresses: web/test_legacy_redirects.py
 - the closed region, at the middleware alone: operations/test_service_territories.py; its page's design: web/test_tt_help.py
 - the offline page as rendered and what its worker keeps: web/tests.py, test_tt_site.py; in a browser with downloads off
@@ -65,7 +65,6 @@ from accounts.test_security_p1 import freeze_rate_windows
 from integration_tests.production_like import ProductionLikeTestCase, chosen_engines
 from learning.models import Certificate, Lesson, LessonCompletion
 from library.models import Edition
-from operations.models import ReviewItem
 from web.i18n import STRINGS
 from web.tt_testing import ENGLISH, TTPageCase, seed_whole_site, sign_in
 from web.urls import urlpatterns
@@ -125,7 +124,6 @@ UNKNOWN = {
     "<str:locale>/tracks/<uuid:track_id>/badge/": (SIGN_IN, 404),
     "<str:locale>/tracks/<uuid:track_id>/worksheet.pdf": (SIGN_IN, 404),
     "<str:locale>/classroom/<uuid:edition_id>/<uuid:unit_id>/": (SIGN_IN, 404),
-    "<str:locale>/staff/review/<uuid:item_id>/cover/<str:side>.jpg": (404, 404),
     "<str:locale>/badges/<uuid:badge_id>/": (404, 404),
     "<str:locale>/badges/<uuid:badge_id>/badge.svg": (404, 404),
     "<str:locale>/badges/<uuid:badge_id>/withdraw/": (SIGN_IN, 404),
@@ -141,7 +139,7 @@ POST_ONLY = {"sign-out", "badge-issue", "badge-withdraw"}
 ALLOWED = {
     **{name: {"POST"} for name in POST_ONLY},
     **{name: {"GET", "HEAD"} for name in ("favicon", "webmanifest", "robots", "sitemap")},
-    **{name: {"GET", "POST"} for name in ("email-link-landing", "email-link", "independent-account", "staff-review")},
+    **{name: {"GET", "POST"} for name in ("email-link-landing", "email-link", "independent-account")},
     **{name: {"GET", "HEAD", "POST"} for name in ("sign-in", "sign-up", "password-reset", "password-reset-confirm",
                                                   "verify-email", "verify-landing", "reset-landing")},
 }
@@ -176,8 +174,7 @@ class MatrixCase(TTPageCase):
                         "audio-preview": f"/en/listen/{ENGLISH}/preview/", "player-unit": f"/en/listen/{ENGLISH}/{unit}/",
                         "player": f"/en/listen/{ENGLISH}/", "video": f"/en/watch/{ENGLISH}/",
                         "worksheet": f"/en/tracks/{track}/worksheet.pdf", "badge-issue": f"/en/tracks/{track}/badge/",
-                        "badge-svg": f"/en/badges/{badge}/badge.svg", "badge-withdraw": f"/en/badges/{badge}/withdraw/",
-                        "staff-review-cover": f"/en/staff/review/{NOTHING}/cover/front.jpg"})
+                        "badge-svg": f"/en/badges/{badge}/badge.svg", "badge-withdraw": f"/en/badges/{badge}/withdraw/"})
         old = {"<str:locale>/tracks/<uuid:track_id>/certificate/": f"/en/tracks/{track}/certificate/",
                "<str:locale>/certificates/<uuid:badge_id>/": f"/en/certificates/{badge}/",
                "<str:locale>/certificates/<uuid:badge_id>/withdraw/": f"/en/certificates/{badge}/withdraw/"}
@@ -204,6 +201,10 @@ class UnknownAndWrongRequestTests(MatrixCase):
                         self.assertEqual((response.status_code, response["Location"]), (302, signed_out_location(url)))
                     else:
                         self.assertEqual(response.status_code, expected)
+
+    def test_the_removed_review_page_stays_gone(self):
+        for role in ("guest", "reviewer"):
+            self.assertEqual(self.reader(role).get("/en/staff/review/").status_code, 404)
 
     def test_a_title_id_that_names_nothing(self):
         """The title route takes a name or an id; the matrix above sends a name."""
@@ -304,8 +305,7 @@ class RefusedFormTests(MatrixCase):
                 member.password, member.devices.filter(revoked_at__isnull=True).count(),
                 get_user_model().objects.get(pk=self.newcomer.pk).is_verified,
                 EmailActionToken.objects.filter(consumed_at__isnull=True).count(),
-                sorted(Certificate.objects.values_list("pk", "display_name"), key=repr),
-                sorted(ReviewItem.objects.values_list("status", flat=True)))
+                sorted(Certificate.objects.values_list("pk", "display_name"), key=repr))
 
     def forms(self):
         """(address, who sends it, what is sent) for every form of the site; each changes something when its token is there."""
@@ -313,7 +313,6 @@ class RefusedFormTests(MatrixCase):
         reset, verify = self.token("password_reset"), self.token("verify_email")
         track = self.addresses["track"][1].rstrip("/").rsplit("/", 1)[1]
         badge = self.addresses["badge"][1].rstrip("/").rsplit("/", 1)[1]
-        item = str(ReviewItem.objects.get().pk)
         account = {"email": "fresh@example.test", "password": PASSWORD, **CONSENT, **DECLARED}
         new_password = {"password": NEW_PASSWORD, **CONSENT}
         return [
@@ -329,7 +328,6 @@ class RefusedFormTests(MatrixCase):
             ("/en/sign-out/", "member", {}),
             (f"/en/badges/{badge}/withdraw/", "member", {}),
             (f"/en/tracks/{track}/badge/", "member", {"display_name": "Another Name"}),
-            ("/en/staff/review/", "reviewer", {"item": item, "decision": "approved"}),
         ]
 
     def test_a_form_without_its_csrf_token_is_refused_and_changes_nothing(self):
@@ -422,14 +420,13 @@ class MemberPageTests(MatrixCase):
         return [*pages, f"/en/tracks/{track}/worksheet.pdf"]
 
     def test_signed_out_each_sends_to_sign_in_and_signing_in_brings_the_reader_back(self):
-        for url in (*self.member_pages(), "/en/staff/review/"):
+        for url in self.member_pages():
             with self.subTest(url):
                 client = self.reader()
                 response = client.get(url)
                 self.assertEqual((response.status_code, response["Location"]), (302, signed_out_location(url)))
                 self.assertEqual(client.get(response["Location"]).status_code, 200)
-                role = "reviewer" if url == "/en/staff/review/" else "member"
-                response = self.send(client, "post", "/en/sign-in/", {"return_to": url, "email": self.people[role].email, "password": PASSWORD, **CONSENT})
+                response = self.send(client, "post", "/en/sign-in/", {"return_to": url, "email": self.people["member"].email, "password": PASSWORD, **CONSENT})
                 self.assertEqual((response.status_code, response["Location"]), (302, url))
                 self.assertEqual(client.get(url).status_code, 200)
 

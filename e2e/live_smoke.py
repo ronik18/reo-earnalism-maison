@@ -121,7 +121,8 @@ def check(context, engine, url):
             styles.append(answer)
 
     def failed(request):
-        if not is_page(request):
+        # A write is stopped by this check and never sent, so how it ends says nothing about the site.
+        if not is_page(request) and request.method in READS:
             faults.append(f"failed: {request.url} ({request.failure})")
     page.on("response", answered)
     page.on("requestfailed", failed)

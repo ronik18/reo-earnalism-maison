@@ -41,6 +41,8 @@ FILES = {
     "/smoke/writes.js": (200, "text/javascript", """
         navigator.sendBeacon('/smoke/sent', 'beacon');
         for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) fetch('/smoke/sent', {method, keepalive: true});
+        const gone = new AbortController();  // a write given up by its own page ends as a failed request
+        fetch('/smoke/sent', {method: 'POST', signal: gone.signal}).catch(() => {}); gone.abort();
         const request = new XMLHttpRequest(); request.open('POST', '/smoke/sent'); request.send('xhr');
         addEventListener('pagehide', () => navigator.sendBeacon('/smoke/sent', 'leaving'));"""),
 }
