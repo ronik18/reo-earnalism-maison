@@ -1,10 +1,10 @@
 {
  "schema": "earth-stops.master-v15.build-inputs/1",
- "note": "Sound is mix 6, pinned in run_master.py; captions v7.5 in inputs/captions.sha256.",
+ "note": "Sound is mix 6, pinned in run_master.py; captions v7.6 in inputs/captions.sha256. Contract v11 (only R-G1 differs from v10; this pin is the file's sha256, its frozen content hash is 0acfaee391e0) and end sequence v7 pinned on 24 December 2026 (the V16 fixes).",
  "files": {
   "contract": {
-   "path": "prove/contract-v7.json",
-   "sha256": "1c7dd6ffcfef9c2068e9448dab0552158d9c21e5d1c66c1183389bd90e717746"
+   "path": "prove/contract-v11.json",
+   "sha256": "b3d613cd48cfa391569f2fdb77facb98a18dfc6d55a06bafea8174f72355ac6e"
   },
   "description": {
    "path": "release/description-youtube-v7.md",
@@ -15,12 +15,12 @@
    "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
   },
   "end_sequence": {
-   "path": "media/end-sequence-v5/earth-end-sequence-v5.mp4",
-   "sha256": "e90e9e00f071d0f0e552413dc52d615b4d80f891eb78fe6336184e262d8dadb9"
+   "path": "media/end-sequence-v7/earth-end-sequence-v7.mp4",
+   "sha256": "37d85d822dcf659a2bc083330c11f7966925897b2fb1748e9962e831e552cfcf"
   },
   "end_sequence_record": {
-   "path": "media/end-sequence-v4/earth-end-sequence-v4.json",
-   "sha256": "766500742e2bccc140b355bc0c3fe50cc8597bfc0efe4ea0d5799b6d4ee07259"
+   "path": "media/end-sequence-v7/earth-end-sequence-v7.json",
+   "sha256": "0ebd44d436dd06da88a45f968f90f428769b02ed332ce6e3a9a1dbc0db1997bc"
   },
   "watermark_lockup": {
    "path": "../thakurda/thumbnail/lockup.png",

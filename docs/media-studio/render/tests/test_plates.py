@@ -183,7 +183,7 @@ def test_layers_are_cloud_free_and_night_floor_only_where_stated():
 
 # ======================= round 6: the cloud-dependent plates (PL-1, 2, 7, 8, 9, 10, 11, 13) and the clips =======================
 # plate: (file, camera distance R, vertical FOV deg, plan fill %)
-CLOUD_PLATES = {"PL-1": ("pl-01", 5.2, 24.0, 37.6), "PL-2": ("pl-02", 2.95, 43.0, 37.0), "PL-7": ("pl-07", 1.063, 10.0, 44.0),
+CLOUD_PLATES = {"PL-1": ("pl-01", 5.2, 24.0, 37.6), "PL-2": ("pl-02", 2.95, 43.0, 37.0), "PL-7": ("pl-07", 1.063, 20.0, 44.0),
                 "PL-8": ("pl-08", 1.063, 10.0, 42.0), "PL-9": ("pl-09", 2.95, 43.0, 37.0), "PL-10": ("pl-10", 2.95, 43.0, 37.0),
                 "PL-11": ("pl-11", 4.0, 33.0, 80.0), "PL-13": ("pl-13", 3.1, 41.0, 36.7)}
 # round 9: the shot files carry the timing file's frame counts (production/audiovisual/earth-stops/timing/timing-v4.json, moving_clips) plus a
@@ -306,20 +306,22 @@ def round9_limb_common(v):
 
 
 def test_pl7_sunrise_limb_looks_west_with_the_sun_just_clear_of_the_limb():
-    """Round 11: the Sun's geometric centre on the hard horizon; refraction lifts the drawn disc clear of the limb (README round 11)."""
+    """Round 11: the Sun's geometric centre on the hard horizon; refraction lifts the drawn disc clear of the limb (README round 11).
+    Round 13: the plan's 20 deg lens and the Sun straight ahead."""
     v = load("pl-07")
     r, f, h, dip = round9_limb_common(v)
     lon, lat = ahead_lon_lat(v, h)
     assert lon < 40.0 and abs(lat - 5.0) < 0.2                                                          # heading west: the Sun rises in the west
     pitch = -elevation_deg(r, f)
-    assert pitch == pytest.approx(19.32, abs=0.05)                                                     # round 10: 10 deg field
+    assert pitch == pytest.approx(18.82, abs=0.05)                                                     # round 13: 20 deg field
     assert 100 * (0.5 - (dip - pitch) / vfov_deg(v)) == pytest.approx(45.0, abs=1.5)                    # limb at 45 per cent of the height
     assert elevation_deg(r, v["sun"]["direction"]) == pytest.approx(-dip, abs=0.05)                    # round 11: centre on the hard horizon
     B = ES.camera_basis(v["camera"])
-    assert sum(B[i][0] * v["sun"]["direction"][i] for i in range(3)) > 0                                # on the right
+    assert abs(sum(B[i][0] * v["sun"]["direction"][i] for i in range(3))) < 1e-3                         # round 13: straight ahead
+    assert v["exposure"] == pytest.approx(2.0)
     la = v["limb_atmosphere"]
     assert v["camera"]["roll_deg"] == 0.0 and la["draw_sun"] and la["glare_core_colour_from_disc"] and la["sun_column"]
-    assert ES.subsolar_point(v, 0.0) == pytest.approx((-70.11, 2.05), abs=0.01)                        # round 11: late March or mid-September
+    assert ES.subsolar_point(v, 0.0) == pytest.approx((-69.76, -1.69), abs=0.01)                       # round 13: the same season, other side of the equator
     assert v["atmosphere_pass"]["dither_8bit"] and la["tone_map"] == "agx"                          # L2: ordered dither; PL-7 keeps AgX
 
 
@@ -450,13 +452,13 @@ def test_ref_r04_close_is_the_matched_close_view_with_the_heads_look():
 @pytest.mark.parametrize("name", ["pl-07", "pl-08"])
 def test_round10_limb_plates_draw_the_limb_at_2_5_to_3_px_per_km_with_a_thin_junge_layer(name):
     """Round 10 (README): the longer lens resolves the limb's layers; the stratospheric aerosol layer keeps its optical depth; round 11:
-    its base stays thin (1.5 km), its top falls off over 4.5 km."""
+    its base stays thin (1.5 km), its top falls off over 4.5 km. Round 13: PL-7 is back at the plan's 20 deg lens (1.33 px per km)."""
     v = load(name)
     d = math.dist(v["camera"]["position"], [0, 0, 0])
     f = 540.0 / math.tan(math.radians(vfov_deg(v) / 2.0))                       # px at 1080
     px_per_km = f / (math.sqrt(d * d - 1.0) * 6378.137)                          # range to the limb
-    assert 2.5 <= px_per_km <= 3.0 and px_per_km == pytest.approx(2.68, abs=0.01)
+    assert px_per_km == pytest.approx(1.33 if name == "pl-07" else 2.68, abs=0.01)
     la = v["limb_atmosphere"]
     assert la["strat_centre_km"] == 20.5 and la["strat_sigma_km"] == 1.5 and la["strat_tau_550"] == 0.005
     assert la["strat_sigma_upper_km"] == 4.5
-    assert not v["layers"]["stars"] and ("(round 12)" if name == "pl-07" else "(round 11)") in v["notes"]
+    assert not v["layers"]["stars"] and ("(round 13)" if name == "pl-07" else "(round 11)") in v["notes"]

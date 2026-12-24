@@ -96,7 +96,8 @@ def test_halo_key_absent_is_bit_identical_and_present_uses_the_disc_colour():
     assert np.allclose(far, dc, rtol=1e-2)          # the core and bloom tails leave a trace of the other colour
     bc = LA.base_chromaticity(sun)
     far0 = a[5:20, 20:60].reshape(-1, 3).sum(0)
-    assert not np.allclose(far0 / (far0 @ LA.W709), dc, rtol=0.1) and np.allclose(far0 / (far0 @ LA.W709), bc, rtol=1e-2)
+    # round 13 put the Sun at the frame centre, so this region is nearer the disc: its core leaves up to 2 per cent of the disc's colour
+    assert not np.allclose(far0 / (far0 @ LA.W709), dc, rtol=0.1) and np.allclose(far0 / (far0 @ LA.W709), bc, rtol=2.5e-2)
 
 
 def test_column_follows_the_halo_key():

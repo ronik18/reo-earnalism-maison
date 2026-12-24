@@ -844,6 +844,30 @@ def r12_pl07():
 
 PLATES6 = [r12_pl07() if _s["name"] == "pl-07" else _s for _s in PLATES6]
 
+# ---------------- round 13: PL-7 at the plan row's lens (README "Earth scene, round 13") ----------------
+# The reference check of master 0db88f85 found R-ref-R02 BELOW on shots 23 and 56: the plate had the 10 deg field of round 10, the plan's PL-7 row
+# says 20 deg and the row is judged "through the plan's lens". Round 13 goes back to 20 deg (1.33 px per km at the limb at 1080) with the round 12
+# model: pitch 18.82 keeps the limb at 45 per cent of the height. The first proof left the layers muted on the left, so, by the independent
+# reviewer's suggestion, the exposure is up one stop and the Sun stands at the frame centre (azimuth 270: straight ahead, west).
+R13_PL7 = {**R11_PL7, "vfov": 20.0, "pitch": 18.82, "sun_az_offset": 0.0, "exposure": 2.0}
+R13_NOTE = ("Lens: the plan row's 20 deg, 1.33 px per km at the limb at 1080. Junge layer as round 11 (two-sided, 1.5 km below 20.5 km, 4.5 km above, "
+            "tau 0.005 at 550 nm); glare, column, cloud occlusion of the Sun and blue-noise dither as round 12. Round 13: exposure 2.0 and the Sun "
+            "straight ahead, by the independent reviewer's still checks of R-ref-R02.")
+
+
+def r13_pl07():
+    s = r12_pl07()
+    t = r9_pl07(R13_PL7, R11_STRAT)
+    for k in ("camera", "sun", "axis", "start_lon_deg", "exposure"):
+        s[k] = t[k]
+    head = t["notes"].replace("(round 9)", "(round 13)").replace(
+        "0 deg of azimuth to the right of the heading (CHOSEN)", "straight ahead on the heading (CHOSEN)").replace("centre -0.0 deg above", "centre 0.0 deg above")
+    s["notes"] = head + " " + R13_NOTE
+    return s
+
+
+PLATES6 = [r13_pl07() if _s["name"] == "pl-07" else _s for _s in PLATES6]
+
 # ---------------- round 9: the three moving clips as timed for timing v4 (production/audiovisual/earth-stops/timing/timing-v4.json) ----------------
 # Each clip is the timing file's frame count plus a 12-frame tail handle. MV-1: the ground turns at 6 deg/s until 11.76 s (the word 'stops' in
 # timing v4) and brakes linearly to rest by 11.96 s (the plan: it stops in 0.2 s at that word); the cloud shell keeps 6 deg/s. MV-2 is rendered at

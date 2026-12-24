@@ -105,6 +105,22 @@ Stars and cloud pattern: procedural. Chart: Manim (MIT); font DejaVu Sans. Blend
 
 ---
 
+# Earth scene, round 13 (24 December 2026): PL-7 at the plan's 20 degree lens
+
+Maker's notes, not a review. The reference check of master `0db88f85` judged R-ref-R02 BELOW on shots 23 and 56: the plate was drawn
+through round 10's 10 degree field, the plan's PL-7 row says 20 degrees and the row is judged through the plan's lens. Round 13
+(`author_shots.py`, `r13_pl07`; `shots/pl-07.json`) is round 12's model with `vfov` 20, pitch 18.82 (limb still at 45 per cent of the
+height), the Sun straight ahead (azimuth 270) instead of 4 degrees to the right, and exposure 2.0 instead of 1.0. Two proof rounds were
+made at 960 and 1920 (not in git): round one (lens only) kept the thickness but its layers were muted left of the Sun; round two's
+second spec passed the independent reviewer's check of the still. PL-8 is unchanged.
+
+Reproduce: `python author_shots.py` writes the shot files (only `pl-07.json` differs from round 12); then
+`EARTH_DATA_DIR=DATA python earth_scene.py shots/pl-07.json OUT --data DATA --still 1 --res 3840 2160`. The 4K plate is in
+`production/audiovisual/earth-stops/media/limb-round13-4k/`; the round 12 plate is kept in `limb-round12-4k/`.
+
+Tests updated to round 13: `test_plates.py` (PL-7 lens, pitch, Sun, subsolar point, 1.33 px per km) and one tolerance in
+`test_round12.py` (the sampled sky is now nearer the disc).
+
 # Earth scene, round 12 (18 December 2026, from 05:55 UTC)
 
 Maker's notes, not a review; the independent reviewer judges. They follow `evidence/attr-review-r02-r03-round11-20261218.md` and the

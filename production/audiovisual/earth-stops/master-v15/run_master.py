@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Earth-stops private master v15: master v14 with the fix of its independent review (shot 8), the night lights of shots 26, 27, 29 and 40
-from the NASA-host file, no AI image in the end sequence, and mix 6 (the owner's pick); contract v7 and release description v7 pinned.
+from the NASA-host file, no AI image in the end sequence, and mix 6 (the owner's pick); contract v11 (from 24 December; only R-G1 differs from v10) and release description v7 pinned.
 Copied from master-v14 and pointed at v15 names; earlier masters are not written.
     PY -B run_master.py --work DIR            preflight, EDL, watermark-over-text check and film-check (assembly)
     PY -B run_master.py --work DIR --build    and the master (long; run detached)
@@ -26,10 +26,10 @@ import merge_inputs                                    # noqa: E402
 import watermark as W                                  # noqa: E402
 from eav import filmcheck as FC                        # noqa: E402
 
-SRT = E10.SRT
+SRT = B.EARTH / "captions/earth-stops-v7.6.en.srt"     # v7.5 with five cue times moved (make_captions_v76.py)
 FREE_MIN = 1.5e9            # no row is copied into --work; the output is about 0.4 GB (4 GB was not free on the shared disk)
 TRIM = 12                   # shot 65's closing fade to black (its manifest, finding E16)
-SHOT65 = "0c10e3aa8bbfee80f0fcc6bd1dfab2ce42beafac6548cee8c3bd1d3f8d6e67df"   # the card the end sequence's hold was taken from
+SHOT65 = "b7671c2742ddb1d63ae80307769cc96f38e4002dcf865a96b42413d92eaad255"   # the card the end sequence's hold was taken from
 
 
 def listed_problems(rows):
@@ -97,7 +97,7 @@ def main():
     if not B.MIX.is_file() or B.sha(B.MIX) != B.MIX_SHA:
         bad.append("mix 6 is missing or not the recorded file")
     if not SRT.is_file() or B.sha(SRT) != (V / "inputs/captions.sha256").read_text().split()[0]:
-        bad.append("captions v7.5 are missing or not the recorded file")
+        bad.append("captions v7.6 are missing or not the recorded file")
     if bad:
         print(f"REFUSED: {len(bad)} problem(s); nothing was built")
         for b in bad:

@@ -1,7 +1,7 @@
 {
  "name": "pl-07",
  "seed": 407,
- "notes": "PL-7 (round 12): sunrise limb from 400 km above 5 N 40 E 'held still', looking WEST (heading 270 deg), pitch 19.32 deg (the horizon dips 19.8 deg), vertical FOV 10 deg; the Sun rising in the west (the film's stopped Earth), 4 deg of azimuth to the right of the heading (CHOSEN) with its centre 0.0 deg above the hard horizon (subsolar 2.05 N 70.11 W), drawn by the limb model; NASA cloud layer as a shell at 1.0015 R with shadows; NO stars; night side floor 0.006 (neutral, earthshine and airglow stand-in, ART-DIRECTED). Lens: 2.68 px per km at the limb at 1080; thin Junge layer (20.5 km, sigma 1.5 km, tau 0.005 at 550 nm). Round 11: two-sided Junge layer (sigma 1.5 km below 20.5 km, 4.5 km above, tau 0.005 at 550 nm); Sun centre on the hard horizon, lifted clear by refraction. Round 12: glare halo and column in the whole disc's colour; the Sun dimmed by the cloud shell its rays cross; blue-noise 8-bit dither with a 16-bit display master.",
+ "notes": "PL-7 (round 13): sunrise limb from 400 km above 5 N 40 E 'held still', looking WEST (heading 270 deg), pitch 18.82 deg (the horizon dips 19.8 deg), vertical FOV 20 deg; the Sun rising in the west (the film's stopped Earth), straight ahead on the heading (CHOSEN) with its centre 0.0 deg above the hard horizon (subsolar 1.69 S 69.76 W), drawn by the limb model; NASA cloud layer as a shell at 1.0015 R with shadows; NO stars; night side floor 0.006 (neutral, earthshine and airglow stand-in, ART-DIRECTED). Lens: the plan row's 20 deg, 1.33 px per km at the limb at 1080. Junge layer as round 11 (two-sided, 1.5 km below 20.5 km, 4.5 km above, tau 0.005 at 550 nm); glare, column, cloud occlusion of the Sun and blue-noise dither as round 12. Round 13: exposure 2.0 and the Sun straight ahead, by the independent reviewer's still checks of R-ref-R02.",
  "camera": {
   "position": [
    0.781117,
@@ -9,11 +9,11 @@
    -0.237688
   ],
   "target": [
-   3.915318,
-   -8.666898,
-   -1.910861
+   3.992739,
+   -8.635926,
+   -1.936593
   ],
-  "lens_mm": 115.7292795654586,
+  "lens_mm": 57.42172842362931,
   "up": [
    0.734823,
    0.640342,
@@ -23,9 +23,9 @@
  },
  "sun": {
   "direction": [
-   0.326212,
-   -0.939734,
-   -0.1024
+   0.305579,
+   -0.937813,
+   -0.164706
   ],
   "strength": 5.0
  },
@@ -123,7 +123,7 @@
  },
  "view_transform": "AgX",
  "look": "AgX - Medium High Contrast",
- "exposure": 1.0,
+ "exposure": 2.0,
  "maps": {
   "day": "day_8k",
   "clouds": "clouds"

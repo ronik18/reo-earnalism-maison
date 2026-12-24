@@ -31,7 +31,7 @@ import watermark  # noqa: E402
 
 MASTER = TITLE / "master-v13/media/private-master-v13.mp4"
 MASTER_SHA = "b3065a0dca32c5748b5f4e5d3d9b0dfd968a8602b61cc869701a4ca8b2d12a59"
-SRT = TITLE / "captions/earth-stops-v7.5.en.srt"
+SRT = TITLE / "captions/earth-stops-v7.6.en.srt"
 INTRO = REPO / "skills/earnalism-video/software/assets/standard-intro/v1/portrait.mp4"
 SCORE = TITLE / "media/sound-mix3-stems/mix3-music-at-master-level.wav"
 STILL = REPO / "production/audiovisual/ocean-turned-fresh/stills/ocean-first-image-v1.png"
@@ -295,7 +295,7 @@ def build(key, stills=False):
         "width": W, "height": H, "fps": FPS, "frames": total, "seconds": round(total / FPS, 3),
         "master": {"sha256": MASTER_SHA, "frames": [first, end - 1]},
         "parts": {"film": end - first, "glimpse": glimpse, "logo": logo, "like_and_follow": cta},
-        "inputs": {str(p.relative_to(REPO)): sha(p) for p in (SRT, INTRO, SCORE, STILL)},
+        "inputs": {str(p.relative_to(REPO)): sha(p) for p in (SRT, INTRO, SCORE, *([STILL] if glimpse else []))},
         "made_by": "release/make_shorts.py", "made_by_sha256": sha(Path(__file__)),
     }
     (OUT / spec["file"].replace(".mp4", ".json")).write_text(json.dumps(record, indent=1) + "\n")

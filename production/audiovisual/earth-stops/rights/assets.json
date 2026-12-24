@@ -1834,7 +1834,8 @@
    "id": "render-earth-plate-pl-09-v15",
    "kind": "visual",
    "used_in": [
-    "master V15: shots 26, 29 and 40"
+    "master V15: shots 26, 29 and 40",
+    "master V16 candidate: background of the closing credits card (shot 65), dimmed (maker's state)"
    ],
    "source_url": null,
    "sha256": "afcbf2bad7d9916760a9e7747015f4494e91e9a749ba8d51d2d6ed6c81065503",
@@ -1898,7 +1899,8 @@
    "id": "render-earth-plate-pl-10-v15",
    "kind": "visual",
    "used_in": [
-    "master V15: shots 27 and 29"
+    "master V15: shots 27 and 29",
+    "master V16 candidate: background of the closing credits card (shot 65), dimmed (maker's state)"
    ],
    "source_url": null,
    "sha256": "55398ab4f7b84cbc7213ed8d0066aa151a0e1fdddf92d875f23ecb7f0bbe007e",
@@ -1962,7 +1964,8 @@
    "id": "render-earth-views",
    "kind": "visual",
    "used_in": [
-    "Earth stills and moving clips (plates PL-1 to PL-13, clips MV-1 to MV-3)"
+    "Earth stills and moving clips (plates PL-1 to PL-13, clips MV-1 to MV-3)",
+    "master V16 candidate: background of the closing credits card (shot 65), dimmed (maker's state)"
    ],
    "source_url": null,
    "generation_record": {
@@ -9212,7 +9215,7 @@
   {
    "id": "nasa-bm2012-west-8000",
    "kind": "visual",
-   "used_in": "shot 34 (built: revision 2b, clip sha256 a689ea0523725cdce2f70d5ebb45a21ca7f474cf37f54766d20bd392d1321579, taken as the working clip on 18 December 2026 after an independent review of the picture; not accepted as a shot: the review with sound, R-ref-R04's movement on the moving footage and this row's rights reviews are open. The picture of the shot is a crop of this file, in place of plate PL-11; direction-manifest-v4-amendment-8.md, adopted; contract v4 row R-E8, frozen)",
+   "used_in": "shot 34 (built: revision 2b, clip sha256 a689ea0523725cdce2f70d5ebb45a21ca7f474cf37f54766d20bd392d1321579, taken as the working clip on 18 December 2026 after an independent review of the picture; not accepted as a shot: the review with sound, R-ref-R04's movement on the moving footage and this row's rights reviews are open. The picture of the shot is a crop of this file, in place of plate PL-11; direction-manifest-v4-amendment-8.md, adopted; contract v4 row R-E8, frozen); master V16 candidate: shot 34 rebuilt with the contract v10 lower third, clip sha256 602ce8d47db03fbb4c4fd4588b938322a3116a73a6d3efddd929cfb9961ed5c3 (maker's state, not accepted)",
    "source_url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2012/january/bluemarbleearth_npp_8000.jpg",
    "sha256": "a2d98cb05cb99433027d24290ef4742aeff58ebb1b7b51ec3c51bdb581cdedd2",
    "licence": "NASA Images and Media Usage Guidelines (NASA does not sign licences; its published conditions of use) and, for the Suomi NPP data, the second agency's published digital-media conditions. Both were read for this image by Codex (record below). They are conditions, not a licence signed to Earnalism, and no worldwide or exclusive right is claimed.",
@@ -9559,7 +9562,8 @@
    "id": "render-earth-plate-pl-06b",
    "kind": "visual",
    "used_in": [
-    "V10 globe clips of shots 43 and 57 (tide variant)"
+    "V10 globe clips of shots 43 and 57 (tide variant)",
+    "master V16 candidate: background of the closing credits card (shot 65), dimmed (maker's state)"
    ],
    "source_url": null,
    "sha256": "71e4fb7610eb55c69b57712df05eb2d61751d4d088bdecdd2e83fc39d5b89004",
@@ -9687,7 +9691,8 @@
    "id": "render-earth-plate-pl-15",
    "kind": "visual",
    "used_in": [
-    "V10 globe clip of shot 42"
+    "V10 globe clip of shot 42",
+    "master V16 candidate: background of the closing credits card (shot 65), dimmed (maker's state)"
    ],
    "source_url": null,
    "sha256": "63c326f1d298962b488d73d695ee46360eac1fcfc915042c9c141b4184dbc32c",
@@ -9751,7 +9756,8 @@
    "id": "render-earth-plate-pl-16",
    "kind": "visual",
    "used_in": [
-    "V10 globe clip of shot 36"
+    "V10 globe clip of shot 36",
+    "master V16 candidate: background of the closing credits card (shot 65), dimmed (maker's state)"
    ],
    "source_url": null,
    "sha256": "b21de44a3fcc55601c5a6fcc358fa071bb8497d04e11f04931dccb459a148fcd",
@@ -9815,7 +9821,8 @@
    "id": "render-earth-plate-pl-17",
    "kind": "visual",
    "used_in": [
-    "V10 globe clips of shots 45 and 46, second round (maker's state, retest owed)"
+    "V10 globe clips of shots 45 and 46, second round (maker's state, retest owed)",
+    "master V16 candidate: background of the closing credits card (shot 65), dimmed (maker's state)"
    ],
    "source_url": null,
    "sha256": "65106cdcded5a27b4b06460912466c3bee696747d6a9f2dd0ec48cc99a9c9709",
@@ -10181,6 +10188,50 @@
     "commercial_use and regions are not set",
     "each dependency's own open items apply"
    ]
+  },
+  {
+   "id": "render-earth-still-ocean-glimpse",
+   "kind": "visual",
+   "used_in": [
+    "end sequence v7 (master V16 candidate): the glimpse of the next film, captioned 'Picture from the next film' (maker's state, review owed)",
+    "its slow push, media/end-sequence-v6/glimpse-ocean-render.mp4, sha256 8db3f8ef6d1424af00379fbb5080e48d68ef5b6668a3ade636c1a929452f0d8b"
+   ],
+   "source_url": null,
+   "sha256": "fe96db37f6972bf2c0b4df8e7d2ad4c035231e00d0c420407179d97ff548fcdc",
+   "bytes": 1246341,
+   "file": "../ocean-turned-fresh/stills/ocean-glimpse-earth-render-v1.png",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; numpy, Pillow, OpenEXR; headless CPU, no generative model) from the January day map, the NASA cloud layer and the water mask derived from the day map. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies to this render and is as open here as it is there.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "attribution_note": "the film's existing credit lines for its rendered pictures and NASA maps cover it; no new line is needed",
+   "ai_generated": false,
+   "notes": "Added 24 December 2026 for finding V15F-04: the next film's own picture, so that the end sequence no longer shows this film's globe. 1920x1080 still of the Pacific from the camera and sun of plate PL-1 (start longitude 160 W). Derived work, a rendering from NASA map data, never NASA imagery and never a photograph; the cloud layer is a composite and shows no real day.",
+   "open": [
+    "no rights review of this row is recorded",
+    "the tool-licence questions of row render-earth-views are as open for this render as for that row",
+    "commercial_use and regions are not set by the maker"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jan",
+    "nasa-cloud-2048",
+    "derived-water-mask"
+   ],
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+   },
+   "generation_record": {
+    "path": "@repo/production/audiovisual/ocean-turned-fresh/stills/ocean-glimpse-earth-render-v1.json",
+    "sha256": "0cb8127ea1b82049d4042560b2927ea7d8c2effa59f0c71725d563dbd7c7b2cc"
+   }
   }
  ],
  "schema_migration": {
