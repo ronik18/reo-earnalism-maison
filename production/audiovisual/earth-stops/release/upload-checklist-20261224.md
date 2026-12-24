@@ -1,5 +1,7 @@
 # Earth upload checklist, 24 December 2026
 
+**Superseded by `upload-checklist-20261224-v2.md`.** This one is bound to V14 and uploads Unlisted. Do not follow it.
+
 **Do not release yet.** The release gate is HOLD on all eleven gates
 (`docs/media-studio/direction/earth/release-gate-20261224.md`), V14 is a private draft and not a release master, and
 there is no owner release decision. Every step under "Upload" waits for "Before release". Nothing here was uploaded.

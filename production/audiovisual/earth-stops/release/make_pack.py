@@ -54,8 +54,8 @@ UPLOAD = {"made_for_kids": False, "altered_or_synthetic_content": True, "website
           "publication": "not authorised; the owner's release decision and timing"}
 
 YOUTUBE = {"altered_or_synthetic_label": "ON: the owner's decision of 24 December 2026 (docs/media-studio/OWNER_AMENDMENTS_20261223.md section BQ)",
-           "first_visibility": "unlisted", "allow_embedding": True,
-           "public_only_after": "the release gate passes, the Learn page check and the owner's release decision"}
+           "first_visibility": "private", "allow_embedding": True,
+           "public_only_after": "every guardrail passes on this exact file and video ID (OWNER_AMENDMENTS_20261223.md CH for the film; the owner for Shorts)"}
 
 CREDITS = json.loads((TITLE / "rights/disclosure.json").read_text(encoding="utf-8"))["description_credits"]
 # The Shorts use no photograph and no 2012 composite, so those two credit lines and the film's source pointer are left out.

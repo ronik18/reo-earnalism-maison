@@ -936,3 +936,22 @@ Sent in the Claude session on 24 December 2026 as the owner's direct reply, give
 With it: "Please record this verbatim, implement the narrow v11 change with the existing independent freeze process, and carry it through the release build and registration before any further edit to that baseline. Preserve earlier history, counts and cumulative spend, no other resets, no additional expense, no weaker checks. Keep ≥95 independent exact-cut, every stricter rule and 25 Dec 18:02 IST target. Use the existing production lock and any genuine authenticated Mac handoff only. Confirm the amendment and new baseline hash or the remaining precise blocker on PR 136. No paid calls or overages."
 
 Scope: Earth contract version 11 changes row R-G1 only. It is not acceptance of any film, rights clearance, factual verification, spending or permission to publish.
+
+## CH. Conditional delegation of the final press, 24 December 2026 (Earth flagship only)
+
+The owner's words, to ChatGPT, relayed by ChatGPT in the user turn of the Claude session (also quoted in pull request
+136 comment 8037247279), word for word:
+
+"I authorize you to publish Earth on YouTube autonomously once all guardrails pass with a 95+ FV-1 score. Resolve the
+Mac Codex and FV-1 automation blockers and meet the original deadline without any additional expenditure."
+
+With the relay, the same day: record it "as the conditional delegation of the final press to ChatGPT for the single
+Earth flagship only, superseding that operational restriction alone. Keep all reviews, including X-C5 and X-C7, and no
+paid calls, even within a cap. Do not upload or publish separately."
+
+Scope. One film, `What Would Happen If Earth Stopped Rotating?`, on the channel theearnalism, one upload, one video ID,
+by one release writer (ChatGPT, in YouTube Studio on the owner's computer). It takes effect only when every guardrail
+has passed on the exact file, with an independent FV-1 result of 95 or more. It replaces the owner's own press and
+nothing else: every review, rights and platform check, the written verdict, the synthetic-content answer and the record
+of who did what stand. Nothing records that the owner watched, reviewed or pressed. Claude does not upload or publish.
+Shorts, Instagram, the website and every other title are not covered.
