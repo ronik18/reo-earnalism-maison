@@ -10128,6 +10128,59 @@
    "ownership_claim": "owner_authorised_use",
    "exclusive_claim": false,
    "dependencies": []
+  },
+  {
+   "id": "derived-mix3-music-bed",
+   "kind": "music",
+   "used_in": [
+    "master V15: the score under the end sequence and the end-card bridge (master frames 12687 to 12915 for the bridge)"
+   ],
+   "source_url": null,
+   "sha256": "8a95d11d73017b01809d8f20e83e9f70e78b12d424a699db81849a13ca7f61a6",
+   "bytes": 154248044,
+   "generating_script": {
+    "path": "production/audiovisual/earth-stops/sound/arrange_mix3.py",
+    "sha256": "7db1a6668fc43d676cbeb257893b5e541512aa3090cfed15a961872137ee5603"
+   },
+   "licence": "A bounced sum of the eighteen ACE-Step music stems as arranged in mix 3; it carries their terms and no more.",
+   "licence_evidence": {
+    "path": "sound/arrange-mix-proof-v3.json",
+    "sha256": "baa60d0864a137fc15cc5c715caead9b6ed19c66c85561b8c1a52cd15daa3ce8"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": null,
+   "attribution_reason": "as for the eighteen stem rows",
+   "ai_generated": true,
+   "origin": "ai_generated",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "music-ace-step-still-drone",
+    "music-ace-step-dry-drone",
+    "music-ace-step-round-drone",
+    "music-ace-step-cold-drone",
+    "music-ace-step-deep-drone",
+    "music-ace-step-tide-drone",
+    "music-ace-step-warm-drone",
+    "music-ace-step-still-solo",
+    "music-ace-step-dry-phrase",
+    "music-ace-step-dry-solo",
+    "music-ace-step-round-solo",
+    "music-ace-step-cold-phrase",
+    "music-ace-step-deep-solo",
+    "music-ace-step-tide-phrase",
+    "music-ace-step-round-phrase",
+    "music-ace-step-cold-solo",
+    "music-ace-step-warm-solo",
+    "music-ace-step-warm-phrase"
+   ],
+   "notes": "The file the master's end_card_score names (media/sound-mix3-stems/mix3-music-at-master-level.wav). Added 24 December 2026 after a WS-F preflight found the bounce had no row; not a rights review.",
+   "open": [
+    "no rights review of this row is recorded",
+    "commercial_use and regions are not set",
+    "each dependency's own open items apply"
+   ]
   }
  ],
  "schema_migration": {
