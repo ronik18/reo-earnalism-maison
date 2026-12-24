@@ -558,7 +558,7 @@
    "master_loudness: pass {\"integrated_lufs\": -13.9, \"true_peak_dbtp\": -2.1}",
    "narration_short_term: pass {\"min_lufs\": -18.0}",
    "music_under_speech: pass {\"min_margin_lu\": 12.899999999999999}",
-   "overall: incomplete (judged_by measurement; 3 ran, 0 failed, 1 not run); report /tmp/claude-0/s/225564268549/scratchpad/agent-earth-sound/mix6b/mix6-audio-check.json",
+   "overall: incomplete (judged_by measurement; 3 ran, 0 failed, 1 not run); report mix6-audio-check.json (scratch, not kept)",
    "Next: record the report beside the measurement record; the owner's listen and the contract's other tests still apply"
   ],
   "checks": {
