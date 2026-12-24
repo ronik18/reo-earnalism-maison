@@ -2,6 +2,17 @@
  "schema": "earth-stops.master-v18.fix-clips/1",
  "rows": [
   {
+   "shot": 1,
+   "folder": "composite-master-v18",
+   "file": "shot-01.mov",
+   "sha256": "dc1177eac161d0565c0c02be41b3a3a6f79e506eed4367ea65feca3421df13c4",
+   "bytes": 8452682,
+   "frames": 251,
+   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips). It watched nothing in real time and heard nothing. It judged decoded frames, stills at full size and at 390 px wide, crops and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md"
+  },
+  {
    "shot": 2,
    "folder": "composite-master-v17",
    "file": "shot-02.mov",
@@ -35,17 +46,42 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v17-20261224.md"
   },
   {
+   "shot": 5,
+   "folder": "composite-master-v18",
+   "file": "shot-05.mov",
+   "sha256": "e8454875a2a14137d54630be76e28f67dc74f1b1a590100f806194ec7f215080",
+   "bytes": 8889087,
+   "frames": 103,
+   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips). It watched nothing in real time and heard nothing. It judged decoded frames, stills at full size and at 390 px wide, crops and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md"
+  },
+  {
    "shot": 6,
-   "folder": "diagram-master-v17",
+   "folder": "diagram-master-v18-style",
    "file": "shot-06-finished.mp4",
-   "sha256": "a046a63283502d7f580466af322481e1a0eab60fa731e4c9858a2c45af25477b",
-   "bytes": 6457041,
+   "sha256": "4f1641e18f8008e1679d3aa492c0cdbc191b1256e5946a0f188d92d21cdfeb8c",
+   "bytes": 8115791,
    "frames": 258,
-   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips; the same one that wrote release-clips-review-v17-20261224.md). It heard no sound and watched nothing in real time: it judged decoded frames, crops, a phone-width still and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
-   "evidence": "docs/media-studio/direction/earth/release-clips-review-v17b-20261224.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v17b-20261224.md",
+   "accepted_by": "an automated model reviewer (a subagent) that made none of these clips. It watched nothing in real time and heard nothing. It judged decoded frames, crops, stills at 390 px wide, frame-to-frame differences and, for two points, the drawing code. How the motion feels in real time is judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18a-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18a-20261224.md",
    "replaces": {
     "sha256": "c717c9f4ad8be7a8094ddc8bae80be270f0be14ce135694f1ec46363699d8831"
+   }
+  },
+  {
+   "shot": 7,
+   "folder": "composite-master-v18",
+   "file": "shot-07.mov",
+   "sha256": "7dac745b629fae2cd90d5e66f00376f01a2c466306043cab4afd61f659358686",
+   "bytes": 28707441,
+   "frames": 226,
+   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips). It watched nothing in real time and heard nothing. It judged decoded frames, stills at full size and at 390 px wide, crops and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "replaces": {
+    "sha256": "cf0ec58d95d7edd879cad0c0a59f228ff06376dee25169aae7ab7bbf937b1dd5"
    }
   },
   {
@@ -64,14 +100,14 @@
   },
   {
    "shot": 9,
-   "folder": "diagram-master-v17",
+   "folder": "diagram-master-v18-style",
    "file": "shot-09-finished.mp4",
-   "sha256": "66256bf7fee3ee57ec5a3ae70d9f66d2357f4ce6d483007f9d73015bb2b1ac77",
-   "bytes": 4446309,
+   "sha256": "6aa04ada4240db0125f9d338ee86dafd4f550cc7a45b0c500933fa07bad21525",
+   "bytes": 5506438,
    "frames": 185,
-   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips). It heard no sound and watched nothing in real time: it judged decoded frames, crops, joins at phone width and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
-   "evidence": "docs/media-studio/direction/earth/release-clips-review-v17-20261224.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v17-20261224.md",
+   "accepted_by": "an automated model reviewer (a subagent) that made none of these clips. It watched nothing in real time and heard nothing. It judged decoded frames, crops, stills at 390 px wide, frame-to-frame differences and, for two points, the drawing code. How the motion feels in real time is judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18a-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18a-20261224.md",
    "replaces": {
     "sha256": "59a4c53bada96b1a63202f58f01772d5dcf608d61afa484f768defc008c6a16b"
    }
@@ -105,6 +141,20 @@
    }
   },
   {
+   "shot": 12,
+   "folder": "diagram-master-v18",
+   "file": "shot-12-finished.mp4",
+   "sha256": "031d3614eb636d966c11e2fa977de06d5972b9f6fef7ba262ed5c0cc9b895650",
+   "bytes": 4062979,
+   "frames": 166,
+   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips). It watched nothing in real time and heard nothing. It judged decoded frames, stills at full size and at 390 px wide, crops and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "replaces": {
+    "sha256": "a6ac93e07197c1842724f01ebccc7f4b02170dc9d4f28ce79be4c9ef2876ece8"
+   }
+  },
+  {
    "shot": 13,
    "folder": "composite-master-v17",
    "file": "shot-13.mov",
@@ -126,6 +176,17 @@
    "sha_listed_in": "docs/media-studio/direction/earth/v15-shot-review-20261224.md"
   },
   {
+   "shot": 15,
+   "folder": "composite-master-v18",
+   "file": "shot-15.mov",
+   "sha256": "d3314749b6dcba075b3cfc54983a2b6fb469fb98d400a28023ee2b144328a32a",
+   "bytes": 5976028,
+   "frames": 169,
+   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips). It watched nothing in real time and heard nothing. It judged decoded frames, stills at full size and at 390 px wide, crops and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md"
+  },
+  {
    "shot": 16,
    "folder": "composite-master-v15b",
    "file": "shot-16.mov",
@@ -135,6 +196,48 @@
    "accepted_by": "independent automated clip review, 24 December (claude-sonnet-5-6; decoded frames only, not watched in real time)",
    "evidence": "docs/media-studio/direction/earth/release-clips-review-a-20261224.md",
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-a-20261224.md"
+  },
+  {
+   "shot": 17,
+   "folder": "diagram-master-v18",
+   "file": "shot-17-finished.mp4",
+   "sha256": "777cfddc19bcff370563a3e2eaa6c26f8136dd75a555fe6df0c57b71b4e57fee",
+   "bytes": 10016469,
+   "frames": 278,
+   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips). It watched nothing in real time and heard nothing. It judged decoded frames, stills at full size and at 390 px wide, crops and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "replaces": {
+    "sha256": "59ca49bfabcf231aa6f73d2f7497bc58834d774e6096af5afc46ffbe47447e57"
+   }
+  },
+  {
+   "shot": 18,
+   "folder": "composite-master-v18",
+   "file": "shot-18.mov",
+   "sha256": "c861a5db271f2f5e60074ec8fcf04fc584e3078eb277dbcc7b6c794852adfb06",
+   "bytes": 40274722,
+   "frames": 288,
+   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips). It watched nothing in real time and heard nothing. It judged decoded frames, stills at full size and at 390 px wide, crops and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "replaces": {
+    "sha256": "66acf72b1183c7b993273bd3f4266f56c2aa1601c49da081aa2cea5ba003fc59"
+   }
+  },
+  {
+   "shot": 19,
+   "folder": "composite-master-v18",
+   "file": "shot-19.mov",
+   "sha256": "37be203a33e5b5b5d32106e250d07503cc7b36677f8be35af6dfa1edd43c9308",
+   "bytes": 4676401,
+   "frames": 279,
+   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips). It watched nothing in real time and heard nothing. It judged decoded frames, stills at full size and at 390 px wide, crops and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "replaces": {
+    "sha256": "861a1a0e6ae4eda76a3e5b0469ca316abfe4e23b2c2bc30367a166b944353721"
+   }
   },
   {
    "shot": 20,
@@ -158,6 +261,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-b-20261224.md",
    "replaces": {
     "sha256": "cf2a3ba02213d6ae32763a99101798a3e98e94b9b70f95b6317d8c461062478c"
+   }
+  },
+  {
+   "shot": 22,
+   "folder": "diagram-master-v18",
+   "file": "shot-22-finished.mp4",
+   "sha256": "2383a04947acdd7907571fc00ab377b927e4af5bf35fdb0c6164a88c9332b8f7",
+   "bytes": 8202746,
+   "frames": 302,
+   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips). It watched nothing in real time and heard nothing. It judged decoded frames, stills at full size and at 390 px wide, crops and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "replaces": {
+    "sha256": "32a9ef57cb7b3c4fd40feec7156acc9a5fb03cda4e39ed0a2eba051ad30f228f"
    }
   },
   {
@@ -233,6 +350,20 @@
    }
   },
   {
+   "shot": 29,
+   "folder": "composite-master-v18",
+   "file": "shot-29.mov",
+   "sha256": "eb354c19c6c59b975757cc5a17e33f7a484ec5125432a450185b5cb4133b2b10",
+   "bytes": 6478155,
+   "frames": 101,
+   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips). It watched nothing in real time and heard nothing. It judged decoded frames, stills at full size and at 390 px wide, crops and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md",
+   "replaces": {
+    "sha256": "39c996eb38df0f87da969f3b40c8da461834bfa28aff1257c7488e54ad0a1046"
+   }
+  },
+  {
    "shot": 30,
    "folder": "diagram-master-v17",
    "file": "shot-30-finished.mp4",
@@ -244,6 +375,45 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v17-20261224.md",
    "replaces": {
     "sha256": "d02a975b9a241071a5394d7d658e95fc29facfe42b8d4ef978d0c410fb08b963"
+   }
+  },
+  {
+   "shot": 31,
+   "folder": "composite-master-v18",
+   "file": "shot-31.mov",
+   "sha256": "c0b2fd5d050ad10d86e7eebb83642cefacd95e0bc38a34bb895a773f672467fb",
+   "bytes": 2858341,
+   "frames": 74,
+   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6) that made none of these clips; it watched nothing in real time and heard nothing.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md"
+  },
+  {
+   "shot": 32,
+   "folder": "diagram-master-v18",
+   "file": "shot-32-finished.mp4",
+   "sha256": "f4b683659ded1cf827419b2295768ff0c4170f7a950e390cac81116599f1dfd4",
+   "bytes": 4239944,
+   "frames": 166,
+   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6) that made none of these clips; it watched nothing in real time and heard nothing.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "replaces": {
+    "sha256": "a74e972edf43225115dc99a9953aa128ad7beb8284340704b253d1b4ca9dd0a0"
+   }
+  },
+  {
+   "shot": 33,
+   "folder": "diagram-master-v18",
+   "file": "shot-33-finished.mp4",
+   "sha256": "2961d21a0269234fb0416feac282c95692bccc2a01bdc4b4a25a1c2757d214cf",
+   "bytes": 5832223,
+   "frames": 234,
+   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6) that made none of these clips; it watched nothing in real time and heard nothing.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "replaces": {
+    "sha256": "140f74bb9ee0a5d42fec919796e6eac6049a396715b0bef8a3cb06c33380daf9"
    }
   },
   {
@@ -283,6 +453,34 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-a-20261224.md",
    "replaces": {
     "sha256": "c2123c96c7ed89e502e29a91148870b209e7ef37e0cc560923ba3614a5e248bf"
+   }
+  },
+  {
+   "shot": 37,
+   "folder": "composite-master-v18",
+   "file": "shot-37.mov",
+   "sha256": "1860bda94827b68efd04913c82a30ce18748e8922d65a5c338fc3e110f318191",
+   "bytes": 12686316,
+   "frames": 191,
+   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6) that made none of these clips; it watched nothing in real time and heard nothing.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "replaces": {
+    "sha256": "0f067bdd6de9335bc03781d80b1a57304cd5938da3dfe7703a4bf0a0d6cacc78"
+   }
+  },
+  {
+   "shot": 38,
+   "folder": "diagram-master-v18",
+   "file": "shot-38-finished.mp4",
+   "sha256": "9edb5d86180eb020374c7cd8c99a832d6344a8e013aeac57c31b03a2346430eb",
+   "bytes": 5678177,
+   "frames": 131,
+   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6) that made none of these clips; it watched nothing in real time and heard nothing.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "replaces": {
+    "sha256": "a68586865af6f6412f8025ed93b90b67d148defa212ac68c2961f781f61fb071"
    }
   },
   {
@@ -390,6 +588,34 @@
    }
   },
   {
+   "shot": 47,
+   "folder": "diagram-master-v18",
+   "file": "shot-47-finished.mp4",
+   "sha256": "90bdaafcb53a1cb9505fbede72a85b924c2fc87f051b070d65289158304f3f1c",
+   "bytes": 4987805,
+   "frames": 156,
+   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6) that made none of these clips; it watched nothing in real time and heard nothing.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "replaces": {
+    "sha256": "25f40c871730c7ac5ad0e59187f830c28d81a81081697d5494816f88f12189e2"
+   }
+  },
+  {
+   "shot": 48,
+   "folder": "diagram-master-v18",
+   "file": "shot-48-finished.mp4",
+   "sha256": "7af8f4a53220f5e18c3567c84f02af7a1de11699006565dbfd9b65ad6217c2bb",
+   "bytes": 9034479,
+   "frames": 306,
+   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6) that made none of these clips; it watched nothing in real time and heard nothing.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "replaces": {
+    "sha256": "c03f60331f92ff2566012f699fb6856d5718d9d977097eef39fffd48e1dedfe8"
+   }
+  },
+  {
    "shot": 49,
    "folder": "composite-master-v15b",
    "file": "shot-49.mov",
@@ -441,16 +667,30 @@
   },
   {
    "shot": 54,
-   "folder": "composite-master-v17",
+   "folder": "composite-master-v18-style",
    "file": "shot-54.mov",
-   "sha256": "e4fa9a257f8b53d0210fe03c90f2a7d7f917149c83e72c283fffd55bb742f282",
-   "bytes": 413127919,
+   "sha256": "a5990d7bdcd54ad19335025021651adf4199bf01f46e1fc24ddfff00e94bb6b8",
+   "bytes": 432888954,
    "frames": 358,
-   "accepted_by": "an automated model reviewer (claude-sonnet-5-6, a subagent that made none of these clips). It heard no sound and watched nothing in real time: it judged decoded frames, crops, joins at phone width and pixel measurements. Perceived motion, pacing and audio are judged by nobody here.",
-   "evidence": "docs/media-studio/direction/earth/release-clips-review-v17-20261224.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v17-20261224.md",
+   "accepted_by": "an automated model reviewer (a subagent) that made none of these clips. It watched nothing in real time and heard nothing. It judged decoded frames, crops, stills at 390 px wide, frame-to-frame differences and, for two points, the drawing code. How the motion feels in real time is judged by nobody here.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18a-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18a-20261224.md",
    "replaces": {
     "sha256": "4474b85433213aa0aadd22dff62ab65bdd97fcdc32cd0eef3d961f1a4a7668a8"
+   }
+  },
+  {
+   "shot": 55,
+   "folder": "diagram-master-v18",
+   "file": "shot-55-finished.mp4",
+   "sha256": "4a317b06b2479be1aa12d52be09a4c54f982550f2963aedeecacf20977d28986",
+   "bytes": 5566945,
+   "frames": 216,
+   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6) that made none of these clips; it watched nothing in real time and heard nothing.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "replaces": {
+    "sha256": "cafbd340b76192efe199974d5eab685a716bdeb7db67817c3f9e20b58e9ca37b"
    }
   },
   {
@@ -498,6 +738,31 @@
    "accepted_by": "independent automated clip review, 24 December (claude-sonnet-5-6; decoded frames only, not watched in real time)",
    "evidence": "docs/media-studio/direction/earth/release-clips-review-a-20261224.md",
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-a-20261224.md"
+  },
+  {
+   "shot": 60,
+   "folder": "diagram-master-v18",
+   "file": "shot-60-finished.mp4",
+   "sha256": "12f2640064efa264943fdf08b3914cdcc274db1685b9ade9e335e7d2c95bed75",
+   "bytes": 9722348,
+   "frames": 306,
+   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6) that made none of these clips; it watched nothing in real time and heard nothing.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "replaces": {
+    "sha256": "86a6bdeb64ef46e6213d0c0d0799ca4706b2118be33c3bea10ba8d90b6434363"
+   }
+  },
+  {
+   "shot": 61,
+   "folder": "composite-master-v18",
+   "file": "shot-61.mov",
+   "sha256": "297a786107e9ffb79fb85448be80918478c7ed5023a56b5ec02d72da7ada63bb",
+   "bytes": 6673499,
+   "frames": 154,
+   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6) that made none of these clips; it watched nothing in real time and heard nothing.",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18c-20261224.md"
   },
   {
    "shot": 62,
