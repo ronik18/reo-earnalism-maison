@@ -1,0 +1,737 @@
+{
+ "schema": "earth-stops.mix6-sections/1",
+ "nobody_has_listened": true,
+ "seconds": 536.625,
+ "word_check": "not run: no speech recogniser model is in this container",
+ "whole": {
+  "mix5": {
+   "sha256": "22d1c07cd49c929233c801d7f8ba08ae587034ed3bbfbbb0fccae849545f441e",
+   "integrated_lufs": -14.0,
+   "true_peak_dbtp": -2.2,
+   "lra_lu": 2.5
+  },
+  "mix6": {
+   "sha256": "a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3",
+   "integrated_lufs": -13.9,
+   "true_peak_dbtp": -2.1,
+   "lra_lu": 2.5
+  }
+ },
+ "speech_windows": 10357,
+ "narration_identity": {
+  "master_minus_music_effects_narration_peak_dbfs": -138.5,
+  "accents_nonzero_inside_a_silence": false
+ },
+ "sections": [
+  {
+   "section": "hook",
+   "from_s": 0.0,
+   "to_s": 15.11,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 15.1,
+     "median": 16.1
+    },
+    "music_and_effects_lufs": -30.5,
+    "pause_peaks_momentary_lufs": []
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 12.9,
+     "median": 14.1
+    },
+    "music_and_effects_lufs": -27.8,
+    "pause_peaks_momentary_lufs": []
+   },
+   "accents": [
+    {
+     "id": "hook-impact",
+     "from_s": 0.0,
+     "level_lufs_momentary": -24.0,
+     "turned_down_db": -1.0
+    },
+    {
+     "id": "hook-motif",
+     "from_s": 0.05,
+     "level_lufs_momentary": -28.0,
+     "turned_down_db": -1.0
+    },
+    {
+     "id": "hook-shimmer",
+     "from_s": 0.2,
+     "level_lufs_momentary": -37.0,
+     "turned_down_db": -1.0
+    },
+    {
+     "id": "hook-pulse",
+     "from_s": 0.0,
+     "level_lufs_momentary": -32.0,
+     "turned_down_db": -1.0
+    },
+    {
+     "id": "stop-riser",
+     "from_s": 7.26,
+     "level_lufs_momentary": -26.0,
+     "turned_down_db": 0.0
+    }
+   ]
+  },
+  {
+   "section": "question",
+   "from_s": 15.11,
+   "to_s": 33.39,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 16.2,
+     "median": 17.7
+    },
+    "music_and_effects_lufs": -33.1,
+    "pause_peaks_momentary_lufs": []
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 13.0,
+     "median": 14.3
+    },
+    "music_and_effects_lufs": -29.5,
+    "pause_peaks_momentary_lufs": []
+   },
+   "accents": [
+    {
+     "id": "air-sea-shimmer",
+     "from_s": 12.43,
+     "level_lufs_momentary": -32.0,
+     "turned_down_db": 0.0
+    },
+    {
+     "id": "cases-1",
+     "from_s": 25.71,
+     "level_lufs_momentary": -30.0,
+     "turned_down_db": 0.0
+    },
+    {
+     "id": "cases-2",
+     "from_s": 27.99,
+     "level_lufs_momentary": -32.0,
+     "turned_down_db": -2.0
+    }
+   ]
+  },
+  {
+   "section": "case one",
+   "from_s": 33.39,
+   "to_s": 116.25,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 14.6,
+     "median": 16.6
+    },
+    "music_and_effects_lufs": -31.1,
+    "pause_peaks_momentary_lufs": [
+     "silent"
+    ]
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 13.0,
+     "median": 14.9
+    },
+    "music_and_effects_lufs": -29.2,
+    "pause_peaks_momentary_lufs": [
+     -26.6
+    ]
+   },
+   "accents": [
+    {
+     "id": "cases-3",
+     "from_s": 29.483,
+     "level_lufs_momentary": -34.0,
+     "turned_down_db": -4.0
+    },
+    {
+     "id": "case1-riser",
+     "from_s": 29.84,
+     "level_lufs_momentary": -30.0,
+     "turned_down_db": -5.0
+    },
+    {
+     "id": "case1-impact",
+     "from_s": 32.64,
+     "level_lufs_momentary": -28.0,
+     "turned_down_db": -5.0
+    },
+    {
+     "id": "case1-chime",
+     "from_s": 32.64,
+     "level_lufs_momentary": -32.0,
+     "turned_down_db": -5.0
+    },
+    {
+     "id": "conserved-shimmer",
+     "from_s": 104.43,
+     "level_lufs_momentary": -34.0,
+     "turned_down_db": 0.0
+    },
+    {
+     "id": "p-case1",
+     "from_s": 33.39,
+     "level_lufs_momentary": -41.0,
+     "turned_down_db": -5.0
+    }
+   ]
+  },
+  {
+   "section": "case two",
+   "from_s": 116.25,
+   "to_s": 173.57,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 14.9,
+     "median": 16.6
+    },
+    "music_and_effects_lufs": -31.0,
+    "pause_peaks_momentary_lufs": [
+     "silent"
+    ]
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 13.0,
+     "median": 14.6
+    },
+    "music_and_effects_lufs": -29.0,
+    "pause_peaks_momentary_lufs": [
+     -26.5
+    ]
+   },
+   "accents": [
+    {
+     "id": "case2-riser",
+     "from_s": 112.5,
+     "level_lufs_momentary": -30.0,
+     "turned_down_db": -5.0
+    },
+    {
+     "id": "case2-impact",
+     "from_s": 115.5,
+     "level_lufs_momentary": -28.0,
+     "turned_down_db": -5.0
+    },
+    {
+     "id": "case2-chime",
+     "from_s": 115.5,
+     "level_lufs_momentary": -32.0,
+     "turned_down_db": -5.0
+    },
+    {
+     "id": "case3-riser",
+     "from_s": 169.32,
+     "level_lufs_momentary": -30.0,
+     "turned_down_db": -6.0
+    }
+   ]
+  },
+  {
+   "section": "case three, the sky",
+   "from_s": 173.57,
+   "to_s": 259.87,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 12.9,
+     "median": 16.4
+    },
+    "music_and_effects_lufs": -30.8,
+    "pause_peaks_momentary_lufs": [
+     "silent",
+     -23.6
+    ]
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 12.9,
+     "median": 14.5
+    },
+    "music_and_effects_lufs": -28.9,
+    "pause_peaks_momentary_lufs": [
+     -27.1,
+     -23.4
+    ]
+   },
+   "accents": [
+    {
+     "id": "case3-impact",
+     "from_s": 172.72,
+     "level_lufs_momentary": -28.0,
+     "turned_down_db": -6.0
+    },
+    {
+     "id": "case3-chime",
+     "from_s": 172.72,
+     "level_lufs_momentary": -33.0,
+     "turned_down_db": -6.0
+    },
+    {
+     "id": "sky-riser",
+     "from_s": 180.24,
+     "level_lufs_momentary": -37.0,
+     "turned_down_db": -8.0
+    },
+    {
+     "id": "sky-impact",
+     "from_s": 181.64,
+     "level_lufs_momentary": -35.0,
+     "turned_down_db": -8.0
+    },
+    {
+     "id": "sky-shimmer",
+     "from_s": 181.64,
+     "level_lufs_momentary": -41.0,
+     "turned_down_db": -8.0
+    },
+    {
+     "id": "sun-riser",
+     "from_s": 194.69,
+     "level_lufs_momentary": -31.0,
+     "turned_down_db": 0.0
+    },
+    {
+     "id": "west-impact",
+     "from_s": 205.41,
+     "level_lufs_momentary": -27.0,
+     "turned_down_db": 0.0
+    },
+    {
+     "id": "west-motif",
+     "from_s": 205.41,
+     "level_lufs_momentary": -30.0,
+     "turned_down_db": 0.0
+    },
+    {
+     "id": "year-shimmer",
+     "from_s": 218.73,
+     "level_lufs_momentary": -35.0,
+     "turned_down_db": 0.0
+    }
+   ]
+  },
+  {
+   "section": "weather",
+   "from_s": 259.87,
+   "to_s": 284.78,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 12.9,
+     "median": 17.6
+    },
+    "music_and_effects_lufs": -32.2,
+    "pause_peaks_momentary_lufs": [
+     -23.5
+    ]
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 13.0,
+     "median": 14.7
+    },
+    "music_and_effects_lufs": -30.0,
+    "pause_peaks_momentary_lufs": [
+     -23.2
+    ]
+   },
+   "accents": [
+    {
+     "id": "weather-riser",
+     "from_s": 257.32,
+     "level_lufs_momentary": -35.0,
+     "turned_down_db": -8.0
+    },
+    {
+     "id": "weather-impact",
+     "from_s": 259.32,
+     "level_lufs_momentary": -33.0,
+     "turned_down_db": -8.0
+    }
+   ]
+  },
+  {
+   "section": "magnetic field",
+   "from_s": 284.78,
+   "to_s": 340.51,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 12.9,
+     "median": 16.8
+    },
+    "music_and_effects_lufs": -32.0,
+    "pause_peaks_momentary_lufs": [
+     -22.7
+    ]
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 13.0,
+     "median": 14.7
+    },
+    "music_and_effects_lufs": -29.7,
+    "pause_peaks_momentary_lufs": [
+     -22.4
+    ]
+   },
+   "accents": [
+    {
+     "id": "magnetic-riser",
+     "from_s": 282.03,
+     "level_lufs_momentary": -31.0,
+     "turned_down_db": -4.0
+    },
+    {
+     "id": "magnetic-impact",
+     "from_s": 284.23,
+     "level_lufs_momentary": -29.0,
+     "turned_down_db": -4.0
+    }
+   ]
+  },
+  {
+   "section": "sea and Moon",
+   "from_s": 340.51,
+   "to_s": 392.63,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 13.4,
+     "median": 16.0
+    },
+    "music_and_effects_lufs": -30.5,
+    "pause_peaks_momentary_lufs": [
+     "silent"
+    ]
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 13.0,
+     "median": 14.2
+    },
+    "music_and_effects_lufs": -28.7,
+    "pause_peaks_momentary_lufs": [
+     -25.9
+    ]
+   },
+   "accents": [
+    {
+     "id": "moon-riser",
+     "from_s": 337.96,
+     "level_lufs_momentary": -28.0,
+     "turned_down_db": -1.0
+    },
+    {
+     "id": "moon-impact",
+     "from_s": 339.96,
+     "level_lufs_momentary": -26.0,
+     "turned_down_db": -1.0
+    },
+    {
+     "id": "tides-shimmer",
+     "from_s": 357.47,
+     "level_lufs_momentary": -35.0,
+     "turned_down_db": 0.0
+    },
+    {
+     "id": "backwards-riser",
+     "from_s": 378.99,
+     "level_lufs_momentary": -30.0,
+     "turned_down_db": 0.0
+    },
+    {
+     "id": "backwards-impact",
+     "from_s": 381.29,
+     "level_lufs_momentary": -27.0,
+     "turned_down_db": 0.0
+    }
+   ]
+  },
+  {
+   "section": "satellites",
+   "from_s": 392.63,
+   "to_s": 417.46,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 12.9,
+     "median": 15.9
+    },
+    "music_and_effects_lufs": -30.4,
+    "pause_peaks_momentary_lufs": [
+     -23.6
+    ]
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 13.0,
+     "median": 14.1
+    },
+    "music_and_effects_lufs": -28.8,
+    "pause_peaks_momentary_lufs": [
+     -23.3
+    ]
+   },
+   "accents": [
+    {
+     "id": "satellites-riser",
+     "from_s": 390.08,
+     "level_lufs_momentary": -36.0,
+     "turned_down_db": -9.0
+    },
+    {
+     "id": "satellites-impact",
+     "from_s": 392.08,
+     "level_lufs_momentary": -34.0,
+     "turned_down_db": -9.0
+    },
+    {
+     "id": "sweeping-shimmer",
+     "from_s": 412.73,
+     "level_lufs_momentary": -37.0,
+     "turned_down_db": -3.0
+    },
+    {
+     "id": "p-satellites",
+     "from_s": 394.11,
+     "level_lufs_momentary": -47.0,
+     "turned_down_db": -9.0
+    }
+   ]
+  },
+  {
+   "section": "could anything do this",
+   "from_s": 417.46,
+   "to_s": 443.28,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 13.1,
+     "median": 17.3
+    },
+    "music_and_effects_lufs": -32.4,
+    "pause_peaks_momentary_lufs": [
+     -25.8
+    ]
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 12.9,
+     "median": 14.0
+    },
+    "music_and_effects_lufs": -29.2,
+    "pause_peaks_momentary_lufs": [
+     -25.1
+    ]
+   },
+   "accents": [
+    {
+     "id": "could-riser",
+     "from_s": 414.51,
+     "level_lufs_momentary": -28.0,
+     "turned_down_db": -3.0
+    },
+    {
+     "id": "could-impact",
+     "from_s": 416.91,
+     "level_lufs_momentary": -26.0,
+     "turned_down_db": -3.0
+    },
+    {
+     "id": "p-energy",
+     "from_s": 420.18,
+     "level_lufs_momentary": -34.0,
+     "turned_down_db": 0.0
+    }
+   ]
+  },
+  {
+   "section": "the answer",
+   "from_s": 443.28,
+   "to_s": 482.88,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 14.9,
+     "median": 16.0
+    },
+    "music_and_effects_lufs": -30.5,
+    "pause_peaks_momentary_lufs": [
+     "silent"
+    ]
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 12.9,
+     "median": 13.8
+    },
+    "music_and_effects_lufs": -28.3,
+    "pause_peaks_momentary_lufs": [
+     -27.0
+    ]
+   },
+   "accents": [
+    {
+     "id": "answer-riser",
+     "from_s": 440.88,
+     "level_lufs_momentary": -31.0,
+     "turned_down_db": -6.0
+    },
+    {
+     "id": "answer-impact",
+     "from_s": 442.28,
+     "level_lufs_momentary": -29.0,
+     "turned_down_db": -6.0
+    },
+    {
+     "id": "answer-motif",
+     "from_s": 442.13,
+     "level_lufs_momentary": -30.0,
+     "turned_down_db": -6.0
+    },
+    {
+     "id": "spinback-shimmer",
+     "from_s": 471.0,
+     "level_lufs_momentary": -34.0,
+     "turned_down_db": 0.0
+    },
+    {
+     "id": "p-answer",
+     "from_s": 447.08,
+     "level_lufs_momentary": -36.0,
+     "turned_down_db": 0.0
+    }
+   ]
+  },
+  {
+   "section": "the real Earth",
+   "from_s": 482.88,
+   "to_s": 526.68,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 12.9,
+     "median": 14.9
+    },
+    "music_and_effects_lufs": -29.6,
+    "pause_peaks_momentary_lufs": []
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 12.9,
+     "median": 14.3
+    },
+    "music_and_effects_lufs": -28.5,
+    "pause_peaks_momentary_lufs": []
+   },
+   "accents": [
+    {
+     "id": "gentler-motif",
+     "from_s": 482.88,
+     "level_lufs_momentary": -29.0,
+     "turned_down_db": 0.0
+    },
+    {
+     "id": "ending-motif",
+     "from_s": 520.653,
+     "level_lufs_momentary": -29.0,
+     "turned_down_db": 0.0
+    }
+   ]
+  },
+  {
+   "section": "closing hold",
+   "from_s": 526.68,
+   "to_s": 536.625,
+   "mix5": {
+    "voice_margin_lu": {
+     "min": 47.8,
+     "median": 53.2
+    },
+    "music_and_effects_lufs": -174.4,
+    "pause_peaks_momentary_lufs": [
+     "silent"
+    ]
+   },
+   "mix6": {
+    "voice_margin_lu": {
+     "min": 17.0,
+     "median": 18.3
+    },
+    "music_and_effects_lufs": -192.5,
+    "pause_peaks_momentary_lufs": [
+     "silent"
+    ]
+   },
+   "accents": [
+    {
+     "id": "ending-shimmer",
+     "from_s": 525.373,
+     "level_lufs_momentary": -37.0,
+     "turned_down_db": 0.0
+    }
+   ]
+  }
+ ],
+ "silences": [
+  {
+   "from_s": 11.76,
+   "to_s": 12.16,
+   "music_and_effects_rms_dbfs": {
+    "mix5": -81.2,
+    "mix6": -82.8
+   }
+  },
+  {
+   "from_s": 98.55,
+   "to_s": 104.35,
+   "music_and_effects_rms_dbfs": {
+    "mix5": -115.8,
+    "mix6": -114.7
+   }
+  },
+  {
+   "from_s": 229.77,
+   "to_s": 233.93,
+   "music_and_effects_rms_dbfs": {
+    "mix5": -113.6,
+    "mix6": -112.8
+   }
+  },
+  {
+   "from_s": 334.436,
+   "to_s": 339.51,
+   "music_and_effects_rms_dbfs": {
+    "mix5": -127.0,
+    "mix6": -124.0
+   }
+  },
+  {
+   "from_s": 438.86,
+   "to_s": 441.78,
+   "music_and_effects_rms_dbfs": {
+    "mix5": -129.3,
+    "mix6": -126.5
+   }
+  },
+  {
+   "from_s": 481.04,
+   "to_s": 482.8,
+   "music_and_effects_rms_dbfs": {
+    "mix5": -124.9,
+    "mix6": -121.8
+   }
+  },
+  {
+   "from_s": 526.63,
+   "to_s": 536.625,
+   "music_and_effects_rms_dbfs": {
+    "mix5": -173.4,
+    "mix6": -177.3
+   }
+  }
+ ],
+ "under_mix5_by_over_3db": [],
+ "inputs": {
+  "measure_script": "23bac2c7176a4266b92223fb6735859d7ae084024d6f7f3d471d8427887dfc21",
+  "record": "6dd27f826c526574dc7cfd9a1dd0e79554c4306d34f20ba83032e3bb483be6ab"
+ }
+}
