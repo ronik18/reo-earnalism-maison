@@ -11195,11 +11195,12 @@
       {
         "run_id": "edit-kabuliwala-maskfix-round2-rp-20261224#1",
         "job_id": "edit-kabuliwala-maskfix-round2-rp-20261224",
-        "usd": 8.14436425,
-        "seconds": 0.0,
+        "usd": 0.8500389534670147,
+        "seconds": 1449.616405723,
         "at": "2026-12-24T04:01:08+00:00",
-        "status": "pending",
-        "backend": "runpod"
+        "status": "ok",
+        "backend": "runpod",
+        "settled_at": "2026-12-24T04:53:38.837084+00:00"
       }
     ]
   }
