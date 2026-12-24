@@ -1,0 +1,46 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "asset",
+  "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+ },
+ "item": "asset_rights",
+ "verdict": "PASS",
+ "reviewer": "model-reviewer-releasegate-claude",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-24T05:14:55Z",
+ "basis": "Model review by a party that made no part of the film; it is not legal advice. The row hash equals the font file on record, and the licence text was read: the SIL Open Font License 1.1 grants any person use, embedding and redistribution with the stated conditions, names no territory limit, and places no font-licence duty on documents made with the font. The film draws text into picture frames and sells no font file.",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261224/font-checks.json",
+   "sha256": "1b3b7371aec3eeb18bed4fddd7110dacea0fd56eea7b725a4230d66b39b53319"
+  },
+  {
+   "path": "rights/licences/cormorant-garamond-variable-5.3.0-OFL-LICENSE.txt",
+   "sha256": "732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73"
+  }
+ ],
+ "conditions": [],
+ "scope": {
+  "territories": "worldwide",
+  "uses": [
+   "commercial",
+   "redistribution"
+  ]
+ },
+ "quotations": [
+  {
+   "sha256": "732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73",
+   "text": "PERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:"
+  },
+  {
+   "sha256": "732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73",
+   "text": "3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users."
+  },
+  {
+   "sha256": "732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73",
+   "text": "TERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met."
+  }
+ ]
+}
