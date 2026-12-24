@@ -1,0 +1,48 @@
+{
+ "made": "2026-12-24",
+ "generator": null,
+ "cut_out_model": {
+  "repo": "skytnt/anime-seg",
+  "file": "isnetis.onnx",
+  "sha256": "f15622d853e8260172812b657053460e20806f04b9e05147d49af7bed31a6e99"
+ },
+ "backdrop": {
+  "wall_rgb": [
+   242.0,
+   239.0,
+   233.0
+  ],
+  "floor_rgb": [
+   178.0,
+   84.0,
+   68.0
+  ],
+  "floor_y": 1300
+ },
+ "pictures": {
+  "anchor-mini-default": {
+   "source": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mini-default--c1.png",
+   "source_sha256": "4fea7186e68fedd5f3fefa66938249379f120e81cbfce4f93a930a89960411fb",
+   "output": "anchor-mini-default--bd.png",
+   "output_sha256": "6c752b6bd10dd4cb6e919cfc13179b01ae96eb505572e267e27d83f02cb11373",
+   "figure_pixels_kept": 405885,
+   "figure_pixels_changed": 0
+  },
+  "anchor-mother-default": {
+   "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-mother-default--c2.png",
+   "source_sha256": "5dc8e57c7b734f0762de72fe406529909321de3ee960f2861650b62753d1c7ee",
+   "output": "anchor-mother-default--bd.png",
+   "output_sha256": "dacf1187769a936fad9c01bf1aaf010071774043882c9f4a62ba1cc164050e37",
+   "figure_pixels_kept": 449952,
+   "figure_pixels_changed": 0
+  },
+  "anchor-rahamat-after": {
+   "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-rahamat-after--c2.png",
+   "source_sha256": "3039c80a0c82f4e27e2bc27d653b31e17aa534b73243c6509043db052fec14d5",
+   "output": "anchor-rahamat-after--bd.png",
+   "output_sha256": "4d3a1d3f27afa6f59526605a81515c599cc6ee916fbdcc4825b25c1777af26d5",
+   "figure_pixels_kept": 406937,
+   "figure_pixels_changed": 0
+  }
+ }
+}
