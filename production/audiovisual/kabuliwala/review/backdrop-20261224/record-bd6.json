@@ -1,0 +1,29 @@
+{
+ "anchor-mini-default": {
+  "source": "anchor-mini-default--bd5.png",
+  "source_sha256": "aa07fa932858ac09057fe6d8b6bddd819d56bd41b21d2590add7513a4e03e5d9",
+  "output": "anchor-mini-default--bd6.png",
+  "output_sha256": "74a675459c6e415f167edc61b023a6fbfce9e7ec72088f0d6389b9691a888101",
+  "changed_pixels": 115,
+  "lines_drawn": 1,
+  "lines_painted_out": 0
+ },
+ "anchor-mother-default": {
+  "source": "anchor-mother-default--bd5.png",
+  "source_sha256": "ed290a57ba83305ff15b768d51f5382e2d23b91655f1e932decbac9c7ce23df3",
+  "output": "anchor-mother-default--bd6.png",
+  "output_sha256": "85a2f455f6891c19f68668398d9c3accc8340fa3e898e11b82b5de21cd7530b3",
+  "changed_pixels": 77,
+  "lines_drawn": 1,
+  "lines_painted_out": 0
+ },
+ "anchor-rahamat-after": {
+  "source": "anchor-rahamat-after--bd5.png",
+  "source_sha256": "1fb913378f9116cea644b8a50c1c0f4de5199732a74ad63a1a40f57851670198",
+  "output": "anchor-rahamat-after--bd6.png",
+  "output_sha256": "ccaecb0e677f6d345c1ab709aac1cc3319d5d0b3b0b04ab5f058a0348f2d1a40",
+  "changed_pixels": 636,
+  "lines_drawn": 3,
+  "lines_painted_out": 1
+ }
+}

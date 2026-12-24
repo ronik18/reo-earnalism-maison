@@ -21726,6 +21726,176 @@
       },
       "path": "touchup/touchup-kabuliwala-anchors-20261224/anchor-rahamat-after--mask.png",
       "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 4409,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-kabuliwala-anchors-bd6-20261224/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-bd6-20261224/touchup-manifest.json",
+      "sha256": "fb47991431a2422cda6bf18435e2e0e754ede2bf73da39cac96111b69465e03f"
+    },
+    {
+      "bytes": 2053,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-bd6-20261224/touchup.json",
+      "sha256": "485a92d912242953ad2d596a88172d4e640cfa09be49e777400d39910de914f8"
+    },
+    {
+      "bytes": 487851,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mini-default",
+        "model": {
+          "repo": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/backdrop-20261224/anchor-mini-default--bd6.png",
+            "note": "hand composite of 24 Dec 2026 (backdrop.py, then add_digits.py: the missing fifth digit drawn in at the owner's request)",
+            "op": "patch",
+            "sha256": "74a675459c6e415f167edc61b023a6fbfce9e7ec72088f0d6389b9691a888101"
+          }
+        ],
+        "source": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mini-default--c1.png",
+        "source_sha256": "4fea7186e68fedd5f3fefa66938249379f120e81cbfce4f93a930a89960411fb"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mini-default--c1.png",
+      "sha256": "74a675459c6e415f167edc61b023a6fbfce9e7ec72088f0d6389b9691a888101"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mini-default",
+        "opencv": "5.1.0",
+        "source": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mini-default--c1.png",
+        "source_sha256": "4fea7186e68fedd5f3fefa66938249379f120e81cbfce4f93a930a89960411fb"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mini-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 488727,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mother-default",
+        "model": {
+          "repo": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/backdrop-20261224/anchor-mother-default--bd6.png",
+            "note": "hand composite of 24 Dec 2026 (backdrop.py, then add_digits.py: the missing fifth digit drawn in at the owner's request)",
+            "op": "patch",
+            "sha256": "85a2f455f6891c19f68668398d9c3accc8340fa3e898e11b82b5de21cd7530b3"
+          }
+        ],
+        "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-mother-default--c2.png",
+        "source_sha256": "5dc8e57c7b734f0762de72fe406529909321de3ee960f2861650b62753d1c7ee"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mother-default--c1.png",
+      "sha256": "85a2f455f6891c19f68668398d9c3accc8340fa3e898e11b82b5de21cd7530b3"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mother-default",
+        "opencv": "5.1.0",
+        "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-mother-default--c2.png",
+        "source_sha256": "5dc8e57c7b734f0762de72fe406529909321de3ee960f2861650b62753d1c7ee"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mother-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 417045,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-after",
+        "model": {
+          "repo": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/backdrop-20261224/anchor-rahamat-after--bd6.png",
+            "note": "hand composite of 24 Dec 2026 (backdrop.py, then add_digits.py: the missing fifth digit drawn in at the owner's request)",
+            "op": "patch",
+            "sha256": "ccaecb0e677f6d345c1ab709aac1cc3319d5d0b3b0b04ab5f058a0348f2d1a40"
+          }
+        ],
+        "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-rahamat-after--c2.png",
+        "source_sha256": "3039c80a0c82f4e27e2bc27d653b31e17aa534b73243c6509043db052fec14d5"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-rahamat-after--c1.png",
+      "sha256": "ccaecb0e677f6d345c1ab709aac1cc3319d5d0b3b0b04ab5f058a0348f2d1a40"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-after",
+        "opencv": "5.1.0",
+        "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-rahamat-after--c2.png",
+        "source_sha256": "3039c80a0c82f4e27e2bc27d653b31e17aa534b73243c6509043db052fec14d5"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-rahamat-after--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -28638,6 +28808,38 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-24T06:04:21.429502+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "kind": "touchup",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-24T06:04:21.600495+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mini-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mini-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mother-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mother-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-rahamat-after--c1.png",
+          "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-rahamat-after--mask.png"
+        ],
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "kind": "touchup",
+        "manifest_sha256": "fb47991431a2422cda6bf18435e2e0e754ede2bf73da39cac96111b69465e03f",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
     }
   ],
   "ledger": "../allowance-ledger.json",
