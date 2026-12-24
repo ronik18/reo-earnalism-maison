@@ -18638,6 +18638,20 @@
       },
       "path": "jobs/edit-kabuliwala-maskfix-round2-20261223/edit.ipynb",
       "sha256": "4e5c73735320104110ba4dd284471a4c536a3940c4f999bb5df9f73a5d88d12f"
+    },
+    {
+      "bytes": 64757,
+      "kind": "colab_job",
+      "meta": {
+        "forecast_units": 5.7787500000000005,
+        "inputs_zip": "jobs/edit-kabuliwala-maskfix-round2-rp-20261224/inputs.zip",
+        "job_id": "edit-kabuliwala-maskfix-round2-rp-20261224",
+        "job_kind": "edit",
+        "manifest": "jobs/edit-kabuliwala-maskfix-round2-rp-20261224/build-manifest.json",
+        "month": "2026-12"
+      },
+      "path": "jobs/edit-kabuliwala-maskfix-round2-rp-20261224/edit.ipynb",
+      "sha256": "a82f2d335ea66681346fddf1a3cfaf26e4b4ab703ab8b2627929a1b038008f4e"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -24960,6 +24974,48 @@
       },
       "result": "exchange_staged",
       "stage": "job"
+    },
+    {
+      "at": "2026-12-24T04:00:46.777363+00:00",
+      "detail": {
+        "job_id": "edit-kabuliwala-maskfix-round2-20261223",
+        "reason": "never ran: Colab gave no 80 GB card (40 Drive-queue rounds and 15+ Drive-less rounds, all HTTP 503), no session was ever allocated and no outputs were uploaded; the runner was stopped and the job moved to RunPod on the owner's word (section BQ)",
+        "units": 0.0
+      },
+      "result": "closing",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-24T04:00:46.810552+00:00",
+      "detail": {
+        "imported": false,
+        "job_id": "edit-kabuliwala-maskfix-round2-20261223",
+        "ran": true,
+        "reason": "never ran: Colab gave no 80 GB card (40 Drive-queue rounds and 15+ Drive-less rounds, all HTTP 503), no session was ever allocated and no outputs were uploaded; the runner was stopped and the job moved to RunPod on the owner's word (section BQ)",
+        "units": 0.0
+      },
+      "result": "closed",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-24T04:00:54.843450+00:00",
+      "detail": {
+        "forecast_units": 5.7787500000000005,
+        "job_id": "edit-kabuliwala-maskfix-round2-rp-20261224",
+        "kind": "edit"
+      },
+      "result": "built",
+      "stage": "job"
+    },
+    {
+      "at": "2026-12-24T04:00:54.865448+00:00",
+      "detail": {
+        "job_id": "edit-kabuliwala-maskfix-round2-rp-20261224",
+        "kind": "edit",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
     }
   ],
   "ledger": "../allowance-ledger.json",

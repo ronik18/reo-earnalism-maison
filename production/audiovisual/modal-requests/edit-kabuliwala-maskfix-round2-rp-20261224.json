@@ -1,0 +1,19 @@
+{
+  "backend": "runpod",
+  "colab_units": 0.0,
+  "gpu": "A100-80GB+H100-80GB+H200",
+  "inputs": {
+    "bytes": 3547897,
+    "key": "media/sha256/c6/c6f95f6b691bbebd03de4eeaea2adf1e568f67aa1a6abb6adf40858ab00f2b41.zip",
+    "sha256": "c6f95f6b691bbebd03de4eeaea2adf1e568f67aa1a6abb6adf40858ab00f2b41"
+  },
+  "job_id": "edit-kabuliwala-maskfix-round2-rp-20261224",
+  "pending_run_id": "edit-kabuliwala-maskfix-round2-rp-20261224#1",
+  "provider_key": "edit-kabuliwala-maskfix-round2-rp-20261224#1",
+  "r2_prefix": "gpu-jobs/kabuliwala/edit-kabuliwala-maskfix-round2-rp-20261224/run-1/",
+  "requested_at": "2026-12-24T04:01:08+00:00",
+  "schema": "earnalism.modal-request.v1",
+  "status": "requested",
+  "title_root": "production/audiovisual/kabuliwala",
+  "worst_case_usd": 8.144364
+}

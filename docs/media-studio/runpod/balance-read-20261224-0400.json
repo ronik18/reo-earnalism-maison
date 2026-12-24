@@ -1,0 +1,24 @@
+{
+  "schema": "earnalism.media-studio.runpod-account-read/1",
+  "requests": [
+    "POST https://api.runpod.io/graphql  query myself (balance, spend rate, spend limit, pods)"
+  ],
+  "at": "2026-12-24T04:00:08Z",
+  "http_status": [
+    200
+  ],
+  "requests_made": 1,
+  "retries": 0,
+  "queries_only": true,
+  "runtime": "cloud checkout",
+  "authentication": "key stored by the owner as a network secret for api.runpod.io and added by the network proxy; not read, not printed",
+  "account_returned": true,
+  "balance": "read; not recorded here (owner, 16 Dec 2026: keep figures out of the public repository)",
+  "covers_reservation": true,
+  "reservation": "US$8.15 worst case (rounded up to the cent) for the Kabuliwala masked-fix round 2 on the RunPod route",
+  "covers_cap": true,
+  "cap": "US$17.60 RunPod hard limit (owner, 24 Dec 2026, OWNER_AMENDMENTS_20261224.md section BQ)",
+  "current_spend_per_hour_is_zero": true,
+  "pods": 0,
+  "purpose": "read just before reserving the Kabuliwala masked-fix round 2 on the RunPod route"
+}

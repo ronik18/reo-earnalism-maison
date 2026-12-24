@@ -8064,11 +8064,26 @@
     "job_id": "edit-kabuliwala-maskfix-round2-20261223",
     "title": "kabuliwala",
     "month": "2026-12",
-    "units": 5.7787500000000005,
-    "state": "reserved",
+    "units": 0.0,
+    "state": "settled",
     "forecast_units": 5.7787500000000005,
     "edition_id": "x-text-kabuliwala",
     "root": "kabuliwala"
+  },
+  {
+    "job_id": "edit-kabuliwala-maskfix-round2-rp-20261224",
+    "title": "kabuliwala",
+    "month": "2026-12",
+    "units": 0.0,
+    "state": "reserved",
+    "forecast_units": 5.7787500000000005,
+    "edition_id": "x-text-kabuliwala",
+    "root": "kabuliwala",
+    "reserved_units": 5.7787500000000005,
+    "colab_units": 0.0,
+    "runner": "modal",
+    "moved_to_modal_at": "2026-12-24T04:01:08+00:00",
+    "modal_runs_issued": 1
   },
   {
     "modal_spend": "2026-11",
@@ -11176,6 +11191,15 @@
         "status": "ok",
         "backend": "runpod",
         "settled_at": "2026-12-23T20:33:37.013632+00:00"
+      },
+      {
+        "run_id": "edit-kabuliwala-maskfix-round2-rp-20261224#1",
+        "job_id": "edit-kabuliwala-maskfix-round2-rp-20261224",
+        "usd": 8.14436425,
+        "seconds": 0.0,
+        "at": "2026-12-24T04:01:08+00:00",
+        "status": "pending",
+        "backend": "runpod"
       }
     ]
   }

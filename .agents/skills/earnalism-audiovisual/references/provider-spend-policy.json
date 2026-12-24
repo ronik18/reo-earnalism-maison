@@ -9,10 +9,11 @@
       "runway",
       "runpod"
     ],
-    "hard_usd": "77.10",
+    "hard_usd": "77.60",
     "hard_usd_history": [
       "75 (owner, 16 Dec 2026)",
-      "77.10 (owner, 23 Dec 2026: the RunPod part raised by US$2.10, docs/media-studio/OWNER_AMENDMENTS_20261223.md section BP)"
+      "77.10 (owner, 23 Dec 2026: the RunPod part raised by US$2.10, docs/media-studio/OWNER_AMENDMENTS_20261223.md section BP)",
+      "77.60 (owner, 24 Dec 2026: the RunPod part raised by US$0.50, docs/media-studio/OWNER_AMENDMENTS_20261224.md section BQ)"
     ]
   },
   "providers": {
@@ -342,10 +343,11 @@
     },
     "runpod": {
       "limit": "total",
-      "hard_usd": "17.10",
+      "hard_usd": "17.60",
       "hard_usd_history": [
         "15 (owner, 16 Dec 2026: managed GPU on Runpod, part of the US$75 pilot envelope)",
-        "17.10 (owner, 23 Dec 2026: \"Raise RunPod budget to US$17.10 and run it.\", for the Kabuliwala masked-fix pilot; OWNER_AMENDMENTS_20261223.md section BP)"
+        "17.10 (owner, 23 Dec 2026: \"Raise RunPod budget to US$17.10 and run it.\", for the Kabuliwala masked-fix pilot; OWNER_AMENDMENTS_20261223.md section BP)",
+        "17.60 (owner, 24 Dec 2026: \"Take the runpod route and get it done.\", for the Kabuliwala masked-fix round 2; OWNER_AMENDMENTS_20261224.md section BQ)"
       ],
       "max_attempts": 2,
       "projects": null,
