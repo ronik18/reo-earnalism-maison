@@ -797,3 +797,13 @@ The owner wrote:
 Recorded as the standing rule in `OWNER_AMENDMENTS_20261224.md` section BW (another session, same message), which is the
 canonical text. For Earth: it also removes the on-screen non-endorsement line root had planned under section BT; the one
 line in the description stays because contract row R-E5 ties it to the listed sources. No frozen contract is edited.
+
+## BX. The new score mix (owner message, 24 December 2026)
+
+Sent previews of the opening with mix 5 and with mix 6 and a later turn with mix 6, and asked which music the Earth film
+should use, the owner answered:
+
+> Use the new mix.
+
+Root's reading: V15 carries mix 6 as previewed. It is the owner's pick of the music, not an attestation of having heard the
+whole film, not acceptance, a rights clearance or a release decision. The mix's word check and independent review are owed.
