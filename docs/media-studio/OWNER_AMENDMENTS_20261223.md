@@ -884,3 +884,11 @@ Root's reading, following section CB:
   accounts and providers, rights and clearance facts, and hard-to-reverse actions. Unchanged for everyone: no
   self-approval, no lowered pass mark or measured rule, no claimed hearing or viewing. Books and the website are not
   covered.
+
+## CD. Paid Gemini reviews of the Earth release master (24 December 2026)
+
+Root asked: "May I run the two paid Gemini reviews on the Earth release master?" after saying that each is a metered call, that the two reserve about US$1.63 together, and that a note on pull request 136 asked for zero extra charge only. The owner answered:
+
+> "Run Gemini reviews"
+
+Scope: two reviews (one video, one audio) of the Earth release master, inside the US$8 soft and US$10 hard month limits and the one ledger. It supersedes, for these two calls only, the hold asked for in that note. No purchase, recharge or raised limit; no publication.
