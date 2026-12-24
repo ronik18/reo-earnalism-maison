@@ -53,6 +53,58 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "51ae79d4e3ba6c6fce54bc0e74d2d6efe8fa91af233aec5e2b9716f07c5e9c55": {
+   "key": "anchor-constables-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Both batons are held up in front at chest height with a bent elbow; brief says held down by the side.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Both men turn their heads three-quarter and look up to viewer's upper left with worried brows; brief says facing us.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "patch",
+     "detail": "Both faces have a repainted lower half: a differently toned band over cheeks, mouth and chin (strongly reddish on the right man) and a ragged, doubled outline with pale fringe along the jaw on viewer's left.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "patch",
+     "detail": "Blurred rectangular smears in the brick paving beside the shoes (left of each man's front shoe, and a block between the two men) where mortar lines and shadow break off.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "object",
+     "detail": "Batons look pasted on and read as green pipes: the top end is a separate cap with a jagged stepped seam (both), and a stray black curved line hangs under each bottom end, wider than the stick.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "Turbans are tall domed peaked turbans rather than flat-wound.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "The two men are near-copies of one another in face and pose, differing mainly in skin tone.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbfive-20261224",
+   "at": "2026-12-24T07:24:32Z",
+   "canon_sha256": "cad4f54dfe6f60599fb47a954310ae808e736036a6ab71ac0ffa3055734e404b"
+  },
   "9ae47920307e0de5fdf35640d9ec733a06af42d07c025132b3ac67c3cee44394": {
    "key": "anchor-constables-default--c1",
    "kind": "still",
@@ -366,6 +418,58 @@
    "reviewer": "canon-subagent-kb2-anchors-20261223",
    "at": "2026-12-23T19:18:44Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "1fa32d19a3184876548e92f81755bd51df92716ee7cd3aeeb94799306145eb34": {
+   "key": "anchor-mini-bride--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "medium",
+     "kind": "patch",
+     "detail": "Both forearms carry flat polygonal colour blocks with hard edges over the sleeves: a very dark maroon wedge on the viewer's-left arm and a mismatched block on the right arm.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "period",
+     "detail": "Hair is a chin-length rounded bob with the veil showing below it, a modern cut for an 1890s Bengali bride.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The head covering is a separate floor-length veil or cloak hanging behind her, while the sari's own end already lies over her left shoulder; brief says the sari end is drawn over her head.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "composition",
+     "detail": "Background is not a plain flat cream wall: a corner, a second wall, a window or door reveal and a wooden sill at right.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "patch",
+     "detail": "A long detached line runs from between the brows down beside the nose, with two more beside the eyes; reads as a crease or scratch on a child's face.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "patch",
+     "detail": "Jagged-edged flat patch at the waist beside the viewer's-right arm, with a line that stops short.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "Sandal-paste dots are identical flat white discs overlaid with no shading, even on the shadowed side of the face.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbfive-20261224",
+   "at": "2026-12-24T07:24:32Z",
+   "canon_sha256": "cad4f54dfe6f60599fb47a954310ae808e736036a6ab71ac0ffa3055734e404b"
   },
   "27045248b5d095909e9f09c90705509c0ade684678f06d880eee51616cf17bc0": {
    "key": "anchor-mini-bride--c1",
@@ -2203,6 +2307,64 @@
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "dbc5a4dc2b7ae49f7014295f2f9802dd601b3fef6b68f0e0b0f188c626b7d2bf": {
+   "key": "anchor-narrator-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "anatomy",
+     "detail": "Narrator's left foot (viewer's right) has only four toes: big toe plus three, only three separating lines. The other foot has five.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Head turned three-quarter with eyes rolled up to viewer's upper right, not facing us; raised worried brows and parted mouth instead of a calm face.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Moustache is a heavy flat black shape like a stuck-on decal, wider than the mouth and running past both mouth corners (brief: thin, stops before the corners); it covers where the upper lip line would be.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "anatomy",
+     "detail": "Narrator's left hand (viewer's right) is almost wholly hidden behind the shawl and reads as a stump; no fingers can be checked.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A black lump of hair sits behind the neck below the ear (viewer's left), like a small bun, at odds with a short side parting.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Background is not one plain flat wall: a second wall plane, a corner and a raised red skirting at right, with drip marks and scuffs.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "patch",
+     "detail": "Cast shadow has a smooth round head that does not match the hair shape and is strong enough to read as a second silhouette.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "patch",
+     "detail": "Loose grey stroke on the lower front of the panjabi that joins no seam or fold.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbfive-20261224",
+   "at": "2026-12-24T07:24:32Z",
+   "canon_sha256": "cad4f54dfe6f60599fb47a954310ae808e736036a6ab71ac0ffa3055734e404b"
+  },
   "71370bf08d961e5c7a9f45d3d1554e5202f6d803b6af0a91cf444369596302c7": {
    "key": "anchor-narrator-default--c2",
    "kind": "still",
@@ -2534,6 +2696,70 @@
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "76ce208f1631cb8c7fd1053865653f3da8ab9f3dfe90f9e8e89480835822379a": {
+   "key": "anchor-narrator-later--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "anatomy",
+     "detail": "Narrator's left foot (viewer's right) has only four toes: big toe plus three, only three separating lines. The other foot has five.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "patch",
+     "detail": "Grey temples are flat solid grey blocks with hard straight edges and drawn white scratches, one white line straying into the black hair; they read as pasted patches or a cap, not greying hair.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Head turned three-quarter with eyes rolled up to viewer's upper right, not facing us; raised worried brows and parted mouth instead of a calm face.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "Moustache is a heavy flat black shape like a stuck-on decal, wider than the mouth and running past both mouth corners (brief: thin, stops before the corners); it covers where the upper lip line would be.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "anatomy",
+     "detail": "Narrator's left hand (viewer's right) is almost wholly hidden behind the shawl and reads as a stump; no fingers can be checked.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off_canon",
+     "detail": "A black lump of hair sits behind the neck below the ear (viewer's left), like a small bun, at odds with a short side parting.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Background is not one plain flat wall: a second wall plane, a corner and a raised red skirting at right, with drip marks and scuffs.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "patch",
+     "detail": "Cast shadow has a smooth round head that does not match the hair shape and is strong enough to read as a second silhouette.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "patch",
+     "detail": "Loose grey stroke on the lower front of the panjabi that joins no seam or fold.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbfive-20261224",
+   "at": "2026-12-24T07:24:32Z",
+   "canon_sha256": "cad4f54dfe6f60599fb47a954310ae808e736036a6ab71ac0ffa3055734e404b"
   },
   "e59ef5b10abeedef673c41562a4002a091b2c3109da1c8dbcd0361ee7ebae224": {
    "key": "anchor-narrator-later--c1",
@@ -3566,6 +3792,58 @@
    "reviewer": "canon-subagent-kb-anchors-20261216",
    "at": "2026-12-16T03:34:40Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "5a831d4c7946075b8807eec3851f79d34267c7735f8ed88fe0e36b228ab76c34": {
+   "key": "anchor-rahamat-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "anatomy",
+     "detail": "Both feet are malformed: one oversized sausage-like big toe and the other toes fused into a single lump with crease lines, so five toes cannot be counted; sandal straps loop around the lumps.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "object",
+     "detail": "The bag is unsupported: the shoulder strap ends inside his fist and nothing joins it to the bag. The bag itself is a flat hard-edged pasted shape with ruler-like stripes, in a different style from the figure, with no opening or cloth folds.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "off_canon",
+     "detail": "The shirt reaches the ankles; brief says to the knees. So the wide trousers are hardly seen and show only as narrow cuffs.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "patch",
+     "detail": "Trouser cuffs are cut off with flat hard edges above the sandals, leaving ledges and detached orange-brown ticks at both ankles.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "anatomy",
+     "detail": "His left hand (viewer's right) is sliced off by the edge of the shirt: the arm hangs outside but the hand disappears behind the garment, leaving a finger-less sliver.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "patch",
+     "detail": "Saw-tooth broken outline along the underside of the gripping hand and around the bag and sleeve.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composition",
+     "detail": "Wall has a long crack and several stains; brief says plain flat whitewashed wall.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbfive-20261224",
+   "at": "2026-12-24T07:24:32Z",
+   "canon_sha256": "cad4f54dfe6f60599fb47a954310ae808e736036a6ab71ac0ffa3055734e404b"
   },
   "d0b15ed42d8d4a2d8e8e6caf97dc194d38b585f97fd2469ba4d88fcc63c49106": {
    "key": "anchor-rahamat-default--c1",

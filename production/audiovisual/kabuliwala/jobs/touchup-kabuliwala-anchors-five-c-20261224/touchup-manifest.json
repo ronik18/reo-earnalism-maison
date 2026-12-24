@@ -1,0 +1,152 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-kabuliwala-anchors-five-c-20261224/anchor-narrator-default--c1.png",
+      "candidate_sha256": "f51ae12b45bc134a470610f39e7e792701791f4465c6efefaa13986c4345f513",
+      "key": "anchor-narrator-default",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-anchors-five-c-20261224/anchor-narrator-default--mask.png",
+      "mask_sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-narrator-default--v2.png",
+          "note": "Second pass after the blind review of 24 Dec (review/five-20261224/fix_five_v2.py): better source, plain backdrop, hand composite.",
+          "op": "patch",
+          "sha256": "f51ae12b45bc134a470610f39e7e792701791f4465c6efefaa13986c4345f513"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-default--c1.png",
+      "source_file": "anchor-narrator-default--c1.png",
+      "source_job": "sheets-kabuliwala-redo2-20261216-l2of4",
+      "source_kind": "sheets",
+      "source_sha256": "03134414891dc7991f978c259c15022406b341699ec438920aefb89a69630d3a"
+    },
+    {
+      "candidate": "touchup/touchup-kabuliwala-anchors-five-c-20261224/anchor-narrator-later--c1.png",
+      "candidate_sha256": "35088b18ccb3f2deca711a3c70f77985bac23f038b0a99cd110e45adcbbf5c12",
+      "key": "anchor-narrator-later",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-anchors-five-c-20261224/anchor-narrator-later--mask.png",
+      "mask_sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-narrator-later--v2.png",
+          "note": "Second pass after the blind review of 24 Dec (review/five-20261224/fix_five_v2.py): better source, plain backdrop, hand composite.",
+          "op": "patch",
+          "sha256": "35088b18ccb3f2deca711a3c70f77985bac23f038b0a99cd110e45adcbbf5c12"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-later--c1.png",
+      "source_file": "anchor-narrator-later--c1.png",
+      "source_job": "sheets-kabuliwala-redo2-20261216-l2of4",
+      "source_kind": "sheets",
+      "source_sha256": "e59ef5b10abeedef673c41562a4002a091b2c3109da1c8dbcd0361ee7ebae224"
+    },
+    {
+      "candidate": "touchup/touchup-kabuliwala-anchors-five-c-20261224/anchor-rahamat-default--c1.png",
+      "candidate_sha256": "726bf0a5c3c7593780df1924c2bda01a3a654583dedbd2edb95be1e029f1ba8f",
+      "key": "anchor-rahamat-default",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-anchors-five-c-20261224/anchor-rahamat-default--mask.png",
+      "mask_sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+          "note": "Second pass after the blind review of 24 Dec (review/five-20261224/fix_five_v2.py): better source, plain backdrop, hand composite.",
+          "op": "patch",
+          "sha256": "726bf0a5c3c7593780df1924c2bda01a3a654583dedbd2edb95be1e029f1ba8f"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-default--c2.png",
+      "source_file": "anchor-rahamat-default--c2.png",
+      "source_job": "sheets-kabuliwala-redo-20261215-l1of5",
+      "source_kind": "sheets",
+      "source_sha256": "6a3da18048f8e7d2b34fdf497a6f2b9f3e3ec24320ea6ec8c695767f473be9a6"
+    },
+    {
+      "candidate": "touchup/touchup-kabuliwala-anchors-five-c-20261224/anchor-constables-default--c1.png",
+      "candidate_sha256": "28d07380d8b859542831f157a8172294c965bc6ddc3739ac624ffaae13137cf7",
+      "key": "anchor-constables-default",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-anchors-five-c-20261224/anchor-constables-default--mask.png",
+      "mask_sha256": "c6daeee5c90d69a94ab7ad2b80096a31b394029041bae319af247c7de68b65b0",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1136,
+            1472
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-constables-default--v2.png",
+          "note": "Second pass after the blind review of 24 Dec (review/five-20261224/fix_five_v2.py): better source, plain backdrop, hand composite.",
+          "op": "patch",
+          "sha256": "28d07380d8b859542831f157a8172294c965bc6ddc3739ac624ffaae13137cf7"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-constables-default--c3.png",
+      "source_file": "anchor-constables-default--c3.png",
+      "source_job": "sheets-kabuliwala-redo2-20261216-l2of4",
+      "source_kind": "sheets",
+      "source_sha256": "e8123e42a90518f54a64b62fa8e064f7fcd1468e10bb5598b11b03c2fd9b715b"
+    },
+    {
+      "candidate": "touchup/touchup-kabuliwala-anchors-five-c-20261224/anchor-mini-bride--c1.png",
+      "candidate_sha256": "d9244f4f7b68672a2dec80b02d552e7b19131c8e7dc2e6abfb9b93afd53ebde7",
+      "key": "anchor-mini-bride",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-anchors-five-c-20261224/anchor-mini-bride--mask.png",
+      "mask_sha256": "a723ce2bbf1d05d87fa3c45a1f7389ba0dfc29053dd4969ace5bb83955fddad5",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1328,
+            1328
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-mini-bride--v2.png",
+          "note": "Second pass after the blind review of 24 Dec (review/five-20261224/fix_five_v2.py): better source, plain backdrop, hand composite.",
+          "op": "patch",
+          "sha256": "d9244f4f7b68672a2dec80b02d552e7b19131c8e7dc2e6abfb9b93afd53ebde7"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-bride--c1.png",
+      "source_file": "anchor-mini-bride--c1.png",
+      "source_job": "sheets-kabuliwala-redo-20261215-l1of5",
+      "source_kind": "sheets",
+      "source_sha256": "58a95ab6ef90b232b1d01ed9dafdb3c0d1eec703f9bb44655c65e5c31b5f390a"
+    }
+  ],
+  "job_id": "touchup-kabuliwala-anchors-five-c-20261224",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "78ef1f7e894010b24ef2c58b1845f6828f3e786ec3848b95e964fc5a53e8f458",
+  "target": "refs"
+}
