@@ -1063,6 +1063,14 @@ class VerdictTests(Base):
         self.assertEqual(got["verdict"], "ACCEPTANCE PENDING")
         self.assertTrue(got["reasons"][0].startswith("the independent whole-master score 88 is below"), got["reasons"])
 
+    def test_rounding_does_not_carry_a_score_over_the_pass_mark(self):
+        card = {"scorecard": {"dimensions": [{"id": k, "weight": w} for k, w in
+                                             (("a", 25), ("b", 20), ("c", 20), ("d", 15), ("e", 10), ("f", 10))]}}
+        values = dict({k: 9 for k in "bcdef"}, a=8.999)                        # exactly 89.9975
+        self.assertEqual(prove._weighted(card, values), 90.0)                   # what is shown
+        self.assertEqual(prove._short_of(card, values, 90), 89.9975)            # what the pass mark is held against
+        self.assertIsNone(prove._short_of(card, {k: 9 for k in "abcdef"}, 90))  # exactly the mark passes
+
     def test_a_voice_or_music_score_needs_a_reviewer_who_heard_it(self):
         row = {"inspected": {"frames": 10, "audio_heard": False, "full_master": True, "not_inspected": []}}
         self.assertFalse(prove._inspected(row, "voice_music_captions"))

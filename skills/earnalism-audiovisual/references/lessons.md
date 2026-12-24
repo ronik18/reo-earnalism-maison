@@ -529,3 +529,5 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
   assertions naming the old waiter passed without testing anything; only the full suite in CI showed it. After a rule
   change that renames a role or a wait, search every test for the old name and run the full suite before calling it
   done.
+- **PI-0206, failed.** The pass mark was compared with the total rounded to two places, so 89.9975 would have passed
+  a mark of 90. Compare the exact sum with the mark and round only what is shown; this is now a test.

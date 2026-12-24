@@ -31,6 +31,7 @@ import json
 import re
 import unicodedata
 from datetime import datetime, timezone
+from fractions import Fraction
 from pathlib import Path
 
 from . import indreview, sections
@@ -1343,6 +1344,16 @@ def _weighted(contract, values):
     return round(sum(d["weight"] * values[d["id"]] / 10 for d in dims), 2)
 
 
+def _short_of(contract, values, threshold):
+    """The exact 0-100 total when it is below the threshold, else None (also when a score is missing). The pass mark is
+    held against this figure, never the rounded one that is shown: 89.9975 does not reach 90."""
+    dims = contract["scorecard"]["dimensions"]
+    if any(values.get(d["id"]) is None for d in dims):
+        return None
+    total = sum(Fraction(str(d["weight"])) * Fraction(str(values[d["id"]])) / 10 for d in dims)
+    return float(total) if total < Fraction(str(threshold)) else None
+
+
 def score_summary(root, contract, version) -> dict:
     """The scorecards of one film version against a contract's dimensions:
 
@@ -1524,8 +1535,9 @@ def verdict(root, version) -> dict:
         reasons.append("no reviewer score is recorded")
     else:
         reasons += [f"dimension {d} has no score: no reviewer inspected it" for d in card["unscored"]]
-        if card["median"] is not None and card["median"] < threshold:
-            reasons.append(f"median weighted score {_g(card['median'])} is below the threshold {_g(threshold)}")
+        short = _short_of(contract, card["dimension_medians"], threshold)
+        if short is not None:
+            reasons.append(f"median weighted score {_g(short)} is below the threshold {_g(threshold)}")
         if floor is not None:   # a score is 0 to 10 per dimension, so the floor is floor% of 10
             reasons += [f"dimension {d} median {_g(m)} is below the floor {_g(floor / 10)} ({_g(floor)}% of 10)"
                         for d, m in card["dimension_medians"].items() if m is not None and m < floor / 10]
@@ -1537,9 +1549,9 @@ def verdict(root, version) -> dict:
             own = card["independent_medians"]
             reasons += [f"dimension {d} has no score from an independent reviewer of the whole master"
                         for d, m in own.items() if m is None and card["dimension_medians"][d] is not None]
-            if (card["independent_median"] is not None and card["independent_median"] < threshold
-                    and card["median"] >= threshold):
-                reasons.append(f"the independent whole-master score {_g(card['independent_median'])} is below the "
+            alone = _short_of(contract, own, threshold)
+            if alone is not None and short is None:
+                reasons.append(f"the independent whole-master score {_g(alone)} is below the "
                                f"threshold {_g(threshold)}; other marks do not lift it")
             if floor is not None:
                 reasons += [f"dimension {d} independent median {_g(m)} is below the floor {_g(floor / 10)}"
