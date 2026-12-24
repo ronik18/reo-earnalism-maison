@@ -41,6 +41,25 @@ def as_first_published(folder):
     path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def write_critic_approval(root, original, translation):
+    """Both sides scored 100, with review files, for the pair already copied under root (test fixture)."""
+    record = {"schema": command.CRITIC_SCHEMA}
+    for name, slug in (("original", original), ("translation", translation)):
+        review = f"docs/evidence/{name}-reviews/{slug}.md"
+        (root / review).parent.mkdir(parents=True, exist_ok=True)
+        (root / review).write_text("Score: 100/100\n")
+        record[name] = {"slug": slug, "score": 100, "review": review, "review_sha256": command.sha256((root / review).read_bytes()),
+                        "source_sha256": command.sha256((root / "library" / "intake" / slug / "source.json").read_bytes())}
+    (root / "library" / "intake" / translation / "critic_approval.json").write_text(json.dumps(record), encoding="utf-8")
+
+
+class ReviewFilesShipTests(SimpleTestCase):
+    def test_the_image_carries_the_review_files_an_approval_names(self):
+        ignored = (command.ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines()
+        for folder in ("original-reviews", "translation-reviews"):
+            self.assertIn(f"!docs/evidence/{folder}", ignored)
+
+
 class PublishPacketDiscoveryTests(TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
@@ -104,7 +123,7 @@ class PublishPacketDiscoveryTests(TestCase):
         self.assertIn("the-selfish-giant", listed)
         self.assertEqual(listed["bicharak"]["edition_slug"], "bicharak")
         self.assertEqual(listed["bicharak"]["clearance_path"], command.CLEARANCE_DOC)
-        # The corrected source (27 Nov 2026) waits for the Monday page; the fixture copy keeps the 25 Nov record.
+        # The corrected source (27 Nov 2026) has no critic approval yet; the fixture copy keeps the 25 Nov record.
         self.assertNotIn("kshudhita-pashan", listed)
         self.assertEqual(self.packets()["kshudhita-pashan"]["clearance_path"], CLEARANCE)
 
@@ -136,111 +155,96 @@ class PublishPacketDiscoveryTests(TestCase):
         self.assertIn("kshudhita-pashan", doc["books"])
 
 
-class MondayApprovalTests(TestCase):
-    """Owner decision D8: approving a clearance item and its cover item on the Monday page approves that exact packet."""
-    SLUG = "kshudhita-pashan"
-    COVER = "library/intake/kshudhita-pashan/cover_provenance.json"
+class CriticApprovalTests(TestCase):
+    """Owner instruction of 23 Dec 2026: a pair publishes once the critic has scored the original and the translation 100."""
+    SLUG, EN = "nishithe", "nishithe-en"
+    APPROVAL = "library/intake/nishithe-en/critic_approval.json"
 
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         self.intake = self.root / "library" / "intake"
-        shutil.copytree(command.INTAKE / self.SLUG, self.intake / self.SLUG)
-        as_first_published(self.intake / self.SLUG)
-        (self.root / CLEARANCE).parent.mkdir(parents=True)
-        shutil.copy(command.ROOT / CLEARANCE, self.root / CLEARANCE)
-        self.edit_clearance(lambda r: (r.update(status="DRAFT_PENDING_OWNER_APPROVAL"), r.pop("approval", None)))
-        self.owner = get_user_model().objects.create_user("owner@example.test", "Test-Only-Passphrase-47", is_verified=True)
+        for slug in (self.SLUG, self.EN):
+            shutil.copytree(command.INTAKE / slug, self.intake / slug)
+            (self.intake / slug / "critic_approval.json").unlink(missing_ok=True)
+            clearance = self.clearance(slug)
+            (self.root / clearance).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(command.ROOT / clearance, self.root / clearance)
+        for name in ("original", "translation"):
+            review = self.root / f"docs/evidence/{name}-reviews/review.md"
+            review.parent.mkdir(parents=True)
+            review.write_text("Score: 100/100\n")
 
-    def edit_clearance(self, change):
-        path = self.root / CLEARANCE
+    def clearance(self, slug):
+        return f"docs/evidence/publication-clearance-{slug}-draft.json"
+
+    def side(self, folder, name, **extra):
+        review = f"docs/evidence/{name}-reviews/review.md"
+        return {"slug": folder, "score": 100, "source_sha256": command.sha256((self.intake / folder / "source.json").read_bytes()),
+                "review": review, "review_sha256": command.sha256((self.root / review).read_bytes()), **extra}
+
+    def approve(self, original=None, translation=None, **extra):
+        record = {"schema": "earnalism.critic-approval.v1", "original": self.side(self.SLUG, "original", **(original or {})),
+                  "translation": self.side(self.EN, "translation", **(translation or {})), **extra}
+        (self.root / self.APPROVAL).write_text(json.dumps(record), encoding="utf-8")
+
+    def edit_clearance(self, change, slug=None):
+        path = self.root / self.clearance(slug or self.EN)
         record = json.loads(path.read_text(encoding="utf-8"))
         change(record)
         path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
 
-    def digest(self, ref):
-        return command.sha256((self.root / ref).read_bytes())
-
-    def item(self, kind, ref, status="approved", standing=False, **extra):
-        from django.utils import timezone
-        from operations.models import ReviewItem
-        extra.setdefault("summary", {"edition_slug": self.SLUG})
-        extra.setdefault("decided_at", timezone.now() if status == "approved" else None)
-        return ReviewItem.objects.create(kind=kind, ref=ref, sha256=extra.pop("sha256", self.digest(ref)), status=status,
-                                         decided_by=self.owner if status == "approved" else None, standing=standing, **extra)
-
-    def approve_both(self):
-        return self.item("clearance", CLEARANCE), self.item("cover", self.COVER)
-
     def packets(self):
         return command.approved_packets(self.intake, root=self.root)
 
-    def test_monday_approval_qualifies_draft_packet(self):
-        self.assertNotIn(self.SLUG, self.packets())
-        self.approve_both()
-        packet = self.packets()[self.SLUG]
-        self.assertEqual(packet["clearance_path"], CLEARANCE)
-        self.assertEqual(len(packet["review_items"]), 2)
+    def listed(self):
+        return sorted(set(self.packets()) & {self.SLUG, self.EN})
 
-    def test_changed_clearance_after_monday_approval_does_not_qualify(self):
-        self.approve_both()
-        self.assertIn(self.SLUG, self.packets())
-        self.edit_clearance(lambda r: r.update(note="edited after approval"))
-        self.assertNotIn(self.SLUG, self.packets())
+    def test_both_scored_100_publishes_the_pair_with_no_other_approval(self):
+        self.assertEqual(self.listed(), [])
+        self.approve()
+        self.assertEqual(self.listed(), [self.SLUG, self.EN])
+        for slug, packet in self.packets().items():
+            if slug in (self.SLUG, self.EN):
+                self.assertEqual(packet["critic_ref"],
+                                 self.APPROVAL + "#sha256=" + command.sha256((self.root / self.APPROVAL).read_bytes()))
 
-    def test_cover_item_also_required(self):
-        self.item("clearance", CLEARANCE)
-        self.assertNotIn(self.SLUG, self.packets())
-        from operations.models import ReviewItem
-        ReviewItem.objects.all().delete()
-        self.item("cover", self.COVER)
-        self.assertNotIn(self.SLUG, self.packets())
+    def test_anything_but_100_on_either_side_publishes_neither(self):
+        for score in (99, 99.5, 100.0, "100", True, None):
+            for kwargs in ({"original": {"score": score}}, {"translation": {"score": score}}):
+                with self.subTest(**kwargs):
+                    self.approve(**kwargs)
+                    self.assertEqual(self.listed(), [])
 
-    def test_rejected_or_pending_items_do_not_qualify(self):
-        for status in ("pending", "rejected"):
-            from operations.models import ReviewItem
-            ReviewItem.objects.all().delete()
-            self.item("clearance", CLEARANCE)
-            self.item("cover", self.COVER, status=status)
-            self.assertNotIn(self.SLUG, self.packets(), status)
+    def test_approval_is_bound_to_the_exact_texts_and_reviews(self):
+        for side in ("original", "translation"):
+            for extra in ({"source_sha256": "0" * 64}, {"review_sha256": "0" * 64}, {"review": "docs/evidence/absent.md"}):
+                with self.subTest(side=side, **extra):
+                    self.approve(**{side: extra})
+                    self.assertEqual(self.listed(), [])
+        self.approve(original={"slug": "apad"})
+        self.assertEqual(self.listed(), [])
+        self.approve(schema="something-else")
+        self.assertEqual(self.listed(), [])
 
-    def test_approved_item_without_decider_does_not_unlock(self):
-        from operations.models import ReviewItem
-        self.approve_both()
-        self.assertIn(self.SLUG, self.packets())
-        ReviewItem.objects.update(decided_by=None)
-        self.assertNotIn(self.SLUG, self.packets())
-        ReviewItem.objects.update(decided_by=self.owner, decided_at=None)
-        self.assertNotIn(self.SLUG, self.packets())
-
-    def test_standing_is_database_forbidden_for_clearance_items(self):
-        from django.db import IntegrityError, transaction
-        with self.assertRaises(IntegrityError), transaction.atomic():
-            self.item("clearance", CLEARANCE, standing=True)
-
-    def test_only_draft_pending_status_qualifies(self):
-        self.approve_both()
-        for status in ("REJECTED", "WITHDRAWN", "DRAFT"):
-            self.edit_clearance(lambda r: r.update(status=status))
-            from operations.models import ReviewItem
-            ReviewItem.objects.all().delete()
-            self.approve_both()
-            self.assertNotIn(self.SLUG, self.packets(), status)
-
-    def test_clearance_item_must_name_the_packet_edition(self):
-        self.item("clearance", CLEARANCE, summary={"edition_slug": "another-book"})
-        self.item("cover", self.COVER)
-        self.assertNotIn(self.SLUG, self.packets())
+    def test_the_clearance_record_still_decides_the_rights_side(self):
+        self.approve()
+        for change in (lambda r: r.update(status="REJECTED"), lambda r: r.update(territories=["IN", "US"]),
+                       lambda r: r.update(formats=["reader", "download"])):
+            with self.subTest():
+                shutil.copy(command.ROOT / self.clearance(self.EN), self.root / self.clearance(self.EN))
+                self.edit_clearance(change)
+                self.assertEqual(self.listed(), [self.SLUG])
 
     def test_reverify_refuses_when_files_change_after_discovery(self):
-        self.approve_both()
-        packet = self.packets()[self.SLUG]
+        self.approve()
+        packet = self.packets()[self.EN]
         command.reverify_approval(packet)
         self.edit_clearance(lambda r: r.update(note="changed after discovery"))
         with self.assertRaises(CommandError) as raised:
             command.reverify_approval(packet)
-        self.assertIn("MONDAY_APPROVAL_VOIDED", str(raised.exception))
+        self.assertIn("CRITIC_APPROVAL_VOIDED", str(raised.exception))
 
     def make_actor(self):
         actor = get_user_model().objects.create_user("publisher16@example.test", "Test-Only-Passphrase-47", is_verified=True)
@@ -262,73 +266,59 @@ class MondayApprovalTests(TestCase):
         revision.save()
         return revision
 
-    def test_recorded_clearance_evidence_ref_cites_review_items(self):
-        self.approve_both()
+    def test_recorded_evidence_cites_the_critic_approval(self):
+        self.approve()
         packet = self.packets()[self.SLUG]
         revision = self.make_draft(packet)
         command.Command().record_evidence(self.make_actor(), packet, None)
         revision.refresh_from_db()
-        ref = revision.validation_evidence["publication_clearance"]["evidence_ref"]
-        self.assertEqual(ref, command.evidence_ref_for(packet))
-        self.assertIn("review_items=", ref)
-        self.assertIn("decided_by=" + str(self.owner.public_id), ref)
+        evidence = revision.validation_evidence["publication_clearance"]
+        self.assertEqual(evidence["evidence_ref"], command.evidence_ref_for(packet))
+        self.assertIn(";critic_approval=" + packet["critic_ref"], evidence["evidence_ref"])
+        self.assertEqual(evidence["basis"], "critic_approved_record")
 
     def test_legacy_packet_evidence_ref_keeps_the_plain_form(self):
         packet = command.approved_packets(check=())["bicharak"]
-        self.assertFalse(packet.get("review_items"))
+        self.assertFalse(packet.get("critic_ref"))
         doc, _ = command.clearance_document(packet)
         revision = self.make_draft(packet, doc["books"]["bicharak"].get("maison_revision_content_sha256"))
         command.Command().record_evidence(self.make_actor(), packet, None)
         revision.refresh_from_db()
         ref = revision.validation_evidence["publication_clearance"]["evidence_ref"]
         self.assertEqual(ref, packet["clearance_path"] + "#sha256=" + packet["clearance_sha256"])
-        self.assertNotIn("review_items", ref)
+        self.assertNotIn("critic_approval", ref)
 
     def test_publish_and_offer_reader_refuse_after_the_files_change(self):
-        self.approve_both()
+        self.approve()
         packet = self.packets()[self.SLUG]
         revision = self.make_draft(packet)
         actor = self.make_actor()
         before = (revision.state, revision.version, revision.preview, revision.access_policy)
-        self.edit_clearance(lambda r: r.update(note="changed after discovery"))
+        self.edit_clearance(lambda r: r.update(note="changed after discovery"), self.SLUG)
         for call in (lambda: command.Command().publish(actor, packet),
                      lambda: command.Command().offer_reader(actor, revision, packet)):
             with self.assertRaises(CommandError) as raised:
                 call()
-            self.assertIn("MONDAY_APPROVAL_VOIDED", str(raised.exception))
+            self.assertIn("CRITIC_APPROVAL_VOIDED", str(raised.exception))
         revision.refresh_from_db()
         self.assertEqual((revision.state, revision.version, revision.preview, revision.access_policy), before)
         self.assertFalse(revision.rights.exists())
 
-    def test_source_change_still_refused_for_db_approved_packet(self):
-        self.approve_both()
+    def test_source_changed_after_approval_is_no_longer_listed(self):
+        self.approve()
         source = self.intake / self.SLUG / "source.json"
         source.write_bytes(source.read_bytes() + b" ")
-        with self.assertRaises(CommandError) as raised:
-            self.packets()
-        self.assertIn("SOURCE_HASH_MISMATCH", str(raised.exception))
+        self.assertEqual(self.listed(), [])
 
-    def test_reason_cites_review_items(self):
-        items = self.approve_both()
-        packet = self.packets()[self.SLUG]
+    def test_reason_cites_the_critic_approval(self):
+        self.approve()
+        packet = self.packets()[self.EN]
         reason = command.reason_for(packet)
-        self.assertIn(CLEARANCE + "#sha256=" + packet["clearance_sha256"], reason)
-        for item in items:
-            self.assertIn(str(item.id), reason)
-        self.assertIn(str(self.owner.public_id), reason)
-        self.assertIn(str(items[0].id), command.evidence_ref_for(packet))
-        self.assertIn("draft record approved on the Monday page (review items " + str(items[0].id), reason)
-
-    def test_monday_approved_evidence_basis_says_draft_record_not_in_file(self):
-        items = self.approve_both()
-        packet = self.packets()[self.SLUG]
-        revision = self.make_draft(packet)
-        command.Command().record_evidence(self.make_actor(), packet, None)
-        revision.refresh_from_db()
-        basis = revision.validation_evidence["publication_clearance"]["basis"]
-        self.assertEqual(basis, "draft_record_approved_on_monday_page")
+        self.assertIn(self.clearance(self.EN) + "#sha256=" + packet["clearance_sha256"], reason)
+        self.assertIn(packet["critic_ref"], reason)
+        self.assertIn("100", reason)
         legacy = command.approved_packets(check=())["bicharak"]
-        self.assertNotIn("Monday page", command.reason_for(legacy))
+        self.assertNotIn("critic", command.reason_for(legacy).lower())
 
 
 class PublishStageGuardTests(TestCase):

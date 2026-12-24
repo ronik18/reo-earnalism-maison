@@ -46,6 +46,8 @@ class Command(BaseCommand):
         from core.rate_limits import cleanup_expired_rate_buckets
         # A many-address flood can expire far more than one batch per run.
         result['rate_counters'] = cleanup_expired_rate_buckets()
+        from operations.indexnow import queue_sitemap_once
+        result['indexnow_sitemap'] = queue_sitemap_once()
         from operations.cache import cleanup_expired_references
         result['cache_references'] = cleanup_expired_references(limit=1000)
         remaining = budget - (time.monotonic() - started)

@@ -1,8 +1,8 @@
 """ক্ষুধিত পাষাণ scan-verified correction (27 Nov 2026): two restored words, a draft clearance, and a new revision.
 
 The 1895 printed pages ১৭৬ and ১৮২ read "রাত্রিযাপন করিবেন না।" and "জানি না কিন্তু"; the Wikisource transcription that
-was published on 25 Nov 2026 omitted both "না". The corrected packet waits for the Monday page; once approved, the
-revise stage builds a new draft revision of the live edition, and the English pairing still aligns.
+was published on 25 Nov 2026 omitted both "না". The corrected packet publishes once the critic has scored it and its
+translation 100; the revise stage builds a new draft revision of the live edition, and the English pairing still aligns.
 """
 import difflib
 import io
@@ -21,7 +21,8 @@ from django.test import SimpleTestCase, TestCase, override_settings
 from django.utils import timezone
 
 from operations.management.commands import publish_cleared_editions as command
-from operations.test_publish_packets import CLEARANCE, CORRECTED_CLEARANCE, as_first_published, first_published_bytes
+from operations.test_publish_packets import (CLEARANCE, CORRECTED_CLEARANCE, as_first_published, first_published_bytes,
+                                              write_critic_approval)
 
 SLUG = "kshudhita-pashan"
 REPO = Path(command.ROOT)  # captured before any test patches command.ROOT
@@ -29,7 +30,6 @@ PACKET = REPO / "library" / "intake" / SLUG
 EN_PACKET = REPO / "library" / "intake" / "kshudhita-pashan-en"
 COVER = f"library/intake/{SLUG}/cover_provenance.json"
 EN_CLEARANCE = "docs/evidence/publication-clearance-kshudhita-pashan-en-draft.json"
-EN_COVER = "library/intake/kshudhita-pashan-en/cover_provenance.json"
 # Queries of one ordinary (no anchor map) Reader publish through transition_revision with prepared validation.
 # 63 with six active regions (was 69 with nine; BR, MY and ID deferred 29 Nov 2026): the publish checks each region.
 ORDINARY_PUBLISH_QUERIES = 63
@@ -115,40 +115,22 @@ class CorrectedPacketTests(SimpleTestCase):
         self.assertIn("Someone, I do not know who, kept forbidding me", en[36]["text"])
 
 
-class CorrectionQueueTests(TestCase):
-    def setUp(self):
-        self.owner = get_user_model().objects.create_user("owner@example.test", "Test-Only-Passphrase-47", is_verified=True)
-
-    def test_queue_puts_the_corrected_clearance_and_cover_on_the_monday_page_without_approving(self):
-        from library.models import Edition, Revision, Work
-        from operations.models import ReviewItem
-        # As in production: The Hungry Stone is live, so its edition files are informational and not queued.
-        work = Work.objects.create(slug=SLUG, title="ক্ষুধিত পাষাণ", creators=["রবীন্দ্রনাথ ঠাকুর"], house="golpo")
-        english = Edition.objects.create(work=work, slug="kshudhita-pashan-en", locale="en")
-        revision = Revision.objects.create(edition=english, title="The Hungry Stone", content_sha256="")
-        Revision.objects.filter(pk=revision.pk).update(state="live")
-        Edition.objects.filter(pk=english.pk).update(live_revision=revision)
-        out = io.StringIO()
-        call_command("queue_intake_packets", "--slug", SLUG, "--slug", "kshudhita-pashan-en", stdout=out)
-        self.assertIn("kshudhita-pashan-en: edition files skipped (informational: the edition is already live)", out.getvalue())
-        self.assertFalse(ReviewItem.objects.filter(kind="edition").exists())
-        items = {(i.kind, i.ref): i for i in ReviewItem.objects.all()}
-        for kind, ref in (("clearance", CORRECTED_CLEARANCE), ("cover", COVER)):
-            item = items[(kind, ref)]
-            self.assertEqual(item.sha256, command.sha256((REPO / ref).read_bytes()))
-            self.assertEqual((item.status, item.decided_by, item.standing), ("pending", None, False))
-        self.assertEqual(items[("clearance", CORRECTED_CLEARANCE)].summary["edition_slug"], SLUG)
-        self.assertFalse(ReviewItem.objects.exclude(status="pending").exists())
-
-    def test_corrected_packet_publishes_only_after_its_monday_approval(self):
-        from operations.models import ReviewItem
-        self.assertNotIn(SLUG, command.approved_packets())
-        for kind, ref in (("clearance", CORRECTED_CLEARANCE), ("cover", COVER)):
-            ReviewItem.objects.create(kind=kind, ref=ref, sha256=command.sha256((REPO / ref).read_bytes()),
-                                      status="approved", decided_by=self.owner, decided_at=timezone.now(), summary={"edition_slug": SLUG})
-        packet = command.approved_packets(check={SLUG})[SLUG]  # hash checks pass for the corrected source and covers
+class CorrectedPacketPublicationTests(TestCase):
+    def test_corrected_packet_publishes_only_after_the_critic_approves_the_pair(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        intake = root / "library" / "intake"
+        shutil.copytree(PACKET, intake / SLUG)
+        shutil.copytree(EN_PACKET, intake / "kshudhita-pashan-en")
+        (intake / "kshudhita-pashan-en" / "critic_approval.json").unlink(missing_ok=True)
+        (root / "docs" / "evidence").mkdir(parents=True)
+        shutil.copy(REPO / CORRECTED_CLEARANCE, root / CORRECTED_CLEARANCE)
+        self.assertNotIn(SLUG, command.approved_packets(intake, root=root))
+        write_critic_approval(root, SLUG, "kshudhita-pashan-en")
+        packet = command.approved_packets(intake, root=root, check={SLUG})[SLUG]  # hash checks pass for the corrected source and covers
         self.assertEqual(packet["clearance_path"], CORRECTED_CLEARANCE)
-        self.assertEqual(len(packet["review_items"]), 2)
+        self.assertIn("critic_approval.json#sha256=", packet["critic_ref"])
 
 
 @override_settings(FREE_ACCESS_ENABLED=True)
@@ -164,6 +146,8 @@ class ReviseStageTests(TestCase):
         self.intake = self.root / "library" / "intake"
         shutil.copytree(PACKET, self.intake / SLUG)
         as_first_published(self.intake / SLUG)
+        shutil.copytree(EN_PACKET, self.intake / "kshudhita-pashan-en")
+        (self.intake / "kshudhita-pashan-en" / "critic_approval.json").unlink(missing_ok=True)
         (self.root / "docs" / "evidence").mkdir(parents=True)
         shutil.copy(REPO / CLEARANCE, self.root / CLEARANCE)
         for name, value in (("INTAKE", self.intake), ("ROOT", self.root)):
@@ -188,11 +172,8 @@ class ReviseStageTests(TestCase):
             slug: {"status": "pass", "sha256": sha} for slug, sha in shas.items()}}), encoding="utf-8")
         return ("--browser-report", str(report))
 
-    def approve(self, *refs):
-        from operations.models import ReviewItem
-        for kind, ref, slug in refs:
-            ReviewItem.objects.create(kind=kind, ref=ref, sha256=command.sha256((self.root / ref).read_bytes()), status="approved",
-                                      decided_by=self.owner, decided_at=timezone.now(), summary={"edition_slug": slug})
+    def approve(self):
+        write_critic_approval(self.root, SLUG, "kshudhita-pashan-en")
 
     def publish_first(self):
         imported = self.run_command("import", SLUG)
@@ -208,7 +189,7 @@ class ReviseStageTests(TestCase):
         from library.models import Paragraph
         return list(Paragraph.objects.filter(unit__revision_id=revision_id).order_by("unit__ordinal", "ordinal").values_list("kind", "text", "anchor_id"))
 
-    def test_revise_waits_for_the_monday_approval(self):
+    def test_revise_waits_for_the_critic_approval(self):
         first = self.publish_first()
         self.apply_correction()
         with self.assertRaises(CommandError):  # not an approved packet yet: --book has no such choice
@@ -223,7 +204,7 @@ class ReviseStageTests(TestCase):
         self.assertEqual(first["state"], "live")
         old = Revision.objects.get(pk=first["revision_id"])
         self.apply_correction()
-        self.approve(("clearance", CORRECTED_CLEARANCE, SLUG), ("cover", COVER, SLUG))
+        self.approve()
         revised = self.run_command("revise", SLUG)[SLUG]
         self.assertEqual(revised["changed_paragraphs"], {"chapter-001": [6, 37]})
         self.assertEqual(revised["replaces_revision_id"], str(old.id))
@@ -259,7 +240,7 @@ class ReviseStageTests(TestCase):
         self.assertEqual(old.state, "retired")
         clearance = Revision.objects.get(pk=new.id).validation_evidence["publication_clearance"]
         self.assertTrue(clearance["evidence_ref"].startswith(CORRECTED_CLEARANCE + "#sha256="))
-        self.assertIn("review_items=", clearance["evidence_ref"])
+        self.assertIn(";critic_approval=", clearance["evidence_ref"])
 
     def test_revise_refuses_when_the_live_revision_holds_audio(self):
         from library.models import Asset, Edition, Revision
@@ -271,7 +252,7 @@ class ReviseStageTests(TestCase):
         Revision.objects.filter(pk=draft.pk).update(state="live", published_at=timezone.now())
         Edition.objects.filter(pk=draft.edition_id).update(live_revision=draft)
         self.apply_correction()
-        self.approve(("clearance", CORRECTED_CLEARANCE, SLUG), ("cover", COVER, SLUG))
+        self.approve()
         with self.assertRaises(CommandError) as raised:
             self.run_command("revise", SLUG)
         message = str(raised.exception)
@@ -288,7 +269,7 @@ class ReviseStageTests(TestCase):
         live = Revision.objects.get(pk=first["revision_id"])
         self.assertEqual(set(live.assets.values_list("kind", flat=True)), {"reader_package", "reader_source", "cover"})
         self.apply_correction()
-        self.approve(("clearance", CORRECTED_CLEARANCE, SLUG), ("cover", COVER, SLUG))
+        self.approve()
         revised = self.run_command("revise", SLUG)[SLUG]
         self.assertTrue(revised["revised"])
         self.assertEqual(set(Revision.objects.get(pk=revised["revision_id"]).assets.values_list("kind", flat=True)),
@@ -310,7 +291,7 @@ class ReviseStageTests(TestCase):
 
     def assert_revise_refused(self, code):
         from library.models import Edition
-        self.approve(("clearance", CORRECTED_CLEARANCE, SLUG), ("cover", COVER, SLUG))
+        self.approve()
         with self.assertRaises(CommandError) as raised:
             self.run_command("revise", SLUG)
         self.assertIn(code, str(raised.exception))
@@ -351,7 +332,7 @@ class ReviseStageTests(TestCase):
         from library.models import Edition, Revision
         first = self.publish_first()
         self.apply_correction()
-        self.approve(("clearance", CORRECTED_CLEARANCE, SLUG), ("cover", COVER, SLUG))
+        self.approve()
         expected = str(command.revise_revision_id(command.approved_packets(check={SLUG})[SLUG]))
         for stage in ("evidence", "publish"):  # before revise, the newest revision is the old live one
             with self.assertRaises(CommandError) as raised:
@@ -406,7 +387,7 @@ class ReviseStageTests(TestCase):
         before_updated = Progress.objects.get(pk=saved_unchanged.pk).updated_at
 
         self.apply_correction()
-        self.approve(("clearance", CORRECTED_CLEARANCE, SLUG), ("cover", COVER, SLUG))
+        self.approve()
         revised = self.run_command("revise", SLUG)[SLUG]
         new = Revision.objects.get(pk=revised["revision_id"])
         record = new.validation_evidence["source_revision"]
@@ -453,7 +434,7 @@ class ReviseStageTests(TestCase):
         first = self.publish_first()
         old = Revision.objects.get(pk=first["revision_id"])
         self.apply_correction()
-        self.approve(("clearance", CORRECTED_CLEARANCE, SLUG), ("cover", COVER, SLUG))
+        self.approve()
         revised = self.run_command("revise", SLUG)[SLUG]
         self.run_command("evidence", SLUG, extra=self.browser({SLUG: revised["sha256"]}))
         paragraph = Paragraph.objects.get(unit__revision=old, ordinal=10)
@@ -816,7 +797,7 @@ class ReviseStageTests(TestCase):
             key = "sha256" if "source" in value else "source_sha256"
             target.update({key: command.sha256(raw), ("bytes" if "source" in value else "source_bytes"): len(raw)})
             path.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
-        self.approve(("clearance", CORRECTED_CLEARANCE, SLUG), ("cover", COVER, SLUG))
+        self.approve()
         with self.assertRaises(CommandError) as raised:
             self.run_command("revise", SLUG)
         self.assertIn("REVISION_STRUCTURE_CHANGED", str(raised.exception))
@@ -826,10 +807,8 @@ class ReviseStageTests(TestCase):
         from library.services import parallel_companion
         self.publish_first()
         self.apply_correction()
-        shutil.copytree(EN_PACKET, self.intake / "kshudhita-pashan-en")
         shutil.copy(REPO / EN_CLEARANCE, self.root / EN_CLEARANCE)
-        self.approve(("clearance", CORRECTED_CLEARANCE, SLUG), ("cover", COVER, SLUG),
-                     ("clearance", EN_CLEARANCE, "kshudhita-pashan-en"), ("cover", EN_COVER, "kshudhita-pashan-en"))
+        self.approve()
         imported = self.run_command("import", "kshudhita-pashan-en")
         revised = self.run_command("revise", SLUG)
         shas = {"kshudhita-pashan-en": imported["kshudhita-pashan-en"]["sha256"], SLUG: revised[SLUG]["sha256"]}

@@ -1,0 +1,32 @@
+{
+ "schema": "earnalism.book_import_manifest.v1",
+ "project_id": "the-selfish-giant-bn-translation-20261223",
+ "work": {
+  "slug": "the-selfish-giant",
+  "title": "The Selfish Giant",
+  "creators": [
+   "Oscar Wilde"
+  ],
+  "house": "classics"
+ },
+ "edition": {
+  "slug": "the-selfish-giant-bn",
+  "language": "bn",
+  "title": "স্বার্থপর দৈত্য",
+  "description": "নিজের বাগান থেকে ছেলেমেয়েদের তাড়িয়ে দিয়ে এক দৈত্য উঁচু পাঁচিল তুলল, আর সেখানে শীত আর ফুরোল না। বসন্তকে ফিরে পেতে তাকে কী শিখতে হল, অস্কার ওয়াইল্ডের এই গল্প তারই কথা।"
+ },
+ "source": {
+  "sha256": "26aba5b6eeea3350a16b989271b7d69462efd58ac7fb35fa88c95e21ae77ead7",
+  "bytes": 21701,
+  "content_type": "application/json",
+  "format": "earnalism.book_source.v1"
+ },
+ "provenance": {
+  "source_ref": "https://www.gutenberg.org/ebooks/902",
+  "source_edition": "Translation of packet the-selfish-giant (source sha256 f62a250cd8a06255d75ab1f94bad1ac0aedbc7cb6c06fd30d8cafcd85e604f11); method ai; model claude; 2026-12-23. Source edition: The paragraphs of library/intake/selfish-giant-en.json (sha256 c3821fdb36d29b8a36b34bc683f409c804e699b56e630801a728631a39f7323d), the published English edition, unchanged, in book_source form.",
+  "rights_note": "The translation is a new work by Earnalism (method ai, unedited; model claude) of a public-domain source. Source edition: Oscar Wilde died1900, original English published1888; scoped draft content decisions for47 whitelisted codes. UAE/Mainland China are out of scope and all other pending codes excluded. Draft: the cover and owner approval of this edition's clearance record are pending owner review.",
+  "rights_evidence_refs": [
+   "reo-earnalism-maison:docs/evidence/publication-clearance-the-selfish-giant-bn-draft.json"
+  ]
+ }
+}

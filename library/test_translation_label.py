@@ -190,14 +190,7 @@ class IntakeTranslationCommandTests(TestCase):
         self.assertNotIn('author_died', book)
         self.assertIn('Translation is a new work; its own clearance needs owner review.', book['review_notes'])
         from operations.models import ReviewItem
-        queued = {(i.kind, i.ref): i for i in ReviewItem.objects.all()}
-        self.assertEqual(set(queued), {('clearance', 'docs/evidence/publication-clearance-kp-en-draft.json'),
-                                       ('edition', 'library/intake/kp-en/manifest.json'),
-                                       ('edition', 'library/intake/kp-en/translation.json')})
-        for (_, ref), item in queued.items():
-            self.assertEqual(item.sha256, hashlib.sha256((self.root / ref).read_bytes()).hexdigest())
-            self.assertEqual(item.summary, {'edition_slug': 'kp-en', 'title': 'The Hungry Stones'})
-            self.assertEqual(item.status, 'pending')
+        self.assertFalse(ReviewItem.objects.exists())  # nothing waits for a person
 
     def test_source_clearance_without_the_source_book_is_refused(self):
         path = self.root / 'docs/evidence/publication-clearance-kp.json'

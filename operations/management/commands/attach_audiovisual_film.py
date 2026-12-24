@@ -1,4 +1,4 @@
-"""Stage an owner-cleared full film (with synced captions) on a clone of a live edition, then publish it after a
+"""Stage a cleared full film (with synced captions) on a clone of a live edition, then publish it after a
 fresh browser acceptance of that exact staged revision (owner decision 24 Nov 2026: full films on Maison from
 private R2; Cloudflare Stream stays unprovisioned).
 
@@ -41,7 +41,7 @@ Bundle layout (--bundle <dir>, written by `eav bundle-film`), nothing else is ac
 
 Every hash and size is recomputed here; any mismatch refuses before mutation.
 
---evidence: earnalism.audiovisual-clearance-evidence.v1 as for audio (owner_approval, live text hash, the active
+--evidence: earnalism.audiovisual-clearance-evidence.v1 as for audio (status or owner_approval, live text hash, the active
 whitelist, the completed per-title record), with "reader" and "video" in formats and video_sha256 equal to the
 bundle's mp4_sha256 values.
 
@@ -301,19 +301,19 @@ def check_film_evidence(doc, slug, live, bundle):
 
 
 class Command(audio.Command):
-    help = ("Stage an owner-cleared full film with captions on a clone of a live edition (private R2), then publish "
+    help = ("Stage a cleared full film with captions on a clone of a live edition (private R2), then publish "
             "after browser acceptance. Bundle layout and evidence schema: see this module's docstring.")
     MARKER = "audiovisual_film"
     FORMAT = "video"
     BUNDLE_HELP = "stage: directory holding film.json and its listed MP4 and VTT files only"
-    REASON = "Owner-cleared full film with captions"
+    REASON = "Cleared full film with captions"
     PHASES = audio.Command.PHASES + ("add-film", "rollback-film")
 
     def stage(self, actor, edition, live, options):
         slug = edition.slug
         bundle = read_film_bundle(options["bundle"])
         doc, _, evidence_ref = audio.read_evidence(options["evidence"])
-        self.ignored_territories = audio.ignored_territories(doc)
+        self.note_record(doc)
         shas = sorted(u["mp4"]["sha256"] for u in bundle["units"])
         live_video = sorted(live.assets.filter(kind="video").values_list("sha256", flat=True))
         if live_video:
@@ -482,7 +482,7 @@ class Command(audio.Command):
         slug = edition.slug
         bundle = read_film_bundle(options["bundle"])
         doc, _, evidence_ref = audio.read_evidence(options["evidence"])
-        self.ignored_territories = audio.ignored_territories(doc)
+        self.note_record(doc)
         shas = sorted(u["mp4"]["sha256"] for u in bundle["units"])
         # 1. The live revision fits the case: audio live, no film.
         if live.assets.filter(kind__in=["video", "video_captions"]).exists() or live.access_policy.get("video", "deny") != "deny":
@@ -565,7 +565,7 @@ class Command(audio.Command):
         carried). The film revision is retired by publish, never deleted; its private objects stay."""
         slug = edition.slug
         doc, _, evidence_ref = audio.read_evidence(options["evidence"])
-        self.ignored_territories = audio.ignored_territories(doc)
+        self.note_record(doc)
         if not live.assets.filter(kind="video").exists():
             raise CommandError(f"{slug}: the live revision carries no film; there is nothing to roll back.")
         if not has_public_domain_evidence(live):
@@ -596,7 +596,7 @@ class Command(audio.Command):
                     current.save()
                     self.approve_rights(actor, live, current, evidence_ref, now, formats={"reader", "audio"})
                     self.record_clearance(actor, live, current, evidence_ref, now, carried={"audio": evidence_ref},
-                                          basis="owner_authorized_public_domain_term_evidence_rollback_film")
+                                          suffix="rollback_film")
             if draft.assets.filter(kind__in=["video", "video_captions"]).exists():
                 raise CommandError(f"The draft {draft.id} still carries film assets; it is left unpublished for review.")
             audio.verify_carried_audio(live, draft)

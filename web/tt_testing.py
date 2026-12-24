@@ -210,17 +210,13 @@ def add_sound(edition_id, audio, seconds, title=None):
 def seed_whole_site(member, reviewer, audio, seconds, titles=(None, None)):
     """Something to show on every page, on top of the pilot fixtures, and the address of each: {route name: (role, address)}.
     `titles` are given to the English and the Bengali story, and to the stories of a series."""
-    import hashlib
     import uuid
     from datetime import timedelta
-    from pathlib import Path
-    from django.contrib.auth.models import Permission
     from django.utils import timezone
     from billing.models import Offer, Order
     from learning import services as learning
     from learning.models import InterviewQuestion, Lesson, Track
     from library.models import CatalogCollection, CatalogItem, Edition, Unit, Work
-    from operations.models import ReviewItem
     from reader.models import Completion, PersonalList, PersonalListItem, Progress, SavedItem
     now, (english, bengali) = timezone.now(), titles
     unit, _ = add_sound(ENGLISH, audio, seconds, english), add_sound(BENGALI, audio, seconds, bengali)
@@ -251,11 +247,7 @@ def seed_whole_site(member, reviewer, audio, seconds, titles=(None, None)):
                                  expires_at=now + timedelta(days=1), return_path="/en/explore/")
     reviewer.is_staff = True
     reviewer.save()
-    reviewer.user_permissions.add(Permission.objects.get(codename="decide_review"))
     call_command("classroom_teacher", "grant", member.email, "--by", reviewer.email, "--reason", "Local fixture", stdout=io.StringIO())
-    record = "docs/evidence/audiovisual-clearance-bicharak-20261128.json"
-    ReviewItem.objects.create(kind="clearance", ref=record, sha256=hashlib.sha256((Path(settings.BASE_DIR) / record).read_bytes()).hexdigest(),
-                              summary={"edition_slug": "bicharak", "title": "বিচারক"})
     guest = {
         "home": "/en/", "explore": "/en/explore/", "search": "/en/search/?q=river", "collection": "/en/collections/90000000-0000-4000-8000-000000000001/",
         "title": f"/en/titles/{ENGLISH}/", "reader-start": f"/en/read/{ENGLISH}/", "reader": f"/en/read/{ENGLISH}/{unit.pk}/",
@@ -271,5 +263,4 @@ def seed_whole_site(member, reviewer, audio, seconds, titles=(None, None)):
     own = {"play": f"/en/play/{ENGLISH}/", "play-unit": f"/en/play/{ENGLISH}/{unit.pk}/", "vault": "/en/vault/", "personal-list": f"/en/vault/lists/{personal.pk}/",
            "downloads": "/en/vault/downloads/", "settings": "/en/settings/", "checkout": f"/en/checkout/{order.pk}/",
            "classroom": f"/en/classroom/{ENGLISH}/{unit.pk}/"}
-    return {**{name: ("guest", url) for name, url in guest.items()}, **{name: ("member", url) for name, url in own.items()},
-            "staff-review": ("reviewer", "/en/staff/review/")}
+    return {**{name: ("guest", url) for name, url in guest.items()}, **{name: ("member", url) for name, url in own.items()}}

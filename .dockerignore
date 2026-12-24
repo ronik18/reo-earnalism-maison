@@ -9,6 +9,8 @@ docs/evidence/*
 !docs/evidence/publication-clearance-*.json
 !docs/evidence/publication-browser-*.json
 !docs/evidence/audiovisual-clearance-*.json
+!docs/evidence/original-reviews
+!docs/evidence/translation-reviews
 
 node_modules
 .env

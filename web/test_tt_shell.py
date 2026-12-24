@@ -592,7 +592,6 @@ class ShellStyleTests(SimpleTestCase):
         for link in (".bfp-checkout .text-link", ".bfp-question .narrow>a", ".bfp-classroom .reader-page-controls a", ".pl-page>.pl-back"):
             rule = declarations(self.css, f"body.tt {link}")
             self.assertEqual((rule.get("min-width"), rule.get("min-height")), ("44px", "44px"), link)
-        self.assertEqual(declarations(self.css, "body.tt .bfp-review .review-facts code").get("overflow-wrap"), "anywhere")
 
     def test_tab_bar_height_is_a_property_only_where_the_bar_shows(self):
         self.assertEqual(declarations(self.css, "body.tt")["--tt-tab-h"], "0px")

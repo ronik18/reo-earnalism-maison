@@ -1,0 +1,45 @@
+{
+ "schema": "earnalism.cover-provenance.v2",
+ "slug": "prayashchitta-en",
+ "status": "OWNER_APPROVED_DESIGN",
+ "owner_statement": {
+  "date": "2026-12-23",
+  "text": "Owner, 23 Dec 2026: \"Keep all nine covers\" (after seeing the nine fronts and backs; instruction of the same day: \"Generate the nine covers\"). Approval of the design; publication still needs the Monday-page review."
+ },
+ "basis": "Designed by Claude for the AI-translation edition in the layout of the 3 December English covers. Front: Krea 3 painted illustration (no text; 2:3, 1K, flow jCLZYg1xZAvAubzcwTck, generation 9Uv2cUwopChUsMYWGhO2) generated on the owner ElevenLabs Creator plan, with lettering set in Cormorant Garamond and Source Serif 4 (SIL OFL). Back: textured teal field, geometric motif drawn in code, a line of the translation, its summary and the first-publication year. Not uploaded to Cloudinary; delivered files are local to this packet.",
+ "scope": "Cover display only; grants no text, audio or publication authorization.",
+ "sides": {
+  "front": {
+   "original": {
+    "source": "krea-3 generation, flow jCLZYg1xZAvAubzcwTck/9Uv2cUwopChUsMYWGhO2",
+    "width": 832,
+    "height": 1248,
+    "sha256": "2947b58e712e5b921f841f1e68023e3bf04207d9796ca1ac852488d6e1932129",
+    "note": "illustration without lettering; the master PNG is held in the ElevenLabs workspace"
+   },
+   "delivery": {
+    "path": "front.jpg",
+    "width": 800,
+    "height": 1200,
+    "format": "JPEG",
+    "bytes": 175766,
+    "sha256": "28912642ef07be790578d698891c1ea855a34d74e58b249c09aa7a361089bedb",
+    "derivation": "Pillow LANCZOS resize 832x1248 to 800x1200, gradient scrim and lettering composited, JPEG quality 90, metadata not copied"
+   }
+  },
+  "back": {
+   "original": {
+    "source": "generated in code (Pillow)"
+   },
+   "delivery": {
+    "path": "back.jpg",
+    "width": 800,
+    "height": 1200,
+    "format": "JPEG",
+    "bytes": 206481,
+    "sha256": "1e0c6b4a2515096cbbb2c55099cf42f90216fccb7de9490c645dd269e5f0569b",
+    "derivation": "Pillow render at 800x1200, JPEG quality 90"
+   }
+  }
+ }
+}

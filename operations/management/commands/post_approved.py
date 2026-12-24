@@ -1,4 +1,4 @@
-"""Attended batch of PRIVATE YouTube uploads for approved `post` review items.
+"""Attended batch of PRIVATE YouTube uploads for approved `post` items (operations/review.py).
 
   python manage.py post_approved --provider youtube            # dry run: prints the batch, changes nothing
   python manage.py post_approved --provider youtube --execute  # uploads each item once
@@ -6,6 +6,9 @@
 Binding scope: this command performs PRIVATE uploads only, through the existing bridge `start` and `upload`
 actions. It never calls `publish` and never changes privacy. Making a video public stays an owner action in
 YouTube Studio until a public path is separately designed and approved.
+
+A post is approved by the automatic checks when it is queued; no person approves it. A post that fails a check stays
+`pending`: it is listed as HELD with its failure codes and is never uploaded.
 
 Post summary contract (ReviewItem kind='post', status='approved'); every field is required:
   bundle_manifest  repo-relative path to the production bundle manifest JSON
@@ -40,6 +43,7 @@ from django.utils import timezone
 
 from core.services import audit
 from operations.models import ReviewItem
+from operations.review import auto_checks
 from operations.production_journal import OperationJournal, UncertainOperation
 from operations.social_delivery import Authority, Delivery, DeliveryError, prepare
 from operations.social_delivery.bridge import fingerprint
@@ -94,7 +98,7 @@ def make_http():
 
 
 class Command(BaseCommand):
-    help = ('Upload approved posts as PRIVATE YouTube videos (dry run unless --execute). '
+    help = ('Upload approved posts as PRIVATE YouTube videos (dry run unless --execute) and list the held ones. '
             'Never publishes or changes privacy; making a video public is an owner action in YouTube Studio.')
 
     def add_arguments(self, parser):
@@ -111,6 +115,9 @@ class Command(BaseCommand):
             token = os.environ.get(TOKEN_ENV, '').strip()
             if not token:
                 raise CommandError(f'{TOKEN_ENV} is not set; nothing was uploaded.')
+        for held in ReviewItem.objects.filter(kind='post', status='pending').order_by('created_at', 'ref'):
+            codes = ', '.join(auto_checks(held)) or 'passes the checks now; queue it again'
+            self.stdout.write(f'{held.ref}\tHELD - {codes}')
         checked = [(i, *_check(i)) for i in items]
         failures = 0
         for item, fields, error in checked:

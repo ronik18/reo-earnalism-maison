@@ -55,14 +55,16 @@ Root/Integration owns provider mutations; this skill prepares and stages.
    `docs/evidence/publication-clearance-20261123.json` for audio and video. The agent
    prepares the draft: territories = the active whitelist, term per territory,
    text-source licence, cover provenance, generator and music licences (with SDXL inpainting under CreativeML Open RAIL++-M for any retouched still; see `model-licences.md`), asset hashes.
-   **The owner approves it**: the owner (not the agent) sets `owner_approval`
-   `{"by": <who>, "at": <ISO time>}` and a non-draft `status`; it is saved under
-   `docs/evidence/`. **`stage` enforces this**: it refuses a status starting with
-   `DRAFT`, a missing/blank `owner_approval`, a `term_per_territory` that misses any
-   whitelisted territory, a missing `text_source_licence` or `cover_provenance`, or a
-   `music` record without route, licence and source (unless `dry_narration` is true),
-   and changes nothing. The agent never
-   fills in the approval, never edits `publication_clearance` or rights rows by hand.
+   **Nobody approves it** (owner, 23 December 2026: "Remove it for those too"): the agent
+   completes every field, sets `status` to exactly `DRAFT_PENDING_OWNER_APPROVAL`, leaves
+   `owner_approval: null` and saves it under `docs/evidence/`. It publishes on the automatic
+   checks alone, and the publication evidence says that no person approved it.
+   **`stage` enforces the checks**: it refuses any other status starting with
+   `DRAFT`, a non-draft record with a missing/blank `owner_approval`, a `term_per_territory`
+   that misses any whitelisted territory, a missing `text_source_licence` or
+   `cover_provenance`, or a `music` record without route, licence and source (unless
+   `dry_narration` is true), and changes nothing. The agent never
+   fills in an approval, never edits `publication_clearance` or rights rows by hand.
    Non-public-domain titles are refused.
 3. Server (root lane): `python manage.py attach_audiovisual_audio stage <slug> --publisher
    <public_id> --bundle <bundle dir> --evidence docs/evidence/<file>.json`. It clones the

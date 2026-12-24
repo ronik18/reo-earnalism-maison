@@ -1,7 +1,7 @@
 {
  "schema": "earnalism.publication-clearance-evidence.v1",
  "status": "DRAFT_PENDING_OWNER_APPROVAL",
- "recorded_on": "2026-12-03",
+ "recorded_on": "2026-12-23",
  "owner_instruction": {
   "date": null,
   "text": null,
@@ -151,11 +151,11 @@
      "quality": 4
     }
    ],
-   "source_sha256": "01f435e6b2621ef058cd2a12524232de73b1d38b1201c00b023902614fab4cc4",
-   "source_bytes": 28639,
+   "source_sha256": "f0bba7200c4d6a0573377d5b1057826cba354a73bb2e50e0e4539c9e3c8add85",
+   "source_bytes": 28752,
    "translated_from": "shasti",
    "translation_method": "ai",
-   "translation_model": "claude-opus-5-5",
+   "translation_model": "claude",
    "term_screen_verdict": null,
    "term_screen_source_text": "screen_pass",
    "source_text": {

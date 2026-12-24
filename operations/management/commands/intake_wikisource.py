@@ -16,8 +16,8 @@ with SITE_UNSUPPORTED.
 
 Without --write it only reports. With --write it writes library/intake/<slug>/{source,manifest}.json
 (plus held_units.json when a selected unit is held) and docs/evidence/publication-clearance-<slug>-draft.json
-(status DRAFT_PENDING_OWNER_APPROVAL), then queues the
-clearance draft on the Monday review page (operations.review; the output must be inside the repository).
+(status DRAFT_PENDING_OWNER_APPROVAL). Nothing is
+queued for a person.
 """
 import json
 import re
@@ -25,8 +25,6 @@ from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
 
-from core.api import DomainError
-from operations import review
 from operations.intake.wikisource import (
     IntakeError, build_book_packet, build_packet, load_book_spec, site_language, source_bytes)
 
@@ -135,10 +133,6 @@ class Command(BaseCommand):
         root = Path(o['root'])
         packet_dir = root / 'library' / 'intake' / slug
         evidence = root / 'docs' / 'evidence' / f'publication-clearance-{slug}-draft.json'
-        try:
-            review.review_ref(evidence)  # refuse before writing anything the review page could not show
-        except DomainError as error:
-            raise CommandError(f'{error.code}: {error.message}') from error
         if not o['replace'] and (packet_dir.exists() or evidence.exists()):
             raise CommandError(f'PACKET_EXISTS: {packet_dir} or {evidence} already exists; pass --replace to overwrite')
         packet_dir.mkdir(parents=True, exist_ok=True)
@@ -149,5 +143,4 @@ class Command(BaseCommand):
             written.append((packet_dir / 'held_units.json', held))
         for path, value in written:
             path.write_text(json.dumps(value, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-        item, = review.queue_files([('clearance', evidence, {'edition_slug': slug, 'title': o['title']})])
-        self.stdout.write(f'Wrote {packet_dir} and {evidence}; queued for review ({item.pk})')
+        self.stdout.write(f'Wrote {packet_dir} and {evidence}')
