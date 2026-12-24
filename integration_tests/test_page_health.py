@@ -106,7 +106,7 @@ def keep_what_was_seen(page, place, shown, without):
         return
     Path(folder).mkdir(parents=True, exist_ok=True)
     name = f"{page.context.browser.browser_type.name}-{re.sub(r'[^a-z0-9]+', '-', place.lower())}-{time.monotonic_ns()}"
-    page.screenshot(path=Path(folder) / f"{name}-page.png", caret="initial")
+    page.screenshot(path=Path(folder) / f"{name}-page.png")
     (Path(folder) / f"{name}-shown.png").write_bytes(shown)
     (Path(folder) / f"{name}-without.png").write_bytes(without)
 
@@ -136,11 +136,10 @@ class PageHealthTests(ProductionLikeTestCase):
             if area:
                 place = cover.evaluate("cover => cover.parentElement.className")
                 seen.append(place)
-                # caret="initial": hiding it injects a style, which the security policy refuses and WebKit reports.
-                first = page.screenshot(clip=area, caret="initial")
+                first = page.screenshot(clip=area)
                 shown = parts(first)
                 cover.evaluate(HIDE)
-                second = page.screenshot(clip=area, caret="initial")
+                second = page.screenshot(clip=area)
                 without = parts(second)
                 cover.evaluate(SHOW)
                 varies, owed = variation(shown), variation(ImageChops.difference(shown, without))
@@ -180,13 +179,17 @@ class PageHealthTests(ProductionLikeTestCase):
         self.assertEqual(page.locator("h1").count(), 1, "h1 elements")
         self.assertEqual(page.evaluate(SIDEWAYS), [], "sideways scroll")
         self.assertEqual(page.evaluate(LOAD_PICTURES), [], "pictures that did not load")
+        self.read_manifest(page)
+        page.wait_for_timeout(50)  # a fault is told to the test just after it happens
+        # Asked before any screenshot: to take one, Playwright adds a style in WebKit, which the policy rightly refuses.
+        self.assertEqual(faults, [])
         seen, blank = self.blank_covers(page)
         self.assertEqual(blank, [], "covers that are not painted")
         self.assertEqual(bool(seen), route in WITH_COVERS or book, f"covers shown: {seen}")
         if book:
             self.assertEqual(len([place for place in seen if "rd-cover" in place]), 1, f"the reader is not open as a book: {seen}")
-        self.read_manifest(page)
-        self.assertEqual(faults, [])
+        if self.engine != "webkit":
+            self.assertEqual(faults, [])
 
     def check_pages(self, size, routes=None, motion=False):
         width, height, touch = SIZES[size]
@@ -221,6 +224,25 @@ class PageHealthTests(ProductionLikeTestCase):
 
     def test_the_pages_that_move_on_a_desktop(self):
         self.check_pages("desktop", MOVING, motion=True)
+
+    def test_turning_a_page_of_the_book_shows_it(self):
+        """Which leaf the browser puts on top, on each side of the open book. Safari sorts them by depth, not z-index."""
+        page, _ = self.watched(self.visitor(*SIZES["desktop"], motion=True))
+        page.goto(self.addresses["reader-start"][1])
+        page.wait_for_load_state("networkidle")
+        leaves = page.locator(".rd-leaf").count()
+        self.assertGreaterEqual(leaves, 2)
+        on_top = """() => { const leaf = document.querySelector('.rd-leaf');
+            const middle = document.querySelector('.rd-book').getBoundingClientRect(), y = middle.top + middle.height / 2;
+            const at = x => { const found = document.elementFromPoint(x, y), held = found && found.closest('.rd-leaf');
+                return held ? Number(held.dataset.i) : String(found && found.className); };
+            return [at(middle.left + middle.width / 2 - leaf.offsetWidth / 2), at(middle.left + middle.width / 2 + leaf.offsetWidth / 2)]; }"""
+        turns = min(3, leaves - 1)
+        for key, turned in [*(("ArrowRight", n) for n in range(1, turns + 1)), *(("ArrowLeft", n) for n in range(turns - 1, 0, -1))]:
+            with self.subTest(key=key, turned=turned):
+                page.keyboard.press(key)
+                page.wait_for_timeout(1300)  # longer than a turn
+                self.assertEqual(page.evaluate(on_top), [turned - 1, turned])
 
     # The checks themselves, on the faults they are here for.
 
