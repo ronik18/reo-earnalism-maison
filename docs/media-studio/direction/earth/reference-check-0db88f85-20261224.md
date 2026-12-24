@@ -140,3 +140,18 @@ Smallest change (untested; a new proof must be judged again), keeping lens, came
 2. If the left is still muted, turn the Sun from azimuth 278 to 270 (frame centre): both edges are then 17 degrees from it (tangent-point Sun -0.8 degrees, not
    -1.8). Shot labels must follow it.
 Render the accepted plate at 3840x2160: the shots' windows narrow to 3493 of 3840, so a 1080 plate would be enlarged up to 1.1 times.
+
+## Addendum 2: second 20 degree PL-7 proof (exposure 2.0, Sun azimuth 270; I did not make it)
+
+Stills: 1080 sha256 `2fbb02bbb29a45fc7701306e0332db2f4bf7273c94c59b0b411855f2ffc0955a`, 960 sha256
+`884294354a456e6cbe63eb8ace3d58183188f4ea0762e6a9f1deb657da1448bd`; spec `4538b5aea14a3e39e93c2f766c3c930d5a2d9618dc458c38fc6bf5d0395895cf`. Same camera,
+heading 270, Sun at frame centre on the hard horizon; limb curvature fits 19.94 degrees (0.40 px rms). Clipping only at the Sun. Full size and 390 px.
+
+- realistic sunrise COMPARABLE, narrowly (cream and amber glare, no red). Atmospheric layering COMPARABLE, narrowly: orange, white and blue now hold to both
+  edges (15 white rows at the edge column, none before); still short of R02: no striations, warm layer 2 to 3 px at 390 and brown-amber at the edges.
+- scattering, limb thickness, edge-on sunrise, light direction, limb scale: COMPARABLE. Finished shots: INSUFFICIENT EVIDENCE.
+- Night-side ground: faint soft smoke-like cloud (99th percentile 27 of 255), from the renderer's uniform night floor, not from a light; visible at full size,
+  not at 390; lowers no attribute. It is the likeliest place for banding or blocking, so check it in the encoded shots.
+
+**Plate: PASS on the seven attributes a still can show. Row R-ref-R02: not yet passed (INSUFFICIENT EVIDENCE) until shots 23 and 56, built from a 3840x2160
+plate of this spec, are judged as cut and encoded.**
