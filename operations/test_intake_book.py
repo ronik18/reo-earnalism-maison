@@ -373,7 +373,7 @@ class IntakeBookCommandTests(TestCase):
                      '--description', 'প্রথম খণ্ড।', '--first-published', '1856', '--author-died', '1891',
                      '--creator', 'ঈশ্বরচন্দ্র বিদ্যাসাগর', *extra, stdout=out)
 
-    def test_book_write_creates_the_held_record_and_queues_the_draft(self):
+    def test_book_write_creates_the_held_record_and_queues_nothing(self):
         out = self.run_command('--book', 'kathamala-1877', '--select', '1-68', '--hold-ineligible',
                                '--write', '--root', str(self.root))
         self.assertIn('22 units', out)
@@ -385,7 +385,7 @@ class IntakeBookCommandTests(TestCase):
         manifest = json.loads((self.root / 'library/intake/kathamala-1/manifest.json').read_text(encoding='utf-8'))
         self.assertIn('reo-earnalism-maison:library/intake/kathamala-1/held_units.json',
                       manifest['provenance']['rights_evidence_refs'])
-        self.assertEqual(ReviewItem.objects.get().kind, 'clearance')
+        self.assertFalse(ReviewItem.objects.exists())
 
     def test_book_dry_run_writes_nothing(self):
         out = self.run_command('--book', 'kathamala-1877', '--select', '1-16,40-44', '--root', str(self.root))

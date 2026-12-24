@@ -40,7 +40,7 @@ class ReaderWriteRaceTests(TransactionTestCase):
         first = self.publish_first()
         old = Revision.objects.get(pk=first["revision_id"])
         self.apply_correction()
-        self.approve(("clearance", CORRECTED_CLEARANCE, SLUG), ("cover", COVER, SLUG))
+        self.approve()
         revised = self.run_command("revise", SLUG)[SLUG]
         self.run_command("evidence", SLUG, extra=self.browser({SLUG: revised["sha256"]}))
         new = Revision.objects.get(pk=revised["revision_id"])

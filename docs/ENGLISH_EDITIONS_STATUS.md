@@ -12,7 +12,7 @@ Updated 3 December 2026. Plan: [2026-12-03-english-editions-monthly-plan.md](sup
 | দিদি | The Elder Sister | `library/intake/didi-en` | 86 |
 | আপদ | The Nuisance | `library/intake/apad-en` | 68 |
 
-Titles are neutral working titles for the owner to confirm or change on the Monday page.
+Titles are neutral working titles; the owner may change any of them.
 
 ## Where a human should look first
 
@@ -36,7 +36,7 @@ Smaller single-word typo corrections (spelling) are in each translator report an
 |---|---|---|---|
 | কাবুলিওয়ালা | The Kabuliwala | `library/intake/kabuliwala-en` | 69 |
 
-Bengali packet `library/intake/kabuliwala` comes from validated (level 4) Wikisource scan pages ১৮৮-১৯৮ of the Visva-Bharati গল্পগুচ্ছ, first volume (new edition 1353 BS, reprint 1357 BS); the earlier legacy-library text (`production/intake/kabuliwala`, 67 paragraphs) lacked two paragraphs (Rahamat's question to the bride, and Rahamat sinking down after she leaves) and is superseded. Both clearance drafts are DRAFT_PENDING_OWNER_APPROVAL; neither is on the Monday page yet (no database was reachable from the build session, so `queue_intake_packets` must queue them on the server).
+Bengali packet `library/intake/kabuliwala` comes from validated (level 4) Wikisource scan pages ১৮৮-১৯৮ of the Visva-Bharati গল্পগুচ্ছ, first volume (new edition 1353 BS, reprint 1357 BS); the earlier legacy-library text (`production/intake/kabuliwala`, 67 paragraphs) lacked two paragraphs (Rahamat's question to the bride, and Rahamat sinking down after she leaves) and is superseded. Both clearance drafts are DRAFT_PENDING_OWNER_APPROVAL; neither needs queuing or approval: since 23 December 2026 a book publishes on the critic's 100 score (AGENTS.md).
 
 Where a human should look first (1-based):
 
@@ -51,7 +51,7 @@ Where a human should look first (1-based):
 ## Still needed per title
 
 1. A cover (owner instruction of 25 Nov: design like the present covers); the cost in ElevenLabs credits is measured on the first cover.
-2. Owner approval of the clearance and the edition on the Monday page.
+2. The critic's score of 100 for both manuscripts, recorded in `critic_approval.json` (AGENTS.md, 23 December 2026).
 3. Publish through the browser-report gate; then English audio within the monthly credits.
 
 ## Remaining titles

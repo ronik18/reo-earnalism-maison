@@ -260,9 +260,9 @@ body.tt:not(.reduced-motion) .tt-book3__body{transition:transform 1s cubic-bezie
 body.tt:not(.reduced-motion) .tt-book3--r:hover .tt-book3__body{transform:rotateY(7deg) translateY(-6px)}
 body.tt:not(.reduced-motion) .tt-book3--l:hover .tt-book3__body{transform:rotateY(-7deg) translateY(-6px)}
 }
-/* Pages that keep the present design: links on their own are 44px targets, and a long code on the review page wraps. */
+/* Pages that keep the present design: links on their own are 44px targets, and long text wraps. */
 body.tt .bfp-checkout .text-link,body.tt .bfp-question .narrow>a,body.tt .bfp-classroom .reader-page-controls a,body.tt .pl-page>.pl-back{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
-body.tt .bfp-review .review-facts code,body.tt .bfp-classroom .reader-meta,body.tt .pl-page h1,body.tt .preview-ending-copy{overflow-wrap:anywhere}
+body.tt .bfp-classroom .reader-meta,body.tt .pl-page h1,body.tt .preview-ending-copy{overflow-wrap:anywhere}
 /* Stillness for what the present design's stylesheets and scripts would move. */
 @media (prefers-reduced-motion:reduce){
 body.tt *,body.tt ::before,body.tt ::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

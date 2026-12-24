@@ -456,6 +456,30 @@ class AddFilmTests(AddFilmFixture):
         self.assertTrue(all(chapters for _, chapters, _ in translated_maps(draft).values()))
 
 
+    # --- records nobody approved (owner instruction of 23 December 2026) ---------------------------------
+    def test_clearance_names_the_formats_nobody_approved(self):
+        pending = {"status": "DRAFT_PENDING_OWNER_APPROVAL", "owner_approval": None}
+        live, source, _ = self.live_audio()
+        folder = self.episodic_bundle(source["units"][0]["unit_id"])
+        staged = self.add_film(folder, self.add_film_evidence(source, **pending))
+        clearance = Revision.objects.get(pk=staged["revision_id"]).validation_evidence["publication_clearance"]
+        self.assertEqual(clearance["no_person_approval"], ["reader", "video"])  # the audio record was approved
+        self.assertEqual(clearance["basis"], "automatic_checks_no_person_approval_owner_instruction_2026-12-23_video")
+
+    def test_add_film_keeps_saying_that_nobody_approved_the_carried_audio(self):
+        pending = {"status": "DRAFT_PENDING_OWNER_APPROVAL", "owner_approval": None}
+        self.publish_bicharak()
+        source = self.export()
+        folder, audio_sha = self.audiobook_bundle(source, kbps=64)
+        staged = self.stage(folder, self.evidence(source, audio_sha, tag="chapters", narration=NARRATION, **pending))
+        self.publish(self.browser(staged["content_sha256"], tag="chapters"))
+        source = self.export()
+        added = self.add_film(self.episodic_bundle(source["units"][0]["unit_id"]), self.add_film_evidence(source))
+        clearance = Revision.objects.get(pk=added["revision_id"]).validation_evidence["publication_clearance"]
+        self.assertEqual(clearance["no_person_approval"], ["audio"])
+        self.assertEqual(clearance["basis"], "owner_authorized_public_domain_term_evidence_video")
+
+
 class RollbackFilmTests(AddFilmFixture):
     """rollback-film: a reader-and-audio revision built from the live film revision; nothing is deleted."""
 

@@ -1,11 +1,8 @@
-"""Owner cover pair into an intake packet; cover_provenance.json is queued on the Monday review page."""
+"""Owner cover pair into an intake packet, with cover_provenance.json."""
 import json
-from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
 
-from core.api import DomainError
-from operations import review
 from operations.intake import covers
 
 
@@ -25,11 +22,6 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         slug = options["slug"]
         folder = options["folder"] or f"library/intake/{slug}"
-        provenance_path = Path(folder) / "cover_provenance.json"
-        try:
-            review.review_ref(provenance_path)  # refuse before fetching or writing anything unqueueable
-        except DomainError as error:
-            raise CommandError(f"{error.code}: {error.message}") from error
         try:
             provenance = covers.build_packet(
                 slug, options["front"], options["back"], folder,
@@ -42,10 +34,4 @@ class Command(BaseCommand):
             )
         except covers.CoverError as exc:
             raise CommandError(f"{exc.code}: {exc.detail}") from exc
-        manifest = Path(folder) / "manifest.json"
-        try:
-            title = json.loads(manifest.read_text(encoding="utf-8"))["edition"]["title"]
-        except (OSError, ValueError, KeyError, TypeError):
-            title = slug
-        item, = review.queue_files([("cover", provenance_path, {"edition_slug": slug, "title": title})])
-        self.stdout.write(json.dumps({"slug": slug, "folder": folder, "status": provenance["status"], "review_item": str(item.pk)}))
+        self.stdout.write(json.dumps({"slug": slug, "folder": folder, "status": provenance["status"]}))

@@ -13,7 +13,7 @@ from django.contrib.auth.models import Permission
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
-from operations.management.commands.attach_audiovisual_audio import Command, read_bundle
+from operations.management.commands.attach_audiovisual_audio import Command, check_approved, read_bundle
 
 from core.models import AuditEvent
 from library.sentences import split_sentences
@@ -374,22 +374,27 @@ class AudiovisualCommandTests(AudiovisualFixture):
         self.assertEqual(Revision.objects.filter(edition=live.edition).count(), 1)
 
 
-class MondayAudioApprovalTests(AudiovisualFixture):
-    """D8 for audio records (owner decision 29 Nov 2026): a pending record is approved only on the Monday page, by a
-    non-standing owner decision bound to the record file's exact sha256. Claude never writes owner_approval."""
+# A drafted record nobody approved (owner instruction of 23 December 2026: it publishes on the automatic checks alone).
+PENDING = {"status": "DRAFT_PENDING_OWNER_APPROVAL", "owner_approval": None}
+NO_PERSON = "automatic_checks_no_person_approval_owner_instruction_2026-12-23"
+NO_PERSON_NOTE = "automatic checks only; no person approved this record (owner instruction of 23 December 2026)"
 
-    PENDING = {"status": "DRAFT_PENDING_OWNER_APPROVAL", "owner_approval": None, "dry_narration": True, "music": None}
 
-    def setUp(self):
-        super().setUp()
-        self.owner = get_user_model().objects.create_user("owner@example.test", "Test-Only-Passphrase-48", is_verified=True)
+def rights_notes(revision, fmt):
+    return [json.loads(r.evidence) for r in revision.rights.filter(format=fmt, approved=True, test_only=False)]
+
+
+class PendingAudioRecordTests(AudiovisualFixture):
+    """A record with status exactly DRAFT_PENDING_OWNER_APPROVAL and owner_approval null needs no approval; every other
+    check is unchanged, and the publication evidence says that no person approved it."""
 
     def pending(self, tag="pending", **override):
         self.live = self.publish_bicharak()
         source = self.export()
         folder, audio_sha = self.bundle(source)
         self.with_score(folder, None)
-        return folder, self.evidence(source, audio_sha, tag=tag, **{**self.PENDING, **override})
+        return source, folder, audio_sha, self.evidence(source, audio_sha, tag=tag,
+                                                        **{**PENDING, "dry_narration": True, "music": None, **override})
 
     def with_score(self, folder, score_sha):
         timing = json.loads((folder / "timing.json").read_text())
@@ -397,102 +402,104 @@ class MondayAudioApprovalTests(AudiovisualFixture):
             "mastered_with": "eav.mix.duck_and_master" if score_sha else "eav.mix.master", "score_sha256": score_sha}}}
         (folder / "timing.json").write_text(json.dumps(timing))
 
-    def approve(self, ref, sha=None, slug="bicharak", **extra):
-        from django.utils import timezone
-        from operations.models import ReviewItem
-        sha = sha or hashlib.sha256((Path(settings.BASE_DIR) / ref).read_bytes()).hexdigest()
-        fields = {"status": "approved", "decided_by": self.owner, "decided_at": timezone.now(), **extra}
-        return ReviewItem.objects.create(kind="clearance", ref=ref, sha256=sha, summary={"edition_slug": slug, "title": "t"}, **fields)
-
     def assert_nothing_staged(self):
         self.assertEqual(Edition.objects.get(slug="bicharak").live_revision_id, self.live.id)
         self.assertEqual(Revision.objects.filter(edition=self.live.edition).count(), 1)
 
-    def test_stage_accepts_monday_approved_pending_audio_record(self):
-        folder, evidence = self.pending()
+    def test_stage_accepts_a_pending_record_without_any_approval(self):
+        _, folder, _, evidence = self.pending()
         before = (Path(settings.BASE_DIR) / evidence).read_bytes()
-        self.approve(evidence)
         staged = self.stage(folder, evidence)
         self.assertEqual(staged["status"], "staged")
         draft = Revision.objects.get(pk=staged["revision_id"])
         self.assertEqual((draft.state, draft.access_policy["audio"]), ("draft", "free"))
         self.assertEqual((Path(settings.BASE_DIR) / evidence).read_bytes(), before)  # the file is never changed
-        self.assertIsNone(json.loads(before)["owner_approval"])
+        self.assertEqual(staged["evidence_ref"], f"{evidence}#sha256={hashlib.sha256(before).hexdigest()}")
+        clearance = draft.validation_evidence["publication_clearance"]
+        self.assertEqual(clearance["basis"], f"{NO_PERSON}_audio")
+        self.assertEqual(clearance["no_person_approval"], ["audio", "reader"])
+        for fmt in ("audio", "reader"):
+            self.assertEqual({n["basis"] for n in rights_notes(draft, fmt)}, {NO_PERSON_NOTE}, fmt)
+        # Nothing claims a person approved it.
+        recorded = json.dumps(draft.validation_evidence) + "".join(r.evidence for r in draft.rights.all())
+        for claim in ("owner-authorized", "owner_authorized", "owner-approved", "owner_approval", "review_item"):
+            self.assertNotIn(claim, recorded)
 
-    def test_stage_refuses_pending_audio_record_without_review_item(self):
-        folder, evidence = self.pending()
-        with self.assertRaisesMessage(CommandError, "MONDAY_APPROVAL_MISSING"):
-            self.stage(folder, evidence)
-        # A pending, rejected or other-edition item is no approval either.
-        from operations.models import ReviewItem
-        for extra, slug in (({"status": "pending", "decided_by": None, "decided_at": None}, "bicharak"),
-                            ({"status": "rejected"}, "bicharak"), ({}, "another-book")):
-            ReviewItem.objects.all().delete()
-            self.approve(evidence, slug=slug, **extra)
-            with self.subTest(extra=extra, slug=slug), self.assertRaisesMessage(CommandError, "MONDAY_APPROVAL_MISSING"):
+    def test_a_pending_record_publishes_after_the_browser_report(self):
+        _, folder, _, evidence = self.pending()
+        staged = self.stage(folder, evidence)
+        self.assertEqual(self.publish(self.browser(staged["content_sha256"]))["status"], "published")
+        live = Edition.objects.get(slug="bicharak").live_revision
+        self.assertEqual(live.validation_evidence["publication_clearance"]["basis"], f"{NO_PERSON}_audio")
+        event = AuditEvent.objects.filter(action="revision.publish", entity_id=str(live.id)).first()
+        self.assertNotIn("Owner-cleared", event.detail["reason"])
+
+    def test_an_approved_record_keeps_its_owner_basis(self):
+        _, _, _, _, staged = self.staged()
+        clearance = Revision.objects.get(pk=staged["revision_id"]).validation_evidence["publication_clearance"]
+        self.assertEqual(clearance["basis"], "owner_authorized_public_domain_term_evidence_audio")
+        self.assertEqual(clearance["no_person_approval"], [])
+
+    def test_every_other_draft_status_is_still_refused(self):
+        source, folder, audio_sha, _ = self.pending()
+        for number, status in enumerate(("DRAFT", "DRAFT_NOT_APPROVED: complete it", "draft_pending_owner_approval",
+                                         " DRAFT_PENDING_OWNER_APPROVAL", "DRAFT_PENDING_OWNER_APPROVAL: held")):
+            evidence = self.evidence(source, audio_sha, tag=f"status{number}", status=status, owner_approval=None)
+            with self.subTest(status), self.assertRaisesMessage(CommandError, "still a draft"):
                 self.stage(folder, evidence)
         self.assert_nothing_staged()
 
-    def test_stage_refuses_approval_of_another_kind(self):
-        """An approved item of another kind for the same ref and hash is no clearance approval."""
-        folder, evidence = self.pending()
-        from django.utils import timezone
-        from operations.models import ReviewItem
-        sha = hashlib.sha256((Path(settings.BASE_DIR) / evidence).read_bytes()).hexdigest()
-        for kind in ("cover", "edition"):
-            ReviewItem.objects.create(kind=kind, ref=evidence, sha256=sha, summary={"edition_slug": "bicharak"},
-                                      status="approved", decided_by=self.owner, decided_at=timezone.now())
-        with self.assertRaisesMessage(CommandError, "MONDAY_APPROVAL_MISSING"):
-            self.stage(folder, evidence)
-        self.assert_nothing_staged()
-
-    def test_stage_refuses_record_changed_after_approval(self):
-        folder, evidence = self.pending()
-        self.approve(evidence)
+    def test_a_pending_record_without_an_explicit_null_approval_is_refused(self):
+        source, folder, audio_sha, evidence = self.pending()
+        filled = self.evidence(source, audio_sha, tag="filled", status=PENDING["status"])  # carries an owner_approval
+        with self.assertRaisesMessage(CommandError, "still a draft"):
+            self.stage(folder, filled)
         path = Path(settings.BASE_DIR) / evidence
         doc = json.loads(path.read_text())
-        doc["basis"] = "edited after the owner approved it"
+        del doc["owner_approval"]
         path.write_text(json.dumps(doc))
-        with self.assertRaisesMessage(CommandError, "MONDAY_APPROVAL_MISSING"):
+        with self.assertRaisesMessage(CommandError, "still a draft"):
             self.stage(folder, evidence)
         self.assert_nothing_staged()
 
-    def test_stage_ignores_standing_approval(self):
-        """Standing permission never approves a clearance: the database forbids it, and an auto-decided item
-        (no deciding owner) does not count."""
-        from django.db import IntegrityError, transaction
-        folder, evidence = self.pending()
-        with self.assertRaises(IntegrityError), transaction.atomic():
-            self.approve(evidence, standing=True, decided_by=None)
-        self.approve(evidence, decided_by=None)
-        with self.assertRaisesMessage(CommandError, "MONDAY_APPROVAL_MISSING"):
-            self.stage(folder, evidence)
+    def test_a_pending_record_that_fails_any_check_is_still_refused(self):
+        source, folder, audio_sha, _ = self.pending()
+        territories = list(settings.MAISON_PUBLICATION_TERRITORIES)
+        cases = [("schema", {"schema": "other.v1"}, "Clearance evidence must be"),
+                 ("slug", {"edition_slug": "another-book"}, "Clearance evidence must be"),
+                 ("territories", {"territories": territories[1:]}, "territories"),
+                 ("formats", {"formats": ["reader", "audio", "video"]}, "formats"),
+                 ("text", {"source_content_sha256": "0" * 64}, "different live text hash"),
+                 ("audio", {"audio_sha256": ["0" * 64]}, "audio_sha256"),
+                 ("terms", {"term_per_territory": {territories[0]: "x"}}, "term_per_territory"),
+                 ("licence", {"text_source_licence": None}, "text_source_licence"),
+                 ("cover", {"cover_provenance": None}, "cover_provenance"),
+                 ("music", {"dry_narration": False, "music": None}, "music")]
+        for tag, override, message in cases:
+            evidence = self.evidence(source, audio_sha, tag=tag,
+                                     **{**PENDING, "dry_narration": True, "music": None, **override})
+            with self.subTest(tag), self.assertRaisesMessage(CommandError, message):
+                self.stage(folder, evidence)
         self.assert_nothing_staged()
-
-    def test_stage_evidence_ref_names_review_item(self):
-        folder, evidence = self.pending()
-        item = self.approve(evidence)
-        staged = self.stage(folder, evidence)
-        sha = hashlib.sha256((Path(settings.BASE_DIR) / evidence).read_bytes()).hexdigest()
-        expected = f"{evidence}#sha256={sha};review_item={item.id};decided_by={self.owner.public_id}"
-        self.assertEqual(staged["evidence_ref"], expected)
-        draft = Revision.objects.get(pk=staged["revision_id"])
-        self.assertIn(expected, json.dumps(draft.validation_evidence))
 
     def test_dry_narration_record_with_score_mixed_still_refused(self):
-        folder, evidence = self.pending(tag="mixed")
+        _, folder, _, evidence = self.pending(tag="mixed")
         self.with_score(folder, "b" * 64)
-        self.approve(evidence)
         with self.assertRaisesMessage(CommandError, "dry_narration"):
             self.stage(folder, evidence)
         self.assert_nothing_staged()
 
-    def test_other_draft_statuses_are_still_refused(self):
-        folder, evidence = self.pending(tag="draft", status="DRAFT_NOT_APPROVED: complete it")
-        self.approve(evidence)
-        with self.assertRaisesMessage(CommandError, "still a draft"):
-            self.stage(folder, evidence)
-        self.assert_nothing_staged()
+
+class WithdrawnNarrationRecordTests(TestCase):
+    """The owner withdrew the seven Parler narration-only records on 30 November 2026 ("Withdraw them"). With no
+    review page, only their status keeps them off the air."""
+
+    def test_the_seven_withdrawn_records_are_refused(self):
+        for slug in ("apad", "madhyabartini", "manbhanjan", "megh-o-roudra", "prayashchitta", "samapti", "thakurda"):
+            with self.subTest(slug):
+                doc = json.loads((EVIDENCE_DIR / f"audiovisual-clearance-{slug}-20261130.json").read_text(encoding="utf-8"))
+                with self.assertRaises(CommandError):
+                    check_approved(doc, doc["edition_slug"])
 
 
 class AudiobookBundleTests(AudiovisualFixture):
@@ -784,6 +791,28 @@ class FilmCommandTests(AudiovisualFixture):
         self.assertEqual(Edition.objects.get(slug="bicharak").live_revision_id, live.id)
         self.assertEqual(Revision.objects.filter(edition=live.edition).count(), 1)
         self.assertFalse(Asset.objects.filter(kind__in=["video", "video_captions"]).exists())
+
+    def test_stage_accepts_a_pending_film_record_and_says_no_person_approved_it(self):
+        self.publish_bicharak()
+        source = self.export()
+        folder, unit = self.film_bundle(source["units"][0]["unit_id"])
+        staged = self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], **PENDING))
+        self.assertEqual(staged["status"], "staged")
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        clearance = draft.validation_evidence["publication_clearance"]
+        self.assertEqual((clearance["basis"], clearance["no_person_approval"]), (f"{NO_PERSON}_video", ["reader", "video"]))
+        self.assertEqual({n["basis"] for n in rights_notes(draft, "video")}, {NO_PERSON_NOTE})
+
+    def test_stage_refuses_a_pending_film_record_that_fails_a_check(self):
+        live = self.publish_bicharak()
+        source = self.export()
+        folder, unit = self.film_bundle(source["units"][0]["unit_id"])
+        with self.assertRaisesMessage(CommandError, "video_sha256"):
+            self.stage_film(folder, self.film_evidence(source, ["0" * 64], **PENDING))
+        with self.assertRaisesMessage(CommandError, "cover_provenance"):
+            self.stage_film(folder, self.film_evidence(source, [unit["mp4_sha256"]], tag="cover",
+                                                       cover_provenance=None, **PENDING))
+        self.assert_nothing_staged(live)
 
     # --- stage --------------------------------------------------------------------------------------
     def test_stage_creates_r2_video_and_captions_on_draft(self):
@@ -1266,6 +1295,21 @@ class AudiovisualPreviewCommandTests(TestCase):
             with self.subTest(tag), self.assertRaisesMessage(CommandError, message):
                 self.stage_preview(mp3, preview_json, self.evidence(source, audio_sha, tag=f"preview-{tag}", **override))
         self.assert_no_clone(live)
+
+    def test_stage_preview_accepts_a_pending_record_that_names_the_exact_sample(self):
+        live, source, audio_sha = self.live_with_audio()
+        mp3, preview_json, sha = self.clip(audio_sha)
+        with self.assertRaisesMessage(CommandError, "preview_sha256"):
+            self.stage_preview(mp3, preview_json, self.evidence(source, audio_sha, tag="preview-nohash", **PENDING))
+        self.assert_no_clone(live)
+        staged = self.stage_preview(mp3, preview_json,
+                                    self.evidence(source, audio_sha, tag="preview-pending", preview_sha256=sha, **PENDING))
+        draft = Revision.objects.get(pk=staged["revision_id"])
+        clearance = draft.validation_evidence["publication_clearance"]
+        self.assertEqual((clearance["basis"], clearance["no_person_approval"]),
+                         (f"{NO_PERSON}_audio_preview", ["audio", "reader"]))
+        right = draft.rights.get(format="audio", action="preview")
+        self.assertEqual(json.loads(right.evidence)["basis"], NO_PERSON_NOTE)
 
     def test_stage_preview_refuses_overlong_oversize_and_misstated_clips(self):
         from unittest.mock import patch
