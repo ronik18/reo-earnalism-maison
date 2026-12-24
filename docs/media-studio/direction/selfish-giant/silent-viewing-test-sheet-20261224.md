@@ -10,7 +10,7 @@ conditions unchanged). This sheet splits them so the viewer never sees the answe
 |---|---|
 | File shown | proof K, shot 4 alone, 17.5 s, silent. Hash and private location: `production/audiovisual/selfish-giant-ref/media/previz-proof-k-20261224/` |
 | Gate before it | an independent retest of proof K by someone who did not make it, with no open high or medium defect |
-| One ruling owed (root) | The shot bible says both shots joined, 26.5 s. Shot 5 has not been made, so only shot 4 exists. Questions 1 to 7 are all about events inside shot 4. Proposed: run on shot 4 alone and record that shot 5 was not shown. The 26.5 s sounded file of proof H is not a substitute: it is an older picture followed by a held frame |
+| Ruling (root, 24 December 2026) | The blind session runs on shot 4 alone (17.5 s, silent). Shot 5 has not been made: record that it was not shown. Questions 1 to 7 and the pass rule are unchanged, and no other file stands in for shot 5. A pass covers shot 4 only; the shot bible's joined 26.5 s test is still owed when shot 5 exists |
 
 ## Who may view
 
