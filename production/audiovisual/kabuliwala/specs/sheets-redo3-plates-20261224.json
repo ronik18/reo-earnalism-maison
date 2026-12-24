@@ -1,0 +1,60 @@
+{
+ "target": "refs",
+ "min_vram_gib": 70,
+ "items": [
+  {
+   "key": "plate-street-door-day",
+   "prompt": "the front of a two-storey lime-plastered house in a North Calcutta lane in bright clear daylight, seen straight on from across the lane: an arched street door of plain dark teak planks with both leaves shut, a plain empty wooden bench against the wall beside it, upper and lower windows that are open iron bars with ochre louvred wooden shutters folded back and no glass at all, every window barred with plain straight vertical iron rods, cream and pale ochre lime-plastered walls with no plaque, sign or number, one low stone doorstep on the red brick paving, the top of every house a straight level parapet wall, flat terrace roofs hidden behind the parapets, no roof tiles anywhere, a strip of clear blue sky, the doors shut and the paving bare",
+   "seed": 97320,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "electric wire, overhead cable, telegraph pole, power line, pitched roof, roof tiles, eaves, glass window panes, plaque, nameplate, house number, sign, open door, kerb, pavement, cobblestones, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame, ornamental grille, scrollwork"
+  },
+  {
+   "key": "plate-lane-day",
+   "prompt": "a narrow North Calcutta lane at clear midday seen at eye level, paved with red bricks in a herringbone pattern, two-storey lime-plastered houses close on both sides in cream and pale ochre, louvred wooden shutters in muted ochre and brown, iron-barred windows with no glass, every window barred with plain straight vertical iron rods, arched wooden doors shut, the top of every house a straight level parapet wall, flat terrace roofs hidden behind the parapets, no roof tiles anywhere, a clean empty strip of clear blue sky between the parapets with nothing crossing it, every door shut, the paving bare and still",
+   "seed": 97330,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "electric wire, overhead cable, telegraph pole, power line, wires across the sky, pitched roof, roof tiles, eaves, wall lamp, wall lantern, glass window panes, kerb, pavement, cobblestones, shop sign, cart, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame, ornamental grille, scrollwork"
+  },
+  {
+   "key": "plate-lane-winter",
+   "prompt": "a narrow North Calcutta lane on a mild winter morning seen at eye level, paved with red bricks in a herringbone pattern, two-storey lime-plastered houses close on both sides in cream and pale ochre, louvred wooden shutters in muted ochre and brown, iron-barred windows with no glass, every window barred with plain straight vertical iron rods, arched wooden doors shut, the top of every house a straight level parapet wall, flat terrace roofs hidden behind the parapets, no roof tiles anywhere, a clean empty strip of pale hazy sky between the parapets with nothing crossing it, pale low winter sunlight slanting from one side across the walls, long soft shadows, a cool blue-grey haze down the lane, every door shut, the paving bare and still",
+   "seed": 97330,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "electric wire, overhead cable, telegraph pole, power line, wires across the sky, pitched roof, roof tiles, eaves, wall lamp, wall lantern, glass window panes, kerb, pavement, cobblestones, shop sign, cart, person, people, human figure, face, silhouette, animal, text, letters, signage, watermark, photorealistic, 3d render, blurry, candle, flame, ornamental grille, scrollwork, sun disc, snow, frost"
+  },
+  {
+   "key": "plate-wedding-courtyard-day",
+   "prompt": "the paved inner courtyard of a Calcutta house on a wedding morning, a large flat cream canvas awning stretched on a frame of bamboo poles across the whole courtyard, two-storey lime-plastered walls in cream and pale ochre with upper verandas on slim round pillars, chandeliers made only of hanging clear glass prisms and glass bowls under the veranda ceilings, unlit in the daylight, strings of long narrow pointed green mango leaves, leaves only, tied across the top of every doorframe, plain closed wooden doors, molten-gold morning sunlight glowing through the canvas, the paved floor bare and still",
+   "seed": 97260,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, mango fruit, mangoes, hanging fruit, marigold, electric fairy lights, banner, lean-to roof, wall lantern, pitched roof, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry, candelabra, fruit"
+  },
+  {
+   "key": "plate-gate-platform-dawn",
+   "prompt": "the arched street gate of a Calcutta house at dawn seen from the lane, a small wooden nahabat platform with a plain wooden railing built on top of the gateway high above the ground, its floor level with the top of the arch, two plain cotton mats laid on the platform, strings of long narrow pointed green mango leaves, leaves only, across the gate arch, the two wooden gate leaves shut and hinged into the masonry jambs, the bare brick lane clear right up to the doors, lime-plastered walls with flat roofs and parapets, soft pale first light of dawn in a clear sky, lit only by the dawn sky, the platform and the lane bare and still",
+   "seed": 97270,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, platform on the ground, stage in front of the gate, mango fruit, mangoes, marigold, free-standing doors, detached door, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, pitched roof, sloped tiled roof, roof tiles, eaves, chimney, glass window panes, casement window, sash window, green shutters, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry, deck on the pavement, fruit"
+  },
+  {
+   "key": "plate-pass-vision-day",
+   "prompt": "an imagined Afghan mountain pass in open wilderness, a wide landscape with no buildings at all: high burnt red-brown rocky ranges rising on either side, a narrow sandy track winding between them into the distance, bare rock, scree and sand only, untouched wild land, dry bright midday sunlight, a pale blue sky, completely still",
+   "seed": 97280,
+   "candidates": 3,
+   "width": 1328,
+   "height": 1328,
+   "negative": "person, people, man, woman, child, human figure, face, cartoon face, eyes on objects, face on a door, silhouette, figure at a window, figure in a doorway, figure on a balcony, statue, animal, bird, house, hut, village, building, wall, fence, doorway, window, roof, bench, road, vehicle, pole, post, signpost, dusk, sunset, candle, candles, wax candle, candle flame, candlelight, candlestick, candle sconce, lit lantern, glowing lamp, flame, fire, electric wire, power line, overhead cable, telegraph pole, utility pole, lamp post, electrical box, text, letters, writing, signage, watermark, logo, photorealistic, 3d render, blurry"
+  }
+ ]
+}

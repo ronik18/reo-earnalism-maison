@@ -38,8 +38,25 @@ by a reviewer not told what was changed, then `check-candidates`. Before composi
 looked through for a better base (PI-0199). The owner is asked only about plates with no high fault. The four unchanged
 plates keep their existing review and are shown to the owner with the rest, so one approval covers the set.
 
-## If the pass cannot be fixed free
+## Redraw batch (written 24 Dec, not run)
 
-A redraw on a GPU. A batch with corrected prompts for the pass, winter lane, wedding courtyard and gate platform is
-already written and was never run (`specs/sheets-redo-l4of5.json`, three candidates each). It needs the owner's
-go-ahead first; cost and the room left under the limit have not been checked for it.
+The free fixes failed blind review on all five plates (PI-0202) and the mountain pass could not be painted. The six
+are to be redrawn with the same model (Qwen-Image), three candidates each, 18 pictures:
+`specs/sheets-redo3-plates-20261224.json`. It starts from the two corrected batches that were written and never run
+(`sheets-redo-l4of5`, `sheets-redo2-l3of4`) and adds what the 24 Dec blind review found: plain window rods (no
+lettering-like grilles), mango leaves only, chandeliers with no candle arms, nothing on the pavement before the gate.
+The winter lane is drawn with the day lane's words and seed, changing only light and sky, so the two are likely (not
+certain) to show one lane. No person words are left in the prompts (brief check: no findings).
+
+Kept out on purpose: the lane's kerosene wall lamps, which the bible names. Lamps have drawn wires before.
+
+| Cost | Figure |
+|---|---|
+| Ledger reservation | 4.49 compute units |
+| Expected real use, A100 80 GB at the 13.1 units an hour recorded on 15 Dec | about 7 to 9 units |
+| Worst case (the job's hard stop, 3589 s, at that rate) | about 13 units |
+| Title cap | 60 units, 34.68 used: the worst case fits |
+
+The reservation uses 4.5 units an hour and so understates the burn on an 80 GB card; `rates.json` is not changed here.
+If Colab gives no card, RunPod's worst case for this job is about US$7.19, inside the room left under the RunPod
+limit but close to it. Nothing runs until the owner says so.
