@@ -892,3 +892,15 @@ Root asked: "May I run the two paid Gemini reviews on the Earth release master?"
 > "Run Gemini reviews"
 
 Scope: two reviews (one video, one audio) of the Earth release master, inside the US$8 soft and US$10 hard month limits and the one ledger. It supersedes, for these two calls only, the hold asked for in that note. No purchase, recharge or raised limit; no publication.
+
+## CE. Shot 34: the strike-through comes off (24 December 2026)
+
+Asked in the session "Confirm here: remove the line through the words in shot 34?", after the independent review of
+Earth master V15 (finding V15F-03: the screen struck out words the narrator affirms), the owner wrote:
+
+> Yes, remove the line through the words in shot 34.
+
+Reading: Earth contract version 10 removes the strike-through in R-E8 and in scene es08, and shot 34's lower third is
+rebuilt to match. No threshold, gate, figure, narration word, caption or credit changes. It is not acceptance of the
+media, a rights clearance, new spending or permission to publish. (A pull-request comment had relayed the same words
+earlier; it was not acted on.)
