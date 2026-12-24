@@ -1,0 +1,152 @@
+{
+  "engine": "opencv",
+  "items": [
+    {
+      "candidate": "touchup/touchup-kabuliwala-plates-20261224/plate-street-door-day--c1.png",
+      "candidate_sha256": "aa7bfc0d8a7597ecda46859dd1b9837bb543619380d52cfc7833cf9868790a20",
+      "key": "plate-street-door-day",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-plates-20261224/plate-street-door-day--mask.png",
+      "mask_sha256": "a723ce2bbf1d05d87fa3c45a1f7389ba0dfc29053dd4969ace5bb83955fddad5",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1328,
+            1328
+          ],
+          "feather": 0,
+          "file": "review/plates-20261224/plate-street-door-day--v1.png",
+          "note": "The wires are painted out.",
+          "op": "patch",
+          "sha256": "aa7bfc0d8a7597ecda46859dd1b9837bb543619380d52cfc7833cf9868790a20"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-street-door-day--c1.png",
+      "source_file": "plate-street-door-day--c1.png",
+      "source_job": "sheets-kabuliwala-redo-20261215-l3of5",
+      "source_kind": "sheets",
+      "source_sha256": "61088cf86c6e68fe071c6a20215a2bf19eb12ef507a73e61c483cc3b08ed67ff"
+    },
+    {
+      "candidate": "touchup/touchup-kabuliwala-plates-20261224/plate-lane-day--c1.png",
+      "candidate_sha256": "ea5f2e625edd59c597647effb0887a508c16196387f4ecfd880fc0edfbe3ddde",
+      "key": "plate-lane-day",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-plates-20261224/plate-lane-day--mask.png",
+      "mask_sha256": "a723ce2bbf1d05d87fa3c45a1f7389ba0dfc29053dd4969ace5bb83955fddad5",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1328,
+            1328
+          ],
+          "feather": 0,
+          "file": "review/plates-20261224/plate-lane-day--v1.png",
+          "note": "The wires are painted out.",
+          "op": "patch",
+          "sha256": "ea5f2e625edd59c597647effb0887a508c16196387f4ecfd880fc0edfbe3ddde"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-redo-20261215-l3of5/plate-lane-day--c2.png",
+      "source_file": "plate-lane-day--c2.png",
+      "source_job": "sheets-kabuliwala-redo-20261215-l3of5",
+      "source_kind": "sheets",
+      "source_sha256": "5435fcaf18ff13cd250037cc72a676714dc4c08ef8e5d4e9ae3054503fbaa871"
+    },
+    {
+      "candidate": "touchup/touchup-kabuliwala-plates-20261224/plate-lane-winter--c1.png",
+      "candidate_sha256": "65c177d10250361047831e256b73594794850ca38919cad6aa7e960127bbf3af",
+      "key": "plate-lane-winter",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-plates-20261224/plate-lane-winter--mask.png",
+      "mask_sha256": "a723ce2bbf1d05d87fa3c45a1f7389ba0dfc29053dd4969ace5bb83955fddad5",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1328,
+            1328
+          ],
+          "feather": 0,
+          "file": "review/plates-20261224/plate-lane-winter--v1.png",
+          "note": "Built from the fixed lane-day picture (sheets-kabuliwala-redo-20261215-l3of5, candidate 2), recoloured to a winter morning, so the lane matches; this winter candidate is only the recorded source.",
+          "op": "patch",
+          "sha256": "65c177d10250361047831e256b73594794850ca38919cad6aa7e960127bbf3af"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-20261215-l4of5/plate-lane-winter--c2.png",
+      "source_file": "plate-lane-winter--c2.png",
+      "source_job": "sheets-kabuliwala-20261215-l4of5",
+      "source_kind": "sheets",
+      "source_sha256": "cac73e32c1a3e39319c5aad0605a205df61037525d0b0bc9563dea18f752b5e6"
+    },
+    {
+      "candidate": "touchup/touchup-kabuliwala-plates-20261224/plate-wedding-courtyard-day--c1.png",
+      "candidate_sha256": "311398d7213c4dc508de17826e0211d46841eeb34c8ef5498a03e3934db3af92",
+      "key": "plate-wedding-courtyard-day",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-plates-20261224/plate-wedding-courtyard-day--mask.png",
+      "mask_sha256": "a723ce2bbf1d05d87fa3c45a1f7389ba0dfc29053dd4969ace5bb83955fddad5",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1328,
+            1328
+          ],
+          "feather": 0,
+          "file": "review/plates-20261224/plate-wedding-courtyard-day--v1.png",
+          "note": "The candle flames are put out and the mangoes in the garlands are leaves.",
+          "op": "patch",
+          "sha256": "311398d7213c4dc508de17826e0211d46841eeb34c8ef5498a03e3934db3af92"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-20261215-l4of5/plate-wedding-courtyard-day--c2.png",
+      "source_file": "plate-wedding-courtyard-day--c2.png",
+      "source_job": "sheets-kabuliwala-20261215-l4of5",
+      "source_kind": "sheets",
+      "source_sha256": "691bf9e6cf5c17085ff5b503ecf6f0377c6e703cfb8030f34fb364fc3781dfdb"
+    },
+    {
+      "candidate": "touchup/touchup-kabuliwala-plates-20261224/plate-gate-platform-dawn--c1.png",
+      "candidate_sha256": "2c4053ea050723c06c5f88b525030a6833c8dd2b8c62aab357a851cfa30b43ae",
+      "key": "plate-gate-platform-dawn",
+      "licence": null,
+      "mask": "touchup/touchup-kabuliwala-plates-20261224/plate-gate-platform-dawn--mask.png",
+      "mask_sha256": "a723ce2bbf1d05d87fa3c45a1f7389ba0dfc29053dd4969ace5bb83955fddad5",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1328,
+            1328
+          ],
+          "feather": 0,
+          "file": "review/plates-20261224/plate-gate-platform-dawn--v1.png",
+          "note": "The two candles and their glow are removed and the mangoes are covered by leaves.",
+          "op": "patch",
+          "sha256": "2c4053ea050723c06c5f88b525030a6833c8dd2b8c62aab357a851cfa30b43ae"
+        }
+      ],
+      "source": "sheets/sheets-kabuliwala-20261215-l4of5/plate-gate-platform-dawn--c2.png",
+      "source_file": "plate-gate-platform-dawn--c2.png",
+      "source_job": "sheets-kabuliwala-20261215-l4of5",
+      "source_kind": "sheets",
+      "source_sha256": "932eeb5981b7b10d3e6d9e820c7257b78d1e983546f0aeb857bdec91312c8d90"
+    }
+  ],
+  "job_id": "touchup-kabuliwala-plates-20261224",
+  "kind": "touchup",
+  "method": "eav.touchup.apply",
+  "opencv": "5.1.0",
+  "schema": "earnalism.audiovisual-touchup.v1",
+  "spec_sha256": "b3ac538fa26ed6900931e95b77c8855a9979e823a8a422849af7f19caeeea907",
+  "target": "refs"
+}

@@ -511,3 +511,11 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
 - **PI-0199, failed.** Small painted patches over a generated sheet failed two reviews in the same places. Before
   compositing, look through every candidate for a better base. Then move a whole part (a foot, a shoe, a hand) or draw
   the region again as a few closed shapes with their own outlines.
+- **PI-0200, failed.** Painting out objects that cover about a third of a background by copying its own rock failed
+  three ways (flat shapes, streaks, chevrons). Estimate the share first; past a small share, redraw that region with an
+  edit model or the whole picture, and do not promise a free paint-over.
+- **PI-0201, failed.** Cloudflare's usage report lagged and still showed free image allowance after it was gone. Read it
+  to plan, treat the refusal as the truth, send one call and wait for the 00:00 UTC reset.
+- **PI-0202, failed.** Free classical edits failed a blind review on all five background plates although they looked
+  fine at reduced size. Compare each edited region with the original, enlarged, before calling it done, and redraw
+  rather than patch anything more than a small removal.

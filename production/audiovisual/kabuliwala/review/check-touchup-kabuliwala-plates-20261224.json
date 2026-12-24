@@ -1,0 +1,420 @@
+{
+ "schema": "eav.check-candidates/1",
+ "job": "touchup-kabuliwala-plates-20261224",
+ "candidates": [
+  {
+   "key": "plate-gate-platform-dawn",
+   "file": "plate-gate-platform-dawn--c1.png",
+   "sha256": "2c4053ea050723c06c5f88b525030a6833c8dd2b8c62aab357a851cfa30b43ae",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-gate-platform-dawn--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-gate-platform-dawn--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.08% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "no heal op"
+    },
+    "fix_patch": {
+     "verdict": "review",
+     "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+     "flags": [],
+     "measures": {
+      "changed_px": 97251,
+      "boundary_pairs": 0,
+      "seam_excess_p95": null,
+      "core_px": 1763584,
+      "source_detail_rms": 5.9074424205404465,
+      "candidate_detail_rms": 5.856456805177195,
+      "detail_ratio": 0.9917196764693779
+     },
+     "version": 1,
+     "limits": {
+      "seam_excess_p95": 12,
+      "detail_ratio_low": 0.35,
+      "detail_ratio_high": 2.5
+     }
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "fix_patch"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:lettering",
+    "review:high:brief",
+    "review:high:painted-over",
+    "review:high:pasted-on"
+   ]
+  },
+  {
+   "key": "plate-lane-day",
+   "file": "plate-lane-day--c1.png",
+   "sha256": "ea5f2e625edd59c597647effb0887a508c16196387f4ecfd880fc0edfbe3ddde",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.08% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "no heal op"
+    },
+    "fix_patch": {
+     "verdict": "review",
+     "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+     "flags": [],
+     "measures": {
+      "changed_px": 9410,
+      "boundary_pairs": 0,
+      "seam_excess_p95": null,
+      "core_px": 1763584,
+      "source_detail_rms": 5.453332156070247,
+      "candidate_detail_rms": 5.448025250110421,
+      "detail_ratio": 0.9990695078219882
+     },
+     "version": 1,
+     "limits": {
+      "seam_excess_p95": 12,
+      "detail_ratio_low": 0.35,
+      "detail_ratio_high": 2.5
+     }
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "fix_patch"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:lettering",
+    "review:high:brief",
+    "review:medium:brief",
+    "review:medium:pseudo-lettering",
+    "review:medium:wrong-patch"
+   ]
+  },
+  {
+   "key": "plate-lane-winter",
+   "file": "plate-lane-winter--c1.png",
+   "sha256": "65c177d10250361047831e256b73594794850ca38919cad6aa7e960127bbf3af",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-winter--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-lane-winter--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.00% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "no heal op"
+    },
+    "fix_patch": {
+     "verdict": "review",
+     "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+     "flags": [],
+     "measures": {
+      "changed_px": 1763576,
+      "boundary_pairs": 0,
+      "seam_excess_p95": null,
+      "core_px": 1763584,
+      "source_detail_rms": 5.994784955917508,
+      "candidate_detail_rms": 4.605587827560253,
+      "detail_ratio": 0.7775428396391996
+     },
+     "version": 1,
+     "limits": {
+      "seam_excess_p95": 12,
+      "detail_ratio_low": 0.35,
+      "detail_ratio_high": 2.5
+     }
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "fix_patch"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:lettering",
+    "review:high:brief",
+    "review:medium:wrong-colour",
+    "review:medium:pasted-on",
+    "review:medium:lighting",
+    "review:medium:brief",
+    "review:medium:pseudo-lettering",
+    "review:medium:wrong-patch"
+   ]
+  },
+  {
+   "key": "plate-street-door-day",
+   "file": "plate-street-door-day--c1.png",
+   "sha256": "aa7bfc0d8a7597ecda46859dd1b9837bb543619380d52cfc7833cf9868790a20",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-street-door-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-street-door-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.01% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "no heal op"
+    },
+    "fix_patch": {
+     "verdict": "review",
+     "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+     "flags": [],
+     "measures": {
+      "changed_px": 30444,
+      "boundary_pairs": 0,
+      "seam_excess_p95": null,
+      "core_px": 1763584,
+      "source_detail_rms": 5.511488298094088,
+      "candidate_detail_rms": 5.468200429616,
+      "detail_ratio": 0.9924866863840707
+     },
+     "version": 1,
+     "limits": {
+      "seam_excess_p95": 12,
+      "detail_ratio_low": 0.35,
+      "detail_ratio_high": 2.5
+     }
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "fix_patch"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:lettering",
+    "review:high:wires",
+    "review:high:painted-over",
+    "review:high:painted-over",
+    "review:medium:painted-over",
+    "review:medium:painted-over"
+   ]
+  },
+  {
+   "key": "plate-wedding-courtyard-day",
+   "file": "plate-wedding-courtyard-day--c1.png",
+   "sha256": "311398d7213c4dc508de17826e0211d46841eeb34c8ef5498a03e3934db3af92",
+   "shot_found": true,
+   "detections": {
+    "hands": {
+     "verdict": "unreviewed",
+     "detail": "no plate-wedding-courtyard-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "faces": {
+     "verdict": "unreviewed",
+     "detail": "no plate-wedding-courtyard-day--c1.gate.json beside the image: the stills gate never judged it"
+    },
+    "identity": {
+     "verdict": "pass",
+     "detail": "a location plate: no character to compare"
+    },
+    "extra_figure": {
+     "verdict": "review",
+     "detail": "0 face(s) for a cast of 0; animals and figures without a face are not counted: the still reviewer counts them (a flag, never a pass)"
+    },
+    "lettering": {
+     "verdict": "unreviewed",
+     "detail": "pytesseract is not installed: lettering not read"
+    },
+    "blood_red": {
+     "verdict": "pass",
+     "detail": "largest blood-like red blob 0.02% of the frame"
+    },
+    "black_bands": {
+     "verdict": "pass",
+     "detail": "no black band at the edges"
+    },
+    "heal_ground": {
+     "verdict": "pass",
+     "detail": "no heal op"
+    },
+    "fix_patch": {
+     "verdict": "review",
+     "detail": "inspect the full-size patch, texture and boundary; no heuristic signal; visual acceptance still required",
+     "flags": [],
+     "measures": {
+      "changed_px": 61944,
+      "boundary_pairs": 0,
+      "seam_excess_p95": null,
+      "core_px": 1763584,
+      "source_detail_rms": 7.117497330572995,
+      "candidate_detail_rms": 7.120066998805188,
+      "detail_ratio": 1.0003487844130639
+     },
+     "version": 1,
+     "limits": {
+      "seam_excess_p95": 12,
+      "detail_ratio_low": 0.35,
+      "detail_ratio_high": 2.5
+     }
+    },
+    "fix_outside": {
+     "verdict": "pass",
+     "detail": "no pixel outside the mask differs from the source",
+     "pixels": 0,
+     "share": 0.0,
+     "max_diff": 0
+    }
+   },
+   "flags": [
+    "extra_figure",
+    "fix_patch"
+   ],
+   "review": "defect",
+   "clean": false,
+   "reasons": [
+    "unreviewed:hands",
+    "unreviewed:faces",
+    "unreviewed:lettering",
+    "review:high:pasted-on",
+    "review:medium:painted-over",
+    "review:medium:drawing",
+    "review:medium:smudge",
+    "review:medium:wires"
+   ]
+  }
+ ]
+}

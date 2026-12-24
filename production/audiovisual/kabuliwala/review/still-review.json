@@ -5077,6 +5077,64 @@
    "at": "2026-12-23T19:18:43Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "2c4053ea050723c06c5f88b525030a6833c8dd2b8c62aab357a851cfa30b43ae": {
+   "key": "plate-gate-platform-dawn--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "brief",
+     "detail": "The platform is not over the gate. It is a low wooden deck at street level, standing on the pavement in front of the open door and blocking the entrance (x 115-1190, y 915-1270). The brief asks for a small raised platform over the house gate.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "painted-over",
+     "detail": "Foot of both arch pilasters is painted over: flat, vertically streaked blocks with hard horizontal lower edges, a detached straight brown bar under each and pale smears on the deck below (left x 135-225, y 780-975; right x 668-738, y 770-928, with a stray white blob near x 703-708, y 862-885). The pilasters have no base.",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "pasted-on",
+     "detail": "Identical flat two-leaf pods with heavy black outlines are stamped three times down each mango garland, unlike the other leaves and looking like fruit stickers (left garland x 182-238, y 385-625; right x 580-636, y 428-592). Pale slivers and broken stem show behind the left string near x 222-232, y 420-460.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "unattached",
+     "detail": "Garland stems end in mid-air on the pilaster and door with no nail, hook or cord (x 215-242, y 336-365; x 466-482 and 588-606, y 318-380).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "seam",
+     "detail": "Ruled vertical streaks and a hard tonal edge on the wall under the window sill (x 815-850, y 660-900).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "Stray outlined shape like a scribbled sack or stone drawn on the plinth (x 1005-1085, y 915-955).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "Window louvres are inconsistent: the left leaf is half open slats and half ruled lines, the right leaf mostly lines (x 845-995, y 350-600); sill left end is a broken bracket-shaped outline (x 797-812, y 628-660).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "The area under the deck is a flat black glossy shape with white streaks that reads like water or a pit rather than a shadow (x 540-1130, y 1100-1230).",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent agent, blind to the edits (24 Dec)",
+   "at": "2026-12-24T08:23:37Z",
+   "canon_sha256": "5982489a7b25add8c1c02ea9df80ab10d861eee56818b99c79676a4e987e9a8d"
+  },
   "484d3ca9a22b87117049a816270e1598f5ecc17b8ee2fd2846f55b1d9db4b256": {
    "key": "plate-gate-platform-dawn--c1",
    "kind": "still",
@@ -5781,6 +5839,58 @@
    "at": "2026-12-15T09:14:05Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "ea5f2e625edd59c597647effb0887a508c16196387f4ecfd880fc0edfbe3ddde": {
+   "key": "plate-lane-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "brief",
+     "detail": "No flat roofs or parapets: every house has a pitched tiled roof with overhanging rafters (left house x 85-680, y 165-540; right x 830-1180, y 0-500; far houses x 650-830). The brief asks for flat roofs and parapets with clear sky above the parapets.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "brief",
+     "detail": "Only one tiny lamp, a flat shield shape stuck on the wall with no bracket and a thin wire-like stalk above it (x 250-275, y 692-748). No kerosene lamps on wall brackets.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "pseudo-lettering",
+     "detail": "The ornamental band of the large right window grille is garbled and reads like letters (about 'AOOOVVC'), with broken and overlapping rings (x 1183-1282, y 832-862).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "wrong-patch",
+     "detail": "A patch of red brick paving with mortar lines is painted on top of the pale stone kerb at bottom right (x 1115-1260, y 1255-1310), and the kerb edge is broken there.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "Upper shutters on the side wall of the left house are offset double slabs with no window opening or frame and seem to float (x 560-652, y 450-635).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "The two leaves of the same window are different colours (brown and orange) all along the right house, and neighbouring leaves overlap one another (x 875-1270, y 95-625).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "Small dark stub sticks out of the left foreground wall with no purpose (x 75-95, y 538-556).",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent agent, blind to the edits (24 Dec)",
+   "at": "2026-12-24T08:23:37Z",
+   "canon_sha256": "5982489a7b25add8c1c02ea9df80ab10d861eee56818b99c79676a4e987e9a8d"
+  },
   "53da3d6db69714c6f6526e3995ff4a9f54110a5a6c084d3b46d5b2a938c6830c": {
    "key": "plate-lane-day--c2",
    "kind": "still",
@@ -5904,6 +6014,70 @@
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:05Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "65c177d10250361047831e256b73594794850ca38919cad6aa7e960127bbf3af": {
+   "key": "plate-lane-winter--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "brief",
+     "detail": "Same pitched tiled roofs as the day plate: no flat roofs or parapets (x 85-680, y 165-540; x 830-1180, y 0-500).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "wrong-colour",
+     "detail": "A saturated day-sky blue wedge was left under the right eave behind the gutter pipe, clearly different from the grey haze around it (x 848-885, y 484-512).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "pasted-on",
+     "detail": "The sun is a perfectly flat, hard-edged cream disc that looks stuck on the haze (x 760-825, y 473-538).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "lighting",
+     "detail": "The sun is low and ahead of the camera, yet the hard shadows and lit walls are exactly those of the high day sun from behind, so the light is physically inconsistent (road shadows x 65-640, y 1125-1328 and x 640-820, y 865-1010).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "brief",
+     "detail": "Only one tiny bracketless lamp with a wire-like stalk (x 250-275, y 692-748); no kerosene lamps on wall brackets.",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "pseudo-lettering",
+     "detail": "Right window grille ornament reads like letters (x 1183-1282, y 832-862).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "wrong-patch",
+     "detail": "Red brick paving painted over the stone kerb at bottom right (x 1115-1260, y 1255-1310).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "halo",
+     "detail": "Pale blue fringe around the tree and distant roof edges against the haze (x 640-880, y 600-740).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "Floating offset shutter slabs on the left house side wall (x 560-652, y 450-635) and mismatched, overlapping leaves on the right house (x 875-1270, y 95-625).",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent agent, blind to the edits (24 Dec)",
+   "at": "2026-12-24T08:23:37Z",
+   "canon_sha256": "5982489a7b25add8c1c02ea9df80ab10d861eee56818b99c79676a4e987e9a8d"
   },
   "aae80843ace808b7976523b7d091997f16095f54867d30e2c9b3e46fb9cbfc58": {
    "key": "plate-lane-winter--c1",
@@ -6479,6 +6653,58 @@
    "at": "2026-12-16T03:34:42Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
   },
+  "aa7bfc0d8a7597ecda46859dd1b9837bb543619380d52cfc7833cf9868790a20": {
+   "key": "plate-street-door-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "wires",
+     "detail": "Overhead wires, which the brief forbids: a tangle of black cables across the right-hand building (x 1170-1275, y 630-745), wires across the far end of the left lane (x 90-230, y 620-760) and dark cable lines down the side wall of the main house (x 232-300, y 500-620).",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "painted-over",
+     "detail": "The upper window of the right-hand building next to the pilaster is smeared out with a brown blob that destroys its bars and bites jaggedly into the pilaster edge (x 1170-1218, y 535-645); a smeared band also crosses the sill of the neighbouring window (x 1283-1328, y 615-650).",
+     "source": "review"
+    },
+    {
+     "severity": "high",
+     "kind": "painted-over",
+     "detail": "Buildings on the left of the lane are melted into soft blurred ghost shapes with hard-edged rectangular and oval dabs against the sky (x 55-130, y 590-720; x 0-60, y 540-640).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "painted-over",
+     "detail": "A rectangular beige patch with ragged edges, like a blotted-out sign, on the clean front wall right of the door (x 653-723, y 868-910).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "painted-over",
+     "detail": "A pale diagonal erasure band cuts across the shaded side wall and ends the cable lines abruptly (x 225-290, y 540-700).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "Bench and orange shutters are flat, saturated and heavily outlined compared with the soft painted background and look laid on (x 718-1055, y 965-1160; x 767-1065, y 662-885).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "Grille centre ornament is a lopsided broken scroll (x 880-930, y 735-825); the two shutter leaves draw their louvres differently.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent agent, blind to the edits (24 Dec)",
+   "at": "2026-12-24T08:23:37Z",
+   "canon_sha256": "5982489a7b25add8c1c02ea9df80ab10d861eee56818b99c79676a4e987e9a8d"
+  },
   "e459c39ada7bcda95103f2a2faaad15e9f88be4796899e8fb987dddc17631050": {
    "key": "plate-street-door-day--c1",
    "kind": "still",
@@ -6870,6 +7096,64 @@
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:05Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "311398d7213c4dc508de17826e0211d46841eeb34c8ef5498a03e3934db3af92": {
+   "key": "plate-wedding-courtyard-day--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "high",
+     "kind": "pasted-on",
+     "detail": "Both mango-leaf strings at the central door carry the same three-leaf fan stamped three times with heavy outlines, over visible grey and green rectangular cut-out blocks with straight edges (left x 488-562, y 690-875; right x 690-742, y 730-865).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "painted-over",
+     "detail": "Candle flames look painted out: black blob wicks with dirty orange and red smoke-like smudges hanging above all three chandeliers (x 450-560, y 560-625; x 705-850, y 570-625; x 950-1035, y 605-645).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "drawing",
+     "detail": "The two side chandeliers are ghostly and half transparent with mushy, unreadable arms; bamboo and post show through and the right one's chain and body are tangled with the lower pole (x 445-557, y 475-672; x 950-1037, y 540-692).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "smudge",
+     "detail": "Marigold garlands dissolve into blurred mush and end on nothing: right garland top and hanging residue (x 1090-1145, y 600-665), central garland both ends behind the chandeliers (x 530-560, y 548-580; x 680-702, y 570-600).",
+     "source": "review"
+    },
+    {
+     "severity": "medium",
+     "kind": "wires",
+     "detail": "Loose drooping dark lines that read as cables on the left wall beside the drainpipe (x 0-45, y 120-430).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "brief",
+     "detail": "Chandeliers hold candles; the brief allows only oil or kerosene lamps as light sources (they are unlit).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "drawing",
+     "detail": "Purposeless peg sticking out of the right drainpipe (x 1113-1168, y 332-375); irregular, broken lattice on the upper right balcony (x 1225-1328, y 60-205).",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "style",
+     "detail": "Balcony balusters and rail are drawn as bamboo, the same as the awning frame, so the veranda railing reads as scaffolding (x 190-1030, y 0-290).",
+     "source": "review"
+    }
+   ],
+   "reviewer": "independent agent, blind to the edits (24 Dec)",
+   "at": "2026-12-24T08:23:37Z",
+   "canon_sha256": "5982489a7b25add8c1c02ea9df80ab10d861eee56818b99c79676a4e987e9a8d"
   },
   "9a4d664af421f3e964f47eb90aa0793b4574c6d507c4670d866544a2d2302986": {
    "key": "plate-wedding-courtyard-day--c1",
