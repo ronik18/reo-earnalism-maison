@@ -1,0 +1,114 @@
+{
+  "items": [
+    {
+      "key": "anchor-narrator-default",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-narrator-default--v2.png",
+          "note": "Third pass after the second blind review of 24 Dec (fix_five_v2.py): mirrored good foot, neck and trousers drawn as clean shapes, long sleeves, second hand.",
+          "op": "patch",
+          "sha256": "e2e6fbe6dfb2a36bc8fae8938a558dab00655f0ad0f9539851d86f71308df7c5"
+        }
+      ],
+      "source": {
+        "file": "anchor-narrator-default--c1.png",
+        "job": "sheets-kabuliwala-redo2-20261216-l2of4"
+      }
+    },
+    {
+      "key": "anchor-narrator-later",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-narrator-later--v2.png",
+          "note": "Third pass after the second blind review of 24 Dec (fix_five_v2.py): mirrored good foot, neck and trousers drawn as clean shapes, long sleeves, second hand.",
+          "op": "patch",
+          "sha256": "50835dbdd5fca7e9f2fc400c7f9cc8757e9881f9e12b966425ab20db13c1a61c"
+        }
+      ],
+      "source": {
+        "file": "anchor-narrator-later--c1.png",
+        "job": "sheets-kabuliwala-redo2-20261216-l2of4"
+      }
+    },
+    {
+      "key": "anchor-rahamat-default",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            928,
+            1664
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+          "note": "Third pass after the second blind review of 24 Dec (fix_five_v2.py): mirrored good foot, neck and trousers drawn as clean shapes, long sleeves, second hand.",
+          "op": "patch",
+          "sha256": "ef1bfb5703639d7fe28f5ca818995c87604eb3a855f0a1f9e4827f6f513ad050"
+        }
+      ],
+      "source": {
+        "file": "anchor-rahamat-default--c2.png",
+        "job": "sheets-kabuliwala-redo-20261215-l1of5"
+      }
+    },
+    {
+      "key": "anchor-constables-default",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1136,
+            1472
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-constables-default--v2.png",
+          "note": "Third pass after the second blind review of 24 Dec (fix_five_v2.py): mirrored good foot, neck and trousers drawn as clean shapes, long sleeves, second hand.",
+          "op": "patch",
+          "sha256": "6acfff5c905f4cab5809dda9375a68f5384b8397ca4e77f6673564f9447b65ea"
+        }
+      ],
+      "source": {
+        "file": "anchor-constables-default--c3.png",
+        "job": "sheets-kabuliwala-redo2-20261216-l2of4"
+      }
+    },
+    {
+      "key": "anchor-mini-bride",
+      "ops": [
+        {
+          "box": [
+            0,
+            0,
+            1328,
+            1328
+          ],
+          "feather": 0,
+          "file": "review/five-20261224/anchor-mini-bride--v2.png",
+          "note": "Third pass after the second blind review of 24 Dec (fix_five_v2.py): mirrored good foot, neck and trousers drawn as clean shapes, long sleeves, second hand.",
+          "op": "patch",
+          "sha256": "6f913df4089b168ff66ddef0206ae98620bd5e73b5d1b56374ed2e216887e85d"
+        }
+      ],
+      "source": {
+        "file": "anchor-mini-bride--c1.png",
+        "job": "sheets-kabuliwala-redo-20261215-l1of5"
+      }
+    }
+  ]
+}
