@@ -8790,6 +8790,196 @@
     "bytes": 783568,
     "what": "1920x1080 Lanczos resampling of this plate, the size the compositor preview reads; no other change"
    }
+  },
+  {
+   "id": "font-marcellus-regular",
+   "kind": "font",
+   "used_in": "closing credits card (shot 65)",
+   "source_url": "https://www.npmjs.com/package/@fontsource/marcellus",
+   "sha256": "7083fa63e075a796f4beef9293fbc29a80be738d84bbfd89a20ddcdfc5c82198",
+   "licence": "SIL Open Font License 1.1",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/earth-stops/rights/fonts/Marcellus-OFL.txt",
+    "sha256": "a015677ab0010a8c14729226613516401d56e7c0f929ae54f1549eada2bab12c",
+    "what": "the licence text shipped with the font package (@fontsource/marcellus 5.3.1, as recorded by render/composite/rev_v11_65.py)"
+   },
+   "commercial_use": "yes",
+   "regions": "all-active",
+   "attribution": null,
+   "ai_generated": false,
+   "notes": "Added 24 December 2026 by the release preparer of V13: a record of what the film uses, not a rights review. The licence permits use and embedding; the font may not be sold by itself. Text is rendered into frames.",
+   "origin": "third_party_licensed",
+   "ownership_claim": "licensed_use",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "file": "rights/fonts/Marcellus-Regular-latin.woff"
+  },
+  {
+   "id": "font-cormorant-garamond",
+   "kind": "font",
+   "used_in": "end sequence: next-film glimpse and Like and Subscribe lines",
+   "source_url": "https://www.npmjs.com/package/@fontsource-variable/cormorant-garamond",
+   "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235",
+   "licence": "SIL Open Font License 1.1",
+   "licence_evidence": {
+    "path": "@repo/static/maison/fonts/fontsource-variable-cormorant-garamond-5.3.0-OFL.txt",
+    "sha256": "732f37009943e7f4378cf37113c9bcc4716af002a8583511aa91ed5d37683e73",
+    "what": "the licence text kept with the package in static/maison/fonts (version and hash in font-manifest.json)"
+   },
+   "commercial_use": "yes",
+   "regions": "all-active",
+   "attribution": null,
+   "ai_generated": false,
+   "notes": "Added 24 December 2026 by the release preparer of V13: a record of what the film uses, not a rights review. Listed among the end sequence's sources (media/end-sequence-v3 record). The licence permits use and embedding.",
+   "origin": "third_party_licensed",
+   "ownership_claim": "licensed_use",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "file": "@repo/static/maison/fonts/cormorant-garamond-latin-wght-normal.woff2"
+  },
+  {
+   "id": "font-dm-sans",
+   "kind": "font",
+   "used_in": "end sequence: buttons and labels",
+   "source_url": "https://www.npmjs.com/package/@fontsource-variable/dm-sans",
+   "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890",
+   "licence": "SIL Open Font License 1.1",
+   "licence_evidence": {
+    "path": "@repo/static/maison/fonts/fontsource-variable-dm-sans-5.3.0-OFL.txt",
+    "sha256": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7",
+    "what": "the licence text kept with the package in static/maison/fonts (version and hash in font-manifest.json)"
+   },
+   "commercial_use": "yes",
+   "regions": "all-active",
+   "attribution": null,
+   "ai_generated": false,
+   "notes": "Added 24 December 2026 by the release preparer of V13: a record of what the film uses, not a rights review. Listed among the end sequence's sources (media/end-sequence-v3 record). The licence permits use and embedding.",
+   "origin": "third_party_licensed",
+   "ownership_claim": "licensed_use",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "file": "@repo/static/maison/fonts/dm-sans-latin-standard-normal.woff2"
+  },
+  {
+   "id": "logo-video-intro-landscape",
+   "kind": "footage",
+   "used_in": "end sequence of the film, master frames 13059 to 13130, and its held last frame under Like and Subscribe",
+   "source_url": null,
+   "sha256": "443be73b41cbcef6ae533dc16f843ba701cf9ef44240d33c6ea0e0a912cb421a",
+   "licence": "Earnalism's own logo animation with its own synthesised sound; no third-party licence. No licence or public-domain dedication is made.",
+   "licence_evidence": {
+    "path": "@repo/skills/earnalism-video/software/assets/standard-intro/v1/manifest.json",
+    "sha256": "b1443346d98df717d7a399dd72c00a7d21347f4de1748c601c4093305672fa28",
+    "what": "the owner's selection of this version as the standard intro (27 October 2026) and the hashes of both videos; the sound record beside it says original synthesis and no third-party samples"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": null,
+   "ai_generated": false,
+   "notes": "Added 24 December 2026 by the release preparer of V13: a record of what the film uses, not a rights review. Picture made by the repository's animation source; sound in sound-provenance.json. The fonts inside the animation and the logo artwork's own authorship are not recorded here: open.",
+   "origin": "script_synthesised",
+   "ownership_claim": "owner_authorised_use",
+   "exclusive_claim": false,
+   "dependencies": []
+  },
+  {
+   "id": "logo-video-intro-portrait",
+   "kind": "footage",
+   "used_in": "end sequence of the two Shorts",
+   "source_url": null,
+   "sha256": "8ffd07e69bd4715dc06e26eccaf7b884f01793ea411f736b04486ebc1ab7470e",
+   "licence": "Earnalism's own logo animation with its own synthesised sound; no third-party licence. No licence or public-domain dedication is made.",
+   "licence_evidence": {
+    "path": "@repo/skills/earnalism-video/software/assets/standard-intro/v1/manifest.json",
+    "sha256": "b1443346d98df717d7a399dd72c00a7d21347f4de1748c601c4093305672fa28",
+    "what": "the owner's selection of this version as the standard intro (27 October 2026) and the hashes of both videos; the sound record beside it says original synthesis and no third-party samples"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": null,
+   "ai_generated": false,
+   "notes": "Added 24 December 2026 by the release preparer of V13: a record of what the film uses, not a rights review. Picture made by the repository's animation source; sound in sound-provenance.json. The fonts inside the animation and the logo artwork's own authorship are not recorded here: open.",
+   "origin": "script_synthesised",
+   "ownership_claim": "owner_authorised_use",
+   "exclusive_claim": false,
+   "dependencies": []
+  },
+  {
+   "id": "sound-synth-end-buttons",
+   "kind": "sound",
+   "used_in": "end sequence: button taps and bell under Like and Subscribe",
+   "source_url": null,
+   "sha256": "5a22dec061ca073f8cbe6738f89f1bb7730ffad29787a313c59beb4b3dc10501",
+   "licence": "No third-party licence: synthesised by Earnalism's own script (scripts/end_sequence.py). No licence or public-domain dedication is made.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/earth-stops/media/end-sequence-v3/earth-end-sequence-v3.json",
+    "sha256": "0f175f7fe61874bdb2209247ba82ab683907651322d71476db3586eac4fac8ac",
+    "what": "the end sequence's record: button_sounds synthesised by end_sequence.py, with the script's hash"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": null,
+   "ai_generated": false,
+   "notes": "Added 24 December 2026 by the release preparer of V13: a record of what the film uses, not a rights review. The sounds exist only inside the end-sequence video, so the sha256 is that video's. Content ID not checked.",
+   "origin": "script_synthesised",
+   "ownership_claim": "owner_authorised_use",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "content_id": {
+    "checked": false,
+    "method": null,
+    "result": null,
+    "at": null
+   }
+  },
+  {
+   "id": "ai-still-ocean-first-image",
+   "kind": "image",
+   "used_in": "end sequence: the next-film glimpse (master frames 12915 to 13058) and Short 2; labelled AI-generated on screen",
+   "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+   "sha256": "3c540e1bb40d3f90f95cf5b4cf43009f86960a840596d07d7a0d38bc35128e09",
+   "licence": "Model card states Apache-2.0 and that the model can be used for commercial purposes (as recorded on 23 December 2026). The provider's and the maker's terms pages were not read.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/ocean-turned-fresh/stills/ocean-first-image-v1.json",
+    "sha256": "6fea0d84f8566d6ee315effdf3526c5ed4f8f0c2ad62c7621789cc3dbce54cae",
+    "what": "the still's record: model, card revision, quoted card sentence, prompt, processing and what was not read",
+    "full_text_verified": false
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": null,
+   "ai_generated": true,
+   "notes": "Added 24 December 2026 by the release preparer of V13: a record of what the film uses, not a rights review. AI-generated, not a photograph. Model @cf/black-forest-labs/flux-1-schnell on Cloudflare Workers AI, free allowance. The card page is gated (HTTP 401 on 24 December), so its text is not on file. Seed not accepted by the endpoint. Commercial use and territory are not established.",
+   "origin": "ai_generated",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "generation_record": {
+    "path": "@repo/production/audiovisual/ocean-turned-fresh/stills/ocean-first-image-v1.json",
+    "sha256": "6fea0d84f8566d6ee315effdf3526c5ed4f8f0c2ad62c7621789cc3dbce54cae"
+   }
+  },
+  {
+   "id": "logo-earnalism-lockup",
+   "kind": "image",
+   "used_in": "top-right watermark (the emblem alone, cut from the lockup) on the film, Shorts and thumbnails",
+   "source_url": "https://theearnalism.com/assets/brand/earnalism-brand-lockup.png",
+   "sha256": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919",
+   "licence": "Earnalism's own brand mark; no third-party licence recorded.",
+   "licence_evidence": {
+    "path": "@repo/skills/earnalism-video/software/assets/standard-intro/v1/manifest.json",
+    "sha256": "b1443346d98df717d7a399dd72c00a7d21347f4de1748c601c4093305672fa28",
+    "what": "names the logo source address and the same lockup bytes (production-lockup.png)"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": null,
+   "ai_generated": false,
+   "notes": "Added 24 December 2026 by the release preparer of V13: a record of what the film uses, not a rights review. Who drew the mark, and any trade mark record, are not on file: open.",
+   "origin": "human_authored",
+   "ownership_claim": "owner_authorised_use",
+   "exclusive_claim": false,
+   "dependencies": []
   }
  ],
  "schema_migration": {
@@ -9072,5 +9262,20 @@
    "render-earth-views still names plates PL-1 to PL-13 only: the V10 plates have their own rows",
    "the clips built on these plates are not in this ledger: clip rows belong to the master-time inventory"
   ]
+ },
+ "updates_20261224_release_preparer": {
+  "made_by": "release preparer of private master V13; records only, no review and no clearance",
+  "added_rows": [
+   "font-marcellus-regular",
+   "font-cormorant-garamond",
+   "font-dm-sans",
+   "logo-video-intro-landscape",
+   "logo-video-intro-portrait",
+   "sound-synth-end-buttons",
+   "ai-still-ocean-first-image",
+   "logo-earnalism-lockup"
+  ],
+  "not_added": "thumbnails, covers and Shorts (release/media) are derivatives of the film's own renders and are to be listed against the accepted master",
+  "status": "HOLD: no row added here has a rights review"
  }
 }

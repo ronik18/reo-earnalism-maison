@@ -95,3 +95,17 @@ Since 22 December 2026 (script v7.7) the chapter lines follow `chapters-v2.json`
 
 22 December 2026: `chapters-v2.json` (timing v7, PROPOSED; film end 8:56) is the current list and the description's chapter
 lines follow it; `chapters-v1.json` (timing v5) is kept as history. `make_chapters.py` now writes version 2 from timing v7.
+
+## Pack for private master V13 (24 December 2026)
+
+A maker's draft for V13, which is not a release master; rebuild against the accepted master. Nothing is published.
+
+| file | what it is |
+|---|---|
+| `description-youtube-v5.md`, `check_package_v5.py` | the description (contract v7 checks) |
+| `chapters-v3.json`, `earth-stops.en.srt` | chapters checked against V13's shot cuts; the caption file |
+| `make_shorts.py`, `make_thumbnails.py`, `make_pack.py` | rebuild the Shorts, thumbnails and covers, and the metadata |
+| `media/` | two Shorts, three thumbnails, two covers (private store; `.media.json` is the index) |
+| `metadata/` | one file per asset and platform; `demand.json` says demand was not researched |
+
+Upload settings on every asset: not made for kids; altered or synthetic content: yes; no website link.
