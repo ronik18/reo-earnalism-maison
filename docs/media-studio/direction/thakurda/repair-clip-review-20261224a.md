@@ -69,3 +69,33 @@ brows and glare make a sterner man, and the grey waistcoat and cravat are absent
 - The clips carry no emblem or caption. The frames they replace have them burned in, so both must be put back: captions
   for 33063-33096, 33168 on and 29216 on, and the emblem by the film's own rule, never over text. No collision with
   picture content was seen at top right or in the caption band.
+
+## Retest: v2 of the two scene 23 clips (24 December 2026)
+
+Same reviewer, judged before reading `repair-assets-20261224b.md`. Decoded frames only; real time UNTESTED. Both hashes
+match (`d107edfb…`, `b258a993…`); 69 and 162 frames.
+
+| Clip, finding from the first pass | State | Note |
+|---|---|---|
+| **S23-12 v2** smile; quiff | FIXED | As in v1 |
+| Smudge and white sliver on the shut eye | **FIXED** | Flat closed lid; its tan patch has hard edges at zoom only (low). White below the lid only mid-blink (33, 35) |
+| Smooth helmet-like hair | OPEN (low) | Unchanged |
+| J4G-8, one young man across shots | OPEN | Unchanged |
+| **S23-14 v2** J4G-2 wrong girl and cable | FIXED (stills) | |
+| Flat hand, no thumb, pipe forearm | **FIXED** | Thumb, fingers, wrist, bangles, jointed arm |
+| Flatter veil | OPEN (low) | Unchanged |
+| Trouser-leg shapes; detached cuff | **FIXED** | Reads as a sari wrap; gold tab gone |
+| Young man missing from the doorway | **FIXED** | Back, as in K2a; clear of the emblem area and caption band |
+| Sob at speed; join into 33299 | UNTESTED | |
+
+New, both low, shot 14: a thin grey rim runs down the veil's left edge, and a loose teal tab hangs under the hand.
+
+S12 differs from v1 only at the eye (sampled every 4th frame). The step at 33161 stays far below the old +31.7 (v2 is about
+3 of 255 brighter than v1, so about +7).
+
+| Clip | Against v1 | Against the original | Verdict |
+|---|---|---|---|
+| `THK-S23-12-head-bowed-v2` | Better | Better | **CURE** |
+| `THK-S23-14-kusum-veiled-v2` | Better | Better | **CURE** |
+
+Lay v2 in place of v1. The emblem and captions must still be put back. This accepts no cut, register row or film.
