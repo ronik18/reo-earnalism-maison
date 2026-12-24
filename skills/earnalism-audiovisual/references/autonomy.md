@@ -194,3 +194,16 @@ review on the way. For every film run the loop yourself until it stops finding t
 not make it, fix, retest, record the lesson, make it a check where a program can. Hand the owner one finished package: the
 master, its release pack, and a short truthful list of what no one here could judge (hearing, real-time viewing) and what
 a contract row still asks of a person. A gate is green on evidence or it is not green.
+
+## The publish verdict (owner, 24 December 2026)
+
+"only once you approve, i just press publish" (OWNER_AMENDMENTS_20261223.md BZ). Every finished film carries one page:
+
+- **PUBLISH** or **DO NOT PUBLISH**, bound to the master's sha256 and its release pack.
+- One line per attribute (words, numbers, joins, pace and feeling, music against voice, picture, motion, on-screen text,
+  captions, facts, rights, platform checks) naming who covered it: a validated model check, a measurement, frames read,
+  or **nobody**.
+- Any contract row not met, and why.
+
+Never write PUBLISH over an open high or medium finding, an unmet mandatory row, or a rights hold. An attribute marked
+**nobody** is said to the owner in plain words, not buried.

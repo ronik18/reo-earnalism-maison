@@ -820,3 +820,14 @@ allowances, where rights are clean; no purchase, top-up, overage or new subscrip
 no self-approval, no lowered threshold, no claimed viewing or hearing that did not happen. Publishing is the owner's. Where
 a contract row asks for a person's end-to-end review, root cannot supply it and says so. Revenue is the aim, not something
 any build can guarantee.
+
+## BZ. The owner publishes on root's approval (owner message, 24 December 2026)
+
+The owner wrote:
+
+> I will trust your eyes, ears and intelligence and only once you approve, i just press publish. Be self-sufficient and autonomous enough.
+
+Root's reading: the owner presses publish only after root says PUBLISH, and root's word must therefore say exactly what
+stands behind it. Root cannot listen or watch in real time, so it claims neither. It does not by itself authorise spending
+(section AY's zero still stands for paid review) or change a frozen contract row: Earth's contract still asks for a
+person-reviewed caption file (R-F1) and an end-to-end review by a person (X-C7, the "human" dimension).
