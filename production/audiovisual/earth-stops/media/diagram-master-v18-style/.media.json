@@ -1,0 +1,25 @@
+{
+ "schema": "eav.media-manifest/1",
+ "files": {
+  "shot-06-finished.mp4": {
+   "bytes": 8115791,
+   "key": "media/sha256/4f/4f1641e18f8008e1679d3aa492c0cdbc191b1256e5946a0f188d92d21cdfeb8c.mp4",
+   "sha256": "4f1641e18f8008e1679d3aa492c0cdbc191b1256e5946a0f188d92d21cdfeb8c"
+  },
+  "shot-09-finished.mp4": {
+   "bytes": 5506438,
+   "key": "media/sha256/6a/6aa04ada4240db0125f9d338ee86dafd4f550cc7a45b0c500933fa07bad21525.mp4",
+   "sha256": "6aa04ada4240db0125f9d338ee86dafd4f550cc7a45b0c500933fa07bad21525"
+  },
+  "shot-30-finished.mp4": {
+   "bytes": 9702232,
+   "key": "media/sha256/30/3029658ae9566941315bce6794a9a062501634c54928b75d1c77f4d87e434f08.mp4",
+   "sha256": "3029658ae9566941315bce6794a9a062501634c54928b75d1c77f4d87e434f08"
+  },
+  "shot-35-finished.mp4": {
+   "bytes": 4533476,
+   "key": "media/sha256/17/17c22e08221d222d6f8ac2c91c2481a24539ff02edd3f8de5d4bce2a94ebf211.mp4",
+   "sha256": "17c22e08221d222d6f8ac2c91c2481a24539ff02edd3f8de5d4bce2a94ebf211"
+  }
+ }
+}

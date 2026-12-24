@@ -1,0 +1,26 @@
+{
+ "schema": "earth-stops.plates-v18/1",
+ "plates": {
+  "land": {
+   "file": "stage-land.png",
+   "size": [
+    1920,
+    1100
+   ],
+   "sha256": "ffe64066d8e937dc1d54e2b8a6f46c75a42cdd9e31011ef9e43b159da5d62a59"
+  },
+  "sea": {
+   "file": "stage-sea.png",
+   "size": [
+    1920,
+    1100
+   ],
+   "sha256": "03ce29bafa2e02b74d75e48ccba377a7e66ce01d58f54a79b5399dd672d3f27c"
+  }
+ },
+ "state": "maker's state, not accepted",
+ "bpy": "5.3.1",
+ "samples": 56,
+ "script_sha256": "7b282533c7cf43304a30a915807b73918dc9d000f8be0c54f8ca634fb2f9d4af",
+ "note": "schematic scenery modelled from primitives in the script; not a photograph, not a place, not AI-made"
+}

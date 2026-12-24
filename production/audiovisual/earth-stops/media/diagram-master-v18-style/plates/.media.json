@@ -1,0 +1,15 @@
+{
+ "schema": "eav.media-manifest/1",
+ "files": {
+  "stage-land.png": {
+   "bytes": 2320209,
+   "key": "media/sha256/ff/ffe64066d8e937dc1d54e2b8a6f46c75a42cdd9e31011ef9e43b159da5d62a59.png",
+   "sha256": "ffe64066d8e937dc1d54e2b8a6f46c75a42cdd9e31011ef9e43b159da5d62a59"
+  },
+  "stage-sea.png": {
+   "bytes": 2308360,
+   "key": "media/sha256/03/03ce29bafa2e02b74d75e48ccba377a7e66ce01d58f54a79b5399dd672d3f27c.png",
+   "sha256": "03ce29bafa2e02b74d75e48ccba377a7e66ce01d58f54a79b5399dd672d3f27c"
+  }
+ }
+}

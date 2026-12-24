@@ -1,0 +1,29 @@
+{
+ "schema": "earth-stops.mix7-record/1",
+ "finding": "D06",
+ "nobody_has_listened": true,
+ "script_sha256": "01faf4c2fe4357521e5366d16bb79ec6700078fe94521f16846296d4e697e89d",
+ "mix6_sha256": "a44fa7e439d5c068706e453a08b1a2936d3ac66778a408bf9c891b61752c75d3",
+ "score_stem_sha256": "8a95d11d73017b01809d8f20e83e9f70e78b12d424a699db81849a13ca7f61a6",
+ "output": {
+  "file": "mix7-master-24bit.wav",
+  "sha256": "c4c668f2892c76661e479a391dbe24d8ab41fb9a19489f89ca6e39ec4dd91e2d",
+  "bytes": 154548044,
+  "samples": 25758000,
+  "seconds": 536.625
+ },
+ "passage": {
+  "from_s": 526.68,
+  "join_s": 528.625,
+  "to_s": 530.125,
+  "gain_db": 7.4,
+  "hold_db": -8.0,
+  "stem_from_s": 488.555
+ },
+ "narration": {
+  "last_word_end_s": 526.63,
+  "first_changed_sample_s": 526.6800416666666,
+  "samples_before_passage_identical": true,
+  "samples_after_passage_identical": true
+ }
+}

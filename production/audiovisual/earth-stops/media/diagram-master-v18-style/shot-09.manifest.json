@@ -1,0 +1,101 @@
+{
+ "shot": 9,
+ "clip": "shot-09-finished.mp4",
+ "clip_sha256": "6aa04ada4240db0125f9d338ee86dafd4f550cc7a45b0c500933fa07bad21525",
+ "bytes": 5506438,
+ "frames": 185,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "spec_frames": 185,
+ "timing_sha256_named_in_spec": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533",
+ "grain_luma_sigma": 0.004,
+ "finish_params_sha256": "7a97359fa0e0aa524104b96d6952c4b7a4bc25e52d934f31eba2fc294f956b1e",
+ "encode": {
+  "codec": "libx264",
+  "crf": 16,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ },
+ "findings": [
+  "D03",
+  "V8-04"
+ ],
+ "code": {
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/rev8.py": "79b2a39429c8024e9fffb51c018e7d51e28b996081fab79781a418d7a22ea5f7",
+  "docs/media-studio/render/vector/rev_v10.py": "57dcf02efd1c8a7dea043dd7d95f2c92d91e0cd2e6d57ffafc60996685b1d3dd",
+  "docs/media-studio/render/vector/rollout.py": "346642fb0c13dcbc70070db638827fae4fe1fa47019b722785d64e0e410d2db6",
+  "docs/media-studio/render/vector/rollout2.py": "00aaa391b8cc1e71ddf97b113fa599df5b720d39f4aa40ae18402d98507cd5ef",
+  "docs/media-studio/render/vector/spec.py": "2de8bfadf498eb09e1856f772348101f691c7049871a0d45ef8680a3cd4f517e",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290"
+ },
+ "wall_seconds": 931,
+ "state": "maker's build; not accepted",
+ "v18_style_driver": {
+  "path": "production/audiovisual/earth-stops/master-v15/composite/rev_v18_style.py",
+  "sha256": "89be19fe5da3b8e4683ca4b77c65de9441216b29d84a22d95f9f5aaf92e9e21f",
+  "bodies_sha256": "99dae1a6f8ecc6be2591e5866d976c8f02d8ea86af8aede89263cf5e78914abf",
+  "plates": {
+   "land": "ffe64066d8e937dc1d54e2b8a6f46c75a42cdd9e31011ef9e43b159da5d62a59",
+   "sea": "03ce29bafa2e02b74d75e48ccba377a7e66ce01d58f54a79b5399dd672d3f27c"
+  },
+  "sprites": {
+   "block": {
+    "file": "block.png",
+    "canvas": [
+     160,
+     150
+    ],
+    "scale": 3,
+    "elevation_deg": 16.0,
+    "sha256": "9263e620b6619d7a2a9730b0c2b8de8812acb25cf61fca079035a3b09a321878"
+   },
+   "car": {
+    "file": "car.png",
+    "canvas": [
+     254,
+     132
+    ],
+    "scale": 3,
+    "elevation_deg": 7.0,
+    "sha256": "b40a06746eec97c324b903d8424c11a3a3c4b6368250eff35d466b3033da9e88"
+   },
+   "boulder": {
+    "file": "boulder.png",
+    "canvas": [
+     170,
+     140
+    ],
+    "scale": 3,
+    "elevation_deg": 8.0,
+    "sha256": "f56c026b05f0b4d49e86544cd6d72690202d2dd7901945084a2ef444ccf2bd2e"
+   },
+   "person": {
+    "file": "person.png",
+    "canvas": [
+     80,
+     200
+    ],
+    "scale": 3,
+    "elevation_deg": 5.0,
+    "sha256": "463ba1a03d0154776ba0fff30498ab0f861c91021b4c06efadadeb06fdd3be50"
+   },
+   "bus": {
+    "file": "bus.png",
+    "canvas": [
+     420,
+     170
+    ],
+    "scale": 3,
+    "elevation_deg": 4.0,
+    "sha256": "13bf34a95ae962f0268c5615092c3eb5a4d35d4c58f6311e830c72c3a0eb0a10"
+   }
+  }
+ }
+}
