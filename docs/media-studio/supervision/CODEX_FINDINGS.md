@@ -2298,3 +2298,12 @@ Codex the active production timelines of Earth and Thakurda.
   (`section-s-compiler-review-r6-delta-20261222.md`): FIX FIRST, one P2 (SR5E-01). Fix in hand; replay after the next
   head. During that check another worker stopped the reviewer's test shell by mistake; the affected ordinary-path
   results (test_colab_jobs, test_importer, test_adopt, test_edit) are treated as unconfirmed and are rerun with the fix.
+
+## 24 December 2026: FV-1 packaging gaps (pull request 136 comment 8037661171)
+
+Disposition: **noted, not applied.** The FV-1 closure and assessor it names are not on this branch (97aec756 was held at
+01d3d8ad and not integrated), so neither gap is on the Earth release path, which is `prove.verdict` and `releasegate`.
+The comment's patch is truncated and is not applied from a comment; review follows a scoped commit on the owner's branch
+with the full suite and mirror checks. For that revision: the `human=True` closure does conflict with CB/CC and needs an
+authenticated non-maker route, not a relabelled one; take the 95 floor from the title's own record, not a contract hash
+written into the shared assessor. Not independently reproduced here.
