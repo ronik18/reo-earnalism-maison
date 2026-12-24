@@ -83,6 +83,20 @@ class StructuredDataTests(TestCase):
         self.assertNotIn("&", block)
         self.assertEqual(graph(html)["Book"]["author"][0]["name"], "Ends </script><script>alert(1)</script> & more")
 
+    def alternates(self, path):
+        head = self.get(path).split("</head>", 1)[0]
+        return re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', head)
+
+    def test_a_book_without_a_translation_keeps_the_served_locale(self):
+        url = f"{ORIGIN}/en/titles/{BN}/"
+        self.assertEqual(self.alternates(f"/en/titles/{BN}/"), [("en", url), ("x-default", url)])
+
+    def test_a_translation_and_its_original_name_each_other(self):
+        Edition.objects.filter(pk=EN).update(translated_from=BN, translation_method="ai")
+        english, bengali = f"{ORIGIN}/en/titles/{EN}/", f"{ORIGIN}/en/titles/{BN}/"
+        self.assertEqual(self.alternates(f"/en/titles/{EN}/"), [("en", english), ("bn", bengali), ("x-default", bengali)])
+        self.assertEqual(self.alternates(f"/en/titles/{BN}/"), [("bn", bengali), ("en", english), ("x-default", bengali)])
+
     def test_private_pages_carry_no_structured_data(self):
         self.assertEqual(graph(self.get("/en/sign-in/")), {})
         reader = self.get(f"/en/read/{BN}/40000000-0000-4000-8000-000000000002/")
