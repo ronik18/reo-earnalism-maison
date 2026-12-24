@@ -2,7 +2,7 @@
  "release_master": false,
  "note": "technical checks only; a private master for independent review",
  "master": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/master-v15/media/private-master-v15.mp4",
- "sha256": "52754186350a98016b4b6ef44799d2bba7b78bea2df3ec8c468e408b1d5cc817",
+ "sha256": "0db88f85ca8a94ad6f29eb340d1ebefaa59be675e851e2ca72015c7151d629a5",
  "R-F4": [
   {
    "check": "size >= 1920x1080",
@@ -63,7 +63,7 @@
  "boundaries": {
   "checked": 65,
   "no_visible_change": [],
-  "min_diff": 0.2238
+  "min_diff": 0.2229
  },
  "R-D1": {
   "step_tau": 0.1,
