@@ -90,17 +90,16 @@ def turning_earth(spec) -> None:
     RO.PICTURES[52] = picture
 
 
-YEAR_DX = 58.0                            # the mark '2015' stands that much further right, still under its bar, clear of '-0.25'
+YEAR_DX = 58.0                            # the mark '2015' stands that much further right, still under its bar, clear of the stub
 
 
 def scale_below_zero(spec) -> None:
-    """D15: a signed scale.  The axis goes on below zero to a tick at -0.25 ms (the deepest of the F-44 means, arithmetic A2.22, is
-    -0.248), and a faint dotted line at that height comes in under the 2020 to 2025 group with its bars, so that they can be read
+    """D15: a signed scale.  The axis goes on below zero to an unlettered tick at -0.25 ms (contract es14 lists no such figure; the
+    deepest of the F-44 means, arithmetic A2.22, is -0.248), and a faint dotted line at that height comes in under the 2020 to 2025 group with its bars, so that they can be read
     against it.  The bars stay at the axis's own scale.  The corner tag 'In 2015' stays: contract v11 es14 asks for it on every
     frame of the shot."""
     import rev7 as R7
     scene = RO.SCENES[60]
-    reword(spec, "tick_below", "\u22120.25")
     v_max = float(spec["chart"]["axis_max"])
     y = RO.Y60_0 + (RO.Y60_3 - RO.Y60_0) * -0.25 / v_max
 
@@ -109,7 +108,7 @@ def scale_below_zero(spec) -> None:
         a = RO.fade(t, P.cues(s)["axis_and_note"], 0.5)
         more = [RO.L([(RO.AX60, RO.Y60_0), (RO.AX60, y)], RO.INK2, 3, 0.9 * a, caps=False, name="axis"),
                 RO.L([(RO.AX60 - 14, y), (RO.AX60, y)], RO.INK2, 3, 0.9 * a, caps=False, name="tick"),
-                RO.T(s, "tick_below", "note", (RO.AX60 - 30, y + 35), RO.INK, a, align="right")]
+                ]
         bars = R7.later_bars(s)
         ab = RO.fade(t, float(R7.later_cue(s, 1)["t"]) - RO.LEAD, 0.35)
         if ab > 0.001:

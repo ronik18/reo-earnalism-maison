@@ -72,9 +72,13 @@ def person_layer():
     return sprite("person", 80, 200)
 
 
+CUBE_DROP = 15
+
+
 def cube_layer(w, h, d):
     dx, dy = int(d * 0.55), int(d * 0.40)
-    return sprite("block", w + dx + 2, h + dy + 2)
+    # rollout.picture_06 pastes this by its top left corner: the empty rows put the model's base down on its contact shadow
+    return np.pad(sprite("block", w + dx + 2, h + dy + 2), ((CUBE_DROP, 0), (0, 0), (0, 0)))
 
 
 def bus_layer(k=1.0):

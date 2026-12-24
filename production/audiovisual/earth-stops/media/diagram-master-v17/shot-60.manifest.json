@@ -1,8 +1,8 @@
 {
  "shot": 60,
  "clip": "shot-60-finished.mp4",
- "clip_sha256": "d939f6f7be05e8a3183ae6a3c78aab94abc62c8ea161a85faec0b3a24faa0aa8",
- "bytes": 9054092,
+ "clip_sha256": "0e12f01db015dc44faec4d6ce94b74ee5545beb7d2d9cb82858d6849a0ff04cc",
+ "bytes": 9033788,
  "frames": 306,
  "fps": 24,
  "size": [
@@ -40,12 +40,12 @@
   "docs/media-studio/render/vector/spec.py": "2de8bfadf498eb09e1856f772348101f691c7049871a0d45ef8680a3cd4f517e",
   "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290"
  },
- "wall_seconds": 851,
+ "wall_seconds": 828,
  "state": "maker's build; not accepted",
  "v17_driver": {
   "path": "production/audiovisual/earth-stops/master-v15/composite/rev_v17_diagrams.py",
-  "sha256": "52ddd2ae2e9be87c61e3aa3fe6c7f1b40f05deea5b7bba883cceca39496becbf",
-  "stage_sha256": "a27b577a09d192ef99242e5c804c81a7c8463152641014faee82c868e8b473b4",
+  "sha256": "7cf9f5a51b66789dcee71715bcd5613bf742be572c5abc48196af367411693ea",
+  "stage_sha256": "0dc035e4c62cb57e12c5651d1b1a28f6605ecf8bd2940664d67d4056a5f26d8a",
   "sprites": {}
  }
 }

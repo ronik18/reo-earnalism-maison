@@ -1,14 +1,14 @@
 {
  "shot": 13,
  "clip": "production/audiovisual/earth-stops/media/composite-master-v17/shot-13.mov",
- "clip_sha256": "e82bdbf01d2f77ab185607dfd4deb63744418717d6d8bbd6a0a76d118df93266",
+ "clip_sha256": "dc87a3f0b84827cc12723c2ccb63bb0a467b022ddd78a16d00198f87aa2a982c",
  "frames": 142,
  "fps": 24,
  "size": [
   1920,
   1080
  ],
- "wall_seconds": 182.4,
+ "wall_seconds": 201.1,
  "source": {
   "clip": "MV-2",
   "size": [
@@ -175,7 +175,7 @@
   }
  },
  "code": {
-  "git_head": "ad482d9fd8acd0d380a5a883a4d1760e1022ecff",
+  "git_head": "2952fd944db865e97464d98181bb72eda84c93d6",
   "note": "files may be uncommitted: their sha256 is the revision",
   "files": {
    "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
@@ -264,6 +264,6 @@
    "exception_b": [],
    "needs_real_time_viewing": false
   },
-  "file_sha256": "a0ec69408e521f2e3f342c445d852e27cf54ec100b83c7812e469b4f7940d6a2"
+  "file_sha256": "480a0b8f144af99520b53bb6c8fc238aafd753eb6125f8f2df13babb49fbce38"
  }
 }

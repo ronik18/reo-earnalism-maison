@@ -10,7 +10,8 @@ here accepts a clip.  No engine, spec or credit rule under docs/ is edited; spec
   1, 2, 4  D05  a faint dashed parallel of latitude under every eastward arrow on a globe.  The arrows already followed their
                 latitude (the camera is rolled by Earth's tilt); the parallel is now drawn so that this can be seen.
   4        D04  the three small Earths stand dimmed from the first frame and each lights on its cue.
-  13, 29   D17  a text panel that grows to take more words grows over a third of a second instead of one step.
+  13, 29   D17  a text panel that grows to take more words grows over a third of a second instead of one step, before the new
+                words begin to fade in.
   26       D18  the credit block 45 px lower, clear of the Sun arrow.
   37       D18  the 'electric currents' leader 12 px further from 'schematic, not to scale' (both its ends move right).
   43       D12  the heading on a panel like the case tag's: the bulge band passes behind the panel, not through the words.
@@ -170,6 +171,29 @@ def patch_shot13():
     spec["notes"] = list(spec.get("notes") or []) + ["V17 (D17): the panel grows to each later piece over 0.33 s; words and places unchanged."]
     mine = write_json(SPECS / "shot-13-base.json", spec)
     V.spec_path = lambda k: mine if int(k) == 13 else source(k)
+    eased = V.group_box
+
+    def ahead(spec, live, t):
+        """The growth to a later piece is finished before the piece's first word begins to fade in (cue minus LEAD), so no word ever
+        stands past the panel's edge.  The words themselves and their timing are unchanged."""
+        members = [e for e in spec["elements"] if live and e.get("panel_group") == live[0][0].get("panel_group")]
+        if not any(e.get("panel_grow_s") for e in members):
+            return eased(spec, live, t)
+        pad = max(e.get("pad", 16) for e in members)
+        held, box = [], None
+        for e in sorted(members, key=lambda e: V.cue(spec, e.get("cue")) if e.get("cue") else -1.0):
+            begins = V.cue(spec, e["cue"]) - V.RU.LEAD if e.get("cue") else -1.0
+            held = held + V.element_prims(spec, e, begins + 2.0)
+            full = V.panel_box(held, pad)
+            if box is None:
+                box = full
+                continue
+            grow = float(e["panel_grow_s"])
+            g = V.P.ease((t - (begins - grow - 1.0 / V.FPS)) / grow)
+            box = tuple(b0 + (b1 - b0) * g for b0, b1 in zip(box, full))
+        return box
+
+    V.group_box = ahead
 
 
 def patch_shot29():

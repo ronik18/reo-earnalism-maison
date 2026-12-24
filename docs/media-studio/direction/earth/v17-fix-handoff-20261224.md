@@ -22,7 +22,7 @@ The 21 clips are in `inputs/picture-fixes.json` of `master-v17` as **pending** r
 
 | ID | What changed | Shot and file (under `media/`) | sha256 |
 |---|---|---|---|
-| D03 | Lit, modelled props (Blender, built from primitives; no photograph, no generator), a perspective ground and horizon glow, lit wind belts, a graded glass card. Words, cues, positions and motion as the accepted shots | 6 `diagram-master-v17/shot-06-finished.mp4` | `f405fe703f2b6304497864c184f4460e3f0b7a85a99ed31dcb2d12f522157ef8` |
+| D03 | Lit, modelled props (Blender, built from primitives; no photograph, no generator), a perspective ground and horizon glow, lit wind belts, a graded glass card. Words, cues, positions and motion as the accepted shots | 6 `diagram-master-v17/shot-06-finished.mp4` | `a046a63283502d7f580466af322481e1a0eab60fa731e4c9858a2c45af25477b` |
 | D03 | as above | 9 `diagram-master-v17/shot-09-finished.mp4` | `66256bf7fee3ee57ec5a3ae70d9f66d2357f4ce6d483007f9d73015bb2b1ac77` |
 | D03 | as above | 35 `diagram-master-v17/shot-35-finished.mp4` | `f9e6b11d1a99c082ff1953b660942d858e8a3a6b73b56373c2b02b441b4b41c0` |
 | D03, D09, D10 | Card 26 px lower so the emblem stays on (its mark-off row 10747-11082 removed); "air", "sea", "core" at cap 49 px (was 30) | 54 `composite-master-v17/shot-54.mov` | `e4fa9a257f8b53d0210fe03c90f2a7d7f917149c83e72c283fffd55bb742f282` |
@@ -32,14 +32,14 @@ The 21 clips are in `inputs/picture-fixes.json` of `master-v17` as **pending** r
 | D07 | "-178 °C", "+117 °C" | 30 `diagram-master-v17/shot-30-finished.mp4` | `7474f631983e4e6f14f03716bca55be938add336186fccd88484fbe05ccb62ea` |
 | D08 | Globe 300 → 270 px radius and 30 px right, inside title-safe | 51 `diagram-master-v17/shot-51-finished.mp4` | `ac622e9c5cdbb0648382361d4e593bbc75b35f76f61e0cfd367936a69ae293ab` |
 | D08 | A turning Earth under the two sentences, coming to rest | 52 `diagram-master-v17/shot-52-finished.mp4` | `fb35a0331080443f8bd41e946b57418e7fc6827694e103636f230c3a6593364f` |
-| D11 | Credits card: see section 4 | 65 `composite-master-v17/shot-65-finished.mp4` | `c5265153d2d7c2fbe037653c8ae010f046022ecb24e95a8ea29d6dc32981e312` |
-| D11 | End sequence v8: it holds the new card; "Picture from the next film" at 58 px. Sound copied packet for packet from v7 (decoded sound identical) | `end-sequence-v8/earth-end-sequence-v8.mp4` | `e02c4b5caf61ac6188b1b927c16ae99755169fefc595383e4e63b9fccba61b12` |
+| D11 | Credits card: see section 4 | 65 `composite-master-v17/shot-65-finished.mp4` | `2440c97491b54b9bec384623d4d0b7d96ada7880f154269c6f250b84179841a2` |
+| D11 | End sequence v8: it holds the new card; "Picture from the next film" at 58 px. Sound copied packet for packet from v7 (decoded sound identical) | `end-sequence-v8/earth-end-sequence-v8.mp4` | `242ef6ca0740bfd5671cff64c4dc52b60739e74ef95aeb30d03997b912b99dee` |
 | D12 | "The sea and the Moon" on its own panel; the ring passes behind it | 43 `composite-master-v17/shot-43.mov` (also D18) | `61e94ce1f882252a1e2af932a763089036447893ec30d53a726a537c07ae683c` |
 | D13 | "view from a point 400 km above 5° N, held still"; register row F-46 and arithmetic A2.23 | 23 `composite-master-v17/shot-23.mov` | `d9d37574488c6050e7187b495667cf52b33cb21a0436dd05bf48ff204b040867` |
 | D13 | as above | 56 `composite-master-v17/shot-56.mov` | `57c1c12375adb888fc4cbfa6830e55da0bd7f678e082fd413eeaf441586728d4` |
-| D15 | Signed scale with a tick at −0.25 ms and a dotted line at that height under the 2020-2025 group, which stands apart from the 2015 bar at the same scale; "2015" moved 58 px right, still under its bar. 0-3 ms axis and 1.3 ms bar kept, no tiny bar enlarged (2020 is still not drawn as an amount). Measured: tag "In 2015" on all 306 frames; source line from frame 75 to the last; "2015" mark from frame 11 to the last, so with its bar throughout; both year labels legible in a still at 480×270 | 60 `diagram-master-v17/shot-60-finished.mp4` | `d939f6f7be05e8a3183ae6a3c78aab94abc62c8ea161a85faec0b3a24faa0aa8` |
+| D15 | Signed scale with an unlettered tick at −0.25 ms and a dotted line at that height under the 2020-2025 group, which stands apart from the 2015 bar at the same scale; "2015" moved 58 px right, still under its bar. 0-3 ms axis and 1.3 ms bar kept, no tiny bar enlarged (2020 is still not drawn as an amount). Measured: tag "In 2015" on all 306 frames; source line from frame 75 to the last; "2015" mark from frame 11 to the last, so with its bar throughout; both year labels legible in a still at 480×270 | 60 `diagram-master-v17/shot-60-finished.mp4` | `0e12f01db015dc44faec4d6ce94b74ee5545beb7d2d9cb82858d6849a0ff04cc` |
 | D16 | "about a third of a per cent" | 12 `diagram-master-v17/shot-12-finished.mp4` | `533f82e6bae0d439bdd58b40f37f9d39e655454b5859b36a02717f9771ed133c` |
-| D17 | The panel grows to each new line over 0.33 s | 13 `composite-master-v17/shot-13.mov` | `e82bdbf01d2f77ab185607dfd4deb63744418717d6d8bbd6a0a76d118df93266` |
+| D17 | The panel grows to each new line over 0.33 s | 13 `composite-master-v17/shot-13.mov` | `dc87a3f0b84827cc12723c2ccb63bb0a467b022ddd78a16d00198f87aa2a982c` |
 | D17 | as above | 29 `composite-master-v17/shot-29.mov` | `96d50f3211c73c771cda76f442a552a01afa5c90dc754b33b6fc338b0ed00ffd` |
 | D18 | Credit block 45 px lower, clear of the Sun arrow | 26 `composite-master-v17/shot-26.mov` | `d16a0b6aa45db9bd7036ff362dcf9a8205f46c628878eeb474c67ec31f0f2caf` |
 | D18 | "electric currents" leader 12 px further from "schematic, not to scale" | 37 `composite-master-v17/shot-37.mov` | `55e11335f75336b15553d312fa865beed1605d0597413ff56f95cc72cb7925ca` |
@@ -68,9 +68,9 @@ wrapped-statement exception (b)). No plate was made again.
   on NASA's record page of the file (`night-lights-2012-map-79765`), which links the exact file in the rights row. The capture is
   `production/audiovisual/compliance/.local/snapshots/sha256/bbccf37dc5d4b1191d52c89ee11b4975d304ec5ebba7228b244ac94cd66824f1`
   (private, git-ignored).
-- Credits at 56 px (48 px in v1; the largest size at which all six credits fit, 58 px does not), heavier strokes, on an opaque
-  panel: nothing moves behind the text, the collage drifts round it. Cap height about 8 px at 390 px wide; checked on a still
-  reduced to that width. Worst contrast 12.15 (the driver's check).
+- Credits at 48 px under a 68 px heading (the owner asked for smaller type on this card), heavier strokes, on a translucent panel
+  (0.80, top at y 178) through which the drifting collage is seen. Worst contrast 10.13 (the driver's check); legible in a still
+  reduced to 390 px wide.
 - **Reading time is a limit, and the card is not fully readable in it.** Measured on the decoded frames, the text stands at 95 per
   cent or more of its plateau brightness from card frame 19 to 227 (the last 48 are the end sequence's hold): 209 frames, 8.7 s,
   the same in v1 and v2. v1: 64 words, about 440 words a minute. v2: 88 words (the added night-lights credit), about 610 words a
@@ -100,12 +100,18 @@ wrapped-statement exception (b)). No plate was made again.
    open for the same reason. `limbshots.py` is not edited; the v17 driver sets its caption constant in process, so the engine's
    equality check still holds for shots 23 and 56.
 2. es15 lists five credit lines word for word; all five are there, plus the sixth.
-3. es14 bars "any figure on screen that is not listed" in the R-A2 table of `direction-manifest-v4.md`, which lists the chart's marks
-   "0 to 3 ms". "−0.25" has a register row (F-44, A2.22) but is not in that table: the table needs it, or a reviewer's reading.
+3. es14 bars "any figure on screen that is not listed": the "−0.25" lettering was removed after the review; the unlettered stub
+   and dotted line remain.
 4. es14 asks for the tag "In 2015" on every frame of shot 60, so it was **not** removed when the 2020-2025 bars appear (the
    request to clear it was withdrawn). No tag was removed or cleared anywhere in this revision.
 
 ## 7. Preflight and release checks
+
+**After the independent review** (`release-clips-review-v17-20261224.md`) shots 6 (cube stands on its shadow), 13 (the panel
+finishes growing before the words fade in; inside it on every frame by the geometry), 60 (no "−0.25" lettering), 65 (48 px card)
+and end sequence v8 were built again; the other 17 clips were not touched. The preflight below ran on the files before that
+rebuild and **was not run again** (so the edit list and its sha256 below are the earlier build's); the pins (end sequence,
+`SHOT65`) are updated to the new files.
 
 Run: `master-v17/run_master.py` without `--build`, exit 0.
 

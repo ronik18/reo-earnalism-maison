@@ -4,7 +4,7 @@
  "findings": [
   "D11"
  ],
- "change": "every earlier line kept word for word; the night-light credit added; plain dark backing, heavier strokes, 50 px, lighter ink",
+ "change": "every earlier line kept word for word; the night-light credit added; translucent dark backing, heavier strokes, 48 px under a 68 px heading, lighter ink",
  "credit_added": {
   "text": "Night lights: NASA Earth Observatory image by Robert Simmon, using Suomi NPP VIIRS data provided courtesy of Chris Elvidge (NOAA National Geophysical Data Center).",
   "source": {
@@ -17,25 +17,24 @@
  "lines": [
   "Earnalism",
   "Maps: NASA Visible Earth and NASA Earth Observatory.",
-  "Night lights: NASA Earth Observatory image by Robert Simmon,",
-  "using Suomi NPP VIIRS data provided courtesy of Chris Elvidge",
-  "(NOAA National Geophysical Data Center).",
+  "Night lights: NASA Earth Observatory image by Robert Simmon, using Suomi",
+  "NPP VIIRS data provided courtesy of Chris Elvidge (NOAA National",
+  "Geophysical Data Center).",
   "Views rendered by Earnalism.",
   "Synthetic narration. No NASA endorsement implied.",
-  "Image courtesy of the Earth Science and Remote Sensing Unit,",
-  "NASA Johnson Space Center. Photograph ISS071-E-67117, 8 May",
-  "2024 (eol.jsc.nasa.gov).",
+  "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson",
+  "Space Center. Photograph ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).",
   "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi",
   "NPP/VIIRS/Norman Kuring.",
-  "Some clouds estimated from a satellite composite (NASA Blue",
-  "Marble 2002; Reto Stöckli, Robert Simmon), modified by Earnalism."
+  "Some clouds estimated from a satellite composite (NASA Blue Marble 2002;",
+  "Reto Stöckli, Robert Simmon), modified by Earnalism."
  ],
- "worst_contrast": 12.15,
+ "worst_contrast": 10.13,
  "frames": 192,
- "clip_sha256": "c5265153d2d7c2fbe037653c8ae010f046022ecb24e95a8ea29d6dc32981e312",
+ "clip_sha256": "2440c97491b54b9bec384623d4d0b7d96ada7880f154269c6f250b84179841a2",
  "background": {
   "dim": 0.34,
-  "backing_alpha": 1.0,
+  "backing_alpha": 0.8,
   "plates": [
    {
     "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-03.png",
@@ -73,7 +72,7 @@
  },
  "driver": {
   "path": "production/audiovisual/earth-stops/master-v15/composite/rev_v17_65.py",
-  "sha256": "97d443134a4a7b32778d08f5b7dd1ad3f5bb4dc2dbddbe604236b741b5c631d2",
+  "sha256": "45d9ffffcf8e9e8ff0f54205d07a14e740d074d7be5c014c36e0c5075d085fe6",
   "base_sha256": "022569c1900a658dca5108dec4b0560c59362953d982b39227ab8d2988fed0cb"
  }
 }

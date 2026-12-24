@@ -1,6 +1,6 @@
 {
  "schema": "eav.end-sequence/1",
- "built_utc": "2026-12-24T19:51:02Z",
+ "built_utc": "2026-12-24T20:25:15Z",
  "language": "en",
  "format": "16:9",
  "size": [
@@ -71,7 +71,7 @@
   {
    "role": "hold_frame_of",
    "path": "production/audiovisual/earth-stops/media/composite-master-v17/shot-65-finished.mp4",
-   "sha256": "c5265153d2d7c2fbe037653c8ae010f046022ecb24e95a8ea29d6dc32981e312",
+   "sha256": "2440c97491b54b9bec384623d4d0b7d96ada7880f154269c6f250b84179841a2",
    "seconds_before_end": 0.545
   },
   {
@@ -145,8 +145,8 @@
  ],
  "output": {
   "file": "earth-end-sequence-v8.mp4",
-  "sha256": "e02c4b5caf61ac6188b1b927c16ae99755169fefc595383e4e63b9fccba61b12",
-  "bytes": 1876174,
+  "sha256": "242ef6ca0740bfd5671cff64c4dc52b60739e74ef95aeb30d03997b912b99dee",
+  "bytes": 1896266,
   "frames": 456,
   "seconds": 19.0
  },

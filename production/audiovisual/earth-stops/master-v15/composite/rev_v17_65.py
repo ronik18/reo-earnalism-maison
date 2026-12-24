@@ -2,8 +2,8 @@
 """Shot 65, V17 (review D11: credits thin and small over the collage).  Maker's state: nothing here accepts a clip.
 
 The V16 card (rev_v16_65.py) with the same Marcellus face and the same drifting collage; every V16 line is kept word for word.
-Changed: the credit lines stand on one plain dark backing, their strokes are one pixel heavier on each side, they are set at 50 px
-(were 48) and in a lighter ink, and one credit is added after the maps line: the published credit of the night-light file behind the
+Changed: the credit lines stand on one plain dark backing, their strokes are one pixel heavier on each side, they are set at 48 px
+in a lighter ink, under a 68 px heading, and one credit is added after the maps line: the published credit of the night-light file behind the
 two night plates of the collage (PL-9, PL-10), as printed on NASA's own record page of that file (CREDIT_SOURCE).
 
     rev_v17_65.py --check | --still DIR FRAME... | --out DIR      (run with the render venv's python, -B)
@@ -22,8 +22,8 @@ sys.path.insert(0, str(HERE))
 import rev_v16_65 as V16      # noqa: E402
 
 C, R = V16.C, V16.R
-C.SIZE_HERO, C.SIZE_CREDIT, C.LEAD, C.GAP, C.WIDEST = 52, 56, 58, 10, 1728
-C.HERO_Y, C.RULE_Y, C.FIRST_Y = 86, 122, 178
+C.SIZE_HERO, C.SIZE_CREDIT, C.LEAD, C.GAP, C.WIDEST = 68, 48, 52, 16, 1680
+C.HERO_Y, C.RULE_Y, C.FIRST_Y = 98, 146, 222
 R.RULE = (880, C.RULE_Y, 1040, C.RULE_Y)
 NIGHT = ("Night lights: NASA Earth Observatory image by Robert Simmon, using Suomi NPP VIIRS data provided courtesy of Chris Elvidge "
          "(NOAA National Geophysical Data Center).")
@@ -58,7 +58,7 @@ C.layout = R.layout = layout
 R.GREY = (228, 230, 236)
 STROKE = 2                         # px at twice the delivery size: one delivery pixel on each side of every stroke
 BACK_INK = np.array([6, 9, 14], np.float32)
-BACK_ALPHA = 1.0                   # opaque: nothing moves or shows through behind the credit lines
+BACK_ALPHA = 0.80                  # translucent: the drifting collage is seen through the panel, the ink stays far above it
 BACK_PAD = (44, 34)                # round the widest line and below the last one
 
 
@@ -78,7 +78,7 @@ def backing_box() -> tuple:
     """One panel under the credit lines, below the emblem's clear zone; the wordmark and its rule stand above it."""
     b = R.boxes()[1:]
     x0 = max(40.0, min(x[0] for x in b) - BACK_PAD[0])
-    return (x0, 136.0, 1920.0 - x0, max(x[3] for x in b) + BACK_PAD[1])
+    return (x0, 178.0, 1920.0 - x0, max(x[3] for x in b) + BACK_PAD[1])
 
 
 _MASK = []
@@ -134,7 +134,7 @@ def main():
                    input=raw, check=True)
     plates = sorted({n for _, _, ns in V16.ROWS for n in ns})
     note = {"shot": 65, "state": "maker's state, not accepted", "findings": ["D11"],
-            "change": "every earlier line kept word for word; the night-light credit added; plain dark backing, heavier strokes, 50 px, lighter ink",
+            "change": "every earlier line kept word for word; the night-light credit added; translucent dark backing, heavier strokes, 48 px under a 68 px heading, lighter ink",
             "credit_added": {"text": NIGHT, "source": CREDIT_SOURCE},
             "lines": [line for line, *_ in C.layout()], "worst_contrast": round(worst, 2), "frames": m.N65, "clip_sha256": C.sha(clip),
             "background": {"dim": V16.DIM, "backing_alpha": BACK_ALPHA,
