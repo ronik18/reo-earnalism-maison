@@ -1006,3 +1006,11 @@ Sent with a screenshot of the voice library card of "Magellan - Deep Documentary
 > Continue autonomously.
 
 Root's reading: the statements are the owner's and are cited as such in the rights rows; they are not a system finding, and a row's value is set by a reviewer who did not make the work, on the evidence. Section CH stands; its Private upload for YouTube's Checks may be made by ChatGPT once every prerequisite that does not need the platform has passed, and the public press still follows section CH. The 97 target is internal and is not given to an independent reviewer. No spend, threshold or frozen contract changes.
+
+## CK. Owner answer: Earnalism's headcount (24 December 2026)
+
+Asked "Does Earnalism have three or fewer employees?" (the limit of Remotion's free licence, which the logo animation is rendered with), the owner answered, word for word:
+
+> Yes, 2 employees including owner.
+
+It is the owner's statement of a fact, for that licence question. A rights value is still set by a reviewer who did not make the work. If the headcount later passes three, the licence position is looked at again before Remotion is used.
