@@ -26,6 +26,7 @@ Source ids are the production-intelligence ledger's; an item marked proposed is 
 - Does every frame decode, not only count as a packet (PI-0221)?
 - Does a panel's edge cross a label that appears later in the shot (PI-0222)?
 - Does a label or box ever drop and return, or does an added line crowd the text beside it (PI-0223, PI-0224)?
+- Is any label smaller than in the version before (PI-0225)?
 
 ## handoff
 - Were the frames either side of the replaced span looked at, not only the delivered files (PI-0181)?
