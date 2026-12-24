@@ -1,0 +1,31 @@
+{
+ "schema": "earth-stops.master-v17.build-inputs/1",
+ "note": "Sound is mix 6, pinned in run_master.py; captions v7.6 in inputs/captions.sha256. Contract v11 (only R-G1 differs from v10; this pin is the file's sha256, its frozen content hash is 0acfaee391e0) and end sequence v7 pinned on 24 December 2026 (the V16 fixes). V17 (revision 2): end sequence v8 (the V17 card of shot 65 held, larger sub-line, v7 sound copied) pinned on 24 December 2026; it is a maker's build with no acceptance.",
+ "files": {
+  "contract": {
+   "path": "prove/contract-v11.json",
+   "sha256": "b3d613cd48cfa391569f2fdb77facb98a18dfc6d55a06bafea8174f72355ac6e"
+  },
+  "description": {
+   "path": "release/description-youtube-v8.md",
+   "sha256": "4f296f8f799462ef079d62d06e02b425577413d2723e6609977bfa0efc2c43e1"
+  },
+  "timing": {
+   "path": "timing/timing-v7.json",
+   "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+  },
+  "end_sequence": {
+   "path": "media/end-sequence-v8/earth-end-sequence-v8.mp4",
+   "sha256": "242ef6ca0740bfd5671cff64c4dc52b60739e74ef95aeb30d03997b912b99dee",
+   "accepted": "ACCEPT AS CLIP as a hand-off by an automated independent model reviewer, 24 December 2026 (docs/media-studio/direction/earth/release-clips-review-v17b-20261224.md); decoded frames only, not watched in real time, not heard"
+  },
+  "end_sequence_record": {
+   "path": "media/end-sequence-v8/earth-end-sequence-v8.json",
+   "sha256": "64cf32f1ccbd3c7518eac25f567fc84225544981a81857396ba0cbfe9b89733a"
+  },
+  "watermark_lockup": {
+   "path": "../thakurda/thumbnail/lockup.png",
+   "sha256": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919"
+  }
+ }
+}

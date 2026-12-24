@@ -1,0 +1,62 @@
+{
+ "shot": 31,
+ "clip": "shot-31.mov",
+ "clip_sha256": "c0b2fd5d050ad10d86e7eebb83642cefacd95e0bc38a34bb895a773f672467fb",
+ "bytes": 2858341,
+ "frames": 74,
+ "source": {
+  "file": "media/composite-master-v11/shot-31.mov",
+  "sha256": "3fbd2d417f019a4eb981d89e0e934f6a10b599f55c7ca860cece93a16efe8b4e"
+ },
+ "change": [
+  {
+   "op": "retype",
+   "box": [
+    84,
+    832,
+    624,
+    944
+   ],
+   "lines": [
+    [
+     "rendered from",
+     99,
+     766,
+     "left"
+    ],
+    [
+     "satellite data,",
+     99,
+     818,
+     "left"
+    ],
+    [
+     "not a live view",
+     99,
+     870,
+     "left"
+    ],
+    [
+     "or a photograph",
+     99,
+     922,
+     "left"
+    ]
+   ],
+   "fs": 43,
+   "colour": "#D6DEE8"
+  }
+ ],
+ "encode": {
+  "codec": "libx264",
+  "crf": 8,
+  "pix_fmt": "yuv422p10le"
+ },
+ "drivers": [
+  {
+   "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels.py",
+   "sha256": "f9f5284f51736d703c82a2c0f22461158f9f92b844ed7c6c2cf9405279edf7b1"
+  }
+ ],
+ "state": "maker's build; not accepted"
+}

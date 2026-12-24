@@ -1,0 +1,35 @@
+{
+ "shot": 37,
+ "clip": "shot-37.mov",
+ "clip_sha256": "1860bda94827b68efd04913c82a30ce18748e8922d65a5c338fc3e110f318191",
+ "bytes": 12686316,
+ "frames": 191,
+ "source": {
+  "file": "media/composite-master-v17/shot-37.mov",
+  "sha256": "55e11335f75336b15553d312fa865beed1605d0597413ff56f95cc72cb7925ca"
+ },
+ "change": {
+  "N02": "large core cut-away as the main picture; the contract's line as three phrases with the three steps",
+  "first_frames": {
+   "flow": 0,
+   "electric currents": 81,
+   "magnetic field": 164
+  }
+ },
+ "encode": {
+  "codec": "libx264",
+  "crf": 8,
+  "pix_fmt": "yuv422p10le"
+ },
+ "drivers": [
+  {
+   "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels.py",
+   "sha256": "f9f5284f51736d703c82a2c0f22461158f9f92b844ed7c6c2cf9405279edf7b1"
+  },
+  {
+   "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels_shot37.py",
+   "sha256": "8d84c717abe0c91854348c27edd62bfd6387a712c0e51007866ffd508fa6bd35"
+  }
+ ],
+ "state": "maker's build; not accepted"
+}
