@@ -1083,7 +1083,7 @@ def learn(request, locale):
     request.user.request_territory = trusted_territory(request)
     from learning.services import tracks_page
     result=tracks_page(request,request.user,request.GET.get("content_locale") or None)
-    return page(request, locale, "web/learn.html", tracks=result["items"], lessons_done=_lessons_done(request, result["items"]), next_cursor=result["next_cursor"], active_nav="learn", allow_index=not django_settings.LOCAL and not request.GET)
+    return page(request, locale, "web/learn.html", tracks=result["items"], lessons_done=_lessons_done(request, result["items"]), next_cursor=result["next_cursor"], film=django_settings.LEARN_FILM, active_nav="learn", allow_index=not django_settings.LOCAL and not request.GET)
 
 
 @require_GET

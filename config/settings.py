@@ -32,6 +32,7 @@ MAISON_LOCAL_FIXTURES = LOCAL
 # Owner-approved India-first service launch; edition rights retain their own policy.
 INDIA_FIRST_LAUNCH_ENABLED = not LOCAL
 from .territories import parse_paused_territories, parse_service_territories, validate_account_modes, validate_territory_notices
+from .learn_film import validate_learn_film
 MAISON_SERVICE_TERRITORIES = parse_service_territories(os.getenv('MAISON_SERVICE_TERRITORIES', ''), MAISON_PUBLICATION_TERRITORIES)
 # Funnel counting is paused in these territories (GB by default when served: PECR, funnel spec section 7).
 MAISON_FUNNEL_PAUSED_TERRITORIES = parse_paused_territories(os.getenv('MAISON_FUNNEL_PAUSED_TERRITORIES'), MAISON_SERVICE_TERRITORIES)
@@ -41,6 +42,8 @@ MAISON_FUNNEL_PAUSED_TERRITORIES = parse_paused_territories(os.getenv('MAISON_FU
 MAISON_ACCOUNT_MODES = validate_account_modes({'IN':'adult_only','US':'adult_only','GB':'adult_only','SG':'adult_only',
     'PH':'adult_only','TH':'adult_only'}, MAISON_SERVICE_TERRITORIES)
 TERRITORY_NOTICES = validate_territory_notices(json.loads((BASE_DIR / 'contracts/territory-notices.json').read_text()), MAISON_SERVICE_TERRITORIES)
+# The film on the Learn page, played from YouTube (owner, 24 December 2026); None until a video id is set.
+LEARN_FILM = validate_learn_film(json.loads((BASE_DIR / 'contracts/learn-film.json').read_text()))
 STAFF_MFA_REQUIRED = not LOCAL
 DEBUG = LOCAL
 LOCAL_DIR = BASE_DIR / '.local'

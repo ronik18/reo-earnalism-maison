@@ -118,6 +118,10 @@ def content_security_policy():
         scripts.append('https://embed.cloudflarestream.com')
         connect.extend(stream)
         frames=([host for host in frames if host!="'none'"]+stream)
+    if getattr(settings,'LEARN_FILM',None):
+        # The Learn page's film (owner, 24 December 2026): the player's frame only, on YouTube's no-cookie host.
+        # Every page carries it, because the client's page changes keep the policy of the first one loaded.
+        frames=[host for host in frames if host!="'none'"]+['https://www.youtube-nocookie.com']
     directives={
         'default-src':["'self'"], 'img-src':["'self'",'data:',*assets],
         'style-src':["'self'",*assets], 'script-src':scripts,

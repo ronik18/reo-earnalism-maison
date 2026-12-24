@@ -1,0 +1,14 @@
+{
+ "schema": "learn-film/v1",
+ "youtube_video_id": null,
+ "title": "What Would Happen If Earth Stopped Rotating?",
+ "language": "en",
+ "duration_minutes": 9,
+ "summary": "Three cases, not a forecast, and what the real Earth does now.",
+ "disclosure": "Synthetic voice and AI-generated music. Earth views are computer renders from NASA satellite data maps, except one NASA photograph and one satellite composite. The next-film preview is an AI image. NASA does not endorse this film.",
+ "poster": "maison/film/earth-stopped-poster.jpg",
+ "poster_alt": "The Earth seen from space beside the words: If Earth stopped?",
+ "poster_sha256": "a8dc189ea713ca933af996eb35db37a86e904724f9dad90fa52e95ffde40790b",
+ "source": "production/audiovisual/earth-stops/release/web/ (metadata.json and poster.jpg), branch claude/wonderful-bardeen-s9k90x at 44a305cb; prepared for private master V14",
+ "decided": "Owner, 24 December 2026: put this film under the Learn tab, uploaded by the owner in YouTube Studio and played from that YouTube video, so the site stores no copy. Put the video's 11-character id in youtube_video_id when the owner sends the link; while it is null the site shows no film and allows no YouTube frame."
+}
