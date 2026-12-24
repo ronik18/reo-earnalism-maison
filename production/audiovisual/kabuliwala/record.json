@@ -21726,6 +21726,176 @@
       },
       "path": "touchup/touchup-kabuliwala-anchors-20261224/anchor-rahamat-after--mask.png",
       "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 4409,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-kabuliwala-anchors-bd6-20261224/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-bd6-20261224/touchup-manifest.json",
+      "sha256": "fb47991431a2422cda6bf18435e2e0e754ede2bf73da39cac96111b69465e03f"
+    },
+    {
+      "bytes": 2053,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-bd6-20261224/touchup.json",
+      "sha256": "485a92d912242953ad2d596a88172d4e640cfa09be49e777400d39910de914f8"
+    },
+    {
+      "bytes": 487851,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mini-default",
+        "model": {
+          "repo": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/backdrop-20261224/anchor-mini-default--bd6.png",
+            "note": "hand composite of 24 Dec 2026 (backdrop.py, then add_digits.py: the missing fifth digit drawn in at the owner's request)",
+            "op": "patch",
+            "sha256": "74a675459c6e415f167edc61b023a6fbfce9e7ec72088f0d6389b9691a888101"
+          }
+        ],
+        "source": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mini-default--c1.png",
+        "source_sha256": "4fea7186e68fedd5f3fefa66938249379f120e81cbfce4f93a930a89960411fb"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mini-default--c1.png",
+      "sha256": "74a675459c6e415f167edc61b023a6fbfce9e7ec72088f0d6389b9691a888101"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mini-default",
+        "opencv": "5.1.0",
+        "source": "edit/edit-kabuliwala-maskfix-pilot-rp-20261223/anchor-mini-default--c1.png",
+        "source_sha256": "4fea7186e68fedd5f3fefa66938249379f120e81cbfce4f93a930a89960411fb"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mini-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 488727,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mother-default",
+        "model": {
+          "repo": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/backdrop-20261224/anchor-mother-default--bd6.png",
+            "note": "hand composite of 24 Dec 2026 (backdrop.py, then add_digits.py: the missing fifth digit drawn in at the owner's request)",
+            "op": "patch",
+            "sha256": "85a2f455f6891c19f68668398d9c3accc8340fa3e898e11b82b5de21cd7530b3"
+          }
+        ],
+        "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-mother-default--c2.png",
+        "source_sha256": "5dc8e57c7b734f0762de72fe406529909321de3ee960f2861650b62753d1c7ee"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mother-default--c1.png",
+      "sha256": "85a2f455f6891c19f68668398d9c3accc8340fa3e898e11b82b5de21cd7530b3"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mother-default",
+        "opencv": "5.1.0",
+        "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-mother-default--c2.png",
+        "source_sha256": "5dc8e57c7b734f0762de72fe406529909321de3ee960f2861650b62753d1c7ee"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mother-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 417045,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-after",
+        "model": {
+          "repo": "Qwen/Qwen-Image-Edit-2511"
+        },
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/backdrop-20261224/anchor-rahamat-after--bd6.png",
+            "note": "hand composite of 24 Dec 2026 (backdrop.py, then add_digits.py: the missing fifth digit drawn in at the owner's request)",
+            "op": "patch",
+            "sha256": "ccaecb0e677f6d345c1ab709aac1cc3319d5d0b3b0b04ab5f058a0348f2d1a40"
+          }
+        ],
+        "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-rahamat-after--c2.png",
+        "source_sha256": "3039c80a0c82f4e27e2bc27d653b31e17aa534b73243c6509043db052fec14d5"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-rahamat-after--c1.png",
+      "sha256": "ccaecb0e677f6d345c1ab709aac1cc3319d5d0b3b0b04ab5f058a0348f2d1a40"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-after",
+        "opencv": "5.1.0",
+        "source": "edit/edit-kabuliwala-maskfix-round2-rp-20261224/anchor-rahamat-after--c2.png",
+        "source_sha256": "3039c80a0c82f4e27e2bc27d653b31e17aa534b73243c6509043db052fec14d5"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-rahamat-after--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -28638,6 +28808,384 @@
       },
       "result": "still_review_recorded",
       "stage": "quality"
+    },
+    {
+      "at": "2026-12-24T06:04:21.429502+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "kind": "touchup",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-24T06:04:21.600495+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mini-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mini-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mother-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-mother-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-rahamat-after--c1.png",
+          "touchup/touchup-kabuliwala-anchors-bd6-20261224/anchor-rahamat-after--mask.png"
+        ],
+        "job_id": "touchup-kabuliwala-anchors-bd6-20261224",
+        "kind": "touchup",
+        "manifest_sha256": "fb47991431a2422cda6bf18435e2e0e754ede2bf73da39cac96111b69465e03f",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-24T06:07:10.530354+00:00",
+      "detail": {
+        "items": 3,
+        "json_sha256": "59f6f8d0bb1aaeba7c505a838ce524d471652e2de31ab2a2ec8d4630f173eea8",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kbblind6-20261224",
+        "target": "touchup-kabuliwala-anchors-bd6-20261224"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-24T06:08:26.313312+00:00",
+      "detail": {
+        "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+        "names": [
+          "anchor-mini-default",
+          "anchor-mother-default",
+          "anchor-rahamat-after"
+        ],
+        "quote": "Approve the new three",
+        "sha256": "6836a940bb6b8fbdc063cced065f401ad936bfd346a4c2d5b2f73d8a9953ff61",
+        "signed_off": {
+          "anchor-mini-default": {
+            "defects": [
+              {
+                "detail": "Pale white-pink dot at the inner end of the bangles on the picture-left wrist, visible between bangles and sari.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Pale skin-tinted patches beside the thumbs (inner gap of picture-right hand, under thumb of picture-left hand) where the backdrop should show or a clean edge should be.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Short hard, blocky stroke along the right side of the neckline, heavier and offset from the drawn collar line; looks like a hand edit.",
+                "kind": "composite",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "fail:extra_figure",
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:identity",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          },
+          "anchor-mother-default": {
+            "defects": [
+              {
+                "detail": "Picture-right hand: five digits, but the innermost one is a narrow sliver with no tip of its own, set off by a short grainy line unlike the other finger lines.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Both feet: small stray cross strokes over the little toes, and an odd looped nail line on the picture-left big toe.",
+                "kind": "anatomy",
+                "severity": "low"
+              },
+              {
+                "detail": "Ragged pale fringe around the foot outlines, most on the picture-left foot.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "White bangles have jagged outlines with small nubs; a small dark tick sits above the picture-left red bangle.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Sindoor line runs past the hairline onto the forehead and ends blurred.",
+                "kind": "off-canon",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          },
+          "anchor-rahamat-after": {
+            "defects": [
+              {
+                "detail": "Picture-right hand is mostly hidden behind the shirt and shawl fringe; only about three partial digit shapes show and they read as an unclear curl.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Picture-left hand: small dark wedge-shaped leftover where the finger lines meet the bottom outline.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Picture-right sandal: the toe loop sits over the little toes instead of holding between big and second toe; the little toes are crowded.",
+                "kind": "object",
+                "severity": "low"
+              },
+              {
+                "detail": "Feet and sandals have a darker, heavier outline than the rest of the figure.",
+                "kind": "composite",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          }
+        }
+      },
+      "result": "frozen",
+      "stage": "refs"
+    },
+    {
+      "at": "2026-12-24T06:14:36.308054+00:00",
+      "detail": {
+        "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+        "names": [
+          "anchor-mini-default",
+          "anchor-mother-default",
+          "anchor-rahamat-after"
+        ],
+        "quote": "Approve the new three",
+        "sha256": "6836a940bb6b8fbdc063cced065f401ad936bfd346a4c2d5b2f73d8a9953ff61",
+        "signed_off": {
+          "anchor-mini-default": {
+            "defects": [
+              {
+                "detail": "Pale white-pink dot at the inner end of the bangles on the picture-left wrist, visible between bangles and sari.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Pale skin-tinted patches beside the thumbs (inner gap of picture-right hand, under thumb of picture-left hand) where the backdrop should show or a clean edge should be.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Short hard, blocky stroke along the right side of the neckline, heavier and offset from the drawn collar line; looks like a hand edit.",
+                "kind": "composite",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "fail:extra_figure",
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:identity",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          },
+          "anchor-mother-default": {
+            "defects": [
+              {
+                "detail": "Picture-right hand: five digits, but the innermost one is a narrow sliver with no tip of its own, set off by a short grainy line unlike the other finger lines.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Both feet: small stray cross strokes over the little toes, and an odd looped nail line on the picture-left big toe.",
+                "kind": "anatomy",
+                "severity": "low"
+              },
+              {
+                "detail": "Ragged pale fringe around the foot outlines, most on the picture-left foot.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "White bangles have jagged outlines with small nubs; a small dark tick sits above the picture-left red bangle.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Sindoor line runs past the hairline onto the forehead and ends blurred.",
+                "kind": "off-canon",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          },
+          "anchor-rahamat-after": {
+            "defects": [
+              {
+                "detail": "Picture-right hand is mostly hidden behind the shirt and shawl fringe; only about three partial digit shapes show and they read as an unclear curl.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Picture-left hand: small dark wedge-shaped leftover where the finger lines meet the bottom outline.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Picture-right sandal: the toe loop sits over the little toes instead of holding between big and second toe; the little toes are crowded.",
+                "kind": "object",
+                "severity": "low"
+              },
+              {
+                "detail": "Feet and sandals have a darker, heavier outline than the rest of the figure.",
+                "kind": "composite",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          }
+        }
+      },
+      "result": "frozen",
+      "stage": "refs"
+    },
+    {
+      "at": "2026-12-24T06:15:03.479440+00:00",
+      "detail": {
+        "by": "owner (Ronik Basak, Proprietor of Earnalism)",
+        "names": [
+          "anchor-mini-default",
+          "anchor-mother-default",
+          "anchor-rahamat-after"
+        ],
+        "quote": "Approve the new three",
+        "sha256": "6e30ad59e97f9ede9b562d51545e3410a9b3d62cef4883c63f2ccd591858377a",
+        "signed_off": {
+          "anchor-mini-default": {
+            "defects": [
+              {
+                "detail": "Pale white-pink dot at the inner end of the bangles on the picture-left wrist, visible between bangles and sari.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Pale skin-tinted patches beside the thumbs (inner gap of picture-right hand, under thumb of picture-left hand) where the backdrop should show or a clean edge should be.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Short hard, blocky stroke along the right side of the neckline, heavier and offset from the drawn collar line; looks like a hand edit.",
+                "kind": "composite",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          },
+          "anchor-mother-default": {
+            "defects": [
+              {
+                "detail": "Picture-right hand: five digits, but the innermost one is a narrow sliver with no tip of its own, set off by a short grainy line unlike the other finger lines.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Both feet: small stray cross strokes over the little toes, and an odd looped nail line on the picture-left big toe.",
+                "kind": "anatomy",
+                "severity": "low"
+              },
+              {
+                "detail": "Ragged pale fringe around the foot outlines, most on the picture-left foot.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "White bangles have jagged outlines with small nubs; a small dark tick sits above the picture-left red bangle.",
+                "kind": "composite",
+                "severity": "low"
+              },
+              {
+                "detail": "Sindoor line runs past the hairline onto the forehead and ends blurred.",
+                "kind": "off-canon",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          },
+          "anchor-rahamat-after": {
+            "defects": [
+              {
+                "detail": "Picture-right hand is mostly hidden behind the shirt and shawl fringe; only about three partial digit shapes show and they read as an unclear curl.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Picture-left hand: small dark wedge-shaped leftover where the finger lines meet the bottom outline.",
+                "kind": "hands",
+                "severity": "low"
+              },
+              {
+                "detail": "Picture-right sandal: the toe loop sits over the little toes instead of holding between big and second toe; the little toes are crowded.",
+                "kind": "object",
+                "severity": "low"
+              },
+              {
+                "detail": "Feet and sandals have a darker, heavier outline than the rest of the figure.",
+                "kind": "composite",
+                "severity": "low"
+              }
+            ],
+            "machine": [
+              "unreviewed:faces",
+              "unreviewed:hands",
+              "unreviewed:lettering"
+            ],
+            "reviewed_at": "2026-12-24T06:07:10Z",
+            "reviewer": "canon-subagent-kbblind6-20261224"
+          }
+        }
+      },
+      "result": "frozen",
+      "stage": "refs"
     }
   ],
   "ledger": "../allowance-ledger.json",

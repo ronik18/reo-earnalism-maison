@@ -506,3 +506,5 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
   pasted on. Keep the source's shading, redraw the background up to its drawn lines and use smooth strokes.
 - **PI-0197, failed.** Asking the owner to accept a fault the freeze rule cannot take. Before the question, have the
   sheet rated at full severity, count fingers and toes, and check that nothing rated high is in what is asked.
+- **PI-0198, failed.** A sheet's name read by its first word bound an old character's sheet to the young one. The freeze
+  now matches the whole name first and refuses a name no character owns; check the bible's `anchor_file` after it.

@@ -891,6 +891,34 @@
    "at": "2026-12-23T20:37:30Z",
    "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
   },
+  "74a675459c6e415f167edc61b023a6fbfce9e7ec72088f0d6389b9691a888101": {
+   "key": "anchor-mini-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Pale white-pink dot at the inner end of the bangles on the picture-left wrist, visible between bangles and sari.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Pale skin-tinted patches beside the thumbs (inner gap of picture-right hand, under thumb of picture-left hand) where the backdrop should show or a clean edge should be.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Short hard, blocky stroke along the right side of the neckline, heavier and offset from the drawn collar line; looks like a hand edit.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbblind6-20261224",
+   "at": "2026-12-24T06:07:10Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
+  },
   "8980eb876579a0d6fa4f3a74a9a7fe18c954e8dcec3a93582a1cd46330ee5937": {
    "key": "anchor-mini-default--c1",
    "kind": "still",
@@ -1504,6 +1532,46 @@
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:59Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "85a2f455f6891c19f68668398d9c3accc8340fa3e898e11b82b5de21cd7530b3": {
+   "key": "anchor-mother-default--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Picture-right hand: five digits, but the innermost one is a narrow sliver with no tip of its own, set off by a short grainy line unlike the other finger lines.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "anatomy",
+     "detail": "Both feet: small stray cross strokes over the little toes, and an odd looped nail line on the picture-left big toe.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Ragged pale fringe around the foot outlines, most on the picture-left foot.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "White bangles have jagged outlines with small nubs; a small dark tick sits above the picture-left red bangle.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "off-canon",
+     "detail": "Sindoor line runs past the hairline onto the forehead and ends blurred.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbblind6-20261224",
+   "at": "2026-12-24T06:07:10Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
   },
   "af64b2d51d1271309a14d011480095210b598d49934cc9e7dad25c9fc2ffd871": {
    "key": "anchor-mother-default--c1",
@@ -3016,6 +3084,40 @@
    "reviewer": "independent-reviewer-subagent",
    "at": "2026-12-15T09:14:30Z",
    "canon_sha256": "47d9f5f705f2f033fd78920e60ff64b8782478b7223337cae6ea359ca0ee2e69"
+  },
+  "ccaecb0e677f6d345c1ab709aac1cc3319d5d0b3b0b04ab5f058a0348f2d1a40": {
+   "key": "anchor-rahamat-after--c1",
+   "kind": "still",
+   "verdict": "defect",
+   "defects": [
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Picture-right hand is mostly hidden behind the shirt and shawl fringe; only about three partial digit shapes show and they read as an unclear curl.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "hands",
+     "detail": "Picture-left hand: small dark wedge-shaped leftover where the finger lines meet the bottom outline.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "object",
+     "detail": "Picture-right sandal: the toe loop sits over the little toes instead of holding between big and second toe; the little toes are crowded.",
+     "source": "review"
+    },
+    {
+     "severity": "low",
+     "kind": "composite",
+     "detail": "Feet and sandals have a darker, heavier outline than the rest of the figure.",
+     "source": "review"
+    }
+   ],
+   "reviewer": "canon-subagent-kbblind6-20261224",
+   "at": "2026-12-24T06:07:10Z",
+   "canon_sha256": "9feddf64ba27fa0ad2f99c10b416f7d795f55458f5dd86c27c42e2b74dda1fa6"
   },
   "3039c80a0c82f4e27e2bc27d653b31e17aa534b73243c6509043db052fec14d5": {
    "key": "anchor-rahamat-after--c2",

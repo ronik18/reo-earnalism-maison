@@ -585,6 +585,11 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False, 
     record = Record.load(root)
     jobs, _ = colab_jobs._imported_images(record)
     doc = load(root)
+    chars = _bible(root).get("characters")
+    if isinstance(chars, dict):
+        lost = [n for n in picks if n.startswith("anchor-") and character_of(n, chars) is None]
+        if lost:
+            raise RefStop(_unowned(lost, chars, root / BIBLE))
     known = _known_maps(root, record)   # {} for a title that never registered a guide
     allowed = set(picks) if replace is True else set(replace or ())
     for name, pick in picks.items():
@@ -1327,6 +1332,28 @@ def bible_id(who: str, chars) -> str:
     return next((c for c in sorted(chars) if str(c).replace("_", "") == who), None)
 
 
+def character_of(anchor: str, chars) -> str:
+    """The world-bible character an anchor name belongs to: the one whose "anchor_refs" lists that very name; else the
+    one the whole name spells (anchor-rahamat-after is rahamat_after, not rahamat); else the one its <who> names
+    (`bible_id`; "mini" cannot name mini_child, so mini_child lists anchor-mini-default). None when no character owns
+    it; RefStop when two list it."""
+    if not isinstance(chars, dict):
+        return None
+    owners = [c for c, entry in chars.items() if isinstance(entry, dict) and isinstance(entry.get("anchor_refs"), list)
+              and anchor in entry["anchor_refs"]]
+    if len(owners) > 1:
+        raise RefStop(f"{anchor} is listed in the anchor_refs of {', '.join(sorted(owners))}; one character owns a "
+                      "reference sheet")
+    if owners:
+        return owners[0]
+    return bible_id(anchor[len("anchor-"):].replace("-", ""), chars) or bible_id(_who(anchor), chars)
+
+
+def _unowned(names, chars, bp) -> str:
+    return (f"frozen anchors of {', '.join(sorted({_who(n) for n in names}))} name no character of {bp}: add the character to the bible (its "
+            "id is the anchor's <who>), or list the anchor in that character's anchor_refs, then freeze again")
+
+
 def bind_bible(root, repo) -> list:
     """Name the frozen anchors in the world bible (lesson 6 of 14 Dec 2026: an anchor is the owner's frozen pick): for
     every character with a frozen anchor-<who>-<state>, characters[who].anchor_files[state] = {path (repo-relative),
@@ -1346,9 +1373,9 @@ def bind_bible(root, repo) -> list:
     for name in sorted(load(root)["anchors"]):
         short, state = _who(name), name[len("anchor-") + len(_who(name)) + 1:]
         ref = resolve(root, name, record)
-        who = bible_id(short, chars)
+        who = character_of(name, chars)
         if who is None or not isinstance(chars[who], dict):
-            missing.append(short)
+            missing.append(name)
             continue
         p, _, _ = _recorded(record, ref["job"], ref["file"])
         entry = {"path": p.resolve().relative_to(repo).as_posix(), "sha256": ref["sha256"], "ref": name}
@@ -1359,8 +1386,7 @@ def bind_bible(root, repo) -> list:
         state = chars[who].get("default_state") if chars[who].get("default_state") in files else sorted(files)[0]
         chars[who]["anchor_file"] = {k: files[state][k] for k in ("path", "sha256")}
     if missing:
-        raise RefStop(f"frozen anchors of {', '.join(sorted(set(missing)))} name no character of {bp}: add the "
-                      "character to the bible (its id is the anchor's <who>), then freeze again")
+        raise RefStop(_unowned(missing, chars, bp))
     text = json.dumps(bible, indent=1, ensure_ascii=False) + "\n"
     if bound and text != bp.read_text(encoding="utf-8"):
         tmp = bp.with_suffix(".json.tmp")
@@ -1540,7 +1566,7 @@ def _traits(bible: dict, anchor: str, need: bool) -> tuple:
     otherwise ("", "person")."""
     who = _who(anchor)
     chars = bible.get("characters")
-    cid = bible_id(who, chars)
+    cid = character_of(anchor, chars)
     entry = chars[cid] if cid is not None and isinstance(chars[cid], dict) else {}
     traits = entry.get("shot_traits")
     # Normalised before the required check: "." or " ... " is no trait, and must not pass as one.
