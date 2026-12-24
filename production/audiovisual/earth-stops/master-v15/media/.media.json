@@ -1,23 +1,23 @@
 {
  "files": {
   "private-master-v15.mp4": {
-   "bytes": 388139364,
-   "key": "media/sha256/0d/0db88f85ca8a94ad6f29eb340d1ebefaa59be675e851e2ca72015c7151d629a5.mp4",
+   "bytes": 334680775,
+   "key": "media/sha256/4f/4f2313eebf14c6ec5074336f15e5308b31d1d91d8405d8769e3ab49caec6a4aa.mp4",
    "parts": [
     {
      "bytes": 134217728,
-     "sha256": "e201c00ec08966c4771c7c5f924431fdcfa6743642cb7e07603af38aa8fb7d33"
+     "sha256": "de2a76aaca617a131593684d170b159414163d905359ec0cfd69e374bcb57182"
     },
     {
      "bytes": 134217728,
-     "sha256": "9e2167f14addf12dbb7a3762916cd7d673f44bf6a9dfc71adb5e95b21c7f88ca"
+     "sha256": "b3bf98c991e425b64c4fb9729e9b970c8c5df6ebcf8a7467d9e1253a87b19107"
     },
     {
-     "bytes": 119703908,
-     "sha256": "0076766d94c8a5b34bddac2db429a24f08aeeb906296866e4b1ba6bf012b7d71"
+     "bytes": 66245319,
+     "sha256": "008b0a86192bdbddedae7263e19298d170392b191eef259bb0b4ecdbd3a374e5"
     }
    ],
-   "sha256": "0db88f85ca8a94ad6f29eb340d1ebefaa59be675e851e2ca72015c7151d629a5"
+   "sha256": "4f2313eebf14c6ec5074336f15e5308b31d1d91d8405d8769e3ab49caec6a4aa"
   }
  },
  "schema": "eav.media-manifest/1"
