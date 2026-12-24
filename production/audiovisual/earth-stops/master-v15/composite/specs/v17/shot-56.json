@@ -1,0 +1,217 @@
+{
+ "shot": 56,
+ "kind": "limb",
+ "template": "T1 Plate + T8 Inset",
+ "case_tag": "Case 3: no spin left",
+ "ref": "R02",
+ "plan_row": "Case 3: no spin left, panel title and captions; spin dial at zero; Sun arrow rising on the west side; 'west' highlighted; latitude-band inset (equal-area scale, 'western half of the horizon'); year clock completing one lap at 'a year'. Slow 2D push toward the horizon, reuse of the shot 23 plate (direction-manifest-v4.md row 56; amendment 7 revision 4 items 1, 3, 4).",
+ "cues": [
+  {
+   "t": 0.4,
+   "anchor": "nothing",
+   "action": "nothing"
+  },
+  {
+   "t": 2.0,
+   "anchor": "left",
+   "action": "left"
+  },
+  {
+   "t": 3.2,
+   "anchor": "Sun",
+   "action": "sun"
+  },
+  {
+   "t": 3.3,
+   "anchor": "rise",
+   "action": "rise"
+  },
+  {
+   "t": 5.2,
+   "anchor": "west",
+   "action": "west"
+  },
+  {
+   "t": 5.6,
+   "anchor": "almost",
+   "action": "inset"
+  },
+  {
+   "t": 6.8,
+   "anchor": "day",
+   "action": "day"
+  },
+  {
+   "t": 8.4,
+   "anchor": "year",
+   "action": "year"
+  }
+ ],
+ "duration": 8.8,
+ "plates": [],
+ "elements": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "path": "production/audiovisual/earth-stops/media/limb-round13-4k/pl07-4k-r13.png",
+  "sha256": "7396ab873b93d08c5723525673883e803e45cf0fa42a296dc26cf21d89b2fd22",
+  "size": [
+   3840,
+   2160
+  ],
+  "id": "PL-7",
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.0,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.1,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   ]
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   776
+  ],
+  "lines": [
+   "rendered from satellite data,",
+   "not a live view or a photograph",
+   "today's clouds, for place only"
+  ],
+  "lead_k": 1.15,
+  "gap3": 0
+ },
+ "viewcap": {
+  "text": "view from a point 400 km above 5° N, held still",
+  "role": "credit",
+  "xy": [
+   110,
+   845
+  ]
+ },
+ "inset": {
+  "box": [
+   96,
+   164,
+   372,
+   400
+  ],
+  "heading": "schematic",
+  "heading_baseline": 207,
+  "globe": {
+   "diameter": 150,
+   "tilt_deg": 24,
+   "xy": [
+    116,
+    226
+   ]
+  },
+  "cue": "inset",
+  "labels": [
+   {
+    "text": "at some longitudes, depends",
+    "xy": [
+     404,
+     201
+    ],
+    "s": "A"
+   },
+   {
+    "text": "on how Earth stopped",
+    "xy": [
+     404,
+     251
+    ],
+    "s": "A"
+   },
+   {
+    "text": "rises in the western half",
+    "xy": [
+     404,
+     311
+    ],
+    "s": "B"
+   },
+   {
+    "text": "of the horizon",
+    "xy": [
+     404,
+     361
+    ],
+    "s": "B"
+   }
+  ],
+  "leaders": [
+   {
+    "s": "A",
+    "from": [
+     232,
+     240
+    ],
+    "to": [
+     394,
+     213
+    ]
+   },
+   {
+    "s": "B",
+    "from": [
+     258,
+     306
+    ],
+    "to": [
+     394,
+     315
+    ]
+   }
+  ]
+ },
+ "west": {
+  "text": "west",
+  "cue": "sun",
+  "highlight": "sun",
+  "baseline": 780
+ },
+ "sun_arrow": {
+  "cue": "sun",
+  "done": "rise",
+  "tail_above": 120,
+  "length": 100,
+  "angle": 90
+ },
+ "notes": [
+  "Maker's state, not accepted. Revision 2 (review of shots 23 and 56): arrow at the Sun, 'west' above it, globe glyph, 'schematic' marking, text-free glyph only on shot 23.",
+  "V11: speed dial and the year clock under it down 180 px."
+ ],
+ "dial": {
+  "size": 100,
+  "xy": [
+   1700,
+   280
+  ],
+  "cue": "nothing"
+ },
+ "clock": {
+  "size": 100,
+  "xy": [
+   1700,
+   410
+  ],
+  "cue": "day",
+  "done": "year"
+ }
+}

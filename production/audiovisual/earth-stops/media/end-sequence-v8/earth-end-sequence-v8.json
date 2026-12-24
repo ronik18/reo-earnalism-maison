@@ -1,0 +1,163 @@
+{
+ "schema": "eav.end-sequence/1",
+ "built_utc": "2026-12-24T19:51:02Z",
+ "language": "en",
+ "format": "16:9",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "next": {
+  "line": "earth",
+  "title": "What If the Ocean Turned Fresh Overnight?",
+  "subtitle": "Picture from the next film",
+  "card": "coming_next"
+ },
+ "website_shown": false,
+ "steps": [
+  {
+   "step": "hold",
+   "start_frame": 0,
+   "frames": 48,
+   "start_s": 0.0,
+   "seconds": 2.0
+  },
+  {
+   "step": "glimpse",
+   "start_frame": 48,
+   "frames": 144,
+   "start_s": 2.0,
+   "seconds": 6.0
+  },
+  {
+   "step": "logo",
+   "start_frame": 192,
+   "frames": 72,
+   "start_s": 8.0,
+   "seconds": 3.0
+  },
+  {
+   "step": "cta",
+   "start_frame": 264,
+   "frames": 192,
+   "start_s": 11.0,
+   "seconds": 8.0
+  }
+ ],
+ "hold_included": true,
+ "logo_watermark": {
+  "drawn": false,
+  "clear_zone": {
+   "top_right_width": 0.09,
+   "top_right_height": 0.16
+  },
+  "off_frames": [
+   "192-263"
+  ],
+  "lay_on": [
+   "hold",
+   "glimpse",
+   "cta"
+  ]
+ },
+ "button_sounds": "synthesised by end_sequence.py",
+ "sources": [
+  {
+   "role": "logo_video",
+   "path": "skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4",
+   "sha256": "443be73b41cbcef6ae533dc16f843ba701cf9ef44240d33c6ea0e0a912cb421a"
+  },
+  {
+   "role": "hold_frame_of",
+   "path": "production/audiovisual/earth-stops/media/composite-master-v17/shot-65-finished.mp4",
+   "sha256": "c5265153d2d7c2fbe037653c8ae010f046022ecb24e95a8ea29d6dc32981e312",
+   "seconds_before_end": 0.545
+  },
+  {
+   "role": "glimpse",
+   "path": "production/audiovisual/earth-stops/media/end-sequence-v6/glimpse-ocean-render.mp4",
+   "sha256": "8db3f8ef6d1424af00379fbb5080e48d68ef5b6668a3ade636c1a929452f0d8b",
+   "in_s": 0.0,
+   "last_frame_held_s": 0.0,
+   "picture_of": "next_film",
+   "crop": "1080:1080:428:0"
+  },
+  {
+   "role": "score",
+   "path": "production/audiovisual/earth-stops/media/sound-mix3-stems/mix3-music-at-master-level.wav",
+   "sha256": "8a95d11d73017b01809d8f20e83e9f70e78b12d424a699db81849a13ca7f61a6",
+   "in_s": 500.0,
+   "passage_lufs": -29.4,
+   "passage_peak_dbfs": -16.1,
+   "gain_db": 7.4
+  },
+  {
+   "role": "template",
+   "path": "skills/earnalism-audiovisual/assets/subscribe-pointer/anim3.html",
+   "sha256": "af126f5efadd9d80bd713445e243cbcf5596cbfc56a031b6a9218c0cbbee3d42"
+  },
+  {
+   "role": "template",
+   "path": "skills/earnalism-audiovisual/assets/subscribe-pointer/shot3.js",
+   "sha256": "dbc862d1ec3ca21e6d14c3cf2dc3bfc58d2a24e11bc1344e61ddcff4bf1343ba"
+  },
+  {
+   "role": "script",
+   "path": "skills/earnalism-audiovisual/software/scripts/end_sequence.py",
+   "sha256": "4141250b6a251a6ed61d3682c15a70ac08feda1958baa61d38574d43072b765f"
+  },
+  {
+   "role": "contract",
+   "path": "contracts/public-site.json",
+   "sha256": "54fcd02f5fbb755ad37b56e1bf69fa990e041f48169d28f1ca7bb2e2a1bc4a4b"
+  },
+  {
+   "role": "next_videos",
+   "path": "skills/earnalism-audiovisual/assets/subscribe-pointer/next-videos.json",
+   "sha256": "9fdb11f9b69315a6dfeddfa3e093011986247fef4a4082013904c3e6b0805778"
+  },
+  {
+   "role": "font",
+   "path": "static/maison/fonts/cormorant-garamond-latin-wght-normal.woff2",
+   "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+  },
+  {
+   "role": "font",
+   "path": "static/maison/fonts/dm-sans-latin-standard-normal.woff2",
+   "sha256": "ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890"
+  },
+  {
+   "role": "font",
+   "path": "static/maison/fonts/noto-serif-bengali-bengali-500-normal.woff2",
+   "sha256": "d0f1a7611e7ec04b8d15248b393c787583fc960242166d16c4e0909614d0b830"
+  },
+  {
+   "role": "card_override",
+   "path": "production/audiovisual/earth-stops/master-v15/composite/rev_v17_card.js",
+   "sha256": "ee1f7b7e7c02b9b15d3a2672bb0df5ab2f77384a1bd0f15958cbccbf79332017"
+  },
+  {
+   "role": "driver",
+   "path": "production/audiovisual/earth-stops/master-v15/composite/rev_v17_end.py",
+   "sha256": "4ab2b16a6e0b11c5603e46a72e47bad12588b627775a1a4d1ce5699d4f6b6f83"
+  }
+ ],
+ "output": {
+  "file": "earth-end-sequence-v8.mp4",
+  "sha256": "e02c4b5caf61ac6188b1b927c16ae99755169fefc595383e4e63b9fccba61b12",
+  "bytes": 1876174,
+  "frames": 456,
+  "seconds": 19.0
+ },
+ "audio": {
+  "copied_from": "production/audiovisual/earth-stops/media/end-sequence-v7/earth-end-sequence-v7.mp4",
+  "sha256": "37d85d822dcf659a2bc083330c11f7966925897b2fb1748e9962e831e552cfcf",
+  "decoded_md5": "MD5=5aa57be1b311714cc40264616a3f9571",
+  "note": "the v7 audio stream, packet for packet; the score line in sources describes how v7 made it"
+ },
+ "state": "maker's state, not accepted",
+ "findings": [
+  "D11"
+ ]
+}

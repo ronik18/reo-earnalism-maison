@@ -1,0 +1,60 @@
+{
+ "schema": "earth-stops.sprites-v17/1",
+ "state": "maker's state, not accepted",
+ "sprites": {
+  "block": {
+   "file": "block.png",
+   "canvas": [
+    160,
+    150
+   ],
+   "scale": 3,
+   "elevation_deg": 16.0,
+   "sha256": "9263e620b6619d7a2a9730b0c2b8de8812acb25cf61fca079035a3b09a321878"
+  },
+  "car": {
+   "file": "car.png",
+   "canvas": [
+    254,
+    132
+   ],
+   "scale": 3,
+   "elevation_deg": 7.0,
+   "sha256": "b40a06746eec97c324b903d8424c11a3a3c4b6368250eff35d466b3033da9e88"
+  },
+  "boulder": {
+   "file": "boulder.png",
+   "canvas": [
+    170,
+    140
+   ],
+   "scale": 3,
+   "elevation_deg": 8.0,
+   "sha256": "f56c026b05f0b4d49e86544cd6d72690202d2dd7901945084a2ef444ccf2bd2e"
+  },
+  "person": {
+   "file": "person.png",
+   "canvas": [
+    80,
+    200
+   ],
+   "scale": 3,
+   "elevation_deg": 5.0,
+   "sha256": "463ba1a03d0154776ba0fff30498ab0f861c91021b4c06efadadeb06fdd3be50"
+  },
+  "bus": {
+   "file": "bus.png",
+   "canvas": [
+    420,
+    170
+   ],
+   "scale": 3,
+   "elevation_deg": 4.0,
+   "sha256": "13bf34a95ae962f0268c5615092c3eb5a4d35d4c58f6311e830c72c3a0eb0a10"
+  }
+ },
+ "bpy": "5.3.1",
+ "samples": 96,
+ "script_sha256": "c1a76c74718c3b42ddf7644d31f8cf3fa21638427344be58700c8dec88838a44",
+ "note": "schematic props modelled from primitives in the script; not photographs and not AI-made"
+}

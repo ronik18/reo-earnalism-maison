@@ -1,0 +1,340 @@
+{
+ "shot": 43,
+ "kind": "pkge",
+ "template": "T1 Plate + T6 orbit",
+ "case_tag": "Case 3: no spin left",
+ "plan_row": "43: title 'The sea and the Moon'; the Moon marker on the sky ring ('not to scale'); two bulge outlines ('exaggerated'); the first bulge, then 'near side'; 'far side' (direction-manifest-v4.md row 43); slow 2D drift to the left; every drawn thing is schematic.",
+ "cues": [
+  {
+   "t": 0.0,
+   "anchor": "Then",
+   "action": "then"
+  },
+  {
+   "t": 2.0,
+   "anchor": "Moon",
+   "action": "moon"
+  },
+  {
+   "t": 4.4,
+   "anchor": "two",
+   "action": "two"
+  },
+  {
+   "t": 6.0,
+   "anchor": "one",
+   "action": "one"
+  },
+  {
+   "t": 7.2,
+   "anchor": "near",
+   "action": "near"
+  },
+  {
+   "t": 9.6,
+   "anchor": "far",
+   "action": "far"
+  }
+ ],
+ "duration": 8.7917,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "plate": {
+  "id": "PL-6b",
+  "path": "production/audiovisual/earth-stops/media/plates-4k-v11/pl-06b.png",
+  "sha256": "e67aa27d3d39886a80c42f50c49b375498ebd7b18ea674c4bee1a36f510aaf46",
+  "size": [
+   3840,
+   2160
+  ],
+  "sha1080_file": "production/audiovisual/earth-stops/media/plates-4k-v11/pl-06b-1080.png",
+  "sha1080_sha256": "173d6c364ca44da668aa3a19cd90d9735efefea0f93f53c9dcc7c8116001617e",
+  "max_zoom": 1.2,
+  "move": {
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.05,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "t": "end",
+     "zoom": 1.05,
+     "centre": [
+      0.514,
+      0.5
+     ]
+    }
+   ]
+  },
+  "offset_px": [
+   260.0,
+   0.0
+  ],
+  "extend": {
+   "sky_rgb": [
+    0,
+    0,
+    0
+   ],
+   "declared": "the window runs past the plate's edges: that part of the frame is constant black, as the plate's own sky is exactly constant along every edge (measured on this plate, every pixel of its outermost 64 columns and rows equal: plates.record.json); no blending, no invented sky"
+  }
+ },
+ "unit": {
+  "role": "credit",
+  "xy": [
+   110,
+   776
+  ],
+  "lead_k": 1.05,
+  "lines": []
+ },
+ "elements": [
+  {
+   "id": "title",
+   "type": "etext",
+   "cue": "then",
+   "text_cue": true,
+   "role": "label",
+   "lines": [
+    "The sea and the Moon"
+   ],
+   "xy": [
+    760,
+    130
+   ],
+   "colour": "#F3EFE6",
+   "retire": {
+    "cue": "far",
+    "lead": 0.75,
+    "dur": 0.35
+   }
+  },
+  {
+   "id": "ring",
+   "type": "ring",
+   "cue": "moon",
+   "c": [
+    960,
+    540
+   ],
+   "r": 545
+  },
+  {
+   "id": "bulge",
+   "type": "bulge",
+   "cue": "two",
+   "a": 572,
+   "b": 522,
+   "lag_deg": 0.0,
+   "colour": "#5BB8F0"
+  },
+  {
+   "id": "nts",
+   "type": "etext",
+   "cue": "moon",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "not to scale"
+   ],
+   "xy": [
+    110,
+    330
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "ntsl",
+   "type": "mleader",
+   "cue": "moon",
+   "from": [
+    388,
+    318
+   ],
+   "to_moon": true
+  },
+  {
+   "id": "exag",
+   "type": "etext",
+   "cue": "two",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "exaggerated"
+   ],
+   "xy": [
+    110,
+    410
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "exagl",
+   "type": "bleader",
+   "cue": "two",
+   "from": [
+    410,
+    398
+   ],
+   "lobe": "moon_side",
+   "near": [
+    690,
+    395
+   ]
+  },
+  {
+   "id": "hi1",
+   "type": "lobehi",
+   "cue": "one",
+   "lobe": "moon_side"
+  },
+  {
+   "id": "near",
+   "type": "etext",
+   "cue": "near",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "near side"
+   ],
+   "xy": [
+    110,
+    490
+   ],
+   "colour": "#F3EFE6"
+  },
+  {
+   "id": "nearl",
+   "type": "bleader",
+   "cue": "near",
+   "from": [
+    335,
+    478
+   ],
+   "lobe": "moon_side",
+   "near": [
+    690,
+    470
+   ]
+  },
+  {
+   "id": "hi2",
+   "type": "lobehi",
+   "cue": "far",
+   "lobe": "far_side"
+  },
+  {
+   "id": "far",
+   "type": "etext",
+   "cue": "far",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "far",
+    "side"
+   ],
+   "xy": [
+    1610,
+    100
+   ],
+   "colour": "#F3EFE6",
+   "statement": 13,
+   "attached": "leader"
+  },
+  {
+   "id": "farl",
+   "type": "bleader",
+   "cue": "far",
+   "from": [
+    1656,
+    166
+   ],
+   "lobe": "far_side",
+   "near": [
+    1668,
+    300
+   ]
+  },
+  {
+   "id": "unit",
+   "type": "unitx",
+   "role": "credit",
+   "xy": [
+    110,
+    776
+   ],
+   "lead_k": 1.05,
+   "lines": [
+    {
+     "text": "sea ice added from",
+     "slot": 0,
+     "seg": null
+    },
+    {
+     "text": "a separate composite",
+     "slot": 1,
+     "seg": null
+    },
+    {
+     "text": "rendered from satellite data,",
+     "slot": 2,
+     "seg": null
+    },
+    {
+     "text": "not a live view or a photograph",
+     "slot": 3,
+     "seg": null
+    }
+   ]
+  },
+  {
+   "id": "titlebg",
+   "type": "panel",
+   "box": [
+    736,
+    68,
+    1500,
+    156
+   ],
+   "cue": "then",
+   "retire": {
+    "cue": "far",
+    "lead": 0.75,
+    "dur": 0.35
+   }
+  }
+ ],
+ "notes": [
+  "Maker's state, not accepted. V10 revision of shot 43 for review findings E15, V8-08; built by rev_v10_globe.py from this file with timing v7. It starts from docs/media-studio/render/composite/shots/shot-43.json (sha256 ad876dad42f76d5edc123abbcc5faa0463310dfb536c62b832c74704e2bebb52), which is not edited; the clip it would replace stands by hash until this one is reviewed.",
+  "View: PL-6b: the Moon and the two bulges are drawn round the pole, so the tide block opens pole-on (PL-6's own view, re-rendered with the mended sea ice).",
+  "Changed: the plate block (a new plate of PL-6's scene with a new camera and the mended sea-ice composite) and what is listed below; cues, texts, panels, the credit unit and the schematic's rule are the base spec's.",
+  "Declared: the Moon's ring, the water outline and the Moon marker are a schematic drawn in the plane of the screen ('schematic', 'not to scale', 'exaggerated' on screen as before).",
+  "V11: V14: 'far side' and the start of its leader 30 px left of V11's place, away from the emblem.",
+  "V11: V17 (D12, D18): the heading stands on its own panel, so the bulge band passes behind the panel and not through the words; the 'far side' leader ends on the upper part of the arc.",
+  "V11: V11 sea-ice plate (V10-M2)."
+ ],
+ "ring": {
+  "c": [
+   960,
+   540
+  ],
+  "r": 545,
+  "a0": 155,
+  "a1": 155
+ },
+ "keepout": 27,
+ "tide": {
+  "R1": 491.0,
+  "ring_k": 1.23,
+  "a_k": 1.11,
+  "b_k": 1.005,
+  "fill": 0.2,
+  "min_gap": 30.0,
+  "declared": "one schematic at every scale: with R the globe's on-screen radius, the water outline has semi-axes 1.11 R and 1.005 R with a light translucent fill between the limb and the outline (the globe's disc is cut out of it), the Moon's ring is 1.23 R and the Moon marker is always outside the outline, 48 px inside every frame edge (root's ruling after the package E review)"
+ }
+}
