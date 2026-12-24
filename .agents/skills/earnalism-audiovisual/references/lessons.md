@@ -508,3 +508,6 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
   sheet rated at full severity, count fingers and toes, and check that nothing rated high is in what is asked.
 - **PI-0198, failed.** A sheet's name read by its first word bound an old character's sheet to the young one. The freeze
   now matches the whole name first and refuses a name no character owns; check the bible's `anchor_file` after it.
+- **PI-0199, failed.** Small painted patches over a generated sheet failed two reviews in the same places. Before
+  compositing, look through every candidate for a better base. Then move a whole part (a foot, a shoe, a hand) or draw
+  the region again as a few closed shapes with their own outlines.

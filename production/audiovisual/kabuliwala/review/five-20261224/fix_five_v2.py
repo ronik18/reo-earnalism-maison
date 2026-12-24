@@ -177,6 +177,24 @@ def rahamat(root, model):
     img[shirt] = (234, 226, 217)
     a[old & ~shirt] = 0
     img, a = over(img, a, hand, hand_a * below_cuff)
+    # the side-on foot's toes would not read as five: the good foot, mirrored, stands under that cuff instead
+    for pts in ([(625, 1596), (635, 1598)], [(640, 1595), (652, 1595)]):  # stray ring and dash on its toes
+        mask = (alpha(img.shape, lines=[(pts, 9)]) > 0.2).astype(np.uint8) * 255
+        img = cv2.inpaint(img.clip(0, 255).astype(np.uint8), mask, 3, cv2.INPAINT_TELEA).astype(np.float32)
+    foot_zone = alpha(img.shape, polys=[[(560, 1487), (575, 1491), (597, 1496), (620, 1492), (636, 1484),
+                                         (678, 1500), (678, 1645), (560, 1645)]])
+    move = np.float32([[-1, 0, 1030], [0, 1, -16]])
+    size = (img.shape[1], img.shape[0])
+    foot_img = cv2.warpAffine(img, move, size, flags=cv2.INTER_LINEAR)
+    foot_a = cv2.warpAffine(a * foot_zone, move, size, flags=cv2.INTER_LINEAR)
+    old_foot = alpha(img.shape, polys=[[(296, 1398), (340, 1400), (353, 1419), (382, 1454), (413, 1477),
+                                        (432, 1481), (452, 1473), (476, 1453), (496, 1431), (496, 1640),
+                                        (296, 1640)]])
+    a = a * (1 - old_foot)
+    ankle = alpha(img.shape, polys=[[(413, 1462), (451, 1458), (452, 1492), (413, 1492)]])
+    img, a = under(img, a, [(413, 1462), (451, 1458), (452, 1492), (413, 1492)],
+                   tuple(np.median(foot_img[1492:1500, 424:440].reshape(-1, 3), axis=0)))
+    img, a = over(img, a, foot_img, foot_a * old_foot)
     return backdrop(img, a, 1300)
 
 
@@ -238,6 +256,19 @@ def narrator_base(root, model):
     source = box & ~dhoti & (luma(flipped) < 196) & (flipped_a > 0)
     img[source] = flipped[source]
     a[source] = flipped_a[source]
+    # his left hand was swallowed by the shawl: the clear right hand, mirrored, in front of it
+    arm = alpha(img.shape, polys=[[(252, 794), (350, 794), (362, 960), (380, 1010), (372, 1100), (262, 1100),
+                                   (250, 960)]])
+    r, g, b = img[..., 0], img[..., 1], img[..., 2]
+    skin = ((r - b > 28) & (luma(img) < 185) & (arm > 0.5)).astype(np.uint8)
+    skin = cv2.morphologyEx(skin, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    keep = cv2.dilate(skin, np.ones((5, 5), np.uint8)).astype(np.float32) * ((r - b > 28) | (luma(img) < 120))
+    keep = np.maximum(keep, skin).astype(np.float32) * a
+    move = np.float32([[-1, 0, 961], [0, 1, 0]])
+    yy, xx = np.mgrid[0:img.shape[0], 0:w].astype(np.float32)
+    under_cuff = yy > np.interp(xx, [636, 646, 682, 700], [829, 827, 804, 792])
+    img, a = over(img, a, cv2.warpAffine(img, move, size, flags=cv2.INTER_LINEAR),
+                  cv2.warpAffine(keep, move, size, flags=cv2.INTER_LINEAR) * under_cuff)
     return narrator_face(img), a
 
 
@@ -249,16 +280,18 @@ def narrator(root, model):
 def narrator_later(root, model):
     """Eight years on: the same face, grey strands at the temples and fine lines."""
     img, a = narrator_base(root, model)
-    hair = (luma(img) < 55).astype(np.float32)
+    hair = cv2.erode((luma(img) < 55).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32)
+    zone = alpha(img.shape, polys=[[(402, 226), (423, 214), (423, 270), (405, 274)],
+                                   [(544, 214), (568, 226), (564, 274), (544, 270)]])
+    zone = np.clip(cv2.GaussianBlur(zone, (0, 0), 5) * 1.25, 0, 1) * hair
+    img = fill(img, zone * 0.72, (122, 120, 122))
     rng = np.random.default_rng(8)
     strands = []
-    for x0, x1, y0, y1, bend in ((405, 428, 214, 272, -1), (536, 566, 210, 272, 1)):
-        for _ in range(26):
-            x, y = rng.uniform(x0, x1), rng.uniform(y0, y1 - 12)
-            length = rng.uniform(9, 19)
-            strands.append(([(x, y), (x + bend * length * 0.16, y + length * 0.5),
-                             (x + bend * length * 0.18, y + length)], float(rng.uniform(1.0, 1.7))))
-    img = fill(img, alpha(img.shape, lines=strands) * hair * 0.9, (150, 148, 150))
+    for x0, x1, bend in ((406, 422, -1), (546, 562, 1)):
+        for _ in range(9):
+            x, y = rng.uniform(x0, x1), rng.uniform(222, 256)
+            strands.append(([(x, y), (x + bend * 1.5, y + 7), (x + bend * 2, y + 13)], 1.0))
+    img = fill(img, alpha(img.shape, lines=strands) * zone * 0.8, (178, 176, 178))
     for pts in ([(468, 213), (484, 210.5), (505, 212)], [(472, 220), (488, 218.5), (502, 220)],
                 [(437, 276), (446, 278.5), (456, 276.5)], [(503, 276.5), (512, 278.5), (522, 276)],
                 [(458, 307), (453, 316), (451, 327)], [(500, 307), (505, 316), (508, 327)]):
@@ -399,6 +432,31 @@ def constables(root, model):
     donor = body[src_y, src_x].copy()
     body_a[spot] = donor_a
     body[spot] = donor
+    # trousers: one clean shape and outline for each man, keeping the batons, hands, jackets and shoes
+    r, g, b = body[..., 0], body[..., 1], body[..., 2]
+    jacket, hand, shoe = (b > r + 14) & (yy < 905), (r - b > 38) & (yy < 1052), (luma(body) < 46) & (yy > 1270)
+    held = jacket | hand | shoe
+    held = cv2.dilate((held & (body_a > 0.5)).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    shapes = [
+        [(238, 846), (476, 846), (485, 862), (450, 1090), (428, 1245), (428, 1258), (437, 1276), (437, 1298),
+         (338, 1306), (336.5, 1230), (338.5, 1180), (343, 1125), (353, 1000), (337, 1050), (332, 1100),
+         (325, 1150), (319, 1200), (313, 1245), (305, 1297), (301, 1322), (226, 1313), (226, 1295), (232, 1008)],
+        [(668, 846), (912, 846), (912, 872), (870, 1120), (849, 1255), (855, 1282), (857, 1298), (752, 1308),
+         (752, 1280), (760, 1215), (766, 1135), (779, 1050), (761, 1150), (743, 1255), (735, 1324), (661, 1318),
+         (656, 1285), (663, 1015)]]
+    trousers = np.zeros_like(body_a)
+    for pts in shapes:
+        trousers = np.maximum(trousers, alpha(body.shape, polys=[pts]))
+    band = alpha(body.shape, polys=[[(150, 1016), (520, 1016), (520, 1345), (150, 1345)],
+                                    [(600, 1016), (950, 1016), (950, 1345), (600, 1345)]]) > 0.5
+    body_a = np.where(band & ~held, 0, body_a)
+    cover = trousers * ~held
+    body = fill(body, cover, (241, 234, 229))
+    body_a = np.maximum(body_a, cover)
+    strokes = [(pts[1:] + pts[:1], 2.4) for pts in shapes]
+    strokes += [([(380, 868), (366, 935), (353, 1000)], 2.0), ([(809, 858), (795, 950), (779, 1050)], 2.0)]
+    ink = alpha(body.shape, lines=strokes) * ~held
+    body, body_a = over(body, body_a, plain(body, (112, 104, 100)), ink)
     out_img, out_a = over(out_img, out_a, body, body_a)
     return backdrop(out_img, out_a, 1225, bricks=True)
 
@@ -410,17 +468,17 @@ def bride(root, model):
     # the sari end drawn over her head is silk, not a sheer veil
     pink = ((r > 130) & (r - g > 62) & (g > 62) & (np.abs(g - b) < 24)).astype(np.float32)
     veil = alpha(img.shape, polys=[[(737, 150), (905, 150), (985, 1328), (835, 1328), (805, 700), (776, 520),
-                                    (780, 380), (758, 300), (737, 222)],
-                                   [(528, 412), (637, 430), (637, 503), (612, 503), (578, 545), (542, 522),
-                                    (528, 470)]])
+                                    (780, 380), (758, 300), (737, 222)]])
     pink *= veil
     pink *= 1 - alpha(img.shape, polys=[[(718, 262), (748, 262), (752, 300), (722, 305)]])
     pink = cv2.GaussianBlur(cv2.morphologyEx(pink, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), (0, 0), 0.6)
     img = recolour(img, pink, (196, 96, 96), (163, 34, 42))
-    # no bare waist: the blouse reaches down to the sari
-    waist = alpha(img.shape, polys=[[(670, 778), (743, 776), (738, 846), (628, 905), (624, 898), (650, 838)]])
-    skin = ((g > 68) & (r < 222) & (r - g > 25)).astype(np.float32)
-    img = recolour(img, waist * cv2.dilate(skin, np.ones((3, 3), np.uint8)), (192, 118, 92), (160, 30, 40))
+    # no bare waist: the blouse reaches down to the sari's lower border
+    blouse = tuple(np.median(img[752:766, 712:728].reshape(-1, 3), axis=0))
+    shade = tuple(np.median(img[752:766, 683:690].reshape(-1, 3), axis=0))
+    img = poly(img, [(676, 770), (740, 768), (736.5, 846), (631, 904), (627, 897)], blouse)
+    img = poly(img, [(676, 770), (692, 770), (643, 893), (629, 900)], shade)
+    img = line(img, [(734.5, 846.5), (631, 903.5)], 2.0, (112, 22, 30))
     # one curved row of sandal-paste dots, nothing else on the face or in the hair
     brow_area = alpha(img.shape, polys=[[(480, 150), (562, 150), (672, 225), (668, 262), (482, 268)]])
     white = ((luma(img) > 185) & (brow_area > 0.5)).astype(np.uint8)
@@ -431,18 +489,36 @@ def bride(root, model):
     for x, y in dots:
         circle = [(x + 3.7 * np.cos(t), y + 3.7 * np.sin(t)) for t in np.linspace(0, 6.283, 24)]
         img = poly(img, circle, (244, 232, 220))
-    for seam in ([(668, 782), (705, 784), (742, 780)], [(741, 780), (739, 815), (736, 843)]):
-        mask = (alpha(img.shape, lines=[(seam, 7)]) > 0.2).astype(np.uint8) * 255
-        img = cv2.inpaint(img.clip(0, 255).astype(np.uint8), mask, 3, cv2.INPAINT_TELEA).astype(np.float32)
-    # no necklace: the chain is painted out as flat neck skin, then the sari edge and neck line are drawn again
+    # no necklace: the neck, the veil's lining beside it and their outlines, each as one smooth shape
     skin_rgb = tuple(np.median(img[476:492, 668:690].reshape(-1, 3), axis=0))
-    img = poly(img, [(636, 488), (668, 482), (700, 470), (726, 452), (738, 462), (744, 474), (754, 479),
-                     (677, 553), (664, 562), (640, 556), (622, 540), (612, 516), (614, 502), (636, 500)], skin_rgb)
-    img = poly(img, [(614, 482), (635, 481), (636, 496), (612, 511)], (160, 32, 41))  # beads over the lining
-    img = poly(img, [(737, 446), (757, 452), (759, 478), (750, 480), (739, 466)], (33, 15, 11))  # and over the hair
-    img = line(img, [(755, 479), (722, 508), (700, 529), (676, 552), (664, 562)], 2.6, (112, 38, 32))
-    img = line(img, [(635.5, 434), (636, 470), (634.5, 503)], 2.2, (96, 45, 33))
-    img = line(img, [(734, 446), (741, 466), (752, 479)], 2.6, (60, 26, 20))
+    chin = smooth([(521, 386), (537, 412), (560, 427), (580, 438), (600, 441), (617, 437), (633, 431)],
+                  closed=False)
+    img = poly(img, chin + [(634.5, 465), (633, 498), (612, 502), (587, 515), (556, 537), (550, 520),
+                            (544, 497), (539, 475), (535, 442), (533, 405)], (163, 34, 42))
+    img = line(img, smooth([(574, 439), (579, 470), (592, 509)], closed=False), 1.4, (112, 22, 30))
+    img = poly(img, [(634, 470), (660, 462), (695, 440), (722, 418), (734, 446), (746, 468), (761, 480),
+                     (735, 498), (700, 526), (657, 558), (620, 575), (595, 581), (594, 574), (598, 545),
+                     (608, 505), (621, 497), (633, 488)], skin_rgb)
+    img = poly(img, [(733, 442), (752, 450), (760, 470), (762, 480), (746, 468), (737, 452)], (33, 15, 11))
+    img = line(img, smooth([(633, 431), (635, 464), (633.5, 487), (624, 498), (606, 505)], closed=False), 2.2,
+               (96, 45, 33))
+    img = line(img, smooth([(729, 428), (734, 446), (746, 468), (762, 480)], closed=False), 2.4, (70, 30, 22))
+    # long sleeves, down to the bangles
+    r, g, b = img[..., 0], img[..., 1], img[..., 2]
+    gold = cv2.dilate(((g > 128) & (r > 165) & (b < 140)).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    r, g, b = img[..., 0], img[..., 1], img[..., 2]
+    arms = alpha(img.shape, polys=[[(449, 880), (515, 880), (513, 993), (485, 994), (455, 1003)],
+                                   [(689, 905), (756, 985), (682, 1044), (627, 993)]])
+    bare = ((r > 100) & (g > 62) & (g < 150) & (r - g > 25) & ~gold).astype(np.float32)
+    img = recolour(img, arms * cv2.dilate(bare, np.ones((3, 3), np.uint8)) * ~gold, (192, 118, 92),
+                   (158, 27, 37))
+    for seam in ([(452, 908), (470, 893), (490, 888), (512, 892)], [(690, 913), (720, 950), (751, 987)]):
+        mask = (alpha(img.shape, lines=[(seam, 11)]) > 0.2).astype(np.uint8) * 255
+        img = cv2.inpaint(img.clip(0, 255).astype(np.uint8), mask, 3, cv2.INPAINT_TELEA).astype(np.float32)
+    before = img.copy()
+    for cuff_line in ([(455, 1000.5), (482, 993), (509, 992)], [(629, 994), (655, 1019), (680, 1041)]):
+        img = line(img, cuff_line, 2.2, (100, 18, 26))
+    img[gold] = before[gold]
     # no earring, and the veil's lining beside the ear is silk (the gold border keeps its own colour)
     lining = alpha(img.shape, polys=[[(746, 244), (772, 256), (786, 295), (784, 352), (760, 352)]])
     img = fill(img, cv2.GaussianBlur(lining * (img[..., 1] < 92), (0, 0), 0.6), (165, 35, 43))
@@ -452,6 +528,15 @@ def bride(root, model):
                      (712, 324)], (192, 116, 90), curve=True)
     img = line(img, smooth([(737, 321), (738.5, 332), (730, 341), (719, 340), (713, 332)], closed=False), 1.8,
                (92, 40, 30))
+    # the hanging end of the sari: one clean fall of cloth with its gold hem
+    panel = [(874, 575), (879, 575), (885, 626), (983, 1288), (968, 1328), (874, 1328)]
+    cover = alpha(img.shape, polys=[panel])
+    img = fill(img, cover, (164, 34, 43))
+    a = np.maximum(a, cover)
+    img = line(img, smooth([(882, 700), (896, 900), (922, 1150), (934, 1328)], closed=False), 1.8, (122, 22, 32))
+    img = line(img, [(879, 577), (885, 626), (983, 1288), (968, 1328)], 2.2, (108, 20, 28))
+    img = poly(img, [(875, 1318), (978, 1272), (981, 1288), (893, 1328), (875, 1328)], (212, 154, 82))
+    img = line(img, [(875, 1318), (978, 1272)], 1.4, (138, 84, 40))
     return backdrop(img, a, img.shape[0])
 
 

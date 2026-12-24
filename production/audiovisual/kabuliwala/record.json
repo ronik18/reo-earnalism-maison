@@ -22649,6 +22649,257 @@
       },
       "path": "touchup/touchup-kabuliwala-anchors-five-c-20261224/anchor-mini-bride--mask.png",
       "sha256": "a723ce2bbf1d05d87fa3c45a1f7389ba0dfc29053dd4969ace5bb83955fddad5"
+    },
+    {
+      "bytes": 6934,
+      "kind": "touchup_job",
+      "meta": {
+        "engine": "opencv",
+        "forecast_units": 0.0,
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "job_kind": "touchup",
+        "manifest": "jobs/touchup-kabuliwala-anchors-five-d-20261224/touchup-manifest.json",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-five-d-20261224/touchup-manifest.json",
+      "sha256": "6c54b7f479796ab1459cdaf1bf32b67cdf4957cd6bd85eb2412e88c71a7b16a7"
+    },
+    {
+      "bytes": 3569,
+      "kind": "touchup_spec",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "job_kind": "touchup",
+        "opencv": "5.1.0"
+      },
+      "path": "jobs/touchup-kabuliwala-anchors-five-d-20261224/touchup.json",
+      "sha256": "310a1b250c545d8e9314d86910797c8e10e951031866d84884f805e8e601739e"
+    },
+    {
+      "bytes": 406190,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-narrator-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-narrator-default--v2.png",
+            "note": "Third pass after the second blind review of 24 Dec (fix_five_v2.py): mirrored good foot, neck and trousers drawn as clean shapes, long sleeves, second hand.",
+            "op": "patch",
+            "sha256": "e2e6fbe6dfb2a36bc8fae8938a558dab00655f0ad0f9539851d86f71308df7c5"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-default--c1.png",
+        "source_sha256": "03134414891dc7991f978c259c15022406b341699ec438920aefb89a69630d3a"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-narrator-default--c1.png",
+      "sha256": "e2e6fbe6dfb2a36bc8fae8938a558dab00655f0ad0f9539851d86f71308df7c5"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-narrator-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-default--c1.png",
+        "source_sha256": "03134414891dc7991f978c259c15022406b341699ec438920aefb89a69630d3a"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-narrator-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 407928,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-narrator-later",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-narrator-later--v2.png",
+            "note": "Third pass after the second blind review of 24 Dec (fix_five_v2.py): mirrored good foot, neck and trousers drawn as clean shapes, long sleeves, second hand.",
+            "op": "patch",
+            "sha256": "50835dbdd5fca7e9f2fc400c7f9cc8757e9881f9e12b966425ab20db13c1a61c"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-later--c1.png",
+        "source_sha256": "e59ef5b10abeedef673c41562a4002a091b2c3109da1c8dbcd0361ee7ebae224"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-narrator-later--c1.png",
+      "sha256": "50835dbdd5fca7e9f2fc400c7f9cc8757e9881f9e12b966425ab20db13c1a61c"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-narrator-later",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-narrator-later--c1.png",
+        "source_sha256": "e59ef5b10abeedef673c41562a4002a091b2c3109da1c8dbcd0361ee7ebae224"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-narrator-later--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 478922,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              928,
+              1664
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+            "note": "Third pass after the second blind review of 24 Dec (fix_five_v2.py): mirrored good foot, neck and trousers drawn as clean shapes, long sleeves, second hand.",
+            "op": "patch",
+            "sha256": "ef1bfb5703639d7fe28f5ca818995c87604eb3a855f0a1f9e4827f6f513ad050"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-default--c2.png",
+        "source_sha256": "6a3da18048f8e7d2b34fdf497a6f2b9f3e3ec24320ea6ec8c695767f473be9a6"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-rahamat-default--c1.png",
+      "sha256": "ef1bfb5703639d7fe28f5ca818995c87604eb3a855f0a1f9e4827f6f513ad050"
+    },
+    {
+      "bytes": 4870,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-rahamat-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-rahamat-default--c2.png",
+        "source_sha256": "6a3da18048f8e7d2b34fdf497a6f2b9f3e3ec24320ea6ec8c695767f473be9a6"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-rahamat-default--mask.png",
+      "sha256": "e87b2e321b1e734dae9bde0006ad636cf9ed5ac15c4063a28466ff6e50dc0d5c"
+    },
+    {
+      "bytes": 505150,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-constables-default",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              1136,
+              1472
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-constables-default--v2.png",
+            "note": "Third pass after the second blind review of 24 Dec (fix_five_v2.py): mirrored good foot, neck and trousers drawn as clean shapes, long sleeves, second hand.",
+            "op": "patch",
+            "sha256": "6acfff5c905f4cab5809dda9375a68f5384b8397ca4e77f6673564f9447b65ea"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-constables-default--c3.png",
+        "source_sha256": "e8123e42a90518f54a64b62fa8e064f7fcd1468e10bb5598b11b03c2fd9b715b"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-constables-default--c1.png",
+      "sha256": "6acfff5c905f4cab5809dda9375a68f5384b8397ca4e77f6673564f9447b65ea"
+    },
+    {
+      "bytes": 4685,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-constables-default",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo2-20261216-l2of4/anchor-constables-default--c3.png",
+        "source_sha256": "e8123e42a90518f54a64b62fa8e064f7fcd1468e10bb5598b11b03c2fd9b715b"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-constables-default--mask.png",
+      "sha256": "c6daeee5c90d69a94ab7ad2b80096a31b394029041bae319af247c7de68b65b0"
+    },
+    {
+      "bytes": 518686,
+      "kind": "touchup",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mini-bride",
+        "opencv": "5.1.0",
+        "ops": [
+          {
+            "box": [
+              0,
+              0,
+              1328,
+              1328
+            ],
+            "feather": 0,
+            "file": "review/five-20261224/anchor-mini-bride--v2.png",
+            "note": "Third pass after the second blind review of 24 Dec (fix_five_v2.py): mirrored good foot, neck and trousers drawn as clean shapes, long sleeves, second hand.",
+            "op": "patch",
+            "sha256": "6f913df4089b168ff66ddef0206ae98620bd5e73b5d1b56374ed2e216887e85d"
+          }
+        ],
+        "source": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-bride--c1.png",
+        "source_sha256": "58a95ab6ef90b232b1d01ed9dafdb3c0d1eec703f9bb44655c65e5c31b5f390a"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-mini-bride--c1.png",
+      "sha256": "6f913df4089b168ff66ddef0206ae98620bd5e73b5d1b56374ed2e216887e85d"
+    },
+    {
+      "bytes": 4403,
+      "kind": "touchup_mask",
+      "meta": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "job_kind": "touchup",
+        "key": "anchor-mini-bride",
+        "opencv": "5.1.0",
+        "source": "sheets/sheets-kabuliwala-redo-20261215-l1of5/anchor-mini-bride--c1.png",
+        "source_sha256": "58a95ab6ef90b232b1d01ed9dafdb3c0d1eec703f9bb44655c65e5c31b5f390a"
+      },
+      "path": "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-mini-bride--mask.png",
+      "sha256": "a723ce2bbf1d05d87fa3c45a1f7389ba0dfc29053dd4969ace5bb83955fddad5"
     }
   ],
   "created_at": "2026-12-12T08:49:48.286210+00:00",
@@ -30055,6 +30306,54 @@
         "job_id": "touchup-kabuliwala-anchors-five-c-20261224",
         "kind": "touchup",
         "manifest_sha256": "f6c76902f926bdf3ccec27ac499b728f0ce47184932acaf9da286abbd7095202",
+        "opencv": "5.1.0"
+      },
+      "result": "accepted",
+      "stage": "import"
+    },
+    {
+      "at": "2026-12-24T07:38:10.411277+00:00",
+      "detail": {
+        "items": 5,
+        "json_sha256": "d8a1aae671e774b68998081ffd4e469233b094885c5810445714a14f5823aad3",
+        "path": "review/still-review.json",
+        "reviewer": "canon-subagent-kbfive2-20261224",
+        "target": "touchup-kabuliwala-anchors-five-c-20261224"
+      },
+      "result": "still_review_recorded",
+      "stage": "quality"
+    },
+    {
+      "at": "2026-12-24T07:43:06.480592+00:00",
+      "detail": {
+        "engine": "opencv",
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "kind": "touchup",
+        "target": "refs"
+      },
+      "result": "job_target",
+      "stage": "cli"
+    },
+    {
+      "at": "2026-12-24T07:43:06.736684+00:00",
+      "detail": {
+        "actual_units": 0,
+        "engine": "opencv",
+        "files": [
+          "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-narrator-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-narrator-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-narrator-later--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-narrator-later--mask.png",
+          "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-rahamat-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-rahamat-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-constables-default--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-constables-default--mask.png",
+          "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-mini-bride--c1.png",
+          "touchup/touchup-kabuliwala-anchors-five-d-20261224/anchor-mini-bride--mask.png"
+        ],
+        "job_id": "touchup-kabuliwala-anchors-five-d-20261224",
+        "kind": "touchup",
+        "manifest_sha256": "6c54b7f479796ab1459cdaf1bf32b67cdf4957cd6bd85eb2412e88c71a7b16a7",
         "opencv": "5.1.0"
       },
       "result": "accepted",
