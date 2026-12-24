@@ -30,7 +30,14 @@ Count and timing of Shorts follow `distribution-strategy.md` section 3.
    tags, no stuffing.
 6. **X (drafts only):** the clip uploaded natively, the link in the first reply, replies written and posted by a person.
    X is not one of the designated publication accounts, and no paid tier is bought.
-7. Never "made for kids" (owner rule); the altered or synthetic content switch is on for every upload.
+7. Never "made for kids" (owner rule).
+8. **Disclose only what is required** (owner, 24 December 2026: "Only maintain the legal and compliance requirement -
+   nothing extra disclosure is needed."): what the law, the platform's rules, a licence or a source's terms, the title's
+   frozen contract or an earlier owner condition asks for, once, in the shortest truthful wording. So: required credits;
+   the platform's altered or synthetic switch wherever its rule asks (AI voice, AI music, a realistic altered picture);
+   captions that stop a picture being mistaken for something else. No voluntary disclaimers, model names, repeated AI
+   notes or process notes. When it is unclear whether something is required, keep it until it has been checked against
+   the rule's own text.
 
 ## Measurement, per asset
 
