@@ -244,9 +244,8 @@ def build_ops(clip, ops):
                 paint(planes, layers[k], float(np.clip((i - o["first"]) / o["ramp"], 0, 1)))
             elif o["op"] == "lend":
                 x0, y0, x1, y1 = o["box"]
-                a = fade(o["ref"], i)
-                own = planes[0][y0:y1, x0:x1].max()
-                if i < o["until"] and a > 0.01 and own < 120:          # only while the clip's own box is not yet there
+                a = max(fade(o["ref"], j) for j in range(i + 1))      # once shown it stays: no drop, no second fade-in
+                if i < o["until"] and a > 0.01:                       # until the clip's own box is full
                     sx, sy = steps(planes)
                     regs = [planes[0][y0:y1, x0:x1]] + [p[y0 // sy:y1 // sy, x0 // sx:x1 // sx] for p in planes[1:]]
                     for reg, src in zip(regs, lent[o["box"]]):

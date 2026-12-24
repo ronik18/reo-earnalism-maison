@@ -1,8 +1,8 @@
 {
  "shot": 61,
  "clip": "shot-61.mov",
- "clip_sha256": "b09b9823baf98558b9b502e1ba2f24765402c1547bb17fea9bd2b1c43dc7d4f4",
- "bytes": 6700810,
+ "clip_sha256": "297a786107e9ffb79fb85448be80918478c7ed5023a56b5ec02d72da7ada63bb",
+ "bytes": 6673499,
  "frames": 154,
  "source": {
   "file": "media/composite-moving3/shot-61.mov",
@@ -72,7 +72,7 @@
  "drivers": [
   {
    "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels.py",
-   "sha256": "f9f5284f51736d703c82a2c0f22461158f9f92b844ed7c6c2cf9405279edf7b1"
+   "sha256": "e2a445442bde782fdf800506f9604cba5a3d50a889b04b71968229c2b112de11"
   }
  ],
  "state": "maker's build; not accepted"

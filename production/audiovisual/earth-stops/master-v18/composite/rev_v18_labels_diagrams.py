@@ -159,9 +159,9 @@ def scene_60(base):
         below = RO.Y60_0 - step - V.RAISE60               # the sign alone says the axis goes on below zero: no new figure
         pr.append(RO.L([(RO.AX60 - 56.0, below + 4.0), (RO.AX60 - 32.0, below + 4.0)], RO.INK, 5, a_ax, caps=False, name="minus-sign"))
         ab = RO.fade(t, float(R7.later_cue(spec, 1)["t"]) - RO.LEAD, 0.35)
-        if ab > 0.001:                                    # a bracket that sets the 2020 to 2025 group apart from the 2015 bar
-            xa, xb, ya, yb = 1064.0, 1812.0, 606.0, 736.0
-            pr.append(RO.L([(xa, yb), (xa, ya), (xb, ya), (xb, yb)], RO.INK, 3.0, 0.85 * ab, caps=False, name="group-frame"))
+        if ab > 0.001:                                    # one upright line sets the 2020 to 2025 group apart from the 2015 bar
+            xa, ya, yb = 1064.0, 606.0, 736.0
+            pr.append(RO.L([(xa, ya), (xa, yb)], RO.INK, 3.0, 0.85 * ab, caps=False, name="group-frame"))
         return pr, st
     return scene
 

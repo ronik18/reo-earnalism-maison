@@ -1,8 +1,8 @@
 {
  "shot": 60,
  "clip": "shot-60-finished.mp4",
- "clip_sha256": "f3d782ef07860e87228758ca9a55bce1d8efc7c546db1761a50221d41e776840",
- "bytes": 9709714,
+ "clip_sha256": "12f2640064efa264943fdf08b3914cdcc274db1685b9ade9e335e7d2c95bed75",
+ "bytes": 9722348,
  "frames": 306,
  "fps": 24,
  "source": {
@@ -26,7 +26,7 @@
   },
   {
    "path": "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels_diagrams.py",
-   "sha256": "1ae34effa8ee686ea254580350bc19986000c72f7350134fdca1c392349f0e81"
+   "sha256": "90d252e59499d11ed00f110ee76ccdc26cc8bb94f54e666e79f0f03b9f9fe649"
   }
  ],
  "state": "maker's build; not accepted"
