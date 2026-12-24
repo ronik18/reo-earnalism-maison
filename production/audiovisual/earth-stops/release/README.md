@@ -109,3 +109,10 @@ A maker's draft for V13, which is not a release master; rebuild against the acce
 | `metadata/` | one file per asset and platform; `demand.json` says demand was not researched |
 
 Upload settings on every asset: not made for kids; altered or synthetic content: yes; no website link.
+
+## Restamp to private master V14 (24 December 2026)
+
+Current files: `upload-checklist-20261224.md` (start here), `description-youtube-v6.md` with `check_package_v6.py`
+(names the music model), `synthetic-disclosure-v8.md` (discloses the AI next-film image), `chapters-v4.json`,
+`metadata/`, `short-equivalence-v14.json` (the Shorts, cut from V13, were not re-cut) and `web/` (poster and text for the
+Learn page; the site plays the film from YouTube). V14 is not a release master and the release gate is HOLD.

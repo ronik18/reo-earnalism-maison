@@ -1,0 +1,33 @@
+{
+ "schema": "earth-stops.short-equivalence/1",
+ "status": "maker's measurement, not reviewed",
+ "v13_sha256": "b3065a0dca32c5748b5f4e5d3d9b0dfd968a8602b61cc869701a4ca8b2d12a59",
+ "v14_sha256": "822418adf58a9efdc8df70fc33122f0d28818f522186111444ef6f5568c6d33e",
+ "method": "ffmpeg decode of both masters to rgb24, frame by frame over each Short's source range; audio stream md5 of both masters",
+ "audio_stream_identical": true,
+ "shorts": {
+  "1": {
+   "sha256": "c016c9ac78d860a4e76f92c8cd170a2fe97eb2f155f7e37694812568cd99195f",
+   "source_frames": [
+    4198,
+    4929
+   ],
+   "frames_differing": 0
+  },
+  "2": {
+   "sha256": "12e9eac6dfbc6ab864be61c323a28d460be4d2bb3fcbcf7020a4bf216547087e",
+   "source_frames": [
+    11962,
+    12669
+   ],
+   "frames_differing": 21,
+   "differing_frames": [
+    12649,
+    12669
+   ],
+   "lowest_psnr_db": 46.7,
+   "largest_24px_block_mean_difference_of_255": 2.6,
+   "cause": "encoder noise in a shot V14 did not change; not re-cut"
+  }
+ }
+}

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""The text half of the Earth film's release pack for private master V13: chapters, the caption copy and one metadata
+"""The text half of the Earth film's release pack for private master V14: chapters, the caption copy and one metadata
 file per asset and platform (skills/earnalism-audiovisual/references/release-pack.md). No network.
 
     python3 -I production/audiovisual/earth-stops/release/make_pack.py
 
-Writes chapters-v3.json, earth-stops.en.srt, demand.json and metadata/*.json. It refuses if a chapter start is not a
-shot cut of V13 or the caption file is not the pinned one. Nothing here is reviewed, approved or published.
+Writes chapters-v4.json, earth-stops.en.srt, demand.json and metadata/*.json. It refuses if a chapter start is not a
+shot cut of V14 or the caption file is not the pinned one. Nothing here is reviewed, approved or published.
 """
 from __future__ import annotations
 
@@ -17,10 +17,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TITLE = HERE.parent
-MASTER_SHA = "b3065a0dca32c5748b5f4e5d3d9b0dfd968a8602b61cc869701a4ca8b2d12a59"
+MASTER_SHA = "822418adf58a9efdc8df70fc33122f0d28818f522186111444ef6f5568c6d33e"
+MASTER_FILE = "master-v14/media/private-master-v14.mp4"
 SRT = TITLE / "captions/earth-stops-v7.5.en.srt"
 SRT_SHA = "cfa0a9c5c0aa37d73b8e46bad3f777e92b7058d4f0bbbc2a4b5eaec525eb47a6"
-EDL = TITLE / "master-v13/edl/edl-v13-master.json"
+EDL = TITLE / "master-v14/edl/edl-v14-master.json"
 SECONDS = 555.125
 
 
@@ -39,11 +40,11 @@ def chapters() -> str:
     out = []
     for c in old["chapters"]:
         if starts[c["first_shot"]] != round(c["start_s"] * 24):
-            raise SystemExit(f"chapter {c['title']!r} does not start on its shot cut in V13")
+            raise SystemExit(f"chapter {c['title']!r} does not start on its shot cut in V14")
         out.append({k: c[k] for k in ("index", "start_s", "label", "title", "first_shot")})
     text = "\n".join(f"{c['label']} {c['title']}" for c in out)
-    put(HERE / "chapters-v3.json", {
-        "schema": "earth-stops.chapters/1", "status": "checked against the shot cuts of V13; not reviewed",
+    put(HERE / "chapters-v4.json", {
+        "schema": "earth-stops.chapters/1", "status": "checked against the shot cuts of V14; not reviewed",
         "master_sha256": MASTER_SHA, "film_seconds": SECONDS, "film_end_label": "9:15",
         "edl_sha256": sha(EDL), "chapters": out, "youtube_text": text})
     return text
@@ -51,6 +52,10 @@ def chapters() -> str:
 
 UPLOAD = {"made_for_kids": False, "altered_or_synthetic_content": True, "website_link": None,
           "publication": "not authorised; the owner's release decision and timing"}
+
+YOUTUBE = {"altered_or_synthetic_label": "ON: the owner's decision of 24 December 2026 (docs/media-studio/OWNER_AMENDMENTS_20261223.md section BQ)",
+           "first_visibility": "unlisted", "allow_embedding": True,
+           "public_only_after": "the release gate passes, the Learn page check and the owner's release decision"}
 
 CREDITS = json.loads((TITLE / "rights/disclosure.json").read_text(encoding="utf-8"))["description_credits"]
 # The Shorts use no photograph and no 2012 composite, so those two credit lines and the film's source pointer are left out.
@@ -63,13 +68,14 @@ def main() -> None:
     shutil.copyfile(SRT, HERE / "earth-stops.en.srt")
     chapter_text = chapters()
     desc = re.search(r"<!-- PASTE-BEGIN -->\n(.*?)\n<!-- PASTE-END -->",
-                     (HERE / "description-youtube-v5.md").read_text(encoding="utf-8"), re.S).group(1)
+                     (HERE / "description-youtube-v6.md").read_text(encoding="utf-8"), re.S).group(1)
     if chapter_text not in desc:
-        raise SystemExit("the description's chapter lines differ from chapters-v3.json")
+        raise SystemExit("the description's chapter lines differ from chapters-v4.json")
     media = HERE / "media"
     film = {
         "schema": "earth-stops.metadata/1", "asset": "film", "platform": "youtube", **UPLOAD,
-        "master_sha256": MASTER_SHA, "note": "V13 is not a release master; re-pin this file to the accepted master",
+        "master_sha256": MASTER_SHA, "file": MASTER_FILE, **YOUTUBE,
+        "note": "V14 is not a release master; re-pin this file to the accepted master",
         "search_phrase": "what would happen if Earth stopped rotating", "demand": "demand: not researched",
         "title": "What Would Happen If Earth Stopped Rotating?",
         "title_options": ["What Would Happen If Earth Stopped Rotating?",
@@ -82,7 +88,7 @@ def main() -> None:
                               "release/media/thumb-3-three-ways.jpg"],
         "captions": {"file": "release/earth-stops.en.srt", "sha256": SRT_SHA, "language": "en"},
         "hashtags": ["#Earth", "#Space", "#Science"],
-        "description_file": "release/description-youtube-v5.md", "description": desc,
+        "description_file": "release/description-youtube-v6.md", "description": desc,
         "x_draft": "What would happen if Earth stopped rotating? Three cases, and what the real Earth is doing. #Science",
     }
     put(HERE / "metadata/youtube-film.json", film)
@@ -101,12 +107,17 @@ def main() -> None:
     }
     for n, s in shorts.items():
         record = json.loads((media / f"earth-short-{n}.json").read_text())
+        same = json.loads((HERE / "short-equivalence-v14.json").read_text())
+        if same["v14_sha256"] != MASTER_SHA or same["shorts"][str(n)]["sha256"] != record["sha256"]:
+            raise SystemExit(f"short {n} has no equivalence record against V14")
         common = {"schema": "earth-stops.metadata/1", **UPLOAD, "file": record["file"], "sha256": record["sha256"],
                   "cover": f"release/media/cover-short-{n}.jpg", "demand": "demand: not researched",
+                  "master_sha256": MASTER_SHA, "cut_from_master_sha256": record["master"]["sha256"],
+                  "picture_against_v14": "release/short-equivalence-v14.json",
                   "timing": s["after"]}
         body = "\n\n".join([s["first"], s["sources"], "\n".join(SHORT_CREDITS)])
         put(HERE / f"metadata/youtube-short-{n}.json", {
-            **common, "asset": f"short-{n}", "platform": "youtube", "title": s["title"],
+            **common, **YOUTUBE, "asset": f"short-{n}", "platform": "youtube", "title": s["title"],
             "description": body + "\n\n#Earth #Science #Shorts", "hashtags": ["#Earth", "#Science", "#Shorts"]})
         put(HERE / f"metadata/instagram-reel-{n}.json", {
             **common, "asset": f"reel-{n}", "platform": "instagram",
@@ -117,7 +128,7 @@ def main() -> None:
                                "why": "no free research tool was used and no paid scorer is allowed while spending is zero"})
     for p in sorted((HERE / "metadata").glob("*.json")):
         print(p.name, sha(p))
-    for p in (HERE / "chapters-v3.json", HERE / "earth-stops.en.srt"):
+    for p in (HERE / "chapters-v4.json", HERE / "earth-stops.en.srt"):
         print(p.name, sha(p))
 
 

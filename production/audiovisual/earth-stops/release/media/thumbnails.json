@@ -1,7 +1,7 @@
 {
  "schema": "earth-stops.thumbnails/1",
  "status": "maker's drafts, not reviewed",
- "master_sha256": "b3065a0dca32c5748b5f4e5d3d9b0dfd968a8602b61cc869701a4ca8b2d12a59",
+ "master_sha256": "822418adf58a9efdc8df70fc33122f0d28818f522186111444ef6f5568c6d33e",
  "images": [
   {
    "file": "release/media/thumb-1-if-earth-stopped.jpg",
@@ -47,6 +47,15 @@
    ],
    "master_frame": 12504,
    "sha256": "9101e814966694c2bdd933e136539d049c1c2f3cb4d8af6c77c781f5f354f194"
+  },
+  {
+   "file": "release/web/poster.jpg",
+   "size": [
+    1920,
+    1080
+   ],
+   "master_frame": 12504,
+   "sha256": "a8dc189ea713ca933af996eb35db37a86e904724f9dad90fa52e95ffde40790b"
   }
  ]
 }

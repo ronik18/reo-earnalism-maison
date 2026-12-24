@@ -2020,16 +2020,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "Take p01-t01 of the narration, one ElevenLabs generation (92 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Take p01-t01 of the narration, one ElevenLabs generation (92 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2091,7 +2097,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p02-t01",
@@ -2109,16 +2151,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "Take p02-t01 of the narration, one ElevenLabs generation (108 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Take p02-t01 of the narration, one ElevenLabs generation (108 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2180,7 +2228,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p03-t02",
@@ -2198,16 +2282,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "Take p03-t02 of the narration, one ElevenLabs generation (607 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Take p03-t02 of the narration, one ElevenLabs generation (607 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2269,7 +2359,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p04-t02",
@@ -2287,16 +2413,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "Take p04-t02 of the narration, one ElevenLabs generation (388 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Take p04-t02 of the narration, one ElevenLabs generation (388 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2358,7 +2490,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p05-t01",
@@ -2376,16 +2544,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "Take p05-t01 of the narration, one ElevenLabs generation (41 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Take p05-t01 of the narration, one ElevenLabs generation (41 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2447,7 +2621,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p06-t03",
@@ -2465,16 +2675,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "Take p06-t03 of the narration, one ElevenLabs generation (566 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Take p06-t03 of the narration, one ElevenLabs generation (566 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2536,7 +2752,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p07-t03",
@@ -2554,16 +2806,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "Take p07-t03 of the narration, one ElevenLabs generation (178 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Take p07-t03 of the narration, one ElevenLabs generation (178 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2625,7 +2883,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p08-t05",
@@ -2643,16 +2937,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "Take p08-t05 of the narration, one ElevenLabs generation (362 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Take p08-t05 of the narration, one ElevenLabs generation (362 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2714,7 +3014,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p09-t02",
@@ -2732,16 +3068,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "Take p09-t02 of the narration, one ElevenLabs generation (364 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Take p09-t02 of the narration, one ElevenLabs generation (364 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2803,7 +3145,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p10-t01",
@@ -2821,16 +3199,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "Take p10-t01 of the narration, one ElevenLabs generation (149 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Take p10-t01 of the narration, one ElevenLabs generation (149 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2892,7 +3276,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p11-t01",
@@ -2910,16 +3330,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "Take p11-t01 of the narration, one ElevenLabs generation (165 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Take p11-t01 of the narration, one ElevenLabs generation (165 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -2981,7 +3407,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p12-t02",
@@ -2999,16 +3461,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "Take p12-t02 of the narration, one ElevenLabs generation (644 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Take p12-t02 of the narration, one ElevenLabs generation (644 credits). Row replaces the single row voice-magellan (18 December 2026); nothing is cleared by it: no entitlement decision, rights review or terms reading is recorded, commercial_use stays unverified. EARLIER ROW NOTE, kept word for word: The repository records only that commercial use is allowed on the owner's Creator plan 'owner to re-confirm for this voice'; the owner later answered \"Personal plan\" about the drafting sessions, which is a statement of account type, not a legal conclusion. The provider's terms (elevenlabs.io) were refused by the proxy. Evidence file is the repository's own record, not the terms. HOLD: owner to confirm. Update 18 December 2026: a read-only account check is recorded at rights/voice-entitlement-check-20261218.json (plan tier and status at the time of the check; it does not establish the tier at generation time, the voice owner's conditions or the commercial terms), so commercial_use stays unverified. MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -3070,7 +3538,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "voice-narration-master-v5",
@@ -3080,16 +3584,22 @@
    ],
    "source_url": null,
    "sha256": "1f70007f2c85265ffa0ba50d75e052e3d7e54b88952d530b9142bc79548a5ed0",
-   "licence": "No licence of its own: a deterministic join (decode, place at timing-v5 starts, room tone between, 5 ms edge crossfades; 24-bit mono WAV, not normalised) of the twelve selected ElevenLabs takes listed in dependencies. The takes' terms and the voice owner's conditions apply to it; none is read here.",
+   "licence": "No licence of its own: a deterministic join (decode, place at timing-v5 starts, room tone between, 5 ms edge crossfades; 24-bit mono WAV, not normalised) of the twelve selected ElevenLabs takes listed in dependencies. The takes' terms and the voice owner's conditions apply to it; the provider terms were read 24 December 2026 and the voice owner's conditions were not.",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": false,
-   "notes": "The joined narration is an assembly, not an API output: origin script_synthesised, ai_generated false describes the join operation only; its inputs are model-made (synthetic voice), disclosed in rights/disclosure.json (synthetic_voice true). No ownership is claimed. The file is private media outside git (media/narration-master-v5/, listed by hash in .media.json); it is a file under the title root at the digest above. The creation verification is a HOLD shell: nobody other than the producer has verified the creation, so no PASS decision is recorded.",
+   "notes": "The joined narration is an assembly, not an API output: origin script_synthesised, ai_generated false describes the join operation only; its inputs are model-made (synthetic voice), disclosed in rights/disclosure.json (synthetic_voice true). No ownership is claimed. The file is private media outside git (media/narration-master-v5/, listed by hash in .media.json); it is a file under the title root at the digest above. The creation verification is a HOLD shell: nobody other than the producer has verified the creation, so no PASS decision is recorded. Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "script_synthesised",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -3181,7 +3691,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p08-s44-t01",
@@ -3199,16 +3745,22 @@
     "path": "voice/takes-20261217/takes-v7.json",
     "sha256": "e00ddc74ed5989f48e3ecdf4a162a684ef5e4337a3f763308dd3ac1b72aa636d"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "One ElevenLabs generation of one sentence (59 included plan credits, 22 December 2026; no purchase or overage). Synthetic voice. Nothing is cleared: no entitlement decision, rights review or terms reading is recorded.",
+   "notes": "One ElevenLabs generation of one sentence (59 included plan credits, 22 December 2026; no purchase or overage). Synthetic voice. Nothing is cleared: no entitlement decision, rights review or terms reading is recorded. Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -3260,7 +3812,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p12-s71-t02",
@@ -3278,16 +3866,22 @@
     "path": "voice/takes-20261217/takes-v7.json",
     "sha256": "e00ddc74ed5989f48e3ecdf4a162a684ef5e4337a3f763308dd3ac1b72aa636d"
    },
-   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); terms not read",
+   "licence": "ElevenLabs Voice Library professional voice \"Magellan - Deep Documentary Narrator\" (id CJlEMfhTiz6ruIfdcWB8); provider terms (non-EEA, 9 October 2026) read 24 December 2026; voice-owner conditions not read",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": true,
-   "notes": "One ElevenLabs generation of one sentence (77 included plan credits, 22 December 2026; no purchase or overage). Synthetic voice. Nothing is cleared: no entitlement decision, rights review or terms reading is recorded.",
+   "notes": "One ElevenLabs generation of one sentence (77 included plan credits, 22 December 2026; no purchase or overage). Synthetic voice. Nothing is cleared: no entitlement decision, rights review or terms reading is recorded. Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -3339,7 +3933,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p08-t07",
@@ -3349,16 +3979,22 @@
    ],
    "source_url": null,
    "sha256": "10c3b94a6b6810d5d2b31d71962849642933210a5ef58f72dea02816a29cc9c5",
-   "licence": "No licence of its own: a deterministic join of ElevenLabs takes listed in dependencies. The takes' terms and the voice owner's conditions apply to it; none is read here.",
+   "licence": "No licence of its own: a deterministic join of ElevenLabs takes listed in dependencies. The takes' terms and the voice owner's conditions apply to it; the provider terms were read 24 December 2026 and the voice owner's conditions were not.",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": false,
-   "notes": "A join in PCM of an earlier take and one corrected sentence; no gain. Synthetic voice throughout. File is private media outside git.",
+   "notes": "A join in PCM of an earlier take and one corrected sentence; no gain. Synthetic voice throughout. File is private media outside git. Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "script_synthesised",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -3418,7 +4054,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "p12-t04",
@@ -3428,16 +4100,22 @@
    ],
    "source_url": null,
    "sha256": "faf2084e2f7f45fe95a152a830769b7eca77e0a4dd47f326a988e722c7bc979c",
-   "licence": "No licence of its own: a deterministic join of ElevenLabs takes listed in dependencies. The takes' terms and the voice owner's conditions apply to it; none is read here.",
+   "licence": "No licence of its own: a deterministic join of ElevenLabs takes listed in dependencies. The takes' terms and the voice owner's conditions apply to it; the provider terms were read 24 December 2026 and the voice owner's conditions were not.",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": false,
-   "notes": "A join in PCM of an earlier take and one corrected sentence; no gain. Synthetic voice throughout. File is private media outside git.",
+   "notes": "A join in PCM of an earlier take and one corrected sentence; no gain. Synthetic voice throughout. File is private media outside git. Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "script_synthesised",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -3497,7 +4175,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "voice-narration-master-v7",
@@ -3507,16 +4221,22 @@
    ],
    "source_url": null,
    "sha256": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7",
-   "licence": "No licence of its own: a deterministic join of ElevenLabs takes listed in dependencies. The takes' terms and the voice owner's conditions apply to it; none is read here.",
+   "licence": "No licence of its own: a deterministic join of ElevenLabs takes listed in dependencies. The takes' terms and the voice owner's conditions apply to it; the provider terms were read 24 December 2026 and the voice owner's conditions were not.",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
    "ai_generated": false,
-   "notes": "PROPOSED, not in any mix (the current mix uses master v5). Synthetic voice: ElevenLabs, model eleven_v4, Voice Library professional voice Magellan; included plan credits only, the two corrected sentences 59 and 77 credits, title total 8,890 of 11,700; no purchase. The plan in force at each generation is not recorded (creator tier was read from the account on 18 December, after the first takes). The producer verified the words with two recognisers; no person has listened. commercial_use stays unverified.",
+   "notes": "PROPOSED, not in any mix (the current mix uses master v5). Synthetic voice: ElevenLabs, model eleven_v4, Voice Library professional voice Magellan; included plan credits only, the two corrected sentences 59 and 77 credits, title total 8,890 of 11,700; no purchase. The plan in force at each generation is not recorded (creator tier was read from the account on 18 December, after the first takes). The producer verified the words with two recognisers; no person has listened. commercial_use stays unverified. Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "script_synthesised",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -3606,7 +4326,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "model-elevenlabs-v4",
@@ -3619,16 +4375,22 @@
     "path": "voice/takes-20261217/takes-v5.json",
     "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
    },
-   "licence": "ElevenLabs terms for generated output (model eleven_v4, one flow); not read",
+   "licence": "ElevenLabs terms for generated output (model eleven_v4, one flow); non-EEA terms of 9 October 2026 read 24 December 2026",
    "licence_evidence": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+    "url": "https://elevenlabs.io/terms-of-use",
+    "issuer": "ElevenLabs",
+    "fetched_at": "2026-12-24T05:18:00Z",
+    "version": "Last Updated: 09 October 2026",
+    "excerpt": true,
+    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
    },
    "commercial_use": "unverified",
    "regions": [],
    "attribution": null,
    "ai_generated": true,
-   "notes": "The only generative model whose output is in the film so far (music stems, when made, get their own rows). No generative model makes any picture. Takes and credits are in takes-v5.json; verification in voice/takes-20261217/narration-verification-v5.json and voice/narration-verification.json (bound to script v7.5). MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root).",
+   "notes": "Other AI-generated material in the film has its own rows: the ACE-Step v1 3.5B music stems, and the FLUX.1 schnell next-film image of the end sequence (row ai-still-ocean-first-image). Corrected 24 December 2026. Takes and credits are in takes-v5.json; verification in voice/takes-20261217/narration-verification-v5.json and voice/narration-verification.json (bound to script v7.5). MIGRATION 2026-12-18: the provider's terms, voice-library addendum and publishing help are in the private catalogue (ORIGIN_TEXT_VERIFIED, 18 December 04:36Z) and are listed here by hash; no reading of them for this use (commercial use of a Voice Library professional voice on the plan in force at generation) is recorded, so commercial_use stays unverified. The sole hash on this row is the takes record, not an output hash: the contract wants one output hash per model-made row, and the narration is twelve selected takes plus a joined master (schema question for root). Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
    "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
@@ -3677,7 +4439,43 @@
    "plan_read_later_20261223": {
     "path": "rights/voice-entitlement-check-20261223.json",
     "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   }
+   },
+   "licence_evidence_earlier": {
+    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
+    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
+   },
+   "licence_documents_read_20261224": [
+    {
+     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
+     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
+     "url": "https://elevenlabs.io/terms-of-use",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
+    },
+    {
+     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
+     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
+     "url": "https://elevenlabs.io/vla",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated 21 December 2026",
+     "excerpt": true,
+     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
+    },
+    {
+     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
+     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
+     "url": "https://elevenlabs.io/use-policy",
+     "issuer": "ElevenLabs",
+     "fetched_at": "2026-12-24T05:18:00Z",
+     "version": "Last Updated: 09 October 2026",
+     "excerpt": true,
+     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
+    }
+   ]
   },
   {
    "id": "script-earth-stops-v7.7",
@@ -9311,5 +10109,15 @@
  "updates_20261224_release_gate_check": {
   "record": "rights/release-check-20261224.json",
   "changed": "six Inter rows and the Marcellus, Cormorant Garamond and DM Sans rows carry new non-producer review records under rights/reviews-20261224/; three font rows now name a copy under rights/fonts/ and the licence file of the published package. No commercial_use or region value of any row was changed."
+ },
+ "updates_20261224_terms_read": {
+  "at": "2026-12-24T05:18:00Z",
+  "by": "model-reviewer-releasegate-claude",
+  "rows": 19,
+  "what": "owner allowed elevenlabs.io, help.elevenlabs.io and support.google.com; terms, addendum and use policy read and bound to the voice and voice-model rows; no commercial_use or region value changed; earlier review records unchanged",
+  "record": {
+   "path": "rights/pages/fetch-record-20261224-terms.json",
+   "sha256": "46727f154b7b6f945b99fcbf5beedbfd6164285beba1a7574247a77dce72537f"
+  }
  }
 }
