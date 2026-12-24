@@ -48,9 +48,21 @@ def main(model):
             outside = cv2.resize(big, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
             alpha, hard = alpha * (1 - outside), hard & (outside < 0.5)
         alpha = cv2.erode(alpha, np.ones((2, 2), np.uint8))
+        luma = im @ np.float32([0.299, 0.587, 0.114])
+        if key == "anchor-mini-default":
+            # near-white source wall kept between her hair and its loose strands. Beside the face only
+            # (x < 320 or x > 640), so her eyes and teeth are never touched.
+            pale = luma > 222
+            pale[720:] = False
+            pale[:, 320:641] = False
+            alpha[pale] = 0
+        # give back drawn outline strokes the cut shaved off (dark pixels within 3 px, upper wall only)
+        near = cv2.distanceTransform(1 - hard.astype(np.uint8), cv2.DIST_L2, 3) <= 3
+        line = near & (luma < 170)
+        line[1200:] = False
+        alpha[line] = 1
         bg = np.zeros((H, W, 3), np.float32)
         bg[:FLOOR_Y], bg[FLOOR_Y:] = WALL, FLOOR
-        bg[FLOOR_Y - 1:FLOOR_Y + 1] = WALL * 0.45 + FLOOR * 0.55
         ys, xs = np.nonzero(hard)
         foot = xs[ys > ys.max() - 60]
         shade = np.zeros((H, W), np.float32)
@@ -58,13 +70,13 @@ def main(model):
                     (int((foot.max() - foot.min()) / 2) + 22, 22), 0, 0, 360, 1.0, -1)
         bg = bg * (1 - cv2.GaussianBlur(shade, (0, 0), 11)[..., None] * 0.28)
         done = np.clip(im * alpha[..., None] + bg * (1 - alpha[..., None]) + 0.5, 0, 255).astype(np.uint8)
-        dest = HERE / f"{key}--bd.png"
+        dest = HERE / f"{key}--bd2.png"
         Image.fromarray(done).save(dest)
         solid = alpha >= 1
         record[key] = {"source": rel, "source_sha256": sha(ROOT / rel), "output": dest.name,
                        "output_sha256": sha(dest), "figure_pixels_kept": int(solid.sum()),
                        "figure_pixels_changed": int((done[solid] != im.astype(np.uint8)[solid]).any(axis=1).sum())}
-    (HERE / "record.json").write_text(json.dumps({
+    (HERE / "record-bd2.json").write_text(json.dumps({
         "made": "2026-12-24", "generator": None,
         "cut_out_model": {"repo": "skytnt/anime-seg", "file": "isnetis.onnx", "sha256": MODEL_SHA},
         "backdrop": {"wall_rgb": WALL.tolist(), "floor_rgb": FLOOR.tolist(), "floor_y": FLOOR_Y},

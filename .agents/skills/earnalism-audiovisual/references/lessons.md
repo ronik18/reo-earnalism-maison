@@ -497,3 +497,6 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
   leaves visible rectangles and stair-stepped blocks (Kabuliwala round 2: high patch faults on 4 of 6 candidates). Keep
   masked inpainting for small local fixes. To make a background plain, composite the figure on one plain plate. The
   pixel check "nothing changed outside the mask" passed: it says nothing about how the inside of the mask looks.
+- **PI-0193, proposed.** A cut-out figure on a plain backdrop can lose outline strokes, keep old background between
+  loose strands and show a seam at the floor line. "No figure pixel changed" sees none of these: enlarge the outline,
+  hair and floor line before review.
