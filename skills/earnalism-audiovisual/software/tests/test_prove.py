@@ -944,6 +944,7 @@ class ScoreAndGateTests(Base):
         doc = self.frozen()
         self.assertEqual(prove.score_summary(self.root, doc, "v1"),
                          {"version": "v1", "reviewers": [], "median": None, "independent_reviewers": 0,
+                          "independent_medians": dict.fromkeys(DIMENSIONS), "independent_median": None,
                           "dimension_medians": dict.fromkeys(DIMENSIONS), "unscored": DIMENSIONS,
                           "not_inspected": ["visual", "audio", "full_master"]})
         prove.record_score(self.root, "v1", "reviewer-a", all_scores(9),
@@ -1051,6 +1052,23 @@ class VerdictTests(Base):
         self.assertTrue(got["reasons"][2].startswith("no independent reviewer inspected the whole master"))
         self.assertEqual(got["reasons"][3:], ["not inspected by any reviewer: everything"])
 
+    def test_maker_and_sample_marks_do_not_lift_the_score(self):
+        self.frozen()
+        self.accept_everything(score=8.8)                               # the independent whole-master reviewer: 88
+        for name in ("maker-1", "maker-2"):
+            prove.record_score(self.root, "v1", name, all_scores(10), dict(INSPECTED), now=LATER)
+        prove.record_score(self.root, "v1", "sampler", all_scores(10), dict(INSPECTED, full_master=False),
+                           independent=True, now=LATER)
+        got = prove.verdict(self.root, "v1")
+        self.assertEqual(got["verdict"], "ACCEPTANCE PENDING")
+        self.assertTrue(got["reasons"][0].startswith("the independent whole-master score 88 is below"), got["reasons"])
+
+    def test_a_voice_or_music_score_needs_a_reviewer_who_heard_it(self):
+        row = {"inspected": {"frames": 10, "audio_heard": False, "full_master": True, "not_inspected": []}}
+        self.assertFalse(prove._inspected(row, "voice_music_captions"))
+        self.assertTrue(prove._inspected(row, "motion_continuity"))
+        self.assertFalse(prove._inspected({"inspected": dict(row["inspected"], frames=0)}, "motion_continuity"))
+
     def test_what_no_reviewer_inspected_holds_the_verdict(self):
         self.frozen()
         self.accept_everything(inspected=dict(INSPECTED, not_inspected=["captions"]))
@@ -1071,7 +1089,8 @@ class VerdictTests(Base):
                          ("ACCEPTANCE PENDING", ["dimension audio has no score: no reviewer inspected it"]))
         prove.record_score(self.root, "v1", "listener", dict(all_scores(None), audio=9),
                            {"frames": 0, "audio_heard": True, "full_master": True,
-                            "not_inspected": [d for d in DIMENSIONS if d != "audio"]}, now=LATER)
+                            "not_inspected": [d for d in DIMENSIONS if d != "audio"]},
+                           independent=True, now=LATER)
         got = prove.verdict(self.root, "v1")
         self.assertEqual((got["verdict"], got["score"]), ("ACCEPTED", 94.5))
 
@@ -1174,7 +1193,7 @@ class VerdictTests(Base):
         prove.resolve_defect(self.root, "D-001", "wontfix", {"reason": "a fade"}, "root", LATER, owner_quote="It is a fade.")
         prove.record_score(self.root, "v1", "listener", dict(all_scores(None), audio=9),
                            {"frames": 0, "audio_heard": True, "full_master": True,
-                            "not_inspected": [d for d in DIMENSIONS if d != "audio"]}, now=LATER)
+                            "not_inspected": [d for d in DIMENSIONS if d != "audio"]}, independent=True, now=LATER)
         got = prove.verdict(self.root, "v1")
         self.assertEqual((got["verdict"], got["reasons"], got["score"]), ("ACCEPTED", [], 99.0))
 

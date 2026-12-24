@@ -176,7 +176,7 @@ def test_orchestrate_waits_on_root_until_review(tmp_path):
     [req] = [s for s in steps if s.state == "adherence_request"]
     assert req.argv[:1] == ["shot-score"] and "--request" in req.argv and req.waiting_on == ""
     assert not [s for s in steps if s.state == "shot_score"]
-    assert not [s for s in steps if s.state == "stills_pick" and s.waiting_on == "owner"]     # the pick waits for the score
+    assert not [s for s in steps if s.state == "stills_pick" and s.waiting_on == "reviewer"]     # the pick waits for the score
     assert orchestrate.ROOT == "root" and orchestrate.WAITS["adherence_review"] == "root"
     orchestrate.check_argv(req.argv)
     with pytest.raises(ValueError):
@@ -187,7 +187,7 @@ def test_orchestrate_waits_on_root_until_review(tmp_path):
     assert wait.waiting_on == "root" and wait.argv is None and wait.job_id == flow.STILLS
     assert [Path(p).name for p in wait.paths] == [f"review-request-{flow.STILLS}-1.json"]
     assert not [s for s in steps if s.state in ("shot_score", "adherence_request")]
-    assert not [s for s in steps if s.state == "stills_pick" and s.waiting_on == "owner"]
+    assert not [s for s in steps if s.state == "stills_pick" and s.waiting_on == "reviewer"]
     # the summary lists the request files for root
     res = orchestrate.run(t.root, t.config(), 1, runner=flow.real_runner, now=lambda: NOW)
     text = Path(res["summary"]).read_text()
@@ -207,5 +207,5 @@ def test_orchestrate_waits_on_root_until_review(tmp_path):
         assert run(*s.argv)[0] == 0
     steps = _scan(t)
     assert not [s for s in steps if s.state in ("shot_score", "adherence_request", "adherence_review")]
-    assert [s.waiting_on for s in steps if s.state == "stills_pick"] == ["owner"] * 2      # the owner's pick, once scored
+    assert [s.waiting_on for s in steps if s.state == "stills_pick"] == ["reviewer"] * 2      # the reviewer's pick, once scored
     assert shotscore.read_scores(t.root, 1)[f"{t.sids[0]}-1"]["status"] == "pass"

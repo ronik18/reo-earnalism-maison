@@ -116,10 +116,10 @@ def test_confirmed_vcsl_arc_waits_frozen(slug):
     got, p2 = golden_waits(slug), frozen()["p2_waits"][slug]
     assert got == frozen()["vcsl_arc_waits"][slug]
     assert got != p2
-    first = p2.index(["film", None, "owner"]) + 3   # after the stills pick, the clips spec wait and the clips compute row
+    first = p2.index(["film", None, "reviewer"]) + 3   # after the stills pick, the clips spec wait and the clips compute row
     assert p2[first - 2:first] == [["film", None, "operator"], ["film", None, "compute"]]
     assert got[:first] == p2[:first]
-    assert got[-3:] == p2[-3:] and p2[-3] == ["watch", "G5", "owner"]
+    assert got[-3:] == p2[-3:] and p2[-3] == ["watch", "G5", "reviewer"]
     assert [r for r in p2[first:-3] if r[2] == "compute"] != [] and [r for r in got[first:-3] if r[2] == "compute"] == []
     assert [r for r in p2[first:-3] if r[2] == "root"] == [r for r in got[first:-3] if r[2] == "root"]   # the clips review
 

@@ -1312,6 +1312,10 @@ def record_score(root, version, reviewer, scores, inspected, independent=False, 
                                        "notes": notes or "", "at": _at(now)})
 
 
+HEARD_DIMENSION = re.compile(r"audio|voice|music|sound")
+SEEN_DIMENSION = re.compile(r"visual|motion|composition|picture")
+
+
 def _inspected(row, dimension) -> bool:
     """Whether the reviewer of a scorecard row inspected a dimension, by what the row itself says: the dimension is
     not in its not_inspected list, "audio" needs audio_heard and "visual" needs at least one frame read. A score for
@@ -1319,11 +1323,16 @@ def _inspected(row, dimension) -> bool:
     seen = row["inspected"]
     if dimension in seen["not_inspected"]:
         return False
-    if dimension == "audio":
+    if HEARD_DIMENSION.search(dimension):           # by what the id names, not only the literal "audio"
         return bool(seen["audio_heard"])
-    if dimension == "visual":
+    if SEEN_DIMENSION.search(dimension):
         return seen["frames"] > 0
     return True
+
+
+def _medians(rows, dims) -> dict:
+    return {d: _median([r["scores"][d] for r in rows if r["scores"].get(d) is not None and _inspected(r, d)])
+            for d in dims}
 
 
 def _weighted(contract, values):
@@ -1342,13 +1351,16 @@ def score_summary(root, contract, version) -> dict:
                         when nobody did: an audio score from a reviewer who did not hear the film does not count)
     unscored            the dimensions nobody who inspected them scored
     median              the weighted 0-100 total of the dimension medians; None while any dimension is unscored
+    independent_medians, independent_median
+                        the same two figures from the independent reviewers who went through the whole master only:
+                        a maker's or a sample reviewer's marks never lift the score acceptance rests on
     not_inspected       what no reviewer inspected: "visual" (no frame read), "audio" (nobody heard it), "full_master"
                         (nobody went through the whole master), and every item all reviewers list as not inspected"""
     vid = "v1" if version == "baseline" else version
     rows = scores(root, vid)
     dims = [d["id"] for d in contract["scorecard"]["dimensions"]]
-    medians = {d: _median([r["scores"][d] for r in rows if r["scores"].get(d) is not None and _inspected(r, d)])
-               for d in dims}
+    medians = _medians(rows, dims)
+    own = _medians([r for r in rows if r["independent"] and r["inspected"]["full_master"]], dims)
     missing = []
     if not any(r["inspected"]["frames"] > 0 for r in rows):
         missing.append("visual")
@@ -1363,6 +1375,7 @@ def score_summary(root, contract, version) -> dict:
             "reviewers": [{"reviewer": r["reviewer"], "independent": r["independent"],
                            "score": _weighted(contract, r["scores"]), "inspected": r["inspected"]} for r in rows],
             "median": _weighted(contract, medians),
+            "independent_medians": own, "independent_median": _weighted(contract, own),
             "independent_reviewers": sum(1 for r in rows if r["independent"]),
             "dimension_medians": medians, "unscored": [d for d in dims if medians[d] is None],
             "not_inspected": missing}
@@ -1520,6 +1533,18 @@ def verdict(root, version) -> dict:
         if not whole:
             reasons.append("no independent reviewer inspected the whole master: acceptance needs a scorecard from a "
                            "reviewer who took no part in making the film and went through the full master")
+        else:                   # the same bar on the independent whole-master marks alone (24 December 2026)
+            own = card["independent_medians"]
+            reasons += [f"dimension {d} has no score from an independent reviewer of the whole master"
+                        for d, m in own.items() if m is None and card["dimension_medians"][d] is not None]
+            if (card["independent_median"] is not None and card["independent_median"] < threshold
+                    and card["median"] >= threshold):
+                reasons.append(f"the independent whole-master score {_g(card['independent_median'])} is below the "
+                               f"threshold {_g(threshold)}; other marks do not lift it")
+            if floor is not None:
+                reasons += [f"dimension {d} independent median {_g(m)} is below the floor {_g(floor / 10)}"
+                            for d, m in own.items()
+                            if m is not None and m < floor / 10 <= card["dimension_medians"][d]]
         reasons += [f"not inspected by any reviewer: {item}" for item in card["not_inspected"]
                     if item not in card["unscored"] and not (item == "full_master" and not whole)]
     reasons += _budget_reasons(contract, entry)

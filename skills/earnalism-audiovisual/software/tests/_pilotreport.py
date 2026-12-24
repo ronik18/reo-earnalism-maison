@@ -194,7 +194,7 @@ GAPS = {
     "import:local-music": "a zero-spend local import `make` could run (not in `MAKE_ALLOWED`)",
     "episodes:plan": "`episodes --plan` is not in `MAKE_ALLOWED`; the episode names are root's authored phrases",
     "bundle-audio": "the operator's command (simulated record-only in the harness)",
-    "owner:pick": "a pick the owner chose to make (the episodic flow's pick); since 24 December 2026 it waits on a "
+    "owner:pick": "a pick the owner chose to make (the episodic flow's pick); it waits on a "
                   "reviewer",
     "rerun": "`make` stops after one orchestrate hand-over (\"nobody waits on it\"); someone must invoke it again",
     "words": "the words cell's transcripts are an operator Colab step; no `asr` rate exists (R9)",
@@ -342,7 +342,7 @@ AUTOMATION = {
                               "`MAKE_ALLOWED`); the owner's G6 still follows"),
     "frames:closing": (CHECKED, "only when read from a `closing` field of the source (book production); never when "
                                 "make would invent the spoken words (author text and rights)"),
-    "owner:pick": (HUMAN, "a pick the owner chose to make; since 24 December 2026 the pick waits on a reviewer"),
+    "owner:pick": (HUMAN, "a pick the owner chose to make; the pick waits on a reviewer"),
     "setup:title-caps": (HUMAN, "shared budget config; the default applies with no per-title action, and changing it "
                                 "is root's or the owner's authority"),
     "setup:rates": (HUMAN, "shared rates and caps; no per-title action, and changing them is root's or the owner's "
@@ -355,8 +355,7 @@ DESIGNED_TOUCHES = {
     "owner designed": (HUMAN, "the owner's gates (G1 rights, G2 spend, G6 release): money, rights and publishing stay "
                               "the owner's"),
     "reviewer": (CHECKED, "the independent reviewer's creative gates (G3, G4, G5, the input confirmations, picks and "
-                          "promo drafts): a model or agent that did not make the work; no person is asked (24 December "
-                          "2026)"),
+                          "promo drafts): a model or agent that did not make the work; no person is asked"),
     "root": (HUMAN, "root's ElevenLabs orders (spend, credentials, a root-only provider mutation) and root's adherence "
                     "reviews (a quality gate; could be an agent step, not make's)"),
     "compute": (HUMAN, "compute dispatch is Modal spend through the integration line's modal-jobs workflow only"),

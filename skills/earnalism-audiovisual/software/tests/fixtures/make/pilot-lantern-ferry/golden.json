@@ -108,7 +108,7 @@
      "wrote": [
       "production/audiovisual/<SLUG>/make/state.json",
       "production/audiovisual/<SLUG>/record.json",
-      "production/audiovisual/<SLUG>/review/independent/make_input-91599447a8aa.json"
+      "production/audiovisual/<SLUG>/review/independent/make_input-<SHA12>.json"
      ]
     }
    ]
@@ -130,7 +130,7 @@
      "wrote": [
       "production/audiovisual/<SLUG>/make/state.json",
       "production/audiovisual/<SLUG>/record.json",
-      "production/audiovisual/<SLUG>/review/independent/make_input-c0f3fa9073f2.json"
+      "production/audiovisual/<SLUG>/review/independent/make_input-<SHA12>.json"
      ]
     }
    ]
@@ -152,7 +152,7 @@
      "wrote": [
       "production/audiovisual/<SLUG>/make/state.json",
       "production/audiovisual/<SLUG>/record.json",
-      "production/audiovisual/<SLUG>/review/independent/make_input-61b43a7d964d.json"
+      "production/audiovisual/<SLUG>/review/independent/make_input-<SHA12>.json"
      ]
     }
    ]
@@ -337,7 +337,7 @@
      "what": "G3",
      "via": "file",
      "wrote": [
-      "production/audiovisual/<SLUG>/review/independent/narration_takes-82277480c629.json",
+      "production/audiovisual/<SLUG>/review/independent/narration_takes-<SHA12>.json",
       "production/audiovisual/<SLUG>/review/listening/82277480c629.json"
      ]
     }
@@ -820,7 +820,7 @@
      "via": "cli",
      "wrote": [
       "production/audiovisual/<SLUG>/record.json",
-      "production/audiovisual/<SLUG>/review/independent/film_master-6bc12888e1d8.json"
+      "production/audiovisual/<SLUG>/review/independent/film_master-<SHA12>.json"
      ]
     }
    ]
@@ -927,7 +927,7 @@
      "what": "G3 bn",
      "via": "file",
      "wrote": [
-      "production/audiovisual/<SLUG>/langs/bn/review/independent/narration_takes-c718fa310083.json"
+      "production/audiovisual/<SLUG>/langs/bn/review/independent/narration_takes-<SHA12>.json"
      ]
     }
    ]
@@ -1013,7 +1013,7 @@
      "via": "cli",
      "wrote": [
       "production/audiovisual/<SLUG>/langs/bn/record.json",
-      "production/audiovisual/<SLUG>/langs/bn/review/independent/film_master-31fa963e89da.json"
+      "production/audiovisual/<SLUG>/langs/bn/review/independent/film_master-<SHA12>.json"
      ]
     }
    ]
@@ -1539,7 +1539,7 @@
    "touch": "owner:pick",
    "rows": 0,
    "verdict": "keep human",
-   "why": "a pick the owner chose to make; since 24 December 2026 the pick waits on a reviewer"
+   "why": "a pick the owner chose to make; the pick waits on a reviewer"
   },
   {
    "touch": "rerun",
@@ -1563,7 +1563,7 @@
    "touch": "reviewer",
    "rows": 12,
    "verdict": "safe only if checked",
-   "why": "the independent reviewer's creative gates (G3, G4, G5, the input confirmations, picks and promo drafts): a model or agent that did not make the work; no person is asked (24 December 2026)"
+   "why": "the independent reviewer's creative gates (G3, G4, G5, the input confirmations, picks and promo drafts): a model or agent that did not make the work; no person is asked"
   },
   {
    "touch": "root",

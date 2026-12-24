@@ -522,3 +522,10 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
 - **PI-0203, failed.** A test run's temporary folder grew to 11 GB, filled the shared disk and broke a release
   assembly part way through. Give each test run its own temporary folder, delete it after the run, and have a long
   build read the free space and refuse before it starts.
+- **PI-0204, failed.** A release score pooled every reviewer's marks, so the maker's or a sample reviewer's high marks
+  could lift an independent score over the pass mark, and a voice and music category could be scored by a reviewer who
+  heard nothing. Acceptance now also holds the pass mark and floors on the independent whole-master marks alone.
+- **PI-0205, failed.** A change of who a wait is for left expected values in other test files stale, and negative
+  assertions naming the old waiter passed without testing anything; only the full suite in CI showed it. After a rule
+  change that renames a role or a wait, search every test for the old name and run the full suite before calling it
+  done.

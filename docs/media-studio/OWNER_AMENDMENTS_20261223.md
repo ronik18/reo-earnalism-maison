@@ -904,3 +904,25 @@ Reading: Earth contract version 10 removes the strike-through in R-E8 and in sce
 rebuilt to match. No threshold, gate, figure, narration word, caption or credit changes. It is not acceptance of the
 media, a rights clearance, new spending or permission to publish. (A pull-request comment had relayed the same words
 earlier; it was not acted on.)
+
+## CF. Earth priority: publication target and a stricter release score (24 December 2026)
+
+The owner sent in the session, headed "Earth priority update from Codex on Ronik's instruction" (the paragraph about
+the private billing portal is summarised because account data stays out of this public repository):
+
+> Target YouTube by 25 Dec 2026 18:02 IST only with a genuine independent FV-1 ≥95/100 on the exact master, every
+> higher existing rule, all mandatory evidence and zero additional expenditure. Carry this stricter release threshold
+> separately from the frozen contract. No new metered calls, credits, overages or Fable, no duplicate jobs. Continue
+> the existing maker and parallel no-cost checks now. Please report current render and blocker status on #136 without
+> sensitive information.
+>
+> [Summarised: paid-plan coverage of the narration's generation dates and the narration voice's identity and notice
+> period were reported as verified privately. Keep account, invoice and balance data out of GitHub.] Cross-check the
+> 14 source events and saved terms before any clearance. Validate R-G1 original registration and budgets, R01–06, full
+> motion, ASR and all caption timings. Use verified unchanged audio evidence only where allowed. No invented
+> perception, reviewer or grant. Exclude unqualified/partial and maker marks from the 95 decision. A synthetic test on
+> prove.py indicates the alias check may let a 90 become 95 when unqualified scores are pooled. Require a separately
+> authenticated full-cut FV-1 result. Preserve all platform checks and report the concrete missing input if blocked.
+
+Reading: a release rule for the Earth flagship on top of contract v10, which is not edited. Publishing stays the
+owner's press. No paid call of any kind (Gemini review included) is made under this instruction.

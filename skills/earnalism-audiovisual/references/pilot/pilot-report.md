@@ -41,7 +41,7 @@ Every row where someone other than the designed owner and reviewer gates must ac
 | `import:local-music` | operator | 2 | 0 | 0 | 0 | a zero-spend local import `make` could run (not in `MAKE_ALLOWED`) |
 | `episodes:plan` | operator | 0 | 1 | 0 | 0 | `episodes --plan` is not in `MAKE_ALLOWED`; the episode names are root's authored phrases |
 | `bundle-audio` | operator | 1 | 1 | 0 | 0 | the operator's command (simulated record-only in the harness) |
-| `owner:pick` | — | 0 | 0 | 0 | 0 | a pick the owner chose to make (the episodic flow's pick); since 24 December 2026 it waits on a reviewer |
+| `owner:pick` | — | 0 | 0 | 0 | 0 | a pick the owner chose to make (the episodic flow's pick); it waits on a reviewer |
 | `rerun` | — | 0 | 0 | 0 | 0 | `make` stops after one orchestrate hand-over ("nobody waits on it"); someone must invoke it again |
 | `words` | operator | 0 | 0 | 0 | 1 | the words cell's transcripts are an operator Colab step; no `asr` rate exists (R9) |
 
@@ -90,11 +90,11 @@ Verdicts: safe, safe only as a proposal, safe only if checked, keep human. A row
 | `import:local-music` | 2 | safe | a zero-spend import of make's own local CC0 composition |
 | `episodes:plan` | 1 | safe | `episodes --plan` is deterministic from the measured timing and the owner sees it at G5; the episode names stay root's authored phrases (or a proposal root reviews) |
 | `bundle-audio` | 2 | safe only if checked | only if it writes locally and uploads or stages nothing (to confirm before it joins `MAKE_ALLOWED`); the owner's G6 still follows |
-| `owner:pick` | 0 | keep human | a pick the owner chose to make; since 24 December 2026 the pick waits on a reviewer |
+| `owner:pick` | 0 | keep human | a pick the owner chose to make; the pick waits on a reviewer |
 | `rerun` | 0 | safe | make carrying on past a hand-over nobody waits on spends nothing and skips no gate |
 | `words` | 0 | keep human | the words cell is an operator Colab step with no `asr` rate (R9); a paid run needs its rate and the operator's dispatch |
 | `owner designed` | 4 | keep human | the owner's gates (G1 rights, G2 spend, G6 release): money, rights and publishing stay the owner's |
-| `reviewer` | 12 | safe only if checked | the independent reviewer's creative gates (G3, G4, G5, the input confirmations, picks and promo drafts): a model or agent that did not make the work; no person is asked (24 December 2026) |
+| `reviewer` | 12 | safe only if checked | the independent reviewer's creative gates (G3, G4, G5, the input confirmations, picks and promo drafts): a model or agent that did not make the work; no person is asked |
 | `root` | 5 | keep human | root's ElevenLabs orders (spend, credentials, a root-only provider mutation) and root's adherence reviews (a quality gate; could be an agent step, not make's) |
 | `compute` | 2 | keep human | compute dispatch is Modal spend through the integration line's modal-jobs workflow only |
 

@@ -782,6 +782,8 @@ def _masks(h, title):
 
     def mask(t):
         t = re.sub(r"[0-9a-f]{64}", "<SHA>", str(t).replace(root, "<ROOT>").replace(base, "<TMP>"))
+        # a review record is named after the first 12 hex of the file it reviewed, whose bytes differ by ffmpeg build
+        t = re.sub(r"(review/independent/[a-z_]+-)[0-9a-f]{12}(?=\.json)", r"\1<SHA12>", t)
         for k in range(len(base), 1, -1):
             if t.endswith(base[:k]):
                 t = t[:-k] + "<TMP>..."
