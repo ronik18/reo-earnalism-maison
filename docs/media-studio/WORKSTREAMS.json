@@ -1,7 +1,7 @@
 {
  "schema": "media-studio.workstreams/1",
  "authority": "owner, 17 December 2026: OWNER_AMENDMENTS_20261217.md section B (allocation) and section A item 4 (compliance)",
- "updated_at": "2026-12-23T04:33:49Z",
+ "updated_at": "2026-12-24T04:03Z",
  "integration_owner": "claude",
  "id_note": "Workstream ids carry the prefix WS- because B1, B2, C and D are also row ids of the 29-row matrix (trace:) and package ids of TASK_LEDGER.json (ledger:).",
  "rules": [
@@ -471,6 +471,32 @@
    "gpu": null,
    "handoff": "",
    "integration": "root (WS-G): skill entry point, CLI, registry, mirror, intelligence files"
+  },
+  {
+   "id": "WS-A6",
+   "title": "Thakurda: root's separate private draft candidate",
+   "requirements": [
+    "owner instruction of 24 December 2026: complete the four films, using Codex or root's own skills"
+   ],
+   "writer": "claude",
+   "reviewer": "independent viewer who did not assemble it; codex (audit)",
+   "base_commit": "c6661ffb3f0228e917187a1534ddd985f91564be",
+   "branch": "claude/wonderful-bardeen-s9k90x",
+   "claimed_paths": [
+    "production/audiovisual/thakurda-root-cut/**"
+   ],
+   "acceptance": "private draft only; WS-B2's timeline and paths are not edited; repairs laid only if independently reviewed; no self-acceptance, no publication",
+   "dependencies": [
+    "current cut or clean sources readable in this container",
+    "native listener for the two pickups"
+   ],
+   "status": "[2026-12-24] ACTIVE: feasibility and build. Codex has not replied on the pull request since 2026-12-23T18:26Z.",
+   "next_action": "rebuild from clean sources if they are here; otherwise name exactly what is missing",
+   "blocker": "none yet",
+   "evidence": [],
+   "gpu": "none",
+   "handoff": "pull request 136 comment",
+   "integration": "claude"
   }
  ]
 }
