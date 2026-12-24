@@ -27,3 +27,32 @@ Light glosses: Bargi, "the Maratha horsemen come again" (10); apurba, "a choice 
 - 93: "rajaser chhuri" read as a Rodgers (Sheffield) knife in village pronunciation.
 - 120: the source sentence on the debts of kisses and caresses opens a relative clause (je) that never closes. Read as a misprint for se, "those debts"; nothing supplied. To be checked against the scan.
 - 135: whom the sister calls terrifying is not stated; read as teasing her husband, who has just said Apurba is afraid of "us".
+
+## 2026-12-24: brought up to the corrected original
+
+The Bengali was corrected to the 1894 print (`docs/evidence/original-reviews/samapti/corrections.md`): source sha256 `1f3b9290…` to `4a8f6581…`. All 89 paragraphs that differ were read again, old and new Bengali against the English. 147 paragraphs against 147, kinds equal, one unit. English sha256 now `84485ec322c6851334d1a3442112875e1cac9c8814921f9c2d572ce71ded34d2`. Where this section differs from the text above, this section is the later reading. The review rounds in this folder scored the earlier texts.
+
+### Changed (3)
+- **53** `দুর্বোধ্য` to `দুর্বাধ্য` (hard to make obedient, not hard to understand).
+  - Old: "this unfathomable heart has got to be tamed."
+  - New: "this unruly heart has got to be tamed."
+- **90** `না!` to `না।` (the print ends the narrator's remark with a full stop).
+  - Old: "one cannot expect a reply from a young girl!"
+  - New: "one cannot expect a reply from a young girl."
+- **121** `অপূর্ব্বকৃষ্ণ` to `অপূর্ব্বকৃষ্ট`: Mrinmayi misspells her husband's name on the envelope, and the next sentence says the spelling was not correct. This is part of the story, not a printer's slip, so it is carried over. The one intended departure from the spelling of the name.
+  - Old: "wrote: Sriyukta Babu Apurbakrishna Ray."
+  - New: "wrote: Sriyukta Babu Apurbakrishta Ray."
+
+### No change needed (86)
+5, 8, 9, 10, 11, 12, 13, 14, 15, 21, 22, 24, 26, 27, 30, 31, 34, 35, 36, 37, 38, 39, 40, 42, 46, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 59, 60, 61, 63, 66, 67, 69, 70, 71, 72, 74, 76, 77, 78, 79, 81, 86, 87, 88, 89, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 103, 105, 108, 109, 110, 112, 113, 114, 115, 116, 117, 118, 119, 120, 122, 126, 127, 129, 132, 135, 136.
+
+- Spelling, spacing, joining and vowel length only, including মৃন্ময়ী to মৃণ্ময়ী (the English name stays Mrinmayi).
+- Already read as the print has it: 21 (silk umbrella), 22 (black grapes), 30 (forgetting), 15 ("to be sure").
+- 74 (`খাওয়াইবে।` to `!`): the English is a question in indirect thought and keeps its question mark.
+
+### Misprints now in the source, translated as the intended word
+10 ষায় (যায়), 22 কাাঁচ্‌ (ক্যাঁচ্‌, "snip"), 27 মৃগ্ময়ী (মৃণ্ময়ী) and অশ্চর্য্য (আশ্চর্য্য, "surprised"), 59 মৃধ্ময়ী (মৃণ্ময়ী), 126 অন্তয়ে (অন্তরে, "inwardly"). The readings listed above as misprints at 5, 15, 17, 21, 30, 49, 86, 94, 117, 119, 122 and 129 are now corrected in the source and agree with the English.; 98 মৃণ্ময়ীয় (মৃণ্ময়ীর).
+
+### Uncertain lines above
+- 121 `ধরিয়া`: the scan check of the original leaves the word as it stands. "Holding the pen with great care" is kept.
+- 120 `যে`: the scan check leaves the clause as printed. "Those debts" is kept.

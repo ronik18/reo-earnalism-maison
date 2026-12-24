@@ -11,6 +11,10 @@ twice.
 Each packet converts with no book profile, through today's rules. A packet that no longer rebuilds is recorded in
 EXCEPTIONS with its reason (ruling F19); no rule used without a profile may change to make it pass. On
 29 November 2026 every packet rebuilt, so EXCEPTIONS is empty.
+
+A packet corrected against its printed scan no longer equals the Wikisource text. Its rebuild is pinned to the sha256
+of the packet as it was before the correction, and the packet may differ from that rebuild only in the paragraphs its
+clearance record lists under `source_correction`.
 """
 import hashlib
 import json
@@ -28,25 +32,43 @@ FIXTURES = ROOT / 'operations/fixtures/wikisource'
 # The approved ক্ষুধিত পাষাণ source differs from the Wikisource text only by the scan-verified correction of
 # 27 Nov (two " না" insertions, operations/test_intake_wikisource.py); its rebuild must equal the 25 Nov text.
 KSHUDHITA_PRE_CORRECTION = 'ab59291cb20526088d47abf99af52527c9d7d53f3c9f100912ecbc80d0215ccf'
+# The packets as imported, before the scan corrections of 23 December 2026.
+APAD_PRE_CORRECTION = '608da954c282463c233ebf1cc13f56439fd38485e306e9416da0f900df5f0991'
+ATITHI_PRE_CORRECTION = '296eb7b040454ccee654df8f2c9b0c1a05ff983b05678df8ca6f1c250cef3eba'
+DIDI_PRE_CORRECTION = 'a8cd23c7047a6fdd71d3fcb3284d5006e1d0de93edfd0d54cbe8c5683767fb86'
+MADHYABARTINI_PRE_CORRECTION = 'e7ac05a994d3ce8c08d321b4270fff92ebfe6029ac4d1bacf0412fd9ebb538bd'
+MANBHANJAN_PRE_CORRECTION = 'f7c887ccee0a9cfa9d9eb6f8bcda0c118cfa65bbc4c9521760ad03b46ff22266'
+MEGH_O_ROUDRA_PRE_CORRECTION = '555131fb22a5e80900fd60e6c9a292a96c5fbefa90d24757b7b61eaccd0acd44'
+NISHITHE_PRE_CORRECTION = '3588ecb5baf6e3b608e34750d86d0e9dfa113cf0a6b0ba53079a0a27d2b023a0'
+PRATIHINGSA_PRE_CORRECTION = '57e97c32b37bc9969ae75af14de33df9ed8a5d0b01d634b3eea2ecd165b4338d'
+PRAYASHCHITTA_PRE_CORRECTION = 'c715ae582e82d84ad389f325de0ab0d06f94cd2c1852c5027c5241cda62716bc'
+SAMAPTI_PRE_CORRECTION = '1f3b9290ec0279ac782c45e62e61dadd6a949e1f7c1879a0c5bf89a2a1cfcf01'
+THAKURDA_PRE_CORRECTION = '4ac1dc2115c3964e55e1644c8309fdc20c3ff0ddcc86b5d4a47a41f20d0b6833'
+SHASTI_PRE_CORRECTION = '4700bc9c48c3e21dad0403a3328beb9ac6d8bc209663d0469fadfe5c04a92e43'
+
+# A correction block replaced by a later one, kept in the frozen copy of the files as they were: ক্ষুধিত পাষাণ's two
+# " না" insertions of 27 Nov (paragraphs 6 and 37).
+EARLIER_CORRECTIONS = {'kshudhita-pashan': ['operations/fixtures/kshudhita-correction-20261127/docs/evidence/'
+                                           'publication-clearance-kshudhita-pashan-draft.json']}
 
 # slug: (clearance record, page labels whose end hyphen is kept, expected sha256 or None for the manifest's).
 # keep_hyphen_after comes from the clearance review notes: only ক্ষুধিত পাষাণ keeps one (মাশুল-কালেক্টরের, after
 # ১৭৫); every other record says "every page-end hyphen rejoins a single word (none kept)" or "no page-end hyphens".
 PACKETS = {
-    'apad': ('publication-clearance-apad-draft.json', (), None),
-    'atithi': ('publication-clearance-atithi-draft.json', (), None),
-    'didi': ('publication-clearance-didi-draft.json', (), None),
+    'apad': ('publication-clearance-apad-draft.json', (), APAD_PRE_CORRECTION),
+    'atithi': ('publication-clearance-atithi-draft.json', (), ATITHI_PRE_CORRECTION),
+    'didi': ('publication-clearance-didi-draft.json', (), DIDI_PRE_CORRECTION),
     'kabuliwala': ('publication-clearance-kabuliwala-draft.json', (), None),
     'kshudhita-pashan': ('publication-clearance-kshudhita-pashan.json', ('১৭৫',), KSHUDHITA_PRE_CORRECTION),
-    'madhyabartini': ('publication-clearance-madhyabartini-draft.json', (), None),
-    'manbhanjan': ('publication-clearance-manbhanjan-draft.json', (), None),
-    'megh-o-roudra': ('publication-clearance-megh-o-roudra-draft.json', (), None),
-    'nishithe': ('publication-clearance-nishithe-draft.json', (), None),
-    'pratihingsa': ('publication-clearance-pratihingsa-draft.json', (), None),
-    'prayashchitta': ('publication-clearance-prayashchitta-draft.json', (), None),
-    'samapti': ('publication-clearance-samapti-draft.json', (), None),
-    'shasti': ('publication-clearance-shasti-draft.json', (), None),
-    'thakurda': ('publication-clearance-thakurda-draft.json', (), None),
+    'madhyabartini': ('publication-clearance-madhyabartini-draft.json', (), MADHYABARTINI_PRE_CORRECTION),
+    'manbhanjan': ('publication-clearance-manbhanjan-draft.json', (), MANBHANJAN_PRE_CORRECTION),
+    'megh-o-roudra': ('publication-clearance-megh-o-roudra-draft.json', (), MEGH_O_ROUDRA_PRE_CORRECTION),
+    'nishithe': ('publication-clearance-nishithe-draft.json', (), NISHITHE_PRE_CORRECTION),
+    'pratihingsa': ('publication-clearance-pratihingsa-draft.json', (), PRATIHINGSA_PRE_CORRECTION),
+    'prayashchitta': ('publication-clearance-prayashchitta-draft.json', (), PRAYASHCHITTA_PRE_CORRECTION),
+    'samapti': ('publication-clearance-samapti-draft.json', (), SAMAPTI_PRE_CORRECTION),
+    'shasti': ('publication-clearance-shasti-draft.json', (), SHASTI_PRE_CORRECTION),
+    'thakurda': ('publication-clearance-thakurda-draft.json', (), THAKURDA_PRE_CORRECTION),
 }
 # slug: reason. A named, reasoned exception for a packet today's converter cannot rebuild (ruling F19).
 EXCEPTIONS = {}
@@ -55,6 +77,26 @@ NEW_SETS = {'kathamala-1877', 'townsend-routledge'}  # the Aesop fixtures; pinne
 
 def _load(path):
     return json.loads(path.read_text(encoding='utf-8'))
+
+
+def _paragraphs(packet):
+    """{(unit key, ordinal from 1): paragraph}, with each unit's own fields under ordinal 0."""
+    out = {}
+    for unit in packet['units']:
+        out[unit['key'], 0] = {k: v for k, v in unit.items() if k != 'paragraphs'}
+        out.update({(unit['key'], n): paragraph for n, paragraph in enumerate(unit['paragraphs'], 1)})
+    return out
+
+
+def _recorded(slug):
+    """The (unit key, ordinal) pairs that the title's clearance records list as corrected."""
+    paths = [ROOT / 'docs/evidence' / f'publication-clearance-{slug}-draft.json']
+    paths += [ROOT / path for path in EARLIER_CORRECTIONS.get(slug, [])]
+    out = set()
+    for path in paths:
+        correction = _load(path)['books'][slug]['source_correction']
+        out |= {(c['unit_key'], c['paragraph_ordinal']) for c in correction['changes']}
+    return out
 
 
 class EarlierPacketRegressionTests(TestCase):
@@ -102,5 +144,16 @@ class EarlierPacketRegressionTests(TestCase):
                     call_command(*args, '--root', directory, '--write', stdout=StringIO())
                     made = (Path(directory) / 'library/intake' / slug / 'source.json').read_bytes()
                 self.assertEqual(hashlib.sha256(made).hexdigest(), pinned or manifest['source']['sha256'])
+                current = (ROOT / 'library/intake' / slug / 'source.json').read_bytes()
                 if pinned is None:
-                    self.assertEqual(made, (ROOT / 'library/intake' / slug / 'source.json').read_bytes())
+                    self.assertEqual(made, current)
+                    continue
+                self.assertEqual(hashlib.sha256(current).hexdigest(), manifest['source']['sha256'])
+                old, new = json.loads(made), json.loads(current)
+                self.assertEqual({k: v for k, v in old.items() if k != 'units'},
+                                 {k: v for k, v in new.items() if k != 'units'})
+                old, new = _paragraphs(old), _paragraphs(new)
+                self.assertEqual(set(old), set(new), 'a correction may not add or remove a paragraph')
+                changed = {key for key in old if old[key] != new[key]}
+                self.assertTrue(changed)
+                self.assertEqual(changed - _recorded(slug), set(), 'changed, but not in any source_correction record')

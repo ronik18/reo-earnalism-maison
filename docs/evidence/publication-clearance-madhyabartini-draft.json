@@ -173,8 +173,282 @@
      "quality": 4
     }
    ],
-   "source_sha256": "e7ac05a994d3ce8c08d321b4270fff92ebfe6029ac4d1bacf0412fd9ebb538bd",
-   "source_bytes": 66015,
+   "source_sha256": "5fdf4d8abab1131db47d31577927499dfc9f31433af29994b8990c065f19db9c",
+   "source_bytes": 66071,
+   "source_correction": {
+    "date": "2026-12-23",
+    "kind": "scan_verified_text_correction",
+    "verified_from": "printed page images of the কথা-চতুষ্টয় (1894) scan on Wikimedia Commons / bn.wikisource, compared by a critic and a second reader, both AI",
+    "revises": {
+     "clearance_record": "docs/evidence/publication-clearance-madhyabartini-draft.json",
+     "clearance_record_sha256": "8dbcc7a65d28e53449a2790235fec615d638b569e16ccd4b6a490f436c5190f1",
+     "source_sha256": "e7ac05a994d3ce8c08d321b4270fff92ebfe6029ac4d1bacf0412fd9ebb538bd",
+     "source_bytes": 66015
+    },
+    "changes": [
+     {
+      "scan_page": "৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৫",
+      "scan_page_revision": 1504910,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 2,
+      "printed": "সে সম্বন্ধে ভ্রমেও কোনরূপ চিন্তা,",
+      "transcription_had": "সে সম্বন্ধে কেও কোনরূপ চিন্তা,",
+      "note": "Printed ভ্রমেও; the transcription had কেও."
+     },
+     {
+      "scan_page": "৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬",
+      "scan_page_revision": 1415591,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 3,
+      "printed": "অথবা তপ্‌সী মাছওয়ালা আসে, সে",
+      "transcription_had": "অথবা তপ্‌সী মাছ ওয়ালা আসে, সে",
+      "note": "মাছওয়ালা is printed as one word."
+     },
+     {
+      "scan_page": "৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৬",
+      "scan_page_revision": 1415591,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 4,
+      "printed": "ঝির অবাধ্যতা, ছেঁচ্‌কিবিশেষে ফোড়নবিশেষের উপযোগিতা",
+      "transcription_had": "ঝির অবাধ্যতা, ছেঁঁচকিবিশেষে ফোড়নবিশেষের উপযোগিতা",
+      "note": "Printed ছেঁচ্‌কিবিশেষে; the transcription doubled the chandrabindu and lost the hasanta."
+     },
+     {
+      "scan_page": "৭",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৭",
+      "scan_page_revision": 1562364,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 7,
+      "printed": "চল্লিশ দিনে হরসুন্দরী ব্যাধিমুক্ত হইল।",
+      "transcription_had": "চল্লিশ দিনে হরমুন্দরী ব্যাধিমুক্ত হইল।",
+      "note": "Name printed হরসুন্দরী."
+     },
+     {
+      "scan_page": "১০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১০",
+      "scan_page_revision": 1615828,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 19,
+      "printed": "বলিতে এই সন্তানহীনা রমণীর মনে একটি কিশোরবয়স্কা, সুকুমারী, লজ্জাশীলা, মাতৃক্রোড় হইতে",
+      "transcription_had": "বলিতে এই সস্তানহীনা রমণীর মনে একটি কিশোরবয়স্কা, সুকুমারী, লজ্জাশীল, মাতৃক্রোড় হইতে",
+      "note": "Printed সন্তানহীনা and লজ্জাশীলা."
+     },
+     {
+      "scan_page": "১২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২",
+      "scan_page_revision": 1415597,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 28,
+      "printed": "ঘরে আনিয়া অমন হতশ্রদ্ধা করিতে",
+      "transcription_had": "ঘরে আনিয়া আমন হতশ্রদ্ধা করিতে",
+      "note": "Printed অমন."
+     },
+     {
+      "scan_page": "১২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২",
+      "scan_page_revision": 1415597,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 30,
+      "printed": "জানিত দু’টি কৌতূহলী চক্ষু কোন-না-কোন",
+      "transcription_had": "জানিত দু’টি কৌতুহলী চক্ষু কোন-না-কোন",
+      "note": "Printed কৌতূহলী (long u, the same sort as কৌতূহল on p.13)."
+     },
+     {
+      "scan_page": "১৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৩",
+      "scan_page_revision": 1415598,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 32,
+      "printed": "সুন্দর মানুষের মন—বড় অপূর্ব্ব! ইহাকে কত রকম করিয়া স্পর্শ করিয়া, সোহাগ করিয়া, অন্তরাল হইতে, সম্মুখ হইতে, পার্শ্ব হইতে দেখিতে হয়! কখন একবার কানের দুলে দোল দিয়া,",
+      "transcription_had": "সুন্দর মানুষের মন-বড় অপূর্ব্ব। ইহাকে কত রকম করিয়া স্পর্শ করিয়া, সোহাগ করিয়া, অন্তরাল হইতে, সন্মুখ হইতে, পার্শ্ব হইতে দেখিতে হয়! কখন একবার কানের তুলে দোল দিয়া,",
+      "note": "Printed dash in মন—বড়, অপূর্ব্ব!, সম্মুখ and কানের দুলে."
+     },
+     {
+      "scan_page": "১৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৩",
+      "scan_page_revision": 1415598,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 33,
+      "printed": "অবশ্যই সে ভাল বাসিত, কিন্তু কখনই",
+      "transcription_had": "অবশ্যই সে ভালবাসিত, কিন্তু কখনই",
+      "note": "ভাল ends a printed line with no hyphen; printed as two words."
+     },
+     {
+      "scan_page": "১৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪",
+      "scan_page_revision": 1415599,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 34,
+      "printed": "পতঙ্গ জন্মলাভ করিয়াছে, যাহাকে কোন কালে রস অন্বেষণ করিতে হয় নাই, অল্পে অল্পে রসাস্বাদ করিতে হয় নাই, তাহাকে একবার বসন্ত কালের বিকশিত পুষ্পবনের মধ্যে ছাড়িয়া দেওয়া হৌক্‌ দেখি—বিকচোন্মুখ গোলাপের আধখোলা মুখটির কাছে ঘুরিয়া ঘুরিয়া তাহার কি আগ্রহ! এক্‌টুকু যে সৌরভ পায়, এক্‌টুকু যে মধুর",
+      "transcription_had": "পতঙ্গ জন্মলাভ করিরাছে, যাহাকে কোন কালে রস অন্বেষণ করিতে হয় নাই, অল্পে অল্পে রসাস্বাদ করিতে হয় নাই, তাহাকে একবার বসন্তকালের বিকশিত পুষ্পবনের মধ্যে ছাড়িয়া দেওয়া হৌক্‌ দেখি—বিকচোন্মুখ গোলাপের আধখোলা মুখটির কাছে ঘুরিয়া ঘুরিয়া তাহার কি আগ্রহ! একটুকু যে সৌরভ পায়, একটুকু যে মধুর",
+      "note": "Printed করিয়াছে (broken করি- / য়াছে over pp.13-14), বসন্ত / কালের at a line end with no hyphen, and এক্‌টুকু twice."
+     },
+     {
+      "scan_page": "১৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪",
+      "scan_page_revision": 1415599,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 35,
+      "printed": "হয়। অবশেষে কখন্‌ একদিন হরসুন্দরী গৃহকার্য্যের",
+      "transcription_had": "হয়। অবশেষে কখ্‌ন একদিন হরসুন্দরী গৃহকার্য্যের",
+      "note": "Printed কখন্‌."
+     },
+     {
+      "scan_page": "১৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪",
+      "scan_page_revision": 1415599,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 36,
+      "printed": "না গিয়া কখন্‌ অন্তঃপুরে প্রবেশ করিয়াছে! এ প্রবঞ্চনার কি আবশ্যক ছিল! হঠাৎ একটা জ্বলন্ত বজ্রশলাকা দিয়া",
+      "transcription_had": "না গিয়া কখ্‌ন অন্তঃপুরে প্রবেশ করিয়াছে! এ প্রবঞ্চনার কি আবশ্যক ছিল! হঠাৎ একটা জলন্ত বজ্রশলাকা দিয়া",
+      "note": "Printed কখন্‌ and জ্বলন্ত."
+     },
+     {
+      "scan_page": "১৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৫",
+      "scan_page_revision": 1562366,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 38,
+      "printed": "নিবারণ মুখ ফুটিয়া বলিল, “ছেলেমানুষ,",
+      "transcription_had": "নিবারণ মুখ ফুটয়া বলিল, “ছেলেমানুষ,",
+      "note": "Printed ফুটিয়া."
+     },
+     {
+      "scan_page": "১৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৬",
+      "scan_page_revision": 1415601,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 46,
+      "printed": "পরে সেই শষ্যা ত্যাগ করিল। প্রদীপ নিবাইয়া দিয়া এই সধবা রমণী যখন অসহ্য হৃদয়ভার লইয়া তাহার নূতন বৈধব্যশয্যার উপরে আসিয়া পড়িল, তখন গলির অপর প্রান্তে একজন সৌখীন যুবা বেহাগ রাগিণীতে মালিনীর গান গাহিতেছিল; আর একজন বাঁয়া তব্‌লায় সঙ্গৎ করিতেছিল",
+      "transcription_had": "পরে সেই শষ্য ত্যাগ করিল। প্রদীপ নিবাইয়া দিয়া এই সধবা রমণী যখন অসহ্য হৃদয়ভার লইয়া তাহার নূতন বৈধব্যশয্যার উপরে আসিয়া পড়িল, তখন গলির অপর প্রান্তে একজন সৌখীন যুবা বেহাগ রাগিণীতে মালিনীর গান গাহিতেছিল; আর একজন বাঁয়া তবলায় সঙ্গৎ করিতেছিল",
+      "note": "Printed শষ্যা here (a wrong sort, ষ for য, kept as printed; শয্যায় on the line above has য); তব্‌লায় is on p.17 (revision 1956793)."
+     },
+     {
+      "scan_page": "১৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৮",
+      "scan_page_revision": 1415603,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 51,
+      "printed": "নারী-জীবন বড় দারিদ্র্যেই কাটিয়াছে। সে কেবল হাটবাজার পানমস্‌লা তরিতরকারীর ঝঞ্জাট লইয়াই সাতাশটা অমূল্য বৎসর দাসীবৃত্তি করিয়া কাটাইল, আর আজ জীবনের মধ্যপথে আসিয়া দেখিল, তাহারই শয়নকক্ষের পার্শ্বে এক গোপন মহামহৈশ্বর্য্য ভাণ্ডারের কুলুপ খুলিয়া একটি ক্ষুদ্র বালিকা একেবারে রাজরাজেশ্বরী হইয়া বসিল। নারী দাসী বটে, কিন্তু সেই সঙ্গে নারী রাণীও বটে। কিন্তু ভাগাভাগী করিয়া একজন নারী হইল দাসী, আর একজন নারী হইল",
+      "transcription_had": "নারীজীবন বড় দারিদ্র্যেই কাটিয়াছে। সে কেবল হাটবাজার পানমস্‌লা তরিতরকারীর ঝঞ্জাট লইয়াই সাতাশটা অমূল্য বৎসর দাসীবৃত্তি করিয়া কাটাইল, আর আজ জীবনের মধ্যপথে আসিয়া দেখিল, তাহারই শয়নকক্ষের পার্শ্বে এক গোপন মহামহৈশ্বর্য্য ভাণ্ডারের কুলুপ খুলিয়া একটি ক্ষুদ্র বালিকা একেবারে রাজরাজেশ্বরী হইয়া বসিল। নারী দাসী বটে, কিন্তু সেই সঙ্গে নারী রাণীও বটে। কিন্তু ভাগাভাগী করিয়া একজন নারী হইল দাসী, আর একজন নারী হইল।",
+      "note": "No danda is printed between হইল and রাণী.; round 2: নারীজীবন → নারী-জীবন (p.১৮; printed hyphen of the compound, at a line end; ¶52 prints নারী-জীবনের inside a line)"
+     },
+     {
+      "scan_page": "১৯",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৯",
+      "scan_page_revision": 1562368,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 54,
+      "printed": "কুলগাছের তলায় লতাগুল্মের জঙ্গল প্রায়",
+      "transcription_had": "কুলগাছের তলায় লতাগুন্মের জঙ্গল প্রায়",
+      "note": "Printed লতাগুল্মের."
+     },
+     {
+      "scan_page": "২০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/২০",
+      "scan_page_revision": 1415605,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 60,
+      "printed": "হইবে হরসুন্দরী তাহা সমস্তই বুঝিল। বুঝিল",
+      "transcription_had": "হইবে হরসুন্দরী তাহ সমস্তই বুঝিল। বুঝিল",
+      "note": "Printed তাহা."
+     },
+     {
+      "scan_page": "২১",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/২১",
+      "scan_page_revision": 1562369,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 61,
+      "printed": "উঠিয়াছিলান;",
+      "transcription_had": "উঠিয়াছিলাম;",
+      "note": "round 2: উঠিয়াছিলাম; → উঠিয়াছিলান; (p.২১; the misprint is the print’s own and is kept)"
+     },
+     {
+      "scan_page": "২১",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/২১",
+      "scan_page_revision": 1562369,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 63,
+      "printed": "শৈলবালা সোণামাণিক ঝক্‌মক্‌ করিয়া শয়নগৃহে চলিয়া গেল, একবার মুহূর্ত্তের তরে ভাবিলও",
+      "transcription_had": "শৈলবালা সোণামাণিক ঝকমক্‌ করিয়া শয়নগৃহে চলিয়া গেল, একবার মুহুর্ত্তের তরে ভাবিলও",
+      "note": "Printed ঝক্‌মক্‌ (p.21); মুহূর্ত্তের is on p.22 (revision 1415607)."
+     },
+     {
+      "scan_page": "২৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/২৩",
+      "scan_page_revision": 1562370,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 71,
+      "printed": "“কেন দিলে ছোটবৌকে? কেন দিলে?",
+      "transcription_had": "“কেন দিলে ছোটবোঁকে? কেন দিলে?",
+      "note": "Printed ছোটবৌকে."
+     },
+     {
+      "scan_page": "২৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/২৩",
+      "scan_page_revision": 1562370,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 72,
+      "printed": "হরসুন্দরী তাহার প্রকৃত",
+      "transcription_had": "হরমুন্দরী তাহার প্রকৃত",
+      "note": "Name printed হরসুন্দরী."
+     },
+     {
+      "scan_page": "২৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/২৪",
+      "scan_page_revision": 1415609,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 76,
+      "printed": "কখন ভাবিতে হইবে এমন কথা",
+      "transcription_had": "কখন ভাবিতে হুইবে এমন কথা",
+      "note": "Printed হইবে."
+     },
+     {
+      "scan_page": "২৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/২৬",
+      "scan_page_revision": 1415611,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 89,
+      "printed": "ব্যথিত হইয়া তাহারা একদিন দেখা করিতে আসিল, শৈলবালা ঘরে খিল দিয়া বসিয়া রহিল, কিছুতেই দ্বার",
+      "transcription_had": "ব্যথিত হইয়া তাহার একদিন দেখা করিতে আসিল, শৈলবালা ঘরে খিল দিয়া বসিয়া রছিল, কিছুতেই দ্বার",
+      "note": "Printed তাহারা and রহিল."
+     },
+     {
+      "scan_page": "২৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/২৬",
+      "scan_page_revision": 1415611,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 92,
+      "printed": "লাগিল। তিলমাত্র ত্রুটি হইলে শৈল",
+      "transcription_had": "লাগিল। তিলমাত্র ক্রটি হইলে শৈল",
+      "note": "Printed ত্রুটি."
+     },
+     {
+      "scan_page": "২৭",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/২৭",
+      "scan_page_revision": 1562372,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 96,
+      "printed": "একটা দুঃস্বপ্ন চপিয়া ছিল। চৈতন্য",
+      "transcription_had": "একটা দুঃস্বপ্ন চাপিয়া ছিল। চৈতন্য",
+      "note": "The print reads চপিয়া (a misprint); the transcription had silently corrected it."
+     },
+     {
+      "scan_page": "২৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/২৮",
+      "scan_page_revision": 1415613,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 99,
+      "printed": "বলিল না। উহারা পূর্ব্বে যেরূপ পাশাপাশি",
+      "transcription_had": "বলিল না। উহার পূর্ব্বে যেরূপ পাশাপাশি",
+      "note": "Printed উহারা."
+     }
+    ],
+    "scope": "26 paragraphs carry wording, spelling, spacing or punctuation corrections to the printed page, including 2 from a second critic round; 1 unit, 99 paragraphs and every paragraph kind unchanged."
+   },
    "territory_terms": {
     "IN": {
      "status": "public_domain",

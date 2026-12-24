@@ -37,3 +37,18 @@ The source quotes some speech, leaves some unquoted, and often has only a closin
 5. #69 মাতুলালয়: "his maternal uncle's house", taken as Harakumar's uncle.
 6. #74 কালি / চূণ: together the idiom চুনকালি means disgrace, so the joke may be that both societies are disgraced. Kept as soot and white lime ("whitewash" would suggest concealing faults).
 7. #68 ব্যারিষ্টরী কীর্ত্তি: his glory "as a barrister"; whether it means the qualification or his practice is left open, as in the source.
+
+## 2026-12-24: brought up to the corrected original
+
+The Bengali was corrected to the 1895 print (`docs/evidence/original-reviews/prayashchitta/corrections.md`): source sha256 `c715ae58…` to `9d159df9…`. All 39 paragraphs that differ from the earlier Bengali were read again, old and new, against the English. 84 paragraphs against 84, one unit. Where this section differs from the text above, this section is the later reading. The review rounds in this folder scored the earlier Bengali.
+
+### Changed
+None. No correction changes what a faithful translation says, so the English `source.json` is byte-identical (sha256 `03f757b64917e125a3b5f8c3143f69b7c732ab21986f5d77031cd5b2328a69bc`, 36156 bytes) and the English clearance draft keeps its hash. `translation.json` and the source hash quoted in `manifest.json` now name the corrected original.
+
+### Needed no change
+- **Now printed in the original as the English already read them:** 2 (যাঁহারা), 3 (পারিবেন), 8, 14, 29 (names and আত্মসম্ভ্রম), 24 (নিজব্যয়ে), 46 (ভুবন, নিষ্ফল), 49 (ঝিল্লি), 50 (গুম্ গুম্, ঊর্দ্ধকণ্ঠে; this settles uncertain line 4), 55 (কাঁদিয়া), 64 (সুরূপ, "handsome"), 65 (বিন্ধ্যবাসিনী, গহনাই), 69 (সঙ্কটসঙ্কুল), 72 (তাঁহারা), 75 (প্রীতিসুধাসিক্ত, যো, তাঁহার), 79 (আত্মীয়েরা).
+- **Printer's errors now restored in the original; the English keeps the intended word:** 12 ঝিবু as বুঝি ("all we understand"), 30 করিলেম as করিলেন ("founded a library"), 66 মিরুপায় as নিরুপায় ("utterly without resource"), 69 এরং as এবং ("and that his brethren").
+- **Honorific only:** 31 তাহাকে to তাঁহাকে ("pressing him").
+- **Punctuation, sense unchanged:** 11, 26 (নহে! to নহে।, already a period), 47 (থাকে। to থাকে!: a narrated fear, kept as a statement), 52, 58, 70, 73.
+- **Spelling, hyphenation or spacing only:** 2, 6, 7, 11 (কালেজ), 40, 41, 46, 48, 63, 64, 65, 66, 69, 70, 71, 73, 76, 77, 78, 79, 83.
+- **Back cover:** the quoted line ("If you will not go, I shall go alone.", paragraph 17) is in a paragraph the correction did not touch, and the summary still agrees with the text.

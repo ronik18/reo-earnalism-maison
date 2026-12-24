@@ -47,3 +47,25 @@ zamindar, Babu, dhoti, jatra, panchali, kabi, kathak, kirtan, thumri, sannyasi, 
 - 29 "mukharata": "chatter", to keep the contrast with "wordless".
 
 - Source doubts (round 3): p32 stray comma after দিন; p61 নিজে ঘরে probably নিজের ঘরে (read as "in his own room").
+
+## 2026-12-23: brought up to the corrected original
+
+The Bengali was corrected to the 1895 print (`docs/evidence/original-reviews/atithi/corrections.md`): source sha256 `296eb7b0…` to `e3dce34a…`. All 40 paragraphs that differ were read again, old and new Bengali against the English. 81 paragraphs against 81, kinds equal. Where this section differs from the text above, this section is the later reading.
+
+### Changed (1)
+- **72** `দিতে চাই।` to `দিতে চাই!` (Moti Babu's refusal is now an exclamation).
+  - Old: "She is my one and only daughter; I want to give her to a good house."
+  - New: "She is my one and only daughter; I want to give her to a good house!"
+
+### No change needed (39)
+- Restored না (20, 46, 47): the English already had the negative in each: "there was no reason whatever", "He was not bound", "had not yet been able to conquer".
+- Already rendered as the print now reads (2, 9, 17, 28, 29, 50, 55, 79): "zamindar of Kanthalia"; "clean white cloth"; "her"; "With the deepest affection"; "detached remoteness"; the new acquisition and "from a distance"; "I will"; "pool", "sunk", "gifts of many kinds of merchandise".
+- Lock (66): "fetched the lock and key ... and locked it" stands. The print now lacks the opening quotation mark before the first তোমার; the English keeps its pair of marks.
+- "Could keep" (74): পারিব (shall be able) for পারি is already covered by "he could keep him in his own house".
+- Wrong sort kept in print (80): প্নশ্চিমদেশী read as পশ্চিমদেশী, "up-country boats". The restored comma after ধ্বজা উড়িতেছে is already in the English.
+- Misprint kept in print (81): কাঁঠালিয়ার আসিয়া read as কাঁঠালিয়ায় আসিয়া, "landed at Kanthalia". The other two changes join compounds.
+- Punctuation with no change of sense (32, 34, 40, 63): a speck read as a comma removed; dashes and a colon; in 63 a narrative full stop became `!`, left as a full stop, as the English does with other narrative exclamations.
+- Spelling, spacing, gender ending or joined compound only (5, 7, 15, 16, 21, 24, 35, 37, 39, 41, 52, 53, 61, 62, 64, 65, 67, 69, 73, 77).
+
+### Misprint list now
+The readings listed above for 2, 9, 17, 20, 28, 46, 47, 55, 66 and 79, the doubtful spellings at 7, 21, 50 and 67, সর্ব্বশরীয় at 50 and the comma at 32 are settled by the correction. Still read for sense: 33 ধদু, 40 দুর্বাধ্য, 50 the stray চারু, 61 নিজে ঘরে, 66 the missing opening mark, 80 প্নশ্চিমদেশী, 81 কাঁঠালিয়ার আসিয়া.

@@ -1,0 +1,17 @@
+{
+  "schema": "earnalism.critic-approval.v1",
+  "original": {
+    "slug": "pratihingsa",
+    "score": 100,
+    "source_sha256": "6f01bf0d1ca60ce713972f113f353adcd8dbcf43b5920ec5342a071f62e8f9ec",
+    "review": "docs/evidence/original-reviews/pratihingsa/review-round-4.md",
+    "review_sha256": "6504e49e724835268d007b51371e60b28ae5aeca7467034a543e83b0e96602a6"
+  },
+  "translation": {
+    "slug": "pratihingsa-en",
+    "score": 100,
+    "source_sha256": "cb16c62addb37d0dd3139b100189671c107190fe1dc4ee1ce7b3029a11db07db",
+    "review": "docs/evidence/translation-reviews/pratihingsa-en/review-round-4.md",
+    "review_sha256": "e4c6552cd9fcdbc49cd54fb43783246cd2f61fe502d6bd58dd6654bf56d8b680"
+  }
+}

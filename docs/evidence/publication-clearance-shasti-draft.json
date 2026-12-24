@@ -153,8 +153,8 @@
      "quality": 4
     }
    ],
-   "source_sha256": "4700bc9c48c3e21dad0403a3328beb9ac6d8bc209663d0469fadfe5c04a92e43",
-   "source_bytes": 55262,
+   "source_sha256": "ec37220d9e602c9a074ebe7138512fd1de9b67714af315ada308c5b097160649",
+   "source_bytes": 55336,
    "territory_terms": {
     "IN": {
      "status": "public_domain",
@@ -223,7 +223,291 @@
    "term_screen_verdict": "screen_pass",
    "review_notes": [
     "Generated draft; read the text against the scan before approval."
-   ]
+   ],
+   "source_correction": {
+    "date": "2026-12-23",
+    "kind": "scan_verified_text_correction",
+    "verified_from": "printed page images of the Katha-Chatushtay (1894) scan on bn.wikisource, compared by a critic and a second reader, both AI",
+    "revises": {
+     "clearance_record": "docs/evidence/publication-clearance-shasti-draft.json",
+     "clearance_record_sha256": "5add4c9867f9482427cc45918c9e4ec6fc3786119a05954e906dc2aa6979f727",
+     "source_sha256": "4700bc9c48c3e21dad0403a3328beb9ac6d8bc209663d0469fadfe5c04a92e43",
+     "source_bytes": 55262
+    },
+    "changes": [
+     {
+      "scan_page": "২৯",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/২৯",
+      "scan_page_revision": 1962705,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 2,
+      "printed": "নিয়মের কোন্‌রূপ ব্যত্যয়",
+      "transcription_had": "নিয়মের কোনরূপ ব্যত্যয়",
+      "note": "কোন্‌রূপ."
+     },
+     {
+      "scan_page": "৩০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩০",
+      "scan_page_revision": 1415615,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 6,
+      "printed": "অত্যন্ত গুমট্‌। দুই",
+      "transcription_had": "অত্যন্ত গুম্‌ট। দুই",
+      "note": "গুমট্‌: the hasanta is under ট."
+     },
+     {
+      "scan_page": "৩০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩০",
+      "scan_page_revision": 1415615,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 7,
+      "printed": "বর্ষার পদ্মা নবমেঘচ্ছায়ায়",
+      "transcription_had": "বর্ষার পদ্ম নবমেঘচ্ছায়ায়",
+      "note": "পদ্মা (the river), not পদ্ম."
+     },
+     {
+      "scan_page": "৩১",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩১",
+      "scan_page_revision": 1415616,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 9,
+      "printed": "পড়িয়া আছে;—আজিকার এই মেঘ্‌লা দিনের মত সেও মধ্যাহ্নে প্রচুর অশ্রুবর্ষণপূর্ব্বক সায়াহ্নের কাছাকাছি ক্ষান্ত দিয়া অত্যন্ত গুমট্‌ করিয়া",
+      "transcription_had": "পড়িয়া আছে —আজিকার এই মেঘ্‌লা দিনের মত সেও মধ্যাহ্নে প্রচুর অশ্রুবর্ষণপূর্ব্বক সায়াহ্নের কাছাকাছি ক্ষান্ত দিয়া অত্যন্ত গুম্‌ট করিয়া",
+      "note": "Semicolon before the dash; গুমট্‌. The second is on scan page ৩২ (revision 1415617)."
+     },
+     {
+      "scan_page": "৩৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩৩",
+      "scan_page_revision": 1841367,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 15,
+      "printed": "পরিপূর্ণ শান্তি। রাখালবালক",
+      "transcription_had": "পরিপূর্ণ শাস্তি। রাখালবালক",
+      "note": "শান্তি, not শাস্তি."
+     },
+     {
+      "scan_page": "৩৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩৪",
+      "scan_page_revision": 1415619,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 22,
+      "printed": "চক্রবর্ত্তী দাওয়ার দিকে অগ্রসর হইবার উপক্রম করিয়া বলিল, “কিন্তু সে জন্য দুখি কাঁদে কেন রে!”",
+      "transcription_had": "চক্রবর্তী দাওয়ার দিকে অগ্রসর হইবার উপক্রম করিয়া বলিল, “কিন্তু সে জন্য দুখি কাঁদে কেন রে।”",
+      "note": "চক্রবর্ত্তী; exclamation mark after কেন রে."
+     },
+     {
+      "scan_page": "৩৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩৪",
+      "scan_page_revision": 1415619,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 23,
+      "printed": "বলিয়া ফেলিল—“ঝগড়া করিয়া",
+      "transcription_had": "বলিয়া ফেলিল— “ঝগড়া করিয়া",
+      "note": "No space between dash and quotation mark."
+     },
+     {
+      "scan_page": "৩৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩৫",
+      "scan_page_revision": 1415620,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 25,
+      "printed": "উঠিয়া কহিল, “অ্যাঁ!",
+      "transcription_had": "উঠিয়া কঠিল, “অ্যাঁ!",
+      "note": "কহিল."
+     },
+     {
+      "scan_page": "৩৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩৫",
+      "scan_page_revision": 1415620,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 28,
+      "printed": "থানায় ছুটিয়া যা—বল্‌গে, তোর বড় ভাই দুখি সন্ধ্যাবেলায় ঘরে আসিয়া ভাত চাহিয়াছিল; ভাত প্রস্তুত ছিল না রলিয়া স্ত্রীর",
+      "transcription_had": "থানায় ছুটয়া যা— বল্‌গে, তোর বড় ভাই দুখি সন্ধ্যাবেলায় ঘরে আসিয়া ভাত চাহিয়াছিল; ভাত প্রস্তুত ছিল না বলিয়া স্ত্রীর",
+      "note": "ছুটিয়া; no space after the dash; the print itself has রলিয়া (a printer's error, kept)."
+     },
+     {
+      "scan_page": "৩৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩৬",
+      "scan_page_revision": 1415621,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 31,
+      "printed": "চন্দরা রাগারাগি করিয়া",
+      "transcription_had": "চন্দরা রাগরাগি করিয়া",
+      "note": "রাগারাগি."
+     },
+     {
+      "scan_page": "৩৭",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩৭",
+      "scan_page_revision": 1415622,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 35,
+      "printed": "তাই কর্‌, তোর",
+      "transcription_had": "তাই কর, তোর",
+      "note": "কর্‌."
+     },
+     {
+      "scan_page": "৩৭",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩৭",
+      "scan_page_revision": 1415622,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 36,
+      "printed": "একটা কৌতুক এবং",
+      "transcription_had": "একটা কৌতূক এবং",
+      "note": "কৌতুক with short u."
+     },
+     {
+      "scan_page": "৩৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩৮",
+      "scan_page_revision": 1415623,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 39,
+      "printed": "হইতে নিম্নে লাফাইয়া",
+      "transcription_had": "হইতে নিয়ে লাফাইয়া",
+      "note": "নিম্নে."
+     },
+     {
+      "scan_page": "৩৯",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৩৯",
+      "scan_page_revision": 1615832,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 41,
+      "printed": "ঘটনা ঘটিবার কিছুকাল",
+      "transcription_had": "ঘটনা ঘটবার কিছুকাল",
+      "note": "ঘটিবার."
+     },
+     {
+      "scan_page": "৪০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪০",
+      "scan_page_revision": 1415625,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 42,
+      "printed": "ভারি ভর্ৎসনা করিল। সে হাত নাড়িয়া ঝঙ্কার দিয়া অনুপস্থিত মৃত পিতাকে সম্বোধন করিয়া বলিল—ও মেয়ে ঝড়ের আগে ছোটে উহাকে আমি সামলাইব! আমি জানি ও কোন্‌ দিন",
+      "transcription_had": "ভারি ভৎসনা করিল। সে হাত নাড়িয়া ঝঙ্কার দিয়া অনুপস্থিত মৃত পিতাকে সম্বোধন করিয়া বলিল—ও মেয়ে ঝড়ের আগে ছোটে উহাকে আমি সামলাইব! আমি জানি ও কোন দিন",
+      "note": "ভর্ৎসনা; কোন্‌ দিন."
+     },
+     {
+      "scan_page": "৪১",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪১",
+      "scan_page_revision": 1415626,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 49,
+      "printed": "এই চঞ্চলা যুবতী স্ত্রীর প্রতি সদাশঙ্কিত ভালবাসা উগ্র একটা বেদনার মত বিষম টন্‌টনে হইয়া উঠিল। এমন কি, এক একবার মনে হইত এ যদি মরিয়া যায় তবে আনি নিশ্চিন্ত হইয়া একটুখানি শান্তিলাভ করিতে পারি!—মানুষের উপরে মানুষের যতটা ঈর্ষ্যা হয়",
+      "transcription_had": "এই চঞ্চল যুবতী স্ত্রীর প্রতি সদাশঙ্কিত ভালবাসা উগ্র একটা বেদনার মত বিষম টন্‌টনে হইয়া উঠিল। এমন কি, এক একবার মনে হইত এ যদি মরিয়া যায় তবে আমি নিশ্চিন্ত হইয়া একটুখানি শান্তিলাভ করিতে পারি —মানুষের উপরে মানুষের যতটা ঈর্ষা হয়",
+      "note": "চঞ্চলা; পারি!—; the print itself has আনি (a printer's error for আমি, kept); ঈর্ষ্যা."
+     },
+     {
+      "scan_page": "৪২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪২",
+      "scan_page_revision": 1417009,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 55,
+      "printed": "আমাকে বঁটি লইয়া মারিতে আসিয়াছিল, আমি তাহাকে দা লইয়া ঠেকাইতে গিয়া হঠাৎ কেমন করিয়া লাগিয়া গিয়াছে। এ সমস্তই রামলোচনের রচিত। ইহার অনুকূলে যে যে অলঙ্কার এবং প্রমাণ প্রয়োগের আবশ্যক তাহাও সে",
+      "transcription_had": "আমাকে বটি লইয়া মারিতে আসিয়াছিল, আমি তাহাকে দা লইয়া ঠেকাইতে গিয়া হঠাৎ কেমন করিয়া লাগিয়া গিয়াছে। এ সমস্তই রামলোচনের রচিত। ইহার অনুকূলে যে যে অলঙ্কার এবং প্রমাণ প্রয়োগের আবশ্যক তাহা ও সে",
+      "note": "বঁটি; তাহাও."
+     },
+     {
+      "scan_page": "৪২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪২",
+      "scan_page_revision": 1417009,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 56,
+      "printed": "করিল, চন্দরা কহিল,",
+      "transcription_had": "করিল, চন্দর কহিল,",
+      "note": "চন্দরা."
+     },
+     {
+      "scan_page": "৪৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪৩",
+      "scan_page_revision": 1415628,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 65,
+      "printed": "সকলে অবাক্‌ হইয়া",
+      "transcription_had": "সকলে অবাক হইয়া",
+      "note": "অবাক্‌."
+     },
+     {
+      "scan_page": "৪৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪৩",
+      "scan_page_revision": 1415628,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 67,
+      "printed": "দারোগা খুব",
+      "transcription_had": "দারোগ খুব",
+      "note": "দারোগা."
+     },
+     {
+      "scan_page": "৪৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪৩",
+      "scan_page_revision": 1415628,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 68,
+      "printed": "বরণ করিলাম—আমার ইহজন্মের",
+      "transcription_had": "বরণ করিলাম-আমার ইহজন্মের",
+      "note": "Long dash, not a hyphen."
+     },
+     {
+      "scan_page": "৪৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪৩",
+      "scan_page_revision": 1415628,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 69,
+      "printed": "দিয়া, পোষ্টআফিস এবং",
+      "transcription_had": "দিয়া, পোষ্টঅফিস এবং",
+      "note": "পোষ্টআফিস."
+     },
+     {
+      "scan_page": "৪৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪৪",
+      "scan_page_revision": 1415629,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 71,
+      "printed": "তাহার উচ্ছ্বাস নিবারণ",
+      "transcription_had": "তাহার উছ্বাস নিবারণ",
+      "note": "উচ্ছ্বাস."
+     },
+     {
+      "scan_page": "৪৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪৫",
+      "scan_page_revision": 1415631,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 73,
+      "printed": "ওরে বাপ্‌রে, শেষকালে",
+      "transcription_had": "ওরে বাপরে, শেষকালে",
+      "note": "বাপ্‌রে."
+     },
+     {
+      "scan_page": "৪৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪৬",
+      "scan_page_revision": 1841368,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 76,
+      "printed": "কোকিল ডাকিতেছে—তাহাদের কোনরূপ",
+      "transcription_had": "কোকিল ডাকিতেছে— তাহাদের কোনরূপ",
+      "note": "No space after the dash."
+     },
+     {
+      "scan_page": "৪৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪৬",
+      "scan_page_revision": 1841368,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 81,
+      "printed": "হয় না!",
+      "transcription_had": "হয় না!।",
+      "note": "No danda after the exclamation mark."
+     },
+     {
+      "scan_page": "৪৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:কথা-চতুষ্টয়_-_রবীন্দ্রনাথ_ঠাকুর.pdf/৪৮",
+      "scan_page_revision": 1415633,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 95,
+      "printed": "যে, যাহা হউক",
+      "transcription_had": "যে, বাহা হউক",
+      "note": "যাহা হউক: the first letter has the two counters of য, not the single counter of ব."
+     }
+    ],
+    "scope": "Text corrections to the print in 27 paragraphs; 1 unit, 99 paragraphs and every paragraph kind unchanged."
+   }
   }
  }
 }
