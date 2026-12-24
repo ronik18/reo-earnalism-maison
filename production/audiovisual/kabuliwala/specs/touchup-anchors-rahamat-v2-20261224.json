@@ -1,0 +1,26 @@
+{
+ "items": [
+  {
+   "key": "anchor-rahamat-default",
+   "source": {
+    "job": "sheets-kabuliwala-redo2-20261216-l1of4",
+    "file": "anchor-rahamat-default--c2.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      928,
+      1664
+     ],
+     "feather": 0,
+     "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+     "sha256": "c74322c8aeaeecd96f24e41e9b1cebb9493d7de46b5828abd15905f72fbd23c0",
+     "note": "The two added patches the sixth blind review flagged (hair shard, tab between the legs) are removed; the gap between the legs is clear."
+    }
+   ]
+  }
+ ]
+}
