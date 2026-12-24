@@ -118,4 +118,5 @@ Current files: `upload-checklist-20261224.md` (start here), `description-youtube
 Learn page; the site plays the film from YouTube). V14 is not a release master and the release gate is HOLD.
 
 At the owner's request (24 December 2026) the words on `thumb-1-if-earth-stopped.jpg` and `web/poster.jpg` are set in
-Cormorant Garamond SemiBold capitals, as on the site. The other thumbnails and the Shorts covers keep Inter Display.
+Cormorant Garamond SemiBold capitals, as on the site; later the same day, at the owner's request, so are the words on
+the other two thumbnails and both Shorts covers.

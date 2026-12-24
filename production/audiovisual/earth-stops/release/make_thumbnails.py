@@ -24,8 +24,7 @@ sys.path.insert(0, str(REPO / "skills/earnalism-audiovisual/software/scripts"))
 import watermark  # noqa: E402
 
 MASTER = TITLE / "master-v14/media/private-master-v14.mp4"
-FONT = TITLE / "rights/fonts/InterDisplay-Bold.otf"
-# The film's words on thumbnail 1 and the site poster: the site's heading serif (owner, 24 December 2026).
+# Every image's words: the site's heading serif (owner, 24 December 2026).
 SERIF = TITLE / "rights/fonts/cormorant-garamond-latin-wght-normal.woff2"
 OUT = HERE / "media"
 CREAM = (255, 247, 234)
@@ -46,21 +45,14 @@ def globe(n: int, cx: int = 970, cy: int = 540, r: int = 524) -> Image.Image:
     return cut.crop((cx - r, cy - r, cx + r, cy + r))
 
 
-def words(canvas: Image.Image, lines, x, y, size, anchor="la", gap=1.08):
-    d = ImageDraw.Draw(canvas)
-    f = ImageFont.truetype(str(FONT), size)
-    for i, line in enumerate(lines):
-        d.text((x, y + i * size * gap), line, font=f, fill=CREAM, anchor=anchor,
-               stroke_width=max(2, size // 40), stroke_fill=(0, 0, 0))
-
-
-def serif_words(canvas: Image.Image, lines, x, baselines, size, track):
-    """Capitals in the serif at weight 600, tracked letter by letter, each line on its baseline."""
+def serif_words(canvas: Image.Image, lines, x, baselines, size, track, centred=False):
+    """Capitals in the serif at weight 600, tracked letter by letter, each line on its baseline; x is the left
+    edge, or the middle of each line when centred."""
     d = ImageDraw.Draw(canvas)
     f = ImageFont.truetype(str(SERIF), size)
     f.set_variation_by_axes([600])
     for line, baseline in zip(lines, baselines):
-        at = x
+        at = x - (sum(d.textlength(ch, font=f) + track for ch in line) - track) / 2 if centred else x
         for ch in line:
             d.text((at, baseline), ch, font=f, fill=CREAM, anchor="ls", stroke_width=2, stroke_fill=(0, 0, 0))
             at += d.textlength(ch, font=f) + track
@@ -82,7 +74,7 @@ def thumb_stopped():
 
 def thumb_no_spin():
     f = frame(11340).crop((640, 152, 1580, 681)).resize((1280, 720), Image.LANCZOS)
-    words(f, ["NO SPIN", "LEFT?"], 64, 90, 130)
+    serif_words(f, ["NO SPIN", "LEFT?"], 68, (190, 335), 140, 6)
     emblem(f)
     return f, 11340
 
@@ -92,7 +84,7 @@ def thumb_three():
     band = band.resize((1280, round(550 * 1280 / 1615)), Image.LANCZOS)
     c = Image.new("RGB", (1280, 720), (0, 0, 0))
     c.paste(band, (0, 250))
-    words(c, ["THREE WAYS", "TO STOP"], 64, 44, 96, gap=1.05)
+    serif_words(c, ["THREE WAYS", "TO STOP"], 68, (125, 228), 112, 5)
     emblem(c)
     return c, 720
 
@@ -106,7 +98,7 @@ def cover_sun():
         fd.line((0, i, part.width, i), fill=round(255 * i / 40))
         fd.line((0, part.height - 1 - i, part.width, part.height - 1 - i), fill=round(255 * i / 40))
     c.paste(part, (0, 700), fade)
-    words(c, ["WHERE'S", "THE SUN?"], 540, 300, 150, anchor="ma")
+    serif_words(c, ["WHERE'S", "THE SUN?"], 540, (440, 620), 165, 7, centred=True)
     emblem(c)
     return c, 4730
 
@@ -114,7 +106,7 @@ def cover_sun():
 def cover_slowing():
     c = Image.new("RGB", (1080, 1920), (0, 0, 0))
     c.paste(globe(12504).resize((1000, 1000), Image.LANCZOS), (40, 700))
-    words(c, ["SLOWING", "TO A STOP?"], 540, 300, 140, anchor="ma")
+    serif_words(c, ["SLOWING", "TO A STOP?"], 540, (430, 595), 150, 7, centred=True)
     emblem(c)
     return c, 12504
 
