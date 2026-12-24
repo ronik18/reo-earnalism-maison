@@ -767,3 +767,13 @@ Asked "Should I replace the AI music with a score made by our own code, even if 
 
 It stays, disclosed, and a Private upload's copyright check is read before the film is made public. It is not a rights
 clearance of the music.
+
+## BU. A more gripping background score (owner message, 24 December 2026)
+
+The owner wrote:
+
+> Make the background instrumental very attractive to grab and retain user's interest.
+
+Root's reading: the score is reworked so the opening hooks and each turn of the film is carried, without masking the
+narration or changing its words. Done at zero spend from the existing licensed stems with accents made by our own code; a
+newly generated score would need GPU time and is not started. It is judged by listening, which no tool here can do.
