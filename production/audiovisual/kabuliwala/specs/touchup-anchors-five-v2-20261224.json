@@ -1,0 +1,114 @@
+{
+ "items": [
+  {
+   "key": "anchor-narrator-default",
+   "source": {
+    "job": "sheets-kabuliwala-redo2-20261216-l2of4",
+    "file": "anchor-narrator-default--c1.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      928,
+      1664
+     ],
+     "feather": 0,
+     "file": "review/five-20261224/anchor-narrator-default--v2.png",
+     "sha256": "f51ae12b45bc134a470610f39e7e792701791f4465c6efefaa13986c4345f513",
+     "note": "Second pass after the blind review of 24 Dec (review/five-20261224/fix_five_v2.py): better source, plain backdrop, hand composite."
+    }
+   ]
+  },
+  {
+   "key": "anchor-narrator-later",
+   "source": {
+    "job": "sheets-kabuliwala-redo2-20261216-l2of4",
+    "file": "anchor-narrator-later--c1.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      928,
+      1664
+     ],
+     "feather": 0,
+     "file": "review/five-20261224/anchor-narrator-later--v2.png",
+     "sha256": "35088b18ccb3f2deca711a3c70f77985bac23f038b0a99cd110e45adcbbf5c12",
+     "note": "Second pass after the blind review of 24 Dec (review/five-20261224/fix_five_v2.py): better source, plain backdrop, hand composite."
+    }
+   ]
+  },
+  {
+   "key": "anchor-rahamat-default",
+   "source": {
+    "job": "sheets-kabuliwala-redo-20261215-l1of5",
+    "file": "anchor-rahamat-default--c2.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      928,
+      1664
+     ],
+     "feather": 0,
+     "file": "review/five-20261224/anchor-rahamat-default--v2.png",
+     "sha256": "726bf0a5c3c7593780df1924c2bda01a3a654583dedbd2edb95be1e029f1ba8f",
+     "note": "Second pass after the blind review of 24 Dec (review/five-20261224/fix_five_v2.py): better source, plain backdrop, hand composite."
+    }
+   ]
+  },
+  {
+   "key": "anchor-constables-default",
+   "source": {
+    "job": "sheets-kabuliwala-redo2-20261216-l2of4",
+    "file": "anchor-constables-default--c3.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      1136,
+      1472
+     ],
+     "feather": 0,
+     "file": "review/five-20261224/anchor-constables-default--v2.png",
+     "sha256": "28d07380d8b859542831f157a8172294c965bc6ddc3739ac624ffaae13137cf7",
+     "note": "Second pass after the blind review of 24 Dec (review/five-20261224/fix_five_v2.py): better source, plain backdrop, hand composite."
+    }
+   ]
+  },
+  {
+   "key": "anchor-mini-bride",
+   "source": {
+    "job": "sheets-kabuliwala-redo-20261215-l1of5",
+    "file": "anchor-mini-bride--c1.png"
+   },
+   "ops": [
+    {
+     "op": "patch",
+     "box": [
+      0,
+      0,
+      1328,
+      1328
+     ],
+     "feather": 0,
+     "file": "review/five-20261224/anchor-mini-bride--v2.png",
+     "sha256": "d9244f4f7b68672a2dec80b02d552e7b19131c8e7dc2e6abfb9b93afd53ebde7",
+     "note": "Second pass after the blind review of 24 Dec (review/five-20261224/fix_five_v2.py): better source, plain backdrop, hand composite."
+    }
+   ]
+  }
+ ]
+}
