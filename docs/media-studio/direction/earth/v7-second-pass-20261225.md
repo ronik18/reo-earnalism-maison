@@ -75,3 +75,6 @@ a row or the owner fixes word for word. Shot 13's lower third becomes "Not model
 for the clip reviewer to confirm it says the same thing. Only what still cannot be met after this stays open under
 section DD.
 
+Section DF: the brief adds the same words for shot 24: "Shot 24's reading time: list it at its true severity as an
+owner-accepted open finding; it does not count against the no-open-high rule."
+

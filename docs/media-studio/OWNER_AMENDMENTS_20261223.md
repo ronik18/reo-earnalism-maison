@@ -1242,3 +1242,15 @@ narration and frame counts: it stays listed as an open finding at its true sever
 against the rule that a pass needs no open high defect. Every other high finding still blocks; pass mark, floor, gates and
 contract rows are unchanged.
 
+## DF. Shot 24's reading time does not block a pass (25 December 2026)
+
+Asked "Should shot 24's reading time stop blocking a pass, like shot 12?" (offered: "Stop it blocking", "Keep it
+blocking"), after the independent stills reviewer ruled it high and impossible to fix within the frozen narration, shot
+length and caption, the owner answered:
+
+> "Stop it blocking"
+
+Earth version 7 only, and only the reading time of shot 24's caption and inset: listed as an open finding at its true
+severity, no marks off, not counted against the rule that a pass needs no open high defect. Every other high finding still
+blocks; the caption stays word for word, and pass mark, floor, gates and contract rows are unchanged.
+
