@@ -100,3 +100,28 @@ says shot 56 uses the same render and was not graded; I did not check it, but th
 Sources for the credits and the simulated colour (seen as search summaries, not full pages):
 [SVS 4720](https://svs.gsfc.nasa.gov/4720), [PIA00255](https://webarchive.library.unt.edu/eot2008/20090830235651/http://photojournal.jpl.nasa.gov/catalog/PIA00255),
 [PIA00256](https://photojournal.jpl.nasa.gov/catalog/PIA00256), [PIA15063](https://photojournal.jpl.nasa.gov/catalog/PIA15063).
+
+## Second round: the re-rendered shots 35 and 41 (25 December 2026)
+
+Same reviewer, same limits: **I cannot watch in real time or hear.** New 12-frame sheets, full-size and 390 px stills,
+frame differences and the build scripts. The first round above is kept as written; these verdicts replace its two
+SEND BACKs for the new files only.
+
+| Shot | Verdict | Clip sha256 |
+|---|---|---|
+| 35, wind belts | **PASS** (needs the es08 wording above) | `480b1a58638dbdbeb76ef87536b2ead676840d40becf45f92fbf79d728f9a194` |
+| 41, Venus and Mercury | **PASS** | `2b343f63b0f3b00b505cae1db9bc6ceadc1cc7017eb4d46f60d6b91a35b58354` |
+
+**Shot 35.** The globe has no land, sea or coastline, so the bands name no place and the wrong wind map is gone. The nine
+bands, streaks without arrowheads or drift of their own, turn arrow, words, dimming and "schematic" tag are kept; all
+text is complete and reads at 390 px, with nothing under the emblem. No jump or flicker (largest mean frame difference
+2.06 in the opening fade, 0.27 after frame 30). es08 must_not_show: none seen; "plain disc" is still not met literally.
+The gain over the old shot is modest: it is lit, turns and has flow texture, but it is still a banded ball, which the v6
+direction page says to avoid. Root should record that trade-off.
+
+**Shot 41.** The note now reads "Venus: radar map of the surface, simulated colour · sizes not to scale", complete and
+clear of the other text. The layout moved up and the globes are slightly smaller; the top of each clears the case tag by
+a small margin. No jump or flicker (largest 1.63 in the opening fade, 0.69 after frame 30). es09 card text is met.
+
+Still open before a master, as above: the new contract version (es07, es08, the es15 credit line) and the rights rows
+for the new NASA files (now used by shots 30 and 41; shot 35 no longer uses the Earth day map).
