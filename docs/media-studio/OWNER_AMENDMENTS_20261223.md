@@ -1032,3 +1032,13 @@ Correction, 25 December, after Codex's comment 8053562327 on pull request 136: t
 itself says "at most three revisions after v1 (iterations_max 3)". The general instruction above does not amend a frozen
 row, so root's reading that it lifts the cap is withdrawn. Version 4 is the third revision. Clips may be prepared, but no
 further master is assembled or registered unless the owner approves a new contract version that raises that figure.
+
+## CM. Owner approval: up to five revisions of the Earth flagship (25 December 2026)
+
+Asked "Approve a new contract version that raises the revision cap from three to five, changing nothing else?", the owner
+answered:
+
+> "Approve five revisions"
+
+It raises the revision figure of the Earth contract (row R-G1 and the budget's iterations_max) from 3 to 5, so two more
+no-cost revisions may follow version 4. No pass mark, row, gate, money figure or release rule changes.
