@@ -44,24 +44,23 @@ def note(shot, box, s=1.10, a=(0.0, 0.5), d=(0, 0), gain=True):
 L, C, Rr = (0.0, 0.5), (0.5, 0.5), (1.0, 0.5)
 OPS = {
     1: [note(1, (745, 152, 915, 262), 1.12, Rr, (30, 0))],
-    2: [note(2, (1694, 92, 1868, 192), 1.12, Rr, (30, 0)), note(2, (1012, 236, 1224, 262), 1.10, L)],
+    2: [note(2, (1694, 92, 1868, 192), 1.12, Rr, (30, 0)), note(2, (1012, 236, 1224, 262), 1.0, L)],
     3: [note(3, (50, 978, 208, 1006), 1.10, L)],
     10: [note(10, (1602, 944, 1860, 1002), 1.08, (0.0, 0.0))],
     14: [note(14, (1628, 432, 1876, 460), 1.10, Rr)],
-    16: [note(16, (1601, 676, 1874, 892), 1.20, (1.0, 0.3), gain=False)],          # V08 the inset
-    17: [{**note(17, (508, 1507, 918, 1545), 1.0, L, (0, 50), gain=False), "flat": True}],           # V02 one line lower
+    17: [{**note(17, (508, 1507, 918, 1545), 1.0, L, (0, 50), gain=False), "flat": True, "out": True, "glyph": True, "box": (1016, 848, 1836, 930)}],           # V02 one line lower
     18: [note(18, (1100, 1515, 1346, 1543), 1.10, C), note(18, (1636, 1515, 1844, 1543), 1.12, C)],
     19: [note(19, (648, 184, 912, 264), 1.10, (0.5, 0.0))],
     21: [note(21, (786, 973, 916, 999), 1.10, Rr)],
-    22: [{**note(22, (1024, 826, 1258, 857), 1.08, L), "flat": True}],
+    22: [{**o, "out": True} for o in ({**note(22, (1024, 826, 1258, 857), 1.08, L), "flat": True},)],
     23: [note(23, (50, 1482, 546, 1532), 1.10, (0.0, 0.3))],
     26: [note(26, (1004, 337, 1302, 387), 1.10, L), note(26, (1004, 432, 1302, 458), 1.10, L)],
     27: [note(27, (46, 853, 342, 905), 1.10, L), note(27, (46, 913, 256, 941), 1.10, L), note(27, (46, 949, 344, 977), 1.10, L)],
     29: [note(29, (46, 1183, 394, 1235), 1.12, (0.0, 1.0)), note(29, (46, 1238, 332, 1266), 1.12, (0.0, 0.0))],
     31: [note(31, (46, 364, 218, 468), 1.10, L)],
-    32: [note(32, (1628, 434, 1860, 461), 1.08, Rr)],
+    32: [{**note(32, (1628, 434, 1860, 461), 1.08, Rr), "out": True}],
     36: [note(36, (1012, 1363, 1136, 1391), 1.10, L)],
-    38: [note(38, (1307, 419, 1560, 450), 1.10, (0.5, 0.0))],
+    38: [{**note(38, (1307, 419, 1560, 450), 1.10, (0.5, 0.0)), "out": True}],
     39: [note(39, (596, 917, 848, 945), 1.10, (0.5, 1.0)), note(39, (526, 977, 906, 1006), 1.08, (0.5, 0.0))],
     40: [note(40, (1004, 854, 1302, 904), 1.10, L), note(40, (1004, 950, 1304, 977), 1.10, L)],
     41: [{**note(41, (168, 1509, 292, 1536), 1.10, C), "flat": True}],
@@ -69,15 +68,14 @@ OPS = {
     44: [{**note(44, (1192, 389, 1474, 422), 1.08, C), "flat": True}],
     45: [note(45, (50, 835, 177, 863), 1.10, L)],
     46: [note(46, (1012, 835, 1136, 863), 1.10, L)],
-    47: [note(47, (542, 1290, 674, 1317), 1.10, L)],
-    48: [{**note(48, (1024, 1177, 1464, 1205), 1.08, L), "flat": True}],
+    47: [{**note(47, (542, 1290, 674, 1317), 1.10, L), "box": (1084, 420, 1348, 472), "rise": 0, "out": True}],   # foot clear of the Moon's glow
+    48: [{**o, "out": True} for o in ({**note(48, (1024, 1177, 1464, 1205), 1.08, L), "flat": True},)],
     53: [note(53, (742, 1333, 916, 1434), 1.12, L)],
-    55: [note(55, (346, 412, 600, 439), 1.10, C)],
+    55: [{**note(55, (346, 412, 600, 439), 1.10, Rr), "out": True}],
     56: [note(56, (1012, 402, 1504, 451), 1.10, (0.0, 0.3))],
-    57: [{**note(57, (128, 644, 274, 671), 1.10, (0.5, 1.0)), "flat": True}, {**note(57, (372, 594, 531, 626), 1.10, (0.5, 1.0)), "flat": True}],
     59: [note(59, (50, 1382, 238, 1456), 1.10, L)],
-    60: [note(60, (1012, 1448, 1632, 1503), 1.08, (0.0, 0.0), (0, 24)),
-         {"box": (634, 676, 684, 702), "s": 0, "a": C, "d": (0, 0), "gain": False}],   # V04 the lone minus sign
+    60: [{**note(60, (1012, 1448, 1632, 1503), 1.08, (0.0, 0.0), (0, 24)), "out": True},
+         {"box": (634, 676, 698, 702), "s": 0, "a": C, "d": (0, 0), "gain": False}],   # V04 the lone minus sign
     61: [note(61, (50, 342, 224, 453), 1.10, L)],
     62: [{**note(62, (1744, 221, 1874, 246), 1.10, Rr), "flat": True}],
     64: [note(64, (1012, 885, 1184, 985), 1.10, L)],
@@ -152,8 +150,25 @@ def grow(planes, o, g):
         bx = (x0 // sx, y0 // sy, x1 // sx, y1 // sy)
         reg = p[bx[1]:bx[3], bx[0]:bx[2]]
         bg = np.percentile(reg, 25, axis=1, keepdims=True).astype(np.float32) if o.get("flat") else background(p, *bx)
+        if o.get("out"):                                  # ground from the plain pixels beside the old note
+            pad = 24 // sx
+            side = np.concatenate([p[bx[1]:bx[3], bx[0] - pad:bx[0]], p[bx[1]:bx[3], bx[2]:bx[2] + pad]], axis=1)
+            bg = np.median(side, axis=1, keepdims=True).astype(np.float32)
         d = reg.astype(np.float32) - bg
         d[np.abs(d) < (10 if c == 0 else 4) - (7 if c == 0 and s == 1.0 else 0)] = 0          # grain stays where it is
+        if c == 0 and o.get("flat"):
+            d = np.maximum(d, 0)                          # lettering is lighter than its ground: no dark patch is moved
+        if o.get("glyph"):                                # only the letters and their soft glow move: no box edge
+            if c == 0:
+                d = reg.astype(np.float32) - bg
+                mask = d > 24
+                for _ in range(14):
+                    m = mask.copy()
+                    m[1:] |= mask[:-1]; m[:-1] |= mask[1:]; m[:, 1:] |= mask[:, :-1]; m[:, :-1] |= mask[:, 1:]
+                    mask = m
+                d = np.where(mask, np.maximum(d, 0), 0)
+            else:
+                d = np.where(mask[::sy, ::sx], reg.astype(np.float32) - bg, 0)
         deltas.append(d)
         sub.append((sx, sy))
         reg[:] = np.clip(np.rint(reg - d), 0, 1023)
@@ -168,7 +183,7 @@ def grow(planes, o, g):
         w, h = nw // sx, nh // sy
         e = d if s == 1.0 else resize(d, w, h)
         if c == 0:
-            e = e * g
+            e = (np.maximum(e, 0) if o.get("flat") else e) * g      # bicubic undershoot would ring the letters dark
         reg = p[ny0 // sy:ny0 // sy + h, nx0 // sx:nx0 // sx + w]
         reg[:] = np.clip(np.rint(reg + e), 0, 840 if c == 0 else 1023)
 
@@ -196,7 +211,7 @@ def dials_op(clip):
 
 # ------------------------------------------------------------------ shot 54: V07
 PANEL = (1224, 170, 1816, 806)          # search window of the panel
-CAP = 24
+CAP = 32                                # the whole corner arc
 
 
 def panel_op(clip):
@@ -217,9 +232,9 @@ def panel_op(clip):
     edge = []
     for i in range(clip.n):
         seen = max(low[:min(clip.n, i + 14)])
-        want = min(foot, seen + 30) if seen else 0
+        want = min(foot, seen + 38) if seen else 0
         cur = want if cur == 0 else max(cur, min(want, cur + 24))
-        assert not cur or cur >= min(foot, low[i] + 8), (i, cur, low[i])
+        assert not cur or cur >= min(foot, low[i] + 34), (i, cur, low[i])     # the foot's top row stays under the content
         edge.append(cur)
 
     def apply(planes, i):
@@ -231,8 +246,11 @@ def panel_op(clip):
             xa, xb = x0 // sx, x1 // sx
             cap = p[(foot + 4 - CAP) // sy:(foot + 4) // sy, xa:xb].copy()
             reg = p[(b + 4 - CAP) // sy:(b + 4) // sy, xa:xb]
-            w = np.clip(np.arange(reg.shape[0], dtype=np.float32) / (reg.shape[0] / 2), 0, 1)[:, None]
-            reg[:] = np.rint(reg * (1 - w) + cap * w)
+            # the foot's own shape (border, arcs, black outside) with the panel's colour at this height carried into it
+            if c == 0:
+                inside = cap > 72
+            delta = reg[0].astype(np.float32) - cap[0]
+            reg[:] = np.clip(np.rint(cap + delta * inside[::sy, ::sx]), 0, 1023)
             p[(b + 4) // sy:(foot + 8) // sy, xa:xb] = 64 if c == 0 else 512
     return apply, {"foot": foot, "content_low": final, "first_edge": next((e for e in edge if e), 0), "last_edge": edge[-1]}
 
@@ -416,7 +434,7 @@ def main():
         clip = Clip(src)
         ops = OPS.get(shot, [])
         if src.suffix == ".mp4":          # diagram labels rise about 14 px as they come in: the box takes the whole rise
-            ops = [{**o, "flat": True, "box": (*o["box"][:3], o["box"][3] + 16)} if o["s"] else o for o in ops]
+            ops = [{**o, "flat": True, "box": (*o["box"][:3], o["box"][3] + o.get("rise", 16))} if o["s"] else o for o in ops]
         g = gains(clip, ops) if ops else []
         extra, info = None, {}
         if shot == 56:
