@@ -53,12 +53,12 @@
    "shot": 5,
    "folder": "composite-master-v22a",
    "file": "shot-05.mov",
-   "sha256": "1574457c212e3d5ca34049d23d745d915233e497fe556206edb9269769ddfee7",
-   "bytes": 9243822,
+   "sha256": "56e286446668b8256f4f024514f4357c580c86e115fe53a0ced3224252403357",
+   "bytes": 9141177,
    "frames": 103,
-   "accepted_by": "a model reviewer (Claude Sonnet 5.6) that made none of this work. Nothing was watched in real time and",
-   "evidence": "docs/media-studio/direction/earth/v7a2-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7a2-clips-review-20261225.md"
+   "accepted_by": "independent AI review agent (made none of these clips)",
+   "evidence": "docs/media-studio/direction/earth/v7e-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7e-clips-review-20261225.md"
   },
   {
    "shot": 6,
@@ -141,12 +141,12 @@
    "shot": 13,
    "folder": "composite-master-v22a",
    "file": "shot-13.mov",
-   "sha256": "0253bb5b7ed144333e7c280902a6c87cfea78b03f2ed0384e78398ac30db60cd",
-   "bytes": 198515507,
+   "sha256": "0c3de82619e2eb03c22060f811404a997f80db73e2fb0ae8f345be8c82ca7aa4",
+   "bytes": 199593737,
    "frames": 142,
-   "accepted_by": "an AI model working as a separate reviewer agent; I made none of these clips or their code, and I judged decoded frames only.",
-   "evidence": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md"
+   "accepted_by": "independent AI review agent (made none of these clips)",
+   "evidence": "docs/media-studio/direction/earth/v7e-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7e-clips-review-20261225.md"
   },
   {
    "shot": 14,
