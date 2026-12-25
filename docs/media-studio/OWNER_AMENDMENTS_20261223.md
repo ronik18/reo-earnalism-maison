@@ -1077,3 +1077,13 @@ Root's reading: the final Earth master gets two Gemini review requests, one for 
 place of the one of section CI. Unchanged: the US$8 soft and US$10 hard month limits, one ledger reservation each, no
 retry, no other paid call, and every contract row, pass mark, rights step and publication rule.
 
+## CQ. Rights first, permanently in the skill (25 December 2026)
+
+The owner wrote, word for word:
+
+> "Make the learnings permanently incorporated and pushed in the eav-skill so that we never need to waste time and token on the rework related to the \"unverified commercial rights content/clip/photo\" replacement."
+
+Root's reading, standing for every title: a render or mix reads only files the title's rights record clears for
+commercial use, with everything they were made from, checked before the first pixel (`eav film-check --stage picture
+--rights ... --input ...`, lesson LR-047, ledger PI-0231). It widens no authority and replaces no release gate row.
+

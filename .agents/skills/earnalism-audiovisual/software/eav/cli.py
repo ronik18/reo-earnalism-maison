@@ -15606,7 +15606,8 @@ def _parser():
     s = sub.add_parser("film-check", help="run the lessons registry's deterministic checks of one stage of a film on "
                                           "the files given (eav/filmcheck.py); non-zero on a failure or when none ran")
     s.add_argument("--stage", required=True, choices=_filmcheck.STAGES)
-    for flag, text in (("manifest", "a hand-off or inputs JSON (assets[] or rows[])"),
+    for flag, text in (("input", "a file a render or mix reads (map, still, photograph, font, audio), checked against --rights"),
+                       ("manifest", "a hand-off or inputs JSON (assets[] or rows[])"),
                        ("media-root", "where the manifest's files are (default: beside the manifest)"),
                        ("review", "a review record that accepts clips"), ("set", "a matched-set JSON"),
                        ("laid", "what the cut laid: {\"laid\": [sha256]} or a manifest"),

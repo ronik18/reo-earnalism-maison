@@ -21,6 +21,9 @@ past 3 hours; a job staged for the Colab exchange is never requested on Modal. D
 
 ## Before the first render (saves rebuilds; ledger PI-0185, PI-0188)
 
+0. Rights first: list every outside file the film will use, register and clear each in `rights/assets.json` (agency or
+   maker host, licence evidence, `commercial_use: "yes"`), then `film-check --stage picture --rights ... --input ...`.
+   An uncleared source is replaced now, before anything is rendered with it (LR-047).
 1. Settle with the owner, on stills made from this film's own frames: the watermark (`bookends.md`: the small emblem),
    the references card's type, and the end sequence with its next-video preview. Changing one of these later rebuilds
    clips.

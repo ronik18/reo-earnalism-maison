@@ -490,7 +490,17 @@ def baseline_intact(a):
     return bad, f"{n} pinned file(s)"
 
 
-INPUTS = ("manifest", "edl", "media_root", "review", "set", "laid", "plan", "source", "painted", "box",
+def inputs_rights_cleared(a):
+    """Every file a render or a mix reads (--input) is cleared for commercial use in the title's rights record
+    (--rights), and so is everything it was made from (eav/rightsintake.py)."""
+    if not (a["rights"] and a["input"]):
+        return None
+    from . import rightsintake
+    rows = [r for f in a["rights"] for r in rightsintake.rows_in(f)]
+    return rightsintake.problems(rows, a["input"]), f"{len(a['input'])} input file(s)"
+
+
+INPUTS = ("input", "manifest", "edl", "media_root", "review", "set", "laid", "plan", "source", "painted", "box",
           "picture", "mark_off", "master", "record", "strings", "rights", "versions")
 
 

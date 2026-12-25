@@ -33,7 +33,8 @@ def test_every_film_check_is_registered_with_a_stage():
     assert lessons_registry.problems() == []
     names = {f.__name__ for s in filmcheck.STAGES for _, f in filmcheck.registered(s)}
     assert names == {"handoff_match", "accept_hash", "set_complete", "plan_name", "paint_box", "edit_current",
-                     "watermark_clear", "quiet_gaps", "record_files", "screen_text", "rights_rows", "baseline_intact"}
+                     "watermark_clear", "quiet_gaps", "record_files", "screen_text", "rights_rows", "baseline_intact",
+                     "inputs_rights_cleared"}
 
 
 def test_handoff_match(tmp_path):

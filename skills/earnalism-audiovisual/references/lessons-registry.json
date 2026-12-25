@@ -668,6 +668,7 @@
       "covers": [],
       "gate": null,
       "status": "open"
-    }
-  ]
+    },
+ {"id": "LR-047", "date": "2026-12-25", "title": "Rights first: no render reads a file that is not cleared for commercial use", "what": "The Earth film's diagram globes and one shot were built with maps from a mirror whose commercial use nobody had verified. The rights record said so, but only the release gate read it, after the master; the shots had to be redrawn. Every render and mix input is now checked against the rights record, with all it was made from, before it is used.", "evidence": "PI-0231; docs/media-studio/direction/earth/row-evidence-20261225.md (R-E2)", "covers": [], "gate": {"kind": "policy", "ref": "filmcheck.inputs_rights_cleared"}, "status": "gated", "stages": ["picture", "assembly"]}
+ ]
 }
