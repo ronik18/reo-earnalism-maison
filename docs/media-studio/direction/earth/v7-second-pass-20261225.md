@@ -41,9 +41,9 @@ x 96-1824, y 54-1026; lessons LR-052 to LR-064.
 
 | Lane | Shots it may change | Code `master-v22X/`, renders `media/{composite,diagram}-master-v22X/` |
 |---|---|---|
-| a | 1, 2, 4 to 14, 17, 20, 54 | ground, small-globe diagrams of shots 4 to 14 |
-| b | 21, 22, 25, 28, 30, 32, 33, 35, 41, 55, 58, 60, 62, 63, 65 | worlds, charts, ring diagrams, end card |
-| c | 15, 16, 18, 19, 26, 27, 29, 36, 37, 38, 42 to 53, 57 | cutaways, orbit, pole views, markers |
+| a | 1 to 14, 17, 20, 54 | ground, small-globe diagrams of shots 4 to 14 |
+| b | 21 to 25, 28, 30, 32 to 35, 41, 55, 56, 58, 60, 62, 63, 65, end sequence | worlds, charts, ring diagrams, end card |
+| c | 15, 16, 18, 19, 26, 27, 29, 36, 37, 38, 42 to 53, 57, 64 | cutaways, orbit, pole views, markers |
 
 A shot with no finding is not touched. Earlier code is copied into the lane folder and changed there; no earlier folder
 is edited.
