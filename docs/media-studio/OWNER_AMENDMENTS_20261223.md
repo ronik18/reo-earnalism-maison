@@ -1099,3 +1099,12 @@ validated model gives after hearing the whole sound, asked in the same audio req
 request or cost). The scorecard names the model as the reviewer and states that it was never tested on scoring. A
 failed tested check still blocks release, a missing or unreadable mark leaves the dimension unscored, and no pass
 mark, dimension floor, contract row or publication rule changes. It is Earth only.
+
+## CS. Legal and rights clearance first; the deadline stays (25 December 2026)
+
+> "Focus on passing the legal, compliance, intellectual property act and copyright clearance first - it is non negotiable. Other FV-1 score, we can revisit if needed. But, deadline remains fixed."
+
+Root's reading: for the Earth flagship, clearance work comes before any work on the FV-1 score, and no more effort goes
+into improving shots for the score until clearance is settled. The clearance does not lower: an untraced or unverified
+input stays held. "We can revisit" postpones the score; it does not by itself change the 95 condition on the delegated
+press (sections CF and CH), a contract pass mark or the release gate. No spend or publication authority changes.

@@ -190,3 +190,6 @@ Owner answer, 25 December 2026 (second Gemini request for the final Earth film):
 
 
 Owner answer, 25 December 2026 (Gemini marks Earth's voice, music and captions): saved word for word in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CR). Asked "May the Gemini review give the voice, music and captions mark for the Earth film?", the owner answered "Let Gemini mark it". The mark comes from the one audio request of section CP, is recorded as from a model never tested on scoring, and no pass mark, floor, contract row or publication rule changes. It is Earth only.
+
+
+Owner instruction, 25 December 2026 (clearance before score): saved word for word in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CS). "Focus on passing the legal, compliance, intellectual property act and copyright clearance first - it is non negotiable. Other FV-1 score, we can revisit if needed. But, deadline remains fixed." For Earth, clearance work comes before score work; nothing unverified is passed; the score condition on the delegated press, the pass marks and the release gate are unchanged.
