@@ -1165,6 +1165,21 @@ def test_seal_is_content_addressed_idempotent_and_preserves_documents(title):
     (root / "rights/licence.txt").unlink()
     assert rg.verify_evidence_bundle(root, a)  # historical snapshot survives input loss; live gate would HOLD
 
+def test_seal_references_a_large_frame_archive_and_still_refuses_a_large_document(title):
+    root, repo = title
+    d = synthetic_decision(root, repo)
+    big = b"\0" * ((32 << 20) + 1)
+    for name in ("frames.tar", "notes.txt"):
+        x = put(root, "media/" + name, big)
+        d["evidence_sha256"][x["path"]] = x["sha256"]
+        d["decision_sha256"] = rg.decision_sha256(d)
+        if name == "frames.tar":
+            a = rg.seal_evidence(root, d)
+            assert rg.verify_evidence_bundle(root, a) and a["media_references"] == 2
+        else:
+            with pytest.raises(rg.Refused, match="exceeds 32 MiB"):
+                rg.seal_evidence(root, d)
+
 def test_seal_refuses_modified_inputs_and_tampered_documentary_blob(title):
     root, repo = title
     d = synthetic_decision(root, repo)

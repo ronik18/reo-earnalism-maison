@@ -2008,7 +2008,8 @@ def seal_evidence(title_root, decision):
         if not reader.note(rel) or reader.seen[rel] != digest:
             raise Refused("evidence changed before sealing: " + rel)
         source = reader.path(rel)
-        if source.suffix.lower() in media:
+        # a large .tar is a container of rendered frames (media), not a document: hashed above, referenced, never copied
+        if source.suffix.lower() in media or (source.suffix.lower() == ".tar" and source.stat().st_size > 32 << 20):
             external[rel] = digest
             continue
         if source.stat().st_size > 32 << 20:
