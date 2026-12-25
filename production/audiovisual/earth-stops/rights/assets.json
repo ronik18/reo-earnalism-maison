@@ -13472,6 +13472,84 @@
    ]
   },
   {
+   "id": "sound-synth-end-buttons-v12",
+   "kind": "sound",
+   "used_in": "end sequence v12 (version 8 build): button taps and bell under Like and Subscribe, inside the video",
+   "source_url": null,
+   "sha256": "a9dbcc5781f6045ecbeaaa6b1187dbb9198245bc9e682fedad7060bcd7a43cd6",
+   "licence": "No third-party licence: synthesised by Earnalism's own script (scripts/end_sequence.py). No licence or public-domain dedication is made.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/earth-stops/media/end-sequence-v12/earth-end-sequence-v12.json",
+    "sha256": "b68cae13b91cd38e8efd314aaa45600ef0e1bebd235604883fb6c0c6fd07ea50",
+    "what": "the end sequence's record: its sources with hashes, and the audio copied from the v8 end sequence"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": null,
+   "ai_generated": false,
+   "notes": "The v12 end-sequence video: as v11 except that the closing hold is taken from the version 8 shot 65 card. 150 later frames differ slightly from v11 in the button and pointer area (PSNR at least 60.4 dB, cause not established). Record check of 25 December 2026 by an automated independent model reviewer (made neither the clips nor the end sequence; not the owner, not a lawyer): file and record hashes as listed, every source hashes as listed, 456 frames, decoded audio md5 equals v8's (5aa57be1b311714cc40264616a3f9571), no new third-party input against the v11 row; docs/media-studio/direction/earth/v8-endseq-review-20261225.md. Not a legal clearance. Content ID not checked. The inputs' own rows and their open items apply unchanged.",
+   "origin": "script_synthesised",
+   "ownership_claim": "owner_authorised_use",
+   "exclusive_claim": false,
+   "dependencies": [
+    "render-ocean-glimpse-slow-push",
+    "font-cormorant-garamond",
+    "font-dm-sans",
+    "font-noto-serif-bengali-500",
+    "logo-video-intro-landscape",
+    "derived-mix3-music-bed",
+    "font-marcellus-regular",
+    "render-earth-views"
+   ],
+   "content_id": {
+    "checked": false,
+    "method": null,
+    "result": null,
+    "at": null
+   },
+   "file": "media/end-sequence-v12/earth-end-sequence-v12.mp4",
+   "generating_script": {
+    "path": "@repo/skills/earnalism-audiovisual/software/scripts/end_sequence.py",
+    "sha256": "4141250b6a251a6ed61d3682c15a70ac08feda1958baa61d38574d43072b765f"
+   },
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row",
+    "no platform originality or Content ID check has been run"
+   ],
+   "owner_words": {
+    "quote": "I authorize Earnalism's pipeline to autonomously compose, generate, select, edit, synchronize and incorporate original or appropriately licensed cinematic music, ambient soundscapes, foley and sound effects within existing approved budgets.",
+    "at": "2026-12-18",
+    "record": "@repo/docs/media-studio/OWNER_AMENDMENTS_20261218.md",
+    "kind": "owner's statement, not a system finding"
+   },
+   "ledger_generator": "skills/earnalism-audiovisual/software/scripts/end_sequence.py",
+   "ledger_date": "2026-12-25 (end sequence v12 record)",
+   "bytes": 1996779,
+   "driver_script": {
+    "path": "@repo/production/audiovisual/earth-stops/master-v23/end_v12.py",
+    "sha256": "c79577f8afbffcbce0b6366808a89579cb648c8e925afc36e3f9ddf89cdaf1be"
+   },
+   "review_history": [
+    {
+     "at": "2026-12-25",
+     "by": "integration owner (an AI model; not the owner, not a lawyer)",
+     "basis": "Commercial use and regions carried over from the v11 row on the independent record check that no third-party input is new and the sound is the same stream.",
+     "previous": {
+      "commercial_use": null,
+      "regions": null,
+      "open": null
+     }
+    }
+   ]
+  },
+  {
    "id": "derived-day-8192-jun-ice-v3",
    "kind": "data",
    "used_in": [
