@@ -1,0 +1,52 @@
+{
+ "schema": "earth-stops.master-v21c.picture-fixes/1",
+ "status": "NOT_FILLED",
+ "how_to_fill": [
+  "Lane C (shots 48-52), maker's pending rows. A row moves to rows only on an independent review; format as master-v20/inputs/picture-fixes.json."
+ ],
+ "rows": [],
+ "pending": [
+  {
+   "shot": 48,
+   "folder": "diagram-master-v21c",
+   "file": "shot-48-finished.mp4",
+   "sha256": "c1de7150b23685cc48f66c5533c3bfebe8b5c1de0a3abc1b617bd183ade6c76e",
+   "bytes": 4070977,
+   "frames": 306
+  },
+  {
+   "shot": 49,
+   "folder": "diagram-master-v21c",
+   "file": "shot-49-finished.mp4",
+   "sha256": "e5fc4a66be26e368274b3cc1de43f5cb917f84163e84de8294cbb0f4d8925530",
+   "bytes": 2226335,
+   "frames": 234
+  },
+  {
+   "shot": 50,
+   "folder": "diagram-master-v21c",
+   "file": "shot-50-finished.mp4",
+   "sha256": "bbe0ec00077fb1e31c72698e55c0f29198578c90d6101a15e4903769eadac429",
+   "bytes": 2935240,
+   "frames": 362
+  },
+  {
+   "shot": 51,
+   "folder": "diagram-master-v21c",
+   "file": "shot-51-finished.mp4",
+   "sha256": "f571d0eba31fbac7207069deb2ce3d8a848436e055f07e86d4f491c813dd856f",
+   "bytes": 5893663,
+   "frames": 382
+  },
+  {
+   "shot": 52,
+   "folder": "diagram-master-v21c",
+   "file": "shot-52-finished.mp4",
+   "sha256": "b3dfae9ddb07f0e216b37d99a0cb4b348b63c19095e62c1bcf569cbab448120a",
+   "bytes": 3145467,
+   "frames": 238
+  }
+ ],
+ "mark_off_frames": [],
+ "checked_no_text": []
+}
