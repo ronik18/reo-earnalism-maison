@@ -66,3 +66,12 @@ Section DD: the brief also lists the timing findings ruled impossible without ch
 Section DE: if shot 12's weight-panel reading time is ruled impossible to fix, the brief adds: "Shot 12's weight panel:
 list it at its true severity as an owner-accepted open finding; it does not count against the no-open-high rule."
 
+## Reading time: shorten before calling it unmeetable
+
+Contract v17, note on label text: a label that says the same thing in other words meets the item; one that drops its
+qualification or changes a figure does not. So a label that cannot be read in time is first shortened, keeping its
+figure, direction, qualification and case tag, and timed to its words (LR-064). Not shortened: captions and credit lines
+a row or the owner fixes word for word. Shot 13's lower third becomes "Not modelled: friction and coastline effects",
+for the clip reviewer to confirm it says the same thing. Only what still cannot be met after this stays open under
+section DD.
+
