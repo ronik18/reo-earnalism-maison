@@ -56,3 +56,21 @@ Wording only; the table and its sha stay. Every extra match comes through a logg
 Fixing the table's number, compound and unit rules, with tests, and pinning the new sha would do the same in code; it needs a new read.
 
 DO NOT FREEZE: the pinned table matches more than the owner approved and the row says it does not; replace the end of R-C1's procedure with the quoted wording (or fix and repin the table).
+
+## Second read, 25 December 2026
+
+Same reader. It did not write `r_c1_forms_v2.py`, its tests or the regenerated draft. No paid or network call; only this section written.
+
+**Draft** (`contract-v13.json`, file sha256 `58d7132b…`): against frozen v12, the same fields differ as above and no others; only R-C1 changes and the limit stays 3 per cent. The three pinned sha256 values match the files: `r_c1_forms_v2.py` `fa3d1978…`, `r_c1_forms.py` `02f9455a…`, `eav/audiocheck.py` `c4f6ba53…`. Findings 1 to 3 of the first read are closed.
+
+**Checks:** v2's two tests pass. On the four mix 3 transcripts v2 gives the same mapped rates and rewrites as v1 (0.29 to 0.80 per cent; strict 2.78 to 3.95). The current master's figures were not re-run.
+
+**New pairs against `score()`** (script <- heard; also a short fuzz of number-word strings):
+
+- Errors, as they should be: one thousand two hundred/twelve hundred; 29 and a half/twenty nine point five; minus five/5; ten minus five/10 5; 1.5/one five; 15/one point five; second/2; 600 million/600 m; mm, cm or minutes/m; fifteen/50; eighty/18; 34/3-4; two and a half million/2 million and a half; 10 times/x 10; percent/per.
+- Correct matches: two thousand and five/2005; nineteen hundred/1900; one hundred thousand/100 thousand; per cent/percent; times/x; third/3rd.
+- Still matched although words differ: five billion/"5 million thousand" or "5 thousand million"; one hundred and two hundred/"102 hundred"; kilometres per hour/"km an h" (and a/per); seven/"007"; twenty first/"21th". The fuzz also matched strings such as one/"one point zero" and one hundred/"zero point one thousand".
+
+**Residual (low):** these need wording a recogniser is very unlikely to write. None appeared in the real transcripts. Each is a logged rewrite, so the row's reviewer clause counts it as an error. The row lists a, an and per only as part of a unit phrase by implication; the same clause covers a swap among them. `r-c1-method-v1.md` still describes v1; the row does not rest on it.
+
+FREEZE: the wording matches what the pinned code does, apart from contrived cases that the row's own reviewer clause counts as errors, and nothing else differs from v12.

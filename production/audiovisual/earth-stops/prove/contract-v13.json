@@ -1067,5 +1067,14 @@
   "reason": "R-C1 written forms count as matches, approved by the owner (section CN).",
   "by": "root",
   "at": "2026-12-25T03:08:52Z"
+ },
+ "frozen": {
+  "at": "2026-12-25T03:10:36Z",
+  "by": "root (Claude)",
+  "sha256": "667d9e28959aacc8f53db5d9b4a52063cda87043e8f98c41f6bc160672a8d7a9",
+  "relaxations": [
+   "mandatory requirement R-C1 changed: text \"Narration intelligibility: speech-to-text of the master matches the script at … -> \"Narration intelligibility: speech-to-text of the master matches the script at …, threshold \"word error rate no more than 3 per cent after normalisation\" -> \"word error rate no more than 3 per cent after normalisation and the written-fo…, procedure \"Transcribe the master and compare it with the script using `eav audio-check` (… -> \"Transcribe the master and compare it with the script using `eav audio-check` (…"
+  ],
+  "owner_quote": "Count them as matches"
  }
 }
