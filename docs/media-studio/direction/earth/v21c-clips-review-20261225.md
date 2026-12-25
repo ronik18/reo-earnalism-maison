@@ -121,3 +121,56 @@ Reviewer: independent clip-review agent, Claude Sonnet 5.6 (an AI model; did not
 | 50 | bbe0ec00077fb1e31c72698e55c0f29198578c90d6101a15e4903769eadac429 | ACCEPT AS CLIP |
 | 51 | f571d0eba31fbac7207069deb2ce3d8a848436e055f07e86d4f491c813dd856f | ACCEPT AS CLIP |
 | 52 | b693c0cabbaa0a2319eeaaea0ebb3f5ce2c0de76194bb30feea51b64a682fe11 | ACCEPT AS CLIP |
+
+## New end card (shot 65) and end sequence v10
+
+Same limits as above: decoded frames, files and code only. Nothing was watched in real time or heard, and no plate or moving
+frame was re-rendered by me.
+
+### Shot 65, the end card: PASS
+
+sha256 `44001a9ce4550d7f4d63a0d196bc43b0bae2a4f4f859e14fd8a2d895a8ee2e78`, 192 frames, 1920x1080, 24 fps, BT.709.
+
+| Shot | sha256 | Verdict |
+|---|---|---|
+| 65 | 44001a9ce4550d7f4d63a0d196bc43b0bae2a4f4f859e14fd8a2d895a8ee2e78 | ACCEPT AS CLIP |
+
+- Read at full size beside the V17 card: every other line is word for word. The two estimated-cloud lines are gone and the
+  Moon maps credit is added, matching the two Moon rows' attribution. Outside the text panel the picture is unchanged.
+- All lines are complete and readable at 390 px (small, about 9 px, as on the old card). No text is in the emblem's box; the
+  background globe there is as on the old card.
+- The cut from shot 64 is as in V20: the first frames differ from the old card by 0.1 of 255 at most, "Today" leaves in the
+  dissolve and the card then carries no tag. Shot 64's lower note is a little smaller and dimmer on frame 0, as it already is
+  in V20. No frozen run or jump; the closing fade to black stays.
+- **Contract:** this card does not meet contract v14 scene es15 until a new version is frozen. Wording needed: take out the
+  must_show line "Some clouds estimated from a satellite composite (NASA Blue Marble 2002; Reto Stöckli, Robert Simmon),
+  modified by Earnalism." and add "Moon maps: NASA's Scientific Visualization Studio, CGI Moon Kit (Lunar Reconnaissance
+  Orbiter data)."
+
+### The removal (F01): upheld, no clip of the edit list could be using the estimate
+
+- All 65 local clips equal the hashes of the edit list (master-v21 rows, then the lane rows, then 65). No manifest reached
+  from them names either estimate file (`edf908c0`, `1b577b30`, by name or hash).
+- Small-globe diagrams: the v20a and shot 17 manifests name `rev_v20a_diagrams.py`, which swaps in NASA maps for every globe
+  and refuses `clouds_map`. The cloud cover those and lane b used is `67f95cb1`; lane c's 48 to 52 take no cloud map.
+- Shot 18's cut-away globe was the one to doubt, since `cutaway.render()` reads `clouds_map`. The composite calls
+  `section_inset`, which paints a flat sea colour and loads no map; an enlarged frame shows no cloud.
+- Plates and MV frames: their shot files name "clouds", which `earth_spec.py` binds to NASA's `cloud_combined_2048.tif`. Only
+  `ref-r04-close` names the 8192 estimate, and no clip in the list reaches it. Shots 58 and 63 show no globe. The glimpse's
+  rights row depends on `nasa-cloud-2048`.
+- Limit: several plate and composite records do not pin the cloud file's hash. There the evidence is the shot files and the
+  maker's re-render, which I did not repeat. `vector/finish-params.json` still names `clouds_map`, so rebuilding an older
+  diagram without the v20a override would bring it back. Thumbnails taken from V14 are outside this check.
+
+### End sequence v10: PASS
+
+sha256 `1cd61f3234114bf71a6d88a6293683a743a7673a6f15b3fbb63b4b48d30c75f5`, 456 frames. Against v9 only the held card
+(frames 0 to 47) differs; frames 48 to 455 differ by 0.02 of 255 at most. The sound decodes identical to v9's. The hold is
+the new card, static and complete. The record names the new shot 65 by hash.
+
+### Description v10: PASS
+
+sha256 `b6b12b8ce46ee95202caaf42b2d8ee937eb5138eacc5ccdaf6518846954e1def`. In the text to paste, against v9: the Moon maps
+line is added, the estimated-cloud credit is removed, and so are the words ", one estimated" in "Clouds: fixed maps", which
+belong to the same removal. Nothing else changes; the other differences are in the file's own header notes. Not checked: the
+package check, which the maker says was not written for v10.
