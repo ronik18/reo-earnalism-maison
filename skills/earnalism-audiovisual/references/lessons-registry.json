@@ -726,6 +726,46 @@
    "covers": [],
    "gate": null,
    "status": "open"
+  },
+  {
+   "id": "LR-052",
+   "date": "2026-12-25",
+   "title": "A third-party file gets its rights row, terms page read, before anything is drawn from it",
+   "what": "A maker rendered a shot from three planet maps whose terms pages were never read; the rows came after the render and two could not be cleared, so the shot was drawn again. The rights check at assembly named only the files the assembly reads itself. A render script calls rightsintake.require on every third-party file before reading it, and the assembly also lists each used clip folder's input-* files.",
+   "evidence": "docs/media-studio/direction/earth/v6-rights-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-053",
+   "date": "2026-12-25",
+   "title": "An abstract pattern is never drawn on real geography",
+   "what": "Schematic wind bands laid over a globe with real land and sea read as a wrong wind map. Draw an abstract pattern on a featureless globe.",
+   "evidence": "docs/media-studio/direction/earth/v21b-clips-review-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-054",
+   "date": "2026-12-25",
+   "title": "False or simulated colour says so on screen",
+   "what": "A radar map tinted to look like a photograph was shown with no word that its colour is simulated.",
+   "evidence": "docs/media-studio/direction/earth/v21b-clips-review-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-055",
+   "date": "2026-12-25",
+   "title": "A globe's motion agrees with the case named on screen",
+   "what": "A globe kept spinning under a tag and words saying no spin was left. Check every moving element against the case tag and the narration of its frames.",
+   "evidence": "docs/media-studio/direction/earth/v21c-clips-review-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
   }
  ]
 }

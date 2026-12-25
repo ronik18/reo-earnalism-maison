@@ -156,7 +156,10 @@ def main():
 
     # film-check, assembly stage (the assembler's own patched plan.py gives the file-name pattern)
     reviews = sorted({str(REPO / r[k]) for r in fixes for k in ("evidence", "sha_listed_in")})
-    inputs = read_inputs(stem, endf, record)
+    # LR-052: a clip's own third-party sources count as inputs too (read_inputs names only what the assembly reads)
+    inputs = read_inputs(stem, endf, record) + sorted(
+        p for f in {Path(s["source"]["path"]).parent for s in shots} for p in (B.EARTH / "media" / f.name).glob("input-*")
+        if p.is_file())
     absent = [str(p.relative_to(REPO)) for p in inputs if not p.is_file()]
     if absent:
         print("REFUSED: input file(s) the build reads are not on this machine:", ", ".join(absent))
