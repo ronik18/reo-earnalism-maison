@@ -20,6 +20,16 @@ def test_send_back_wins_in_either_order():
     assert not any(A.decide([ACCEPT, bare])[0])
 
 
+def test_an_accepted_row_is_held_by_a_hashless_send_back():
+    bare = "Reviewer: three\n| 7 | no hash given | SEND BACK | edge |\n"
+    rows = {7: {"shot": 7, "sha256": H}}
+    for texts in ([ACCEPT, bare], [bare, ACCEPT], [bare]):
+        assert A.held(rows, A.decide(texts)[1]) == [7]
+    assert A.held(rows, A.decide([ACCEPT, BACK])[1]) == [7]
+    assert A.held({7: {"shot": 7, "sha256": K}}, A.decide([BACK])[1]) == []
+    assert A.held(rows, A.decide([ACCEPT])[1]) == []
+
+
 def test_untouched_staging_copy_is_refused():
     staging = {"rows": [{"shot": 7, "sha256": K}], "pending": []}
     lanes = {"a": {"pending": [{"shot": 7, "sha256": H}]}}

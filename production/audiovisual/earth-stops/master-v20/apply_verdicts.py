@@ -6,7 +6,8 @@
     apply_verdicts.py accept REVIEW.md ...    a clip moves to the rows only when a table row of the review names its shot in
                                               the first cell, holds its full sha256 and has a cell that says exactly
                                               'ACCEPT AS CLIP'; the review must name its reviewer on a 'Reviewer:' line. A 'SEND BACK' of the
-                                              same shot and sha256 in any of the reviews given wins over every accept
+                                              same shot and sha256 in any of the reviews given wins over every accept. A
+                                              'SEND BACK' with no sha256 holds the whole shot, an already accepted row included
 (run with python -B)
 """
 import hashlib
@@ -72,6 +73,11 @@ def decide(texts):
     return [{(n, h) for n, h in ok - sent if n not in unhashed} for ok, _ in both], sent
 
 
+def held(rows, sent):
+    """Accepted rows these reviews put in doubt: the clip itself sent back, or its shot sent back with no sha256 to say which."""
+    return sorted(n for n, r in rows.items() if (n, r["sha256"]) in sent or (n, None) in sent)
+
+
 def reviewer(text):
     m = re.search(r"^\W*Reviewer\W*:\s*(.+)$", text, re.M)
     return m.group(1).strip().strip("*").strip() if m else None
@@ -90,9 +96,9 @@ def main():
         reviews = [Path(path).resolve() for path in sys.argv[2:]]
         texts = [r.read_text() for r in reviews]
         allowed, sent = decide(texts)
-        bad = sorted(n for n, r in rows.items() if (n, r["sha256"]) in sent)
+        bad = held(rows, sent)
         if bad:
-            sys.exit(f"REFUSED: rows already accepted are sent back by these reviews: shots {bad}")
+            sys.exit(f"REFUSED: rows already accepted are sent back by these reviews, nothing written: shots {bad}")
         for review, text, ok in zip(reviews, texts, allowed):
             rel = str(review.relative_to(REPO))
             by = reviewer(text)
