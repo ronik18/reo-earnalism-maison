@@ -1,0 +1,32 @@
+{
+ "schema": "earth-stops.baseline-manifest/1",
+ "dated": "2026-12-25T23:21:27Z",
+ "what": "Version 8 (owner approval, section DH): the picture faults named against version 7 redone in 23 shots and the end sequence; narration, sound, captions and timing unchanged.",
+ "master": {
+  "file": "master-v23/media/private-master-v23.mp4",
+  "sha256": "83351d4e4cf0c7207b544cce9120afcc0ebe686763d5d5bd3b2e4f608e49ec03",
+  "bytes": 321243606,
+  "frames": 13323,
+  "duration_s": 555.125
+ },
+ "check_report": {
+  "file": "master-v23/records/check-master-v23.json",
+  "sha256": "3a2279e8c520155df58fcc675703b9ce66107c415f97953cbe86aacb8134fee8"
+ },
+ "planet_measure": {
+  "file": "master-v23/records/rd4-v23.json",
+  "sha256": "b310ebf82d1f8b5daefec045078a5bbad9b4be3456bd9da632592c280b98fcb1"
+ },
+ "inputs": {
+  "master-v23/edl/edl-v23-master.json": "e8fd0d2abebf27771f07caf348a69612376024be2532e3e7e2aef293c72e668d",
+  "master-v23/inputs/build-inputs.json": "05a1b0c3a594370df4256d64c0ec3f4d27cc0b2cf82d1aa158a16cac6b4203d4",
+  "master-v23/inputs/picture-fixes.json": "49c386cc6185c2c4dc0036b480c7a9089280656affcd355f2ee8cd08a5c0678a",
+  "master-v23/inputs/fix-clips.json": "7d7813160013068944d3094053fa6bbca9abe3842014a4f90d894d8431bbf2c7",
+  "captions/earth-stops-v7.6.en.srt": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea"
+ },
+ "not_done": [
+  "no real-time viewing",
+  "five dimensions scored by a reviewer that heard nothing",
+  "rights and release records incomplete"
+ ]
+}

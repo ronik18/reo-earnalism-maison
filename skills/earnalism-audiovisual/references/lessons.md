@@ -563,3 +563,6 @@ Status is the ledger's. "validated" rests on an independent retest of the asset,
 - **PI-0219, failed.** Labels unreadable at phone width, lines and glows crossing headings or notes, a watermark that
   left and returned inside one shot, unscaled values below a chart's zero and text boxes that jumped were found only
   in the whole-film review. Check each at clip stage on a 390 px still and on consecutive frames.
+- **PI-0232, failed.** A box, bar or shape that is on screen before its words or its comparison reads as an empty box or an artefact; coloured arrows without a key and a dimmed state only a few per cent darker are not understood. Bring each with its words, key each arrow colour and make a dim visibly dim.
+- **PI-0233, failed.** Redone shots accepted one by one as clips still failed the film: the whole-film reviewer found low faults in shots that passed and scored 89.2 against 90. A clip review asks for every fault at phone width and in every reveal frame, not only whether the named fault is fixed.
+- **PI-0234, failed.** Chapters, final pin and upload sheet still named a refused master two versions later. Repin them when a master passes and run the pin check before upload.

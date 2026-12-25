@@ -21,6 +21,8 @@ Source ids are the production-intelligence ledger's; an item marked proposed is 
 - Before asking for any on-screen change, read the frozen contract's tag and caption rows for the shot (PI-0213).
 - At 390 px wide: every label legible; no line or glow through a text box; no watermark leaving and returning inside one
   shot without need; chart values below zero scaled; panels do not jump (PI-0219).
+- In every reveal frame: no box or bar before its words; every arrow colour keyed; a dimmed state visibly dim (PI-0232).
+- Ask for every fault seen in a redone shot, not only whether the named one is fixed (PI-0233).
 - Do diagrams match the film's best shots; no empty placeholders; arrows read as the direction meant (PI-0218)?
 - A text card: words against seconds at full brightness, and cap height on a phone (PI-0217).
 - Does every frame decode, not only count as a packet (PI-0221)?
