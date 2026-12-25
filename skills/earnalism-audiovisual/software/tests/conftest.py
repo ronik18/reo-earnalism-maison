@@ -51,13 +51,13 @@ test_rebase_source test_redo_units test_reel test_reel_still test_reference_gate
 test_retention test_retouch test_retouch_fill test_rubric_items test_runpod test_scene_voice_cli
 test_season test_series test_seriespack test_sheets_job test_shotlint_reference test_shotplan
 test_shotscore_flow test_sketch test_sketch_reveal test_social test_soundcues test_sourcerights
-test_sources test_spendcheck test_title_literals test_touchup test_treatment test_voicecheck
+test_spendcheck test_title_literals test_touchup test_treatment test_voicecheck
 test_voicecheck_eleven
 """.split())
 
 
-@pytest.fixture(autouse=True)
-def _label_private_source_fixtures(request, monkeypatch):
+@pytest.fixture(scope="module", autouse=True)
+def _label_private_source_fixtures(request):
     """Existing synthetic CLI fixtures exercise the older, noncommercial pipeline.
 
     Classify only temporary exports that carry no use classification. Don't mock
@@ -68,6 +68,7 @@ def _label_private_source_fixtures(request, monkeypatch):
     from tempfile import gettempdir
 
     if request.module.__name__.split(".")[-1] not in _LEGACY_FIXTURES:
+        yield
         return
     from eav import cli
     validate = cli._validate_export
@@ -81,4 +82,8 @@ def _label_private_source_fixtures(request, monkeypatch):
             return dict(data, private_test=True)
         return data
 
-    monkeypatch.setattr(cli, "_validate_export", classified)
+    # Class and module fixtures can create their records before a function
+    # fixture runs. Keep this temporary classification scoped to their module.
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(cli, "_validate_export", classified)
+        yield
