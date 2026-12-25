@@ -95,3 +95,17 @@ None needed for 48 to 51 or the end sequence. Only 52, and only if the wind-down
 Not judged here: the held card still carries the "Some clouds estimated" line (finding F01 of the full-master review),
 which es15 requires word for word and which belongs to shot 65. Rights rows, the build inputs and the gates were not
 checked.
+
+## Retest: shot 52, second render (25 December 2026)
+
+**PASS.** sha256 `b693c0cabbaa0a2319eeaaea0ebb3f5ce2c0de76194bb30feea51b64a682fe11`; the file matches its pending row.
+238 frames, 1920x1080, 24 fps, BT.709. Same limits as above: decoded frames and measurements only; not watched in real
+time or heard.
+
+- The spin and the arrow are gone from frame 0. From first frame to last the only motion is one even, slow push.
+- 51|52: the globe keeps its place and size (within 2 px). The arrow stops and the tag changes on the same frame.
+- 52|53: still a plain cut to a different look ("Today", clouds, captions); 53 is unchanged and not in this lane.
+- No frozen or jumping frame; the one peak (frame 133) is the text changing. Nothing with detail is under the emblem box.
+- Text is complete and in the same order as before. es12 items for this shot are present.
+
+The first-round SEND BACK is closed. No new contract wording is needed.
