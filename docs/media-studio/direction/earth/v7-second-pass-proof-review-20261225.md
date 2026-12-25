@@ -55,3 +55,61 @@ frame counts; by the owner's instruction it stays open and takes no score marks 
 | M7, shot 10, wind bar and its two notes | (b) change | cue 3.70, "the" of "the fastest wind speed" (on 3.55), not 3.94; off at 9.75. "more than 4x" already leaves as the last card arrives | Phrase onset; es03 keeps "more than 4x" until the card | (c) medium: about 35 words need 12.7 s in a 9.75 s shot. **Open, no score impact** |
 
 The L12 items on shots 32 and 49 belong to other lanes and are not ruled here.
+
+## Lane c
+
+Judged from the proof stills and phone copies (before the maker's notes), and the render code for onsets: shots 15,
+16, 18, 19, 26, 27, 29, 36-38, 42-53, 57 and 64. Stills cannot show motion or how a line builds in play.
+
+| Shot | Verdict | Reason, and the smallest fix |
+|---|---|---|
+| 15 | ACCEPT PROOF, on a condition | Cloud caption present from the first frame. "depends on speed" under the dial's "spin" reads as "spin depends on speed". Fix: "depends how slowly" (three words, same cues, "how slowly" on "how"), here and in the copy that fades out on 16. |
+| 16 | **SEND BACK** | New fault: the cross-section texture shows hard seams, a lighter rectangle in the rock and a line through the core. The noise tile does not wrap. Fix: in `s_core._noise` take rows and columns 256 to 768 of the resized tile, not 0 to 512. |
+| 18 | ACCEPT PROOF | Textured cutaway, leaders and captions clear. Look again after the noise fix. |
+| 19 | ACCEPT PROOF | Fast case stays inside the inset; full caption; "relative to the land". |
+| 26, 27 | ACCEPT PROOF | Larger shaded tiles; notes from the first frame, then one rule at a time. |
+| 29 | ACCEPT PROOF | "Not modelled: its temperatures" with tag, composite and lights notes; land still readable. |
+| 36 | ACCEPT PROOF | Cloud layer with its caption; question and dial in order. |
+| 37, 38 | ACCEPT PROOF | Flow, then currents, then field; no field lines; core liquid across the cut. Apply M10 below. |
+| 42 | ACCEPT PROOF | Shared-look pole view. |
+| 43 | **SEND BACK** | New fault: the "exaggerated" and "near side" leader lines cross from "near" to the cut. Fix: swap the two text rows ("near side" at the upper row, "exaggerated" below). Apply "far side" below. |
+| 44-48 | ACCEPT PROOF | Lunar-data Moon, must-shows and tags present. |
+| 49-52 | ACCEPT PROOF | Muted cloudy globe, shaded satellite, "hovering" struck, figure and qualifications kept. |
+| 53 | ACCEPT PROOF | The credit sits very close under the caption box; moving it down about 20 px would help. |
+| 57 | ACCEPT PROOF | "exaggerated" and "direction only" present; no end state. |
+| 64 | ACCEPT PROOF | "not at a standstill" is up about 3.3 s before the credits. |
+
+**Shortened labels.** "satellite composite, not live", "rises in the western sky", "some longitudes: depends how it
+stopped", "Not modelled: its temperatures" and "of world total energy supply at 2024 rate" keep the meaning, direction,
+figure and qualification. "depends on speed" does not read safely where it stands (shot 15 above).
+
+**Cloud and pole views.** The cloud caption is on shot 15, so lane a's first condition on shot 17 is met. The pole
+views of 42-48 and 57 are cloudless and shot 36 alone has cloud with its caption; no row asks otherwise.
+
+**Shot 16 against shot 17.** Cloud layer, size, latitude, turn and sun match what the shot 17 verdict assumed. The
+centre does not: the judged shot 17 stills sit 32 px left of shot 16's end (690 against 722). Render 17 again from the
+final shot 15/16 code and check its labels.
+
+### Timing rulings, lane c
+
+Seconds within the shot; "on" is when the fade begins. Same rule as lane a. For a line that builds with the voice,
+reading time (words / 3 + 1 s) is counted here from its first word until it leaves; the time it stands whole is
+shorter.
+
+| Finding | Ruling | On and off | Rule | What stays open |
+|---|---|---|---|---|
+| H5, shots 26 and 27 | (a) as the maker has it | notes from 0; "rises in the western sky" 1.1; "some longitudes" 2.5; all to 27's end, 5.5 from 26's start | LR-064; es06 captions kept | (c) **medium** (the audit had it high): 24 words need 9 s together. Each block has its own time and the rules no longer arrive at once. **Open, no score impact** |
+| H6, shot 29 | (a) | "Not modelled:" from 0; "its temperatures" 1.42 to the cut 4.21 | LR-064; 4 words need 2.3 s, has 2.8 s | nothing |
+| M10, shot 37 sentence | (b) change | as built on 37; keep the whole sentence on shot 38 from 0 to 2.00, gone by 2.33 (frames 48 to 55) | es09 does not stop it; 38's "columns" comes at 3.33 | nothing: whole for about 3.1 s |
+| M11, shot 51 | (a) | "of world" 11.9, "at 2024 rate" 13.9, to 15.9 | LR-064; 8 words need 3.7 s, line up 4.0 s | low: "at 2024 rate" stands whole about 1.4 s |
+| M12, shot 53 question | (a) | builds 0.67, 1.08, 1.79, 2.13, 2.50; off 3.79 | LR-064; the whole question at frame 0 would lead its words | (c) **medium**: whole about 1.0 s; with caption and credit 24 words need 9 s. **Open, no score impact** |
+| "speed", shot 15 | (a) timing; wording as above | "depends" 5.0, "how slowly" 5.6, gone 0.9 into shot 16 | LR-064; 3 words need 2.0 s, has about 2.3 s | nothing |
+| "far side", shot 43 | (b) change | on 6.93 (frame 166), full 7.18, off at the cut 8.79 | onset of its own phrase, "and one on the far side" (second "and") | nothing: about 1.6 s for 2 words |
+| "one spot", shot 49 (L12) | (a) | "hovers over" 7.5, "one spot" 8.4, off 9.75 | LR-064; it cannot carry onto shot 50 | (c) low: the line is 2 frames short of 2.3 s. **Open, no score impact** |
+| L5, shot 19 | (a) | "less to hold it there" 4.9 to 9.0; "relative to the land" 9.0 to the cut | LR-064 | nothing |
+| L7, shot 45 | (a) | "stopped Earth: about every" 8.1, "13.7 days" 8.75, to 11.1 | LR-064; 6 words need 3 s, has 3 s | nothing |
+| L8, shot 52 | (a) | types with the voice; first sentence stays to the cut | LR-064 | nothing |
+| L11, shot 64 | (a) | 1.0 to 8.2, whole from 4.2 | LR-064 | nothing |
+
+No lane c item is left open at high. In lane a's table, H2 (shot 13) still reads high; the direction's shorter line is
+meant to close it, which the clip review has to confirm.
