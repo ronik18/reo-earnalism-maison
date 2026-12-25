@@ -160,3 +160,17 @@ labelled "schematic", and the note says "drawings" instead, which means the same
 and of the rights-row gap no longer apply. Only shot 30's two Moon maps are new third-party inputs; their rows now exist
 (`v6-rights-20261225.md`, named reviews HOLD). Still open before a master: the new contract version (es07, es08, the es15
 Moon credit line).
+
+## Rows for the build
+
+Each clip below is one I judged at this hash (23, 30 and 34 in the first round, 35 in the second, 41 in the third); each
+file and its entry in `master-v21b/inputs/picture-fixes.json` were checked against it again. A clip acceptance only, with
+the conditions written above (contract wording for 30 and 35; R02 to be judged again for 23): not a film acceptance.
+
+| Shot | Clip sha256 | Verdict |
+|---|---|---|
+| 23 | f4bc4e5e1ffe0157aed8f29fcc36719dd9cce74ed14d0585b2ebf7779e84940b | ACCEPT AS CLIP |
+| 30 | fba08aa4b25a73a1a2d6613a37a311d34bb528909f1919d84ceab13b1343bd96 | ACCEPT AS CLIP |
+| 34 | 186447d8a3fb21dfa3f5a75ad9581c7bbe08e66980e2fdf863a54ebaa31acb5b | ACCEPT AS CLIP |
+| 35 | 480b1a58638dbdbeb76ef87536b2ead676840d40becf45f92fbf79d728f9a194 | ACCEPT AS CLIP |
+| 41 | 772b4c8060e9e8f970b2cb396c4a99d3a0205b9e0d5c4c699b13258c63768466 | ACCEPT AS CLIP |
