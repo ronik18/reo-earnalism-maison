@@ -1,0 +1,28 @@
+{
+ "body_bytes": 16830,
+ "body_sha256": "4c784b8fcae63501c7988acc391050fed3d1602a66ea49decbf951a5c5b642bc",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-v20-video-01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"n1\",\n      \"severity\": \"low\",\n      \"locator\": \"00:53\",\n      \"observation\": \"The label '1,674 km/h / at the equator' overlaps the border of the translucent attribution box in the lower half of the frame.\"\n    },\n    {\n      \"check_id\": \"n1\",\n      \"severity\": \"low\",\n      \"locator\": \"00:19\",\n      \"observation\": \"Faint ghosted text 'night side Sun' is partially visible behind and to the left of the 'not the Sun' label.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"k2\",\n      \"answer\": \"yes\",\n      \"note\": \"No sudden blank or black dropouts occur during any scene.\"\n    },\n    {\n      \"id\": \"k3\",\n      \"answer\": \"yes\",\n      \"note\": \"The video stream is clean and free of digital compression artifacts, tearing, or mosaic corruption.\"\n    },\n    {\n      \"id\": \"k4\",\n      \"answer\": \"yes\",\n      \"note\": \"All on-screen values, units, labels, and directions match the spoken narration.\"\n    },\n    {\n      \"id\": \"n1\",\n      \"answer\": \"no\",\n      \"note\": \"Minor text overlaps occur at 00:19 (ghosted text behind label) and 00:53 ('1,674 km/h at the equator' overlapping the attribution box).\"\n    },\n    {\n      \"id\": \"n2\",\n      \"answer\": \"yes\",\n      \"note\": \"Transitions between scenes and topics are smooth and properly synchronized with the audio.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 424,
+  "promptTokenCount": 51469,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 963
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 50506
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 3686,
+  "totalTokenCount": 55579
+ }
+}

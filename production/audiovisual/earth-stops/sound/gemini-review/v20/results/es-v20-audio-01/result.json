@@ -1,0 +1,130 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "293408d58249567f0df76b0523e4947de1ee0fbfebd0748b172491cf0c6ccd8e"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-v20-audio-01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "take.mp3",
+  "role": "audio",
+  "sha256": "4c826cc855ee5c5737fe88995ec40c0aff936dbbcf71f4855ca29ecc4bb4b06e"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 8,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-v20-audio-01#1",
+ "identity": "fd2ef048e1e3e09b3acb2170dcf091c633470f2677336401fc361a3da1407097",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "w1",
+    "note": "The narrator speaks the exact words from the captions across the full recording and both appended short cuts, with no words omitted, added, or altered."
+   },
+   {
+    "answer": "yes",
+    "id": "w2",
+    "note": "All names, numerals, homographs, and scientific terminology are pronounced accurately and distinctly."
+   },
+   {
+    "answer": "yes",
+    "id": "w3",
+    "note": "The voice is clean and natural throughout, with no robotic timbre, clicks, warbles, or processing artefacts."
+   },
+   {
+    "answer": "yes",
+    "id": "w5",
+    "note": "Pauses occur naturally at clause and sentence boundaries without unnatural mid-sentence hesitations."
+   },
+   {
+    "answer": "yes",
+    "id": "w8",
+    "note": "The recording is complete, starting cleanly with the first word and concluding after the final cut without truncation."
+   },
+   {
+    "answer": "no",
+    "id": "j1",
+    "note": "There are no audible joins, room-tone shifts, level mismatches, or jarring splices between takes or sections."
+   },
+   {
+    "answer": "yes",
+    "id": "m2",
+    "note": "The musical score and sound design are well ducked beneath the narration, keeping every word clearly intelligible."
+   },
+   {
+    "answer": "yes",
+    "id": "p3",
+    "note": "All three sections start and end cleanly with smooth musical transitions and no clipped speech or abrupt cutoffs."
+   },
+   {
+    "answer": "yes",
+    "id": "s1",
+    "note": "mark: 10 Excellent narration with natural pacing and flawless pronunciation of all scientific terms and numbers. The music and atmospheric sound effects are well-balanced and never overpower the voice. Captions match the spoken audio word-for-word throughout the full documentary and the two short cuts."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-v20-audio-01/packet.json",
+  "sha256": "23e788c5cc689e2a1025acb5ecc6d38e48cff47c8f978a9181ec37ca407be0b6"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "293408d58249567f0df76b0523e4947de1ee0fbfebd0748b172491cf0c6ccd8e",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "679adf27e71aa4cb3b1f3990c821dda9222384555f42b8d3b356f5f3b56c48f4",
+ "result_sha256": "f5d67f5f5684bb6225725347388cd7aac134117d9979c5bf888c4a1ae4ccbaa2",
+ "review_id": "es-v20-audio-01",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "captions",
+   "sha256": "ea4c220da9b8837d45f0fa67e40fbc17654e23965ad5a030060c5632a65305e1",
+   "tier": "primary"
+  },
+  {
+   "id": "pronunciation",
+   "sha256": "b5b60244b8cf49c12239830798ef2e2d345b91eea51b1461c34c6a6da237a1f0",
+   "tier": "primary"
+  }
+ ],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 14835,
+   "text": 10393
+  },
+  "output_tokens": 4452
+ },
+ "usage_usd": "0.035616",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-25T06:19:17Z"
+}

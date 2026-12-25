@@ -1,0 +1,28 @@
+{
+ "body_bytes": 20809,
+ "body_sha256": "aa458e441179238d2acdab5ddfe4118f9c3edd83684ee9ae257c515192a12e40",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-v20-audio-01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The narrator speaks the exact words from the captions across the full recording and both appended short cuts, with no words omitted, added, or altered.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All names, numerals, homographs, and scientific terminology are pronounced accurately and distinctly.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is clean and natural throughout, with no robotic timbre, clicks, warbles, or processing artefacts.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses occur naturally at clause and sentence boundaries without unnatural mid-sentence hesitations.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete, starting cleanly with the first word and concluding after the final cut without truncation.\"\n    },\n    {\n      \"id\": \"j1\",\n      \"answer\": \"no\",\n      \"note\": \"There are no audible joins, room-tone shifts, level mismatches, or jarring splices between takes or sections.\"\n    },\n    {\n      \"id\": \"m2\",\n      \"answer\": \"yes\",\n      \"note\": \"The musical score and sound design are well ducked beneath the narration, keeping every word clearly intelligible.\"\n    },\n    {\n      \"id\": \"p3\",\n      \"answer\": \"yes\",\n      \"note\": \"All three sections start and end cleanly with smooth musical transitions and no clipped speech or abrupt cutoffs.\"\n    },\n    {\n      \"id\": \"s1\",\n      \"answer\": \"yes\",\n      \"note\": \"mark: 10 Excellent narration with natural pacing and flawless pronunciation of all scientific terms and numbers. The music and atmospheric sound effects are well-balanced and never overpower the voice. Captions match the spoken audio word-for-word throughout the full documentary and the two short cuts.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 514,
+  "promptTokenCount": 25228,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 14835
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 10393
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 3938,
+  "totalTokenCount": 29680
+ }
+}
