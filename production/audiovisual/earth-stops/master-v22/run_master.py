@@ -33,7 +33,7 @@ from eav import filmcheck as FC, rightsintake          # noqa: E402
 SRT = B.EARTH / "captions/earth-stops-v7.6.en.srt"     # v7.5 with five cue times moved (make_captions_v76.py)
 FREE_MIN = 1.5e9            # no row is copied into --work; the output is about 0.4 GB (4 GB was not free on the shared disk)
 TRIM = 12                   # shot 65's closing fade to black (its manifest, finding E16)
-SHOT65 = "44001a9ce4550d7f4d63a0d196bc43b0bae2a4f4f859e14fd8a2d895a8ee2e78"   # the card the end sequence's hold was taken from
+SHOT65 = "8c6d98651340f0652f0d9a679b5c58323e5c5783ae47b03da37347aa18fda66d"   # the card the end sequence's hold was taken from
 
 
 def read_inputs(stem, endf, record):

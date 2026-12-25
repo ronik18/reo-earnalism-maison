@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""Pin the release records to the final master. No network, no upload.
+"""The pending steps of the version 7 package, run on the built release master. No network, no upload.
 
-    python3 -B production/audiovisual/earth-stops/release/repin_final.py --master <the final file>
-        [--no-cloud-estimate]   only if the build's inputs show no estimated cloud map is used
-        [--dry-run DIR]         write everything under DIR and leave the records alone
+    python3 -B production/audiovisual/earth-stops/release/repin_final.py STEP
+    STEP: check | sha | chapters | thumbnail | all
+    [--master FILE]   default: master-v22/media/private-master-v22.mp4
+    [--dry-run DIR]   write under DIR and leave the records alone
 
-It hashes the master, fills the placeholders of description v9, upload sheet v3, metadata/youtube-film.json and
-web/metadata.json, copies the captions, re-makes the thumbnails and poster from the master's frames, and runs
-check_package_v9. It reviews nothing: look at the thumbnails, and a PASS here is not a publish verdict.
-Run it again after a rebuild: it replaces what it pinned last (release/final-pin.json)."""
-import argparse, hashlib, json, re, shutil, subprocess, sys
+Every step first refuses a file that is not the current release master: its sidecar must say release_master, name the
+file's own sha256, the end sequence now pinned in master-v22/inputs/build-inputs.json, the current edit list and the
+package's caption file. So a master left over from an earlier build is not pinned.
+  sha        fills the master's file name and sha256 (upload sheet v4, metadata, web metadata)
+  chapters   each chapter must start on its shot's first frame in the master's edit list; writes chapters-v5.json
+  thumbnail  re-makes the three thumbnails and the poster from the master's frames (release/media/v7/)
+It reviews nothing: look at the thumbnails. A pass here is not a publish verdict."""
+import argparse, hashlib, json, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TITLE = HERE.parent
-RECORDS = ["description-youtube-v9.md", "upload-sheet-v3.md", "metadata/youtube-film.json", "web/metadata.json"]
-CLOUD = [(", one estimated", ""), (" Modified cloud-cover estimate by Earnalism.", "")]
+BUILD = TITLE / "master-v22"
+SHEET, FILM, WEB, PIN = "upload-sheet-v4.md", "metadata/youtube-film.json", "web/metadata.json", "final-pin-v7.json"
+DESCRIPTION = "description-youtube-v11.md"
 
 
 def sha(p):
@@ -26,74 +31,126 @@ def sha(p):
     return h.hexdigest()
 
 
-def dump(path, doc):
-    path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+def load(p):
+    return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+def dump(p, doc):
+    Path(p).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def guard(master):
+    """The sidecar of this exact release master, or exit."""
+    side = master.with_suffix(".sidecar.json")
+    if not side.is_file():
+        raise SystemExit("REFUSED: no sidecar beside the master")
+    s = load(side)
+    want = load(BUILD / "inputs/build-inputs.json")["files"]["end_sequence"]["sha256"]
+    bad = []
+    if s.get("release_master") is not True:
+        bad.append("the sidecar does not say this is a release master")
+    if s["master"]["sha256"] != sha(master):
+        bad.append("the file is not the one its sidecar names")
+    if s["end_sequence"]["output"]["sha256"] != want:
+        bad.append("built with another end sequence than build-inputs.json pins (a left-over master)")
+    if s["edl"]["sha256"] != sha(BUILD / "edl" / s["edl"]["file"]):
+        bad.append("the edit list on disk is not the one this master was built from")
+    if s["captions"]["sha256"] != sha(HERE / "earth-stops.en.srt"):
+        bad.append("the package's caption file is not the one muxed into the master")
+    if bad:
+        raise SystemExit("REFUSED: " + "; ".join(bad))
+    return s
+
+
+def fill(path, old, new):
+    t = path.read_text(encoding="utf-8")
+    if old not in t:
+        raise SystemExit(f"REFUSED: {path.name} does not hold {old}")
+    path.write_text(t.replace(old, new), encoding="utf-8")
+
+
+def pinned(out):
+    p = out / PIN
+    return load(p) if p.is_file() else {k: "PENDING_" + k for k in
+                                        ("MASTER_FILE", "MASTER_SHA256", "THUMBNAIL_SHA256", "CHAPTER_CHECK")}
+
+
+def record(out, **new):
+    pin = pinned(out)
+    for key, value in new.items():
+        fill(out / SHEET, pin[key], value)
+        pin[key] = value
+    dump(out / PIN, pin)
+
+
+def step_sha(master, side, out):
+    digest = side["master"]["sha256"]
+    name = master.relative_to(TITLE).as_posix() if master.is_relative_to(TITLE) else master.name
+    record(out, MASTER_FILE=name, MASTER_SHA256=digest)
+    film = load(out / FILM)
+    film.update(file=name, master_sha256=digest)
+    dump(out / FILM, film)
+    web = load(out / WEB)
+    web.update(master_sha256=digest, duration_seconds=round(side["master"]["frames"] / 24))
+    dump(out / WEB, web)
+    print("master sha256", digest)
+
+
+def step_chapters(master, side, out):
+    shots = {s["shot"]: s["start_frame"] for s in load(BUILD / "edl" / side["edl"]["file"])["shots"]}
+    plan = load(HERE / "chapters-v2.json")["chapters"]
+    text = "\n".join(f"{c['label']} {c['title']}" for c in plan)
+    off = [c["title"] for c in plan if shots.get(c["first_shot"]) != round(c["start_s"] * 24)]
+    if off:
+        raise SystemExit(f"REFUSED: chapter(s) not on their shot's first frame: {off}; rebuild the chapter list")
+    if text not in (HERE / DESCRIPTION).read_text(encoding="utf-8"):
+        raise SystemExit("REFUSED: the description's chapter lines differ from chapters-v2.json")
+    dump(out / "chapters-v5.json", {"schema": "earth-stops.chapters/1",
+                                    "status": "checked against the master's edit list; not reviewed",
+                                    "master_sha256": side["master"]["sha256"], "edl_sha256": side["edl"]["sha256"],
+                                    "chapters": [{k: c[k] for k in ("index", "start_s", "label", "title", "first_shot")}
+                                                 for c in plan], "youtube_text": text})
+    record(out, CHAPTER_CHECK=f"passed on {side['master']['sha256'][:12]} (chapters-v5.json)")
+    print(f"{len(plan)} chapters start on their shots")
+
+
+def step_thumbnail(master, side, out):
+    media = out / "media/v7"
+    subprocess.run([sys.executable, "-B", str(HERE / "make_thumbnails.py"), "--master", str(master), "--out", str(media)],
+                   check=True)
+    digest = sha(media / "thumb-1-if-earth-stopped.jpg")
+    record(out, THUMBNAIL_SHA256=digest)
+    (out / "web").mkdir(exist_ok=True)
+    shutil.copyfile(out / "media/web/poster.jpg", out / "web/poster.jpg")
+    web = load(out / WEB)
+    web["poster"]["sha256"] = sha(out / "web/poster.jpg")
+    dump(out / WEB, web)
+    print("thumbnail sha256", digest, "- look at release/media/v7/thumb-*.jpg against the film before upload")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--master", type=Path, required=True)
-    ap.add_argument("--captions", type=Path, default=TITLE / "captions/earth-stops-v7.6.en.srt")
-    ap.add_argument("--no-cloud-estimate", action="store_true")
+    ap.add_argument("step", choices=("check", "sha", "chapters", "thumbnail", "all"))
+    ap.add_argument("--master", type=Path, default=BUILD / "media/private-master-v22.mp4")
     ap.add_argument("--dry-run", type=Path)
     a = ap.parse_args()
-    master = a.master.resolve(strict=True)
+    master = a.master.absolute()
+    side = guard(master)
+    if a.step == "check":
+        print("release master accepted for pinning:", side["master"]["sha256"])
+        return
     out = HERE
     if a.dry_run:
         out = a.dry_run.resolve()
-        for r in RECORDS:
+        for r in (SHEET, FILM, WEB, PIN):
             (out / r).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(HERE / r, out / r)
-    pin_path = out / "final-pin.json"
-    old = json.loads(pin_path.read_text()) if pin_path.is_file() else {
-        k: k for k in ("FINAL_MASTER_SHA256", "FINAL_MASTER_FILE", "FINAL_DESCRIPTION_SHA256", "FINAL_THUMBNAIL_SHA256")}
-    new = dict(old)
-    new["FINAL_MASTER_SHA256"] = sha(master)
-    new["FINAL_MASTER_FILE"] = (master.relative_to(TITLE).as_posix() if master.is_relative_to(TITLE) else master.name)
-    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(master)],
-                           capture_output=True, text=True, check=True)
-    seconds = round(float(probe.stdout))
-
-    def fill(rel, key):
-        p = out / rel
-        t = p.read_text(encoding="utf-8")
-        if old[key] not in t:
-            raise SystemExit(f"REFUSED: {rel} does not hold {old[key]}")
-        p.write_text(t.replace(old[key], new[key]), encoding="utf-8")
-
-    desc = out / RECORDS[0]
-    if a.no_cloud_estimate:
-        t = desc.read_text(encoding="utf-8")
-        for was, now in CLOUD:
-            t = t.replace(was, now)
-        desc.write_text(t, encoding="utf-8")
-    fill(RECORDS[0], "FINAL_MASTER_SHA256")
-    srt = out / "earth-stops.en.srt"
-    shutil.copyfile(a.captions, srt)
-
-    thumbs = out / "media"
-    subprocess.run([sys.executable, "-B", str(HERE / "make_thumbnails.py"), "--master", str(master), "--out", str(thumbs)], check=True)
-    new["FINAL_THUMBNAIL_SHA256"] = sha(thumbs / "thumb-1-if-earth-stopped.jpg")
-    new["FINAL_DESCRIPTION_SHA256"] = sha(desc)
-
-    for key in ("FINAL_MASTER_FILE", "FINAL_MASTER_SHA256", "FINAL_DESCRIPTION_SHA256", "FINAL_THUMBNAIL_SHA256"):
-        fill(RECORDS[1], key)
-    text = desc.read_text(encoding="utf-8")
-    paste = re.findall(r"PASTE-BEGIN[^\n]*\n(.*?)\n[^\n]*PASTE-END", text, re.S)[0].strip("\n")
-    film = json.loads((out / RECORDS[2]).read_text(encoding="utf-8"))
-    film.update(master_sha256=new["FINAL_MASTER_SHA256"], file=new["FINAL_MASTER_FILE"], description=paste)
-    film["captions"]["sha256"] = sha(srt)
-    dump(out / RECORDS[2], film)
-    web = json.loads((out / RECORDS[3]).read_text(encoding="utf-8"))
-    web.update(master_sha256=new["FINAL_MASTER_SHA256"], duration_seconds=seconds)
-    web["poster"]["sha256"] = sha(out / "web/poster.jpg")
-    dump(out / RECORDS[3], web)
-    dump(pin_path, new)
-    print(json.dumps({"master_sha256": new["FINAL_MASTER_SHA256"], "duration_seconds": seconds,
-                      "description_sha256": new["FINAL_DESCRIPTION_SHA256"], "written_under": "dry run" if a.dry_run else "release/"}))
-    if not a.dry_run:
-        r = subprocess.run([sys.executable, "-B", str(HERE / "check_package_v9.py")])
-        sys.exit(r.returncode)
+            if (HERE / r).is_file():
+                shutil.copyfile(HERE / r, out / r)
+    steps = {"sha": step_sha, "chapters": step_chapters, "thumbnail": step_thumbnail}
+    for name in steps if a.step == "all" else [a.step]:
+        steps[name](master, side, out)
+    if a.step == "all" and not a.dry_run:
+        sys.exit(subprocess.run([sys.executable, "-B", str(HERE / "check_package_v10.py")]).returncode)
 
 
 if __name__ == "__main__":

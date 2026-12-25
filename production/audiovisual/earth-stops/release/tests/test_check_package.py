@@ -563,7 +563,20 @@ def test_malformed_required_credits_fail(pkg, bad):
 # ------------------------------------------------------------------ the real draft package
 
 def test_the_real_package_passes():
-    assert cp.main([]) == 0
+    # The current package, not the v1 draft that check_package.py's defaults name: v1 is kept as history and predates the
+    # rights rows added since (night lights from the NASA host, Moon maps, narration takes), so it cannot carry them.
+    assert _load("check_package_v10").main([]) == 0
+
+
+@pytest.mark.parametrize("line", ["Maps: NASA Visible Earth and NASA Earth Observatory.",
+                                  "Views rendered by Earnalism. Synthetic narration. No NASA endorsement implied."])
+def test_the_current_package_refuses_a_missing_end_card_credit(tmp_path, capsys, line):
+    v10 = _load("check_package_v10")
+    text = (RELEASE / v10.DESCRIPTION).read_text(encoding="utf-8")
+    assert line in text.split("<!-- PASTE-BEGIN -->")[1]
+    problems = v10.C.Problems()
+    v10.check_end_card(text.split("<!-- PASTE-BEGIN -->")[1].replace(line, ""), v10.CONTRACT, problems)
+    assert [c for c, _ in problems] == ["end_card"]
 
 
 def test_the_real_chapters_equal_what_the_real_inputs_give():

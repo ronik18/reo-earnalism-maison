@@ -145,7 +145,8 @@ def main():
         img, n = build()
         path = OUT / f"{name}.jpg"
         img.save(path, quality=92)
-        made.append({"file": f"release/{path.resolve().relative_to(OUT.parent).as_posix()}", "size": list(img.size), "master_frame": n,
+        real = path.resolve()
+        made.append({"file": f"release/{real.relative_to(HERE).as_posix()}" if real.is_relative_to(HERE) else real.name, "size": list(img.size), "master_frame": n,
                      "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
     (OUT / "thumbnails.json").write_text(json.dumps(
         {"schema": "earth-stops.thumbnails/1", "status": "maker's drafts, not reviewed",

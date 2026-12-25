@@ -7,21 +7,21 @@
    "sha256": "49cdaf2ee3e00a1e1bff777b1b63a6adc91fa8d51e581d8ad1a56748bef68f51"
   },
   "description": {
-   "path": "release/description-youtube-v10.md",
-   "sha256": "b6b12b8ce46ee95202caaf42b2d8ee937eb5138eacc5ccdaf6518846954e1def"
+   "path": "release/description-youtube-v11.md",
+   "sha256": "ea2d2ef8f792f248ea47aaecdf74b04d2e395a1d21e8ef70e99c1f423623b654"
   },
   "timing": {
    "path": "timing/timing-v7.json",
    "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
   },
   "end_sequence": {
-   "path": "media/diagram-master-v21c/earth-end-sequence-v10.mp4",
-   "sha256": "1cd61f3234114bf71a6d88a6293683a743a7673a6f15b3fbb63b4b48d30c75f5",
-   "accepted": "ACCEPT AS CLIP (hold card) and PASS as a hand-off by an automated independent model reviewer, 25 December 2026 (docs/media-studio/direction/earth/v21c-clips-review-20261225.md); decoded frames only, not watched in real time, not heard"
+   "path": "media/composite-master-v22b/earth-end-sequence-v11.mp4",
+   "sha256": "016d29fc139770f471c2c842a1f5cfecf36afcfd127c34d7e41c53f8aa626a34",
+   "accepted": "ACCEPT AS CLIP by an automated independent model reviewer, 25 December 2026 (docs/media-studio/direction/earth/v7b2-clips-review-20261225.md); decoded frames only, not watched in real time, not heard"
   },
   "end_sequence_record": {
-   "path": "media/diagram-master-v21c/earth-end-sequence-v10.json",
-   "sha256": "7a2b4d834c2d2c85270810b8f78dcafa3331b56e67e90354da2e8dcb023f7e4d"
+   "path": "media/composite-master-v22b/earth-end-sequence-v11.json",
+   "sha256": "6a050d4bb53c070906f63dafab9b3318a9e7c4ae8b6414145e47aec999d32536"
   },
   "watermark_lockup": {
    "path": "../thakurda/thumbnail/lockup.png",

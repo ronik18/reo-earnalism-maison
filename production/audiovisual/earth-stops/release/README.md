@@ -120,3 +120,11 @@ Learn page; the site plays the film from YouTube). V14 is not a release master a
 At the owner's request (24 December 2026) the words on `thumb-1-if-earth-stopped.jpg` and `web/poster.jpg` are set in
 Cormorant Garamond SemiBold capitals, as on the site; later the same day, at the owner's request, so are the words on
 the other two thumbnails and both Shorts covers.
+
+## Current package: version 7 (master-v22), 25 December 2026
+
+Start at `v7-readiness.md`. Current files: `description-youtube-v11.md`, `upload-sheet-v4.md`,
+`upload-checklist-20261225-v3.md`, `synthetic-disclosure-v10.md`, `earth-stops.en.srt` / `.vtt`, `metadata/youtube-film.json`,
+`check_package_v10.py`, `repin_final.py` (the pending steps: sha, chapters, thumbnail). Earlier files above are history.
+Run the tests with `python -B -m pytest -p no:cacheprovider` on `release/tests`; the "real package" test now checks the
+current package (the v1 draft it used to check predates the current rights rows).
