@@ -125,3 +125,38 @@ a small margin. No jump or flicker (largest 1.63 in the opening fade, 0.69 after
 
 Still open before a master, as above: the new contract version (es07, es08, the es15 credit line) and the rights rows
 for the new NASA files (now used by shots 30 and 41; shot 35 no longer uses the Earth day map).
+
+## Third round: shot 41 redrawn without third-party images (25 December 2026)
+
+Same reviewer, same limits: **I cannot watch in real time or hear.** Judged from decoded frames beside master v20 (review
+version 5), full-size and 390 px stills, the cuts, frame differences and the build script.
+
+| Shot | Verdict | Clip sha256 |
+|---|---|---|
+| 41, Venus and Mercury | **PASS** | `772b4c8060e9e8f970b2cb396c4a99d3a0205b9e0d5c4c699b13258c63768466` |
+
+- **Honest.** Flat tones, outline rings, stepped light and the note "drawings · sizes not to scale": neither globe reads
+  as a photograph. Stills rendered from `shot41.py` match the clip (mean difference about 1.4 levels, encoding) and no
+  media file is opened while drawing. Venus turns backwards (29 px left over 274 frames; 31 expected) and Mercury
+  forwards (14 px right over 34 frames; 16 expected). Names, 243, 59 and both field lines agree with captions 83 to 85.
+- **Legible.** All text is complete and clear of the globes. At 390 px the smallest capitals are about 7 px ("turns once
+  in") and 6.5 px (note). The top of each globe clears the case tag by only a few pixels. Nothing is under the emblem.
+- **Cuts.** In from shot 40: the card starts almost empty and fills within 8 frames. Out to shot 42: the case tag holds
+  its place.
+- **Motion.** Largest mean frame difference 2.89 (opening fade), 0.82 after frame 30; no identical frames over the whole
+  picture. At frame 250, the encoder's keyframe, Venus refreshes in one small step (0.43 against a usual 0.01; at most
+  17 levels).
+- **Contract es09.** Both card strings and the tag are as required; no must_not_show item seen.
+- **Against version 5.** Better: large worlds with their own surfaces replace two small shaded dots. The type is smaller
+  than in version 5 and still reads.
+
+Not blockers, for root to know: the banded Venus can look like a gas giant, and the v6 direction page says to avoid
+striped balls; its turn is so slow (about 1.5 px a second, true to the ratio) that the opposite direction is hard to see;
+Mercury has a few straight-edged flat patches; "weaker than ours" appears about 1.7 s before it is spoken, where version 5
+added it later (optional fix: fade those words in near frame 266); the direction page asks for code-made surfaces to be
+labelled "schematic", and the note says "drawings" instead, which means the same to a viewer.
+
+**This round supersedes, above:** shot 41 uses no NASA file, so the Venus and Mercury parts of the proposed credit line
+and of the rights-row gap no longer apply. Only shot 30's two Moon maps are new third-party inputs; their rows now exist
+(`v6-rights-20261225.md`, named reviews HOLD). Still open before a master: the new contract version (es07, es08, the es15
+Moon credit line).
