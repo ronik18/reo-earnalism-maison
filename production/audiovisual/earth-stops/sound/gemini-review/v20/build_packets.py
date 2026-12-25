@@ -1,7 +1,11 @@
 """The two Gemini review packets for the final master V20 (OWNER_AMENDMENTS_20261223.md, section CP): one request for the
 whole picture with its sound, one for the whole sound.  It builds files only: nothing is sent and nothing is reserved.
 
-    python3 -B build_packets.py [MASTER.mp4] [--out DIR] [--expect-mix SHA256]
+    python3 -B build_packets.py [MASTER.mp4] [--out DIR] [--expect-mix SHA256] [--short S1.mp4 --short S2.mp4]
+
+With --short (given twice, the Shorts of release/cut_shorts_v20.py, each with its .json record and .srt beside it, cut
+from this master), the one audio request carries the film's whole sound, then each Short's sound, and the captions source
+goes on with each Short's cues moved to where it starts.  Together: under 600 s and at most 10,000,000 bytes.
 
 The master is taken only when its sidecar names these bytes, states release_master and names mix 7 (--expect-mix: for a
 test on an older master, with --out somewhere else).  The captions are the subtitle track muxed into the master, cue
@@ -109,13 +113,73 @@ def video(master, out):
                   "video/mp4", [], checks)
 
 
-def audio(master, out, muxed):
+RATE = 44100          # the take's sample rate; offsets are counted in decoded samples, mono 16-bit
+
+
+def seconds(stamp):
+    h, m, s = stamp.strip().replace(",", ".").split(":")
+    return int(h) * 3600 + int(m) * 60 + float(s)
+
+
+def srt_time(t):
+    ms = round(t * 1000)
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+
+def check_shorts(files, side):
+    """[(mp4, srt)] of the two Shorts; SystemExit unless each is the file its record names, cut from this master."""
+    if len(files) != 2:
+        sys.exit("REFUSED: --short is given twice (the two Shorts) or not at all")
+    out = []
+    for f in files:
+        mp4 = Path(f).resolve()
+        rec = json.loads(mp4.with_suffix(".json").read_text(encoding="utf-8"))
+        srt = mp4.with_suffix(".srt")
+        if rec["sha256"] != sha(mp4) or rec["srt_sha256"] != sha(srt):
+            sys.exit(f"REFUSED: {mp4.name} or its captions are not the files its record names")
+        if rec["master"]["sha256"] != side["master"]["sha256"]:
+            sys.exit(f"REFUSED: {mp4.name} was not cut from this master")
+        out.append((mp4, srt))
+    if out[0][0] == out[1][0]:
+        sys.exit("REFUSED: the same Short was given twice")
+    return out
+
+
+def pcm(path):
+    return subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(path), "-map", "0:a:0", "-ac", "1", "-ar",
+                           str(RATE), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+
+
+def joined(master, muxed, shorts, take):
+    """Writes `take` as the film's sound then each Short's; returns (captions text, start of each part in s, total s)."""
+    blocks = [f"{t}\n{body}" for t, body in cues(muxed)]
+    sound, starts = bytearray(pcm(master)), [0.0]
+    for mp4, srt in shorts:
+        at = len(sound) / 2 / RATE
+        starts.append(at)
+        sound += pcm(mp4)
+        for stamps, body in cues(srt.read_text(encoding="utf-8")):
+            a, b = (seconds(x) + at for x in stamps.split(" --> "))
+            blocks.append(f"{srt_time(a)} --> {srt_time(b)}\n{body}")
+    total = len(sound) / 2 / RATE
+    if total >= 600:
+        sys.exit(f"REFUSED: the joined recording runs {total:.1f} s; it must be under 600 s")
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i",
+                    "pipe:0", "-b:a", "96k", str(take)], input=bytes(sound), check=True)
+    return "".join(f"{n}\n{b}\n\n" for n, b in enumerate(blocks, 1)), starts, total
+
+
+def audio(master, out, muxed, shorts=()):
     d = out / "es-v20-audio-01"
     d.mkdir(parents=True, exist_ok=True)
     take = d / "take.mp3"
-    ff("-i", master, "-map", "0:a", "-ac", "1", "-ar", "44100", "-b:a", "96k", take)
+    text, starts, total = muxed, [0.0], None
+    if shorts:
+        text, starts, total = joined(master, muxed, shorts, take)
+    else:
+        ff("-i", master, "-map", "0:a", "-ac", "1", "-ar", str(RATE), "-b:a", "96k", take)
     captions = d / "captions.srt"
-    captions.write_text(muxed, encoding="utf-8")
+    captions.write_text(text, encoding="utf-8")
     plan = (E / "voice" / "audition-plan.md").read_text(encoding="utf-8")
     words = d / "pronunciation.md"
     words.write_text(re.search(r"^## 4\..*?(?=^## 5\.)", plan, re.M | re.S).group(0), encoding="utf-8")
@@ -138,9 +202,29 @@ def audio(master, out, muxed):
         ("m2", NOTE + " Is every spoken word easily intelligible over the music and sound effects? If not, give the "
                "time of each masked word." + TIMES),
     ]
-    return packet("es-v20-audio-01", "The full soundtrack (narration, music and effects) of an English science "
-                  "documentary, with its captions", take, "audio", "audio/mpeg",
+    title = "The full soundtrack (narration, music and effects) of an English science documentary, with its captions"
+    if shorts:
+        title = ("The soundtrack of an English science documentary, then of two short cuts of it (narration, music "
+                 "and effects), with captions")
+        checks.append(("p3", NOTE + " This recording has three parts, played one after another with no gap added: "
+                       f"part 1, the whole film, starts at {starts[0]:.1f} s; part 2, a short cut of the film, starts "
+                       f"at {starts[1]:.1f} s; part 3, a second short cut, starts at {starts[2]:.1f} s. Parts 2 and 3 "
+                       "repeat passages of the film, and SOURCE id=captions gives their cues again at these times, so "
+                       "that repetition is intended. Does each part start and end cleanly, with no word cut off and no "
+                       "sudden unwanted jump?" + TIMES))
+    checks.append(("s1", NOTE + " Give one mark from 0 to 10 for the quality of the voice, the music and the captions "
+                   "of this recording, taken together. Anchors: 0 = unusable: the voice is broken or hard to follow, "
+                   "the music is harsh or buries the words, the captions are wrong or missing. 5 = usable with plain "
+                   "faults in the voice, music or captions that an ordinary listener would notice and mind. 10 = "
+                   "excellent: a natural, clear, engaging voice; music that fits and never covers a word; captions "
+                   "that match the speech exactly and keep time with it. Answer yes and write the note as \"mark: N\" "
+                   "followed by your reasons, under 500 characters in all."))
+    made = packet("es-v20-audio-01", title, take, "audio", "audio/mpeg",
                   [("captions", captions), ("pronunciation", words)], checks)
+    if shorts:
+        made.update(seconds=round(total, 3), part_starts_s=[round(x, 3) for x in starts],
+                    shorts=[{"file": m.name, "sha256": sha(m), "srt_sha256": sha(s)} for m, s in shorts])
+    return made
 
 
 def main():
@@ -148,10 +232,12 @@ def main():
     ap.add_argument("master", nargs="?", default=str(E / "master-v20/media/private-master-v20.mp4"))
     ap.add_argument("--out", default=str(HERE / "packets"))
     ap.add_argument("--expect-mix", default=MIX7)
+    ap.add_argument("--short", action="append", default=[], metavar="FILE")
     a = ap.parse_args()
     master, out = Path(a.master).resolve(), Path(a.out).resolve()
     side, muxed = check_master(master, a.expect_mix)
-    made = [video(master, out), audio(master, out, muxed)]
+    shorts = check_shorts(a.short, side) if a.short else []
+    made = [video(master, out), audio(master, out, muxed, shorts)]
     meta = {"schema": "earth-stops.gemini-review-build/1", "master_sha256": side["master"]["sha256"],
             "mix_sha256": side["mix"]["sha256"], "captions_file": side["captions"]["file"],
             "captions_sha256": side["captions"]["sha256"], "captions_cues": len(cues(muxed)),
