@@ -1,0 +1,45 @@
+{
+ "what": "Release read of the text of script v7.7 and of the source and credit lines of description v11, for IN, US, GB, SG, PH and TH. By an AI reviewer (a model; not a lawyer, a person or the owner); it wrote none of the script. A judgement, not legal advice and not a worldwide clearance or guarantee.",
+ "read_at": "2026-12-25T20:01:24Z",
+ "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+ "description_sha256": "ea2d2ef8f792f248ea47aaecdf74b04d2e395a1d21e8ef70e99c1f423623b654",
+ "authority_for_an_ai_to_make_this_call": "the owner's sections CT and CS of 25 December 2026: an AI model makes clearance calls, recorded as an AI's, resting on an independent review",
+ "spoken_text": [
+  "every sentence of the reading copy was read",
+  "no living or private person is named; the names spoken are historic or astronomical (Newton, Kepler, Venus, Mercury)",
+  "no company, product, brand or government agency is named",
+  "no religion, ethnic or national group, politics, election, border, monarchy, health, money, gambling, alcohol or tobacco subject",
+  "no instruction that could be copied to cause harm; the one physical scene (things moving east) is a thought experiment told without injury detail",
+  "the stopped planet is framed as three cases and not a forecast, so it is not presented as a prediction or as news"
+ ],
+ "resting_on": [
+  "originality: no copied wording found against 40 pages (originality.json)",
+  "facts: factual-verification.json",
+  "ownership and commercial use: ownership.json",
+  "editorial approval of the wording: editorial-approval.json"
+ ],
+ "s64": {
+  "sentence_figure": "roughly 360 million years at the 2024 rate",
+  "arithmetic_redone_years": 360812513,
+  "denominator": "592.22 EJ, Energy Institute 2025 Statistical Review",
+  "receipt": "commit 75b61e88 records that another workstream saw 592.22 EJ on PDF pages 15 and 16 of the KPMG-hosted copy (sha256 5f7783c0262fa2186e772a51a4a1efeb2cad1c653da8b3bfb5f6a003888a2822); the figure agrees with the sentence",
+  "this_reviewer_read_the_file": false,
+  "why": "the KPMG host is not reachable from this session"
+ },
+ "agency_names_in_the_description": {
+  "nasa_page": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "nasa_page_sha256": "2fd140ac377d0e0e833cc3aef73519888a72dd5a0e108a3a1ad5689cd47b51a1",
+  "findings": [
+   "NASA is named as a source and in credits, and the text says no agency listed reviewed or endorsed the film; the wording according to NASA is not used",
+   "NOAA web pages are cited by title and address; NOAA is otherwise named only inside image credits (image-credit-check.json)"
+  ],
+  "judgement": "A bibliographic address and a data-provider credit printed by the image publisher are attribution. They are not use of an agency's seal, initials or identification to brand or endorse the film, which is what this reviewer reads the NOAA sentence to govern. The sentence names no exception. No written permission was sought from the agency, and this reading is that attribution needs none; it is an AI model's reading, not a lawyer's. Owner section CU sets the remedy for a clearance objection: remove or replace the line."
+ },
+ "law_basis": "General principle that copyright protects expression and not facts or ideas, and the content screen above. The statute texts of the six countries were not opened for this read.",
+ "outside_this_read": [
+  "pictures, sound, music and voice",
+  "upload settings and synthetic-content disclosure (disclosure.attribution and the publication contract)",
+  "social posts and thumbnails"
+ ],
+ "result": "no legal ground found against releasing the script text in any of the six regions"
+}

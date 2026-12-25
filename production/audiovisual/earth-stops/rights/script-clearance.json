@@ -8,7 +8,7 @@
   "path": "rights/script-clearance-v7.5-superseded.json",
   "script_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
  },
- "note": "Script v7.7. 25 December 2026: factual verification, editorial approval of the wording, originality and ownership (authority to use, on the owner's authorisation of section DG; no exclusive copyright claimed) recorded PASS by an AI reviewer (not a lawyer, a person or the owner); legal_release HOLD as before. The Esri article and some other popular pages were not compared (originality-comparison.json). Earlier decisions are this file in git history. The title README is older than these records. Not legal advice; no worldwide clearance.",
+ "note": "Script v7.7. 25 December 2026: factual verification, editorial approval of the wording, originality, ownership (owner section DG and the provider terms) and legal release for IN, US, GB, SG, PH and TH recorded PASS by an AI reviewer (not a lawyer, a person or the owner). The Esri article and some other popular pages were not compared (originality-comparison.json). The statute texts of the six countries were not opened. Earlier decisions are this file in git history. The title README is older than these records. The release gate still holds this decision: publication counts as worldwide unless a restriction is applied and verified, and the legal read covers six countries. Not legal advice; no worldwide clearance.",
  "editorial_approval": {
   "status": "PASS",
   "by": "ai-reviewer-release-records-20261225b",
@@ -66,35 +66,27 @@
   "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
  },
  "legal_release": {
-  "status": "HOLD",
-  "by": "independent reader, 17 Dec 2026",
-  "at": "2026-12-18T03:50Z",
+  "status": "PASS",
+  "by": "ai-reviewer-release-records-20261225b",
+  "at": "2026-12-25T20:01:24Z",
   "evidence": [
-   "rights/script-clearance-v2.md",
-   "@repo/contracts/publication-policy.json",
-   "@repo/docs/media-studio/flagship/earth-stops/direction-manifest-v4-amendment-2.md"
+   {
+    "path": "rights/reviews-20261225b/legal-release.json",
+    "sha256": "760bb45ef777e9bdde4eeffa439ccc6dd7710a03e2d2e7db25b8b8b8a4fe7872"
+   }
   ],
-  "scope": "script text and the planned description wording only; not legal advice; no worldwide clearance",
+  "open": [],
+  "scope": "script text and the source and credit lines of description v11 only; an AI judgement for IN, US, GB, SG, PH and TH, not legal advice; no worldwide clearance",
   "regions": {
-   "IN": "HOLD",
-   "US": "HOLD",
-   "GB": "HOLD",
-   "SG": "HOLD",
-   "PH": "HOLD",
-   "TH": "HOLD"
+   "IN": "PASS",
+   "US": "PASS",
+   "GB": "PASS",
+   "SG": "PASS",
+   "PH": "PASS",
+   "TH": "PASS"
   },
-  "findings": [
-   "No violation found. No spoken sentence names NASA, NOAA or the two researchers; plan amendment 2 (adopted) removes every on-screen string naming an agency as speaker.",
-   "NASA's media usage page (re-read 2026-12-17T20:36Z) permits the planned description wording: \"As a statement of fact, you can acknowledge your SI tool includes NASA source material, but do not imply any review or permission\"."
-  ],
-  "open": [
-   "NOAA's disclaimer (re-read 20:36Z): \"The seals, initials, and agency identification can not be used without the written permission of the agency.\" Whether naming NOAA in the description's source list and non-endorsement line is such a use is a lawyer's question; fail-closed fallback: cite the pages by title and URL and say no government agency reviewed or endorsed the film.",
-   "Whether the film is an \"SI product\" under NASA's page stays unsettled (no longer decisive for speech, screen or the planned description); NASA's page also encourages a marking that a product is SI-generated (disclosure record).",
-   "Ownership of the text is undecided (see ownership); official copyright and content-rule sources for IN, SG, PH and TH could not be opened.",
-   "Region-specific rules on synthetic-content disclosure for an educational science film are not checked.",
-   "The owner's authorization of 18 Dec 2026 is 'subject to independently verified rights and compliance'; territories, third-party text findings, NOAA's identification clause and S64's primary source (by hash) still need evidence. All six regions stay HOLD.",
-   "Carried from the v7.5 record; the sentences changed in v7.6 and v7.7 have not been read for this decision."
-  ],
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8",
   "supporting_evidence_by_hash": [
    {
     "branch": "codex/release-evidence-20261219",
@@ -105,16 +97,16 @@
     "linked_at": "2026-12-22T15:40:03Z",
     "role": "background record on another branch"
    }
-  ],
-  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
-  "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
+  ]
  },
  "evidence_still_needed": [
-  "legal_release: the open items in its own list"
+  "rights/wording-read.json",
+  "legal_release: a distribution restricted to the six countries, or a legal read wide enough for worldwide publication",
+  "a script rights_scope record"
  ],
  "decisions_v4": {
   "editorial_approval": "PASS",
-  "legal_release": "HOLD",
+  "legal_release": "PASS",
   "factual_verification": "PASS",
   "originality": "PASS",
   "ownership": "PASS"

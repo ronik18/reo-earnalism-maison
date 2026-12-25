@@ -1,0 +1,35 @@
+{
+ "what": "The three image credits of description v11 that name NOAA, compared with the originating pages. By an AI reviewer (a model; not a lawyer or the owner).",
+ "checked_at": "2026-12-25T20:01:24Z",
+ "description": {
+  "path": "release/description-youtube-v11.md",
+  "sha256": "ea2d2ef8f792f248ea47aaecdf74b04d2e395a1d21e8ef70e99c1f423623b654"
+ },
+ "credits": [
+  {
+   "line": "Satellite composite, 4 January 2012: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring.",
+   "page": "https://www.nasa.gov/image-article/blue-marble-2012/",
+   "page_sha256": "e6acd693ecdcb890dc7365f4643da07b7225ee412e7b330eb4779fa9d751efa6",
+   "page_prints": "Image Credit: NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring",
+   "result": "the credit matches the page word for word after our label; kept"
+  },
+  {
+   "line": "Night lights: NASA Earth Observatory image by Robert Simmon, using Suomi NPP VIIRS data provided courtesy of Chris Elvidge (NOAA National Geophysical Data Center).",
+   "page": "https://science.nasa.gov/earth/earth-observatory/night-lights-2012-map-79765/",
+   "page_sha256": "c9d8a967d58390db8d90a91860e10445d2343de143c4e7d5cdc6ff928e093150",
+   "page_prints": "NASA Earth Observatory image by Robert Simmon, using Suomi NPP VIIRS data provided courtesy of Chris Elvidge (NOAA National Geophysical Data Center )",
+   "result": "the credit matches the page of the image file in use, apart from our label and one space; kept"
+  },
+  {
+   "line": "NASA Earth Observatory image, using Suomi NPP VIIRS data provided courtesy of the NOAA National Geophysical Data Center.",
+   "page": null,
+   "result": "this shorter wording was not found on the 79765, 79787, 79793, 79800 or 79803 pages; it is true of the data and is listed as a required credit in rights/assets.json, so it is kept; no correction is proven"
+  }
+ ],
+ "noaa_page": {
+  "url": "https://oceanservice.noaa.gov/disclaimer.html",
+  "page_sha256": "df2867bd3508733d78a2f7db85f44ae985ec66029d0eb4ba954088fc197fd532",
+  "quoted": "The seals, initials, and agency identification can not be used without the written permission of the agency."
+ },
+ "change_made": "none to rights/disclosure.json or the description"
+}
