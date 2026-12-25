@@ -2,7 +2,7 @@
  "schema": "earth-stops.master-v21c.picture-fixes/1",
  "status": "NOT_FILLED",
  "how_to_fill": [
-  "Lane C (shots 48-52), maker's pending rows. A row moves to rows only on an independent review; format as master-v20/inputs/picture-fixes.json."
+  "Lane C (shots 48-52 and 65), maker's pending rows. A row moves to rows only on an independent review; format as master-v20/inputs/picture-fixes.json."
  ],
  "rows": [],
  "pending": [
@@ -45,6 +45,14 @@
    "sha256": "b693c0cabbaa0a2319eeaaea0ebb3f5ce2c0de76194bb30feea51b64a682fe11",
    "bytes": 2907740,
    "frames": 238
+  },
+  {
+   "shot": 65,
+   "folder": "diagram-master-v21c",
+   "file": "shot-65-finished.mp4",
+   "sha256": "44001a9ce4550d7f4d63a0d196bc43b0bae2a4f4f859e14fd8a2d895a8ee2e78",
+   "bytes": 24189731,
+   "frames": 192
   }
  ],
  "mark_off_frames": [],

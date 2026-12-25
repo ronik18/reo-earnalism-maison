@@ -1,5 +1,10 @@
 {
  "files": {
+  "earth-end-sequence-v10.mp4": {
+   "bytes": 1927300,
+   "key": "media/sha256/1c/1cd61f3234114bf71a6d88a6293683a743a7673a6f15b3fbb63b4b48d30c75f5.mp4",
+   "sha256": "1cd61f3234114bf71a6d88a6293683a743a7673a6f15b3fbb63b4b48d30c75f5"
+  },
   "earth-end-sequence-v9.mp4": {
    "bytes": 1929771,
    "key": "media/sha256/25/25ad9e3ea04d9fdb04123b627739cf74c72a1f8a68929a2d991dd763e7ae09a8.mp4",
@@ -29,6 +34,11 @@
    "bytes": 2907740,
    "key": "media/sha256/b6/b693c0cabbaa0a2319eeaaea0ebb3f5ce2c0de76194bb30feea51b64a682fe11.mp4",
    "sha256": "b693c0cabbaa0a2319eeaaea0ebb3f5ce2c0de76194bb30feea51b64a682fe11"
+  },
+  "shot-65-finished.mp4": {
+   "bytes": 24189731,
+   "key": "media/sha256/44/44001a9ce4550d7f4d63a0d196bc43b0bae2a4f4f859e14fd8a2d895a8ee2e78.mp4",
+   "sha256": "44001a9ce4550d7f4d63a0d196bc43b0bae2a4f4f859e14fd8a2d895a8ee2e78"
   }
  },
  "schema": "eav.media-manifest/1"
