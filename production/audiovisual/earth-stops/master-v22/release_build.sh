@@ -43,6 +43,10 @@ sum=$(sha256sum $M | cut -c1-64)
 frames=$(ffprobe -v error -select_streams v -count_packets -show_entries stream=nb_read_packets -of csv=p=0 $M)
 echo "sha256 $sum frames $frames decode_errors $errs bytes $(stat -c %s $M)" | tee $S/release.status
 [ "$errs" -eq 0 ] && [ "$frames" = 13323 ] || { echo "REFUSED: decode errors or frame count; nothing was uploaded"; exit 1; }
+# R-D4 is measured on this master itself: the build check's figure is a shot-plan tally (lesson LR-062)
+$PY -B $V/measure_rd4.py $M --edl $V/edl/edl-v22-master.json --json $V/records/rd4-v22.json > $S/release-rd4.log 2>&1 \
+  || { tail -8 $S/release-rd4.log; echo "REFUSED: the planet-share measure (R-D4) does not pass; nothing was uploaded"; exit 1; }
+tail -2 $S/release-rd4.log | tee -a $S/release.status
 PYTHONPATH=skills/earnalism-audiovisual/software $PY -m eav.cli media-push --root $E $V/media > $S/release-push.log 2>&1
 push=$?
 sed -E 's#(r2|s3)://[^ /]+#\1://<store>#g; s#[Bb]ucket[ =:"]+[^ ,"]+#bucket <hidden>#g' $S/release-push.log | tail -3 | tee -a $S/release.status
