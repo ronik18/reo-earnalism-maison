@@ -589,7 +589,6 @@ def shot50(i):
 BIG_C, BIG_R, BIG_LAT = (1392.0, 602.0), 486.0, 16.0
 LBIG = unit((0.93, 0.24, 0.27))
 SPIN_RATE = 8.0                                            # degrees a second on screen (today), eastward
-STOP0, STOP1 = 0.4, 4.6                                    # shot 52: the spin is taken away over these seconds
 
 
 def spin51(t):
@@ -598,15 +597,6 @@ def spin51(t):
         u = t / 2.0
         return SPIN_RATE * 2.0 * (u ** 3 - u ** 4 / 2)
     return SPIN_RATE * (1.0 + (t - 2.0))
-
-
-def spin52(t):
-    """(angle added after shot 51, rate as a share of today's): constant, then eased to nothing."""
-    if t <= STOP0:
-        return SPIN_RATE * t, 1.0
-    D = STOP1 - STOP0
-    u = clamp((t - STOP0) / D)
-    return SPIN_RATE * (STOP0 + D * (u - u ** 3 + u ** 4 / 2)), 1 - u * u * (3 - 2 * u)
 
 
 def scrim(img, alpha=0.55):
@@ -674,13 +664,10 @@ def shot51(i):
 
 def shot52(i):
     t = i / FPS
-    img = ground(drift=34.0 * FRAMES[49] / FPS + 3.0 * t)
+    img = ground(drift=34.0 * FRAMES[49] / FPS)            # still, as at 51's end
     base = spin51((FRAMES[51] - 1) / FPS) + SPIN_RATE / FPS
-    add, rate = spin52(t)
-    k = 1.0 + 0.035 * i / (FRAMES[52] - 1)                 # a slow push, so the picture still lives once it is still
-    Rg = BIG_R * k
-    big_scene(img, base + add, BIG_LAT, BIG_C[0], BIG_C[1], Rg, LBIG)
-    spin_arrow(img, BIG_C[0], BIG_C[1], Rg, BIG_LAT, rate, clamp(rate * 1.6), 60 * (add + base) / SPIN_RATE)
+    k = 1.0 + 0.035 * i / (FRAMES[52] - 1)                 # "no spin left": the globe is held; only the camera pushes in
+    big_scene(img, base, BIG_LAT, BIG_C[0], BIG_C[1], BIG_R * k, LBIG)
     scrim(img, 0.55)
     tag(img, "Case 3: no spin left")
     one = 1 - ease(t, 5.4, 5.65)
