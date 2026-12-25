@@ -1,27 +1,27 @@
 {
- "schema": "earth-stops.master-v20.build-inputs/1",
- "note": "Sound is mix 7, pinned in run_master.py; captions v7.6 in inputs/captions.sha256. Contract v14 (this pin is the file's sha256; its frozen content hash is 88448381a8a3), description v8 and end sequence v8 (a maker's build; its acceptance is the one recorded below).",
+ "schema": "earth-stops.master-v21.build-inputs/1",
+ "note": "Sound is mix 7, pinned in run_master.py; captions v7.6 in inputs/captions.sha256. Contract v14 (this pin is the file's sha256; version 6 wording goes into a later contract before scoring), description v10, end sequence v10.",
  "files": {
   "contract": {
    "path": "prove/contract-v14.json",
    "sha256": "b95982c018e1f904b84f45056653240614f0ff24a5fadc546fad9cea67f40b51"
   },
   "description": {
-   "path": "release/description-youtube-v8.md",
-   "sha256": "4f296f8f799462ef079d62d06e02b425577413d2723e6609977bfa0efc2c43e1"
+   "path": "release/description-youtube-v10.md",
+   "sha256": "b6b12b8ce46ee95202caaf42b2d8ee937eb5138eacc5ccdaf6518846954e1def"
   },
   "timing": {
    "path": "timing/timing-v7.json",
    "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
   },
   "end_sequence": {
-   "path": "media/end-sequence-v8/earth-end-sequence-v8.mp4",
-   "sha256": "242ef6ca0740bfd5671cff64c4dc52b60739e74ef95aeb30d03997b912b99dee",
-   "accepted": "ACCEPT AS CLIP as a hand-off by an automated independent model reviewer, 24 December 2026 (docs/media-studio/direction/earth/release-clips-review-v17b-20261224.md); decoded frames only, not watched in real time, not heard"
+   "path": "media/diagram-master-v21c/earth-end-sequence-v10.mp4",
+   "sha256": "1cd61f3234114bf71a6d88a6293683a743a7673a6f15b3fbb63b4b48d30c75f5",
+   "accepted": "PENDING independent review"
   },
   "end_sequence_record": {
-   "path": "media/end-sequence-v8/earth-end-sequence-v8.json",
-   "sha256": "64cf32f1ccbd3c7518eac25f567fc84225544981a81857396ba0cbfe9b89733a"
+   "path": "media/diagram-master-v21c/earth-end-sequence-v10.json",
+   "sha256": "7a2b4d834c2d2c85270810b8f78dcafa3331b56e67e90354da2e8dcb023f7e4d"
   },
   "watermark_lockup": {
    "path": "../thakurda/thumbnail/lockup.png",
