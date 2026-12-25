@@ -1,22 +1,33 @@
 {
  "schema": "eav.narration-verification/1",
  "script": {
-  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.5.md",
-  "sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.7.md",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
  },
  "reading_copy": {
-  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.5-reading.md",
-  "sha256": "60e0a6105ec9c268b0ff11a76532a97209ddf8a6279001e599baa949a346126c",
-  "note": "the script record without its source tags; the takes were checked against this text"
+  "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.7-reading.md",
+  "sha256": "69f5ad3dd22797f31a7d5d886be5cce7fa1046214bdd63d6244968676b2d2a62",
+  "note": "The cleared script without its source tags; its words equal passages-v8.json and the narration part of script v7.7."
  },
  "master_assembly": {
-  "path": "sound/narration-master-v5.json",
-  "sha256": "341aeda81339a520d32ddfac4c262b3bc9293846e16683b5968717e7eeebbffa"
+  "path": "voice/narration-master-v7.json",
+  "sha256": "8da693a181b542e6438a89eb6ab0e82ef05d4f0e0682ca18ded0ebfe948f0837",
+  "audio_sha256": "e8040f400b4327772896d8f1ab071928ec1512b29533f3e234e814ce4cb51bb7",
+  "in_film": "Its levelled stem is the narration of sound mix 6; mix 7, the sound of master-v22, changes nothing before 526.68 s (after the last word)."
  },
  "recognisers": [
-  "whisper small.en (sherpa-onnx, local)",
-  "parakeet tdt 0.6b v2 (sherpa-onnx, local)"
+  "whisper small.en (local)",
+  "parakeet tdt 0.6b v2 (local)"
  ],
+ "recognition": {
+  "record": {
+   "path": "voice/takes-20261217/narration-verification-v7.json",
+   "sha256": "8198d48e9fe5982ce2ea1328ed5e1d1e6299a273571147799911f1e02148e22c"
+  },
+  "heard": "Narration master v7, built from the takes below. On 25 December 2026 each take file was hashed, decoded and compared with its place in that master: all 12 match sample for sample within 1.2e-7 (edge fades left out).",
+  "recomputed": "Differences recounted from the recorded transcripts against the passage texts of the cleared script: no content difference by either recogniser.",
+  "third_transcripts": "The per-take scribe files (ElevenLabs, the voice's own provider, so outside the two-recogniser count) also show no content difference."
+ },
  "differences_heard_by_both": 0,
  "summary": {
   "passages": 12,
@@ -27,16 +38,10 @@
    "DEFECT": 0,
    "NOT-RECORDED": 0
   },
-  "overall_wpm": 158.4,
+  "overall_wpm": 158.5,
   "lufs_i_min": -25.7,
   "lufs_i_max": -23.6
  },
- "open": [
-  "delivery fitted to the meaning, emotional expression and storytelling quality are judged by nobody able to judge them: no recogniser, meter or model can (round r13), and no person's listening is recorded",
-  "passage 10 reads 15.9 % under the median pace by written-word count (128 words a minute, inside the 110 to 190 limit); the passage holds two long figures, so the count understates its spoken rate; for a listener",
-  "the v7.5 joined narration has not been heard whole by a validated model (p07-t03 alone was, round r16); optional, one request",
-  "the narration inside the mix and against picture is not made yet; it goes to the mix and the final-master review"
- ],
  "takes": [
   {
    "id": "p01-t01",
@@ -81,10 +86,10 @@
    "path": "voice/takes-20261217/p07-t03.mp3"
   },
   {
-   "id": "p08-t05",
-   "file": "voice/takes-20261217/p08-t05.mp3",
-   "sha256": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a",
-   "path": "voice/takes-20261217/p08-t05.mp3"
+   "id": "p08-t07",
+   "file": "voice/takes-20261217/p08-t07.wav",
+   "sha256": "10c3b94a6b6810d5d2b31d71962849642933210a5ef58f72dea02816a29cc9c5",
+   "path": "voice/takes-20261217/p08-t07.wav"
   },
   {
    "id": "p09-t02",
@@ -105,42 +110,41 @@
    "path": "voice/takes-20261217/p11-t01.mp3"
   },
   {
-   "id": "p12-t02",
-   "file": "voice/takes-20261217/p12-t02.mp3",
-   "sha256": "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77",
-   "path": "voice/takes-20261217/p12-t02.mp3"
+   "id": "p12-t04",
+   "file": "voice/takes-20261217/p12-t04.wav",
+   "sha256": "faf2084e2f7f45fe95a152a830769b7eca77e0a4dd47f326a988e722c7bc979c",
+   "path": "voice/takes-20261217/p12-t04.wav"
   }
  ],
- "derived_from": [
-  "voice/takes-20261217/takes-v5.json",
-  "voice/takes-20261217/narration-verification-v5.json",
-  "voice/takes-20261217/.media.json",
-  "voice/gemini-review/narration-listening-20261217.json",
-  "voice/gemini-review/narration-listening-v7.4-20261217.json",
-  "voice/gemini-review/meters-v5.json",
-  "voice/gemini-review/evenness-v5.json",
-  "voice/gemini-review/r15/manifest.json",
-  "voice/gemini-review/r16/manifest.json"
- ],
+ "narration_sha256": "b81530dee737a0a4dea62380fd99b2bd64a0d8b73ca89d9687645dc21348efc2",
  "hearing": {
   "status": "HOLD",
   "kind": "audio_model",
-  "by": "gemini-3.8-flash (validated panel model, thinking medium) for the new take p07-t03; the 17 December panel verdict for the unchanged takes and joined narration; the meters and two local recognisers",
-  "at": "2026-12-18T04:10Z",
-  "record": "voice/gemini-review/r16/manifest.json",
-  "record_sha256": "b073f64bee46401d8f6e8f9833c713cef5b797b50e868385cce0ae4f40259ee4",
-  "heard": "p07-t03 (the new take of passage 7, S43 with 'partly') was heard once, whole, by gemini-3.8-flash on 18 December (round r16, result sha256 8b9bb3eb38de8f27c78987a5d0a534b3b70733a9296430db71804fdf42ff6593, US$0.004305): yes on all eight checks (wording matches the script, pronunciation clear, no synthetic artefacts, pace steady, pauses at clause boundaries, delivery engaged, recording clean, recording complete), no finding. Relied on for wording, pronunciation, artefacts, silences and cut-offs, as validated on 17 December; not for pace, noise or delivery (the meters measure those). The unchanged takes and the joined narration of v7.4 were heard whole on 17 December (narration-listening-v7.4-20261217.json); the v7.5 joined narration (p07-t03 inside the whole) has not been heard whole by a model, and the join into the neighbours is measured only (evenness, level).",
-  "note": "HOLD stays: delivery fitted to the meaning, emotional expression and storytelling quality are judged by nobody able to judge them (a model answers yes even to a flattened reading, round r13); only a person's listening settles it. A model's listening is not the owner's listening and not a release sign-off.",
-  "unrelied": {
-   "round": "r15",
-   "model": "gemini-3.1-flash-lite",
-   "reason": "run by mistake on the policy default; that model failed the 17 December known-answer controls, so its answers are not relied on",
-   "answers_on_file": "w1 no ('simple' added at 0:06), w7 no (slight hiss); both contradicted by both recognisers and the meters",
-   "record": "voice/gemini-review/r15/manifest.json",
-   "cost_usd": "0.001282"
-  }
+  "missing": "No registered hearing covers these takes with this script.",
+  "needed": "One audio-model hearing of the whole narration in the finished version 7 master against script v7.7: every word and number, pronunciation, synthetic artefacts, pauses, clean and complete start and end; then an eav.release-review/1 record, item narration_hearing, subject sha256 = narration_sha256 above, cited here as evidence with by and at.",
+  "on_file_unregistered": [
+   {
+    "what": "round r18, gemini-3.8-flash, 22 December 2026, narration master v7: passages 8 and 12 and the whole: words, numbers and joins yes, no finding. One of its three controls (background loop) was answered wrongly.",
+    "record": {
+     "path": "voice/gemini-review/r18/reading.json",
+     "sha256": "92ce37550afa189aa293318e702e7d7468f193c611084b40b292a472a28800e3"
+    }
+   },
+   {
+    "what": "es-v20-audio-01, gemini-3.8-flash, 25 December 2026, the film's soundtrack of mix 7 and two Shorts: words, pronunciation, artefacts, pauses and completeness yes, no finding.",
+    "record": {
+     "path": "sound/gemini-review/v20/results/es-v20-audio-01/result.json",
+     "sha256": "1098826f35a1aa023055195e82e035bdcb0988011d8babad441129a03317721e"
+    }
+   }
+  ]
  },
- "written_at": "2026-12-18T04:10Z",
+ "open": [
+  "The registered hearing described in hearing.needed.",
+  "Delivery, emotional expression and storytelling are judged by nobody: no recogniser, meter or tested model can."
+ ],
+ "written_at": "2026-12-25T19:24:48Z",
+ "written_by": "independent release-records reviewer (AI model); it has no hearing and claims none",
  "generator": {
   "kind": "model",
   "provider": "ElevenLabs",
