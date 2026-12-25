@@ -1,0 +1,61 @@
+{
+ "schema": "eav.gemini-review-packet/1",
+ "review_id": "es-v22-audio-01",
+ "kind": "media",
+ "title": "The full soundtrack (narration, music and effects) of an English science documentary, with its captions",
+ "candidate": {
+  "path": "take.mp3",
+  "sha256": "3dc0e01f37d6885a61250bca8fc08ec559cda650f208c0fc5eae342edb34238b",
+  "role": "audio",
+  "mime_type": "audio/mpeg"
+ },
+ "sources": [
+  {
+   "id": "captions",
+   "tier": "primary",
+   "path": "captions.srt",
+   "sha256": "621bc7255ccc5cfa1a43e6e91243dc0f0214d7d5a64fa2453caef0c45b3359c6"
+  },
+  {
+   "id": "pronunciation",
+   "tier": "primary",
+   "path": "pronunciation.md",
+   "sha256": "b5b60244b8cf49c12239830798ef2e2d345b91eea51b1461c34c6a6da237a1f0"
+  }
+ ],
+ "economy_allowed": false,
+ "checklist": [
+  {
+   "id": "w1",
+   "ask": "Compare the speech with the captions in SOURCE id=captions, word by word over the whole recording (cue numbers and times are not spoken; numerals may be read as words). Does the narrator say exactly those words in that order, with no word added, left out or replaced? Answer no if even one word differs, and give a finding for each difference with its time and the words heard."
+  },
+  {
+   "id": "w2",
+   "ask": "Is every word pronounced correctly and clearly, including names, numbers and technical terms, so that no word could be mistaken for a different word? SOURCE id=pronunciation lists how some items should be heard. Give a finding with the time for each word that is not."
+  },
+  {
+   "id": "w3",
+   "ask": "Is the voice free of synthetic artefacts: metallic or robotic timbre, glitches, clicks, warbling, doubled or swallowed syllables, abrupt changes of voice or loudness?"
+  },
+  {
+   "id": "w5",
+   "ask": "Are the pauses natural: placed at sentence and clause boundaries, and with no silence longer than about one and a half seconds inside a sentence? Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "w8",
+   "ask": "Is the recording complete: it starts at the first word of the text and ends after the last word, with no word cut off at the start or the end? Music before, between or after the words is expected."
+  },
+  {
+   "id": "j1",
+   "ask": "UNVALIDATED NOTE. Are there audible joins: a change of voice, tone, level or room sound between one stretch of narration and the next, or a splice? Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "m2",
+   "ask": "UNVALIDATED NOTE. Is every spoken word easily intelligible over the music and sound effects? If not, give the time of each masked word. Give times in seconds from the start of this recording."
+  },
+  {
+   "id": "s1",
+   "ask": "UNVALIDATED NOTE. Give one mark from 0 to 10 for the quality of the voice, the music and the captions of this recording, taken together. Anchors: 0 = unusable: the voice is broken or hard to follow, the music is harsh or buries the words, the captions are wrong or missing. 5 = usable with plain faults in the voice, music or captions that an ordinary listener would notice and mind. 10 = excellent: a natural, clear, engaging voice; music that fits and never covers a word; captions that match the speech exactly and keep time with it. Answer yes and write the note as \"mark: N\" followed by your reasons, under 500 characters in all."
+  }
+ ]
+}

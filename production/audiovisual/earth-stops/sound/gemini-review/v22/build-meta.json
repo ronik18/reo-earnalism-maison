@@ -1,0 +1,24 @@
+{
+ "schema": "earth-stops.gemini-review-build/1",
+ "master_sha256": "da41819f991eca6bfdf7ba0be343af792ba06667e302230600aeda7c455c170d",
+ "mix_sha256": "c4c668f2892c76661e479a391dbe24d8ab41fb9a19489f89ca6e39ec4dd91e2d",
+ "captions_file": "earth-stops-v7.6.en.srt",
+ "captions_sha256": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea",
+ "captions_cues": 140,
+ "builder_sha256": "07aee7f04647c74b1d4f72b882565fd231337ba998653a8720201ef8e4607726",
+ "sent": false,
+ "packets": [
+  {
+   "review_id": "es-v22-video-01",
+   "media": "clip.mp4",
+   "bytes": 9110738,
+   "sha256": "2d8b18a6e9d1125f696c0e75d7c9229db4da0bf4a4f469b5ac861e2bc6ee33db"
+  },
+  {
+   "review_id": "es-v22-audio-01",
+   "media": "take.mp3",
+   "bytes": 6662626,
+   "sha256": "3dc0e01f37d6885a61250bca8fc08ec559cda650f208c0fc5eae342edb34238b"
+  }
+ ]
+}

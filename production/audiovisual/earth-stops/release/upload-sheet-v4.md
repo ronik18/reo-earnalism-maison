@@ -5,15 +5,15 @@ Paths are under `production/audiovisual/earth-stops/`.
 
 | Item | Value |
 |---|---|
-| Master file | `PENDING_MASTER_FILE` |
-| Master sha256 | `PENDING_MASTER_SHA256` |
+| Master file | `master-v22/media/private-master-v22.mp4` |
+| Master sha256 | `da41819f991eca6bfdf7ba0be343af792ba06667e302230600aeda7c455c170d` |
 | Video ID | none (no upload made) |
 | Title | `What Would Happen If Earth Stopped Rotating?` |
 | Description | `release/description-youtube-v11.md`, the text between PASTE-BEGIN and PASTE-END only |
 | Description file sha256 | `ea2d2ef8f792f248ea47aaecdf74b04d2e395a1d21e8ef70e99c1f423623b654` |
-| Chapter times | in the description; check: PENDING_CHAPTER_CHECK |
+| Chapter times | in the description; check: passed on da41819f991e (chapters-v5.json) |
 | Thumbnail | `release/media/v7/thumb-1-if-earth-stopped.jpg`, 1280 x 720 |
-| Thumbnail sha256 | `PENDING_THUMBNAIL_SHA256` |
+| Thumbnail sha256 | `8388469a74cc638e706cd746b50d53038b1cef2755b5aa94bffed2a7a85493f7` |
 | Captions | `release/earth-stops.en.srt`, English (the same cues as `release/earth-stops.en.vtt`) |
 | Captions sha256 | srt `4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea`; vtt `70421ae41cb7f25eb160a21e5164e86a218aac982ee5663be5e64a38a7f61ea1` |
 | Tags | what would happen if Earth stopped rotating, what if Earth stopped spinning, Earth rotation, thought experiment, Earth science, physics, magnetic field, tides, Moon, satellites, Coriolis effect, space |
