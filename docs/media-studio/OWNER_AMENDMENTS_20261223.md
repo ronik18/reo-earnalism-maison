@@ -1230,3 +1230,15 @@ narration or frame counts stays listed as open, and no marks are taken off for i
 The sentence speaks of the score: the rule that a pass needs no open high defect, every contract row, floor and gate are
 unchanged.
 
+## DE. Shot 12's weight panel does not block a pass (25 December 2026)
+
+Asked "If shot 12's panel can't be fixed, should it stop blocking a pass too?" (offered: "Stop it blocking", "Keep the
+blocker rule"), the owner answered:
+
+> "Stop it blocking"
+
+Earth version 7 only, and only the reading time of shot 12's weight panel, only if it cannot be fixed within the frozen
+narration and frame counts: it stays listed as an open finding at its true severity, takes no marks off and does not count
+against the rule that a pass needs no open high defect. Every other high finding still blocks; pass mark, floor, gates and
+contract rows are unchanged.
+

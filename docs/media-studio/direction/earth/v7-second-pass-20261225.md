@@ -63,3 +63,6 @@ The score record names both. At repackaging the video description carries every 
 Section DD: the brief also lists the timing findings ruled impossible without changing narration or frame counts, with:
 "These stay open findings. Take no marks off for them and name them in your report."
 
+Section DE: if shot 12's weight-panel reading time is ruled impossible to fix, the brief adds: "Shot 12's weight panel:
+list it at its true severity as an owner-accepted open finding; it does not count against the no-open-high rule."
+
