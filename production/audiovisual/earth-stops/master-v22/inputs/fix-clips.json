@@ -2,6 +2,28 @@
  "schema": "earth-stops.master-v22.fix-clips/1",
  "rows": [
   {
+   "shot": 1,
+   "folder": "composite-master-v22a",
+   "file": "shot-01.mov",
+   "sha256": "60e4cef32f64c151f0c984808e93e9793abc879d41392892e34a5ac53fb5c5b8",
+   "bytes": 6009725,
+   "frames": 251,
+   "accepted_by": "an AI model (Claude Sonnet 5.6) that made none of these clips or their code, working from decoded frames only. Nothing was watched in real time or heard, so motion feel, pacing and sync by ear are not judged. Not the owner, not a lawyer, not an audience. Written 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md"
+  },
+  {
+   "shot": 2,
+   "folder": "diagram-master-v22a",
+   "file": "shot-02.mov",
+   "sha256": "182bb5f28df2452b3b1b854e8e1759617f7efca54dca4645eba1dbe15f152251",
+   "bytes": 101931570,
+   "frames": 107,
+   "accepted_by": "an AI model (Claude Sonnet 5.6) that made none of these clips or their code, working from decoded frames only. Nothing was watched in real time or heard, so motion feel, pacing and sync by ear are not judged. Not the owner, not a lawyer, not an audience. Written 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md"
+  },
+  {
    "shot": 3,
    "folder": "composite-master-v19",
    "file": "shot-03.mov",
@@ -35,6 +57,34 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v18b-20261224.md"
   },
   {
+   "shot": 6,
+   "folder": "diagram-master-v22a",
+   "file": "shot-06-finished.mp4",
+   "sha256": "22165ab75366914399d0aa247bc9c1340d204c29e40f66f72bfa571282dc8808",
+   "bytes": 17467271,
+   "frames": 258,
+   "accepted_by": "an AI model (Claude Sonnet 5.6) that made none of these clips or their code, working from decoded frames only. Nothing was watched in real time or heard, so motion feel, pacing and sync by ear are not judged. Not the owner, not a lawyer, not an audience. Written 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "c717c9f4ad8be7a8094ddc8bae80be270f0be14ce135694f1ec46363699d8831"
+   }
+  },
+  {
+   "shot": 7,
+   "folder": "diagram-master-v22a",
+   "file": "shot-07-finished.mp4",
+   "sha256": "e4e643cfa6a8d39b6d51a8cf994b13c4e82ce20ecf9eb1a54563f1863fe2c0b2",
+   "bytes": 13380046,
+   "frames": 226,
+   "accepted_by": "an AI model (Claude Sonnet 5.6) that made none of these clips or their code, working from decoded frames only. Nothing was watched in real time or heard, so motion feel, pacing and sync by ear are not judged. Not the owner, not a lawyer, not an audience. Written 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "cf0ec58d95d7edd879cad0c0a59f228ff06376dee25169aae7ab7bbf937b1dd5"
+   }
+  },
+  {
    "shot": 8,
    "folder": "composite-master-v15b",
    "file": "shot-08.mov",
@@ -46,6 +96,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-a-20261224.md",
    "replaces": {
     "sha256": "c3a7673eed0e01062749383dd64a3264b958b1bdabf0a7b71b78e6d68ed9c8ca"
+   }
+  },
+  {
+   "shot": 9,
+   "folder": "diagram-master-v22a",
+   "file": "shot-09-finished.mp4",
+   "sha256": "e194f20ec7dfd05455568deb74a38c0a677738fb008a186f6d6d5907e96c0119",
+   "bytes": 12660974,
+   "frames": 185,
+   "accepted_by": "an AI model (Claude Sonnet 5.6) that made none of these clips or their code, working from decoded frames only. Nothing was watched in real time or heard, so motion feel, pacing and sync by ear are not judged. Not the owner, not a lawyer, not an audience. Written 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "59a4c53bada96b1a63202f58f01772d5dcf608d61afa484f768defc008c6a16b"
    }
   },
   {
@@ -116,6 +180,42 @@
    }
   },
   {
+   "shot": 15,
+   "folder": "diagram-master-v22c",
+   "file": "shot-15-finished.mp4",
+   "sha256": "5937d63c676ee58f4a436a528ce6cc18d2805ce877a09193280075be38740579",
+   "bytes": 2813310,
+   "frames": 169,
+   "accepted_by": "an AI model (Claude) working as a separate reviewer agent. I did not make these clips. I judged decoded frames",
+   "evidence": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md"
+  },
+  {
+   "shot": 16,
+   "folder": "diagram-master-v22c",
+   "file": "shot-16-finished.mp4",
+   "sha256": "1411ed5c4b7ef3f1c03c42fc50e126721572ae4cfb8ae44a7d8c28870e66e5be",
+   "bytes": 5660770,
+   "frames": 362,
+   "accepted_by": "an AI model (Claude) working as a separate reviewer agent. I did not make these clips. I judged decoded frames",
+   "evidence": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md"
+  },
+  {
+   "shot": 17,
+   "folder": "diagram-master-v22a",
+   "file": "shot-17-finished.mp4",
+   "sha256": "ed218a8b59385a420e723547194e06524fb06087fa015b98c918db0e7ed03104",
+   "bytes": 8803226,
+   "frames": 278,
+   "accepted_by": "an AI model (Claude Sonnet 5.6) that made none of these clips or their code, working from decoded frames only. Nothing was watched in real time or heard, so motion feel, pacing and sync by ear are not judged. Not the owner, not a lawyer, not an audience. Written 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "59ca49bfabcf231aa6f73d2f7497bc58834d774e6096af5afc46ffbe47447e57"
+   }
+  },
+  {
    "shot": 18,
    "folder": "composite-master-v19",
    "file": "shot-18.mov",
@@ -141,6 +241,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v19a-20261225.md",
    "replaces": {
     "sha256": "861a1a0e6ae4eda76a3e5b0469ca316abfe4e23b2c2bc30367a166b944353721"
+   }
+  },
+  {
+   "shot": 20,
+   "folder": "diagram-master-v22a",
+   "file": "shot-20-finished.mp4",
+   "sha256": "569b2047884faffe4fd1ab69f116135e976ee2e1ba07cf739f458da4a6a3604e",
+   "bytes": 5664650,
+   "frames": 204,
+   "accepted_by": "an AI model (Claude Sonnet 5.6) that made none of these clips or their code, working from decoded frames only. Nothing was watched in real time or heard, so motion feel, pacing and sync by ear are not judged. Not the owner, not a lawyer, not an audience. Written 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "5b7769432db78af8b924d781da4ac13d8f427ffcc4f641d8703557c48199dd50"
    }
   },
   {
@@ -258,6 +372,20 @@
    }
   },
   {
+   "shot": 30,
+   "folder": "diagram-master-v22b",
+   "file": "shot-30-finished.mp4",
+   "sha256": "996914bbae6d7220dd4cba4e13ad217503ea8c9daebc5fbb3b150bd949db5071",
+   "bytes": 2045972,
+   "frames": 381,
+   "accepted_by": "an AI model sub-agent (Claude Sonnet 5.6) that did not make these clips. **Decoded frames only:** it did not watch",
+   "evidence": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "d02a975b9a241071a5394d7d658e95fc29facfe42b8d4ef978d0c410fb08b963"
+   }
+  },
+  {
    "shot": 31,
    "folder": "composite-master-v19",
    "file": "shot-31.mov",
@@ -283,6 +411,20 @@
    }
   },
   {
+   "shot": 33,
+   "folder": "diagram-master-v22b",
+   "file": "shot-33-finished.mp4",
+   "sha256": "c6b2fa2c0177bc286abffacf6b561d190b20799b84d8118c7b7241200cc181b7",
+   "bytes": 5012115,
+   "frames": 234,
+   "accepted_by": "an AI model sub-agent (Claude Sonnet 5.6) that did not make these clips. **Decoded frames only:** it did not watch",
+   "evidence": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "140f74bb9ee0a5d42fec919796e6eac6049a396715b0bef8a3cb06c33380daf9"
+   }
+  },
+  {
    "shot": 34,
    "folder": "diagram-master-v21b",
    "file": "shot-34.mov",
@@ -292,6 +434,20 @@
    "accepted_by": "an independent AI model sub-agent (Claude Sonnet 5.6) that made none of these clips. **I cannot watch in real",
    "evidence": "docs/media-studio/direction/earth/v21b-clips-review-20261225.md",
    "sha_listed_in": "docs/media-studio/direction/earth/v21b-clips-review-20261225.md"
+  },
+  {
+   "shot": 35,
+   "folder": "diagram-master-v22b",
+   "file": "shot-35-finished.mp4",
+   "sha256": "9f0dbaa0794cf394e879e634f3795c48ab8d9feb76a598a76f2661718f042a21",
+   "bytes": 804845,
+   "frames": 208,
+   "accepted_by": "an AI model sub-agent (Claude Sonnet 5.6) that did not make these clips. **Decoded frames only:** it did not watch",
+   "evidence": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "6f425b5f1d38b4e8b856dc7a33997be7109139a2760bc17cda1385e1394dd233"
+   }
   },
   {
    "shot": 36,
@@ -361,6 +517,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v19b-20261225.md",
    "replaces": {
     "sha256": "0f1ab732d8aded51aa6851b10bdd6bf0bc4f33d29a2823e7c75fce8a860c6b8e"
+   }
+  },
+  {
+   "shot": 41,
+   "folder": "diagram-master-v22b",
+   "file": "shot-41-finished.mp4",
+   "sha256": "bc54915d739ba541c3f40722a22cb846c5e16255f16738a9c3dd1af1671274ab",
+   "bytes": 2126147,
+   "frames": 295,
+   "accepted_by": "an AI model sub-agent (Claude Sonnet 5.6) that did not make these clips. **Decoded frames only:** it did not watch",
+   "evidence": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "f7112fc57cc4f4f135c50927ec483bfed7ef74ac9c6477f41928fa020d397169"
    }
   },
   {
@@ -448,6 +618,70 @@
    }
   },
   {
+   "shot": 48,
+   "folder": "diagram-master-v22c",
+   "file": "shot-48-finished.mp4",
+   "sha256": "906c5ad0f16468aacd1be433ad89157bd540320ddef698ad5e583c4e87bc2e2c",
+   "bytes": 4990828,
+   "frames": 306,
+   "accepted_by": "an AI model (Claude) working as a separate reviewer agent. I did not make these clips. I judged decoded frames",
+   "evidence": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "c03f60331f92ff2566012f699fb6856d5718d9d977097eef39fffd48e1dedfe8"
+   }
+  },
+  {
+   "shot": 49,
+   "folder": "diagram-master-v22c",
+   "file": "shot-49-finished.mp4",
+   "sha256": "01e181fad532f1074b23abe7d4e9c2cf5fe58d67bf17010f0a18b6d7c11f3349",
+   "bytes": 2918851,
+   "frames": 234,
+   "accepted_by": "an AI model (Claude) working as a separate reviewer agent. I did not make these clips. I judged decoded frames",
+   "evidence": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md"
+  },
+  {
+   "shot": 50,
+   "folder": "diagram-master-v22c",
+   "file": "shot-50-finished.mp4",
+   "sha256": "ded510d7527b62770bb984d600cbdb672ddaffd657a485970450fe11a9f39dc9",
+   "bytes": 3159495,
+   "frames": 362,
+   "accepted_by": "an AI model (Claude) working as a separate reviewer agent. I did not make these clips. I judged decoded frames",
+   "evidence": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md"
+  },
+  {
+   "shot": 51,
+   "folder": "diagram-master-v22c",
+   "file": "shot-51-finished.mp4",
+   "sha256": "838d40bd3fb4d99f6cb68160877d89ce022533ca6cab1448f9ecb78b5429bcc6",
+   "bytes": 9081129,
+   "frames": 382,
+   "accepted_by": "an AI model (Claude) working as a separate reviewer agent. I did not make these clips. I judged decoded frames",
+   "evidence": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "6a9130af3e4fb909281c8fde31d8ac40029f341b87ec598006df52f6074771ad"
+   }
+  },
+  {
+   "shot": 52,
+   "folder": "diagram-master-v22c",
+   "file": "shot-52-finished.mp4",
+   "sha256": "2627167cefa892018503c2ee31e29a3e840853268d0164fa1a00e68551e712b6",
+   "bytes": 4544668,
+   "frames": 238,
+   "accepted_by": "an AI model (Claude) working as a separate reviewer agent. I did not make these clips. I judged decoded frames",
+   "evidence": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "a745497e59c63e9daae676068156a3c7debf4715094469a969c084ffed5f8ba4"
+   }
+  },
+  {
    "shot": 53,
    "folder": "composite-master-v19",
    "file": "shot-53.mov",
@@ -457,6 +691,20 @@
    "accepted_by": "independent model reviewer (clip review C)",
    "evidence": "docs/media-studio/direction/earth/release-clips-review-v19c-20261225.md",
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v19c-20261225.md"
+  },
+  {
+   "shot": 54,
+   "folder": "diagram-master-v22a",
+   "file": "shot-54-finished.mp4",
+   "sha256": "b4d01ef4bdfd174d615220eb476ccd1ce390cce74eef5a3a8c2926630d237602",
+   "bytes": 13073936,
+   "frames": 358,
+   "accepted_by": "an AI model (Claude Sonnet 5.6) that made none of these clips or their code, working from decoded frames only. Nothing was watched in real time or heard, so motion feel, pacing and sync by ear are not judged. Not the owner, not a lawyer, not an audience. Written 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7a-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "4474b85433213aa0aadd22dff62ab65bdd97fcdc32cd0eef3d961f1a4a7668a8"
+   }
   },
   {
    "shot": 55,
@@ -519,6 +767,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v19c-20261225.md"
   },
   {
+   "shot": 60,
+   "folder": "diagram-master-v22b",
+   "file": "shot-60-finished.mp4",
+   "sha256": "70676358b4882c77c3d7f9dfd7077dcf1c855f620660bd11290b801f89c411ce",
+   "bytes": 9015579,
+   "frames": 306,
+   "accepted_by": "an AI model sub-agent (Claude Sonnet 5.6) that did not make these clips. **Decoded frames only:** it did not watch",
+   "evidence": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "86a6bdeb64ef46e6213d0c0d0799ca4706b2118be33c3bea10ba8d90b6434363"
+   }
+  },
+  {
    "shot": 61,
    "folder": "composite-master-v19",
    "file": "shot-61.mov",
@@ -541,6 +803,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/clip-review-v20b-20261225.md",
    "replaces": {
     "sha256": "dab9a08e9bd4dfe0c5bdaf3d925f31fd2e5fd90432eb2ee785b51fb8b2a9db00"
+   }
+  },
+  {
+   "shot": 63,
+   "folder": "diagram-master-v22b",
+   "file": "shot-63-finished.mp4",
+   "sha256": "7dee96281b411abc5badaeed0cb8609969ed12f37cf8cfe39ebd6a21766711b0",
+   "bytes": 5568321,
+   "frames": 238,
+   "accepted_by": "an AI model sub-agent (Claude Sonnet 5.6) that did not make these clips. **Decoded frames only:** it did not watch",
+   "evidence": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "replaces": {
+    "sha256": "5b19b0f6307d8fece434190c63c9f00e0dcc1dc1cfd74f3ceea0430e70f05a38"
    }
   },
   {
