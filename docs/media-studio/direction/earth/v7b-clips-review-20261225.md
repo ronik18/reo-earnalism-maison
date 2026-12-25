@@ -98,3 +98,26 @@ All are unchanged from the replaced clips, except that titles now stand at frame
 | 63 | `1.78 ms per century` well before frame 102 | `a little under two thousandths` from frame 102 |
 
 No on-screen word adds a claim or contradicts its case tag.
+
+## Retest (shots 30 and 41, re-rendered)
+
+Same reviewer and limits: decoded frames only, not watched in real time, nothing heard. The rows and findings above are
+the first round and stand for the builds they name.
+
+| Shot | sha256 | Verdict |
+|---|---|---|
+| 30 | 996914bbae6d7220dd4cba4e13ad217503ea8c9daebc5fbb3b150bd949db5071 | ACCEPT AS CLIP |
+| 41 | bc54915d739ba541c3f40722a22cb846c5e16255f16738a9c3dd1af1671274ab | ACCEPT AS CLIP |
+
+Both: 381 and 295 frames, full decode with no errors, manifest clip and code hashes match, first frame not empty, emblem
+area clear on every frame, no frame-difference step other than the keyframe at frame 250.
+
+- **Shot 30: fixed.** The note now spans x 1162 to 1821, y 926 to 1021; `almost no air` ends at y 1013; the right-hand
+  temperature ends at x 1821. All inside title-safe. The Moon is a little smaller; it, its tick, the label and the note do
+  not collide in the sampled frames, including the move to the left. Words, must-shows and cue order read as before.
+  One antialiased pixel column of the amber bar's end mark touches x 1824 from frame 316; it is not text and not a fault.
+- **Shot 41: fixed.** The note now ends at y 1021 (spans x 471 to 1449, y 979 to 1021), with a clear gap below the last
+  text line (ends y 961). No pixel brighter than the background lies outside title-safe on any frame. The globes are
+  slightly smaller and higher and clear the case tag and the planet names. Words and cue order read as before.
+- Against the first-round builds, nothing got worse beyond the slightly smaller Moon and planets. The low observations on
+  words ahead of the voice are unchanged.

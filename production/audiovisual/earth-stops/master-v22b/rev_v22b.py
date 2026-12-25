@@ -3,7 +3,8 @@
 
   33  G09/"small dim loop": globe 22% larger (R 270 -> 330), loop, arrow heads and beads heavier; text column and labels follow.
       The globe stays cloudless (contract es08: today's clouds are never shown as the weather of a planet with no spin).
-  60  G09: axis, ticks, axis title, day ring, zoom note and `2015` stand from frame 0; the globe larger (R 165 -> 220).
+  60  G09: axis, ticks, axis title, day ring, zoom note and `2015` stand from frame 0; the globe larger (R 165 -> 212); the ring's bright
+      seam dot removed so that nothing reads as a data point beside the axis.
   63  G08: the second figure and its bar arrive 1.5 s (36 frames) earlier.  Nothing else.
 
 No word, number or bar length changes.  No earlier module or spec is edited.
@@ -62,8 +63,39 @@ def change60(RO, P):
         if t < early:
             full, _ = base(s, early)
             pr = [p for p in pr if not static(p)] + [p for p in full if static(p)]
-        return pr, st
+        # v7b proof review: the bright seam dot read as a chart point at 1 ms.  It goes; the dashed feed starts on the ring.
+        out = []
+        for p in pr:
+            if p.get("name") == "seam":
+                continue
+            if p.get("name") == "feed":
+                (x0, y0), end = p["pts"]
+                p = dict(p, pts=[(x0 - 14.0, y0 - 6.0), end])
+            out.append(p)
+        return out, st
     RO.SCENES[60] = scene
+
+
+def text_gate(n, P, params, spec):
+    """Raise if any text box of any frame falls outside 5 % title-safe or into the emblem area (top right)."""
+    tag = P.tag_box(spec)
+    bad = []
+    for i in range(int(spec["frames"])):
+        t = i / P.FPS
+        cam = P.camera(spec, params, t)
+        for p in P.scene(spec, t)[0]:
+            if p["k"] != "text" or p["alpha"] < 0.02:
+                continue
+            if p["key"] == "case_tag":
+                b = tag
+            else:
+                b = P.prim_box(p) if p.get("hud") else P.to_screen(P.prim_box(p), cam)
+            if b[0] < 95.5 or b[1] < 53.5 or b[2] > 1824.5 or b[3] > 1026.5:
+                bad.append((i, p["key"], "outside title-safe"))
+            if b[2] > 1700 and b[1] < 210:
+                bad.append((i, p["key"], "emblem area"))
+    if bad:
+        raise RuntimeError(f"shot {n}: {len(bad)} layout breach(es), first: {bad[:4]}")
 
 
 def patch():
@@ -97,6 +129,7 @@ def patch():
                         for q in spec["cues"]:
                             if q["action"] == "shorter" and not q.get("v22"):
                                 q["t"], q["v22"] = float(q["t"]) - EARLIER_63, True
+                    text_gate(m, P, V.params_v10(), spec)
                     yield spec
                 finally:
                     for mod, k, v in keep:

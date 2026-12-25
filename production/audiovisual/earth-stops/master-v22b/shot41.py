@@ -4,7 +4,8 @@
 No photograph, map or third-party image: the surfaces are seeded noise on the sphere (and, for Mercury, a height field of
 craters), lit by the film's Sun direction with a real terminator and limb, so they stand with the Moon and the Earth of
 the film.  Venus is an unbroken cream cloud deck with faint soft bands and a thin halo; Mercury a grey cratered ball with
-no air.  The note `drawings · sizes not to scale` stays.  Each turns in its own direction, Mercury 243/59 times as fast as
+no air.  The note reads `drawings, not photographs · sizes not to scale` (v7b proof review: the
+worlds could pass as photographs).  Each turns in its own direction, Mercury 243/59 times as fast as
 Venus.  Venus, the note and both globes are there from frame 0.  Words and cue frames are those of v21b.
     shot41.py --out | --stills DIR FRAME...   (python -B)
 """
@@ -18,7 +19,7 @@ sys.dont_write_bytecode = True
 import lib as L  # noqa: E402
 
 FRAMES = 295
-R, CY = 256.0, 418.0
+R, CY = 236.0, 400.0
 XV, XM = 500.0, 1420.0
 TW, TH = 2048, 1024
 LIGHT = np.array((-0.70, 0.30, 0.65), np.float32)
@@ -192,22 +193,22 @@ def draw(c, f, boxes):
     # Mercury is dimmed until its name
     mercury(c, math.radians(-8.0 * 243 / 59 * t), 0.55 + 0.45 * L.fade(f, 145, 14))
     L.case_tag(c, "Case 3: no spin left")
-    L.stroke(c, [(960, 210), (960, 990)], (52, 62, 80), 2, 1.0)
+    L.stroke(c, [(960, 210), (960, 955)], (52, 62, 80), 2, 1.0)
 
     def line(cx, y, parts, at, name):
         L.text(c, cx, y, parts, L.fade(f, at, 10), "c", boxes=boxes, name=name)
 
-    line(XV, 746, [L.one("Venus", "Bold", 82, L.INK, True)], 5, "venus")
-    line(XV, 806, [L.one("turns once in", "Regular", 48, L.INK2)], 18, "turnsl")
-    line(XV, 913, [L.one("243", "Bold", 118, L.INK, True), L.one(" Earth days", "Medium", 58)], 43, "d243")
-    line(XV, 986, [L.one("no field of its own", "Medium", 58)], 104, "nofield")
-    line(XM, 746, [L.one("Mercury", "Bold", 82, L.INK, True)], 145, "mercury")
-    line(XM, 806, [L.one("turns once in", "Regular", 48, L.INK2)], 160, "turnsr")
-    line(XM, 913, [L.one("59", "Bold", 118, L.INK, True), L.one(" Earth days", "Medium", 58)], 182, "d59")
+    line(XV, 710, [L.one("Venus", "Bold", 82, L.INK, True)], 5, "venus")
+    line(XV, 770, [L.one("turns once in", "Regular", 48, L.INK2)], 18, "turnsl")
+    line(XV, 877, [L.one("243", "Bold", 118, L.INK, True), L.one(" Earth days", "Medium", 58)], 43, "d243")
+    line(XV, 950, [L.one("no field of its own", "Medium", 58)], 104, "nofield")
+    line(XM, 710, [L.one("Mercury", "Bold", 82, L.INK, True)], 145, "mercury")
+    line(XM, 770, [L.one("turns once in", "Regular", 48, L.INK2)], 160, "turnsr")
+    line(XM, 877, [L.one("59", "Bold", 118, L.INK, True), L.one(" Earth days", "Medium", 58)], 182, "d59")
     # one line so that both columns end on the same baseline
-    L.text(c, XM, 986, [L.one("a field, ", "Medium", 58), L.one("weaker than ours", "Medium", 58)],
+    L.text(c, XM, 950, [L.one("a field, ", "Medium", 58), L.one("weaker than ours", "Medium", 58)],
            L.fade(f, 225, 10), "c", boxes=boxes, name="afield")
-    L.text(c, 960, 1050, [L.one("drawings  ·  sizes not to scale", "Regular", 44, L.NOTE)], 1.0, "c", boxes=boxes, name="note")
+    L.text(c, 960, 1012, [L.one("drawings, not photographs  ·  sizes not to scale", "Regular", 44, L.NOTE)], 1.0, "c", boxes=boxes, name="note")
 
 
 if __name__ == "__main__":

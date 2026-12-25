@@ -7,6 +7,7 @@ Globes are orthographic views, lit by one Sun direction.  Type is Inter.  No ima
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 from functools import lru_cache
@@ -25,6 +26,8 @@ VEC = ROOT / "docs/media-studio/render/vector"
 W, H, FPS = 1920, 1080, 24
 INK, INK2, NOTE = (243, 239, 230), (174, 184, 198), (200, 207, 218)
 CYAN, AMBER = (124, 208, 255), (240, 168, 48)
+SAFE = (96, 54, 1824, 1026)          # 5 % title-safe (v7b clip review)
+EMBLEM_X, EMBLEM_Y = 1700, 210       # top-right area kept for the emblem
 
 INPUTS = {
     "input-moon-colour-4k.tif": "918649a7f8ed2f1329b2cd95bb0d25483befdcb60ae1a66db681a637cc21344f",
@@ -194,6 +197,9 @@ def _tag(label):
 
 
 def case_tag(canvas, label):
+    errs = set()
+    check_boxes({"case tag": (111, 68, 111 + _tag(label).shape[1], 150)}, None, errs)
+    refuse(errs)
     blit(canvas, _tag(label), 111, 68, 1.0)
 
 
@@ -227,13 +233,13 @@ def stroke(canvas, pts, colour, width, alpha, head=0.0, dash=None):
 # ------------------------------------------------------------------ run
 
 def check_boxes(boxes, frame, errs):
-    """No text under the top-right emblem area, none off frame, none over another text."""
+    """No text under the top-right emblem area, none outside title-safe, none over another text."""
     keys = sorted(boxes)
     for i, k in enumerate(keys):
         a = boxes[k]
-        if a[0] < 40 or a[2] > W - 40 or a[3] > H - 8:
-            errs.add((frame, "off the safe area", k))
-        if a[2] > 1700 and a[1] < 210:
+        if a[0] < SAFE[0] - 0.5 or a[1] < SAFE[1] - 0.5 or a[2] > SAFE[2] + 0.5 or a[3] > SAFE[3] + 0.5:
+            errs.add((frame, "outside title-safe", k))
+        if a[2] > EMBLEM_X and a[1] < EMBLEM_Y:
             errs.add((frame, "emblem area", k))
         for j in keys[i + 1:]:
             b = boxes[j]
@@ -241,8 +247,20 @@ def check_boxes(boxes, frame, errs):
                 errs.add((frame, "text over text", k + " / " + j))
 
 
+class LayoutRefused(RuntimeError):
+    pass
+
+
+def refuse(errs):
+    """Raise on any text box outside title-safe or in the emblem area."""
+    bad = sorted((str(f), k, n) for f, k, n in errs if k in ("outside title-safe", "emblem area"))
+    if bad:
+        raise LayoutRefused(f"{len(bad)} breach(es), first: {bad[:4]}")
+
+
 _DRAW = None
 _N = 1
+_REFUSE = True
 
 
 def _one(f):
@@ -251,6 +269,8 @@ def _one(f):
     _DRAW(canvas, f, boxes)
     errs = set()
     check_boxes(boxes, f, errs)
+    if _REFUSE:
+        refuse(errs)
     return np.clip(canvas + 0.5, 0, 255).astype(np.uint8).tobytes(), errs
 
 
@@ -260,9 +280,18 @@ ENC = ["-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420
 
 
 def run(shot: int, frames: int, draw, inputs, argv):
-    """argv: --stills DIR F... | --out"""
-    global _DRAW, _N
+    """argv: --stills DIR F... | --out | --check"""
+    global _DRAW, _N, _REFUSE
     _DRAW, _N = draw, frames
+    if argv and argv[0] == "--check":                        # every frame, every breach, nothing written
+        _REFUSE = False
+        errs = set()
+        draw(ground(0, frames).copy(), 0, {})
+        with Pool(3) as pool:
+            for _data, e in pool.imap(_one, range(frames), chunksize=4):
+                errs |= e
+        print(shot, frames, sorted({f"{k}: {n}" for _, k, n in errs}))
+        return 1 if errs else 0
     if argv and argv[0] == "--stills":
         out = Path(argv[1])
         out.mkdir(parents=True, exist_ok=True)
@@ -273,20 +302,28 @@ def run(shot: int, frames: int, draw, inputs, argv):
                 print(sorted(errs))
         return 0
     if not argv or argv[0] != "--out":
-        raise SystemExit("--stills DIR FRAME... | --out")
+        raise SystemExit("--stills DIR FRAME... | --out | --check")
     MEDIA.mkdir(parents=True, exist_ok=True)
     clip = MEDIA / f"shot-{shot:02d}-finished.mp4"
+    part = MEDIA / f"shot-{shot:02d}-part.mp4"                  # the clip is replaced only if every frame passes
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", *ENC, str(clip)], stdin=subprocess.PIPE)
+                           "-r", str(FPS), "-i", "-", *ENC, str(part)], stdin=subprocess.PIPE)
     errs = set()
     draw(ground(0, frames).copy(), 0, {})                     # load maps once, before the workers fork
-    with Pool(3) as pool:
-        for data, e in pool.imap(_one, range(frames), chunksize=4):
-            ff.stdin.write(data)
-            errs |= e
+    try:
+        with Pool(3) as pool:
+            for data, e in pool.imap(_one, range(frames), chunksize=4):
+                ff.stdin.write(data)
+                errs |= e
+    except BaseException:
+        ff.kill()
+        ff.wait()
+        part.unlink(missing_ok=True)
+        raise
     ff.stdin.close()
     if ff.wait():
         raise SystemExit("ffmpeg failed")
+    os.replace(part, clip)
     got = int(subprocess.check_output(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries",
                                        "stream=nb_read_frames", "-of", "csv=p=0", str(clip)]).decode().strip())
     if got != frames:

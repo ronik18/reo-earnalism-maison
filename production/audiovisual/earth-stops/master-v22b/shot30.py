@@ -18,9 +18,10 @@ sys.dont_write_bytecode = True
 import lib as L  # noqa: E402
 
 FRAMES = 381
-C, R = (500.0, 612.0), 340.0
+C, R = (500.0, 612.0), 324.0
 MW, MH = 2048, 1024
-X0, X1 = 975.0, 1835.0
+X0, X1 = 975.0, 1820.0
+NOTE_X = 1824.0                                                  # title-safe right edge
 
 
 @lru_cache(maxsize=1)
@@ -76,13 +77,13 @@ def draw(c, f, boxes):
            spacing=6.5, boxes=boxes, name="title")
 
     # G05: bottom right, clear of the Moon in both its places and of `almost no air`
-    for y, words, name in ((985, "rendered from NASA lunar data,", "note1"), (1038, "not a photograph", "note2")):
-        L.text(c, X1, y, [L.one(words, "Regular", 44, L.NOTE)], 1.0, "r", boxes=boxes, name=name)
+    for y, words, name in ((960, "rendered from NASA lunar data,", "note1"), (1012, "not a photograph", "note2")):
+        L.text(c, NOTE_X, y, [L.one(words, "Regular", 44, L.NOTE)], 1.0, "r", boxes=boxes, name=name)
 
     a = L.fade(f, 94, 12)
     cx = centre(f)
-    L.stroke(c, [(cx, C[1] + R + 6), (cx, C[1] + R + 34)], L.INK2, 3, a)
-    L.text(c, cx, 1042, [L.one("almost no air", "Medium", 58)], a, "c", boxes=boxes, name="air")
+    L.stroke(c, [(cx, C[1] + R + 6), (cx, C[1] + R + 24)], L.INK2, 3, a)
+    L.text(c, cx, 1012, [L.one("almost no air", "Medium", 58)], a, "c", boxes=boxes, name="air")
 
     # the day: one cell for each Earth day, filling in turn
     a = L.fade(f, 136, 10)
