@@ -207,6 +207,13 @@ def mend(samples):
     return found
 
 
+def exit_code(res, partial):
+    """0 only for a whole-film measure of a built master where both totals pass; 2 when the run cannot give a verdict."""
+    if not (res["pass_by_frame"] and res["pass_whole_shots"]):
+        return 1 if not partial else 2
+    return 2 if partial else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("master", nargs="?")
@@ -282,7 +289,7 @@ def main():
               f"{res['share_whole_shots'] * 100:.2f} %; at least 35 % ({res['needed_frames']} frames) needed")
     if a.json:
         Path(a.json).write_text(json.dumps(res, indent=1) + "\n")
-    return 0 if res["pass_by_frame"] or a.only else 1
+    return exit_code(res, partial=bool(a.only) or bool(repl) or not a.master)
 
 
 if __name__ == "__main__":
