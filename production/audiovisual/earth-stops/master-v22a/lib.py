@@ -241,7 +241,7 @@ def strip(canvas, box, alpha=1.0, header=None, foot="schematic"):
     if header:
         text(canvas, (x0 + 32, y0 + 60), header, 50, "SemiBold", alpha=alpha, halo=0)
     if foot:
-        text(canvas, (x0 + 32, y1 - 22), foot, 40, "Regular", NOTE, alpha=alpha, halo=0)
+        text(canvas, (x0 + 32, y1 - 22), foot, 52, "Regular", NOTE, alpha=alpha, halo=0)
 
 
 # ------------------------------------------------------------------ encode

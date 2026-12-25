@@ -124,8 +124,8 @@ def shot06(f):
             L.arrow(im, (x + 232, 928), (x + 84, 928), L.INK, 11, 36, af)
 
     # 2. the air and the sea carry on east (marks on the globe itself)
-    for key, lat, lon0, t0, label in (("air", 9.0, -44.0, 6.1, "air"), ("sea", 1.0, -49.0, 6.7, "sea"),
-                                      ("air2", 7.0, 5.0, 6.3, None), ("sea2", -20.0, -22.0, 6.9, None)):
+    for key, lat, lon0, t0, label in (("air", 9.0, -34.0, 6.1, "air"), ("sea", 1.0, -39.0, 6.7, "sea"),
+                                      ("air2", 7.0, -4.0, 6.3, None), ("sea2", -20.0, -22.0, 6.9, None)):
         a = L.fade(t, t0, 0.4) * (1.0 if key in ("air", "sea") else 1 - L.fade(t, 7.6, 0.4))
         if a <= 0.003:
             continue
@@ -140,7 +140,7 @@ def shot06(f):
     a3 = L.fade(t, 6.0, 0.4)
     if a3 > 0.003:
         v, t_brake, t_stop = 230.0, 9.35, 9.95
-        x0 = 900.0
+        x0 = 1120.0
         if t <= t_brake:
             x = x0 + v * (t - 7.75)
         else:

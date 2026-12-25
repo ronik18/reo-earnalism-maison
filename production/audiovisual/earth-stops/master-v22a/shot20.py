@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Shot 20, version 7 (lane A, finding G06): under `Case 3: no spin left` nothing turns.  The layer arrows are gone and the
-layers' own flow and the cloud drift are zero; as each name is spoken its layer is lit by a band (no head, no travel), and at
-`spin: none` the bands go out.  Words, cues, the cut-away and the card are the v20a ones.
+layers' own flow and the cloud drift are zero; the leader lines and labels alone name the layers.  Words, cues, the cut-away and the card are the v20a ones.
 
     shot20.py --stills DIR F ...      (python -B, EAV_SCRATCH set)
     shot20.py --out
@@ -24,18 +23,8 @@ def build():
     def still(spec, t):
         pr, st = under(spec, t)
         pr = [p for p in pr if not str(p.get("name", "")).startswith("arrow-")]
-        CW = RO._cw()
-        RS = CW.solid_radius(RO.R20)
-        out = 1.0 - RO.hs((t - RO.P.cues(spec)["final_label"]) / 0.6)
-        bands = []
-        for k, key in enumerate(("core", "sea", "air")):
-            a = RO.fade(t, RO.cue_t(spec, "layer", k) - RO.LEAD, 0.35) * out
-            if a > 0.001:
-                pts = [CW.floor_to_screen(RO.C20, RS, CW.LAYER_MID[key], -40.0 + 80.0 * j / 40) for j in range(41)]
-                bands.append(RO.L(pts, RO.SKY, 16.0, 0.75 * a, glow=0.35 if key == "core" else 0.7, caps=False,
-                                  name="band-" + key))
         flow = {k: 0.0 for k in st["flow"]}
-        return pr[:1] + bands + pr[1:], dict(st, flow=flow)
+        return pr, dict(st, flow=flow)
 
     RO.SCENES[20] = still
     return V, P
