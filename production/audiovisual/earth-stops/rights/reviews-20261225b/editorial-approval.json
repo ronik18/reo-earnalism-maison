@@ -1,0 +1,28 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "script",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+ },
+ "item": "editorial_approval",
+ "verdict": "PASS",
+ "reviewer": "ai-reviewer-release-records-20261225b",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-25T19:33:16Z",
+ "basis": "Reviewer: an AI reviewer (a model; not the owner, a person or a lawyer). Editorial approval of the wording of script v7.7, given under the owner instruction of 24 December 2026 that takes people out of the review loop (OWNER_AMENDMENTS_20261223, section CC). The 77 sentences were read in order; they keep each outcome of the thought experiment framed as reasoning, and S46 and S73 are word for word the options the owner chose. Wording only: not factual verification, originality, ownership or legal release.",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261225b/editorial-read.json",
+   "sha256": "835e5ffcf7587161c10c1f9eb85854aea66cddb349cf9b52deea4113d81a671b"
+  }
+ ],
+ "conditions": [],
+ "scope": {
+  "territories": "worldwide",
+  "uses": [
+   "commercial"
+  ]
+ },
+ "quotations": []
+}

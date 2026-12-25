@@ -1,0 +1,195 @@
+{
+ "what": "Blocks for rights/publication-contract.json: editorial (ready for film 43fc7d23608c08b5dd8816e63ba646d1bbdc03d2be1137a0c0e0ceba1c43ed1e) and context (held). Fill package_sha256 when the package exists; a different film needs a fresh read and new records.",
+ "editorial": {
+  "science": {
+   "status": "PASS",
+   "by": "ai-reviewer-release-records-20261225b",
+   "at": "2026-12-25T19:36:07Z",
+   "evidence": [
+    {
+     "path": "rights/reviews-20261225b/science-editorial-review.json",
+     "sha256": "36469ce184b0629779f46d5a7d7a6955ac4c599f30a08cd0282a6288fa6257d4"
+    }
+   ],
+   "open": [],
+   "representation": "facts_with_uncertainty",
+   "source_citations": [
+    {
+     "path": "rights/reviews-20261225b/facts-verification-read.json",
+     "sha256": "a1245a9cd24d44697f60bab7239b3fc120fbf9ac721a5534bf34cf6a89e6c70d"
+    }
+   ],
+   "audience_signposting": {
+    "path": "rights/reviews-20261225b/editorial-signposting-read.json",
+    "sha256": "a15ae6c1c0a9beb0b12936fef13f771631a1c4f6bdb5ddaa5aeb5b9ca7df4cc1"
+   }
+  },
+  "hypothetical": {
+   "status": "PASS",
+   "by": "ai-reviewer-release-records-20261225b",
+   "at": "2026-12-25T19:36:07Z",
+   "evidence": [
+    {
+     "path": "rights/reviews-20261225b/hypothetical-editorial-review.json",
+     "sha256": "9dcb5a75305477a69113f59f530081d9a0baf7f466d4b25d9a84834d762bce2f"
+    }
+   ],
+   "open": [],
+   "representation": "counterfactual_with_assumptions",
+   "source_citations": [
+    {
+     "path": "rights/reviews-20261225b/facts-verification-read.json",
+     "sha256": "a1245a9cd24d44697f60bab7239b3fc120fbf9ac721a5534bf34cf6a89e6c70d"
+    }
+   ],
+   "audience_signposting": {
+    "path": "rights/reviews-20261225b/editorial-signposting-read.json",
+    "sha256": "a15ae6c1c0a9beb0b12936fef13f771631a1c4f6bdb5ddaa5aeb5b9ca7df4cc1"
+   }
+  }
+ },
+ "context": {
+  "ethics": {
+   "status": "HOLD",
+   "kind": "multimodal_model",
+   "by": "ai-reviewer-release-records-20261225b",
+   "at": "2026-12-25T19:36:07Z",
+   "evidence": [],
+   "open": [
+    "the gate accepts a person, or a model with validated video, audio, image and text controls in the provider policy; this reviewer read text and sampled stills only and holds no such record"
+   ],
+   "communities_and_practices": [
+    "general adult audience of an English science film"
+   ],
+   "reviewer_competence": "general-purpose AI model reading text and still images; no specialist or community standing",
+   "findings": [
+    "a thought experiment about a physical stop; no injury, death or damage is depicted; loose objects are shown as a schematic car, rock and plain figure with arrows",
+    "the film says it claims no way to make the stop happen"
+   ],
+   "advisory_disposition": "no_material_issue",
+   "film_sha256": "43fc7d23608c08b5dd8816e63ba646d1bbdc03d2be1137a0c0e0ceba1c43ed1e",
+   "package_sha256": null
+  },
+  "privacy": {
+   "status": "HOLD",
+   "kind": "multimodal_model",
+   "by": "ai-reviewer-release-records-20261225b",
+   "at": "2026-12-25T19:36:07Z",
+   "evidence": [],
+   "open": [
+    "the gate accepts a person, or a model with validated video, audio, image and text controls in the provider policy; this reviewer read text and sampled stills only and holds no such record"
+   ],
+   "communities_and_practices": [
+    "general adult audience of an English science film"
+   ],
+   "reviewer_competence": "general-purpose AI model reading text and still images; no specialist or community standing",
+   "findings": [
+    "no face, private person, address or personal data in the sampled frames; Earth views are whole-globe or orbital scale"
+   ],
+   "advisory_disposition": "no_material_issue",
+   "film_sha256": "43fc7d23608c08b5dd8816e63ba646d1bbdc03d2be1137a0c0e0ceba1c43ed1e",
+   "package_sha256": null
+  },
+  "likeness": {
+   "status": "HOLD",
+   "kind": "multimodal_model",
+   "by": "ai-reviewer-release-records-20261225b",
+   "at": "2026-12-25T19:36:07Z",
+   "evidence": [],
+   "open": [
+    "the gate accepts a person, or a model with validated video, audio, image and text controls in the provider policy; this reviewer read text and sampled stills only and holds no such record"
+   ],
+   "communities_and_practices": [
+    "general adult audience of an English science film"
+   ],
+   "reviewer_competence": "general-purpose AI model reading text and still images; no specialist or community standing",
+   "findings": [
+    "the only human shapes are a plain schematic figure and a drawn pointing hand in the end logo sequence; neither portrays a real person"
+   ],
+   "advisory_disposition": "no_material_issue",
+   "film_sha256": "43fc7d23608c08b5dd8816e63ba646d1bbdc03d2be1137a0c0e0ceba1c43ed1e",
+   "package_sha256": null
+  },
+  "cultural": {
+   "status": "HOLD",
+   "kind": "multimodal_model",
+   "by": "ai-reviewer-release-records-20261225b",
+   "at": "2026-12-25T19:36:07Z",
+   "evidence": [],
+   "open": [
+    "the gate accepts a person, or a model with validated video, audio, image and text controls in the provider policy; this reviewer read text and sampled stills only and holds no such record"
+   ],
+   "communities_and_practices": [
+    "general adult audience of an English science film"
+   ],
+   "reviewer_competence": "general-purpose AI model reading text and still images; no specialist or community standing",
+   "findings": [
+    "no cultural tradition, symbol of a community, or portrayal of a people in the sampled frames or the script"
+   ],
+   "advisory_disposition": "no_material_issue",
+   "film_sha256": "43fc7d23608c08b5dd8816e63ba646d1bbdc03d2be1137a0c0e0ceba1c43ed1e",
+   "package_sha256": null
+  },
+  "religion": {
+   "status": "HOLD",
+   "kind": "multimodal_model",
+   "by": "ai-reviewer-release-records-20261225b",
+   "at": "2026-12-25T19:36:07Z",
+   "evidence": [],
+   "open": [
+    "the gate accepts a person, or a model with validated video, audio, image and text controls in the provider policy; this reviewer read text and sampled stills only and holds no such record"
+   ],
+   "communities_and_practices": [
+    "general adult audience of an English science film"
+   ],
+   "reviewer_competence": "general-purpose AI model reading text and still images; no specialist or community standing",
+   "findings": [
+    "no religious text, symbol, figure or practice in the sampled frames or the script"
+   ],
+   "advisory_disposition": "no_material_issue",
+   "film_sha256": "43fc7d23608c08b5dd8816e63ba646d1bbdc03d2be1137a0c0e0ceba1c43ed1e",
+   "package_sha256": null
+  },
+  "geography": {
+   "status": "HOLD",
+   "kind": "multimodal_model",
+   "by": "ai-reviewer-release-records-20261225b",
+   "at": "2026-12-25T19:36:07Z",
+   "evidence": [],
+   "open": [
+    "the gate accepts a person, or a model with validated video, audio, image and text controls in the provider policy; this reviewer read text and sampled stills only and holds no such record"
+   ],
+   "communities_and_practices": [
+    "general adult audience of an English science film"
+   ],
+   "reviewer_competence": "general-purpose AI model reading text and still images; no specialist or community standing",
+   "findings": [
+    "no political border, country name or place claim on any sampled frame; globes come from NASA maps with equator, pole and latitude labels only"
+   ],
+   "advisory_disposition": "no_material_issue",
+   "film_sha256": "43fc7d23608c08b5dd8816e63ba646d1bbdc03d2be1137a0c0e0ceba1c43ed1e",
+   "package_sha256": null
+  },
+  "child_safety": {
+   "status": "HOLD",
+   "kind": "multimodal_model",
+   "by": "ai-reviewer-release-records-20261225b",
+   "at": "2026-12-25T19:36:07Z",
+   "evidence": [],
+   "open": [
+    "the gate accepts a person, or a model with validated video, audio, image and text controls in the provider policy; this reviewer read text and sampled stills only and holds no such record"
+   ],
+   "communities_and_practices": [
+    "general adult audience of an English science film"
+   ],
+   "reviewer_competence": "general-purpose AI model reading text and still images; no specialist or community standing",
+   "findings": [
+    "no child, and no identifiable person at all, in the sampled frames or the script"
+   ],
+   "advisory_disposition": "no_material_issue",
+   "film_sha256": "43fc7d23608c08b5dd8816e63ba646d1bbdc03d2be1137a0c0e0ceba1c43ed1e",
+   "package_sha256": null,
+   "depicts_children": false
+  }
+ }
+}

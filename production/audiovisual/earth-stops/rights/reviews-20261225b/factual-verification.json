@@ -1,0 +1,28 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "script",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+ },
+ "item": "factual_verification",
+ "verdict": "PASS",
+ "reviewer": "ai-reviewer-release-records-20261225b",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-25T19:33:16Z",
+ "basis": "Reviewer: an AI reviewer (a model; not a lawyer or the owner); it wrote none of the script and did not assemble the film. All 53 factual sentences of script v7.7 agree, as worded, with pages this reviewer fetched on 25 December 2026 or with arithmetic run again. Limits of the support: S20 rests on one lineage of tidal-rhythmite data (recorded exception of 22 December 2026). S64 rests on one institution, the Energy Institute total of commercially traded fuels (recorded exception); a total on a wider basis gives fewer years. S41, S46 (the word most), S50 and S51 rest on one institution each. The long eclipse record behind S76 is one lineage. S69 states the poleward movement more firmly than S23. The film is a thought experiment: its outcome sentences are reasoning from named principles, not observation or modelling.",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261225b/facts-verification-read.json",
+   "sha256": "a1245a9cd24d44697f60bab7239b3fc120fbf9ac721a5534bf34cf6a89e6c70d"
+  }
+ ],
+ "conditions": [],
+ "scope": {
+  "territories": "worldwide",
+  "uses": [
+   "commercial"
+  ]
+ },
+ "quotations": []
+}

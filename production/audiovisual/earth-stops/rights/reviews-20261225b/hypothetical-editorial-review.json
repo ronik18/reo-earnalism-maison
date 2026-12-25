@@ -1,0 +1,32 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "master",
+  "sha256": "43fc7d23608c08b5dd8816e63ba646d1bbdc03d2be1137a0c0e0ceba1c43ed1e"
+ },
+ "item": "decision-hypothetical-editorial-review",
+ "verdict": "PASS",
+ "reviewer": "ai-reviewer-release-records-20261225b",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-25T19:36:07Z",
+ "basis": "Reviewer: an AI reviewer (a model; not the owner, a person or a lawyer). The stop is framed as a question with its premises on screen, three labelled cases, starting speeds called not a forecast, and the spoken statement that none of this is a forecast. Inspected: 278 still frames taken every two seconds from the whole film file, viewed as images, and the text of script v7.7. The audio was not heard and the film was not watched in real time.",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261225b/editorial-signposting-read.json",
+   "sha256": "a15ae6c1c0a9beb0b12936fef13f771631a1c4f6bdb5ddaa5aeb5b9ca7df4cc1"
+  },
+  {
+   "path": "rights/reviews-20261225b/facts-verification-read.json",
+   "sha256": "a1245a9cd24d44697f60bab7239b3fc120fbf9ac721a5534bf34cf6a89e6c70d"
+  }
+ ],
+ "conditions": [],
+ "scope": {
+  "territories": "worldwide",
+  "uses": [
+   "commercial"
+  ]
+ },
+ "quotations": []
+}

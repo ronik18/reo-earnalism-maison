@@ -1,0 +1,795 @@
+{
+ "what": "Sentence-by-sentence factual read of script v7.7 by an AI reviewer who wrote none of it and did not assemble the film. Pages fetched on 25 December 2026 (UTC); page bytes are identified by sha256. Arithmetic run again here.",
+ "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+ "factual_sentences": 53,
+ "agreeing": 53,
+ "contradicted": 0,
+ "rows": [
+  {
+   "sentence": "S1",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    }
+   ],
+   "found": "radius 6378.137 km; sidereal rotation 23.9345 h",
+   "arithmetic": "2*pi*6378.137/23.9345 = 1674.4 km/h"
+  },
+  {
+   "sentence": "S2",
+   "class": "P",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    }
+   ],
+   "found": "calm read as at rest against the ground; frame argument, elementary mechanics"
+  },
+  {
+   "sentence": "S7",
+   "class": "P",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-2/",
+     "page_sha256": "5694f8e90a26c871feff1e77c807dc057a50f58fd9199b643253d31d5d221f5b"
+    }
+   ],
+   "found": "the first law of motion, stated on the page; air and sea feel no stopping force in the thought experiment"
+  },
+  {
+   "sentence": "S8",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    }
+   ],
+   "found": "the equator figure of S1 carried over"
+  },
+  {
+   "sentence": "S9",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Earth%27s_rotation",
+     "page_sha256": "2e6be0ead153ad747be5a614980b88b05735023def24978737dcdd611175eeb2"
+    }
+   ],
+   "found": "multiplying the equatorial speed by the cosine of the latitude",
+   "arithmetic": "1674.4 * cos 45 = 1184.0 km/h; 0 at the poles"
+  },
+  {
+   "sentence": "S10",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-2/",
+     "page_sha256": "5694f8e90a26c871feff1e77c807dc057a50f58fd9199b643253d31d5d221f5b"
+    },
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    }
+   ],
+   "found": "first law and the figure of S1"
+  },
+  {
+   "sentence": "S11",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    }
+   ],
+   "found": "Wind speeds: 0 to 100 m/s; the word listed refers to that range, not to a record gust",
+   "arithmetic": "465.1 m/s / 100 m/s = 4.65"
+  },
+  {
+   "sentence": "S13",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    }
+   ],
+   "found": "escape velocity 11.186 km/s",
+   "arithmetic": "11.186 km/s / 0.4651 km/s = 24.1"
+  },
+  {
+   "sentence": "S14",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Equatorial_bulge",
+     "page_sha256": "75a4e19b5ad4d85f01f5330ce859b6bcba0a88c1fa74dd2e241a9899b5a4606b"
+    }
+   ],
+   "found": "9.780 m/s2; 9.7805 + 0.0339 = 9.8144",
+   "arithmetic": "omega^2 R = 0.0339 m/s2; / 9.780 = 0.35 per cent"
+  },
+  {
+   "sentence": "S16",
+   "class": "P",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Angular_momentum",
+     "page_sha256": "e1c1129ba27259b29119596c2970f417a9c1ed6b07e3de2b267ee0087608bbec"
+    }
+   ],
+   "found": "conservation with no outside torque; direction only, no amount or time"
+  },
+  {
+   "sentence": "S18",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    }
+   ],
+   "found": "equatorial 6378.137 km, polar 6356.752 km",
+   "arithmetic": "6378.137 - 6356.752 = 21.4 km"
+  },
+  {
+   "sentence": "S19",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Equatorial_bulge",
+     "page_sha256": "75a4e19b5ad4d85f01f5330ce859b6bcba0a88c1fa74dd2e241a9899b5a4606b"
+    },
+    {
+     "url": "https://oceanservice.noaa.gov/facts/earth-round.html",
+     "page_sha256": "3d116975e20ac2bf6016ab2068151c4c9b75ebcbcdb57b593b6a9c251d68f0af"
+    }
+   ],
+   "found": "centrifugal force of rotation, two institutions"
+  },
+  {
+   "sentence": "S20",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2207.00438",
+     "page_sha256": "078694b989fa6858506e2ef6219947b407df22f14427490279d048fefb980586"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Tidal_acceleration",
+     "page_sha256": "8b262bec39fe7780c40599c37a3dc4352ae71ee60b9d9f22a0654562076ff052"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Earth%27s_rotation",
+     "page_sha256": "2e6be0ead153ad747be5a614980b88b05735023def24978737dcdd611175eeb2"
+    }
+   ],
+   "found": "22.27 +/- 0.23 h at 0.620 Ga; 21.9 +/- 0.4 h; about 21 hours at 600 Myr; the same table also gives 20.56 h"
+  },
+  {
+   "sentence": "S21",
+   "class": "P",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/earth/facts/",
+     "page_sha256": "089fe304b65f518e179d36eeed38e65c55bf1b21d1d75c26c99e36de79c25d84"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Equatorial_bulge",
+     "page_sha256": "75a4e19b5ad4d85f01f5330ce859b6bcba0a88c1fa74dd2e241a9899b5a4606b"
+    }
+   ],
+   "found": "mantle flows like caramel; bulge has been decreasing with the rotation rate"
+  },
+  {
+   "sentence": "S22",
+   "class": "P",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Equatorial_bulge",
+     "page_sha256": "75a4e19b5ad4d85f01f5330ce859b6bcba0a88c1fa74dd2e241a9899b5a4606b"
+    },
+    {
+     "url": "https://science.nasa.gov/earth/facts/",
+     "page_sha256": "089fe304b65f518e179d36eeed38e65c55bf1b21d1d75c26c99e36de79c25d84"
+    }
+   ],
+   "found": "ductile solid Earth follows a slow enough change; no timescale given"
+  },
+  {
+   "sentence": "S23",
+   "class": "P",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Geoid",
+     "page_sha256": "0414ebc8d688e5b9e26bd7ec39f6c496712bd8369bc951896e9a6cfcd66cdaf3"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Equatorial_bulge",
+     "page_sha256": "75a4e19b5ad4d85f01f5330ce859b6bcba0a88c1fa74dd2e241a9899b5a4606b"
+    }
+   ],
+   "found": "sea surface follows gravity and rotation; first-order reasoning, spoken with would tend"
+  },
+  {
+   "sentence": "S26",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Earth%27s_rotation",
+     "page_sha256": "2e6be0ead153ad747be5a614980b88b05735023def24978737dcdd611175eeb2"
+    }
+   ],
+   "found": "23.9345 h and 24.0000 h; one turn against distant stars in 23 hours, 56 minutes, and 4 seconds"
+  },
+  {
+   "sentence": "S27",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    }
+   ],
+   "found": "follows from the definition in S4"
+  },
+  {
+   "sentence": "S28",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Ecliptic",
+     "page_sha256": "89a9331279bcbd3171a0c8fb36c8dad8df37c1a019ecaf3aedb6494c22f7ebae"
+    }
+   ],
+   "found": "the Sun moves a little less than 1 degree eastward every day",
+   "arithmetic": "360 / 365.256 = 0.9856 degrees a day"
+  },
+  {
+   "sentence": "S29",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sidereal_time",
+     "page_sha256": "15db91fb4a4dc29f27a7a382551ddb910b0448c28f9e2188e6a703537a25e542"
+    }
+   ],
+   "found": "geometry: westward sunrise below latitude 66.56 at every longitude"
+  },
+  {
+   "sentence": "S30",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Sidereal_time",
+     "page_sha256": "15db91fb4a4dc29f27a7a382551ddb910b0448c28f9e2188e6a703537a25e542"
+    }
+   ],
+   "found": "sidereal and solar day relation",
+   "arithmetic": "365.256 d / (365.256 d / 23.9345 h - 1) = 86400.1 s"
+  },
+  {
+   "sentence": "S31",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    }
+   ],
+   "found": "a fixed horizon halves the yearly circle of the Sun"
+  },
+  {
+   "sentence": "S32",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+     "page_sha256": "a468979dfb4179e36a3f6579cd2d1d4a475b5c6da29313fd470fa68ca1aa30c1"
+    }
+   ],
+   "found": "revolution period 27.3217 d"
+  },
+  {
+   "sentence": "S34",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+     "page_sha256": "a468979dfb4179e36a3f6579cd2d1d4a475b5c6da29313fd470fa68ca1aa30c1"
+    }
+   ],
+   "found": "total mass of atmosphere about 25,000 kg"
+  },
+  {
+   "sentence": "S35",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+     "page_sha256": "a468979dfb4179e36a3f6579cd2d1d4a475b5c6da29313fd470fa68ca1aa30c1"
+    },
+    {
+     "url": "https://science.nasa.gov/moon/top-moon-questions/",
+     "page_sha256": "affcf492a003f26df799d06ce4e61c2cf7bb37198849eceff93f7ad88b590b90"
+    }
+   ],
+   "found": "synodic period 29.53 d; 29.5 days from new moon to new moon, taken as the solar day"
+  },
+  {
+   "sentence": "S36",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+     "page_sha256": "a468979dfb4179e36a3f6579cd2d1d4a475b5c6da29313fd470fa68ca1aa30c1"
+    }
+   ],
+   "found": "diurnal temperature range at the equator 95 K to 390 K",
+   "arithmetic": "95 K and 390 K = -178.2 C and +116.9 C"
+  },
+  {
+   "sentence": "S37",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    },
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+     "page_sha256": "a468979dfb4179e36a3f6579cd2d1d4a475b5c6da29313fd470fa68ca1aa30c1"
+    }
+   ],
+   "found": "atmosphere 5.1 x 10^18 kg against about 25,000 kg"
+  },
+  {
+   "sentence": "S38",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    },
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+     "page_sha256": "a468979dfb4179e36a3f6579cd2d1d4a475b5c6da29313fd470fa68ca1aa30c1"
+    }
+   ],
+   "found": "year against lunar solar day",
+   "arithmetic": "365.256 / 29.53 = 12.37"
+  },
+  {
+   "sentence": "S41",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents1.html",
+     "page_sha256": "dc242236aac89250b700295c0090b10ca2d51b5555883cc6d0a5c047cd1bb3d3"
+    }
+   ],
+   "found": "back-and-forth circulation between poles and equator on a planet without rotation"
+  },
+  {
+   "sentence": "S43",
+   "class": "P",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html",
+     "page_sha256": "7cc9f103fde017ab1abe7a25381e203286d3e7c0b0bcb5b5b3f49022f129f993"
+    },
+    {
+     "url": "https://oceanservice.noaa.gov/facts/tradewinds.html",
+     "page_sha256": "880ea025257d44c94391073fdbccca827c85f64e35decc6bdc65498c4fdbe40b"
+    }
+   ],
+   "found": "circulation and the Coriolis effect create the global wind patterns"
+  },
+  {
+   "sentence": "S46",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/science-research/earth-science/earths-magnetosphere-protecting-our-planet-from-harmful-space-energy/",
+     "page_sha256": "3a16cbf2d9ea478c9c81ff55b85bce9820f95df877ab91efeaba4c3fc7d32683"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Dynamo_theory",
+     "page_sha256": "0a5890426ed5e84a1c080c7b1b1dc14a7948e1dff068f44df3c62549c29f7299"
+    },
+    {
+     "url": "https://arxiv.org/pdf/1905.10416",
+     "page_sha256": "9fd4d74885be4e2938d8f5a35ad86ae4bf9d6c8b600c94933315009c1f06c63a"
+    }
+   ],
+   "found": "nearly all of the field originates in the fluid outer core; flow drives currents"
+  },
+  {
+   "sentence": "S47",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dynamo_theory",
+     "page_sha256": "0a5890426ed5e84a1c080c7b1b1dc14a7948e1dff068f44df3c62549c29f7299"
+    },
+    {
+     "url": "https://arxiv.org/pdf/1905.10416",
+     "page_sha256": "9fd4d74885be4e2938d8f5a35ad86ae4bf9d6c8b600c94933315009c1f06c63a"
+    }
+   ],
+   "found": "Coriolis force organizes motion into columns aligned with the rotation axis"
+  },
+  {
+   "sentence": "S48",
+   "class": "M",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/1905.10416",
+     "page_sha256": "9fd4d74885be4e2938d8f5a35ad86ae4bf9d6c8b600c94933315009c1f06c63a"
+    }
+   ],
+   "found": "induction with no velocity field: diffusion timescale about 30 000 years; one named calculation"
+  },
+  {
+   "sentence": "S49",
+   "class": "M",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/1905.10416",
+     "page_sha256": "9fd4d74885be4e2938d8f5a35ad86ae4bf9d6c8b600c94933315009c1f06c63a"
+    }
+   ],
+   "found": "the same calculation has no flow"
+  },
+  {
+   "sentence": "S50",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/venus/facts/",
+     "page_sha256": "2e93195f695a48410f258a4cca9905ebee36e0d07ece75682ea95bc7da4af2f3"
+    }
+   ],
+   "found": "243 Earth days; no internally generated magnetic field"
+  },
+  {
+   "sentence": "S51",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/mercury/facts/",
+     "page_sha256": "23c85cde078554ec3f9d616ed32ae90f85008f00632fdeb819d6960f343094a7"
+    }
+   ],
+   "found": "one rotation every 59 Earth days; surface field 1% of that of Earth"
+  },
+  {
+   "sentence": "S54",
+   "class": "P",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html",
+     "page_sha256": "52195939571c6f060ef7dc618810193b12d6a256665f1adabe5eecd6a795302d"
+    }
+   ],
+   "found": "two bulges of water, near side and far side"
+  },
+  {
+   "sentence": "S55",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html",
+     "page_sha256": "20d2d0ef5f521e4944a3ae324de5833a6299cd3087f98c3ced2c4707cc05c5f8"
+    },
+    {
+     "url": "https://science.nasa.gov/moon/tides/",
+     "page_sha256": "b1ddf65038104f7ad0d70d24b89f98e631f4b5ce0519a56dedb425790be288af"
+    }
+   ],
+   "found": "most areas have two high and two low tides each day",
+   "arithmetic": "1 / (1/0.99727 - 1/27.3217) = 24.84 h; half = 12.42 h"
+  },
+  {
+   "sentence": "S56",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+     "page_sha256": "a468979dfb4179e36a3f6579cd2d1d4a475b5c6da29313fd470fa68ca1aa30c1"
+    }
+   ],
+   "found": "half the revolution period; S57 states the two premises aloud",
+   "arithmetic": "27.3217 / 2 = 13.66 d"
+  },
+  {
+   "sentence": "S58",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+     "page_sha256": "a468979dfb4179e36a3f6579cd2d1d4a475b5c6da29313fd470fa68ca1aa30c1"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2504.10941",
+     "page_sha256": "55719ab8807d006913850345613fa15026ad13d18de49674940d8953b041d5d6"
+    },
+    {
+     "url": "https://arxiv.org/abs/2504.10941",
+     "page_sha256": "dfa31fd044690529d33b6fbfea817c3d291e570bc12d945e69cc371f13145693"
+    }
+   ],
+   "found": "recession 3.8 cm a year; ocean tidal dissipation"
+  },
+  {
+   "sentence": "S59",
+   "class": "P",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2504.10941",
+     "page_sha256": "55719ab8807d006913850345613fa15026ad13d18de49674940d8953b041d5d6"
+    }
+   ],
+   "found": "orbits shrink when the orbit is faster than the spin, and the spin rate rises; direction only, no rate"
+  },
+  {
+   "sentence": "S61",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Geostationary_orbit",
+     "page_sha256": "d8df03e4040eb4a4e3fbc71a1a155dadd8a0242089acd60bc46b587642b8b8d4"
+    },
+    {
+     "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter5-1/",
+     "page_sha256": "bd6976f601990072eb25761c6f8e00fb2fe81876ca09682b8943d1ea9700d04e"
+    }
+   ],
+   "found": "35,786 km; hangs seemingly motionless",
+   "arithmetic": "(GM T^2 / 4 pi^2)^(1/3) - 6378.137 = 35786.1 km"
+  },
+  {
+   "sentence": "S62",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-3/",
+     "page_sha256": "9f455491bb22837ad32a93e29ce19a4d40b8dde9f1b732ef6c1d00d826fa563f"
+    },
+    {
+     "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/",
+     "page_sha256": "6ab8d70c4ed7e53e4fb5a8df1fb2db748162097f83508e5ff6087334a50e332d"
+    }
+   ],
+   "found": "square of the period proportional to cube of the semi-major axis"
+  },
+  {
+   "sentence": "S64",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Rotational_energy",
+     "page_sha256": "1e2b6de79ea9a06c95444a7607626c662292d1fd5fc9e43641a3c40f4b8d5667"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/World_energy_supply_and_consumption",
+     "page_sha256": "439dc05dcc9c4b95e7a592aee10c7c5a11b739f2199af2efde537a95ec3feed2"
+    }
+   ],
+   "found": "2.14 x 10^29 J; six Energy Institute 2024 lines summing to 592.22 EJ",
+   "arithmetic": "0.3308 M R^2 omega^2 / 2 = 2.137e+29 J; / 592.22 EJ = 361 million years"
+  },
+  {
+   "sentence": "S65",
+   "class": "P",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Angular_momentum",
+     "page_sha256": "e1c1129ba27259b29119596c2970f417a9c1ed6b07e3de2b267ee0087608bbec"
+    }
+   ],
+   "found": "conservation of angular momentum"
+  },
+  {
+   "sentence": "S68",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Angular_momentum",
+     "page_sha256": "e1c1129ba27259b29119596c2970f417a9c1ed6b07e3de2b267ee0087608bbec"
+    }
+   ],
+   "found": "recap of S8, S10 and S16"
+  },
+  {
+   "sentence": "S69",
+   "class": "P",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Equatorial_bulge",
+     "page_sha256": "75a4e19b5ad4d85f01f5330ce859b6bcba0a88c1fa74dd2e241a9899b5a4606b"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Geoid",
+     "page_sha256": "0414ebc8d688e5b9e26bd7ec39f6c496712bd8369bc951896e9a6cfcd66cdaf3"
+    }
+   ],
+   "found": "recap of S22 and S23; says would send where S23 says would tend to move"
+  },
+  {
+   "sentence": "S70",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+     "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2504.10941",
+     "page_sha256": "55719ab8807d006913850345613fa15026ad13d18de49674940d8953b041d5d6"
+    }
+   ],
+   "found": "recap of S29 and S59"
+  },
+  {
+   "sentence": "S73",
+   "class": "D",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://maia.usno.navy.mil/ser7/deltat.data",
+     "page_sha256": "7396fcfdad33856b5242f288887678d75f3803494fa79394bc02f37eb99efc1e"
+    },
+    {
+     "url": "https://maia.usno.navy.mil/ser7/finals2000A.data",
+     "page_sha256": "8eee46905d3db17b0c9cce0d4d3c6564e7c918d2e7978db13030fcd8bf4205fd"
+    }
+   ],
+   "found": "annual means below; several later years are 2020 to 2025",
+   "arithmetic": "from deltat.data, ms above 86,400 s: 2015 +1.256, 2016 +1.340, 2017 +1.027, 2018 +0.692, 2019 +0.386, 2020 -0.005, 2021 -0.178, 2022 -0.248, 2023 -0.079, 2024 -0.102, 2025 -0.076; finals2000A.data daily means agree to 0.002 ms; 2026 so far +0.528"
+  },
+  {
+   "sentence": "S74",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://www.nasa.gov/centers-and-facilities/goddard/nasa-explains-why-june-30-will-get-extra-second",
+     "page_sha256": "40253f6b3da6230673e68f8c98120922282b0eaf83f9e80ab6b2de69f80b889f"
+    },
+    {
+     "url": "https://maia.usno.navy.mil/information/what-is-eop",
+     "page_sha256": "c3fa58565e4039f643f6254c790d9fe688ee64528bc66bff0f43e2bd8082971e"
+    }
+   ],
+   "found": "two institutions: day length varies unpredictably"
+  },
+  {
+   "sentence": "S75",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2504.10941",
+     "page_sha256": "dfa31fd044690529d33b6fbfea817c3d291e570bc12d945e69cc371f13145693"
+    },
+    {
+     "url": "https://science.nasa.gov/moon/tides/",
+     "page_sha256": "b1ddf65038104f7ad0d70d24b89f98e631f4b5ce0519a56dedb425790be288af"
+    }
+   ],
+   "found": "ocean tidal flows primarily responsible; Moon the biggest influence on tides"
+  },
+  {
+   "sentence": "S76",
+   "class": "S",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tidal_acceleration",
+     "page_sha256": "8b262bec39fe7780c40599c37a3dc4352ae71ee60b9d9f22a0654562076ff052"
+    },
+    {
+     "url": "https://arxiv.org/abs/2110.09037",
+     "page_sha256": "38cd174d4ece8405a75ef95679cf8c2578718801e6f154c8756677df26c5a579"
+    }
+   ],
+   "found": "1.72 ms a century from 2700 years of records; 1.09 ms a century for 1680 to 2020; one lineage for the long record"
+  },
+  {
+   "sentence": "S77",
+   "class": "P",
+   "agrees_with_script": true,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tidal_acceleration",
+     "page_sha256": "8b262bec39fe7780c40599c37a3dc4352ae71ee60b9d9f22a0654562076ff052"
+    },
+    {
+     "url": "https://arxiv.org/abs/1210.1640",
+     "page_sha256": "5fb15356b6fe42cd58c3f408da379892713dc96c97c3733344451c7cbcba11d6"
+    }
+   ],
+   "found": "with other effects set aside, braking runs to a day equal to the month"
+  }
+ ],
+ "pages_not_readable_here": [
+  "pmc.ncbi.nlm.nih.gov article PMC5247521 served a bot check; S76 rests on the two pages named in its row instead"
+ ]
+}

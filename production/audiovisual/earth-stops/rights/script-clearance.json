@@ -8,91 +8,66 @@
   "path": "rights/script-clearance-v7.5-superseded.json",
   "script_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
  },
- "note": "Script v7.7. factual_verification, originality and ownership recorded on 25 December 2026 by an AI reviewer (not a lawyer, a person or the owner) under OWNER_AMENDMENTS_20261223 section CW; their limits are in the basis of each record. editorial_approval and legal_release remain HOLD as before. The previous held decisions are this file at commit e4afcfe9. Not legal advice; no worldwide clearance; no exclusive copyright claimed.",
+ "note": "Script v7.7. 25 December 2026: factual verification and editorial approval of the wording recorded PASS by an AI reviewer (not a lawyer, a person or the owner); originality and ownership HOLD with their open items; legal_release HOLD as before. Earlier decisions are this file in git history (commit e4afcfe9 and the commit after it). The title README is older than these records. Not legal advice; no worldwide clearance; no exclusive copyright claimed.",
  "editorial_approval": {
-  "status": "HOLD",
-  "by": "owner, 17 Dec 2026: \"Approve script v7\" (07:21Z); the S35 sentence (11:46Z); \"Approve v7.2 (Recommended)\" and \"Cut the clause (Recommended)\" (15:41:37Z); \"Drop \\\"surface\\\" (Recommended)\", \"\\\"Together with\\\" (Recommended)\", \"Paraphrase, no name (Recommended)\" (16:15:49Z); \"Approved. Remove the surnames Deguen and Lasbleis from the spoken narration in passage 8.\" with the C36 sentence (19:41:59Z); \"I approve adding the scientifically appropriate qualifier “partly” to the S43 narration\" (owner, 18 Dec 2026, section G item 1); recorded by the independent reader and updated for v7.5",
-  "at": "2026-12-18T03:50Z",
+  "status": "PASS",
+  "by": "ai-reviewer-release-records-20261225b",
+  "at": "2026-12-25T19:33:16Z",
   "evidence": [
-   "decisions.jsonl",
-   "@repo/docs/media-studio/flagship/earth-stops/decisions.jsonl",
-   "@repo/docs/media-studio/flagship/earth-stops/script-v7.4.md",
-   "@repo/docs/media-studio/flagship/earth-stops/script-v7.2-proposed-changes.md",
-   "@repo/docs/media-studio/OWNER_AMENDMENTS_20261217.md",
-   "rights/script-clearance-v2.md",
-   "@repo/docs/media-studio/OWNER_AMENDMENTS_20261218.md",
-   "@repo/docs/media-studio/flagship/earth-stops/script-v7.5.md",
-   "rights/script-clearance-v3.md",
-   "@repo/docs/media-studio/OWNER_AMENDMENTS_20261222.md",
-   "@repo/docs/media-studio/flagship/earth-stops/script-v7.7.md",
-   "rights/script-clearance-v4.md"
-  ],
-  "findings": [
-   "The 12 spoken sentences that differ between v7.1 and v7.4 (S11, S23, S30, S36, S41, S43, S46, S48, S59, S69, S73, S74) each equal the last owner-approved wording character for character; S48 writes the owner's \"thirty thousand\" as \"30,000\", the script's digit convention. No other spoken word differs.",
-   "The 13th changed sentence, S43 (C37), equals the owner's wording of 18 Dec 2026 character for character; no other spoken word differs from v7.4. Editorial approval stays HOLD only for the open C21 punctuation confirmation of v2."
-  ],
-  "open": [
-   "Record hygiene (does not touch the approved words): production/audiovisual/earth-stops/README.md is stale again (v7.3 called the narration text, contract v2 called not frozen); script-v7.4.md line 3 still says all new words are the proposal's character for character, which is untrue of C33 to C36.",
-   "v7.7: the sentences of S46 and S73 are the owner's choices of options put to the owner (OWNER_AMENDMENTS_20261222.md sections X and AI); no approval of the whole v7.7 text is recorded."
-  ],
-  "standing_authority_records": [
    {
-    "change": "C21",
-    "script": "@repo/docs/media-studio/flagship/earth-stops/script-v7.5.md line 45",
-    "before": "A real example of a long day is the Moon, which has almost no air: its day lasts about twenty-nine and a half of ours, and NASA gives its equator a range",
-    "after": "A real example of a long day is the Moon, which has almost no air. A lunar solar day lasts about twenty-nine and a half Earth days. NASA gives the Moon's equator a range",
-    "what_changed": "a colon and \", and\" became full stops. The middle sentence is the owner's own approved wording (OWNER_AMENDMENTS_20261217 section A) and \"its equator\" to \"the Moon's equator\" was closed inside S36's owner-approved words.",
-    "no_change_of": [
-     "fact",
-     "figure",
-     "hedging",
-     "attribution",
-     "structure or length"
-    ],
-    "rule": "AGENTS.md, owner amendment of 17 December 2026 (narration wording): \"I authorize similar minor narration refinements autonomously where they improve the viewer's experience without altering scientific meaning, source fidelity, attribution or legal compliance.\"",
-    "recorded_by": "rights worker; accepted by root (integration owner) 2026-12-18T19:14Z",
-    "status": "ACCEPTED_BY_ROOT under the standing authority quoted in `rule`; not an owner confirmation; editorial_approval status unchanged (HOLD) until an independent reader re-reads the record"
+    "path": "rights/reviews-20261225b/editorial-approval.json",
+    "sha256": "6324f031145c21891ea4324c93692b4865604f22db5788adf68ee8e52de510c5"
    }
-  ]
+  ],
+  "open": [],
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "source_record_sha256": "9fd248781c2093e0e20c0b67905bc0afe370612244cf03c1fe09c9328c99e56d"
  },
  "factual_verification": {
   "status": "PASS",
-  "by": "ai-model-reviewer-clearance-20261225",
-  "at": "2026-12-25T06:27:53Z",
-  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "by": "ai-reviewer-release-records-20261225b",
+  "at": "2026-12-25T19:33:16Z",
   "evidence": [
    {
-    "path": "rights/reviews-20261225/factual-verification.json",
-    "sha256": "dc4cdbfde49886cbb6c1dc184e1ed773e6a9fc7bd75001b5e6fe0d6d83407d51"
+    "path": "rights/reviews-20261225b/factual-verification.json",
+    "sha256": "8b5b7042927d30cb0be1bc33fa3b2c1057053f2bbbcb27c82021719ae8dea001"
    }
   ],
-  "open": []
+  "open": [],
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "source_record_sha256": "9fd248781c2093e0e20c0b67905bc0afe370612244cf03c1fe09c9328c99e56d"
  },
  "originality": {
-  "status": "PASS",
-  "by": "ai-model-reviewer-clearance-20261225",
-  "at": "2026-12-25T06:27:53Z",
-  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "status": "HOLD",
+  "by": "ai-reviewer-release-records-20261225b",
+  "at": "2026-12-25T19:33:16Z",
   "evidence": [
    {
-    "path": "rights/reviews-20261225/originality.json",
-    "sha256": "b5c9bcc4722ba20358f58501d0ee901e90436cb852306c65b4ce0bfa8c1f4d15"
+    "path": "rights/reviews-20261225/originality-comparison.json",
+    "sha256": "1dc0858322e972451c3ed9d417d9e74183aa6b0065938475dbf23ee66c843417"
    }
   ],
-  "open": []
+  "open": [
+   "popular treatments of the same question (the Esri article and explainer sites) have not been compared: their hosts answered 403 or are outside the session network"
+  ],
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "source_record_sha256": "9fd248781c2093e0e20c0b67905bc0afe370612244cf03c1fe09c9328c99e56d"
  },
  "ownership": {
-  "status": "PASS",
-  "by": "ai-model-reviewer-clearance-20261225",
-  "at": "2026-12-25T06:27:53Z",
-  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "status": "HOLD",
+  "by": "ai-reviewer-release-records-20261225b",
+  "at": "2026-12-25T19:33:16Z",
   "evidence": [
    {
-    "path": "rights/reviews-20261225/ownership.json",
-    "sha256": "1d5b9a219638bdbd3cdd35029a0513f927d6b13dd2ed55891416d2511031cb2f"
+    "path": "rights/script-commission.json",
+    "sha256": "64b38d2bd7419d5b4ef9cf80cce1b3d3feba08b73a8265f46403d7f187d1f15c"
    }
   ],
-  "open": []
+  "open": [
+   "the owner's commercial-use authorisation is subject to independently verified rights and compliance (section G, 18 December 2026) and to provider terms and third-party rights (section CJ); the third-party comparison of the script is still open"
+  ],
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "source_record_sha256": "9fd248781c2093e0e20c0b67905bc0afe370612244cf03c1fe09c9328c99e56d"
  },
  "legal_release": {
   "status": "HOLD",
@@ -134,20 +109,25 @@
     "linked_at": "2026-12-22T15:40:03Z",
     "role": "background record on another branch"
    }
-  ]
+  ],
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "source_record_sha256": "9fd248781c2093e0e20c0b67905bc0afe370612244cf03c1fe09c9328c99e56d"
  },
  "evidence_still_needed": [
-  "territories: official copyright and content-rule sources for IN, SG, PH, TH",
-  "third-party text findings: popular treatments of the same question compared",
-  "a lawyer's view on authorship and on NOAA's identification clause in the description",
-  "synthetic-content disclosure rules by region",
-  "the independent re-computation of shared runs for v7.5"
+  "originality: comparison with popular treatments of the same question",
+  "ownership: that comparison, which the authorisation condition on third-party rights waits for",
+  "legal_release: the open items in its own list"
  ],
  "decisions_v4": {
-  "editorial_approval": "HOLD",
+  "editorial_approval": "PASS",
   "legal_release": "HOLD",
   "factual_verification": "PASS",
-  "originality": "PASS",
-  "ownership": "PASS"
+  "originality": "HOLD",
+  "ownership": "HOLD"
+ },
+ "copyright_basis": "original",
+ "original_provenance": {
+  "path": "rights/reviews-20261225b/original-script-provenance.json",
+  "sha256": "9fd248781c2093e0e20c0b67905bc0afe370612244cf03c1fe09c9328c99e56d"
  }
 }
