@@ -1,10 +1,10 @@
 {
  "schema": "earth-stops.master-v22.build-inputs/1",
- "note": "Sound is mix 7, pinned in run_master.py; captions v7.6 in inputs/captions.sha256. Contract v16, description v10, end sequence v10. Version 7 changes the diagram clips of lanes v22a, v22b and v22c only.",
+ "note": "Sound is mix 7, pinned in run_master.py; captions v7.6 in inputs/captions.sha256. Contract v17, description v10, end sequence v10. Version 7 changes the diagram clips of lanes v22a, v22b and v22c only.",
  "files": {
   "contract": {
-   "path": "prove/contract-v16.json",
-   "sha256": "32272e6e9f295311600a8a059ba6493b0df12b9246d2a85c7ef962e4d35985e5"
+   "path": "prove/contract-v17.json",
+   "sha256": "49cdaf2ee3e00a1e1bff777b1b63a6adc91fa8d51e581d8ad1a56748bef68f51"
   },
   "description": {
    "path": "release/description-youtube-v10.md",

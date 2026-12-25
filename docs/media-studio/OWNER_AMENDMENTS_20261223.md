@@ -1189,3 +1189,16 @@ Two requests for the version 7 master, one for picture and one for sound, inside
 limits, one ledger reservation each, no retry. The voice, music and captions mark comes from the sound request and is
 recorded as from a model never tested on scoring, as in section CR. No other paid call, pass mark, floor, contract row,
 spending limit or publication rule changes. It is Earth version 7 only.
+
+## DB. Two picture rules of the Earth contract (25 December 2026)
+
+Asked to resolve the weaknesses named for version 6, the session reported: "One part may not be fully fixable. The
+contract requires the wind-belt globe to show no land or sea, and several early shots to have no clouds. I can match their
+colour and lighting so they look like the same planet, but changing those two rules would need your approval." The owner
+answered:
+
+> "I approve changing those two rules."
+
+Contract version 17 changes those two items only (scene es04, plates of shots 15 to 19; scene es08, the wind-belt globe of
+shot 35), after an independent read. No must-not-show, caption, pass mark, floor, gate, budget, spending, rights or
+publication rule changes, and the hold on Earth stands.
