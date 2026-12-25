@@ -1066,5 +1066,15 @@
   "reason": "Revision cap raised from three to five, approved by the owner (section CM).",
   "by": "root",
   "at": "2026-12-25T02:35:51Z"
+ },
+ "frozen": {
+  "at": "2026-12-25T02:36:43Z",
+  "by": "root (Claude)",
+  "sha256": "2b2201b3b9085f58c189607abe103b5335ac323f176ad1602024d4d82c85ecec",
+  "relaxations": [
+   "mandatory requirement R-G1 changed: threshold \"v1 registered by sha256, with the title's cumulative spend, before any correct… -> \"v1 registered by sha256, with the title's cumulative spend, before any correct…",
+   "budget iterations_max raised from 3 to 5"
+  ],
+  "owner_quote": "Approve five revisions"
  }
 }
