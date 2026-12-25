@@ -1087,3 +1087,15 @@ Root's reading, standing for every title: a render or mix reads only files the t
 commercial use, with everything they were made from, checked before the first pixel (`eav film-check --stage picture
 --rights ... --input ...`, lesson LR-047, ledger PI-0231). It widens no authority and replaces no release gate row.
 
+
+## CR. Gemini gives the Earth film's voice, music and captions mark (25 December 2026)
+
+Asked "May the Gemini review give the voice, music and captions mark for the Earth film?", the owner answered:
+
+> "Let Gemini mark it"
+
+Root's reading: for the Earth flagship, the 0 to 10 mark of the dimension `voice_music_captions` may be the number the
+validated model gives after hearing the whole sound, asked in the same audio request section CP allows (no extra
+request or cost). The scorecard names the model as the reviewer and states that it was never tested on scoring. A
+failed tested check still blocks release, a missing or unreadable mark leaves the dimension unscored, and no pass
+mark, dimension floor, contract row or publication rule changes. It is Earth only.
