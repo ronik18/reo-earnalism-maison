@@ -1069,5 +1069,16 @@
   "by": "root (Claude)",
   "at": "2026-12-25T08:55:03Z"
  },
- "frozen": null
+ "frozen": {
+  "at": "2026-12-25T09:51:32Z",
+  "by": "Claude session, on the owner's approval",
+  "sha256": "bc7f7ad4fe4fdb1b52a1bafb1cf7ea4636cc6da4f6adaad2418b04ba08f57b9f",
+  "relaxations": [
+   "scene es07 changed: must_show [\"The lower-third panel 'Not modelled: how hot and how cold that world would ge… -> [\"The lower-third panel 'Not modelled: how hot and how cold that world would ge…",
+   "scene es08 changed: must_show [\"The single back-and-forth cell between the equator and a pole labelled 'textb… -> [\"The single back-and-forth cell between the equator and a pole labelled 'textb…",
+   "scene es13 changed: must_show [\"The caption 'Earth held still for the question' and the question 'What would … -> [\"The caption 'Earth held still for the question' and the question 'What would …",
+   "scene es15 changed: must_show [\"Today's Earth turning with a slow pull-back, and the text 'braking ends when … -> [\"Today's Earth turning with a slow pull-back, and the text 'braking ends when …"
+  ],
+  "owner_quote": "Approve freeze v15"
+ }
 }
