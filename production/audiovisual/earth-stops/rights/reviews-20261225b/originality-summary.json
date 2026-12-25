@@ -1,0 +1,261 @@
+{
+ "what": "Counts from originality-comparison.json, which holds the addresses and the shared words. By an AI reviewer.",
+ "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+ "pages_compared": 40,
+ "longest_shared_run_words": 7,
+ "pages": [
+  {
+   "publisher": "arxiv.org",
+   "kind": "source or reference page",
+   "page_sha256": "5fb15356b6fe42cd58c3f408da379892713dc96c97c3733344451c7cbcba11d6",
+   "longest_shared_run_words": 2
+  },
+  {
+   "publisher": "arxiv.org",
+   "kind": "source or reference page",
+   "page_sha256": "38cd174d4ece8405a75ef95679cf8c2578718801e6f154c8756677df26c5a579",
+   "longest_shared_run_words": 3
+  },
+  {
+   "publisher": "arxiv.org",
+   "kind": "source or reference page",
+   "page_sha256": "dfa31fd044690529d33b6fbfea817c3d291e570bc12d945e69cc371f13145693",
+   "longest_shared_run_words": 3
+  },
+  {
+   "publisher": "arxiv.org",
+   "kind": "source or reference page",
+   "page_sha256": "9fd4d74885be4e2938d8f5a35ad86ae4bf9d6c8b600c94933315009c1f06c63a",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "arxiv.org",
+   "kind": "source or reference page",
+   "page_sha256": "078694b989fa6858506e2ef6219947b407df22f14427490279d048fefb980586",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "arxiv.org",
+   "kind": "source or reference page",
+   "page_sha256": "55719ab8807d006913850345613fa15026ad13d18de49674940d8953b041d5d6",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "en.wikipedia.org",
+   "kind": "source or reference page",
+   "page_sha256": "0a5890426ed5e84a1c080c7b1b1dc14a7948e1dff068f44df3c62549c29f7299",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "en.wikipedia.org",
+   "kind": "source or reference page",
+   "page_sha256": "2e6be0ead153ad747be5a614980b88b05735023def24978737dcdd611175eeb2",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "en.wikipedia.org",
+   "kind": "source or reference page",
+   "page_sha256": "89a9331279bcbd3171a0c8fb36c8dad8df37c1a019ecaf3aedb6494c22f7ebae",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "en.wikipedia.org",
+   "kind": "source or reference page",
+   "page_sha256": "75a4e19b5ad4d85f01f5330ce859b6bcba0a88c1fa74dd2e241a9899b5a4606b",
+   "longest_shared_run_words": 5
+  },
+  {
+   "publisher": "en.wikipedia.org",
+   "kind": "source or reference page",
+   "page_sha256": "d8df03e4040eb4a4e3fbc71a1a155dadd8a0242089acd60bc46b587642b8b8d4",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "en.wikipedia.org",
+   "kind": "source or reference page",
+   "page_sha256": "1e2b6de79ea9a06c95444a7607626c662292d1fd5fc9e43641a3c40f4b8d5667",
+   "longest_shared_run_words": 3
+  },
+  {
+   "publisher": "en.wikipedia.org",
+   "kind": "source or reference page",
+   "page_sha256": "15db91fb4a4dc29f27a7a382551ddb910b0448c28f9e2188e6a703537a25e542",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "en.wikipedia.org",
+   "kind": "source or reference page",
+   "page_sha256": "8b262bec39fe7780c40599c37a3dc4352ae71ee60b9d9f22a0654562076ff052",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "en.wikipedia.org",
+   "kind": "source or reference page",
+   "page_sha256": "439dc05dcc9c4b95e7a592aee10c7c5a11b739f2199af2efde537a95ec3feed2",
+   "longest_shared_run_words": 3
+  },
+  {
+   "publisher": "maia.usno.navy.mil",
+   "kind": "source or reference page",
+   "page_sha256": "c3fa58565e4039f643f6254c790d9fe688ee64528bc66bff0f43e2bd8082971e",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "maia.usno.navy.mil",
+   "kind": "source or reference page",
+   "page_sha256": "7396fcfdad33856b5242f288887678d75f3803494fa79394bc02f37eb99efc1e",
+   "longest_shared_run_words": 1
+  },
+  {
+   "publisher": "maia.usno.navy.mil",
+   "kind": "source or reference page",
+   "page_sha256": "8eee46905d3db17b0c9cce0d4d3c6564e7c918d2e7978db13030fcd8bf4205fd",
+   "longest_shared_run_words": 2
+  },
+  {
+   "publisher": "nssdc.gsfc.nasa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef",
+   "longest_shared_run_words": 3
+  },
+  {
+   "publisher": "nssdc.gsfc.nasa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "a468979dfb4179e36a3f6579cd2d1d4a475b5c6da29313fd470fa68ca1aa30c1",
+   "longest_shared_run_words": 2
+  },
+  {
+   "publisher": "oceanservice.noaa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "dc242236aac89250b700295c0090b10ca2d51b5555883cc6d0a5c047cd1bb3d3",
+   "longest_shared_run_words": 3
+  },
+  {
+   "publisher": "oceanservice.noaa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "7cc9f103fde017ab1abe7a25381e203286d3e7c0b0bcb5b5b3f49022f129f993",
+   "longest_shared_run_words": 3
+  },
+  {
+   "publisher": "oceanservice.noaa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "52195939571c6f060ef7dc618810193b12d6a256665f1adabe5eecd6a795302d",
+   "longest_shared_run_words": 5
+  },
+  {
+   "publisher": "oceanservice.noaa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "20d2d0ef5f521e4944a3ae324de5833a6299cd3087f98c3ced2c4707cc05c5f8",
+   "longest_shared_run_words": 3
+  },
+  {
+   "publisher": "oceanservice.noaa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "3d116975e20ac2bf6016ab2068151c4c9b75ebcbcdb57b593b6a9c251d68f0af",
+   "longest_shared_run_words": 5
+  },
+  {
+   "publisher": "oceanservice.noaa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "880ea025257d44c94391073fdbccca827c85f64e35decc6bdc65498c4fdbe40b",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "science.nasa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "089fe304b65f518e179d36eeed38e65c55bf1b21d1d75c26c99e36de79c25d84",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "science.nasa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "9f455491bb22837ad32a93e29ce19a4d40b8dde9f1b732ef6c1d00d826fa563f",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "science.nasa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "6ab8d70c4ed7e53e4fb5a8df1fb2db748162097f83508e5ff6087334a50e332d",
+   "longest_shared_run_words": 3
+  },
+  {
+   "publisher": "science.nasa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "bd6976f601990072eb25761c6f8e00fb2fe81876ca09682b8943d1ea9700d04e",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "science.nasa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "23c85cde078554ec3f9d616ed32ae90f85008f00632fdeb819d6960f343094a7",
+   "longest_shared_run_words": 3
+  },
+  {
+   "publisher": "science.nasa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "b1ddf65038104f7ad0d70d24b89f98e631f4b5ce0519a56dedb425790be288af",
+   "longest_shared_run_words": 7
+  },
+  {
+   "publisher": "science.nasa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "affcf492a003f26df799d06ce4e61c2cf7bb37198849eceff93f7ad88b590b90",
+   "longest_shared_run_words": 4
+  },
+  {
+   "publisher": "science.nasa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "3a16cbf2d9ea478c9c81ff55b85bce9820f95df877ab91efeaba4c3fc7d32683",
+   "longest_shared_run_words": 5
+  },
+  {
+   "publisher": "science.nasa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "2e93195f695a48410f258a4cca9905ebee36e0d07ece75682ea95bc7da4af2f3",
+   "longest_shared_run_words": 7
+  },
+  {
+   "publisher": "www.nasa.gov",
+   "kind": "source or reference page",
+   "page_sha256": "40253f6b3da6230673e68f8c98120922282b0eaf83f9e80ab6b2de69f80b889f",
+   "longest_shared_run_words": 5
+  },
+  {
+   "publisher": "www.astronomy.com",
+   "kind": "popular treatment of the same question",
+   "page_sha256": "4d37ab5e39592c64077dda1389f7ddfd43ebcbf5fe97a1414c1d097081cf66aa",
+   "longest_shared_run_words": 7
+  },
+  {
+   "publisher": "www.astronomy.com",
+   "kind": "popular treatment of the same question",
+   "page_sha256": "a3bfe2500a69ed04eb6252a5034e052f08db15962ccaf75bd5ec8a2f7e682cfb",
+   "longest_shared_run_words": 6
+  },
+  {
+   "publisher": "www.livescience.com",
+   "kind": "popular treatment of the same question",
+   "page_sha256": "f8c1b7359a5e3b9a48085bbd5f4b03a244408f0e55893d5370cdc69f982e1c18",
+   "longest_shared_run_words": 6
+  },
+  {
+   "publisher": "www.livescience.com",
+   "kind": "popular treatment of the same question",
+   "page_sha256": "cf02aac26884b7c87a75740beade8f95d219ab51f0ed2bcc1adc32c646d31de2",
+   "longest_shared_run_words": 3
+  }
+ ],
+ "popular_treatments_read": {
+  "wording": "the longest runs shared with the four popular pages are the question itself (seven words and six words); no sentence, image or turn of phrase of theirs appears in the narration",
+  "shape": "none of the four uses the narration's arrangement: the question defined against the stars; three cases (ground stops, slow fade, no spin left); then sky, weather, magnetic field, sea and Moon, satellites, energy and the real Earth today",
+  "shared_subject_matter": "common physics and common illustrations: a vehicle braking, equator speed and latitude, the equatorial bulge, water moving toward the poles, a day lasting a large part of a year, the Moon, magnetic field, tides"
+ },
+ "web_search": "Three narration sentences searched with the web search tool on 25 December 2026; no identical sentence was shown. An earlier reviewer searched five.",
+ "not_compared": [
+  "Esri ArcUser article on the same question: its server answered 403",
+  "IFLScience, three articles: their server answered 403",
+  "Discover article: the address redirects to a host this session does not reach",
+  "UCSB geography page: the connection failed (502)",
+  "other popular pages, video transcripts and works in other languages"
+ ]
+}

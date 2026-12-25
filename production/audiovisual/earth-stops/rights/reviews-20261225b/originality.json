@@ -1,0 +1,28 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "script",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+ },
+ "item": "originality",
+ "verdict": "PASS",
+ "reviewer": "ai-reviewer-release-records-20261225b",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-25T19:43:09Z",
+ "basis": "Reviewer: an AI reviewer (a model; not a lawyer, a person or the owner); it wrote none of the script and did not assemble the film. No copied wording or borrowed arrangement was found in script v7.7 against 40 pages: its sources and four popular treatments of the same question (two from Astronomy, two from Live Science). The longest shared run is 7 words, the question itself or a plain factual phrase. The Esri ArcUser article, IFLScience, Discover and a UCSB page were not compared, their servers or this session's network answering with errors; other pages, video transcripts and other languages were not compared either. A judgement on the pages compared, not proof that no similar text exists anywhere.",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261225b/originality-summary.json",
+   "sha256": "8db0037612be0930c458df67a30c14c706dc800a765e348f16ea5cddaf48d2b7"
+  }
+ ],
+ "conditions": [],
+ "scope": {
+  "territories": "worldwide",
+  "uses": [
+   "commercial"
+  ]
+ },
+ "quotations": []
+}

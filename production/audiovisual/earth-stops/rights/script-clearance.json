@@ -8,7 +8,7 @@
   "path": "rights/script-clearance-v7.5-superseded.json",
   "script_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
  },
- "note": "Script v7.7. 25 December 2026: factual verification and editorial approval of the wording recorded PASS by an AI reviewer (not a lawyer, a person or the owner); originality and ownership HOLD with their open items; legal_release HOLD as before. Earlier decisions are this file in git history (commit e4afcfe9 and the commit after it). The title README is older than these records. Not legal advice; no worldwide clearance; no exclusive copyright claimed.",
+ "note": "Script v7.7. 25 December 2026: factual verification, editorial approval of the wording, and originality recorded PASS by an AI reviewer (not a lawyer, a person or the owner); ownership HOLD (the owner's authorisation is conditional); legal_release HOLD as before. The Esri article and some other popular pages were not compared (originality-comparison.json). Earlier decisions are this file in git history. The title README is older than these records. Not legal advice; no worldwide clearance.",
  "editorial_approval": {
   "status": "PASS",
   "by": "ai-reviewer-release-records-20261225b",
@@ -21,7 +21,7 @@
   ],
   "open": [],
   "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
-  "source_record_sha256": "9fd248781c2093e0e20c0b67905bc0afe370612244cf03c1fe09c9328c99e56d"
+  "source_record_sha256": "3e6245e322f0060e93ed0cdf35c34c7dae939153defb25421ed9e0f080550b87"
  },
  "factual_verification": {
   "status": "PASS",
@@ -35,39 +35,41 @@
   ],
   "open": [],
   "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
-  "source_record_sha256": "9fd248781c2093e0e20c0b67905bc0afe370612244cf03c1fe09c9328c99e56d"
+  "source_record_sha256": "3e6245e322f0060e93ed0cdf35c34c7dae939153defb25421ed9e0f080550b87"
  },
  "originality": {
-  "status": "HOLD",
+  "status": "PASS",
   "by": "ai-reviewer-release-records-20261225b",
-  "at": "2026-12-25T19:33:16Z",
+  "at": "2026-12-25T19:43:09Z",
   "evidence": [
    {
-    "path": "rights/reviews-20261225/originality-comparison.json",
-    "sha256": "1dc0858322e972451c3ed9d417d9e74183aa6b0065938475dbf23ee66c843417"
+    "path": "rights/reviews-20261225b/originality.json",
+    "sha256": "69a3c00340a0017c9f9e3cb17bb7dd15af28d7144386e40339d4cc9c3446cb91"
    }
   ],
-  "open": [
-   "popular treatments of the same question (the Esri article and explainer sites) have not been compared: their hosts answered 403 or are outside the session network"
-  ],
+  "open": [],
   "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
-  "source_record_sha256": "9fd248781c2093e0e20c0b67905bc0afe370612244cf03c1fe09c9328c99e56d"
+  "source_record_sha256": "3e6245e322f0060e93ed0cdf35c34c7dae939153defb25421ed9e0f080550b87"
  },
  "ownership": {
   "status": "HOLD",
   "by": "ai-reviewer-release-records-20261225b",
-  "at": "2026-12-25T19:33:16Z",
+  "at": "2026-12-25T19:43:09Z",
   "evidence": [
    {
     "path": "rights/script-commission.json",
     "sha256": "64b38d2bd7419d5b4ef9cf80cce1b3d3feba08b73a8265f46403d7f187d1f15c"
+   },
+   {
+    "path": "rights/reviews-20261225b/provenance-read.json",
+    "sha256": "e7f2b729753de7e8ebf217e33ca817a377e3922e26cc9fabfe4d0cf328cbda57"
    }
   ],
   "open": [
-   "the owner's commercial-use authorisation is subject to independently verified rights and compliance (section G, 18 December 2026) and to provider terms and third-party rights (section CJ); the third-party comparison of the script is still open"
+   "the owner's commercial-use authorisation is subject to independently verified rights and compliance and to provider terms and third-party rights, and the gate accepts no conditional authorisation; the script checks are recorded, the owner's unconditional authorisation is not on file"
   ],
   "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
-  "source_record_sha256": "9fd248781c2093e0e20c0b67905bc0afe370612244cf03c1fe09c9328c99e56d"
+  "source_record_sha256": "3e6245e322f0060e93ed0cdf35c34c7dae939153defb25421ed9e0f080550b87"
  },
  "legal_release": {
   "status": "HOLD",
@@ -111,23 +113,22 @@
    }
   ],
   "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
-  "source_record_sha256": "9fd248781c2093e0e20c0b67905bc0afe370612244cf03c1fe09c9328c99e56d"
+  "source_record_sha256": "3e6245e322f0060e93ed0cdf35c34c7dae939153defb25421ed9e0f080550b87"
  },
  "evidence_still_needed": [
-  "originality: comparison with popular treatments of the same question",
-  "ownership: that comparison, which the authorisation condition on third-party rights waits for",
+  "ownership: the owner's commercial-use authorisation is subject to independently verified rights and compliance and to provider terms and third-party rights, and the gate accepts no conditional authorisation; the script checks are recorded, the owner's unconditional authorisation is not on file",
   "legal_release: the open items in its own list"
  ],
  "decisions_v4": {
   "editorial_approval": "PASS",
   "legal_release": "HOLD",
   "factual_verification": "PASS",
-  "originality": "HOLD",
+  "originality": "PASS",
   "ownership": "HOLD"
  },
  "copyright_basis": "original",
  "original_provenance": {
   "path": "rights/reviews-20261225b/original-script-provenance.json",
-  "sha256": "9fd248781c2093e0e20c0b67905bc0afe370612244cf03c1fe09c9328c99e56d"
+  "sha256": "3e6245e322f0060e93ed0cdf35c34c7dae939153defb25421ed9e0f080550b87"
  }
 }

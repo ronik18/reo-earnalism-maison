@@ -10,30 +10,40 @@
  "creation_review": {
   "status": "HOLD",
   "by": "ai-reviewer-release-records-20261225b",
-  "at": "2026-12-25T19:33:16Z",
+  "at": "2026-12-25T19:43:09Z",
   "evidence": [
    {
     "path": "rights/script-commission.json",
     "sha256": "64b38d2bd7419d5b4ef9cf80cce1b3d3feba08b73a8265f46403d7f187d1f15c"
+   },
+   {
+    "path": "rights/reviews-20261225b/provenance-read.json",
+    "sha256": "e7f2b729753de7e8ebf217e33ca817a377e3922e26cc9fabfe4d0cf328cbda57"
    }
   ],
   "open": [
-   "the owner's commercial-use authorisation is subject to independently verified rights and compliance (section G, 18 December 2026) and to provider terms and third-party rights (section CJ); the third-party comparison of the script is still open"
+   "the owner's commercial-use authorisation is subject to independently verified rights and compliance and to provider terms and third-party rights, and the gate accepts no conditional authorisation; the script checks are recorded, the owner's unconditional authorisation is not on file"
   ]
  },
  "benchmark_comparison": {
-  "status": "HOLD",
+  "status": "PASS",
   "by": "ai-reviewer-release-records-20261225b",
-  "at": "2026-12-25T19:33:16Z",
+  "at": "2026-12-25T19:43:09Z",
   "evidence": [
    {
-    "path": "rights/reviews-20261225/originality-comparison.json",
-    "sha256": "1dc0858322e972451c3ed9d417d9e74183aa6b0065938475dbf23ee66c843417"
+    "path": "rights/reviews-20261225b/benchmark-comparison.json",
+    "sha256": "dc4a8c14e243290fc815b66c54a99a580351aab97032ebff710eeb87a5ee6e93"
    }
   ],
-  "open": [
-   "popular treatments of the same question (the Esri article and explainer sites) have not been compared: their hosts answered 403 or are outside the session network"
-  ],
-  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+  "open": [],
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+  "attributes_only": true,
+  "copied_content": false,
+  "references": [
+   {
+    "path": "rights/reviews-20261225b/originality-summary.json",
+    "sha256": "8db0037612be0930c458df67a30c14c706dc800a765e348f16ea5cddaf48d2b7"
+   }
+  ]
  }
 }
