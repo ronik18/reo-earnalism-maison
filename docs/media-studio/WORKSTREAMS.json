@@ -31,7 +31,9 @@
    "claimed_paths": [
     "docs/media-studio/flagship/earth-stops/**",
     "docs/media-studio/render/**",
-    "production/audiovisual/earth-stops/** except the paths claimed by WS-E (assembly and cut, transferred 22 December 2026)"
+    "production/audiovisual/earth-stops/** except the paths claimed by WS-E (assembly and cut, transferred 22 December 2026)",
+    "production/audiovisual/earth-stops/master-v20/**",
+    "production/audiovisual/earth-stops/sound/gemini-review/v20/**"
    ],
    "acceptance": "frozen contract production/audiovisual/earth-stops/prove/contract-v2.json (script v7.3; frozen 17 Dec 2026 17:40Z on the owner's words; v1 is historical); independent whole-film review of the actual master (P0-11); rights ledger (P0-12); owner's release decision (P0-13)",
    "dependencies": [
