@@ -1,675 +1,721 @@
 {
-  "schema": "eav.lessons-registry/1",
-  "lessons": [
-    {
-      "id": "LR-001",
-      "date": "2026-12-09",
-      "title": "One motif and one key under every scene",
-      "what": "Thakurda's 28 scenes were all scored in E phrygian although the arc held per-mood palettes (19 calm D dorian, 4 happy C ionian, 2 sad A aeolian, 3 angry E phrygian). compose.render read only arc.motif and score-arc --write-specs wrote the home tonic into every cue spec.",
-      "evidence": "production/audiovisual/thakurda/specs/*.cue.json all {\"tonic\": \"E\"}; critique round 2 root review: score_theme_fit fail",
-      "covers": [
-        "score.variety",
-        "score.theme_fit"
-      ],
-      "gate": {
-        "kind": "check",
-        "ref": "score_variety"
-      },
-      "status": "gated"
-    },
-    {
-      "id": "LR-002",
-      "date": "2026-12-09",
-      "title": "Per-scene palette is rendered, not only proposed",
-      "what": "The arc's scene palettes (tonic, mode, tempo) were written by the proposal and then never used by the renderer.",
-      "evidence": "compose.py render used arc['motif'] for every scene",
-      "covers": [
-        "score.theme_fit"
-      ],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_compose.py::test_scene_motif_takes_the_scene_palette_and_keeps_the_leitmotif"
-      },
-      "status": "gated"
-    },
-    {
-      "id": "LR-003",
-      "date": "2026-12-09",
-      "title": "Timing files read as shot plans",
-      "what": "retention.load_shot_plans took every *.json in film/<film>/shots, including the scene-timing files, so the timeline raised KeyError and shot-length, loop-reuse and transition-gap checks stayed not_run.",
-      "evidence": "retention.py load_shot_plans; critique round 2 findings not_run for three machine checks",
-      "covers": [
-        "picture.pacing",
-        "transitions.picture"
-      ],
-      "gate": {
-        "kind": "policy",
-        "ref": "retention.load_shot_plans"
-      },
-      "status": "gated"
-    },
-    {
-      "id": "LR-004",
-      "date": "2026-12-09",
-      "title": "A flock of small things is drawn as torn glitch shapes",
-      "what": "A still asking for a flock of pigeons over a palace came out as torn white shapes (Thakurda f01s001, 56 s).",
-      "evidence": "film-01.mp4 56.4 s; zoom frame checked by eye",
-      "covers": [
-        "picture.premium"
-      ],
-      "gate": {
-        "kind": "lint",
-        "ref": "L14"
-      },
-      "status": "gated"
-    },
-    {
-      "id": "LR-005",
-      "date": "2026-12-09",
-      "title": "Words that ask for two exposures fuse two pictures",
-      "what": "A translucent fish over the old man (Thakurda f01s021, 1242 s) reads as a double exposure; a dissolve is the cut's job, not the still's.",
-      "evidence": "film-01.mp4 1242.2 s; zoom frame checked by eye",
-      "covers": [
-        "picture.premium"
-      ],
-      "gate": {
-        "kind": "lint",
-        "ref": "L15"
-      },
-      "status": "gated"
-    },
-    {
-      "id": "LR-006",
-      "date": "2026-12-09",
-      "title": "Writing on walls, maps and charts is drawn as pseudo-text",
-      "what": "Handwritten pseudo-text on the wall beside an open chest (Thakurda f01s007, 425 s); on Bharat maps and papers positive rewording did not stop FLUX lettering (51 of 69 v3 winners still lettered).",
-      "evidence": "film-01.mp4 425.6 s; Bharat v3 blind reviews",
-      "covers": [
-        "picture.premium"
-      ],
-      "gate": {
-        "kind": "lint",
-        "ref": "L3"
-      },
-      "status": "gated"
-    },
-    {
-      "id": "LR-007",
-      "date": "2026-12-09",
-      "title": "Lettering on maps survives positive prompt rewrites",
-      "what": "FLUX.1-schnell draws labels on maps whatever the positive wording; the cure is not more words. Open: decide a map route (hand-drawn vector maps, blank-map plates with real lettering added in post, or accept garble) before the next map shot is requested.",
-      "evidence": "Bharat Ch1 v3 chunks 1-2: 51 of 69 winners flagged for lettering by 2+ reviewers",
-      "covers": [],
-      "gate": null,
-      "status": "open"
-    },
-    {
-      "id": "LR-008",
-      "date": "2026-12-09",
-      "title": "Narration-timed sound needs word times, which the record does not keep",
-      "what": "sound-cues places foley on a word's onset, but scene-voice and timing.json keep only unit spans, so word times are estimated (about +-0.15 s). Open: keep word timestamps from each narration take (a transcription with word timestamps stored beside the scene-voice record) so sharp sounds land exactly.",
-      "evidence": "Thakurda f01s001-f01s028: units split finer than a block's sentences; no word-level alignment file exists in the title root",
-      "covers": [],
-      "gate": null,
-      "status": "open"
-    },
-    {
-      "id": "LR-009",
-      "date": "2026-12-09",
-      "title": "Outline loss, pupils and fingers need a strict look, and the outline had no gate",
-      "what": "The owner rated the Thakurda cut 3/10 for hand and finger anomalies, identity drift and outlines that thinned while a figure moved. Gates covered pupils (facegate), still hand attachment and identity, but nothing measured a figure's dark outline over a take. eav/edgegate.py now measures outline density per 3x3 cell over a take (loss, flicker, smear, fade) and writes a reference-versus-weakest-frame sheet; shotscore counts it in the anatomy score as `edges`. It is uncalibrated (a survey of 60 Thakurda takes: 32 pass, 16 review, 12 fail, many from a figure leaving a cell), so a gate fail is a review, never an automatic redo (shotscore.EDGES_CAN_FAIL). The protocol (references/anomaly-review.md) makes doubt a defect: a hand, pupil, finger or outline not seen at full size is unassessed, never ok.",
-      "evidence": "Owner review 9 Dec 2026 (3/10); edgegate survey of 60 film_clips takes (scratchpad edge_survey); tests/test_edgegate.py",
-      "covers": [
-        "picture.quality"
-      ],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_edgegate.py::test_shotscore_edge_fail_is_review_until_calibrated"
-      },
-      "status": "gated"
-    },
-    {
-      "id": "LR-010",
-      "date": "2026-12-14",
-      "title": "An edit model given a face anchor pastes the anchor instead of editing the face",
-      "what": "Qwen-Image-Edit-2511 given a close-up anchor as image 2 for an identity fix on an existing still pasted it whole (16 of 22 candidates in legs 05-08, every item of leg 12; about a third of US$21.55). The import check (eav/importcheck.py) flags a candidate closer to a ref than to its source as ref_paste and pick refuses it without a recorded --override-ref-paste; the builder lint S1 refuses refs on an existing still without refs_purpose. An identity or costume fix of an existing still is text-only, in the bible's words.",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows); legs 05-08 and 12",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_reference_gates.py::test_a_candidate_that_is_its_reference_fails_and_an_edit_of_its_source_passes"
-      },
-      "status": "gated",
-      "defect_kind": "ref_paste"
-    },
-    {
-      "id": "LR-011",
-      "date": "2026-12-14",
-      "title": "A large GPU batch starts with a pilot",
-      "what": "A batch of more than 20 candidates starts with a pilot job of at most 6 items covering each instruction kind; the rest builds only after the pilot's canon review (eav.batch-canon-review/1) passes at least 0.8 of its items (eav/pilot.py, checked by job edit).",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_reference_gates.py::test_pilot_rules"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-012",
-      "date": "2026-12-14",
-      "title": "A RunPod job past the route limit was refused after it had reserved",
-      "what": "18 Qwen-edit candidates (worst case 11043 s) were refused at request time although the build had already reserved. Measured on an A100 80GB: about 185 s and US$0.12 per candidate, about 200 s model load. job edit now names the leg count and refuses before reserving when the worst case passes FUNCTION_TIMEOUT_S - 60 (colab_jobs.route_legs).",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_reference_gates.py::test_the_leg_count_is_named"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-013",
-      "date": "2026-12-14",
-      "title": "Edit picks reach film --shots only after adoption",
-      "what": "Picks from an edit job were ignored by film --shots until each was adopted into a scene-bound stills job. pick now writes picks/<job>.adopt-<scene>.json and prints the adopt command; film --shots warns about a newer unadopted edit pick of a shot's still.",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_edit.py::test_an_edit_pick_prints_its_adopt_command_and_writes_the_spec"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-014",
-      "date": "2026-12-14",
-      "title": "Seven scenes linted clean on embedded timing older than their timing file",
-      "what": "plan-shots refuses (Stop) when input.json's embedded timing differs from <scene>.timing.json in its rows, words or start/end beyond 1 ms.",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows); review/remap-20261214/plan-review.md",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_reference_gates.py::test_stale_embedded_timing_is_named"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-015",
-      "date": "2026-12-14",
-      "title": "The bible's anchor must be the owner's frozen pick and its text must describe that image",
-      "what": "Kailas's anchor showed a goatee, full hair and black brows while the owner had picked a bald crown and a white moustache; every fix that used it inherited the error. refpipe-freeze now binds each frozen anchor into the bible (anchor_files[state] by path and sha256) and tells root to rewrite the appearance text to that image.",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_refsheets.py::test_bind_bible_names_each_frozen_anchor_and_refuses_an_unknown_character"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-016",
-      "date": "2026-12-14",
-      "title": "A scene's costume state was left out of its instructions",
-      "what": "Kailas wears a formal white pagri on the visit day (f01s020-f01s022); round 1 omitted it. Builder lint S7 refuses an instruction that names a character but not the scene's costume-state words, unless the item carries that state's frozen anchor.",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_reference_gates.py::test_s7_the_scene_costume_state_words_are_named"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-017",
-      "date": "2026-12-14",
-      "title": "An instruction kept an item the bible's review_list forbids",
-      "what": "The round-1 f01s027-5 instruction kept spectacles. Builder lint S8 refuses an instruction that keeps or adds a review_list item of a character it names.",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_reference_gates.py::test_s8_keeping_a_review_list_item_is_refused_and_removing_it_is_not"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-018",
-      "date": "2026-12-14",
-      "title": "Edits returned letterbox bars and dark strips",
-      "what": "f01s027-5 and f01s028-8 came back with black bars and f01s026-4 with a dark 8-9 px bottom strip. The import check records black_bands as a defect row and pick prints the fix recipe centre_crop_rescale (local CPU).",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_reference_gates.py::test_a_dark_strip_with_a_step_is_a_band_and_a_dark_wall_is_not"
-      },
-      "status": "gated",
-      "defect_kind": "black_bands"
-    },
-    {
-      "id": "LR-019",
-      "date": "2026-12-14",
-      "title": "Re-mapped cuts split word pairs and were approved unheard",
-      "what": "f01s005, f01s024 and f01s001 split word pairs with less than breath_min of silence. plan-shots --approve lists them as unheard_splits, qc fails heard_splits until each is marked with eav heard (by whom, when) or moved.",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows); review/remap-20261214/plan-review.md",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_reference_gates.py::test_a_cut_after_a_short_breath_is_unheard_until_marked"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-020",
-      "date": "2026-12-14",
-      "title": "Each leg is canon-reviewed against the bible before picks",
-      "what": "Each leg's candidates were reviewed by an independent reviewer against the bible (schema eav.batch-canon-review/1) before picks; that review is the pilot gate's input and the required step before every pick (references/reference-pipeline.md, checklist).",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "pilot.REVIEW_SCHEMA"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-021",
-      "date": "2026-12-14",
-      "title": "CPU retouch handles small marks, never figures",
-      "what": "Local retouch (at most 3% of the frame per region, 6% in all) handled lettering, marks, thin rods and cables; faces, hands, figures and recolours are GPU work (references/reference-pipeline.md, decision table).",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "retouch.MAX_TOTAL_FRAC"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-022",
-      "date": "2026-12-14",
-      "title": "Next: named an unrelated old job after a build",
-      "what": "After job edit and supersede the CLI printed Next: for film-clips-c4d46833. The Next: printed after a build names the job just built.",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_reference_gates.py::test_next_names_the_job_just_built"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-023",
-      "date": "2026-12-14",
-      "title": "Spend facts sit beside every request",
-      "what": "modal-request --backend runpod prints the expected cost at the measured rate next to the worst case and the need of every open RunPod request, and stops on a balance read as low; the runpod-jobs workflow's preflight step reads the balance before any paid step and refuses an unread or short one (preflight-spend --runpod-requests).",
-      "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_runpod.py::test_the_balance_preflight_gates_every_paid_step"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-024",
-      "date": "2026-12-14",
-      "title": "A word that names an object as well as a body part is drawn as the object",
-      "what": "The round-2 pilot told Qwen-Image-Edit-2511 to give Kailas \"a bald crown with a fringe of short white hair\"; 3 of the 7 candidates with that phrase drew a gold king's crown on his head. references/lexical-hazards.json lists such words (crown first, each with its evidence and the words to say instead: \"the top of his head, smooth bare skin\"); eav/lexlint.py refuses them in stills, sheets and edit builds, in refpipe-compose output and (speclint S9) in the world bible's appearance texts unless the item or character carries a \"lexical_ok\" reason, and an edit that changes a head needs \"crown, king's crown, tiara\" in its negative (compose adds it).",
-      "evidence": "Thakurda round-2 pilot edit-thakurda-batch-20261214-r2p2: f01s016-5 c1 and c3, f01s018-10 c1 (root, 14 Dec 2026)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_reference_gates.py::test_a_listed_word_is_refused_in_every_builder_kind_unless_the_item_says_why"
-      },
-      "status": "gated",
-      "defect_kind": "lexical_object"
-    },
-    {
-      "id": "LR-025",
-      "date": "2026-12-14",
-      "title": "A job's candidate count never overwrites an item's own count in silence",
-      "what": "job stills set every item to the --candidates flag or the title's stills_candidates, so a redo item that asked \"candidates\": 3 was built with c1 only and nothing said so. It now refuses (exit 2) and names each item whose own count differs, until the spec and the count agree (drop the item's count, pass --candidates with it, or build those items as their own job).",
-      "evidence": "Thakurda RunPod stills job stills-thakurda-batch20261214-f01s028-11: specs/stills-film-01-r2-f01s028-11-r1.json asks 3 for f01s028-11, inputs.zip job.json holds f01s028-11--c1 only (14 Dec 2026)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_shotplan.py::test_job_stills_candidates_flag_sets_every_item"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-026",
-      "date": "2026-12-14",
-      "title": "An intended gate check that did not run blocks the pick",
-      "what": "The same RunPod stills job's gate.json said \"face check did not run: model not loaded\" and \"hand check did not run: RuntimeError: hand model not loaded\" (pass false, needs_review true); pick only warned, because needs_review is advisory until gate-calibration.json exists. A face, hand, period or anchor check that did not run is now level \"unrun\": pick and adopt refuse it, calibrated or not, until the gate is rerun or a reviewer looks and records --override KEY=\"<what you saw>\"; import prints GATE NOT RUN with the candidate keys.",
-      "evidence": "Thakurda RunPod stills job stills-thakurda-batch20261214-f01s028-11 gate.json (14 Dec 2026); the RunPod pod installs mediapipe at run time inside the stills cell (templates/stills_cell.py.txt _load_models), on runpod/pytorch ubuntu2404, unlike the Modal image",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_cli.py::test_an_intended_gate_that_did_not_run_blocks_before_calibration_and_import_names_it"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-027",
-      "date": "2026-12-14",
-      "title": "A face-free close-up drifted to a photoreal look",
-      "what": "FLUX.1-schnell drew a hands-only close-up (f01s028-11) photoreal. Owed: a lead medium phrase in positive words (\"A hand-drawn 2D animated film frame, clean ink outlines and flat cel colours.\"), measured on face-free close-ups first. Not gated: the stills cell's look_first already encodes the house style first (the prompt's tail is not where the style sat at encode), and the wording of HOUSE_STYLE, look_first and the content-only prompt rule (references/visual-style.md) are the owner's approved style; a change needs the owner.",
-      "evidence": "Thakurda RunPod stills job stills-thakurda-batch20261214-f01s028-11: prompt of about 167 calibrated T5 tokens, style pack prefix first and house style last in job.json (14 Dec 2026)",
-      "covers": [],
-      "gate": null,
-      "status": "open",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-028",
-      "date": "2026-12-14",
-      "title": "An edit item names every canon fault its source still already has",
-      "what": "Legs r2-01/02 passed independent review at 0.4: most failed candidates kept a canon fault of their source still (Kailas with a full head of hair, a cap or black eyebrows) while the instruction fixed something else (a passer-by, the hands). job edit runs the source canon pass (eav/sourcecanon.py, S10): an item whose source still's still-review record holds an open fault the item does not list in \"source_faults\" (fixed in its instruction) or \"source_faults_later\" (a sequenced job on the pick) is refused before anything is reserved; on reference-v1 a source with no canon review is refused too. Render defects bound to a camera are skipped; a frozen plate needs no review.",
-      "evidence": "Thakurda round 2, legs edit-thakurda-batch-20261214-r2-01 and r2-02: independent review pass rate 0.4 (coordinator, 14 Dec 2026)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_reference_gates.py::test_a_source_fault_the_item_does_not_name_is_refused_on_every_pipeline"
-      },
-      "status": "gated",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-029",
-      "date": "2026-12-14",
-      "title": "Light bands along an outline and glows in an eye's white are not CPU retouch",
-      "what": "The local inpaint retouch smeared skin tone into the wall and left grey hair where a light band of hair ran along a character's outline against a background of another colour, and pulled the iris colour into the white of an eye as speckle where a glow sat next to the iris. Both are GPU edits (reference-pipeline.md section 10). Owed: a retouch check that refuses a region touching an outline between two colour areas or an eye; until then the table is the rule.",
-      "evidence": "Thakurda round 2 local retouches (coordinator, 14 Dec 2026)",
-      "covers": [],
-      "gate": null,
-      "status": "open",
-      "defect_kind": null
-    },
-    {
-      "id": "LR-030",
-      "date": "2026-12-18",
-      "title": "A reference is judged by its attributes at the film's own framing when the framing differs",
-      "what": "Matched-view comparison asked a scientifically framed shot to be read against a differently framed reference. The owner approved attribute-based comparison with the same threshold; the method is the contract's, fixed before the work is judged, and a mandatory attribute that cannot be assessed keeps INSUFFICIENT EVIDENCE.",
-      "evidence": "docs/media-studio/OWNER_AMENDMENTS_20261217.md section F (18 Dec 2026)",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_refcompare.py::test_a_matched_view_requirement_refuses_an_attribute_record"
-      },
-      "status": "gated"
-    },
-    {
-      "id": "LR-031",
-      "date": "2026-12-23",
-      "title": "A repaint changes nothing outside its declared box",
-      "what": "A still repaired by paint must differ from its source only inside the declared box; the builder of batch g8 enforces this for its own box, and nothing did for other repaints.",
-      "evidence": "docs/media-studio/direction/thakurda/repair-assets-20261223g8/make.py (MOUTH_BOX); commit 9ffba1af",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "filmcheck.paint_box"
-      },
-      "status": "gated",
-      "stages": [
-        "picture"
-      ]
-    },
-    {
-      "id": "LR-032",
-      "date": "2026-12-23",
-      "title": "A review that accepts clips names each clip's full sha256",
-      "what": "An acceptance that names no hash, or a prefix, cannot be bound to the bytes the build takes (PI-0183). The check reads the hashes, not the verdict.",
-      "evidence": "PI-0183; docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "filmcheck.accept_hash"
-      },
-      "status": "gated",
-      "stages": [
-        "clip",
-        "assembly",
-        "master"
-      ]
-    },
-    {
-      "id": "LR-033",
-      "date": "2026-12-23",
-      "title": "A hand-off's files match their record, and frames are slot plus handles",
-      "what": "An upload is not a delivery and a slot one frame short exposed the old picture: the files must have the recorded sha256, size and frame count, and frames = slot + handles (PI-0175, PI-0176, PI-0179). It does not compare the slot with the cut's own next cut point.",
-      "evidence": "PI-0175, PI-0176, PI-0179; docs/media-studio/direction/thakurda/j4-h5-context-review-20261223.md",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "filmcheck.handoff_match"
-      },
-      "status": "gated",
-      "stages": [
-        "clip",
-        "handoff",
-        "assembly",
-        "master"
-      ]
-    },
-    {
-      "id": "LR-034",
-      "date": "2026-12-23",
-      "title": "A matched set is replaced together",
-      "what": "Replacing one shot of a matched set flashes an old frame and joins two rooms (PI-0181): all members or none, and no withdrawn file. The frames either side still need eyes.",
-      "evidence": "PI-0181; docs/media-studio/direction/thakurda/shot4-original-check-20261223.md",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "filmcheck.set_complete"
-      },
-      "status": "gated",
-      "stages": [
-        "handoff",
-        "assembly"
-      ]
-    },
-    {
-      "id": "LR-035",
-      "date": "2026-12-23",
-      "title": "A clip's file name is one the assembler finds",
-      "what": "A rebuilt diagram clip named -r2 is not matched by the assembly plan's name pattern (PI-0182).",
-      "evidence": "PI-0182; production/audiovisual/earth-stops/assembly/plan.py SHOT_FILE",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "filmcheck.plan_name"
-      },
-      "status": "gated",
-      "stages": [
-        "clip",
-        "handoff",
-        "assembly"
-      ]
-    },
-    {
-      "id": "LR-036",
-      "date": "2026-12-23",
-      "title": "The edit list takes each shot's newest accepted clip",
-      "what": "Earth V10 was built with the old shot 06: an input list still named the version 9 clip and the edit list marked the accepted rebuild SUPERSEDED (finding V10-M1). An accepted replacement that the edit list does not use is a refused build.",
-      "evidence": "PI-0184; docs/media-studio/direction/earth/fv1-full-master-review-320dc5033544.md V10-M1",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "filmcheck.edit_current"
-      },
-      "status": "gated",
-      "stages": [
-        "assembly",
-        "master"
-      ]
-    },
-    {
-      "id": "LR-037",
-      "date": "2026-12-23",
-      "title": "The watermark never covers on-screen text",
-      "what": "The top-right logo watermark, laid over Earth V10, would have covered captions, labels or a chart title in 16 shots. Owner rule: never, in any frame; the text or framing moves, or the mark is left off for those frames. The check reads the unwatermarked picture and finds glyph-sized edges under the mark; it misses faint, fading, low-contrast and very small text, so a reviewer still looks.",
-      "evidence": "docs/media-studio/direction/earth/watermark-collisions-20261223.md; references/bookends.md, Logo watermark",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "filmcheck.watermark_clear"
-      },
-      "status": "gated",
-      "stages": [
-        "clip",
-        "master"
-      ]
-    },
-    {
-      "id": "LR-038",
-      "date": "2026-12-23",
-      "title": "A held frame carrying text takes no watermark",
-      "what": "The first viewing copy of Earth's end sequence laid the mark over the held credits card (frames 0-47): the overlay was told only about the logo video. The end sequence now runs the watermark detector on its own unwatermarked picture and records the frames with no mark; the assembler reads them from the record.",
-      "evidence": "skills/earnalism-audiovisual/software/scripts/end_sequence.py (mark_off); production/audiovisual/earth-stops/media/end-sequence-v2/earth-end-sequence-v2.json",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_end_sequence.py::test_no_mark_over_a_hold_with_text"
-      },
-      "status": "gated"
-    },
-    {
-      "id": "LR-039",
-      "date": "2026-12-23",
-      "title": "A change of the watermark's size reruns watermark_clear on every clip",
-      "what": "The lockup grew to 40 percent of the frame width after Earth's clips had been checked at the earlier size, and many of them then carried lettering under the mark. A change of the watermark's size or place reruns film-check --stage clip watermark_clear on every clip of every unfinished film before the size is reported done, and the collisions are fixed or listed with their mark-off frames. The check finds candidates only, so the flagged ranges and the rebuilt frames are still looked at.",
-      "evidence": "docs/media-studio/direction/earth/v11-picture-fixes-20261223.md",
-      "covers": [],
-      "gate": {
-        "kind": "test",
-        "ref": "tests/test_watermark.py::test_a_size_change_reruns_the_clip_check"
-      },
-      "status": "gated"
-    },
-    {
-      "id": "LR-040",
-      "date": "2026-12-24",
-      "title": "No near silence of a second in a master",
-      "what": "Earth v1 had about two seconds under -60 dB before the end music. The check reads the level only, not whether a pause is meant.",
-      "evidence": "PI-0208; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "filmcheck.quiet_gaps"
-      },
-      "status": "gated",
-      "stages": [
-        "assembly",
-        "master"
-      ]
-    },
-    {
-      "id": "LR-041",
-      "date": "2026-12-24",
-      "title": "A file record matches its files and its master",
-      "what": "Earth v1's thumbnail record named an older master. The check compares bytes, not what a picture shows.",
-      "evidence": "PI-0209; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "filmcheck.record_files"
-      },
-      "status": "gated",
-      "stages": [
-        "handoff",
-        "master"
-      ]
-    },
-    {
-      "id": "LR-042",
-      "date": "2026-12-24",
-      "title": "Unit signs and one spelling on screen",
-      "what": "'-178 C', '5 N' and two spellings of per cent reached the v1 picture. The check reads the strings given, not the picture.",
-      "evidence": "PI-0210; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "filmcheck.screen_text"
-      },
-      "status": "gated",
-      "stages": [
-        "clip",
-        "assembly",
-        "master"
-      ]
-    },
-    {
-      "id": "LR-043",
-      "date": "2026-12-24",
-      "title": "Every rights row is dated and its noted digests exist",
-      "what": "An undated row and a stale digest in a note. A date anywhere in the row satisfies it; it judges no right.",
-      "evidence": "PI-0211; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "filmcheck.rights_rows"
-      },
-      "status": "gated",
-      "stages": [
-        "assembly",
-        "master"
-      ]
-    },
-    {
-      "id": "LR-044",
-      "date": "2026-12-24",
-      "title": "A later build leaves the registered baseline's files as they were",
-      "what": "A revision's build would have overwritten the baseline's inputs and output; a new version gets its own directory.",
-      "evidence": "PI-0212; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
-      "covers": [],
-      "gate": {
-        "kind": "policy",
-        "ref": "filmcheck.baseline_intact"
-      },
-      "status": "gated",
-      "stages": [
-        "assembly",
-        "master"
-      ]
-    },
-    {
-      "id": "LR-045",
-      "date": "2026-12-24",
-      "title": "A reviewer's suggested fix is checked against the frozen contract before a maker gets it",
-      "what": "Three fixes suggested by a whole-film review (drop a required text line, draw field lines the scene forbids, remove a required strike-through) went into a maker brief unchecked; the other agent caught them before a build. Read the scene's must_show and must_not_show for every suggested fix first. Owed: a program check.",
-      "evidence": "PI-0220; docs/media-studio/direction/earth/full-master-review-b8f9d20deafd-20261224.md",
-      "covers": [],
-      "gate": null,
-      "status": "open"
-    },
-    {
-      "id": "LR-046",
-      "date": "2026-12-24",
-      "title": "Every clip is decoded in full before it is pinned",
-      "what": "A clip passed a packet count although most of its frames would not decode. The title's pinning tool now counts decoded frames and refuses on a decode error. Owed: the same check in the skill's film-check.",
-      "evidence": "PI-0221; docs/media-studio/direction/earth/v18-fix-handoff-20261224.md",
-      "covers": [],
-      "gate": null,
-      "status": "open"
-    },
- {"id": "LR-047", "date": "2026-12-25", "title": "Rights first: no render reads a file that is not cleared for commercial use", "what": "The Earth film's diagram globes and one shot were built with maps from a mirror whose commercial use nobody had verified. The rights record said so, but only the release gate read it, after the master; the shots had to be redrawn. Every outside file a render or mix reads must be checked against the rights record, with all it was made from, before it is used; a picture or assembly stage check that names none fails.", "evidence": "PI-0231; docs/media-studio/direction/earth/row-evidence-20261225.md (R-E2)", "covers": [], "gate": {"kind": "policy", "ref": "filmcheck.inputs_rights_cleared"}, "status": "gated", "stages": ["picture", "assembly"], "required": true},
- {"id": "LR-048", "date": "2026-12-25", "title": "A build proves every replacement was imported, and one SEND BACK outlasts any ACCEPT", "what": "A release build checked only that no clip was pending, so a copy of the shot list made before the redrawn clips were imported would have built with the old clips; and verdicts were settled file by file, so an ACCEPT in one report could stand beside a SEND BACK of the same clip in another. Before assembly and after it, compare every replacement handed off with the clip in use and in the edit list, require a written disposition for any that is not used, and settle verdicts over all reports together, failing closed. Owed: the same check in the skill, not only in the title's build.", "evidence": "production/audiovisual/earth-stops/master-v20/test_verdicts_and_lanes.py; pull request 136 comment 8056339462", "covers": [], "gate": null, "status": "open"}
-]
+ "schema": "eav.lessons-registry/1",
+ "lessons": [
+  {
+   "id": "LR-001",
+   "date": "2026-12-09",
+   "title": "One motif and one key under every scene",
+   "what": "Thakurda's 28 scenes were all scored in E phrygian although the arc held per-mood palettes (19 calm D dorian, 4 happy C ionian, 2 sad A aeolian, 3 angry E phrygian). compose.render read only arc.motif and score-arc --write-specs wrote the home tonic into every cue spec.",
+   "evidence": "production/audiovisual/thakurda/specs/*.cue.json all {\"tonic\": \"E\"}; critique round 2 root review: score_theme_fit fail",
+   "covers": [
+    "score.variety",
+    "score.theme_fit"
+   ],
+   "gate": {
+    "kind": "check",
+    "ref": "score_variety"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-002",
+   "date": "2026-12-09",
+   "title": "Per-scene palette is rendered, not only proposed",
+   "what": "The arc's scene palettes (tonic, mode, tempo) were written by the proposal and then never used by the renderer.",
+   "evidence": "compose.py render used arc['motif'] for every scene",
+   "covers": [
+    "score.theme_fit"
+   ],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_compose.py::test_scene_motif_takes_the_scene_palette_and_keeps_the_leitmotif"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-003",
+   "date": "2026-12-09",
+   "title": "Timing files read as shot plans",
+   "what": "retention.load_shot_plans took every *.json in film/<film>/shots, including the scene-timing files, so the timeline raised KeyError and shot-length, loop-reuse and transition-gap checks stayed not_run.",
+   "evidence": "retention.py load_shot_plans; critique round 2 findings not_run for three machine checks",
+   "covers": [
+    "picture.pacing",
+    "transitions.picture"
+   ],
+   "gate": {
+    "kind": "policy",
+    "ref": "retention.load_shot_plans"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-004",
+   "date": "2026-12-09",
+   "title": "A flock of small things is drawn as torn glitch shapes",
+   "what": "A still asking for a flock of pigeons over a palace came out as torn white shapes (Thakurda f01s001, 56 s).",
+   "evidence": "film-01.mp4 56.4 s; zoom frame checked by eye",
+   "covers": [
+    "picture.premium"
+   ],
+   "gate": {
+    "kind": "lint",
+    "ref": "L14"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-005",
+   "date": "2026-12-09",
+   "title": "Words that ask for two exposures fuse two pictures",
+   "what": "A translucent fish over the old man (Thakurda f01s021, 1242 s) reads as a double exposure; a dissolve is the cut's job, not the still's.",
+   "evidence": "film-01.mp4 1242.2 s; zoom frame checked by eye",
+   "covers": [
+    "picture.premium"
+   ],
+   "gate": {
+    "kind": "lint",
+    "ref": "L15"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-006",
+   "date": "2026-12-09",
+   "title": "Writing on walls, maps and charts is drawn as pseudo-text",
+   "what": "Handwritten pseudo-text on the wall beside an open chest (Thakurda f01s007, 425 s); on Bharat maps and papers positive rewording did not stop FLUX lettering (51 of 69 v3 winners still lettered).",
+   "evidence": "film-01.mp4 425.6 s; Bharat v3 blind reviews",
+   "covers": [
+    "picture.premium"
+   ],
+   "gate": {
+    "kind": "lint",
+    "ref": "L3"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-007",
+   "date": "2026-12-09",
+   "title": "Lettering on maps survives positive prompt rewrites",
+   "what": "FLUX.1-schnell draws labels on maps whatever the positive wording; the cure is not more words. Open: decide a map route (hand-drawn vector maps, blank-map plates with real lettering added in post, or accept garble) before the next map shot is requested.",
+   "evidence": "Bharat Ch1 v3 chunks 1-2: 51 of 69 winners flagged for lettering by 2+ reviewers",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-008",
+   "date": "2026-12-09",
+   "title": "Narration-timed sound needs word times, which the record does not keep",
+   "what": "sound-cues places foley on a word's onset, but scene-voice and timing.json keep only unit spans, so word times are estimated (about +-0.15 s). Open: keep word timestamps from each narration take (a transcription with word timestamps stored beside the scene-voice record) so sharp sounds land exactly.",
+   "evidence": "Thakurda f01s001-f01s028: units split finer than a block's sentences; no word-level alignment file exists in the title root",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-009",
+   "date": "2026-12-09",
+   "title": "Outline loss, pupils and fingers need a strict look, and the outline had no gate",
+   "what": "The owner rated the Thakurda cut 3/10 for hand and finger anomalies, identity drift and outlines that thinned while a figure moved. Gates covered pupils (facegate), still hand attachment and identity, but nothing measured a figure's dark outline over a take. eav/edgegate.py now measures outline density per 3x3 cell over a take (loss, flicker, smear, fade) and writes a reference-versus-weakest-frame sheet; shotscore counts it in the anatomy score as `edges`. It is uncalibrated (a survey of 60 Thakurda takes: 32 pass, 16 review, 12 fail, many from a figure leaving a cell), so a gate fail is a review, never an automatic redo (shotscore.EDGES_CAN_FAIL). The protocol (references/anomaly-review.md) makes doubt a defect: a hand, pupil, finger or outline not seen at full size is unassessed, never ok.",
+   "evidence": "Owner review 9 Dec 2026 (3/10); edgegate survey of 60 film_clips takes (scratchpad edge_survey); tests/test_edgegate.py",
+   "covers": [
+    "picture.quality"
+   ],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_edgegate.py::test_shotscore_edge_fail_is_review_until_calibrated"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-010",
+   "date": "2026-12-14",
+   "title": "An edit model given a face anchor pastes the anchor instead of editing the face",
+   "what": "Qwen-Image-Edit-2511 given a close-up anchor as image 2 for an identity fix on an existing still pasted it whole (16 of 22 candidates in legs 05-08, every item of leg 12; about a third of US$21.55). The import check (eav/importcheck.py) flags a candidate closer to a ref than to its source as ref_paste and pick refuses it without a recorded --override-ref-paste; the builder lint S1 refuses refs on an existing still without refs_purpose. An identity or costume fix of an existing still is text-only, in the bible's words.",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows); legs 05-08 and 12",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_reference_gates.py::test_a_candidate_that_is_its_reference_fails_and_an_edit_of_its_source_passes"
+   },
+   "status": "gated",
+   "defect_kind": "ref_paste"
+  },
+  {
+   "id": "LR-011",
+   "date": "2026-12-14",
+   "title": "A large GPU batch starts with a pilot",
+   "what": "A batch of more than 20 candidates starts with a pilot job of at most 6 items covering each instruction kind; the rest builds only after the pilot's canon review (eav.batch-canon-review/1) passes at least 0.8 of its items (eav/pilot.py, checked by job edit).",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_reference_gates.py::test_pilot_rules"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-012",
+   "date": "2026-12-14",
+   "title": "A RunPod job past the route limit was refused after it had reserved",
+   "what": "18 Qwen-edit candidates (worst case 11043 s) were refused at request time although the build had already reserved. Measured on an A100 80GB: about 185 s and US$0.12 per candidate, about 200 s model load. job edit now names the leg count and refuses before reserving when the worst case passes FUNCTION_TIMEOUT_S - 60 (colab_jobs.route_legs).",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_reference_gates.py::test_the_leg_count_is_named"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-013",
+   "date": "2026-12-14",
+   "title": "Edit picks reach film --shots only after adoption",
+   "what": "Picks from an edit job were ignored by film --shots until each was adopted into a scene-bound stills job. pick now writes picks/<job>.adopt-<scene>.json and prints the adopt command; film --shots warns about a newer unadopted edit pick of a shot's still.",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_edit.py::test_an_edit_pick_prints_its_adopt_command_and_writes_the_spec"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-014",
+   "date": "2026-12-14",
+   "title": "Seven scenes linted clean on embedded timing older than their timing file",
+   "what": "plan-shots refuses (Stop) when input.json's embedded timing differs from <scene>.timing.json in its rows, words or start/end beyond 1 ms.",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows); review/remap-20261214/plan-review.md",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_reference_gates.py::test_stale_embedded_timing_is_named"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-015",
+   "date": "2026-12-14",
+   "title": "The bible's anchor must be the owner's frozen pick and its text must describe that image",
+   "what": "Kailas's anchor showed a goatee, full hair and black brows while the owner had picked a bald crown and a white moustache; every fix that used it inherited the error. refpipe-freeze now binds each frozen anchor into the bible (anchor_files[state] by path and sha256) and tells root to rewrite the appearance text to that image.",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_refsheets.py::test_bind_bible_names_each_frozen_anchor_and_refuses_an_unknown_character"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-016",
+   "date": "2026-12-14",
+   "title": "A scene's costume state was left out of its instructions",
+   "what": "Kailas wears a formal white pagri on the visit day (f01s020-f01s022); round 1 omitted it. Builder lint S7 refuses an instruction that names a character but not the scene's costume-state words, unless the item carries that state's frozen anchor.",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_reference_gates.py::test_s7_the_scene_costume_state_words_are_named"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-017",
+   "date": "2026-12-14",
+   "title": "An instruction kept an item the bible's review_list forbids",
+   "what": "The round-1 f01s027-5 instruction kept spectacles. Builder lint S8 refuses an instruction that keeps or adds a review_list item of a character it names.",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_reference_gates.py::test_s8_keeping_a_review_list_item_is_refused_and_removing_it_is_not"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-018",
+   "date": "2026-12-14",
+   "title": "Edits returned letterbox bars and dark strips",
+   "what": "f01s027-5 and f01s028-8 came back with black bars and f01s026-4 with a dark 8-9 px bottom strip. The import check records black_bands as a defect row and pick prints the fix recipe centre_crop_rescale (local CPU).",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_reference_gates.py::test_a_dark_strip_with_a_step_is_a_band_and_a_dark_wall_is_not"
+   },
+   "status": "gated",
+   "defect_kind": "black_bands"
+  },
+  {
+   "id": "LR-019",
+   "date": "2026-12-14",
+   "title": "Re-mapped cuts split word pairs and were approved unheard",
+   "what": "f01s005, f01s024 and f01s001 split word pairs with less than breath_min of silence. plan-shots --approve lists them as unheard_splits, qc fails heard_splits until each is marked with eav heard (by whom, when) or moved.",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows); review/remap-20261214/plan-review.md",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_reference_gates.py::test_a_cut_after_a_short_breath_is_unheard_until_marked"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-020",
+   "date": "2026-12-14",
+   "title": "Each leg is canon-reviewed against the bible before picks",
+   "what": "Each leg's candidates were reviewed by an independent reviewer against the bible (schema eav.batch-canon-review/1) before picks; that review is the pilot gate's input and the required step before every pick (references/reference-pipeline.md, checklist).",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "pilot.REVIEW_SCHEMA"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-021",
+   "date": "2026-12-14",
+   "title": "CPU retouch handles small marks, never figures",
+   "what": "Local retouch (at most 3% of the frame per region, 6% in all) handled lettering, marks, thin rods and cables; faces, hands, figures and recolours are GPU work (references/reference-pipeline.md, decision table).",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "retouch.MAX_TOTAL_FRAC"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-022",
+   "date": "2026-12-14",
+   "title": "Next: named an unrelated old job after a build",
+   "what": "After job edit and supersede the CLI printed Next: for film-clips-c4d46833. The Next: printed after a build names the job just built.",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_reference_gates.py::test_next_names_the_job_just_built"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-023",
+   "date": "2026-12-14",
+   "title": "Spend facts sit beside every request",
+   "what": "modal-request --backend runpod prints the expected cost at the measured rate next to the worst case and the need of every open RunPod request, and stops on a balance read as low; the runpod-jobs workflow's preflight step reads the balance before any paid step and refuses an unread or short one (preflight-spend --runpod-requests).",
+   "evidence": "Thakurda 14 Dec 2026 RunPod batch: review/batch-20261214-canon/legs-*.json, decisions.jsonl (14 Dec rows)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_runpod.py::test_the_balance_preflight_gates_every_paid_step"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-024",
+   "date": "2026-12-14",
+   "title": "A word that names an object as well as a body part is drawn as the object",
+   "what": "The round-2 pilot told Qwen-Image-Edit-2511 to give Kailas \"a bald crown with a fringe of short white hair\"; 3 of the 7 candidates with that phrase drew a gold king's crown on his head. references/lexical-hazards.json lists such words (crown first, each with its evidence and the words to say instead: \"the top of his head, smooth bare skin\"); eav/lexlint.py refuses them in stills, sheets and edit builds, in refpipe-compose output and (speclint S9) in the world bible's appearance texts unless the item or character carries a \"lexical_ok\" reason, and an edit that changes a head needs \"crown, king's crown, tiara\" in its negative (compose adds it).",
+   "evidence": "Thakurda round-2 pilot edit-thakurda-batch-20261214-r2p2: f01s016-5 c1 and c3, f01s018-10 c1 (root, 14 Dec 2026)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_reference_gates.py::test_a_listed_word_is_refused_in_every_builder_kind_unless_the_item_says_why"
+   },
+   "status": "gated",
+   "defect_kind": "lexical_object"
+  },
+  {
+   "id": "LR-025",
+   "date": "2026-12-14",
+   "title": "A job's candidate count never overwrites an item's own count in silence",
+   "what": "job stills set every item to the --candidates flag or the title's stills_candidates, so a redo item that asked \"candidates\": 3 was built with c1 only and nothing said so. It now refuses (exit 2) and names each item whose own count differs, until the spec and the count agree (drop the item's count, pass --candidates with it, or build those items as their own job).",
+   "evidence": "Thakurda RunPod stills job stills-thakurda-batch20261214-f01s028-11: specs/stills-film-01-r2-f01s028-11-r1.json asks 3 for f01s028-11, inputs.zip job.json holds f01s028-11--c1 only (14 Dec 2026)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_shotplan.py::test_job_stills_candidates_flag_sets_every_item"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-026",
+   "date": "2026-12-14",
+   "title": "An intended gate check that did not run blocks the pick",
+   "what": "The same RunPod stills job's gate.json said \"face check did not run: model not loaded\" and \"hand check did not run: RuntimeError: hand model not loaded\" (pass false, needs_review true); pick only warned, because needs_review is advisory until gate-calibration.json exists. A face, hand, period or anchor check that did not run is now level \"unrun\": pick and adopt refuse it, calibrated or not, until the gate is rerun or a reviewer looks and records --override KEY=\"<what you saw>\"; import prints GATE NOT RUN with the candidate keys.",
+   "evidence": "Thakurda RunPod stills job stills-thakurda-batch20261214-f01s028-11 gate.json (14 Dec 2026); the RunPod pod installs mediapipe at run time inside the stills cell (templates/stills_cell.py.txt _load_models), on runpod/pytorch ubuntu2404, unlike the Modal image",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_cli.py::test_an_intended_gate_that_did_not_run_blocks_before_calibration_and_import_names_it"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-027",
+   "date": "2026-12-14",
+   "title": "A face-free close-up drifted to a photoreal look",
+   "what": "FLUX.1-schnell drew a hands-only close-up (f01s028-11) photoreal. Owed: a lead medium phrase in positive words (\"A hand-drawn 2D animated film frame, clean ink outlines and flat cel colours.\"), measured on face-free close-ups first. Not gated: the stills cell's look_first already encodes the house style first (the prompt's tail is not where the style sat at encode), and the wording of HOUSE_STYLE, look_first and the content-only prompt rule (references/visual-style.md) are the owner's approved style; a change needs the owner.",
+   "evidence": "Thakurda RunPod stills job stills-thakurda-batch20261214-f01s028-11: prompt of about 167 calibrated T5 tokens, style pack prefix first and house style last in job.json (14 Dec 2026)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-028",
+   "date": "2026-12-14",
+   "title": "An edit item names every canon fault its source still already has",
+   "what": "Legs r2-01/02 passed independent review at 0.4: most failed candidates kept a canon fault of their source still (Kailas with a full head of hair, a cap or black eyebrows) while the instruction fixed something else (a passer-by, the hands). job edit runs the source canon pass (eav/sourcecanon.py, S10): an item whose source still's still-review record holds an open fault the item does not list in \"source_faults\" (fixed in its instruction) or \"source_faults_later\" (a sequenced job on the pick) is refused before anything is reserved; on reference-v1 a source with no canon review is refused too. Render defects bound to a camera are skipped; a frozen plate needs no review.",
+   "evidence": "Thakurda round 2, legs edit-thakurda-batch-20261214-r2-01 and r2-02: independent review pass rate 0.4 (coordinator, 14 Dec 2026)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_reference_gates.py::test_a_source_fault_the_item_does_not_name_is_refused_on_every_pipeline"
+   },
+   "status": "gated",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-029",
+   "date": "2026-12-14",
+   "title": "Light bands along an outline and glows in an eye's white are not CPU retouch",
+   "what": "The local inpaint retouch smeared skin tone into the wall and left grey hair where a light band of hair ran along a character's outline against a background of another colour, and pulled the iris colour into the white of an eye as speckle where a glow sat next to the iris. Both are GPU edits (reference-pipeline.md section 10). Owed: a retouch check that refuses a region touching an outline between two colour areas or an eye; until then the table is the rule.",
+   "evidence": "Thakurda round 2 local retouches (coordinator, 14 Dec 2026)",
+   "covers": [],
+   "gate": null,
+   "status": "open",
+   "defect_kind": null
+  },
+  {
+   "id": "LR-030",
+   "date": "2026-12-18",
+   "title": "A reference is judged by its attributes at the film's own framing when the framing differs",
+   "what": "Matched-view comparison asked a scientifically framed shot to be read against a differently framed reference. The owner approved attribute-based comparison with the same threshold; the method is the contract's, fixed before the work is judged, and a mandatory attribute that cannot be assessed keeps INSUFFICIENT EVIDENCE.",
+   "evidence": "docs/media-studio/OWNER_AMENDMENTS_20261217.md section F (18 Dec 2026)",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_refcompare.py::test_a_matched_view_requirement_refuses_an_attribute_record"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-031",
+   "date": "2026-12-23",
+   "title": "A repaint changes nothing outside its declared box",
+   "what": "A still repaired by paint must differ from its source only inside the declared box; the builder of batch g8 enforces this for its own box, and nothing did for other repaints.",
+   "evidence": "docs/media-studio/direction/thakurda/repair-assets-20261223g8/make.py (MOUTH_BOX); commit 9ffba1af",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.paint_box"
+   },
+   "status": "gated",
+   "stages": [
+    "picture"
+   ]
+  },
+  {
+   "id": "LR-032",
+   "date": "2026-12-23",
+   "title": "A review that accepts clips names each clip's full sha256",
+   "what": "An acceptance that names no hash, or a prefix, cannot be bound to the bytes the build takes (PI-0183). The check reads the hashes, not the verdict.",
+   "evidence": "PI-0183; docs/media-studio/direction/earth/v10-globe-clip-retest-20261223.md",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.accept_hash"
+   },
+   "status": "gated",
+   "stages": [
+    "clip",
+    "assembly",
+    "master"
+   ]
+  },
+  {
+   "id": "LR-033",
+   "date": "2026-12-23",
+   "title": "A hand-off's files match their record, and frames are slot plus handles",
+   "what": "An upload is not a delivery and a slot one frame short exposed the old picture: the files must have the recorded sha256, size and frame count, and frames = slot + handles (PI-0175, PI-0176, PI-0179). It does not compare the slot with the cut's own next cut point.",
+   "evidence": "PI-0175, PI-0176, PI-0179; docs/media-studio/direction/thakurda/j4-h5-context-review-20261223.md",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.handoff_match"
+   },
+   "status": "gated",
+   "stages": [
+    "clip",
+    "handoff",
+    "assembly",
+    "master"
+   ]
+  },
+  {
+   "id": "LR-034",
+   "date": "2026-12-23",
+   "title": "A matched set is replaced together",
+   "what": "Replacing one shot of a matched set flashes an old frame and joins two rooms (PI-0181): all members or none, and no withdrawn file. The frames either side still need eyes.",
+   "evidence": "PI-0181; docs/media-studio/direction/thakurda/shot4-original-check-20261223.md",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.set_complete"
+   },
+   "status": "gated",
+   "stages": [
+    "handoff",
+    "assembly"
+   ]
+  },
+  {
+   "id": "LR-035",
+   "date": "2026-12-23",
+   "title": "A clip's file name is one the assembler finds",
+   "what": "A rebuilt diagram clip named -r2 is not matched by the assembly plan's name pattern (PI-0182).",
+   "evidence": "PI-0182; production/audiovisual/earth-stops/assembly/plan.py SHOT_FILE",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.plan_name"
+   },
+   "status": "gated",
+   "stages": [
+    "clip",
+    "handoff",
+    "assembly"
+   ]
+  },
+  {
+   "id": "LR-036",
+   "date": "2026-12-23",
+   "title": "The edit list takes each shot's newest accepted clip",
+   "what": "Earth V10 was built with the old shot 06: an input list still named the version 9 clip and the edit list marked the accepted rebuild SUPERSEDED (finding V10-M1). An accepted replacement that the edit list does not use is a refused build.",
+   "evidence": "PI-0184; docs/media-studio/direction/earth/fv1-full-master-review-320dc5033544.md V10-M1",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.edit_current"
+   },
+   "status": "gated",
+   "stages": [
+    "assembly",
+    "master"
+   ]
+  },
+  {
+   "id": "LR-037",
+   "date": "2026-12-23",
+   "title": "The watermark never covers on-screen text",
+   "what": "The top-right logo watermark, laid over Earth V10, would have covered captions, labels or a chart title in 16 shots. Owner rule: never, in any frame; the text or framing moves, or the mark is left off for those frames. The check reads the unwatermarked picture and finds glyph-sized edges under the mark; it misses faint, fading, low-contrast and very small text, so a reviewer still looks.",
+   "evidence": "docs/media-studio/direction/earth/watermark-collisions-20261223.md; references/bookends.md, Logo watermark",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.watermark_clear"
+   },
+   "status": "gated",
+   "stages": [
+    "clip",
+    "master"
+   ]
+  },
+  {
+   "id": "LR-038",
+   "date": "2026-12-23",
+   "title": "A held frame carrying text takes no watermark",
+   "what": "The first viewing copy of Earth's end sequence laid the mark over the held credits card (frames 0-47): the overlay was told only about the logo video. The end sequence now runs the watermark detector on its own unwatermarked picture and records the frames with no mark; the assembler reads them from the record.",
+   "evidence": "skills/earnalism-audiovisual/software/scripts/end_sequence.py (mark_off); production/audiovisual/earth-stops/media/end-sequence-v2/earth-end-sequence-v2.json",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_end_sequence.py::test_no_mark_over_a_hold_with_text"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-039",
+   "date": "2026-12-23",
+   "title": "A change of the watermark's size reruns watermark_clear on every clip",
+   "what": "The lockup grew to 40 percent of the frame width after Earth's clips had been checked at the earlier size, and many of them then carried lettering under the mark. A change of the watermark's size or place reruns film-check --stage clip watermark_clear on every clip of every unfinished film before the size is reported done, and the collisions are fixed or listed with their mark-off frames. The check finds candidates only, so the flagged ranges and the rebuilt frames are still looked at.",
+   "evidence": "docs/media-studio/direction/earth/v11-picture-fixes-20261223.md",
+   "covers": [],
+   "gate": {
+    "kind": "test",
+    "ref": "tests/test_watermark.py::test_a_size_change_reruns_the_clip_check"
+   },
+   "status": "gated"
+  },
+  {
+   "id": "LR-040",
+   "date": "2026-12-24",
+   "title": "No near silence of a second in a master",
+   "what": "Earth v1 had about two seconds under -60 dB before the end music. The check reads the level only, not whether a pause is meant.",
+   "evidence": "PI-0208; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.quiet_gaps"
+   },
+   "status": "gated",
+   "stages": [
+    "assembly",
+    "master"
+   ]
+  },
+  {
+   "id": "LR-041",
+   "date": "2026-12-24",
+   "title": "A file record matches its files and its master",
+   "what": "Earth v1's thumbnail record named an older master. The check compares bytes, not what a picture shows.",
+   "evidence": "PI-0209; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.record_files"
+   },
+   "status": "gated",
+   "stages": [
+    "handoff",
+    "master"
+   ]
+  },
+  {
+   "id": "LR-042",
+   "date": "2026-12-24",
+   "title": "Unit signs and one spelling on screen",
+   "what": "'-178 C', '5 N' and two spellings of per cent reached the v1 picture. The check reads the strings given, not the picture.",
+   "evidence": "PI-0210; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.screen_text"
+   },
+   "status": "gated",
+   "stages": [
+    "clip",
+    "assembly",
+    "master"
+   ]
+  },
+  {
+   "id": "LR-043",
+   "date": "2026-12-24",
+   "title": "Every rights row is dated and its noted digests exist",
+   "what": "An undated row and a stale digest in a note. A date anywhere in the row satisfies it; it judges no right.",
+   "evidence": "PI-0211; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.rights_rows"
+   },
+   "status": "gated",
+   "stages": [
+    "assembly",
+    "master"
+   ]
+  },
+  {
+   "id": "LR-044",
+   "date": "2026-12-24",
+   "title": "A later build leaves the registered baseline's files as they were",
+   "what": "A revision's build would have overwritten the baseline's inputs and output; a new version gets its own directory.",
+   "evidence": "PI-0212; docs/media-studio/direction/earth/full-master-review-4f2313eebf14-20261224.md",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.baseline_intact"
+   },
+   "status": "gated",
+   "stages": [
+    "assembly",
+    "master"
+   ]
+  },
+  {
+   "id": "LR-045",
+   "date": "2026-12-24",
+   "title": "A reviewer's suggested fix is checked against the frozen contract before a maker gets it",
+   "what": "Three fixes suggested by a whole-film review (drop a required text line, draw field lines the scene forbids, remove a required strike-through) went into a maker brief unchecked; the other agent caught them before a build. Read the scene's must_show and must_not_show for every suggested fix first. Owed: a program check.",
+   "evidence": "PI-0220; docs/media-studio/direction/earth/full-master-review-b8f9d20deafd-20261224.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-046",
+   "date": "2026-12-24",
+   "title": "Every clip is decoded in full before it is pinned",
+   "what": "A clip passed a packet count although most of its frames would not decode. The title's pinning tool now counts decoded frames and refuses on a decode error. Owed: the same check in the skill's film-check.",
+   "evidence": "PI-0221; docs/media-studio/direction/earth/v18-fix-handoff-20261224.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-047",
+   "date": "2026-12-25",
+   "title": "Rights first: no render reads a file that is not cleared for commercial use",
+   "what": "The Earth film's diagram globes and one shot were built with maps from a mirror whose commercial use nobody had verified. The rights record said so, but only the release gate read it, after the master; the shots had to be redrawn. Every outside file a render or mix reads must be checked against the rights record, with all it was made from, before it is used; a picture or assembly stage check that names none fails.",
+   "evidence": "PI-0231; docs/media-studio/direction/earth/row-evidence-20261225.md (R-E2)",
+   "covers": [],
+   "gate": {
+    "kind": "policy",
+    "ref": "filmcheck.inputs_rights_cleared"
+   },
+   "status": "gated",
+   "stages": [
+    "picture",
+    "assembly"
+   ],
+   "required": true
+  },
+  {
+   "id": "LR-048",
+   "date": "2026-12-25",
+   "title": "A build proves every replacement was imported, and one SEND BACK outlasts any ACCEPT",
+   "what": "A release build checked only that no clip was pending, so a copy of the shot list made before the redrawn clips were imported would have built with the old clips; and verdicts were settled file by file, so an ACCEPT in one report could stand beside a SEND BACK of the same clip in another. Before assembly and after it, compare every replacement handed off with the clip in use and in the edit list, require a written disposition for any that is not used, and settle verdicts over all reports together, failing closed. Owed: the same check in the skill, not only in the title's build.",
+   "evidence": "production/audiovisual/earth-stops/master-v20/test_verdicts_and_lanes.py; pull request 136 comment 8056339462",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-049",
+   "date": "2026-12-25",
+   "title": "A thumbnail or cover is a claim: check its picture against its words, and remake it from the final master",
+   "what": "A thumbnail script still read an older master, and one image put a headline about the stopped Earth over a real photograph of today's rotating Earth, which presents the photograph as something it is not. Remake every thumbnail, cover, poster and Short from the final master, and review each with its words: a hypothetical headline goes only over a render or a drawn diagram.",
+   "evidence": "docs/media-studio/direction/earth/clearance-v5-20261225.md; production/audiovisual/earth-stops/release/make_thumbnails.py",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-050",
+   "date": "2026-12-25",
+   "title": "Shots joined by a hard cut on one plate are built and reviewed as a pair",
+   "what": "Each clip was rebuilt and accepted alone; shrinking one diagram to clear a label made the globe and orbit jump at the cut from the shot before. A change to the framing of one shot in such a pair is rebuilt and reviewed with its neighbour, with the two boundary frames compared.",
+   "evidence": "docs/media-studio/direction/earth/clip-review-v20b2-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  }
+ ]
 }
