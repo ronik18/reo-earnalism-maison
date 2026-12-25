@@ -4,7 +4,7 @@
     measure_rd4.py MASTER.mp4 [--edl EDL.json] [--clip NN=FILE ...] [--json OUT.json] [--stride 1]
     measure_rd4.py --clips   [--edl EDL.json] [--clip NN=FILE ...] ...      (no master: the EDL's own clips, one by one)
 
-For every sampled frame of every rendered-plate shot (the composite lane of the EDL, less shot 4's three small globes, the
+For every sampled frame of every rendered-plate shot (the earth-scene lane of the EDL, less shot 4's three small globes, the
 NASA photograph of shot 24, the NASA composite of shot 34 and the credits card) it reads two things from the pixels:
   fill    a circle fitted to the planet's limb (planet against black sky), as the part of the 1920x1080 frame it covers;
   cover   the part of that visible disc under overlay panels: every bordered box or panel found by its border colour,
@@ -244,7 +244,7 @@ def main():
         ap.error("give a MASTER or --clips")
     edl = json.loads(Path(a.edl).read_text())["shots"]
     repl = {int(k): v for k, v in (x.split("=", 1) for x in a.clip)}
-    rows = [r for r in edl if "/composite" in r["source"]["path"] and r["shot"] not in NOT_RENDERED | NOT_PLATE]
+    rows = [r for r in edl if r["plan_lane"] == "earth-scene" and r["shot"] not in NOT_RENDERED | NOT_PLATE]   # the contract's lane, not the folder
     if a.only:
         rows = [r for r in rows if r["shot"] in a.only]
 

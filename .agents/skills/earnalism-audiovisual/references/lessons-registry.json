@@ -826,6 +826,16 @@
    "covers": [],
    "gate": null,
    "status": "open"
+  },
+  {
+   "id": "LR-062",
+   "date": "2026-12-25",
+   "title": "A contract measure is reported only from the measure itself",
+   "what": "A redraw shrank a globe below a third of the frame; the build's shot-plan tally still counted it and was reported as a pass of the planet-share row. The measuring script also skipped shots by folder name. Report a threshold only from the script that measures it, select shots by their lane, and measure redrawn earth-scene clips before the build.",
+   "evidence": "production/audiovisual/earth-stops/master-v21/records/rd4-v21-20261225.json",
+   "covers": [],
+   "gate": null,
+   "status": "open"
   }
  ]
 }
