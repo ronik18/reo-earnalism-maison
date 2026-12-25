@@ -1,5 +1,9 @@
 # Version 8 assembly (master-v23): what is left, how to build, what the release gate needs afterwards
 
+> Update, 25 December: both writers named below as missing now exist (`sound/gemini-review/v23/build_packets.py`,
+> `master-v23/write_measurements.py`, 38 offline tests). Only the picture packet `es-v23-video-01` is built and sent;
+> the sound result reused is v7's `es-v22-audio-01`, and there is no `es-v23-audio-01`.
+
 Copied from master-v22. Narration, Mix 7, captions v7.6, timing v7, description v11, watermark, frame count 13323 and
 `join_end.py` are version 7's. Contract v18. Nothing in master-v22* or master-v23a to d is written by these scripts.
 
