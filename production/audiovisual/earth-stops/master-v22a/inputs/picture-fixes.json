@@ -6,24 +6,48 @@
    "shot": 1,
    "folder": "composite-master-v22a",
    "file": "shot-01.mov",
-   "sha256": "60e4cef32f64c151f0c984808e93e9793abc879d41392892e34a5ac53fb5c5b8",
-   "bytes": 6009725,
+   "sha256": "b8f7382dc74c65377771c8ddae2dae07d2c2ec9cc4b40fc30b241d60de3b528d",
+   "bytes": 6002998,
    "frames": 251
   },
   {
    "shot": 2,
    "folder": "diagram-master-v22a",
    "file": "shot-02.mov",
-   "sha256": "182bb5f28df2452b3b1b854e8e1759617f7efca54dca4645eba1dbe15f152251",
-   "bytes": 101931570,
+   "sha256": "d0e6144eb1a0121f1e1a995b97e9371d9518e5de2e011eb6763b4a215da33f66",
+   "bytes": 102918940,
    "frames": 107
+  },
+  {
+   "shot": 3,
+   "folder": "composite-master-v22a",
+   "file": "shot-03.mov",
+   "sha256": "509f924335550eb5989131d0c4b0f5c5067808fb596bb44206c377b046034275",
+   "bytes": 1117332,
+   "frames": 221
+  },
+  {
+   "shot": 4,
+   "folder": "composite-master-v22a",
+   "file": "shot-04.mov",
+   "sha256": "1cfe883bc5a7948dd0a98f5f4fc618ea64145a6f54d199efcc56be80e68dfa95",
+   "bytes": 225361564,
+   "frames": 218
+  },
+  {
+   "shot": 5,
+   "folder": "composite-master-v22a",
+   "file": "shot-05.mov",
+   "sha256": "1574457c212e3d5ca34049d23d745d915233e497fe556206edb9269769ddfee7",
+   "bytes": 9243822,
+   "frames": 103
   },
   {
    "shot": 6,
    "folder": "diagram-master-v22a",
    "file": "shot-06-finished.mp4",
-   "sha256": "22165ab75366914399d0aa247bc9c1340d204c29e40f66f72bfa571282dc8808",
-   "bytes": 17467271,
+   "sha256": "a17f326ba2e40429b9f3552ef340d718d8f7b457adca30b82d54ac24cc60a120",
+   "bytes": 17373513,
    "frames": 258
   },
   {
@@ -35,35 +59,83 @@
    "frames": 226
   },
   {
+   "shot": 8,
+   "folder": "composite-master-v22a",
+   "file": "shot-08.mov",
+   "sha256": "6a7245b02c24815f9093fee4e1e4914dc5f69589e50c5df672b22bbb39d6aee2",
+   "bytes": 286767245,
+   "frames": 234
+  },
+  {
    "shot": 9,
    "folder": "diagram-master-v22a",
    "file": "shot-09-finished.mp4",
-   "sha256": "e194f20ec7dfd05455568deb74a38c0a677738fb008a186f6d6d5907e96c0119",
-   "bytes": 12660974,
+   "sha256": "d7c7f65776839c0604f1369934580316a884621960ae36dcbc3f7e551fc93799",
+   "bytes": 12644432,
    "frames": 185
+  },
+  {
+   "shot": 10,
+   "folder": "diagram-master-v22a",
+   "file": "shot-10-finished.mp4",
+   "sha256": "079ea8ec96f582fc7a117dc8ba908e61ca5f7912a226a49fb7ea0d5f7da17924",
+   "bytes": 6118837,
+   "frames": 234
+  },
+  {
+   "shot": 11,
+   "folder": "diagram-master-v22a",
+   "file": "shot-11-finished.mp4",
+   "sha256": "57fafc2a8417d2b49b49eb27906890f543ecefbf56ac73f0f7d751408c6bfcee",
+   "bytes": 3648755,
+   "frames": 157
+  },
+  {
+   "shot": 12,
+   "folder": "diagram-master-v22a",
+   "file": "shot-12-finished.mp4",
+   "sha256": "4e425eef584ea48d5139576be3e567440d162b632500ace2dce598f05c5cb3e0",
+   "bytes": 3872711,
+   "frames": 166
+  },
+  {
+   "shot": 13,
+   "folder": "composite-master-v22a",
+   "file": "shot-13.mov",
+   "sha256": "0253bb5b7ed144333e7c280902a6c87cfea78b03f2ed0384e78398ac30db60cd",
+   "bytes": 198515507,
+   "frames": 142
+  },
+  {
+   "shot": 14,
+   "folder": "diagram-master-v22a",
+   "file": "shot-14-finished.mp4",
+   "sha256": "1d4430ef589e4015252f9fecc797e983fa5c73eef72c149f67d8c096b3a5fdd0",
+   "bytes": 10193085,
+   "frames": 283
   },
   {
    "shot": 17,
    "folder": "diagram-master-v22a",
    "file": "shot-17-finished.mp4",
-   "sha256": "ed218a8b59385a420e723547194e06524fb06087fa015b98c918db0e7ed03104",
-   "bytes": 8803226,
+   "sha256": "f113cdf466c4424e473b86446e5e0c2490f664a89c8bc479c15bea0e957a86b4",
+   "bytes": 7774622,
    "frames": 278
   },
   {
    "shot": 20,
    "folder": "diagram-master-v22a",
    "file": "shot-20-finished.mp4",
-   "sha256": "569b2047884faffe4fd1ab69f116135e976ee2e1ba07cf739f458da4a6a3604e",
-   "bytes": 5664650,
+   "sha256": "86e64e7a188eddd39513c61f70561dfd418f7ecbe2766f0c9abeb3160bed4c42",
+   "bytes": 5778406,
    "frames": 204
   },
   {
    "shot": 54,
    "folder": "diagram-master-v22a",
    "file": "shot-54-finished.mp4",
-   "sha256": "b4d01ef4bdfd174d615220eb476ccd1ce390cce74eef5a3a8c2926630d237602",
-   "bytes": 13073936,
+   "sha256": "752357e50622db7f9fc2287aef5196f481d9161abb95d5d1a3809599116d6d70",
+   "bytes": 12987038,
    "frames": 358
   }
  ]

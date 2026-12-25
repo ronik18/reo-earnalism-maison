@@ -3,6 +3,54 @@
  "rows": [],
  "pending": [
   {
+   "shot": 21,
+   "folder": "composite-master-v22b",
+   "file": "shot-21-finished.mp4",
+   "sha256": "ea3405635ecf1e9121aeaba91f89290d605bf1b562db092f377022c701bff75f",
+   "bytes": 9076847,
+   "frames": 263
+  },
+  {
+   "shot": 22,
+   "folder": "composite-master-v22b",
+   "file": "shot-22-finished.mp4",
+   "sha256": "a827c706f144d117e2c5a05e76b27fccb72e53279f14d68582a2baef600b5287",
+   "bytes": 8540780,
+   "frames": 302
+  },
+  {
+   "shot": 23,
+   "folder": "composite-master-v22b",
+   "file": "shot-23.mov",
+   "sha256": "ce35dca8e212927ca66764bf39ab9c84afc85509c20e6b1e56230c02355dee97",
+   "bytes": 744968,
+   "frames": 75
+  },
+  {
+   "shot": 24,
+   "folder": "composite-master-v22b",
+   "file": "shot-24.mov",
+   "sha256": "f8108868a7c07257e0cf91c7df5d645abe23c32169559f72da5eee251b76115e",
+   "bytes": 65710494,
+   "frames": 88
+  },
+  {
+   "shot": 25,
+   "folder": "composite-master-v22b",
+   "file": "shot-25-finished.mp4",
+   "sha256": "abd19b95cbecef5a27b9b58c2039839882c11695581ba35ac96ad0cc6dbbcd15",
+   "bytes": 6443846,
+   "frames": 152
+  },
+  {
+   "shot": 28,
+   "folder": "composite-master-v22b",
+   "file": "shot-28-finished.mp4",
+   "sha256": "66c2673d29abe03f5acfd966a780cd09ee6ccc19c4c8083118b2b41b7c9b572a",
+   "bytes": 3841256,
+   "frames": 133
+  },
+  {
    "shot": 30,
    "folder": "diagram-master-v22b",
    "file": "shot-30-finished.mp4",
@@ -11,44 +59,100 @@
    "frames": 381
   },
   {
+   "shot": 32,
+   "folder": "composite-master-v22b",
+   "file": "shot-32-finished.mp4",
+   "sha256": "2c7872546d1cb03811656fa80ca06b7e37f18d94472baf9e01be186d407db377",
+   "bytes": 4189695,
+   "frames": 166
+  },
+  {
    "shot": 33,
-   "folder": "diagram-master-v22b",
+   "folder": "composite-master-v22b",
    "file": "shot-33-finished.mp4",
-   "sha256": "c6b2fa2c0177bc286abffacf6b561d190b20799b84d8118c7b7241200cc181b7",
-   "bytes": 5012115,
+   "sha256": "4eb1473cc2019266b9e2a2ffea5d1055661a876b36a90dcee5a5df9122185f36",
+   "bytes": 4821112,
    "frames": 234
   },
   {
+   "shot": 34,
+   "folder": "composite-master-v22b",
+   "file": "shot-34.mov",
+   "sha256": "3496490f82fa2b86ac46a0d97ae905dde1a4545237cfb9cdce8864e0af6a95b6",
+   "bytes": 301868174,
+   "frames": 156
+  },
+  {
    "shot": 35,
-   "folder": "diagram-master-v22b",
+   "folder": "composite-master-v22b",
    "file": "shot-35-finished.mp4",
-   "sha256": "9f0dbaa0794cf394e879e634f3795c48ab8d9feb76a598a76f2661718f042a21",
-   "bytes": 804845,
+   "sha256": "957d8d76812c97838261d2df5079e45535fcd498ae36c601f09797ce2bee5536",
+   "bytes": 742755,
    "frames": 208
   },
   {
    "shot": 41,
-   "folder": "diagram-master-v22b",
+   "folder": "composite-master-v22b",
    "file": "shot-41-finished.mp4",
-   "sha256": "bc54915d739ba541c3f40722a22cb846c5e16255f16738a9c3dd1af1671274ab",
-   "bytes": 2126147,
+   "sha256": "f27585e9e5b00acf6f7bb6977965103fe497dd5faf4f185f8d63977fb5164ca2",
+   "bytes": 2891841,
    "frames": 295
   },
   {
+   "shot": 55,
+   "folder": "composite-master-v22b",
+   "file": "shot-55-finished.mp4",
+   "sha256": "8f8068bc87a0cb73500df7d1fdc337ce16fefb27a942e94aa86f0d001552e480",
+   "bytes": 4600388,
+   "frames": 216
+  },
+  {
+   "shot": 56,
+   "folder": "composite-master-v22b",
+   "file": "shot-56.mov",
+   "sha256": "751077b367d171904f44d5360f54434c31cebaefee3ee22e41183026bb8dbbb5",
+   "bytes": 1651615,
+   "frames": 159
+  },
+  {
+   "shot": 58,
+   "folder": "composite-master-v22b",
+   "file": "shot-58-finished.mp4",
+   "sha256": "760377035866d0af32010be87453af94cb546c87f8c742b7b30d272c6b9c4efd",
+   "bytes": 356643,
+   "frames": 44
+  },
+  {
    "shot": 60,
-   "folder": "diagram-master-v22b",
+   "folder": "composite-master-v22b",
    "file": "shot-60-finished.mp4",
-   "sha256": "70676358b4882c77c3d7f9dfd7077dcf1c855f620660bd11290b801f89c411ce",
-   "bytes": 9015579,
+   "sha256": "67ef23033bf2c129fcb28cc8c381c0ab5aaacd3a6f349ff208933996d14e7bc1",
+   "bytes": 12715354,
    "frames": 306
   },
   {
+   "shot": 62,
+   "folder": "composite-master-v22b",
+   "file": "shot-62-finished.mp4",
+   "sha256": "60f48038ab4bbd54238593885bc12a4c99b6c23692823a09f8f4bde14314a657",
+   "bytes": 5940648,
+   "frames": 140
+  },
+  {
    "shot": 63,
-   "folder": "diagram-master-v22b",
+   "folder": "composite-master-v22b",
    "file": "shot-63-finished.mp4",
-   "sha256": "7dee96281b411abc5badaeed0cb8609969ed12f37cf8cfe39ebd6a21766711b0",
-   "bytes": 5568321,
+   "sha256": "21fdd8bf245eb58518ac4ba3819cc545f642143ed5b030d2e799e1cd6bb2f024",
+   "bytes": 6723507,
    "frames": 238
+  },
+  {
+   "shot": 65,
+   "folder": "composite-master-v22b",
+   "file": "shot-65-finished.mp4",
+   "sha256": "8c6d98651340f0652f0d9a679b5c58323e5c5783ae47b03da37347aa18fda66d",
+   "bytes": 28958294,
+   "frames": 192
   }
  ]
 }
