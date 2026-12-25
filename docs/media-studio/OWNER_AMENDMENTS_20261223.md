@@ -1175,3 +1175,17 @@ revision limit to six, for Earth version 7 only?" The owner answered:
 
 Contract version 16 is frozen on those words. It changes the revision limit only: no further revision after version 7, no
 pass mark, floor, gate, spending, rights or publication change, and the hold on Earth stands.
+
+## DA. Two Gemini requests for Earth version 7 (25 December 2026)
+
+The session reported that version 7 had no score, that contract rows X-C5 and X-C7 need Gemini to check the finished
+file's picture and sound, and that the earlier allowance (section CP) covered version 5 only. It asked: "Do you allow two
+Gemini requests for version 7, picture and sound with Gemini marking the voice, music and captions, within the monthly
+limit?" The owner answered:
+
+> "Allow two for v7"
+
+Two requests for the version 7 master, one for picture and one for sound, inside the US$8 soft and US$10 hard month
+limits, one ledger reservation each, no retry. The voice, music and captions mark comes from the sound request and is
+recorded as from a model never tested on scoring, as in section CR. No other paid call, pass mark, floor, contract row,
+spending limit or publication rule changes. It is Earth version 7 only.
