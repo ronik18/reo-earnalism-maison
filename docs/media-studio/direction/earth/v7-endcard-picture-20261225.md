@@ -19,5 +19,19 @@ open its act 4 on this exact file, and says the shot may not be dropped or repla
 2. The Ocean film really uses a different picture. Then Earth's preview or its caption must change before Earth is
    published, which needs a new end sequence and build.
 
+## Update: the Ocean side differs (25 December 2026)
+
+A later note on pull request 136 (comment 8073573803, from the owner's account) reports that the current Ocean edit input
+records sha256 `d4fad3a15ab7da1d11dcb8dd912cd889cc64832ec977b7a95a536b2db019395f`, not `fe96db37…`, and that the owner chose
+to restore the exact picture in Ocean only (option 1), keep its earlier records and retest Ocean. The Ocean side is
+therefore **not met** until that restoration is recorded and retested. Earth version 7 is not changed.
+
+**The exact original.** `media-check` found it missing from the private media store; the only copy seen was in the
+assembler's temporary container. It was saved there on 25 December and both files of `stills/` are now listed as present.
+The repository records that go with it: `production/audiovisual/ocean-turned-fresh/stills/.media.json`,
+`ocean-glimpse-earth-render-v1.json` and `.spec.json`, and the rights row `render-earth-still-ocean-glimpse` in
+`production/audiovisual/earth-stops/rights/assets.json`. Whether the Ocean controller can read and rehash it from that
+store was **not checked**: only its holder can.
+
 Until then this is an open release item. The existing version 7 build and both records are kept; nothing was
 reassembled, sent to a model, uploaded or published for this check.
