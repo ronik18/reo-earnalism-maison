@@ -1,14 +1,14 @@
 {
  "shot": 13,
  "clip": "production/audiovisual/earth-stops/media/composite-master-v22a/shot-13.mov",
- "clip_sha256": "0253bb5b7ed144333e7c280902a6c87cfea78b03f2ed0384e78398ac30db60cd",
+ "clip_sha256": "0c3de82619e2eb03c22060f811404a997f80db73e2fb0ae8f345be8c82ca7aa4",
  "frames": 142,
  "fps": 24,
  "size": [
   1920,
   1080
  ],
- "wall_seconds": 168.5,
+ "wall_seconds": 158.0,
  "source": {
   "clip": "MV-2",
   "size": [
@@ -147,7 +147,7 @@
   }
  },
  "code": {
-  "git_head": "66349e2da0953b31d2ade0fcc2ea53b6538c654c",
+  "git_head": "bad11eccfda7deb0433a431dbe9057492d5e35e9",
   "note": "files may be uncommitted: their sha256 is the revision",
   "files": {
    "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
@@ -236,12 +236,26 @@
    "exception_b": [],
    "needs_real_time_viewing": false
   },
-  "file_sha256": "4618bf8726dedc0747109702b4cb061e1ac8dd71e4fdc7bdb07ffa3408b5015d"
+  "file_sha256": "3f9a6ccfc48d6a2227e85f050b88550ef6f567417ae33d7016de39d7bc9511d3"
  },
  "v22a_declared_needs_ruling": [],
  "v22a_wrapper": {
   "path": "production/audiovisual/earth-stops/master-v22a/comp.py",
   "sha256": "453349731475f56ca486c7876409c1fae22a1b7d15ef1ae1484d5fb2a3a552dd",
   "state": "maker's build; not accepted"
+ },
+ "rd4_override": {
+  "path": "production/audiovisual/earth-stops/master-v22a/rd4_fix.py",
+  "sha256": "03e328b09a905b1fd3ddddf95dbba679dea5ae8de1b2218f2cc5f1522168ce4c",
+  "push_scale_frames": {
+   "was": [
+    0.64,
+    20
+   ],
+   "now": [
+    0.76,
+    20
+   ]
+  }
  }
 }

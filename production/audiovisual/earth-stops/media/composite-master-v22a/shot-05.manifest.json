@@ -1,8 +1,8 @@
 {
  "shot": 5,
  "clip": "shot-05.mov",
- "clip_sha256": "1574457c212e3d5ca34049d23d745d915233e497fe556206edb9269769ddfee7",
- "bytes": 9243822,
+ "clip_sha256": "56e286446668b8256f4f024514f4357c580c86e115fe53a0ced3224252403357",
+ "bytes": 9141177,
  "frames": 103,
  "encode": {
   "codec": "libx264",
@@ -11,9 +11,9 @@
  },
  "change": "P12 push from a smaller globe; then master-v18's 'only the ground' label from frame 68",
  "base_build": {
-  "clip_sha256": "19ae957da558d2c5031fa58b12c4e7ac5021c7c0765c9fb800dcbe73d1db129c",
+  "clip_sha256": "343f43a42222d2ca53b8077b09d8670fe23de27c824483693939615fec3df605",
   "code": {
-   "git_head": "2992ca2006c4bd0a4d96242ea2f71ec9f1325e47",
+   "git_head": "4d035d346ea4129ef5ad10bf46803d400ee872ef",
    "note": "files may be uncommitted: their sha256 is the revision",
    "files": {
     "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
@@ -68,13 +68,27 @@
   "frame 0: tile (308, 481, 1392, 599) straddles the limb or is not more than 24 px inside it (0.0 px)",
   "frame 10: tile (308, 481, 1392, 599) straddles the limb or is not more than 24 px inside it (0.0 px)",
   "frame 12: tile (308, 481, 1392, 599) straddles the limb or is not more than 24 px inside it (0.0 px)",
-  "frame 16: tile (308, 481, 1392, 599) straddles the limb or is not more than 24 px inside it (3.6 px)",
+  "frame 16: tile (308, 481, 1392, 599) straddles the limb or is not more than 24 px inside it (15.3 px)",
   "frame 4: tile (308, 481, 1392, 599) straddles the limb or is not more than 24 px inside it (0.0 px)",
   "frame 8: tile (308, 481, 1392, 599) straddles the limb or is not more than 24 px inside it (0.0 px)"
  ],
  "drivers": {
-  "production/audiovisual/earth-stops/master-v22a/comp.py": "600365f2027df468c0b3762369dbddfad42afe2f610bf4128e49dfb5d493c3e3",
+  "production/audiovisual/earth-stops/master-v22a/comp.py": "453349731475f56ca486c7876409c1fae22a1b7d15ef1ae1484d5fb2a3a552dd",
   "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels.py": "e2a445442bde782fdf800506f9604cba5a3d50a889b04b71968229c2b112de11"
  },
- "state": "maker's build; not accepted"
+ "state": "maker's build; not accepted",
+ "rd4_override": {
+  "path": "production/audiovisual/earth-stops/master-v22a/rd4_fix.py",
+  "sha256": "03e328b09a905b1fd3ddddf95dbba679dea5ae8de1b2218f2cc5f1522168ce4c",
+  "push_scale_frames": {
+   "was": [
+    0.62,
+    30
+   ],
+   "now": [
+    0.74,
+    30
+   ]
+  }
+ }
 }
