@@ -1,0 +1,30 @@
+{
+ "schema": "earth-stops.master-v23.build-inputs/1",
+ "note": "Version 8. Sound is mix 7 (pinned in run_master.py), captions v7.6 (inputs/captions.sha256), timing v7 and the description are version 7's. Contract v18. End sequence v12 is v11 with its hold retaken from the new card of shot 65 (lane v23d); it has no \"accepted\" entry until an independent reviewer accepts it, and the build refuses without one. Picture clips come from lanes v23a, v23b, v23c and v23d; every other shot keeps version 7's clip.",
+ "files": {
+  "contract": {
+   "path": "prove/contract-v18.json",
+   "sha256": "6c642e1ecbbff16099081d4158bc67c236d74160e644d0fa34b8b6579e2a78cd"
+  },
+  "description": {
+   "path": "release/description-youtube-v11.md",
+   "sha256": "ea2d2ef8f792f248ea47aaecdf74b04d2e395a1d21e8ef70e99c1f423623b654"
+  },
+  "timing": {
+   "path": "timing/timing-v7.json",
+   "sha256": "0eaf4895c05f99fde979d00dae9a10a0752f3e6be2ff549326805ebdf0cc6207"
+  },
+  "end_sequence": {
+   "path": "media/end-sequence-v12/earth-end-sequence-v12.mp4",
+   "sha256": "a9dbcc5781f6045ecbeaaa6b1187dbb9198245bc9e682fedad7060bcd7a43cd6"
+  },
+  "end_sequence_record": {
+   "path": "media/end-sequence-v12/earth-end-sequence-v12.json",
+   "sha256": "b68cae13b91cd38e8efd314aaa45600ef0e1bebd235604883fb6c0c6fd07ea50"
+  },
+  "watermark_lockup": {
+   "path": "../thakurda/thumbnail/lockup.png",
+   "sha256": "951d21e89cbcab58e0f9aed60778a8966d920e2fba464d1cade7bc37fb3ee919"
+  }
+ }
+}
