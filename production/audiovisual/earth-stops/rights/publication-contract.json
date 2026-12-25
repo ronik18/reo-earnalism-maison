@@ -1,0 +1,51 @@
+{
+ "schema": "eav.publication-contract/1",
+ "film_sha256": "199c8c2a65e08283872dcf7e4be2c1a9704a85ade8ca7ce71ec410c876642551",
+ "producer": "earnalism-production",
+ "categories": [
+  "science",
+  "hypothetical"
+ ],
+ "issues": [],
+ "automatic_disputes": false,
+ "package": {
+  "video": {
+   "path": "master-v20/media/private-master-v20.mp4",
+   "sha256": "199c8c2a65e08283872dcf7e4be2c1a9704a85ade8ca7ce71ec410c876642551"
+  },
+  "audio": null,
+  "captions": {
+   "path": "release/earth-stops.en.srt",
+   "sha256": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea"
+  },
+  "thumbnail": {
+   "path": "release/media/thumb-1-if-earth-stopped.jpg",
+   "sha256": "841bc1132ae1276af860a1dc05aa5bf9806c94126be0a0b1e5002caf2a2c200e"
+  },
+  "title": null,
+  "description": {
+   "path": "release/description-youtube-v9.md",
+   "sha256": "9f92e52e73a48afa8b3616c2a16754dd67f51ae988ac3bbe96ea481063294147"
+  }
+ },
+ "acceptance_contract": {
+  "path": "prove/contract-v14.json",
+  "sha256": "b95982c018e1f904b84f45056653240614f0ff24a5fadc546fad9cea67f40b51"
+ },
+ "assets_record": {
+  "path": "rights/assets.json",
+  "sha256": "147a294ebe0fb34f36ca14178f7b13c27e678f8dcb4186b656ac17467ccd8451"
+ },
+ "script_clearance": {
+  "path": "rights/script-clearance.json",
+  "sha256": "a39bedbc41b3cfa17534166ff1545010c62f8d284c4539d58e1ec815695af7aa"
+ },
+ "metadata": null,
+ "inventory": null,
+ "policies": null,
+ "monitoring": null,
+ "audio_provenance": null,
+ "editorial": null,
+ "context": null,
+ "independent_review": null
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "script",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+ },
+ "item": "originality",
+ "verdict": "PASS",
+ "reviewer": "ai-model-reviewer-clearance-20261225",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-25T06:27:53Z",
+ "basis": "Reviewer: an AI model; not a lawyer, a person or the owner; it wrote none of the script and did not assemble the film. A textual judgement on script v7.7: across 18 source and reference pages the longest shared run is 7 words, in common phrases, and five sentence searches showed no identical sentence. Popular treatments of the same question were not compared, because the hosts refused the request; this reviewer accepts that residual risk as a judgement, not as a verified fact.",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261225/originality-comparison.json",
+   "sha256": "1dc0858322e972451c3ed9d417d9e74183aa6b0065938475dbf23ee66c843417"
+  },
+  {
+   "path": "@repo/docs/media-studio/flagship/earth-stops/script-v7.7.md",
+   "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+  }
+ ],
+ "conditions": [],
+ "scope": {
+  "territories": "worldwide",
+  "uses": [
+   "commercial"
+  ]
+ },
+ "quotations": []
+}

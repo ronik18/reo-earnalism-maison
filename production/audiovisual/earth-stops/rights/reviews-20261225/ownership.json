@@ -1,0 +1,36 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "script",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+ },
+ "item": "ownership",
+ "verdict": "PASS",
+ "reviewer": "ai-model-reviewer-clearance-20261225",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-25T06:27:53Z",
+ "basis": "Reviewer: an AI model; not a lawyer, a person or the owner; it wrote none of the script and did not assemble the film. This decides authority to use script v7.7 commercially, and nothing more: Earnalism commissioned and directed it (owner, section G item 2), the owner states it came from the AI-assisted workflow on a personal Claude plan (section CJ), and the provider consumer terms assign to the user the provider's right, title and interest, if any, in outputs (read by this reviewer 25 December 2026). No exclusive copyright is claimed. Whether copyright subsists in this text is unsettled law and is left undecided; release does not rest on it. No worldwide clearance or guarantee is given.",
+ "evidence": [
+  {
+   "path": "rights/script-commission.json",
+   "sha256": "64b38d2bd7419d5b4ef9cf80cce1b3d3feba08b73a8265f46403d7f187d1f15c"
+  },
+  {
+   "path": "@repo/docs/media-studio/OWNER_AMENDMENTS_20261218.md",
+   "sha256": "9564e76f477d807381eb835bbcfe7ce596f2e4562387f7f561d1818d17c9a9c0"
+  },
+  {
+   "path": "@repo/docs/media-studio/OWNER_AMENDMENTS_20261223.md",
+   "sha256": "ee95d3b1739bacca3df2c0f34223844c6206878552575587c3c94f4bf5729861"
+  }
+ ],
+ "conditions": [],
+ "scope": {
+  "territories": "worldwide",
+  "uses": [
+   "commercial"
+  ]
+ },
+ "quotations": []
+}

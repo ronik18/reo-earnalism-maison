@@ -8,7 +8,7 @@
   "path": "rights/script-clearance-v7.5-superseded.json",
   "script_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
  },
- "note": "Fourth record, 22 Dec 2026, for script v7.7 (PROPOSED). Sentences S46 (C38) and S73 (C39, C40) changed against v7.5, so factual verification is REOPENED and recorded as HOLD; the other four decisions are carried as HOLD exactly as they stood, their findings being about v7.5 and not re-read for v7.7. Written by the records worker, who also wrote the script change and rows F-44 and A2.22: nothing here is an independent read. Human-readable record: rights/script-clearance-v4.md. The v7.5 record is kept at the path in `supersedes`, unchanged but for a `superseded_by` mark. Not legal advice; no worldwide clearance.",
+ "note": "Script v7.7. factual_verification, originality and ownership recorded on 25 December 2026 by an AI reviewer (not a lawyer, a person or the owner) under OWNER_AMENDMENTS_20261223 section CW; their limits are in the basis of each record. editorial_approval and legal_release remain HOLD as before. The previous held decisions are this file at commit e4afcfe9. Not legal advice; no worldwide clearance; no exclusive copyright claimed.",
  "editorial_approval": {
   "status": "HOLD",
   "by": "owner, 17 Dec 2026: \"Approve script v7\" (07:21Z); the S35 sentence (11:46Z); \"Approve v7.2 (Recommended)\" and \"Cut the clause (Recommended)\" (15:41:37Z); \"Drop \\\"surface\\\" (Recommended)\", \"\\\"Together with\\\" (Recommended)\", \"Paraphrase, no name (Recommended)\" (16:15:49Z); \"Approved. Remove the surnames Deguen and Lasbleis from the spoken narration in passage 8.\" with the C36 sentence (19:41:59Z); \"I approve adding the scientifically appropriate qualifier “partly” to the S43 narration\" (owner, 18 Dec 2026, section G item 1); recorded by the independent reader and updated for v7.5",
@@ -56,146 +56,43 @@
   ]
  },
  "factual_verification": {
-  "status": "HOLD",
-  "by": "records worker (not an independent reader); REOPENED for script v7.7",
-  "at": "2026-12-22T15:40:03Z",
+  "status": "PASS",
+  "by": "ai-model-reviewer-clearance-20261225",
+  "at": "2026-12-25T06:27:53Z",
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
   "evidence": [
-   "@repo/docs/media-studio/flagship/earth-stops/script-v7.7.md",
-   "@repo/docs/media-studio/flagship/earth-stops/sources.md",
-   "@repo/docs/media-studio/direction/earth/v6-independent-review-20261222.md",
-   "rights/script-clearance-v4.md",
-   "rights/script-clearance-v7.5-superseded.json"
-  ],
-  "open": [
-   "REOPENED: S46 and S73 changed after the PASS of 18 December 2026, which was for script v7.5.",
-   "S46 and the 2015 figure of S73: read independently at first hand and found SUPPORTED (v6-independent-review-20261222.md part 1); that is not a read of the whole script.",
-   "The added clause of S73 (rows F-44, A2.22) has had no independent read.",
-   "Owed: the R-A7 read of the whole final narration by a reader who is not the author, and the R-A5 read of the weather and magnetic-field sections on v7.7.",
-   "R-A3 for F-42 and F-44: sources.md pass 13 records the principal's exception of 22 December 2026 (one institution's series read first-hand, cross-checked against IERS C04 read second-hand, row F-45, partly overlapping observations). F-42 and F-44 stand on that exception, not on two independent first-hand sources; F-45 is not 'opened' and no sentence cites it; the independent register review R-A3 asks for has not read the exception."
-  ],
-  "supporting_evidence_by_hash": [
    {
-    "branch": "codex/release-evidence-20261219",
-    "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
-    "repo_file": "production/audiovisual/compliance/ws-e-existing-source-index-20261219.json",
-    "git_blob": "03fff53f17cb3d81784670f9895e81259566a041",
-    "sha256": "b8549cfab291003d42e8de4842445d59f59883defc7ed57883146a56dd9d1cee",
-    "linked_at": "2026-12-22T15:40:03Z",
-    "role": "background record on another branch"
+    "path": "rights/reviews-20261225/factual-verification.json",
+    "sha256": "dc4cdbfde49886cbb6c1dc184e1ed773e6a9fc7bd75001b5e6fe0d6d83407d51"
    }
-  ]
+  ],
+  "open": []
  },
  "originality": {
-  "status": "HOLD",
-  "by": "independent reader, 17 Dec 2026",
-  "at": "2026-12-18T03:50Z",
+  "status": "PASS",
+  "by": "ai-model-reviewer-clearance-20261225",
+  "at": "2026-12-25T06:27:53Z",
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
   "evidence": [
-   "rights/script-clearance-v2.md",
-   "@repo/docs/media-studio/flagship/earth-stops/script-v7.4.md"
-  ],
-  "shared_runs": [],
-  "longest_runs_changed_sentences": {
-   "S11": 1,
-   "S23": 3,
-   "S30": 2,
-   "S36": 1,
-   "S41": 3,
-   "S43": 3,
-   "S46": 3,
-   "S48": 3,
-   "S59": 3,
-   "S69": 2,
-   "S73": 3,
-   "S74": 5
-  },
-  "open": [
-   "Popular treatments of the same question (the Esri/Fraczek article, explainer articles and video transcripts) could not be opened from this container (hosts refused or blocked in v1, not retried); the script was not compared with them.",
-   "v7.5 adds one word (\"partly\") inside S43; it can only break, not lengthen, a shared run, and the run lengths of v2 are not re-computed by a reader for v7.5. Still HOLD.",
-   "Carried from the v7.5 record; the sentences changed in v7.6 and v7.7 have not been read for this decision."
-  ],
-  "supporting_evidence_by_hash": [
    {
-    "branch": "codex/release-evidence-20261219",
-    "commit": "340f1da2d2f1b78302d77dccb37dbbf2575e0063",
-    "repo_file": "production/audiovisual/compliance/earth-script-originality-comparison-20261219.json",
-    "git_blob": "b62cd882a18b1ff4dc776ebd869350b5bd8137b8",
-    "sha256": "2795dd2f28e8dc1cbcb765002df385556edd7b301467d1a2966578038827c2ee",
-    "linked_at": "2026-12-22T15:40:03Z",
-    "role": "background record on another branch"
+    "path": "rights/reviews-20261225/originality.json",
+    "sha256": "b5c9bcc4722ba20358f58501d0ee901e90436cb852306c65b4ce0bfa8c1f4d15"
    }
-  ]
+  ],
+  "open": []
  },
  "ownership": {
-  "status": "HOLD",
-  "by": "independent reader, 17 Dec 2026",
-  "at": "2026-12-18T03:50Z",
+  "status": "PASS",
+  "by": "ai-model-reviewer-clearance-20261225",
+  "at": "2026-12-25T06:27:53Z",
+  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
   "evidence": [
-   "rights/script-clearance-v2.md",
-   "rights/script-clearance-v1.md",
-   "decisions.jsonl"
-  ],
-  "produced_by": "language models operated by the production session under the owner's written direction, selected and revised through independent reviews; human contributions on record: the subject and three-case structure, the owner's sentences S35 (v7.1) and S48 (v7.4), and the owner's choices among offered wordings (C22 to C35)",
-  "account": "owner's statement, 15:41:37Z: \"Personal plan\" (recorded as the owner's statement of account type, not a legal conclusion)",
-  "provider_terms": [
    {
-    "which": "the provider's consumer terms (URL as in script-clearance-v1.md section 6)",
-    "read": "2026-12-17T20:36Z",
-    "effective": "Oct 8, 2025",
-    "quote": "we assign to you all of our right, title, and interest—if any—in Outputs."
+    "path": "rights/reviews-20261225/ownership.json",
+    "sha256": "1d5b9a219638bdbd3cdd35029a0513f927d6b13dd2ed55891416d2511031cb2f"
    }
   ],
-  "law_opened": [
-   {
-    "region": "GB",
-    "url": "https://www.legislation.gov.uk/ukpga/1988/48/section/9",
-    "read": "2026-12-17T20:37Z",
-    "quote": "which is computer-generated, the author shall be taken to be the person by whom the arrangements necessary for the creation of the work are undertaken"
-   },
-   {
-    "region": "GB",
-    "url": "https://www.legislation.gov.uk/ukpga/1988/48/section/178",
-    "read": "2026-12-17T20:37Z",
-    "quote": "means that the work is generated by computer in circumstances such that there is no human author of the work"
-   },
-   {
-    "region": "US",
-    "url": "https://www.copyright.gov/ai/ai_policy_guidance.pdf",
-    "read": "2026-12-17T20:37Z",
-    "quote": "If a work's traditional elements of authorship were produced by a machine, the work lacks human authorship and the Office will not register it"
-   },
-   {
-    "region": "US",
-    "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf",
-    "read": "2026-12-17T20:37Z",
-    "quote": "prompts alone do not provide sufficient human control to make users of an AI system the authors of the output"
-   }
-  ],
-  "law_not_opened": {
-   "IN": "www.indiacode.nic.in redirected to indiacode.gov.in, refused by the session proxy",
-   "SG": "sso.agc.gov.sg HTTP 403",
-   "PH": "www.ipophil.gov.ph bot-check page",
-   "TH": "www.ipthailand.go.th HTTP 403 challenge page"
-  },
-  "open": [
-   "The consumer terms say the provider's commercial terms govern use of any API key or console; whether any production session used one rather than the personal plan is not recorded; the owner states it.",
-   "Copyright in largely machine-drafted text is unsettled for this script in GB (CDPA s.9(3), s.178) and US (Copyright Office guidance) and unread for IN, SG, PH, TH; a lawyer advises what protection the text has and whether release depends on it. This record does not conclude that the owner or Earnalism holds copyright.",
-   "The owner's authorization of 18 Dec 2026 settles the commissioning and the authority to use; it is not evidence of authorship, subsistence of copyright or clearance in any region. Still HOLD.",
-   "Carried from the v7.5 record; the sentences changed in v7.6 and v7.7 have not been read for this decision."
-  ],
-  "owner_authorization": {
-   "words": "I confirm that Earnalism has commissioned and directed the development of the Earth flagship script through its AI-assisted production workflow. I authorize its continued development, adaptation, narration, production and commercial use on behalf of Earnalism, subject to independently verified rights and compliance. This is authorization to proceed, not an unsupported declaration of exclusive copyright ownership or automatic worldwide legal clearance.",
-   "by": "owner, 18 Dec 2026, OWNER_AMENDMENTS_20261218.md section G item 2",
-   "settles": [
-    "that Earnalism commissioned and directed the script's development (a fact the owner states and the record of the title's decisions agrees with)",
-    "the authority of Earnalism's production to continue developing, adapt, narrate, produce and commercially use the script, on the condition the owner names"
-   ],
-   "does_not_settle": [
-    "copyright subsistence or authorship of largely machine-drafted text (GB CDPA s.9(3), s.178; US Copyright Office guidance): a lawyer's question",
-    "the open question whether any production session used an API key or console rather than the personal plan",
-    "the law of IN, SG, PH and TH, which could not be opened",
-    "territories, third-party text findings, and S64's primary source by hash"
-   ]
-  }
+  "open": []
  },
  "legal_release": {
   "status": "HOLD",
@@ -248,9 +145,9 @@
  ],
  "decisions_v4": {
   "editorial_approval": "HOLD",
-  "factual_verification": "HOLD",
-  "originality": "HOLD",
-  "ownership": "HOLD",
-  "legal_release": "HOLD"
+  "legal_release": "HOLD",
+  "factual_verification": "PASS",
+  "originality": "PASS",
+  "ownership": "PASS"
  }
 }

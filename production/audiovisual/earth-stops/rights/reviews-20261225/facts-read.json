@@ -1,0 +1,211 @@
+{
+ "what": "Read of the whole narration of script v7.7 (reading copy), claim by claim, by an AI reviewer who wrote none of the script and did not assemble the film. Each row agrees with its source.",
+ "reading_copy_sha256": "69f5ad3dd22797f31a7d5d886be5cce7fa1046214bdd63d6244968676b2d2a62",
+ "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
+ "claims": [
+  {
+   "claim": "equator ground speed",
+   "value": "1,674 km/h",
+   "source": "https://en.wikipedia.org/wiki/Earth%27s_rotation",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "speed at 45 degrees and at the poles",
+   "value": "1,674 x cos 45 = 1,184 km/h; 0 at the poles",
+   "source": "arithmetic",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "first law of motion applied to air and sea after a ground-only stop",
+   "value": "air and sea keep their eastward motion",
+   "source": "elementary mechanics",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "more than four times the fastest wind speed listed",
+   "value": "1,674 / 408 = 4.1",
+   "source": "https://en.wikipedia.org/wiki/Tropical_cyclone",
+   "read": "read first-hand by the research lane, 16 December 2026, as recorded in sources.md; not fetched by this reviewer"
+  },
+  {
+   "claim": "escape speed against equator speed",
+   "value": "11.19 km/s = 40,270 km/h; ratio 24",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "weight change at the equator if rotation support ends",
+   "value": "omega squared R = 0.034 m/s2; 0.35 percent of g",
+   "source": "arithmetic",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "angular momentum of air, sea and core returns some spin to the ground",
+   "value": "conservation of angular momentum",
+   "source": "elementary mechanics",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "equatorial and polar radius; bulge",
+   "value": "6,378 and 6,357 km; 21 km",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "bulge is due to rotation",
+   "value": "centrifugal force of rotation",
+   "source": "https://en.wikipedia.org/wiki/Equatorial_bulge",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "day length about 600 million years ago, spoken as one estimate",
+   "value": "about 22 hours (21.9 to 22.3 h at 620 Ma)",
+   "source": "https://en.wikipedia.org/wiki/Tidal_acceleration",
+   "read": "read first-hand by the research lane, 16 December 2026, as recorded in sources.md; not fetched by this reviewer"
+  },
+  {
+   "claim": "mantle rock flows; slow spin-down lets the bulge relax; fast one leaves water to move poleward",
+   "value": "ductile mantle; equipotential surface",
+   "source": "https://en.wikipedia.org/wiki/Equatorial_bulge",
+   "read": "read first-hand by the research lane, 16 December 2026, as recorded in sources.md; not fetched by this reviewer"
+  },
+  {
+   "claim": "sidereal day and solar day",
+   "value": "23 h 56 min; 24 h",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "Sun drift against the stars with no rotation; rises in the west; one day a year",
+   "value": "360 / 365.256 = 0.986 degrees a day eastward",
+   "source": "arithmetic",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "half a year up and half down, almost anywhere",
+   "value": "follows from one solar day a year",
+   "source": "arithmetic",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "Moon goes round the sky in about 27 days",
+   "value": "27.32 days",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "lunar solar day",
+   "value": "29.53 Earth days",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "Moon equator temperatures",
+   "value": "95 K to 390 K = -178 C to +117 C",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "an Earth day with no spin against the lunar day",
+   "value": "365.256 / 29.53 = 12.4",
+   "source": "arithmetic",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "textbook circulation without rotation; wind belts depend on rotation",
+   "value": "single cell per hemisphere; Coriolis effect shapes the belts",
+   "source": "https://en.wikipedia.org/wiki/Atmospheric_circulation",
+   "read": "read first-hand by the research lane, 16 December 2026, as recorded in sources.md; not fetched by this reviewer"
+  },
+  {
+   "claim": "outer core flow makes most of the field; rotation organises flow into columns",
+   "value": "dynamo theory; Taylor columns",
+   "source": "https://en.wikipedia.org/wiki/Dynamo_theory",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "diffusion time with a still core, spoken as a limiting case",
+   "value": "about 30,000 years",
+   "source": "https://arxiv.org/pdf/1905.10416",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "Venus rotation and field",
+   "value": "243 Earth days; induced field only, no internal field",
+   "source": "https://science.nasa.gov/venus/facts/",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "Mercury rotation and field",
+   "value": "59 Earth days; weaker internal field",
+   "source": "https://science.nasa.gov/mercury/facts/",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "two tidal bulges; high tide interval today",
+   "value": "12 h 25 min",
+   "source": "https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html",
+   "read": "read first-hand by the research lane, 16 December 2026, as recorded in sources.md; not fetched by this reviewer"
+  },
+  {
+   "claim": "high tide interval on a stopped Earth with water following the Moon",
+   "value": "27.32 / 2 = 13.66 days",
+   "source": "arithmetic",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "Moon recession",
+   "value": "3.8 cm a year",
+   "source": "https://en.wikipedia.org/wiki/Tidal_acceleration",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "tides on a stopped Earth draw the Moon inward and spin Earth up",
+   "value": "orbit faster than rotation, as for Phobos",
+   "source": "https://science.nasa.gov/mars/moons/phobos/",
+   "read": "read first-hand by the research lane, 16 December 2026, as recorded in sources.md; not fetched by this reviewer"
+  },
+  {
+   "claim": "geostationary altitude and period",
+   "value": "35,786 km; 23 h 56 min",
+   "source": "https://en.wikipedia.org/wiki/Geostationary_orbit",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "rotational energy of Earth",
+   "value": "2.14e29 J",
+   "source": "https://en.wikipedia.org/wiki/Rotational_energy",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "years of world energy supply at the 2024 rate",
+   "value": "2.14e29 J / 592.22 EJ = 361 million years",
+   "source": "https://en.wikipedia.org/wiki/World_energy_supply_and_consumption",
+   "read": "fetched or worked out by this reviewer, 25 December 2026 (sum of the Energy Institute 2024 lines)"
+  },
+  {
+   "claim": "day length in 2015 and in several later years",
+   "value": "mean excess 1.255 ms in 2015; below zero 2020 to 2025",
+   "source": "https://maia.usno.navy.mil/ser7/finals2000A.all",
+   "read": "fetched or worked out by this reviewer, 25 December 2026"
+  },
+  {
+   "claim": "oceans tides are the main brake and the Moon the biggest influence",
+   "value": "tidal friction, lunar tide dominant",
+   "source": "https://en.wikipedia.org/wiki/Tidal_acceleration",
+   "read": "tidal friction in the oceans: fetched or worked out by this reviewer, 25 December 2026; the Moon as biggest influence: read first-hand by the research lane, 16 December 2026, as recorded in sources.md; not fetched by this reviewer"
+  },
+  {
+   "claim": "long-term lengthening of the day from eclipse records, less in the modern record",
+   "value": "1.72 ms a century historically; smaller modern value",
+   "source": "https://en.wikipedia.org/wiki/Tidal_acceleration",
+   "read": "1.72 ms a century: fetched or worked out by this reviewer, 25 December 2026; the smaller modern value: read first-hand by the research lane, 16 December 2026, as recorded in sources.md; not fetched by this reviewer"
+  },
+  {
+   "claim": "braking ends when the day matches a lengthened month",
+   "value": "double synchronous state",
+   "source": "https://arxiv.org/abs/1210.1640",
+   "read": "read first-hand by the research lane, 16 December 2026, as recorded in sources.md; not fetched by this reviewer"
+  }
+ ]
+}
