@@ -27,3 +27,11 @@ Reviewer: independent model reviewer (clip review d)
 - Low-level differences away from the notes (lossy re-encode) were not examined frame by frame by eye.
 - Contract v11 was not re-read scene by scene; the judgement rests on the content being unchanged apart from the listed fixes.
 - The assembled master, joins to neighbouring shots and the emblem composite.
+
+## Re-check of rebuilt shot 60 (25 December)
+
+| Shot | Full sha256 | Verdict | Reason |
+|---|---|---|---|
+| 60 | 4f5024b80c877a522b0731a23d4fddcf0067347346935ba3c25db00b8cd92b15 | ACCEPT AS CLIP | All 306 frames decode. The axis foot tick matches the v18 clip on every frame, including 122 to the end. No minus sign or dot remains on any frame. The changes against v18 are those already passed. A very faint soft oval, about 3 to 5 levels of 255, is left where the minus sign's glow was: not seen at 1x, visible only when brightened (I did not note it in the first pass). |
+
+Re-check limits: pixel differences on every frame and selected stills only; not watched in real time or heard.
