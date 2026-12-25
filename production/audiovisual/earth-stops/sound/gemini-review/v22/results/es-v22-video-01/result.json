@@ -1,0 +1,99 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "b89ad3aa4b41e2bc1b905426ce47539009230f15a25c64b8e87cf9d43f9600d2"
+ },
+ "attempts": [
+  {
+   "key": "gr.es-v22-video-01#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "clip.mp4",
+  "role": "video",
+  "sha256": "19d26eea8c18b6ef935c7320b72d790fa2d8cd4d9fcca64d23d20ea055e7ad33"
+ },
+ "counts": {
+  "answer_no": 0,
+  "answer_unclear": 0,
+  "answer_yes": 5,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 0,
+  "finding_medium": 0
+ },
+ "final_key": "gr.es-v22-video-01#1",
+ "identity": "d871ce08c475d6c9d325425976441bed1330c133ef8e6c470dd7b22d7eb0ead8",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "yes",
+    "id": "k2",
+    "note": "The video is free of any sudden blank or black intervals within scenes."
+   },
+   {
+    "answer": "yes",
+    "id": "k3",
+    "note": "There is no digital corruption, torn patches, scrambling, or mosaic artifacts present."
+   },
+   {
+    "answer": "yes",
+    "id": "k4",
+    "note": "All on-screen text, labels, directions, and numerical data precisely match the spoken narration."
+   },
+   {
+    "answer": "yes",
+    "id": "n1",
+    "note": "All text and labels are sharp, readable, and properly placed without overlap."
+   },
+   {
+    "answer": "yes",
+    "id": "n2",
+    "note": "Transitions between scenes and diagrams are smooth and align well with the spoken content."
+   }
+  ],
+  "findings": []
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../../packets/es-v22-video-01/packet.json",
+  "sha256": "a5cb287470746ba69b2f6d7d9f3121d0519bbe569700739ce68e93a4a69d6b45"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "b89ad3aa4b41e2bc1b905426ce47539009230f15a25c64b8e87cf9d43f9600d2",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "afb8bfc2faec41055d27e2028ddf1d42b481d25c4213a8bce42cb255ab13d1cb",
+ "result_sha256": "48b641eca43530f9792acdc55e6a81c55d954471adc811b0cec897038e790ee9",
+ "review_id": "es-v22-video-01",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 935,
+   "video": 50506
+  },
+  "output_tokens": 1675
+ },
+ "usage_usd": "0.044862",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-25T19:34:57Z"
+}

@@ -1,0 +1,28 @@
+{
+ "body_bytes": 19331,
+ "body_sha256": "172544c0b2005f9001f859c2ff441585dc96a163912f4ac2834c5ac61a14586c",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.es-v22-audio-01#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [],\n  \"answers\": [\n    {\n      \"id\": \"w1\",\n      \"answer\": \"yes\",\n      \"note\": \"The spoken narration matches the caption text exactly word for word.\"\n    },\n    {\n      \"id\": \"w2\",\n      \"answer\": \"yes\",\n      \"note\": \"All words, names, numbers, and technical terms are pronounced clearly and accurately.\"\n    },\n    {\n      \"id\": \"w3\",\n      \"answer\": \"yes\",\n      \"note\": \"The voice is clear, natural, and free of synthetic artefacts, glitches, or distortion.\"\n    },\n    {\n      \"id\": \"w5\",\n      \"answer\": \"yes\",\n      \"note\": \"Pauses are natural and appropriately placed at clause and sentence boundaries.\"\n    },\n    {\n      \"id\": \"w8\",\n      \"answer\": \"yes\",\n      \"note\": \"The recording is complete, starting at the first word and concluding cleanly after the final sentence.\"\n    },\n    {\n      \"id\": \"j1\",\n      \"answer\": \"no\",\n      \"note\": \"No audible joins, splices, or shifts in tone or acoustic environment are heard.\"\n    },\n    {\n      \"id\": \"m2\",\n      \"answer\": \"yes\",\n      \"note\": \"Every word is clearly intelligible over the background music and effects.\"\n    },\n    {\n      \"id\": \"s1\",\n      \"answer\": \"yes\",\n      \"note\": \"mark: 10. The narration is clear, natural, and engaging; the musical backing is well-balanced and never masks speech; and the captions match the spoken performance perfectly throughout.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 403,
+  "promptTokenCount": 23750,
+  "promptTokensDetails": [
+   {
+    "modality": "AUDIO",
+    "tokenCount": 13879
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 9871
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 3775,
+  "totalTokenCount": 27928
+ }
+}
