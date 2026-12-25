@@ -38,6 +38,11 @@ Count and timing of Shorts follow `distribution-strategy.md` section 3.
    frozen contract or an earlier owner approval requires for a named picture, and nothing made or generated is ever
    presented as a real photograph, record or event. When it is unclear whether something is required, keep it until the
    rule's own text has been checked.
+9. **YouTube's copyright check on a Private upload, every film and Short** (owner, 25 December 2026: "Accepted, note it
+   permanently."). Upload Private, wait for YouTube's Checks and read them before anything goes Public. Replace or remove
+   whatever is claimed, then upload and check again. No file review or licence record stands in for this check, and no
+   publish verdict says it has run until someone has read it. The upload is made by the owner, or by a publisher the
+   owner has named for that film; the skill itself does not upload.
 
 ## Measurement, per asset
 
