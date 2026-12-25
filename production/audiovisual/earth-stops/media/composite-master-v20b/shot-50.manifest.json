@@ -2,14 +2,14 @@
  "shot": 50,
  "state": "maker's build; not accepted",
  "clip": "shot-50.mov",
- "clip_sha256": "fd50f2fa2697661e97a6515aa52401200820e5a16bdd3b587de5616962ffbd14",
+ "clip_sha256": "9b79eeaecdb3bc1f0f36f1c0e800ee27e1abea7de69c453fcbce652732e6503d",
  "frames": 362,
  "fps": 24,
  "size": [
   1920,
   1080
  ],
- "wall_seconds": 889.7,
+ "wall_seconds": 506.9,
  "plate": {
   "id": "PL-12",
   "path": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-12.png",
@@ -24,31 +24,31 @@
  },
  "windows": {
   "first": [
-   -1419.130434782609,
-   -31.460869565217536,
-   5259.130434782609,
-   3725.060869565217
+   -1628.9833641404803,
+   -255.3431423290201,
+   5468.98336414048,
+   3737.2631423290204
   ],
   "last": [
-   -1362.2076075777177,
-   0.5582207375339294,
-   5202.207607577718,
-   3693.0417792624658
+   -1577.4095772512228,
+   -226.3328872038128,
+   5417.409577251223,
+   3708.252887203813
   ],
   "zoom": [
-   0.575,
-   0.5849721375233079
+   0.541,
+   0.5489777384063257
   ],
   "black_kept_past_the_edge_px": [
    2000,
    2000
   ],
-  "extended_black_output_pixels_worst_frame": 1388016,
+  "extended_black_output_pixels_worst_frame": 1466697,
   "extended_black_note": "output pixels of the frame, at the worst frame, that lie beyond the plate's edge: the plate's own flat black (border level 0) continued, no picture content added"
  },
  "spec": {
   "path": "production/audiovisual/earth-stops/master-v20b/composite/specs/shot-50.json",
-  "sha256": "c23924d3165bb62b01493777929ee81fe3900b6bc9440657bafcbd64266d4d89"
+  "sha256": "289d2d1c3f737b3ddf19b3f553fa83dc93c5a0f9d8a2a4a1b0a7de86d9f88d15"
  },
  "timing": {
   "path": "production/audiovisual/earth-stops/timing/timing-v5.json",
@@ -155,12 +155,12 @@
    }
   },
   "planet_fill": {
-   "min_disc_share_of_frame": 0.009,
-   "max_overlay_share_of_visible": 0.185
+   "min_disc_share_of_frame": 0.008,
+   "max_overlay_share_of_visible": 0.205
   }
  },
  "code": {
-  "git_head": "ef034776644e1da7c3e1ed16dec7814b51095cc0",
+  "git_head": "c4c68a10792f956e0468ca147d56d2b133956bb8",
   "note": "files may be uncommitted: their sha256 is the revision",
   "files": {
    "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",
@@ -252,18 +252,18 @@
    "items": 5,
    "baselines_y": [
     222.0,
-    294.6,
+    828.0,
     880.0,
-    890.0,
+    900.6,
     100.0
    ],
    "most_items_at_any_frame": 5,
    "most_items_frame": 113
   },
-  "file_sha256": "1fc5b2471bf052f974099cd3f3321e7fd191cce05e77c2a80dc3d266061a01f4"
+  "file_sha256": "fc37a575e9223e1d16a60227d307ed9d2f50cee1b3b16ecefad239a97cdb8e37"
  },
  "v20b_driver": {
   "path": "production/audiovisual/earth-stops/master-v20b/composite/rev_v20b_orbit.py",
-  "sha256": "98010d6176b091218bd6cae48f71e8081b37bcfc24e0b650ceddfb6d183c9c15"
+  "sha256": "8d0fcde69814e922168441fc45eae8f011615b1f3d91f8302dd115ac68800ee1"
  }
 }

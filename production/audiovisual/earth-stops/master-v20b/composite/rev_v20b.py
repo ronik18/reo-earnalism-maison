@@ -316,9 +316,9 @@ def mine(m, spec, P, V, RO, R2, B):
         place(RO, 44, {"notscale": (R2.E44[0], 918.0), "high": (1130.0, 250.0), "every": (1130.0, 332.0)})
         scene = RO.SCENES[44]
 
-        def s44(s, t):                                   # the coast marker's glow is softer, so it is not read as a second Moon
-            pr, st = scene(s, t)
-            return [dict(p, glow=0.0, r=p["r"] * 0.75, colour="#F0A830") if p.get("name") == "coast" else p for p in pr], st
+        def s44(s, t):                                   # the coast marker keeps V19's white and flare, a quarter larger
+            pr, st = scene(s, t)                         # for the larger globe (clip review v20b: it was lost on a phone)
+            return [dict(p, r=p["r"] * 1.25) if p.get("name") == "coast" else p for p in pr], st
         RO.SCENES[44] = s44
         moon_in_place_of_dot(RO, 44, None)
     elif m == 47:

@@ -24,7 +24,8 @@ sys.path[:0] = [str(V15), str(COMP), str(COMP.parent / "vector")]
 
 
 def layout(n, s, el):
-    zooms, cy = ((0.58, 0.59), 0.8235) if n == 49 else ((0.575, 0.585), 0.855)   # 50 sits higher to clear the bottom line
+    # 50: a little smaller and lower than 49 so that the arrowhead and satellite stay clear of the case tag (clip review v20b)
+    zooms, cy = ((0.58, 0.59), 0.8235) if n == 49 else ((0.541, 0.549), 0.806)
     for k, z in zip(s["plate"]["move"]["keys"], zooms):
         k["zoom"], k["centre"] = z, [0.5, cy]
     el(s, "ring")["far"] = {"w_near": 9, "w_far": 4.5, "a_far": 0.55}
@@ -34,8 +35,8 @@ def layout(n, s, el):
         el(s, "title").update(lines=["The satellites"], xy=[96, 222])
         el(s, "alt").update(lines=["altitude 35,786 km"], xy=[1824, 880], align="right")
     else:
-        el(s, "kep").update(lines=["Kepler's", "third law"], xy=[96, 222])
-        el(s, "per").update(lines=["period depends on size"], xy=[1824, 890], align="right")
+        el(s, "kep").update(lines=["Kepler's third law"], xy=[96, 222])
+        el(s, "per").update(lines=["period depends", "on size"], xy=[1824, 828], align="right")
         el(s, "gnd").update(lines=["ground: not turning"], xy=[96, 880])
         el(s, "clk").update(xy=[1824, 880], align="right")
         el(s, "hov").update(xy=[96, 222])

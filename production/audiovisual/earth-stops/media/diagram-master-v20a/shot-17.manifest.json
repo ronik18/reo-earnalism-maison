@@ -1,8 +1,8 @@
 {
  "shot": 17,
  "clip": "shot-17-finished.mp4",
- "clip_sha256": "8729fd527bb0479d8c3d1cff6b6c39c1141e703775481b8a01bdf683530d0487",
- "bytes": 8667717,
+ "clip_sha256": "24e54fb5d7798e56a60692f5d29fce204ee198621d2de08a14fded3eaf271f44",
+ "bytes": 8800967,
  "frames": 278,
  "fps": 24,
  "size": [
@@ -32,9 +32,9 @@
   "production/audiovisual/earth-stops/master-v15/composite/rev_v17_diagrams.py": "7cf9f5a51b66789dcee71715bcd5613bf742be572c5abc48196af367411693ea",
   "production/audiovisual/earth-stops/master-v15/composite/rev_v17_stage.py": "0dc035e4c62cb57e12c5651d1b1a28f6605ecf8bd2940664d67d4056a5f26d8a",
   "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels_diagrams.py": "90d252e59499d11ed00f110ee76ccdc26cc8bb94f54e666e79f0f03b9f9fe649",
-  "production/audiovisual/earth-stops/master-v20a/composite/changes.py": "6e6eed7de7b0282af380e2edb279c4523c944346cd54773fd150e8b62644711e",
-  "production/audiovisual/earth-stops/master-v20a/composite/rev_v20a_diagrams.py": "b24a7123dc375100c8c7e094afe604cc902411c090c75f310efd8115d89b74b1"
+  "production/audiovisual/earth-stops/master-v20a/composite/changes.py": "e204d649a8a5dcbe0d8293a04a9ad484e8ba314343962819291773d8f9469768",
+  "production/audiovisual/earth-stops/master-v20a/composite/rev_v20a_diagrams.py": "1a4df4599ff91a74e44702bff4d903f7da8b81fdf50fcf83683d0e7e0002efc6"
  },
- "wall_seconds": 1595,
+ "wall_seconds": 748,
  "state": "maker's build; not accepted"
 }

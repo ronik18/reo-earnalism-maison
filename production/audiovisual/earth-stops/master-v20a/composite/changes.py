@@ -1,4 +1,6 @@
 """Per-shot layout and shading changes of lane v20a.  No new word, figure or claim; no motion that says something."""
+import math
+
 import numpy as np
 
 NOTE_KEYS = {"source", "schematic", "notscale", "sped", "inset_tag"}
@@ -46,19 +48,38 @@ def change(n, spec, RO, P):
 
         def scene(s, t):
             pr, st = base(s, t)
-            big = {"sun": 1.45, "moon": 1.55}
+            big = {"sun": 1.45}                  # the Moon keeps its size: enlarged, it covered the tops of "the Moon" (review)
             pr = [dict(p, r=p["r"] * big[p["name"]]) if p.get("name") in big else p for p in pr]
             # "about 27 days" stays clear of the ring: nearer the globe than the builder's offset would put it
+            x, y = next(p for p in pr if p.get("name") == "sun")["c"]        # the Earth's lit half faces the Sun marker
+            st = dict(st, sun_rad=math.atan2(540.0 - y, x - 960.0))
             return [dict(p, xy=(p["xy"][0], 712.0)) if p.get("key") == "days" else p for p in pr], st
         RO.SCENES[28] = scene
+
+        def picture(s, st, i, n_frames, params, prev=None):
+            pic = R2.G.view("G-space", params, i, n_frames)
+            R2.paste(pic, R2.I.earth_pole(R2.R28, 0.0, st["sun_rad"], R2.earth_params(params)), R2.E28[0], R2.E28[1])
+            return pic
+        RO.PICTURES[28] = picture
+    if n == 30:                                  # the Sun stands still on the left, so nothing circles the Moon (contract: a plain disc)
+        base30 = RO.SCENES[30]
+
+        def scene30(s, t):
+            pr, st = base30(s, t)
+            return [p for p in pr if p.get("name") not in ("ground-dot", "orbit-ring")], st
+        RO.SCENES[30] = scene30
 
 
 def note_wrapper(n, under, grey):
     """Every source / schematic / status note: one size, one grey."""
     keys = NOTE_KEYS | EXTRA.get(n, set())
 
+    def note(p):
+        if n == 17 and p.get("role") != "credit":          # these were already larger than the note size: never made smaller
+            return dict(p, colour=grey)
+        return dict(p, role="small", colour=grey)
+
     def scene(s, t):
         pr, st = under(s, t)
-        return [dict(p, role="small", colour=grey) if p.get("k") == "text" and (p.get("key") in keys or p.get("role") == "credit")
-                else p for p in pr], st
+        return [note(p) if p.get("k") == "text" and (p.get("key") in keys or p.get("role") == "credit") else p for p in pr], st
     return scene

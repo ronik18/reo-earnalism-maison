@@ -72,18 +72,18 @@
    "keys": [
     {
      "t": 0.0,
-     "zoom": 0.575,
+     "zoom": 0.541,
      "centre": [
       0.5,
-      0.855
+      0.806
      ]
     },
     {
      "t": "end",
-     "zoom": 0.585,
+     "zoom": 0.549,
      "centre": [
       0.5,
-      0.855
+      0.806
      ]
     }
    ]
@@ -111,8 +111,7 @@
    "text_cue": true,
    "role": "note",
    "lines": [
-    "Kepler's",
-    "third law"
+    "Kepler's third law"
    ],
    "xy": [
     96,
@@ -128,11 +127,12 @@
    "text_cue": true,
    "role": "note",
    "lines": [
-    "period depends on size"
+    "period depends",
+    "on size"
    ],
    "xy": [
     1824,
-    890
+    828
    ],
    "lead_k": 1.2,
    "align": "right",
