@@ -18,6 +18,7 @@ Frame numbers are local to the shot, 24 fps, first frame 0.
 | 12 | 4e425eef584ea48d5139576be3e567440d162b632500ace2dce598f05c5cb3e0 | ACCEPT AS CLIP |
 | 13 | 0253bb5b7ed144333e7c280902a6c87cfea78b03f2ed0384e78398ac30db60cd | ACCEPT AS CLIP |
 | 19 | 77bf54e00d3eb1509eb46316d508a97279ef87d53aa34c41a36fcb7cb9a1113c | SEND BACK |
+| 19 | 4cc10df82ae1cc164870cb6f51ed61c3054433de4e79c24686ebbdacdc6372cb | ACCEPT AS CLIP |
 | 22 | a827c706f144d117e2c5a05e76b27fccb72e53279f14d68582a2baef600b5287 | ACCEPT AS CLIP |
 | 27 | ba93cf257d8dca8a9f37539005ce1cae064cd5a114627db2847cbb869cd62cb0 | ACCEPT AS CLIP |
 | 28 | 66c2673d29abe03f5acfd966a780cd09ee6ccc19c4c8083118b2b41b7c9b572a | ACCEPT AS CLIP |
@@ -40,6 +41,12 @@ place and size, from frame 0 until "(schematic, not to scale, ...)" is fully up.
 
 The reason it was sent back before is fixed: the inset solid is shaded rock with no coastlines, wider than tall, and the
 sea ends deeper toward the poles (LR-058). Background globe, arrows and "relative to the land" are as they should be.
+
+### Shot 19, re-rendered (the second row for shot 19, sha256 4cc10df8...): accepted
+
+Fixed: "schematic, not to scale" stands under the cutaway from frame 0 and fades out, about frames 24 to 30, after
+"(schematic, not to scale, ...)" is up. Hash matches, full decode with no error, 279 frames. On the sampled frames the
+earlier fixes hold and nothing new is broken. The first row for shot 19 and its send-back apply to the earlier file only.
 
 ## Accepted
 

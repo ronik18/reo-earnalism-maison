@@ -11,14 +11,14 @@
   }
  ],
  "clip": "production/audiovisual/earth-stops/media/diagram-master-v22a/shot-02.mov",
- "clip_sha256": "182bb5f28df2452b3b1b854e8e1759617f7efca54dca4645eba1dbe15f152251",
+ "clip_sha256": "d0e6144eb1a0121f1e1a995b97e9371d9518e5de2e011eb6763b4a215da33f66",
  "frames": 107,
  "fps": 24,
  "size": [
   1920,
   1080
  ],
- "wall_seconds": 101.1,
+ "wall_seconds": 1217.1,
  "spec": {
   "path": "docs/media-studio/render/composite/shots/shot-02-oe2.json",
   "sha256": "8e9c0aaa8493e6685e4855c5db0e72edce6852026eef3ff61cdf31fa8afa29bd"
@@ -175,11 +175,11 @@
  },
  "frame_records": {
   "count": 107,
-  "file_sha256": "d8bf7ed048125c60c4807028bf4a32afcaad0904e465a51f4c872149c3f12159",
+  "file_sha256": "9faf987b8eb244dd1d921da3e0ec0c6e19c4447da15bcb913612060afd245121",
   "all_equal_away_from_overlays": true
  },
  "code": {
-  "git_head": "58e9b9e21fc7b9eead6c73896fb9147bc6218c0d",
+  "git_head": "243d209ff2a26fd1de97f2fdd39086a2f44400af",
   "note": "files may be uncommitted: their sha256 is the revision",
   "files": {
    "docs/media-studio/render/composite/composite.py": "d1e2c6a3dc6755b976e9c01a6412b5d823f483720ed85a9aa939c9c03c476a14",

@@ -1,0 +1,46 @@
+{
+ "shot": 22,
+ "clip": "shot-22-finished.mp4",
+ "clip_sha256": "a827c706f144d117e2c5a05e76b27fccb72e53279f14d68582a2baef600b5287",
+ "bytes": 8540780,
+ "frames": 302,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "maps": {
+  "production/audiovisual/earth-stops/media/diagram-master-v20a/inputs/day-3840-from-derived-day-8192-jun-ice-v2.png": "d12a3da7ba3e310a4059820fe864e9c8a37d1f58258be197754b0309d54bd7f0",
+  "production/audiovisual/earth-stops/media/diagram-master-v20a/inputs/cover-2048-from-nasa-cloud-2048.png": "67f95cb1850b2e4e66f5f619cdaa10b939b2f90dbd50be798a226c883c92294c",
+  "production/audiovisual/earth-stops/media/diagram-master-v21b/input-moon-colour-4k.tif": "918649a7f8ed2f1329b2cd95bb0d25483befdcb60ae1a66db681a637cc21344f"
+ },
+ "code": {
+  "docs/media-studio/render/vector/finish.py": "ac8804b8610142bb502667c0088620d3c3648bf01b72903a39a98f29f7559aee",
+  "docs/media-studio/render/vector/grounds.py": "b92ea54377dbfc46c388c8b37e05cb601ed6c2ee266f1531b611d0d09f871808",
+  "docs/media-studio/render/vector/insets.py": "a30875cd563c7f6a61974d753a4b60624ba0e5fba8552bef39b068f176841177",
+  "docs/media-studio/render/vector/pictures.py": "0468d893fa0ec4aa6f12a4da3f8fb3ec911d61fdd68c4b1ed09c0b9a06f8df90",
+  "docs/media-studio/render/vector/rev8.py": "79b2a39429c8024e9fffb51c018e7d51e28b996081fab79781a418d7a22ea5f7",
+  "docs/media-studio/render/vector/rev_v10.py": "57dcf02efd1c8a7dea043dd7d95f2c92d91e0cd2e6d57ffafc60996685b1d3dd",
+  "docs/media-studio/render/vector/rollout.py": "346642fb0c13dcbc70070db638827fae4fe1fa47019b722785d64e0e410d2db6",
+  "docs/media-studio/render/vector/rollout2.py": "00aaa391b8cc1e71ddf97b113fa599df5b720d39f4aa40ae18402d98507cd5ef",
+  "docs/media-studio/render/vector/spec.py": "2de8bfadf498eb09e1856f772348101f691c7049871a0d45ef8680a3cd4f517e",
+  "docs/media-studio/render/vector/tokens.py": "fdb8ea6ea5657dd087c07f05ecfa8b959e5371345afda0d37174cad432751290",
+  "production/audiovisual/earth-stops/master-v15/composite/globes_v15.py": "2ecb7ac1293f72d8125c324a410d071bc064adcb326fba8cc7480b7e8f6d8b87",
+  "production/audiovisual/earth-stops/master-v15/composite/rev_v17_diagrams.py": "7cf9f5a51b66789dcee71715bcd5613bf742be572c5abc48196af367411693ea",
+  "production/audiovisual/earth-stops/master-v15/composite/rev_v17_stage.py": "0dc035e4c62cb57e12c5651d1b1a28f6605ecf8bd2940664d67d4056a5f26d8a",
+  "production/audiovisual/earth-stops/master-v18/composite/rev_v18_labels_diagrams.py": "90d252e59499d11ed00f110ee76ccdc26cc8bb94f54e666e79f0f03b9f9fe649",
+  "production/audiovisual/earth-stops/master-v20a/composite/changes.py": "e204d649a8a5dcbe0d8293a04a9ad484e8ba314343962819291773d8f9469768",
+  "production/audiovisual/earth-stops/master-v20a/composite/rev_v20a_diagrams.py": "1a4df4599ff91a74e44702bff4d903f7da8b81fdf50fcf83683d0e7e0002efc6",
+  "production/audiovisual/earth-stops/master-v22b/diag2.py": "799beeb1956cc9e4d55b75f3da6f0b35557b68479321cbe2b6621fcfd46eb3d2",
+  "production/audiovisual/earth-stops/master-v22b/look.py": "79b234c895b583336c66e166f2b6b0251b2042d7a694c55d8fe80f867fed37c2",
+  "skills/earnalism-audiovisual/software/eav/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "skills/earnalism-audiovisual/software/eav/rightsintake.py": "e3e8dc3ccfb30a21dda686625504e981379e85be37d4ba02db1218c3c86565cc"
+ },
+ "state": "maker's build; not accepted",
+ "encode": {
+  "codec": "libx264",
+  "crf": 16,
+  "preset": "medium",
+  "pix_fmt": "yuv420p"
+ }
+}

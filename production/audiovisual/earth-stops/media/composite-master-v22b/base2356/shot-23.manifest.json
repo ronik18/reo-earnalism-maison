@@ -1,0 +1,24 @@
+{
+ "shot": 23,
+ "clip": "shot-23.mov",
+ "clip_sha256": "e9caad8362be6fc70811559aa189b2022e8f613189e6b32274aadb1ca4ddaf5e",
+ "bytes": 546490,
+ "frames": 75,
+ "source": {
+  "file": "media/composite-master-v22b/base2356/raw23/shot-23.mov",
+  "sha256": "921f0a293d2067a589e2d709c4ef60f90a491172b55de1945bc6af7e41fcfb07"
+ },
+ "change": {
+  "rebuild": "viewpoint caption shortened; note size as in rev_v19; W07 limb grade",
+  "driver": {
+   "path": "production/audiovisual/earth-stops/master-v22b/base2356.py",
+   "sha256": "f23ee271ce51bf6095dfbda269eec8cc16c617db7beb4b8647b96828acc4989e"
+  }
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v19/composite/rev_v19.py",
+  "sha256": "13d601c3585a1bb0fc7a4c81bd30b4bc1c42e477ff1c5d9695b318dace423a47"
+ },
+ "decode_check": "every frame decoded, no error",
+ "state": "maker's build; not accepted"
+}

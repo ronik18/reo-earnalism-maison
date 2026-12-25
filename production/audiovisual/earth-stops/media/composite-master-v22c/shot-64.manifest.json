@@ -1,0 +1,73 @@
+{
+ "shot": 64,
+ "clip": "shot-64-finished.mp4",
+ "clip_sha256": "a05cf9e72eec74fd11b856ce8b0a6461a3133cc7a8e37cbaed06ab0738db4e94",
+ "bytes": 3348630,
+ "frames": 196,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "replaces": {
+  "lane": "composite",
+  "folder": "composite-master-v19",
+  "file": "shot-64.mov",
+  "form": "video",
+  "sha256": "6dae42286e9a58a8d1d3d2fafc7d1ade0bda3f313318d82dd5ebc596ba99fed1",
+  "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v19/shot-64.mov",
+  "in_frame": 0,
+  "out_frame": 196,
+  "probe": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 24.0,
+   "codec": "h264",
+   "pix_fmt": "yuv422p10le",
+   "frames": 196,
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_primaries": "bt709",
+   "color_transfer": "bt709"
+  },
+  "colour": {
+   "range": "tv",
+   "matrix": "bt709",
+   "primaries": "bt709",
+   "transfer": "bt709",
+   "missing": [],
+   "conversion": {
+    "in_matrix": "bt709",
+    "in_range": "tv",
+    "basis": "tags"
+   },
+   "basis": "tags",
+   "missing_after_ruling": []
+  },
+  "review": "ACCEPTED",
+  "review_evidence": "docs/media-studio/direction/earth/release-clips-review-v19c-20261225.md",
+  "ruled_by": {
+   "by": "root (integration owner)",
+   "at": "2026-12-22",
+   "reason": "corrected clip; independent retest docs/media-studio/direction/earth/release-clips-review-v19c-20261225.md"
+  }
+ },
+ "inputs": {
+  "production/audiovisual/earth-stops/media/moving-mv3-second-host-batches/mv-3-frames-0217-0270.tar": "dd4168694eebbade42fa1fba20a43a3f27f8f80af114a94c7b574fc06c59e256",
+  "production/audiovisual/earth-stops/media/moving-mv3-second-host-batches/mv-3-frames-0271-0313.tar": "0bbb6817daa34c47f64a1eb5ad6b0cb008d53c3973219a1269943814157d5583",
+  "production/audiovisual/earth-stops/media/moving-mv3-second-host-batches/mv-3-frames-0314-0324.tar": "96cc0600ab087bc34143310b1b21a16bd4095b5eeb9465849c6f9ea8373171b3",
+  "production/audiovisual/earth-stops/media/moving-mv3-second-host-batches/mv-3-frames-0325-0378.tar": "dbe9c08090ae6b0108f0c286f2007dc063a093cc75aee663278e04729897ae44",
+  "production/audiovisual/earth-stops/media/moving-mv3-second-host-batches/mv-3-frames-0379-0430.tar": "6644a5cd2a8bec99d4f75b3b54ad8ac76bbddbba78e57c63c8ef66c4026cfcb8",
+  "production/audiovisual/earth-stops/rights/fonts/Inter-Medium.otf": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+  "production/audiovisual/earth-stops/rights/fonts/Inter-SemiBold.otf": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e"
+ },
+ "footage": null,
+ "code": {
+  "production/audiovisual/earth-stops/master-v22c/scripts/cues_v22c.py": "786df20000a85a8dedd43ca94e75afaab0bbfaef8297f4c4c359506177722235",
+  "production/audiovisual/earth-stops/master-v22c/scripts/look_v22c.py": "04b3749b656c0e435293b7c48732fbb982e1b7a4b4a8666c5d1ee3af751ae09b",
+  "production/audiovisual/earth-stops/master-v22c/scripts/mv3_v22c.py": "20a6d5c3dc398ed5a520cc48e26d88ea2514b2e686de1691d4ff00f99eeb986e",
+  "production/audiovisual/earth-stops/master-v22c/scripts/rev2_v22c.py": "f0dc6a0ae355ae89ae470806d552e2142cf916ba195348b4ead5c7663658a06d",
+  "production/audiovisual/earth-stops/master-v22c/scripts/s_end.py": "4311b1ab65732cf5552e53e25e9899134864e6efbbd75943998d6b8e7b183e43"
+ },
+ "state": "maker's build; not accepted"
+}

@@ -1,8 +1,8 @@
 {
  "shot": 6,
  "clip": "shot-06-finished.mp4",
- "clip_sha256": "22165ab75366914399d0aa247bc9c1340d204c29e40f66f72bfa571282dc8808",
- "bytes": 17467271,
+ "clip_sha256": "a17f326ba2e40429b9f3552ef340d718d8f7b457adca30b82d54ac24cc60a120",
+ "bytes": 17373513,
  "frames": 258,
  "fps": 24,
  "size": [
@@ -10,8 +10,10 @@
   1080
  ],
  "drivers": {
+  "close_p2.py": "03b43e814c4caa097c1beeee972c240da245a49d8e97b307a27cf1ed325bd188",
   "shots_close.py": "cb6c946600629c1a0424796cecc18f89c7b2eee7fcc5f46eaf7524106a4d6ca3",
   "lib.py": "f8c33aa082c6235c31c55f9458a087583119bb6c5951df6f07e34d4327594e48",
+  "glyphs.py": "8ff5d4da24f55570b4f95f1a4ee5b2c10d37876ad3e1142ae7f883570d22ac50",
   "mv2_synth.py": "b7788d70e258dc4a4716d8ab04de7daba322e81de0e045b5ae968d57d276f30d"
  },
  "state": "maker's build; not accepted",

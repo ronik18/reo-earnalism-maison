@@ -1,0 +1,25 @@
+{
+ "shot": 58,
+ "clip": "shot-58-finished.mp4",
+ "clip_sha256": "760377035866d0af32010be87453af94cb546c87f8c742b7b30d272c6b9c4efd",
+ "bytes": 356643,
+ "frames": 44,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "maps": {
+  "production/audiovisual/earth-stops/media/diagram-master-v20a/inputs/day-3840-from-derived-day-8192-jun-ice-v2.png": "d12a3da7ba3e310a4059820fe864e9c8a37d1f58258be197754b0309d54bd7f0",
+  "production/audiovisual/earth-stops/media/diagram-master-v20a/inputs/cover-2048-from-nasa-cloud-2048.png": "67f95cb1850b2e4e66f5f619cdaa10b939b2f90dbd50be798a226c883c92294c",
+  "production/audiovisual/earth-stops/media/diagram-master-v21b/input-moon-colour-4k.tif": "918649a7f8ed2f1329b2cd95bb0d25483befdcb60ae1a66db681a637cc21344f"
+ },
+ "layout_check": [],
+ "code": {
+  "production/audiovisual/earth-stops/master-v22b/run2.py": "aea0134971be3512c55308be2d044f6cfc0f92689ff09d37d6c1e29762645943",
+  "production/audiovisual/earth-stops/master-v22b/lib.py": "f39b525bf6c6dadf7812e9c145b0da5d7e1d357f6fa45c530b2e8b7b48d7732f",
+  "production/audiovisual/earth-stops/master-v22b/s58.py": "53d300359832edb53bbc04070b34bfb4c7c20ab71b38c4090bca3c56544cbfde",
+  "production/audiovisual/earth-stops/master-v22b/look.py": "79b234c895b583336c66e166f2b6b0251b2042d7a694c55d8fe80f867fed37c2"
+ },
+ "state": "maker's build; not accepted"
+}

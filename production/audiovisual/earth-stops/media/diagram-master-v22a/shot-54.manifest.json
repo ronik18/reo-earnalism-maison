@@ -1,8 +1,8 @@
 {
  "shot": 54,
  "clip": "shot-54-finished.mp4",
- "clip_sha256": "b4d01ef4bdfd174d615220eb476ccd1ce390cce74eef5a3a8c2926630d237602",
- "bytes": 13073936,
+ "clip_sha256": "752357e50622db7f9fc2287aef5196f481d9161abb95d5d1a3809599116d6d70",
+ "bytes": 12987038,
  "frames": 358,
  "fps": 24,
  "size": [
@@ -10,8 +10,9 @@
   1080
  ],
  "drivers": {
-  "shot54.py": "38bf69287086f3beb08a6839455097023679edbf870d83e48decc4da7e85f84a",
+  "shot54_p2.py": "bb578494ce9d69be595645ad586462773a8ec912c1a2065720cdb5845f4ce890",
   "lib.py": "f8c33aa082c6235c31c55f9458a087583119bb6c5951df6f07e34d4327594e48",
+  "glyphs.py": "8ff5d4da24f55570b4f95f1a4ee5b2c10d37876ad3e1142ae7f883570d22ac50",
   "shots_recap.py": "59e659882b05df67f53739073319c2f579814735f3bacb95075b6cd98b9c0283"
  },
  "state": "maker's build; not accepted",

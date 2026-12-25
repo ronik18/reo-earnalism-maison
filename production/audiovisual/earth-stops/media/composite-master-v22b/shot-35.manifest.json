@@ -1,0 +1,22 @@
+{
+ "shot": 35,
+ "clip": "shot-35-finished.mp4",
+ "clip_sha256": "957d8d76812c97838261d2df5079e45535fcd498ae36c601f09797ce2bee5536",
+ "bytes": 742755,
+ "frames": 208,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "maps": {},
+ "layout_check": [],
+ "code": {
+  "production/audiovisual/earth-stops/master-v22b/run2.py": "aea0134971be3512c55308be2d044f6cfc0f92689ff09d37d6c1e29762645943",
+  "production/audiovisual/earth-stops/master-v22b/lib.py": "f39b525bf6c6dadf7812e9c145b0da5d7e1d357f6fa45c530b2e8b7b48d7732f",
+  "production/audiovisual/earth-stops/master-v22b/s35.py": "055f43c864ff07fcd012e54d9a1bd9f184a5169c7af1c7653119b81f43cbce2a",
+  "production/audiovisual/earth-stops/master-v22b/shot35.py": "911b5b00d2385ec1c0dba6e430c38eabe5bf7c7e29a4843690c1c24fc7fa077b",
+  "production/audiovisual/earth-stops/master-v22b/look.py": "79b234c895b583336c66e166f2b6b0251b2042d7a694c55d8fe80f867fed37c2"
+ },
+ "state": "maker's build; not accepted"
+}

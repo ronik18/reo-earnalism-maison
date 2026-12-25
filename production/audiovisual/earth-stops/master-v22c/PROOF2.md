@@ -115,7 +115,7 @@ and 46 does at frame 0 (0.332).
 
 | Shot | Change | New sha256 (first 8) |
 |---|---|---|
-| 19 | inset solid is shaded, lit rock with no coastlines, wider than tall; ring, arrows, labels, timing unchanged | 77bf54e0 |
+| 19 | inset solid is shaded, lit rock with no coastlines, wider than tall; ring, arrows, labels, timing unchanged ; shot 18's "schematic, not to scale" line held until the full caption is up | 4cc10df8 |
 | 27, 29 | the Sun now turns eastward (azimuth -50 + 180u), so night comes in from the west; first frame and shot 26 unchanged | ba93cf25, 741803cc |
 | 44, 45 | `MARK_LAT` 28 to 55 (55 N 130 W, British Columbia coast; the marker is ground-fixed, so it is on that coast in every frame) | f8424a5f, 22568d11 |
 | 49 | "not to scale" restored, top centre as in shot 50, from 2.0 s | 996b230e |

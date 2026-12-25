@@ -367,6 +367,8 @@ def shot19(i):
     build(img, i, [("relative to", land), ("the land", Q.on(19, "the", 4))], IN_C[0], 958, 60, face="s",
           align="centre")
     text(img, "night side lightened", 1800, 996, 46, NOTE, align="right")
+    # es04: shot 18's cutaway fades out here, so its caption stays, same place and size, until the full caption is up
+    text(img, "schematic, not to scale", EGG_C[0], 1000, 48, NOTE, 1 - fr(i, first + 6, 6), align="centre")
     return img
 
 
