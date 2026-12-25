@@ -72,18 +72,18 @@
    "keys": [
     {
      "t": 0.0,
-     "zoom": 0.541,
+     "zoom": 0.59,
      "centre": [
       0.5,
-      0.806
+      0.8235
      ]
     },
     {
      "t": "end",
-     "zoom": 0.549,
+     "zoom": 0.59,
      "centre": [
       0.5,
-      0.806
+      0.8235
      ]
     }
    ]
@@ -115,7 +115,7 @@
    ],
    "xy": [
     96,
-    222
+    880
    ],
    "lead_k": 1.2,
    "retire": "stopped"
@@ -127,15 +127,14 @@
    "text_cue": true,
    "role": "note",
    "lines": [
-    "period depends",
-    "on size"
+    "period depends on size"
    ],
    "xy": [
-    1824,
-    828
+    624,
+    722
    ],
    "lead_k": 1.2,
-   "align": "right",
+   "align": "left",
    "retire": "circle"
   },
   {
@@ -145,11 +144,12 @@
    "text_cue": true,
    "role": "note",
    "lines": [
-    "ground: not turning"
+    "ground:",
+    "not turning"
    ],
    "xy": [
-    96,
-    880
+    1070,
+    540
    ],
    "lead_k": 1.2
   },
@@ -204,11 +204,11 @@
     "23 h 56 min"
    ],
    "xy": [
-    1824,
-    880
+    1078,
+    478
    ],
    "lead_k": 1.2,
-   "align": "right"
+   "align": "left"
   },
   {
    "id": "gauge",
@@ -229,8 +229,8 @@
     "hovering"
    ],
    "xy": [
-    96,
-    222
+    1070,
+    680
    ],
    "lead_k": 1.2
   },

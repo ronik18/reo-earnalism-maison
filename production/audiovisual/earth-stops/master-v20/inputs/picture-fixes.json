@@ -541,14 +541,14 @@
   },
   {
    "shot": 49,
-   "folder": "composite-master-v20b",
+   "folder": "composite-master-v15b",
    "file": "shot-49.mov",
-   "sha256": "bd9065f2f1f7f6a9e6093344d7facec445d336e79001d1fcc0ad4bb53b3fa6cc",
-   "bytes": 52984439,
+   "sha256": "1954700eb23072f1c3ce0f33a4a9389a99a5980bc4c7a0bc5db14de9247f1bbe",
+   "bytes": 47275730,
    "frames": 234,
-   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6, run as a subagent). I am not the maker of any of these clips and had not read the makers' hand-off notes when I wrote these verdicts. I judged decoded stills and frame sheets (every frame for the main moving globes), at full size and at 390 px wide, not real-time playback or sound. All 15 files match their listed hashes, decode fully with the listed frame counts, and put nothing under the top-right emblem area in any frame.",
-   "evidence": "docs/media-studio/direction/earth/clip-review-v20b-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/clip-review-v20b-20261225.md"
+   "accepted_by": "independent automated clip review, 24 December (claude-sonnet-5-6; decoded frames only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-a-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-a-20261224.md"
   },
   {
    "shot": 50,
@@ -725,16 +725,7 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v17b-20261224.md"
   }
  ],
- "pending": [
-  {
-   "shot": 50,
-   "folder": "composite-master-v20b",
-   "file": "shot-50.mov",
-   "sha256": "9b79eeaecdb3bc1f0f36f1c0e800ee27e1abea7de69c453fcbce652732e6503d",
-   "bytes": 101684582,
-   "frames": 362
-  }
- ],
+ "pending": [],
  "mark_off_frames": [
   {
    "frames": "13131-13322",

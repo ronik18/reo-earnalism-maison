@@ -24,22 +24,25 @@ sys.path[:0] = [str(V15), str(COMP), str(COMP.parent / "vector")]
 
 
 def layout(n, s, el):
-    # 50: a little smaller and lower than 49 so that the arrowhead and satellite stay clear of the case tag (clip review v20b)
-    zooms, cy = ((0.58, 0.59), 0.8235) if n == 49 else ((0.541, 0.549), 0.806)
+    # 50 holds exactly where 49 ends, so that the hard cut between them does not jump (clip review v20b)
+    zooms, cy = ((0.58, 0.59), 0.8235) if n == 49 else ((0.59, 0.59), 0.8235)
     for k, z in zip(s["plate"]["move"]["keys"], zooms):
         k["zoom"], k["centre"] = z, [0.5, cy]
     el(s, "ring")["far"] = {"w_near": 9, "w_far": 4.5, "a_far": 0.55}
     el(s, "sat").update(r_near=28, r_floor=18)
-    s["unit"]["xy"] = [1820, 100]        # labels_v15 never draws these lines; their box only has to clear the larger ring
+    # labels_v15 never draws these lines; their box only has to pass the checks, clear of the larger ring
+    s["unit"]["xy"] = [1820, 100]        # labels_v15 never draws these lines; their box only has to pass the checks
     if n == 49:
         el(s, "title").update(lines=["The satellites"], xy=[96, 222])
         el(s, "alt").update(lines=["altitude 35,786 km"], xy=[1824, 880], align="right")
     else:
-        el(s, "kep").update(lines=["Kepler's third law"], xy=[96, 222])
-        el(s, "per").update(lines=["period depends", "on size"], xy=[1824, 828], align="right")
-        el(s, "gnd").update(lines=["ground: not turning"], xy=[96, 880])
-        el(s, "clk").update(xy=[1824, 880], align="right")
-        el(s, "hov").update(xy=[96, 222])
+        # every 50 label sits inside the ring, under the globe.  The dashed tether sweeps the right half at the start
+        # and the left half at the end, so the opening labels sit left of it and the closing labels right of it.
+        el(s, "kep").update(lines=["Kepler's third law"], xy=[96, 880])
+        el(s, "per").update(lines=["period depends on size"], xy=[624, 722], align="left")
+        el(s, "clk").update(xy=[1078, 478], align="left")
+        el(s, "gnd").update(lines=["ground:", "not turning"], xy=[1070, 540])
+        el(s, "hov").update(xy=[1070, 680])
 
 
 def main(argv):
@@ -71,6 +74,22 @@ def main(argv):
         return draw
     K.DRAWERS["spot"], K.DRAWERS["places"] = bigger(spot, 1.8), bigger(places, 1.7)
     K.ENCODER = "x264-10bit"
+    if n == 50:                                       # the case tag on two lines, so that the orbit passes clear of it
+        one = K.text_prims
+
+        def two(spec, t):
+            out = []
+            for p in one(spec, t):
+                if p.get("part") != "tag":
+                    out.append(p)
+                    continue
+                head, tail = p["shown"].split(": ", 1)
+                lead, (x, y), (x0, y0, _, y1) = 62, p["xy"], p["plate"]
+                low = dict(p, shown=tail, xy=(x, y + lead), plate=None)
+                right = K.P.text_box(dict(low, plate=None))[2]
+                out += [dict(p, shown=head + ":", plate=(x0, y0, right + K.P.TAG_PAD[0], y1 + lead)), low]
+            return out
+        K.text_prims = two
     L.SPECS = HERE / "specs"
     driver = L.DRIVER[n][0]
     if mode == "--check":
