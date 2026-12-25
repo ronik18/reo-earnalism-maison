@@ -28,7 +28,7 @@ and file identity. It neither interprets terms nor approves a release.
    territories (list of two-letter uppercase territory codes or just WORLD),
    platforms (lowercase tokens) and through (inclusive UTC date YYYY-MM-DD or
    perpetual). APPROVED lists independently accepted origin and grant digests.
-   Without an authoritative scope this is diagnostic only. Never generate the
+   Missing scope or missing reviewed evidence returns HOLD. Never generate the
    trusted list from unverified files. No exceptions or inherited approvals.
 4. Only after success write rights-policy.json with schema eav.policy.v1,
    required (SCOPE), inputs (INPUTS), reviewed (APPROVED), stages (allowed
@@ -42,6 +42,32 @@ and file identity. It neither interprets terms nor approves a release.
    receipt and policy digest alongside existing review and delivery records.
    Compare both again on reuse. Keep mutable control records out of the delivery
    payload. The release policy binds the final package in one direction.
+
+## Nested operations and jobs
+
+Use one policy covering the stages in this immutable snapshot. A nested
+operation may have its own launcher pins. Add the uppercase stage name
+with hyphens converted to underscores to the variable after an underscore.
+For example, set EAV_RIGHTS_RESERVATION_SHA256_RENDER and
+EAV_RIGHTS_RESERVATION_SHA256_ASSEMBLE for the two uses inside render.
+The stage-specific value takes precedence over the generic value. Bind each
+to the actual stage. A stage-specific policy pin must still match the
+immutable rights-policy.json in that root. Use separate roots for separate
+policies. Never take any of these values from an untrusted submission.
+
+For a managed build, call colab_jobs.job_rights_request with the same kind,
+record, resolved spec, rates and any chunk, replacement or redo as build_job.
+Stage its exact private JSON bytes as one of the inputs alongside source.json
+and the actual media, including sample kits, referenced files and reel art.
+Run this read-only resolution per planned slice before reservation. Verify
+the content, provider, voice and output rights. The worker recomputes the
+request before building. Replace any open-ended sound search with previously
+cleared effects via cue --fx. Include the sample kit manifest and audio for
+local scores, and every chosen reference and masked source at freeze time.
+Reconcile any deferred provider revision with the exact observed execution
+and verify its permissions again before accepting a result.
+Private player derivatives remain integrity-bound to the delivery manifest.
+They cannot substitute for a cleared master or serve as production inputs.
 
 ## Data model
 

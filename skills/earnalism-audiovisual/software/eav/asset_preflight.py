@@ -204,6 +204,7 @@ def _evidence(root, obj, digest, reviewed, item, dependencies, requested, use):
 
 def require_clearance(root, inputs, *, reviewed=(), required=None, expected_receipt=None):
     """Check one complete production use. Do not reconstruct inputs from the rights manifest."""
+    _check(required is not None, "independent distribution scope required")
     root = Path(root).resolve()
     digest, doc = _read(root, MANIFEST, document=True)
     _scan(root, inputs, doc, reviewed, required)
@@ -222,11 +223,9 @@ def _scan(root, inputs, doc, reviewed, required):
     _check(doc["schema"] == "eav.rights.v1", "wrong manifest schema")
     requested = _scope(doc)
     use = _hash(doc["use_sha256"]) if "use_sha256" in doc else None
-    _check(use is None or required is not None, "trusted reservation scope required")
-    if required is not None:
-        _fields(required, "territories platforms through", "use_sha256")
-        _check(_scope(required) == requested and required.get("use_sha256") == use,
-               "distribution scope or reservation drift")
+    _fields(required, "territories platforms through", "use_sha256")
+    _check(_scope(required) == requested and required.get("use_sha256") == use,
+           "distribution scope or reservation drift")
     rows = doc["assets"]
     _check(type(rows) is list and len(rows) == len(inputs), "incomplete or extra asset inventory")
     graph = {}
@@ -248,6 +247,10 @@ def _scan(root, inputs, doc, reviewed, required):
                 _evidence(root, obj, ev_hash, reviewed, item, {k: inputs[k] for k in deps}, requested, use)
         except ClearanceError as exc:
             raise ClearanceError(f"asset {index}: {exc}") from exc
+    _acyclic(graph)
+
+
+def _acyclic(graph):
     # Process in dependency order. A cycle has no root.
     while graph:
         ready = [n for n, deps in graph.items() if deps.isdisjoint(graph)]
@@ -281,6 +284,8 @@ def propose_recovery(root, inputs, failed, *, plan_sha256, required, reviewed=()
     _check(index.keys() == inputs.keys() and index[failed]["kind"] == plan["kind"]
            and index[failed]["sha256"] == plan["sha256"],
            "unmatched replacement group")
+    # A corrupt graph is not a failed asset. It cannot safely determine what to invalidate.
+    _acyclic({name: set(row["depends_on"]) for name, row in index.items()})
 
     def check(rows):
         _scan(root, {r["path"]: inputs.get(r["path"], r["sha256"]) for r in rows},
@@ -334,9 +339,27 @@ def production(record):
             or (record.get("commercial") is not False and record.get("private_test") is not True))
 
 
+def _stage(stage):
+    # The legitimate operation "preview" is distinct from a provisional asset filename.
+    _check(type(stage) is str and re.fullmatch("[a-z][a-z0-9_-]{0,63}", stage),
+           "invalid operation name")
+    return stage
+
+
+def _pin(key, stage):
+    """Nested stages can have independent launcher pins, e.g. EAV_RIGHTS_RESERVATION_SHA256_ASSEMBLE."""
+    suffix = _stage(stage).upper().replace("-", "_")
+    return os.environ.get(key + "_" + suffix, os.environ.get(key))
+
+
+def policy_configured():
+    return any(k == "EAV_RIGHTS_POLICY_SHA256" or k.startswith("EAV_RIGHTS_POLICY_SHA256_")
+               for k in os.environ)
+
+
 def reservation_binding(root, stage, policy_sha256, use_sha256):
     """Bind a verified ledger allocation to this worker, policy and operation."""
-    fields = ["eav.use.v1", str(Path(root).resolve()), _text(stage),
+    fields = ["eav.use.v1", str(Path(root).resolve()), _stage(stage),
               _hash(policy_sha256), _hash(use_sha256)]
     return hashlib.sha256(json.dumps(fields, separators=(",", ":")).encode()).hexdigest()
 
@@ -344,11 +367,11 @@ def reservation_binding(root, stage, policy_sha256, use_sha256):
 def guard(root, stage, *, known=(), record=None):
     """Controller pin is authoritative. Never grant clearance to an unconfigured legacy job."""
     root = Path(root).resolve()
-    pin = os.environ.get("EAV_RIGHTS_POLICY_SHA256")
+    pin = _pin("EAV_RIGHTS_POLICY_SHA256", stage)
     marked = isinstance(record, dict) and (record.get("commercial") is True
                                            or record.get("private_test") is False
                                            or "rights_preflight" in record)
-    if pin is None and not marked and not any(os.path.lexists(root / p)
+    if not policy_configured() and not marked and not any(os.path.lexists(root / p)
                                                for p in (POLICY, MANIFEST, "rights-required.json", "rights-replacements.json")):
         return None
     _check(pin, "managed commercial work requires the controller's policy pin")
@@ -361,7 +384,7 @@ def guard(root, stage, *, known=(), record=None):
     # The launcher checks the ledger and supplies a distinct, per-use binding.
     if "use_sha256" in policy["required"]:
         ticket = reservation_binding(root, stage, pin, policy["required"]["use_sha256"])
-        _check(ticket == os.environ.get("EAV_RIGHTS_RESERVATION_SHA256"),
+        _check(ticket == _pin("EAV_RIGHTS_RESERVATION_SHA256", stage),
                "missing or stale ledger reservation binding")
     items = policy["inputs"]
     _inventory(items)
@@ -385,8 +408,9 @@ def guard(root, stage, *, known=(), record=None):
         else:
             names = {name}
         _check(names and names <= items.keys(), "an actual input is absent from the controller inventory")
-    return require_clearance(root, items, reviewed=policy["reviewed"], required=policy["required"],
-                             expected_receipt=_hash(policy["receipt_sha256"]))
+    checked = require_clearance(root, items, reviewed=policy["reviewed"], required=policy["required"],
+                                expected_receipt=_hash(policy["receipt_sha256"]))
+    return dict(checked, inventory_sha256=sorted(set(items.values())))
 
 
 def main():
@@ -395,7 +419,7 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--reviewed", type=Path, help="trusted list of accepted origin and grant digests")
-    parser.add_argument("--required", type=Path, help="required distribution scope")
+    parser.add_argument("--required", type=Path, help="independent distribution scope, required for clearance")
     parser.add_argument("--expected-receipt")
     parser.add_argument("--recover", metavar="ASSET", help="resolve an unusable asset against pinned alternatives")
     parser.add_argument("--plan-sha256", help="independent replacement plan digest")

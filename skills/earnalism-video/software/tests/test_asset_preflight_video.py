@@ -22,6 +22,79 @@ class VideoChecks(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
 
+    def _pin(self, folder, names, stages, use=None):
+        scope = {"territories": ["WORLD"], "platforms": ["channel"], "through": "perpetual"}
+        if use:
+            scope["use_sha256"] = use
+        items = {name: studio.sha(folder / name) for name in names}
+        studio.write(folder / "origin.json", {"schema": "eav.origin.v1", "files": items, "original": True,
+                                             "method": "Generated test fixture", "creator": "Unit test"})
+        proof = {"path": "origin.json", "sha256": studio.sha(folder / "origin.json")}
+        rows = [{"path": k, "sha256": v, "depends_on": [], "kind": "other", "basis": "original",
+                 "evidence": [proof]} for k, v in items.items()]
+        studio.write(folder / asset_preflight.MANIFEST, dict(scope, schema="eav.rights.v1", assets=rows))
+        reviewed = [proof["sha256"]]
+        receipt = asset_preflight.require_clearance(folder, items, required=scope, reviewed=reviewed)
+        studio.write(folder / asset_preflight.POLICY, {"schema": "eav.policy.v1", "required": scope,
+                     "inputs": items, "stages": stages, "reviewed": reviewed,
+                     "receipt_sha256": receipt["receipt_sha256"]})
+        return studio.sha(folder / asset_preflight.POLICY)
+
+    def test_nested_render_and_assemble_require_their_own_reservations(self):
+        p = self.root / "current"
+        files = ["episode.json", "runtime/defaults.json", "raw/a.wav", "alignment/a.json"]
+        for f in files:
+            studio.write(p / f, {"commercial": True})
+        studio.write(self.root / "config/defaults.json", {"commercial": True})
+        use = "a"*64
+        pin = self._pin(p, files, ["render", "assemble", "preview"], use)
+        env = {"EAV_RIGHTS_POLICY_SHA256": pin, "EAV_RIGHTS_RESERVATION_SHA256":
+               asset_preflight.reservation_binding(p, "render", pin, use)}
+
+        class Checked(Exception):
+            pass
+
+        def after_gate(*args):
+            raise Checked()
+
+        modules = {"asset_preflight": asset_preflight,
+                   "expectations": SimpleNamespace(audit=lambda _: None),
+                   "audience_plan": SimpleNamespace(initialize=lambda _: None, referenced_assets=lambda _: None),
+                   "future_music_policy": SimpleNamespace(require_supported_assembly_music=after_gate)}
+        with patch.dict(os.environ, env, clear=True), patch.object(studio, "BASE", self.root), \
+             patch.dict(sys.modules, modules):
+            with self.assertRaisesRegex(asset_preflight.ClearanceError, "reservation"):
+                studio.render(p)
+            os.environ["EAV_RIGHTS_RESERVATION_SHA256_ASSEMBLE"] = asset_preflight.reservation_binding(
+                p, "assemble", pin, use)
+            with self.assertRaises(Checked):
+                studio.render(p)
+            os.environ["EAV_RIGHTS_RESERVATION_SHA256_PREVIEW"] = asset_preflight.reservation_binding(
+                p, "preview", pin, use)
+            self.assertEqual(studio._preuse(p, "preview")["status"], "CLEAR")
+            self.assertRaises(asset_preflight.ClearanceError, asset_preflight._path, "speech-preview.wav")
+
+    def test_only_integrity_bound_private_derivatives_are_separate_from_the_final_inventory(self):
+        p = self.root / "current"
+        files = ["episode.json", "landscape.mp4", "portrait-captioned.mp4"]
+        previews = [name + "-preview." + ext for name in ("landscape", "portrait") for ext in ("mp4", "webm")]
+        for f in files + previews:
+            studio.write(p / f, {"commercial": True, "fixture": f})
+        payload = studio._delivery_payload(p)
+        studio.write(p / "delivery-manifest.json", payload)
+        pin = self._pin(p, files + ["delivery-manifest.json"], ["release"])
+        with patch.dict(os.environ, {"EAV_RIGHTS_POLICY_SHA256": pin}, clear=True), \
+             patch.dict(sys.modules, {"asset_preflight": asset_preflight}):
+            result = studio._preuse(p, "release")
+            self.assertFalse(result["publication"])
+            self.assertTrue(all(payload[f] not in result["inventory_sha256"] for f in previews))
+            old = (p / previews[0]).read_bytes()
+            (p / previews[0]).write_bytes(b"changed proxy")
+            self.assertRaisesRegex(ValueError, "private rendition", studio._preuse, p, "release")
+            (p / previews[0]).write_bytes(old)
+            (p / "landscape.mp4").write_bytes(old)
+            self.assertRaises(asset_preflight.ClearanceError, studio._preuse, p, "release")
+
     def test_preuse_before_any_processing_or_delivery(self):
         studio.write(self.root / "rights-required.json", {})
         with patch.dict(os.environ, {}, clear=True), patch.dict(sys.modules, {"asset_preflight": asset_preflight}):

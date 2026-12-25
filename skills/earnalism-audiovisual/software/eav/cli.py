@@ -3444,8 +3444,8 @@ def cmd_init(args):
         **{k: src[k] for k in ("clearance", "adapter") if k in src}})
     rec.data["ledger"] = Path(os.path.relpath(ledger, root.resolve())).as_posix()  # R17: relative pin
     pipeline = getattr(args, "pipeline", None) or PIPELINE_DEFAULT   # spec 2026-12-14: new titles are reference-v1
-    from .asset_preflight import production
-    if production(src) or "EAV_RIGHTS_POLICY_SHA256" in os.environ:
+    from .asset_preflight import policy_configured, production
+    if production(src) or policy_configured():
         rec.data["rights_preflight"] = True
     if pipeline != "legacy":
         rec.data["pipeline"] = pipeline
@@ -10110,12 +10110,37 @@ def _qc_passed(rec) -> bool:
     return bool(qcs) and qcs[-1][0] > last_media and qcs[-1][1]["result"] == "pass"
 
 
+def _bundle_audio_inputs(rec, args):
+    """Match _write_audio_bundle for the audiobook, narration-only and review routes."""
+    yield "source.json"
+    for field in ("frame_dir", "score_dir"):
+        path = getattr(args, field, None)
+        if path:
+            yield Path(path).absolute()
+    for i, film_plan in enumerate(_plan(rec)["plan"]["films"], 1):
+        target = _film_target(i)
+        job = _latest_job(rec, "narration", target)
+        if job:
+            for folder in _dirs(rec, job):
+                yield Path(folder).absolute()
+            for take in _replacements(rec, job).values():
+                yield (rec.root / take["path"]).absolute()
+        else:
+            film_dir = rec.root / "film" / target
+            for scene in film_plan["scenes"]:
+                sid = scene["scene_id"]
+                yield (film_dir / "voice" / f"{sid}.wav").absolute()
+                yield _timing_path(film_dir, sid).absolute()
+
+
 def cmd_bundle_audio(args):
+    from .asset_preflight import guard
+    rec = _record(args.root)
+    guard(rec.root, "bundle-audio", record=rec.data, known=_bundle_audio_inputs(rec, args))
     if getattr(args, "narration_only", False) or getattr(args, "review", False):
         # owner decision 29 Nov 2026 (--review: ElevenLabs plan Task 4); logic in eav/narration_bundle.py
         from eav import narration_bundle
         return narration_bundle.cmd(args)
-    rec = _record(args.root)
     plan, src = _plan(rec), _json(rec.root / "source.json")
     lang = plan["language"]
     bundle = Path(args.out)
@@ -10787,6 +10812,13 @@ def cmd_bundle_film(args):
     elif episodes.plan_path(rec.root / "film" / t).is_file():
         raise Stop(f"{t} has an episode plan but no film.episodes.json from its last assembly (film --shots writes it "
                    "only for a valid list)", f"Fix the cause it printed, then rerun {PROG} film --root {rec.root} --shots ...")
+    from .asset_preflight import guard
+    package = [mp4, srt]
+    if eps_path is not None:
+        package.append(eps_path)
+    package.extend((rec.root / "film" / t / "voice").glob("*.scene-voice.json"))
+    guard(rec.root, "bundle-film", record=rec.data,
+          known=("source.json", *(p.absolute() for p in package)))
     narration = _film_narration(rec, t)   # refuses scene voices of different takes before anything is written
     label = _film_label(rec)
     lang = rec.data["source"].get("language") if label else None   # the child record's language

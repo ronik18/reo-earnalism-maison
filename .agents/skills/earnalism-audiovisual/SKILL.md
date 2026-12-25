@@ -13,6 +13,8 @@ One instruction ("Make the audiovisual of বিচারক") becomes one revie
 
 Binding authority: `docs/superpowers/specs/2026-11-27-earnalism-cinematic-film-design.md` (the film, narration and score standard; rules R1–R11), `docs/superpowers/specs/2026-11-23-earnalism-audiovisual-design.md`, `docs/EARNALISM_AUDIOVISUAL_PIPELINE.md`, `AGENTS.md`. They win over anything here.
 
+**Clear inputs before production.** Require the [controller's pinned rights policy](software/eav/ASSET_PREFLIGHT.md) for all actual inputs before commissioning, generation, reuse, assembly or handoff, including custom workers and commercial reuse of old projects. Use final media only. Immediately replace uncertain inputs with verified equivalents or remove optional ones. Hold unresolved required slots and continue unrelated work. Preserve history, rebuild affected outputs, rescan and repeat required reviews on the new hashes. All quality and release gates stay in force.
+
 ## Run the CLI
 
 ```sh

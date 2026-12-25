@@ -29,6 +29,33 @@ def _no_real_r2(monkeypatch):
     yield
 
 
+# Only the pre-existing synthetic CLI fixtures and their consumers receive
+# test-only classification. Unlisted suites keep the production default.
+_LEGACY_FIXTURES = frozenset("""
+test_adherence test_adopt test_analytics test_benchmark test_bookseries test_calibrate test_cast
+test_checkline test_choose_apply test_choose_cli test_choose_decide test_choose_evidence
+test_choose_policy test_choose_request test_chunks test_claims test_cli test_cliptouch
+test_colab_cli_job test_colab_jobs test_compose test_critique_loop test_defectmap test_edit
+test_eleven_import test_episodes test_evolve test_exchange test_expressive test_facegate
+test_film test_film_colab test_film_consumers test_film_jobs test_film_score_cli
+test_filmestimate test_fix_guard test_glide test_hosted test_identitygate test_langedit
+test_langtext test_make test_make_cli test_make_golden test_make_inputs_flow
+test_make_langs_flow test_make_narration_flow test_make_p6_closing test_make_p6_quote
+test_make_p6_reprice test_make_pilot test_make_pilot_text test_make_review_flow
+test_make_sources test_makeinputs test_makequote test_makereview test_makestate
+test_media_resume test_mediastore test_mix test_modal_kinds test_modal_ledger
+test_modal_requests test_modal_run test_monthplan test_motiongate test_narration_bundle
+test_narrbudget test_narrloop test_orchestrate test_p3_characterization test_p4_characterization
+test_p5_characterization test_packaging test_pilot_fixture test_qc test_quality
+test_rebase_source test_redo_units test_reel test_reel_still test_reference_gates test_refsheets
+test_retention test_retouch test_retouch_fill test_rubric_items test_runpod test_scene_voice_cli
+test_season test_series test_seriespack test_sheets_job test_shotlint_reference test_shotplan
+test_shotscore_flow test_sketch test_sketch_reveal test_social test_soundcues test_sourcerights
+test_sources test_spendcheck test_title_literals test_touchup test_treatment test_voicecheck
+test_voicecheck_eleven
+""".split())
+
+
 @pytest.fixture(autouse=True)
 def _label_private_source_fixtures(request, monkeypatch):
     """Existing synthetic CLI fixtures exercise the older, noncommercial pipeline.
@@ -40,7 +67,7 @@ def _label_private_source_fixtures(request, monkeypatch):
     from pathlib import Path
     from tempfile import gettempdir
 
-    if request.module.__name__.split(".")[-1].startswith("test_asset_preflight"):
+    if request.module.__name__.split(".")[-1] not in _LEGACY_FIXTURES:
         return
     from eav import cli
     validate = cli._validate_export

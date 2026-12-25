@@ -50,9 +50,9 @@ class RightsTests(unittest.TestCase):
         self.write(gate.MANIFEST, self.manifest)
         return gate.require_clearance(self.root, self.items, reviewed=self.trusted, required=self.scope, **kw)
 
-    def pin(self):
+    def pin(self, stages=("render",)):
         ticket = self.verify()
-        policy = {"schema": "eav.policy.v1", "required": self.scope, "stages": ["render"],
+        policy = {"schema": "eav.policy.v1", "required": self.scope, "stages": list(stages),
                   "reviewed": self.trusted, "inputs": self.items,
                   "receipt_sha256": ticket["receipt_sha256"]}
         return self.write(gate.POLICY, policy)["sha256"]
@@ -66,7 +66,8 @@ class RightsTests(unittest.TestCase):
     def test_missing_empty_and_undeclared(self):
         for invalid in ({}, {"bad": "0" * 64}, {**self.items, "extra": "0" * 64}):
             self.write(gate.MANIFEST, self.manifest)
-            self.assertRaises(gate.ClearanceError, gate.require_clearance, self.root, invalid)
+            self.assertRaises(gate.ClearanceError, gate.require_clearance, self.root, invalid,
+                              required=self.scope, reviewed=self.trusted)
         self.manifest["assets"].append(self.row.copy())
         self.assertRaises(gate.ClearanceError, self.verify)
         self.manifest["assets"] = []
@@ -413,6 +414,103 @@ class RightsTests(unittest.TestCase):
         self.write("other.bin", b"unregistered")
         with patch.dict(os.environ, {"EAV_RIGHTS_POLICY_SHA256": policy}):
             self.assertRaisesRegex(gate.ClearanceError, "absent", gate.guard, self.root, "render", known=paths)
+
+
+    def test_bundle_routes_reject_missing_resolved_assets_before_building(self):
+        import sys
+        import types
+        import uuid
+        # Exercise the live command bodies. Stub record and QC lookups, never the rights guard.
+        code = (HERE / "eav/cli.py").read_text()
+        names = {"cmd_bundle_film", "cmd_bundle_audio", "_film_target", "_bundle_audio_inputs", "_dirs"}
+        nodes = [n for n in ast.parse(code).body if isinstance(n, ast.FunctionDef) and n.name in names]
+        rec = SimpleNamespace(root=self.root, data={"rights_preflight": True})
+        files = {"film": [self.write("master.mp4", b"picture")],
+                 "subtitles": [self.write("subtitles.srt", b"captions")],
+                 "film_episodes": [self.write("episodes.json", {})]}
+        files["qc_report"] = [self.write("qc.json", {"result": "pass", "items": {
+            "film-01": {"sha256": files["film"][0]["sha256"], "checks": {"quality": "pass"}}}})]
+        plan = {"plan": {"films": [{"scenes": [{"scene_id": "s1"}]}]}}
+        job = {"kind": "narration", "chunks": [{"job_id": "take"}]}
+        env = {"__package__": "probe", "Path": Path, "uuid": uuid,
+               "_record": lambda _: rec, "_artifacts": lambda _, k, **kw: files.get(k, []),
+               "_json": lambda p: json.loads(p.read_text()), "_qc_passed": lambda _: True,
+               "sha256_file": lambda p: hashlib.sha256(p.read_bytes()).hexdigest(),
+               "_plan": lambda _: plan, "_latest_job": lambda *a: job,
+               "_replacements": lambda *a: {"s1": {"path": "redo.wav"}},
+               "_timing_path": lambda d, sid: d / (sid + ".json")}
+        exec(compile(ast.Module(body=nodes, type_ignores=[]), "bundle", "exec"), env)
+        args = SimpleNamespace(root=self.root, unit_id=str(uuid.uuid4()), film="film-01", out=self.root / "out")
+        (self.root / "narration/take").mkdir(parents=True)
+        (self.root / "film/film-01/voice").mkdir(parents=True)
+        sources = [self.write("source.json", {}), *files["film"], *files["subtitles"], *files["film_episodes"],
+                   self.write("narration/take/s1.wav", b"voice"), self.write("redo.wav", b"new voice"),
+                   self.write("film/film-01/voice/s1.wav", b"scene"), self.write("film/film-01/s1.json", {})]
+
+        def omit(index):
+            listed = [row for i, row in enumerate(sources) if i != index]
+            self.items = {r["path"]: r["sha256"] for r in listed}
+            proof = self.write("origin.json", dict(self.origin, files=self.items))
+            self.trusted = [proof["sha256"]]
+            self.manifest["assets"] = [dict(self.row, **r, evidence=[proof]) for r in listed]
+            os.environ["EAV_RIGHTS_POLICY_SHA256"] = self.pin(["bundle-film", "bundle-audio"])
+
+        with patch.dict(sys.modules, {"probe": types.ModuleType("probe"), "probe.asset_preflight": gate}), \
+             patch.dict(os.environ, {}, clear=True):
+            for index in (1, 2, 3):
+                omit(index)
+                self.assertRaisesRegex(gate.ClearanceError, "absent", env["cmd_bundle_film"], args)
+            for index in (4, 5, 6, 7):
+                omit(index)
+                if index >= 6:
+                    env["_latest_job"] = lambda *a: None
+                for attr in ("normal", "review", "narration_only"):
+                    flags = SimpleNamespace(**vars(args), **{attr: True})
+                    self.assertRaisesRegex(gate.ClearanceError, "absent", env["cmd_bundle_audio"], flags)
+        self.assertFalse(args.out.exists())
+
+    def test_missing_controller_scope_cannot_issue_receipt_even_with_valid_evidence(self):
+        import subprocess
+        import sys
+        self.verify()
+        with self.assertRaisesRegex(gate.ClearanceError, "scope"):
+            gate.require_clearance(self.root, self.items, reviewed=self.trusted)
+        self.write("inputs.json", self.items)
+        self.write("reviewed.json", self.trusted)
+        result = subprocess.run([sys.executable, "-B", str(HERE / "eav/asset_preflight.py"), ".",
+                                 "--inputs", "inputs.json", "--reviewed", "reviewed.json"],
+                                cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        decision = json.loads(result.stdout)
+        self.assertEqual(decision["status"], "HOLD")
+        self.assertFalse(decision["publication"])
+        self.assertNotIn("receipt_sha256", decision)
+
+    def test_recovery_refuses_cycle_even_if_valid_replacement_exists(self):
+        good = self.alternate("redraw.bin")
+        self.row["depends_on"] = ["art.bin"]
+        with self.assertRaisesRegex(gate.ClearanceError, "cyclic"):
+            self.recovery(good)
+        self.add_derived()
+        self.row["depends_on"] = ["scene.bin"]
+        with self.assertRaisesRegex(gate.ClearanceError, "cyclic"):
+            self.recovery(good, optional=True)
+
+    def test_stage_override_precedence_and_no_implicit_downgrade(self):
+        pin = self.pin(["bundle-film", "release"])
+        with patch.dict(os.environ, {"EAV_RIGHTS_POLICY_SHA256_BUNDLE_FILM": pin}, clear=True):
+            result = gate.guard(self.root, "bundle-film", known=["art.bin"])
+            self.assertEqual(result["inventory_sha256"], list(self.items.values()))
+            self.assertNotIn("art.bin", str(result))
+            self.assertRaises(gate.ClearanceError, gate.guard, self.root, "release")
+            os.environ["EAV_RIGHTS_POLICY_SHA256"] = pin
+            os.environ["EAV_RIGHTS_POLICY_SHA256_BUNDLE_FILM"] = "f"*64
+            self.assertRaises(gate.ClearanceError, gate.guard, self.root, "bundle-film")
+            self.assertEqual(gate.guard(self.root, "release")["status"], "CLEAR")
+            for name in (gate.MANIFEST, gate.POLICY):
+                (self.root / name).unlink()
+            del os.environ["EAV_RIGHTS_POLICY_SHA256"]
+            self.assertRaises(gate.ClearanceError, gate.guard, self.root, "release")
 
 
 if __name__ == "__main__":

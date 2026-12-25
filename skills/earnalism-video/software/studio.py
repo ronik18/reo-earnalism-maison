@@ -36,8 +36,8 @@ def normalize_episode(ep,policy=None):
 def prepare(ep_path):
  verify_original();ep=validate(normalize_episode(load(ep_path)))
  folder=BASE/'outputs'/f"{ep['id']}-{uuid.uuid4().hex[:8]}";folder.mkdir(parents=True)
- from asset_preflight import production
- if production(ep):write(folder/'rights-required.json',{'schema':'eav.required.v1'})
+ from asset_preflight import policy_configured,production
+ if production(ep) or policy_configured():write(folder/'rights-required.json',{'schema':'eav.required.v1'})
  write(folder/'episode.json',ep)
  (folder/'transcript.txt').write_text('\n\n'.join(s['text'] for s in ep['scenes']))
  write(folder/'review.json',{'binding':sha(folder/'episode.json'),'factual':False,'rights':False,'voice':False,'audiovisual':False,'technical':False,'delivery':False,'reviewer':'','note':'Review after actual narration and render; approvals must bind current delivery manifest.'})
@@ -114,6 +114,22 @@ def _runtime_inputs(p,stage,ep,model):
   if audio!='runs/'+p.name+'/mix.wav':raise ValueError('Unexpected frozen sound source')
   yield mirror('mix.wav',BASE/'public'/audio)
 
+def _delivery_inputs(p):
+ # Keep the private player derivatives bound by the signed-off delivery manifest.
+ # They never replace a cleared source or become eligible production inputs.
+ manifest=load(p/'delivery-manifest.json')
+ if manifest.get('schema'):return
+ renditions={'landscape-preview.mp4':'landscape.mp4','landscape-preview.webm':'landscape.mp4',
+             'portrait-preview.mp4':'portrait-captioned.mp4','portrait-preview.webm':'portrait-captioned.mp4',
+             'preview-props.json':'props.json','visual-test.mp4':'portrait.mp4'}
+ for name,digest in manifest.items():
+  if name not in renditions:
+   yield name
+   continue
+  path=p/name
+  if renditions[name] not in manifest or path.is_symlink() or not path.is_file() or sha(path)!=digest:
+   raise ValueError('Missing master or changed private rendition')
+
 def _preuse(folder,stage,model=None):
  from asset_preflight import guard
  p=pathlib.Path(folder).resolve()
@@ -127,10 +143,10 @@ def _preuse(folder,stage,model=None):
   known.extend(['narration.wav','props.json'])
  if stage=='release':
   known.extend(f for f in ('delivery-manifest.json','FINAL_MANIFEST.json') if (p/f).is_file())
-  if (p/'delivery-manifest.json').is_file() and not load(p/'delivery-manifest.json').get('schema'):
-   known.extend(load(p/'delivery-manifest.json').keys())
  def actual():
   yield from known
+  if stage=='release' and (p/'delivery-manifest.json').is_file():
+   yield from _delivery_inputs(p)
   yield from _runtime_inputs(p,stage,ep,model)
  return guard(p,stage,known=actual(),record=ep)
 
