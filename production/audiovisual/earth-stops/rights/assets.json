@@ -13285,6 +13285,84 @@
      }
     }
    ]
+  },
+  {
+   "id": "sound-synth-end-buttons-v11",
+   "kind": "sound",
+   "used_in": "end sequence v11 (version 7 lane b, maker's build): button taps and bell under Like and Subscribe, inside the video",
+   "source_url": null,
+   "sha256": "016d29fc139770f471c2c842a1f5cfecf36afcfd127c34d7e41c53f8aa626a34",
+   "licence": "No third-party licence: synthesised by Earnalism's own script (scripts/end_sequence.py). No licence or public-domain dedication is made.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/earth-stops/media/composite-master-v22b/earth-end-sequence-v11.json",
+    "sha256": "6a050d4bb53c070906f63dafab9b3318a9e7c4ae8b6414145e47aec999d32536",
+    "what": "the end sequence's record: its sources with hashes, and the audio copied from the v8 end sequence"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": null,
+   "ai_generated": false,
+   "notes": "The v11 end-sequence video: as v10 except that the closing hold is taken from the version 7 shot 65 two-page card (page B), 'Coming next' is larger (card.js) and the dissolve into the logo video is longer. Checked 25 December 2026: the file and record hashes are as handed over; every source listed in the record hashes as listed; 456 frames; the decoded audio md5 equals v10's and v8's (5aa57be1b311714cc40264616a3f9571). No new third-party input: the held card adds Marcellus type and Earnalism's own renders behind it. Content ID not checked. The inputs' own rows and their open items apply unchanged. Record review of 25 December 2026 by an automated independent model reviewer (AI subagent; made none of the clips or the end sequence; not the owner, not a lawyer); not legal advice or a worldwide clearance; docs/media-studio/direction/earth/v7-rights-20261225.md.",
+   "origin": "script_synthesised",
+   "ownership_claim": "owner_authorised_use",
+   "exclusive_claim": false,
+   "dependencies": [
+    "render-ocean-glimpse-slow-push",
+    "font-cormorant-garamond",
+    "font-dm-sans",
+    "font-noto-serif-bengali-500",
+    "logo-video-intro-landscape",
+    "derived-mix3-music-bed",
+    "font-marcellus-regular",
+    "render-earth-views"
+   ],
+   "content_id": {
+    "checked": false,
+    "method": null,
+    "result": null,
+    "at": null
+   },
+   "file": "media/composite-master-v22b/earth-end-sequence-v11.mp4",
+   "generating_script": {
+    "path": "@repo/skills/earnalism-audiovisual/software/scripts/end_sequence.py",
+    "sha256": "4141250b6a251a6ed61d3682c15a70ac08feda1958baa61d38574d43072b765f"
+   },
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row",
+    "no platform originality or Content ID check has been run"
+   ],
+   "owner_words": {
+    "quote": "I authorize Earnalism's pipeline to autonomously compose, generate, select, edit, synchronize and incorporate original or appropriately licensed cinematic music, ambient soundscapes, foley and sound effects within existing approved budgets.",
+    "at": "2026-12-18",
+    "record": "@repo/docs/media-studio/OWNER_AMENDMENTS_20261218.md",
+    "kind": "owner's statement, not a system finding"
+   },
+   "ledger_generator": "skills/earnalism-audiovisual/software/scripts/end_sequence.py",
+   "ledger_date": "2026-12-25 (end sequence v11 record)",
+   "bytes": 1978647,
+   "driver_script": {
+    "path": "@repo/production/audiovisual/earth-stops/master-v22b/end_v11.py",
+    "sha256": "e56f7c2e6708758e827c93ae39ac2b1c3bf53dd7d6e18c98dda120e29114829b"
+   },
+   "review_history": [
+    {
+     "at": "2026-12-25",
+     "by": "automated independent model reviewer (AI subagent; made none of the clips or the end sequence; not the owner, not a lawyer)",
+     "basis": "Same synthesis and sound as the v10 and v8 rows, verified by hash and decoded audio md5; no new third-party input.",
+     "previous": {
+      "commercial_use": null,
+      "regions": null,
+      "open": null
+     }
+    }
+   ]
   }
  ],
  "schema_migration": {
