@@ -60,3 +60,6 @@ card's credits, and the size and contrast of the two small taglines inside the l
 no marks off for them and do not count them as open defects. Everything else about the end card is judged as usual."
 The score record names both. At repackaging the video description carries every credit in full.
 
+Section DD: the brief also lists the timing findings ruled impossible without changing narration or frame counts, with:
+"These stay open findings. Take no marks off for them and name them in your report."
+

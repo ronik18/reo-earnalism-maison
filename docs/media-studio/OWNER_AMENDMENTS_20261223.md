@@ -1217,3 +1217,16 @@ the two small taglines in the approved logo video are accepted exceptions. The i
 no marks off for them and does not count them as open defects, and every score given this way says so. Unchanged: the
 credits stay complete, word for word and legible in size, and go in full in the video description; the logo video is used
 as approved; every other row, finding, pass mark, floor and gate; contract version 17 is not edited.
+
+## DD. Timing faults that cannot be met in Earth version 7 (25 December 2026)
+
+The session had reported that the reviewer would rule on each timing the maker flagged, and that one which cannot be met
+without changing narration or shot length stays an open finding. The owner answered:
+
+> "keep it as an open finding, ignore the score impact due to the same, if any."
+
+Root's reading, for Earth version 7 only: a timing finding the independent reviewer rules cannot be met without changing
+narration or frame counts stays listed as open, and no marks are taken off for it; every score given this way names it.
+The sentence speaks of the score: the rule that a pass needs no open high defect, every contract row, floor and gate are
+unchanged.
+
