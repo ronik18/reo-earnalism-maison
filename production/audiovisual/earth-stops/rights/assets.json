@@ -11841,8 +11841,15 @@
     "full_text_verified": true,
     "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
    },
-   "commercial_use": "unverified",
-   "regions": [],
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
    "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
    "ai_generated": false,
    "origin": "script_synthesised",
@@ -11856,11 +11863,26 @@
     "sha256": "59d9df70456c80f4ca2efc7ba97a01fa7c3028d9739ebaa7d0352538c4fc9c94"
    },
    "open": [
-    "no independent rights review has set commercial use or regions for this row",
     "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
    ],
    "ledger_date": "2026-12-25 (row recorded); file made 2026-12-25",
-   "notes": "Day map of the small globe, 3840x1920, wrapped padding and Lanczos. Replaces the Commons day map. Re-derived in memory from the recorded source bytes on 25 December 2026: every pixel equal to this file."
+   "notes": "Day map of the small globe, 3840x1920, wrapped padding and Lanczos. Replaces the Commons day map. Re-derived in memory from the recorded source bytes on 25 December 2026: every pixel equal to this file. Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "review_history": [
+    {
+     "at": "2026-12-25",
+     "by": "automated independent model reviewer",
+     "basis": "Source chain walked (sea-ice day map v2 and its three inputs, all yes). Script read: it opens only the two recorded maps. Pixels re-derived from the recorded bytes: all equal. NASA published conditions, snapshot present and its hash equal.",
+     "previous": {
+      "commercial_use": "unverified",
+      "regions": [],
+      "open": [
+       "no independent rights review has set commercial use or regions for this row",
+       "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "derived-day-3840-diagrams-v20b",
@@ -11883,8 +11905,15 @@
     "full_text_verified": true,
     "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
    },
-   "commercial_use": "unverified",
-   "regions": [],
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
    "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
    "ai_generated": false,
    "origin": "script_synthesised",
@@ -11898,11 +11927,26 @@
     "sha256": "ba2000a0029335052d38c44545ce7fdba78c1c83a2935cfc53919f2f392d8014"
    },
    "open": [
-    "no independent rights review has set commercial use or regions for this row",
     "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
    ],
    "ledger_date": "2026-12-25 (row recorded); file made 2026-12-25",
-   "notes": "Day map of the small globe, 3840x1920, Lanczos. Replaces the Commons day map. Re-derived in memory from the recorded source bytes on 25 December 2026: every pixel equal to this file."
+   "notes": "Day map of the small globe, 3840x1920, Lanczos. Replaces the Commons day map. Re-derived in memory from the recorded source bytes on 25 December 2026: every pixel equal to this file. Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "review_history": [
+    {
+     "at": "2026-12-25",
+     "by": "automated independent model reviewer",
+     "basis": "Source chain walked (sea-ice day map v2 and its three inputs, all yes). Script read: it opens only the recorded maps. Pixels re-derived from the recorded bytes: all equal. NASA published conditions, snapshot present and its hash equal.",
+     "previous": {
+      "commercial_use": "unverified",
+      "regions": [],
+      "open": [
+       "no independent rights review has set commercial use or regions for this row",
+       "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "derived-cloud-cover-2048-diagrams-v20",
@@ -11925,8 +11969,15 @@
     "full_text_verified": true,
     "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
    },
-   "commercial_use": "unverified",
-   "regions": [],
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
    "attribution": "Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).",
    "ai_generated": false,
    "origin": "script_synthesised",
@@ -11940,11 +11991,26 @@
     "sha256": "ba2000a0029335052d38c44545ce7fdba78c1c83a2935cfc53919f2f392d8014"
    },
    "open": [
-    "no independent rights review has set commercial use or regions for this row",
     "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
    ],
    "ledger_date": "2026-12-25 (row recorded); file made 2026-12-25",
-   "notes": "Cloud cover, 2048x1024: grey value clamped by (g - 0.03) / 0.82, a documented curve, no detail added. Replaces the Commons cloud estimate on the small globe. Re-derived in memory from the recorded source bytes on 25 December 2026: every pixel equal to this file."
+   "notes": "Cloud cover, 2048x1024: grey value clamped by (g - 0.03) / 0.82, a documented curve, no detail added. Replaces the Commons cloud estimate on the small globe. Re-derived in memory from the recorded source bytes on 25 December 2026: every pixel equal to this file. Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "review_history": [
+    {
+     "at": "2026-12-25",
+     "by": "automated independent model reviewer",
+     "basis": "Source row nasa-cloud-2048 (NASA host) is yes. Both lanes' copies are the same bytes. Scripts read; pixels re-derived by both lanes' formulas: all equal. NASA published conditions, snapshot present and its hash equal.",
+     "previous": {
+      "commercial_use": "unverified",
+      "regions": [],
+      "open": [
+       "no independent rights review has set commercial use or regions for this row",
+       "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "sound-mix7-master",
@@ -12038,6 +12104,888 @@
    "ai_generated": false,
    "dependencies": [],
    "notes": "Added 25 December 2026 so the build's rights-first check can trace this file; not a rights review. The licence permits use and embedding; the font may not be sold by itself."
+  },
+  {
+   "id": "render-earth-plate-pl-12",
+   "kind": "visual",
+   "used_in": [
+    "shots 49 and 50 (the plate the composite reads)"
+   ],
+   "source_url": null,
+   "sha256": "2ce584a7d7d5e50f2c07319a7df82613f878564daff4dc69b814fd7adbd118b2",
+   "bytes": 374631,
+   "file": "media/plates-4k-second-host-20261218/pl-12.png",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; headless CPU, no generative model) from the day map and water mask rows named. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "Re-rendered on 25 December 2026 at 3840x2160 from only the two source rows' files: 529 of 8,294,400 pixels differ from this second-host file, each by at most 1 level; the shot file hash equals the second host's record. Clouds, night lights and stars are off (shot file docs/media-studio/render/shots/pl-12.json). Never NASA imagery. Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jan",
+    "derived-water-mask"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+   },
+   "shot_file": {
+    "path": "@repo/docs/media-studio/render/shots/pl-12.json",
+    "sha256": "147469475e58092d3b949360c482492f9c44b27336e91c58fd06ae1b25fbce6f"
+   }
+  },
+  {
+   "id": "render-earth-plate-pl-12-1080",
+   "kind": "visual",
+   "used_in": [
+    "shots 49 and 50 (named by the specs as the 1080 reference)"
+   ],
+   "source_url": null,
+   "sha256": "2360ec03371bd1e52a81d9e07e26f6a5f7ab3227efacecd789ff2addea3ecb93",
+   "bytes": 107337,
+   "file": "media/plates-1080-round8g/pl-12_0001.png",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; headless CPU, no generative model) from the day map and water mask rows named. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "Re-rendered on 25 December 2026 from today's shot file and only the two source rows' files: byte-identical to this file. Clouds, night lights and stars are off (shot file docs/media-studio/render/shots/pl-12.json). Never NASA imagery. Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jan",
+    "derived-water-mask"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+   },
+   "shot_file": {
+    "path": "@repo/docs/media-studio/render/shots/pl-12.json",
+    "sha256": "147469475e58092d3b949360c482492f9c44b27336e91c58fd06ae1b25fbce6f"
+   }
+  },
+  {
+   "id": "render-earth-plate-pl-04-4k",
+   "kind": "visual",
+   "used_in": [
+    "shots 15 and 16 (the plate the composite reads)"
+   ],
+   "source_url": null,
+   "sha256": "5228644c75e757bac84b346aac363792629f2c7e3eabfd93a6ee9c48e6dc11ca",
+   "bytes": 2282506,
+   "file": "media/plates-4k-second-host-20261218/pl-04.png",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; headless CPU, no generative model) from the day map and water mask rows named. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "Re-rendered on 25 December 2026 at 3840x2160 from only the two source rows' files: 636 of 8,294,400 pixels differ from this second-host file, each by at most 1 level. Clouds, night lights and stars are off (shot file docs/media-studio/render/shots/pl-04.json). Never NASA imagery. Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jan",
+    "derived-water-mask"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+   },
+   "shot_file": {
+    "path": "@repo/docs/media-studio/render/shots/pl-04.json",
+    "sha256": "aae0ee7e9bfbb5cb934b5f9602a42e88b4395597f3dd4791f2c0220a7f3855b9"
+   }
+  },
+  {
+   "id": "render-earth-plate-pl-04-1080",
+   "kind": "visual",
+   "used_in": [
+    "shots 15 and 16 (named by the specs as the 1080 reference)"
+   ],
+   "source_url": null,
+   "sha256": "63e155a0fd4308acf2fa7c9a72f5b277459ee8c609e066def41049752c81487f",
+   "bytes": 668006,
+   "file": "media/plates-1080-round8g/pl-04_0001.png",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; headless CPU, no generative model) from the day map and water mask rows named. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "Re-rendered on 25 December 2026 from today's shot file and only the two source rows' files: byte-identical to this file, which settles which day map it used. Clouds, night lights and stars are off (shot file docs/media-studio/render/shots/pl-04.json). Never NASA imagery. Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jan",
+    "derived-water-mask"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
+   },
+   "shot_file": {
+    "path": "@repo/docs/media-studio/render/shots/pl-04.json",
+    "sha256": "aae0ee7e9bfbb5cb934b5f9602a42e88b4395597f3dd4791f2c0220a7f3855b9"
+   }
+  },
+  {
+   "id": "render-sprite-v17-block",
+   "kind": "visual",
+   "used_in": [
+    "shots 6 and 9 and the panel of shot 54; loaded by the revision 5 diagram driver"
+   ],
+   "source_url": null,
+   "sha256": "9263e620b6619d7a2a9730b0c2b8de8812acb25cf61fca079035a3b09a321878",
+   "bytes": 199285,
+   "file": "media/diagram-master-v17/sprites/block.png",
+   "licence": "Earnalism's own code and primitive geometry, rendered by Blender bpy (Cycles, headless CPU, no generative model); no texture, model, font or picture is read. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "Schematic prop, not a photograph and not AI-made. Re-rendered on 25 December 2026 from the recorded script: every RGBA pixel equal (only PNG file metadata differs). Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "Earnalism's own code and primitive geometry; no term read states a territorial limit; not a clearance",
+   "generating_script": {
+    "path": "@repo/production/audiovisual/earth-stops/master-v15/composite/rev_v17_sprites.py",
+    "sha256": "c1a76c74718c3b42ddf7644d31f8cf3fa21638427344be58700c8dec88838a44"
+   }
+  },
+  {
+   "id": "render-sprite-v17-boulder",
+   "kind": "visual",
+   "used_in": [
+    "shots 6 and 9 and the panel of shot 54; loaded by the revision 5 diagram driver"
+   ],
+   "source_url": null,
+   "sha256": "f56c026b05f0b4d49e86544cd6d72690202d2dd7901945084a2ef444ccf2bd2e",
+   "bytes": 299644,
+   "file": "media/diagram-master-v17/sprites/boulder.png",
+   "licence": "Earnalism's own code and primitive geometry, rendered by Blender bpy (Cycles, headless CPU, no generative model); no texture, model, font or picture is read. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "Schematic prop, not a photograph and not AI-made. Re-rendered on 25 December 2026 from the recorded script: every RGBA pixel equal (only PNG file metadata differs). Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "Earnalism's own code and primitive geometry; no term read states a territorial limit; not a clearance",
+   "generating_script": {
+    "path": "@repo/production/audiovisual/earth-stops/master-v15/composite/rev_v17_sprites.py",
+    "sha256": "c1a76c74718c3b42ddf7644d31f8cf3fa21638427344be58700c8dec88838a44"
+   }
+  },
+  {
+   "id": "render-sprite-v17-bus",
+   "kind": "visual",
+   "used_in": [
+    "shots 6 and 9 and the panel of shot 54; loaded by the revision 5 diagram driver"
+   ],
+   "source_url": null,
+   "sha256": "13bf34a95ae962f0268c5615092c3eb5a4d35d4c58f6311e830c72c3a0eb0a10",
+   "bytes": 655766,
+   "file": "media/diagram-master-v17/sprites/bus.png",
+   "licence": "Earnalism's own code and primitive geometry, rendered by Blender bpy (Cycles, headless CPU, no generative model); no texture, model, font or picture is read. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "Schematic prop, not a photograph and not AI-made. Re-rendered on 25 December 2026 from the recorded script: every RGBA pixel equal (only PNG file metadata differs). Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "Earnalism's own code and primitive geometry; no term read states a territorial limit; not a clearance",
+   "generating_script": {
+    "path": "@repo/production/audiovisual/earth-stops/master-v15/composite/rev_v17_sprites.py",
+    "sha256": "c1a76c74718c3b42ddf7644d31f8cf3fa21638427344be58700c8dec88838a44"
+   }
+  },
+  {
+   "id": "render-sprite-v17-car",
+   "kind": "visual",
+   "used_in": [
+    "shots 6 and 9 and the panel of shot 54; loaded by the revision 5 diagram driver"
+   ],
+   "source_url": null,
+   "sha256": "b40a06746eec97c324b903d8424c11a3a3c4b6368250eff35d466b3033da9e88",
+   "bytes": 334516,
+   "file": "media/diagram-master-v17/sprites/car.png",
+   "licence": "Earnalism's own code and primitive geometry, rendered by Blender bpy (Cycles, headless CPU, no generative model); no texture, model, font or picture is read. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "Schematic prop, not a photograph and not AI-made. Re-rendered on 25 December 2026 from the recorded script: every RGBA pixel equal (only PNG file metadata differs). Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "Earnalism's own code and primitive geometry; no term read states a territorial limit; not a clearance",
+   "generating_script": {
+    "path": "@repo/production/audiovisual/earth-stops/master-v15/composite/rev_v17_sprites.py",
+    "sha256": "c1a76c74718c3b42ddf7644d31f8cf3fa21638427344be58700c8dec88838a44"
+   }
+  },
+  {
+   "id": "render-sprite-v17-person",
+   "kind": "visual",
+   "used_in": [
+    "shots 6 and 9 and the panel of shot 54; loaded by the revision 5 diagram driver"
+   ],
+   "source_url": null,
+   "sha256": "463ba1a03d0154776ba0fff30498ab0f861c91021b4c06efadadeb06fdd3be50",
+   "bytes": 145890,
+   "file": "media/diagram-master-v17/sprites/person.png",
+   "licence": "Earnalism's own code and primitive geometry, rendered by Blender bpy (Cycles, headless CPU, no generative model); no texture, model, font or picture is read. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "Schematic prop, not a photograph and not AI-made. Re-rendered on 25 December 2026 from the recorded script: every RGBA pixel equal (only PNG file metadata differs). Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "Earnalism's own code and primitive geometry; no term read states a territorial limit; not a clearance",
+   "generating_script": {
+    "path": "@repo/production/audiovisual/earth-stops/master-v15/composite/rev_v17_sprites.py",
+    "sha256": "c1a76c74718c3b42ddf7644d31f8cf3fa21638427344be58700c8dec88838a44"
+   }
+  },
+  {
+   "id": "render-stage-v18-land",
+   "kind": "visual",
+   "used_in": [
+    "ground of the schematic shots 6 and 9 and the panel of shot 54"
+   ],
+   "source_url": null,
+   "sha256": "ffe64066d8e937dc1d54e2b8a6f46c75a42cdd9e31011ef9e43b159da5d62a59",
+   "bytes": 2320209,
+   "file": "media/diagram-master-v18-style/plates/stage-land.png",
+   "licence": "Earnalism's own code and primitive geometry, rendered by Blender bpy (Cycles, headless CPU, no generative model); no texture, model, font or picture is read. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "Schematic scenery, not a place, not a photograph and not AI-made. Re-rendered on 25 December 2026 from the recorded script at 56 samples: every pixel equal (only PNG file metadata differs). Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "Earnalism's own code and primitive geometry; no term read states a territorial limit; not a clearance",
+   "generating_script": {
+    "path": "@repo/production/audiovisual/earth-stops/master-v15/composite/rev_v18_style_plates.py",
+    "sha256": "7b282533c7cf43304a30a915807b73918dc9d000f8be0c54f8ca634fb2f9d4af"
+   }
+  },
+  {
+   "id": "render-stage-v18-sea",
+   "kind": "visual",
+   "used_in": [
+    "ground of the schematic shots 6 and 9 and the panel of shot 54"
+   ],
+   "source_url": null,
+   "sha256": "03ce29bafa2e02b74d75e48ccba377a7e66ce01d58f54a79b5399dd672d3f27c",
+   "bytes": 2308360,
+   "file": "media/diagram-master-v18-style/plates/stage-sea.png",
+   "licence": "Earnalism's own code and primitive geometry, rendered by Blender bpy (Cycles, headless CPU, no generative model); no texture, model, font or picture is read. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "Schematic scenery, not a place, not a photograph and not AI-made. Re-rendered on 25 December 2026 from the recorded script at 56 samples: every pixel equal (only PNG file metadata differs). Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "Earnalism's own code and primitive geometry; no term read states a territorial limit; not a clearance",
+   "generating_script": {
+    "path": "@repo/production/audiovisual/earth-stops/master-v15/composite/rev_v18_style_plates.py",
+    "sha256": "7b282533c7cf43304a30a915807b73918dc9d000f8be0c54f8ca634fb2f9d4af"
+   }
+  },
+  {
+   "id": "derived-day-8192-jan-mv2-encoding",
+   "kind": "data",
+   "used_in": [
+    "input of the MV-2 frames (second host), read by shot 07"
+   ],
+   "source_url": null,
+   "sha256": "b6141588763e64c2530bfaad732a94ba30100d84f6898391c4d6012a6f79f973",
+   "file": "day_8192.png as pinned by the MV-2 tar manifests (not on this host)",
+   "licence": "Same pixels as derived-day-8192-jan; carries its terms.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "issuer": "NASA",
+    "fetched_at": "2026-12-18T07:02:33Z",
+    "version": "web page capture, no version number published (snapshot sha256 334560d5)",
+    "full_text_verified": true,
+    "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
+   "ai_generated": false,
+   "notes": "Second-host PNG encoding of row derived-day-8192-jan. Its bytes are not on this host and were not read. The MV-2 tar manifests give its decoded_sha256, which equals the decoded pixels of the source row's file, recomputed here; the MV-2 frames 1 and 119 differ from renders made here by at most 1 level on about 1,050 of 3,686,400 pixels. Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jan"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)"
+  },
+  {
+   "id": "derived-water-mask-mv2-encoding",
+   "kind": "data",
+   "used_in": [
+    "input of the MV-2 frames (second host), read by shot 07"
+   ],
+   "source_url": null,
+   "sha256": "8b1147a475fccae50a14964c52b73e38ea14ed28526d9c3bdf54bd1d9ea2eeb5",
+   "file": "water_mask.png as pinned by the MV-2 tar manifests (not on this host)",
+   "licence": "Same pixels as derived-water-mask; carries its terms.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "issuer": "NASA",
+    "fetched_at": "2026-12-18T07:02:33Z",
+    "version": "web page capture, no version number published (snapshot sha256 334560d5)",
+    "full_text_verified": true,
+    "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
+   "ai_generated": false,
+   "notes": "Second-host PNG encoding of row derived-water-mask. Its bytes are not on this host and were not read. The MV-2 tar manifests give its decoded_sha256, which equals the decoded pixels of the source row's file, recomputed here; the MV-2 frames 1 and 119 differ from renders made here by at most 1 level on about 1,050 of 3,686,400 pixels. Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-water-mask"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)"
+  },
+  {
+   "id": "render-mv-2-admission-frames-0001-0119",
+   "kind": "visual",
+   "used_in": [
+    "shot 07 (master-v20a/composite/shot07.py reads these frames)"
+   ],
+   "source_url": null,
+   "sha256": "9d141f97b436d767cd519fcc54d8372407cf3fcaa0ef0676eea5ca5b6f17d204",
+   "bytes": 5509120,
+   "file": "media/moving-mv2-second-host/mv-2-admission-frames-0001-0119.tar",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; no generative model) from the rows named. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "MV-2 frames of the second host. The tar's manifest pins three inputs by sha256 (cloud map, day map, water mask) and no other; night lights and stars are off in shot file mv-2.json, whose hash equals the manifest's spec_sha256. A rights row only: the manifests record a conditional production admission, not an accepted clip. Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "note": "the manifest's code_pins record the version that ran, not today's file"
+   }
+  },
+  {
+   "id": "render-mv-2-frames-0002-0041",
+   "kind": "visual",
+   "used_in": [
+    "shot 07 (master-v20a/composite/shot07.py reads these frames)"
+   ],
+   "source_url": null,
+   "sha256": "ae397ec808ab1f91e5c46ea21bd168bf895fe926713896ebf3d9ad8a7d30ca24",
+   "bytes": 110899200,
+   "file": "media/moving-mv2-second-host/mv-2-frames-0002-0041.tar",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; no generative model) from the rows named. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "MV-2 frames of the second host. The tar's manifest pins three inputs by sha256 (cloud map, day map, water mask) and no other; night lights and stars are off in shot file mv-2.json, whose hash equals the manifest's spec_sha256. A rights row only: the manifests record a conditional production admission, not an accepted clip. Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "note": "the manifest's code_pins record the version that ran, not today's file"
+   }
+  },
+  {
+   "id": "render-mv-2-frames-0042-0081",
+   "kind": "visual",
+   "used_in": [
+    "shot 07 (master-v20a/composite/shot07.py reads these frames)"
+   ],
+   "source_url": null,
+   "sha256": "cfedbe6f438417ece91cd99b741ccca857465f1afd3bb81e58081ec6a28f3393",
+   "bytes": 109998080,
+   "file": "media/moving-mv2-second-host/mv-2-frames-0042-0081.tar",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; no generative model) from the rows named. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "MV-2 frames of the second host. The tar's manifest pins three inputs by sha256 (cloud map, day map, water mask) and no other; night lights and stars are off in shot file mv-2.json, whose hash equals the manifest's spec_sha256. A rights row only: the manifests record a conditional production admission, not an accepted clip. Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "note": "the manifest's code_pins record the version that ran, not today's file"
+   }
+  },
+  {
+   "id": "render-mv-2-frames-0082-0118",
+   "kind": "visual",
+   "used_in": [
+    "shot 07 (master-v20a/composite/shot07.py reads these frames)"
+   ],
+   "source_url": null,
+   "sha256": "76439afde20c3c8177a22b985cd8a77d3a53eb939578f9ff6e79cfbf501d6870",
+   "bytes": 101939200,
+   "file": "media/moving-mv2-second-host/mv-2-frames-0082-0118.tar",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; no generative model) from the rows named. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "MV-2 frames of the second host. The tar's manifest pins three inputs by sha256 (cloud map, day map, water mask) and no other; night lights and stars are off in shot file mv-2.json, whose hash equals the manifest's spec_sha256. A rights row only: the manifests record a conditional production admission, not an accepted clip. Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "note": "the manifest's code_pins record the version that ran, not today's file"
+   }
+  },
+  {
+   "id": "render-mv-2-frames-0120-0159",
+   "kind": "visual",
+   "used_in": [
+    "shot 07 (master-v20a/composite/shot07.py reads these frames)"
+   ],
+   "source_url": null,
+   "sha256": "e2bd9ef082ee7a59f739a93a6f0148006d67ee56a8eb5268ebe178dba8f246ae",
+   "bytes": 108759040,
+   "file": "media/moving-mv2-second-host/mv-2-frames-0120-0159.tar",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; no generative model) from the rows named. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "MV-2 frames of the second host. The tar's manifest pins three inputs by sha256 (cloud map, day map, water mask) and no other; night lights and stars are off in shot file mv-2.json, whose hash equals the manifest's spec_sha256. A rights row only: the manifests record a conditional production admission, not an accepted clip. Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "note": "the manifest's code_pins record the version that ran, not today's file"
+   }
+  },
+  {
+   "id": "render-mv-2-frames-0160-0199",
+   "kind": "visual",
+   "used_in": [
+    "shot 07 (master-v20a/composite/shot07.py reads these frames)"
+   ],
+   "source_url": null,
+   "sha256": "b7a3cfe1c580ea02df521f6b8a6bc2e9104cfb3918a16cb93093e11b3f500171",
+   "bytes": 108738560,
+   "file": "media/moving-mv2-second-host/mv-2-frames-0160-0199.tar",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; no generative model) from the rows named. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "MV-2 frames of the second host. The tar's manifest pins three inputs by sha256 (cloud map, day map, water mask) and no other; night lights and stars are off in shot file mv-2.json, whose hash equals the manifest's spec_sha256. A rights row only: the manifests record a conditional production admission, not an accepted clip. Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "note": "the manifest's code_pins record the version that ran, not today's file"
+   }
+  },
+  {
+   "id": "render-mv-2-frames-0200-0226",
+   "kind": "visual",
+   "used_in": [
+    "shot 07 (master-v20a/composite/shot07.py reads these frames)"
+   ],
+   "source_url": null,
+   "sha256": "d706e36858c3262eabc7869f91b3a9a912a465e501581d7376f54743367cc363",
+   "bytes": 74639360,
+   "file": "media/moving-mv2-second-host/mv-2-frames-0200-0226.tar",
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; no generative model) from the rows named. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
+   "ai_generated": false,
+   "notes": "MV-2 frames of the second host. The tar's manifest pins three inputs by sha256 (cloud map, day map, water mask) and no other; night lights and stars are off in shot file mv-2.json, whose hash equals the manifest's spec_sha256. A rights row only: the manifests record a conditional production admission, not an accepted clip. Blender is GPL: GPL-3 section 2 covers output only if the output itself is a covered work; no condition on the pictures was found in any licence text read (rights/tool-licences.md). The Blender FAQ and the AgX colour-file licence were not read (optional confirmation, not a known condition). Record review of 25 December 2026 by an automated independent model reviewer (made none of the assets; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-read-v20-20261225.md.",
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "ledger_date": "2026-12-25 (row recorded)",
+   "regions_basis": "published terms that state no territorial limit, carried from the source rows; not a clearance",
+   "generating_script": {
+    "path": "@repo/docs/media-studio/render/earth_scene.py",
+    "note": "the manifest's code_pins record the version that ran, not today's file"
+   }
   }
  ],
  "schema_migration": {
