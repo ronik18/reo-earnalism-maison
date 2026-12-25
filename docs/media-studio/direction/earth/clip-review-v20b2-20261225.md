@@ -1,0 +1,8 @@
+# Earth v20b clip re-review (shots 44 and 50), 25 December 2026
+
+Reviewer: an automated model reviewer (Claude Sonnet 5.6, run as a subagent). I am not the maker of these clips and did not read the makers' hand-off notes. I judged decoded stills and frame sheets, at full size and at 390 px wide, not real-time playback or sound. Both files match the hashes below, decode fully (196 and 362 frames) and put nothing under the top-right emblem area.
+
+| Shot | sha256 | Verdict | Reason |
+|---|---|---|---|
+| 44 | 1c4a4d8b1639bde42b82a2b07d15aeeaab8269c7ae8a667db4deb1f455eb7c5e | ACCEPT AS CLIP | The coast marker is white again and flares at both bulges (about frames 95-110 and 167-180); it can be followed at 390 px wide and moves without a break on all 196 frames. 'Today', 'high tide about every 12 h 25 min' and 'exaggerated, not to scale' present and legible; bulges stay aligned with the Moon; globe turns smoothly; nothing clipped or under the emblem. Better than the replaced v19. |
+| 50 | 9b79eeaecdb3bc1f0f36f1c0e800ee27e1abea7de69c453fcbce652732e6503d | SEND BACK | The tag collision is fixed (at least 54 px clear on every frame) and the labels are present, legible and clear of the orbit. But the fix shrank and moved the diagram, while shot 49, which hard-cuts into this one, did not change. From shot 49 frame 233 to shot 50 frame 0 the same diagram pops: globe 134 to 122 px wide, orbit 1149 to 1053 px wide, orbit top 44 px lower (1080p), with the satellite held still. The replaced pair matched. Give 49 and 50 the same geometry: either rebuild 49 to these positions (and have it re-reviewed), or restore 49's size here and clear the tag another way. |
