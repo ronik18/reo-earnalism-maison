@@ -1014,3 +1014,16 @@ Asked "Does Earnalism have three or fewer employees?" (the limit of Remotion's f
 > Yes, 2 employees including owner.
 
 It is the owner's statement of a fact, for that licence question. A rights value is still set by a reviewer who did not make the work. If the headcount later passes three, the licence position is looked at again before Remotion is used.
+
+## CL. Owner instruction: do what is needed for the marks and clearances (25 December 2026)
+
+Said after root reported that the Earth film was not ready, that version 4 was the last of the three further revisions
+(section CG), and asked whether to hold the film or plan a below-mark publish:
+
+> "Do all the needful to achieve the marks and clearances immediately."
+
+Root's reading: the three-revision limit of section CG no longer bars further no-cost revisions of the Earth flagship, and
+root works at once on the picture and on the release evidence. Nothing else moves: no additional expenditure (the one
+final-film Gemini review of section CI stands), no lowered mark or waived row, no self-approval, no claimed hearing or
+real-time watching, rights facts only the owner knows stay the owner's, and the publish press stays as sections BZ and CH
+leave it. The instruction is not a promise that the marks will be reached.

@@ -11,3 +11,5 @@ Free before: 3.3G
 | production/audiovisual/earth-stops/master-v14/media/private-master-v14.mp4 | 396248332 | 822418adf58a9efdc8df70fc33122f0d28818f522186111444ef6f5568c6d33e |
 
 Free after: 4.4G
+
+- 25 December: removed the local copies of private-master v15 and v17 (mp4) after media-check --sha passed; both stay in the private store.
