@@ -2450,6 +2450,66 @@ def _redo_plan(old: dict, build: dict, unit_keys: list, rates: dict) -> dict:
             "redo": {"source_job_id": old["job_id"], "unit_keys": [u["unit_key"] for u in rows]}}
 
 
+def _rights_projection(kind, spec, plan):
+    """Stable job content and actual binary inputs. No authority is created here."""
+    if kind == "sfx" or spec.get("sfx") or (plan or {}).get("payload", {}).get("sfx"):
+        raise ValueError("Unresolved runtime sound search. Remove it and use cleared local effects with cue --fx.")
+    if kind == "music" and spec.get("route") == "local":
+        from . import compose
+        if compose.check_kit():
+            raise ValueError("Local sample kit failed its integrity check")
+        files = {"manifest.json": hashlib.sha256((compose.KIT / "manifest.json").read_bytes()).hexdigest()}
+        for path in compose.KIT.rglob("*"):
+            if path.is_symlink():
+                raise ValueError("Unexpected sample kit alias")
+            if path.is_file() and path.suffix.lower() in (".wav", ".flac", ".aif", ".aiff", ".ogg", ".mp3"):
+                files[path.relative_to(compose.KIT).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+        content = {"repo": compose.COMPOSER, "payload": {k: spec.get(k) for k in ("scene", "seconds", "arc", "edges")}}
+    elif kind == "reel_clips":
+        files = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in art_images(spec).items()}
+        worker = _load_wan_batch().w
+        content = {"profile": REEL_PROFILE, "shots": spec["shots"], "repo": worker.MODEL,
+                   "revision": worker.REVISION, "shape": worker.PROFILES[REEL_PROFILE]}
+    else:
+        files = {name: hashlib.sha256(data).hexdigest() for name, data in plan.get("files", {}).items()}
+        content = {k: plan[k] for k in ("payload", "repo", "revision", "steps", "mask_repo", "redo") if k in plan}
+    body = {"schema": "eav.job-input.v1", "kind": kind, "content": content, "files": files}
+    return json.dumps(body, ensure_ascii=False, allow_nan=False, sort_keys=True,
+                      separators=(",", ":")).encode("utf-8"), files
+
+
+def job_rights_request(kind, record, spec, rates=None, *, chunk=None, replace=None, redo=None) -> bytes:
+    """Controller helper. Inventory the returned private bytes and inputs before a managed build.
+
+    Resolve the actual job without reserving a unit, creating an ID, invoking a model or
+    writing a file. For splits call once per slice. No mutable ledger or approval enters
+    the digest. This never grants a reservation, an approval or a right to distribute.
+    """
+    plan = None
+    if replace is not None:
+        plan = _replacement_plan(kind, replace["job_json"], replace["build"], rates)
+    elif redo is not None:
+        plan = _redo_plan(redo["job_json"], redo["build"], redo["unit_keys"], rates)
+    elif kind != "reel_clips" and not (kind == "music" and spec.get("route") == "local"):
+        plan = _plan(kind, record, spec, rates)
+        if chunk is not None:
+            plan = _chunk_plan(kind, plan, spec, rates, chunk)
+    return _rights_projection(kind, spec, plan)[0]
+
+
+def _guard_job(record, kind, spec, plan=None):
+    from .asset_preflight import guard, ClearanceError
+    checked = guard(record.root, "job", known=["source.json"], record=record.data)
+    if checked is None:
+        return
+    request, files = _rights_projection(kind, spec, plan)
+    approved = set(checked["inventory_sha256"])
+    if not set(files.values()) <= approved:
+        raise ClearanceError("Uncleared job media. Replace or remove it and rescan before building.")
+    if hashlib.sha256(request).hexdigest() not in approved:
+        raise ClearanceError("Resolved job changed or absent. Inventory job_rights_request bytes before building.")
+
+
 def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
               month: str = None, route: str = None, chunk: dict = None, replace: dict = None,
               redo: dict = None) -> dict:
@@ -2475,6 +2535,7 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
     if kind == "music" and spec.get("route") == "local":     # composed on this machine: no reservation, no notebook
         if chunk is not None or replace is not None or redo is not None:
             raise ValueError("a local music job is never chunked, replaced or redone")
+        _guard_job(record, kind, spec)
         return _build_local_music(record, spec, Path(out))
     if (chunk is not None or replace is not None) and kind not in CHUNKED_KINDS:
         raise ValueError(f"{kind} jobs are never chunked")
@@ -2545,6 +2606,7 @@ def build_job(kind: str, record, spec: dict, ledger, rates: dict, out: Path,
 
     edition_id = (record.data.get("source") or {}).get("edition_id")
     root = Path(os.path.relpath(record.root.resolve(), ledger.path.parent.resolve())).as_posix()
+    _guard_job(record, kind, spec, plan)
     # BudgetExceeded: nothing written; the title cap is keyed by edition_id (R26)
     ledger.reserve(title, month, units, job_id, edition_id=edition_id,
                    root=root if edition_id else None, route=route)   # route "modal": outside the Colab month cap

@@ -3444,6 +3444,9 @@ def cmd_init(args):
         **{k: src[k] for k in ("clearance", "adapter") if k in src}})
     rec.data["ledger"] = Path(os.path.relpath(ledger, root.resolve())).as_posix()  # R17: relative pin
     pipeline = getattr(args, "pipeline", None) or PIPELINE_DEFAULT   # spec 2026-12-14: new titles are reference-v1
+    from .asset_preflight import policy_configured, production
+    if production(src) or policy_configured():
+        rec.data["rights_preflight"] = True
     if pipeline != "legacy":
         rec.data["pipeline"] = pipeline
     caps = Path(args.title_caps).resolve() if args.title_caps else budget.caps_path(ledger)
@@ -4010,6 +4013,8 @@ def _film_wide_spec_path(rec, args, kind, target) -> Path:
     if not need:
         raise Stop(f"no scene of film {args.film} is waiting for a {kind} job", next_action(rec.root))
     files = {sid: rec.root / "specs" / f"{sid}.{kind}.json" for sid in need}
+    from .asset_preflight import guard
+    guard(rec.root, "job", record=rec.data, known=(f.absolute() for f in files.values()))
     missing = [sid for sid, f in files.items() if not f.is_file()]
     if missing:
         raise Stop(f"scene(s) {', '.join(missing)} have no specs/<scene>.{kind}.json: the film-wide {kind} job needs "
@@ -5692,6 +5697,8 @@ def cmd_exchange_stage(args):
     job = _exchange_job(rec, args.job_id)
     title, job_id = rec.data["title_slug"], job["job_id"]
     zip_path = job["inputs_zip"]
+    from .asset_preflight import guard
+    guard(rec.root, "exchange-stage", known=("source.json", Path(zip_path).absolute()), record=rec.data)
     zip_sha, zip_bytes = sha256_file(zip_path), zip_path.stat().st_size
     if zip_sha != _json(job["manifest"]).get("inputs_sha256"):
         raise Stop(f"{zip_path} differs from its build manifest", "Report this; never rebuild to get past it")
@@ -5738,6 +5745,9 @@ def cmd_exchange_collect(args):
     """Download outputs.tar, safe-extract it inside the title root, then the normal import."""
     rec = _record(args.root)
     job = _exchange_job(rec, args.job_id)
+    from .asset_preflight import guard
+    if guard(rec.root, "exchange-collect", known=["source.json"], record=rec.data) is not None:
+        raise ValueError("Automatic collection imports unreviewed bytes. Use a separately cleared local import.")
     staged = _exchange_events(rec, job["job_id"], "exchange_staged")
     if not staged:
         raise Stop(f"job {job['job_id']} has no staged R2 exchange",
@@ -5947,7 +5957,7 @@ def _import_advisory(rec, job):
                   + f": {'; '.join(r['reasons'])}")
 
 
-def _modal_job(rec, job_id, ledger) -> dict:
+def _modal_job(rec, job_id, ledger, *, inspect_only=False) -> dict:
     """The checks before Modal is ever contacted (modal-run, modal-request): the job exists, is
     neither imported nor ended, is runnable there and its inputs.zip matches the build manifest.
     The re-run guard ported from the HTTPS route: a job id already settled on the pinned ledger, or
@@ -5970,6 +5980,10 @@ def _modal_job(rec, job_id, ledger) -> dict:
                    f"Collect it from Colab: {PROG} exchange-collect {job_id} --root {rec.root} --units <CU Colab shows>; "
                    f"or, if it ran but cannot be imported, {PROG} close {job_id} --root {rec.root} --units <CU> --reason "
                    '"<what happened>"')
+    if not inspect_only:
+        from .asset_preflight import guard
+        guard(rec.root, "dispatch", record=rec.data, known=("source.json", *(
+            Path(job[key]).absolute() for key in ("manifest", "inputs_zip", "notebook") if job.get(key))))
     manifest = _json(job["manifest"])
     built = manifest.get("inputs_sha256")
     if not built or sha256_file(job["inputs_zip"]) != built:
@@ -6205,7 +6219,7 @@ def cmd_modal_run(args):
                    "and push it to the integration branch. Nothing was run, contacted or recorded.",
                    f"{PROG} modal-request {args.job_id} --root {args.root} --colab-units <CU>", code=3)
     rec = _record(args.root)
-    job = _modal_job(rec, args.job_id, _ledger(rec, args))
+    job = _modal_job(rec, args.job_id, _ledger(rec, args), inspect_only=args.dry_run)
     req_path = modal_requests.request_path(rec.root, args.job_id)
     backend = modal_requests.backend(modal_requests.read_request(req_path)) if req_path.is_file() else "modal"
     if args.dry_run:  # checks and the exact remote plan only; nothing is executed or contacted
@@ -6498,10 +6512,12 @@ def cmd_r2_upload(args):
     status = modal_requests.RUN_TO_REQUEST.get(run.get("status"), "failed")
     error = run.get("error") if run else "modal-run recorded no result"
     files, upload_error = [], None
+    from .asset_preflight import guard, ClearanceError
     try:
+        guard(rec.root, "r2-upload", known=(Path(args.source).absolute(),), record=rec.data)
         files = modal_requests.upload_folder(Path(args.source), prefix, modal_requests.default_opener(),
                                              os.environ.get(modal_requests.TOKEN_ENV) or None)
-    except modal_requests.R2Error as e:
+    except (modal_requests.R2Error, ClearanceError, OSError) as e:
         upload_error = f"upload: {e}"
         status, error = "failed", f"{error}; {upload_error}" if error else upload_error
     req.update(status=status, seconds=run.get("seconds"), usd=run.get("usd"), error=error,
@@ -7605,6 +7621,8 @@ def _cinematic_stills(rec, t, scenes, out) -> tuple:
         raise Stop("touched still(s) fail the face and eye gate: " + " | ".join(face_fails),
                    f"Look at qc/faces/<scene>/<key>.faces.png at full size; redo the touch-up, or record why it stands "
                    f"in {path} as {{\"faces:<key>\": \"<reason>\"}}")
+    from .asset_preflight import guard
+    guard(rec.root, "film", record=rec.data, known=(Path(f).absolute() for f in files.values()))
     merged = out / "stills"
     if merged.exists():
         shutil.rmtree(merged)
@@ -7741,10 +7759,26 @@ def _film_shots(args, rec, plan, t, scs):
     picks_path = film_dir / "clip-picks.json"
     picks = _json(picks_path) if picks_path.is_file() else {}
     clip_items = _film_clip_items(rec, t)
+    from .asset_preflight import guard
+    original = [mix for _, _, mix in scenes]
+    if not only:
+        for sid, _, _ in scenes:
+            for f in (film_dir / "audio" / f"{sid}.tail.wav", film_dir / "voice" / f"{sid}.wav"):
+                if f.is_file():
+                    original.append(f)
+    guard(rec.root, "film", record=rec.data, known=(f.absolute() for f in original))
     stills_dir, stills_info = _cinematic_stills(rec, t, scenes, film_dir)
     for line in _unadopted_edit_picks(rec, {f"{sid}-{s_['n']}" for sid, sp, _ in scenes for s_ in sp["shots"]}):
         print(line)   # lesson 4: an edit pick never reaches the film silently ignored
     depth_maps, review = _depth_maps(rec, t), {}
+    def selected_depth():
+        for sid, sp, _ in scenes:
+            for shot in _depth_shots(sp):
+                key = f"{sid}-{shot['n']}"
+                depth = depth_maps.get((f"{key}.png", stills_info["picks"][key]["sha256"]))
+                if depth is not None:
+                    yield depth.absolute()
+    guard(rec.root, "film", record=rec.data, known=selected_depth())
     shots, assets, units, timing, mixes, at = [], [], [], [], [], 0.0
     callout_items = []   # opt-in cartouches [(start, end, text, pos)] on the film timeline (shot plan "callouts")
     caption_top = []   # film-timeline spans of shots whose burned captions sit at the top (shot plan "caption")
@@ -7779,6 +7813,8 @@ def _film_shots(args, rec, plan, t, scs):
                                "Regenerate the still (a fresh candidate and pick), then rerun film")
             face_media += _shot_face_media(rec, t, sid, shot, assets[-1], scene_picks)
         mixes.append(scene_mix)
+    guard(rec.root, "film", record=rec.data, known=(
+        Path(f).absolute() for asset in assets for f in asset.get("clips", [])))
     _film_identity(rec, t, [sid for sid, _, _ in scenes], face_media)
     durations = [s["end"] - s["start"] for s in shots]
     trans = [film.transition_seconds(s["transition_in"]) for s in shots[1:]]
@@ -8276,6 +8312,14 @@ def cmd_film(args):
     lang = plan["language"]
     scs = films[args.film - 1]["scenes"]
     units = [u for sc in scs for u in voice_units(sc, {"description": ""}, None, lang, narr["style"])]
+    from .asset_preflight import guard
+    def material():
+        yield from _dirs(rec, narr)
+        yield from (rec.root / d["path"] for d in _replacements(rec, narr).values())
+        yield from (v["path"] for v in have.values())
+        if args.cues_job and not args.score:
+            yield rec.root / "music" / args.cues_job
+    guard(rec.root, "film", record=rec.data, known=(Path(f).absolute() for f in material()))
     accepted = _accept_qc(args, units)
     suspects = _truncation_gate(rec, [(narr, units)], accepted, f"film {t}")
     quality_ = _quality_gate(rec, narr, args, f"film {t}")
@@ -9282,6 +9326,8 @@ def _film_stills(rec, t, out):
     if held:
         files, substitutes = _apply_hold(files, held)
     _refuse_gate_fails(rec, files, jobs, base)
+    from .asset_preflight import guard
+    guard(rec.root, "film", record=rec.data, known=(Path(f).absolute() for f in files.values()))
     merged = out / "stills"
     if merged.exists():
         shutil.rmtree(merged)
@@ -10064,12 +10110,37 @@ def _qc_passed(rec) -> bool:
     return bool(qcs) and qcs[-1][0] > last_media and qcs[-1][1]["result"] == "pass"
 
 
+def _bundle_audio_inputs(rec, args):
+    """Match _write_audio_bundle for the audiobook, narration-only and review routes."""
+    yield "source.json"
+    for field in ("frame_dir", "score_dir"):
+        path = getattr(args, field, None)
+        if path:
+            yield Path(path).absolute()
+    for i, film_plan in enumerate(_plan(rec)["plan"]["films"], 1):
+        target = _film_target(i)
+        job = _latest_job(rec, "narration", target)
+        if job:
+            for folder in _dirs(rec, job):
+                yield Path(folder).absolute()
+            for take in _replacements(rec, job).values():
+                yield (rec.root / take["path"]).absolute()
+        else:
+            film_dir = rec.root / "film" / target
+            for scene in film_plan["scenes"]:
+                sid = scene["scene_id"]
+                yield (film_dir / "voice" / f"{sid}.wav").absolute()
+                yield _timing_path(film_dir, sid).absolute()
+
+
 def cmd_bundle_audio(args):
+    from .asset_preflight import guard
+    rec = _record(args.root)
+    guard(rec.root, "bundle-audio", record=rec.data, known=_bundle_audio_inputs(rec, args))
     if getattr(args, "narration_only", False) or getattr(args, "review", False):
         # owner decision 29 Nov 2026 (--review: ElevenLabs plan Task 4); logic in eav/narration_bundle.py
         from eav import narration_bundle
         return narration_bundle.cmd(args)
-    rec = _record(args.root)
     plan, src = _plan(rec), _json(rec.root / "source.json")
     lang = plan["language"]
     bundle = Path(args.out)
@@ -10741,6 +10812,13 @@ def cmd_bundle_film(args):
     elif episodes.plan_path(rec.root / "film" / t).is_file():
         raise Stop(f"{t} has an episode plan but no film.episodes.json from its last assembly (film --shots writes it "
                    "only for a valid list)", f"Fix the cause it printed, then rerun {PROG} film --root {rec.root} --shots ...")
+    from .asset_preflight import guard
+    package = [mp4, srt]
+    if eps_path is not None:
+        package.append(eps_path)
+    package.extend((rec.root / "film" / t / "voice").glob("*.scene-voice.json"))
+    guard(rec.root, "bundle-film", record=rec.data,
+          known=("source.json", *(p.absolute() for p in package)))
     narration = _film_narration(rec, t)   # refuses scene voices of different takes before anything is written
     label = _film_label(rec)
     lang = rec.data["source"].get("language") if label else None   # the child record's language
@@ -12000,6 +12078,11 @@ def cmd_scene_voice(args):
                             [k.strip() for k in (getattr(args, "accept_qc", None) or "").split(",") if k.strip()],
                             getattr(args, "accept_score", None))
     job, digest = ok["job"], ok["digest"]
+    from .asset_preflight import guard
+    def takes():
+        yield from _dirs(rec, job)
+        yield from (rec.root / d["path"] for d in _replacements(rec, job).values())
+    guard(rec.root, "scene-voice", record=rec.data, known=(p.absolute() for p in takes()))
     film_dir = rec.root / "film" / t
     with tempfile.TemporaryDirectory() as td:
         built, prov, scs, _ = _build_scene_voices(rec, plan, args.film, ok, Path(td))
@@ -12724,6 +12807,9 @@ def cmd_adopt(args):
                 else {}   # what `cue` reads to re-verify an adopted composition's records (R6)
             groups.append(("music", "music", {"music": music}, music_files,
                            {"scene": sid, "items": music_items, **composed}))
+        from .asset_preflight import guard
+        guard(rec.root, "adopt", record=rec.data, known=(
+            Path(item[0]).absolute() for group in groups for item in group[3]))
         known = {j["job_id"] for j in _jobs(rec)}
         done, kept = [], []
         for tag, kind, binding, files, job in groups:
@@ -14406,10 +14492,66 @@ def _built_now(args, before):
     return open_[-1] if open_ else None
 
 
+# Production calls only. Leave diagnostics, retirement, reconciliation and cleanup available.
+_RIGHTS_COMMANDS = frozenset((
+    "audition job import import-take import-hosted import-sketch exchange-stage "
+    "scene-voice cue sound-cues adopt touchup clip-touchup retouch glide retime film reel "
+    "bundle-film bundle-audio series-pack social promo preview orchestrate media-push"
+).split())
+
+
+def _rights_gate(args):
+    if args.command not in _RIGHTS_COMMANDS or (args.command == "orchestrate" and not args.run):
+        return
+    if (args.command == "job" and args.kind == "narration" and args.list_units
+            and not any(getattr(args, flag, None) for flag in
+                        ("resume", "redo_units", "replace_chunk", "local", "film_wide"))):
+        return
+    from .asset_preflight import guard
+    standalone = not getattr(args, "root", None)
+    root = Path.cwd() if standalone else Path(args.root)
+    record = _json(root / "record.json") if (root / "record.json").is_file() else {}
+    guard(root, args.command, known=_rights_inputs(args, root, standalone), record=record)
+
+
+def _rights_inputs(args, root, standalone):
+    # Lazy resolution leaves unrelated unmanaged tools unchanged.
+    if not standalone:
+        yield "source.json"
+    fields = ("image", "depth", "src", "text", "words", "lexicon", "library") if standalone else (
+        "spec", "logo", "end_card", "fx", "manifest", "directions", "audition", "score", "still_shots",
+        "script", "frame_dir", "score_dir", "bundle", "fonts")
+    if args.command == "cue":
+        fields += ("voice",)
+    if args.command == "import" or (args.command == "job" and getattr(args, "resume", False)):
+        fields += ("source",)
+    if args.command == "import-take":
+        fields += ("scripts", "audio", "transcripts", "profile")
+    for field in fields:
+        value = getattr(args, field, None)
+        if isinstance(value, (str, Path)) and value and value != "-":
+            yield Path(value).absolute()
+    if args.command in ("import-sketch", "import-hosted"):
+        spec = Path(args.spec).absolute()
+        for clip in _json(spec).get("clips", []):
+            yield spec.parent / clip["file"]
+    if args.command == "cue" and not args.feedback and args.stems:
+        yield (root / "music" / args.stems).absolute()
+        if not args.pick and not args.voice:
+            yield (root / "film" / _film_target(args.film) / "voice" / f"{args.scene}.wav").absolute()
+        if args.fx:
+            fx = Path(args.fx).absolute()
+            doc = _json(fx)
+            for kind in ("ambience", "foley"):
+                for item in doc.get(kind, []):
+                    yield fx.parent / item["path"]
+
+
 def main(argv=None) -> int:
     args = _parser().parse_args(argv)
     before = _job_ids(args)
     try:
+        _rights_gate(args)
         rc = COMMANDS[args.command](args)
         if rc:
             return rc

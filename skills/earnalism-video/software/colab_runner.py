@@ -30,6 +30,8 @@ def execute(episode_path,free_runtime_confirmed=False,budget_seconds=1200,run_id
   if json.loads((folder/'episode.json').read_text())!=episode:raise ValueError('Changed episode: choose a new run ID; old attempts remain')
  else:
   prepared=prepare(episode_path);prepared.rename(folder)
+ from studio import _preuse
+ _preuse(folder,'generation')
  from audience_plan import validate_generation
  validate_generation(folder)
  (folder/'logs').mkdir(exist_ok=True)

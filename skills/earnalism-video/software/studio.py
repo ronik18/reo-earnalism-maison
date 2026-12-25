@@ -36,6 +36,8 @@ def normalize_episode(ep,policy=None):
 def prepare(ep_path):
  verify_original();ep=validate(normalize_episode(load(ep_path)))
  folder=BASE/'outputs'/f"{ep['id']}-{uuid.uuid4().hex[:8]}";folder.mkdir(parents=True)
+ from asset_preflight import policy_configured,production
+ if production(ep) or policy_configured():write(folder/'rights-required.json',{'schema':'eav.required.v1'})
  write(folder/'episode.json',ep)
  (folder/'transcript.txt').write_text('\n\n'.join(s['text'] for s in ep['scenes']))
  write(folder/'review.json',{'binding':sha(folder/'episode.json'),'factual':False,'rights':False,'voice':False,'audiovisual':False,'technical':False,'delivery':False,'reviewer':'','note':'Review after actual narration and render; approvals must bind current delivery manifest.'})
@@ -75,7 +77,81 @@ def narration_instruction(scene,policy):
   if name.lower() in scene['text'].lower():value+=' '+rule['instruction']
  return value
 
+def _runtime_inputs(p,stage,ep,model):
+ # External runtime files must match local, inventoried copies exactly.
+ def mirror(name,actual):
+  if actual.is_symlink() or not actual.is_file() or sha(actual)!=sha(p/name):
+   raise ValueError('External input differs from the cleared copy')
+  return name
+ if stage in ('generation','assemble','mix','render','render-frozen'):
+  yield mirror('runtime/defaults.json',BASE/'config/defaults.json')
+ if stage=='generation':
+  yield 'runtime/voice.json'
+  voice=load(p/'runtime/voice.json')
+  if not all(voice.get(k) for k in ('model_id','model_revision','speaker')):
+   raise ValueError('A pinned model and stock voice are required')
+  if voice['speaker']!='Ryan':
+   raise ValueError('This adapter cannot synthesize the specified voice')
+  if model is not None and any(voice[k]!=model.get(k) for k in ('model_id','model_revision')):
+   raise ValueError('Narration model changed')
+ if stage=='assemble':
+  settings=ep.get('intro',load(p/'runtime/defaults.json').get('intro',{}))
+  if settings.get('enabled'):
+   base=BASE/settings.get('asset_root','assets/standard-intro/v1')
+   if base.is_symlink() or not base.is_dir():raise ValueError('Brand source unavailable')
+   yield 'runtime/intro'
+   for f in base.rglob('*'):
+    if f.is_symlink():raise ValueError('Brand source cannot be an alias')
+    if f.is_file():yield mirror('runtime/intro/'+f.relative_to(base).as_posix(),f)
+ if stage=='render-frozen':
+  from frozen_edition import FROZEN
+  yield from FROZEN
+  yield 'frozen-assets.json'
+  source=load(p/'frozen-assets.json')['source_private_edition']
+  if pathlib.Path(source).name!=source or source in ('','.','..'):raise ValueError('Unknown soundtrack source')
+  yield mirror('runtime/frozen-reference.mp4',BASE/'outputs'/source/'landscape.mp4')
+  audio=load(p/'props.json')['audio']
+  if audio!='runs/'+p.name+'/mix.wav':raise ValueError('Unexpected frozen sound source')
+  yield mirror('mix.wav',BASE/'public'/audio)
+
+def _delivery_inputs(p):
+ # Keep the private player derivatives bound by the signed-off delivery manifest.
+ # They never replace a cleared source or become eligible production inputs.
+ manifest=load(p/'delivery-manifest.json')
+ if manifest.get('schema'):return
+ renditions={'landscape-preview.mp4':'landscape.mp4','landscape-preview.webm':'landscape.mp4',
+             'portrait-preview.mp4':'portrait-captioned.mp4','portrait-preview.webm':'portrait-captioned.mp4',
+             'preview-props.json':'props.json','visual-test.mp4':'portrait.mp4'}
+ for name,digest in manifest.items():
+  if name not in renditions:
+   yield name
+   continue
+  path=p/name
+  if renditions[name] not in manifest or path.is_symlink() or not path.is_file() or sha(path)!=digest:
+   raise ValueError('Missing master or changed private rendition')
+
+def _preuse(folder,stage,model=None):
+ from asset_preflight import guard
+ p=pathlib.Path(folder).resolve()
+ if p.is_file():return guard(p.parent,stage,known=[p.name],record=load(p))
+ ep=load(p/'episode.json') if (p/'episode.json').is_file() else {}
+ known=['episode.json'] if ep else []
+ if stage=='assemble':
+  known.extend(['raw','alignment'])
+ if stage=='mix':known.extend(['narration.wav','score.wav'])
+ if stage=='render-frozen':
+  known.extend(['narration.wav','props.json'])
+ if stage=='release':
+  known.extend(f for f in ('delivery-manifest.json','FINAL_MANIFEST.json') if (p/f).is_file())
+ def actual():
+  yield from known
+  if stage=='release' and (p/'delivery-manifest.json').is_file():
+   yield from _delivery_inputs(p)
+  yield from _runtime_inputs(p,stage,ep,model)
+ return guard(p,stage,known=actual(),record=ep)
+
 def make_job(folder,model):
+ checked=_preuse(folder,'generation',model)
  folder=pathlib.Path(folder).resolve()
  from audience_plan import validate_generation
  validate_generation(folder)
@@ -83,6 +159,8 @@ def make_job(folder,model):
  policy=load(BASE/'config/defaults.json');segments=[]
  for s in ep['scenes']:
   segments.append({'segment_id':s['id'],'text':speech_text(s,policy),'instruct':narration_instruction(s,policy),'speaker':'Ryan','seed':s.get('narration_seed',20261026),'cache_key':hashlib.sha256(json.dumps(s,sort_keys=True).encode()).hexdigest(),'output_path':str(raw/(s['id']+'.wav'))})
+ if checked and any(s['speaker']!=load(folder/'runtime/voice.json')['speaker'] for s in segments):
+  raise ValueError('Stock voice changed')
  profiles={s.get('voice_profile',policy.get('default_voice_profile')) for s in ep['scenes']}
  generation=policy.get('generation',{}).copy()
  if len(profiles)==1:generation.update(policy.get('voice_profiles',{}).get(next(iter(profiles)),{}).get('generation',{}))
@@ -98,6 +176,10 @@ def captions(cues,folder):
  (folder/'captions.srt').write_text('\n\n'.join(f'{i+1}\n{timestamp(c["start"],True)} --> {timestamp(c["end"],True)}\n{c["text"]}' for i,c in enumerate(cues))+'\n')
  (folder/'captions.vtt').write_text('WEBVTT\n\n'+'\n\n'.join(f'{timestamp(c["start"])} --> {timestamp(c["end"])}\n{c["text"]}' for c in cues)+'\n')
 def mix_score(folder,gain_db=12):
+ _preuse(folder,'mix')
+ return _mix_score(folder,gain_db)
+
+def _mix_score(folder,gain_db=12):
  folder=pathlib.Path(folder).resolve()
  if not -6<=gain_db<=18:raise ValueError('Review score gain outside bounded range')
  score=load(folder/'score.provenance.json') if (folder/'score.provenance.json').exists() else {}
@@ -118,6 +200,7 @@ def mix_score(folder,gain_db=12):
  write(folder/'mix-provenance.json',{'bed_gain_db':gain_db,'speech_ducking':duck,'post_ducked_stem_sha256':sha(folder/'score-ducked.wav'),'narration_sha256':sha(folder/'narration.wav'),'score_sha256':sha(folder/'score.wav'),'mix_sha256':sha(folder/'mix.wav'),'source_sha256':sha(BASE/'studio.py'),'human_listening_review':'PENDING'})
 
 def assemble(folder):
+ _preuse(folder,'assemble')
  folder=pathlib.Path(folder).resolve();ep=load(folder/'episode.json');scenes=[];cues=[];offset=0;audio=[];asr_reviews=[];pace_reports=[];speech_intervals=[]
  from future_music_policy import require_supported_assembly_music
  require_supported_assembly_music(ep,load(BASE/'config/defaults.json'))
@@ -160,7 +243,7 @@ def assemble(folder):
   from score import compose
   quiet=[(s['start'],min(s['end'],s['start']+(5 if s['diagram']=='eclipse' else 3))) for s in scenes if s['diagram'] in ('question','eclipse','callback')]
   compose(folder/'score.wav',props['duration'],quiet,scenes=scenes,palette=ep.get('music',{}).get('palette',load(BASE/'config/defaults.json').get('music',{}).get('palette','legacy')),speech_intervals=speech_intervals)
-  mix_score(folder,ep.get('music',{}).get('bed_gain_db',load(BASE/'config/defaults.json').get('music',{}).get('bed_gain_db',12)))
+  _mix_score(folder,ep.get('music',{}).get('bed_gain_db',load(BASE/'config/defaults.json').get('music',{}).get('bed_gain_db',12)))
   run(['ffmpeg','-v','error','-n','-i',folder/'score.wav','-af','loudnorm=I=-20:TP=-2:LRA=8','-c:a','aac','-b:a','192k',folder/'score-audition.m4a'])
   soundtrack='mix.wav'
  public=BASE/'public/runs'/folder.name;public.mkdir(parents=True)
@@ -178,6 +261,7 @@ def assemble(folder):
  shutil.copy2(folder/soundtrack,public/soundtrack);props['audio']=f'runs/{folder.name}/{soundtrack}';write(folder/'props.json',props);return props
 
 def preview(folder):
+ _preuse(folder,'preview')
  folder=pathlib.Path(folder).resolve();ep=load(folder/'episode.json');s=ep['scenes'][0];write(folder/'preview-props.json',{'scenes':[{**s,'start':0,'end':4}],'duration':4,'preview':True})
  run(['node',BASE/'render.mjs',folder/'preview-props.json',folder/'visual-test.mp4','Portrait'])
 def _verify_media_once(p,expect_audio=True):
@@ -215,7 +299,12 @@ def verify_media(p,expect_audio=True):
  if retried:record['metadata_only_retry']=True
  return record
 
+def _delivery_payload(folder):
+ # The separate release policy binds this payload. Never hash that policy back into it.
+ return {x.name:sha(x) for x in folder.iterdir() if x.is_file() and x.suffix in ('.mp4','.png','.wav','.srt','.vtt','.txt','.json','.html','.webm','.m4a') and x.name not in ('rights-policy.json','rights-required.json','rights-replacements.json','rights-preflight.json','review.json','acceptance-review.json','strict-quality-review.json','delivery-manifest.json','publication-handoff.json','viewer-study.json')}
+
 def render(folder,frozen=False,expected_narration_sha256=None):
+ _preuse(folder,'render-frozen' if frozen else 'render')
  folder=pathlib.Path(folder).resolve()
  from expectations import audit as audit_expectations
  audit_expectations(BASE)
@@ -260,7 +349,7 @@ def render(folder,frozen=False,expected_narration_sha256=None):
   write(folder/'rights-audit.json',audit(folder,BASE))
  from audience_plan import write_metadata
  write_metadata(folder)
- write(folder/'delivery-manifest.json',{x.name:sha(x) for x in folder.iterdir() if x.is_file() and x.suffix in ('.mp4','.png','.wav','.srt','.vtt','.txt','.json','.html','.webm','.m4a') and x.name not in ('review.json','acceptance-review.json','strict-quality-review.json','delivery-manifest.json','publication-handoff.json','viewer-study.json')})
+ write(folder/'delivery-manifest.json',_delivery_payload(folder))
  from audience_plan import reset_handoff
  reset_handoff(folder)
  if load(folder/'episode.json').get('requires_learning_acceptance'):
@@ -320,6 +409,7 @@ def draft_watch(folder):
  (folder/'portrait-short.html').write_text(portrait)
 
 def release_check(folder):
+ _preuse(folder,'release')
  folder=pathlib.Path(folder).resolve()
  if (folder/'FINAL_MANIFEST.json').is_file() and load(folder/'FINAL_MANIFEST.json').get('schema') in ('earnalism.tides.harbor-v3.corrected-pair.v1','earnalism.tides.plain-language-v4.private-delivery.v1'):
   from tides_rebuild.release import check_private
@@ -420,6 +510,23 @@ def verify_download(url,expected_sha,destination):
  if sha(destination)!=expected_sha:raise ValueError('Downloaded SHA256 mismatch; artifact quarantined at '+str(destination))
  return verify_media(destination)
 
+def _transfer_names(ep):
+ names={'episode.json','transcript.txt','sources.json','youtube.json','audience-plan.json',
+        'review.json','strict-quality-review.json','acceptance-review.json'}
+ for scene in ep['scenes']:
+  stem=scene['id']
+  if not re.fullmatch('[a-zA-Z0-9_-]+',stem):raise ValueError('Invalid segment name')
+  names.update({'raw/'+stem+suffix for suffix in ('.wav','.json','.wav.json')})
+  names.add('alignment/'+stem+'.json')
+ return names
+
+def narration_transfer(folder):
+ from asset_preflight import guard
+ names=_transfer_names(load(folder/'episode.json'))
+ paths=[folder/name for name in sorted(names) if (folder/name).is_file()]
+ guard(folder,'transfer',known=paths,record=load(folder/'episode.json'))
+ return paths
+
 def import_narration(archive,destination):
  """Reject traversal, symlinks, duplicate entries, unknown and modified files."""
  destination=pathlib.Path(destination)
@@ -434,7 +541,10 @@ def import_narration(archive,destination):
   if set(names)!=set(manifest)|{'transfer-manifest.json'}:raise ValueError('Unmanifested transfer')
   for name,digest in manifest.items():
    if hashlib.sha256(z.read(name)).hexdigest()!=digest:raise ValueError('Transfer hash mismatch')
+  ep=json.loads(z.read('episode.json'))
+  if not set(manifest)<=_transfer_names(ep):raise ValueError('Unexpected narration file')
   destination.mkdir(parents=True)
+  write(destination/'rights-required.json',{'schema':'eav.required.v1'})
   z.extractall(destination)
  validate(load(destination/'episode.json'));return destination
 

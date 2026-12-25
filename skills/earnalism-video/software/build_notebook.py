@@ -3,6 +3,7 @@ import hashlib,json,pathlib
 BASE=pathlib.Path(__file__).resolve().parent
 files={str(p.relative_to(BASE)):p.read_text() for p in [BASE/'viewer_study.py',BASE/'audience_plan.py',BASE/'production_journal.py',BASE/'strict_quality.py',BASE/'caption_preview.py',BASE/'learning_acceptance.py',BASE/'frozen_edition.py',BASE/'participant_preview.py',BASE/'studio.py',BASE/'caption_layout.py',BASE/'audio_derivation.py',BASE/'narration_edit.py',BASE/'music_automation.py',BASE/'audio_balance.py',BASE/'delivery_conform.py',BASE/'pace_review.py',BASE/'score.py',BASE/'chamber_score_v10.py',BASE/'chamber_score_v9.py',BASE/'final_chamber_score.py',BASE/'balanced_score.py',BASE/'chamber_score.py',BASE/'chamber_arrangement.py',BASE/'acoustic_score.py',BASE/'intro.py',BASE/'asr_review.py',BASE/'colab_runner.py',*sorted((BASE/'vendor').glob('*.py')),*sorted((BASE/'config').glob('*.json')),*sorted((BASE/'episodes').glob('*.json'))]}
 cells=[]
+files['asset_preflight.py']=(BASE/'asset_preflight.py').read_text()
 def md(s):cells.append({'cell_type':'markdown','metadata':{},'source':s.splitlines(True)})
 def code(s):cells.append({'cell_type':'code','execution_count':None,'outputs':[],'metadata':{},'source':s.splitlines(True)})
 md('''# Earnalism Video Narration Pipeline
@@ -85,7 +86,8 @@ code('''if RUN_ALIGNMENT_EXPORT:
     import zipfile
     archive = pathlib.Path('/content')/(RUN_ID+'-narration.zip')
     if archive.exists(): raise RuntimeError('Transfer ZIP already exists; preserve before exporting again')
-    paths=[p for p in folder.rglob('*') if p.is_file() and p.name not in ('asr-model.json','qwen-job.json')]
+    from studio import narration_transfer
+    paths=narration_transfer(folder)
     manifest={str(p.relative_to(folder)):sha(p) for p in paths}
     with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as z:
         for p in paths: z.write(p,str(p.relative_to(folder)))

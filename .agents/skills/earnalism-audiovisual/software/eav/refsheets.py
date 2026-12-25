@@ -133,7 +133,7 @@ def _clean_check(root, job: str, fname: str, digest: str) -> Path:
     return p
 
 
-def _mask_holds(root, record, job: str, fname: str, file: Path, digest: str):
+def _mask_holds(root, record, job: str, fname: str, file: Path, digest: str, source_hashes=None):
     """The mask rule at the last stage before a reference is fixed. A candidate of an edit job whose item carries a
     mask is compared again, on the very bytes being frozen, with its source from the job's inputs.zip (importcheck.
     mask_outside: exact, every channel, as decoded). When the zip is not in this checkout (it is built for the run and
@@ -190,6 +190,8 @@ def _mask_holds(root, record, job: str, fname: str, file: Path, digest: str):
                 f"{leak.get('max_diff')})" if leak.get("pixels") else leak.get("detail") or "the mask check did not pass")
         raise RefStop(f"{job}/{fname}: {what}; a masked fix is frozen only when every pixel outside its mask is the "
                       "source's (rerun the item; recorded in learning/defects.jsonl)")
+    if source_hashes is not None:
+        source_hashes.add(source_sha)
     return {"verdict": "pass", "mask_sha256": (leak.get("mask") or {}).get("sha256"),
             "check_version": importcheck.CHECK_VERSION, "how": how}
 
@@ -235,6 +237,7 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
     record = Record.load(root)
     jobs, _ = colab_jobs._imported_images(record)
     doc = load(root)
+    originals, mask_sources = {}, set()
     allowed = set(picks) if replace is True else set(replace or ())
     for name, pick in picks.items():
         sec = section(name)
@@ -242,6 +245,7 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
             raise RefStop(f"the pick of {name} must be {{job, file}}, not {pick!r}")
         job, fname = pick.get("job"), pick.get("file")
         file, digest, _ = _recorded(record, job, fname)
+        originals[file.absolute()] = digest
         kind, target = jobs[job]
         if not (kind == "sheets" or (kind in FIX_KINDS and target == colab_jobs.SHEETS_TARGET)):
             raise RefStop(f"{name}: {job} is a {kind} job of {target}; references are frozen from sheets jobs and from "
@@ -250,7 +254,7 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
             raise RefStop(f"{name}: {fname} is another sheet's or plate's file")
         report = _clean_check(root, job, fname, digest)
         _full_precision(record, job, fname) if kind == "edit" else None
-        held = _mask_holds(root, record, job, fname, file, digest) if kind == "edit" else None
+        held = _mask_holds(root, record, job, fname, file, digest, mask_sources) if kind == "edit" else None
         entry = {"job": job, "file": fname, "sha256": digest}
         old = doc[sec].get(name)
         if old is not None and {k: old.get(k) for k in entry} != entry and name not in allowed:
@@ -258,6 +262,10 @@ def freeze(root, picks: dict, by: str = None, quote: str = None, replace=False) 
                           "replaces it only with replace (refpipe-freeze --replace NAME)")
         doc[sec][name] = {**entry, "by": by, "quote": quote, "check": report.relative_to(root).as_posix(),
                           **({} if held is None else {"mask_check": held})}
+    from .asset_preflight import guard
+    checked = guard(root, "refpipe-freeze", known=originals, record=record.data)
+    if checked is not None and not (set(originals.values()) | mask_sources) <= set(checked["inventory_sha256"]):
+        raise RefStop("The selected reference or masked source differs from the reviewed inventory")
     out = _write(root, doc)
     record.event("refs", "frozen", {"names": sorted(picks), "by": by, "quote": quote,
                                     "sha256": hashlib.sha256(out.read_bytes()).hexdigest()})
