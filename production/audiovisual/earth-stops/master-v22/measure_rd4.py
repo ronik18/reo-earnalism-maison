@@ -10,7 +10,8 @@ NASA photograph of shot 24, the NASA composite of shot 34 and the credits card) 
   cover   the part of that visible disc under overlay panels: every bordered box or panel found by its border colour,
           plus the one inset drawn without a box (the 3D ball of shots 18 and 19 and the core cut-away of shot 37; its circle was read from the frames and is counted
           on every frame of those two shots, so their cover is if anything too high).
-Six pole-on shots, where drawn rings confuse the fit, use the render code's disc instead (code_disc).
+Six pole-on shots, where drawn rings confuse the fit, use the render code's disc instead (code_disc), and only on
+frames whose pixels match the planet there (disc_match, MATCH_MIN).
 A frame counts when fill >= 1/3 and cover < 1/2.  Both totals are printed: frame by frame, and whole shot (a shot counts only
 if every sampled frame does).  Lettering without a box, lines and dials are not counted as panels.
 A sampled frame stands for the --stride frames from it, so a run with a stride above 1
@@ -24,6 +25,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from PIL import Image
 
 V = Path(__file__).resolve().parent
 E = V.parent
@@ -181,7 +183,8 @@ def code_disc(shot, i, frames):
     """Pole-on shots of lane c draw the sea's outline and the Moon's ring round the planet, and the pixel fit can take either
     for the limb (25 December 2026: shot 57's fitted centres lay 87 to 102 px from the planet's).  For these shots the disc
     is the render code's own (master-v22c/scripts/s_pole.py), both where it counts and where it does not (shot 45 and the
-    start of shot 46 are too small).  planet_limb_check.py and an independent reviewer compare it with the pixels."""
+    start of shot 46 are too small).  measure() counts it only on frames whose pixels match the planet there (disc_match);
+    an independent reviewer looks at the pictures as well."""
     if shot in (36, 57):
         return 1286.0, 548.0, 492.0
     if shot == 42:
@@ -194,6 +197,42 @@ def code_disc(shot, i, frames):
         u = _smooth(i / 24.0 / 1.3)
         return 1240.0 + 46.0 * u, 545.0 + 3.0 * u, 390.0 + 102.0 * u
     return None
+
+
+MATCH_MIN = 0.93          # 25 December 2026: right discs 0.95 to 0.999; 6 px shifted or 2 per cent scaled at most 0.91
+LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
+_REFS = {}
+
+
+def reference(shot):
+    """The render code's planet alone, drawn once at centre (960, 540), radius 500 (shot 36 with its clouds)."""
+    cloudy = shot == 36
+    if cloudy not in _REFS:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "master-v22c" / "scripts"))
+        import look_v22c as L
+        import s_pole
+        L.BOXES.clear()
+        L.BODIES.clear()
+        img = L.sky()
+        s_pole.pole(img, (960, 540), 500, clouds=s_pole.CLOUD if cloudy else 0.0)
+        lum = L.to_u8(img, 57, 0).astype(np.float32) @ LUMA
+        _REFS[cloudy] = Image.fromarray(np.clip(lum, 0, 255).astype(np.uint8))
+    return _REFS[cloudy]
+
+
+def disc_match(frame, ref, disc):
+    """Correlation between the frame's pixels inside 0.97 of the coded disc and the reference planet laid on that disc.
+    A missing, shifted or wrongly sized planet scores low; rings and outlines outside the disc are not looked at."""
+    cx, cy, r = disc
+    k = r / 500.0
+    laid = ref.transform((1920, 1080), Image.AFFINE, (1 / k, 0, 960 - cx / k, 0, 1 / k, 540 - cy / k), resample=Image.BILINEAR)
+    yy, xx = np.ogrid[0:1080, 0:1920]
+    inside = (xx - cx) ** 2 + (yy - cy) ** 2 <= (0.97 * r) ** 2
+    a = (frame.astype(np.float32) @ LUMA)[inside]
+    b = np.asarray(laid, np.float32)[inside]
+    if a.std() < 3 or b.std() < 3:
+        return 0.0
+    return float(np.corrcoef(a, b)[0, 1])
 
 
 def measure(frame, shot, rng, i=0, frames=1):
@@ -220,8 +259,13 @@ def measure(frame, shot, rng, i=0, frames=1):
     area = int(disc.sum())
     fill = area / (W * H)
     cover = float((over & disc).sum()) / max(area, 1)
-    return {"cx": round(cx, 1), "cy": round(cy, 1), "r": round(r, 1), "inliers": inl, "fill": round(fill, 4), "cover": round(cover, 4),
-            "ok": bool(fill >= FILL_MIN and cover < COVER_MAX), "boxes": boxes, "ball": ball_on}
+    out = {"cx": round(cx, 1), "cy": round(cy, 1), "r": round(r, 1), "inliers": inl, "fill": round(fill, 4), "cover": round(cover, 4),
+           "ok": bool(fill >= FILL_MIN and cover < COVER_MAX), "boxes": boxes, "ball": ball_on}
+    if known:                                                               # the coded disc counts only where the pixels show it
+        m = disc_match(frame, reference(shot), known)
+        out["match"] = round(m, 4)
+        out["ok"] = bool(out["ok"] and m >= MATCH_MIN)
+    return out
 
 
 def mend(samples):
