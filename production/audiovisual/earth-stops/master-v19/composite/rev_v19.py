@@ -75,7 +75,8 @@ OPS = {
     56: [note(56, (1012, 402, 1504, 451), 1.10, (0.0, 0.3))],
     59: [note(59, (50, 1382, 238, 1456), 1.10, L)],
     60: [{**note(60, (1012, 1448, 1632, 1503), 1.08, (0.0, 0.0), (0, 24)), "out": True},
-         {"box": (634, 676, 698, 702), "s": 0, "a": C, "d": (0, 0), "gain": False}],   # V04 the lone minus sign
+         {"box": (634, 676, 698, 702), "s": 0, "a": C, "d": (0, 0), "gain": False, "to": 100},    # V04 the lone minus sign
+         {"box": (634, 676, 684, 702), "s": 0, "a": C, "d": (0, 0), "gain": False, "from": 101}],  # narrower once the axis foot tick is drawn
     61: [note(61, (50, 342, 224, 453), 1.10, L)],
     62: [{**note(62, (1744, 221, 1874, 246), 1.10, Rr), "flat": True}],
     64: [note(64, (1012, 885, 1184, 985), 1.10, L)],
@@ -444,7 +445,8 @@ def main():
 
         def apply(planes, i):
             for o, k in zip(ops, g):
-                grow(planes, o, k)
+                if o.get("from", 0) <= i <= o.get("to", i):
+                    grow(planes, o, k)
             if extra:
                 extra(planes, i)
         folder = "diagram-master-v19" if src.suffix == ".mp4" else "composite-master-v19"
