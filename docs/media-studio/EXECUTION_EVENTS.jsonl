@@ -239,3 +239,4 @@
 {"at": "2026-12-25T06:44:13Z", "package": "P0-earth", "event": "held_by_owner", "detail": "version 5 scored 82.4 of 100, release gate 11 of 11 HOLD; owner: Hold Earth; not published"}
 {"at": "2026-12-25T06:47:06Z", "package": "P0-earth", "event": "v6_started", "detail": "redraw of diagram passages; Earth still held by the owner"}
 {"at": "2026-12-25T07:17:37Z", "package": "content-plan", "event": "content_line_added", "detail": "3D Animated Story-telling (owner, section CY)"}
+{"at": "2026-12-25T09:40:16Z", "package": "earth-v6", "event": "review_failed", "detail": "Version 6 built and independently reviewed: 73.1 of 90 scored (81.2 scaled, threshold 90); DO NOT PUBLISH; Earth held. Lessons LR-056 to LR-061."}

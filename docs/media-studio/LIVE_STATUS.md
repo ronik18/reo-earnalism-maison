@@ -1,5 +1,7 @@
 # Live status — 23 December 2026, 04:33Z UTC (current state is the first addendum; older addenda below it are history) (detail: `CONTINUATION.md` and `CHECKPOINT.json`; the table rows below date from 16 and 17 December and are refreshed only where marked)
 
+**Addendum, 09:40Z UTC 25 December (newest; it replaces what older addenda say about Earth).** Earth is HELD by the owner (section CX). Version 6 (sha256 d054bd15036935ebda2b1e7f356e19ecfc90287662b4468feec789d2f0576a00): RENDERED, TECHNICALLY VERIFIED, INDEPENDENTLY REVIEWED at 73.1 of 90 scored points (81.2 of 100 scaled; pass 90): does not pass, DO NOT PUBLISH. Voice, music and captions not scored. Open: owner's answer on contract v15; findings G01 to G09 (direction/earth/full-master-review-d054bd150369-20261225.md).
+
 **Addendum, 06:44Z UTC 25 December (newest; it replaces what older addenda say about Earth).** Earth is HELD by the owner (section CX). Version 5 (sha256 199c8c2a65e08283872dcf7e4be2c1a9704a85ade8ca7ce71ec410c876642551): RENDERED, TECHNICALLY VERIFIED, INDEPENDENTLY REVIEWED at 82.4 of 100 (does not pass), release gate 11 of 11 HOLD, NOT ACCEPTED, NOT PUBLICATION READY. Rights trace: no untraced input in the long film.
 
 **Addendum, 04:33Z UTC 23 December (newest; older addenda stand only where this does not differ).** Allocation (owner section AY, commit bc82eb3b): Earth 45, Thakurda 35, Giant 15, integration/FV-1 5. Zero further spend: no paid review call, GPU job or narration take. Root manages cloud storage itself (section U method).
