@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Contract row R-D4 measured from the rendered picture, shot by shot (finding V15F-01).
 
-    measure_rd4.py MASTER.mp4 [--edl EDL.json] [--clip NN=FILE ...] [--json OUT.json] [--stride 3]
+    measure_rd4.py MASTER.mp4 [--edl EDL.json] [--clip NN=FILE ...] [--json OUT.json] [--stride 1]
     measure_rd4.py --clips   [--edl EDL.json] [--clip NN=FILE ...] ...      (no master: the EDL's own clips, one by one)
 
 For every sampled frame of every rendered-plate shot (the composite lane of the EDL, less shot 4's three small globes, the
@@ -12,8 +12,10 @@ NASA photograph of shot 24, the NASA composite of shot 34 and the credits card) 
           on every frame of those two shots, so their cover is if anything too high).
 A frame counts when fill >= 1/3 and cover < 1/2.  Both totals are printed: frame by frame, and whole shot (a shot counts only
 if every sampled frame does).  Lettering without a box, lines and dials are not counted as panels.
-A sampled frame stands for the --stride frames from it.  Needs numpy, Pillow, cv2 and ffmpeg."""
+A sampled frame stands for the --stride frames from it, so a run with a stride above 1
+gives no verdict (exit 2): a skipped frame that fails would not be seen.  Needs numpy, Pillow, cv2 and ffmpeg."""
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -207,6 +209,19 @@ def mend(samples):
     return found
 
 
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def no_verdict(only, substituted, master, stride):
+    """A run that did not measure every frame of the whole built master can pass nothing."""
+    return bool(only) or bool(substituted) or not master or stride != 1
+
+
 def exit_code(res, partial):
     """0 only for a whole-film measure of a built master where both totals pass; 2 when the run cannot give a verdict."""
     if not (res["pass_by_frame"] and res["pass_whole_shots"]):
@@ -221,7 +236,7 @@ def main():
     ap.add_argument("--edl", default=str(V / "edl/edl-v19-master.json"))
     ap.add_argument("--clip", action="append", default=[], help="NN=FILE: read this shot from FILE (a re-rendered clip)")
     ap.add_argument("--total", type=int, default=TOTAL_DEFAULT, help="picture frames of the master (without a master file)")
-    ap.add_argument("--stride", type=int, default=3)
+    ap.add_argument("--stride", type=int, default=1, help="above 1: a quick look, never a pass")
     ap.add_argument("--only", type=int, nargs="+", help="measure only these shots (no verdict on the film)")
     ap.add_argument("--json")
     a = ap.parse_args()
@@ -279,7 +294,8 @@ def main():
               f"fill>= {row['fill_min']:.3f}  cover<= {row['cover_max']}", flush=True)
     per_frame = sum(x["counted_frames"] for x in out)
     per_shot = sum(x["frames"] for x in out if x["whole"])
-    res = {"row": "R-D4", "source": a.master or "clips of the EDL", "substituted": repl, "stride": a.stride,
+    res = {"row": "R-D4", "source": a.master or "clips of the EDL", "source_sha256": sha256(a.master) if a.master else None,
+           "edl_sha256": sha256(a.edl), "substituted": repl, "stride": a.stride,
            "picture_frames": total, "needed_frames": int(np.ceil(MINIMUM * total)),
            "counted_by_frame": per_frame, "share_by_frame": round(per_frame / total, 4),
            "counted_whole_shots": per_shot, "share_whole_shots": round(per_shot / total, 4),
@@ -289,7 +305,7 @@ def main():
               f"{res['share_whole_shots'] * 100:.2f} %; at least 35 % ({res['needed_frames']} frames) needed")
     if a.json:
         Path(a.json).write_text(json.dumps(res, indent=1) + "\n")
-    return exit_code(res, partial=bool(a.only) or bool(repl) or not a.master)
+    return exit_code(res, partial=no_verdict(a.only, repl, a.master, a.stride))
 
 
 if __name__ == "__main__":
