@@ -121,8 +121,15 @@ def poster():
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
-    (HERE / "web").mkdir(exist_ok=True)
+    global MASTER, OUT
+    import argparse
+    ap = argparse.ArgumentParser(description="Thumbnails, covers and poster from a master's frames.")
+    ap.add_argument("--master", type=Path, default=MASTER, help="the master whose frames are used (default V14)")
+    ap.add_argument("--out", type=Path, default=OUT, help="output folder; the poster goes to its sibling web/")
+    args = ap.parse_args()
+    MASTER, OUT = args.master.resolve(), args.out.resolve()
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT.parent / "web").mkdir(exist_ok=True)
     made = []
     for name, build in (("thumb-1-if-earth-stopped", thumb_stopped), ("thumb-2-no-spin-left", thumb_no_spin),
                         ("thumb-3-three-ways", thumb_three), ("cover-short-1", cover_sun),
@@ -130,7 +137,7 @@ def main():
         img, n = build()
         path = OUT / f"{name}.jpg"
         img.save(path, quality=92)
-        made.append({"file": f"release/{path.resolve().relative_to(HERE).as_posix()}", "size": list(img.size), "master_frame": n,
+        made.append({"file": f"release/{path.resolve().relative_to(OUT.parent).as_posix()}", "size": list(img.size), "master_frame": n,
                      "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
     (OUT / "thumbnails.json").write_text(json.dumps(
         {"schema": "earth-stops.thumbnails/1", "status": "maker's drafts, not reviewed",

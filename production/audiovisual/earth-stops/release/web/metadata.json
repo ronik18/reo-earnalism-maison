@@ -1,7 +1,7 @@
 {
  "schema": "earth-stops.web/1",
  "status": "prepared, not published, not reviewed; release gate HOLD",
- "master_sha256": "822418adf58a9efdc8df70fc33122f0d28818f522186111444ef6f5568c6d33e",
+ "master_sha256": "FINAL_MASTER_SHA256",
  "host": "YouTube (owner's choice, 24 December 2026); no copy of the film is stored for the site",
  "youtube_video_id": null,
  "embed_url": "https://www.youtube-nocookie.com/embed/{youtube_video_id}",
@@ -9,7 +9,7 @@
  "language": "en",
  "duration_seconds": 555,
  "summary": "Three cases, not a forecast, and what the real Earth does now.",
- "disclosure": "Synthetic voice and AI-generated music. Earth views are computer renders from NASA satellite data maps, except one NASA photograph and one satellite composite. The next-film preview is an AI image. NASA does not endorse this film.",
+ "disclosure": "Synthetic voice and AI-generated music. Earth views are computer renders from NASA satellite data maps, except one NASA photograph and one satellite composite. NASA does not endorse this film.",
  "poster": {
   "file": "release/web/poster.jpg",
   "sha256": "924ce56410f7f7a906aca96d6b1611e98351b8a5b8528ebafdc2e447ee37aace",

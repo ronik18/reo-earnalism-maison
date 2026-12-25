@@ -11802,6 +11802,132 @@
     }
    ],
    "ledger_date": "2026-12-24 (date the row was recorded, from git history of this ledger; no separate creation time on file)"
+  },
+  {
+   "id": "derived-day-3840-diagrams-v20a",
+   "kind": "data",
+   "used_in": [
+    "small globe of revision 5 diagram shots built by lane v20a (not yet in any registered master)"
+   ],
+   "source_url": null,
+   "sha256": "d12a3da7ba3e310a4059820fe864e9c8a37d1f58258be197754b0309d54bd7f0",
+   "bytes": 5067623,
+   "file": "media/diagram-master-v20a/inputs/day-3840-from-derived-day-8192-jun-ice-v2.png",
+   "licence": "Derived by Earnalism code from derived-day-8192-jun-ice-v2; carries that source's terms. No worldwide or exclusive right is claimed.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "issuer": "NASA",
+    "fetched_at": "2026-12-18T07:02:33Z",
+    "version": "web page capture, no version number published (snapshot sha256 334560d5)",
+    "full_text_verified": true,
+    "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
+   "ai_generated": false,
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jun-ice-v2"
+   ],
+   "generating_script": {
+    "path": "@repo/production/audiovisual/earth-stops/master-v20a/composite/make_maps.py",
+    "sha256": "59d9df70456c80f4ca2efc7ba97a01fa7c3028d9739ebaa7d0352538c4fc9c94"
+   },
+   "open": [
+    "no independent rights review has set commercial use or regions for this row",
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "ledger_date": "2026-12-25 (row recorded); file made 2026-12-25",
+   "notes": "Day map of the small globe, 3840x1920, wrapped padding and Lanczos. Replaces the Commons day map. Re-derived in memory from the recorded source bytes on 25 December 2026: every pixel equal to this file."
+  },
+  {
+   "id": "derived-day-3840-diagrams-v20b",
+   "kind": "data",
+   "used_in": [
+    "small globe of revision 5 diagram shots built by lane v20b (not yet in any registered master)"
+   ],
+   "source_url": null,
+   "sha256": "ab458361b136ddce7b87cf318907a34e1da3ed995f436971983d1ab9731221fc",
+   "bytes": 5067481,
+   "file": "media/diagram-master-v20b/input-day-3840.png",
+   "licence": "Derived by Earnalism code from derived-day-8192-jun-ice-v2; carries that source's terms. No worldwide or exclusive right is claimed.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "issuer": "NASA",
+    "fetched_at": "2026-12-18T07:02:33Z",
+    "version": "web page capture, no version number published (snapshot sha256 334560d5)",
+    "full_text_verified": true,
+    "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Blue Marble: Next Generation: NASA Earth Observatory.",
+   "ai_generated": false,
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "derived-day-8192-jun-ice-v2"
+   ],
+   "generating_script": {
+    "path": "@repo/production/audiovisual/earth-stops/master-v20b/composite/nasa_maps.py",
+    "sha256": "ba2000a0029335052d38c44545ce7fdba78c1c83a2935cfc53919f2f392d8014"
+   },
+   "open": [
+    "no independent rights review has set commercial use or regions for this row",
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "ledger_date": "2026-12-25 (row recorded); file made 2026-12-25",
+   "notes": "Day map of the small globe, 3840x1920, Lanczos. Replaces the Commons day map. Re-derived in memory from the recorded source bytes on 25 December 2026: every pixel equal to this file."
+  },
+  {
+   "id": "derived-cloud-cover-2048-diagrams-v20",
+   "kind": "data",
+   "used_in": [
+    "small globe of revision 5 diagram shots, lanes v20a and v20b (the lane v20a copy is byte-identical; not yet in any registered master)"
+   ],
+   "source_url": null,
+   "sha256": "67f95cb1850b2e4e66f5f619cdaa10b939b2f90dbd50be798a226c883c92294c",
+   "bytes": 1363265,
+   "file": "media/diagram-master-v20b/input-cloud-cover-2048.png",
+   "licence": "Derived by Earnalism code from nasa-cloud-2048; carries that source's terms. No worldwide or exclusive right is claimed.",
+   "licence_evidence": {
+    "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "issuer": "NASA",
+    "fetched_at": "2026-12-18T07:02:33Z",
+    "version": "web page capture, no version number published (snapshot sha256 334560d5)",
+    "full_text_verified": true,
+    "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
+   },
+   "commercial_use": "unverified",
+   "regions": [],
+   "attribution": "Earth imagery rendered by Earnalism from NASA data. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation). Data and technical support: MODIS Land Group; MODIS Science Data Support Team; MODIS Atmosphere Group; MODIS Ocean Group. Additional data: USGS EROS Data Center (topography); USGS Terrestrial Remote Sensing Flagstaff Field Center (Antarctica); Defense Meteorological Satellite Program (city lights).",
+   "ai_generated": false,
+   "origin": "script_synthesised",
+   "ownership_claim": "none_asserted",
+   "exclusive_claim": false,
+   "dependencies": [
+    "nasa-cloud-2048"
+   ],
+   "generating_script": {
+    "path": "@repo/production/audiovisual/earth-stops/master-v20b/composite/nasa_maps.py",
+    "sha256": "ba2000a0029335052d38c44545ce7fdba78c1c83a2935cfc53919f2f392d8014"
+   },
+   "open": [
+    "no independent rights review has set commercial use or regions for this row",
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "ledger_date": "2026-12-25 (row recorded); file made 2026-12-25",
+   "notes": "Cloud cover, 2048x1024: grey value clamped by (g - 0.03) / 0.82, a documented curve, no detail added. Replaces the Commons cloud estimate on the small globe. Re-derived in memory from the recorded source bytes on 25 December 2026: every pixel equal to this file."
   }
  ],
  "schema_migration": {
