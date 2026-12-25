@@ -5,11 +5,6 @@
    "key": "media/sha256/ab/ab458361b136ddce7b87cf318907a34e1da3ed995f436971983d1ab9731221fc.png",
    "sha256": "ab458361b136ddce7b87cf318907a34e1da3ed995f436971983d1ab9731221fc"
   },
-  "input-mercury-mosaic-PIA15063.jpg": {
-   "bytes": 3091704,
-   "key": "media/sha256/f6/f633fe2fc51656a9c5198cd34eaaf1fa5e5ae77c05461e012e19f4e14faa9f1f.jpg",
-   "sha256": "f633fe2fc51656a9c5198cd34eaaf1fa5e5ae77c05461e012e19f4e14faa9f1f"
-  },
   "input-moon-colour-4k.tif": {
    "bytes": 13095388,
    "key": "media/sha256/91/918649a7f8ed2f1329b2cd95bb0d25483befdcb60ae1a66db681a637cc21344f.tif",
@@ -19,16 +14,6 @@
    "bytes": 4153352,
    "key": "media/sha256/33/330afa2556a86fd05ac6ba2f912f246600fdade35de2a0d90593d50d07b01b65.tif",
    "sha256": "330afa2556a86fd05ac6ba2f912f246600fdade35de2a0d90593d50d07b01b65"
-  },
-  "input-venus-radar-east-PIA00256.jpg": {
-   "bytes": 4955400,
-   "key": "media/sha256/74/7472afb833e027f3baf89d17712e427adc9e30d53d4d1578c846b7adc90cf60a.jpg",
-   "sha256": "7472afb833e027f3baf89d17712e427adc9e30d53d4d1578c846b7adc90cf60a"
-  },
-  "input-venus-radar-west-PIA00255.jpg": {
-   "bytes": 4354014,
-   "key": "media/sha256/d5/d510b1904a0b1ff0615e93065affaab89be375f573c7ce6b10968167600a2306.jpg",
-   "sha256": "d510b1904a0b1ff0615e93065affaab89be375f573c7ce6b10968167600a2306"
   },
   "shot-23.mov": {
    "bytes": 545094,
@@ -65,9 +50,9 @@
    "sha256": "480b1a58638dbdbeb76ef87536b2ead676840d40becf45f92fbf79d728f9a194"
   },
   "shot-41-finished.mp4": {
-   "bytes": 5766213,
-   "key": "media/sha256/2b/2b343f63b0f3b00b505cae1db9bc6ceadc1cc7017eb4d46f60d6b91a35b58354.mp4",
-   "sha256": "2b343f63b0f3b00b505cae1db9bc6ceadc1cc7017eb4d46f60d6b91a35b58354"
+   "bytes": 1525902,
+   "key": "media/sha256/77/772b4c8060e9e8f970b2cb396c4a99d3a0205b9e0d5c4c699b13258c63768466.mp4",
+   "sha256": "772b4c8060e9e8f970b2cb396c4a99d3a0205b9e0d5c4c699b13258c63768466"
   }
  },
  "schema": "eav.media-manifest/1"
