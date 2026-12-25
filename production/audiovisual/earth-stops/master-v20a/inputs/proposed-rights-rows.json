@@ -1,0 +1,221 @@
+{
+ "state": "proposed by the maker; assets.json not edited",
+ "rows": [
+  {
+   "id": "derived-cover-2048-from-nasa-cloud-2048",
+   "sha256": "67f95cb1850b2e4e66f5f619cdaa10b939b2f90dbd50be798a226c883c92294c",
+   "file": "production/audiovisual/earth-stops/media/diagram-master-v20a/inputs/cover-2048-from-nasa-cloud-2048.png",
+   "dependencies": [
+    "nasa-cloud-2048"
+   ],
+   "licence": "Derived by Earnalism code from the rows named; carries their terms.",
+   "commercial_use_proposed": "yes",
+   "notes": "cover = clamp((g-0.03)/0.82,0,1); reproduced by master-v20a/composite/make_maps.py"
+  },
+  {
+   "id": "derived-day-3840-from-jun-ice-v2",
+   "sha256": "d12a3da7ba3e310a4059820fe864e9c8a37d1f58258be197754b0309d54bd7f0",
+   "file": "production/audiovisual/earth-stops/media/diagram-master-v20a/inputs/day-3840-from-derived-day-8192-jun-ice-v2.png",
+   "dependencies": [
+    "derived-day-8192-jun-ice-v2"
+   ],
+   "licence": "Derived by Earnalism code from the rows named; carries their terms.",
+   "commercial_use_proposed": "yes",
+   "notes": "3840 reduction; master-v20a/composite/make_maps.py"
+  },
+  {
+   "id": "derived-day-8192-jan-mv2-encoding",
+   "sha256": "b6141588763e64c2530bfaad732a94ba30100d84f6898391c4d6012a6f79f973",
+   "file": "day_8192.png as pinned by the MV-2 tar manifests",
+   "dependencies": [
+    "derived-day-8192-jan"
+   ],
+   "licence": "Derived by Earnalism code from the rows named; carries their terms.",
+   "commercial_use_proposed": "yes",
+   "notes": "Decoded pixels identical to derived-day-8192-jan: the manifests' decoded_sha256 830e4a0e591cfac1... equals PIL tobytes() of the file with that row's sha 1f5b208b...; only the PNG encoding differs. These bytes were not re-read here."
+  },
+  {
+   "id": "derived-water-mask-mv2-encoding",
+   "sha256": "8b1147a475fccae50a14964c52b73e38ea14ed28526d9c3bdf54bd1d9ea2eeb5",
+   "file": "water_mask.png as pinned by the MV-2 tar manifests",
+   "dependencies": [
+    "derived-water-mask"
+   ],
+   "licence": "Derived by Earnalism code from the rows named; carries their terms.",
+   "commercial_use_proposed": "yes",
+   "notes": "Decoded pixels identical to derived-water-mask: manifests' decoded_sha256 14f0fc7f93fb1fdd... equals PIL tobytes() of the file with that row's sha 8e7cfac9.... These bytes were not re-read here."
+  },
+  {
+   "id": "render-mv-2-admission-frames-0001-0119",
+   "sha256": "9d141f97b436d767cd519fcc54d8372407cf3fcaa0ef0676eea5ca5b6f17d204",
+   "file": "production/audiovisual/earth-stops/media/moving-mv2-second-host/mv-2-admission-frames-0001-0119.tar",
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "licence": "Rendered by Earnalism's own code (Blender) from the rows named.",
+   "commercial_use_proposed": "yes",
+   "notes": "MV-2 frames read by the new shot 07; the manifests say conditional production admission, not an accepted clip"
+  },
+  {
+   "id": "render-mv-2-frames-0002-0041",
+   "sha256": "ae397ec808ab1f91e5c46ea21bd168bf895fe926713896ebf3d9ad8a7d30ca24",
+   "file": "production/audiovisual/earth-stops/media/moving-mv2-second-host/mv-2-frames-0002-0041.tar",
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "licence": "Rendered by Earnalism's own code (Blender) from the rows named.",
+   "commercial_use_proposed": "yes",
+   "notes": "MV-2 frames read by the new shot 07; the manifests say conditional production admission, not an accepted clip"
+  },
+  {
+   "id": "render-mv-2-frames-0042-0081",
+   "sha256": "cfedbe6f438417ece91cd99b741ccca857465f1afd3bb81e58081ec6a28f3393",
+   "file": "production/audiovisual/earth-stops/media/moving-mv2-second-host/mv-2-frames-0042-0081.tar",
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "licence": "Rendered by Earnalism's own code (Blender) from the rows named.",
+   "commercial_use_proposed": "yes",
+   "notes": "MV-2 frames read by the new shot 07; the manifests say conditional production admission, not an accepted clip"
+  },
+  {
+   "id": "render-mv-2-frames-0082-0118",
+   "sha256": "76439afde20c3c8177a22b985cd8a77d3a53eb939578f9ff6e79cfbf501d6870",
+   "file": "production/audiovisual/earth-stops/media/moving-mv2-second-host/mv-2-frames-0082-0118.tar",
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "licence": "Rendered by Earnalism's own code (Blender) from the rows named.",
+   "commercial_use_proposed": "yes",
+   "notes": "MV-2 frames read by the new shot 07; the manifests say conditional production admission, not an accepted clip"
+  },
+  {
+   "id": "render-mv-2-frames-0120-0159",
+   "sha256": "e2bd9ef082ee7a59f739a93a6f0148006d67ee56a8eb5268ebe178dba8f246ae",
+   "file": "production/audiovisual/earth-stops/media/moving-mv2-second-host/mv-2-frames-0120-0159.tar",
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "licence": "Rendered by Earnalism's own code (Blender) from the rows named.",
+   "commercial_use_proposed": "yes",
+   "notes": "MV-2 frames read by the new shot 07; the manifests say conditional production admission, not an accepted clip"
+  },
+  {
+   "id": "render-mv-2-frames-0160-0199",
+   "sha256": "b7a3cfe1c580ea02df521f6b8a6bc2e9104cfb3918a16cb93093e11b3f500171",
+   "file": "production/audiovisual/earth-stops/media/moving-mv2-second-host/mv-2-frames-0160-0199.tar",
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "licence": "Rendered by Earnalism's own code (Blender) from the rows named.",
+   "commercial_use_proposed": "yes",
+   "notes": "MV-2 frames read by the new shot 07; the manifests say conditional production admission, not an accepted clip"
+  },
+  {
+   "id": "render-mv-2-frames-0200-0226",
+   "sha256": "d706e36858c3262eabc7869f91b3a9a912a465e501581d7376f54743367cc363",
+   "file": "production/audiovisual/earth-stops/media/moving-mv2-second-host/mv-2-frames-0200-0226.tar",
+   "dependencies": [
+    "nasa-cloud-2048",
+    "derived-day-8192-jan-mv2-encoding",
+    "derived-water-mask-mv2-encoding"
+   ],
+   "licence": "Rendered by Earnalism's own code (Blender) from the rows named.",
+   "commercial_use_proposed": "yes",
+   "notes": "MV-2 frames read by the new shot 07; the manifests say conditional production admission, not an accepted clip"
+  },
+  {
+   "id": "render-sprite-v17-block",
+   "sha256": "9263e620b6619d7a2a9730b0c2b8de8812acb25cf61fca079035a3b09a321878",
+   "file": "production/audiovisual/earth-stops/media/diagram-master-v17/sprites/block.png",
+   "dependencies": [],
+   "licence": "Earnalism's own code and primitive geometry; no third-party texture, not AI-made.",
+   "commercial_use_proposed": "yes",
+   "notes": "schematic object; media/diagram-master-v17/sprites/sprites.record.json"
+  },
+  {
+   "id": "render-sprite-v17-boulder",
+   "sha256": "f56c026b05f0b4d49e86544cd6d72690202d2dd7901945084a2ef444ccf2bd2e",
+   "file": "production/audiovisual/earth-stops/media/diagram-master-v17/sprites/boulder.png",
+   "dependencies": [],
+   "licence": "Earnalism's own code and primitive geometry; no third-party texture, not AI-made.",
+   "commercial_use_proposed": "yes",
+   "notes": "schematic object; media/diagram-master-v17/sprites/sprites.record.json"
+  },
+  {
+   "id": "render-sprite-v17-bus",
+   "sha256": "13bf34a95ae962f0268c5615092c3eb5a4d35d4c58f6311e830c72c3a0eb0a10",
+   "file": "production/audiovisual/earth-stops/media/diagram-master-v17/sprites/bus.png",
+   "dependencies": [],
+   "licence": "Earnalism's own code and primitive geometry; no third-party texture, not AI-made.",
+   "commercial_use_proposed": "yes",
+   "notes": "schematic object; media/diagram-master-v17/sprites/sprites.record.json"
+  },
+  {
+   "id": "render-sprite-v17-car",
+   "sha256": "b40a06746eec97c324b903d8424c11a3a3c4b6368250eff35d466b3033da9e88",
+   "file": "production/audiovisual/earth-stops/media/diagram-master-v17/sprites/car.png",
+   "dependencies": [],
+   "licence": "Earnalism's own code and primitive geometry; no third-party texture, not AI-made.",
+   "commercial_use_proposed": "yes",
+   "notes": "schematic object; media/diagram-master-v17/sprites/sprites.record.json"
+  },
+  {
+   "id": "render-sprite-v17-person",
+   "sha256": "463ba1a03d0154776ba0fff30498ab0f861c91021b4c06efadadeb06fdd3be50",
+   "file": "production/audiovisual/earth-stops/media/diagram-master-v17/sprites/person.png",
+   "dependencies": [],
+   "licence": "Earnalism's own code and primitive geometry; no third-party texture, not AI-made.",
+   "commercial_use_proposed": "yes",
+   "notes": "schematic object; media/diagram-master-v17/sprites/sprites.record.json"
+  },
+  {
+   "id": "render-stage-v18-land",
+   "sha256": "ffe64066d8e937dc1d54e2b8a6f46c75a42cdd9e31011ef9e43b159da5d62a59",
+   "file": "production/audiovisual/earth-stops/media/diagram-master-v18-style/plates/stage-land.png",
+   "dependencies": [],
+   "licence": "Earnalism's own code and primitive geometry; no third-party texture, not AI-made.",
+   "commercial_use_proposed": "yes",
+   "notes": "schematic scenery; plates.record.json"
+  },
+  {
+   "id": "render-stage-v18-sea",
+   "sha256": "03ce29bafa2e02b74d75e48ccba377a7e66ce01d58f54a79b5399dd672d3f27c",
+   "file": "production/audiovisual/earth-stops/media/diagram-master-v18-style/plates/stage-sea.png",
+   "dependencies": [],
+   "licence": "Earnalism's own code and primitive geometry; no third-party texture, not AI-made.",
+   "commercial_use_proposed": "yes",
+   "notes": "schematic scenery; plates.record.json"
+  },
+  {
+   "id": "render-earth-plate-pl-04-4k",
+   "sha256": "5228644c75e757bac84b346aac363792629f2c7e3eabfd93a6ee9c48e6dc11ca",
+   "file": "production/audiovisual/earth-stops/media/plates-4k-second-host-20261218/pl-04.png",
+   "dependencies": [],
+   "licence": "Rendered by Earnalism's own code (Blender) from a day map; clouds and night lights off (shots/pl-04.json).",
+   "commercial_use_proposed": "unverified",
+   "notes": "Already in use by shots 15 and 16 before revision 5. Which day-map bytes the plate read is not established here: find it in the plate's run record before clearing."
+  },
+  {
+   "id": "render-earth-plate-pl-04-1080",
+   "sha256": "63e155a0fd4308acf2fa7c9a72f5b277459ee8c609e066def41049752c81487f",
+   "file": "production/audiovisual/earth-stops/media/plates-1080-round8g/pl-04_0001.png",
+   "dependencies": [],
+   "licence": "Rendered by Earnalism's own code (Blender) from a day map; clouds and night lights off (shots/pl-04.json).",
+   "commercial_use_proposed": "unverified",
+   "notes": "Already in use by shots 15 and 16 before revision 5. Which day-map bytes the plate read is not established here: find it in the plate's run record before clearing."
+  }
+ ]
+}
