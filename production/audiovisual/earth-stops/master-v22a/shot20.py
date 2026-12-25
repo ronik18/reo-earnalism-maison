@@ -13,10 +13,13 @@ HERE = Path(__file__).resolve().parent
 E = HERE.parent
 sys.path.insert(0, str(E / "master-v20a/composite"))
 import rev_v20a_diagrams as R      # noqa: E402  (read only)
+sys.path.insert(0, str(HERE))
+import safe                        # noqa: E402
 
 
 def build():
     V, P = R.build(20)
+    safe.guard_vector(P)
     import rollout as RO
     under = RO.SCENES[20]
 

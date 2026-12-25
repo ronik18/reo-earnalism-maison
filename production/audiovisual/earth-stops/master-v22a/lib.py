@@ -8,6 +8,8 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
+import safe
+
 HERE = Path(__file__).resolve().parent
 E = HERE.parent
 OUT = E / "media/diagram-master-v22a"
@@ -75,7 +77,14 @@ def put(canvas, draw, alpha=1.0, halo=1.0, blur=7, glow=None):
     canvas.alpha_composite(_scaled(out, alpha), (box[0] // S, box[1] // S))
 
 
+def text_box(xy, s, px, weight="Medium", anchor="ls"):
+    b = safe.ink((xy[0] * S, xy[1] * S), s, font(weight, px * S), anchor)
+    return tuple(v / S for v in b)
+
+
 def text(canvas, xy, s, px, weight="Medium", colour=INK, alpha=1.0, anchor="ls", halo=1.0):
+    if alpha > 0.003:
+        safe.check(text_box(xy, s, px, weight, anchor), s)
     put(canvas, lambda d: d.text((xy[0] * S, xy[1] * S), s, font=font(weight, px * S), fill=colour + (255,), anchor=anchor),
         alpha, halo)
 
@@ -94,6 +103,8 @@ def case_tag(canvas, words="Case 1: the ground stops", alpha=1.0):
         while f.getlength(words) > 690 * S:
             size -= 1
             f = font("Medium", size * S)
+        if alpha > 0.003:
+            safe.check(tuple(v / S for v in safe.ink((137 * S, 130 * S), words, f)), words)
         d.text((137 * S, 130 * S), words, font=f, fill=INK + (255,), anchor="ls")
     put(canvas, draw, alpha, halo=0)
 

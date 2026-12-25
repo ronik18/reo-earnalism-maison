@@ -74,3 +74,29 @@ Some labels appear before their exact word, though inside or ahead of the spoken
 - Shot 9: `same starting speed` from about 111 (`speed` at 168).
 - Shots 6 and 9: the `east` label stands well before the word `east`.
 - Shot 20: the card shows `no spin left` from the start, as es05 requires.
+
+## Retest
+
+The same reviewer (an AI model, Claude Sonnet 5.6, which made none of these clips or their code), from decoded frames only; nothing was watched in real time or heard. 25 December 2026. Shots 20 and 54 are unchanged (same hashes as above), so their verdicts stand.
+
+| Shot | sha256 | Verdict |
+|---|---|---|
+| 1 | 60e4cef32f64c151f0c984808e93e9793abc879d41392892e34a5ac53fb5c5b8 | ACCEPT AS CLIP |
+| 2 | 182bb5f28df2452b3b1b854e8e1759617f7efca54dca4645eba1dbe15f152251 | ACCEPT AS CLIP |
+| 6 | 22165ab75366914399d0aa247bc9c1340d204c29e40f66f72bfa571282dc8808 | ACCEPT AS CLIP |
+| 7 | e4e643cfa6a8d39b6d51a8cf994b13c4e82ce20ecf9eb1a54563f1863fe2c0b2 | ACCEPT AS CLIP |
+| 9 | e194f20ec7dfd05455568deb74a38c0a677738fb008a186f6d6d5907e96c0119 | ACCEPT AS CLIP |
+| 17 | ed218a8b59385a420e723547194e06524fb06087fa015b98c918db0e7ed03104 | ACCEPT AS CLIP |
+
+The four send-backs are fixed, and the title-safe fault the maker found in shot 17 is fixed too. All six decode without errors with the edit list's frame counts (251, 107, 258, 226, 185, 278), the first frames are not empty and nothing is under the emblem position. No jump or flicker spike was found in shots 2, 6, 7, 9 and 17 (shot 1 was checked against its accepted clip instead).
+
+- **Shot 1.** Compared on all 251 frames with the version 21 edit list's clip. The only visible change is the right credit, 24 px left (bright ink x 1488-1848 before, 1464-1823 after; y unchanged). Outside the credit's rectangle (x 1454-1858, y 290-536) the differences are encoding noise: the worst frame averages 0.8 ten-bit codes, and 81 pixels in the whole clip differ by more than 60 codes (the largest is on the edge of a letter, identical to the eye). I did not rebuild the frames before encoding.
+- **Shot 2.** Credit at x 1466-1823. Against the first-round render, sampled frames differ only in the credit. It stays matched with shot 1 across the cut (within 2 px).
+- **Shot 6.** `schematic` is at x 131-376, y 971-1010. The lowest sea arrow stays 11 px or more above the strip's top (closest at frame 181). Nothing in the strip is clipped or overlapping.
+- **Shot 7.** Both credit lines at y 960-1024 at the lowest; they rise 12 px and nothing else moves. The cut to shot 8 shows no fault.
+- **Shot 9.** The strip's top is now y 664. `same starting speed` and `schematic` end by y 1024; the strip clears the equator line and the `east` label.
+- **Shot 6 to shot 9.** The strip tops differ by 28 px (692 and 664). Bottom edge, width and the position of `schematic` match, and shots 7 and 8 sit between them, so it does not read as a jump. Not a fault.
+- **Shot 17.** The amber line now ends at x 1822 at most, on every frame.
+- **Joins.** 1→2, 6→7, 7→8, 9→10, 16→17 (against the new shot 16) and 17→18: no fault seen.
+
+Not a fault, for the record: with the credit moved, the line `or a photograph` comes close to the planet's edge (8 px at the closest in shot 1, 9 px in shot 2). It does not touch it and stays legible.

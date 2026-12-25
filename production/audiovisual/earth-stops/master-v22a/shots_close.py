@@ -23,7 +23,10 @@ END05 = (1.15, (166.956522, 187.826087))        # shot 05's last window (its spe
 # a pose places the 1920 x 1080 globe picture on the frame: (scale, x, y).  The MV-2 disc already leaves the frame at the top,
 # so moving it up, or scaling it with its top kept on the frame's top, shows no new edge.
 FULL, RAISED, ASIDE = (1.0, 0.0, 0.0), (1.0, 0.0, -236.0), (0.9, 700.0, 0.0)
-STRIP = (96, 692, 1824, 1060)
+# title-safe (nothing lettered below y 1026).  Shot 06 keeps the strip's top, 12 px under the lowest sea arrow, and only its
+# foot comes up; shot 09 has no arrow there, so its strip and all in it rise by LIFT.
+STRIP6, LIFT = (96, 692, 1824, 1032), 28
+STRIP9 = (96, 692 - LIFT, 1824, 1060 - LIFT)
 
 _globe = None
 
@@ -103,7 +106,7 @@ def shot06(f):
     east(im, L.fade(t, 0.6))
 
     ap = L.fade(t, 1.0, 0.4)
-    L.strip(im, STRIP, ap, header="Newton\u2019s first law")
+    L.strip(im, STRIP6, ap, header="Newton\u2019s first law")
     ground = 990
     if ap > 0.003:
         L.ground_line(im, 420, 1776, ground, ap)
@@ -184,8 +187,8 @@ def shot07(f):
     L.text(im, (108, 660), "1,674 km/h", 148, "Bold", L.BRIGHT, alpha=d)
     L.text(im, (116, 750), "at the equator", 54, "Medium", alpha=d)
     first = "rendered from satellite data, not a photograph"
-    L.text(im, (96, 974), first, 44, "Regular", L.NOTE, alpha=L.ramp(f / 8.0), halo=0.6)
-    L.text(im, (96, 1028), "clouds illustrative, about 1,400\u00d7 real speed", 44, "Regular", L.NOTE,
+    L.text(im, (96, 962), first, 44, "Regular", L.NOTE, alpha=L.ramp(f / 8.0), halo=0.6)
+    L.text(im, (96, 1016), "clouds illustrative, about 1,400\u00d7 real speed", 44, "Regular", L.NOTE,
            alpha=fade(124, None), halo=0.6)
     return im
 
@@ -200,8 +203,8 @@ def shot09(f):
     L.case_tag(im)
     east(im, L.fade(t, 0.4))
     ap = L.fade(t, 1.6, 0.4)                                # the strip arrives with its first glyph, never as an empty box
-    L.strip(im, STRIP, ap)
-    ground = 956
+    L.strip(im, STRIP9, ap)
+    ground = 956 - LIFT
     if ap > 0.003:
         L.ground_line(im, 140, 1780, ground, ap)
     slide = 70.0 * max(0.0, t - 2.1)                        # one speed for all three, so their spacing never changes
@@ -210,8 +213,8 @@ def shot09(f):
         if a <= 0.003:
             continue
         icon(im, x0 + slide, ground - 6, k, a)
-        L.arrow(im, (x0 + slide - 100, 738), (x0 + slide + 100, 738), L.SKY, 11, 36, a)
-    L.text(im, (960, 1040), "same starting speed", 60, "SemiBold", alpha=L.fade(t, 4.5, 0.5), anchor="ms")
+        L.arrow(im, (x0 + slide - 100, 738 - LIFT), (x0 + slide + 100, 738 - LIFT), L.SKY, 11, 36, a)
+    L.text(im, (960, 1040 - LIFT), "same starting speed", 60, "SemiBold", alpha=L.fade(t, 4.5, 0.5), anchor="ms")
     return im
 
 

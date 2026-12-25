@@ -14,17 +14,18 @@ counts and cloud phase are those of the clips in use. No new asset, fetch or pai
 | 54 | R-D4 | Globe radius 490 px (was 392), left of frame; strip, labels and arrows on the right. Same maps, clouds, light, rim, strings and cues (`shot54.py`, which imports v21a read only). The navy wash is replaced by the composite shots' near-black sky with faint stars: against navy the R-D4 tool found no limb | 0, 150, 340 |
 
 Run: `shots_close.py 6|7|9`, `shot17.py --out`, `shot20.py --out`, `shot02.py --out DIR` (all `python -B`, `EAV_SCRATCH`
-set). Clips go to `media/diagram-master-v22a/`.
+set); `shot01.py`. Clips go to `media/diagram-master-v22a/` (shot 1: `media/composite-master-v22a/`).
 
 ## Clips (`media/diagram-master-v22a/`, not committed)
 
 | File | Frames | Format | sha256 |
 |---|---|---|---|
-| shot-02.mov | 107 | ProRes 10-bit 4:2:2 | dcc747b7d7cfb9552188910e61d907290de43d22fb613f8ed7d973097b13c9bb |
-| shot-06-finished.mp4 | 258 | H.264 yuv422p10le | 99dafc42c4281efd95a62a8f1de21fba945ac8a1fe2f8b9a93c5df89090613ce |
-| shot-07-finished.mp4 | 226 | H.264 yuv422p10le | cea1113d46857633d9bdf220bdb039de6228f5e55999614632a5bf45cf814e52 |
-| shot-09-finished.mp4 | 185 | H.264 yuv422p10le | 05734f1840d30bf94e49cc9d6a11b5e71b2cd15c266791eee4f4ef82393b317a |
-| shot-17-finished.mp4 | 278 | H.264 yuv420p | ea56fecf990e3fbdb1ac8f5fcc1dcbd14ddaa5a09f1338105eb90890e1ff1aaf |
+| composite-master-v22a/shot-01.mov | 251 | H.264 yuv422p10le | 60e4cef32f64c151f0c984808e93e9793abc879d41392892e34a5ac53fb5c5b8 |
+| shot-02.mov | 107 | ProRes 10-bit 4:2:2 | 182bb5f28df2452b3b1b854e8e1759617f7efca54dca4645eba1dbe15f152251 |
+| shot-06-finished.mp4 | 258 | H.264 yuv422p10le | 22165ab75366914399d0aa247bc9c1340d204c29e40f66f72bfa571282dc8808 |
+| shot-07-finished.mp4 | 226 | H.264 yuv422p10le | e4e643cfa6a8d39b6d51a8cf994b13c4e82ce20ecf9eb1a54563f1863fe2c0b2 |
+| shot-09-finished.mp4 | 185 | H.264 yuv422p10le | e194f20ec7dfd05455568deb74a38c0a677738fb008a186f6d6d5907e96c0119 |
+| shot-17-finished.mp4 | 278 | H.264 yuv420p | ed218a8b59385a420e723547194e06524fb06087fa015b98c918db0e7ed03104 |
 | shot-20-finished.mp4 | 204 | H.264 yuv420p | 569b2047884faffe4fd1ab69f116135e976ee2e1ba07cf739f458da4a6a3604e |
 | shot-54-finished.mp4 | 358 | H.264 yuv422p10le | b4d01ef4bdfd174d615220eb476ccd1ce390cce74eef5a3a8c2926630d237602 |
 
@@ -36,10 +37,31 @@ R-D4 (`master-v21/measure_rd4.py --clips --only 2 7 54 --clip ...`; exit 2 becau
 | Shot | Frames counted | Radius px | Least planet fill | Most overlay cover |
 |---|---|---|---|---|
 | 2 | 107 of 107 | 493.8 to 494.0 | 0.369 | 0.008 |
-| 7 | 226 of 226 | 796.4 to 882.5 | 0.399 | 0.0 |
+| 7 | 226 of 226 | 795.2 to 882.4 | 0.399 | 0.0 |
 | 54 | 358 of 358 | 499.2 to 502.7 | 0.378 | 0.0 |
 
 Shot 17 is `manim` in the EDL, not `earth-scene`, so the tool does not count it. The film-wide share was not run.
+
+## Clip review fixes: title-safe (x 96 to 1824, y 54 to 1026)
+
+`safe.py` now stops the render if the ink of any lettering leaves title-safe or enters the emblem area (x 1760 to 1872,
+y 48 to 160). It reads the call that paints the letters (`lib.text`, the case tag, the vector engine's painter with the
+push-in applied). Shots 2, 6, 7, 9, 17, 20 and 54 passed it on every frame; 20 and 54, re-rendered into scratch with it on,
+give the same files byte for byte. Shot 1 is not painted by code (its credit is moved pixels): its build measures the
+finished credit on every frame.
+
+| Shot | Change |
+|---|---|
+| 1 | Credit 24 px left, nothing else (`shot01.py`). Ink x 1464 to 1823; 7 px from the planet at the closest |
+| 2 | Credit 18 px left. Ink x 1466 to 1823; 9 px from the planet. Decoded against v21a, it differs only in the credit and the inset |
+| 6 | Strip keeps its top (y 692) and is cut by 28 px at the foot; `schematic` rises with the foot. Raising the whole strip 28 px, as the review wrote, would have covered the lowest sea arrow by 16 px (frame 179). Now 12 px clear at the closest, as in the reviewed clip; no frame touches it |
+| 7 | Both credit lines 12 px up |
+| 9 | Whole strip 28 px up, as written. Its top is now y 664; shot 6's stays 692 |
+| 17 | Found by the check, not by the review: the push-in carried `-hour day` 1 faint pixel past x 1824 at the end. The amber line stands 3 px left |
+
+Shot 1 proof (`shot01.py --prove`): the old shift rebuilds the accepted file byte for byte (529e73c8...); before encoding,
+no sample of 251 frames differs outside the credit rectangle (1454, 290, 1858, 536). After encoding the two files differ
+elsewhere only by x264 noise (mean 0.34 ten-bit codes against the accepted clip, whose own coding error is 0.58).
 
 ## Not done, or for the reviewer
 

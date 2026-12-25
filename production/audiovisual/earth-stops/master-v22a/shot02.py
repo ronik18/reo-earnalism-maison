@@ -14,8 +14,14 @@ HERE = Path(__file__).resolve().parent
 E = HERE.parent
 sys.path.insert(0, str(E / "master-v21a"))
 import shot02 as OLD                 # noqa: E402  (read only)
+sys.path.insert(0, str(HERE))
+import safe                          # noqa: E402
 
-_old_patch = OLD.patch
+CREDIT_DX = -18.0                    # the right credit, moved so that its ink ends inside title-safe (was x 1841)
+
+if not hasattr(OLD, "v21a_patch"):     # the full build runs this file a second time in the same process: wrap v21a's own
+    OLD.v21a_patch = OLD.patch         # patch, never the one the first run installed (the credit would move twice)
+_old_patch = OLD.v21a_patch
 # one smooth outline, feet at (0, 0), 186 units tall, walking posture facing east
 TORSO = [(-20, -138), (-6, -143), (10, -143), (23, -137), (29, -120), (27, -96), (21, -78), (-19, -78), (-27, -96), (-28, -120)]
 LIMBS = (([(-19, -130), (-31, -104), (-34, -72)], 13), ([(20, -130), (32, -106), (38, -76)], 13),
@@ -23,8 +29,17 @@ LIMBS = (([(-19, -130), (-31, -104), (-34, -72)], 13), ([(20, -130), (32, -106),
 
 
 def patch():
+    import pictures as P
+    safe.guard_vector(P)             # before the older patches, so it sees each primitive as it is finally painted
     _old_patch()
     import openend as O
+    placed = P.Layer.draw
+
+    def shifted(self, p):
+        if p.get("k") == "text" and p.get("unit") and p.get("align") == "right":
+            p = dict(p, xy=(p["xy"][0] + CREDIT_DX, p["xy"][1]))
+        return placed(self, p)
+    P.Layer.draw = shifted
 
     def stake(cv, spec, e, t):
         B, K, D, V = O.B, O.K, O.D, O.V

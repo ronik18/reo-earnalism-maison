@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Shot 17, version 7 (lane A, finding F03): the top spin arrow fades in at full length instead of drawing on from a detached
-dash; the centrifugal arrows stay whole (version 6).  Nothing else changes.
+dash; the centrifugal arrows stay whole (version 6).  The amber day line stands 3 px left, inside title-safe to the last frame.
 
     shot17.py --stills DIR F ...      (python -B, EAV_SCRATCH set)
     shot17.py --out
@@ -13,10 +13,20 @@ HERE = Path(__file__).resolve().parent
 E = HERE.parent
 sys.path.insert(0, str(E / "master-v20a/composite"))
 import rev_v20a_diagrams as R      # noqa: E402  (read only)
+sys.path.insert(0, str(HERE))
+import safe                        # noqa: E402
 
 
 def build():
     V, P = R.build(17)
+    safe.guard_vector(P)
+    draw = P.Layer.draw
+
+    def inside(self, p):                 # the push-in carried the amber line 1 px past title-safe by its end
+        if p.get("k") == "text" and p.get("key") == "day":
+            p = dict(p, xy=(p["xy"][0] - 3.0, p["xy"][1]))
+        return draw(self, p)
+    P.Layer.draw = inside
     import rollout as RO
     arrow, ell = RO.arrow_h, RO.ellipse_arrow
 

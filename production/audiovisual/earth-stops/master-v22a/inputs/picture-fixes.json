@@ -1,0 +1,70 @@
+{
+ "schema": "earth-stops.master-v22a.picture-fixes/1",
+ "rows": [],
+ "pending": [
+  {
+   "shot": 1,
+   "folder": "composite-master-v22a",
+   "file": "shot-01.mov",
+   "sha256": "60e4cef32f64c151f0c984808e93e9793abc879d41392892e34a5ac53fb5c5b8",
+   "bytes": 6009725,
+   "frames": 251
+  },
+  {
+   "shot": 2,
+   "folder": "diagram-master-v22a",
+   "file": "shot-02.mov",
+   "sha256": "182bb5f28df2452b3b1b854e8e1759617f7efca54dca4645eba1dbe15f152251",
+   "bytes": 101931570,
+   "frames": 107
+  },
+  {
+   "shot": 6,
+   "folder": "diagram-master-v22a",
+   "file": "shot-06-finished.mp4",
+   "sha256": "22165ab75366914399d0aa247bc9c1340d204c29e40f66f72bfa571282dc8808",
+   "bytes": 17467271,
+   "frames": 258
+  },
+  {
+   "shot": 7,
+   "folder": "diagram-master-v22a",
+   "file": "shot-07-finished.mp4",
+   "sha256": "e4e643cfa6a8d39b6d51a8cf994b13c4e82ce20ecf9eb1a54563f1863fe2c0b2",
+   "bytes": 13380046,
+   "frames": 226
+  },
+  {
+   "shot": 9,
+   "folder": "diagram-master-v22a",
+   "file": "shot-09-finished.mp4",
+   "sha256": "e194f20ec7dfd05455568deb74a38c0a677738fb008a186f6d6d5907e96c0119",
+   "bytes": 12660974,
+   "frames": 185
+  },
+  {
+   "shot": 17,
+   "folder": "diagram-master-v22a",
+   "file": "shot-17-finished.mp4",
+   "sha256": "ed218a8b59385a420e723547194e06524fb06087fa015b98c918db0e7ed03104",
+   "bytes": 8803226,
+   "frames": 278
+  },
+  {
+   "shot": 20,
+   "folder": "diagram-master-v22a",
+   "file": "shot-20-finished.mp4",
+   "sha256": "569b2047884faffe4fd1ab69f116135e976ee2e1ba07cf739f458da4a6a3604e",
+   "bytes": 5664650,
+   "frames": 204
+  },
+  {
+   "shot": 54,
+   "folder": "diagram-master-v22a",
+   "file": "shot-54-finished.mp4",
+   "sha256": "b4d01ef4bdfd174d615220eb476ccd1ce390cce74eef5a3a8c2926630d237602",
+   "bytes": 13073936,
+   "frames": 358
+  }
+ ]
+}
