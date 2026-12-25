@@ -494,7 +494,7 @@ def inputs_rights_cleared(a):
     """Every file a render or a mix reads (--input) is cleared for commercial use in the title's rights record
     (--rights), and so is everything it was made from (eav/rightsintake.py)."""
     if not (a["rights"] and a["input"]):
-        return None
+        return None            # required (LR-047): run() fails a picture or assembly stage that does not give both
     from . import rightsintake
     rows = [r for f in a["rights"] for r in rightsintake.rows_in(f)]
     return rightsintake.problems(rows, a["input"]), f"{len(a['input'])} input file(s)"
@@ -520,6 +520,8 @@ def run(stage, **inputs) -> tuple:
     for entry, check in registered(stage):
         who = f"{check.__name__} ({entry['id']}: {entry['title']})"
         got = check(a)
+        if got is None and entry.get("required"):
+            got = ([f"required at this stage: not run without its inputs"], "nothing was given")
         if got is None:
             lines.append(f"NOT RUN  {who}: its inputs were not given")
             continue

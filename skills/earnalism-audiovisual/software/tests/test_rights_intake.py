@@ -14,7 +14,8 @@ def _file(tmp_path, name, data):
 
 
 def _row(ident, digest=None, use="yes", **more):
-    return {"id": ident, "sha256": digest, "commercial_use": use, "licence": "terms", "licence_evidence": {"url": "u"}, **more}
+    return {"id": ident, "sha256": digest, "commercial_use": use, "licence": "terms", "licence_evidence": {"url": "u"},
+            "dependencies": [], **more}
 
 
 def test_a_cleared_file_and_its_cleared_sources_pass(tmp_path):
@@ -68,3 +69,30 @@ def test_require_and_the_stage_check(tmp_path):
         assert code == 1 and any(x.startswith("FAIL") and "inputs_rights_cleared" in x for x in lines)
     rights.write_text(json.dumps({"assets": [_row("map", sha)]}))
     rightsintake.require(rights, [f])
+
+
+@pytest.mark.parametrize("claim", [{"licence": "UNVERIFIED"}, {"licence_evidence": "none"}, {"licence_evidence": {"note": "x"}},
+                                   {"source_url": "https://upload.wikimedia.org/a.jpg"},
+                                   {"licence_evidence": {"url": "https://commons.wikimedia.org/wiki/File:a"}},
+                                   {"dependencies": None}])
+def test_a_bare_claim_is_not_clearance(tmp_path, claim):
+    f, sha = _file(tmp_path, "map.png", b"m")
+    assert rightsintake.problems([_row("map", sha, **claim)], [f])
+
+
+def test_a_transformation_of_an_uncleared_file_is_refused_and_a_recorded_copy_is_found(tmp_path):
+    f, sha = _file(tmp_path, "out.wav", b"o")
+    bad = _row("raw", "b" * 64, "unverified")
+    row = _row("mix", "c" * 64, transformations=[{"input_sha256": "b" * 64, "output_sha256": sha}])
+    assert any("raw" in p for p in rightsintake.problems([bad, row], [f]))
+    copy = _row("plate", "d" * 64, working_copy={"sha256": sha})
+    assert rightsintake.problems([copy], [f]) == []
+
+
+def test_a_stage_that_names_no_input_fails(tmp_path):
+    rights = tmp_path / "assets.json"
+    rights.write_text(json.dumps({"assets": [_row("x", "a" * 64, "unverified")]}))
+    for stage in ("picture", "assembly"):
+        assert filmcheck.run(stage)[0] == 1
+        assert filmcheck.run(stage, rights=[str(rights)])[0] == 1
+    assert filmcheck.run("clip")[0] == 2
