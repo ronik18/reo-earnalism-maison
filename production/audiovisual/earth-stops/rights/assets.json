@@ -549,182 +549,6 @@
    ]
   },
   {
-   "id": "derived-cloud-estimate-8192",
-   "kind": "data",
-   "used_in": [
-    "shot 07 candidate E+ (sha256 cf0ec58d95d7edd879cad0c0a59f228ff06376dee25169aae7ab7bbf937b1dd5), placed in private master v7 (sha256 b74621fb40b54131daccbf24505f3edecfc90fe7b8e7e78a05602fa2eb8eb064; master-v7/edl/edl-v7-master.json)",
-    "shot 07 candidate E (not selected; private review only)",
-    "reference still ref-r04-close (file names cloud_derived_8192.png / clouds_composite_8192.png)"
-   ],
-   "source_url": null,
-   "sha256": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
-   "licence": "Derived by Earnalism from a Wikimedia Commons copy of NASA's 2002 Blue Marble land/ocean/ice/cloud composite, NASA's 2048 clear composite and NASA's 2048 cloud_combined. NASA published conditions of use apply to the NASA sources (NASA does not sign licences). The Commons page asserts public domain for the US only. No worldwide or exclusive right is claimed.",
-   "licence_evidence": {
-    "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
-    "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
-    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-    "issuer": "NASA",
-    "fetched_at": "2026-12-18T07:02:33Z",
-    "version": "web page capture, no version number published (snapshot sha256 334560d5)",
-    "full_text_verified": true,
-    "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
-   },
-   "commercial_use": "unverified",
-   "regions": [],
-   "attribution": "Cloud imagery derived from NASA GSFC BlueMarble2002; Reto Stöckli and Robert Simmon. Modified cloud-cover estimate by Earnalism.",
-   "ai_generated": false,
-   "notes": "A DERIVED cloud-cover estimate, 8192x4096 single-channel PNG, 16,539,466 bytes; NOT NASA's original 8192 cloud-only product (not obtained) and not a measured cloud-top-height map. The credit is proposed, not accepted. Source of this row: shot-07.provenance.json as received (sha256 485fa657240b8c71c98519505e3bd440e84585488c0a60322d855b0fda6617aa, local intake folder, not in the repository). When the row was made the derivation had not been rerun and the sources had not been fetched; see evidence_checks_20261222 for what was done later that day. 24 December 2026: the words \"No NASA endorsement.\" left the proposed credit line; no licence or condition on file quotes them as a required notice (the description still states that no agency reviewed or endorsed the film). Rights review of 24 December 2026 by an automated independent model reviewer (made none of the assets or evidence; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-review-v17-20261224.md. Kept unverified: the NASA inputs are supported, but the Commons JPEG input (public domain asserted for the United States only) is not shown identical to any NASA-published file and no NASA-host re-derivation exists. Close by re-deriving from NASA-host bytes, proving byte identity to a NASA file, or using a shot 07 built without it.",
-   "origin": "script_synthesised",
-   "ownership_claim": "none_asserted",
-   "exclusive_claim": false,
-   "dependencies": [
-    "nasa-cloud-2048"
-   ],
-   "inputs": [
-    {
-     "id": "composite-jpeg",
-     "file_name": "Land_ocean_ice_cloud_hires.jpg",
-     "sha256": "1b0dad77f8d88b22e027309d091ea2790767db8da9afd60e973191a49c867f2a",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Land_ocean_ice_cloud_hires.jpg",
-     "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Land_ocean_ice_cloud_hires.jpg&oldid=1273566804"
-    },
-    {
-     "id": "nasa-clear-composite",
-     "file_name": "land_ocean_ice_2048.tif",
-     "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
-     "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_2048.tif",
-     "source_page": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/"
-    },
-    {
-     "id": "nasa-cloud-base",
-     "file_name": "cloud_combined_2048.tif",
-     "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
-     "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.tif",
-     "source_page": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/"
-    }
-   ],
-   "creation": {
-    "tool": "eav-r04-proof-20261218.py (held privately, not in the repository)",
-    "tool_version": "sha256:cb6d61f4fe5de25f137baa198a13e827509b59c2e3730d8daf5ed519194bffff",
-    "upstream_dependencies": [
-     "composite-jpeg",
-     "nasa-clear-composite",
-     "nasa-cloud-base"
-    ],
-    "open": "the original run's creation time, library versions and execution receipt are not on file in the repository (the provenance record names receipt r04-proof-20261218.json, sha256 d2a876f56dd283194fa65d86f8422e9179d1deefadc7a19f40f4a6ad66f73d53; its bytes were not read)"
-   },
-   "regions_basis": "None: no named reviewer has recorded a scope decision. Not a clearance.",
-   "rights_scope": {
-    "id": "derived-cloud-estimate-8192-unassessed",
-    "basis": "assessment_coverage",
-    "scope": "LIMITED",
-    "territories": [],
-    "platforms": [
-     "youtube",
-     "instagram"
-    ],
-    "statement": "No scope is established for this derived map. Not an assessment, not a licence and not legal advice.",
-    "review": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no named reviewer has recorded a scope decision"
-     ]
-    }
-   },
-   "open": [
-    "rights HOLD: commercial use of the derived map in its final credited and disclosed context is not reviewed",
-    "no registered asset_rights review record",
-    "the Commons JPEG (US-only public-domain assertion, not shown identical to a NASA file) is not assessed for the other active regions",
-    "the generating script is not in the repository (held privately); the original run's receipt, versions and creation time are not on file; the rerun of 22 December is not byte-identical",
-    "the original retrieval times of the three inputs are not recorded",
-    "private master v7 uses the map (shot 07 E+) and neither its end card (shot 65) nor the draft YouTube description says the clouds there are a derived estimate or carries this row's credit; no NASA endorsement review of the final package"
-   ],
-   "evidence_checks_20261222": {
-    "by": "records worker for root; not a review, no status, commercial_use or region value changed",
-    "provenance_record": {
-     "file": "cloud-composite-provenance-20261218.json",
-     "sha256": "bc45b83a2664e646ff656dd09fcf710db9afd78d052e68c774d27750112b6ae0",
-     "held": "delivered private evidence, a session copy read here; not in the repository"
-    },
-    "script": {
-     "file": "eav-r04-proof-20261218.py",
-     "sha256": "cb6d61f4fe5de25f137baa198a13e827509b59c2e3730d8daf5ed519194bffff",
-     "finding": "bytes read; hash equals creation.tool_version"
-    },
-    "rerun": {
-     "at": "2026-12-22",
-     "method": "the script's derivation lines only (no render), on the three inputs at their recorded sha256; Python 3.13.18, numpy 2.5.3, Pillow 13.0.0",
-     "output_sha256": "b007df0f2383a14de5cebe5baefc0a8cda5c36cd79da5a61994ed382d81fcef1",
-     "result": "not byte-identical; 52 of 33,554,432 pixels differ from edf908c0 by 1 grey level, all others equal"
-    },
-    "map_bytes": "media/second-host-20261218/.media.json (tracked) names clouds_composite_8192.png and the composite JPEG by sha256 and private store key; the local copies re-hashed equal; the store was not read back",
-    "inputs_refetched": [
-     {
-      "id": "nasa-clear-composite",
-      "at": "2026-12-22T18:11:25Z",
-      "http": 200,
-      "sha256": "417bd479fac68003b8cf7e0b8fabc8d51137f14ff7aa76b460fa0ac813eafa88",
-      "result": "equal to the recorded input"
-     },
-     {
-      "id": "nasa-cloud-base",
-      "at": "2026-12-22T18:11:25Z",
-      "http": 200,
-      "sha256": "cf8624a20779435f70d32372f0ab0c43f2c781e527c1f902c6b3c894d2e0455c",
-      "result": "equal to the recorded input"
-     },
-     {
-      "id": "composite-jpeg",
-      "at": "2026-12-22T18:11:25Z",
-      "http": 429,
-      "result": "not re-fetched; upload.wikimedia.org refused (too many requests)"
-     }
-    ],
-    "composite_jpeg_sha1": {
-     "sha1": "2c9fc0c990c5951f2897c10789ad77822f2364eb",
-     "bytes": 10240470,
-     "finding": "the local copy's sha1 and size equal a Commons API answer saved on 17 December (session copy sha256 99ae95dd852ebd473b0a6e1d589d2f42310f3e804a45070081a0c211bd7d4835, not in the repository); the API refused (429) on 22 December"
-    },
-    "pages": [
-     {
-      "url": "https://commons.wikimedia.org/w/index.php?title=File:Land_ocean_ice_cloud_hires.jpg&oldid=1273566804",
-      "at": "2026-12-22T18:11:14Z",
-      "http": 200,
-      "sha256": "7b438ec02b0883749c1eb0270608580ba2fb549eeba58afc2e15fa2f4a7e8307",
-      "finding": "still asserts public domain in the United States only"
-     },
-     {
-      "url": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
-      "at": "2026-12-22T18:11:26Z",
-      "http": 200,
-      "sha256": "950ad70f8128fad5a2f566dcb050697a54c253aa2a016c3eca56c5ac7b05cad6",
-      "finding": "credit line read: Image by Reto Stöckli (land surface, shallow water, clouds); enhancements by Robert Simmon"
-     },
-     {
-      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-      "at": "2026-12-22T18:11:26Z",
-      "http": 200,
-      "sha256": "76caa1e4d2f9b8f39a12e65e1316246b36f2f8911c46f510e8dc21da88c8ac87",
-      "finding": "the first 9,000 characters of the guidelines text equal those of snapshot 334560d5; the page bytes differ (related-article lists among the differences)"
-     }
-    ]
-   },
-   "rights_review_evidence": [
-    {
-     "path": "rights/reviews-20261223/derived-cloud-estimate-8192.json",
-     "sha256": "77f649859a72e91e5ab9fbde4825109883b41d28d8250a0530823cf362277ee0"
-    }
-   ],
-   "evidence_checks_20261225": {
-    "by": "evidence agent (model, made no picture); not a rights review; no status changed",
-    "record": "rights/pages/blue-marble-2002-record-20261225.json",
-    "finding": "The Commons input (sha256 1b0dad77...) reduced to 2048x1024 matches the NASA-host land_ocean_ice_cloud_2048.tif (sha256 147d36c3...): mean absolute difference 1.02 of 255, correlation 0.9999 (bicubic); the clear composite gives 73.35 and 0.665. Same picture, NOT byte or pixel identity. commercial_use stays unverified: none of the closing conditions of rights-review-v17-20261224.md is met."
-   }
-  },
-  {
    "id": "nasa-ice-2048",
    "kind": "data",
    "used_in": [
@@ -13387,15 +13211,15 @@
    ]
   },
   {
-   "id": "sound-synth-end-buttons-v9",
+   "id": "sound-synth-end-buttons-v10",
    "kind": "sound",
-   "used_in": "end sequence v9 (version 6 lane c, maker's build): button taps and bell under Like and Subscribe, inside the video",
+   "used_in": "end sequence v10 (version 6 lane c, maker's build): button taps and bell under Like and Subscribe, inside the video",
    "source_url": null,
-   "sha256": "25ad9e3ea04d9fdb04123b627739cf74c72a1f8a68929a2d991dd763e7ae09a8",
+   "sha256": "1cd61f3234114bf71a6d88a6293683a743a7673a6f15b3fbb63b4b48d30c75f5",
    "licence": "No third-party licence: synthesised by Earnalism's own script (scripts/end_sequence.py). No licence or public-domain dedication is made.",
    "licence_evidence": {
-    "path": "@repo/production/audiovisual/earth-stops/media/diagram-master-v21c/earth-end-sequence-v9.json",
-    "sha256": "f2db8c44a3a66c8f7400e0b9e270c39c9ade864a5f66d6ae8229d103019cdb76",
+    "path": "@repo/production/audiovisual/earth-stops/media/diagram-master-v21c/earth-end-sequence-v10.json",
+    "sha256": "7a2b4d834c2d2c85270810b8f78dcafa3331b56e67e90354da2e8dcb023f7e4d",
     "what": "the end sequence's record: its sources with hashes, and the audio copied from the v8 end sequence"
    },
    "commercial_use": "yes",
@@ -13409,7 +13233,7 @@
    ],
    "attribution": null,
    "ai_generated": false,
-   "notes": "The v9 end-sequence video (glimpse box smaller, 12-frame dissolve into the logo video). Checked 25 December 2026: the file hash equals the record; every source listed in the record hashes as listed; the decoded audio md5 equals v8's (5aa57be1b311714cc40264616a3f9571). Same inputs and dependencies as the v8 row; the hold frame is from the film's own v17 shot 65 card. Content ID not checked. The inputs' own rows and their open items apply unchanged. Record review of 25 December 2026 by an automated independent model reviewer (AI subagent; made none of the clips or the end sequence; not the owner, not a lawyer); not legal advice or a worldwide clearance; docs/media-studio/direction/earth/v6-rights-20261225.md.",
+   "notes": "The v10 end-sequence video: as v9 except that the closing hold is taken from the version 6 shot 65 card. Checked 25 December 2026: the file and record hashes are as handed over; every source listed in the record hashes as listed; 456 frames; the decoded audio md5 equals v8's (5aa57be1b311714cc40264616a3f9571). Same inputs and dependencies as the v8 row. Content ID not checked. The inputs' own rows and their open items apply unchanged. Record review of 25 December 2026 by an automated independent model reviewer (AI subagent; made none of the clips or the end sequence; not the owner, not a lawyer); not legal advice or a worldwide clearance; docs/media-studio/direction/earth/v6-rights-20261225.md.",
    "origin": "script_synthesised",
    "ownership_claim": "owner_authorised_use",
    "exclusive_claim": false,
@@ -13427,7 +13251,7 @@
     "result": null,
     "at": null
    },
-   "file": "media/diagram-master-v21c/earth-end-sequence-v9.mp4",
+   "file": "media/diagram-master-v21c/earth-end-sequence-v10.mp4",
    "generating_script": {
     "path": "@repo/skills/earnalism-audiovisual/software/scripts/end_sequence.py",
     "sha256": "4141250b6a251a6ed61d3682c15a70ac08feda1958baa61d38574d43072b765f"
@@ -13443,11 +13267,11 @@
     "kind": "owner's statement, not a system finding"
    },
    "ledger_generator": "skills/earnalism-audiovisual/software/scripts/end_sequence.py",
-   "ledger_date": "2026-12-25 (end sequence v9 record)",
-   "bytes": 1929771,
+   "ledger_date": "2026-12-25 (end sequence v10 record)",
+   "bytes": 1927300,
    "driver_script": {
-    "path": "@repo/production/audiovisual/earth-stops/master-v21c/scripts/end_v21c.py",
-    "sha256": "5f2504592a4b77ca73be6afa6252c23be646c9908635a5392b9b2dbe90460be6"
+    "path": "@repo/production/audiovisual/earth-stops/master-v21c/scripts/end_v10_v21c.py",
+    "sha256": "9f6bc5291c3482634417f50f649776b80a7b9d07e2440fa13bbb9824ad484a92"
    },
    "review_history": [
     {
@@ -13801,5 +13625,26 @@
   ],
   "why": "Terms pages could not be read, so commercial use was not verified. Shot 41 was redrawn in code without these maps (owner section CU: replace or remove). The reading is kept in docs/media-studio/direction/earth/v6-rights-20261225.md.",
   "by": "root (AI model), 25 December 2026; not a lawyer, not a legal finding"
+ },
+ "updates_20261225_v6_record_changes": {
+  "at": "2026-12-25T08:57:20Z",
+  "by": "automated independent model reviewer (AI subagent; made none of the clips or the end sequence; not the owner, not a lawyer)",
+  "rows_added": [
+   "sound-synth-end-buttons-v10"
+  ],
+  "rows_removed": [
+   {
+    "id": "sound-synth-end-buttons-v9",
+    "sha256": "25ad9e3ea04d9fdb04123b627739cf74c72a1f8a68929a2d991dd763e7ae09a8",
+    "why": "replaced by end sequence v10; v9 was never built into a master"
+   },
+   {
+    "id": "derived-cloud-estimate-8192",
+    "sha256": "edf908c0ace46ad25c1b30ec0d96322ce571dae7314ace93219de172a1553f09",
+    "commercial_use_when_removed": "unverified",
+    "why": "no clip of the version 6 film uses it: the source chain of all 65 clips names neither the 8192 estimate nor the shot 07 E+ clip made with it (sha256 cf0ec58d), and the only shot file that asks for the map is the reference still ref-r04-close. It was used in private masters v7 and v14 (shot 07); their thumbnails, poster and the Shorts take no frame of shot 07. Not cleared: removed as unused. The row stays in git history; building or publishing anything from v7, v14 or the E+ clip needs it again."
+   }
+  ],
+  "record": "@repo/docs/media-studio/direction/earth/v6-rights-20261225.md"
  }
 }
