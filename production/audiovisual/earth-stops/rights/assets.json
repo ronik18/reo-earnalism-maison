@@ -877,66 +877,6 @@
    ]
   },
   {
-   "id": "night-lights-commons",
-   "kind": "data",
-   "used_in": [
-    "not used in master V15 or later; private masters up to V14 only (night side of shots 26, 27, 29, 40)"
-   ],
-   "source_url": "https://commons.wikimedia.org/wiki/File:The_earth_at_night.jpg",
-   "sha256": "b4fdd3f53133ca2352d7fb7902ec97e292fa5f61226e22387adfa32bf77b16bb",
-   "licence": "Commons page tag \"Public domain\": \"in the public domain in the United States because it was solely created by NASA\" (wiki editors' statement, United States only). Page read 2026-12-17.",
-   "licence_evidence": {
-    "path": "@repo/production/audiovisual/compliance/.local/snapshots/sha256/334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
-    "sha256": "334560d57e7f88cb102e3eb61b5449e564c2a699dbf3d07acf14d32386ce0c81",
-    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-    "issuer": "NASA",
-    "fetched_at": "2026-12-18T07:02:33Z",
-    "version": "web page capture, no version number published (snapshot sha256 334560d5)",
-    "full_text_verified": true,
-    "verified_basis": "production/audiovisual/compliance/evidence-catalog-20261218.json entry nasa-media-guidelines (ORIGIN_BYTES_RESEARCH_VERIFIED); the private bytes are not on every host"
-   },
-   "commercial_use": "unverified",
-   "regions": [],
-   "attribution": null,
-   "ai_generated": false,
-   "notes": "A 3840 px thumbnail of NASA Earth Observatory's Black Marble 2012 as copied on Wikimedia Commons (683,992 bytes; hash as recorded in render/assets.md section 0.4, not recomputed: the file is not in the repository). Outside the owner's rule that Earth imagery comes only from the named NASA sources. HOLD until the NASA-host file listed on https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/ is fetched, hashed and used instead. Update 17 December 2026 (root): NASA's own file was fetched from https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.13500x6750.jpg by Codex and, separately, by this session (HTTP 200, 7,813,537 bytes, 13500 x 6750, sha256 43b8c6cb6fdab028cb24478e431022df2e01fc62b39e5a01be004d4130cc01f2, sha1 56e946df013b79d2abed501f06d9533b4f75667e); the sha1 equals the one Commons records for its original (render/assets.md). So the Commons original is NASA's file byte for byte. The copy in use is Commons' own 3840 px reduction of it (not pixel-identical to a fresh reduction: mean difference 1.34 of 255, Codex's measurement). The row stays on HOLD: views still to be rendered take the night lights from NASA's own bytes; the two passing views made from the Commons reduction are not re-made, and their use is decided at the release gate. MIGRATION 2026-12-18: Codex (nasa-nightlights record) read NASA's own pages for the 2012 map: NASA's own credit line is added as required_credits (the legacy attribution line is unchanged so the draft description still matches it word for word; root decides whether the description carries NASA's line instead); NASA's conditions are assessed as supporting commercial editorial use of the NASA work, and the Commons original's SHA-1 equals NASA's file, but the copy in use is Commons' 3840 px reduction (sha256 b4fdd3f5...) and the owner's rule is that Earth imagery comes only from the named NASA sources. The row stays HOLD (commercial_use unverified, regions empty) until root decides whether the reduction stays in the two passing views or the NASA original (43b8c6cb...01f2, 13500x6750, hashed by Codex and by this project) replaces it, and the NASA page snapshots (nightlights-79765 bbccf37d..., maps 0b3bedcd...) are stored privately. No scope or review shell is written for this row. ROOT 2026-12-18T09:45Z: the required credit is recorded in its institutional form; NASA's page prints the same line with two individuals named, and whether the description carries the names is settled with the source choice at release preparation. V15 (24 December 2026): no longer in the film; its former credit line was: Night lights: NASA Earth Observatory, \"The Earth at night\" (Black Marble 2012, Suomi NPP VIIRS data), copy via Wikimedia Commons. Correction, 24 December 2026: the V15 viewing draft (private) did still use this copy, unreduced, for the night side of the small globe in diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62; the release build replaces it there with derived-night-3840-v15.",
-   "origin": "third_party_published_conditions",
-   "ownership_claim": "none_asserted",
-   "exclusive_claim": false,
-   "required_credits": [
-    {
-     "text": "NASA Earth Observatory image, using Suomi NPP VIIRS data provided courtesy of the NOAA National Geophysical Data Center.",
-     "placement": "description"
-    }
-   ],
-   "agency": "NASA",
-   "licence_transcript": {
-    "path": "rights/assets-disclosure-notes.md",
-    "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9",
-    "what": "the reader's transcript of the page (not the page bytes), kept from the first draft"
-   },
-   "dependencies": [],
-   "licence_read_at": "2026-12-18T09:06:27Z",
-   "licence_read_at_source": "origin/codex/earth-support-20261217 @ d3e343ce, production/audiovisual/earth-stops-second-host/nasa-nightlights-published-conditions-20261218.json at_utc",
-   "non_endorsement": {
-    "status": "HOLD",
-    "by": null,
-    "at": null,
-    "evidence": [],
-    "open": [
-     "the package-bound non-endorsement and representation review is not recorded: there is no final package yet"
-    ],
-    "line": "NASA imagery is used under NASA's published conditions; NASA does not endorse this film. No other agency credited or listed here reviewed or endorsed it.",
-    "package_sha256": null
-   },
-   "rights_review_evidence": [
-    {
-     "path": "rights/reviews-20261223/night-lights-commons.json",
-     "sha256": "41a2bfdc3957922db130c2303bc8ba3e7191f9b5713b99247e2b0b62aec6e161"
-    }
-   ]
-  },
-  {
    "id": "derived-day-8192-jan",
    "kind": "data",
    "used_in": [
@@ -1475,52 +1415,6 @@
    ]
   },
   {
-   "id": "derived-night-soft",
-   "kind": "data",
-   "used_in": [
-    "not used in master V15 or later; private masters up to V14 only (night side of shots 26, 27, 29, 40)"
-   ],
-   "source_url": null,
-   "sha256": "9285f0bbd7be184751078ce69e50c9691ec1f92584ad871ef6321c501875c16e",
-   "licence": "Derived by Earnalism code from night-lights-commons; carries that source's terms.",
-   "licence_evidence": {
-    "path": "rights/assets-disclosure-notes.md",
-    "sha256": "73371a05bf60d2b91711c5957bc4679571addcc1b4672338b0e3eb5905f455d9"
-   },
-   "commercial_use": "unverified",
-   "regions": [],
-   "attribution": null,
-   "ai_generated": false,
-   "notes": "Derived, not NASA imagery and never to be described as such. Soft night-light map; tint is a choice, not data. Hash as recorded in render/assets.md section 0.3 (scratch file, not in the repository, not recomputed by the reader). Same status as its source: HOLD. MIGRATION 2026-12-18: NASA's own credit line added as required_credits, like the source row. Codex's second-host derivative night_soft.png has sha256 b927338e...41cd5, which is not this row's recorded sha256 (9285f0bb..., recorded from render/assets.md, not recomputed): the two are not equated. Same HOLD as the source row. ROOT 2026-12-18T09:45Z: the required credit is recorded in its institutional form; NASA's page prints the same line with two individuals named, and whether the description carries the names is settled with the source choice at release preparation. V15 (24 December 2026): no longer in the film; its former credit line was: Night lights: NASA Earth Observatory, \"The Earth at night\" (Black Marble 2012, Suomi NPP VIIRS data), copy via Wikimedia Commons.",
-   "origin": "script_synthesised",
-   "ownership_claim": "none_asserted",
-   "exclusive_claim": false,
-   "required_credits": [
-    {
-     "text": "NASA Earth Observatory image, using Suomi NPP VIIRS data provided courtesy of the NOAA National Geophysical Data Center.",
-     "placement": "description"
-    }
-   ],
-   "dependencies": [
-    "night-lights-commons"
-   ],
-   "creation": {
-    "tool": "docs/media-studio/render/derive_night_soft.py",
-    "tool_version": null,
-    "upstream_dependencies": [
-     "night-lights-commons"
-    ],
-    "open": "tool version, creation time, receipt and a verification decision are not recorded"
-   },
-   "rights_review_evidence": [
-    {
-     "path": "rights/reviews-20261223/derived-night-soft.json",
-     "sha256": "c3adbb3c163d5458a752ca38b05543faa1182a72c13d4ffc473a28b8428e2493"
-    }
-   ],
-   "ledger_date": "2026-12-17 (date the row was recorded, from git history of this ledger; no separate creation time on file)"
-  },
-  {
    "id": "nasa-night-lights-2012-13500",
    "kind": "data",
    "used_in": [
@@ -1987,82 +1881,6 @@
     }
    ],
    "ledger_date": "2026-12-17 (date the row was recorded, from git history of this ledger; no separate creation time on file)"
-  },
-  {
-   "id": "commons-land-shallow-topo-3840",
-   "kind": "data",
-   "used_in": [
-    "not used in version 5: the 16 small-globe diagram shots were re-rendered with NASA-host maps (checked 25 December 2026). Used in earlier cuts and the older Shorts, which are not to be published. Earlier entry: small globe of diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62 (docs/media-studio/render/vector/finish-params.json, insets earth_v2; list from master-v15/composite/globes_v15.py SHOTS)"
-   ],
-   "source_url": "https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg",
-   "sha256": "2259add157c46894faab34646ec1a4cb3c3bd3ca9de4753300a58899ef2fbdf6",
-   "licence": "Commons metadata 'Public domain' (United States notice for a NASA work), as recorded in docs/media-studio/render/assets.md sections 1 to 7. No worldwide or exclusive right is claimed.",
-   "licence_evidence": {
-    "path": "@repo/docs/media-studio/render/assets.md",
-    "sha256": "e5861f826fba32a5eb3fa488e0b8534821e7ff193ad8647e5e247db1503aa6fa",
-    "url": "https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg",
-    "issuer": "Wikimedia Commons (file metadata read by API, as recorded in assets.md)",
-    "fetched_at": "2026-12-16T14:46:02Z",
-    "version": "recorded API metadata; no page snapshot held",
-    "full_text_verified": false
-   },
-   "commercial_use": "unverified",
-   "regions": [],
-   "attribution": null,
-   "ai_generated": false,
-   "ledger_date": "2026-12-25 (row recorded); file fetched 2026-12-16",
-   "notes": "Row added 25 December 2026 from existing records: this file was used by the diagram shots' small globe and had no row (open since the 24 December rights review on render-vector-diagrams). Commons' own 3840 px reduction, 1,105,175 bytes; it is not a file fetched from a NASA host, so the owner's rule that Earth imagery comes from the named NASA sources is not met by it. HOLD.",
-   "review_history": [
-    {
-     "at": "2026-12-25",
-     "by": "automated independent model reviewer (AI subagent; made none of the film)",
-     "basis": "Version 5 use only, no clearance value changed. Shots 17, 28, 33, 44, 48, 51, 60, 62: the driver version named by hash in the clip manifest is in git and refuses or guards against non-NASA maps. Shots 10, 11, 12, 21, 22, 25, 32, 47: that driver version is not in git; one frame of each, re-rendered with the current NASA-only driver, matches the clip to encoding noise (mean difference under 1.7 of 255, worst 16x16 block under 10).",
-     "previous": {
-      "used_in": [
-       "small globe of diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62 (docs/media-studio/render/vector/finish-params.json, insets earth_v2; list from master-v15/composite/globes_v15.py SHOTS)"
-      ],
-      "attribution": "NASA Blue Marble day map, copy from Wikimedia Commons (proposed credit, not accepted)."
-     }
-    }
-   ]
-  },
-  {
-   "id": "derived-cloud-map-3840-diagrams",
-   "kind": "data",
-   "used_in": [
-    "not used in version 5: the 16 small-globe diagram shots were re-rendered with NASA-host maps (checked 25 December 2026). Used in earlier cuts and the older Shorts, which are not to be published. Earlier entry: small globe of diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62 (docs/media-studio/render/vector/finish-params.json, insets earth_v2; list from master-v15/composite/globes_v15.py SHOTS)"
-   ],
-   "source_url": "https://commons.wikimedia.org/wiki/File:Land_ocean_ice_cloud_hires.jpg",
-   "sha256": "1b577b30699c5485c99c9882a91b275978c041e19d32f8bb25fd0c2a3ceade59",
-   "licence": "Cloud-cover estimate derived by Earnalism (docs/media-studio/render/derive_cloud_map.py) from Commons' 3840 px thumbnail of 'Land ocean ice cloud hires.jpg' (sha256 4dd4d32a751f4efb4f65e1a7d619fc872e65869c6bedf5d5b22479fe7a4b7944) and the day map above. Commons metadata says 'Public domain' with no artist or credit text. No worldwide or exclusive right is claimed.",
-   "licence_evidence": {
-    "path": "@repo/docs/media-studio/render/assets.md",
-    "sha256": "e5861f826fba32a5eb3fa488e0b8534821e7ff193ad8647e5e247db1503aa6fa",
-    "url": "https://commons.wikimedia.org/wiki/File:Land_ocean_ice_cloud_hires.jpg",
-    "issuer": "Wikimedia Commons (file metadata read by API, as recorded in assets.md)",
-    "fetched_at": "2026-12-17T04:35:00Z",
-    "version": "recorded API metadata; no page snapshot held",
-    "full_text_verified": false
-   },
-   "commercial_use": "unverified",
-   "regions": [],
-   "attribution": null,
-   "ai_generated": false,
-   "ledger_date": "2026-12-25 (row recorded); inputs fetched 2026-12-16 and 2026-12-17",
-   "notes": "Row added 25 December 2026. A second derived cloud estimate, not the 8192 one in derived-cloud-estimate-8192: same kind of source (the Commons composite) with the same open question. Not NASA's cloud-only layer. HOLD.",
-   "review_history": [
-    {
-     "at": "2026-12-25",
-     "by": "automated independent model reviewer (AI subagent; made none of the film)",
-     "basis": "Version 5 use only, no clearance value changed. Shots 17, 28, 33, 44, 48, 51, 60, 62: the driver version named by hash in the clip manifest is in git and refuses or guards against non-NASA maps. Shots 10, 11, 12, 21, 22, 25, 32, 47: that driver version is not in git; one frame of each, re-rendered with the current NASA-only driver, matches the clip to encoding noise (mean difference under 1.7 of 255, worst 16x16 block under 10).",
-     "previous": {
-      "used_in": [
-       "small globe of diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62 (docs/media-studio/render/vector/finish-params.json, insets earth_v2; list from master-v15/composite/globes_v15.py SHOTS)"
-      ],
-      "attribution": "Cloud-cover estimate by Earnalism from NASA's Blue Marble composite (Wikimedia Commons copy) (proposed credit, not accepted)."
-     }
-    }
-   ]
   },
   {
    "id": "render-vector-diagrams",
@@ -4277,159 +4095,6 @@
    }
   },
   {
-   "id": "voice-narration-master-v5",
-   "kind": "voice",
-   "used_in": [
-    "whole narration (12 passages, script v7.5): the joined narration master v5, placed by timing-v5 and mixed into the film's audio"
-   ],
-   "source_url": null,
-   "sha256": "1f70007f2c85265ffa0ba50d75e052e3d7e54b88952d530b9142bc79548a5ed0",
-   "licence": "No licence of its own: a deterministic join (decode, place at timing-v5 starts, room tone between, 5 ms edge crossfades; 24-bit mono WAV, not normalised) of the twelve selected ElevenLabs takes listed in dependencies. The takes' terms and the voice owner's conditions apply to it; the provider terms were read 24 December 2026 and the voice owner's conditions were not.",
-   "licence_evidence": {
-    "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
-    "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
-    "url": "https://elevenlabs.io/terms-of-use",
-    "issuer": "ElevenLabs",
-    "fetched_at": "2026-12-24T05:18:00Z",
-    "version": "Last Updated: 09 October 2026",
-    "excerpt": true,
-    "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
-   },
-   "commercial_use": "unverified",
-   "regions": [],
-   "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
-   "ai_generated": false,
-   "notes": "Updated 24 December 2026: superseded in use by voice-narration-master-v7 from mix 5 on; kept for the history of earlier masters. No clearance value changed. The joined narration is an assembly, not an API output: origin script_synthesised, ai_generated false describes the join operation only; its inputs are model-made (synthetic voice), disclosed in rights/disclosure.json (synthetic_voice true). No ownership is claimed. The file is private media outside git (media/narration-master-v5/, listed by hash in .media.json); it is a file under the title root at the digest above. The creation verification is a HOLD shell: nobody other than the producer has verified the creation, so no PASS decision is recorded. Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified.",
-   "origin": "script_synthesised",
-   "ownership_claim": "none_asserted",
-   "exclusive_claim": false,
-   "dependencies": [
-    "p01-t01",
-    "p02-t01",
-    "p03-t02",
-    "p04-t02",
-    "p05-t01",
-    "p06-t03",
-    "p07-t03",
-    "p08-t05",
-    "p09-t02",
-    "p10-t01",
-    "p11-t01",
-    "p12-t02"
-   ],
-   "creation": {
-    "tool": "sound/build_narration_master.py",
-    "tool_version": "sha256:266fb9df691a557a9d163b5a0b242e969476a48ee7221c1910fbbeb6cc3d9b07",
-    "tool_note": "the script imports eav.mix and eav.retime from the skill (read only); the tool version is the script's own digest in the form the sound rows use",
-    "at": "2026-12-18T03:39:32Z",
-    "at_source": "commit time of sound/narration-master-v5.json (git); the record was committed with the run's output, so this is the latest the master can have been built, not the run's own clock time (the receipt carries wall-clock durations only)",
-    "upstream_dependencies": [
-     "p01-t01",
-     "p02-t01",
-     "p03-t02",
-     "p04-t02",
-     "p05-t01",
-     "p06-t03",
-     "p07-t03",
-     "p08-t05",
-     "p09-t02",
-     "p10-t01",
-     "p11-t01",
-     "p12-t02"
-    ],
-    "receipt": {
-     "path": "sound/narration-master-v5.json",
-     "sha256": "341aeda81339a520d32ddfac4c262b3bc9293846e16683b5968717e7eeebbffa"
-    },
-    "narration": {
-     "selection": {
-      "path": "voice/takes-20261217/takes-v5.json",
-      "sha256": "2b5602f4cc4e3ff1b19bff44d5aa12ccb8acf2e442e5efa8b84b557009570de0"
-     },
-     "timing": {
-      "path": "timing/timing-v5.json",
-      "sha256": "66f22aa0e15904a34c0125cf386bcc464cc7e38fcc01ebc0a3ae5d345b1bb533"
-     },
-     "verification": {
-      "path": "voice/narration-verification.json",
-      "sha256": "a11d31847c94ff6952087246a702bd31480cd891f77647fb211bd07a68285601"
-     }
-    },
-    "verification": {
-     "status": "HOLD",
-     "by": null,
-     "at": null,
-     "evidence": [],
-     "open": [
-      "no independent reviewer other than the producer has verified this creation (output bytes, tool version, upstream takes, selection, timing and narration verification)"
-     ],
-     "asset_sha256": "1f70007f2c85265ffa0ba50d75e052e3d7e54b88952d530b9142bc79548a5ed0",
-     "upstream_sha256": {
-      "p01-t01": "708a3cbf687e63d6b3b701f6e52c51960ad2053c5ded9cbdae0625b759363e17",
-      "p02-t01": "d3b5da6c2e8458d73ec6de00960bd4b5ca57c58e09c74f175231728696ce73e0",
-      "p03-t02": "8cd7977e4ca8862ea23bebb691fb62be3234a1c575632a86068606399f331b58",
-      "p04-t02": "268e21f45c06f7a2dc19ba5ea2fbbaec430d1d3b2319a28fc7afeca6da940897",
-      "p05-t01": "1970b2f3476ddcfccf7e612a098d0180d979b3c141e46571a02a3816696a6bd3",
-      "p06-t03": "1dd8e8b2f7799c73a15239b9bd5589559408fc603751ed6265db051938f09c3a",
-      "p07-t03": "445d15407b1f4f3a34724c831b94ab24120500a83f52fb809ba1a91ee0d12e56",
-      "p08-t05": "cc997e1ee5ab87ef4ce2375eba309720a37cf115fad281ee0cabfa0999bcf77a",
-      "p09-t02": "17ed27f9b9b0ea2049d3b5baa00da78f6ed389f2de6a97b6104acede498645bd",
-      "p10-t01": "be076d7265b8530ca36908324e7f5911c425a3a1453c3aa2e42d0f7d6e6c3465",
-      "p11-t01": "f2d0b7d4a600320d42a88ee7acc73ad7732a4b898a3f24aa56785050d51f47ad",
-      "p12-t02": "c4d8a9f597f2a385dc85b0ae4ad84b32b4bfc35ca151018bc1d04060a7a6ab77"
-     },
-     "tool_version": "sha256:266fb9df691a557a9d163b5a0b242e969476a48ee7221c1910fbbeb6cc3d9b07",
-     "narration_sha256": "371646dd6eb0bb95d4021cbda346cf3d22d6501bf786efc0370e69286770e5c0"
-    }
-   },
-   "rights_review_evidence": [
-    {
-     "path": "rights/reviews-20261223/voice-narration-master-v5.json",
-     "sha256": "f44ae0d0235c4116e23cfad2cb84cbdd0b30106d8983850e43cfcc5769c3e05f"
-    }
-   ],
-   "plan_read_later_20261223": {
-    "path": "rights/voice-entitlement-check-20261223.json",
-    "sha256": "695c0abd12150577766c886f4a1f0e9016e0b3f23b62d2cfa66b4b0fb0493569"
-   },
-   "licence_evidence_earlier": {
-    "path": "@repo/skills/earnalism-audiovisual/references/voices-elevenlabs.json",
-    "sha256": "21aa99e7f751b9cd47a8849aadee234738da68395184b34339c478a1d25b1e34"
-   },
-   "licence_documents_read_20261224": [
-    {
-     "path": "rights/pages/elevenlabs-terms-non-eea-excerpt-20261224.txt",
-     "sha256": "6601271d37af709017bcc684270ab18cff2888284106f6ad03f718fb78ff9d19",
-     "url": "https://elevenlabs.io/terms-of-use",
-     "issuer": "ElevenLabs",
-     "fetched_at": "2026-12-24T05:18:00Z",
-     "version": "Last Updated: 09 October 2026",
-     "excerpt": true,
-     "full_text_sha256": "7665ea9cd2228443c82efcd8a4b020c97e1c4d4dc09c8551a121c8b2a53819b3"
-    },
-    {
-     "path": "rights/pages/elevenlabs-voice-library-addendum-excerpt-20261224.txt",
-     "sha256": "705db90ed038c4ad45ac58d703e8052bdd5a94da157b2b3c18c5c633e41b9944",
-     "url": "https://elevenlabs.io/vla",
-     "issuer": "ElevenLabs",
-     "fetched_at": "2026-12-24T05:18:00Z",
-     "version": "Last Updated 21 December 2026",
-     "excerpt": true,
-     "full_text_sha256": "a8628e1f9ad1dafa6602ee2259d1760382377b5165ac950e694d39d645e78dc7"
-    },
-    {
-     "path": "rights/pages/elevenlabs-prohibited-use-policy-excerpt-20261224.txt",
-     "sha256": "0e12652cca8d1d4aa9385a1fe076fbd3cc218e0127412e92e43c10a5691933b7",
-     "url": "https://elevenlabs.io/use-policy",
-     "issuer": "ElevenLabs",
-     "fetched_at": "2026-12-24T05:18:00Z",
-     "version": "Last Updated: 09 October 2026",
-     "excerpt": true,
-     "full_text_sha256": "cbb1b8b81dc6298cf39bc4117a31d197e82cc07e1e8ddf0409d20b1a4cec8ba2"
-    }
-   ]
-  },
-  {
    "id": "p08-s44-t01",
    "kind": "voice",
    "used_in": [
@@ -4758,9 +4423,9 @@
     "TH"
    ],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
-   "ai_generated": false,
+   "ai_generated": true,
    "notes": "A join in PCM of an earlier take and one corrected sentence; no gain. Synthetic voice throughout. File is private media outside git. Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified. Rights review of 24 December 2026 by an automated independent model reviewer (made none of the assets or evidence; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-review-v17-20261224.md. Owner's statement (OWNER_AMENDMENTS_20261223.md section CJ): an active paid ElevenLabs Creator subscription. Records: the account read as Creator, active on 18 and 23 December (rights/voice-entitlement-check-*.json); a 24 December read reported to this review showed the same; decisions.jsonl before the first take of 17 December shows December usage already far above what a free account is given (the reviewer's reading of the provider's free allowance, not re-read). No per-take plan record exists, so paid status at generation is an inference from these, which nothing contradicts. ElevenLabs Terms (non-EEA, last updated 9 October 2026): a Paid User may use the Services for commercial purposes; output rights are retained as between the user and ElevenLabs; no territorial limit on output is stated. Library voice card: '2 years notice', no other condition on the card as reported (screenshot held privately, not viewed by this reviewer); the Voice Library Addendum says outputs made before the notice period ends stay usable.",
-   "origin": "script_synthesised",
+   "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
    "dependencies": [
@@ -4870,6 +4535,11 @@
       "regions": [],
       "open": null
      }
+    },
+    {
+     "at": "2026-12-25",
+     "by": "AI reviewer (made none of the film's assets; not the owner, not a lawyer)",
+     "basis": "Record correction: the audio is synthetic speech joined by code, so it is model output. ai_generated set to true and origin to ai_generated (before: false and script_synthesised)."
     }
    ],
    "owner_words": {
@@ -4908,9 +4578,9 @@
     "TH"
    ],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
-   "ai_generated": false,
+   "ai_generated": true,
    "notes": "A join in PCM of an earlier take and one corrected sentence; no gain. Synthetic voice throughout. File is private media outside git. Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified. Rights review of 24 December 2026 by an automated independent model reviewer (made none of the assets or evidence; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-review-v17-20261224.md. Owner's statement (OWNER_AMENDMENTS_20261223.md section CJ): an active paid ElevenLabs Creator subscription. Records: the account read as Creator, active on 18 and 23 December (rights/voice-entitlement-check-*.json); a 24 December read reported to this review showed the same; decisions.jsonl before the first take of 17 December shows December usage already far above what a free account is given (the reviewer's reading of the provider's free allowance, not re-read). No per-take plan record exists, so paid status at generation is an inference from these, which nothing contradicts. ElevenLabs Terms (non-EEA, last updated 9 October 2026): a Paid User may use the Services for commercial purposes; output rights are retained as between the user and ElevenLabs; no territorial limit on output is stated. Library voice card: '2 years notice', no other condition on the card as reported (screenshot held privately, not viewed by this reviewer); the Voice Library Addendum says outputs made before the notice period ends stay usable.",
-   "origin": "script_synthesised",
+   "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
    "dependencies": [
@@ -5020,6 +4690,11 @@
       "regions": [],
       "open": null
      }
+    },
+    {
+     "at": "2026-12-25",
+     "by": "AI reviewer (made none of the film's assets; not the owner, not a lawyer)",
+     "basis": "Record correction: the audio is synthetic speech joined by code, so it is model output. ai_generated set to true and origin to ai_generated (before: false and script_synthesised)."
     }
    ],
    "owner_words": {
@@ -5058,9 +4733,9 @@
     "TH"
    ],
    "attribution": "Narration: synthetic voice \"Magellan - Deep Documentary Narrator\", generated with ElevenLabs.",
-   "ai_generated": false,
+   "ai_generated": true,
    "notes": "Updated 24 December 2026: in mix 5 and mix 6 (sound/mix6/provenance.json); the earlier words here, that it was proposed and in no mix, are superseded. No clearance value changed. Synthetic voice: ElevenLabs, model eleven_v4, Voice Library professional voice Magellan; included plan credits only, the two corrected sentences 59 and 77 credits, title total 8,890 of 11,700; no purchase. The plan in force at each generation is not recorded (creator tier was read from the account on 18 December, after the first takes). The producer verified the words with two recognisers; no person has listened. commercial_use stays unverified. Update 24 December 2026 (release-gate check): the non-EEA Terms of Service (9 October 2026), the Voice Library Addendum (21 December 2026) and the Prohibited Use Policy (9 October 2026) were read; excerpts under rights/pages/, full copies in the private store. Terms section 1(c): a Paid User may use the Services for commercial purposes and a Free User only for non-commercial purposes; section 4(c)(ii): as between the user and ElevenLabs the user retains the rights in Output. Still open: the plan in force when the take was made, the voice owner's conditions shown inside the service, the terms version on 17 to 22 December, and an independent review. commercial_use stays unverified. Rights review of 24 December 2026 by an automated independent model reviewer (made none of the assets or evidence; not the owner, not a lawyer; not legal advice or a worldwide clearance); docs/media-studio/direction/earth/rights-review-v17-20261224.md. Owner's statement (OWNER_AMENDMENTS_20261223.md section CJ): an active paid ElevenLabs Creator subscription. Records: the account read as Creator, active on 18 and 23 December (rights/voice-entitlement-check-*.json); a 24 December read reported to this review showed the same; decisions.jsonl before the first take of 17 December shows December usage already far above what a free account is given (the reviewer's reading of the provider's free allowance, not re-read). No per-take plan record exists, so paid status at generation is an inference from these, which nothing contradicts. ElevenLabs Terms (non-EEA, last updated 9 October 2026): a Paid User may use the Services for commercial purposes; output rights are retained as between the user and ElevenLabs; no territorial limit on output is stated. Library voice card: '2 years notice', no other condition on the card as reported (screenshot held privately, not viewed by this reviewer); the Voice Library Addendum says outputs made before the notice period ends stay usable.",
-   "origin": "script_synthesised",
+   "origin": "ai_generated",
    "ownership_claim": "none_asserted",
    "exclusive_claim": false,
    "dependencies": [
@@ -5200,6 +4875,11 @@
       "regions": [],
       "open": null
      }
+    },
+    {
+     "at": "2026-12-25",
+     "by": "AI reviewer (made none of the film's assets; not the owner, not a lawyer)",
+     "basis": "Record correction: the audio is synthetic speech joined by code, so it is model output. ai_generated set to true and origin to ai_generated (before: false and script_synthesised)."
     }
    ],
    "owner_words": {
@@ -10779,71 +10459,6 @@
    "ledger_date": "2026-12-23 (date the row was recorded, from git history of this ledger; no separate creation time on file)"
   },
   {
-   "id": "render-earth-plate-pl-14",
-   "kind": "visual",
-   "used_in": [
-    "no accepted clip: the first V10 builds of shots 45 and 46 stood on it and were sent back by the independent retest (finding V10-B1)"
-   ],
-   "source_url": null,
-   "sha256": "2f821d1ad14f9778a6b04b27ef34d2f25759c9cf77afb696a6593f83e07e12e9",
-   "bytes": 2959288,
-   "file": "media/plates-4k-v10/pl-14.png",
-   "licence": "Rendered by Earnalism's own code (Blender bpy 5.3.1, Cycles, AgX grade; numpy, Pillow, OpenEXR; headless CPU, no generative model) from the day map of row derived-day-8192-jun-ice-v2. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies to this render and is as open here as it is there.",
-   "licence_evidence": {
-    "path": "rights/tool-licences.md",
-    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
-   },
-   "commercial_use": "unverified",
-   "regions": [],
-   "attribution": "Pictures rendered and drawn by Earnalism from satellite data; stars are generated, diagrams are drawn.",
-   "attribution_note": "the film's one credit line for its rendered pictures, word for word as row render-earth-views has it, so the description needs no new line; this plate itself has no star points",
-   "ai_generated": false,
-   "notes": "Plate PL-14, 3840x2160 PNG: over 57 N 32 W from 4.2 Earth radii. Derived work, \"rendered by Earnalism from NASA data\", never NASA imagery and never a photograph. It is plate PL-6's scene with a new camera: the only map read is the day map (the mended sea-ice composite, whose ice edge is interpolated near the 180 degree seam and is not a measured extent); no cloud layer, no night lights, no stars and no night-side floor; the atmosphere is the renderer's analytic pass and the sky is exactly black on every edge (measured: see record). On screen it carries the basis credit and the sea-ice line (credits.PLATE_RECORD). Added 23 December 2026 for independent retest finding V10-B2.",
-   "open": [
-    "no rights review of this row is recorded",
-    "the tool-licence questions of row render-earth-views (rights/tool-licences.md) are as open for this render as for that row",
-    "commercial_use and regions are not set by the maker"
-   ],
-   "origin": "script_synthesised",
-   "ownership_claim": "none_asserted",
-   "exclusive_claim": false,
-   "dependencies": [
-    "derived-day-8192-jun-ice-v2"
-   ],
-   "generating_script": {
-    "path": "@repo/docs/media-studio/render/earth_scene.py",
-    "sha256": "26c51c975f591a52b521490e58e4d2e0180923c08201a749c577be7955b4700e"
-   },
-   "creation": {
-    "tool": "Blender bpy (Cycles, AgX), numpy, Pillow, OpenEXR; headless CPU, no generative model",
-    "tool_version": "bpy 5.3.1; numpy 2.5.5; Pillow 13.0.0; OpenEXR 3.5.5 (read from the render environment on 2026-12-23)",
-    "upstream_dependencies": [
-     "derived-day-8192-jun-ice-v2"
-    ],
-    "shot_file": {
-     "path": "@repo/docs/media-studio/render/composite/shots-v7/v10/plates/pl-14.json",
-     "sha256": "606abfab02805660fc2bfd11506c442c5e4021501f8e750379bcad40e000a98f"
-    },
-    "camera_script": {
-     "path": "@repo/docs/media-studio/render/composite/rev_v10_plates.py",
-     "what": "writes the shot file; its present sha256 is not the one that wrote the first four shot files (PL-17 was added to it later)"
-    },
-    "record": {
-     "path": "media/plates-4k-v10/plates.record.json",
-     "sha256": "b644a2e5c2c00fdd36cc9ed38e2bd2968feb5341a426c0b10bf2fdad15ca3757"
-    },
-    "made_on": "2026-12-23",
-    "open": "the exact creation time, an execution receipt and a verification decision are not recorded"
-   },
-   "working_copy": {
-    "file": "media/plates-4k-v10/pl-14-1080.png",
-    "sha256": "4b5223c88bce3f8ec054638a8b8e7e125998cd3eae6a210a01bb2230d69bd791",
-    "bytes": 903989,
-    "what": "1920x1080 Lanczos resampling of this plate, the size the compositor preview reads; no other change"
-   },
-   "ledger_date": "2026-12-23 (date the row was recorded, from git history of this ledger; no separate creation time on file)"
-  },
-  {
    "id": "render-earth-plate-pl-15",
    "kind": "visual",
    "used_in": [
@@ -11476,34 +11091,6 @@
    }
   },
   {
-   "id": "ai-still-ocean-first-image",
-   "kind": "image",
-   "used_in": "private masters V13 and V14 (end sequence) and release/media/earth-short-2.mp4; not in master V15, whose end-sequence preview is the film's own shot 64 render",
-   "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
-   "sha256": "3c540e1bb40d3f90f95cf5b4cf43009f86960a840596d07d7a0d38bc35128e09",
-   "licence": "Model card states Apache-2.0 and that the model can be used for commercial purposes (as recorded on 23 December 2026). The provider's and the maker's terms pages were not read.",
-   "licence_evidence": {
-    "path": "@repo/production/audiovisual/ocean-turned-fresh/stills/ocean-first-image-v1.json",
-    "sha256": "6fea0d84f8566d6ee315effdf3526c5ed4f8f0c2ad62c7621789cc3dbce54cae",
-    "what": "the still's record: model, card revision, quoted card sentence, prompt, processing and what was not read",
-    "full_text_verified": false
-   },
-   "commercial_use": "unverified",
-   "regions": [],
-   "attribution": null,
-   "ai_generated": true,
-   "notes": "Added 24 December 2026 by the release preparer of V13: a record of what the film uses, not a rights review. AI-generated, not a photograph. Model @cf/black-forest-labs/flux-1-schnell on Cloudflare Workers AI, free allowance. The card page is gated (HTTP 401 on 24 December), so its text is not on file. Seed not accepted by the endpoint. Commercial use and territory are not established.",
-   "origin": "ai_generated",
-   "ownership_claim": "none_asserted",
-   "exclusive_claim": false,
-   "dependencies": [],
-   "generation_record": {
-    "path": "@repo/production/audiovisual/ocean-turned-fresh/stills/ocean-first-image-v1.json",
-    "sha256": "6fea0d84f8566d6ee315effdf3526c5ed4f8f0c2ad62c7621789cc3dbce54cae"
-   },
-   "ledger_date": "2026-12-23 (date the still was generated: field 'made' of its record ocean-first-image-v1.json)"
-  },
-  {
    "id": "logo-earnalism-lockup",
    "kind": "image",
    "used_in": "top-right watermark (the emblem alone, cut from the lockup) on the film, Shorts and thumbnails",
@@ -11967,9 +11554,13 @@
    "bytes": 69816,
    "licence": "SIL Open Font License 1.1 (Noto Serif Bengali, fontsource package 5.3.0)",
    "licence_evidence": {
-    "path": "@repo/static/maison/fonts/fontsource-noto-serif-bengali-5.3.0-OFL.txt",
+    "path": "rights/licences/noto-serif-bengali-5.3.0-OFL-LICENSE.txt",
     "sha256": "c0d17a4a6f928d78749dbebfa9d2953b6086c2a1f64cdd1e450cc77fb8199b32",
-    "what": "the licence file shipped beside the font"
+    "url": "https://registry.npmjs.org/@fontsource/noto-serif-bengali/-/noto-serif-bengali-5.3.0.tgz",
+    "issuer": "Fontsource (npm package; copyright The Noto Project Authors)",
+    "fetched_at": "2026-12-25T19:28:42Z",
+    "version": "5.3.0",
+    "what": "package/LICENSE of the publisher's npm package; its font file package/files/noto-serif-bengali-bengali-500-normal.woff2 equals the row's bytes"
    },
    "commercial_use": "yes",
    "regions": [
@@ -11983,7 +11574,14 @@
    "attribution": null,
    "ai_generated": false,
    "dependencies": [],
-   "notes": "Added 25 December 2026 so the build's rights-first check can trace this file; not a rights review. The licence permits use and embedding; the font may not be sold by itself."
+   "notes": "Added 25 December 2026 so the build's rights-first check can trace this file; not a rights review. The licence permits use and embedding; the font may not be sold by itself.",
+   "file": "rights/fonts/noto-serif-bengali-500.woff2",
+   "rights_review_evidence": [
+    {
+     "path": "rights/reviews-20261225-release/font-noto-serif-bengali-500.json",
+     "sha256": "1b578d8f637ccba312193e98fde8c853cdbe48e6884a83ab317d3b5b0318c287"
+    }
+   ]
   },
   {
    "id": "render-earth-plate-pl-12",
@@ -14213,5 +13811,18 @@
    "PL-9 1080 finishing step has no log",
    "PL-3 4K has no execution log and was not re-rendered"
   ]
+ },
+ "updates_20261225_release_review_removed": {
+  "removed": [
+   "commons-land-shallow-topo-3840",
+   "derived-cloud-map-3840-diagrams",
+   "night-lights-commons",
+   "derived-night-soft",
+   "ai-still-ocean-first-image",
+   "render-earth-plate-pl-14",
+   "voice-narration-master-v5"
+  ],
+  "why": "Superseded inputs of earlier cuts: not used by version 7 or by the version 20 Shorts (media under release/media/v20). Their commercial use had not been verified. Removed under owner section CU (replace or remove). The V13 Shorts under release/media are not to be published. The rows stay readable in git history.",
+  "by": "AI reviewer (made none of the film's assets; not the owner, not a lawyer)"
  }
 }
