@@ -1,0 +1,32 @@
+{
+ "schema": "earth-stops.baseline-manifest/1",
+ "dated": "2026-12-25T20:04:51Z",
+ "what": "Version 7: wind-belt globe featureless, plates with today's clouds, shots 5 and 13 framed larger, planet-size measure corrected; narration, sound and timing unchanged from version 6.",
+ "master": {
+  "file": "master-v22/media/private-master-v22.mp4",
+  "sha256": "43fc7d23608c08b5dd8816e63ba646d1bbdc03d2be1137a0c0e0ceba1c43ed1e",
+  "bytes": 319140836,
+  "frames": 13323,
+  "duration_s": 555.125
+ },
+ "check_report": {
+  "file": "master-v22/records/check-master-v22.json",
+  "sha256": "da0b2ee7a0ef0b971e033523be7755afecccc5a6b30676ff9dd9741560ba3d93"
+ },
+ "planet_measure": {
+  "file": "master-v22/records/rd4-v22.json",
+  "sha256": "1fe1a6d350a5e375803c6d96eeaae8bd5e02e31c3e02a960af56007e2f4c69d4"
+ },
+ "inputs": {
+  "master-v22/edl/edl-v22-master.json": "e0251e88747cfbe12a4e9daac22d96a3d66f21aeb0d44a523c124b69d0e65310",
+  "master-v22/inputs/build-inputs.json": "2cb5363c42de8b6e36cf7e0a53709600e6b56c79f137d7b8fe8f96996dd4155f",
+  "master-v22/inputs/picture-fixes.json": "c05de15cc083376a2874f9747422714b609756e14b1268be127cef51cc24aa7f",
+  "master-v22/inputs/fix-clips.json": "65d0d6398c37c76616be1eb244044e8ffe58d749e92f15a268eb241a6e8e4ef8",
+  "captions/earth-stops-v7.6.en.srt": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea"
+ },
+ "not_done": [
+  "no real-time viewing",
+  "five dimensions scored by a reviewer that heard nothing",
+  "rights and release records incomplete"
+ ]
+}

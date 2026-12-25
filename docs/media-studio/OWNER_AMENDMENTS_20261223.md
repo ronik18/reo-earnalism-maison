@@ -1269,3 +1269,16 @@ Reading: the owner's authorisation of Earnalism's commercial use of the Earth fl
 condition of sections G and CJ as a condition on the authorisation itself. It applies to the Earth script only. It is not a
 rights clearance, a factual verification, a claim of exclusive copyright ownership, a waiver of provider terms or
 third-party rights, or permission to publish; every release check stands.
+
+## DH. A version 8 of Earth (25 December 2026)
+
+Asked by the session: "Do you approve a version 8 of Earth to fix its picture faults?" The owner answered, word for word:
+"Approve version 8".
+
+What the owner had been told: version 7 scored 88.2 against a pass mark of 90; a version 8 needs a contract update that allows
+one more revision, and at most one more Gemini picture request, since the sound review still applies if the sound is
+unchanged; it may not pass.
+
+Reading: one more revision, version 8 only, with the contract changed in the revision figure and nothing else; narration,
+sound and captions unchanged; at most one Gemini picture request for the version 8 master, inside the existing US$8 soft and
+US$10 hard month limits, one ledger reservation, no retry. No pass mark, floor, row or publication rule changes.

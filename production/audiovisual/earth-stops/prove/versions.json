@@ -210,6 +210,35 @@
     "wall_hours": 52
    },
    "note": ""
+  },
+  {
+   "version": "v7",
+   "film_sha256": "43fc7d23608c08b5dd8816e63ba646d1bbdc03d2be1137a0c0e0ceba1c43ed1e",
+   "film_path": "production/audiovisual/earth-stops/master-v22/media/private-master-v22.mp4",
+   "duration_s": 555.125,
+   "registered_at": "2026-12-25T20:04:52Z",
+   "by": "Claude session",
+   "contract_version": 17,
+   "contract_sha256": "cfbaa50305fc42568587c712a88efe61f79271319a410406b4e81ca86dd641ee",
+   "predates_contract": false,
+   "manifest": [
+    {
+     "path": "master-v22/records/v7-manifest-20261225.json",
+     "sha256": "2d85fae4d612c00564bd000296d445f8bf6e12f74001851709fac225d1d7d774"
+    },
+    {
+     "path": "master-v22/edl/edl-v22-master.json",
+     "sha256": "e0251e88747cfbe12a4e9daac22d96a3d66f21aeb0d44a523c124b69d0e65310"
+    }
+   ],
+   "spend": {
+    "iterations": 6,
+    "colab_cu": 0.6,
+    "modal_usd": 0,
+    "hosted_credits": 8890,
+    "wall_hours": 63
+   },
+   "note": ""
   }
  ]
 }
