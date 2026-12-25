@@ -291,18 +291,79 @@ EMBLEM_AREA = (1752, 168)                                  # nothing right of x 
 COLLECT = None                                             # --check: breaches are gathered here instead of raising
 
 
+# No word before it is spoken: each label's first spoken word in its shot (timing-v7), or None for tags, notes and
+# words carried over from the shot before.  A label missing from this table is refused.
+SPOKEN = {
+    15: {"Case 2: a slow fade": "Case", "spin": "Spin", "depends on": "depends", "how slowly": "depends"},
+    16: {"Case 2: a slow fade": None, "spin": None, "depends on": None, "how slowly": None, "schematic, not to scale": None,
+         "6,378 km": "6,378", "6,357 km": "6,357", "about 21 km": "about"},
+    48: {"Case 3: no spin left": None, "direction only, not to scale, no timescale": None, "exaggerated": None,
+         "runs backwards": "run"},
+    49: {"Today": None, "not to scale": None, "The satellites": "the", "altitude": "35,786", "35,786 km": "35,786",
+         "hovers over": "hovers", "one spot": "hovers"},
+    50: {"Case 3: no spin left": None, "not to scale": None, "Kepler's third law": "Kepler's", "period depends": "period",
+         "on size": "period", "ground:": "stopped", "not turning": "stopped", "23 h 56 min": "23",
+         "passing place after place": "sweeping",
+         "hovering": "instead"},          # the struck word stands for the spoken "instead of hovering"
+    51: {"Today": None, "Could anything really do this?": "Could", "the energy in Earth's spin": "the",
+         "2.14 \u00d7 10": "2.14", "29": "2.14", "J": "2.14", "=": "equals", "roughly": "roughly", "360": "360",
+         "million years": "million", "of the world's total energy supply": "of",
+         "at the 2024 rate": "of"},       # second line of one spoken sentence; it starts after that sentence does
+    52: {"Case 3: no spin left": None, "To stop the whole planet": "To", "something outside Earth": "something",
+         "would have to take that spin away": "would", "This film does not claim": "This",
+         "any way to make it happen": "any"},
+}
+LEAD = 6                                                   # frames a fade may run ahead of its word
+NOW, LINE, BOXES, BODIES = None, None, [], []
+
+
+@lru_cache(maxsize=None)
+def word_frame(n, word):
+    """The frame, local to shot n, at which `word` is first spoken in it."""
+    tm = json.loads((EARTH / "timing/timing-v7.json").read_text(encoding="utf-8"))
+    sh = next(x for x in tm["shots"] if x["shot"] == n)
+    w, plain = tm["words"], lambda q: q.strip(".,:;?!").lower()
+    k = next(k for k in range(sh["first_word"] - 1, sh["last_word"]) if plain(w["text"][k]) == plain(word))
+    return round(w["start_s"][k] * FPS) - sh["start_frame"]
+
+
+def refuse(key, msg):
+    if COLLECT is None:
+        raise ValueError(f"REFUSED: shot {NOW[0] if NOW else '?'}: {msg}")
+    COLLECT.append((key, msg))
+
+
+def spoken(label):
+    """Refuse a label shown before its first spoken word."""
+    if NOW is None:
+        return
+    n, i = NOW
+    if label not in SPOKEN[n]:
+        refuse(label, f"{label!r} has no entry in the spoken-word table")
+    elif SPOKEN[n][label] is not None:
+        at = word_frame(n, SPOKEN[n][label])
+        if i < at - LEAD:
+            refuse(label, f"{label!r} shows at frame {i}, before {SPOKEN[n][label]!r} is spoken at {at}")
+
+
+def uncrossed():
+    """Refuse a satellite or Moon over any text box of the frame."""
+    for body, a0, b0, a1, b1 in BODIES:
+        for what, x0, y0, x1, y1 in BOXES:
+            if a0 < x1 and a1 > x0 and b0 < y1 and b1 > y0:
+                refuse(f"{body} over {what}", f"the {body} crosses {what!r}")
+
+
 def inside(what, x0, y0, x1, y1):
     """Refuse any text or label box that leaves title-safe or enters the emblem area."""
+    BOXES.append((what, x0, y0, x1, y1))
     why = []
     if x0 < SAFE[0] or y0 < SAFE[1] or x1 > SAFE[2] or y1 > SAFE[3]:
         why.append("leaves title-safe")
     if x1 > EMBLEM_AREA[0] and y0 < EMBLEM_AREA[1]:
         why.append("enters the emblem area")
     if why:
-        msg = f"{what!r} {' and '.join(why)}: ({x0:.0f},{y0:.0f})-({x1:.0f},{y1:.0f})"
-        if COLLECT is None:
-            raise ValueError("REFUSED: " + msg)
-        COLLECT.append((what, msg))
+        refuse(what, f"{what!r} {' and '.join(why)}: ({x0:.0f},{y0:.0f})-({x1:.0f},{y1:.0f})")
 
 
 FONTS = {"r": "Inter-Regular.otf", "m": "Inter-Medium.otf", "s": "Inter-SemiBold.otf", "b": "InterDisplay-Bold.otf"}
@@ -331,6 +392,7 @@ def text(img, s, x, y, px, colour=INK, alpha=1.0, face="m", align="left", shadow
     """Text with its left (or right / centre) baseline at (x, y); a soft dark shadow keeps it readable over a picture."""
     if alpha <= 0.003:
         return
+    spoken(LINE or s)
     m, dx, dy = _sprite(s, face, px)
     if align != "left":
         w = width_of(s, face, px)
@@ -348,8 +410,9 @@ def text(img, s, x, y, px, colour=INK, alpha=1.0, face="m", align="left", shadow
 
 
 def tag(img, s):
-    f = font("m", 56 if len(s) < 8 else 52)
-    right = 136 + f.getlength(s) + 30
+    px = 56 if len(s) < 8 else 57 if s.startswith("Case 2") else 52      # Case 2: the size of version 6 and shot 17
+    f = font("m", px)
+    right = 703 if px == 57 else 136 + f.getlength(s) + 30
     box = (110, 67, int(right), 150)
     inside(s + " (tag)", *box)
     k = 3
@@ -359,12 +422,14 @@ def tag(img, s):
     a = np.asarray(big.resize((box[2] - box[0], box[3] - box[1]), Image.LANCZOS), np.float32) / 255.0
     roi = img[box[1]:box[3], box[0]:box[2]]
     roi[:] = roi * (1 - a[..., 3:]) + a[..., :3] * a[..., 3:]
-    text(img, s, 136, 128 if len(s) < 8 else 127, 56 if len(s) < 8 else 52, INK, shadow=0)
+    x = (110 + 703 - f.getlength(s)) / 2 if px == 57 else 136
+    text(img, s, x, 127 if px == 52 else 128, px, INK, shadow=0)
 
 
 def words(img, s, x, y, px, t, t0, step=0.13, colour=INK, face="m", alpha=1.0, amber=None):
     """The line word by word from t0. amber=(word, time) turns that word amber."""
-    cur = x
+    global LINE
+    cur, LINE = x, s
     for i, w in enumerate(s.split(" ")):
         a = ease(t, t0 + i * step, t0 + i * step + 0.3) * alpha
         c = colour
@@ -373,6 +438,7 @@ def words(img, s, x, y, px, t, t0, step=0.13, colour=INK, face="m", alpha=1.0, a
             c = tuple(lerp(np.array(colour), np.array(AMBER), u))
         text(img, w, cur, y, px, c, a, face)
         cur += width_of(w + " ", face, px)
+    LINE = None
     return cur
 
 
@@ -458,6 +524,8 @@ def shot48(i):
         fast = ease(t, 4.27, 4.8)
         if fast > 0:                                       # the Moon's motion, ahead of it
             arrow(img, [pol(rm, a) for a in np.linspace(theta + 8, theta + 8 + 24 * fast, 30)], 6.0, SKY, fast)
+        if m_a > 0.05:
+            BODIES.append(("Moon", mx - 36, my - 36, mx + 36, my + 36))
         ball(img, mx, my, 36.0, (0.76, 0.74, 0.71), L48, m_a)
     spin = ease(t, 10.67, 12.6)
     if spin > 0:                                           # Earth's spin starting to grow, eastward; no end state
@@ -493,6 +561,8 @@ def sat_icon(img, c, alpha=1.0, k=1.5):
     if alpha <= 0.003:
         return
     x, y = c
+    if alpha > 0.05:
+        BODIES.append(("satellite", x - 52 * k - 2, y - 14 * k - 2, x + 52 * k + 2, y + 14 * k + 2))
     disc(img, c, 20 * k, SKY, 0.30 * alpha, glow=0.55)
     q = lambda dx, dy: (x + dx * k, y + dy * k)
     for s in (-1, 1):
@@ -568,16 +638,16 @@ def shot49(i):
         spot_mark(img, LON0, lat0, sat_a)
         hov = ease(t, 4.4, 5.2)
         if hov > 0:
-            tether(img, LON0, lat0, hov, phase=26 * t, pulse=((t - 4.4) / 1.5) % 1.0)
+            tether(img, LON0, lat0, hov, phase=26 * t)
         sat_icon(img, proj(LON0, ORBIT, lat0)[0], sat_a)
     tag(img, "Today")
-    text(img, "The satellites", 136, 252, 66, INK, ease(t, 0.15, 0.55))
-    text(img, "altitude", 1800, 252, 56, INK, ease(t, 2.4, 2.8), align="right")
-    text(img, "35,786 km", 1800, 320, 56, INK, ease(t, 2.4, 2.8), align="right")
-    a = ease(t, 5.6, 6.0)
+    text(img, "The satellites", 136, 252, 66, INK, ease(t, 0.25, 0.65))
+    text(img, "altitude", 1800, 252, 56, INK, ease(t, 3.35, 3.75), align="right")
+    text(img, "35,786 km", 1800, 320, 56, INK, ease(t, 3.35, 3.75), align="right")
+    a = ease(t, 7.65, 8.0)
     text(img, "hovers over", 136, 920, 60, INK, a)
     text(img, "one spot", 136, 996, 60, INK, a)
-    not_to_scale(img, ease(t, 2.0, 2.5), 1800, 850)
+    not_to_scale(img, ease(t, 2.0, 2.5), 1092, 130)
     return img
 
 
@@ -643,11 +713,11 @@ def shot50(i):
         stroke(img, [ringpts(0, 2 * math.pi)], 5.0, NOTE, 0.35 * c)
         if gone > 2:
             stroke(img, [ringpts(0, math.radians(gone))], 7.0, SKY, c)
-    h = ease(t, 12.5, 12.75)                               # struck by 12.95 s: about 2.5 s on screen, riding with the satellite
+    h = ease(t, 13.25, 13.5)                               # with "instead of hovering": about 1.8 s on screen, beside the satellite
     if h > 0:
         hx, hy = max(312.0, sat[0] - 300.0), min(978.0, sat[1] + 150.0)
-        chip(img, "hovering", hx, hy, 56, h, strike=ease(t, 12.6, 12.95))
-    not_to_scale(img, 1.0, 1800, 850)
+        chip(img, "hovering", hx, hy, 56, h, strike=ease(t, 13.6, 13.9))
+    not_to_scale(img, 1.0, 1092, 130)
     return img
 
 
@@ -793,17 +863,17 @@ def shot15(i):
     s = ease(t, 0.8, 1.7)                                  # the tile shrinks into the corner tag
     name = "Case 2: a slow fade"
     if s < 1:
-        px = int(round(lerp(76, 52, s)))
+        px = int(round(lerp(76, 57, s)))
         w = width_of(name, "m", px)
         x0, y0 = lerp(C15[0] - w / 2 - 34, 110, s), lerp(C15[1] - 70, 67, s)
-        x1, y1 = x0 + w + lerp(68, 56, s), y0 + lerp(140, 83, s)
+        x1, y1 = x0 + w + lerp(68, 703 - 110 - width_of(name, "m", 57), s), y0 + lerp(140, 83, s)
         inside(name + " (tile)", x0 - 1, y0 - 1, x1 + 1, y1 + 1)
         fill(img, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], (0.063, 0.094, 0.133), 0.94)
         stroke(img, [[(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]], 2.0, (0.42, 0.45, 0.51))
         text(img, name, (x0 + x1) / 2, (y0 + y1) / 2 + px * 0.35, px, INK, align="centre", shadow=0)
     else:
         tag(img, name)
-    dial(img, (1530.0, 450.0), 150.0, t, ease(t, 0.8, 1.3))
+    dial(img, (1530.0, 450.0), 150.0, t, ease(t, 1.1, 1.5))
     a = ease(t, 5.0, 5.4)
     text(img, "depends on", 1530, 720, 72, INK, a, align="centre")
     text(img, "how slowly", 1530, 812, 72, INK, a, align="centre")
@@ -861,7 +931,7 @@ def shot16(i):
         stroke(img, [[c, (c[0], c[1] - B1 * q)]], 5.0, INK, a)
         disc(img, (c[0], c[1] - B1 * q), 8, INK, a)
     text(img, "6,357 km", c[0], 270, 56, INK, ease(t, 8.61, 9.0), align="centre")
-    d = ease(t, 12.6, 13.0)
+    d = ease(t, 13.1, 13.45)
     if d > 0:
         stroke(img, [[(c[0] + (A1 + B1) / 2, c[1]), (c[0] + (A1 + B1) / 2, 808)]], 2.6, INK, d)
         text(img, "about 21 km", 1800, 848, 56, INK, d, align="right")
@@ -872,8 +942,18 @@ SHOTS = {15: shot15, 16: shot16, 48: shot48, 49: shot49, 50: shot50, 51: shot51,
 
 
 # ------------------------------------------------------------------ output
+def compose(n, i):
+    global NOW
+    NOW = (n, i)
+    BOXES.clear()
+    BODIES.clear()
+    img = SHOTS[n](i)
+    uncrossed()
+    return img
+
+
 def frame(n, i):
-    img = SHOTS[n](i) * _vignette()
+    img = compose(n, i) * _vignette()
     rng = np.random.default_rng([2126, n, i])              # one level of dither, so the dark gradients do not band
     return np.clip(img * 255.0 + rng.random((H, W, 1), dtype=np.float32) - 0.5 + 0.5, 0, 255).astype(np.uint8)
 
@@ -887,14 +967,14 @@ def sha(p):
 
 
 def check(shots):
-    """Every frame's text and label boxes against title-safe and the emblem (the globe is not drawn)."""
+    """Every frame against title-safe, the emblem, the spoken words and the moving bodies (the globe is not drawn)."""
     global globe, COLLECT
     keep, globe, COLLECT, bad = globe, lambda *a, **k: None, [], 0
     for n in shots:
         seen = {}
         for i in range(FRAMES[n]):
             COLLECT.clear()
-            SHOTS[n](i)
+            compose(n, i)
             for what, msg in COLLECT:
                 seen.setdefault(what, [i, i, msg])[1] = i
         for what, (first, last, msg) in seen.items():

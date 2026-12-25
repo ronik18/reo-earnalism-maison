@@ -105,3 +105,44 @@ Luminance is the mean of the whole frame (0 to 255), last frame to first frame.
 - 16: "about 21 km" earlier; smaller corner tag.
 - 50: the satellite crosses "not to scale"; "hovering" appears before it is spoken.
 - 48, 49, 51, 52: nothing found that is worse.
+
+## Retest: shots 15, 16, 49 and 50 after the fixes
+
+Same reviewer, same limits: decoded frames only, nothing watched in real time, nothing heard. The rows below are for the
+re-rendered files. 48, 51 and 52 still have the hashes in the first table.
+
+| Shot | sha256 | Verdict |
+|---|---|---|
+| 15 | 5937d63c676ee58f4a436a528ce6cc18d2805ce877a09193280075be38740579 | ACCEPT AS CLIP |
+| 16 | 1411ed5c4b7ef3f1c03c42fc50e126721572ae4cfb8ae44a7d8c28870e66e5be | ACCEPT AS CLIP |
+| 49 | 01e181fad532f1074b23abe7d4e9c2cf5fe58d67bf17010f0a18b6d7c11f3349 | ACCEPT AS CLIP |
+| 50 | ded510d7527b62770bb984d600cbdb672ddaffd657a485970450fe11a9f39dc9 | ACCEPT AS CLIP |
+
+All four: frame counts 169, 362, 234 and 362; full decode with no errors; first frame not empty; emblem area clear; no
+jump or identical consecutive frame found; text inside title-safe.
+
+| First-round finding | Seen on the new frames |
+|---|---|
+| 16, "about 21 km" early | Fixed: appears at frames 316 to 317 ("about" 316). |
+| 15 and 16, corner tag small | Fixed: box right edge at 703 as on shot 17. The text sits about 5 px to the right of 17's. |
+| 49, altitude early | Fixed: frames 82 to 85 ("35,786" 82). |
+| 49, "hovers over one spot" early | Fixed: frames 185 to 188 ("hovers" 186); on screen about 2 s. |
+| 49, dot on the tether | Fixed: gone. |
+| 50, satellite over "not to scale" | Fixed: note at top centre in 49 and 50; the satellite does not cross it or any other fixed label. |
+| 50, "hovering" early | Fixed: fades in from about frame 319 ("instead" 318), full by 324, struck by 333 ("hovering" 330). |
+
+Further cues: 15 "spin" now appears at frames 28 to 31 (spoken 31). 49 "The satellites" at frames 8 to 10 (spoken from
+11). Both pass.
+
+Notes, none blocking:
+
+- **50.** "hovering" is on screen about 1.7 s, struck for about 1.2 s: longer than version 6, shorter than the still-stage
+  request of about 2.5 s.
+- **50.** From about frame 276 "not to scale" sits about 15 px above the "passing place after place" chip and could be read
+  as belonging to it. They do not overlap.
+- **49.** The tether's dashes still creep toward the spot at about 1 px a frame, as in version 6. I did not raise this in
+  the first round. It is much weaker than the dot that was removed; if 49 is rendered again, holding them still would
+  remove the last hint of a signal.
+
+Joins: 16 to 17 now reads **same** as version 6 (the tag no longer changes size; the light step is still larger, 36.0 to
+18.9). 14 to 15 is unchanged from the first round, 15 to 16 matches, and "not to scale" holds in place across 49 to 50.

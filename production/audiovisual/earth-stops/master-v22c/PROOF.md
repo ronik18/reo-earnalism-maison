@@ -13,7 +13,7 @@ code-drawn stars, Inter from `rights/fonts/`. The specular hot spot is much weak
 | 16 | Same globe, still slowing; equator and polar axis draw on the globe as each radius is named; larger inset goes from circle to flattened shape at "bulges" | same |
 | 48 | Clouded globe, system about 1.1 times larger; ends on the globe 49 starts from | one world, cut 48 to 49 |
 | 49 | Globe grows to 660 px (61 per cent of frame height), rings leave the one spot, stars and sunlight move with the turning-ground frame | G04, 6:32 to 7:23 |
-| 50 | Same large globe and ring; equator lights behind the passing satellite, twelve places light in turn, label "passing place after place" above the ring; struck "hovering" rides below the satellite from 12.5 s (struck by 12.95 s, about 2.5 s on screen) | G04, G07, 6:32 to 7:23 |
+| 50 | Same large globe and ring; equator lights behind the passing satellite, twelve places light in turn, label "passing place after place" above the ring; struck "hovering" sits beside the satellite from 13.25 s (struck by 13.9 s, about 1.8 s on screen) | G04, G07, 6:32 to 7:23 |
 | 51 | Starts on 50's exact framing; ring, tether and lit equator fade as the globe comes forward; disc mostly lit | G04, cut 50 to 51 |
 | 52 | Disc mostly lit; no spin arrow or chip; push-in 6 per cent | half-dark globe 7:13 to 7:23 |
 
@@ -29,11 +29,11 @@ code-drawn stars, Inter from `rights/fonts/`. The specular hot spot is much weak
 
 | File | Frames | sha256 |
 |---|---|---|
-| `shot-15-finished.mp4` | 169 | `bbc5f8e4e6193b94b472c5fe7686994b2e6461373ae02139f86efcb999a99e67` |
-| `shot-16-finished.mp4` | 362 | `f5ff4b17118a95fd31880070d39647b32deecaa89c0ca458448c9ea3ae729619` |
+| `shot-15-finished.mp4` | 169 | `5937d63c676ee58f4a436a528ce6cc18d2805ce877a09193280075be38740579` |
+| `shot-16-finished.mp4` | 362 | `1411ed5c4b7ef3f1c03c42fc50e126721572ae4cfb8ae44a7d8c28870e66e5be` |
 | `shot-48-finished.mp4` | 306 | `906c5ad0f16468aacd1be433ad89157bd540320ddef698ad5e583c4e87bc2e2c` |
-| `shot-49-finished.mp4` | 234 | `e6ed2a3fd91330ca99f37f66e9f9c9c02e2746ab8b55f0f0c40ae139ef25e9ca` |
-| `shot-50-finished.mp4` | 362 | `cddafdf3e6940644d6281faf5d8a1ad7d8209a9b5517b128d9721e256ea4cd19` |
+| `shot-49-finished.mp4` | 234 | `01e181fad532f1074b23abe7d4e9c2cf5fe58d67bf17010f0a18b6d7c11f3349` |
+| `shot-50-finished.mp4` | 362 | `ded510d7527b62770bb984d600cbdb672ddaffd657a485970450fe11a9f39dc9` |
 | `shot-51-finished.mp4` | 382 | `838d40bd3fb4d99f6cb68160877d89ce022533ca6cab1448f9ecb78b5429bcc6` |
 | `shot-52-finished.mp4` | 238 | `2627167cefa892018503c2ee31e29a3e840853268d0164fa1a00e68551e712b6` |
 
@@ -54,6 +54,21 @@ The "hovering" chip ended below title-safe. It is now 56 px, sits further left o
 render code raises on any text or label box outside x 96 to 1824, y 54 to 1026, or inside the emblem area (right of 1752
 and above 168). `rev_v22c.py --check` passed every frame of all seven shots. Only shot 50 was rendered again. The other
 six manifests name the script as it was before this change, which added only the checks for their shots.
+
+## Clip-review fixes (v7c-clips-review-20261225.md)
+
+- 15 and 16: the "Case 2: a slow fade" tag is at version 6's size (57 px, box ending x 703).
+- 16: "about 21 km" and its leader from 13.1 s.
+- 49: altitude and figure from 3.35 s, "hovers over one spot" from 7.65 s, no pulse on the tether.
+- 49 and 50: "not to scale" at the top centre.
+- 50: "hovering" from 13.25 s, struck 13.6 to 13.9 s. No word before it is spoken wins over the longer hold.
+- Found by the new rule, not by the review: the dial and "spin" in 15 now start at 1.1 s (was 0.8 s), and "The
+  satellites" in 49 at 0.25 s (was 0.15 s).
+
+The render code now refuses (raises) a label shown more than 6 frames before its first spoken word (`timing-v7.json`,
+table `SPOKEN`; a label not in the table is refused), and a satellite or Moon over any text box. `--check` over every
+frame of the seven shots: 0 breaches. Only 15, 16, 49 and 50 were re-rendered; the manifests of 48, 51 and 52 name the
+earlier script. The check tests onsets and boxes only, not whether later words of a line run ahead of the voice.
 
 ## Not done or not checked
 
