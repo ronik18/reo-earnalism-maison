@@ -766,6 +766,66 @@
    "covers": [],
    "gate": null,
    "status": "open"
+  },
+  {
+   "id": "LR-056",
+   "date": "2026-12-25",
+   "title": "A fade never cuts a moving element short",
+   "what": "A shot's closing fade cut off arrows that were still on their way.",
+   "evidence": "docs/media-studio/direction/earth/v21a-clips-review-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-057",
+   "date": "2026-12-25",
+   "title": "Things that move together share one speed",
+   "what": "Icons carried by the ground or air moved at a different speed from the thing carrying them.",
+   "evidence": "docs/media-studio/direction/earth/v21a-clips-review-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-058",
+   "date": "2026-12-25",
+   "title": "A schematic end state is physically possible",
+   "what": "A simplified end picture showed a shape of the sea that could not happen.",
+   "evidence": "docs/media-studio/direction/earth/v21a-clips-review-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-059",
+   "date": "2026-12-25",
+   "title": "Diagram globes share the film's lighting and map",
+   "what": "Redrawn diagrams used flat discs, a banded ball and a glossy cloudless Earth beside the film's lit, textured globes, and read as another film. Look at each redrawn passage beside the shots around it.",
+   "evidence": "docs/media-studio/direction/earth/full-master-review-d054bd150369-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-060",
+   "date": "2026-12-25",
+   "title": "A shot does not open on an empty frame",
+   "what": "Several shots began almost black before their subject faded up, so the picture pulsed dark. Testable: the first frame of each shot.",
+   "evidence": "docs/media-studio/direction/earth/full-master-review-d054bd150369-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-061",
+   "date": "2026-12-25",
+   "title": "A figure is on screen long enough to read",
+   "what": "A second figure and its bar were up for about two seconds.",
+   "evidence": "docs/media-studio/direction/earth/full-master-review-d054bd150369-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
   }
  ]
 }

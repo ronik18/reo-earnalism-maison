@@ -1,0 +1,27 @@
+{
+ "schema": "earth-stops.baseline-manifest/1",
+ "dated": "2026-12-25T09:39:35Z",
+ "what": "Version 6: diagram passages redrawn in code (17 shots), new end card and end sequence v10; narration, sound and timing unchanged from version 5.",
+ "master": {
+  "file": "master-v21/media/private-master-v21.mp4",
+  "sha256": "d054bd15036935ebda2b1e7f356e19ecfc90287662b4468feec789d2f0576a00",
+  "bytes": 318485937,
+  "frames": 13323,
+  "duration_s": 555.125
+ },
+ "check_report": {
+  "file": "master-v21/records/check-master-v21.json",
+  "sha256": "4849e6631f6ac3cadb81d2acff5800117d856b4e06bb29afdca82f4038af47be"
+ },
+ "inputs": {
+  "master-v21/edl/edl-v21-master.json": "ea61e27fe08c7be4f98d49b49820829327794cddbd3312515ad8b6327aa2aa73",
+  "master-v21/inputs/build-inputs.json": "1501b0056ea9dc483b9529db464896a6c8d331f463a4b541fde7bcab233df44c",
+  "master-v21/inputs/picture-fixes.json": "5c1add274531fe418fe9ae9cf7a80fe39b10c8a4dfbb7d1028354833ca1ced7e",
+  "master-v21/inputs/fix-clips.json": "d510a9254e5ecd431deb914e070742be70feef4c98ce5dc0e56ab1b5225c1d8f",
+  "captions/earth-stops-v7.6.en.srt": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea"
+ },
+ "not_done": [
+  "sound not heard",
+  "contract version 15 is a draft, not frozen"
+ ]
+}
