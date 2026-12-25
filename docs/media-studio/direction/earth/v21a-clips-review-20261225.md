@@ -1,6 +1,8 @@
 # Earth version 6, maker A's seven clips: independent clip review (25 December 2026)
 
-Reviewer: a model (Claude) that did not make these clips. **I cannot watch in real time and cannot hear.** This rests on
+Reviewer: a Claude model (Sonnet 5.6) that did not make these clips; it cannot watch in real time or hear.
+
+This rests on
 decoded frames (stills and strips at full size and at 390 px wide, the cuts into and out of each shot), frame-difference
 and motion measurements, the captions v7.6, the word times of `timing/timing-v7.json`, contract v14 and the v6 direction.
 The maker's note was read after the views were formed. Nothing was built, committed or paid for. A passing row is a clip
@@ -118,3 +120,36 @@ and "The panel 'Case 2: a slow fade' with ..." by:
 > Under the corner tag '<case name>', which alone heads that case's answer (no backing card is required), ...
 
 with the rest of each item unchanged. A frozen version is not edited.
+
+## Retest of shots 2, 7, 9 and 55 (same day, after commit 7323cf88)
+
+Same method on the four fixed clips: decoded frames (stills, full-size crops, 390 px), frame differences and the cuts in
+and out. All four hashes match `picture-fixes.json`; each decodes to its frame count (107, 226, 185, 216), with no
+frame-difference spike. Still not watched in real time or heard. The verdicts above for these four refer to the replaced
+files.
+
+- **Shot 2: PASS.** The fade now starts at frame 99. The eastward arrows are at full strength to about frame 100, stay
+  visible to 103 and are gone before the cut; the cut into shot 3 is clean (1.11 levels). This is one frame earlier
+  than I asked for, and enough.
+- **Shot 7: PASS.** "clouds illustrative, about 1,400× real speed" is now on screen with the rate, as a second foot
+  line; it is complete and reads at 390 px.
+- **Shot 9: PASS.** The icons now keep pace with the cloud under them (car about 5.2 pixels a frame; cloud matched at
+  4.8 to 5.8 nearby), and stay on the globe's near face. Minor: late in the shot the person's arrow passes close under
+  the "east" key, without touching it.
+- **Shot 55: PASS.** The faster collapse now ends with a round sea over the bulged rock (1.04 and 1.04), the tag box
+  fits its words, and "rock" is in the brown band (in the last frames its "k" reaches the edge of the thinned sea and
+  stays readable). The dial starts at once.
+
+The recommendations for shots 6 and 54 and the es13 wording above stand; none blocks.
+
+## Clips accepted
+
+| Shot | Clip sha256 | Verdict |
+|---|---|---|
+| 2 | 29c23f79402ddee1c8be5a701e0b42ded5727a00a3c8785a0858de87b0ff2d1b | ACCEPT AS CLIP |
+| 6 | 67707719635164f7fb40b6834776c9e9facd957b70217bde01764b7ffc0b764e | ACCEPT AS CLIP |
+| 7 | dca6c49f6cc10d8363f78ddb5b12d8e3523af258fc6e598c1a42acd34dbde0b2 | ACCEPT AS CLIP |
+| 9 | c58600610c896194b25ec58cc7eec404d56d5336874606b6a1ed96438bf0a993 | ACCEPT AS CLIP |
+| 17 | 901bb903b62a821c8bdab22d65583c0a1467ca65029c706b325744b8b2cb0e69 | ACCEPT AS CLIP |
+| 54 | aaa8cba038906c28df9390684e338317db815d68d14f48015571f3599d885f1c | ACCEPT AS CLIP |
+| 55 | 6ada145812fbea07d8660ab8dc820f0d266e5252485bb1f73e2978241d0f08ee | ACCEPT AS CLIP |
