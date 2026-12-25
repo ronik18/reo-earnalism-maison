@@ -202,6 +202,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/clip-review-v20a-20261225.md"
   },
   {
+   "shot": 17,
+   "folder": "diagram-master-v20a",
+   "file": "shot-17-finished.mp4",
+   "sha256": "24e54fb5d7798e56a60692f5d29fce204ee198621d2de08a14fded3eaf271f44",
+   "bytes": 8800967,
+   "frames": 278,
+   "accepted_by": "independent model reviewer (Claude Sonnet 5.6, a subagent). I am not the maker of these clips and did not read the makers' hand-off notes. I wrote the first review that sent these three back (`clip-review-v20a-20261225.md`).",
+   "evidence": "docs/media-studio/direction/earth/clip-review-v20a2-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/clip-review-v20a2-20261225.md",
+   "replaces": {
+    "sha256": "59ca49bfabcf231aa6f73d2f7497bc58834d774e6096af5afc46ffbe47447e57"
+   }
+  },
+  {
    "shot": 18,
    "folder": "composite-master-v19",
    "file": "shot-18.mov",
@@ -330,6 +344,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v19b-20261225.md"
   },
   {
+   "shot": 28,
+   "folder": "diagram-master-v20a",
+   "file": "shot-28-finished.mp4",
+   "sha256": "a9d11de4e8757c8a885006c138a476f4183a537af0f59153e4622ccf3bec229d",
+   "bytes": 2890425,
+   "frames": 133,
+   "accepted_by": "independent model reviewer (Claude Sonnet 5.6, a subagent). I am not the maker of these clips and did not read the makers' hand-off notes. I wrote the first review that sent these three back (`clip-review-v20a-20261225.md`).",
+   "evidence": "docs/media-studio/direction/earth/clip-review-v20a2-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/clip-review-v20a2-20261225.md",
+   "replaces": {
+    "sha256": "1fa3ed8f45a851daed5069dc3615a89c97772c575baf9839f198070f25e120aa"
+   }
+  },
+  {
    "shot": 29,
    "folder": "composite-master-v19",
    "file": "shot-29.mov",
@@ -341,6 +369,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v19b-20261225.md",
    "replaces": {
     "sha256": "39c996eb38df0f87da969f3b40c8da461834bfa28aff1257c7488e54ad0a1046"
+   }
+  },
+  {
+   "shot": 30,
+   "folder": "diagram-master-v20a",
+   "file": "shot-30-finished.mp4",
+   "sha256": "96057a742a265c004ea300f697d6cb0240df94c81bc66dc62959e49e3d2a5edd",
+   "bytes": 7841482,
+   "frames": 381,
+   "accepted_by": "independent model reviewer (Claude Sonnet 5.6, a subagent). I am not the maker of these clips and did not read the makers' hand-off notes. I wrote the first review that sent these three back (`clip-review-v20a-20261225.md`).",
+   "evidence": "docs/media-studio/direction/earth/clip-review-v20a2-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/clip-review-v20a2-20261225.md",
+   "replaces": {
+    "sha256": "d02a975b9a241071a5394d7d658e95fc29facfe42b8d4ef978d0c410fb08b963"
    }
   },
   {
@@ -520,6 +562,20 @@
    }
   },
   {
+   "shot": 44,
+   "folder": "diagram-master-v20b",
+   "file": "shot-44-finished.mp4",
+   "sha256": "1c4a4d8b1639bde42b82a2b07d15aeeaab8269c7ae8a667db4deb1f455eb7c5e",
+   "bytes": 6667860,
+   "frames": 196,
+   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6, run as a subagent). I am not the maker of these clips and did not read the makers' hand-off notes. I judged decoded stills and frame sheets, at full size and at 390 px wide, not real-time playback or sound. Both files match the hashes below, decode fully (196 and 362 frames) and put nothing under the top-right emblem area.",
+   "evidence": "docs/media-studio/direction/earth/clip-review-v20b2-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/clip-review-v20b2-20261225.md",
+   "replaces": {
+    "sha256": "fbbd04c3e705255bc2765b1ce8eba1deeb63aaef6821ec7ee95b3c8b1beaa970"
+   }
+  },
+  {
    "shot": 45,
    "folder": "composite-master-v19",
    "file": "shot-45.mov",
@@ -577,14 +633,25 @@
   },
   {
    "shot": 49,
-   "folder": "composite-master-v20b",
+   "folder": "composite-master-v15b",
    "file": "shot-49.mov",
-   "sha256": "bd9065f2f1f7f6a9e6093344d7facec445d336e79001d1fcc0ad4bb53b3fa6cc",
-   "bytes": 52984439,
+   "sha256": "1954700eb23072f1c3ce0f33a4a9389a99a5980bc4c7a0bc5db14de9247f1bbe",
+   "bytes": 47275730,
    "frames": 234,
-   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6, run as a subagent). I am not the maker of any of these clips and had not read the makers' hand-off notes when I wrote these verdicts. I judged decoded stills and frame sheets (every frame for the main moving globes), at full size and at 390 px wide, not real-time playback or sound. All 15 files match their listed hashes, decode fully with the listed frame counts, and put nothing under the top-right emblem area in any frame.",
-   "evidence": "docs/media-studio/direction/earth/clip-review-v20b-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/clip-review-v20b-20261225.md"
+   "accepted_by": "independent automated clip review, 24 December (claude-sonnet-5-6; decoded frames only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-a-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-a-20261224.md"
+  },
+  {
+   "shot": 50,
+   "folder": "composite-master-v15b",
+   "file": "shot-50.mov",
+   "sha256": "4c947cc67489cd5861d6045ac0ab62b4b662d0aa6240a97d222ad111951b6259",
+   "bytes": 94428416,
+   "frames": 362,
+   "accepted_by": "independent automated clip review, 24 December (claude-sonnet-5-6; decoded frames only, not watched in real time)",
+   "evidence": "docs/media-studio/direction/earth/release-clips-review-a-20261224.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-a-20261224.md"
   },
   {
    "shot": 51,
