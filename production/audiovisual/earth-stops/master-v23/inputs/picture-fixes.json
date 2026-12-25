@@ -106,47 +106,47 @@
   },
   {
    "shot": 10,
-   "folder": "diagram-master-v22a",
+   "folder": "diagram-master-v23a",
    "file": "shot-10-finished.mp4",
-   "sha256": "079ea8ec96f582fc7a117dc8ba908e61ca5f7912a226a49fb7ea0d5f7da17924",
-   "bytes": 6118837,
+   "sha256": "52e0d7d10c6e59e33ec46d251c1bb74d5ff70e578f0133bf3344cd6b4e2ac980",
+   "bytes": 6189629,
    "frames": 234,
-   "accepted_by": "an AI model working as a separate reviewer agent; I made none of these clips or their code, and I judged decoded frames only.",
-   "evidence": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude) that made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v8a-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8a-clips-review-20261225.md"
   },
   {
    "shot": 11,
-   "folder": "diagram-master-v22a",
+   "folder": "diagram-master-v23a",
    "file": "shot-11-finished.mp4",
-   "sha256": "57fafc2a8417d2b49b49eb27906890f543ecefbf56ac73f0f7d751408c6bfcee",
-   "bytes": 3648755,
+   "sha256": "55985025ec89894ef5ec92715e30a443b82f1d9e9ecbb8d5a727bad33bfef4c6",
+   "bytes": 3639236,
    "frames": 157,
-   "accepted_by": "an AI model working as a separate reviewer agent; I made none of these clips or their code, and I judged decoded frames only.",
-   "evidence": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude) that made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v8a-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8a-clips-review-20261225.md"
   },
   {
    "shot": 12,
-   "folder": "diagram-master-v22a",
+   "folder": "diagram-master-v23a",
    "file": "shot-12-finished.mp4",
-   "sha256": "4e425eef584ea48d5139576be3e567440d162b632500ace2dce598f05c5cb3e0",
-   "bytes": 3872711,
+   "sha256": "d3a4b67d73fcfef1b612a789d3b748b0a8253295e58c20ed19b59ea5b789fdb1",
+   "bytes": 3910177,
    "frames": 166,
-   "accepted_by": "an AI model working as a separate reviewer agent; I made none of these clips or their code, and I judged decoded frames only.",
-   "evidence": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude) that made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v8a-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8a-clips-review-20261225.md"
   },
   {
    "shot": 13,
-   "folder": "composite-master-v22a",
+   "folder": "composite-master-v23a",
    "file": "shot-13.mov",
-   "sha256": "0c3de82619e2eb03c22060f811404a997f80db73e2fb0ae8f345be8c82ca7aa4",
-   "bytes": 199593737,
+   "sha256": "857cabade4991d80e45c93a2672f3a42494b8f1b2884158c603b16444256df21",
+   "bytes": 192557229,
    "frames": 142,
-   "accepted_by": "independent AI review agent (made none of these clips)",
-   "evidence": "docs/media-studio/direction/earth/v7e-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7e-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude) that made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v8a-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8a-clips-review-20261225.md"
   },
   {
    "shot": 14,
@@ -205,14 +205,14 @@
   },
   {
    "shot": 19,
-   "folder": "composite-master-v22c",
+   "folder": "composite-master-v23c",
    "file": "shot-19-finished.mp4",
-   "sha256": "4cc10df82ae1cc164870cb6f51ed61c3054433de4e79c24686ebbdacdc6372cb",
-   "bytes": 4097132,
+   "sha256": "6e419f5eef59f51cb16f27c404562c269037cba512443a6299baee39540317e9",
+   "bytes": 4141141,
    "frames": 279,
-   "accepted_by": "an AI model working as a separate reviewer agent; I made none of these clips or their code, and I judged decoded frames only.",
-   "evidence": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6, a sub-agent) that made none of these clips. 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v8e-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8e-clips-review-20261225.md"
   },
   {
    "shot": 20,
@@ -238,36 +238,36 @@
   },
   {
    "shot": 22,
-   "folder": "composite-master-v22b",
+   "folder": "composite-master-v23b",
    "file": "shot-22-finished.mp4",
-   "sha256": "a827c706f144d117e2c5a05e76b27fccb72e53279f14d68582a2baef600b5287",
-   "bytes": 8540780,
+   "sha256": "a6a35e380dd6e90a51a4dd7d2904b4fd9682287b34fce9735484817ea2156c43",
+   "bytes": 8507482,
    "frames": 302,
-   "accepted_by": "an AI model working as a separate reviewer agent; I made none of these clips or their code, and I judged decoded frames only.",
-   "evidence": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6, a sub-agent) that made none of these clips. 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v8e-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8e-clips-review-20261225.md"
   },
   {
    "shot": 23,
-   "folder": "composite-master-v22b",
+   "folder": "composite-master-v23b",
    "file": "shot-23.mov",
-   "sha256": "ce35dca8e212927ca66764bf39ab9c84afc85509c20e6b1e56230c02355dee97",
-   "bytes": 744968,
+   "sha256": "2686dc43a68eb1e2223eef6d8f5cf5b541e55282c806e63402447aaf868bcac8",
+   "bytes": 702052,
    "frames": 75,
-   "accepted_by": "an AI model that made none of these clips or their code, working from decoded frames; nothing was watched in real time or heard.",
-   "evidence": "docs/media-studio/direction/earth/v7b3-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7b3-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6) that made none of these clips. I did not open the maker's PROOF.md or notes.",
+   "evidence": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md"
   },
   {
    "shot": 24,
-   "folder": "composite-master-v22b",
+   "folder": "composite-master-v23b",
    "file": "shot-24.mov",
-   "sha256": "f8108868a7c07257e0cf91c7df5d645abe23c32169559f72da5eee251b76115e",
-   "bytes": 65710494,
+   "sha256": "7370412934c53b7b4f2f75f0b2eeed58c1934a9434dab4a7edd13f8a615347af",
+   "bytes": 68676561,
    "frames": 88,
-   "accepted_by": "an AI model that made none of these clips or their code, working from decoded frames and proof stills; nothing watched in real time or heard.",
-   "evidence": "docs/media-studio/direction/earth/v7b2-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7b2-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6) that made none of these clips. I did not open the maker's PROOF.md or notes.",
+   "evidence": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md"
   },
   {
    "shot": 25,
@@ -282,36 +282,36 @@
   },
   {
    "shot": 26,
-   "folder": "composite-master-v22c",
+   "folder": "composite-master-v23c",
    "file": "shot-26-finished.mp4",
-   "sha256": "b278f05b2a92897d59a4cc2b3ffcfadb40266491717270b425155c74cae09a57",
-   "bytes": 491392,
+   "sha256": "12167d228a600d1541af2dafd7b6de0528e0a223a27c7746631e785dfeede7e9",
+   "bytes": 494939,
    "frames": 91,
-   "accepted_by": "an AI model working as a separate reviewer agent. I made none of these clips. Nothing was watched in real",
-   "evidence": "docs/media-studio/direction/earth/v7c2-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7c2-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6, a sub-agent) that made none of these clips. 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md"
   },
   {
    "shot": 27,
-   "folder": "composite-master-v22c",
+   "folder": "composite-master-v23c",
    "file": "shot-27-finished.mp4",
-   "sha256": "ba93cf257d8dca8a9f37539005ce1cae064cd5a114627db2847cbb869cd62cb0",
-   "bytes": 874632,
+   "sha256": "a9fd8098b8090225ae0da5a56c69491be7301ebabf7b7cb13b9539a2494d7886",
+   "bytes": 877462,
    "frames": 41,
-   "accepted_by": "an AI model working as a separate reviewer agent; I made none of these clips or their code, and I judged decoded frames only.",
-   "evidence": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6, a sub-agent) that made none of these clips. 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md"
   },
   {
    "shot": 28,
-   "folder": "composite-master-v22b",
+   "folder": "composite-master-v23b",
    "file": "shot-28-finished.mp4",
-   "sha256": "66c2673d29abe03f5acfd966a780cd09ee6ccc19c4c8083118b2b41b7c9b572a",
-   "bytes": 3841256,
+   "sha256": "285e08c55b19e71d63b363572affa8a39497993e9b166d7c458d81ba011d8857",
+   "bytes": 3843235,
    "frames": 133,
-   "accepted_by": "an AI model working as a separate reviewer agent; I made none of these clips or their code, and I judged decoded frames only.",
-   "evidence": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6) that made none of these clips. I did not open the maker's PROOF.md or notes.",
+   "evidence": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md"
   },
   {
    "shot": 29,
@@ -326,14 +326,14 @@
   },
   {
    "shot": 30,
-   "folder": "diagram-master-v22b",
+   "folder": "diagram-master-v23b",
    "file": "shot-30-finished.mp4",
-   "sha256": "996914bbae6d7220dd4cba4e13ad217503ea8c9daebc5fbb3b150bd949db5071",
-   "bytes": 2045972,
+   "sha256": "3c4e53fcffcd7ebb772e6ce8e720595f4c2934c95c2bff61a88ac759f172c69d",
+   "bytes": 1736648,
    "frames": 381,
-   "accepted_by": "an AI model sub-agent (Claude Sonnet 5.6) that did not make these clips. **Decoded frames only:** it did not watch",
-   "evidence": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6) that made none of these clips. I did not open the maker's PROOF.md or notes.",
+   "evidence": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md"
   },
   {
    "shot": 31,
@@ -348,14 +348,14 @@
   },
   {
    "shot": 32,
-   "folder": "composite-master-v22b",
+   "folder": "composite-master-v23b",
    "file": "shot-32-finished.mp4",
-   "sha256": "2c7872546d1cb03811656fa80ca06b7e37f18d94472baf9e01be186d407db377",
-   "bytes": 4189695,
+   "sha256": "7d12d8c02752265320f4138dbdb7d953e5f9addad8eaa33597346214f9cf4872",
+   "bytes": 4193524,
    "frames": 166,
-   "accepted_by": "an AI model that made none of these clips or their code, working from decoded frames; nothing was watched in real time or heard.",
-   "evidence": "docs/media-studio/direction/earth/v7b3-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7b3-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6, a sub-agent) that made none of these clips. 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v8e-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8e-clips-review-20261225.md"
   },
   {
    "shot": 33,
@@ -381,14 +381,14 @@
   },
   {
    "shot": 35,
-   "folder": "composite-master-v22b",
+   "folder": "composite-master-v23b",
    "file": "shot-35-finished.mp4",
-   "sha256": "957d8d76812c97838261d2df5079e45535fcd498ae36c601f09797ce2bee5536",
-   "bytes": 742755,
+   "sha256": "9af0e62b6ce64c035dbb82618f2bd2b31f60110bf81e0d5d149e649dc6405562",
+   "bytes": 627616,
    "frames": 208,
-   "accepted_by": "an AI model that made none of these clips or their code, working from decoded frames; nothing was watched in real time or heard.",
-   "evidence": "docs/media-studio/direction/earth/v7b3-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7b3-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6) that made none of these clips. I did not open the maker's PROOF.md or notes.",
+   "evidence": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md"
   },
   {
    "shot": 36,
@@ -414,25 +414,25 @@
   },
   {
    "shot": 38,
-   "folder": "composite-master-v22c",
+   "folder": "composite-master-v23c",
    "file": "shot-38-finished.mp4",
-   "sha256": "0c15448dad816ad0de0ce46a3ccce40937d7712a72a9992f654b49fe3a071dd7",
-   "bytes": 2784292,
+   "sha256": "3e78077a2bc336dd85bb7e6a0ea9e5672e8ca5551d17bd6e5200d9365bfbd918",
+   "bytes": 2868160,
    "frames": 131,
-   "accepted_by": "an AI model working as a separate reviewer agent. I made none of these clips. Nothing was watched in real",
-   "evidence": "docs/media-studio/direction/earth/v7c2-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7c2-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6, a sub-agent) that made none of these clips. 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md"
   },
   {
    "shot": 39,
-   "folder": "diagram-master-v20b",
+   "folder": "diagram-master-v23b",
    "file": "shot-39-finished.mp4",
-   "sha256": "56f06bc7b59213a70fea5db764dfabfc876d0207c9d8f5feb2f1d0a14aab1ed2",
-   "bytes": 6791826,
+   "sha256": "82ebcc78a7aa1e8f019d75a6a11b40880264ae18459fae5da5503cfed4a7b5af",
+   "bytes": 6478554,
    "frames": 273,
-   "accepted_by": "an automated model reviewer (Claude Sonnet 5.6, run as a subagent). I am not the maker of any of these clips and had not read the makers' hand-off notes when I wrote these verdicts. I judged decoded stills and frame sheets (every frame for the main moving globes), at full size and at 390 px wide, not real-time playback or sound. All 15 files match their listed hashes, decode fully with the listed frame counts, and put nothing under the top-right emblem area in any frame.",
-   "evidence": "docs/media-studio/direction/earth/clip-review-v20b-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/clip-review-v20b-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6) that made none of these clips. I did not open the maker's PROOF.md or notes.",
+   "evidence": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md"
   },
   {
    "shot": 40,
@@ -447,14 +447,14 @@
   },
   {
    "shot": 41,
-   "folder": "composite-master-v22b",
+   "folder": "composite-master-v23d",
    "file": "shot-41-finished.mp4",
-   "sha256": "f27585e9e5b00acf6f7bb6977965103fe497dd5faf4f185f8d63977fb5164ca2",
-   "bytes": 2891841,
+   "sha256": "ff34933314e484a198ef7a62137bbbc3e62beb4dae2eb70f604b5f241e5ad490",
+   "bytes": 2887515,
    "frames": 295,
-   "accepted_by": "an AI model that made none of these clips or their code, working from decoded frames and proof stills; nothing watched in real time or heard.",
-   "evidence": "docs/media-studio/direction/earth/v7b2-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7b2-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6) that made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v8d-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8d-clips-review-20261225.md"
   },
   {
    "shot": 42,
@@ -502,14 +502,14 @@
   },
   {
    "shot": 46,
-   "folder": "composite-master-v22c",
+   "folder": "composite-master-v23c",
    "file": "shot-46-finished.mp4",
-   "sha256": "1ec849e8c7f0869065e4552761b34bfd26b408af227d1dacc34b8969cc7f23fc",
-   "bytes": 1506324,
+   "sha256": "33eb2db504f04e4c7915e8aae84e99c29f9dbf8f053cd72240217558de8fc772",
+   "bytes": 1504491,
    "frames": 115,
-   "accepted_by": "an AI model working as a separate reviewer agent. I made none of these clips. Nothing was watched in real time",
-   "evidence": "docs/media-studio/direction/earth/v7c3-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7c3-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6, a sub-agent) that made none of these clips. 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md"
   },
   {
    "shot": 47,
@@ -535,36 +535,36 @@
   },
   {
    "shot": 49,
-   "folder": "composite-master-v22c",
+   "folder": "composite-master-v23c",
    "file": "shot-49-finished.mp4",
-   "sha256": "996b230e60c334c46755c2aea63b1f38625b61fb8f71f54d62445e34a6492afa",
-   "bytes": 1915541,
+   "sha256": "1dcccecadf350300a8d2a2be6aedf0fd7c4168aac658e96ef14bb7b2c6621718",
+   "bytes": 2369483,
    "frames": 234,
-   "accepted_by": "an AI model working as a separate reviewer agent; I made none of these clips or their code, and I judged decoded frames only.",
-   "evidence": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6, a sub-agent) that made none of these clips. 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md"
   },
   {
    "shot": 50,
-   "folder": "composite-master-v22c",
+   "folder": "composite-master-v23c",
    "file": "shot-50-finished.mp4",
-   "sha256": "af269231f547695ec9d8261be140d107073e4fac7c756e2b4bf0dc2f7d26b1ec",
-   "bytes": 1236900,
+   "sha256": "06cf33e805f1ff852980afadb08f59f0ee10ffd79e6d856b29f831d37594dccf",
+   "bytes": 2029996,
    "frames": 362,
-   "accepted_by": "an AI model working as a separate reviewer agent. I made none of these clips. Nothing was watched in real time",
-   "evidence": "docs/media-studio/direction/earth/v7c3-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7c3-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6, a sub-agent) that made none of these clips. 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md"
   },
   {
    "shot": 51,
-   "folder": "composite-master-v22c",
+   "folder": "composite-master-v23d",
    "file": "shot-51-finished.mp4",
-   "sha256": "7b24144e0dc906f376c372c483fb04683a82efee4b2a044928f5ed9ec15fed9b",
-   "bytes": 6710844,
+   "sha256": "23725b2f19b7d7ec845aa179250c65bdb2e88a612ae90fdc048d9b58f9e5b32c",
+   "bytes": 6715646,
    "frames": 382,
-   "accepted_by": "an AI model working as a separate reviewer agent. I made none of these clips. Nothing was watched in real time",
-   "evidence": "docs/media-studio/direction/earth/v7c3-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7c3-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6) that made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v8d-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8d-clips-review-20261225.md"
   },
   {
    "shot": 52,
@@ -656,14 +656,14 @@
   },
   {
    "shot": 60,
-   "folder": "composite-master-v22b",
+   "folder": "composite-master-v23b",
    "file": "shot-60-finished.mp4",
-   "sha256": "67ef23033bf2c129fcb28cc8c381c0ab5aaacd3a6f349ff208933996d14e7bc1",
-   "bytes": 12715354,
+   "sha256": "d6616b1d4f6731e2bf7fc14e0a3aa36399a15ea5f42d770c408a5803fb29ffb0",
+   "bytes": 12639587,
    "frames": 306,
-   "accepted_by": "an AI model that made none of these clips or their code, working from decoded frames and proof stills; nothing watched in real time or heard.",
-   "evidence": "docs/media-studio/direction/earth/v7b2-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7b2-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6, a sub-agent) that made none of these clips. 25 December 2026.",
+   "evidence": "docs/media-studio/direction/earth/v8e-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8e-clips-review-20261225.md"
   },
   {
    "shot": 61,
@@ -711,14 +711,14 @@
   },
   {
    "shot": 65,
-   "folder": "composite-master-v22b",
+   "folder": "composite-master-v23d",
    "file": "shot-65-finished.mp4",
-   "sha256": "8c6d98651340f0652f0d9a679b5c58323e5c5783ae47b03da37347aa18fda66d",
-   "bytes": 28958294,
+   "sha256": "01a9a27bfbff827b8b8623f80c22632c47a940e9e35e2b7f5916af0313f2e29d",
+   "bytes": 34923032,
    "frames": 192,
-   "accepted_by": "an AI model that made none of these clips or their code, working from decoded frames and proof stills; nothing watched in real time or heard.",
-   "evidence": "docs/media-studio/direction/earth/v7b2-clips-review-20261225.md",
-   "sha_listed_in": "docs/media-studio/direction/earth/v7b2-clips-review-20261225.md"
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6) that made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v8d-clips-review-20261225.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v8d-clips-review-20261225.md"
   }
  ],
  "pending": [],
