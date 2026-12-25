@@ -846,6 +846,16 @@
    "covers": [],
    "gate": null,
    "status": "open"
+  },
+  {
+   "id": "LR-064",
+   "date": "2026-12-25",
+   "title": "A label never appears before the narrator says it, and nothing moving crosses it",
+   "what": "Redrawn clips showed labels up to about two seconds before the word was spoken, and a satellite crossed a note; still proofs cannot show either. Render code for drawn scenes ties each label's onset to the word timing and raises when a label leads it or a moving body crosses a text box.",
+   "evidence": "docs/media-studio/direction/earth/v7c-clips-review-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
   }
  ]
 }
