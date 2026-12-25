@@ -203,3 +203,6 @@ Owner answer, 25 December 2026 (limits accepted; replace or remove): saved in `d
 
 Owner answer, 25 December 2026 (copyright check on a Private upload; standing): saved in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CV). "Accepted, note it permanently." Every film and Short is uploaded Private and YouTube's Checks are read before it goes Public; anything claimed is replaced or removed. The owner, or a publisher the owner named for that film, makes the upload; it gives root no upload or publication authority.
 
+
+Owner answer, 25 December 2026 (Earth held): saved in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CX). "Hold Earth." The film stays unpublished past the 25 December target; nobody publishes it, the delegated press included, until it passes and the owner releases the hold.
+

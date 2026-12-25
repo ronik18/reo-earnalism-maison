@@ -1145,3 +1145,11 @@ Asked "Do you allow the reviewer to write pass records for script facts, origina
 
 It covers those three checks and that contract, written by the reviewer (who neither wrote the script nor assembled the film), for the version 5 master only. Other gate rows, other review records, the gate code, legal release and publication are not covered.
 
+## CX. Earth is held past the 25 December deadline
+
+Asked "Should I hold Earth past the deadline?", after being told that version 5 had failed the quality review (82.4 of 100 against 90), that all 11 release-gate checks were on hold and that the verdict was do not publish, the owner answered
+
+> "Hold Earth"
+
+Nothing of Earth is published today by anyone, the delegated press of sections CF and CH included. A Private upload for YouTube's copyright check (section CV) is not publication. No new pass mark, spending or publication authority follows.
+
