@@ -199,6 +199,30 @@ per-destination actual upload payload/account/reach, source and policy evidence,
 independent complete-media review and current monitoring receipts. See the helper's module schema and the expressly
 synthetic disk-backed tests for field examples. No test fixture is production evidence.
 
+**Who may review (owner sections CC and CT).** A person, or a model validated for video, audio, image and text with full
+input, as before. Also `kind: ai_review_panel`, only for the context reviews, the inventory completeness review and the
+final package review, never for an asset rights decision, a creation verification or the original-fiction review, and
+never when the acceptance contract carries any `human_only` mark. It needs:
+
+- a `by` that is not the producer, `owner_direction: "CC+CT"` and a non-empty `not_judged`;
+- `model_checks`, each `{result, build}` hash-bound: `eav gemini-review` results that are `ok`, hold under
+  `gemini-review check`, match the result hash recorded in `gemini-review-identities.jsonl` beside the spend ledger,
+  come from a model the spend policy validates for that modality and ask all its relied-on checks;
+- every question of those results listed in `ai-review-rubric.json` with that exact wording and answered favourably
+  (some are inverted; the voice, music and captions mark must be 8 or more), with no medium or higher finding, and the
+  same for every other finished review of this film on the ledger, listed or not;
+- reviewed spans that cover the whole film in both picture and sound: the `*.gemini-review-build/1` record names
+  `master_sha256`, `master_duration_s` and each packet's `span_s`, and the file must be long enough for its span;
+- `measurements`: an `eav.master-measurements/1` record `{film_sha256, result: "PASS", checks: [{id, result}],
+  sources: [{path, sha256}]}` with every check `PASS` and the measuring reports bound.
+
+A panel final review records audio as `full_audio_analysis` and video as `sampled_analysis` with `sampling` and
+`uninspected`, never playback, and its `credit_observations` do not count, so on-screen and end-card credits still need
+an all-frames observer. **The validated Gemini checks cover picture defects and narration only.** Ethics, privacy,
+likeness, culture, religion and geography are judged by the independent reviewer in its own record, or by nobody, and
+are listed in `not_judged` when so. The gate cannot re-derive a clip from the master: that rests on the build record.
+Both spend ledgers are hash-bound in the verdict, so any later spend row makes it stale: seal it after the last review.
+
 Commercial permission, third-party infringement risk, public-domain status and exclusive ownership are separate
 asset reviews. Review decisions bind actual asset/licence/scope hashes. Model output requires the actual provider,
 model/version, generation date, applicable terms revision, generation-time plan entitlement and a matching generation

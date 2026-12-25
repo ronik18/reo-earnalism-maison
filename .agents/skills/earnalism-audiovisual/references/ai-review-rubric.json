@@ -1,0 +1,106 @@
+{
+ "schema": "eav.ai-review-rubric/1",
+ "note": "Favourable answer per question and exact wording (sha256 of the UTF-8 ask; numbers_masked: every number written as #). An AI review panel refuses any question not listed here with this wording. j1 is inverted: it asks whether a defect is there.",
+ "questions": [
+  {
+   "modality": "audio",
+   "id": "j1",
+   "favourable": "no",
+   "ask_sha256": "d4cba53ba4d76f53742e263051a94ace3d2dd28b2525787ac5bd3bb4e5edad0a",
+   "ask_begins": "UNVALIDATED NOTE. Are there audible joins: a change of voice, tone, level or room sound between one stretch of"
+  },
+  {
+   "modality": "audio",
+   "id": "m2",
+   "favourable": "yes",
+   "ask_sha256": "bd33870a244d121c4375f190c2e7e2d13424f09a0d2e470b17d15eda8fed58eb",
+   "ask_begins": "UNVALIDATED NOTE. Is every spoken word easily intelligible over the music and sound effects? If not, give the "
+  },
+  {
+   "modality": "audio",
+   "id": "p3",
+   "favourable": "yes",
+   "numbers_masked": true,
+   "ask_sha256": "9bacbe5e937cb9f90edbb960e61d0ae83b63bf894736edebea4dd2877bc19b3c",
+   "ask_begins": "UNVALIDATED NOTE. This recording has three parts, played one after another with no gap added: part 1, the whol"
+  },
+  {
+   "modality": "audio",
+   "id": "s1",
+   "favourable": "yes",
+   "min_mark": 8,
+   "ask_sha256": "96c081d39ec3d33e9337d50187032a21b5e11a4c005730b2dc4b70b60a5ae78b",
+   "ask_begins": "UNVALIDATED NOTE. Give one mark from 0 to 10 for the quality of the voice, the music and the captions of this "
+  },
+  {
+   "modality": "audio",
+   "id": "w1",
+   "favourable": "yes",
+   "ask_sha256": "767c4b275b4143fc995518a7e134adce37cb8c4e9e806604a3362218e72ce239",
+   "ask_begins": "Compare the speech with the captions in SOURCE id=captions, word by word over the whole recording (cue numbers"
+  },
+  {
+   "modality": "audio",
+   "id": "w2",
+   "favourable": "yes",
+   "ask_sha256": "36d3f5be23cd6f42d26c7a908a8d3b10221fef101e0fa3421c2ba84c643faeae",
+   "ask_begins": "Is every word pronounced correctly and clearly, including names, numbers and technical terms, so that no word "
+  },
+  {
+   "modality": "audio",
+   "id": "w3",
+   "favourable": "yes",
+   "ask_sha256": "4ca3d5c143dcc9f92e1e7f82bc32a91eda90df9a590582c2d42ece9e206822f5",
+   "ask_begins": "Is the voice free of synthetic artefacts: metallic or robotic timbre, glitches, clicks, warbling, doubled or s"
+  },
+  {
+   "modality": "audio",
+   "id": "w5",
+   "favourable": "yes",
+   "ask_sha256": "a15ccba0b9acbf3fe61b4c1dcc2782f877fa48f61e73d91c35201bd4a15fabcf",
+   "ask_begins": "Are the pauses natural: placed at sentence and clause boundaries, and with no silence longer than about one an"
+  },
+  {
+   "modality": "audio",
+   "id": "w8",
+   "favourable": "yes",
+   "ask_sha256": "50dc2b390470cf44e4d59d4b9242f080baa34fdeb08a2c512c6b505beabc6cf5",
+   "ask_begins": "Is the recording complete: it starts at the first word of the text and ends after the last word, with no word "
+  },
+  {
+   "modality": "video",
+   "id": "k2",
+   "favourable": "yes",
+   "ask_sha256": "0af24c3e7c8e52a2215d080855f6dff4e31598731d76ee62545db43b57a55d26",
+   "ask_begins": "Is the picture free of any sudden blank interval, where the whole frame (all pictures and all labels) goes bla"
+  },
+  {
+   "modality": "video",
+   "id": "k3",
+   "favourable": "yes",
+   "ask_sha256": "717bbbb7d4f202067beb2b59f4224811760fc1eb7ee30686fafcc6857a8af0d0",
+   "ask_begins": "Is the picture free of digital corruption: displaced or scrambled blocks, torn patches, large square mosaic ar"
+  },
+  {
+   "modality": "video",
+   "id": "k4",
+   "favourable": "yes",
+   "ask_sha256": "81fc43b3b58ad488c1490bfb17eb50094599b765908bd1512c150b82a62eb9a9",
+   "ask_begins": "Does every on-screen label, caption and number agree with what the narrator says about the same thing? Compare"
+  },
+  {
+   "modality": "video",
+   "id": "n1",
+   "favourable": "yes",
+   "ask_sha256": "db61e7b6d989962c340cc8f6b1143eb81253c16ed6911e35f7f66bb6c0a60443",
+   "ask_begins": "UNVALIDATED NOTE. Is every on-screen label readable and free of overlap with other labels or with the subject?"
+  },
+  {
+   "modality": "video",
+   "id": "n2",
+   "favourable": "yes",
+   "ask_sha256": "d4f30566b8bbf22856b9067adb59dba88f15426016f96d3f5a85b393c0d86950",
+   "ask_begins": "UNVALIDATED NOTE. Does the picture change between scenes without an abrupt jump, a flicker or a mismatch with "
+  }
+ ]
+}

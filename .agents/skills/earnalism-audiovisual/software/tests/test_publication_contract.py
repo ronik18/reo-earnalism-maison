@@ -13,7 +13,7 @@ fixture edits to repin file wrappers; it does not grant changed licence/source/
 payload approval. Use NOW for deterministic freshness and monitor deadlines.
 """
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import shutil
@@ -83,6 +83,8 @@ class DiskReader:
         return {'path':path,'sha256':hashlib.sha256(raw).hexdigest()}
     def note(self, path):
         return self.real.note(path)
+    def for_gates(self, *gates):
+        return self.real.for_gates(*gates)
     def json(self, path, schema):
         return self.real.json(path, schema)
     def path(self, path):
@@ -316,11 +318,11 @@ def _autobound(reader, subject, evidence=None):
     return {'path': rel, 'sha256': hashlib.sha256(raw).hexdigest()}
 
 
-def _decision_with_autobind(self, gid, obj, label, na=False, current_expiry=True, subject=None):
+def _decision_with_autobind(self, gid, obj, label, na=False, current_expiry=True, subject=None, panel=False):
     """Fixture only: while bind_reviews is the real binder, a decision's PASS cites its own registered record (CR8-01)."""
     if bind_reviews is not _ORIGINAL_BIND or not isinstance(obj, dict) or obj.get('status') != 'PASS' \
             or not isinstance(obj.get('evidence'), list):
-        return _ORIGINAL_DECISION(self, gid, obj, label, na, current_expiry, subject)
+        return _ORIGINAL_DECISION(self, gid, obj, label, na, current_expiry, subject, panel)
     real = pc.evidence_refusals
     def bound(reader, refs, sub):
         if subject is None:
@@ -329,7 +331,7 @@ def _decision_with_autobind(self, gid, obj, label, na=False, current_expiry=True
         refs = list(refs) + ([ref] if ref else [])
         return real(reader, refs, sub)
     with mock.patch.object(pc, 'evidence_refusals', bound):
-        return _ORIGINAL_DECISION(self, gid, obj, label, na, current_expiry, subject)
+        return _ORIGINAL_DECISION(self, gid, obj, label, na, current_expiry, subject, panel)
 
 
 pc._Check.decision = _decision_with_autobind
@@ -2047,6 +2049,282 @@ class RC10ContractTests(unittest.TestCase):
                 text = json.dumps(got, default=str)
                 self.assertNotIn("TypeError", text)
                 self.assertNotIn("unhashable", text)
+
+
+PANEL_MODEL = 'gemini-3.8-flash'
+PANEL_ASKS = {'video': {'k2': 'SYNTHETIC: is it free of blanks?', 'n9': 'SYNTHETIC: is the culture shown with respect?'},
+              'audio': {'w1': 'SYNTHETIC: are the words exact?', 'j1': 'SYNTHETIC: are there audible joins?'}}
+PANEL_GOOD = {'k2': 'yes', 'n9': 'yes', 'w1': 'yes', 'j1': 'no'}
+PANEL_RUBRIC = 'skills/earnalism-audiovisual/references/ai-review-rubric.json'
+
+
+def panel_review(s, role, name, *, asks=None, answers=None, findings=(), tone=440):
+    """One offline gemini-review run (fake transport) of a 2 s synthetic file in gemini/<name>/."""
+    import subprocess
+    from eav import gemini_review as gr
+    r = s['reader']
+    asks = PANEL_ASKS[role] if asks is None else asks
+    answers = {q: PANEL_GOOD.get(q, 'yes') for q in asks} if answers is None else answers
+    media, mime = ('clip.mp4', 'video/mp4') if role == 'video' else ('take.wav', 'audio/wav')
+    folder = r.root / 'gemini' / name
+    folder.mkdir(parents=True, exist_ok=True)
+    source = ['-f', 'lavfi', '-i', 'color=c=0x%06x:s=64x64:d=2' % tone] if role == 'video' else ['-f', 'lavfi', '-i', 'sine=f=%d:d=2' % tone]
+    subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-y', *source, str(folder / media)], check=True)
+    digest = hashlib.sha256((folder / media).read_bytes()).hexdigest()
+    review_id = 'rv-panel-' + name
+    (folder / 'packet.json').write_text(json.dumps({'schema': gr.PACKET_SCHEMA, 'review_id': review_id, 'kind': 'media',
+        'title': 'SYNTHETIC', 'candidate': {'path': media, 'sha256': digest, 'role': role, 'mime_type': mime},
+        'sources': [], 'checklist': [{'id': q, 'ask': a} for q, a in asks.items()]}), encoding='utf-8')
+    answer = {'findings': [{'check_id': q, 'severity': sev, 'locator': '1 s', 'observation': 'SYNTHETIC'} for q, sev in findings],
+              'answers': [{'id': q, 'answer': answers[q], 'note': ''} for q in asks], 'injection_suspected': False}
+    reply = json.dumps({'candidates': [{'content': {'role': 'model', 'parts': [{'text': json.dumps(answer)}]},
+                                        'finishReason': 'STOP'}], 'modelVersion': PANEL_MODEL,
+                        'usageMetadata': {'promptTokenCount': 9, 'candidatesTokenCount': 9, 'totalTokenCount': 18,
+                                          'promptTokensDetails': [{'modality': 'TEXT', 'tokenCount': 9}]}}).encode()
+    ledger = r.root / 'docs/media-studio/spend/provider-ledger.jsonl'
+    with patch.object(gr, 'TRANSPORT', lambda *a: (200, reply)):
+        code, doc, lines = gr.run(folder / 'packet.json', folder / 'result', model=PANEL_MODEL, ledger=ledger,
+                                  policy_path=r.path('skills/earnalism-audiovisual/references/provider-spend-policy.json'),
+                                  readiness=ledger.parent / 'gemini-readiness.json', capability_control=True)
+    assert doc and doc['status'] == 'ok', (code, lines)
+    path = 'gemini/%s/result/result.json' % name
+    return ({'result': {'path': path, 'sha256': hashlib.sha256((r.root / path).read_bytes()).hexdigest()}},
+            {'review_id': review_id, 'media': media, 'sha256': digest, 'span_s': [0.0, 2.0]})
+
+
+def build_record(s, path, packets, film=None):
+    return s['reader'].put(path, {'schema': 'fixture.gemini-review-build/1', 'master_sha256': film or s['film'],
+                                  'master_duration_s': 2.0, 'packets': packets})
+
+
+def install_panel(s, video=None, audio=None):
+    """Synthetic AI review panel: offline reviews on a synthetic policy, rubric, ledger, controls and measurements."""
+    from eav import provider_spend as ps
+    r, film = s['reader'], s['film']
+    skill = Path(__file__).resolve().parents[2]
+    policy = json.loads((skill / 'references/provider-spend-policy.json').read_text(encoding='utf-8'))
+    gemini = policy['providers']['gemini']
+    gemini.pop('release_reserve_usd', None)
+    rv = gemini['review']
+    controls = r.put('docs/fixture-controls.json', {'model': PANEL_MODEL, 'note': 'SYNTHETIC controls'})
+    rv['models'][PANEL_MODEL]['capability'] = {m: {'status': 'validated', 'relied_on_for': [q], 'record': controls['path'],
+                                                   'record_sha256': controls['sha256']} for m, q in (('video', 'k2'), ('audio', 'w1'))}
+    rv['capability_gate'] = {'enforced': True}
+    policy_ref = r.put('skills/earnalism-audiovisual/references/provider-spend-policy.json', policy)
+    r.put(PANEL_RUBRIC, {'schema': 'eav.ai-review-rubric/1', 'questions': [
+        {'modality': m, 'id': q, 'favourable': PANEL_GOOD[q], 'ask_sha256': hashlib.sha256(a.encode()).hexdigest()}
+        for m, asks in PANEL_ASKS.items() for q, a in asks.items()]})
+    ledger = r.root / 'docs/media-studio/spend/provider-ledger.jsonl'
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    (ledger.parent / 'gemini-readiness.json').write_text(json.dumps({'provider': 'gemini', 'checks': [
+        {'check': c, 'ok': True, 'http_status': 200, 'model': 'gemini-3.1-flash-lite', 'date': '2026-12-16T10:00Z'}
+        for c in ('models.list', 'text_smoke')]}), encoding='utf-8')
+    today = datetime.now(timezone.utc)
+    for month in {today.strftime('%Y-%m'), (today + timedelta(days=2)).strftime('%Y-%m')}:
+        got = ps.record_month(ledger, ps.load_policy(r.path(policy_ref['path'])), provider='gemini', project='earnalism',
+                              month=month, baseline_usd='0', read_at='2026-12-16T10:00Z', source='SYNTHETIC')
+        assert got['ok'], got
+    r.put('docs/media-studio/OWNER_AMENDMENTS_20261223.md', ('## CC. SYNTHETIC copy\n' + pc.PANEL_SENTENCE + '\n').encode())
+    checks, packets = [], []
+    for role, extra in (('video', video), ('audio', audio)):
+        check, packet = panel_review(s, role, role, **(extra or {}))
+        checks.append(check)
+        packets.append(packet)
+    build_ref = build_record(s, 'gemini/build-meta.json', packets)
+    for check in checks:
+        check['build'] = dict(build_ref)
+    report = r.put('fixture/check-report.json', {'all_pass': True, 'sha256': film})
+    measured = r.put('fixture/measurements.json', {'schema': 'eav.master-measurements/1', 'film_sha256': film, 'result': 'PASS',
+        'checks': [{'id': 'fixture-loudness', 'result': 'PASS'}], 'sources': [report]})
+    panel = dict(kind=pc.PANEL_KIND, by='fixture-ai-panel', owner_direction='CC+CT', model_checks=checks,
+                 measurements=measured, not_judged=['SYNTHETIC: nobody judged hearing in this language'])
+    p = s['pub']
+    for block in [s['inventory']['completeness_review'], p['independent_review'], *p['context'].values()]:
+        block.update(deepcopy(panel))
+    p['independent_review']['coverage'] = {
+        'video': {'method': 'sampled_analysis', 'duration_s': 2.0, 'sampling': 'SYNTHETIC about one frame a second',
+                  'uninspected': ['SYNTHETIC frames between samples']},
+        'audio': {'method': 'full_audio_analysis', 'duration_s': 2.0, 'observed_s': 2.0}}
+    s['packets'] = packets
+    return s
+
+
+class AIReviewPanelTests(unittest.TestCase):
+    def state(self, **extra):
+        return install_panel(build(), **extra)
+
+    def held(self, state, words, gate='prove.verdict'):
+        got = result(state)['gates'][gate]
+        self.assertEqual(got['status'], 'HOLD', got)
+        self.assertTrue(any(words in o for o in got['open']), got['open'])
+
+    def blocks(self, state):
+        p = state['pub']
+        return [state['inventory']['completeness_review'], p['independent_review'], *p['context'].values()]
+
+    def every(self, state, field, value):
+        for block in self.blocks(state):
+            block[field] = value
+
+    def test_panel_accepted_for_context_inventory_and_final_review(self):
+        s = self.state()
+        got = result(s)
+        self.assertEqual({k: v['open'] for k, v in got['gates'].items() if v['status'] != 'PASS'}, {})
+        for name in ('gemini/video/result/response.json', 'gemini/video/packet.json', 'gemini/video/clip.mp4',
+                     'gemini/audio/take.wav', PANEL_RUBRIC, '@repo/docs/media-studio/spend/provider-ledger.jsonl',
+                     '@repo/docs/media-studio/spend/gemini-review-identities.jsonl'):
+            name = name if name.startswith('@repo/') or name != PANEL_RUBRIC else '@repo/' + name
+            self.assertIn(name, got['evidence_sha256'])
+
+    def test_spend_ledgers_are_bound_but_are_no_gate_wording(self):
+        s = self.state()
+        got = result(s)
+        gates = [{'id': g, 'status': v['status'], 'open': list(v['open'])} for g, v in got['gates'].items()]
+        wording = rg._wording_list(s['reader'].real, gates)
+        for name in ('provider-ledger.jsonl', 'gemini-review-identities.jsonl'):
+            self.assertIn('@repo/docs/media-studio/spend/' + name, got['evidence_sha256'])
+            self.assertNotIn('@repo/docs/media-studio/spend/' + name, wording['files'])
+        self.assertFalse([o for g in gates for o in g['open'] if 'live log' in o or 'gemini' in o])
+
+    def test_missing_model_check_is_refused(self):
+        s = self.state()
+        self.every(s, 'model_checks', s['pub']['independent_review']['model_checks'][:1])
+        self.held(s, 'one video and one audio model check')
+
+    def test_unbound_model_check_is_refused(self):
+        s = self.state()
+        for block in self.blocks(s):
+            block['model_checks'][0].pop('build')
+        self.held(s, 'model check 0 build record: no hash-bound file reference')
+        s = self.state()
+        other = build_record(s, 'gemini/other/build-meta.json', s['packets'], film='f' * 64)
+        for block in self.blocks(s):
+            block['model_checks'][1]['build'] = other
+        self.held(s, 'cannot be bound to this film')
+
+    def test_edited_result_and_unvalidated_model_are_refused(self):
+        s = self.state()
+        path = 'gemini/video/result/result.json'
+        doc = json.loads(s['reader'].files[path]); doc['items']['answers'][0]['note'] = 'edited'
+        ref = s['reader'].put(path, doc)
+        for block in self.blocks(s):
+            block['model_checks'][0]['result'] = ref
+        self.held(s, 'result does not hold')
+        s = self.state()
+        path = 'skills/earnalism-audiovisual/references/provider-spend-policy.json'
+        policy = json.loads(s['reader'].files[path])
+        del policy['providers']['gemini']['review']['models'][PANEL_MODEL]['capability']['audio']
+        s['reader'].put(path, policy)
+        self.held(s, 'does not record this model as validated for audio')
+
+    def test_unfavourable_answer_outside_the_relied_checks_is_refused(self):
+        self.held(self.state(video={'answers': {'k2': 'yes', 'n9': 'no'}}), 'question n9 answered no')
+        self.held(self.state(audio={'answers': {'w1': 'yes', 'j1': 'yes'}}), 'question j1 answered yes')
+        self.held(self.state(video={'answers': {'k2': 'yes', 'n9': 'unclear'}}), 'question n9 answered unclear')
+        self.held(self.state(video={'asks': dict(PANEL_ASKS['video'], q7='SYNTHETIC: new question?')}), 'q7 is not in the committed rubric')
+
+    def test_medium_finding_is_refused(self):
+        self.held(self.state(video={'findings': [('n9', 'medium')]}), 'medium or high finding')
+
+    def test_reworded_question_is_refused(self):
+        self.held(self.state(video={'asks': {'k2': 'Is the sky ever blue?'}}), 'k2 is not in the committed rubric with this wording')
+
+    def test_measurements_need_a_known_schema_and_a_pass(self):
+        s = self.state()
+        good = json.loads(s['reader'].files['fixture/measurements.json'])
+        failing = s['reader'].put('fixture/failing-report.json', {'all_pass': False})
+        for n, bad in enumerate(({'film_sha256': s['film']}, dict(good, result='FAIL'), dict(good, ok=False),
+                                 dict(good, schema='other/1'), dict(good, checks=[{'id': 'x', 'result': 'FAIL'}]),
+                                 dict(good, sources=[]), dict(good, sources=[failing]), dict(good, film_sha256='f' * 64))):
+            with self.subTest(bad=n):
+                self.every(s, 'measurements', s['reader'].put('fixture/bad-%d.json' % n, bad))
+                self.held(s, 'measurements are not a passing')
+
+    def test_no_edited_to_yes_and_rehashed_is_refused(self):
+        from eav import gemini_review as gr
+        s = self.state(video={'answers': {'k2': 'no', 'n9': 'yes'}})
+        r, base = s['reader'], 'gemini/video/result/'
+        resp = json.loads(r.files[base + 'response.json'])
+        text = json.loads(resp['text']); text['answers'][0]['answer'] = 'yes'
+        resp['text'] = json.dumps(text)
+        resp_ref = r.put(base + 'response.json', resp)
+        doc = json.loads(r.files[base + 'result.json'])
+        derived = gr.derive(gr.load_packet(r.path('gemini/video/packet.json'), gr.review_policy(gr.ps.load_policy(
+            r.path('skills/earnalism-audiovisual/references/provider-spend-policy.json')))), resp['text'])
+        doc.update(items=derived['items'], counts=derived['counts'], response_sha256=resp_ref['sha256'])
+        doc['result_sha256'] = gr._sha(gr.canonical({k: v for k, v in doc.items() if k != 'result_sha256'}))
+        ref = r.put(base + 'result.json', doc)
+        for block in self.blocks(s):
+            block['model_checks'][0]['result'] = ref
+        self.held(s, 'differs from the one the provider ledger recorded')
+
+    def test_clips_must_cover_the_whole_film(self):
+        for span in ([0.0, 1.0], [1.0, 2.0], None):
+            with self.subTest(span=span):
+                s = self.state()
+                packets = deepcopy(s['packets'])
+                packets[0]['span_s'] = span
+                ref = build_record(s, 'gemini/short/build-meta.json', packets)
+                for block in self.blocks(s):
+                    block['model_checks'][0]['build'] = ref
+                    block['model_checks'][1]['build'] = ref
+                self.held(s, 'span' if span is None else 'do not cover the whole film')
+        s = self.state()                                 # a 2 s file cannot stand for a 900 s film
+        s['pub']['package']['video']['duration_s'] = 900.0
+        ref = s['reader'].put('gemini/long/build-meta.json', {'schema': 'fixture.gemini-review-build/1', 'master_sha256': s['film'],
+            'master_duration_s': 900.0, 'packets': [dict(p, span_s=[0.0, 900.0]) for p in s['packets']]})
+        for block in self.blocks(s):
+            for check in block['model_checks']:
+                check['build'] = ref
+        self.held(s, 'long enough for')
+
+    def test_unlisted_failed_review_of_the_same_film_is_refused(self):
+        s = self.state()
+        _, packet = panel_review(s, 'video', 'earlier', answers={'k2': 'no', 'n9': 'yes'}, tone=0x202020)
+        build_record(s, 'gemini/earlier/build-meta.json', [packet])
+        self.held(s, 'an unlisted review of this film')
+
+    def test_any_human_only_mark_bars_the_panel(self):
+        for contract in ({'requirements': [{'human_only': True}]}, {'requirements': [], 'human_only_review': 'true'},
+                         {'requirements': [], 'review_requirements': {'human_only': 1}}):
+            with self.subTest(contract=contract):
+                s = self.state()
+                s['pub']['acceptance_contract'] = s['reader'].put('prove/fixture-contract.json',
+                    dict(contract, schema='eav.prove-contract/1'))
+                self.held(s, 'existing contract requires a person')
+
+    def test_asset_rights_decision_refuses_the_panel(self):
+        s = self.state()
+        row = s['assets']['assets'][0]
+        panel = {k: s['pub']['independent_review'][k] for k in ('kind', 'by', 'owner_direction', 'model_checks', 'measurements', 'not_judged')}
+        row['rights_reviews']['third_party_risk'].update(deepcopy(panel))
+        self.held(s, 'reviewer type unvalidated', 'assets.rights')
+
+    def test_creation_verification_refuses_the_panel(self):
+        s = self.state()
+        row = next(a for a in s['assets']['assets'] if a['id'] == 'video-asset')
+        row['creation']['verification'].update(kind=pc.PANEL_KIND)
+        got = result(s)['gates']
+        self.assertTrue(any('creation verification' in o and 'reviewer type unvalidated' in o
+                            for g in got.values() for o in g['open']), got)
+
+    def test_empty_not_judged_is_refused(self):
+        s = self.state()
+        self.every(s, 'not_judged', [])
+        self.held(s, 'not_judged')
+
+    def test_producer_as_reviewer_is_refused(self):
+        s = self.state()
+        self.every(s, 'by', s['pub']['producer'])
+        self.held(s, 'independent reviewer distinct from producer required')
+
+    def test_missing_direction_and_playback_claim_are_refused(self):
+        s = self.state()
+        s['reader'].put('docs/media-studio/OWNER_AMENDMENTS_20261223.md', b'no such sentence')
+        self.held(s, 'CC sentence')
+        s = self.state()
+        s['pub']['independent_review']['coverage']['video'] = {'method': 'full_video_analysis', 'duration_s': 2.0, 'observed_s': 2.0}
+        self.held(s, 'no playback claim')
 
 
 def load_tests(loader, tests, pattern):

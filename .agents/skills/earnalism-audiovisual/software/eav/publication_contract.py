@@ -67,6 +67,8 @@ Input rights/publication-contract.json (eav.publication-contract/1) references:
   requirements are honored. An independent person OR a capability-validated exact
   multimodal reviewer may review all six components with actual full AV coverage.
   Frame sampling or metrics cannot substitute for full playback/listening/analysis.
+- ai_review_panel (owner sections CC and CT): a decision kind accepted only for the context reviews, the inventory
+  completeness review and the final package review, never under a human-only contract. See _Check.review_panel.
 - categories/editorial/context/policies/issues: dated hash-bound decisions and fresh
   authoritative policy-body receipts. The 30-day ceiling is an engineering bound,
   not a platform rule. N/A needs a reason and evidence. Assessment-only regional
@@ -98,6 +100,7 @@ not real permission, account status, reviewer capability or listening evidence. 
 pure reader cannot authenticate attestations, discover hidden assets or establish
 legal truth; those are required independently reviewed inputs, not inferred facts.
 """
+from contextlib import nullcontext
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 import hashlib
@@ -105,6 +108,7 @@ import html
 import json
 import math
 from pathlib import Path
+import posixpath
 import re
 import unicodedata
 from urllib.parse import unquote, urlsplit
@@ -242,6 +246,65 @@ WORLDWIDE = "worldwide"
 # CR10-07: `kind` on a decision block is read where the contract depends on it (independent(): person or multimodal_model; the
 # geoblock capability: the platform's capability kind). Any other value on a block the gate reads holds.
 DECISION_KINDS = ("person", "multimodal_model", "youtube_content_manager", "platform_confirmed_geoblock")
+# AGENTS.md, owner sections CC and CT: an AI review panel stands where a person was asked for. It is not in DECISION_KINDS:
+# only the callers that pass panel=True to independent() accept it.
+PANEL_KIND = "ai_review_panel"
+PANEL_DIRECTION = "CC+CT"
+PANEL_AMENDMENTS = "@repo/docs/media-studio/OWNER_AMENDMENTS_20261223.md"
+PANEL_SENTENCE = ("A rule, contract clause (frozen ones too), gate or tool step that asks for that is met by a validated "
+                  "model check, measurements and an independent reviewer that did not make the work.")
+PANEL_POLICY = "@repo/skills/earnalism-audiovisual/references/provider-spend-policy.json"
+PANEL_LEDGER = "@repo/docs/media-studio/spend/provider-ledger.jsonl"
+PANEL_IDENTITIES = "@repo/docs/media-studio/spend/gemini-review-identities.jsonl"   # records each finished result's hash
+PANEL_RUBRIC = "@repo/skills/earnalism-audiovisual/references/ai-review-rubric.json"
+PANEL_RUBRIC_SCHEMA = "eav.ai-review-rubric/1"
+PANEL_MEASURES = "eav.master-measurements/1"
+PANEL_SLACK_S = 0.5                                       # container padding allowed when spans are compared
+
+
+def _asks_person(contract):
+    """Any human-only mark that is not plainly absent or false bars an AI review panel (stricter than human_only)."""
+    rows, more = contract.get("requirements"), contract.get("review_requirements")
+    marks = [contract.get("human_only_review"), more.get("human_only") if isinstance(more, dict) else None]
+    marks += [r.get("human_only") for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+    return any(mark not in (None, False) for mark in marks)
+
+
+def _ai_answer_refusals(rubric, mode, questions, result):
+    """Why a result's answers and findings are not all favourable under the committed rubric; [] when they are."""
+    out, answered = [], set()
+    for a in result["items"]["answers"]:
+        ident, ask = a["id"], questions.get(a["id"])
+        answered.add(ident)
+        entry = None
+        for row in rubric.get("questions", []):
+            if ask is None or row.get("id") != ident or row.get("modality") != mode:
+                continue
+            text = re.sub(r"\d+(?:\.\d+)?", "#", ask) if row.get("numbers_masked") is True else ask
+            if hashlib.sha256(text.encode("utf-8")).hexdigest() == row.get("ask_sha256"):
+                entry = row
+        if entry is None:
+            out.append(f"question {ident} is not in the committed rubric with this wording")
+        elif a["answer"] != entry.get("favourable"):
+            out.append(f"question {ident} answered {a['answer']}")
+        elif "min_mark" in entry:
+            mark = re.match(r"\s*mark:\s*(\d+(?:\.\d+)?)", str(a.get("note")))
+            if not mark or not entry["min_mark"] <= float(mark.group(1)) <= 10:
+                out.append(f"question {ident} mark is missing or under {entry['min_mark']}")
+    if answered != set(questions):
+        out.append("a question has no answer")
+    if result["counts"]["finding_high"] != 0 or result["counts"]["finding_medium"] != 0:
+        out.append("the review holds a medium or high finding")
+    return out
+
+
+def _covers(spans, duration):
+    end = 0.0
+    for a, b in sorted(spans):
+        if a > end + PANEL_SLACK_S:
+            return False
+        end = max(end, b)
+    return end >= duration - PANEL_SLACK_S
 _ASSET_ITEMS = ("commercial_authorization", "third_party_risk", "exclusive_claims", "public_domain_status", "asset_rights")
 _ROLE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{1,63}$")
 _STEM_DECISIONS = ("commercial_authorization", "third_party_risk")
@@ -1413,6 +1476,7 @@ class _Check:
         self.ai_present = False
         self.deadlines = []
         self.human_only = False
+        self.panel_barred, self.film_duration = False, None
         self.required_sources = set()
         self.required_ai_sources = set()
         self.required_ai_voice_sources = set()
@@ -1473,12 +1537,12 @@ class _Check:
             return {}
         return doc
 
-    def decision(self, gid, obj, label, na=False, current_expiry=True, subject=None):
+    def decision(self, gid, obj, label, na=False, current_expiry=True, subject=None, panel=False):
         if not isinstance(obj, dict):
             self.add(gid, label + ": no typed decision")
             return False
         st = obj.get("status")
-        if "kind" in obj and obj["kind"] not in DECISION_KINDS:
+        if "kind" in obj and obj["kind"] not in DECISION_KINDS and not (panel and obj["kind"] == PANEL_KIND):
             self.add(gid, label + ": kind is not one of " + ", ".join(DECISION_KINDS))
         if st == "FAIL":
             self.add(gid, label + ": recorded violation/failure", "FAIL")
@@ -1572,13 +1636,222 @@ class _Check:
     def regions(value):
         return isinstance(value, list) and bool(value) and all(isinstance(x, str) and REGION.fullmatch(x) for x in value) and len(value) == len(set(value))
 
-    def independent(self, obj, producer, label, na=False, *, gid="prove.verdict", subject=None):
-        good = self.decision(gid, obj, label, na=na, subject=subject)
+    def bind(self, gid, rel):
+        """Put a file the panel rests on among the verdict's hash-bound files; its path, else a refusal."""
+        rel = posixpath.normpath(rel)
+        # The spend ledgers are live logs: bound by file hash in the verdict, but no gate's wording (releasegate refuses
+        # to rely on a whole live log), so they are noted for no gate.
+        quiet = getattr(self.reader, "for_gates", None) if rel in (PANEL_LEDGER, PANEL_IDENTITIES) else None
+        with quiet() if quiet else nullcontext():
+            found = self.reader.note(rel)
+        if not found:
+            raise ValueError("missing file: " + rel[-80:])
+        self.evidence(gid, rel)
+        return self.reader.path(rel)
+
+    def packet_questions(self, gid, result_rel, result):
+        """(packet.json path, {id: ask}) of exactly the packet the result names."""
+        from . import gemini_review as gr
+        rel = posixpath.join(posixpath.dirname(result_rel), result["packet"]["path"])
+        doc = _strict_json(self.bind(gid, rel).read_text(encoding="utf-8"))
+        if hashlib.sha256(gr.canonical(doc)).hexdigest() != result["packet"]["sha256"]:
+            raise ValueError("the packet is not the one reviewed")
+        return posixpath.normpath(rel), {q["id"]: q["ask"] for q in doc["checklist"]}
+
+    def model_check(self, entry, label, gid, rubric):
+        """(modality, (from_s, to_s) of the film, ledger key, file shas) of a gemini-review result that holds, else None."""
+        from . import gemini_review as gr
+
+        def no(why):
+            self.add(gid, label + ": " + why)
+
+        if not isinstance(entry, dict):
+            no("not a {result, build} record")
+            return None
+        raw = self.bytes(gid, entry.get("result"), label + " result")
+        if raw is None:
+            return None
+        try:
+            ledger, policy_path = self.bind(gid, PANEL_LEDGER), self.bind(gid, PANEL_POLICY)
+            res = _strict_json(raw.decode("utf-8"))
+            if res.get("schema") != gr.SCHEMA or res.get("status") != "ok" or res.get("provider") != "gemini":
+                no("not a gemini-review result with status ok")
+                return None
+            rel = posixpath.normpath(entry["result"]["path"])
+            # self-hash, stored response, re-derived request, packet and media on disk, ledger reservation and settle
+            problems = gr.check(self.reader.path(rel), ledger=ledger, policy_path=policy_path)
+            if problems:
+                no("result does not hold: " + "; ".join(problems[:3])[:400])
+                return None
+            # the hash recorded beside the provider ledger when the run finished: a re-hashed edit does not match it
+            self.bind(gid, PANEL_IDENTITIES)
+            done = [r for r in gr._identity_rows(ledger)[1] if r["row"] == "done"
+                    and r.get("identity") == res["identity"] and r.get("review_id") == res["review_id"]]
+            if (not done or any(r.get("result_sha256") != res["result_sha256"] for r in done)
+                    or not any(res["final_key"] in (r.get("sent") or []) for r in done)):
+                no("the result hash differs from the one the provider ledger recorded, or none was recorded")
+                return None
+            sha, mode = res["candidate"]["sha256"], gr.MODALITY.get(res["candidate"]["role"])
+            if mode not in ("video", "audio"):
+                no("not a video or audio review")
+                return None
+            policy, error = self.reader.json(PANEL_POLICY, "eav.provider-spend-policy/1")
+            rv = (((policy or {}).get("providers") or {}).get("gemini") or {}).get("review") or {}
+            model = (rv.get("models") or {}).get(res.get("model")) or {}
+            control = (model.get("capability") or {}).get(mode) or {}
+            if (error or (rv.get("capability_gate") or {}).get("enforced") is not True
+                    or model.get("ledger_model_version") != res.get("model_version") or control.get("status") != "validated"
+                    or not control.get("relied_on_for") or not _text(control.get("record"))):
+                no("the canonical policy does not record this model as validated for " + mode)
+                return None
+            record = self.bytes(gid, {"path": "@repo/" + control["record"], "sha256": control.get("record_sha256")},
+                                label + " canonical " + mode + " controls")
+            if record is None or res["model"].encode() not in record:
+                no("canonical control evidence does not bind the reviewed model")
+                return None
+            packet_rel, questions = self.packet_questions(gid, rel, res)
+            pk = gr.load_packet(self.reader.path(packet_rel), gr.review_policy(gr.ps.load_policy(policy_path)))
+            self.bind(gid, posixpath.join(posixpath.dirname(rel), "response.json"))
+            for name in [pk["candidate"]["path"]] + [x["path"] for x in pk["sources"].values() if x.get("path")]:
+                self.bind(gid, posixpath.join(posixpath.dirname(packet_rel), name))
+            refused = _ai_answer_refusals(rubric, mode, questions, res)
+            if not set(control["relied_on_for"]) <= set(questions):
+                refused.append("a validated check of this modality was not asked")
+            if res.get("injection_suspected") is not False:
+                refused.append("injection suspected")
+            if refused:
+                no("; ".join(refused[:4]))
+                return None
+            seconds = pk["candidate"]["seconds"]
+            if sha == self.film_sha:
+                return mode, (0.0, seconds), res["final_key"]
+            raw = self.bytes(gid, entry.get("build"), label + " build record")
+            build = _strict_json(raw.decode("utf-8")) if raw is not None else {}
+            row = [x for x in build.get("packets") or [] if isinstance(x, dict) and x.get("review_id") == res["review_id"]
+                   and x.get("sha256") == sha]
+            if (not str(build.get("schema")).endswith(".gemini-review-build/1")
+                    or build.get("master_sha256") != self.film_sha or len(row) != 1):
+                no("the reviewed file cannot be bound to this film")
+                return None
+            total, span = build.get("master_duration_s"), row[0].get("span_s")
+            if (not _number(total) or not _number(self.film_duration) or abs(total - self.film_duration) > PANEL_SLACK_S
+                    or not isinstance(span, list) or len(span) != 2 or not all(type(x) in (int, float) for x in span)
+                    or not 0 <= span[0] < span[1] <= self.film_duration + PANEL_SLACK_S
+                    or seconds < span[1] - span[0] - PANEL_SLACK_S):
+                no("the build record does not give a span of this film's duration that the reviewed file is long enough for")
+                return None
+            return mode, (span[0], span[1]), res["final_key"]
+        except Exception as exc:                       # noqa: BLE001 - an unexpected shape is a refusal
+            no("unreadable model check (" + type(exc).__name__ + ")")
+            return None
+
+    def unlisted_reviews(self, listed, rubric, label, gid):
+        """Every other finished review of this film (or of a file a build record ties to it) must be favourable too."""
+        from . import gemini_review as gr
+        try:
+            ledger = self.reader.path(PANEL_LEDGER)
+            tied = {self.film_sha}
+            for found in sorted(Path(self.reader.path("rights/publication-contract.json")).parents[1].rglob("build-meta.json")):
+                build = json.loads(found.read_text(encoding="utf-8"))
+                if (isinstance(build, dict) and str(build.get("schema")).endswith(".gemini-review-build/1")
+                        and build.get("master_sha256") == self.film_sha):
+                    tied |= {x.get("sha256") for x in build.get("packets") or [] if isinstance(x, dict)}
+            rows = gr._identity_rows(ledger)[1]
+            for key, state in sorted(gr.ledger_states(ledger).items()):
+                reserve = state["reserve"]
+                if key in listed or reserve.get("candidate_sha256") not in tied or gr._outcome(state) != "ok":
+                    continue
+                try:
+                    done = [r for r in rows if r["row"] == "done" and key in (r.get("sent") or [])][-1]
+                    rel = posixpath.join(posixpath.dirname(PANEL_LEDGER), done["result"])
+                    res = _strict_json(self.bind(gid, rel).read_text(encoding="utf-8"))
+                    if not gr.result_hash_ok(res) or res["result_sha256"] != done["result_sha256"]:
+                        raise ValueError("changed")
+                    mode = gr.MODALITY[res["candidate"]["role"]]
+                    refused = _ai_answer_refusals(rubric, mode, self.packet_questions(gid, posixpath.normpath(rel), res)[1], res)
+                except Exception:                      # noqa: BLE001
+                    refused = ["its verdict cannot be read"]
+                if refused:
+                    self.add(gid, f"{label}: an unlisted review of this film ({key}) is not favourable: {refused[0]}")
+                    return False
+            return True
+        except Exception as exc:                       # noqa: BLE001
+            self.add(gid, f"{label}: the ledger's other reviews of this film cannot be read ({type(exc).__name__})")
+            return False
+
+    def measurements(self, gid, obj, label):
+        """A passing eav.master-measurements/1 of this film, resting on hash-bound measuring reports."""
+        raw = self.bytes(gid, obj, label + " measurements")
+        try:
+            doc = _strict_json(raw.decode("utf-8"))
+            checks, sources = doc["checks"], doc["sources"]
+            if (set(doc) != {"schema", "film_sha256", "result", "checks", "sources"} or doc["schema"] != PANEL_MEASURES
+                    or doc["film_sha256"] != self.film_sha or doc["result"] != "PASS" or not checks or not sources
+                    or not all(isinstance(c, dict) and _text(c.get("id")) and c.get("result") == "PASS" for c in checks)
+                    or status_refusals(doc)):
+                return False
+            for ref in sources:
+                body = self.bytes(gid, ref, label + " measuring report")
+                if body is None:
+                    return False
+                if ref["path"].lower().endswith(".json"):
+                    report = _strict_json(body.decode("utf-8"))
+                    if status_refusals(report) or any(report.get(k, True) is not True for k in ("all_pass", "pass", "ok")):
+                        return False
+            return True
+        except Exception:                              # noqa: BLE001
+            return False
+
+    def review_panel(self, obj, label, gid):
+        """An AI review panel: validated model checks on this film, measurements of it, what nobody judged, owner direction."""
+        good = True
+
+        def no(why):
+            nonlocal good
+            good = False
+            self.add(gid, label + ": " + why)
+
+        try:
+            amendments = " ".join(self.reader.path(PANEL_AMENDMENTS).read_text(encoding="utf-8").split())
+        except Exception:                              # noqa: BLE001
+            amendments = ""
+        if obj.get("owner_direction") != PANEL_DIRECTION or PANEL_SENTENCE not in amendments:
+            no("owner direction CC+CT is not named, or the CC sentence is not in the amendments record")
+        skipped = obj.get("not_judged")
+        if not isinstance(skipped, list) or not skipped or not all(_text(x) for x in skipped):
+            no("not_judged must list what no reviewer judged")
+        if not self.measurements(gid, obj.get("measurements"), label):
+            no("measurements are not a passing " + PANEL_MEASURES + " record of this film")
+        try:
+            rubric = _strict_json(self.bind(gid, PANEL_RUBRIC).read_text(encoding="utf-8"))
+            if rubric.get("schema") != PANEL_RUBRIC_SCHEMA:
+                raise ValueError("schema")
+        except Exception:                              # noqa: BLE001
+            no("the committed review rubric is missing or unreadable")
+            return False
+        checks, spans, listed = obj.get("model_checks"), {"video": [], "audio": []}, set()
+        for i, entry in enumerate(checks if isinstance(checks, list) else []):
+            got = self.model_check(entry, f"{label} model check {i}", gid, rubric)
+            if got:
+                spans[got[0]].append(got[1])
+                listed.add(got[2])
+            else:
+                good = False
+        if not spans["video"] or not spans["audio"]:
+            no("needs at least one video and one audio model check that hold for this film")
+        elif not _number(self.film_duration) or not all(_covers(x, self.film_duration) for x in spans.values()):
+            no("the reviewed spans do not cover the whole film in both picture and sound")
+        return self.unlisted_reviews(listed, rubric, label, gid) and good
+
+    def independent(self, obj, producer, label, na=False, *, gid="prove.verdict", subject=None, panel=False):
+        good = self.decision(gid, obj, label, na=na, subject=subject, panel=panel)
         if not _text(producer) or not isinstance(obj, dict) or not _text(obj.get("by")) or obj.get("by", "").strip().casefold() == str(producer).strip().casefold():
             self.add(gid, label + ": independent reviewer distinct from producer required")
             return False
         if obj.get("kind") == "person":
             return good
+        if panel and obj.get("kind") == PANEL_KIND and not (self.human_only or self.panel_barred):
+            return self.review_panel(obj, label, gid) and good
         if obj.get("kind") != "multimodal_model" or self.human_only:
             self.add(gid, label + ": reviewer type unvalidated or existing contract requires a person")
             return False
@@ -1659,6 +1932,8 @@ class _Check:
         if hashes.get("video") != self.film_sha:
             self.add("prove.verdict", "package video differs from the exact master")
         package_sha = _hash(hashes) if len(hashes) == len(ROLES) else None
+        video = package.get("video")
+        self.film_duration = video.get("duration_s") if isinstance(video, dict) else None
         self.publication["package_sha256"] = package_sha
         meta = self.doc("disclosure.attribution", pub.get("metadata"), "eav.publication-metadata/1", "metadata")
         meta_sha = (pub.get("metadata") or {}).get("sha256") if meta else None
@@ -1684,6 +1959,7 @@ class _Check:
         self.audio(pub.get("audio_provenance"), package)
         contract = self.doc("prove.verdict", pub.get("acceptance_contract"), "eav.prove-contract/1", "acceptance contract")
         self.human_only = contract.get("human_only_review") is True or (isinstance(contract.get("review_requirements"), dict) and contract["review_requirements"].get("human_only") is True) or any(isinstance(row, dict) and row.get("mandatory") is True and row.get("human_only") is True for row in contract.get("requirements", []) if isinstance(contract.get("requirements"), list))
+        self.panel_barred = not contract or _asks_person(contract)
         assets = self.doc("assets.rights", pub.get("assets_record"), "eav.asset-rights/1", "asset ledger", "rights/assets.json")
         clearance = self.doc("script.ownership", pub.get("script_clearance"), "eav.script-clearance/1", "script clearance", "rights/script-clearance.json")
         bom = self.doc("assets.rights", pub.get("inventory"), "eav.publication-inventory/1", "inventory")
@@ -1719,6 +1995,8 @@ class _Check:
                     placement = required["placement"]
                     final_review = pub.get("independent_review") or {}
                     observations = final_review.get("credit_observations", []) if isinstance(final_review, dict) else []
+                    if isinstance(final_review, dict) and final_review.get("kind") == PANEL_KIND:
+                        observations = []            # a sampled review cannot attest all required frames
                     if not isinstance(observations, list) or not any(isinstance(o, dict)
                             and o.get("text") == required["text"] and o.get("asset_sha256") == asset.get("sha256")
                             and o.get("film_sha256") == self.film_sha and o.get("all_required_frames") is True
@@ -1789,7 +2067,7 @@ class _Check:
             mandatory.add("child_safety")
         for topic in CONTEXT:
             obj = context.get(topic)
-            self.independent(obj, pub.get("producer"), topic + " independent context review", na=topic not in mandatory)
+            self.independent(obj, pub.get("producer"), topic + " independent context review", na=topic not in mandatory, panel=True)
             if isinstance(obj, dict) and obj.get("status") in ("PASS", "N/A"):
                 groups, findings = obj.get("communities_and_practices"), obj.get("findings")
                 dispositions = ("not_applicable",) if obj["status"] == "N/A" else ("no_material_issue", "resolved_for_candidate")
@@ -1802,7 +2080,7 @@ class _Check:
                         or obj.get("film_sha256") != self.film_sha or obj.get("package_sha256") != package_sha):
                     self.add("prove.verdict", topic + ": meaningful candidate-bound context findings/competence/disposition missing")
         review = pub.get("independent_review")
-        self.independent(review, pub.get("producer"), "final package review")
+        self.independent(review, pub.get("producer"), "final package review", panel=True)
         if not isinstance(review, dict):
             return
         for field, expected in (("film_sha256", self.film_sha), ("package_sha256", package_sha), ("metadata_record_sha256", meta_sha), ("reviewed_payload_sha256", payload_hashes), ("reviewed_role_sha256", hashes)):
@@ -1815,7 +2093,14 @@ class _Check:
             declared = package.get(role)
             duration = declared.get("duration_s") if isinstance(declared, dict) else None
             c = coverage.get(role) if isinstance(coverage, dict) else None
-            if review.get("kind") == "multimodal_model":
+            if review.get("kind") == PANEL_KIND and role == "video":     # sampled frames: never a claim of full playback
+                rest = c.get("uninspected") if isinstance(c, dict) else None
+                if (not _number(duration) or not isinstance(c, dict) or c.get("method") != "sampled_analysis"
+                        or c.get("duration_s") != duration or "observed_s" in c or not _text(c.get("sampling"))
+                        or not isinstance(rest, list) or not rest or not all(_text(x) for x in rest)):
+                    self.add("prove.verdict", "video: sampled analysis needs its sampling and uninspected parts stated, and no playback claim")
+                continue
+            if review.get("kind") in ("multimodal_model", PANEL_KIND):
                 method = "full_video_analysis" if role == "video" else "full_audio_analysis"
             if not _number(duration) or not isinstance(c, dict) or c.get("method") != method or c.get("duration_s") != duration or not _number(c.get("observed_s")) or c["observed_s"] < duration:
                 self.add("prove.verdict", role + ": full actual playback/listen coverage not established")
@@ -2419,7 +2704,7 @@ class _Check:
         if bom.get("film_sha256") != self.film_sha or package_sha is None or bom.get("package_sha256") != package_sha:
             self.add("assets.rights", "inventory does not bind this master/package")
         complete = bom.get("completeness_review")
-        self.independent(complete, producer, "inventory completeness review")
+        self.independent(complete, producer, "inventory completeness review", panel=True)
         if not isinstance(complete, dict) or complete.get("film_sha256") != self.film_sha or complete.get("package_sha256") != package_sha or complete.get("assets_sha256") != _hash({"assets": bom.get("assets"), "role_assets": bom.get("role_assets")}):
             self.add("assets.rights", "independent inventory review does not bind this asset/dependency/role list")
         rows, used = ledger.get("assets"), bom.get("assets")
