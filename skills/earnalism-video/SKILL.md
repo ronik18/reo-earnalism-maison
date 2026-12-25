@@ -30,6 +30,20 @@ Existing audio follows [source-audio visuals](references/AUDIOBOOK_VISUALS.md):
 retain language, narration, full selected duration, score and rests. Open Window's
 exact soundtrack, selected style and original media remain unchanged.
 
+## Clear inputs before production
+
+For every new production, require the controller's pinned rights policy before
+commissioning assets, generation, reuse, assembly or handoff. Include the full
+dependency list from the actual plan. Use final, cleared inputs only. For any
+uncertain item, choose a verified equivalent or remove it if optional. When a
+required item cannot be replaced, hold the affected work and continue unrelated
+work. Preserve prior records, rebuild affected outputs and rescan before use.
+Never use provisional media, inherit approvals across changed bindings or grant a
+waiver. Keep the existing quality, independent review and release controls.
+
+Apply [pre-use checks](software/ASSET_PREFLIGHT.md) to custom renderers too.
+An unconfigured legacy route provides no clearance.
+
 Freeze suitable narration and measure source/audio timing before captions and
 synchronized shots. Coordinate the score skill with [music direction](references/MUSIC_DIRECTION.md):
 content-themed cleared instruments/ambience, speech ducking, musical continuity
