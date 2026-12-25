@@ -10,7 +10,6 @@ import numpy as np
 import cues_v23c as Q
 import s_core
 from look_v23c import *  # noqa: F401,F403
-from look_v23c import _png
 
 SUN = unit((0.46, 0.30, 0.84))                  # one sun for the whole of the slow case
 C2, R2 = (722.0, 602.0), 478.0                  # 956 px tall; over a third of the frame
@@ -278,45 +277,17 @@ def shade_behind_ring(layer, c, a, b):
 ROCK_A, ROCK_B = IN_R + 10, IN_R - 10          # wider than tall: the bulge the solid keeps, exaggerated
 
 
-# V22-12: the solid is textured from the film's own day map.  Only interiors of deserts and highlands are sampled (lon0,
-# lon1, lat0, lat1): no coastline and no map of land and sea (es04).  Only the fine relief of the terrain is kept, on one
-# rock tone, so no patch of it reads as a continent.
-ROCK_WINDOWS = ((-7.0, 31.0, 17.0, 31.0), (53.0, 66.0, 28.5, 36.0))
-ROCK_TONE = c8(134, 98, 70)
-
-
-@lru_cache(maxsize=1)
-def _rock_tiles():
-    day = _png("day")
-    h, w = day.shape[:2]
-    out = []
-    for lon0, lon1, lat0, lat1 in ROCK_WINDOWS:
-        t = day[int((90 - lat1) / 180 * h):int((90 - lat0) / 180 * h), int((lon0 + 180) / 360 * w):int((lon1 + 180) / 360 * w)]
-        lum = (t @ np.array((0.2126, 0.7152, 0.0722), np.float32)).astype(np.float32)
-        dark = cv2.dilate((lum < 0.55 * float(np.median(lum))).astype(np.uint8), np.ones((5, 5), np.uint8))
-        if dark.any():                                        # a lake or a shadow: filled from round it
-            t = cv2.inpaint((np.clip(t, 0, 1) * 255).astype(np.uint8), dark * 255, 4, cv2.INPAINT_TELEA).astype(np.float32) / 255
-            lum = (t @ np.array((0.2126, 0.7152, 0.0722), np.float32)).astype(np.float32)
-        broad = cv2.GaussianBlur(lum, (0, 0), 9)
-        detail = (lum - broad) * 1.0 + (broad - cv2.GaussianBlur(lum, (0, 0), 40)) * 0.34
-        out.append((detail / (detail.std() + 1e-6)).astype(np.float32))
-    return out
-
-
-def _tile(t, u, v, deg, du, dv, width=1.55):
-    """Sample tile t (mirrored repeat) at sphere-plane coordinates, turned by deg; `width` sphere radii per tile."""
-    k = math.radians(deg)
-    s = t.shape[1] / width
-    mx = ((u * math.cos(k) - v * math.sin(k)) * s + du * t.shape[1]).astype(np.float32)
-    my = ((u * math.sin(k) + v * math.cos(k)) * s + dv * t.shape[0]).astype(np.float32)
-    return cv2.remap(t, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+# V22-12: the solid is the mantle rock of the film's own cut-away (the material of s_core.wedge, which shot 18's egg shows
+# just before), in the same colours and grain.  No map of the surface (es04), no bump relief and no night side: pits,
+# dark round patches and a terminator read as another body (v8c review).
+MANTLE_BASE = c8(62, 38, 28)                   # s_core.wedge's rock colour
+MANTLE_VARY = c8(150, 96, 60)                  # and its variation
 
 
 @lru_cache(maxsize=1)
 def _rock_patch():
-    """The solid of the inset: a shaded, lit ball of rock with no coastlines (es04: no map of land and sea after the
-    water moves).  An oblate solid seen from over its equator, textured from the film's day map and lit as the film's
-    globes are, with relief."""
+    """The solid of the inset: an oblate ball of the cut-away's mantle rock, seen from over its equator, softly and
+    evenly shaded so that it has volume and nothing more."""
     ss = 2
     x0, y0 = int(IN_C[0] - ROCK_A - 4), int(IN_C[1] - ROCK_B - 4)
     x1, y1 = int(IN_C[0] + ROCK_A + 5), int(IN_C[1] + ROCK_B + 5)
@@ -325,30 +296,20 @@ def _rock_patch():
     u, v = (X / ROCK_A).astype(np.float32), (-Y / ROCK_B).astype(np.float32)
     q = np.sqrt(u * u + v * v)
     w = np.sqrt(np.clip(1 - q * q, 0, 1)).astype(np.float32)
-    tiles = _rock_tiles()
-    wx, wy, wz = np.abs(u) ** 6, np.abs(v) ** 6, w ** 6 + 1e-4
+    wx, wy, wz = u * u, v * v, w * w + 1e-4
     tot = wx + wy + wz
-    mix = smooth(0.40, 0.62, s_core.tex(u * 0.45 + 0.17, v * 0.45 + 0.61))
 
-    def plane(a, b, k):
-        t0 = _tile(tiles[0], a, b, 24.0 + k * 71, 0.13 + 0.31 * k, 0.57)
-        return t0 * (1 - mix) + _tile(tiles[1], a, b, -38.0 + k * 53, 0.66, 0.21 + 0.27 * k, 1.0) * mix
+    def grain(scale, du, dv):                              # the cut-away's noise, wrapped round a ball
+        t = lambda a, b: s_core.tex(a * scale + du, b * scale + dv)
+        return (t(u, v) * wz + t(w, v + 0.37) * wx + t(u + 0.61, w) * wy) / tot
 
-    relief = (plane(u, v, 0) * wz + plane(w, v, 1) * wx + plane(u, w, 2) * wy) / tot
-    broad = s_core.tex(u * 0.9 + 0.31, v * 0.9 + 0.55)
-    col = np.array(ROCK_TONE, np.float32) + (broad[..., None] - 0.5) * np.array(c8(64, 46, 30), np.float32)
-    col = np.clip(col * (1 + 0.17 * np.clip(relief, -2.5, 2.5))[..., None], 0, 1).astype(np.float32)
-    height = cv2.GaussianBlur(col @ np.array((0.2126, 0.7152, 0.0722), np.float32), (0, 0), 1.6)
-    gx, gy = cv2.Sobel(height, cv2.CV_32F, 1, 0) / 8.0, cv2.Sobel(height, cv2.CV_32F, 0, 1) / 8.0
+    col = np.array(MANTLE_BASE, np.float32) + (grain(1.5, 0.13, 0.31)[..., None] - 0.45) * np.array(MANTLE_VARY, np.float32) * 0.42
+    col = col + (grain(2.6, 0.0, 0.5)[..., None] - 0.5) * 0.11
+    col = np.clip(col * np.array((0.86, 0.90, 0.92), np.float32), 0, 1)          # the cut-away's tint for the outer mantle
     n = np.dstack([u / ROCK_A, v / ROCK_B, w / ROCK_A]).astype(np.float32)
     n /= np.linalg.norm(n, axis=2, keepdims=True)
-    n = n + np.dstack([-gx, gy, np.zeros_like(gx)]) * 7.0
-    n /= np.linalg.norm(n, axis=2, keepdims=True)
-    ndl = n @ np.array(SUN, np.float32)
-    lit = smooth(-0.14, 0.34, ndl) * (0.46 + 0.74 * np.clip(ndl, 0, 1) ** 0.70) * 1.06      # the film's globe light
-    out = col * lit[..., None] + col * np.array((0.018, 0.026, 0.045), np.float32) + np.array(c8(1, 2, 5), np.float32)
-    over = np.clip(out - 0.58, 0, None)
-    out = np.clip(np.minimum(out, 0.58) + 0.19 * (1 - np.exp(-over / 0.24)), 0, 1)
+    lam = np.clip(n @ np.array(s_core.LIGHT, np.float32), 0, 1)
+    out = np.clip(col * (0.86 + 0.66 * lam)[..., None], 0, 1)
     a = np.clip(0.5 - (q - 1) * ROCK_B * ss, 0, 1)
     pm = np.dstack([out * a[..., None], a]).astype(np.float32)
     return x0, y0, x1, y1, cv2.resize(pm, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)

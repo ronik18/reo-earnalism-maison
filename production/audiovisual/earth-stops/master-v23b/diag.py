@@ -3,11 +3,13 @@
 
   22 28 32  V22-15: the stopped-Earth diagrams carry today's clouds, so the film's note `today's clouds, for place only`
             stands on every frame (as on shot 23).
-  32        P21: the Moon marker drawn larger (radius 73 to 100 px).  It is a marker for the Moon's day, not a size
-            drawing: the bars, words and Earth are unchanged.
-  60        V22-09: the source line at cap 40 px (was 35).  V22-14: the 2020 value, 0.8 px on this axis, is drawn as a
-            5 px sliver from the zero row (the axis still starts at zero); the upright line that sets the 2020 to 2025
-            group apart moves 28 px left so that it does not cross that sliver.
+  22        The headline `stop the turning` stands 30 px lower, so that at least 48 px are clear between the note and it
+            (clip review v8b: the note read as the headline's kicker).
+  32        The note stands in two lines at the right, off the row of `for scale only`.  The Moon marker keeps its size
+            (clip review v8b: a larger one beside `for scale only` would not be truthful).
+  60        V22-09: the source line at cap 40 px (was 35).  Contract es14: the 2020 value is drawn at the chart's own scale,
+            a bright line 0.84 px high on top of the zero row (which would otherwise hide it); the upright line that sets
+            the 2020 to 2025 group apart moves 28 px left so that it does not cross it.
 
     diag.py SHOT --stills DIR FRAME... | --out DIR | --check          (python -B)
 """
@@ -21,19 +23,17 @@ import diag2 as D           # noqa: E402
 
 NOTE_TEXT = "today's clouds, for place only"
 NOTE_CAP, NOTE_COLOUR = 36, "#C8CFDA"
-NOTE_AT = {22: ((113.0, 226.0),), 32: ((660.0, 922.0),), 28: ((1824.0, 268.0), (1824.0, 318.0))}   # baselines; 28 is right-aligned, 22 and 32 left
-NOTE_LINES = {28: ("today's clouds,", "for place only")}                # two lines: clear of the ring and the moving Moon
-MOON32, MOON32_C = 100.0, (372.0, 276.0)
+NOTE_AT = {22: ((113.0, 218.0),), 32: ((1824.0, 280.0), (1824.0, 326.0)), 28: ((1824.0, 268.0), (1824.0, 318.0))}   # baselines
+NOTE_LINES = {m: ("today's clouds,", "for place only") for m in (28, 32)}        # two lines, right-aligned
+HEAD22_DY = 30.0
 SOURCE_CAP, SOURCE_Y = 40, (842.0, 910.0)
-SLIVER, DIVIDER_X = 5.0, 1036.0
+HAIR, DIVIDER_X = "#F4F9FF", 1036.0
 
 _change = D.change
 
 
 def change(m, spec, P, RO, R2, set_):
     _change(m, spec, P, RO, R2, set_)
-    if m == 32:
-        set_(RO, R32M=MOON32, C32M=MOON32_C)
     if m in NOTE_AT:
         P.CAP["cloudnote"], P.FACE["cloudnote"] = NOTE_CAP, P.FACE["credit"]
         P.font.cache_clear()
@@ -44,20 +44,26 @@ def change(m, spec, P, RO, R2, set_):
 
         def scene(s, t):
             pr, st = base(s, t)
-            return pr + [P.T(s, f"cloudsnote{k}", "cloudnote", NOTE_AT[m][k], NOTE_COLOUR, 1.0, align=("right" if m == 28 else "left"), hud=True)
+            return pr + [P.T(s, f"cloudsnote{k}", "cloudnote", NOTE_AT[m][k], NOTE_COLOUR, 1.0, align=("right" if m in NOTE_LINES else "left"), hud=True)
                          for k in range(len(lines))], st
         RO.SCENES[m] = scene
+    if m == 22:
+        noted = RO.SCENES[22]
+
+        def scene(s, t):
+            pr, st = noted(s, t)
+            return [dict(p, xy=(p["xy"][0], p["xy"][1] + HEAD22_DY)) if p["k"] == "text" and p["key"] == "stop" else p
+                    for p in pr], st
+        RO.SCENES[22] = scene
     if m == 60:
         import rev7 as R7
         P.CAP["credit"] = SOURCE_CAP
         P.font.cache_clear()
-        bars = R7.later_bars
-        set_(R7, later_bars=lambda s: [dict(b, depth_px=max(b["depth_px"], SLIVER), drawn=True) if b["ms"] < 0 else b
-                                       for b in bars(s)])
         base = RO.SCENES[60]
 
         def scene(s, t):
             pr, st = base(s, t)
+            pr = pr + hairline(R7, s, pr)
             low = iter(SOURCE_Y)
             out = []
             for p in pr:
@@ -71,6 +77,22 @@ def change(m, spec, P, RO, R2, set_):
 
 
 D.change = change
+
+
+def hairline(R7, spec, pr):
+    """The 2020 bar at the chart's own scale, growing with the other five (under 1 px: it is drawn on the zero row)."""
+    bars = R7.later_bars(spec)
+    drawn = [p for p in pr if p.get("name") == "later-bar"]
+    small = [b for b in bars if b["ms"] < 0 and not b["drawn"]]
+    if not drawn or not small:
+        return []
+    assert [str(b["year"]) for b in small] == ["2020"], small
+    ref = next(b for b in bars if b["drawn"])
+    y0 = drawn[0]["pts"][0][1]
+    grow = (drawn[0]["pts"][1][1] - y0) / ref["depth_px"]
+    x = small[0]["x"]
+    return [R7.L([(x, y0), (x, y0 + small[0]["depth_px"] * grow)], HAIR, R7.LATER_W, drawn[0]["alpha"], caps=False,
+                 name="later-bar-2020")]
 
 
 def near(box, line, to_screen, gap=8.0):

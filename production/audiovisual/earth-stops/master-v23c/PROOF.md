@@ -12,7 +12,7 @@ a GPU. Hashes are in `inputs/picture-fixes.json`.
 
 | Shot | Finding | What changed |
 |---|---|---|
-| 19 | V22-12 | The inset sphere is rock textured from fine relief of desert and highland interiors in the film's own day map, on one warm rock tone, lit like the film's globe. No coastline and no map of land and water is shown (es04). |
+| 19 | V22-12 | The inset sphere is the mantle rock of the film's own cut-away (the material shot 18 shows just before), same colours and grain, with its variation softened. No bump relief, no dark patches, no night side. No coastline and no map of land and water (es04). Redone after the first try was sent back (`docs/media-studio/direction/earth/v8c-clips-review-20261225.md`: it read as a cratered Moon, Mercury or Venus). |
 | 26 | V22-06 | The half-year dial is labelled "a year", from the moment the dial appears (the narrator has already said "a year" in shot 24, about ten seconds earlier). |
 | 27 | V22-06 | **Outside my assigned list.** The finding's span (3:40 to 3:44) and the dial both run on into shot 27. Without the label there, it would vanish at the cut while the dial stays. The only change is the label. |
 | 38 | V22-07 | "electric currents", the arrow, "magnetic field" and the current ring stay with the sentence until both leave at 2.0 to 2.3 s. "liquid iron" holds its place over the cut; its leader cross-fades to the new point, so it never crosses the solid inner core. |
@@ -34,8 +34,8 @@ shot 36 and the tides at shot 43; neither is one of my shots, so they are as the
 ## What I could not fix, or left as it was
 
 - The other changes of subject in case 3 still have no matching heading (above).
-- Shot 19: the textured sphere is schematic rock and can read as a moon-like body to some viewers. The narration and
-  "schematic, not to scale" say what it is; a reviewer should judge it on the moving clip.
+- Shot 19: a plain brown ball has no landmark that says "inside the Earth" by itself; it relies on matching the cut-away
+  it dissolves from and on the words. A reviewer should judge it again.
 - Shots 49 and 50: the globe and ring are larger but still held for about 25 s; on the last 2.3 s of shot 50 they
   return to the earlier, smaller size for the cut.
 - The maker's checks cannot judge how any of this looks or reads at speed on a phone.
@@ -53,3 +53,5 @@ shot 36 and the tides at shot 43; neither is one of my shots, so they are as the
 - Planet-size rule (`measure_rd4.py --clips`, stride 1): shot 19 radius 559 px, overlay cover at most 0.39; shots 26
   and 27 radius 492 px, cover at most 0.01; shot 46 measures the same as the accepted clip. Shot 38 is not a row the
   tool measures (its globe was not changed), and shots 49 and 50 are excluded by the tool as orbit diagrams.
+- Shot 19's second render: lettering check, format, frame count, full decode and planet-size rule repeated (radius 559 px,
+  cover at most 0.39).
