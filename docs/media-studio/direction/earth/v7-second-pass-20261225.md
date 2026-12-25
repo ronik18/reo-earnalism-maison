@@ -52,3 +52,11 @@ is edited.
 
 Proof stills of every changed shot, judged by a reviewer who did not make them, then each rendered clip by a reviewer
 who did not make it, then the whole master. A maker accepts nothing.
+
+## Owner exceptions (section DC)
+
+The whole-film reviewer's brief carries these two words for words: "Accepted exceptions: the reading time of the end
+card's credits, and the size and contrast of the two small taglines inside the logo video. List them if you see them, take
+no marks off for them and do not count them as open defects. Everything else about the end card is judged as usual."
+The score record names both. At repackaging the video description carries every credit in full.
+

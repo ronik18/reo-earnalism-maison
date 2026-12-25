@@ -1202,3 +1202,18 @@ answered:
 Contract version 17 changes those two items only (scene es04, plates of shots 15 to 19; scene es08, the wind-belt globe of
 shot 35), after an independent read. No must-not-show, caption, pass mark, floor, gate, budget, spending, rights or
 publication rule changes, and the hold on Earth stands.
+
+## DC. Two scoring exceptions for Earth version 7 (25 December 2026)
+
+The session had reported: "What can't be fully fixed * Credits: there are 83 words in under 9 seconds, and reading them
+comfortably would take about 29. Two larger pages will make them clearer but not slow them down, so the full credits
+should also go in the video description. * Logo video: its two small taglines stay as they are, because the approved video
+is used unchanged." The owner, quoting it, wrote:
+
+> "Conside these two as exceptions and keep them out from the FV-1 scoring in case they are lowering down the score."
+
+Root's reading, for Earth version 7 only: (1) the reading time of the end card's credits and (2) the size and contrast of
+the two small taglines in the approved logo video are accepted exceptions. The independent reviewer lists them but takes
+no marks off for them and does not count them as open defects, and every score given this way says so. Unchanged: the
+credits stay complete, word for word and legible in size, and go in full in the video description; the logo video is used
+as approved; every other row, finding, pass mark, floor and gate; contract version 17 is not edited.
