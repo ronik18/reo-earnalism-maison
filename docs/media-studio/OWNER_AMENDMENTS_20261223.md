@@ -1054,3 +1054,14 @@ team's table of written forms, and asked "May the word-error check count the sam
 It changes how row R-C1 of the Earth contract counts: another written form of the same spoken words is not an error.
 The 3 per cent limit is unchanged, a changed value, word or order is still an error, the strict figure is still
 reported, and no other row or title changes.
+
+## CO. Owner choice: the Earth closing hold carries the score (Mix 7) (25 December 2026)
+
+Told that the contract calls for a silent closing hold, which leaves about 2 seconds of silence at 8:46, and asked
+"Should the music continue through the closing hold (Mix 7) instead of about 2 seconds of silence?", the owner answered:
+
+> "Use Mix 7"
+
+It changes one phrase of scene es15 in the Earth contract ("silent closing hold"), and the next Earth master is built on
+the Mix 7 sound, which differs from Mix 6 only after the last word. It supersedes the note on pull request 136 to keep
+Mix 6. No other row, mark, narration word or title changes.
