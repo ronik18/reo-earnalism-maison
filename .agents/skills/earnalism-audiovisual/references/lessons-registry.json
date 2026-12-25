@@ -836,6 +836,16 @@
    "covers": [],
    "gate": null,
    "status": "open"
+  },
+  {
+   "id": "LR-063",
+   "date": "2026-12-25",
+   "title": "A new on-screen note is checked against title-safe in the render code",
+   "what": "Two redraws added source notes that fell below the 5 per cent title-safe floor; they passed the still proof and were caught only on the rendered clips. Render code for drawn scenes raises when a text box leaves title-safe or enters the emblem area.",
+   "evidence": "docs/media-studio/direction/earth/v7b-clips-review-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
   }
  ]
 }
