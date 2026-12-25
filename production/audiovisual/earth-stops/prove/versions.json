@@ -123,6 +123,35 @@
     "wall_hours": 40
    },
    "note": "Revision 3 (second of up to three further no-cost revisions, section CG): fixes for the version 2 review; sound identical to v1; no new paid use; wall_hours partly estimated"
+  },
+  {
+   "version": "v4",
+   "film_sha256": "9609f03306213243d0e0a36cb1331cccc18378162d0f78e372d37be76d2cfe0a",
+   "film_path": "master-v19/media/private-master-v19.mp4",
+   "duration_s": 555.125,
+   "registered_at": "2026-12-25T02:30:56Z",
+   "by": "Claude session (assembler)",
+   "contract_version": 11,
+   "contract_sha256": "0acfaee391e0910788cb827eef4c566889cbb8159ad15f459b23aec55354decd",
+   "predates_contract": false,
+   "manifest": [
+    {
+     "path": "master-v19/records/v4-manifest-20261225.json",
+     "sha256": "3953217874c65dcf4130a66264d41ed8a8d292ef15b5e9e0853c5bc5b7f3d043"
+    },
+    {
+     "path": "master-v19/edl/edl-v19-master.json",
+     "sha256": "7fb46609f3315a7ec786e3688a249062fd17bb379ed6af191f24e04905ccd312"
+    }
+   ],
+   "spend": {
+    "iterations": 3,
+    "colab_cu": 0.6,
+    "modal_usd": 0,
+    "hosted_credits": 8890,
+    "wall_hours": 44
+   },
+   "note": ""
   }
  ]
 }

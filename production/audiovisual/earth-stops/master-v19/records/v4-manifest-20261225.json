@@ -1,0 +1,31 @@
+{
+ "schema": "earth-stops.baseline-manifest/1",
+ "dated": "2026-12-25T02:30:51Z",
+ "what": "Revision 4: label and layout fixes from the version 3 review and shot 37's narrower shadow; sound unchanged from v1.",
+ "master": {
+  "file": "master-v19/media/private-master-v19.mp4",
+  "sha256": "9609f03306213243d0e0a36cb1331cccc18378162d0f78e372d37be76d2cfe0a",
+  "bytes": 351305989,
+  "frames": 13323,
+  "duration_s": 555.125,
+  "decoded_audio_s16le_sha256": "60b38ca0f903cd6f1bcbdaa638f702d8f0cf07db2ab09a2cc82564ea3e157a3f",
+  "sound_equals_v1": "decoded samples compared, equal"
+ },
+ "sidecar_sha256": "8a94805584995748f459c7e77b060c4f19ee7e157188c0480124998c0f5e468b",
+ "sidecar_store_zip_sha256": "65e0b88f56a867eee1d2b980b0981e3e0b4640cededf2fc1fe0c57c21892946c",
+ "check_report": {
+  "file": "master-v19/records/check-master-v19.json",
+  "sha256": "537af4b25286e5df20a87de864a68068237cf63518c0c7b00b1ca9677d0cd0fd"
+ },
+ "inputs": {
+  "master-v19/edl/edl-v19-master.json": "7fb46609f3315a7ec786e3688a249062fd17bb379ed6af191f24e04905ccd312",
+  "master-v19/inputs/build-inputs.json": "1bc4fb49a3f3fd9067fab2dffa092a6081b40f9ece4ffbf746086f5167e10bdf",
+  "master-v19/inputs/picture-fixes.json": "b3177b4feec711ca22b0b8e2c6d2bee6a34977c71427061213ae0150d37e50d6",
+  "master-v19/inputs/fix-clips.json": "2c717740995a9d7f6f4a7ac8f1aa3576d2725fbc99ec20fcfaa1bffd9a0b8686",
+  "captions/earth-stops-v7.6.en.srt": "4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea"
+ },
+ "not_done": [
+  "independent whole-film review",
+  "Gemini review (one request, section CI, final master only)"
+ ]
+}
