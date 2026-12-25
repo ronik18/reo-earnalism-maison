@@ -337,7 +337,7 @@
    "mandatory": true,
    "text": "Narration intelligibility: speech-to-text of the master matches the script at a word error rate of no more than 3 per cent, measured after normalising numbers, units and punctuation the same way on both sides, where another written form of the same spoken words counts as a match.",
    "threshold": "word error rate no more than 3 per cent after normalisation and the written-forms table",
-   "procedure": "Transcribe the master and compare it with the script using `eav audio-check` (word error rate by edit distance; case folded, punctuation dropped, thousands commas removed, decimals kept, digit and letter runs split). Then apply score() of production/audiovisual/earth-stops/sound/r_c1_forms.py (sha256 02f9455a0351cba0f9e88023dfc52d7e5e6d4cb9b4a667b35ee5b21d9e8fa9a4) to the same two texts: it rewrites only another written form of the same spoken words (digits and number words of equal value, unit symbols and their words, x and times, listed British and American spellings, one word written as two) and logs every rewrite. The row is judged on the mapped rate; the strict rate is reported beside it. A changed value, word or word order stays an error."
+   "procedure": "Transcribe the master and compare it with the script using `eav audio-check` (word error rate by edit distance; case folded, punctuation dropped, thousands commas removed, decimals kept, digit and letter runs split). Then apply score() of production/audiovisual/earth-stops/sound/r_c1_forms_v2.py to the same two texts, with these files at these sha256: production/audiovisual/earth-stops/sound/r_c1_forms_v2.py fa3d197832139dbe67e1559036cd879791393d395feb0521a334dd54a2ec3f8a; production/audiovisual/earth-stops/sound/r_c1_forms.py 02f9455a0351cba0f9e88023dfc52d7e5e6d4cb9b4a667b35ee5b21d9e8fa9a4; skills/earnalism-audiovisual/software/eav/audiocheck.py c4f6ba5327ba6cfa5a5b255a7734f69a85b3dccc9136f5ebd8328c02fe0b23d5. It rewrites only another written form of the same spoken words (a digit token or number words in English number order, of equal value and sign; a unit symbol and its word, singular and plural words staying different; x and times; listed British and American spellings; a listed pair written as one word) and logs every rewrite. The row is judged on the mapped rate; the strict rate is reported beside it. The independent reviewer reads the logged rewrites, and any that changes a value, a word or the word order counts as an error."
   },
   {
    "id": "R-C2",
@@ -1066,6 +1066,6 @@
   "sha256": "2b2201b3b9085f58c189607abe103b5335ac323f176ad1602024d4d82c85ecec",
   "reason": "R-C1 written forms count as matches, approved by the owner (section CN).",
   "by": "root",
-  "at": "2026-12-25T03:03:02Z"
+  "at": "2026-12-25T03:08:52Z"
  }
 }
