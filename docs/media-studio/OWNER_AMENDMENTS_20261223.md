@@ -1027,3 +1027,8 @@ root works at once on the picture and on the release evidence. Nothing else move
 final-film Gemini review of section CI stands), no lowered mark or waived row, no self-approval, no claimed hearing or
 real-time watching, rights facts only the owner knows stay the owner's, and the publish press stays as sections BZ and CH
 leave it. The instruction is not a promise that the marks will be reached.
+
+Correction, 25 December, after Codex's comment 8053562327 on pull request 136: the frozen contract version 11 row R-G1
+itself says "at most three revisions after v1 (iterations_max 3)". The general instruction above does not amend a frozen
+row, so root's reading that it lifts the cap is withdrawn. Version 4 is the third revision. Clips may be prepared, but no
+further master is assembled or registered unless the owner approves a new contract version that raises that figure.
