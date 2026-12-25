@@ -1119,3 +1119,12 @@ model and not a licensed lawyer: each sign-off says so, states its reasons and e
 lawyer's or the owner's. Root assembled the Earth film, so its sign-off rests on a review by a reviewer who made none
 of it. It does not establish a fact that nobody has verified, waive an untraced input, give a worldwide guarantee, sign
 an agreement, spend money, act in an account or publish. A platform's own check (such as Content ID) still has to run.
+
+## CU. The sign-off limits accepted; replace or remove what cannot be cleared (25 December 2026)
+
+> "All three limits are accepted. In case of legal and compliance clearance, replace or remove it."
+
+Said after root stated three limits of its sign-off under section CT: it is an AI's, not a lawyer's, resting on an
+independent review because root assembled the film; an input whose source cannot be traced is not signed off; and
+YouTube's copyright check still has to run on a Private upload. Root's reading: where an item does not clear on legal or
+compliance grounds, root replaces or removes it rather than leaving it held.

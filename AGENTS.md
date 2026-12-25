@@ -196,3 +196,6 @@ Owner instruction, 25 December 2026 (clearance before score): saved word for wor
 
 
 Owner instruction, 25 December 2026 (root as legal advisor): saved word for word in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CT). Root makes the content clearance calls left for a lawyer or the owner and mitigates legal concerns without asking. Its sign-off is recorded as an AI model's, not a lawyer's or the owner's, with reasons and evidence and resting on an independent review. Unverified facts and untraced inputs are not waived; spending, accounts, agreements and publication are unchanged.
+
+
+Owner answer, 25 December 2026 (limits accepted; replace or remove): saved in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CU). "All three limits are accepted. In case of legal and compliance clearance, replace or remove it." An item that does not clear on legal or compliance grounds is replaced or removed, not left held.

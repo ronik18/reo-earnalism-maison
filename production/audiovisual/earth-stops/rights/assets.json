@@ -2172,7 +2172,7 @@
    "id": "commons-land-shallow-topo-3840",
    "kind": "data",
    "used_in": [
-    "small globe of diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62 (docs/media-studio/render/vector/finish-params.json, insets earth_v2; list from master-v15/composite/globes_v15.py SHOTS)"
+    "not used in version 5: the 16 small-globe diagram shots were re-rendered with NASA-host maps (checked 25 December 2026). Used in earlier cuts and the older Shorts, which are not to be published. Earlier entry: small globe of diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62 (docs/media-studio/render/vector/finish-params.json, insets earth_v2; list from master-v15/composite/globes_v15.py SHOTS)"
    ],
    "source_url": "https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg",
    "sha256": "2259add157c46894faab34646ec1a4cb3c3bd3ca9de4753300a58899ef2fbdf6",
@@ -2188,16 +2188,29 @@
    },
    "commercial_use": "unverified",
    "regions": [],
-   "attribution": "NASA Blue Marble day map, copy from Wikimedia Commons (proposed credit, not accepted).",
+   "attribution": null,
    "ai_generated": false,
    "ledger_date": "2026-12-25 (row recorded); file fetched 2026-12-16",
-   "notes": "Row added 25 December 2026 from existing records: this file was used by the diagram shots' small globe and had no row (open since the 24 December rights review on render-vector-diagrams). Commons' own 3840 px reduction, 1,105,175 bytes; it is not a file fetched from a NASA host, so the owner's rule that Earth imagery comes from the named NASA sources is not met by it. HOLD."
+   "notes": "Row added 25 December 2026 from existing records: this file was used by the diagram shots' small globe and had no row (open since the 24 December rights review on render-vector-diagrams). Commons' own 3840 px reduction, 1,105,175 bytes; it is not a file fetched from a NASA host, so the owner's rule that Earth imagery comes from the named NASA sources is not met by it. HOLD.",
+   "review_history": [
+    {
+     "at": "2026-12-25",
+     "by": "automated independent model reviewer (AI subagent; made none of the film)",
+     "basis": "Version 5 use only, no clearance value changed. Shots 17, 28, 33, 44, 48, 51, 60, 62: the driver version named by hash in the clip manifest is in git and refuses or guards against non-NASA maps. Shots 10, 11, 12, 21, 22, 25, 32, 47: that driver version is not in git; one frame of each, re-rendered with the current NASA-only driver, matches the clip to encoding noise (mean difference under 1.7 of 255, worst 16x16 block under 10).",
+     "previous": {
+      "used_in": [
+       "small globe of diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62 (docs/media-studio/render/vector/finish-params.json, insets earth_v2; list from master-v15/composite/globes_v15.py SHOTS)"
+      ],
+      "attribution": "NASA Blue Marble day map, copy from Wikimedia Commons (proposed credit, not accepted)."
+     }
+    }
+   ]
   },
   {
    "id": "derived-cloud-map-3840-diagrams",
    "kind": "data",
    "used_in": [
-    "small globe of diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62 (docs/media-studio/render/vector/finish-params.json, insets earth_v2; list from master-v15/composite/globes_v15.py SHOTS)"
+    "not used in version 5: the 16 small-globe diagram shots were re-rendered with NASA-host maps (checked 25 December 2026). Used in earlier cuts and the older Shorts, which are not to be published. Earlier entry: small globe of diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62 (docs/media-studio/render/vector/finish-params.json, insets earth_v2; list from master-v15/composite/globes_v15.py SHOTS)"
    ],
    "source_url": "https://commons.wikimedia.org/wiki/File:Land_ocean_ice_cloud_hires.jpg",
    "sha256": "1b577b30699c5485c99c9882a91b275978c041e19d32f8bb25fd0c2a3ceade59",
@@ -2213,10 +2226,23 @@
    },
    "commercial_use": "unverified",
    "regions": [],
-   "attribution": "Cloud-cover estimate by Earnalism from NASA's Blue Marble composite (Wikimedia Commons copy) (proposed credit, not accepted).",
+   "attribution": null,
    "ai_generated": false,
    "ledger_date": "2026-12-25 (row recorded); inputs fetched 2026-12-16 and 2026-12-17",
-   "notes": "Row added 25 December 2026. A second derived cloud estimate, not the 8192 one in derived-cloud-estimate-8192: same kind of source (the Commons composite) with the same open question. Not NASA's cloud-only layer. HOLD."
+   "notes": "Row added 25 December 2026. A second derived cloud estimate, not the 8192 one in derived-cloud-estimate-8192: same kind of source (the Commons composite) with the same open question. Not NASA's cloud-only layer. HOLD.",
+   "review_history": [
+    {
+     "at": "2026-12-25",
+     "by": "automated independent model reviewer (AI subagent; made none of the film)",
+     "basis": "Version 5 use only, no clearance value changed. Shots 17, 28, 33, 44, 48, 51, 60, 62: the driver version named by hash in the clip manifest is in git and refuses or guards against non-NASA maps. Shots 10, 11, 12, 21, 22, 25, 32, 47: that driver version is not in git; one frame of each, re-rendered with the current NASA-only driver, matches the clip to encoding noise (mean difference under 1.7 of 255, worst 16x16 block under 10).",
+     "previous": {
+      "used_in": [
+       "small globe of diagram shots 10, 11, 12, 17, 21, 22, 25, 28, 32, 33, 44, 47, 48, 51, 60, 62 (docs/media-studio/render/vector/finish-params.json, insets earth_v2; list from master-v15/composite/globes_v15.py SHOTS)"
+      ],
+      "attribution": "Cloud-cover estimate by Earnalism from NASA's Blue Marble composite (Wikimedia Commons copy) (proposed credit, not accepted)."
+     }
+    }
+   ]
   },
   {
    "id": "render-vector-diagrams",
@@ -11440,8 +11466,15 @@
     "sha256": "b1443346d98df717d7a399dd72c00a7d21347f4de1748c601c4093305672fa28",
     "what": "the owner's selection of this version as the standard intro (27 October 2026) and the hashes of both videos; the sound record beside it says original synthesis and no third-party samples"
    },
-   "commercial_use": "unverified",
-   "regions": [],
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
    "attribution": null,
    "ai_generated": false,
    "notes": "Added 24 December 2026 by the release preparer of V13: a record of what the film uses, not a rights review. Picture made by the repository's animation source; sound in sound-provenance.json. The fonts inside the animation and the logo artwork's own authorship are not recorded here: open. Later on 24 December the owner attested: 'Earnalism logo was designed by me.' (docs/media-studio/OWNER_AMENDMENTS_20261223.md section BS). That is the owner's attestation of authorship, not a rights review; the fonts remain open.",
@@ -11450,7 +11483,34 @@
    "exclusive_claim": false,
    "dependencies": [],
    "ledger_generator": "skills/earnalism-video/software/brand_sting (portrait adaptation)",
-   "ledger_date": "selected 2026-10-27 (standard-intro v1 manifest)"
+   "ledger_date": "selected 2026-10-27 (standard-intro v1 manifest)",
+   "owner_words": {
+    "quote": "The animation was produced through our own production workflow using the existing logo artwork and originally synthesized sound.",
+    "at": "2026-12-24",
+    "record": "@repo/docs/media-studio/OWNER_AMENDMENTS_20261223.md",
+    "kind": "owner's statement, not a system finding"
+   },
+   "owner_statement_headcount": {
+    "quote": "Yes, 2 employees including owner.",
+    "at": "2026-12-24",
+    "record": "@repo/docs/media-studio/OWNER_AMENDMENTS_20261223.md",
+    "kind": "owner's statement, not a system finding"
+   },
+   "open": [
+    "no hash-bound registered asset_rights review record (rights_review_evidence) is filed for this row"
+   ],
+   "review_history": [
+    {
+     "at": "2026-12-25",
+     "by": "automated independent model reviewer (AI subagent; made none of the film)",
+     "basis": "Version 5 clearance. File sha256 equals the row and manifest.json. Source brand_sting/standard_portrait.tsx read: paper gradients, Earnalism's own lockup and combined.wav only; no font or third-party asset loaded. Own synthesised sound (sound-provenance.json: original_synthesis true, third_party_samples []). Portrait frames viewed. Owner attested logo and animation (section CJ item 3). Remotion LICENSE.md v4.0.539 re-read 25 December 2026 (sha256 bd65083b940f61904f6ef298aade918a7cad72a3e35bc406e36fab365844b673): free licence up to 3 employees; headcount 2 is the owner's statement (section CK), not independently checked. Not legal advice; regions are the six of the website.",
+     "previous": {
+      "commercial_use": "unverified",
+      "regions": [],
+      "open": null
+     }
+    }
+   ]
   },
   {
    "id": "sound-synth-end-buttons",

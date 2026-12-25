@@ -1,7 +1,7 @@
 {
  "schema": "earth-stops.thumbnails/1",
- "status": "maker's drafts, not reviewed; not re-reviewed or re-rendered for revision 2",
- "master_sha256": "822418adf58a9efdc8df70fc33122f0d28818f522186111444ef6f5568c6d33e",
+ "status": "maker's drafts, not reviewed",
+ "master_sha256": "199c8c2a65e08283872dcf7e4be2c1a9704a85ade8ca7ce71ec410c876642551",
  "images": [
   {
    "file": "release/media/thumb-1-if-earth-stopped.jpg",
@@ -10,7 +10,7 @@
     720
    ],
    "master_frame": 12504,
-   "sha256": "8df50d05a6f490d21539da82f521e78b941f434da39d033028121172dfbf4729"
+   "sha256": "841bc1132ae1276af860a1dc05aa5bf9806c94126be0a0b1e5002caf2a2c200e"
   },
   {
    "file": "release/media/thumb-2-no-spin-left.jpg",
@@ -18,8 +18,8 @@
     1280,
     720
    ],
-   "master_frame": 11340,
-   "sha256": "d7079c9bacd6ea327133d3eb8f5a902798a0dffefaf7732e4b18516ca01c580d"
+   "master_frame": 4730,
+   "sha256": "ee9a53fce7542b9d35382a28dabe123608e184be92474aefae7fa28f21856e59"
   },
   {
    "file": "release/media/thumb-3-three-ways.jpg",
@@ -28,7 +28,7 @@
     720
    ],
    "master_frame": 720,
-   "sha256": "3e2ad3d917cebb6133eecf9c3f67ad82b9de0ce077133bf01a8ad4785d164ef4"
+   "sha256": "be7882424b23ada0360f72c98796499404dd1a94037f0a76d7ca5c165a687be3"
   },
   {
    "file": "release/media/cover-short-1.jpg",
@@ -37,7 +37,7 @@
     1920
    ],
    "master_frame": 4730,
-   "sha256": "b46a94dd858abfb5d90e624df2e9208d8454ffa788022af1612b579ce1cfb2d7"
+   "sha256": "b46013fa4a98649bf7330b4f3b29427ecc1af0789223974a7f08d184edbaf11e"
   },
   {
    "file": "release/media/cover-short-2.jpg",
@@ -46,7 +46,7 @@
     1920
    ],
    "master_frame": 12504,
-   "sha256": "fe7d0309d77e0717d547e252b304e4323af6196f12d4a9b0ec04877d8a26b633"
+   "sha256": "248869b817332c9677577a25f10ff1112f92386d91b102949c8a45b20a4f2d95"
   },
   {
    "file": "release/web/poster.jpg",
@@ -55,11 +55,7 @@
     1080
    ],
    "master_frame": 12504,
-   "sha256": "924ce56410f7f7a906aca96d6b1611e98351b8a5b8528ebafdc2e447ee37aace"
+   "sha256": "7c7fd17ddca2590c21eb9e4417e1a829dd8805d07910672adb20423fb5c82e09"
   }
- ],
- "master_sha256_is": "private master V14, older than revision 2; every image here was derived from it (master_frame numbers are V14 frames)",
- "revision_2_master_sha256": "PENDING",
- "open_for_revision_2": "shots 4 (thumbnail 3) and 56 (thumbnail 2) were changed in revision 2; compare these images with the built master before use",
- "files_checked": "24 December 2026: each sha256 below equals the file on disk, after the recorded copies were restored from the private media store over earlier drafts"
+ ]
 }

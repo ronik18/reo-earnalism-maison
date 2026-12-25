@@ -1,6 +1,6 @@
 # YouTube description, draft v8 (for revision 2; master not built)
 
-DRAFT v9 (v8 text, pinned by one command), 25 December 2026; v8 was DRAFT, 24 December 2026. Revision 2 master sha256: `FINAL_MASTER_SHA256` (set by release/repin_final.py). Not independently reviewed. Nothing is
+DRAFT v9 (v8 text, pinned by one command), 25 December 2026; v8 was DRAFT, 24 December 2026. Revision 2 master sha256: `199c8c2a65e08283872dcf7e4be2c1a9704a85ade8ca7ce71ec410c876642551` (set by release/repin_final.py). Not independently reviewed. Nothing is
 published. No check is claimed as passed by this file.
 
 Changes from v7, nothing else:

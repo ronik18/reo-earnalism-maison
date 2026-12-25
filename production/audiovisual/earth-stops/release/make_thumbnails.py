@@ -73,10 +73,18 @@ def thumb_stopped():
 
 
 def thumb_no_spin():
-    f = frame(11340).crop((640, 152, 1580, 681)).resize((1280, 720), Image.LANCZOS)
-    serif_words(f, ["NO SPIN", "LEFT?"], 68, (190, 335), 140, 6)
-    emblem(f)
-    return f, 11340
+    """The drawn no-turning diagram. Never the orbital photograph of shot 24: a real picture of today's Earth must not
+    stand for the stopped one (owner amendments, sections I and N)."""
+    part = frame(4730).crop((800, 170, 1760, 960)).resize((875, 720), Image.LANCZOS)
+    c = Image.new("RGB", (1280, 720), part.getpixel((2, 2)))
+    fade = Image.new("L", part.size, 255)
+    fd = ImageDraw.Draw(fade)
+    for i in range(60):
+        fd.line((i, 0, i, part.height), fill=round(255 * i / 60))
+    c.paste(part, (405, 0), fade)
+    serif_words(c, ["NO SPIN", "LEFT?"], 60, (330, 465), 124, 6)
+    emblem(c)
+    return c, 4730
 
 
 def thumb_three():
@@ -106,7 +114,7 @@ def cover_sun():
 def cover_slowing():
     c = Image.new("RGB", (1080, 1920), (0, 0, 0))
     c.paste(globe(12504).resize((1000, 1000), Image.LANCZOS), (40, 700))
-    serif_words(c, ["SLOWING", "TO A STOP?"], 540, (430, 595), 150, 7, centred=True)
+    serif_words(c, ["IS EARTH'S SPIN", "SLOWING DOWN?"], 540, (440, 590), 112, 5, centred=True)
     emblem(c)
     return c, 12504
 

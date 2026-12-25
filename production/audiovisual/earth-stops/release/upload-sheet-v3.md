@@ -6,14 +6,14 @@ Nothing here is reviewed. `release/repin_final.py` fills the capitalised placeho
 
 | Item | Value |
 |---|---|
-| Master file | `FINAL_MASTER_FILE` |
-| Master sha256 | `FINAL_MASTER_SHA256` |
+| Master file | `master-v20/media/private-master-v20.mp4` |
+| Master sha256 | `199c8c2a65e08283872dcf7e4be2c1a9704a85ade8ca7ce71ec410c876642551` |
 | Video ID | none (no upload made) |
 | Title | `What Would Happen If Earth Stopped Rotating?` |
 | Description | `release/description-youtube-v9.md`, the text between PASTE-BEGIN and PASTE-END only |
-| Description file sha256 | `FINAL_DESCRIPTION_SHA256` |
+| Description file sha256 | `9f92e52e73a48afa8b3616c2a16754dd67f51ae988ac3bbe96ea481063294147` |
 | Thumbnail | `release/media/thumb-1-if-earth-stopped.jpg`, 1280 x 720 |
-| Thumbnail sha256 | `FINAL_THUMBNAIL_SHA256` |
+| Thumbnail sha256 | `841bc1132ae1276af860a1dc05aa5bf9806c94126be0a0b1e5002caf2a2c200e` |
 | Captions | `release/earth-stops.en.srt` (a copy of `captions/earth-stops-v7.6.en.srt`), English |
 | Captions sha256 | `4e5ff8d8f02dbd4645fbf739c02132fab72d38f37fe728ad38c5a3edd54c5cea` |
 
@@ -29,6 +29,6 @@ Nothing here is reviewed. `release/repin_final.py` fills the capitalised placeho
 ## Open before this sheet can be used
 
 - Build the master, run the re-pin, check chapter times and captions against the file.
-- `release/check_package_v9.py` must pass (the rows of the two Commons-derived maps are still demanded as credits).
+- `release/check_package_v9.py` must pass.
 - Look at the re-made thumbnails against the master.
 - Release gate, rights rows and the independent review of the exact file.
