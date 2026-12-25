@@ -1065,3 +1065,15 @@ Told that the contract calls for a silent closing hold, which leaves about 2 sec
 It changes one phrase of scene es15 in the Earth contract ("silent closing hold"), and the next Earth master is built on
 the Mix 7 sound, which differs from Mix 6 only after the last word. It supersedes the note on pull request 136 to keep
 Mix 6. No other row, mark, narration word or title changes.
+
+## CP. Second Gemini request for the final Earth film (25 December 2026)
+
+Root asked: "Do you allow a second Gemini request for the final Earth film?", after saying that one request can check the
+picture or the sound of the film, not both. The owner answered, word for word:
+
+> "Of course. I want to have the production ready Earth AV to publish at the earliest. Take the quickest efficient path and do the needful autonomously."
+
+Root's reading: the final Earth master gets two Gemini review requests, one for its picture and one for its sound, in
+place of the one of section CI. Unchanged: the US$8 soft and US$10 hard month limits, one ledger reservation each, no
+retry, no other paid call, and every contract row, pass mark, rights step and publication rule.
+
