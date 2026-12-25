@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Shot 35: today's wind belts as moving streamlines over a real, lit, turning globe.  A schematic.
+"""Shot 35: today's wind belts as moving streamlines over a featureless, lit, turning globe.  A schematic.
+
+No geography: on a real Earth the evenly spaced bands read as a wrong wind map (clip review, 25 December).
 
 Belts: the same nine evenly spaced, unlabelled bands as the shot it replaces (edges at sin(latitude) = +-1/9, 1/3, 5/9,
 7/9), five of them filled with fine streamlines.  The streamlines are carried round by the globe and swell and fade in
@@ -22,17 +24,7 @@ LAT0 = math.radians(19)
 BELTS = ((-1.0, -7 / 9), (-5 / 9, -1 / 3), (-1 / 9, 1 / 9), (1 / 3, 5 / 9), (7 / 9, 1.0))
 TW, TH = 2048, 1024
 NLAYER = 3
-
-
-@lru_cache(maxsize=1)
-def earth():
-    a = Image.open(L.input_path("input-earth-day-3840.png")).convert("RGB").resize((TW, TH), Image.LANCZOS)
-    a = np.asarray(a, np.float32)
-    lum = (a * np.array((0.2126, 0.7152, 0.0722), np.float32)).sum(-1, keepdims=True)
-    a = lum + (a - lum) * 0.85
-    sea = L.ss(2.0, 14.0, a[..., 2:3] - a[..., :1]) * (1 - L.ss(50.0, 90.0, lum))
-    a = a * 1.22 + sea * np.array((6, 26, 58), np.float32)
-    return np.where(a > 165.0, 165.0 + (a - 165.0) * 0.35, a).astype(np.float32)
+BODY = (58.0, 86.0, 124.0)
 
 
 @lru_cache(maxsize=1)
@@ -86,7 +78,7 @@ def globe(c, f):
     box, cov, nx, ny, nz = L.disc(C[0], C[1], R)
     lat, lon = L.geo(nx, ny, nz, 0.0, LAT0)
     lon = lon + math.radians(-8 - 30.0 * f / (FRAMES - 1))            # the surface moves eastward
-    base = L.sample(earth(), lon, lat)
+    base = np.array(BODY, np.float32)                                # featureless: no land, sea or coastline
     band = L.sample(belts(), lon, lat)
     w = np.array([(0.5 + 0.5 * math.cos(2 * math.pi * (f / 60.0 - i / NLAYER))) for i in range(NLAYER)], np.float32)
     w = 0.12 + 0.88 * w
@@ -105,7 +97,8 @@ def globe(c, f):
     rgb = rgb * (1 - a) + np.array((244, 250, 255), np.float32) * a
     rim = ((1 - nz) ** 2.4)[..., None]
     rgb = rgb + np.array((60, 130, 230), np.float32) * rim * (0.15 + 0.85 * L.ss(-0.3, 0.7, ndl))[..., None]
-    L.put(c, box, np.clip(rgb, 0, 255), cov * L.fade(f, 0, 8))
+    grain = np.random.default_rng(3500).uniform(-0.8, 0.8, rgb.shape[:2]).astype(np.float32)[..., None]   # fixed, against banding
+    L.put(c, box, np.clip(rgb + grain, 0, 255), cov * L.fade(f, 0, 8))
 
 
 def draw(c, f, boxes):
@@ -135,4 +128,4 @@ def draw(c, f, boxes):
 
 
 if __name__ == "__main__":
-    sys.exit(L.run(35, FRAMES, draw, ["input-earth-day-3840.png"], sys.argv[1:]))
+    sys.exit(L.run(35, FRAMES, draw, [], sys.argv[1:]))

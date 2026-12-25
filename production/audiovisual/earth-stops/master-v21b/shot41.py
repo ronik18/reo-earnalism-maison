@@ -16,7 +16,7 @@ sys.dont_write_bytecode = True
 import lib as L  # noqa: E402
 
 FRAMES = 295
-R, CY = 244.0, 408.0
+R, CY = 236.0, 394.0
 XV, XM = 500.0, 1420.0
 
 
@@ -90,17 +90,17 @@ def draw(c, f, boxes):
     def line(cx, y, parts, at, name):
         L.text(c, cx, y, parts, L.fade(f, at, 10), "c", boxes=boxes, name=name)
 
-    line(XV, 728, [L.one("Venus", "Bold", 82, L.INK, True)], 5, "venus")
-    line(XV, 794, [L.one("turns once in", "Regular", 48, L.INK2)], 18, "turnsl")
-    line(XV, 896, [L.one("243", "Bold", 118, L.INK, True), L.one(" Earth days", "Medium", 58)], 43, "d243")
-    line(XV, 970, [L.one("no field of its own", "Medium", 58)], 104, "nofield")
-    line(XM, 728, [L.one("Mercury", "Bold", 82, L.INK, True)], 145, "mercury")
-    line(XM, 794, [L.one("turns once in", "Regular", 48, L.INK2)], 160, "turnsr")
-    line(XM, 896, [L.one("59", "Bold", 118, L.INK, True), L.one(" Earth days", "Medium", 58)], 182, "d59")
+    line(XV, 712, [L.one("Venus", "Bold", 82, L.INK, True)], 5, "venus")
+    line(XV, 778, [L.one("turns once in", "Regular", 48, L.INK2)], 18, "turnsl")
+    line(XV, 880, [L.one("243", "Bold", 118, L.INK, True), L.one(" Earth days", "Medium", 58)], 43, "d243")
+    line(XV, 954, [L.one("no field of its own", "Medium", 58)], 104, "nofield")
+    line(XM, 712, [L.one("Mercury", "Bold", 82, L.INK, True)], 145, "mercury")
+    line(XM, 778, [L.one("turns once in", "Regular", 48, L.INK2)], 160, "turnsr")
+    line(XM, 880, [L.one("59", "Bold", 118, L.INK, True), L.one(" Earth days", "Medium", 58)], 182, "d59")
     # one line so that both columns end on the same baseline
-    L.text(c, XM, 970, [L.one("a field, ", "Medium", 58), L.one("weaker than ours", "Medium", 58)],
+    L.text(c, XM, 954, [L.one("a field, ", "Medium", 58), L.one("weaker than ours", "Medium", 58)],
            L.fade(f, 225, 10), "c", boxes=boxes, name="afield")
-    L.text(c, 960, 1052, [L.one("Venus: radar map of the surface  ·  sizes not to scale", "Regular", 44, L.NOTE)],
+    L.text(c, 960, 1025, [L.one("Venus: radar map of the surface, simulated colour  ·  sizes not to scale", "Regular", 44, L.NOTE)],
            L.fade(f, 5, 14), "c", boxes=boxes, name="note")
 
 
