@@ -9,6 +9,7 @@ V=$E/master-v22
 S="${EAV_SCRATCH:?set EAV_SCRATCH to a scratch folder holding work/watermark/emblem.png}"
 PY="${EAV_PY:-python3}"
 export PYTHONDONTWRITEBYTECODE=1
+$PY -B $V/check_contract.py || exit 1        # the pinned contract must be frozen and must allow this revision
 $PY -B $V/apply_verdicts.py accept "$@" || exit 1
 $PY -B $V/take_rows.py --require || exit 1     # an unimported staging copy has no pending rows and must not pass
 $PY -I -c "import json,sys; p=json.load(open('$V/inputs/picture-fixes.json'))['pending']; sys.exit('REFUSED: clips still pending a verdict: %s' % [r['shot'] for r in p] if p else 0)" || exit 1
