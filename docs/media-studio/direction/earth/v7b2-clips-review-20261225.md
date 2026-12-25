@@ -1,5 +1,7 @@
 # Version 7, second pass: clip review, lane b (25 December 2026)
 
+Reviewer: an AI model that made none of these clips or their code, working from decoded frames and proof stills; nothing watched in real time or heard.
+
 Independent review of the rendered clips in `composite-master-v22b/`, the end sequence v11 and six new proof stills. The
 reviewer made none of them. **Nothing was watched in real time or heard.** Clips: hash, full decode, frame count and
 sampled frames. Stills: looked at only.

@@ -1,5 +1,7 @@
 # Version 7, second pass: clip review, lane b, third round (25 December 2026)
 
+Reviewer: an AI model that made none of these clips or their code, working from decoded frames; nothing was watched in real time or heard.
+
 Independent review of seven rendered clips in `composite-master-v22b/`, by an AI model that made none of them.
 **Nothing was watched in real time or heard.** Judged from file hashes, a full decode, frame counts, sampled frames and
 pixel measurements, against contract v17 (scene and reference rows), the two earlier lane b reviews, lessons LR-052 to
