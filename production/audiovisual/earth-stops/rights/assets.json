@@ -5616,7 +5616,13 @@
     "kind": "owner's statement, not a system finding"
    },
    "ledger_generator": "Claude Code sessions under the owner's direction (rights/generation/script-drafting-route-20261223.json)",
-   "ledger_date": "2026-12-16 to 2026-12-22 (git history)"
+   "ledger_date": "2026-12-16 to 2026-12-22 (git history)",
+   "sha256_history": [
+    {
+     "sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50",
+     "what": "script v7.5, superseded"
+    }
+   ]
   },
   {
    "id": "model-ace-step-v1-3.5b",
@@ -11473,7 +11479,14 @@
    "origin": "script_synthesised",
    "ownership_claim": "owner_authorised_use",
    "exclusive_claim": false,
-   "dependencies": [],
+   "dependencies": [
+    "render-ocean-glimpse-slow-push",
+    "font-cormorant-garamond",
+    "font-dm-sans",
+    "font-noto-serif-bengali-500",
+    "logo-video-intro-landscape",
+    "derived-mix3-music-bed"
+   ],
    "content_id": {
     "checked": false,
     "method": null,
@@ -11576,7 +11589,11 @@
     "kind": "owner's statement, not a system finding"
    },
    "ledger_generator": "@repo/skills/earnalism-audiovisual/software/eav/scoreaccents.py",
-   "ledger_date": "2026-12-24 (mix 6 record)"
+   "ledger_date": "2026-12-24 (mix 6 record)",
+   "spec": {
+    "path": "sound/mix6/arc-earth-v1.json",
+    "sha256": "7fd67f8395c046c453ce8e61f1f260ac7fa523f079cb6bd4c0857fe6edd7bc77"
+   }
   },
   {
    "id": "ai-still-ocean-first-image",
@@ -11928,6 +11945,99 @@
    ],
    "ledger_date": "2026-12-25 (row recorded); file made 2026-12-25",
    "notes": "Cloud cover, 2048x1024: grey value clamped by (g - 0.03) / 0.82, a documented curve, no detail added. Replaces the Commons cloud estimate on the small globe. Re-derived in memory from the recorded source bytes on 25 December 2026: every pixel equal to this file."
+  },
+  {
+   "id": "sound-mix7-master",
+   "kind": "sound",
+   "used_in": [
+    "revision 5: the film's whole soundtrack (contract v14)"
+   ],
+   "source_url": null,
+   "sha256": "c4c668f2892c76661e479a391dbe24d8ab41fb9a19489f89ca6e39ec4dd91e2d",
+   "bytes": 154548044,
+   "licence": "Earnalism's own mix of the listed rows; no added material. Each part keeps its own row's terms.",
+   "licence_evidence": {
+    "path": "sound/mix7/mix7-record.json",
+    "sha256": "b8ec31c6489fd6b5b176cdfe01bffb3df85acb314c4fe2330de7c99e9a60f29a"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": null,
+   "ai_generated": true,
+   "dependencies": [
+    "voice-narration-master-v7",
+    "derived-mix3-music-bed",
+    "sound-synth-interface-tick",
+    "sound-synth-soft-whoosh",
+    "sound-code-accents-mix6"
+   ],
+   "notes": "Added 25 December 2026 so the build's rights-first check can trace this file; not a rights review. Mix 7 is mix 6 with the score carried through the closing hold. The music is AI-composed (see the music rows)."
+  },
+  {
+   "id": "render-ocean-glimpse-slow-push",
+   "kind": "visual",
+   "used_in": [
+    "end sequence v8: the next-film glimpse, captioned 'Picture from the next film'"
+   ],
+   "source_url": null,
+   "sha256": "8db3f8ef6d1424af00379fbb5080e48d68ef5b6668a3ade636c1a929452f0d8b",
+   "bytes": 2526461,
+   "licence": "Rendered by Earnalism's own code (Blender bpy, Cycles, AgX grade; numpy, Pillow, OpenEXR; headless CPU, no generative model) from the January day map, the NASA cloud layer and the water mask derived from the day map. The tool-licence audit of row render-earth-views (rights/tool-licences.md) applies to this render and is as open here as it is there.",
+   "licence_evidence": {
+    "path": "rights/tool-licences.md",
+    "sha256": "6f095e5452c443a5470545be9b43a74364043de2fc28028a34704264425c5c40"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": null,
+   "ai_generated": false,
+   "dependencies": [
+    "render-earth-still-ocean-glimpse"
+   ],
+   "notes": "Added 25 December 2026 so the build's rights-first check can trace this file; not a rights review. A slow push over the parent still; the tool-licence audit noted on the parent is as open here."
+  },
+  {
+   "id": "font-noto-serif-bengali-500",
+   "kind": "font",
+   "used_in": [
+    "end sequence v8: Bengali text"
+   ],
+   "source_url": "https://fontsource.org/fonts/noto-serif-bengali",
+   "sha256": "d0f1a7611e7ec04b8d15248b393c787583fc960242166d16c4e0909614d0b830",
+   "bytes": 69816,
+   "licence": "SIL Open Font License 1.1 (Noto Serif Bengali, fontsource package 5.3.0)",
+   "licence_evidence": {
+    "path": "@repo/static/maison/fonts/fontsource-noto-serif-bengali-5.3.0-OFL.txt",
+    "sha256": "c0d17a4a6f928d78749dbebfa9d2953b6086c2a1f64cdd1e450cc77fb8199b32",
+    "what": "the licence file shipped beside the font"
+   },
+   "commercial_use": "yes",
+   "regions": [
+    "IN",
+    "US",
+    "GB",
+    "SG",
+    "PH",
+    "TH"
+   ],
+   "attribution": null,
+   "ai_generated": false,
+   "dependencies": [],
+   "notes": "Added 25 December 2026 so the build's rights-first check can trace this file; not a rights review. The licence permits use and embedding; the font may not be sold by itself."
   }
  ],
  "schema_migration": {
