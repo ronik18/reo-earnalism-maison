@@ -1068,5 +1068,14 @@
   "reason": "Score carries through the es15 closing hold, chosen by the owner (section CO).",
   "by": "root",
   "at": "2026-12-25T03:39:43Z"
+ },
+ "frozen": {
+  "at": "2026-12-25T03:40:33Z",
+  "by": "root (Claude)",
+  "sha256": "88448381a8a3a12dd76a07a2272d3a8cd60181b78593e7f9e14a7a6a80648448",
+  "relaxations": [
+   "scene es15 changed: must_show [\"Today's Earth turning with a slow pull-back, and the text 'braking ends when … -> [\"Today's Earth turning with a slow pull-back, and the text 'braking ends when …"
+  ],
+  "owner_quote": "Use Mix 7"
  }
 }
