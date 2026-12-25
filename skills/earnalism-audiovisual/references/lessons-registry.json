@@ -866,6 +866,36 @@
    "covers": [],
    "gate": null,
    "status": "open"
+  },
+  {
+   "id": "LR-066",
+   "date": "2026-12-25",
+   "title": "A redrawn shot keeps the replaced shot's facts and notes",
+   "what": "Redraws reversed the side night comes from, left a land map unchanged after the sea had moved, set a coast marker in open ocean and dropped a 'not to scale' note. Before review, set the old and new shot side by side and check direction, map state, where each marker sits and every note; the renderer of a marker reads the land mask under it.",
+   "evidence": "docs/media-studio/direction/earth/v7c3-clips-review-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-067",
+   "date": "2026-12-25",
+   "title": "A preview of the next film is checked against that film's current picture",
+   "what": "The end card was recorded as matching the next film's picture, which had since changed. A preview claim is re-verified by hash against the next film's current cut each time either side changes.",
+   "evidence": "docs/media-studio/direction/earth/v7-endcard-picture-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
+  },
+  {
+   "id": "LR-068",
+   "date": "2026-12-25",
+   "title": "Shorten a label before calling its reading time unmeetable",
+   "what": "A reading-time finding was ruled impossible to meet before shorter wording had been tried. Try fewer words, the same facts, and an earlier onset that still follows the narration first.",
+   "evidence": "docs/media-studio/direction/earth/v7-second-pass-20261225.md",
+   "covers": [],
+   "gate": null,
+   "status": "open"
   }
  ]
 }
