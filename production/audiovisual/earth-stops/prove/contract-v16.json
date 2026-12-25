@@ -1068,5 +1068,15 @@
   "reason": "One more revision, version 7 only: the revision limit goes from five to six. No other change.",
   "by": "root (Claude)",
   "at": "2026-12-25T11:33:02Z"
+ },
+ "frozen": {
+  "at": "2026-12-25T12:28:54Z",
+  "by": "Claude session, on the owner's approval",
+  "sha256": "8e4588842c4e48f7050f3e01e9ba26303b457a9e621333414f7c1ce847abcb51",
+  "relaxations": [
+   "mandatory requirement R-G1 changed: threshold \"v1 registered by sha256, with the title's cumulative spend, before any correct… -> \"v1 registered by sha256, with the title's cumulative spend, before any correct…",
+   "budget iterations_max raised from 5 to 6"
+  ],
+  "owner_quote": "Approve six, v7 only"
  }
 }

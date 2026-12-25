@@ -1164,3 +1164,14 @@ such line, the owner answered:
 3D Animated Story-telling is added as its own line. The list of record is `docs/media-studio/editorial/content-lines.md`.
 The answer sets no share, title, quality profile, style or budget, authorises no production, spend or publication, and
 changes no other line: The Selfish Giant stays as specified (2D animated-feature illustration).
+
+## CZ. One more revision of the Earth film, version 7 only (25 December 2026)
+
+The session reported that the frozen contract (version 15, row R-G1) allows five revisions after version 1, that version 6
+was the fifth, and that a change to six was drafted as version 16 and not frozen. It asked: "Do you approve raising the
+revision limit to six, for Earth version 7 only?" The owner answered:
+
+> "Approve six, v7 only"
+
+Contract version 16 is frozen on those words. It changes the revision limit only: no further revision after version 7, no
+pass mark, floor, gate, spending, rights or publication change, and the hold on Earth stands.
