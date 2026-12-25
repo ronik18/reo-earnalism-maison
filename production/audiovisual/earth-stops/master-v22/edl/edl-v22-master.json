@@ -1,7 +1,7 @@
 {
  "schema": "earth-stops.edl/1",
  "version": 7,
- "built_utc": "2026-12-25T17:42:18Z",
+ "built_utc": "2026-12-25T19:13:54Z",
  "fps": 24,
  "size": [
   1920,
@@ -31,11 +31,11 @@
  },
  "review_state": {
   "file": "review-state.json",
-  "sha256": "b06a52afe9928a2ef794813c6c7ee126fb417ec43fe7e606044097cd0d4bac58"
+  "sha256": "e0d43bf2dc37775d05b057d2c88edcbad0a17ba2016847e69385380712170488"
  },
  "rulings": {
   "file": "source-rulings.json",
-  "sha256": "7dec9727b62e07c5b36ca2c87d6be2846a5189f9fc5b37ec0ae7e6fff8fd565a"
+  "sha256": "5c83040ff671ce665cf8a7058311c37a359c699e72b99dca61e3d32cee878604"
  },
  "colour_findings": [],
  "counts": {
@@ -1164,7 +1164,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 1574457c212e): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 56e286446668): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -1205,7 +1205,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 1574457c212e): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 56e286446668): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -1246,7 +1246,7 @@
      "problems": [],
      "review": "ACCEPTED",
      "file": "shot-05.mov",
-     "sha256": "1574457c212e3d5ca34049d23d745d915233e497fe556206edb9269769ddfee7",
+     "sha256": "56e286446668b8256f4f024514f4357c580c86e115fe53a0ced3224252403357",
      "also_in": [],
      "probe": {
       "width": 1920,
@@ -1312,7 +1312,7 @@
     "folder": "composite-master-v22a",
     "file": "shot-05.mov",
     "form": "video",
-    "sha256": "1574457c212e3d5ca34049d23d745d915233e497fe556206edb9269769ddfee7",
+    "sha256": "56e286446668b8256f4f024514f4357c580c86e115fe53a0ced3224252403357",
     "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v22a/shot-05.mov",
     "in_frame": 0,
     "out_frame": 103,
@@ -1343,11 +1343,11 @@
      "missing_after_ruling": []
     },
     "review": "ACCEPTED",
-    "review_evidence": "docs/media-studio/direction/earth/v7a2-clips-review-20261225.md",
+    "review_evidence": "docs/media-studio/direction/earth/v7e-clips-review-20261225.md",
     "ruled_by": {
      "by": "root (integration owner)",
      "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v7a2-clips-review-20261225.md"
+     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v7e-clips-review-20261225.md"
     }
    },
    "state": "READY",
@@ -3498,7 +3498,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 0253bb5b7ed1): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 0c3de82619e2): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -3539,7 +3539,7 @@
      "problems": [
       {
        "code": "NOT_THE_ACCEPTED_BUILD",
-       "text": "not the build the review accepted (accepted sha256 0253bb5b7ed1): rebuilt after the review, or an older build"
+       "text": "not the build the review accepted (accepted sha256 0c3de82619e2): rebuilt after the review, or an older build"
       }
      ],
      "review": "NOT_ACCEPTED",
@@ -3580,7 +3580,7 @@
      "problems": [],
      "review": "ACCEPTED",
      "file": "shot-13.mov",
-     "sha256": "0253bb5b7ed144333e7c280902a6c87cfea78b03f2ed0384e78398ac30db60cd",
+     "sha256": "0c3de82619e2eb03c22060f811404a997f80db73e2fb0ae8f345be8c82ca7aa4",
      "also_in": [],
      "probe": {
       "width": 1920,
@@ -3692,7 +3692,7 @@
     "folder": "composite-master-v22a",
     "file": "shot-13.mov",
     "form": "video",
-    "sha256": "0253bb5b7ed144333e7c280902a6c87cfea78b03f2ed0384e78398ac30db60cd",
+    "sha256": "0c3de82619e2eb03c22060f811404a997f80db73e2fb0ae8f345be8c82ca7aa4",
     "path": "/home/user/reo-earnalism-maison/production/audiovisual/earth-stops/media/composite-master-v22a/shot-13.mov",
     "in_frame": 0,
     "out_frame": 142,
@@ -3723,11 +3723,11 @@
      "missing_after_ruling": []
     },
     "review": "ACCEPTED",
-    "review_evidence": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md",
+    "review_evidence": "docs/media-studio/direction/earth/v7e-clips-review-20261225.md",
     "ruled_by": {
      "by": "root (integration owner)",
      "at": "2026-12-22",
-     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v7d-clips-review-20261225.md"
+     "reason": "corrected clip; independent retest docs/media-studio/direction/earth/v7e-clips-review-20261225.md"
     }
    },
    "state": "READY",

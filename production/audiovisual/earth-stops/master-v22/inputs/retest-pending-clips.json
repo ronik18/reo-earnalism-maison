@@ -1,21 +1,4 @@
 {
  "schema": "earth-stops.master-v22.retest-pending-clips/1",
- "rows": [
-  {
-   "shot": 5,
-   "folder": "composite-master-v22a",
-   "file": "shot-05.mov",
-   "sha256": "56e286446668b8256f4f024514f4357c580c86e115fe53a0ced3224252403357",
-   "bytes": 9141177,
-   "frames": 103
-  },
-  {
-   "shot": 13,
-   "folder": "composite-master-v22a",
-   "file": "shot-13.mov",
-   "sha256": "0c3de82619e2eb03c22060f811404a997f80db73e2fb0ae8f345be8c82ca7aa4",
-   "bytes": 199593737,
-   "frames": 142
-  }
- ]
+ "rows": []
 }
