@@ -109,3 +109,15 @@ time or heard.
 - Text is complete and in the same order as before. es12 items for this shot are present.
 
 The first-round SEND BACK is closed. No new contract wording is needed.
+
+## Build rows (current hashes)
+
+Reviewer: independent clip-review agent, Claude Sonnet 5.6 (an AI model; did not make these clips; decoded frames only, not watched in real time or heard)
+
+| Shot | sha256 | Verdict |
+|---|---|---|
+| 48 | c1de7150b23685cc48f66c5533c3bfebe8b5c1de0a3abc1b617bd183ade6c76e | ACCEPT AS CLIP |
+| 49 | e5fc4a66be26e368274b3cc1de43f5cb917f84163e84de8294cbb0f4d8925530 | ACCEPT AS CLIP |
+| 50 | bbe0ec00077fb1e31c72698e55c0f29198578c90d6101a15e4903769eadac429 | ACCEPT AS CLIP |
+| 51 | f571d0eba31fbac7207069deb2ce3d8a848436e055f07e86d4f491c813dd856f | ACCEPT AS CLIP |
+| 52 | b693c0cabbaa0a2319eeaaea0ebb3f5ce2c0de76194bb30feea51b64a682fe11 | ACCEPT AS CLIP |
