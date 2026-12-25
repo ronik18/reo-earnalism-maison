@@ -305,7 +305,7 @@ def shot55(f):
     # B: a faster collapse: the rock keeps its bulge, the water goes toward the poles
     v = L.ramp((t - 6.3) / 2.2)
     ra, rc = 1.02, 0.86
-    B_state = (ra, rc, ra + 0.112 - 0.092 * v, rc + 0.095 + 0.135 * v)
+    B_state = (ra, rc, ra + 0.112 - 0.092 * v, rc + 0.095 + 0.085 * v)     # ends round: never higher at the poles
     swap = L.ramp((t - 5.55) / 0.6)
     # the second case is a new case: a dissolve between the two pictures, so the round rock is never seen to bulge again
     if swap <= 0.0 or swap >= 1.0:
@@ -316,14 +316,22 @@ def shot55(f):
         g = Image.blend(cutaway(R, *A_state, dim=0.78), cutaway(R, *B_state, dim=0.48), swap)
     im.alpha_composite(g, (cx - g.width // 2, cy - g.height // 2))
     ra, rc, sa, sc = state
-    L.case_tag(im, "Case 2: a slow fade")
+    words = "Case 2: a slow fade"                    # lib.case_tag's box, sized to these words
+    face = L.font("Medium", 62 * L.S)
+
+    def tag(d):
+        S2 = L.S
+        d.rounded_rectangle([111 * S2, 68 * S2, 137 * S2 + face.getlength(words) + 26 * S2, 149 * S2], radius=12 * S2,
+                            fill=(26, 31, 43, 219), outline=(110, 122, 140, 255), width=2 * S2)
+        d.text((137 * S2, 130 * S2), words, font=face, fill=L.INK + (255,), anchor="ls")
+    L.put(im, tag, 1.0, halo=0)
 
     if swap < 1.0:
-        dial(im, 250, 800, 1.0 - 0.92 * L.ramp((t - 0.5) / 4.6), 1.0 - swap)
+        dial(im, 250, 800, 1.0 - 0.92 * L.ramp(t / 5.1), 1.0 - swap)
     if swap > 0.0:
         dial(im, 250, 800, 1.0 - 0.95 * L.ramp((t - 6.2) / 0.9), swap)
 
-    L.text(im, face_pt(cx, cy, R, ra * 0.62, -0.06), "rock", 58, "SemiBold", anchor="mm")
+    L.text(im, face_pt(cx, cy, R, ra * 0.75, -0.30), "rock", 58, "SemiBold", anchor="mm")
     # "sea": a leader to the band on the right-hand cut face
     ang = math.radians(8.0)
     rr = 0.5 * (1.0 / math.hypot(math.cos(ang) / ra, math.sin(ang) / rc) + 1.0 / math.hypot(math.cos(ang) / sa, math.sin(ang) / sc))

@@ -1,0 +1,19 @@
+{
+ "shot": 6,
+ "clip": "shot-06-finished.mp4",
+ "clip_sha256": "67707719635164f7fb40b6834776c9e9facd957b70217bde01764b7ffc0b764e",
+ "bytes": 22893666,
+ "frames": 258,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "drivers": {
+  "shots_close.py": "73a16e3a092dfce10bedc87d2f960765adbffb1960291248f9599f542dafdf02",
+  "lib.py": "2284a3ea1afa5079daf60039dc5abef886576d9f2ee1698db4d968b6ff843029",
+  "mv2_synth.py": "5961ac89efa92c69d7167d5ac540a7e22d2d4f1ea41ccf14797272456a78fcb1"
+ },
+ "state": "maker's build; not accepted",
+ "source": "MV-2 view fitted over MV-2 frames 1-226 (NASA-derived day map and NASA cloud_combined_2048), cloud phase 104-361"
+}

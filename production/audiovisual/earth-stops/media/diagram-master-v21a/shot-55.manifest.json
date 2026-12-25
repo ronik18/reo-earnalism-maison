@@ -1,0 +1,22 @@
+{
+ "shot": 55,
+ "clip": "shot-55-finished.mp4",
+ "clip_sha256": "6ada145812fbea07d8660ab8dc820f0d266e5252485bb1f73e2978241d0f08ee",
+ "bytes": 3214136,
+ "frames": 216,
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "drivers": {
+  "shots_recap.py": "59e659882b05df67f53739073319c2f579814735f3bacb95075b6cd98b9c0283",
+  "lib.py": "2284a3ea1afa5079daf60039dc5abef886576d9f2ee1698db4d968b6ff843029"
+ },
+ "state": "maker's build; not accepted",
+ "source": "day map (NASA-derived) and NASA cloud cover, the v20a diagram inputs; interior and sea schematic, code-made",
+ "maps": {
+  "day-3840-from-derived-day-8192-jun-ice-v2.png": "d12a3da7ba3e310a4059820fe864e9c8a37d1f58258be197754b0309d54bd7f0",
+  "cover-2048-from-nasa-cloud-2048.png": "67f95cb1850b2e4e66f5f619cdaa10b939b2f90dbd50be798a226c883c92294c"
+ }
+}

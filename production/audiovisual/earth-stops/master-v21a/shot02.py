@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Shot 02, lane a of version 6 (review W05, W06): the chain that built the clip in use, re-run from MV-1, with
   - the inset's stick figure replaced by a thin-line outline figure;
-  - every label, arrow and the inset fading out over the last twelve frames, so the cut into shot 03 is between clean pictures;
+  - every label, arrow and the inset fading out over the last seven frames, so the cut into shot 03 is between clean pictures;
   - the two small notes at the size master v19 gave them, drawn at that size instead of moved on the finished clip.
 Maker's state: nothing here accepts a clip.
 
@@ -20,7 +20,7 @@ V15 = E / "master-v15/composite"
 COMP = ROOT / "docs/media-studio/render/composite"
 sys.path[:0] = [str(COMP), str(COMP.parent / "vector"), str(V15)]
 
-FIRST_FADE, FRAMES = 94, 107
+FIRST_FADE, FRAMES = 99, 107
 NOTE_COL = "#D6DEE8"
 # the outline figure, feet at (0, 0), 186 units tall
 BODY = [(-16, -132), (16, -132), (30, -124), (36, -70), (24, -68), (18, -106), (17, -66), (23, -3), (8, -3), (0, -58), (-8, -3),

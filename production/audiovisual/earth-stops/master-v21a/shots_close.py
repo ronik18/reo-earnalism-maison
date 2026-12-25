@@ -163,10 +163,10 @@ def shot07(f):
     L.text(im, (116, 310), "Up to", 50, "Medium", alpha=d)
     L.text(im, (108, 448), "1,674 km/h", 142, "Bold", L.BRIGHT, alpha=d)
     L.text(im, (116, 532), "at the equator", 50, "Medium", alpha=d)
-    # one note line at the foot, on the black under the globe
+    # two short note lines at the foot, on the black under the globe
     first = "rendered from satellite data, not a photograph"
-    L.text(im, (96, 1026), first, 44, "Regular", L.NOTE, alpha=L.ramp(f / 8.0), halo=0.6)
-    L.text(im, (96 + L.width(first, 44, "Regular"), 1026), "  \u00b7  clouds about 1,400\u00d7 real speed", 44, "Regular", L.NOTE,
+    L.text(im, (96, 974), first, 44, "Regular", L.NOTE, alpha=L.ramp(f / 8.0), halo=0.6)
+    L.text(im, (96, 1028), "clouds illustrative, about 1,400\u00d7 real speed", 44, "Regular", L.NOTE,
            alpha=fade(124, None), halo=0.6)
     return im
 
@@ -180,13 +180,13 @@ def shot09(f):
     L.scrim(im, (300, 330, 1640, 760), 0.38 * L.fade(t, 1.6, 0.8), 130)
     L.case_tag(im)
     le = L.fade(t, 0.4)
-    L.arrow(im, (1590, 222), (1700, 222), L.SKY, 8, 28, le)
-    L.text(im, (1718, 240), "east", 52, "Medium", alpha=le)
+    L.arrow(im, (1240, 222), (1350, 222), L.SKY, 8, 28, le)      # left of where the person's arrow ends up
+    L.text(im, (1368, 240), "east", 52, "Medium", alpha=le)
     for icon, lon, t0 in ((L.car, -45.0, 2.1), (L.boulder, -23.0, 2.75), (L.person, -3.0, 3.45)):
         a = L.fade(t, t0, 0.35)
         if a <= 0.003:
             continue
-        here = lon + 2.4 * (t - t0)                     # the same angular speed for all three
+        here = lon + 6.0 * (t - t0)                     # the cloud's own 6 degrees a second, the same for all three
         (x, y), _ = screen(here, 0.0)
         icon(im, x, y - 6, 1.28, a)
         top = {L.car: 128, L.boulder: 152, L.person: 244}[icon] + 46
