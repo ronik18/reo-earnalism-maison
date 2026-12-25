@@ -35,3 +35,15 @@ store was **not checked**: only its holder can.
 
 Until then this is an open release item. The existing version 7 build and both records are kept; nothing was
 reassembled, sent to a model, uploaded or published for this check.
+
+## Closed: Ocean restored the exact picture (25 December 2026)
+
+Mac Codex, as holder of the Ocean timeline, reported on pull request 136 (comment 8074505641):
+
+- the picture read `fe96db37f6972bf2c0b4df8e7d2ad4c035231e00d0c420407179d97ff548fcdc`;
+- the Ocean working edit input at 05:24 records the same sha256;
+- its Ocean continuity retest passed: the 72 frames of 05:24 to 05:27 match the insert made from that picture, no watermark
+  collision in the insert, the rest of the cut, sound and subtitles unchanged, earlier records kept.
+
+The preview on Earth's end card therefore shows the picture the Ocean cut now uses. This rests on Codex's own readback and
+retest; no independent reviewer saw the Ocean edit, and it is not an acceptance of the Ocean film. Earth is unchanged.
