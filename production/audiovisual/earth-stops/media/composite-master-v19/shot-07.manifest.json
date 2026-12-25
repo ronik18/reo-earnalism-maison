@@ -1,0 +1,21 @@
+{
+ "shot": 7,
+ "clip": "shot-07.mov",
+ "clip_sha256": "30ecb9cf4b3d9b5f8c1ce2c4e79b4e3627936d4251fcc696ce29bcf75fa8388b",
+ "bytes": 21309939,
+ "frames": 226,
+ "source": {
+  "file": "media/composite-master-v7-row07/shot-07.mov",
+  "sha256": "cf0ec58d95d7edd879cad0c0a59f228ff06376dee25169aae7ab7bbf937b1dd5"
+ },
+ "change": {
+  "V01": "merged note at 56 px (v2's size), rate on its own line",
+  "V06": "arrow kept above the equator line after frame 190"
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v19/composite/rev_v19.py",
+  "sha256": "95176c773be1a976cff55799bca7de6096e234beea0bd7ec4b82b7d97b0b05d4"
+ },
+ "decode_check": "every frame decoded, no error",
+ "state": "maker's build; not accepted"
+}

@@ -1,0 +1,40 @@
+{
+ "shot": 23,
+ "clip": "shot-23.mov",
+ "clip_sha256": "c89973bc4ef2d7a6eb9d5fe284f9d2c8f9cd3d8184d244dbf91629d03620d655",
+ "bytes": 544600,
+ "frames": 75,
+ "source": {
+  "file": "media/composite-master-v17/shot-23.mov",
+  "sha256": "d9d37574488c6050e7187b495667cf52b33cb21a0436dd05bf48ff204b040867"
+ },
+ "change": {
+  "findings": "N12/layout",
+  "notes": [
+   {
+    "box": [
+     100,
+     804,
+     1092,
+     904
+    ],
+    "s": 1.1,
+    "a": [
+     0.0,
+     0.3
+    ],
+    "d": [
+     0,
+     0
+    ],
+    "gain": 1.0
+   }
+  ]
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v19/composite/rev_v19.py",
+  "sha256": "95176c773be1a976cff55799bca7de6096e234beea0bd7ec4b82b7d97b0b05d4"
+ },
+ "decode_check": "every frame decoded, no error",
+ "state": "maker's build; not accepted"
+}

@@ -1,0 +1,60 @@
+{
+ "shot": 39,
+ "clip": "shot-39-finished.mp4",
+ "clip_sha256": "e7b627e98f49673ab4342be347280f6fcc0bf5dbd7787617285300a0fc9c0bc2",
+ "bytes": 13136656,
+ "frames": 273,
+ "source": {
+  "file": "media/diagram-master-v10/shot-39-finished.mp4",
+  "sha256": "7993b90b84f5552a6042e62e5f317ec39395262ae6f108c6d9435bb7120338f0"
+ },
+ "change": {
+  "findings": "N12/layout",
+  "notes": [
+   {
+    "box": [
+     1192,
+     754,
+     1696,
+     826
+    ],
+    "s": 1.1,
+    "a": [
+     0.5,
+     1.0
+    ],
+    "d": [
+     0,
+     0
+    ],
+    "gain": 1.109,
+    "flat": true
+   },
+   {
+    "box": [
+     1052,
+     874,
+     1812,
+     948
+    ],
+    "s": 1.08,
+    "a": [
+     0.5,
+     0.0
+    ],
+    "d": [
+     0,
+     0
+    ],
+    "gain": 1.122,
+    "flat": true
+   }
+  ]
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v19/composite/rev_v19.py",
+  "sha256": "97019869085c4d6c01b42bb10de214bd142da85482ac31249008d5d37446d148"
+ },
+ "decode_check": "every frame decoded, no error",
+ "state": "maker's build; not accepted"
+}
