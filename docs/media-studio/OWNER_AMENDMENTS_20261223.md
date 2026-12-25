@@ -1282,3 +1282,11 @@ unchanged; it may not pass.
 Reading: one more revision, version 8 only, with the contract changed in the revision figure and nothing else; narration,
 sound and captions unchanged; at most one Gemini picture request for the version 8 master, inside the existing US$8 soft and
 US$10 hard month limits, one ledger reservation, no retry. No pass mark, floor, row or publication rule changes.
+
+## DI. Version 8 to be the publishable film (25 December 2026)
+
+The owner wrote, word for word: "Make sure version 8 becomes our publishable AV."
+
+Reading: version 8 has priority, and root does everything inside existing authority to bring it past the score and to clear its
+release records, replacing or removing what cannot clear (section CU). It approves no further revision, no new spending, no
+upload or publication by root, and no lowered pass mark, floor or gate. It does not release the hold of section CX.
