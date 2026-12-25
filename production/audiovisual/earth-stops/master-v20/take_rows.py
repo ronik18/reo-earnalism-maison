@@ -3,6 +3,9 @@
 
     take_rows.py --check     verify both lanes' rows and print what would change; writes nothing
     take_rows.py             verify and write; safe to run again after a lane hands off more (run with python -B)
+    take_rows.py --require [--edl FILE]
+                             writes nothing; refuses unless every shot a lane hands off is the clip in use (and, with
+                             --edl, the clip the edit list reads), or inputs/lane-dispositions.json says why not
     --lane a=FILE  --into FILE    other input and output files (for tests)
 
 All or nothing: any problem refuses the whole step.  Refused: a shot listed twice (in one lane or across both); a clip
@@ -107,9 +110,36 @@ def merge(target, lanes, timing):
     return new, bad, notes
 
 
+def required(target, lanes, dispositions, edl=None):
+    """Problems: a lane's replacement that is not the accepted clip in use. A disposition is
+    {"shot", "lane_sha256", "keep_sha256", "reason", "by"} and names exactly what is kept instead."""
+    rows = {r["shot"]: r["sha256"] for r in target["rows"]}
+    waiting = {r["shot"] for r in target["pending"]}
+    kept = {(d.get("shot"), d.get("lane_sha256")): d for d in dispositions}
+    used = {int(s["shot"]): (s.get("source") or {}).get("sha256") for s in edl["shots"]} if edl else None
+    bad = []
+    for lane, doc in sorted(lanes.items()):
+        for r in doc.get("rows", []) + doc.get("pending", []):
+            n, got = r["shot"], r["sha256"]
+            d = kept.get((n, got))
+            if d and not all(d.get(k) for k in ("keep_sha256", "reason", "by")):
+                bad.append(f"shot {n:02d}: its disposition names no kept sha256, reason or author")
+                continue
+            want = d["keep_sha256"] if d else got
+            if n in waiting:
+                bad.append(f"shot {n:02d} (lane {lane}): still pending a verdict")
+            elif rows.get(n) != want:
+                bad.append(f"shot {n:02d} (lane {lane}): the row in use is not the lane's clip and no disposition says so")
+            elif used is not None and used.get(n) != want:
+                bad.append(f"shot {n:02d} (lane {lane}): the edit list reads another file")
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--require", action="store_true")
+    ap.add_argument("--edl")
     ap.add_argument("--lane", action="append", default=[], metavar="a=FILE")
     ap.add_argument("--into", default=str(V / "inputs/picture-fixes.json"))
     a = ap.parse_args()
@@ -125,6 +155,16 @@ def main():
         return 1
     timing = {s["shot"]: s["frames"] for s in json.loads((E / "timing/timing-v7.json").read_text())["shots"]}
     into = Path(a.into)
+    if a.require:
+        kept = V / "inputs/lane-dispositions.json"
+        bad = required(json.loads(into.read_text()), {k: json.loads(p.read_bytes()) for k, p in paths.items()},
+                       json.loads(kept.read_text())["dispositions"] if kept.is_file() else [],
+                       json.loads(Path(a.edl).read_text()) if a.edl else None)
+        for line in bad:
+            print("  -", line)
+        print(f"REFUSED: {len(bad)} shot(s) of the lanes are not the clips in use" if bad else
+              "every shot the lanes hand off is the clip in use" + (" and in the edit list" if a.edl else ""))
+        return 1 if bad else 0
     raw = {lane: p.read_bytes() for lane, p in paths.items()}
     new, bad, notes = merge(json.loads(into.read_text()), {k: json.loads(v) for k, v in raw.items()}, timing)
     for lane, p in paths.items():

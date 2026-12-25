@@ -5,7 +5,8 @@
                                               NEW unless named (another maker's clips: name their media folders)
     apply_verdicts.py accept REVIEW.md ...    a clip moves to the rows only when a table row of the review names its shot in
                                               the first cell, holds its full sha256 and has a cell that says exactly
-                                              'ACCEPT AS CLIP'; the review must name its reviewer on a 'Reviewer:' line
+                                              'ACCEPT AS CLIP'; the review must name its reviewer on a 'Reviewer:' line. A 'SEND BACK' of the
+                                              same shot and sha256 in any of the reviews given wins over every accept
 (run with python -B)
 """
 import hashlib
@@ -41,9 +42,10 @@ def built(folders=NEW):
     return out
 
 
-def accepted(text):
-    """(shot, sha256) pairs of table rows whose verdict cell is exactly ACCEPT AS CLIP; a sentence never counts."""
-    out, sent_back = set(), set()
+def verdicts(text):
+    """(accepted, sent back) pairs of one review's table rows: the shot in the first cell, a full sha256 and a cell that
+    says exactly the verdict; a sentence never counts. A SEND BACK row with no sha256 sends back (shot, None)."""
+    out, sent = set(), set()
     for ln in text.splitlines():
         if not ln.strip().startswith("|"):
             continue
@@ -52,10 +54,22 @@ def accepted(text):
             continue
         pairs = {(int(cells[0]), h) for h in re.findall(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", " ".join(cells))}
         if "SEND BACK" in cells:
-            sent_back |= pairs
+            sent |= pairs or {(int(cells[0]), None)}
         elif "ACCEPT AS CLIP" in cells:
             out |= pairs
-    return out - sent_back
+    return out - sent, sent
+
+
+def accepted(text):
+    return verdicts(text)[0]
+
+
+def decide(texts):
+    """(ok per review, every pair any review sends back): a SEND BACK in one report outlasts an ACCEPT in another."""
+    both = [verdicts(t) for t in texts]
+    sent = set().union(*(s for _, s in both)) if both else set()
+    unhashed = {n for n, h in sent if h is None}
+    return [{(n, h) for n, h in ok - sent if n not in unhashed} for ok, _ in both], sent
 
 
 def reviewer(text):
@@ -73,11 +87,15 @@ def main():
         fix = V / "inputs/fix-clips.json"
         known = {r["shot"]: r for r in json.loads(fix.read_text())["rows"]}
         known.update(rows)
-        for path in sys.argv[2:]:
-            review = Path(path).resolve()
+        reviews = [Path(path).resolve() for path in sys.argv[2:]]
+        texts = [r.read_text() for r in reviews]
+        allowed, sent = decide(texts)
+        bad = sorted(n for n, r in rows.items() if (n, r["sha256"]) in sent)
+        if bad:
+            sys.exit(f"REFUSED: rows already accepted are sent back by these reviews: shots {bad}")
+        for review, text, ok in zip(reviews, texts, allowed):
             rel = str(review.relative_to(REPO))
-            text = review.read_text()
-            ok, by = accepted(text), reviewer(text)
+            by = reviewer(text)
             if not by:
                 sys.exit(f"REFUSED: {rel} names no reviewer on a 'Reviewer:' line")
             said = lambda r: (r["shot"], r["sha256"]) in ok

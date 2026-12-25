@@ -10,6 +10,7 @@ S="${EAV_SCRATCH:?set EAV_SCRATCH to a scratch folder holding work/watermark/emb
 PY="${EAV_PY:-python3}"
 export PYTHONDONTWRITEBYTECODE=1
 $PY -B $V/apply_verdicts.py accept "$@" || exit 1
+$PY -B $V/take_rows.py --require || exit 1     # an unimported staging copy has no pending rows and must not pass
 $PY -I -c "import json,sys; p=json.load(open('$V/inputs/picture-fixes.json'))['pending']; sys.exit('REFUSED: clips still pending a verdict: %s' % [r['shot'] for r in p] if p else 0)" || exit 1
 mkdir -p $S/work
 free=$(df --output=avail -k $S | tail -1)   # a full disk broke the 24 December build part way through (lessons, PI-0203)
@@ -21,6 +22,7 @@ stamp=$S/release.stamp
 $PY -B $V/run_master.py --work $S/work --build > $S/release-master.log 2>&1
 rc=$?
 [ "$rc" -eq 0 ] || { echo "REFUSED: build or release check failed, exit $rc; nothing was uploaded"; tail -20 $S/release-master.log; exit 1; }
+$PY -B $V/take_rows.py --require --edl $V/edl/edl-v20-master.json || exit 1
 grep -q "film-check assembly did not pass" $S/release-master.log && { echo "REFUSED: film-check assembly did not pass; nothing was uploaded"; exit 1; }
 for f in $M $M.sidecar.json $V/media/private-master-v20.sidecar.json $R; do
   case $f in *.json) [ -f $f ] || continue ;; *) [ -f $f ] || { echo "REFUSED: no master"; exit 1; } ;; esac
