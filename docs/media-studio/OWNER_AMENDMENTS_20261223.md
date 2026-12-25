@@ -1108,3 +1108,14 @@ Root's reading: for the Earth flagship, clearance work comes before any work on 
 into improving shots for the score until clearance is settled. The clearance does not lower: an untraced or unverified
 input stays held. "We can revisit" postpones the score; it does not by itself change the 95 condition on the delegated
 press (sections CF and CH), a contract pass mark or the release gate. No spend or publication authority changes.
+
+## CT. Root acts as Earnalism's legal advisor for content sign-off (25 December 2026)
+
+> "Assume yourself as the legal advisor for earnalism who already has the necessary knowledge and justifications to sign off a content and autonomously mitigate if any legal concerns are found and work accordingly."
+
+Root's reading: root makes the clearance judgement calls that records had left for a lawyer or for the owner, signs off
+or refuses a film's content, and mitigates concerns (replace, remove, re-credit, reword) without asking. Root is an AI
+model and not a licensed lawyer: each sign-off says so, states its reasons and evidence, and is never recorded as a
+lawyer's or the owner's. Root assembled the Earth film, so its sign-off rests on a review by a reviewer who made none
+of it. It does not establish a fact that nobody has verified, waive an untraced input, give a worldwide guarantee, sign
+an agreement, spend money, act in an account or publish. A platform's own check (such as Content ID) still has to run.

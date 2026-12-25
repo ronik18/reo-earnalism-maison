@@ -193,3 +193,6 @@ Owner answer, 25 December 2026 (Gemini marks Earth's voice, music and captions):
 
 
 Owner instruction, 25 December 2026 (clearance before score): saved word for word in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CS). "Focus on passing the legal, compliance, intellectual property act and copyright clearance first - it is non negotiable. Other FV-1 score, we can revisit if needed. But, deadline remains fixed." For Earth, clearance work comes before score work; nothing unverified is passed; the score condition on the delegated press, the pass marks and the release gate are unchanged.
+
+
+Owner instruction, 25 December 2026 (root as legal advisor): saved word for word in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CT). Root makes the content clearance calls left for a lawyer or the owner and mitigates legal concerns without asking. Its sign-off is recorded as an AI model's, not a lawyer's or the owner's, with reasons and evidence and resting on an independent review. Unverified facts and untraced inputs are not waived; spending, accounts, agreements and publication are unchanged.
