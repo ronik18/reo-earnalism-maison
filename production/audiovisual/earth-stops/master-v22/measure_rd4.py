@@ -10,6 +10,7 @@ NASA photograph of shot 24, the NASA composite of shot 34 and the credits card) 
   cover   the part of that visible disc under overlay panels: every bordered box or panel found by its border colour,
           plus the one inset drawn without a box (the 3D ball of shots 18 and 19 and the core cut-away of shot 37; its circle was read from the frames and is counted
           on every frame of those two shots, so their cover is if anything too high).
+Six pole-on shots, where drawn rings confuse the fit, use the render code's disc instead (code_disc).
 A frame counts when fill >= 1/3 and cover < 1/2.  Both totals are printed: frame by frame, and whole shot (a shot counts only
 if every sampled frame does).  Lettering without a box, lines and dials are not counted as panels.
 A sampled frame stands for the --stride frames from it, so a run with a stride above 1
@@ -171,7 +172,31 @@ def disc_mask(cx, cy, r):
     return (xx + 0.5 - cx) ** 2 + (yy + 0.5 - cy) ** 2 <= r * r
 
 
-def measure(frame, shot, rng):
+def _smooth(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def code_disc(shot, i, frames):
+    """Pole-on shots of lane c draw the sea's outline and the Moon's ring round the planet, and the pixel fit can take either
+    for the limb (25 December 2026: shot 57's fitted centres lay 87 to 102 px from the planet's).  For these shots the disc
+    is the render code's own (master-v22c/scripts/s_pole.py), both where it counts and where it does not (shot 45 and the
+    start of shot 46 are too small).  planet_limb_check.py and an independent reviewer compare it with the pixels."""
+    if shot in (36, 57):
+        return 1286.0, 548.0, 492.0
+    if shot == 42:
+        return 1150.0, 548.0, 492.0 * (1.0 + 0.025 * i / (frames - 1))
+    if shot == 43:
+        return 1150.0, 548.0, 492.0
+    if shot == 45:
+        return 1240.0, 545.0, 390.0
+    if shot == 46:
+        u = _smooth(i / 24.0 / 1.3)
+        return 1240.0 + 46.0 * u, 545.0 + 3.0 * u, 390.0 + 102.0 * u
+    return None
+
+
+def measure(frame, shot, rng, i=0, frames=1):
     over, boxes = panels(frame)
     ball = BALL.get(shot)
     ball_on = False
@@ -186,7 +211,8 @@ def measure(frame, shot, rng):
         # found, and a frame must never count as clear for that
         over = over | disc_mask(bx, by, br)
     ignore = over.copy()
-    fit = fit_disc(frame, ignore, rng)
+    known = code_disc(shot, i, frames)
+    fit = (*known, -1) if known else fit_disc(frame, ignore, rng)          # -1 inliers: from the code, not fitted
     if fit is None:
         return {"r": None, "fill": 0.0, "cover": None, "ok": False, "boxes": boxes, "ball": ball_on}
     cx, cy, r, inl = fit
@@ -271,14 +297,14 @@ def main():
                 if k < start:
                     continue
                 if (k - start) % a.stride == 0:
-                    samples.append((k - start, measure(fr, n, rng)))
+                    samples.append((k - start, measure(fr, n, rng, k - start, frames)))
                 if k >= start + frames - 1:
                     break
         else:
             for i, fr in enumerate(reader(clip_of(r), 0, a.stride)):
                 if i * a.stride >= frames:
                     break
-                samples.append((i * a.stride, measure(fr, n, rng)))
+                samples.append((i * a.stride, measure(fr, n, rng, i * a.stride, frames)))
         misfits = mend(samples)
         counted = sum(min(a.stride, frames - i) for i, m in samples if m["ok"])
         fills = [m["fill"] for _, m in samples]
