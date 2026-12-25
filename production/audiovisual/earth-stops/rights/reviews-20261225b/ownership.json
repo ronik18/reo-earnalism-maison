@@ -1,0 +1,32 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "script",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+ },
+ "item": "ownership",
+ "verdict": "PASS",
+ "reviewer": "ai-reviewer-release-records-20261225b",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-25T19:46:36Z",
+ "basis": "Reviewer: an AI reviewer (a model; not a lawyer, a person or the owner); it wrote none of the script and did not assemble the film. Authority to use script v7.7 commercially, and nothing more. The owner authorised that use with no conditions on 25 December 2026. The provider assigns the right it holds in outputs, which may be none, to a user who complies with its consumer terms; this reviewer knows of no breach and did not inspect the account. Comparison with 40 pages found no third-party wording; the Esri article and some other popular pages were not compared. No exclusive copyright is claimed, and whether copyright subsists in this text is left undecided. This is not a rights clearance for anything else in the film.",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261225b/owner-grant-DG-excerpt.md",
+   "sha256": "5184d3c50848abe24964fe3675653bcdb24e43d881187a5d333a2df823add834"
+  },
+  {
+   "path": "rights/reviews-20261225b/provenance-read.json",
+   "sha256": "cfbdd5aec46c9d6112ce12c62a81da36524a7d0ae900f7c761b83241ebd8f8ec"
+  }
+ ],
+ "conditions": [],
+ "scope": {
+  "territories": "worldwide",
+  "uses": [
+   "commercial"
+  ]
+ },
+ "quotations": []
+}

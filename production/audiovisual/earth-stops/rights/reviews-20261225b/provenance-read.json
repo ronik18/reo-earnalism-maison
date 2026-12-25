@@ -2,19 +2,21 @@
  "what": "What is known about how script v7.7 was made and on what terms. By an AI reviewer.",
  "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
  "statements_of_the_owner": [
-  "18 December 2026 (OWNER_AMENDMENTS_20261218, section G item 2): Earnalism commissioned and directed the script through its AI-assisted production workflow",
-  "24 December 2026 (OWNER_AMENDMENTS_20261223, section CJ): the workflow ran on the owner's personal Claude plan, with no record of a separately billed API or another provider drafting the narration; commercial use authorised within provider terms and third-party rights"
+  "18 December 2026, section G item 2: Earnalism commissioned and directed the script through its AI-assisted production workflow",
+  "24 December 2026, section CJ item 2 (owner-provenance-CJ-excerpt.md): made through that workflow on the owner's personal Claude plan; the owner has no record of a separately billed API or another provider writing the narration",
+  "25 December 2026, section DG (owner-grant-DG-excerpt.md): commercial use of the script authorised with no conditions"
  ],
  "provider_terms": {
   "source": "https://www.anthropic.com/legal/consumer-terms",
   "effective": "8 October 2025",
   "page_sha256": "4773bb80af7ad81c1db814f2bda517c6f736eb5931fd738e1bf2911f4d867841",
-  "reading": "the provider assigns to the user its right, title and interest, if any, in outputs, for a user who complies with the terms"
+  "reading": "the provider assigns to a user who complies with its terms all the right, title and interest it holds in outputs, which may be none; commercial use of outputs is limited only for evaluation services",
+  "known_breach": "none known to this reviewer"
  },
  "exclusive_copyright_claimed": false,
  "third_party_source_text_found": false,
  "not_inspected": [
-  "the drafting sessions themselves",
+  "the writing sessions themselves",
   "the owner's account and plan records"
  ]
 }

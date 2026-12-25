@@ -1,0 +1,28 @@
+{
+ "schema": "eav.release-review/1",
+ "title_id": "earth-stops",
+ "subject": {
+  "kind": "script",
+  "sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0"
+ },
+ "item": "decision-original-authorship-generation-commission-provenance",
+ "verdict": "PASS",
+ "reviewer": "ai-reviewer-release-records-20261225b",
+ "producer": "earnalism-production",
+ "reviewed_at": "2026-12-25T19:46:36Z",
+ "basis": "Reviewer: an AI reviewer (a model; not a lawyer, a person or the owner); it wrote none of the script and did not assemble the film. Creation record of script v7.7: commissioned and directed by Earnalism and written with AI assistance on the owner's Claude plan. This rests on the owner's statements of 18 and 24 December 2026; the writing sessions and the account were not inspected. No exclusive copyright is claimed.",
+ "evidence": [
+  {
+   "path": "rights/reviews-20261225b/provenance-read.json",
+   "sha256": "cfbdd5aec46c9d6112ce12c62a81da36524a7d0ae900f7c761b83241ebd8f8ec"
+  }
+ ],
+ "conditions": [],
+ "scope": {
+  "territories": "worldwide",
+  "uses": [
+   "commercial"
+  ]
+ },
+ "quotations": []
+}

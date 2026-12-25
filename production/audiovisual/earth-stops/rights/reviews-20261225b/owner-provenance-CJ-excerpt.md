@@ -1,0 +1,1 @@
+> Earth was commissioned, directed and editorially approved through Earnalism’s AI-assisted production workflow using my personal Claude plan. I have no record of a separately billed API or another provider drafting the narration.

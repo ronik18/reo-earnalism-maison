@@ -8,7 +8,7 @@
   "path": "rights/script-clearance-v7.5-superseded.json",
   "script_sha256": "838090f17562e84c35b84ff72f046a429addbc916101b7fa782b798d28d06b50"
  },
- "note": "Script v7.7. 25 December 2026: factual verification, editorial approval of the wording, and originality recorded PASS by an AI reviewer (not a lawyer, a person or the owner); ownership HOLD (the owner's authorisation is conditional); legal_release HOLD as before. The Esri article and some other popular pages were not compared (originality-comparison.json). Earlier decisions are this file in git history. The title README is older than these records. Not legal advice; no worldwide clearance.",
+ "note": "Script v7.7. 25 December 2026: factual verification, editorial approval of the wording, originality and ownership (authority to use, on the owner's authorisation of section DG; no exclusive copyright claimed) recorded PASS by an AI reviewer (not a lawyer, a person or the owner); legal_release HOLD as before. The Esri article and some other popular pages were not compared (originality-comparison.json). Earlier decisions are this file in git history. The title README is older than these records. Not legal advice; no worldwide clearance.",
  "editorial_approval": {
   "status": "PASS",
   "by": "ai-reviewer-release-records-20261225b",
@@ -21,7 +21,7 @@
   ],
   "open": [],
   "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
-  "source_record_sha256": "3e6245e322f0060e93ed0cdf35c34c7dae939153defb25421ed9e0f080550b87"
+  "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
  },
  "factual_verification": {
   "status": "PASS",
@@ -35,7 +35,7 @@
   ],
   "open": [],
   "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
-  "source_record_sha256": "3e6245e322f0060e93ed0cdf35c34c7dae939153defb25421ed9e0f080550b87"
+  "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
  },
  "originality": {
   "status": "PASS",
@@ -49,27 +49,21 @@
   ],
   "open": [],
   "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
-  "source_record_sha256": "3e6245e322f0060e93ed0cdf35c34c7dae939153defb25421ed9e0f080550b87"
+  "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
  },
  "ownership": {
-  "status": "HOLD",
+  "status": "PASS",
   "by": "ai-reviewer-release-records-20261225b",
-  "at": "2026-12-25T19:43:09Z",
+  "at": "2026-12-25T19:46:36Z",
   "evidence": [
    {
-    "path": "rights/script-commission.json",
-    "sha256": "64b38d2bd7419d5b4ef9cf80cce1b3d3feba08b73a8265f46403d7f187d1f15c"
-   },
-   {
-    "path": "rights/reviews-20261225b/provenance-read.json",
-    "sha256": "e7f2b729753de7e8ebf217e33ca817a377e3922e26cc9fabfe4d0cf328cbda57"
+    "path": "rights/reviews-20261225b/ownership.json",
+    "sha256": "3d4e1003a2248ae43bdc629fb6735e62f526640709f8da8521d7c5195fa02509"
    }
   ],
-  "open": [
-   "the owner's commercial-use authorisation is subject to independently verified rights and compliance and to provider terms and third-party rights, and the gate accepts no conditional authorisation; the script checks are recorded, the owner's unconditional authorisation is not on file"
-  ],
+  "open": [],
   "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
-  "source_record_sha256": "3e6245e322f0060e93ed0cdf35c34c7dae939153defb25421ed9e0f080550b87"
+  "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
  },
  "legal_release": {
   "status": "HOLD",
@@ -113,10 +107,9 @@
    }
   ],
   "script_sha256": "c43fea7908e2a3b6bae604a26c39f3cc52ee5496a2373f628900686dd4fd07e0",
-  "source_record_sha256": "3e6245e322f0060e93ed0cdf35c34c7dae939153defb25421ed9e0f080550b87"
+  "source_record_sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
  },
  "evidence_still_needed": [
-  "ownership: the owner's commercial-use authorisation is subject to independently verified rights and compliance and to provider terms and third-party rights, and the gate accepts no conditional authorisation; the script checks are recorded, the owner's unconditional authorisation is not on file",
   "legal_release: the open items in its own list"
  ],
  "decisions_v4": {
@@ -124,11 +117,11 @@
   "legal_release": "HOLD",
   "factual_verification": "PASS",
   "originality": "PASS",
-  "ownership": "HOLD"
+  "ownership": "PASS"
  },
  "copyright_basis": "original",
  "original_provenance": {
   "path": "rights/reviews-20261225b/original-script-provenance.json",
-  "sha256": "3e6245e322f0060e93ed0cdf35c34c7dae939153defb25421ed9e0f080550b87"
+  "sha256": "174125b89fe4ddcb86b54cfed86ef476792cd8ea83e8bd60813b0677c5a2c5d8"
  }
 }
