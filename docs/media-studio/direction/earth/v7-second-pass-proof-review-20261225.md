@@ -113,3 +113,17 @@ shorter.
 
 No lane c item is left open at high. In lane a's table, H2 (shot 13) still reads high; the direction's shorter line is
 meant to close it, which the clip review has to confirm.
+
+## Lane c, retest of 15, 16, 43
+
+Same kind of reviewer, none of the work its own. The redrawn stills in `master-v22c/proof2/` were looked at full size
+(the cut on 16 also enlarged with contrast raised), with the phone copies of 16 and 43. No clip was watched.
+
+| Shot | Verdict | Reason |
+|---|---|---|
+| 15 | ACCEPT PROOF | "depends how slowly" stands under "spin", and the copy fading on 16 matches. Cloud caption present from the first frame. No new fault seen. |
+| 16 | ACCEPT PROOF | No hard seam, lighter rectangle or line through the core, at frames 150, 240 or 361. Labels and leader are clear. No new fault seen. |
+| 43 | ACCEPT PROOF | "near side" is above "exaggerated" and the leader lines do not cross. "far side" shows at frames 172 and 210, with its leader on the far bulge. No new fault seen. |
+
+The conditions on shot 17 (render again from the final 15/16 code, check its labels) stand; 17, 18, 37 and 38 were
+not retested here.
