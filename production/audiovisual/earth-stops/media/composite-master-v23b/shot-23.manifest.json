@@ -1,0 +1,26 @@
+{
+ "shot": 23,
+ "clip": "shot-23.mov",
+ "clip_sha256": "2686dc43a68eb1e2223eef6d8f5cf5b541e55282c806e63402447aaf868bcac8",
+ "bytes": 702052,
+ "frames": 75,
+ "source": {
+  "file": "media/composite-master-v23b-work/shot-23.mov",
+  "sha256": "fba2833c25995f203ad1e58de5791fd4d5f12ecb22000f27ff342a16c283ca9c"
+ },
+ "change": {
+  "V22-05": "the inset is left out",
+  "P26": "first 8 frames fade up from 0.28",
+  "source_note": "the source file is the rebuild made by s23.py; it is not kept",
+  "driver": {
+   "path": "production/audiovisual/earth-stops/master-v23b/s23.py",
+   "sha256": "be70931b0c00d1e43dfdc6e605735144c7e68e8b66d103f32579653678825551"
+  }
+ },
+ "driver": {
+  "path": "production/audiovisual/earth-stops/master-v19/composite/rev_v19.py",
+  "sha256": "13d601c3585a1bb0fc7a4c81bd30b4bc1c42e477ff1c5d9695b318dace423a47"
+ },
+ "decode_check": "every frame decoded, no error",
+ "state": "maker's build; not accepted"
+}
