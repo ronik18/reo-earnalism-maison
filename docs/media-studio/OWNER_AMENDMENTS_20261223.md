@@ -1128,3 +1128,20 @@ Said after root stated three limits of its sign-off under section CT: it is an A
 independent review because root assembled the film; an input whose source cannot be traced is not signed off; and
 YouTube's copyright check still has to run on a Private upload. Root's reading: where an item does not clear on legal or
 compliance grounds, root replaces or removes it rather than leaving it held.
+
+## CV. YouTube's copyright check on a Private upload, standing (25 December 2026)
+
+> "YouTube's copyright check on a Private upload will still need running, by you or ChatGPT. => Accepted, note it permanently."
+
+The quoted sentence is root's, where "you" meant the owner. Standing for every title: each film and Short is uploaded
+Private and YouTube's Checks are read before it goes Public; anything claimed is replaced or removed (section CU). It
+gives root no upload or publication authority.
+
+## CW. The reviewer may file the script pass records and the publication contract for Earth version 5 (25 December 2026)
+
+Asked "Do you allow the reviewer to write pass records for script facts, originality and ownership in `production/audiovisual/earth-stops/rights/`, plus the publication contract for the version 5 master?", after being told that the auto mode check had blocked it ("undermining oversight"), that the reviewer is an AI and not a lawyer or a human check, and that this would not by itself make the film publishable, the owner answered
+
+> "Approved"
+
+It covers those three checks and that contract, written by the reviewer (who neither wrote the script nor assembled the film), for the version 5 master only. Other gate rows, other review records, the gate code, legal release and publication are not covered.
+

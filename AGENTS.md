@@ -199,3 +199,7 @@ Owner instruction, 25 December 2026 (root as legal advisor): saved word for word
 
 
 Owner answer, 25 December 2026 (limits accepted; replace or remove): saved in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CU). "All three limits are accepted. In case of legal and compliance clearance, replace or remove it." An item that does not clear on legal or compliance grounds is replaced or removed, not left held.
+
+
+Owner answer, 25 December 2026 (copyright check on a Private upload; standing): saved in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CV). "Accepted, note it permanently." Every film and Short is uploaded Private and YouTube's Checks are read before it goes Public; anything claimed is replaced or removed. The owner, or a publisher the owner named for that film, makes the upload; it gives root no upload or publication authority.
+
