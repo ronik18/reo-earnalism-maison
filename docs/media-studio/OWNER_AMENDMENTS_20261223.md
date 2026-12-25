@@ -1042,3 +1042,15 @@ answered:
 
 It raises the revision figure of the Earth contract (row R-G1 and the budget's iterations_max) from 3 to 5, so two more
 no-cost revisions may follow version 4. No pass mark, row, gate, money figure or release rule changes.
+
+## CN. Owner approval: written forms of the same word count as matches in the Earth word-error check (25 December 2026)
+
+Told that the narration check read 3.36 per cent word error against a 3 per cent limit, and 1.02 per cent under the
+team's table of written forms, and asked "May the word-error check count the same word written differently (digits,
+"km", US spelling) as a match?", the owner answered:
+
+> "Count them as matches"
+
+It changes how row R-C1 of the Earth contract counts: another written form of the same spoken words is not an error.
+The 3 per cent limit is unchanged, a changed value, word or order is still an error, the strict figure is still
+reported, and no other row or title changes.
