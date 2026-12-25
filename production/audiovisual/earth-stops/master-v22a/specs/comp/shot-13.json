@@ -1,0 +1,112 @@
+{
+ "shot": 13,
+ "kind": "moving",
+ "template": "T1 Plate + T2 Overlay",
+ "case_tag": "Case 1: the ground stops",
+ "plan_row": "13: crop of no more than 1.25 times with a slow push (amendment 7 item 7); the lower-third panel 'Not modelled: what friction and coastlines would then do to the moving air and sea' (contract v4 es03), no picture of an answer, no arrows. MV-2 file numbers 39-180 (timing v5: 142 frames).",
+ "cues": [
+  {
+   "t": 1.8,
+   "anchor": "No",
+   "action": "nm1"
+  },
+  {
+   "t": 2.18,
+   "anchor": "friction",
+   "action": "nm2"
+  }
+ ],
+ "duration": 5.9167,
+ "plates": [],
+ "plan_text": [],
+ "strings": {},
+ "source": {
+  "clip": "MV-2",
+  "file_first": 39,
+  "size": [
+   2560,
+   1440
+  ],
+  "shot_file": "docs/media-studio/render/shots/mv-2.json",
+  "window": {
+   "zoom": 1.0,
+   "origin": [
+    0,
+    0
+   ],
+   "zoom_end": 1.2,
+   "origin_end": [
+    213.333333,
+    0.0
+   ]
+  },
+  "admission": "MV-2 frames of the second host, verified against each tar's MANIFEST.json (PNG_sha256 and RGB_sha256); the manifests record a conditional production admission, not an accepted clip"
+ },
+ "required_lines": [
+  "rendered from satellite data, not a live view or a photograph",
+  "cloud drift: time-lapse illustration, not a model"
+ ],
+ "unit": {
+  "role": "credit",
+  "xy": [
+   641,
+   300
+  ],
+  "lead_k": 1.1,
+  "lines": [
+   "rendered from satellite data,",
+   "not a live view or a photograph",
+   "cloud drift: time-lapse",
+   "illustration, not a model"
+  ],
+  "panel": true,
+  "gap_after": [
+   1
+  ],
+  "gap_px": 10
+ },
+ "plain_hyphen": true,
+ "elements": [
+  {
+   "id": "nm1",
+   "type": "text",
+   "cue": "nm1",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "Not modelled:"
+   ],
+   "xy": [
+    472,
+    774
+   ],
+   "colour": "#F3EFE6",
+   "panel_group": "nm",
+   "pad": 18
+  },
+  {
+   "id": "nm2",
+   "type": "text",
+   "cue": "nm2",
+   "text_cue": true,
+   "role": "inset",
+   "lines": [
+    "friction and coastline effects"
+   ],
+   "xy": [
+    802,
+    774
+   ],
+   "colour": "#F3EFE6",
+   "panel_group": "nm",
+   "pad": 18,
+   "panel_grow_s": 0.33
+  }
+ ],
+ "notes": [
+  "Revision 2, maker's state, not accepted. After the independent review of revision 1: the statement group raised 100 px (rows y 460 and 520) and the credit unit moved to x 641, y 640, so 43 px stand between the two panels on every frame and the credit's panel is 50.7 px inside the limb at its nearest (S13-01, S13-05); the credit unit carries the drift line 'cloud drift: time-lapse illustration, not a model' as a second sentence, set in four wider rows centred under the statement (S13-02). The credit's lowest contrast is 4.83 against the lane's floor of 4.5. 'Upper part' = the crop box's top edge on the frame's top edge.",
+  "V17 (D17): the panel grows to each later piece over 0.33 s; words and places unchanged.",
+  "V22a (second pass, H2): 'Not modelled: friction and coastline effects', one centred line; contract v17's label-wording note.",
+  "V14 (V13-10): the box's two lines left aligned (nm1, nm2 218 px left); words unchanged."
+ ]
+}
