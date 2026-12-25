@@ -856,6 +856,16 @@
    "covers": [],
    "gate": null,
    "status": "open"
+  },
+  {
+   "id": "LR-065",
+   "date": "2026-12-25",
+   "title": "Measure planet size on the clips, from their pixels, before the build",
+   "what": "A contract row that needs the planet to fill a set share of the frame passed the plan's count and failed on the built master: opening pushes started below a third of the frame, so whole shots did not count. The pixel measure takes about as long as the build. Run it on each changed clip at hand-off (measure_rd4.py --clips with the shot numbers), and give an opening push a first scale that already passes. The measure can fit a drawn ring instead of the planet: check a counted shot's radius against the render code.",
+   "evidence": "production/audiovisual/earth-stops/master-v22/records/rd4-v22-first-20261225.json",
+   "covers": [],
+   "gate": null,
+   "status": "open"
   }
  ]
 }
