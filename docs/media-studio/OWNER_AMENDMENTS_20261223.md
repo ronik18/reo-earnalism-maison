@@ -1153,3 +1153,14 @@ Asked "Should I hold Earth past the deadline?", after being told that version 5 
 
 Nothing of Earth is published today by anyone, the delegated press of sections CF and CH included. A Private upload for YouTube's copyright check (section CV) is not publication. No new pass mark, spending or publication authority follows.
 
+
+## CY. 3D animated story-telling is its own content line (25 December 2026)
+
+Asked "Should I add 3D animated story-telling as its own content line?", after a list of the recorded lines that held no
+such line, the owner answered:
+
+> "Yes, and then send me the final list."
+
+3D Animated Story-telling is added as its own line. The list of record is `docs/media-studio/editorial/content-lines.md`.
+The answer sets no share, title, quality profile, style or budget, authorises no production, spend or publication, and
+changes no other line: The Selfish Giant stays as specified (2D animated-feature illustration).

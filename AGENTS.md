@@ -206,3 +206,5 @@ Owner answer, 25 December 2026 (copyright check on a Private upload; standing): 
 
 Owner answer, 25 December 2026 (Earth held): saved in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CX). "Hold Earth." The film stays unpublished past the 25 December target; nobody publishes it, the delegated press included, until it passes and the owner releases the hold.
 
+
+Owner answer, 25 December 2026 (3D animated story-telling line): saved in `docs/media-studio/OWNER_AMENDMENTS_20261223.md` (section CY). "Yes, and then send me the final list." 3D Animated Story-telling is its own content line; the list of record is `docs/media-studio/editorial/content-lines.md`. No share, title, spend or publication follows.
