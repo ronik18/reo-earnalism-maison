@@ -152,6 +152,35 @@
     "wall_hours": 44
    },
    "note": ""
+  },
+  {
+   "version": "v5",
+   "film_sha256": "199c8c2a65e08283872dcf7e4be2c1a9704a85ade8ca7ce71ec410c876642551",
+   "film_path": "master-v20/media/private-master-v20.mp4",
+   "duration_s": 555.125,
+   "registered_at": "2026-12-25T06:21:11Z",
+   "by": "Claude session (assembler)",
+   "contract_version": 14,
+   "contract_sha256": "88448381a8a3a12dd76a07a2272d3a8cd60181b78593e7f9e14a7a6a80648448",
+   "predates_contract": false,
+   "manifest": [
+    {
+     "path": "master-v20/records/v5-manifest-20261225.json",
+     "sha256": "812adfa9143605bbd1194c9ccb70e208d9798d38590c345199ead66b810bcb9f"
+    },
+    {
+     "path": "master-v20/edl/edl-v20-master.json",
+     "sha256": "4dd833092512ee6a1abc658f956365db141eab19a5910f791edb9415d5bc48bf"
+    }
+   ],
+   "spend": {
+    "iterations": 4,
+    "colab_cu": 0.6,
+    "modal_usd": 0,
+    "hosted_credits": 8890,
+    "wall_hours": 48
+   },
+   "note": ""
   }
  ]
 }
