@@ -727,5 +727,10 @@
    "reason": "end card after the logo video: its thin frame line (top near y 58, right near x 1861) runs under the emblem; 13059-13130 is already off for the logo video"
   }
  ],
- "checked_no_text": []
+ "checked_no_text": [
+  {
+   "frames": "1662-1802",
+   "reason": "shot 9: the text detector reads cloud texture at the globe's edge; every 4th frame of the span looked at, with the mark's box drawn: cloud, the edge of the planet and the end of the equator line, no letters; the 'east' label sits below the box"
+  }
+ ]
 }
