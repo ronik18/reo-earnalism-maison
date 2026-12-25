@@ -612,3 +612,5 @@ No script sentence, caption or figure about the world changes. The row records w
 A2.23 (class D) The viewpoint of plate PL-7 from its spec (F-46). Height above the reference sphere: (|camera.position| - 1) x planet_radius_km = 401.8 km, with planet_radius_km 6378.137; the tag's 400 km is that figure rounded. Geocentric latitude: asin(unit position . (sin 23.44, 0, cos 23.44)) = 4.999974° N, the axis the spec tilts by 23.44 degrees; the tag writes 5° N.
 
 END OF PASS 15 ADDITION.
+
+A2.24 (class D) Time-lapse factor on the label "time-lapse: about 1,400 times real speed": one turn of the Earth, 86,164.2 s (F-02.2, 23 h 56 min 4.2 s), shown in 60 s of screen time, is 86,164.2 / 60 = 1,436 times real speed, written "about 1,400". The 60 s turn is the film's own choice (direction-manifest-v4.md, on-screen number table).
