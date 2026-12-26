@@ -10,3 +10,13 @@ Original silent harbour test (hash in rights ledger) 192 frames at 24 fps. No fi
 G3 update. Private pickup-review-v1.json 7043c89a5c913e2bde5aac0770ef458ce37e8b0364184ffe381fd1be9f08e613 records 57 changed sentences, no credits used. All 14 recogniser disagreements auditioned in context, matching words heard. Diagnostic only. Reuse-conform v1 failed boundaries. Retained 75 candidates in reuse-conform-v2.wav e6ade80d75a9761b23999a968f99583b61bccc2583d034de8a66dad58e3d70c4 with v2-cuts.json d722aa678d520d4420ebe711542fc94ed464a0a655e4bd2b9f2baf15653c00fd. Auditioned repairs 17,20,89,91,128. Next run
 `shasum -a 256 reuse-conform-v2.wav v2-cuts.json`
 and audition 51,54,62,74–76,78,94,126 before final conform. Check every remaining boundary. Use version-specific recogniser inputs. Do not accept diagnostic reels or generate based on ASR mismatches.
+
+## G3 follow-up — supersedes previous pickup instructions
+148 independent decisions, none unresolved. Frozen script, review and decisions verified. Contract check_frozen returned no errors. All 57 changed sentences recorded once in 27 consecutive passages, 75 sentences reused in 33 spans. Do not dispatch again. Two failed boundary edits trigger a neighbour-inclusive pickup only for a confirmed remaining boundary defect, never an ASR typo alone.
+Private pickup-ledger.jsonl faf6105194ef66cddd146b09affdfff79e89a590675eb0f3340313214ac7a054
+Ocean-voice-v1.wav 9c12d421c9fbb72ab7ecd6722a6c0234a5a6163e355c43932ca9a3d1c794175e
+Ocean-v1.en.srt dce1e7c5f22e76286889cf315da7afaddd3b11aca8e9943ffb8488a5f6d01b3f
+contract-scores.json 751998fc55930632ee698de20942ce290bb06ab5bab05e4415b1e44d545c4752
+Both complete decodes measured using existing verify_narration.is_form plus eav.audiocheck. Whisper strict 49/1153, written forms 27/1153. Wav2Vec2 strict 40/1153, written forms 22/1153. Preserve every raw edit. No hearing inferred from scores. Complete listening, take-level checks and independent review still owed. First animatic diagnostic only. V2 picture timing in progress, monitor existing writer before touching it. Next in private development directory run
+`tail -5 animatic2-progress.txt; cat qc2.log`
+No final renders until G4 acceptance. No uploads.
