@@ -1,0 +1,22 @@
+{
+  "schema": "eav.gemini-review-packet/1",
+  "kind": "media",
+  "title": "What If the Ocean Turned Fresh Overnight? — final picture cold review",
+  "review_id": "ocean-picture-v1-bd2616af26965c2c",
+  "candidate": {
+    "path": "picture.mp4",
+    "sha256": "47056c4475e2d79ccec8b381661d84664b8ee6690e056efddc0314e76720a1af",
+    "role": "video",
+    "mime_type": "video/mp4"
+  },
+  "checklist": [
+    {"id": "1", "ask": "Cold-view the full picture proxy. What is the film's question and answer, and where does the visual story become unclear? Give exact times and confidence."},
+    {"id": "2", "ask": "Identify any incorrect, contradictory, or misleading on-screen label or diagram. Give exact times; distinguish a factual concern from a legibility concern."},
+    {"id": "3", "ask": "Find any picture continuity break, unexpected geography, duplicated shot, black frame, freeze, heavy block corruption, or bad transition. Give exact time ranges."},
+    {"id": "4", "ask": "Assess whether Today, Model, Original stripe, and closing credit labels remain readable and correctly attached to their images. Give exact times."},
+    {"id": "5", "ask": "Assess the closing proof and ending sequence from approximately 08:00 through the end: fish/water/harbour, credits, next-glimpse card, logo and CTA. Report any visual issue with time."},
+    {"id": "6", "ask": "Report any title-card, caption-card, text-over-image, crop or safe-area problem visible in this proxy. Do not infer a problem solely from the reduced proxy resolution."},
+    {"id": "7", "ask": "Give a short cold-view reaction: what held attention, where (if anywhere) attention dropped, and whether the close feels earned. Use timecodes for any drop."},
+    {"id": "8", "ask": "Do not decide rights, publication, spending or release. State any uninspected limitation, including the 1 fps silent picture-proxy format."}
+  ]
+}

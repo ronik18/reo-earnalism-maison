@@ -1,0 +1,1034 @@
+{
+  "schema": "eav.ocean-final-rights/1",
+  "film": "What If the Ocean Turned Fresh Overnight?",
+  "master_sha256": "bd2616af26965c8c2c4988d6cf94de22b70ea3979362dd4f7843ec4fb3cb1c77",
+  "policy": "Every listed asset has a licence statement, credit and SHA-256. Publication remains owner-controlled.",
+  "assets": [
+    {
+      "id": "12204356",
+      "file": "library/marine/12204356.MP4",
+      "sha256": "7bf666b02415745b52e296db36dd66126790c084eaf518548f833b86de20bd78",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://frontiersin.figshare.com/articles/media/Video_2_Assessing_White_Shark_Carcharodon_carcharias_Behavior_Along_Coastal_Beaches_for_Conservation-Focused_Shark_Mitigation_MP4/12204356",
+      "credit": "Colefax, Andrew P.; Kelaher, Brendan P.; Pagendam, Daniel E.; Butcher, Paul A. (2020). Video_2_Assessing White Shark (Carcharodon carcharias) Behavior Along Coastal Beaches for Conservation-Focused Shark Mitigation.MP4. Frontiers. Media. https://doi.org/10.3389/fmars.2020.00268.s004",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-12204356"
+      }
+    },
+    {
+      "id": "real",
+      "file": "look/real.mp4",
+      "sha256": "bb541c51e44c9c012e9db25e799d334ba6c7ea90200e57e551e6d1a999533a74",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism Ocean",
+      "rights_registry_release": "HOLD",
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "look/real.mp4"
+      }
+    },
+    {
+      "id": "22248161",
+      "file": "library/marine/22248161.MP4",
+      "sha256": "2b92c3824d8827a8e6ebd8c07c940ccf2ac10786604891605ed4d3b9a4368e91",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Supp_Video_2_Marlin_attack_behaviour_from_California_sea_lions_interfere_with_striped_marlin_hunting_behaviour_in_multi-species_predator_aggregations/22248161",
+      "credit": "Hansen, M. J.; Kurvers, R. H. J. M.; Licht, M.; Häge, J.; Pacher, K.; Dhellemmes, F.; et al. (2023). Supp_Video_2. Marlin attack behaviour from California sea lions interfere with striped marlin hunting behaviour in multi-species predator aggregations. The Royal Society. Media. https://doi.org/10.6084/m9.figshare.22248161.v1",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-22248161"
+      }
+    },
+    {
+      "id": "salt",
+      "file": "look/salt.mp4",
+      "sha256": "64817943800bdf23556356a4f320a9ac7b5c698bdccb4fa552a177c0d238f295",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/4814/",
+      "credit": "NASA GSFC SVS, Aquarius, Greg Shirah and Horace Mitchell, producer Ryan Fitzgibbons USRA",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "look/salt.mp4"
+      }
+    },
+    {
+      "id": "box",
+      "file": "box/section.cpp",
+      "sha256": "5d1d300541318cb029e6c6500091860ddd4f0f3cf9d6e49d7ec24948d4d1116a",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "full-box"
+      }
+    },
+    {
+      "id": "22248158",
+      "file": "library/marine/22248158.MP4",
+      "sha256": "7140a292fa957ec059f310c4c9365fc92f4cb0a7360cec684650bcbb70499621",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Supp_Video_3_Sea_lion_attack_behaviour_from_California_sea_lions_interfere_with_striped_marlin_hunting_behaviour_in_multi-species_predator_aggregations/22248158",
+      "credit": "Hansen, M. J.; Kurvers, R. H. J. M.; Licht, M.; Häge, J.; Pacher, K.; Dhellemmes, F.; et al. (2023). Supp_Video_3. Sea lion attack behaviour from California sea lions interfere with striped marlin hunting behaviour in multi-species predator aggregations. The Royal Society. Media. https://doi.org/10.6084/m9.figshare.22248158.v1",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-22248158"
+      }
+    },
+    {
+      "id": "11",
+      "file": "library/marine/11.mp4",
+      "sha256": "7a6428e3abac293f7cf6a986819a8043139cec56791e480c7b3394ec7ab537d7",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/cuskeel-3/",
+      "credit": "NOAA Ocean Exploration, 2026 Cook Islands ROV Exploration",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-11"
+      }
+    },
+    {
+      "id": "20",
+      "file": "library/marine/20.mp4",
+      "sha256": "8918d368368ea08af31b431cea4bd93b927a8436c8c5ff15a1ac19d5e8f67861",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/cuskeel-2/",
+      "credit": "NOAA Ocean Exploration, 2026 Cook Islands ROV Exploration",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-20"
+      }
+    },
+    {
+      "id": "membrane",
+      "file": "membrane/osmosis.cpp",
+      "sha256": "4a3dc6bb5ceca8a0477aac3bee094cf53b79f67eb42c3e8891b4aa7065ce3f94",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "full-membrane"
+      }
+    },
+    {
+      "id": "79",
+      "file": "library/marine/79.mp4",
+      "sha256": "bfab8a544b7cd7db38add5550931663a1132853cdec6a24af569716321723a89",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1605-pizzafish/",
+      "credit": "NOAA Ocean Exploration, 2016 Deepwater Exploration of the Marianas",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-79"
+      }
+    },
+    {
+      "id": "83",
+      "file": "library/marine/83.mp4",
+      "sha256": "9c977b21360f557f37b1a8df5d6be616a9f944602a7cccd70799a6e949e08804",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1905-monkfish/",
+      "credit": "NOAA Ocean Exploration, Deep Connections 2019",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-83"
+      }
+    },
+    {
+      "id": "90",
+      "file": "library/marine/90.mp4",
+      "sha256": "a547bcd3ca4685864d6c6909d47470b2218857b54aa052d4bb7e581508b6622c",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1803-jelly/",
+      "credit": "NOAA Ocean Exploration, Gulf of Mexico 2018",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-90"
+      }
+    },
+    {
+      "id": "155139673",
+      "file": "library/rain/155139673.webm",
+      "sha256": "17dfe6e9154647ab7bb1942227d1a38cdcde2f3afc00bc75684b62c9abc24e39",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Misty_river.webm",
+      "credit": "Digitura / Misty river.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-155139673"
+      }
+    },
+    {
+      "id": "136745169",
+      "file": "library/rain/136745169.webm",
+      "sha256": "6767eeb08fddc6be9cd70c7bfc1b79410f08f8f5685ba3cee0a73a9e959d1190",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_brook_flows_into_Adyr-Su_river.webm",
+      "credit": "Alexander Roumega / A brook flows into Adyr-Su river.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-136745169"
+      }
+    },
+    {
+      "id": "134286652",
+      "file": "library/rain/134286652.webm",
+      "sha256": "845a6e0ac7321cc96666757822ff42b122f79657a00b79c86f37ccc3dd8a8b83",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jorefjordens_naturreservat_och_S%C3%A4vhedkilarna_norrifr%C3%A5n.webm",
+      "credit": "André Jernung / Jorefjordens naturreservat och Sävhedkilarna norrifrån.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-134286652"
+      }
+    },
+    {
+      "id": "89",
+      "file": "library/marine/89.mp4",
+      "sha256": "b2ab521999b857bceda0a2d73c18aa754abb00aee4e0b7eeade4bfd47473bdbf",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-shorts-ex1907-d4-jelly/",
+      "credit": "NOAA Ocean Exploration, 2019 Southeastern U.S. Deep-sea Exploration",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-89"
+      }
+    },
+    {
+      "id": "bays",
+      "file": "bays/bays.cpp",
+      "sha256": "636e15a4660a8ce693fd935a4b91113495389a03a165211f9cd4e690641a3cdd",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "full-bays"
+      }
+    },
+    {
+      "id": "20444930",
+      "file": "library/polar/20444930.mp4",
+      "sha256": "9fef8a00cfade3ac22c25b373e8a285239091f9bff702039bd209fba8da72b5a",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Video_recording_of_broken_ice_floes_from_Observation_of_anomalous_spectral_downshifting_of_waves_in_the_Okhotsk_Sea_Marginal_Ice_Zone/20444930",
+      "credit": "Takuji Waseda, Alberto Alberello, Takehiko Nose, Takenobu Toyota, Tsubasa Kodaira, Yasushi Fujiwara — 10.6084/m9.figshare.20444930.v1",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-20444930"
+      }
+    },
+    {
+      "id": "thule",
+      "file": "library/polar/thule.mp4",
+      "sha256": "670838335f2565f5f53627e23e1e5760f1ed0839fa9c757941af1c2761cf496e",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/13478/",
+      "credit": "NASA Scientific Visualization Studio, Operation IceBridge, Jefferson Beck (USRA), Nathan Kurtz (NASA/GSFC)",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-thule"
+      }
+    },
+    {
+      "id": "22146224",
+      "file": "library/polar/22146224.mp4",
+      "sha256": "dc64c5d9dc4caabc6c5caea874e1ead3a0d77056f19bd7507ec068f566483ecc",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://frontiersin.figshare.com/articles/media/Video_2_Ocean_turbulent_boundary-layer_influence_on_ice_crystal_behaviour_beneath_fast_ice_in_an_Antarctic_ice_shelf_water_plume_The_dirty_ice_mp4/22146224",
+      "credit": "Craig Stevens, Natalie Robinson, Gabby O’Connor, Brett Grant — 10.3389/fmars.2023.1103740.s002",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-22146224"
+      }
+    },
+    {
+      "id": "22146218",
+      "file": "library/polar/22146218.mp4",
+      "sha256": "42845885b247d2c1c8e471f5b31a0b43b29ca009b2a20d449a2debbdd6187d7d",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://frontiersin.figshare.com/articles/media/Video_1_Ocean_turbulent_boundary-layer_influence_on_ice_crystal_behaviour_beneath_fast_ice_in_an_Antarctic_ice_shelf_water_plume_The_dirty_ice_mp4/22146218",
+      "credit": "Craig Stevens, Natalie Robinson, Gabby O’Connor, Brett Grant — 10.3389/fmars.2023.1103740.s001",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-22146218"
+      }
+    },
+    {
+      "id": "glimpse",
+      "file": "../restore43/ocean-glimpse-earth-render-v1.png",
+      "sha256": "fe96db37f6972bf2c0b4df8e7d2ad4c035231e00d0c420407179d97ff548fcdc",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": null,
+      "credit": "Earnalism original Earth render; underlying map/cloud sources documented in the source rights audit.",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "render-earth-still-ocean-glimpse"
+      }
+    },
+    {
+      "id": "sv3827",
+      "file": "library/polar/sv3827.mp4",
+      "sha256": "81e910599cba485d3231bfc8624338529ce625b91343918fc1f638fea36fed37",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/3827/",
+      "credit": "NASA Scientific Visualization Studio, Perpetual Ocean, Greg Shirah and Horace Mitchell (NASA/GSFC), Victoria Weeks (HTSI), Hong Zhang (UCLA) and Dimitris Menemenlis (JPL/Caltech)",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-sv3827"
+      }
+    },
+    {
+      "id": "6",
+      "file": "library/marine/6.mp4",
+      "sha256": "85d58774530e9fcb9f2e47afc9ab2626853adf1fc52d36d1e2b46f89efa134ef",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/large-polymetallic-nodules/",
+      "credit": "NOAA Ocean Exploration, 2026 American Samoa ROV + Mapping Exploration",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-6"
+      }
+    },
+    {
+      "id": "33",
+      "file": "library/marine/33.mp4",
+      "sha256": "27eea5e10838e5b05cd87ac5e9ab4ff80aba6aa7311f8c1ab19eb2d4f5e61e5b",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/octopus-3/",
+      "credit": "NOAA Ocean Exploration, 2025 Beyond the Blue",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-33"
+      }
+    },
+    {
+      "id": "92787574",
+      "file": "library/surface/92787574.ogv",
+      "sha256": "57df884ea739dc267b20d75cf9ab42512ed74d8a227f71e19b24f7ace4056372",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_05.ogv",
+      "credit": "Mostafameraji / Ocean surface waves 05.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-surface-92787574"
+      }
+    },
+    {
+      "id": "174336538",
+      "file": "library/surface/174336538.webm",
+      "sha256": "59521adeb0585c6734e9187501765130e420465a8df92f676d0c199ad7451340",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Strong_waves_from_hurricane_Erin_at_white_crest_beach,_Wellfleet,_MA_august_22,_2025.webm",
+      "credit": "Magpieturtle / Strong waves from hurricane Erin at white crest beach, Wellfleet, MA august 22, 2025.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-surface-174336538"
+      }
+    },
+    {
+      "id": "92787580",
+      "file": "library/surface/92787580.ogv",
+      "sha256": "7047be1279e60efbc658d35c65367e78f635ef6ad91a397b5a1f6660411194a6",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_08.ogv",
+      "credit": "Mostafameraji / Ocean surface waves 08.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-surface-92787580"
+      }
+    },
+    {
+      "id": "123174458",
+      "file": "library/rain/123174458.webm",
+      "sha256": "4ce15cba49233c4b268332a4e3fbd551cbd6dbf7641dbf394d805e686b3af097",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rain_at_the_Duck_Pond_in_Sonoma_-_September_2022_-_Sarah_Stierch.webm",
+      "credit": "Sarah Stierch / Rain at the Duck Pond in Sonoma - September 2022 - Sarah Stierch.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-123174458"
+      }
+    },
+    {
+      "id": "128703550",
+      "file": "library/rain/128703550.webm",
+      "sha256": "ef48bf77a5144306c596bac88f599e0e23129858d854c43a4c6bd5a81e18fb6d",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rain_drops_-_Japan_-2016_July_20.webm",
+      "credit": "Nesnad / Rain drops - Japan -2016 July 20.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-128703550"
+      }
+    },
+    {
+      "id": "109379730",
+      "file": "library/rain/109379730.ogg",
+      "sha256": "91240e3f06c5b03bfae2df954cb01f14bedd798669db1b1c05f2645ca430c22f",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Revulet_at_sun_light.ogg",
+      "credit": "Alexander Roumega / Revulet at sun light.ogg",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-109379730"
+      }
+    },
+    {
+      "id": "nps26-1",
+      "file": "library/polar/nps26-1.mp4",
+      "sha256": "e88d10aa91d5e75b4da4f03bc71c296b4c863a20128bb9d67f76d4bedb26467b",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd26.htm",
+      "credit": "National Park Service, Grand Canyon National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-nps26-1"
+      }
+    },
+    {
+      "id": "nps25-0",
+      "file": "library/polar/nps25-0.mp4",
+      "sha256": "0caaa644b7662938d0ed0cdfc32621962fa824c955ae01f3aa098c880c1ecac1",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd25.htm",
+      "credit": "National Park Service, Grand Canyon National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-nps25-0"
+      }
+    },
+    {
+      "id": "nps14-0",
+      "file": "library/polar/nps14-0.mp4",
+      "sha256": "9cce4bb55ebfbe9b50cd623d78be4982356a38b8b2b7a1be0eaaadb4ac230cdc",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd14.htm",
+      "credit": "National Park Service, Grand Canyon National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-nps14-0"
+      }
+    },
+    {
+      "id": "nps08-1",
+      "file": "library/polar/nps08-1.mp4",
+      "sha256": "40558743a49f82f5f264ae90727cc793a402a34780ee560bc9e63312dd2166c0",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd08.htm",
+      "credit": "National Park Service, Grand Canyon National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-nps08-1"
+      }
+    },
+    {
+      "id": "50",
+      "file": "library/marine/50.mp4",
+      "sha256": "7c4c57e29553a56bbde2fec6dac18de5e240e6f06cad0757e0bbb6ce9498b05e",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/sponges/",
+      "credit": "NOAA Ocean Exploration, 2026 Cook Islands ROV Exploration",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-50"
+      }
+    },
+    {
+      "id": "nps08-4",
+      "file": "library/polar/nps08-4.mp4",
+      "sha256": "7037d7bc1a12e8302093f4055ef3c04f75d4476f26c48bb0ae06324884dac37d",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd08.htm",
+      "credit": "National Park Service, Grand Canyon National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-nps08-4"
+      }
+    },
+    {
+      "id": "138253909",
+      "file": "library/rain/138253909.webm",
+      "sha256": "eb0f1fde02ee1b0397efb895b046e4124e3d63516e7adce657d7e75ca809a887",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Point_Arena_Creek_-_April_2023_-_Sarah_Stierch.webm",
+      "credit": "Sarah Stierch / Point Arena Creek - April 2023 - Sarah Stierch.webm",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-rain-138253909"
+      }
+    },
+    {
+      "id": "30",
+      "file": "library/marine/30.mp4",
+      "sha256": "83527963241e86af793419354a342fa5038704921a86fcf0397d3de177c425f5",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/very-tall-bamboo-coral/",
+      "credit": "NOAA Ocean Exploration, 2026 American Samoa ROV + Mapping Exploration",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-30"
+      }
+    },
+    {
+      "id": "88",
+      "file": "library/marine/88.mp4",
+      "sha256": "4a43dac46c276edd8ceb258dea9cfaa3afc800d8b21a8725910739a54b22148d",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/multimedia/video-playlist-best-jellyfish/",
+      "credit": "NOAA Ocean Exploration, 2016 Deepwater Exploration of the Marianas",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-88"
+      }
+    },
+    {
+      "id": "bow",
+      "file": "look/bow.webm",
+      "sha256": "258e28a4cd80cc63039a14efa853daf31fdbfc1d4ed7eabb3bd7d7ca84004b2d",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Forward_View_of_CCGS_McIntyre_Bay.webm",
+      "credit": "Extemporalist, Porpoise Harbour, 2021-05-16",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "look/bow.webm"
+      }
+    },
+    {
+      "id": "26114812",
+      "file": "library/marine/26114812.mp4",
+      "sha256": "1cbd1110567ca059c9a5ed542258d7995e8d12b7d5649a923666ed3fea1ffd12",
+      "licence": "cc-by",
+      "commercial_use": "yes",
+      "source_url": "https://rs.figshare.com/articles/media/Datasets_supporting_the_article_from_Sailfish_generate_foraging_opportunities_for_seabirds_in_multi-species_predator_aggregations/26114812",
+      "credit": "Licht, M.; Burns, A. L.; Pacher, K.; Krause, S.; Bartashevich, P.; Romanczuk, P.; et al. (2024). Datasets supporting the article from Sailfish generate foraging opportunities for seabirds in multi-species predator aggregations. The Royal Society. Media. https://doi.org/10.6084/m9.figshare.26114812.v1",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-26114812"
+      }
+    },
+    {
+      "id": "sv5587",
+      "file": "library/polar/sv5587.mp4",
+      "sha256": "514fb0ce2173aa96bda3a004052e692091553bbf5ff7488f189661baa47c8e30",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/5587/",
+      "credit": "NASA Scientific Visualization Studio, Moon Phase and Libration 2026, Ernie Wright (USRA), Noah Petro (NASA/GSFC), James Tralie (eMITS)",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-sv5587"
+      }
+    },
+    {
+      "id": "logo",
+      "file": "end/logo.mp4",
+      "sha256": "443be73b41cbcef6ae533dc16f843ba701cf9ef44240d33c6ea0e0a912cb421a",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "repo:skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4",
+      "credit": "Earnalism",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "logo-3s"
+      }
+    },
+    {
+      "id": "cta",
+      "file": "end/build_end.py",
+      "sha256": "6f4566cf2132eb317a0dbb8c84d0f0b8d488151078ab68cf5ac833bea016548f",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "full-cta"
+      }
+    },
+    {
+      "id": "score",
+      "file": "score-full/score.wav",
+      "sha256": "cd2141eb39a7ee84fe6742ccc6de50d7e6939954c1939d97fade78bceaaa20c3",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": "repo:score/currents.py",
+      "credit": "Original instrumental score for Earnalism, composed programmatically with AI assistance",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "ocean-currents"
+      }
+    },
+    {
+      "id": "turn",
+      "file": "turn.py",
+      "sha256": "e5855bfc380d95bf8ca9ac307e3d9bd48bc0e58dca2f566365c97b89065eb355",
+      "licence": "own",
+      "commercial_use": "yes",
+      "source_url": null,
+      "credit": "Earnalism",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "turn"
+      }
+    },
+    {
+      "id": "13472",
+      "file": "library/polar4/13472.mp4",
+      "sha256": "6eaf33934e079626a855d3e4abf4c9cd82b28d867f7f21f1a58b652fdf913b9f",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/13472/",
+      "credit": "NASA Scientific Visualization Studio, Operation IceBridge, Jefferson Beck (USRA)",
+      "rights_registry_release": "HOLD",
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "svs13472"
+      }
+    },
+    {
+      "id": "13475",
+      "file": "library/polar4/13475.mp4",
+      "sha256": "80851c70141cd1a4f31d5407c5dc1d1d70d9e9806abf0d1debb52fc3209fbc52",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/13475/",
+      "credit": "NASA Scientific Visualization Studio, Operation IceBridge, Jefferson Beck (USRA)",
+      "rights_registry_release": "HOLD",
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "svs13475"
+      }
+    },
+    {
+      "id": "13477",
+      "file": "library/polar4/13477.mp4",
+      "sha256": "7ea6a158f352daea945581b85932ab120e3538ff75f068a5e9d38f0fee5e8c2b",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://svs.gsfc.nasa.gov/13477/",
+      "credit": "NASA Scientific Visualization Studio, Operation IceBridge, Jefferson Beck (USRA)",
+      "rights_registry_release": "HOLD",
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "svs13477"
+      }
+    },
+    {
+      "id": "92787573",
+      "file": "library/sea4/92787573.ogv",
+      "sha256": "0e40bec2ef46ed2e13d76a6463fe421137f16239550dc1be32809db40be0acfc",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_04.ogv",
+      "credit": "Mostafameraji / Ocean surface waves 04.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "92787573"
+      }
+    },
+    {
+      "id": "river",
+      "file": "library/polar/nps11-1.mp4",
+      "sha256": "93bfd10170e90bf7a5e1cc504a5a0adafb240027b5953c9a75c73f54a5973194",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd11.htm",
+      "credit": "National Park Service, Grand Canyon National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-nps11-1"
+      }
+    },
+    {
+      "id": "92787551",
+      "file": "library/sea4/92787551.ogv",
+      "sha256": "e2292707c48b946d99327983b574c7da1951a2b95af67c71bf58ad46ecbffebc",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves.ogv",
+      "credit": "Mostafameraji / Ocean surface waves.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "92787551"
+      }
+    },
+    {
+      "id": "92787550",
+      "file": "library/sea4/92787550.ogv",
+      "sha256": "13ed4e339cfedc36931bdbee9cb37622a77059d1e8b35ad980fd2dc759b6922d",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_03.ogv",
+      "credit": "Mostafameraji / Ocean surface waves 03.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "92787550"
+      }
+    },
+    {
+      "id": "harbor",
+      "file": "library/surface/harbor.mp4",
+      "sha256": "05cfdf2b5a9e8f0054723c17f70e66a73f5fe5d182217e2d90b9a3751366062a",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://npgallery.nps.gov/AssetDetail/09020b83-5e2f-4855-ada1-53782e2665e1",
+      "credit": "NPS Video, Acadia National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-surface-harbor"
+      }
+    },
+    {
+      "id": "river7",
+      "file": "library/polar/nps11-0.mp4",
+      "sha256": "ab638d333b2c7b0142a758c94d4deb6f1bf257b44d807e557bedadd611cc8a6a",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd11.htm",
+      "credit": "National Park Service, Grand Canyon National Park",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-polar-nps11-0"
+      }
+    },
+    {
+      "id": "wave7",
+      "file": "library/sea4/92787549.ogv",
+      "sha256": "45ef2053aa3c740e292ca4a2b4eed78b673d9a0184712c9f2a2e1df36efbf4f7",
+      "licence": "cc0",
+      "commercial_use": "yes",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_02.ogv",
+      "credit": "Mostafameraji / Ocean surface waves 02.ogv",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "wave7"
+      }
+    },
+    {
+      "id": "ray",
+      "file": "library/marine/60.mp4",
+      "sha256": "48a92378af948a6729aca32ed7a7d7366c472429863f68bc7700f89e0c73ca99",
+      "licence": "public-domain",
+      "commercial_use": "yes",
+      "source_url": "https://oceanexplorer.noaa.gov/news/fish-distribution/",
+      "credit": "NOAA Ocean Exploration’s 2022 Voyage to the Ridge 3 Expedition",
+      "rights_registry_release": null,
+      "clearance_evidence": {
+        "shot_plan": "shot-plan.json",
+        "source_registry": "private development/rights/assets.json",
+        "source_registry_row": "library-marine-60"
+      }
+    },
+    {
+      "id": "ocean-narration",
+      "file": "Ocean-voice-level-v4.wav",
+      "sha256": "dda8a347d641abf96cd0070628399eaeb78b5bbe6e254cf141f8822ce5cac065",
+      "licence": "Owner-authorised existing narration asset; no new narration generated in this run.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism narration; voice label Magellan - Deep Documentary Narrator.",
+      "clearance_evidence": {
+        "path": "Ocean-voice-level-v4.wav",
+        "sha256": "dda8a347d641abf96cd0070628399eaeb78b5bbe6e254cf141f8822ce5cac065"
+      }
+    },
+    {
+      "id": "ocean-wind",
+      "file": "look/wind.mp3",
+      "sha256": "0740bd4928f6baee054ca3fe5c1c92f212cce22e1cf9eb727af38946c6d8109e",
+      "licence": "NPS public-domain source as recorded in the source registry.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "NPS / C. Gabriele, Glacier Bay, underwater light wind.",
+      "clearance_evidence": {
+        "path": "look/wind.mp3",
+        "sha256": "0740bd4928f6baee054ca3fe5c1c92f212cce22e1cf9eb727af38946c6d8109e"
+      }
+    },
+    {
+      "id": "ocean-swell",
+      "file": "look/swell.mp3",
+      "sha256": "2229c35696ab37905119f5960fdb90b4002cb41e2ef4707b76ed2c9581cac53c",
+      "licence": "NPS public-domain source as recorded in the source registry.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "NPS / C. Gabriele, Glacier Bay, underwater moderate wind.",
+      "clearance_evidence": {
+        "path": "look/swell.mp3",
+        "sha256": "2229c35696ab37905119f5960fdb90b4002cb41e2ef4707b76ed2c9581cac53c"
+      }
+    },
+    {
+      "id": "ocean-surf",
+      "file": "look/surf.mp3",
+      "sha256": "372d12d439a03b5ca1e4eb87b0c7305e352f0a3492adecf99636cfc3813d92f4",
+      "licence": "NPS public-domain source as recorded in the source registry.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "NPS Olympic NP, ocean.",
+      "clearance_evidence": {
+        "path": "look/surf.mp3",
+        "sha256": "372d12d439a03b5ca1e4eb87b0c7305e352f0a3492adecf99636cfc3813d92f4"
+      }
+    },
+    {
+      "id": "ocean-mix",
+      "file": "sound3/mix.wav",
+      "sha256": "3b71ef81827c278775af77cd932c859063b615038da7215f52ee839c7c2503ec",
+      "licence": "Original local final mix assembled from the documented narration, score and ambience components.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism final mix.",
+      "clearance_evidence": {
+        "path": "sound3/mix.wav",
+        "sha256": "3b71ef81827c278775af77cd932c859063b615038da7215f52ee839c7c2503ec"
+      }
+    },
+    {
+      "id": "ocean-captions",
+      "file": "delivery/Ocean.en.srt",
+      "sha256": "42bbad264bcae8830b7191a547d76ebda9f619f9c1ccc0228cf1df274feda8bc",
+      "licence": "Original English captions from the frozen script.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism captions.",
+      "clearance_evidence": {
+        "path": "delivery/Ocean.en.srt",
+        "sha256": "42bbad264bcae8830b7191a547d76ebda9f619f9c1ccc0228cf1df274feda8bc"
+      }
+    },
+    {
+      "id": "ocean-master",
+      "file": "delivery/ocean-master-v1.mp4",
+      "sha256": "bd2616af26965c8c2c4988d6cf94de22b70ea3979362dd4f7843ec4fb3cb1c77",
+      "licence": "Original local assembly of the documented picture and sound components.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism film master.",
+      "clearance_evidence": {
+        "path": "delivery/ocean-master-v1.mp4",
+        "sha256": "bd2616af26965c8c2c4988d6cf94de22b70ea3979362dd4f7843ec4fb3cb1c77"
+      }
+    },
+    {
+      "id": "ocean-shot-plan",
+      "file": "shot-plan.json",
+      "sha256": "377b430af2faea47cca0265716060a7e2a4f8c12765d23bc3c652f820f81c36d",
+      "licence": "Original production plan; length exemption DQ is explicitly recorded.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism production plan.",
+      "clearance_evidence": {
+        "path": "shot-plan.json",
+        "sha256": "377b430af2faea47cca0265716060a7e2a4f8c12765d23bc3c652f820f81c36d"
+      }
+    },
+    {
+      "id": "ocean-contract-v2",
+      "file": "prove/contract-v2.json",
+      "sha256": "9402652e7e85f5ee102c9c5e883b0f5649bca4290c539613078830fb73cf2d61",
+      "licence": "Frozen owner-approved contract v2; unchanged in this run.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism production contract v2.",
+      "clearance_evidence": {
+        "path": "prove/contract-v2.json",
+        "sha256": "9402652e7e85f5ee102c9c5e883b0f5649bca4290c539613078830fb73cf2d61"
+      }
+    },
+    {
+      "id": "thumbnail-01-ship",
+      "file": "delivery/thumbnail-01-ship.jpg",
+      "sha256": "cc19acc5c2bf46de8aa2f36903c0e1bc4acf3549a841be2cccd47fae8889c812",
+      "licence": "Derivative still from the Ocean master; underlying frame rights follow ocean-master.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism thumbnail frame from the film master.",
+      "clearance_evidence": {
+        "master_sha256": "bd2616af26965c8c2c4988d6cf94de22b70ea3979362dd4f7843ec4fb3cb1c77",
+        "timestamp_source": "master render"
+      }
+    },
+    {
+      "id": "thumbnail-02-ocean",
+      "file": "delivery/thumbnail-02-ocean.jpg",
+      "sha256": "7abaddff68b64ca8ffaa08cb004ead3721918a2c1fad3a0b792af7be19e76659",
+      "licence": "Derivative still from the Ocean master; underlying frame rights follow ocean-master.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism thumbnail frame from the film master.",
+      "clearance_evidence": {
+        "master_sha256": "bd2616af26965c8c2c4988d6cf94de22b70ea3979362dd4f7843ec4fb3cb1c77",
+        "timestamp_source": "master render"
+      }
+    },
+    {
+      "id": "thumbnail-03-harbour",
+      "file": "delivery/thumbnail-03-harbour.jpg",
+      "sha256": "c61d6a67dcdbe3bb32d0dbe4936bedce685a696d8ade9766607fba61d1ff491a",
+      "licence": "Derivative still from the Ocean master; underlying frame rights follow ocean-master.",
+      "commercial_use": "yes",
+      "source_url": "in-house",
+      "credit": "Earnalism thumbnail frame from the film master.",
+      "clearance_evidence": {
+        "master_sha256": "bd2616af26965c8c2c4988d6cf94de22b70ea3979362dd4f7843ec4fb3cb1c77",
+        "timestamp_source": "master render"
+      }
+    }
+  ]
+}

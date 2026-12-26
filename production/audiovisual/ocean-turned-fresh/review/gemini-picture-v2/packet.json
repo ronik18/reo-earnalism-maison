@@ -1,0 +1,18 @@
+{
+  "schema": "eav.gemini-review-packet/1",
+  "kind": "media",
+  "title": "What If the Ocean Turned Fresh Overnight? — picture review method 2",
+  "review_id": "ocean-picture-v2-3d251bf09228f08e",
+  "candidate": {
+    "path": "picture.mp4",
+    "sha256": "3d251bf09228f08edb7839bf807a314e5b76764a10dd276665882c311dfa2f92",
+    "role": "video",
+    "mime_type": "video/mp4"
+  },
+  "checklist": [
+    {"id": "1", "ask": "Cold-view the complete picture proxy and state whether the question and answer remain clear. Give exact times for any confusion or attention drop."},
+    {"id": "2", "ask": "Find any wrong or misleading label, diagram text, crop, safe-area issue, black frame, freeze, block corruption or bad transition. Give exact times."},
+    {"id": "3", "ask": "Check the Today/Model/Original stripe distinction throughout and the full closing sequence from 08:00 to the end. Report any visible defect with time."},
+    {"id": "4", "ask": "Do not decide rights, publication, spending or release. State that this is a full-duration 0.5 fps silent 512px picture proxy and list anything that needs the master to inspect."}
+  ]
+}

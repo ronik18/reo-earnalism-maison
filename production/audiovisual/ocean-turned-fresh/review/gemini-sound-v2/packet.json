@@ -1,0 +1,22 @@
+{
+  "schema": "eav.gemini-review-packet/1",
+  "kind": "media",
+  "title": "What If the Ocean Turned Fresh Overnight? — sound review method 2",
+  "review_id": "ocean-sound-v2-8ede0c8902c29ef1",
+  "candidate": {
+    "path": "mix.mp3",
+    "sha256": "8ede0c8902c29ef1658c8b2890feacbc2d93007f1bee3f7d1cfb2b39e89232c5",
+    "role": "audio",
+    "mime_type": "audio/mpeg"
+  },
+  "sources": [
+    {"id": "frozen-script", "tier": "primary", "path": "script.txt", "sha256": "40017943b101bfb4cf3b7ae748ecef04d38421f2377e758a7e62e415ac42252e"}
+  ],
+  "checklist": [
+    {"id": "1", "ask": "Listen to the complete audio and compare the spoken words with the supplied frozen-script source. Report any missed, added, changed or repeated words with exact time and confidence."},
+    {"id": "2", "ask": "Report any intelligibility, pronunciation, edit, click, dropout, distortion, clipping, noise or music-masking problem with exact time."},
+    {"id": "3", "ask": "Assess ambience and score continuity at scene breaks and through the ending. Report abrupt changes, unwanted silence, score gaps or masking with exact times."},
+    {"id": "4", "ask": "Assess the final 08:00-to-end sequence, including credits, next glimpse, logo and CTA, for audio problems with exact times."},
+    {"id": "5", "ask": "Do not judge picture, rights, publication, spending or release. State limitations of this full-duration mono 12 kHz 32 kbps MP3 proxy."}
+  ]
+}

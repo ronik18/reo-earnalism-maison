@@ -1,0 +1,62 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "51f7625055434429bed35131713c7cfac0913678db53776116ed240a7835f72d"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean-sound-v1-bd2616af26965c2c#1",
+   "outcome": "unknown"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "mix.mp3",
+  "role": "audio",
+  "sha256": "0e1dce239b360471152341968c5ad3c8d196aae4136e8a48dbd9813a1968aa3e"
+ },
+ "counts": null,
+ "final_key": "gr.ocean-sound-v1-bd2616af26965c2c#1",
+ "identity": "5d68d086e9c9a947c1d5626f68b8eb47d46d92ffe94392276ac755d878c52dbf",
+ "injection_suspected": null,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": null,
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "6e5dbb9fe2b25d9a6f01791a55ea60890fefd59cc1ea6583f059089361169107"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [
+  "outcome unknown (transport_error: connection): settled unknown at the worst case; no retry; reconcile it from the provider's record"
+ ],
+ "request_sha256": "51f7625055434429bed35131713c7cfac0913678db53776116ed240a7835f72d",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "6940774a42ce5fd61faab7a475a51f5f68aa64a6e6fa958d413219d4a5d154cc",
+ "result_sha256": "8c10ed9be2154ece71b208fa5b11313c7fd34f5fa25975cf8f48e17e9fa7cd0c",
+ "review_id": "ocean-sound-v1-bd2616af26965c2c",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "frozen-script",
+   "sha256": "40017943b101bfb4cf3b7ae748ecef04d38421f2377e758a7e62e415ac42252e",
+   "tier": "primary"
+  }
+ ],
+ "status": "unknown_outcome",
+ "thinking_level": "medium",
+ "usage": null,
+ "usage_usd": null,
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-26T20:45:36Z"
+}

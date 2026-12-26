@@ -1,0 +1,56 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "62d978f206487129d1598596dfd7690e9f832ad529511443f24b050a787a8741"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean-picture-v1-bd2616af26965c2c#1",
+   "outcome": "unknown"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "picture.mp4",
+  "role": "video",
+  "sha256": "47056c4475e2d79ccec8b381661d84664b8ee6690e056efddc0314e76720a1af"
+ },
+ "counts": null,
+ "final_key": "gr.ocean-picture-v1-bd2616af26965c2c#1",
+ "identity": "efe05611094b8aea2f26c2fb2eb8bbb6be3462bfbebb455f6a3ad2bfca278213",
+ "injection_suspected": null,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": null,
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "ec0ad6b569b3e8e2eaee562a513d5768e175e313971511993bc55329e662ef16"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [
+  "outcome unknown (transport_error: connection): settled unknown at the worst case; no retry; reconcile it from the provider's record"
+ ],
+ "request_sha256": "62d978f206487129d1598596dfd7690e9f832ad529511443f24b050a787a8741",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "41db7ebf858c3d0daea79e2b6b4d844da4f174b639c53f454da820223d459c3d",
+ "result_sha256": "d00c2154bb7cc35c46a40ac7d3565d3403735ebebd2693d5823cc6f373a50bf7",
+ "review_id": "ocean-picture-v1-bd2616af26965c2c",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "unknown_outcome",
+ "thinking_level": "medium",
+ "usage": null,
+ "usage_usd": null,
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-26T20:44:59Z"
+}

@@ -1,0 +1,745 @@
+{
+  "master": "ocean-master-v1.mp4",
+  "sha256": "bd2616af26965c8c2c4988d6cf94de22b70ea3979362dd4f7843ec4fb3cb1c77",
+  "frames": 12762,
+  "duration_seconds": 531.75,
+  "plan_sha256": "377b430af2faea47cca0265716060a7e2a4f8c12765d23bc3c652f820f81c36d",
+  "contract_v2_sha256": "9402652e7e85f5ee102c9c5e883b0f5649bca4290c539613078830fb73cf2d61",
+  "audio_mix": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/sound3/mix.wav",
+  "audio_mix_sha256": "3b71ef81827c278775af77cd932c859063b615038da7215f52ee839c7c2503ec",
+  "subtitle_source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/Ocean-v2.en.srt",
+  "subtitle_source_sha256": "42bbad264bcae8830b7191a547d76ebda9f619f9c1ccc0228cf1df274feda8bc",
+  "changed_shots_only": [
+    67,
+    69
+  ],
+  "reused_accepted_shots": 78,
+  "streams": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "mime_codec_string": "avc1.640028",
+        "width": 1920,
+        "height": 1080,
+        "coded_width": 1920,
+        "coded_height": 1080,
+        "has_b_frames": 2,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "16:9",
+        "pix_fmt": "yuv420p",
+        "level": 40,
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "time_base": "1/24000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 12762000,
+        "duration": "531.750000",
+        "bit_rate": "15924020",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "12762",
+        "extradata_size": 50,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "encoder": "Lavc63.1.102 libx264"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "mime_codec_string": "mp4a.40.2",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bits_per_sample": 0,
+        "initial_padding": 1024,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 25524000,
+        "duration": "531.750000",
+        "bit_rate": "261107",
+        "nb_frames": "24927",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler"
+        }
+      },
+      {
+        "index": 2,
+        "codec_name": "mov_text",
+        "codec_long_name": "MOV text",
+        "codec_type": "subtitle",
+        "codec_tag_string": "tx3g",
+        "codec_tag": "0x67337874",
+        "id": "0x3",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/1000000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 488740000,
+        "duration": "488.740000",
+        "bit_rate": "113",
+        "nb_frames": "287",
+        "extradata_size": 68,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "eng",
+          "handler_name": "SubtitleHandler"
+        }
+      }
+    ]
+  },
+  "ebur128_log": "Integrated loudness:\n    I:         -14.4 LUFS\n    Threshold: -25.1 LUFS\n\n  Loudness range:\n    LRA:         5.8 LU\n    Threshold: -35.1 LUFS\n    LRA low:   -18.9 LUFS\n    LRA high:  -13.1 LUFS\n\n  True peak:\n    Peak:       -1.6 dBFS\n[out#0/null @ 0x774c7c480] video:0KiB audio:99703KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:08:51.75 bitrate=N/A speed= 161x elapsed=0:00:03.29",
+  "segments": [
+    {
+      "id": 1,
+      "frames": 125,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/1.mp4",
+      "sha256": "4bd1b6046d8b8a6c018b2a3510cc9519b008007a93d2ba6a199f7d5c45c0cf6f",
+      "cut": "cut8"
+    },
+    {
+      "id": 2,
+      "frames": 439,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/2.mp4",
+      "sha256": "8f32452477f86d95601a39b8f5f76de478d78ae39fae821e22cbafbb44fff761",
+      "cut": "cut8"
+    },
+    {
+      "id": 3,
+      "frames": 144,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/3.mp4",
+      "sha256": "6bed250ea0a572a17d3d04bc37fb5f0552d3744c66b16ac3763a65ce2e673881",
+      "cut": "cut8"
+    },
+    {
+      "id": 4,
+      "frames": 385,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/4.mp4",
+      "sha256": "2d99b680d996a3d7c6afb5326894381cb0035b079c44b31768bc8e7e681890f4",
+      "cut": "cut8"
+    },
+    {
+      "id": 5,
+      "frames": 131,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/5.mp4",
+      "sha256": "7f061b36b5b29133ecf4592a4a7abacbc84f8958d38719ab6028df97a4df2378",
+      "cut": "cut8"
+    },
+    {
+      "id": 6,
+      "frames": 133,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/6.mp4",
+      "sha256": "8fecaf43a02ca19fd6c4f894e90c535ed6ea9014fd7b81b5dc643899a6d47c97",
+      "cut": "cut8"
+    },
+    {
+      "id": 7,
+      "frames": 103,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/7.mp4",
+      "sha256": "8b72ec8328a10018240d4268d9cf8d2a055fd4698e566794474b8b5c007a1905",
+      "cut": "cut8"
+    },
+    {
+      "id": 8,
+      "frames": 97,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/8.mp4",
+      "sha256": "ea11b66840596e5562c29161f2e0cb1addd1772aaf770158b620978d603e399a",
+      "cut": "cut8"
+    },
+    {
+      "id": 9,
+      "frames": 184,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/9.mp4",
+      "sha256": "e6e90cf2a597c78a2aea5deeeb1ed54ea610995b0f18d9a2a00669fb05f290bc",
+      "cut": "cut8"
+    },
+    {
+      "id": 10,
+      "frames": 112,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/10.mp4",
+      "sha256": "43f4ccac680e9d840cd16565b54f505e5d151b5b35f2cf27c57678be4f4a5159",
+      "cut": "cut8"
+    },
+    {
+      "id": 11,
+      "frames": 100,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/11.mp4",
+      "sha256": "ca886149d92ab332f1ea4b8e62bdd67b3c1a3e9e238436eb63fe5c4c703d0668",
+      "cut": "cut8"
+    },
+    {
+      "id": 12,
+      "frames": 95,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/12.mp4",
+      "sha256": "696936cf4eb2e129f3e7b485c8c3e2f4dbc6942aa04c2d25328d60aa66f6c28b",
+      "cut": "cut8"
+    },
+    {
+      "id": 13,
+      "frames": 328,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/13.mp4",
+      "sha256": "60d8ef57cdfa400adac0b6ab65d3f01ed58ded3eba22fbb87496414ccc7f0e84",
+      "cut": "cut8"
+    },
+    {
+      "id": 14,
+      "frames": 120,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/14.mp4",
+      "sha256": "cbc34209468bae0090b1ce5136cb42fb049019a0e85bd840ef5f7a1581e3ccec",
+      "cut": "cut8"
+    },
+    {
+      "id": 15,
+      "frames": 288,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/15.mp4",
+      "sha256": "284a8364d0bfe8d703c635c934df69e7e9764767c82010510e3f35ee23c1df83",
+      "cut": "cut8"
+    },
+    {
+      "id": 16,
+      "frames": 216,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/16.mp4",
+      "sha256": "3a89edb6f682f2460beb71dfe78116bda4fcc27801a7886abe6a1622730605b0",
+      "cut": "cut8"
+    },
+    {
+      "id": 17,
+      "frames": 120,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/17.mp4",
+      "sha256": "13ceaf0913dfd44af916a7036d01077b5a9fb92a87131b4e95ca1c4ffa1e8b1a",
+      "cut": "cut8"
+    },
+    {
+      "id": 18,
+      "frames": 216,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/18.mp4",
+      "sha256": "4f216dad3ba15d80c05f135f8b1a0186c2cdde22aff8f9a4cb40b5a6a7c4ed5b",
+      "cut": "cut8"
+    },
+    {
+      "id": 19,
+      "frames": 384,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/19.mp4",
+      "sha256": "22561eadf223a258e8e8ae5b97e4d3e6b4a8e35d1601ab54b27a575c539553d5",
+      "cut": "cut8"
+    },
+    {
+      "id": 20,
+      "frames": 107,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/20.mp4",
+      "sha256": "a9a95cf2e46f86a1615ab5aa710be82967a18fc0d28b7265153e40aee7cb29ef",
+      "cut": "cut8"
+    },
+    {
+      "id": 21,
+      "frames": 181,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/21.mp4",
+      "sha256": "d6d4049942e2e9bb23dfd45f78bbf1f7d14d93999cc93694727591ccd46bd4c2",
+      "cut": "cut8"
+    },
+    {
+      "id": 22,
+      "frames": 114,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/22.mp4",
+      "sha256": "c7499a593d1fa93d542b64e564e1ee902f81fc867c86e867adef1293cdb608ac",
+      "cut": "cut8"
+    },
+    {
+      "id": 23,
+      "frames": 126,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/23.mp4",
+      "sha256": "bc925a49062c9a321e83c6af4ba836e10df95afa04bdb9b9423ec5a00eeabca4",
+      "cut": "cut8"
+    },
+    {
+      "id": 24,
+      "frames": 102,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/24.mp4",
+      "sha256": "c6acfd7adb27924427b952b932ca76f0f5eab5dced75fd0996c64a3cd9567480",
+      "cut": "cut8"
+    },
+    {
+      "id": 25,
+      "frames": 210,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/25.mp4",
+      "sha256": "ff9fafa6ed1d4092af27d79b8a3beb6658624e2945bec31c9ff8f151c0b3d0bd",
+      "cut": "cut8"
+    },
+    {
+      "id": 26,
+      "frames": 273,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/26.mp4",
+      "sha256": "c27b5d845bc92836fcf050a029277db9f1c54940545049b1995328ef1fe8e089",
+      "cut": "cut8"
+    },
+    {
+      "id": 79,
+      "frames": 168,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/79.mp4",
+      "sha256": "abffe2dd94c2364efb16fc421fc11eff32e7d0277426a3955b793686704ff4e1",
+      "cut": "cut8"
+    },
+    {
+      "id": 27,
+      "frames": 169,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/27.mp4",
+      "sha256": "1fe3abfcb6533cc67a6ee070d0ae37e8c6d90da39aab92d825dd8c69a5c244d0",
+      "cut": "cut8"
+    },
+    {
+      "id": 28,
+      "frames": 232,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/28.mp4",
+      "sha256": "c1da89aa015bdace8514b3f0117bfb769e0c6bfdf49b7fa3aa30eb86d3e47ec7",
+      "cut": "cut8"
+    },
+    {
+      "id": 29,
+      "frames": 283,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/29.mp4",
+      "sha256": "b71676ddadd1978b4826beb2e04ad1b6d2b9639455f04d2a535f671b57ef9caa",
+      "cut": "cut8"
+    },
+    {
+      "id": 30,
+      "frames": 219,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/30.mp4",
+      "sha256": "850f36be25798b93dae780560368a9c0a11942cd40efd9065185d9bbfee43621",
+      "cut": "cut8"
+    },
+    {
+      "id": 31,
+      "frames": 150,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/31.mp4",
+      "sha256": "a0f935203309931c428764a5ccdc83b1193e2b63cc4ed935dcdcd1d7ce234df3",
+      "cut": "cut8"
+    },
+    {
+      "id": 32,
+      "frames": 150,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/32.mp4",
+      "sha256": "595d40f1993bcf720c601249c15946d9b813a819927bbd47b91f9b8bbfe3b0b2",
+      "cut": "cut8"
+    },
+    {
+      "id": 33,
+      "frames": 204,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/33.mp4",
+      "sha256": "ed80dd74b16e79a796d3afb107aaee42c9611165ca31d301505d38f51505ffdd",
+      "cut": "cut8"
+    },
+    {
+      "id": 34,
+      "frames": 96,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/34.mp4",
+      "sha256": "4866d13da5489bb50f6fc0a238bb3d90db486e0b814e6f9e857c7882f787ee6f",
+      "cut": "cut8"
+    },
+    {
+      "id": 35,
+      "frames": 84,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/35.mp4",
+      "sha256": "fecbec4f3944247c6f51fde58c685c3ee6b7ffa700dea50467f6178b2ad6664c",
+      "cut": "cut8"
+    },
+    {
+      "id": 36,
+      "frames": 187,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/36.mp4",
+      "sha256": "3b17a8ae992c76a7f750354457375ed26849817b6c050131da2733776851b3ef",
+      "cut": "cut8"
+    },
+    {
+      "id": 37,
+      "frames": 125,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/37.mp4",
+      "sha256": "532be52d251f80b871a44a10dc910d04d5036651c44905175d6003c88b33e830",
+      "cut": "cut8"
+    },
+    {
+      "id": 90,
+      "frames": 174,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/90.mp4",
+      "sha256": "4d6d49d27e79a009b7b69b61e1db2d131dda0ef870b35af6ec89caa3520f491f",
+      "cut": "cut8"
+    },
+    {
+      "id": 38,
+      "frames": 204,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/38.mp4",
+      "sha256": "874909875326cd36b09eaf610f6a9667ff443837e1be91e05462603d9dd3518b",
+      "cut": "cut8"
+    },
+    {
+      "id": 39,
+      "frames": 154,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/39.mp4",
+      "sha256": "aacbf974dcbce325b8053524a043691893856897083d5bdb05a5498e7207e222",
+      "cut": "cut8"
+    },
+    {
+      "id": 40,
+      "frames": 158,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/40.mp4",
+      "sha256": "c6b42267177220836435d59774ea52d6898af6b52ad5daeaab5203948cdb3bfa",
+      "cut": "cut8"
+    },
+    {
+      "id": 41,
+      "frames": 138,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/41.mp4",
+      "sha256": "bdb1e56c1e3bf1266d291b06f8a99f556a5cf4fedc928c1e5c25a29e5acfcf4f",
+      "cut": "cut8"
+    },
+    {
+      "id": 42,
+      "frames": 155,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/42.mp4",
+      "sha256": "e8bf724dab2cadaf4409e306b08a09cc2f080e1343d1a3d654901cda283c50ff",
+      "cut": "cut8"
+    },
+    {
+      "id": 43,
+      "frames": 187,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/43.mp4",
+      "sha256": "fc729925dd5490cc93f51f55a373e1f79f9559f93b00c39fe4d6781b88b38810",
+      "cut": "cut8"
+    },
+    {
+      "id": 44,
+      "frames": 154,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/44.mp4",
+      "sha256": "2056ab4accde9cff34afff17c8845a04ada0892b286575819b1eddae543d6366",
+      "cut": "cut8"
+    },
+    {
+      "id": 45,
+      "frames": 85,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/45.mp4",
+      "sha256": "786f193f8de4f4c706c2f45feb5e233b4afc4dfda0844ef324d6c72c88808d54",
+      "cut": "cut8"
+    },
+    {
+      "id": 46,
+      "frames": 115,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/46.mp4",
+      "sha256": "1876c2ecb4db181954ad040e05c139682f4bf48ea0c663d964f2f773d9b0d2e3",
+      "cut": "cut8"
+    },
+    {
+      "id": 47,
+      "frames": 168,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/47.mp4",
+      "sha256": "6cd9c1c5ea9c4180e38a644686d5906533dbc488b026d13b3eb76aebd41090ce",
+      "cut": "cut8"
+    },
+    {
+      "id": 48,
+      "frames": 157,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/48.mp4",
+      "sha256": "889c4e2e44a203170629ca18d590d0838d1c504d22f1165c73218f6deac637ea",
+      "cut": "cut8"
+    },
+    {
+      "id": 49,
+      "frames": 91,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/49.mp4",
+      "sha256": "cd429d7c666d45410b75c2da8f742736a6363d52a78cea1361d0e70335f829f9",
+      "cut": "cut8"
+    },
+    {
+      "id": 50,
+      "frames": 124,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/50.mp4",
+      "sha256": "d753386904daca91fe976658764907c0177111629c92b631da4601b804df8fef",
+      "cut": "cut8"
+    },
+    {
+      "id": 51,
+      "frames": 180,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/51.mp4",
+      "sha256": "3becab3f5337d9ecb6bb032d8d01f948dad4f080874858ea91a700b90f853385",
+      "cut": "cut8"
+    },
+    {
+      "id": 52,
+      "frames": 104,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/52.mp4",
+      "sha256": "277c29af285373ed3a1f57dbf6743a73842a348c0f950781d881017fdd5e15d2",
+      "cut": "cut8"
+    },
+    {
+      "id": 53,
+      "frames": 196,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/53.mp4",
+      "sha256": "acf480cac4a2ccfbc066ed3915ccbd00a8fef25b923fb925a699fbb357eec91d",
+      "cut": "cut8"
+    },
+    {
+      "id": 54,
+      "frames": 166,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/54.mp4",
+      "sha256": "21c1507814381d962cadd90928644b8db34bca6bf59585b287638f39118f5516",
+      "cut": "cut8"
+    },
+    {
+      "id": 55,
+      "frames": 59,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/55.mp4",
+      "sha256": "02c5b1934c659f479f258904415c5869fb75492b317b9b0d231fdc5c9ad13953",
+      "cut": "cut8"
+    },
+    {
+      "id": 56,
+      "frames": 129,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/56.mp4",
+      "sha256": "223fde8ad0a43e88ae6e2b129ec0b8da27bcdc3ad2fefcf9e07fb1cb7bbbb23f",
+      "cut": "cut8"
+    },
+    {
+      "id": 57,
+      "frames": 110,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/57.mp4",
+      "sha256": "99e2e11dd3d546e1545f8797b25492a00e6c3c000eb72ba5a14fa3d8eb8166ba",
+      "cut": "cut8"
+    },
+    {
+      "id": 58,
+      "frames": 172,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/58.mp4",
+      "sha256": "8791819c4d8ad157bbf8f1d7d4162468292ca4357f2ad5974b51996332c6d981",
+      "cut": "cut8"
+    },
+    {
+      "id": 59,
+      "frames": 155,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/59.mp4",
+      "sha256": "ed49b21f92e4c4e0994954729e0d1af49ee2033fbaa91c3ac81c7dd07b3897d9",
+      "cut": "cut8"
+    },
+    {
+      "id": 60,
+      "frames": 133,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/60.mp4",
+      "sha256": "02c48ae85415e737981f9b17dc32cc3e38daa4ca2914e8817e80750b86e8ee09",
+      "cut": "cut8"
+    },
+    {
+      "id": 61,
+      "frames": 180,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/61.mp4",
+      "sha256": "5e804e4a2afae76d2168cf815a3ade30477789d76c2a2f3f9338af1fb8efa9ea",
+      "cut": "cut8"
+    },
+    {
+      "id": 62,
+      "frames": 240,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/62.mp4",
+      "sha256": "5987013e726aca9b2e44b48b0829b4a2248f631e3a763e94e58548617391d368",
+      "cut": "cut8"
+    },
+    {
+      "id": 63,
+      "frames": 72,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/63.mp4",
+      "sha256": "7014a617cc488420cd681b6993075a10fcb40c160322e24b8dd8612249eee5e6",
+      "cut": "cut8"
+    },
+    {
+      "id": 64,
+      "frames": 163,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/64.mp4",
+      "sha256": "c9add849655c687876c160f58500491870a237d4d96793229f27f7cd50219dd4",
+      "cut": "cut8"
+    },
+    {
+      "id": 65,
+      "frames": 54,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/65.mp4",
+      "sha256": "7ba10e88eac84772faa8aa2ab68e4ee574fb87b2055d088f8ab347dd39c40601",
+      "cut": "cut8"
+    },
+    {
+      "id": 66,
+      "frames": 83,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/66.mp4",
+      "sha256": "4b9dd26249e9b66a3613872c9bddec57b64b94a4d4bdb92726e0b8aa75332dab",
+      "cut": "cut8"
+    },
+    {
+      "id": 67,
+      "frames": 104,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut9/67.mp4",
+      "sha256": "4176148d10dfeefa24b9545c10d7175645fb8d9a0b459fbd9e1aa6ee7bc01d35",
+      "cut": "cut9"
+    },
+    {
+      "id": 68,
+      "frames": 74,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/68.mp4",
+      "sha256": "f635b7bc43dbfbfca56acf432e0d044dba4049e4448fd09a0c104766809ab3c8",
+      "cut": "cut8"
+    },
+    {
+      "id": 78,
+      "frames": 50,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/78.mp4",
+      "sha256": "060974450fec5fd569a54e828366a92e02c488376d165d0e0bccc6e8ff5be225",
+      "cut": "cut8"
+    },
+    {
+      "id": 69,
+      "frames": 156,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut9/69.mp4",
+      "sha256": "1d1839a8e7115bc40c22d99f73165c8c7eb589b0eda98cff02537f9caac34018",
+      "cut": "cut9"
+    },
+    {
+      "id": 70,
+      "frames": 72,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/70.mp4",
+      "sha256": "ca8aac2f43fe8789aae02cc78310658a51fb566ec4197eeea834594fd4b4b843",
+      "cut": "cut8"
+    },
+    {
+      "id": 71,
+      "frames": 162,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/71.mp4",
+      "sha256": "19d80cbd4fecb271041135061d00e5321e55f076445f88d8df9573a4d0623f0a",
+      "cut": "cut8"
+    },
+    {
+      "id": 72,
+      "frames": 192,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/72.mp4",
+      "sha256": "5ae1d3caa99a39b42db3c6abba791b83a8930490ee35998933de8ee5faded480",
+      "cut": "cut8"
+    },
+    {
+      "id": 73,
+      "frames": 192,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/73.mp4",
+      "sha256": "38308569ded649e5e96627d1fbcc771e180f767e5e9b21733a404765243d4575",
+      "cut": "cut8"
+    },
+    {
+      "id": 74,
+      "frames": 192,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/74.mp4",
+      "sha256": "e3b68f8143aa0220709e13537c2bae74cbf45331eeda47f1a7a206ac5bc697da",
+      "cut": "cut8"
+    },
+    {
+      "id": 75,
+      "frames": 144,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/75.mp4",
+      "sha256": "7b3cb19ba48b3a28a4dc394670d585c805594c460463709b03de358549911b77",
+      "cut": "cut8"
+    },
+    {
+      "id": 76,
+      "frames": 72,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/76.mp4",
+      "sha256": "54c4cf0b3b6430cd24dc60347ad6cf919adcd170696650a90f887a946be67a56",
+      "cut": "cut8"
+    },
+    {
+      "id": 77,
+      "frames": 192,
+      "source": "/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development/cut8/77.mp4",
+      "sha256": "a0a9bc2227fea81f5b1654e12905982aafa1179e307ec61d95de4df8ea779702",
+      "cut": "cut8"
+    }
+  ]
+}

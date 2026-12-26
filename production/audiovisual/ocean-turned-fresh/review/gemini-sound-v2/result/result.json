@@ -1,0 +1,62 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "f782683464fbe860d1ed64df423a678eab2fc7e6fedae551218f4cdea6121e79"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean-sound-v2-8ede0c8902c29ef1#1",
+   "outcome": "unknown"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "mix.mp3",
+  "role": "audio",
+  "sha256": "8ede0c8902c29ef1658c8b2890feacbc2d93007f1bee3f7d1cfb2b39e89232c5"
+ },
+ "counts": null,
+ "final_key": "gr.ocean-sound-v2-8ede0c8902c29ef1#1",
+ "identity": "23fb4b4d0b8f2b24b96690b355151259c922d5636c6ef101ec26e9969b8ab076",
+ "injection_suspected": null,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": null,
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "b31b61391e19b4827a05ae7d2df1222a4eba754675bc0e5b1bb1d5acddc737d7"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [
+  "outcome unknown (http_status 403): settled unknown at the worst case; no retry; reconcile it from the provider's record"
+ ],
+ "request_sha256": "f782683464fbe860d1ed64df423a678eab2fc7e6fedae551218f4cdea6121e79",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "856233f6a66cd4145222c06bfdd36b6912f1d4b4da370122da5d3cab88c93d68",
+ "result_sha256": "57969399b31dc7f53e9bdc10c7c4bfae59b0fe969cc256e2056372bebface515",
+ "review_id": "ocean-sound-v2-8ede0c8902c29ef1",
+ "schema": "eav.gemini-review/1",
+ "sources": [
+  {
+   "id": "frozen-script",
+   "sha256": "40017943b101bfb4cf3b7ae748ecef04d38421f2377e758a7e62e415ac42252e",
+   "tier": "primary"
+  }
+ ],
+ "status": "unknown_outcome",
+ "thinking_level": "medium",
+ "usage": null,
+ "usage_usd": null,
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-26T20:48:01Z"
+}

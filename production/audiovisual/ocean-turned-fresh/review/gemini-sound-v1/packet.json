@@ -1,0 +1,27 @@
+{
+  "schema": "eav.gemini-review-packet/1",
+  "kind": "media",
+  "title": "What If the Ocean Turned Fresh Overnight? — final sound cold review",
+  "review_id": "ocean-sound-v1-bd2616af26965c2c",
+  "candidate": {
+    "path": "mix.mp3",
+    "sha256": "0e1dce239b360471152341968c5ad3c8d196aae4136e8a48dbd9813a1968aa3e",
+    "role": "audio",
+    "mime_type": "audio/mpeg"
+  },
+  "sources": [
+    {
+      "id": "frozen-script",
+      "tier": "primary",
+      "path": "script.txt",
+      "sha256": "40017943b101bfb4cf3b7ae748ecef04d38421f2377e758a7e62e415ac42252e"
+    }
+  ],
+  "checklist": [
+    {"id": "1", "ask": "Listen to the complete audio candidate and compare the spoken words with the supplied frozen-script source in order. Report any missed, added, changed or repeated words with exact time and confidence."},
+    {"id": "2", "ask": "Assess narration intelligibility, pronunciation, unnatural edits, clicks, dropouts, distortion, clipping, background noise and music masking. Give exact times and confidence."},
+    {"id": "3", "ask": "Assess ambience, score continuity and scene-break joins across the whole film. Report abrupt changes, unwanted silence, score gaps, or ambience masking speech with exact times."},
+    {"id": "4", "ask": "Assess the final sequence from approximately 08:00 through the end: narration finish, credits, next-glimpse card, logo and CTA. Report any audio issue with exact time."},
+    {"id": "5", "ask": "Do not judge picture, rights, publication, spending or release. State any uninspected limitation of this mono 16 kHz MP3 review proxy and distinguish it from a full-resolution master listening."}
+  ]
+}
