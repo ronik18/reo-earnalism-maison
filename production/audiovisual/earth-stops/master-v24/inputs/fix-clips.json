@@ -2,6 +2,17 @@
  "schema": "earth-stops.master-v24.fix-clips/1",
  "rows": [
   {
+   "shot": 1,
+   "folder": "composite-master-v24a",
+   "file": "shot-01.mov",
+   "sha256": "0b4399517fe90680e8870818e34902801acd047558b064c7081affca84900032",
+   "bytes": 5979555,
+   "frames": 251,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips and opened no PROOF.md, maker's notes or maker's clip scripts before judging.",
+   "evidence": "docs/media-studio/direction/earth/v9a-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9a-clips-review-20261226.md"
+  },
+  {
    "shot": 2,
    "folder": "diagram-master-v22a",
    "file": "shot-02.mov",
@@ -33,6 +44,31 @@
    "accepted_by": "a model reviewer (Claude Sonnet 5.6) that made none of this work. Nothing was watched in real time and",
    "evidence": "docs/media-studio/direction/earth/v7a2-clips-review-20261225.md",
    "sha_listed_in": "docs/media-studio/direction/earth/v7a2-clips-review-20261225.md"
+  },
+  {
+   "shot": 5,
+   "folder": "composite-master-v24a",
+   "file": "shot-05.mov",
+   "sha256": "935b7fdee4f5b12a08bfeea518cccb55b76907a8383297d21c3933da84b3cf48",
+   "bytes": 9108680,
+   "frames": 103,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips and opened no PROOF.md, maker's notes or maker's clip scripts before judging.",
+   "evidence": "docs/media-studio/direction/earth/v9a-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9a-clips-review-20261226.md"
+  },
+  {
+   "shot": 6,
+   "folder": "composite-master-v24a",
+   "file": "shot-06-finished.mp4",
+   "sha256": "040d909cc1b0f9707c239e9d5330cdc3dc43508695da2a91377f105b7fc332ca",
+   "bytes": 18659672,
+   "frames": 258,
+   "accepted_by": "an independent AI model, not a person",
+   "evidence": "docs/media-studio/direction/earth/v9a2-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9a2-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "c717c9f4ad8be7a8094ddc8bae80be270f0be14ce135694f1ec46363699d8831"
+   }
   },
   {
    "shot": 7,
@@ -77,8 +113,50 @@
    }
   },
   {
+   "shot": 10,
+   "folder": "diagram-master-v24a",
+   "file": "shot-10-finished.mp4",
+   "sha256": "cff97f2cf202600552b02573687a16469bd4a01fa40c3fa31df56935dd91bd4c",
+   "bytes": 6274990,
+   "frames": 234,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips and opened no PROOF.md, maker's notes or maker's clip scripts before judging.",
+   "evidence": "docs/media-studio/direction/earth/v9a-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9a-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "eb13adaa39b4e75d32899950dc6c500431ea332d5a4a90257418042690ced3d9"
+   }
+  },
+  {
+   "shot": 11,
+   "folder": "diagram-master-v24a",
+   "file": "shot-11-finished.mp4",
+   "sha256": "b35ec68242d949cd317df924523192847b222736f847b567af42710c2497ff8c",
+   "bytes": 3761579,
+   "frames": 157,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips and opened no PROOF.md, maker's notes or maker's clip scripts before judging.",
+   "evidence": "docs/media-studio/direction/earth/v9a-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9a-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "3bc04cc5601659f876fb225990b01ae46fa97055760303f3cf56db8994dd3827"
+   }
+  },
+  {
+   "shot": 12,
+   "folder": "diagram-master-v24a",
+   "file": "shot-12-finished.mp4",
+   "sha256": "80d96cdac439abfb8ea3e1a72f5051383a22087f6bd6e312b3677d5579837110",
+   "bytes": 4463248,
+   "frames": 166,
+   "accepted_by": "an independent AI model, not a person",
+   "evidence": "docs/media-studio/direction/earth/v9a2-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9a2-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "a6ac93e07197c1842724f01ebccc7f4b02170dc9d4f28ce79be4c9ef2876ece8"
+   }
+  },
+  {
    "shot": 13,
-   "folder": "composite-master-v24a",
+   "folder": "composite-master-v23a",
    "file": "shot-13.mov",
    "sha256": "857cabade4991d80e45c93a2672f3a42494b8f1b2884158c603b16444256df21",
    "bytes": 192557229,
@@ -124,6 +202,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/v7c2-clips-review-20261225.md"
   },
   {
+   "shot": 17,
+   "folder": "diagram-master-v24a",
+   "file": "shot-17-finished.mp4",
+   "sha256": "e5f494c240af1c1a8b559cfa7941c13c02ea1362645d59ff7bd3fa22a7d27da9",
+   "bytes": 7915452,
+   "frames": 278,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips and opened no PROOF.md, maker's notes or maker's clip scripts before judging.",
+   "evidence": "docs/media-studio/direction/earth/v9a-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9a-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "59ca49bfabcf231aa6f73d2f7497bc58834d774e6096af5afc46ffbe47447e57"
+   }
+  },
+  {
    "shot": 18,
    "folder": "composite-master-v22c",
    "file": "shot-18-finished.mp4",
@@ -135,6 +227,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/v7c2-clips-review-20261225.md",
    "replaces": {
     "sha256": "66acf72b1183c7b993273bd3f4266f56c2aa1601c49da081aa2cea5ba003fc59"
+   }
+  },
+  {
+   "shot": 19,
+   "folder": "composite-master-v24a",
+   "file": "shot-19-finished.mp4",
+   "sha256": "3dcaff87fac2122e996e18e22a775e38725ca4ccb07931d70f37f0cde4251d22",
+   "bytes": 4174824,
+   "frames": 279,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips and opened no PROOF.md, maker's notes or maker's clip scripts before judging.",
+   "evidence": "docs/media-studio/direction/earth/v9a-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9a-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "861a1a0e6ae4eda76a3e5b0469ca316abfe4e23b2c2bc30367a166b944353721"
    }
   },
   {
@@ -167,7 +273,7 @@
   },
   {
    "shot": 22,
-   "folder": "composite-master-v24b",
+   "folder": "composite-master-v23b",
    "file": "shot-22-finished.mp4",
    "sha256": "a6a35e380dd6e90a51a4dd7d2904b4fd9682287b34fce9735484817ea2156c43",
    "bytes": 8507482,
@@ -180,8 +286,44 @@
    }
   },
   {
+   "shot": 23,
+   "folder": "composite-master-v24b",
+   "file": "shot-23.mov",
+   "sha256": "7805420391cf3c51efe2aaaca9b9b585ebc643c99a49d09c296e582650faf88c",
+   "bytes": 584419,
+   "frames": 75,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person, which made none of these clips",
+   "evidence": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md"
+  },
+  {
+   "shot": 24,
+   "folder": "composite-master-v24b",
+   "file": "shot-24.mov",
+   "sha256": "8bb3fd6bd95a2e9011b3001b5ee38cf57b1d21eaa274aef1c8c782f41b34689f",
+   "bytes": 69421133,
+   "frames": 88,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person, which made none of these clips",
+   "evidence": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md"
+  },
+  {
+   "shot": 25,
+   "folder": "composite-master-v24b",
+   "file": "shot-25-finished.mp4",
+   "sha256": "1855775fbee1d90baa60df87730cbf8532df2f0c058e7e24a269df05f45bd2cd",
+   "bytes": 6444178,
+   "frames": 152,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person, which made none of these clips",
+   "evidence": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "c6e6ddd88aeb380b0e5dc986807a035000331d83c1660a7c3ef6ccd091207516"
+   }
+  },
+  {
    "shot": 26,
-   "folder": "composite-master-v24c",
+   "folder": "composite-master-v23c",
    "file": "shot-26-finished.mp4",
    "sha256": "12167d228a600d1541af2dafd7b6de0528e0a223a27c7746631e785dfeede7e9",
    "bytes": 494939,
@@ -192,7 +334,7 @@
   },
   {
    "shot": 27,
-   "folder": "composite-master-v24c",
+   "folder": "composite-master-v23c",
    "file": "shot-27-finished.mp4",
    "sha256": "a9fd8098b8090225ae0da5a56c69491be7301ebabf7b7cb13b9539a2494d7886",
    "bytes": 877462,
@@ -203,7 +345,7 @@
   },
   {
    "shot": 28,
-   "folder": "composite-master-v24b",
+   "folder": "composite-master-v23b",
    "file": "shot-28-finished.mp4",
    "sha256": "285e08c55b19e71d63b363572affa8a39497993e9b166d7c458d81ba011d8857",
    "bytes": 3843235,
@@ -213,6 +355,34 @@
    "sha_listed_in": "docs/media-studio/direction/earth/v8b-clips-review-20261225.md",
    "replaces": {
     "sha256": "1fa3ed8f45a851daed5069dc3615a89c97772c575baf9839f198070f25e120aa"
+   }
+  },
+  {
+   "shot": 29,
+   "folder": "composite-master-v24b",
+   "file": "shot-29-finished.mp4",
+   "sha256": "da227274d356b0b01b95c1e6293fadb9ae184e98ee3d1a6f1b856d3dd50b75ff",
+   "bytes": 1156134,
+   "frames": 101,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person, which made none of these clips",
+   "evidence": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "39c996eb38df0f87da969f3b40c8da461834bfa28aff1257c7488e54ad0a1046"
+   }
+  },
+  {
+   "shot": 30,
+   "folder": "diagram-master-v24b",
+   "file": "shot-30-finished.mp4",
+   "sha256": "75c9eaf3d3d4a74398f8a493447c06039eb3fff78d7dfa63fc93b260a465e60a",
+   "bytes": 1745399,
+   "frames": 381,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person, which made none of these clips",
+   "evidence": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "d02a975b9a241071a5394d7d658e95fc29facfe42b8d4ef978d0c410fb08b963"
    }
   },
   {
@@ -227,6 +397,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v19b-20261225.md"
   },
   {
+   "shot": 32,
+   "folder": "composite-master-v24b",
+   "file": "shot-32-finished.mp4",
+   "sha256": "5eb361af6981fe7c32c81c6e74f97960cb5385b67fd5ce24a9ee61353be95479",
+   "bytes": 4535804,
+   "frames": 166,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person, which made none of these clips",
+   "evidence": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "a74e972edf43225115dc99a9953aa128ad7beb8284340704b253d1b4ca9dd0a0"
+   }
+  },
+  {
    "shot": 33,
    "folder": "composite-master-v22b",
    "file": "shot-33-finished.mp4",
@@ -238,6 +422,45 @@
    "sha_listed_in": "docs/media-studio/direction/earth/v7b2-clips-review-20261225.md",
    "replaces": {
     "sha256": "140f74bb9ee0a5d42fec919796e6eac6049a396715b0bef8a3cb06c33380daf9"
+   }
+  },
+  {
+   "shot": 34,
+   "folder": "composite-master-v24b",
+   "file": "shot-34.mov",
+   "sha256": "3c83282c3ae5a8ece5dddf95cb8a7405b84907955ad572a712aaed3a19daa80b",
+   "bytes": 307088119,
+   "frames": 156,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person, which made none of these clips",
+   "evidence": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md"
+  },
+  {
+   "shot": 35,
+   "folder": "composite-master-v24b/featureless",
+   "file": "shot-35-finished.mp4",
+   "sha256": "3ef72f1a7b806917572742d3b4a5aaba45e3f4e8507323795323488396487e86",
+   "bytes": 479616,
+   "frames": 208,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person, which made none of these clips",
+   "evidence": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9b-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "6f425b5f1d38b4e8b856dc7a33997be7109139a2760bc17cda1385e1394dd233"
+   }
+  },
+  {
+   "shot": 36,
+   "folder": "composite-master-v24c",
+   "file": "shot-36-finished.mp4",
+   "sha256": "9891a50308c3ee0fb93aa36c75a03c6a1dfe296dbce8f1315c7f7f4461fb154d",
+   "bytes": 522881,
+   "frames": 159,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "c2123c96c7ed89e502e29a91148870b209e7ef37e0cc560923ba3614a5e248bf"
    }
   },
   {
@@ -256,7 +479,7 @@
   },
   {
    "shot": 38,
-   "folder": "composite-master-v24c",
+   "folder": "composite-master-v23c",
    "file": "shot-38-finished.mp4",
    "sha256": "3e78077a2bc336dd85bb7e6a0ea9e5672e8ca5551d17bd6e5200d9365bfbd918",
    "bytes": 2868160,
@@ -270,7 +493,7 @@
   },
   {
    "shot": 39,
-   "folder": "diagram-master-v24b",
+   "folder": "diagram-master-v23b",
    "file": "shot-39-finished.mp4",
    "sha256": "82ebcc78a7aa1e8f019d75a6a11b40880264ae18459fae5da5503cfed4a7b5af",
    "bytes": 6478554,
@@ -297,6 +520,48 @@
    }
   },
   {
+   "shot": 41,
+   "folder": "composite-master-v24c",
+   "file": "shot-41-finished.mp4",
+   "sha256": "3f72846f7b778461d3b3e997078dca1ccc0a058ca069651b561be7da82c12d35",
+   "bytes": 2893955,
+   "frames": 295,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "f7112fc57cc4f4f135c50927ec483bfed7ef74ac9c6477f41928fa020d397169"
+   }
+  },
+  {
+   "shot": 42,
+   "folder": "composite-master-v24c",
+   "file": "shot-42-finished.mp4",
+   "sha256": "bfddab5964edccaa6cbdf1e0212807ca3f99ad90ab7544faf0cff650f1c76a18",
+   "bytes": 1944971,
+   "frames": 146,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "340d442ea50b8b1c5c928dd53491c2b5ced961e9aed71215855efc8c75096300"
+   }
+  },
+  {
+   "shot": 43,
+   "folder": "composite-master-v24c",
+   "file": "shot-43-finished.mp4",
+   "sha256": "952000c73986ea274fc931ed3af35de50a56ff5d671d37857950c0f949fb5b8c",
+   "bytes": 1029572,
+   "frames": 211,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "7da288f7462e1e0d2559b23a95215d393507e159bf3795b9fa5f2be4a30a03fb"
+   }
+  },
+  {
    "shot": 44,
    "folder": "composite-master-v22c",
    "file": "shot-44-finished.mp4",
@@ -308,6 +573,48 @@
    "sha_listed_in": "docs/media-studio/direction/earth/v7d-clips-review-20261225.md",
    "replaces": {
     "sha256": "fbbd04c3e705255bc2765b1ce8eba1deeb63aaef6821ec7ee95b3c8b1beaa970"
+   }
+  },
+  {
+   "shot": 45,
+   "folder": "composite-master-v24c",
+   "file": "shot-45-finished.mp4",
+   "sha256": "7747b180cbd7ad8191cd81d53a3e3dbda910ea0c5381879e531140ec240af2e2",
+   "bytes": 1828942,
+   "frames": 267,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "5ec5b5dba02e3596c24094408b7a336d1c96c0b1efa16526908da1124856c875"
+   }
+  },
+  {
+   "shot": 46,
+   "folder": "composite-master-v24c",
+   "file": "shot-46-finished.mp4",
+   "sha256": "41d06fedc725219068a86b071e290e5d1c96aab66805daf9299b18f609d3c22c",
+   "bytes": 1504717,
+   "frames": 115,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "e5958175ff4a0289fb5786c9d6cec4c764e5852687130accc44e21851a355669"
+   }
+  },
+  {
+   "shot": 47,
+   "folder": "composite-master-v24c",
+   "file": "shot-47-finished.mp4",
+   "sha256": "90d4656f8d6e28de92e2e99a6eaf06ac59e18a000bb3c15e648125753d24ae7f",
+   "bytes": 2025578,
+   "frames": 156,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "25f40c871730c7ac5ad0e59187f830c28d81a81081697d5494816f88f12189e2"
    }
   },
   {
@@ -326,7 +633,7 @@
   },
   {
    "shot": 49,
-   "folder": "composite-master-v24c",
+   "folder": "composite-master-v23c",
    "file": "shot-49-finished.mp4",
    "sha256": "1dcccecadf350300a8d2a2be6aedf0fd7c4168aac658e96ef14bb7b2c6621718",
    "bytes": 2369483,
@@ -337,7 +644,7 @@
   },
   {
    "shot": 50,
-   "folder": "composite-master-v24c",
+   "folder": "composite-master-v23c",
    "file": "shot-50-finished.mp4",
    "sha256": "06cf33e805f1ff852980afadb08f59f0ee10ffd79e6d856b29f831d37594dccf",
    "bytes": 2029996,
@@ -345,6 +652,34 @@
    "accepted_by": "an independent AI model (Claude Sonnet 5.6, a sub-agent) that made none of these clips. 25 December 2026.",
    "evidence": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md",
    "sha_listed_in": "docs/media-studio/direction/earth/v8c-clips-review-20261225.md"
+  },
+  {
+   "shot": 51,
+   "folder": "composite-master-v24c",
+   "file": "shot-51-finished.mp4",
+   "sha256": "aac8aa540e5b169346703319f6430a7f412853968a5f977206f143beacd1ef82",
+   "bytes": 6713442,
+   "frames": 382,
+   "accepted_by": "an independent AI model (Claude), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9c-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "6a9130af3e4fb909281c8fde31d8ac40029f341b87ec598006df52f6074771ad"
+   }
+  },
+  {
+   "shot": 52,
+   "folder": "composite-master-v24d",
+   "file": "shot-52-finished.mp4",
+   "sha256": "d65f6957e11b635fd2b054de12be03b66ba11dcbf4ebdec2b94d8da7c1c79aad",
+   "bytes": 3291257,
+   "frames": 238,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9d-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9d-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "a745497e59c63e9daae676068156a3c7debf4715094469a969c084ffed5f8ba4"
+   }
   },
   {
    "shot": 53,
@@ -436,6 +771,20 @@
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v19c-20261225.md"
   },
   {
+   "shot": 60,
+   "folder": "composite-master-v24d",
+   "file": "shot-60-finished.mp4",
+   "sha256": "3a06d9a3cfcb5d78f139b12a27c680c021eedd0381c5429ed45c5c976946fbfe",
+   "bytes": 12612265,
+   "frames": 306,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9d-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9d-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "86a6bdeb64ef46e6213d0c0d0799ca4706b2118be33c3bea10ba8d90b6434363"
+   }
+  },
+  {
    "shot": 61,
    "folder": "composite-master-v19",
    "file": "shot-61.mov",
@@ -445,6 +794,59 @@
    "accepted_by": "independent model reviewer (clip review C)",
    "evidence": "docs/media-studio/direction/earth/release-clips-review-v19c-20261225.md",
    "sha_listed_in": "docs/media-studio/direction/earth/release-clips-review-v19c-20261225.md"
+  },
+  {
+   "shot": 62,
+   "folder": "composite-master-v24d",
+   "file": "shot-62-finished.mp4",
+   "sha256": "4e1b631a691b30513ce8467012e90e568271b96ee83f6fb2cb4ec86be69edcda",
+   "bytes": 6070373,
+   "frames": 140,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9d-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9d-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "dab9a08e9bd4dfe0c5bdaf3d925f31fd2e5fd90432eb2ee785b51fb8b2a9db00"
+   }
+  },
+  {
+   "shot": 63,
+   "folder": "composite-master-v24d",
+   "file": "shot-63-finished.mp4",
+   "sha256": "7283f73a91235159f79c4de6b5643fc251f00ab7050fe12d53aa92689dabc886",
+   "bytes": 6738347,
+   "frames": 238,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9d-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9d-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "5b19b0f6307d8fece434190c63c9f00e0dcc1dc1cfd74f3ceea0430e70f05a38"
+   }
+  },
+  {
+   "shot": 64,
+   "folder": "composite-master-v24d",
+   "file": "shot-64-finished.mp4",
+   "sha256": "ea9f3059d01d8ddb756e9b1ffd70986f6d2483f57117873705c4a3d1a9042fbd",
+   "bytes": 3426072,
+   "frames": 196,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9d-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9d-clips-review-20261226.md"
+  },
+  {
+   "shot": 65,
+   "folder": "composite-master-v24d",
+   "file": "shot-65-finished.mp4",
+   "sha256": "225c2c1e301ef1f3855b7ee6d32678227156fe6f08f5fce44bb2ff5b5db92fab",
+   "bytes": 41773593,
+   "frames": 192,
+   "accepted_by": "an independent AI model (Claude Sonnet 5.6), not a person. It made none of these clips.",
+   "evidence": "docs/media-studio/direction/earth/v9d-clips-review-20261226.md",
+   "sha_listed_in": "docs/media-studio/direction/earth/v9d-clips-review-20261226.md",
+   "replaces": {
+    "sha256": "5ee6810a0cfd985b5017aa0b20ee10b3ddd3102446e2c2ac5413fb9cd95bc1ed"
+   }
   }
  ]
 }
