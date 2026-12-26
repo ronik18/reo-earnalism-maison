@@ -1308,3 +1308,17 @@ picture request for the version 9 master, inside US$8 soft and US$10 hard, one l
 call, pass mark, floor, gate or publication rule changes. No version 10 without the owner's approval. The hold of section CX
 stays.
 
+## DK. 26 December 2026: Earth version 9, build without the full-film checks, and mark it safe to publish (exception)
+
+The owner, in two messages (a part about the session's allowance is left out):
+
+> "... I want you to get the final video ready immediately only addressing the below "Still to do": 1. Finish the last shot
+> fix and have it reviewed. 2. Build the video. Skip the other "Still to do" items and only focus on full video preparation."
+
+> "skipping the full-film checks and score as I asked as an exception this time and mark it safe to publish."
+
+Reading: for Earth version 9 only, the in-order check of all clips (section DJ), the Gemini picture request, the whole-film
+review and the score are skipped. Once the built file passes the build's own technical checks, its verdict is
+PUBLISH (owner's exception) and says what was not reviewed; it claims no pass of anything skipped. It is not a legal or
+rights clearance, changes no contract, pass mark or other title, gives no one else authority to publish (the delegated
+press of section CH keeps its 95+ condition), and does not by itself release "Hold Earth" (section CX).
