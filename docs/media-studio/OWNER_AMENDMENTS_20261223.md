@@ -1290,3 +1290,21 @@ The owner wrote, word for word: "Make sure version 8 becomes our publishable AV.
 Reading: version 8 has priority, and root does everything inside existing authority to bring it past the score and to clear its
 release records, replacing or removing what cannot clear (section CU). It approves no further revision, no new spending, no
 upload or publication by root, and no lowered pass mark, floor or gate. It does not release the hold of section CX.
+
+## DJ. A version 9 of Earth (26 December 2026 UTC)
+
+Asked by the session: "Do you approve version 9 for Earth on those terms?" The owner answered, word for word: "Yes".
+
+The terms put to the owner: fix every open picture fault that doesn't need the narration changed; check all the clips in film
+order with a fresh reviewer before building; update the contract to allow this one extra revision; send at most one Gemini
+picture request, inside the monthly limit. "It doesn't cover publishing or lifting your hold."
+
+What the owner had been told: version 8 scored 89.2 against a pass mark of 90; a passing score is not guaranteed; the two
+accepted serious faults and timing faults that need the narration changed would remain.
+
+Reading: one more revision, version 9 only, with the contract changed to allow it (and, where an open fault's correction
+needs it, a label's timing within a shot, with nothing relaxed); narration, sound and captions unchanged; at most one Gemini
+picture request for the version 9 master, inside US$8 soft and US$10 hard, one ledger reservation, no retry. No other paid
+call, pass mark, floor, gate or publication rule changes. No version 10 without the owner's approval. The hold of section CX
+stays.
+
