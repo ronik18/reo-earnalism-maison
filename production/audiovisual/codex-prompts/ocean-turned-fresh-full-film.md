@@ -57,3 +57,32 @@ PUBLISH naming what nobody checked. H. On PUBLISH: Private upload and read Check
 A blocked item stops only itself. Ask me only for money, a sign-in, a rights fact only I know, or publication, all in
 one list. Push at every gate with `CONTINUATION.md` current. Final report: one table with the playable file, verdict,
 what was not checked, spend and my next action.
+
+## 8. Reviews: FV-1 and Gemini, as for Earth (required; my words, section DM)
+"Get it reviewed by Gemini reviewers and FV-1 review as we did for the Earth video."
+
+**Cycle:** private rough cut → independent FV-1 review → corrections → independent retest → complete private master →
+full-master FV-1 review → corrections and retest → final independent acceptance → release readiness → verdict.
+A held or failed cut is never expanded or released.
+
+**FV-1 reviewer:** a fresh agent or session that made and assembled nothing. Write the Ocean brief from
+`docs/media-studio/direction/earth/fv1-full-master-review-brief-20261222.md`. Phase 1 is a cold first view of the whole
+film at phone size and full size, before any script or note; then every contract v2 row and the scorecard. Do not tell
+the reviewer the pass mark, the hoped score or your own notes. The verdict binds to the file's sha256; a new master
+needs a retest. Every finding is FIXED, OPEN, REGRESSED or UNTESTED. Pass: the contract's score and floors, every
+mandatory row and hard gate, no open high defect.
+
+**Gemini:** use `eav gemini-review plan`, then `run`, then `check`, with hash-bound packets as in
+`skills/earnalism-audiovisual/references/gemini-review.md`. At least one picture request on the rough cut, and one
+picture and one sound request on the final master (purpose `release`), plus a check of any correction the release waits
+for. Sound: words against the script, voice, music against speech, joins, sync. Picture: factual and labelling errors,
+continuity, readability, anything that looks like animation or a slide. Check every Gemini finding against the file
+before acting. It is advisory, not acceptance or rights clearance.
+- Only a model and modality whose capability controls have passed; anything else is written as judged by nobody.
+- One shared ledger, `docs/media-studio/spend/provider-ledger.jsonl`, taken from `main`: you are its only writer for
+  this film's requests. US$8 soft, US$10 hard for the month, US$2 kept for the final master. No top-up, no retry of an
+  unknown outcome, no second request for an unchanged file.
+- Use the key already configured. If it is missing, ask me to set it in a secure environment; never in chat.
+
+**Report:** both reviews' verdicts, scores, open findings, what nobody watched or heard, and the logged Gemini cost.
+Never claim a review, viewing or listening that did not happen.
