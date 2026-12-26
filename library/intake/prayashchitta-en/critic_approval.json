@@ -1,0 +1,17 @@
+{
+  "schema": "earnalism.critic-approval.v1",
+  "original": {
+    "slug": "prayashchitta",
+    "score": 100,
+    "source_sha256": "9d159df9de5fa0d5e29ac0e706601d066b1066ad08c8c7a91beaf731129dfb70",
+    "review": "docs/evidence/original-reviews/prayashchitta/review-round-3.md",
+    "review_sha256": "d20b3d3ec7732eb140d838e9cfdac4b551681532ef7a0e76ba7e9f393491afb9"
+  },
+  "translation": {
+    "slug": "prayashchitta-en",
+    "score": 100,
+    "source_sha256": "03f757b64917e125a3b5f8c3143f69b7c732ab21986f5d77031cd5b2328a69bc",
+    "review": "docs/evidence/translation-reviews/prayashchitta-en/review-round-4.md",
+    "review_sha256": "5f80beeac4845c3b9e6d8a5e70f13c79d9ade5003cc150330b1d34a5cff0a6b3"
+  }
+}

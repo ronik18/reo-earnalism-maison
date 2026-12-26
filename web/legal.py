@@ -50,6 +50,10 @@ PAID_SCOPE={
 }
 
 
+# Shown only while the Learn page has a film to play (settings.LEARN_FILM; owner, 24 December 2026).
+FILM_NOTICE = ('Films from YouTube', 'YouTube থেকে ছবি', 'The Learn page can play an Earnalism film from YouTube. The picture shown before you press play comes from Earnalism, and nothing is requested from YouTube until then. Pressing play loads YouTube’s player from youtube-nocookie.com. Google, which runs YouTube, then receives your IP address, your browser details and the address of this website, and may store information on your device and use it under the Google privacy policy (policies.google.com/privacy). The “Watch on YouTube” link takes you to YouTube itself, where YouTube’s terms and the same policy apply.', 'শেখার পাতায় আর্নালিজমের একটি ছবি YouTube থেকে চালানো যায়। চালানোর আগে যে ছবিটি দেখা যায় সেটি আর্নালিজম থেকেই আসে, তখন পর্যন্ত YouTube-এর কাছে কিছু চাওয়া হয় না। চালালে youtube-nocookie.com থেকে YouTube-এর প্লেয়ার লোড হয়। YouTube-এর পরিচালক Google তখন আপনার IP ঠিকানা, ব্রাউজারের তথ্য ও এই ওয়েবসাইটের ঠিকানা পায়, আপনার যন্ত্রে তথ্য রাখতে পারে এবং Google-এর গোপনীয়তা নীতি (policies.google.com/privacy) অনুযায়ী তা ব্যবহার করতে পারে। “Watch on YouTube” লিঙ্ক আপনাকে YouTube-এ নিয়ে যায়, সেখানে YouTube-এর শর্ত ও একই নীতি প্রযোজ্য।')
+
+
 def _join(names):
     return names[0] if len(names)==1 else ', '.join(names[:-1])+' and '+names[-1]
 
@@ -69,6 +73,8 @@ def _notice(request, locale, kind, sections):
         sections=[(r[0],r[1],*PAID_SCOPE.get(r[0],(r[2],r[3]))) for r in sections]+[PAID_PLANS]
     if kind=='terms' and getattr(settings,'FREE_ACCESS_ENABLED',False):
         sections=[('Free access', 'বিনামূল্যে প্রবেশাধিকার', 'Eligible released content is free in approved territories. No payment details or automatic subscription are required. Struck-through INR values on the Pass page are planned reference prices, not previous selling prices or discounts. Any future paid plan requires a separate explicit choice. Existing provider agreements, financial history and cancellation controls are retained; free access alone does not cancel an existing agreement.', 'অনুমোদিত অঞ্চলে প্রকাশিত ও উপলব্ধ বিষয়বস্তুতে বিনামূল্যে প্রবেশাধিকার রয়েছে। পেমেন্টের তথ্য বা স্বয়ংক্রিয় সাবস্ক্রিপশন লাগবে না। পাস পাতায় কাটা ভারতীয় রুপির মূল্যগুলি প্রস্তাবিত নির্দেশক মূল্য, আগের বিক্রয়মূল্য বা ছাড় নয়। ভবিষ্যতে অর্থপ্রদত্ত পরিকল্পনার জন্য পৃথক স্পষ্ট সম্মতি লাগবে। বিদ্যমান পেমেন্ট-প্রদানকারীর চুক্তি, আর্থিক ইতিহাস ও বাতিলের নিয়ন্ত্রণ থাকবে; বিনামূল্যে প্রবেশাধিকার কোনো বিদ্যমান চুক্তি নিজে থেকে বাতিল করে না।'),*sections]
+    if kind=='privacy' and getattr(settings,'LEARN_FILM',None):
+        sections=[*sections,FILM_NOTICE]
     if getattr(settings, 'INDIA_FIRST_LAUNCH_ENABLED', False):
         if kind == 'terms':
             countries=_join(active_countries())

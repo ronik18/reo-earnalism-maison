@@ -342,12 +342,20 @@ def edition_creators(edition_id):
     return Edition.objects.filter(pk=edition_id).values_list("work__creators", flat=True).first() or []
 
 
-def _new_title_context(request, locale, edition, more_titles, paired, audio_ready, film_ready, sample):
+def shelf_after(cards, edition_id):
+    """The other catalogue cards, starting after this edition; all of them in order when it is not listed."""
+    here = next((index for index, card in enumerate(cards) if card["edition_id"] == edition_id), None)
+    return cards if here is None else cards[here + 1:] + cards[:here]
+
+
+def _new_title_context(request, locale, edition, shelf, paired, audio_ready, film_ready, sample):
     """What only the Thread and Tongues book page shows. The present design never pays for it."""
     from library.services import translation_marks
     from .pairs import other_tongue
     territory = trusted_territory(request)
     tongue = other_tongue(edition["edition_id"], territory)
+    # The other tongue has its own place on the page, so the shelf shows six other books.
+    more_titles = [card for card in shelf if not tongue or card["edition_id"] != tongue["edition_id"]][:6]
     detailed = _with_reading_details(translation_marks(more_titles, territory=territory) + ([tongue] if tongue else []))
 
     def mode_url(mode):
@@ -384,8 +392,11 @@ def title(request, locale, identifier):
             pass
     other_locale = "bn" if edition["locale"] == "en" else "en"
     paired = [card for card in catalog_cards(locale=other_locale, territory=trusted_territory(request)) if card["work_id"] == edition["work_id"]]
-    # "More on the shelf": the same published, territory-filtered catalogue as Home, minus this edition (max 6).
-    more_titles = [card for card in catalog_cards(locale=None, territory=trusted_territory(request)) if card["edition_id"] != str(edition["edition_id"])][:6]
+    # "More on the shelf": six from the same published, territory-filtered catalogue as Home, starting after this
+    # edition and wrapping round, so every book page links a different six and every title is linked from others.
+    catalog = catalog_cards(locale=None, territory=trusted_territory(request))
+    shelf = shelf_after(catalog, str(edition["edition_id"]))
+    more_titles = shelf[:6]
     back_cover=None
     if not edition['published_at']:
         from library.models import Revision
@@ -423,7 +434,7 @@ def title(request, locale, identifier):
     single_unit_is_book = len(units) == 1 and " ".join(str(units[0].get("title") or "").split()).casefold() == " ".join(str(edition["title"]).split()).casefold()
     values = {"more_titles": more_titles}
     if active_design(request) == "tt":
-        values = _new_title_context(request, locale, edition, more_titles, paired, audio_ready, film_ready, sample)
+        values = _new_title_context(request, locale, edition, shelf, paired, audio_ready, film_ready, sample)
         if draft_film:
             values["watch_url"] = play_url
         # Only what the present page also calls "Coming soon": this title has the format, but nothing of it can be played.
@@ -640,6 +651,7 @@ class LoginForm(EmailForm):
     password_purpose_version = forms.ChoiceField(choices=[("password-account-v1", "password-account-v1")])
 
 
+@require_http_methods(["GET", "HEAD", "POST"])
 @domain_view
 def sign_in(request, locale):
     from accounts.services import login_member
@@ -679,6 +691,7 @@ def sign_in(request, locale):
     return page(request, locale, "web/auth.html", auth_mode="sign-in", error_key=google_errors.get(request.GET.get('google_error')))
 
 
+@require_http_methods(["GET", "HEAD", "POST"])
 @domain_view
 def sign_up(request, locale):
     from accounts.services import register_member
@@ -729,6 +742,7 @@ def independent_account(request, locale):
     return page(request, locale, "web/auth.html", auth_mode="independent")
 
 
+@require_http_methods(["GET", "HEAD", "POST"])
 @domain_view
 def password_reset(request, locale):
     from accounts.services import request_password_reset
@@ -757,6 +771,7 @@ def email_link(request, locale):
     return page(request, locale, "web/auth.html", auth_mode="email-link")
 
 
+@require_http_methods(["GET", "HEAD", "POST"])
 @token_response
 @domain_view
 def password_reset_confirm(request, locale, token):
@@ -773,6 +788,7 @@ def password_reset_confirm(request, locale, token):
     return page(request, locale, "web/auth.html", auth_mode="reset-confirm")
 
 
+@require_http_methods(["GET", "HEAD", "POST"])
 @token_response
 @domain_view
 def verify_email(request, locale, token):
@@ -844,7 +860,7 @@ def personal_list(request, locale, list_id):
 @member_required
 @domain_view
 def downloads(request, locale):
-    return page(request, locale, "web/downloads.html", active_nav="vault", download_bootstrap={})
+    return page(request, locale, "web/downloads.html", active_nav="vault", download_bootstrap={"enabled":django_settings.FEATURES.get("offline_text_audio",False)})
 
 
 @require_GET
@@ -1072,7 +1088,7 @@ def learn(request, locale):
     request.user.request_territory = trusted_territory(request)
     from learning.services import tracks_page
     result=tracks_page(request,request.user,request.GET.get("content_locale") or None)
-    return page(request, locale, "web/learn.html", tracks=result["items"], lessons_done=_lessons_done(request, result["items"]), next_cursor=result["next_cursor"], active_nav="learn", allow_index=not django_settings.LOCAL and not request.GET)
+    return page(request, locale, "web/learn.html", tracks=result["items"], lessons_done=_lessons_done(request, result["items"]), next_cursor=result["next_cursor"], film=django_settings.LEARN_FILM, active_nav="learn", allow_index=not django_settings.LOCAL and not request.GET)
 
 
 @require_GET
@@ -1598,7 +1614,7 @@ def offline_shell(request,locale):
     from django.contrib.auth.models import AnonymousUser
     public_request=copy(request)
     public_request.user=AnonymousUser()
-    response=page(public_request,locale,"web/offline.html",download_bootstrap={"offline":True})
+    response=page(public_request,locale,"web/offline.html",download_bootstrap={"offline":True,"enabled":django_settings.FEATURES.get("offline_text_audio",False)})
     response["Cache-Control"]="public,max-age=0,must-revalidate"
     return response
 

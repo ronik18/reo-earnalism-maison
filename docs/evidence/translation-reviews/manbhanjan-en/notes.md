@@ -40,3 +40,21 @@ The source moves between past and present tense; the English follows it where th
 - 42 আয়নার বাক্সর দেরাজ: taken as the drawer of a box fitted with a mirror ("mirror-box").
 - Spelling varies in the source, with no effect on the English: দাসখত and দাসখৎ, বসন্তীরঙ্গের and বসন্তীরঙের, চাবি and চাবী, সম্মুখবর্তী (19) and সম্মুখবর্ত্তী (60).
 - 49 and 52: the source has Labanga already playing Manorama in 49 and calls the play new in 52. Left as it stands.
+
+## 2026-12-23: brought up to the corrected original
+
+The Bengali was corrected to the 1895 print (`docs/evidence/original-reviews/manbhanjan/corrections.md`): source sha256 `f7c887cc…` to `894b76df…`. All 26 paragraphs that differ were read again, old and new Bengali against the English. 63 paragraphs against 63, kinds equal. Where this section differs from the text above, this section is the later reading.
+
+### Changed (1)
+- **22** `কৃষ্ণের পরাভব` to `শ্রীকৃষ্ণের পরাভব`: the print has the honorific.
+  - Old: "Krishna’s defeat at Radhika’s hands"
+  - New: "Sri Krishna’s defeat at Radhika’s hands"
+
+### No change needed (25)
+- Already rendered as the print now reads (2, 5, 7, 13, 15, 17, 19, 60): "view", "framed", "facing"; "idly"; অসদ্ভাব, "Nor ... were tiffs ... by any means unknown"; "empty roof"; "heard"; "wrapped in a rag"; "in a moment"; "thunderbolt of scorn".
+- Wrong sort kept in print (23): the print reads শক্যার, read as শয্যার, "bed". The restored dash is already carried by the semicolon and "where".
+- Punctuation with no change of sense (3, 21, 31, 35, 36, 37, 47, 57): commas, semicolon, dashes and their spacing; in 31 the colon before the verse stands for the print's dash; in 35 হূহু is the same "moaning".
+- Spelling, spacing or joined compound only (11, 12, 18, 24, 42, 49, 51, 63).
+
+### Misprint list now
+The readings listed above for 2, 3, 5 (আলস্যভয়ে, ছিঁঁড়িয়া), 11, 13 (শূন্য হাতের), 15, 17, 19 (মুহূর্ত্তের), 21, 22, 51 and 60 (অজ্ঞাবজ্রপূর্ণ) are settled by the correction. Still read for sense: 5 গোচ্ছা, 12 সুধাকে, 13 হার, 19 রক্ত লহরী, 23 শক্যার (in place of শষ্যার), 30 অনেক খানি, 36, 47 কাহাকে সঙ্গেও, 60 কম্পাম্বিত.

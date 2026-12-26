@@ -1,0 +1,17 @@
+{
+  "schema": "earnalism.critic-approval.v1",
+  "original": {
+    "slug": "thakurda",
+    "score": 100,
+    "source_sha256": "2ec126c410bbe31cfaa053c07052db0884facc689eb7a43d9bf72ca2faa487ca",
+    "review": "docs/evidence/original-reviews/thakurda/review-round-3.md",
+    "review_sha256": "4fa78c963da724ba31a2c2c3b262a052027f0e4c637b34b66f0511572ce7c694"
+  },
+  "translation": {
+    "slug": "thakurda-en",
+    "score": 100,
+    "source_sha256": "93f28f55209445f18b16f1b82b01361cf9fc987a9f0822fe384534bdb3739bb9",
+    "review": "docs/evidence/translation-reviews/thakurda-en/review-round-4.md",
+    "review_sha256": "92c88478e0b7f108ed721e1e13d600b87a1330375a83a2c10e72ceac2727c130"
+  }
+}

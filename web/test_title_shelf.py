@@ -9,6 +9,7 @@ from django.test import TestCase, override_settings
 from unittest import mock
 
 from library.models import Edition, Rights
+from web.views import shelf_after
 
 EN = "20000000-0000-4000-8000-000000000001"
 BN = "20000000-0000-4000-8000-000000000002"
@@ -38,6 +39,26 @@ class TitleShelfTests(TestCase):
         self.assertIn('loading="lazy"', shelf)
         self.assertRegex(shelf, r'width="\d+" height="\d+"')
         self.assertIn("More on the shelf", html)
+
+    def test_each_book_shelf_starts_after_it_and_every_title_is_linked(self):
+        cards = [{"edition_id": str(number)} for number in range(9)]
+        linked = {card["edition_id"]: 0 for card in cards}
+        for here in range(9):
+            shelf = shelf_after(cards, str(here))[:6]
+            self.assertEqual([card["edition_id"] for card in shelf], [str((here + step) % 9) for step in range(1, 7)])
+            for card in shelf:
+                linked[card["edition_id"]] += 1
+        self.assertEqual(set(linked.values()), {6})
+        # A draft that is not in the catalogue yet keeps the first six.
+        self.assertEqual(shelf_after(cards, "draft")[:6], cards[:6])
+
+    def test_the_translation_has_its_own_place_and_is_not_repeated_on_the_shelf(self):
+        Edition.objects.filter(pk=EN).update(translated_from=BN, translation_method="ai")
+        with override_settings(MAISON_DESIGN="tt"):
+            html = self.page(EN)
+        shelf = html.split('class="tt-bk__more"', 1)[1].split("</ul>", 1)[0] if 'class="tt-bk__more"' in html else ""
+        self.assertIn(f"/en/titles/{BN}/", html)
+        self.assertNotIn(f"/en/titles/{BN}/", shelf)
 
     def test_bengali_heading_and_language_marks(self):
         from web.i18n import STRINGS

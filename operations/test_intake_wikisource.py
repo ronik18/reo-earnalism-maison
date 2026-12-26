@@ -414,7 +414,8 @@ class WikisourceCommandTests(TestCase):
         saved = ROOT / 'operations/fixtures/wikisource/kshudhita-pashan-api-pages.json'  # committed (Task 0)
         if not saved.is_file():
             self.skipTest('pinned MediaWiki response not present in this checkout')
-        committed = ROOT / 'library/intake/kshudhita-pashan'
+        # The 27 Nov 2026 packet, frozen: the live source has been corrected again since.
+        committed = ROOT / 'operations/fixtures/kshudhita-correction-20261127/library/intake/kshudhita-pashan'
         expected = json.loads((committed / 'manifest.json').read_text(encoding='utf-8'))
         with tempfile.TemporaryDirectory() as directory, override_settings(BASE_DIR=Path(directory)):
             out = StringIO()

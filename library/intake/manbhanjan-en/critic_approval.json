@@ -1,0 +1,17 @@
+{
+  "schema": "earnalism.critic-approval.v1",
+  "original": {
+    "slug": "manbhanjan",
+    "score": 100,
+    "source_sha256": "894b76dfcc5c2a4adf6b4946681251f25272fee66bb86b3a7e2256b26a4c812c",
+    "review": "docs/evidence/original-reviews/manbhanjan/review-round-3.md",
+    "review_sha256": "77220c38dca2d1d35dce4f5c71cec49189c20c0c4d865f4679beeac04fcdc344"
+  },
+  "translation": {
+    "slug": "manbhanjan-en",
+    "score": 100,
+    "source_sha256": "bd64f5f820c78f36948e67690ff1351c1197e0381353468d198dc416a313bfc3",
+    "review": "docs/evidence/translation-reviews/manbhanjan-en/review-round-4.md",
+    "review_sha256": "df46536aaa4f597b666b0cc7366ad53fd7b837788d5aaffa55677d6d63dc1a30"
+  }
+}

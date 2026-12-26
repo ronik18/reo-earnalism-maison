@@ -143,8 +143,8 @@
      "quality": 4
     }
    ],
-   "source_sha256": "4ac1dc2115c3964e55e1644c8309fdc20c3ff0ddcc86b5d4a47a41f20d0b6833",
-   "source_bytes": 51294,
+   "source_sha256": "2ec126c410bbe31cfaa053c07052db0884facc689eb7a43d9bf72ca2faa487ca",
+   "source_bytes": 51350,
    "territory_terms": {
     "IN": {
      "status": "public_domain",
@@ -213,7 +213,261 @@
    "term_screen_verdict": "screen_pass",
    "review_notes": [
     "Generated draft; read the text against the scan before approval."
-   ]
+   ],
+   "source_correction": {
+    "date": "2026-12-24",
+    "kind": "scan_verified_text_correction",
+    "verified_from": "printed page images of the Galpa-Dashak (1895) scan on Wikimedia Commons (scan pages 129–146), compared by a critic and a second reader, both AI",
+    "revises": {
+     "clearance_record": "docs/evidence/publication-clearance-thakurda-draft.json",
+     "clearance_record_sha256": "e7c86acee1862d6bfc4f4ea78b2c683bde89b024e64acecce1fbe694df3143d7",
+     "source_sha256": "4ac1dc2115c3964e55e1644c8309fdc20c3ff0ddcc86b5d4a47a41f20d0b6833",
+     "source_bytes": 51294
+    },
+    "changes": [
+     {
+      "scan_page": "১২৯",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২৯",
+      "scan_page_revision": 1773614,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 2,
+      "printed": "নয়নজোড়ের জমিদারেরা এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন। তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না। এখন যেমন রাজা রায়বাহাদূর খেতাব",
+      "transcription_had": "নয়নজোড়ের জমিদারের এককালে বাবু বলিয়া বিশেষ বিখ্যাত ছিলেন। তখনকার কালের বাবুয়ানার আদর্শ বড় সহজ ছিল না। এখন যেমন রাজা রায়বাহাদুর খেতাব",
+      "note": "Print reads জমিদারেরা. দূ (long ū), as in দূরবর্ত্তী."
+     },
+     {
+      "scan_page": "১২৯",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১২৯",
+      "scan_page_revision": 1773614,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 4,
+      "printed": "নিজের তৈল নিজে অল্পকালের ধুমধামেই নিঃশেষ করিয়া",
+      "transcription_had": "নিজের তৈল নিজে অল্পকালে ধুমধামেই নিঃশেষ করিয়া",
+      "note": "Print reads অল্পকালের."
+     },
+     {
+      "scan_page": "১৩০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৩০",
+      "scan_page_revision": 1505820,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 7,
+      "printed": "চেষ্টায় ধন উপার্জ্জন করিয়াছিলেন; তিনি কখনও হাঁটুর নিম্নে",
+      "transcription_had": "চেষ্টায় ধন উপার্জ্জন করিয়াছিলেন। তিনি কখনও হাঁটুর নিম্নে",
+      "note": "Semicolon, not দাঁড়ি."
+     },
+     {
+      "scan_page": "১৩১",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৩১",
+      "scan_page_revision": 1505822,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 8,
+      "printed": "সম্পদের একটি সমুচ্চ পিরামিড্‌ একাকী স্বহস্তে নির্ম্মাণ করিয়া গিয়াছেন, তিনি",
+      "transcription_had": "সম্পদের একটি সমুচ্চ পিরামি্ড্‌ একাকী স্বহস্তে নির্মাণ করিয়া গিয়াছেন, তিনি",
+      "note": "Stray hasanta removed (পিরামিড্‌); print reads নির্ম্মাণ."
+     },
+     {
+      "scan_page": "১৩২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৩২",
+      "scan_page_revision": 1662603,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 10,
+      "printed": "সকলেরই কুশলসংবাদ জিজ্ঞাসা করিয়া তবে তাঁহার শিষ্টতা বিরাম লাভ করিত। এই জন্য কাহারও সহিত তাঁহার দেখা হইলে একটা সুদীর্ঘ প্রশ্নোত্তরমালার সৃষ্টি হইত; ভাল ত? শশি ভাল আছে? আমাদের বড় বাবু ভাল আছেন? মধুর ছেলেটির জ্বর হয়েছিল শুনেছিলুম সে এখন ভাল",
+      "transcription_had": "সকলেরই কুশলসংবাদ জিজ্ঞাসা করিয়া হবে তাঁহার শিষ্টতা বিরাম লাভ করিত। এই জন্য কাহারও সহিত তাঁহার দেখা হইলে একটা সুদীর্ঘ প্রশ্নোত্তরমালার সৃষ্টি হইত; ভাল ত? শশি ভাল আছে? আমাদের বড় বাবু ভাল আছেন? মধুর ছেলেটির জ্বর হয়েছিল শুনে ছিলুম সে এখন ভাল",
+      "note": "Print reads করিয়া তবে; শুনেছিলুম is one word split across a line."
+     },
+     {
+      "scan_page": "১৩৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৩৪",
+      "scan_page_revision": 1505827,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 20,
+      "printed": "বাদলটা না ছাড়লে সুবিধে হচ্চে না। ক্ষুদ্র বাসাবাড়িতে বাস করাটা তাঁহার পক্ষে ভাল দেখাইতেছে না এবং কষ্টও হইতেছে এ কথা তাঁহার বন্ধুবান্ধব সকলেই তাঁহার সমক্ষে স্বীকার করিত, অথচ কলিকাতায় কিনিবার উপযুক্ত বাড়ি খুঁজিয়া পাওয়া যে কত কঠিন, সে বিষয়েও কাহারও সন্দেহ ছিল না—এমন কি আজ ছয় সাত বৎসর সন্ধান করিয়া ভাড়া লইবার মত একটা বড় বাড়ি পাড়ার কেহ দেখিতে পাইল না—অবশেষে ঠাকুর্দ্দা মশাই বলিতেন,",
+      "transcription_had": "বাদলটা না ছাড়লে সুবিধে হচ্ছে না। ক্ষুদ্র বাসাবাড়িতে বাস করাটা তাঁহার পক্ষে ভাল দেখাইতেছে না এবং কষ্টও হইতেছে এ কথা তাঁহার বন্ধুবান্ধব সকলেই তাঁহার সমক্ষে স্বীকার করিত, অথচ কলিকাতায় কিনিবার উপযুক্ত বাড়ি খুঁজিয়া পাওয়া যে কত কঠিন, সে বিষয়েও কাহারও সন্দেহ ছিল না—এমন কি আজ ছয় সাত বৎসর সন্ধান করিয়া ভাড়া লইবার মত একটা বড় বাড়ি পাড়ার কেহ দেখিতে পাইল না— অবশেষে ঠাকুর্দ্দা মশাই বলিতেন,",
+      "note": "Print reads হচ্চে (p.134); no space after the dash (p.135)."
+     },
+     {
+      "scan_page": "১৩৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৩৫",
+      "scan_page_revision": 1505829,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 22,
+      "printed": "অপরাধের তুলনায় নির্ব্বুদ্ধিতাই সর্ব্বাপেক্ষা অসহ্য বোধ হয়। কৈলাস বাবু ঠিক নির্ব্বোধ ছিলেন না, কাজে কর্ম্মে তাঁহার সহায়তা এবং পরামর্শ সকলেই প্রার্থনীয় জ্ঞান করিত। কিন্তু নয়নজোড়ের গৌরব প্রকাশ সম্বন্ধে তাঁহার কিছুমাত্র কাণ্ডজ্ঞান ছিল না! সকলে তাঁহাকে ভালবাসিয়া এবং আমোদ করিয়া তাঁহার কোন অসম্ভব কথাতেই প্রতিবাদ করিত না বলিয়া তিনি আপনার কথার পরিমাণ রক্ষা করিতে পারিতেন না। অন্য লোকেও যখন আমোদ করিয়া অথবা তাঁহাকে সন্তুষ্ট করিবার জন্য নয়নজোড়ের কীর্ত্তিকলাপ সম্বন্ধে বিপরীত মাত্রায়",
+      "transcription_had": "অপরাধের তুলনায় নির্ব্বুদ্ধিতাই সর্বাপেক্ষা অসহ্য বোধ হয়। কৈলাস বাবু ঠিক নির্ব্বোধ ছিলেন না, কাজে কর্ম্মে তাঁহার সহায়তা এবং পরামর্শ সকলেই প্রার্থনীয় জ্ঞান করিত। কিন্তু নয়নজোড়ের গৌরব প্রকাশ সম্বন্ধে তাঁহার কিছুমাত্র কাণ্ডজ্ঞান ছিল না! সকলে তাঁহাকে ভালবাসিয়া এবং আমোদ করিয়া তাঁহার কোন অসম্ভব কথাতেই প্রতিবাদ করিত না বলিয়া তিনি আপনার কথার পরিমাণ রক্ষা করিতে পারিতেন না। অন্য লোকেও যখন আমোদ করিয়া অথবা তাঁহাকে সন্তুষ্ট করিবার জন্য নয়নজোড়ের কীর্ত্তি কলাপ সম্বন্ধে বিপরীত মাত্রায়",
+      "note": "Print reads সর্ব্বাপেক্ষা (p.135) and কীর্ত্তিকলাপ as one word (p.136)."
+     },
+     {
+      "scan_page": "১৩৭",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৩৭",
+      "scan_page_revision": 1794732,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 26,
+      "printed": "যৌবন সত্বেও কোন",
+      "transcription_had": "যৌবন সত্ত্বেও কোন",
+      "note": "Print has ত্ব, not ত্ত্ব."
+     },
+     {
+      "scan_page": "১৩৭",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৩৭",
+      "scan_page_revision": 1794732,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 27,
+      "printed": "তাহাতে আর সন্দেহ নাই—এই হাটে আমার সেই",
+      "transcription_had": "তাহাতে আর সন্দেহ নাই-এই হাটে আমার সেই",
+      "note": "Dash, not hyphen."
+     },
+     {
+      "scan_page": "১৩৮",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৩৮",
+      "scan_page_revision": 1619515,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 31,
+      "printed": "কন্যাদায়গ্রস্তগণ প্রতিনিয়ত নানা ছন্দে আমার স্তবস্তুতি এবং",
+      "transcription_had": "কন্যাদায়গ্রস্তগণ প্রতিনিয়ত নানা ছলে আমার স্তবস্তুতি এবং",
+      "note": "Print reads নানা ছন্দে."
+     },
+     {
+      "scan_page": "১৩৯",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৩৯",
+      "scan_page_revision": 1505836,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 34,
+      "printed": "রাগ অনেক দিন পর্য্যন্ত আমার মনের মধ্যে",
+      "transcription_had": "রাগ অনেক দিন পর্যন্ত আমার মনের মধ্যে",
+      "note": "Print reads পর্য্যন্ত."
+     },
+     {
+      "scan_page": "১৪০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪০",
+      "scan_page_revision": 1738143,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 38,
+      "printed": "লইয়া চুপি চুপি বলিলাম—ঠাকুর্দ্দা, কাল লেপ্টেনেণ্ট",
+      "transcription_had": "লইয়া চুপি চুপি বলিলাম-ঠাকুর্দ্দা, কাল লেপ্টেনেণ্ট",
+      "note": "Dash, not hyphen."
+     },
+     {
+      "scan_page": "১৪০",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪০",
+      "scan_page_revision": 1738143,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 39,
+      "printed": "আর কেহ হইলে কথাটার অসম্ভবতা বুঝিতে পারিত এবং আর",
+      "transcription_had": "আর কেহ হইলে কথাটার অসম্ভব বুঝিতে পারিত এবং আর",
+      "note": "Print reads অসম্ভবতা."
+     },
+     {
+      "scan_page": "১৪১",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪১",
+      "scan_page_revision": 1773615,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 41,
+      "printed": "মধ্যাহ্নে পাড়ার অধিকাংশ লোক যখন",
+      "transcription_had": "মধ্যাহ্ন পাড়ার অধিকাংশ লোক যখন",
+      "note": "Print reads মধ্যাহ্নে."
+     },
+     {
+      "scan_page": "১৪১",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪১",
+      "scan_page_revision": 1773615,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 42,
+      "printed": "তাঁহার পুরাতন ভৃত্য গণেশটিকেও তাঁহার নিজের ধুতি চাদর জামা পরাইয়া ঠিক-ঠাক করিয়া রাখিয়াছিলেন। ছোটলাটের",
+      "transcription_had": "তাঁহার পুরাতন ভৃত্য গণেশটিকেও তাহার নিজের ধুতি চাদর জামা পরাইয়া ঠিক ঠাক করিয়া রাখিয়াছিলেন। ছোটলাটের",
+      "note": "Print reads তাঁহার; ঠিক-ঠাক carries a hyphen at the line end."
+     },
+     {
+      "scan_page": "১৪২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪২",
+      "scan_page_revision": 1662604,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 44,
+      "printed": "লাগিলেন যে, তাঁহাদের নয়নজোড়ের বাড়িতে হজুর বাহাদুরের",
+      "transcription_had": "লাগিলেন যে, তাঁহাদের নয়নজাড়ের বাড়িতে হজুর বাহাদুরের",
+      "note": "Print reads নয়নজোড়ের."
+     },
+     {
+      "scan_page": "১৪২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪২",
+      "scan_page_revision": 1662604,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 45,
+      "printed": "যথাসম্ভব আচ্ছন্ন থাকিবার চেষ্টার টুপি খোলেন নাই। কৈলাসবাবু",
+      "transcription_had": "যথাসম্ভব আচ্ছন্ন থাকিবার চেষ্টায় টুপি খোলেন নাই। কৈলাসবাবু",
+      "note": "The print's own reading is চেষ্টার."
+     },
+     {
+      "scan_page": "১৪২",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪২",
+      "scan_page_revision": 1662604,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 46,
+      "printed": "লুকাইয়া দেখিতেছিলাম এবং রুদ্ধ হাস্যাবেগে আমার পঞ্জর বিদীর্ণ",
+      "transcription_had": "লুকাইয়া দেখিতেছিলাম এবং রুদ্ধ হাস্যবেগে আমার পঞ্জর বিদীর্ণ",
+      "note": "Print reads হাস্যাবেগে (found by the second reader)."
+     },
+     {
+      "scan_page": "১৪৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪৩",
+      "scan_page_revision": 1505844,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 48,
+      "printed": "মুখে কাপড় দিয়া কাঁদিয়া উঠিল।",
+      "transcription_had": "মুখে কাপড় দিয়া কঁদিয়া উঠিল।",
+      "note": "Print reads কাঁদিয়া."
+     },
+     {
+      "scan_page": "১৪৩",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪৩",
+      "scan_page_revision": 1505844,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 49,
+      "printed": "অহঙ্কার কেন এমন হিংস্রমূর্ত্তি ধারণ করিল?",
+      "transcription_had": "অহঙ্কার কেন এমন হিংস্রমুর্ত্তি ধারণ করিল?",
+      "note": "Print reads মূর্ত্তি."
+     },
+     {
+      "scan_page": "১৪৪",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪৪",
+      "scan_page_revision": 1505846,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 51,
+      "printed": "বাসায় গিয়া প্রবেশ করিলাম—ইচ্ছা ছিল কাহাকেও কিছু",
+      "transcription_had": "বাসায় গিয়া প্রবেশ করিলাম-ইচ্ছা ছিল কাহাকেও কিছু",
+      "note": "Dash, not hyphen."
+     },
+     {
+      "scan_page": "১৪৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪৫",
+      "scan_page_revision": 1505847,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 53,
+      "printed": "করিয়া আসিল। অনেকক্ষণ চুপ্‌ করিয়া বসিয়া রহিলাম—অবশেষে ঠাকুর্দ্দা",
+      "transcription_had": "করিয়া আসিল। অনেকক্ষণ চুপ করিয়া বসিয়া রহিলাম—অবশেষে ঠাকুর্দ্দা",
+      "note": "Print reads চুপ্‌."
+     },
+     {
+      "scan_page": "১৪৫",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪৫",
+      "scan_page_revision": 1505847,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 55,
+      "printed": "বাবুদের সহিত আমাদের বংশমর্য্যাদার তুলনাই হইতে পারে",
+      "transcription_had": "বাবুদের সহিত আমাদের বংশমর্যাদার তুলনাই হইতে পারে",
+      "note": "Print reads বংশমর্য্যাদার."
+     },
+     {
+      "scan_page": "১৪৬",
+      "scan_page_url": "https://bn.wikisource.org/wiki/পাতা:গল্প-দশক_-_রবীন্দ্রনাথ_ঠাকুর.pdf/১৪৬",
+      "scan_page_revision": 1473470,
+      "unit_key": "chapter-001",
+      "paragraph_ordinal": 56,
+      "printed": "সৌভাগ্য হবে তা আমি জানতুম না ভাই—আমার কুসুম অনেক",
+      "transcription_had": "সৌভাগ্য হবে তা আমি জানতুম ভাই—আমার কুসুম অনেক",
+      "note": "না runs across a line break; the transcription omitted it."
+     }
+    ],
+    "scope": "30 corrections in 24 paragraphs, each read on the page image; 1 unit, 57 paragraphs and every paragraph kind unchanged."
+   }
   }
  }
 }

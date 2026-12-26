@@ -195,3 +195,7 @@ That works out to roughly 30–60 CU per title, so about two titles a month insi
 ## Owner amendment, 24 November 2026: film hosting
 
 The owner chose to host full films on Maison from the private R2 bucket instead of Cloudflare Stream, and to use YouTube and the other named social destinations for reels, Shorts and trailers that point to Maison. Where this document holds Maison video until Stream's cost is confirmed, that hold is replaced by this decision: films are served as progressive MP4 through a short-lived signed R2 GET after an entitlement check, with no caching (`contracts/cache-policy.json` `private_r2_film`). Publication still needs the owner's instruction naming the destinations, and the 47-region policy still applies.
+
+## Owner decision, 24 December 2026: the Earth film plays from YouTube
+
+For "What Would Happen If Earth Stopped Rotating?" on the Learn page, the owner chose YouTube embedding over private-R2 hosting: the owner uploads the film in YouTube Studio and the site plays that video (`youtube-nocookie.com`, loaded only on request), storing no copy. It is free to all visitors. Other films are unchanged. Configuration: `contracts/learn-film.json`; record: `contracts/cache-policy.json` `private_r2_film.youtube_exception`.

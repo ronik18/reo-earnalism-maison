@@ -1,0 +1,17 @@
+{
+  "schema": "earnalism.critic-approval.v1",
+  "original": {
+    "slug": "samapti",
+    "score": 100,
+    "source_sha256": "4a8f6581b87aec262c4f19f4e2eda5106ef1ac7ec95c6d620ad2cddfa8d2038e",
+    "review": "docs/evidence/original-reviews/samapti/review-round-3.md",
+    "review_sha256": "692051c6e9ce18bba1f51a54c07d499f6aad3d92a7cdbbdbe277d7a329f1935d"
+  },
+  "translation": {
+    "slug": "samapti-en",
+    "score": 100,
+    "source_sha256": "84485ec322c6851334d1a3442112875e1cac9c8814921f9c2d572ce71ded34d2",
+    "review": "docs/evidence/translation-reviews/samapti-en/review-round-4.md",
+    "review_sha256": "090df5d2b3ff3d6341f213b152e0e9c4953a5863feca36fc46f616992cef38d4"
+  }
+}
