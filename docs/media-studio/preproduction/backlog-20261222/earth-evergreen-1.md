@@ -1,5 +1,8 @@
 # Why the Days Are Getting Longer
 
+> **Length cap (owner, 26 December 2026, section DR): 9:00 at most, end sequence included.** It overrides every longer
+> figure below; re-plan to it before any script freeze.
+
 Lane: Earth and space evergreen. State: **SCRIPT DRAFT** (preproduction; nothing frozen, cleared or approved). Prepared 22 December 2026.
 Existing backlog: rank 21 and February fallback in `docs/media-studio/editorial/`. This file develops that entry.
 
