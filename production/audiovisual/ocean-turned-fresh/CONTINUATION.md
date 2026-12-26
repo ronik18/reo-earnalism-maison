@@ -66,3 +66,6 @@ Private 2a0ce8293a797bbc50ac96ccd5c9611b9bf9c509b289440876965562ce26aa48. Hull 1
 
 ## Ocean 07 and 08 — HOLD
 R6 advisory ocean-r6-1c5c481fb433a3f9, USD 0.031406 counted, two low observations. R7 complete review proxy SHA256 8a4edfd696b9e9235766eea8dfcc76fb75e80a5f69dabbfec360a49f28f9cdbf audio and subtitles matched. R8 independent picture sequence 80 segments, 8943 of 12762 conservative footage frames. Verify shasum -a 256 verify8.json (36588a92c49715545541253229ac4a0f95808acdc5798421f437e5be52aa068e). Next check free capacity before join8.py. No full FV-1, master Gemini, rights or publication clearance.
+
+## Ocean 08 and Thakurda R02 — HOLD
+Ocean 08 private SHA256 68fb45ddf82ac786f15f87a7162edab95295dc2bcfc02447a800ef6655cbb0b9. 12762 frames, 143 captions, -14.4 LUFS and -1.6 dBTP. Verified advisory results: Ocean picture 0.031273 USD, soundtrack 0.022759 USD, Thakurda 14 picture excerpts 0.019642 USD. Review checks passed, not acceptance. Ocean 09 closing proof f942975d73c605a1f26b54e4beebe9ed75693a7196e6bfc58e0c1d481d47c435 awaiting disposition. Next reconcile retests, full synchronized viewing, selected rights and remaining defects before final master. No publication.
