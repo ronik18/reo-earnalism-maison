@@ -1360,3 +1360,10 @@ Reading: the author's text is kept whole. Each part runs 5:00 at most, end seque
 in the text, has its own arc and title promise (audience-evidence rule P1) and previews the next part. Planning figures,
 not measured: Thakurda about seven parts, The Selfish Giant three or four depending on the reading used. No
 publication, rights, spending or frozen-contract change follows; a new cut needs its own contract version and review.
+
+## DQ. 26 December 2026: the Ocean film keeps its plan
+
+> "Do not change plan for Ocean video."
+
+Reading: the five-minute cap of section DO does not apply to the Ocean film. Its script, contract v2 (510 to 570 s,
+end sequence included) and Codex order stand as before the cap. Every other film keeps the cap.
