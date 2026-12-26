@@ -1,0 +1,154 @@
+{
+  "schema": "earnalism.instagram-synthetic-policy-evidence/1",
+  "recorded_utc": "2026-12-18T19:06:16.673320+00:00",
+  "status": "OFFICIAL_POLICY_BODIES_CAPTURED; ACTUAL_ACCOUNT_OR_UPLOAD_CONTROL_NOT_VERIFIED; NO_PUBLICATION_CLEARANCE",
+  "task_scope": "Independent current official Meta/Instagram synthetic-label evidence only. No account, browser, API publisher or canonical source mutation.",
+  "reused_source_discovery": "Earlier temporary compliance/provider snapshots were no longer available after the environment restart. The current governance recorded an Instagram obligation, but no archived body was found in the scoped evidence inventory; fresh captures used official canonical public URLs.",
+  "sources": [
+    {
+      "id": "meta-help-ai-content",
+      "source_url": "https://www.meta.com/help/artificial-intelligence/1783222608822690/",
+      "requested_utc": "2026-12-18T19:04:12.579665+00:00",
+      "http_status": 200,
+      "final_url": "https://www.meta.com/en-gb/help/artificial-intelligence/1783222608822690/",
+      "content_type": "text/html; charset=\"utf-8\"",
+      "bytes": 1475414,
+      "sha256": "b14ff4be2c242ae254d1f8ee12a76341c94b6d06b346e703925861300f8d5a07",
+      "status": "CAPTURED_ORIGIN_HTML",
+      "body_capture": {
+        "sha256": "4df29ff731811bb6b864cc589a0ce13449b1c65a8898cc5b341794fa0de506fb",
+        "bytes": 4517,
+        "kind": "origin_HTML_hydration_JSON_document_children_text"
+      },
+      "body_not_just_search_snippet": true,
+      "private_storage_only": true
+    },
+    {
+      "id": "meta-newsroom-approach",
+      "source_url": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/",
+      "requested_utc": "2026-12-18T19:04:15.146229+00:00",
+      "http_status": 200,
+      "final_url": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 358033,
+      "sha256": "dc218bf8a7115a77b1d3e474347657023845da92f505408ffeebb8462e0019c6",
+      "status": "CAPTURED_ORIGIN_HTML",
+      "body_capture": {
+        "sha256": "dad814b1a95a29dd4aab307aef84c76fcd260fe66718894cc5eaca93b8a16139",
+        "bytes": 12873,
+        "kind": "origin_HTML_article_text_HTMLParser_no_scripts"
+      },
+      "body_not_just_search_snippet": true,
+      "private_storage_only": true
+    },
+    {
+      "id": "meta-newsroom-labeling",
+      "source_url": "https://about.fb.com/news/2024/02/labeling-ai-generated-images-on-facebook-instagram-and-threads/",
+      "requested_utc": "2026-12-18T19:04:18.476876+00:00",
+      "http_status": 200,
+      "final_url": "https://about.fb.com/news/2024/02/labeling-ai-generated-images-on-facebook-instagram-and-threads/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 525743,
+      "sha256": "609e7d5ef95d35760012e65d3e351e2fe8c4e798364c71cff319266db0aa1788",
+      "status": "CAPTURED_ORIGIN_HTML",
+      "body_capture": {
+        "sha256": "d3629070242e17fa9a1e2b02cdc1fc6eb548c4e636ab604ffc25194e4ffe1509",
+        "bytes": 12607,
+        "kind": "origin_HTML_article_text_HTMLParser_no_scripts"
+      },
+      "body_not_just_search_snippet": true,
+      "private_storage_only": true
+    }
+  ],
+  "scoped_obligations": [
+    {
+      "source_id": "meta-help-ai-content",
+      "heading": "When AI disclosure is required",
+      "platform_scope": [
+        "Facebook",
+        "Instagram",
+        "Threads"
+      ],
+      "content_scope": "Organic content; help page explicitly says ads have different labeling rules.",
+      "paraphrase": "The current help body says Meta may require a label for AI-created or AI-altered photorealistic images/video or realistic audio, with possible penalties when a required label is missing. Its required examples include AI songs, realistic synthetic people/calls, and false real-person/event/place imagery. Cartoon-style landscapes, hand-drawn-looking art and minor edits are listed exceptions.",
+      "upload_control_scope": "The same body says users may be able to label AI content. This does not establish this account's exact UI or any API field, availability, selected setting, saved upload payload or public label."
+    },
+    {
+      "source_id": "meta-newsroom-approach",
+      "page_date": "April5,2024; explicit update December2,2026 08:00PT",
+      "platform_scope": [
+        "Instagram",
+        "Facebook"
+      ],
+      "content_scope": "Organic realistic AI content; in some cases profiles posting it.",
+      "paraphrase": "The December2 update says Meta is starting to exclude unlabeled realistic AI content and sometimes profiles from recommendations. A detected missing required label leads to a reach-limit notice; self-disclosure or a successful review can restore recommendation eligibility. This is not a promise of reach, monetization or general content acceptance."
+    },
+    {
+      "source_id": "meta-newsroom-labeling",
+      "page_date": "February6,2024; displayed April1,2025 update",
+      "platform_scope": [
+        "Facebook",
+        "Instagram",
+        "Threads"
+      ],
+      "content_scope": "Organic photorealistic video or realistic audio digitally created or altered.",
+      "paraphrase": "This earlier announcement expressly requires the disclosure-and-label tool for that scoped content and warns of possible penalties. It explains platform-generated labels from technical signals. Use the newer help body and December2026 update for current scope; this historical announcement does not prove the present account or transport control."
+    }
+  ],
+  "application_to_earth": {
+    "synthetic_audio": "Where the final candidate includes realistic synthetic narration or AI-generated music, the official examples support an affirmative platform disclosure assessment. This is a policy application conditional on the actual candidate inventory, not new AV inspection.",
+    "visuals": "Do not infer that every scientific vector/cartoon frame itself requires a label. Finalmixedmedia and realisticaudio still need the whole-candidate assessment.",
+    "house_rule": "Any standing owner affirmative disclosure rule remains independently applicable; platformexceptions do not waive it.",
+    "records_needed_at_publication": [
+      "Exact candidate/master hash and actual synthetic asset inventory",
+      "Instagram disclosure selection and approved account-specific route",
+      "Saved payload or manual UI evidence, then actual published label verification",
+      "Dated current-policy revalidation for intended placement; ads assessed separately if used"
+    ],
+    "not_resolved": [
+      "Exact Instagram upload/UI/API control",
+      "Actual selected setting or publication result",
+      "Copyright, commercial reuse, thirdparty rights, territorial scope, monetization eligibility or legal clearance"
+    ]
+  },
+  "unavailable_official_endpoints": [
+    {
+      "url": "https://help.instagram.com/761121959519495",
+      "result": "web.open inaccessible; no body obtained; one bounded attempt, no account or browser fallback",
+      "status": "UNKNOWN_NATIVE_INSTAGRAM_HELP_BODY"
+    },
+    {
+      "url": "https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media",
+      "result": "official Meta help link clicked with web; inaccessible; no body captured",
+      "status": "UNKNOWN_TRANSPARENCY_CENTER_BODY"
+    }
+  ],
+  "snapshot_integrity": {
+    "raw_origin_all_three_HTTP_200": true,
+    "primary_help_origin_contains_required_clauses": "Confirmed raw HTML contains disclosure heading, explicit Facebook/Instagram/Threads scope, AI-song example and exceptions; hydration JSON decoded offline without executing scripts.",
+    "primary_help_last_update": "Official web extraction shows relative Updated:2weeksago; no absolute date inferred. Raw retrieved locale redirected to/en-gb; original source request recorded.",
+    "raw_copyrighted_HTML_public_Git": false,
+    "initial_plain_HTML_text_extraction": "Help body is hydrated JSON; plain HTMLParser attempt returned no article, not used as evidence. Successful hydration extraction and independent web.open body agree on the scoped clauses."
+  },
+  "limitations": [
+    "Body capture is policy evidence, not a policy eligibility PASS for an actual film.",
+    "No actual account, API, upload, published post or disclosure control was tested.",
+    "No copyright or rights clearance follows from an AI label.",
+    "No assumptions about all placements, branded ads or geography beyond stated platform scope.",
+    "No private media, credentials, signed URLs or account session used."
+  ],
+  "record_updated_at_utc": "2026-12-19T02:45:28.753280+00:00",
+  "conditions": [
+    "Supporting evidence only: the structured scope identifies the assessment target and does not assert cleared, permitted or owned rights, a typed release review, or readiness to publish.",
+    "A separately authored, item-specific, hash-bound review with the actual reviewer, producer, subject, title and evidence is required for any release-gate PASS.",
+    "Official policy-body captures do not establish the actual account controls, saved upload payload, applied label or current eligibility; these remain to be verified against the actual candidate.",
+    "An AI label supplies no copyright permission. Public and unlisted social distribution remains potentially worldwide; six website countries are not an effective social restriction."
+  ],
+  "scope": {
+    "territories": "worldwide",
+    "uses": [
+      "commercial"
+    ]
+  },
+  "quotations": []
+}

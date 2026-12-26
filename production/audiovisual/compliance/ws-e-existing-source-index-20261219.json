@@ -1,0 +1,32 @@
+{
+  "schema": "eav.verified-existing-WS-E-evidence-delivery/1",
+  "branch": "codex/earth-support-20261217",
+  "head": "182e3d27d52997f305bb2ad90b1fb91485ca983d",
+  "files": [
+    {
+      "path": "production/audiovisual/earth-stops-second-host/primary-science-evidence-20261218.json",
+      "git_blob": "4b279960dd16d3cb2db3719739c8f3695e7e139b",
+      "bytes": 7718,
+      "sha256": "8016d6b17281b034c65ca70476093f45287bd2251ddc066e2eebc2678795e136"
+    },
+    {
+      "path": "production/audiovisual/earth-stops-second-host/script-v75-source-binding-20261218.json",
+      "git_blob": "2019dea58afa1bfcb4aa536823606418bac3ac46",
+      "bytes": 1385,
+      "sha256": "1b43ec2791c88e441012fd3e5ad04edae3128901b80a0165392d1e5aee745df2"
+    },
+    {
+      "path": "production/audiovisual/earth-stops-second-host/nasa-suomi2012-whole-disc-conditions-20261218.json",
+      "git_blob": "a129a5a28b24563df01badb67f10066c2cb01917",
+      "bytes": 18832,
+      "sha256": "1106ecc3942cb7bbebb94b38ec7c188ed1d132e4d57f7fe7bf44ab6c2cc88129"
+    },
+    {
+      "path": "production/audiovisual/earth-stops-second-host/music-run-provenance-recovered-20261218.json",
+      "git_blob": "2ddcff585bc9fe5d7ae3cb19902c6ece55366889",
+      "bytes": 4093,
+      "sha256": "d13cabb7499e5880d51404bc97a8ecf64bd2e79d13e0fe10907723f761059763"
+    }
+  ],
+  "no_new_media_transfer": true
+}
