@@ -1,0 +1,28 @@
+{
+ "body_bytes": 15301,
+ "body_sha256": "41b0dc6040448803b20c46cd22471d07e298bd23a0e524a82823752ee7a2286f",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean-sync-28a479c4b95374#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"1\",\n      \"severity\": \"medium\",\n      \"locator\": \"04:55-05:03\",\n      \"observation\": \"Narration specifically describes the North Atlantic circulation ('In the North Atlantic, warm surface water travels north...'), but the globe animation displays the western Indian Ocean, Madagascar, and East Africa.\"\n    },\n    {\n      \"check_id\": \"2\",\n      \"severity\": \"low\",\n      \"locator\": \"02:35-03:00\",\n      \"observation\": \"While discussing osmoregulation in bony fish, the visuals feature pelagic cnidarian jellyfish (Periphylla periphylla at 02:35 and Bathykorus bouilloni at 02:57) rather than bony fish.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"no\",\n      \"note\": \"A visual mismatch occurs at 04:55–05:03 where the narration explains North Atlantic thermohaline circulation while the animation depicts Madagascar and the Indian Ocean. Correction: align the NASA model globe view to center on the North Atlantic and Gulf Stream.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"The stripe correctly illustrates water level change relative to hull depth at 0:07–0:24; displacement is demonstrated at 0:46; opercular gill movement is clear at 1:27. Between 2:05–3:01, bony fish include the sea toad/batfish (Chaunacidae) at 2:05 and goosefish/anglerfish at 2:10, though cnidarian medusae appear at 2:35 and 2:57.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"The comparison of freshwater and seawater bays effectively explains density inversion below 4 °C and surface freezing. Sea ice and brine rejection are well depicted at 4:06–4:30. Mineral exchange and ion cycles are clear, though the circulation section at 04:55 is confusing due to showing the Indian Ocean instead of the North Atlantic.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"Labels are clear, legible, and consistent throughout. Cuts and audio transitions are continuous. Closing credits and attribution sequences (08:11–08:34) are thorough. Ratings: Picture 9/10, Timing 9/10, Engagement 9/10.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 630,
+  "promptTokenCount": 49194,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 787
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 2533,
+  "totalTokenCount": 52357
+ }
+}

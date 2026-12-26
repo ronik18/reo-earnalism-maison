@@ -1,0 +1,28 @@
+{
+ "body_bytes": 6575,
+ "body_sha256": "168e71f994b51aece61924c59a22cd60af547ac3087bd1c03ed0a845a664878c",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean-listening-90ffee39fdd416#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"1\",\n      \"severity\": \"info\",\n      \"locator\": \"00:04-08:08\",\n      \"observation\": \"Narration is clean, natural, and well-articulated throughout; no unnatural edits, clipped words, or masking by background music were detected.\"\n    },\n    {\n      \"check_id\": \"2\",\n      \"severity\": \"info\",\n      \"locator\": \"05:42-05:47\",\n      \"observation\": \"The pause and ambience shift at 05:42–05:47 function effectively as dramatic punctuation for rhetorical emphasis rather than an unintended audio disruption.\"\n    },\n    {\n      \"check_id\": \"2\",\n      \"severity\": \"low\",\n      \"locator\": \"08:08-08:52\",\n      \"observation\": \"Narration concludes at 08:08, leaving approximately 44 seconds of musical outro and water ambience without spoken credits or calls to action.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"no\",\n      \"note\": \"No narration errors, clipped words, awkward splices, or music-masking issues were identified across the recording.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"no\",\n      \"note\": \"The transition at 05:42–05:47 is dramatic and intentional rather than distracting. The rain ambience around 06:08 enters smoothly. At the end, the long tail (08:08–08:52) could be trimmed slightly if strict brevity is preferred, but no immediate audio correction is required.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"Pacing is deliberate and well-measured with negligible listening fatigue. Stereo balance is centered and clear. Ratings: Voice 9/10, Music 9/10, Overall 9/10. Assessment covers the entire 08:52 runtime.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 503,
+  "promptTokenCount": 13932,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 638
+   },
+   {
+    "modality": "AUDIO",
+    "tokenCount": 13294
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 767,
+  "totalTokenCount": 15202
+ }
+}

@@ -9,8 +9,8 @@ REPO = ROOT.parents[3]
 PRIVATE = Path('/Users/ronikbasak/Documents/Personal/resume and interview/Ocean-private-0925/development')
 DELIVERY = ROOT / 'delivery'
 PLAN = ROOT / 'shot-plan.json'
-OUTPUT = DELIVERY / 'ocean-master-v1.mp4'
-PARTIAL = DELIVERY / 'ocean-master-v1.partial.mp4'
+OUTPUT = DELIVERY / 'ocean-master-v2.mp4'
+PARTIAL = DELIVERY / 'ocean-master-v2.partial.mp4'
 
 
 def sha(path: Path) -> str:
@@ -38,15 +38,20 @@ def main():
     plan = json.loads(PLAN.read_text())
     if plan.get('length_exemption') != 'DQ':
         raise SystemExit('shot plan is not bound to length_exemption DQ')
-    shots = plan['shots']
+    conform = ROOT/'review/conform.json'
+    shots = json.loads(conform.read_text())['shots']
+    assert [(s['id'],s['start'],s['frames']) for s in shots] == [(s['id'],s['start'],s['frames']) for s in plan['shots']]
     if len(shots) != 80:
         raise SystemExit(f'expected 80 R9 shots, got {len(shots)}')
 
     rows = []
-    changed_ids = {67, 69}
+    changed_ids = set()
     for shot in shots:
         shot_id = shot['id']
-        cut = PRIVATE / ('cut9' if shot_id in changed_ids else 'cut8')
+        cut = PRIVATE / 'cut9'
+        if shot != next(s for s in plan['shots'] if s['id']==shot_id) or shot_id in (2,13):
+            cut = ROOT/'review/cut10'
+            changed_ids.add(shot_id)
         media = cut / f'{shot_id}.mp4'
         receipt_path = cut / f'{shot_id}.json'
         overlay = cut / f'{shot_id}.png'
@@ -68,7 +73,7 @@ def main():
     total_frames = sum(row['frames'] for row in rows)
     if total_frames != 12762:
         raise SystemExit(f'expected 12762 frames, got {total_frames}')
-    concat = DELIVERY / 'ocean-master-v1.concat.txt'
+    concat = DELIVERY / 'ocean-master-v2.concat.txt'
     concat.write_text(''.join(
         f"file '{row['source']}'\n"
         f"duration {row['frames'] / 24:.9f}\n"
@@ -76,7 +81,7 @@ def main():
     ))
 
     mix = PRIVATE / 'sound3/mix.wav'
-    srt = PRIVATE / 'Ocean-v2.en.srt'
+    srt = DELIVERY / 'Ocean.en.srt'
     if sha(mix) != json.loads((PRIVATE / 'sound3/report.json').read_text())['mix_sha256']:
         raise SystemExit('sound3 mix hash does not match its report')
 
@@ -138,13 +143,14 @@ def main():
         'subtitle_source': str(srt),
         'subtitle_source_sha256': sha(srt),
         'changed_shots_only': sorted(changed_ids),
-        'reused_accepted_shots': 78,
+        'conform_sha256': sha(conform),
+        'reused_accepted_shots': len(rows)-len(changed_ids),
         'streams': streams,
         'ebur128_log': meter.split('Summary:')[-1].strip(),
         'segments': rows,
     }
     (DELIVERY / 'master-report.json').write_text(json.dumps(report, indent=2) + '\n')
-    (DELIVERY / 'ocean-master-v1.mp4.sha256').write_text(f"{report['sha256']}  {OUTPUT.name}\n")
+    (DELIVERY / 'ocean-master-v2.mp4.sha256').write_text(f"{report['sha256']}  {OUTPUT.name}\n")
     print(json.dumps({k: report[k] for k in ('master', 'sha256', 'frames', 'duration_seconds', 'changed_shots_only')}, indent=2))
 
 

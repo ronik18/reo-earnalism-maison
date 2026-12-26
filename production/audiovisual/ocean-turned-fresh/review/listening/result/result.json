@@ -1,0 +1,108 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "8e4d661a2f96a36474595224f9ea6769dcbf79dea328e8aaaf5a933e0e758290"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean-listening-90ffee39fdd416#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "master.mp3",
+  "role": "audio",
+  "sha256": "90ffee39fdd416342d794cadd909b1655bc601aaf520c11d078499511442c9b2"
+ },
+ "counts": {
+  "answer_no": 2,
+  "answer_unclear": 0,
+  "answer_yes": 1,
+  "finding_high": 0,
+  "finding_info": 2,
+  "finding_low": 1,
+  "finding_medium": 0
+ },
+ "final_key": "gr.ocean-listening-90ffee39fdd416#1",
+ "identity": "ad16a8d1cf6d29363d341b87eead44359c1f9d9e379e938728b7ee7e7d3db2a6",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "1",
+    "note": "No narration errors, clipped words, awkward splices, or music-masking issues were identified across the recording."
+   },
+   {
+    "answer": "no",
+    "id": "2",
+    "note": "The transition at 05:42–05:47 is dramatic and intentional rather than distracting. The rain ambience around 06:08 enters smoothly. At the end, the long tail (08:08–08:52) could be trimmed slightly if strict brevity is preferred, but no immediate audio correction is required."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "Pacing is deliberate and well-measured with negligible listening fatigue. Stereo balance is centered and clear. Ratings: Voice 9/10, Music 9/10, Overall 9/10. Assessment covers the entire 08:52 runtime."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "1",
+    "locator": "00:04-08:08",
+    "observation": "Narration is clean, natural, and well-articulated throughout; no unnatural edits, clipped words, or masking by background music were detected.",
+    "severity": "info"
+   },
+   {
+    "check_id": "2",
+    "locator": "05:42-05:47",
+    "observation": "The pause and ambience shift at 05:42–05:47 function effectively as dramatic punctuation for rhetorical emphasis rather than an unintended audio disruption.",
+    "severity": "info"
+   },
+   {
+    "check_id": "2",
+    "locator": "08:08-08:52",
+    "observation": "Narration concludes at 08:08, leaving approximately 44 seconds of musical outro and water ambience without spoken credits or calls to action.",
+    "severity": "low"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "d44fe930fcacdcac2a67e737f045a56e69e8045fb1ae1c8700d0a476191732b1"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "8e4d661a2f96a36474595224f9ea6769dcbf79dea328e8aaaf5a933e0e758290",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "27553d643c1ef49d3fc913f71d383b5a4b62d95f9f709072262369959dd96cc7",
+ "result_sha256": "68afffa075b0230cdaa1b1952daa473751f619737ac564364f71ef24b6cbbf53",
+ "review_id": "ocean-listening-90ffee39fdd416",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "audio": 13294,
+   "text": 638
+  },
+  "output_tokens": 1270
+ },
+ "usage_usd": "0.015212",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-26T21:01:32Z"
+}

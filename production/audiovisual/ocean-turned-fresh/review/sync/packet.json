@@ -1,0 +1,30 @@
+{
+  "schema": "eav.gemini-review-packet/1",
+  "kind": "media",
+  "title": "Ocean • sync editorial QA",
+  "review_id": "ocean-sync-28a479c4b95374",
+  "candidate": {
+    "path": "film.mp4",
+    "sha256": "28a479c4b953743b357e925dbd94887f6d947a231940487535fab04c54f1f034",
+    "role": "video",
+    "mime_type": "video/mp4"
+  },
+  "checklist": [
+    {
+      "id": "1",
+      "ask": "Inspect the whole film with sound for picture and spoken claim conflicts. Give time, severity and correction for each. Distinguish 1fps sampling from actual defects."
+    },
+    {
+      "id": "2",
+      "ask": "Check the stripe at 0:07–24, displacement at 0:46, gills at 1:27 and which animals illustrate bony fish at 2:05–3:01."
+    },
+    {
+      "id": "3",
+      "ask": "Check the bays, ice at 4:06, circulation and mineral exchange at 6:25–7:40. Where is the mechanism hard to follow?"
+    },
+    {
+      "id": "4",
+      "ask": "Are labels coherent and readable, cuts continuous, closing sequence and credits clear? Cite time. Rate picture, timing and engagement out of ten with limits."
+    }
+  ]
+}

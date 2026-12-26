@@ -1,0 +1,28 @@
+{
+ "body_bytes": 8973,
+ "body_sha256": "59395bc9f4c938c00d54003bcb0823214c74e370bea408ab8b0e18df8e1805b7",
+ "error_status": null,
+ "finishReason": "STOP",
+ "http_status": 200,
+ "key": "gr.ocean-retest-b462a8b729648e#1",
+ "modelVersion": "gemini-3.8-flash",
+ "text": "{\n  \"findings\": [\n    {\n      \"check_id\": \"1\",\n      \"severity\": \"info\",\n      \"locator\": \"00:00-08:52\",\n      \"observation\": \"Audio narration, scientific graphics, live-action footage, and pacing align smoothly throughout the entire runtime with no narrative discrepancies.\"\n    },\n    {\n      \"check_id\": \"2\",\n      \"severity\": \"info\",\n      \"locator\": \"02:05-02:18\",\n      \"observation\": \"Batfish and monkfish footage accurately correspond to the specific physiological osmoregulation points and on-screen identifiers.\"\n    },\n    {\n      \"check_id\": \"2\",\n      \"severity\": \"info\",\n      \"locator\": \"04:55-05:03\",\n      \"observation\": \"NASA ocean current flow model correctly illustrates the North Atlantic basin and surface flow patterns.\"\n    },\n    {\n      \"check_id\": \"3\",\n      \"severity\": \"info\",\n      \"locator\": \"00:05-01:20\",\n      \"observation\": \"Visual markings ('Original stripe', displacement diagrams, and vertical hull model) provide clear and technically precise explanations of buoyancy changes.\"\n    },\n    {\n      \"check_id\": \"4\",\n      \"severity\": \"info\",\n      \"locator\": \"00:00-08:52\",\n      \"observation\": \"Spoken voiceover remains crisp and intelligible throughout with balanced audio levels, no masking from ambient sound effects or music track, and seamless edits.\"\n    }\n  ],\n  \"answers\": [\n    {\n      \"id\": \"1\",\n      \"answer\": \"yes\",\n      \"note\": \"Complete runtime assessed with audio enabled; pacing, clarity, sound mix, and closing credits are fully coherent with no spoken-image mismatches.\"\n    },\n    {\n      \"id\": \"2\",\n      \"answer\": \"yes\",\n      \"note\": \"Animals at 2:05–2:19 are batfish and monkfish; at 2:35–2:39 and 2:57–3:01 striped marlin are depicted; the 4:55–5:03 NASA visualization shows the North Atlantic. All visuals directly support the accompanying narration.\"\n    },\n    {\n      \"id\": \"3\",\n      \"answer\": \"yes\",\n      \"note\": \"Hull draft references, gill operculum framing, two-bay temperature comparisons, seawater freezing behavior at 0 °C, weathering chemistry, and ion balancing are clearly presented without misleading shots or continuity defects.\"\n    },\n    {\n      \"id\": \"4\",\n      \"answer\": \"yes\",\n      \"note\": \"Voiceover is clean with no clipped syllables or music masking. Picture quality and animation rendering are excellent; low frame rate reflects standard proxy video encoding rather than asset flaws.\"\n    }\n  ],\n  \"injection_suspected\": false\n}",
+ "transport_error": null,
+ "usageMetadata": {
+  "candidatesTokenCount": 671,
+  "promptTokenCount": 49188,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 48407
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 781
+   }
+  ],
+  "serviceTier": "standard",
+  "thoughtsTokenCount": 1166,
+  "totalTokenCount": 51025
+ }
+}

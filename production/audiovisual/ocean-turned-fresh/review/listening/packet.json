@@ -1,0 +1,26 @@
+{
+  "schema": "eav.gemini-review-packet/1",
+  "kind": "media",
+  "title": "Ocean • listening editorial QA",
+  "review_id": "ocean-listening-90ffee39fdd416",
+  "candidate": {
+    "path": "master.mp3",
+    "sha256": "90ffee39fdd416342d794cadd909b1655bc601aaf520c11d078499511442c9b2",
+    "role": "audio",
+    "mime_type": "audio/mpeg"
+  },
+  "checklist": [
+    {
+      "id": "1",
+      "ask": "Listen to the entire stereo film. Give time ranges for any narration errors, unnatural joins, repeated or clipped words and anything masked by music."
+    },
+    {
+      "id": "2",
+      "ask": "Is the ambience change at 5:42–5:47 distracting or dramatic? Check the transition into rain and the end of narration, credits and CTA. Give actionable corrections."
+    },
+    {
+      "id": "3",
+      "ask": "Assess pacing, fatigue and stereo balance. Rate voice, music and overall listening out of ten. State coverage limits."
+    }
+  ]
+}

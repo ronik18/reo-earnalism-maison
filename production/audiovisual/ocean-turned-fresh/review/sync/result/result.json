@@ -1,0 +1,107 @@
+{
+ "asked": {
+  "model": "gemini-3.8-flash",
+  "request_sha256": "d1a0b0a9989b2e2d9a52ecd318151fb37d3d7b52af05c0cad44bdd1f0b4adaf0"
+ },
+ "attempts": [
+  {
+   "key": "gr.ocean-sync-28a479c4b95374#1",
+   "outcome": "ok"
+  }
+ ],
+ "authority": "a model's reading of the supplied evidence; advisory; it is not source verification, not owner listening/viewing approval, not rights clearance, not release approval",
+ "bound_exceeded": false,
+ "candidate": {
+  "path": "film.mp4",
+  "role": "video",
+  "sha256": "28a479c4b953743b357e925dbd94887f6d947a231940487535fab04c54f1f034"
+ },
+ "counts": {
+  "answer_no": 1,
+  "answer_unclear": 0,
+  "answer_yes": 3,
+  "finding_high": 0,
+  "finding_info": 0,
+  "finding_low": 1,
+  "finding_medium": 1
+ },
+ "final_key": "gr.ocean-sync-28a479c4b95374#1",
+ "identity": "698c610fd53cc795e914a8fdcaf3af3737a473a8e291ae3a4dc4c5251f5fede2",
+ "injection_suspected": false,
+ "input_token_bounds": {
+  "audio": 1048576
+ },
+ "items": {
+  "answers": [
+   {
+    "answer": "no",
+    "id": "1",
+    "note": "A visual mismatch occurs at 04:55–05:03 where the narration explains North Atlantic thermohaline circulation while the animation depicts Madagascar and the Indian Ocean. Correction: align the NASA model globe view to center on the North Atlantic and Gulf Stream."
+   },
+   {
+    "answer": "yes",
+    "id": "2",
+    "note": "The stripe correctly illustrates water level change relative to hull depth at 0:07–0:24; displacement is demonstrated at 0:46; opercular gill movement is clear at 1:27. Between 2:05–3:01, bony fish include the sea toad/batfish (Chaunacidae) at 2:05 and goosefish/anglerfish at 2:10, though cnidarian medusae appear at 2:35 and 2:57."
+   },
+   {
+    "answer": "yes",
+    "id": "3",
+    "note": "The comparison of freshwater and seawater bays effectively explains density inversion below 4 °C and surface freezing. Sea ice and brine rejection are well depicted at 4:06–4:30. Mineral exchange and ion cycles are clear, though the circulation section at 04:55 is confusing due to showing the Indian Ocean instead of the North Atlantic."
+   },
+   {
+    "answer": "yes",
+    "id": "4",
+    "note": "Labels are clear, legible, and consistent throughout. Cuts and audio transitions are continuous. Closing credits and attribution sequences (08:11–08:34) are thorough. Ratings: Picture 9/10, Timing 9/10, Engagement 9/10."
+   }
+  ],
+  "findings": [
+   {
+    "check_id": "1",
+    "locator": "04:55-05:03",
+    "observation": "Narration specifically describes the North Atlantic circulation ('In the North Atlantic, warm surface water travels north...'), but the globe animation displays the western Indian Ocean, Madagascar, and East Africa.",
+    "severity": "medium"
+   },
+   {
+    "check_id": "2",
+    "locator": "02:35-03:00",
+    "observation": "While discussing osmoregulation in bony fish, the visuals feature pelagic cnidarian jellyfish (Periphylla periphylla at 02:35 and Bathykorus bouilloni at 02:57) rather than bony fish.",
+    "severity": "low"
+   }
+  ]
+ },
+ "kind": "media",
+ "max_output_tokens": 8192,
+ "media_resolution": "default",
+ "model": "gemini-3.8-flash",
+ "model_version": "3.0",
+ "packet": {
+  "path": "../packet.json",
+  "sha256": "54e1b2980eac4487dca18598378219b6cc5433d7b9d23c7530e375dca910d84b"
+ },
+ "profile": "standard",
+ "project": "earnalism",
+ "provider": "gemini",
+ "purpose": "release",
+ "reasons": [],
+ "request_sha256": "d1a0b0a9989b2e2d9a52ecd318151fb37d3d7b52af05c0cad44bdd1f0b4adaf0",
+ "response_model_version": "gemini-3.8-flash",
+ "response_sha256": "e9e055a88830ace723d3ee21afffe07ae382c0fcedc70cee71665b90ffdbccef",
+ "result_sha256": "20ed20549265577d5b3023ead04ee6b558ad12b49f69fbcdcd1120c8c81dd1a2",
+ "review_id": "ocean-sync-28a479c4b95374",
+ "schema": "eav.gemini-review/1",
+ "sources": [],
+ "status": "ok",
+ "thinking_level": "medium",
+ "usage": {
+  "cached_tokens": 0,
+  "grounding_requests": 0,
+  "input_tokens": {
+   "text": 787,
+   "video": 48407
+  },
+  "output_tokens": 3163
+ },
+ "usage_usd": "0.048757",
+ "worst_case_usd": "0.817152",
+ "written_at": "2026-12-26T21:01:18Z"
+}
