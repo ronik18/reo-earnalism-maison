@@ -57,3 +57,6 @@ Rough 03 picture advisory ocean-r3-cf2ffd611dbbfe84 checked on silent 2 fps prox
 
 ## Rough 04 — HOLD
 Private SHA256 5ee675f9ab7ace5b54a5132add0c5c3ce41b471f64a3293262a9722fafd21fed. Ten shots replaced (5,25–30,35,43–44). Footage-backed 9215/12762 frames including overlays, maximum two uses. Identical audio packets and 143 cues. No assumption of perceptual pass. Verify with shasum -a 256 audit4.json rough4-report.json (0b3486c003c219151d170aaa4774925b62a47b8f03e772a6049ce89dfcf17384 and 816d0206fa0b54aec66aa95448960357a83d60f44f3466d99cc2903b2f000fe5). Reconcile independent retest, rights and ledger before further dispatch. No publication.
+
+## Rough 05 — HOLD
+Private SHA256 19dd2cacdd82327160a8c2ba6ebacaf252b2f3ca2d590cc707a02af81ac41415. 8988/12762 real frames excluding density and credits. No source mismatch, max twice, audio unchanged. Independent 27-frame retest supports classification and freshwater clarification. Open hull shot 11, fresh-side staging, caption overlap test 28, full sound and picture, rights and Gemini retest. Verify shasum -a 256 audit5.json rough5-report.json (54a092d8dfa0360169570a8455bafb88fe84c61176eacade77ab6422a3de070a and f7e472ca1539a0407e2ddaa21d541e0c6779e2ef9a54018fb0b6c279f7c9bb6b). No publication.
