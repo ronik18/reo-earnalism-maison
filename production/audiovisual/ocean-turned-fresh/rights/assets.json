@@ -153,6 +153,56 @@
         "6a049eccf6a94b33772089affb646fc43799bbb071bea600836510ad9d9d2022"
       ],
       "release_status": "HOLD"
+    },
+    {
+      "id": "ocean-currents",
+      "kind": "music",
+      "title": "A Line in the Water",
+      "path": "score.wav",
+      "sha256": "cd2141eb39a7ee84fe6742ccc6de50d7e6939954c1939d97fade78bceaaa20c3",
+      "used_in": "Ocean full film including credits and ending excluding logo",
+      "licence": "own",
+      "commercial_use": "yes",
+      "credit": "Original instrumental score for Earnalism, composed programmatically with AI assistance",
+      "source_url": "repo:score/currents.py",
+      "generator": {
+        "path": "currents.py",
+        "sha256": "4d8ef6a931ae33e423bec79b719879230e824f89eb22c9e9a399820f4fc80fb6",
+        "licence": "MIT (SPDX identifier in generator source)",
+        "tools": [
+          "NumPy 2.4.6 BSD-3-Clause",
+          "SoundFile 0.14.0 BSD-3-Clause",
+          "libsndfile 1.2.2 LGPL-2.1-or-later"
+        ],
+        "method": "Local additive synthesis. All pitched notes, accents and delay tails synthesized here. No sampled sounds, outside music, weights or online generator. Input narration controls gain only."
+      },
+      "inputs": {
+        "../Ocean-voice-level-v4.wav": "dda8a347d641abf96cd0070628399eaeb78b5bbe6e254cf141f8822ce5cac065",
+        "../Ocean-v2.en.srt": "42bbad264bcae8830b7191a547d76ebda9f619f9c1ccc0228cf1df274feda8bc",
+        "cues.json": "089898633b31e135e0b0819a68fdafc0ac059d27b69eee58ee6fa46f7857342c",
+        "cue-sheet.json": "19f20c3e699e65455a5b96f269ce32dcc16a4dc2670ec924c8a54442af293a5f",
+        "levels.json": "0d76a404a3ea51963200b6c28c3d30bf5bbe4c9864af2b15ff7037e4e89b19da"
+      },
+      "duration_s": 531.75,
+      "review": "Unheard. Final mix, independent listening, recognizer checks and platform claim review pending.",
+      "ledger_date": "2026-12-26",
+      "file": "score-full/score.wav",
+      "exclusive_claim": false,
+      "licence_evidence": {
+        "path": "score/currents.py",
+        "sha256": "4d8ef6a931ae33e423bec79b719879230e824f89eb22c9e9a399820f4fc80fb6"
+      }
+    },
+    {
+      "id": "logo-3s",
+      "file": "end/logo.mp4",
+      "source_url": "repo:skills/earnalism-video/software/assets/standard-intro/v1/landscape.mp4",
+      "sha256": "443be73b41cbcef6ae533dc16f843ba701cf9ef44240d33c6ea0e0a912cb421a",
+      "ledger_date": "2026-12-26",
+      "credit": "Earnalism",
+      "licence": "Owner-specified in-film brand asset, unchanged input, 24fps conform",
+      "commercial_use": "yes",
+      "exclusive_claim": false
     }
   ]
 }

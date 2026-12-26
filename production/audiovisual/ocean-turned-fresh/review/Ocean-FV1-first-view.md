@@ -1,0 +1,4 @@
+# Ocean | First viewing
+Only for a fresh viewer who made none of the film, its shots, captions or mix. Receive the candidate and neutral identity card only. Match its SHA-256, byte count, duration, stream identity and frame count. Stop on mismatch. Keep everything private.
+
+Watch the entire film uninterrupted at 1× with sound and captions, first with the phone upright, then full size. Do not consult the script, maker notes, reference scores, feedback, contract or other reviews. Preserve an immediate, unedited response after each viewing. What question did you expect it to answer? What was the answer? Which images and sounds stayed with you? When did attention fall, the explanation become uncertain, a caption compete or an image or sound feel wrong? Supply timecodes. Record devices, actual coverage, playback and listening limits. Inaccessible areas are untested. Return those first impressions before opening the second packet.

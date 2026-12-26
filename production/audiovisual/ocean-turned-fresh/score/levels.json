@@ -1,0 +1,83 @@
+[
+  {
+    "start": 0,
+    "end": 19.945,
+    "voice_LUFS": -16.0,
+    "voice_dBTP": -3.1,
+    "music_LUFS": -30.4,
+    "music_dBTP": -11.5,
+    "margin_LU": 14.4
+  },
+  {
+    "start": 19.945,
+    "end": 81.37,
+    "voice_LUFS": -14.4,
+    "voice_dBTP": -3.1,
+    "music_LUFS": -31.0,
+    "music_dBTP": -14.0,
+    "margin_LU": 16.6
+  },
+  {
+    "start": 81.37,
+    "end": 181.235,
+    "voice_LUFS": -13.8,
+    "voice_dBTP": -3.1,
+    "music_LUFS": -31.0,
+    "music_dBTP": -13.3,
+    "margin_LU": 17.2
+  },
+  {
+    "start": 181.235,
+    "end": 282.285,
+    "voice_LUFS": -14.4,
+    "voice_dBTP": -3.1,
+    "music_LUFS": -31.6,
+    "music_dBTP": -15.5,
+    "margin_LU": 17.2
+  },
+  {
+    "start": 282.285,
+    "end": 364.535,
+    "voice_LUFS": -14.0,
+    "voice_dBTP": -3.1,
+    "music_LUFS": -30.9,
+    "music_dBTP": -12.7,
+    "margin_LU": 16.9
+  },
+  {
+    "start": 364.535,
+    "end": 426.44,
+    "voice_LUFS": -14.3,
+    "voice_dBTP": -3.1,
+    "music_LUFS": -30.9,
+    "music_dBTP": -14.9,
+    "margin_LU": 16.6
+  },
+  {
+    "start": 426.44,
+    "end": 470.97,
+    "voice_LUFS": -14.5,
+    "voice_dBTP": -3.1,
+    "music_LUFS": -30.2,
+    "music_dBTP": -13.2,
+    "margin_LU": 15.7
+  },
+  {
+    "start": 470.97,
+    "end": 488.7415,
+    "voice_LUFS": -13.9,
+    "voice_dBTP": -3.1,
+    "music_LUFS": -32.0,
+    "music_dBTP": -16.6,
+    "margin_LU": 18.1
+  },
+  {
+    "start": 0,
+    "end": 488.7415,
+    "voice_LUFS": -14.2,
+    "voice_dBTP": -3.1,
+    "music_LUFS": -31.0,
+    "music_dBTP": -11.5,
+    "margin_LU": 16.8
+  }
+]
