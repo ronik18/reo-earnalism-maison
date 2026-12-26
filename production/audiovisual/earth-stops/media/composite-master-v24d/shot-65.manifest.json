@@ -1,0 +1,96 @@
+{
+ "shot": 65,
+ "state": "maker's state, not accepted",
+ "findings": [
+  "W8-13",
+  "join from shot 64"
+ ],
+ "frames": 192,
+ "clip": "shot-65-finished.mp4",
+ "clip_sha256": "225c2c1e301ef1f3855b7ee6d32678227156fe6f08f5fce44bb2ff5b5db92fab",
+ "bytes": 41773593,
+ "pages": [
+  [
+   "Maps: NASA Visible Earth and NASA Earth Observatory.",
+   "Night lights: NASA Earth Observatory image by Robert",
+   "Simmon, using Suomi NPP VIIRS data provided courtesy",
+   "of Chris Elvidge (NOAA National Geophysical Data",
+   "Center).",
+   "Moon maps: NASA's Scientific Visualization Studio, CGI",
+   "Moon Kit (Lunar Reconnaissance Orbiter data).",
+   "Views rendered by Earnalism."
+  ],
+  [
+   "Image courtesy of the Earth Science and Remote Sensing",
+   "Unit, NASA Johnson Space Center. Photograph",
+   "ISS071-E-67117, 8 May 2024 (eol.jsc.nasa.gov).",
+   "Satellite composite, 4 January 2012:",
+   "NASA/NOAA/GSFC/Suomi NPP/VIIRS/Norman Kuring.",
+   "Synthetic narration. No NASA endorsement implied."
+  ]
+ ],
+ "cap_px": 45.5,
+ "worst_contrast": 9.9,
+ "background": {
+  "ground": "plain star ground, one Earth",
+  "globe": [
+   961.4,
+   540.3,
+   500.4
+  ],
+  "view": [
+   15.0,
+   -55.0
+  ],
+  "dim": 0.3,
+  "turn_deg_per_s": 2.0,
+  "panel_alpha": 0.0
+ },
+ "inputs": {
+  "production/audiovisual/earth-stops/media/diagram-master-v20b/input-cloud-cover-2048.png": "67f95cb1850b2e4e66f5f619cdaa10b939b2f90dbd50be798a226c883c92294c",
+  "production/audiovisual/earth-stops/media/diagram-master-v20b/input-day-3840.png": "ab458361b136ddce7b87cf318907a34e1da3ed995f436971983d1ab9731221fc",
+  "production/audiovisual/earth-stops/media/diagram-master-v20b/input-water-mask.png": "8e7cfac923225fdcc42c785e6dd043243cf12bc10b4ec7a3a722e9d66b146e38",
+  "production/audiovisual/earth-stops/media/moving-mv3-second-host-batches/mv-3-frames-0379-0430.tar": "6644a5cd2a8bec99d4f75b3b54ad8ac76bbddbba78e57c63c8ef66c4026cfcb8",
+  "production/audiovisual/earth-stops/media/nasa-night-lights-2012/night_3840-v15.png": "542e00fb74f527fb74a8a1da33cd059b81f35536fa10b638495535793e1b754c",
+  "production/audiovisual/earth-stops/rights/fonts/Inter-Medium.otf": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+  "production/audiovisual/earth-stops/rights/fonts/Inter-SemiBold.otf": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e"
+ },
+ "drivers": [
+  {
+   "path": "production/audiovisual/earth-stops/master-v24d/shot65_v24d.py",
+   "sha256": "f5b1d70aae5131c9f66d51de6e9b27b237fc5cc775bdabca096744eb89e349b6"
+  },
+  {
+   "path": "production/audiovisual/earth-stops/master-v24d/s24d.py",
+   "sha256": "74a1cd3198c67f3945a63ae6e0910934a6afa4c3e017a49b2ef804efd0966aaf"
+  },
+  {
+   "path": "production/audiovisual/earth-stops/master-v23d/shot65_v23d.py",
+   "sha256": "d9d36277ff8b6b8a6ee57182be1db1ae77f899ec5cc90d1108a82308fec89565"
+  },
+  {
+   "path": "production/audiovisual/earth-stops/master-v22b/s65.py",
+   "sha256": "e624be178496c573927ea18c872d13c68c8a65a8be9ca3a3ebda8436f2056c91"
+  },
+  {
+   "path": "production/audiovisual/earth-stops/master-v21c/scripts/rev_v21c_65.py",
+   "sha256": "7d042d428867319e37d880dbdaf0692d8e23bae627c03335770ca4b890e03a15"
+  },
+  {
+   "path": "production/audiovisual/earth-stops/master-v15/composite/rev_v17_65.py",
+   "sha256": "45d9ffffcf8e9e8ff0f54205d07a14e740d074d7be5c014c36e0c5075d085fe6"
+  },
+  {
+   "path": "production/audiovisual/earth-stops/master-v15/composite/rev_v16_65.py",
+   "sha256": "022569c1900a658dca5108dec4b0560c59362953d982b39227ab8d2988fed0cb"
+  },
+  {
+   "path": "production/audiovisual/earth-stops/master-v22c/scripts/s_end.py",
+   "sha256": "4311b1ab65732cf5552e53e25e9899134864e6efbbd75943998d6b8e7b183e43"
+  },
+  {
+   "path": "production/audiovisual/earth-stops/master-v22c/scripts/look_v22c.py",
+   "sha256": "04b3749b656c0e435293b7c48732fbb982e1b7a4b4a8666c5d1ee3af751ae09b"
+  }
+ ]
+}
