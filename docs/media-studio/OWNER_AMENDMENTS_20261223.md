@@ -1330,3 +1330,48 @@ press of section CH keeps its 95+ condition), and does not by itself release "Ho
 Reading: the owner's follow-ups become one director's brief for every agent and tool
 (`skills/earnalism-audiovisual/references/cinematic-direction.md`, checked in part by `software/direction_check.py`).
 It sets taste and method. It widens no spending, publication, rights or release authority.
+
+## DM. 26 December 2026: Gemini and FV-1 reviews for the Ocean film
+
+> "Get it reviewed by Gemini reviewers and FV-1 review as we did for the Earth video - include that instruction in the Codex prompt to be pasted."
+
+Reading: the Ocean film goes through the FV-1 cycle and Gemini review inside the standing month limits and the one ledger.
+No ceiling, purchase, publication or rights rule changes.
+
+## DN. 26 December 2026: vidIQ credit cap for "Why the Days Are Getting Longer"
+
+Asked "Keep the line allowing Codex up to 4,000 included vidIQ credits?", the owner answered "Keep 4,000 credit cap".
+Included plan credits only, this film only; no purchase, top-up, upgrade or overage.
+
+## DO. 26 December 2026: five minutes at most per film (standing)
+
+> "Let's use a limit of 5 minutes as the highest allowed duration per film and update the plan accordingly."
+
+Reading: no film runs longer than 5:00, counted to the last frame, end sequence included. It applies to every film not
+yet published, the Ocean film included. It supersedes earlier length targets and the duration rows of unfinished
+contracts (new version; frozen files are not edited). Open: the two recorded story films (Thakurda, The Selfish Giant)
+cannot reach five minutes without cutting the author's text, so nothing in them is cut until the owner says whether to
+shorten, split into parts or exempt them.
+
+## DP. 26 December 2026: the two story films are split into parts
+
+Asked "For Thakurda and The Selfish Giant, split into 5-minute parts or shorten?", the owner answered "Split into parts".
+Reading: the author's text is kept whole. Each part runs 5:00 at most, end sequence included, ends at a natural break
+in the text, has its own arc and title promise (audience-evidence rule P1) and previews the next part. Planning figures,
+not measured: Thakurda about seven parts, The Selfish Giant three or four depending on the reading used. No
+publication, rights, spending or frozen-contract change follows; a new cut needs its own contract version and review.
+
+## DQ. 26 December 2026: the Ocean film keeps its plan
+
+> "Do not change plan for Ocean video."
+
+Reading: the five-minute cap of section DO does not apply to the Ocean film. Its script, contract v2 (510 to 570 s,
+end sequence included) and Codex order stand as before the cap. Every other film keeps the cap.
+
+## DR. 26 December 2026: nine minutes at most for long videos (standing)
+
+> "Okay, update the maximum duration of long videos to 9 minutes from the 5 minutes immediately."
+
+Reading: 9:00, end sequence included, replaces the 5:00 of section DO. Sections DP (the two story films are split into
+parts, now up to 9:00 each: about four for Thakurda, two for The Selfish Giant, planning figures) and DQ (the Ocean film
+keeps its plan and contract v2, 510 to 570 s) stand.

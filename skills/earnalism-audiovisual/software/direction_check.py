@@ -15,6 +15,10 @@ def check(plan):
     if not shots:
         return ["no shots"]
     total = sum(s.get("seconds", 0) for s in shots) or 1
+    length = total + plan.get("end_seconds", 19)
+    cap = 570 if plan.get("length_exemption") == "DQ" else 540  # DQ: the Ocean film only
+    if length > cap:
+        out.append(f"film runs {length:.0f} s with the end sequence; at most {cap}")
     share = lambda kinds: sum(s.get("seconds", 0) for s in shots if s.get("source") in kinds) / total
     if plan.get("filmable_world", True):
         if share(REAL) < 0.70:
@@ -51,6 +55,14 @@ def check(plan):
             out.append(f"asset {name}: no source page")
         if not re.fullmatch(r"[0-9a-f]{64}", str(a.get("sha256", ""))):
             out.append(f"asset {name}: no sha256")
+    used = {}
+    for s in shots:
+        if s.get("source") in ("footage", "photo"):
+            for a in set(s.get("assets") or []):
+                used[a] = used.get(a, 0) + 1
+    out += [f"asset {a}: in {n} shots; at most 2" for a, n in used.items() if n > 2]
+    if plan.get("score_asset") not in assets:
+        out.append("no registered score")
     cues = plan.get("cue_sheet") or []
     if not any(c.get("kind") == "hook" and c.get("at", 99) <= 15 for c in cues):
         out.append("cue sheet: no hook in the first 15 s")
