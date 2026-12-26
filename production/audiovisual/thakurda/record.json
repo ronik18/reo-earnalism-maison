@@ -482544,14 +482544,14 @@
       "sha256": "bc231364eabc1e62afbd7ce6a4e8ad4a34bc3ad1d7c1b881c844c58f034a6769"
     },
     {
-      "bytes": 1541,
+      "bytes": 2028,
       "kind": "included_credit_receipt",
       "meta": {
         "adoption": false,
         "job_id": "thakurda-AD-AF-20261222"
       },
       "path": "jobs/thakurda-AD-AF-20261222/included-credits.json",
-      "sha256": "3e874d21527f1a6e787ad42edfb69beeb4575cf61eaeea9c0f718382c7828c41"
+      "sha256": "3437aee00ab757d85b747c2c38fbe4a25259fbe9b714b3b826405cad3209983c"
     }
   ],
   "created_at": "2026-11-26T03:54:12.797956+00:00",
@@ -532868,6 +532868,20 @@
         "ledger": "jobs/thakurda-AD-AF-20261222/included-credits.json",
         "settle_again": false,
         "sha256": "3e874d21527f1a6e787ad42edfb69beeb4575cf61eaeea9c0f718382c7828c41"
+      },
+      "result": "recorded",
+      "stage": "narration_credits"
+    },
+    {
+      "at": "2026-12-26T20:56:52.345525+00:00",
+      "detail": {
+        "cumulative_included_credits": 718,
+        "included_credits": 77,
+        "job_id": "thakurda-AD-AF-20261222",
+        "ledger": "jobs/thakurda-AD-AF-20261222/included-credits.json",
+        "previous_sha256": "3e874d21527f1a6e787ad42edfb69beeb4575cf61eaeea9c0f718382c7828c41",
+        "settle_again": false,
+        "sha256": "3437aee00ab757d85b747c2c38fbe4a25259fbe9b714b3b826405cad3209983c"
       },
       "result": "recorded",
       "stage": "narration_credits"

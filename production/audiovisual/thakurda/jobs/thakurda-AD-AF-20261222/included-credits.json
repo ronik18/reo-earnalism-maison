@@ -34,12 +34,25 @@
       "sha256": "9d3e006ae2e635d881b91579379da0eb75af2dba60bc91faf3b79e1e2f9effc8",
       "review_only": true,
       "received": true
+    },
+    {
+      "id": "p2-f01s028-003-seg1-t03",
+      "unit": "f01s028-003",
+      "speech": 77,
+      "transcription": 0,
+      "sha256": "6e7b8b155c3c0af7235d9a4061e6dce78d4ee589fb05764bcf2d801e94657447",
+      "source": "PR 136 comment 8102749791",
+      "charged_date": "2026-12-26",
+      "review_only": true,
+      "received": true,
+      "adoption": false,
+      "disposition": "EXCLUDED. Archive receipt only. No use in edit. Tuned take 02 is an edit with zero new credits."
     }
   ],
   "original_transcription": 209,
-  "speech": 222,
+  "speech": 299,
   "transcription": 419,
-  "included_credits": 641,
+  "included_credits": 718,
   "authorized_max": 1200,
   "cash_usd": 0,
   "adoption": false,
