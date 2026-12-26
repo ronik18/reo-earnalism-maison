@@ -63,3 +63,6 @@ Private SHA256 19dd2cacdd82327160a8c2ba6ebacaf252b2f3ca2d590cc707a02af81ac41415.
 
 ## Rough 06 — HOLD
 Private 2a0ce8293a797bbc50ac96ccd5c9611b9bf9c509b289440876965562ce26aa48. Hull 11, raised density panel 28, harbour and wave cutaways 68/78. 8988/12762 qualifying footage frames, unchanged audio, 143 cues. Run shasum -a 256 audit6.json rough6-report.json (51f54a14fca80829562a5c7927d6f999377086cfbeca49ca8fbf5d55340585f7 and 9a6d09296d8de8bc83eb4c764d3e77fb4fe49acad871d6ada4c1e2d82fdce921). Reconcile two outstanding review ledger rows with main before another request. Independent whole film, device and rights gates still open.
+
+## Ocean 07 and 08 — HOLD
+R6 advisory ocean-r6-1c5c481fb433a3f9, USD 0.031406 counted, two low observations. R7 complete review proxy SHA256 8a4edfd696b9e9235766eea8dfcc76fb75e80a5f69dabbfec360a49f28f9cdbf audio and subtitles matched. R8 independent picture sequence 80 segments, 8943 of 12762 conservative footage frames. Verify shasum -a 256 verify8.json (36588a92c49715545541253229ac4a0f95808acdc5798421f437e5be52aa068e). Next check free capacity before join8.py. No full FV-1, master Gemini, rights or publication clearance.
