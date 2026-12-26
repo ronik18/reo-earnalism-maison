@@ -1,5 +1,9 @@
 # Concept backlog, 22 December 2026 (preproduction only)
 
+> **Length cap (owner, 26 December 2026, section DO): 5:00 at most, end sequence included.** It overrides every longer
+> figure below; re-plan to it before any script freeze.
+> Whole-text literary films are not cut until the owner says how the cap applies to them.
+
 Nothing here is produced, frozen, cleared, approved or published. No generation or paid call was made. Rank is my creative and readiness judgement, not measured demand, and it promises no views or revenue. It **does not change** the owner's order (section O: Phase 1 films, then Phase 2, then Bharat and Bicharak in Phase 3) or `editorial/backlog.csv` and `calendar-90d.md`; overlaps are named in each file.
 
 | Rank | Title | Lane | Hook | Why click / why stay | Evidence risk | Rights risk | Difficulty | Runtime | Effort (shots; main tools) | State |

@@ -51,5 +51,10 @@ def test_clip_reused_too_often_fails():
     assert "at most 2" in broken(lambda p: p["shots"].extend([dict(p["shots"][0], id=i) for i in (2, 3)]))
 
 
+def test_film_over_five_minutes_fails():
+    assert "at most 300" in broken(lambda p: p["shots"][0].update(seconds=282))
+    assert "at most 300" not in broken(lambda p: p["shots"][0].update(seconds=281))
+
+
 def test_empty_plan_fails():
     assert check({}) == ["no shots"]

@@ -26,7 +26,7 @@ model lists only. Write a shot-to-tool plan. A missing tool is replaced by the f
 | Score | Composed to the cue sheet: Earth's free ACE-Step route first; a plugin music model only if its licence is clean |
 | Edit, captions, sound mix | ffmpeg and `eav` |
 
-Budget guide, re-quoted before use: about 1,100 credits for keyframes, 2,500 for about eight hero clips, 250 for drafts.
+Budget guide, re-quoted before use: about 700 credits for keyframes, 1,600 for about five hero clips, 200 for drafts. Spend only what a shot needs.
 
 ## 3. Generation discipline
 Quote before every call; approve nothing above the 4,000 total. One generation per shot and at most one retry with a
@@ -42,7 +42,9 @@ are tagged as such; nothing generated is presented as a photograph or record; de
 - Say on screen that the two-bulge picture is simplified.
 
 ## 5. Shape
-9 to 10 minutes, 70 to 80 shots, one followed object (a handful of water). Hook, four acts with a lift at each turn, two
+**5:00 at most, end sequence included** (section DO): about 4:30 of story, 550 to 600 words, 35 to 45 shots, one
+followed object (a handful of water). Hook; three acts (the record and the brake; the clock; the twist), a lift at each
+turn; two
 seconds of true silence after 23:59:60, a closing return to the first image, credits, "Coming next: When North Becomes
 South" (6 s, real footage or a still that film will use), the Earnalism logo video unchanged, Like and Subscribe.
 

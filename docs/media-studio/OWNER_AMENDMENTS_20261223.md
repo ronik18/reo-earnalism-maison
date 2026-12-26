@@ -1342,3 +1342,13 @@ No ceiling, purchase, publication or rights rule changes.
 
 Asked "Keep the line allowing Codex up to 4,000 included vidIQ credits?", the owner answered "Keep 4,000 credit cap".
 Included plan credits only, this film only; no purchase, top-up, upgrade or overage.
+
+## DO. 26 December 2026: five minutes at most per film (standing)
+
+> "Let's use a limit of 5 minutes as the highest allowed duration per film and update the plan accordingly."
+
+Reading: no film runs longer than 5:00, counted to the last frame, end sequence included. It applies to every film not
+yet published, the Ocean film included. It supersedes earlier length targets and the duration rows of unfinished
+contracts (new version; frozen files are not edited). Open: the two recorded story films (Thakurda, The Selfish Giant)
+cannot reach five minutes without cutting the author's text, so nothing in them is cut until the owner says whether to
+shorten, split into parts or exempt them.

@@ -2,16 +2,22 @@
 
 First merge `claude/wonderful-bardeen-s9k90x` into `codex/ocean-film`. Your 60-second proof qualified on samples. Now
 deliver the complete film, ready to publish, without asking me to steer or review. Keep the frozen script, the recorded
-narration, caption timing, claims and contract v2 (a new version may only be stricter).
+narration takes, claims and contract v2, changed only as section 0 says (any other new version may only be stricter).
+
+## 0. Length: 5:00 at most, end sequence included (my rule, section DO; do this first)
+Cut the script to about 4:30 of story (550 to 600 words) by removing whole sentences, keeping the question, the thread
+and the act 4 picture. Reuse the recorded takes: no new recording unless a join cannot be made cleanly. Keep the full
+narration and animatic. Then re-check the remaining claims still stand on their own, freeze the new script, retime
+captions and freeze contract v3 with the duration row at 300 s or less and no other row weakened.
 
 ## 1. Director's findings from your records (fix these first)
 - **No music is registered.** A sea bed is not a score. Compose one to this cut and register it.
-- **One fish clip and one ship clip cannot carry 8½ minutes.** Build the source library before building shots.
+- **One fish clip and one ship clip cannot carry a film.** Build the source library before building shots.
 - The proof took seven versions. In the full film, a shot that fails twice gets a new source or method, not a third tweak.
-- The proof excerpt dropped words. The film drops none.
+- The proof excerpt dropped words. The film drops no word of the new frozen script.
 
 ## 2. Source library (gate A: complete before shots)
-- At least 30 different real clips: open sea and swell, storm waves, harbour and hull waterline, sea ice forming and
+- At least 20 different real clips: open sea and swell, storm waves, harbour and hull waterline, sea ice forming and
   from above, river meeting sea, rain on water, underwater light shafts, seabed, kelp or reef.
 - Living sea: at least four different subjects, including a large shoal close up, a fish with a clear eye and gill
   profile, plankton or jellyfish, and a bigger animal. Public domain first, then CC BY with credit.
