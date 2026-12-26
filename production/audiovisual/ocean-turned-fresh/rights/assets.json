@@ -1,0 +1,38 @@
+{
+  "assets": [
+    {
+      "id": "ocean-harbour-code",
+      "file": "harbour.py",
+      "sha256": "55437cc35822595ef390ed4fb139ba6a10840fe2c58a29e3e5a06921ffcc903d",
+      "commercial_use": "yes",
+      "licence": "Original project code for owner-authorised deterministic animatic",
+      "licence_evidence": {
+        "path": "harbour.py",
+        "sha256": "55437cc35822595ef390ed4fb139ba6a10840fe2c58a29e3e5a06921ffcc903d"
+      },
+      "dependencies": [],
+      "exclusive_claim": false,
+      "used_in": [
+        "private animatic design"
+      ]
+    },
+    {
+      "id": "ocean-harbour-motion-v1",
+      "file": "Ocean-harbour-motion-v1.mp4",
+      "sha256": "29f4cbcf73bcd0c9293f5b34c667ceb60e8d3db77825252e9228030001508c1c",
+      "commercial_use": "yes",
+      "licence": "Original project code for owner-authorised deterministic animatic",
+      "licence_evidence": {
+        "path": "harbour.py",
+        "sha256": "55437cc35822595ef390ed4fb139ba6a10840fe2c58a29e3e5a06921ffcc903d"
+      },
+      "dependencies": [
+        "ocean-harbour-code"
+      ],
+      "exclusive_claim": false,
+      "used_in": [
+        "private motion study only"
+      ]
+    }
+  ]
+}
