@@ -56,3 +56,15 @@ existing 9:25 Ocean film, or which gates you perform yourself. Here is the decis
 - Every other rule of the earlier prompt stands: the quality bar, no new spend, no self-approval, Private upload only
   after PUBLISH, never Public.
 - Keep personal folder paths out of the repository; it is public.
+
+## 7. Narration: reuse first, spend last
+- Before recording anything, inventory the Ocean narration already made: local take files, then the ElevenLabs history
+  (download past generations; do not generate them again).
+- Reuse a take when its spoken words match the frozen script exactly, it is the series voice (Magellan), it is clean
+  voice with no music under it, and its generation date and voice are recorded for the rights ledger.
+- Match takes sentence by sentence. Record only new or changed sentences, one generation per take, and log each one's
+  credits. Never regenerate an unchanged line. Do not lift voice out of the finished film's mix.
+- A fact correction wins over reuse: a changed claim is re-recorded.
+- If the old takes are in a different voice, do not re-record the whole film without telling me: give me the credit
+  estimate first.
+- Check reused and new takes together for level, tone and joins.
