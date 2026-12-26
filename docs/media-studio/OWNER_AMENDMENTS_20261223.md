@@ -1330,3 +1330,10 @@ press of section CH keeps its 95+ condition), and does not by itself release "Ho
 Reading: the owner's follow-ups become one director's brief for every agent and tool
 (`skills/earnalism-audiovisual/references/cinematic-direction.md`, checked in part by `software/direction_check.py`).
 It sets taste and method. It widens no spending, publication, rights or release authority.
+
+## DM. 26 December 2026: Gemini and FV-1 reviews for the Ocean film
+
+> "Get it reviewed by Gemini reviewers and FV-1 review as we did for the Earth video - include that instruction in the Codex prompt to be pasted."
+
+Reading: the Ocean film goes through the FV-1 cycle and Gemini review inside the standing month limits and the one ledger.
+No ceiling, purchase, publication or rights rule changes.

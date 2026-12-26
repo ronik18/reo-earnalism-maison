@@ -45,6 +45,9 @@ Real recorded ambience of the place (hydrophone under water), synced to what is 
 a score composed to this cut with a hook in 15 s and a lift at each turn, always behind the voice (`score.md`).
 Silence is a choice, used once, for the biggest moment. -14 LUFS ±1, true peak ≤ -1 dBTP.
 
+Register the score like any asset; an ambience bed is not a score. Build the source library before the shots: no
+footage or photograph in more than two shots, and more than one subject for every living thing the film is about.
+
 ## 6. Words on screen
 Cap height ≥ 30 px (40 where there is room) at 1080p; each line up for max(2 s, words ÷ 3 + 1 s); boxes arrive full;
 every arrow and colour keyed; small emblem watermark never over text (`bookends.md`).
@@ -56,7 +59,7 @@ Content ID risk. Record source, licence, credit, date and sha256 before editing 
 
 ## 8. Crew and tools
 Strongest model: direction, script, hard faults, independent review. Cheaper models: routine checks. Scripts: anything
-measurable. At most four makers. Use what is installed and authorised (ffmpeg, Blender or Python renders, `eav`,
+measurable. As many makers as there are separate file sets, one writer each. Use what is installed and authorised (ffmpeg, Blender or Python renders, `eav`,
 included narration credits, `youtube-upload.md` for publishing); never a new paid service.
 
 ## 9. Talking to the owner
