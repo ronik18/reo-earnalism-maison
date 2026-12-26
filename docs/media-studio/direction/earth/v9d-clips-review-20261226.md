@@ -11,6 +11,7 @@ Compared against: the clips named in `edl-v23-master.json`, `contract-v19.json`,
 | Shot | New clip | sha256 | Verdict | Reason |
 |---|---|---|---|---|
 | 52 | shot-52-finished.mp4 | d13556fa58d2cd99432374c419e55a669a50d04faa3380a65fd6092c5ba32b3b | SEND BACK | The spin ring is a circle in the plane of the screen around a globe seen equator-on with north up. It shows Earth turning about the line of sight, like a wheel facing the viewer, not about its own axis. This is wrong against R-B1 (west to east) and against the film's own left-to-right equator arrow on shot 51, immediately before. The rest is sound: the inset builds with the words, moves smoothly and names no way of stopping Earth. |
+| 52 | shot-52-finished.mp4 | d65f6957e11b635fd2b054de12be03b66ba11dcbf4ebdec2b94d8da7c1c79aad | ACCEPT AS CLIP | Rebuilt bytes. The spin arrow is now a flat arc round the axis, near side left to right (west to east), on the small globe and on the copy that travels to "outside Earth", matching the arrow on shot 51. Reveals fade in and the arrow moves without a jump, in step with the captions. It reads at 390 px. Text, big globe and both joins are unchanged. Minor, not a fault of the fix: the lower sentence still sits near the bottom edge with tighter line spacing. |
 | 60 | shot-60-finished.mp4 | 3a06d9a3cfcb5d78f139b12a27c680c021eedd0381c5429ed45c5c976946fbfe | ACCEPT AS CLIP | The source line is larger and clear, word for word. The new "2020" arrow points at the 2020 mark (a 1 to 2 px line on the axis, true scale kept) and covers no text. At 390 px the label and arrow read, but the mark itself is still barely visible. That limit follows from true scale (the value is -0.005 ms). |
 | 62 | shot-62-finished.mp4 | 4e1b631a691b30513ce8467012e90e568271b96ee83f6fb2cb4ec86be69edcda | ACCEPT AS CLIP | The keys "tides", "spin" and "brake" read at 390 px, and the arrow senses are right for a north-pole view. Minor: "brake" appears at full strength in one frame (frame 50), about three frames before its arrow starts to draw. |
 | 63 | shot-63-finished.mp4 | 7283f73a91235159f79c4de6b5643fc251f00ab7050fe12d53aa92689dabc886 | ACCEPT AS CLIP | Each value is at full strength from its first frame and sits on its own row. "a little under 2" is now on the first row, by the end of its bar. No new words, no other change seen. Both values appear in a single frame, which is what "readable from its first frame" asks for. |
@@ -28,6 +29,10 @@ Compared against: the clips named in `edl-v23-master.json`, `contract-v19.json`,
 Draw the spin arrow, on the small globe and on the copy that travels to "outside Earth", as a flattened arc round the globe's axis with its near side moving left to right, in the same manner as the equator arrow on shot 51. No new word; timing, text and the rest of the inset stay.
 
 Optional while the shot is open: the lower sentence ("This film does not claim any way to make it happen") now sits near the bottom edge with tighter line spacing than the text above, where a player's captions or controls can cover it.
+
+## Shot 52, rebuilt after the send-back
+
+The row with sha256 ending `c79aad` judges the new bytes and is the current verdict. The earlier row and the correction above apply only to the bytes ending `a32b3b`, which the rebuild replaced. The same frame checks were repeated (contact sheet, reveal and travel strips, full-size stills, 390 px, joins with shots 51 and 53, difference against the clip in use). The new-word ruling and the inset ruling stand, without the rotation fault. While checking how this file is read, a search for its name showed the first line of one maker's script (it says what the script rebuilds); the script was not opened.
 
 ## End sequence v13
 
