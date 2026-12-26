@@ -57,3 +57,26 @@ Verdict: ACCEPT AS CLIP
 - The 390 px check is a downscale, not a phone.
 - The figures were not re-verified against their sources. Rights and clearance were not judged.
 - Shots other than these six were looked at only at their joins with them.
+
+## Record check
+
+End sequence v13 against the v12 record, by the same reviewer (an independent AI model, not a person or a lawyer). This is a check of records and hashes, **not a legal clearance**. Licences, territories and Content ID were not judged.
+
+- Video `end-sequence-v13/earth-end-sequence-v13.mp4`, sha256 `f46ea3d35eefbc265ed46bce24856aa042d66349805fd55388b9c21ccb019713`: matches the record's output entry.
+- Record `end-sequence-v13/earth-end-sequence-v13.json`, sha256 `4a672052e4ddab93c3a6e45bc67d93c2c310bef4b5cfbb5ffca412852787ddc4`.
+- All 15 listed sources, and the v8 video named as the audio source, hash as listed.
+- 456 frames (counted by decoding), 48 kHz stereo sound.
+- Decoded audio md5 `5aa57be1b311714cc40264616a3f9571`: equal to v12's and to the record's `decoded_md5`.
+
+What differs from the v12 record:
+
+- `built_utc`, `findings` and `output` (file name, sha256, bytes; still 456 frames and 19.0 s).
+- Two sources: the held frame now comes from shot 65 of `composite-master-v24d` (was `v23d`), and the driver script is `end_v13.py` (was `end_v12.py`, both Earnalism's own).
+- Nothing else. Audio, steps, watermark settings, next-film entry and the other 13 sources are identical.
+
+Third-party inputs:
+
+- The record lists none that v12's record did not.
+- One thing to carry into the rights row. The new held globe is drawn by shot 65 itself from `derived-day-3840-diagrams-v20b`, `derived-cloud-cover-2048-diagrams-v20` and `derived-water-mask` (made from NASA maps). Each has its own row in `rights/assets.json` (commercial use "yes", the six regions; the first two still have no registered review record). The `sound-synth-end-buttons-v12` row does not name them as dependencies, so a v13 row should. They are NASA-derived like the rest of the film's maps, not a new outside source.
+- Shot 65's manifest also lists a night-lights map, two Inter fonts and an MV-3 frame archive. Going by the code (opened after judging), the held frame draws only the star field, the globe without night lights and the credits. These serve other frames of shot 65 or are loaded and not drawn. The end-sequence row does not need them on that account.
+- The open items on the v12 row carry over: no registered review record for the row, and no Content ID or originality check.
