@@ -60,3 +60,6 @@ Private SHA256 5ee675f9ab7ace5b54a5132add0c5c3ce41b471f64a3293262a9722fafd21fed.
 
 ## Rough 05 — HOLD
 Private SHA256 19dd2cacdd82327160a8c2ba6ebacaf252b2f3ca2d590cc707a02af81ac41415. 8988/12762 real frames excluding density and credits. No source mismatch, max twice, audio unchanged. Independent 27-frame retest supports classification and freshwater clarification. Open hull shot 11, fresh-side staging, caption overlap test 28, full sound and picture, rights and Gemini retest. Verify shasum -a 256 audit5.json rough5-report.json (54a092d8dfa0360169570a8455bafb88fe84c61176eacade77ab6422a3de070a and f7e472ca1539a0407e2ddaa21d541e0c6779e2ef9a54018fb0b6c279f7c9bb6b). No publication.
+
+## Rough 06 — HOLD
+Private 2a0ce8293a797bbc50ac96ccd5c9611b9bf9c509b289440876965562ce26aa48. Hull 11, raised density panel 28, harbour and wave cutaways 68/78. 8988/12762 qualifying footage frames, unchanged audio, 143 cues. Run shasum -a 256 audit6.json rough6-report.json (51f54a14fca80829562a5c7927d6f999377086cfbeca49ca8fbf5d55340585f7 and 9a6d09296d8de8bc83eb4c764d3e77fb4fe49acad871d6ada4c1e2d82fdce921). Reconcile two outstanding review ledger rows with main before another request. Independent whole film, device and rights gates still open.
