@@ -33,6 +33,126 @@
       "used_in": [
         "private motion study only"
       ]
+    },
+    {
+      "id": "sea-study-bow",
+      "file": "bow.webm",
+      "sha256": "258e28a4cd80cc63039a14efa853daf31fdbfc1d4ed7eabb3bd7d7ca84004b2d",
+      "commercial_use": "yes",
+      "licence": "CC0 1.0 Universal Public Domain Dedication",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Forward_View_of_CCGS_McIntyre_Bay.webm",
+      "credit": "Extemporalist, Porpoise Harbour, 2021-05-16",
+      "ledger_date": "2026-12-26",
+      "exclusive_claim": false,
+      "used_in": [
+        "private sea proof only"
+      ],
+      "dependencies": [],
+      "private_snapshot_sha256": [
+        "56aaaed2c5e66dd23bbd8fa68823018322e30f110c82ba1f72c38b3dcc0511ac"
+      ],
+      "release_status": "HOLD"
+    },
+    {
+      "id": "sea-study-wind",
+      "file": "wind.mp3",
+      "sha256": "0740bd4928f6baee054ca3fe5c1c92f212cce22e1cf9eb727af38946c6d8109e",
+      "commercial_use": "yes",
+      "licence": "NPS produced, public domain per saved policy.html. No claim to original U.S. Government works.",
+      "source_url": "https://www.nps.gov/glba/learn/nature/soundclips.htm",
+      "credit": "NPS / C. Gabriele, Glacier Bay, underwater light wind",
+      "ledger_date": "2026-12-26",
+      "exclusive_claim": false,
+      "used_in": [
+        "private sea proof only"
+      ],
+      "dependencies": [],
+      "private_snapshot_sha256": [
+        "de1fbd16c2d6a9db57d12953417eaceedc0997cd6312106db2344ad01ebad248",
+        "ce5c82f75e6c9988307c99d41508d524fa8cb2328f8ab15929c9aad13ec7632e"
+      ],
+      "release_status": "HOLD"
+    },
+    {
+      "id": "sea-study-swell",
+      "file": "swell.mp3",
+      "sha256": "2229c35696ab37905119f5960fdb90b4002cb41e2ef4707b76ed2c9581cac53c",
+      "commercial_use": "yes",
+      "licence": "NPS produced, public domain per saved policy.html. No claim to original U.S. Government works.",
+      "source_url": "https://www.nps.gov/glba/learn/nature/soundclips.htm",
+      "credit": "NPS / C. Gabriele, Glacier Bay, underwater moderate wind",
+      "ledger_date": "2026-12-26",
+      "exclusive_claim": false,
+      "used_in": [
+        "private sea proof only"
+      ],
+      "dependencies": [],
+      "private_snapshot_sha256": [
+        "de1fbd16c2d6a9db57d12953417eaceedc0997cd6312106db2344ad01ebad248",
+        "ce5c82f75e6c9988307c99d41508d524fa8cb2328f8ab15929c9aad13ec7632e"
+      ],
+      "release_status": "HOLD"
+    },
+    {
+      "id": "sea-study-surf",
+      "file": "surf.mp3",
+      "sha256": "372d12d439a03b5ca1e4eb87b0c7305e352f0a3492adecf99636cfc3813d92f4",
+      "commercial_use": "yes",
+      "licence": "NPS produced, public domain per saved policy.html. No claim to original U.S. Government works.",
+      "source_url": "https://www.nps.gov/subjects/sound/sounds-ocean.htm",
+      "credit": "NPS Olympic NP, ocean",
+      "ledger_date": "2026-12-26",
+      "exclusive_claim": false,
+      "used_in": [
+        "private sea proof only"
+      ],
+      "dependencies": [],
+      "private_snapshot_sha256": [
+        "40a0715c64f58a241d2cf4a2c1e92b42a165bdc21c1fae6dba1bd90e9a3ab5f7",
+        "ce5c82f75e6c9988307c99d41508d524fa8cb2328f8ab15929c9aad13ec7632e"
+      ],
+      "release_status": "HOLD"
+    },
+    {
+      "id": "sea-study-shoal",
+      "file": "shoal.webm",
+      "sha256": "8a2b57466608af686a95f86e4b87540ecbddde303f8243f3f6ea72cc45da1e33",
+      "commercial_use": "yes",
+      "licence": "CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:School_of_fish_in_Myanmar.webm",
+      "credit": "William Ruzek, UnderWater_Stable, excerpt muted and conformed",
+      "ledger_date": "2026-12-26",
+      "exclusive_claim": false,
+      "used_in": [
+        "private sea proof only"
+      ],
+      "dependencies": [],
+      "private_snapshot_sha256": [
+        "648270a754e37792c5cd7d0ba2b8f01000f3626a1e36d9c3b88804602ce2792f",
+        "7bf20e4ccfbd515066b276b61f3f9804c34112ec36cf307ec470f096fdde98ad",
+        "9628e391cecdd10a749bd92f810e1184afc2166f0f6d1d434483b7a337704cc3"
+      ],
+      "release_status": "HOLD"
+    },
+    {
+      "id": "sea-study-salt",
+      "file": "salt.mp4",
+      "sha256": "64817943800bdf23556356a4f320a9ac7b5c698bdccb4fa552a177c0d238f295",
+      "commercial_use": "yes",
+      "licence": "NASA informational use with credit, no endorsement or exclusive claim",
+      "source_url": "https://svs.gsfc.nasa.gov/4814/",
+      "credit": "NASA GSFC SVS, Aquarius, Greg Shirah and Horace Mitchell, producer Ryan Fitzgibbons USRA",
+      "ledger_date": "2026-12-26",
+      "exclusive_claim": false,
+      "used_in": [
+        "private sea proof only"
+      ],
+      "dependencies": [],
+      "private_snapshot_sha256": [
+        "10e96c688e8b67248da114b18ef25541e6b4bcee79946849c4a0c03dc8045583",
+        "6a049eccf6a94b33772089affb646fc43799bbb071bea600836510ad9d9d2022"
+      ],
+      "release_status": "HOLD"
     }
   ]
 }

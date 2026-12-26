@@ -1,0 +1,985 @@
+{
+ "schema": "eav.prove-contract/1",
+ "version": 2,
+ "title": "What If the Ocean Turned Fresh Overnight?",
+ "production_prompt": "Original deterministic What If film. Apply Ocean brief and subsequent owner amendments. No purchases, no public release.",
+ "audience": {
+  "who": "Adults",
+  "language": "English",
+  "pillar": "What If?",
+  "distribution": "worldwide"
+ },
+ "promise": "Trace a ship, marine fish and polar parcel through one hypothetical removal of dissolved salts.",
+ "journey": [
+  "Midnight hull and fixed painted line",
+  "The question, exactly",
+  "The waterline and box experiment",
+  "The first hour at a gill",
+  "The first polar winter",
+  "Years beneath the surface",
+  "Ages in a raindrop",
+  "Could anything do this?",
+  "The answer",
+  "The real ocean today",
+  "Return to the original hull",
+  "Credits, next glimpse, logo and CTA"
+ ],
+ "requirements": [
+  {
+   "id": "R-ref-R01",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R01 for: globe geometry, geography, natural surface colour and cloud coverage on a stable globe",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+  },
+  {
+   "id": "R-ref-R02",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Ocean first-winter sunrise over the polar limb meets or exceeds: realistic sunrise, atmospheric layering, physically accurate light scattering, limb thickness, sunrise edge-on at the limb, light direction agrees with the view, limb scale agrees with the view, finished first-winter sunrise sequence as cut and encoded keeps the sunrise, layering, scattering and limb of the plate, with no banding, ringing or block artefact at the limb",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "the film's own shot at its own framing, not a matched view; each named attribute judged separately by an independent reviewer against what the reference shows for that attribute; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE per attribute; overall BELOW if any attribute is BELOW, else INSUFFICIENT EVIDENCE if a mandatory attribute cannot be assessed, else EXCEEDS only if every mandatory attribute EXCEEDS, else COMPARABLE; stills support still attributes only (eav ref-compare check)",
+   "comparison": "attributes",
+   "attributes": [
+    {
+     "name": "realistic sunrise",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "atmospheric layering",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "physically accurate light scattering",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "limb thickness",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "sunrise edge-on at the limb",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "light direction agrees with the view",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "limb scale agrees with the view",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "finished first-winter sunrise sequence as cut and encoded keeps the sunrise, layering, scattering and limb of the plate, with no banding, ringing or block artefact at the limb",
+     "mandatory": true,
+     "needs_motion": true
+    }
+   ],
+   "framing": "Ocean first-winter sunrise over the polar limb at native framing, tested before and after encoding",
+   "authority": "Ocean brief, Earth v19 attributes retained for independent comparison"
+  },
+  {
+   "id": "R-ref-R03",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Ocean return to the twilight limb above the harbour meets or exceeds: sophisticated twilight gradients, natural atmospheric glow, restrained, realistic limb without artificial outlines, physically thin limb, no neon halo, no hard outline, Final Ocean encode preserves twilight gradients, glow and physically thin limb.",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "the film's own shot at its own framing, not a matched view; each named attribute judged separately by an independent reviewer against what the reference shows for that attribute; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE per attribute; overall BELOW if any attribute is BELOW, else INSUFFICIENT EVIDENCE if a mandatory attribute cannot be assessed, else EXCEEDS only if every mandatory attribute EXCEEDS, else COMPARABLE; stills support still attributes only (eav ref-compare check)",
+   "comparison": "attributes",
+   "attributes": [
+    {
+     "name": "sophisticated twilight gradients",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "natural atmospheric glow",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "restrained, realistic limb without artificial outlines",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "physically thin limb",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "no neon halo",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "no hard outline",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "Final Ocean encode preserves twilight gradients, glow and physically thin limb.",
+     "mandatory": true,
+     "needs_motion": true
+    }
+   ],
+   "framing": "Ocean return to the twilight limb above the harbour at native framing, tested before and after encoding",
+   "authority": "Ocean brief, Earth v19 attributes retained for independent comparison"
+  },
+  {
+   "id": "R-ref-R04",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Ocean Pacific cloud motion after the locked opening still meets or exceeds: global cloud patterns, planetary staging, separate layers, consistent cloud morphology, restrained optical depth, movement",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "the film's own shot at its own framing, not a matched view; each named attribute judged separately by an independent reviewer against what the reference shows for that attribute; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE per attribute; overall BELOW if any attribute is BELOW, else INSUFFICIENT EVIDENCE if a mandatory attribute cannot be assessed, else EXCEEDS only if every mandatory attribute EXCEEDS, else COMPARABLE; stills support still attributes only (eav ref-compare check)",
+   "comparison": "attributes",
+   "attributes": [
+    {
+     "name": "global cloud patterns",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "planetary staging",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "separate layers",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "consistent cloud morphology",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "restrained optical depth",
+     "mandatory": true,
+     "needs_motion": false
+    },
+    {
+     "name": "movement",
+     "mandatory": true,
+     "needs_motion": true
+    }
+   ],
+   "framing": "Ocean Pacific cloud motion after the locked opening still at native framing, tested before and after encoding",
+   "authority": "Ocean brief, Earth v19 attributes retained for independent comparison"
+  },
+  {
+   "id": "R-ref-R05",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R05 for: night-light emission placed from data with restrained brightness; a composite, not a real-time view",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+  },
+  {
+   "id": "R-ref-R06",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "meets or exceeds reference R06 for: editorial separation of day and night in a constructed composite; not a single photograph or an exposure benchmark",
+   "threshold": "verdict COMPARABLE or EXCEEDS; BELOW and INSUFFICIENT EVIDENCE do not pass",
+   "procedure": "side-by-side at matched view and resolution, independent reviewer; verdict BELOW / COMPARABLE / EXCEEDS / INSUFFICIENT EVIDENCE; stills support still attributes only"
+  },
+  {
+   "id": "R-CLASSES",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Principal decision, 16 December 2026, binding: a factual sentence of the narration is recorded only if it is class S (sourced), D (derived), P (principle) or M (a named model); class X (unsupported) is not spoken and not shown. S: the row is opened with the page's own words quoted; two independent sources where the film leans on the claim, one is enough for a reference constant from NASA, NIST or NOAA. D: the constants' rows, the law by name and the arithmetic written out and rerun by script. P: an opened page that states the principle itself and one sentence in the register showing the step from principle to claim; the narration adds no magnitude that class D has not computed. M: the source is opened, and the narration names it as one model and says what it leaves out. A sentence that cannot be placed in S, D, P or M is cut or reworded, never kept with a warning tag. Class-M material whose source has not been opened stays out until the source is read.",
+   "threshold": "Ocean factual claims S, D, P or M only. Zero X.",
+   "procedure": "Audit every tagged Ocean narration sentence and on-screen number against the opened source register and repeat all derivations. Independent factual review required."
+  },
+  {
+   "id": "R-A1",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Every factual sentence of the final narration carries a claim id and a class (S, D, P or M, per R-CLASSES) and maps to a sources.md row with read = opened by a reviewer who read the source text.",
+   "threshold": "Every final Ocean factual sentence has a unique source ID, supported class and opened evidence. No unsupported assertions.",
+   "procedure": "Audit every tagged Ocean narration sentence and on-screen number against the opened source register and repeat all derivations. Independent factual review required."
+  },
+  {
+   "id": "R-A2",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Every number spoken or shown appears in sources.md with unit and scenario.",
+   "threshold": "zero spoken or on-screen numbers without a register row or a numbered A2 calculation",
+   "procedure": "Audit every tagged Ocean narration sentence and on-screen number against the opened source register and repeat all derivations. Independent factual review required."
+  },
+  {
+   "id": "R-A3",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Each claim the script leans on is supported according to its class (R-CLASSES): two independent sources, or one NASA, NIST or NOAA reference constant, or a recorded exception approved by the principal. Esri and Gizmodo count as one lineage.",
+   "threshold": "every leaned-on claim has the support its class requires; every exception is recorded and approved by the principal",
+   "procedure": "Register review by an independent reviewer."
+  },
+  {
+   "id": "R-A4",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Label salt removal as a thought experiment. Water remains. Salt destination outside model. Distinguish real ocean from counterfactual across every transition.",
+   "threshold": "Label salt removal as a thought experiment. Water remains. Salt destination outside model. Distinguish real ocean from counterfactual across every transition.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-A5",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Qualify hypothetical effects on marine life, climate, ice, oxygen and circulation. No predicted magnitude, timescale or certainty without direct support.",
+   "threshold": "Qualify hypothetical effects on marine life, climate, ice, oxygen and circulation. No predicted magnitude, timescale or certainty without direct support.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-A6",
+   "area": "fact",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No claim in the section 'Claims popular videos make that we could NOT support' of sources.md appears in the narration or the captions.",
+   "threshold": "zero matches",
+   "procedure": "Grep of the narration and the captions against that list."
+  },
+  {
+   "id": "R-A7",
+   "area": "fact",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "An independent factual review, by a second model or a human who is not the author, finds no unsupported claim.",
+   "threshold": "no high finding open; the review record is in the title's folder",
+   "procedure": "Independent factual review of the final narration; the record is saved in the title's folder."
+  },
+  {
+   "id": "R-B1",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Retain WGS84 geometry and record and measure every globe ratio and camera parameter. Label exaggerations. Inspect all coastlines.",
+   "threshold": "Retain WGS84 geometry and record and measure every globe ratio and camera parameter. Label exaggerations. Inspect all coastlines.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-B2",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No hypothetical current, salinity, ice or oxygen map is presented as a measured or forecast outcome.",
+   "threshold": "No hypothetical current, salinity, ice or oxygen map is presented as a measured or forecast outcome.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-B3",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Chart shots: axes labelled with units; values equal those in sources.md; y-axes not truncated deceptively.",
+   "threshold": "every chart value equals its register value; every axis labelled; zero truncated y-axes",
+   "procedure": "Check each chart's source data file against the register."
+  },
+  {
+   "id": "R-B4",
+   "area": "visual",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Track water crossing gills towards higher solute concentration under the specified ideal conditions, buoyancy, ice, parcel and flow continuity against the source register.",
+   "threshold": "Track water crossing gills towards higher solute concentration under the specified ideal conditions, buoyancy, ice, parcel and flow continuity against the source register.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-B5",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No generative shot contains legible text, flags, landmarks or identifiable people.",
+   "threshold": "zero such items in any generative shot",
+   "procedure": "Frame sampling every 1 s plus an OCR pass. Applies only if the final cut holds a generative shot (the proposed shot plan has none)."
+  },
+  {
+   "id": "R-B6",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Generative shots carry no number or measured quantity.",
+   "threshold": "zero numbers or measured quantities in any generative shot",
+   "procedure": "Manifest check. Applies only if the final cut holds a generative shot (the proposed shot plan has none)."
+  },
+  {
+   "id": "R-C1",
+   "area": "narration",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Narration intelligibility: speech-to-text of the master matches the script at a word error rate of no more than 3 per cent, measured after normalising numbers, units and punctuation the same way on both sides, where another written form of the same spoken words counts as a match.",
+   "threshold": "word error rate no more than 3 per cent after normalisation and the written-forms table",
+   "procedure": "Two different recognisers against all original and new takes, conformed voice and exact master. Require <=3% word error independently after approved normalization, and listen for discrepancies."
+  },
+  {
+   "id": "R-C2",
+   "area": "sound",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Loudness, the production's own target: integrated -14 LUFS plus or minus 1, true peak no higher than -1 dBTP, narration-only passages no lower than -18 LUFS short-term. The platform's own loudness figure has not been read at first hand.",
+   "threshold": "integrated -14 LUFS +/- 1; true peak no higher than -1 dBTP; narration-only short-term no lower than -18 LUFS",
+   "procedure": "`eav audio-check`: integrated loudness and true peak on the master; the narration floor on the narration stem exported at its level in the final mix, short-term (3 s) readings over windows that are at least half speech."
+  },
+  {
+   "id": "R-C3",
+   "area": "sound",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Music and effects stay at least 12 LU below the narration while speech is present.",
+   "threshold": "at least 12 LU below narration while speech is present",
+   "procedure": "`eav audio-check`: narration stem and music-and-effects stem, both exported at their levels in the final mix; short-term loudness difference over the same speech windows."
+  },
+  {
+   "id": "R-C4",
+   "area": "narration",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Verify every spoken number, unit, place and technical term against pronunciation references through independent listening. Include draught, osmosis, sulphate and degrees Celsius.",
+   "threshold": "Verify every spoken number, unit, place and technical term against pronunciation references through independent listening. Include draught, osmosis, sulphate and degrees Celsius.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-D1",
+   "area": "animation",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "No interval longer than 6 s in which nothing on screen changes (no motion, cut, camera move, or new graphic or text). Continuous visible motion, for example a turning globe, counts as change.",
+   "threshold": "zero intervals longer than 6 s with no change on screen",
+   "procedure": "Judged on the master by the independent reviewer, with timestamps. A frame-difference script may be used as an aid; it is not the judge."
+  },
+  {
+   "id": "R-D2",
+   "area": "story",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The hook states the question and a concrete stake within 15 s.",
+   "threshold": "question and a concrete stake stated by 15 s",
+   "procedure": "Timestamp check on the master."
+  },
+  {
+   "id": "R-D3",
+   "area": "platform",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Duration including end sequence 510 to 570 seconds.",
+   "threshold": "Duration including end sequence 510 to 570 seconds.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-D4",
+   "area": "visual",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Sea or a body of water fills at least a third of frame with less than half covered on at least 35% of all decoded master frames. No generative shots. Measure frame by frame and by qualifying whole shots. Both must pass.",
+   "threshold": "Sea or a body of water fills at least a third of frame with less than half covered on at least 35% of all decoded master frames. No generative shots. Measure frame by frame and by qualifying whole shots. Both must pass.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-D5",
+   "area": "animation",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Temporal coherence in every shot, rendered or generative: no flicker, popping, morphing or identity drift found by inspecting the frame sequences.",
+   "threshold": "zero open high defects of this kind",
+   "procedure": "Judged by the independent reviewer on consecutive decoded frames at every cut and on a recorded sample of consecutive frames in every moving shot, with frame-to-frame difference measurements over every frame of the master and timestamps. The Gemini review of the whole picture is relied on only for its validated checks (a blank frame, heavy block corruption, a contradicting numeral), none of which is flicker, popping, morphing or drift. Nobody judges motion at normal playback, and the publish verdict says so. Each defect recorded with prove-defect."
+  },
+  {
+   "id": "R-E1",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Every asset (footage, data, fonts, music, sound effects, voice) has a rights record: source, licence, URL or generator, date.",
+   "threshold": "rights ledger complete; zero blank rows",
+   "procedure": "Ledger check."
+  },
+  {
+   "id": "R-E2",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Datasets used (topography, bathymetry, textures) carry licences permitting commercial use with the stated attribution.",
+   "threshold": "every dataset's licence permits commercial use and its attribution is applied",
+   "procedure": "Ledger check."
+  },
+  {
+   "id": "R-E3",
+   "area": "rights",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "The narrator voice is a synthetic voice. The decision on the YouTube altered-or-synthetic-content disclosure is made by the owner and logged, against the current policy text. Which shots count is judged on the shot list of the approved shot plan.",
+   "threshold": "the owner's decision is recorded in decisions.jsonl with the policy text read",
+   "procedure": "Read current platform rules and record synthetic narration and all applicable disclosures against the Ocean package. Owner controls release."
+  },
+  {
+   "id": "R-E5",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "No spoken sentence and no on-screen string names an agency (NASA, NOAA or any other) as the speaker or owner of a statement or figure. Imagery credits on the end card and in a plate credit, and the captions of shots 24 and 34 that R-E7 and R-E8 require, are not such strings, and the description may list source pages as a statement of fact with the line that no agency reviewed or endorsed the film.",
+   "threshold": "zero spoken sentences and zero on-screen strings of that kind in the whole film, every scene included",
+   "procedure": "Search by script of the narration text, of every shot spec's strings and of the caption file for agency names; the independent whole-film reviewer lists any frame where an agency is named outside an imagery credit."
+  },
+  {
+   "id": "R-E6",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "All publications used only for factual support unless independently licensed for reproduction. No copying illustrations or creative expression.",
+   "threshold": "All publications used only for factual support unless independently licensed for reproduction. No copying illustrations or creative expression.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-E7",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Act four starts with the approved Pacific still fe96db37f6972bf2c0b4df8e7d2ad4c035231e00d0c420407179d97ff548fcdc with original geographical integrity, licence evidence, attribution and no endorsement.",
+   "threshold": "Act four starts with the approved Pacific still fe96db37f6972bf2c0b4df8e7d2ad4c035231e00d0c420407179d97ff548fcdc with original geographical integrity, licence evidence, attribution and no endorsement.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-E8",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Check every illustrative flow on the Pacific against its coordinates. Identify modelled overlays and separate them from measured imagery. Keep the map and original layers.",
+   "threshold": "Check every illustrative flow on the Pacific against its coordinates. Identify modelled overlays and separate them from measured imagery. Keep the map and original layers.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-E4",
+   "area": "rights",
+   "kind": "objective",
+   "mandatory": false,
+   "text": "Worldwide commercial coverage, release owner authority, platform checks and independent evidence required. Never public under this contract.",
+   "threshold": "Worldwide commercial coverage, release owner authority, platform checks and independent evidence required. Never public under this contract.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-F1",
+   "area": "captions",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Captions: an English SRT/VTT whose words equal the narration and are checked against the final master's sound by the validated Gemini reviewer (words only), with timing within 200 ms measured against the heard onsets.",
+   "threshold": "timing within 200 ms by measurement; text equals the narration by caption diff; the validated Gemini word-for-word check of the sound against the caption text reports no open difference",
+   "procedure": "Caption diff; timing measured against the heard onsets; Gemini audio review of the final master's whole sound with the caption text as the source, using the validated word check (w1)."
+  },
+  {
+   "id": "R-F2",
+   "area": "platform",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Title and thumbnail are truthful: the title does not promise a prediction the film does not make; the thumbnail shows only content that is in the film and may not imply an instant event as fact for the gradual case.",
+   "threshold": "principal review passes",
+   "procedure": "Principal review of the title and thumbnail against the film."
+  },
+  {
+   "id": "R-F3",
+   "area": "platform",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The description lists sources (from sources.md rows with opened) and states which parts are illustrative.",
+   "threshold": "every listed source is an opened row; illustrative parts stated",
+   "procedure": "Text check."
+  },
+  {
+   "id": "R-F4",
+   "area": "platform",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The master is 1920x1080 or larger, 16:9, H.264/AAC, faststart.",
+   "threshold": "1920x1080 or larger, 16:9, H.264/AAC, faststart",
+   "procedure": "ffprobe on the master."
+  },
+  {
+   "id": "R-G1",
+   "area": "integrity",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "Register the first complete Ocean master immutably and retain every attempt and spend record. Fresh adversarial full assessment and regression comparison for each revision.",
+   "threshold": "Register the first complete Ocean master immutably and retain every attempt and spend record. Fresh adversarial full assessment and regression comparison for each revision.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-G2",
+   "area": "integrity",
+   "kind": "objective",
+   "mandatory": true,
+   "text": "The comparison to the references is classified BELOW / COMPARABLE TO / EXCEEDS / INSUFFICIENT EVIDENCE. No superiority claim without inspection evidence.",
+   "threshold": "every comparison carries one of the four classes and its inspection evidence",
+   "procedure": "Recorded with the reference requirements R-ref-R01 to R-ref-R06 and the scorecards. The draft gives this bullet no id; it is carried here as G2."
+  },
+  {
+   "id": "R-O1",
+   "area": "visual",
+   "mandatory": true,
+   "kind": "objective",
+   "text": "All visible lines have cap height >=40 px where possible, never under 30, clear at 390px, white on solid pill for max(48, 24 + 8 times word count) consecutive fully visible frames or longer. No partial boxes or crowding.",
+   "threshold": "All visible lines have cap height >=40 px where possible, never under 30, clear at 390px, white on solid pill for max(48, 24 + 8 times word count) consecutive fully visible frames or longer. No partial boxes or crowding.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-O2",
+   "area": "consistency",
+   "mandatory": true,
+   "kind": "objective",
+   "text": "One-word keys from first frame, true ratios or explicit scale qualification, labels never carry falsely, continuity of framing, anatomy, reference sheets, no morphs.",
+   "threshold": "One-word keys from first frame, true ratios or explicit scale qualification, labels never carry falsely, continuity of framing, anatomy, reference sheets, no morphs.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-O3",
+   "area": "integrity",
+   "mandatory": true,
+   "kind": "objective",
+   "text": "Test full timed animatic before final rendering. Independent per-lane and in-order clip review before assembly. Never proceed with high findings.",
+   "threshold": "Test full timed animatic before final rendering. Independent per-lane and in-order clip review before assembly. Never proceed with high findings.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-O4",
+   "area": "sound",
+   "mandatory": true,
+   "kind": "objective",
+   "text": "Two recognisers each <=3% word error, verified clean Magellan original input with date and licence. Listen through every join. Voice-only short term >= -18 LUFS. Hook in first 15 seconds, designed bed thins to silence.",
+   "threshold": "Two recognisers each <=3% word error, verified clean Magellan original input with date and licence. Listen through every join. Voice-only short term >= -18 LUFS. Hook in first 15 seconds, designed bed thins to silence.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-O5",
+   "area": "visual",
+   "mandatory": true,
+   "kind": "objective",
+   "text": "Exactly 1920x1080 progressive 24 fps. Verify all frame durations including logo. 112px top right emblem with 48px margin, no text overlap, protected logo content.",
+   "threshold": "Exactly 1920x1080 progressive 24 fps. Verify all frame durations including logo. 112px top right emblem with 48px margin, no text overlap, protected logo content.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-O6",
+   "area": "integrity",
+   "mandatory": true,
+   "kind": "objective",
+   "text": "No release without full 1x sound-on fresh independent FV-1 and human checks, Gemini picture and sound, score >=95 before rounding, every dimension >=80%, all references comparable or better, no high or critical defects. One correction batch and independent retest.",
+   "threshold": "No release without full 1x sound-on fresh independent FV-1 and human checks, Gemini picture and sound, score >=95 before rounding, every dimension >=80%, all references comparable or better, no high or critical defects. One correction batch and independent retest.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-O7",
+   "area": "platform",
+   "mandatory": true,
+   "kind": "objective",
+   "text": "Full release pack includes three thumbnails, two independent Shorts with covers and independent reviews, chapters, language, disclosure, worldwide attribution, sources, card and quiz frame times.",
+   "threshold": "Full release pack includes three thumbnails, two independent Shorts with covers and independent reviews, chapters, language, disclosure, worldwide attribution, sources, card and quiz frame times.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-O8",
+   "area": "integrity",
+   "mandatory": true,
+   "kind": "objective",
+   "text": "No more than three consecutive shots per layout. Subjects large, deliberate background dimming, no gore or identity shifts. Closing argument gets its own image. Schematics and designed sound never presented as measured or recorded events.",
+   "threshold": "No more than three consecutive shots per layout. Subjects large, deliberate background dimming, no gore or identity shifts. Closing argument gets its own image. Schematics and designed sound never presented as measured or recorded events.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-O9",
+   "area": "integrity",
+   "mandatory": true,
+   "kind": "objective",
+   "text": "Only original deterministic renders and cleared sources. Rights checks before each input use. Exact original Magellan CJlEMfhTiz6ruIfdcWB8 clean sentences only. Document date, model, eligibility, script comparison, level, tone and joins. No regeneration of unchanged lines or mix extraction. No new spend.",
+   "threshold": "Only original deterministic renders and cleared sources. Rights checks before each input use. Exact original Magellan CJlEMfhTiz6ruIfdcWB8 clean sentences only. Document date, model, eligibility, script comparison, level, tone and joins. No regeneration of unchanged lines or mix extraction. No new spend.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-O10",
+   "area": "integrity",
+   "mandatory": true,
+   "kind": "objective",
+   "text": "Before final pixels require passing full-length real narration animatic with final text boxes, timing, keys, watermark, static, repetition and phone tests, independent frame-sequence review and frozen ship and fish references. Compare three distinct benchmark frames and all applicable reference attributes independently.",
+   "threshold": "Before final pixels require passing full-length real narration animatic with final text boxes, timing, keys, watermark, static, repetition and phone tests, independent frame-sequence review and frozen ship and fish references. Compare three distinct benchmark frames and all applicable reference attributes independently.",
+   "procedure": "Check every applicable occurrence against the exact hashed source, shot plan and decoded master. Record measurements and independent evidence. Missing evidence fails."
+  },
+  {
+   "id": "R-SEA1",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Apply cinematic-direction.md and ocean-turned-fresh-look.md at c01db5b8. Run direction_check.py before build and on final plan. Real moving sea first. At least 70% runtime real footage or photoreal 3D, flat diagrams at most 15%, native >=1080p. No slideshow or cartoon animals. Named Today views, models and data explicitly distinguished. No implied animal deaths. Act 4 opens with the pinned glimpse.",
+   "threshold": "All conditions met with independent evidence",
+   "procedure": "Inspect sources, timecoded plan, actual decoded film and signed independent review against the pinned briefs."
+  },
+  {
+   "id": "R-SEA2",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Require a 60 s ship, real shoal and dimensional or data proof before expansion. Independent Earth v9 comparison. Realism, depth, motion, finish and sound each COMPARABLE or EXCEEDS. Change approach and retest any shortfall.",
+   "threshold": "All conditions met with independent evidence",
+   "procedure": "Inspect sources, timecoded plan, actual decoded film and signed independent review against the pinned briefs."
+  },
+  {
+   "id": "R-SEA3",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Recorded wind and waves plus hydrophone below. Sync events. Thin across acts. Original nonlooping score to word cues with hook by 15 s, lifts at turns, one chosen silence. Final -14 LUFS ±1 and <= -1 dBTP.",
+   "threshold": "All conditions met with independent evidence",
+   "procedure": "Inspect sources, timecoded plan, actual decoded film and signed independent review against the pinned briefs."
+  },
+  {
+   "id": "R-SEA4",
+   "area": "reference",
+   "kind": "subjective",
+   "mandatory": true,
+   "text": "Per-file pre-edit source, terms snapshot, credit, date and hash. PD or CC0 first then BY or explicit commercial adaptation rights. No NC, ND, SA, uncertain authors, identifiable people, brands, Content ID risk or paid stock.",
+   "threshold": "All conditions met with independent evidence",
+   "procedure": "Inspect sources, timecoded plan, actual decoded film and signed independent review against the pinned briefs."
+  }
+ ],
+ "rejection_criteria": [
+  {
+   "id": "X-C1",
+   "text": "Source ledger and rights: Every fact, edition or translation, permission, territory and platform rule is in a ledger; evidence, reconstruction, myth or tradition, illustration and counterfactual are told apart; no metric, citation or approval is invented."
+  },
+  {
+   "id": "X-C2",
+   "text": "Canon and fidelity: Geography, physics, culture, chronology, characters and objects match their source; where the source text or audio is fixed it is exact; pronunciation, captions and audio timing are checked."
+  },
+  {
+   "id": "X-C3",
+   "text": "Visual craft: Full-frame, phone-size and edge crops are inspected; light and materials are coherent; identities and scale stay continuous; movement is native, not a pan over a still; no visible patch, halo, seam, ghost, warped hand or geography, jitter, flicker or abrupt cut in the decoded motion."
+  },
+  {
+   "id": "X-C4",
+   "text": "Repair and freeze: A heal is used only on a small isolated defect on a flat, evenly lit, low-texture ground; a lossless plate edit leaves every pixel outside its permitted mask exactly equal; frozen approved pixels and assets are untouched; every rejected candidate has a defect-ledger row; masks and diagnostic files are never delivery candidates; a lossy export gets its own motion check and no pixel-identity claim."
+  },
+  {
+   "id": "X-C5",
+   "text": "Audio and captions: The approved soundtrack is kept; narration is intelligible and correctly pronounced as checked by the validated Gemini audio review and speech recognition; captions are source-bound and in sync; the whole sound of both output compositions is sent to the validated Gemini reviewer, relied on only for its validated checks, with none of its findings left open, and an automatic speech transcript alone never accepts audio. Expressive delivery and the balance of the mix by ear are judged by nobody and the publish verdict says so; the measured loudness rules stand."
+  },
+  {
+   "id": "X-C6",
+   "text": "Financial, security and operational safety: Credentials stay in their custody and out of commits; private analytics stay out of the repository; calls are idempotent; every cap holds under parallel reservations and retries; provider waits are bounded; a paid call has its approval first."
+  },
+  {
+   "id": "X-C7",
+   "text": "Release: The exact candidate, by its sha256, was reviewed from start to end. The whole running time, sound and picture, was sent to the validated Gemini reviewer, relied on only for the checks its known-answer controls cover, at about one sampled picture a second. An independent reviewer that did not make it inspected decoded frames across the whole timeline, with the sound measured and transcribed. Each finding was checked against the frames or the sound, and what none of these could judge is written down as judged by nobody. Not by snippets, scores or CI; the platform check and the rights check passed; the destination and time are authorised and the returned platform identity is verified; a held or unverified artifact is never published. The release decision is the owner's."
+  },
+  {
+   "id": "X-EF-H1",
+   "text": "Earth flagship: A claim-to-source ledger with credible scientific references, assumptions and uncertainty; a still alone never supports a causal claim; motion, light, distances and timescales are checked against the stated reference frame."
+  },
+  {
+   "id": "X-EF-H2",
+   "text": "Earth flagship: Earth geometry is stable and coastlines are identifiable; orientation fits the shot and scenario; no melting geography, duplicated planet, texture swimming, cloud teleporting, unexplained cut, reversed physical relationship or wrong annotation."
+  },
+  {
+   "id": "X-EF-H3",
+   "text": "Earth flagship: No visible patch, mask, rectangular blur or grain, seam, edge halo, flicker, compression defect, unintended shake, jitter or inconsistent shadow; the neighbourhood of an edit is inspected as well as the edited object."
+  },
+  {
+   "id": "X-EF-H4",
+   "text": "Earth flagship: A localized repair on a lossless plate leaves equal-sized, equal-mode pixel arrays exactly equal outside the permitted mask or box; a violation is logged and rejected; a re-encoded video gets its own temporal check and no pixel-identity claim."
+  },
+  {
+   "id": "X-EF-H5",
+   "text": "Earth flagship: A heal on a detailed, unevenly lit or high-texture surface that leaves a visible patch is not approved; a patch discontinuity is detected in the check and a safer route is used; reviewer defect types, mapped or not, and out-of-mask changes go into the defect ledger with the rejected evidence kept."
+  },
+  {
+   "id": "X-EF-H6",
+   "text": "Earth flagship: Asset and music provenance is original or cleared; no implied NASA endorsement; each source's notices and rights are applied before publication."
+  },
+  {
+   "id": "X-EF-H7",
+   "text": "Earth flagship: The decoded final footage and audio are reviewed end to end, transitions included; no success is certified from tests, stills or a model score alone."
+  },
+  {
+   "id": "X-FS-1",
+   "text": "Earth-stops film: a narration sentence of class X (no source, derivation, principle or named model) is spoken."
+  },
+  {
+   "id": "X-FS-2",
+   "text": "Reject any imagined ocean condition presented as a measured outcome or a forecast."
+  }
+ ],
+ "scenes": [
+  {
+   "scene": "oc01",
+   "expectation": "Midnight hull and fixed painted line",
+   "must_show": [
+    "Midnight hull and fixed painted line"
+   ],
+   "must_not_show": [
+    "Unqualified forecast or unkeyed diagrams"
+   ]
+  },
+  {
+   "scene": "oc02",
+   "expectation": "The question, exactly",
+   "must_show": [
+    "The question, exactly"
+   ],
+   "must_not_show": [
+    "Unqualified forecast or unkeyed diagrams"
+   ]
+  },
+  {
+   "scene": "oc03",
+   "expectation": "The waterline and box experiment",
+   "must_show": [
+    "The waterline and box experiment"
+   ],
+   "must_not_show": [
+    "Unqualified forecast or unkeyed diagrams"
+   ]
+  },
+  {
+   "scene": "oc04",
+   "expectation": "The first hour at a gill",
+   "must_show": [
+    "The first hour at a gill"
+   ],
+   "must_not_show": [
+    "Unqualified forecast or unkeyed diagrams"
+   ]
+  },
+  {
+   "scene": "oc05",
+   "expectation": "The first polar winter",
+   "must_show": [
+    "The first polar winter"
+   ],
+   "must_not_show": [
+    "Unqualified forecast or unkeyed diagrams"
+   ]
+  },
+  {
+   "scene": "oc06",
+   "expectation": "Years beneath the surface",
+   "must_show": [
+    "Years beneath the surface"
+   ],
+   "must_not_show": [
+    "Unqualified forecast or unkeyed diagrams"
+   ]
+  },
+  {
+   "scene": "oc07",
+   "expectation": "Ages in a raindrop",
+   "must_show": [
+    "Ages in a raindrop"
+   ],
+   "must_not_show": [
+    "Unqualified forecast or unkeyed diagrams"
+   ]
+  },
+  {
+   "scene": "oc08",
+   "expectation": "Could anything do this?",
+   "must_show": [
+    "Could anything do this?"
+   ],
+   "must_not_show": [
+    "Unqualified forecast or unkeyed diagrams"
+   ]
+  },
+  {
+   "scene": "oc09",
+   "expectation": "The answer",
+   "must_show": [
+    "The answer"
+   ],
+   "must_not_show": [
+    "Unqualified forecast or unkeyed diagrams"
+   ]
+  },
+  {
+   "scene": "oc10",
+   "expectation": "The real ocean today",
+   "must_show": [
+    "The real ocean today"
+   ],
+   "must_not_show": [
+    "Unqualified forecast or unkeyed diagrams"
+   ]
+  },
+  {
+   "scene": "oc11",
+   "expectation": "Return to the original hull",
+   "must_show": [
+    "Return to the original hull"
+   ],
+   "must_not_show": [
+    "Unqualified forecast or unkeyed diagrams"
+   ]
+  },
+  {
+   "scene": "oc12",
+   "expectation": "Credits, next glimpse, logo and CTA",
+   "must_show": [
+    "Credits, next glimpse, logo and CTA"
+   ],
+   "must_not_show": [
+    "Unqualified forecast or unkeyed diagrams"
+   ]
+  }
+ ],
+ "scorecard": {
+  "threshold": 95,
+  "dimension_floor_pct": 80,
+  "dimensions": [
+   {
+    "id": "source_accuracy",
+    "name": "Domain and source accuracy",
+    "weight": 25
+   },
+   {
+    "id": "visual_fidelity",
+    "name": "Visual fidelity and craft",
+    "weight": 20
+   },
+   {
+    "id": "motion_continuity",
+    "name": "Actual motion, camera and continuity",
+    "weight": 20
+   },
+   {
+    "id": "story_learning",
+    "name": "Storytelling, learning and emotion",
+    "weight": 15
+   },
+   {
+    "id": "voice_music_captions",
+    "name": "Voice, music and caption quality",
+    "weight": 10
+   },
+   {
+    "id": "platform_composition",
+    "name": "Platform composition and readability",
+    "weight": 10
+   }
+  ]
+ },
+ "gates": [
+  {
+   "id": "fact",
+   "name": "Factual and source verification",
+   "owner_only": false
+  },
+  {
+   "id": "rights",
+   "name": "Copyright and commercial-use compliance",
+   "owner_only": false
+  },
+  {
+   "id": "pixels",
+   "name": "Pixel preservation and freeze guarantees",
+   "owner_only": false
+  },
+  {
+   "id": "defects",
+   "name": "No open critical audiovisual defect",
+   "owner_only": false
+  },
+  {
+   "id": "inspected",
+   "name": "Complete rendered master inspected",
+   "owner_only": false
+  },
+  {
+   "id": "regression",
+   "name": "Required regression and GPU tests passed",
+   "owner_only": false
+  },
+  {
+   "id": "human",
+   "name": "Owner's publish decision on root's written verdict",
+   "owner_only": true
+  },
+  {
+   "id": "c1",
+   "name": "C1 Source ledger and rights",
+   "owner_only": false
+  },
+  {
+   "id": "c2",
+   "name": "C2 Canon and fidelity",
+   "owner_only": false
+  },
+  {
+   "id": "c3",
+   "name": "C3 Visual craft",
+   "owner_only": false
+  },
+  {
+   "id": "c4",
+   "name": "C4 Repair and freeze",
+   "owner_only": false
+  },
+  {
+   "id": "c5",
+   "name": "C5 Audio and captions",
+   "owner_only": false
+  },
+  {
+   "id": "c6",
+   "name": "C6 Financial, security and operational safety",
+   "owner_only": false
+  },
+  {
+   "id": "c7",
+   "name": "C7 Release",
+   "owner_only": true
+  }
+ ],
+ "budget": {
+  "iterations_max": 2,
+  "wall_hours_max": 96,
+  "modal_usd_max": 0,
+  "colab_cu_max": 0,
+  "hosted_credits_max": 11700
+ },
+ "section": "earth-flagship",
+ "section_profiles": {
+  "version": 1,
+  "sha256": "b4f26322adb844f4e772a1f32d47cf25e986f9cab6374aeb43ab01a0c597de5b"
+ },
+ "notes": [
+  "Derived from Earth v19 eb0bce71c6eb711a7ae180608bce887ac969f09842afe474fdc33c6def2a9745",
+  "No cash spending or overages. Included plan only. Maximum one generation per changed take. Reuse exact qualified sentences. No public release.",
+  "Benchmark Earth v9. Preserve R01–R06 reference standards at their approved framing. Apply generic requirements to Ocean sources, script, plates, evidence and shot plan, never inherit Earth approvals or substitute Earth records.",
+  "Earth v19 is benchmark only. Use only the fresh Ocean title, no previous master or previous mix as input. Every evidence binding belongs to the exact new film.",
+  "Earth v9 benchmark 862b06e0cc60e1bb45c0723c829b92d1fd618f1ab70469b47b79dd07287fcd8e. If absent use the look specification during design and retain the comparison hold until evidence is available."
+ ],
+ "supersedes": {
+  "version": 1,
+  "sha256": "20ba32e80900fd5113f68d8798435d7c03af159444f0e4162e14e37469ee0028",
+  "reason": "Owner replaces provisional art with real moving imagery and recorded ambience. Retain all existing floors.",
+  "by": "Codex",
+  "at": "2026-12-26T09:31:40Z"
+ },
+ "frozen": null
+}
